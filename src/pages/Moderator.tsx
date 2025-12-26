@@ -1,0 +1,316 @@
+import { useEffect, useState } from 'react';
+import { useNavigate, Link } from 'react-router-dom';
+import { Heart, Shield, AlertTriangle, Users, Flag, ArrowLeft, Plus, Eye } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { useAuth } from '@/lib/auth';
+import { supabase } from '@/integrations/supabase/client';
+import { GetHelpButton } from '@/components/GetHelpButton';
+import { Footer } from '@/components/Footer';
+
+interface RiskFlag {
+  id: string;
+  user_id: string;
+  reason: string;
+  resolved: boolean;
+  created_at: string;
+}
+
+interface ModerationLog {
+  id: string;
+  circle_id: string;
+  user_id: string;
+  incident_type: string;
+  notes: string;
+  created_at: string;
+}
+
+interface CircleWithMembers {
+  id: string;
+  title: string;
+  topic: string;
+  member_count: number;
+}
+
+interface ProfileWithStrikes {
+  id: string;
+  email: string;
+  nickname: string;
+  strikes_count: number;
+}
+
+export default function Moderator() {
+  const [riskFlags, setRiskFlags] = useState<RiskFlag[]>([]);
+  const [logs, setLogs] = useState<ModerationLog[]>([]);
+  const [circles, setCircles] = useState<CircleWithMembers[]>([]);
+  const [usersWithStrikes, setUsersWithStrikes] = useState<ProfileWithStrikes[]>([]);
+
+  const { user, userRole, loading: authLoading } = useAuth();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (!authLoading && !user) {
+      navigate('/auth');
+      return;
+    }
+    if (!authLoading && userRole !== 'moderator' && userRole !== 'admin') {
+      navigate('/dashboard');
+    }
+  }, [user, userRole, authLoading, navigate]);
+
+  useEffect(() => {
+    if (user && (userRole === 'moderator' || userRole === 'admin')) {
+      fetchData();
+    }
+  }, [user, userRole]);
+
+  const fetchData = async () => {
+    // Fetch active risk flags
+    const { data: flagData } = await supabase
+      .from('risk_flags')
+      .select('*')
+      .eq('resolved', false)
+      .order('created_at', { ascending: false })
+      .limit(20);
+
+    if (flagData) setRiskFlags(flagData);
+
+    // Fetch recent moderation logs
+    const { data: logData } = await supabase
+      .from('moderation_logs')
+      .select('*')
+      .order('created_at', { ascending: false })
+      .limit(20);
+
+    if (logData) setLogs(logData);
+
+    // Fetch circles with member counts
+    const { data: circleData } = await supabase
+      .from('circles')
+      .select('id, title, topic');
+
+    if (circleData) {
+      const { data: memberData } = await supabase
+        .from('circle_members')
+        .select('circle_id')
+        .eq('status', 'active');
+
+      const counts: Record<string, number> = {};
+      memberData?.forEach((m) => {
+        counts[m.circle_id] = (counts[m.circle_id] || 0) + 1;
+      });
+
+      setCircles(
+        circleData.map((c) => ({
+          ...c,
+          member_count: counts[c.id] || 0
+        }))
+      );
+    }
+
+    // Fetch users with strikes
+    const { data: strikeData } = await supabase
+      .from('profiles')
+      .select('id, email, nickname, strikes_count')
+      .gt('strikes_count', 0)
+      .order('strikes_count', { ascending: false });
+
+    if (strikeData) setUsersWithStrikes(strikeData);
+  };
+
+  if (authLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-background">
+        <div className="animate-pulse text-muted-foreground">Loading...</div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen flex flex-col bg-background">
+      <header className="border-b border-border bg-card/50 backdrop-blur-sm sticky top-0 z-40">
+        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
+          <Link to="/dashboard" className="flex items-center gap-2">
+            <Heart className="h-7 w-7 text-primary" />
+            <span className="text-xl font-bold text-foreground">THERALINK</span>
+          </Link>
+          <div className="flex items-center gap-2">
+            <Badge variant="secondary">
+              <Shield className="h-3 w-3 mr-1" />
+              Moderator
+            </Badge>
+            <Link to="/dashboard">
+              <Button variant="ghost" size="sm">
+                <ArrowLeft className="h-4 w-4 mr-2" />
+                Dashboard
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </header>
+
+      <main className="flex-1 container mx-auto px-4 py-8">
+        <div className="max-w-4xl mx-auto">
+          <div className="mb-8">
+            <h1 className="text-2xl font-bold text-foreground mb-1">Moderator Console</h1>
+            <p className="text-muted-foreground">
+              Manage circles, review flags, and keep the community safe.
+            </p>
+          </div>
+
+          {/* Stats */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+            <Card>
+              <CardContent className="pt-4 text-center">
+                <div className="text-3xl font-bold text-destructive">{riskFlags.length}</div>
+                <div className="text-sm text-muted-foreground">Active Risk Flags</div>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardContent className="pt-4 text-center">
+                <div className="text-3xl font-bold text-primary">{circles.length}</div>
+                <div className="text-sm text-muted-foreground">Active Circles</div>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardContent className="pt-4 text-center">
+                <div className="text-3xl font-bold text-foreground">{logs.length}</div>
+                <div className="text-sm text-muted-foreground">Recent Logs</div>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardContent className="pt-4 text-center">
+                <div className="text-3xl font-bold text-safety">{usersWithStrikes.length}</div>
+                <div className="text-sm text-muted-foreground">Users with Strikes</div>
+              </CardContent>
+            </Card>
+          </div>
+
+          <Tabs defaultValue="flags" className="space-y-4">
+            <TabsList className="grid w-full grid-cols-4">
+              <TabsTrigger value="flags">Risk Flags</TabsTrigger>
+              <TabsTrigger value="circles">Circles</TabsTrigger>
+              <TabsTrigger value="strikes">Strikes</TabsTrigger>
+              <TabsTrigger value="logs">Logs</TabsTrigger>
+            </TabsList>
+
+            <TabsContent value="flags" className="space-y-4">
+              {riskFlags.length === 0 ? (
+                <Card>
+                  <CardContent className="py-8 text-center text-muted-foreground">
+                    No active risk flags. Great job!
+                  </CardContent>
+                </Card>
+              ) : (
+                riskFlags.map((flag) => (
+                  <Card key={flag.id} className="border-destructive/30">
+                    <CardContent className="pt-4">
+                      <div className="flex items-start justify-between">
+                        <div>
+                          <div className="flex items-center gap-2 mb-1">
+                            <AlertTriangle className="h-4 w-4 text-destructive" />
+                            <span className="font-medium text-foreground">Risk Flag</span>
+                          </div>
+                          <p className="text-sm text-muted-foreground mb-2">{flag.reason}</p>
+                          <p className="text-xs text-muted-foreground">
+                            User: {flag.user_id.slice(0, 8)}... • 
+                            {new Date(flag.created_at).toLocaleDateString()}
+                          </p>
+                        </div>
+                        <Badge variant="destructive">Active</Badge>
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))
+              )}
+            </TabsContent>
+
+            <TabsContent value="circles" className="space-y-4">
+              {circles.map((circle) => (
+                <Card key={circle.id}>
+                  <CardContent className="pt-4">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <h3 className="font-medium text-foreground">{circle.title}</h3>
+                        <p className="text-sm text-muted-foreground">{circle.topic}</p>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <Badge variant="secondary">
+                          <Users className="h-3 w-3 mr-1" />
+                          {circle.member_count}
+                        </Badge>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </TabsContent>
+
+            <TabsContent value="strikes" className="space-y-4">
+              {usersWithStrikes.length === 0 ? (
+                <Card>
+                  <CardContent className="py-8 text-center text-muted-foreground">
+                    No users with strikes.
+                  </CardContent>
+                </Card>
+              ) : (
+                usersWithStrikes.map((user) => (
+                  <Card key={user.id} className={user.strikes_count >= 3 ? 'border-destructive/30' : ''}>
+                    <CardContent className="pt-4">
+                      <div className="flex items-center justify-between">
+                        <div>
+                          <p className="font-medium text-foreground">
+                            {user.nickname || user.email}
+                          </p>
+                          <p className="text-xs text-muted-foreground">{user.id.slice(0, 8)}...</p>
+                        </div>
+                        <Badge variant={user.strikes_count >= 3 ? 'destructive' : 'secondary'}>
+                          {user.strikes_count} strike{user.strikes_count !== 1 ? 's' : ''}
+                        </Badge>
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))
+              )}
+            </TabsContent>
+
+            <TabsContent value="logs" className="space-y-4">
+              {logs.length === 0 ? (
+                <Card>
+                  <CardContent className="py-8 text-center text-muted-foreground">
+                    No moderation logs yet.
+                  </CardContent>
+                </Card>
+              ) : (
+                logs.map((log) => (
+                  <Card key={log.id}>
+                    <CardContent className="pt-4">
+                      <div className="flex items-start justify-between">
+                        <div>
+                          <Badge variant="outline" className="mb-2">
+                            {log.incident_type.replace('_', ' ')}
+                          </Badge>
+                          {log.notes && (
+                            <p className="text-sm text-muted-foreground">{log.notes}</p>
+                          )}
+                          <p className="text-xs text-muted-foreground mt-2">
+                            {new Date(log.created_at).toLocaleString()}
+                          </p>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))
+              )}
+            </TabsContent>
+          </Tabs>
+        </div>
+      </main>
+
+      <GetHelpButton fixed />
+      <Footer />
+    </div>
+  );
+}
