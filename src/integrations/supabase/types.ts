@@ -1,0 +1,557 @@
+export type Json =
+  | string
+  | number
+  | boolean
+  | null
+  | { [key: string]: Json | undefined }
+  | Json[]
+
+export type Database = {
+  // Allows to automatically instantiate createClient with right options
+  // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
+  __InternalSupabase: {
+    PostgrestVersion: "14.1"
+  }
+  public: {
+    Tables: {
+      check_ins: {
+        Row: {
+          created_at: string | null
+          id: string
+          mood_int: number
+          reflection_text: string | null
+          stress_int: number
+          user_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          id?: string
+          mood_int: number
+          reflection_text?: string | null
+          stress_int: number
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          mood_int?: number
+          reflection_text?: string | null
+          stress_int?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
+      circle_members: {
+        Row: {
+          circle_id: string
+          id: string
+          joined_at: string | null
+          status: Database["public"]["Enums"]["circle_member_status"] | null
+          user_id: string
+        }
+        Insert: {
+          circle_id: string
+          id?: string
+          joined_at?: string | null
+          status?: Database["public"]["Enums"]["circle_member_status"] | null
+          user_id: string
+        }
+        Update: {
+          circle_id?: string
+          id?: string
+          joined_at?: string | null
+          status?: Database["public"]["Enums"]["circle_member_status"] | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "circle_members_circle_id_fkey"
+            columns: ["circle_id"]
+            isOneToOne: false
+            referencedRelation: "circles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      circles: {
+        Row: {
+          created_at: string | null
+          description: string | null
+          id: string
+          max_size: number | null
+          meeting_link: string | null
+          moderator_user_id: string | null
+          schedule_text: string | null
+          timezone: string | null
+          title: string
+          topic: string
+        }
+        Insert: {
+          created_at?: string | null
+          description?: string | null
+          id?: string
+          max_size?: number | null
+          meeting_link?: string | null
+          moderator_user_id?: string | null
+          schedule_text?: string | null
+          timezone?: string | null
+          title: string
+          topic: string
+        }
+        Update: {
+          created_at?: string | null
+          description?: string | null
+          id?: string
+          max_size?: number | null
+          meeting_link?: string | null
+          moderator_user_id?: string | null
+          schedule_text?: string | null
+          timezone?: string | null
+          title?: string
+          topic?: string
+        }
+        Relationships: []
+      }
+      moderation_logs: {
+        Row: {
+          circle_id: string | null
+          created_at: string | null
+          id: string
+          incident_type: Database["public"]["Enums"]["incident_type"]
+          moderator_user_id: string | null
+          notes: string | null
+          user_id: string | null
+        }
+        Insert: {
+          circle_id?: string | null
+          created_at?: string | null
+          id?: string
+          incident_type: Database["public"]["Enums"]["incident_type"]
+          moderator_user_id?: string | null
+          notes?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          circle_id?: string | null
+          created_at?: string | null
+          id?: string
+          incident_type?: Database["public"]["Enums"]["incident_type"]
+          moderator_user_id?: string | null
+          notes?: string | null
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "moderation_logs_circle_id_fkey"
+            columns: ["circle_id"]
+            isOneToOne: false
+            referencedRelation: "circles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      module_completions: {
+        Row: {
+          completed_at: string | null
+          id: string
+          module_id: string
+          user_id: string
+        }
+        Insert: {
+          completed_at?: string | null
+          id?: string
+          module_id: string
+          user_id: string
+        }
+        Update: {
+          completed_at?: string | null
+          id?: string
+          module_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "module_completions_module_id_fkey"
+            columns: ["module_id"]
+            isOneToOne: false
+            referencedRelation: "modules"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      modules: {
+        Row: {
+          content_text: string | null
+          created_at: string | null
+          exercise_text: string | null
+          id: string
+          order_index: number
+          status: Database["public"]["Enums"]["module_status"] | null
+          title: string
+          track_id: string
+        }
+        Insert: {
+          content_text?: string | null
+          created_at?: string | null
+          exercise_text?: string | null
+          id?: string
+          order_index: number
+          status?: Database["public"]["Enums"]["module_status"] | null
+          title: string
+          track_id: string
+        }
+        Update: {
+          content_text?: string | null
+          created_at?: string | null
+          exercise_text?: string | null
+          id?: string
+          order_index?: number
+          status?: Database["public"]["Enums"]["module_status"] | null
+          title?: string
+          track_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "modules_track_id_fkey"
+            columns: ["track_id"]
+            isOneToOne: false
+            referencedRelation: "tracks"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          country: string | null
+          created_at: string | null
+          eligibility_confirmed: boolean | null
+          email: string
+          id: string
+          nickname: string | null
+          onboarding_completed: boolean | null
+          strikes_count: number | null
+          timezone: string | null
+        }
+        Insert: {
+          country?: string | null
+          created_at?: string | null
+          eligibility_confirmed?: boolean | null
+          email: string
+          id: string
+          nickname?: string | null
+          onboarding_completed?: boolean | null
+          strikes_count?: number | null
+          timezone?: string | null
+        }
+        Update: {
+          country?: string | null
+          created_at?: string | null
+          eligibility_confirmed?: boolean | null
+          email?: string
+          id?: string
+          nickname?: string | null
+          onboarding_completed?: boolean | null
+          strikes_count?: number | null
+          timezone?: string | null
+        }
+        Relationships: []
+      }
+      resources: {
+        Row: {
+          country: string | null
+          created_at: string | null
+          description: string | null
+          id: string
+          is_global: boolean | null
+          phone: string | null
+          title: string
+          url: string | null
+        }
+        Insert: {
+          country?: string | null
+          created_at?: string | null
+          description?: string | null
+          id?: string
+          is_global?: boolean | null
+          phone?: string | null
+          title: string
+          url?: string | null
+        }
+        Update: {
+          country?: string | null
+          created_at?: string | null
+          description?: string | null
+          id?: string
+          is_global?: boolean | null
+          phone?: string | null
+          title?: string
+          url?: string | null
+        }
+        Relationships: []
+      }
+      risk_flags: {
+        Row: {
+          checkin_id: string | null
+          created_at: string | null
+          id: string
+          reason: string
+          resolved: boolean | null
+          user_id: string
+        }
+        Insert: {
+          checkin_id?: string | null
+          created_at?: string | null
+          id?: string
+          reason: string
+          resolved?: boolean | null
+          user_id: string
+        }
+        Update: {
+          checkin_id?: string | null
+          created_at?: string | null
+          id?: string
+          reason?: string
+          resolved?: boolean | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "risk_flags_checkin_id_fkey"
+            columns: ["checkin_id"]
+            isOneToOne: false
+            referencedRelation: "check_ins"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tracks: {
+        Row: {
+          created_at: string | null
+          description: string | null
+          icon: string | null
+          id: string
+          name: string
+        }
+        Insert: {
+          created_at?: string | null
+          description?: string | null
+          icon?: string | null
+          id?: string
+          name: string
+        }
+        Update: {
+          created_at?: string | null
+          description?: string | null
+          icon?: string | null
+          id?: string
+          name?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
+      weekly_feedback: {
+        Row: {
+          created_at: string | null
+          id: string
+          response: Database["public"]["Enums"]["feedback_response"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          id?: string
+          response: Database["public"]["Enums"]["feedback_response"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          response?: Database["public"]["Enums"]["feedback_response"]
+          user_id?: string
+        }
+        Relationships: []
+      }
+    }
+    Views: {
+      [_ in never]: never
+    }
+    Functions: {
+      has_active_risk_flag: { Args: { _user_id: string }; Returns: boolean }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
+    }
+    Enums: {
+      app_role: "user" | "moderator" | "admin"
+      circle_member_status: "active" | "waitlist" | "removed"
+      feedback_response: "yes" | "somewhat" | "no"
+      incident_type:
+        | "harassment"
+        | "self_harm_language"
+        | "medical_advice"
+        | "boundary_violation"
+        | "spam"
+        | "other"
+      module_status: "draft" | "published"
+    }
+    CompositeTypes: {
+      [_ in never]: never
+    }
+  }
+}
+
+type DatabaseWithoutInternals = Omit<Database, "__InternalSupabase">
+
+type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, "public">]
+
+export type Tables<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+        DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
+    : never = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+      DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])[TableName] extends {
+      Row: infer R
+    }
+    ? R
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema["Tables"] &
+        DefaultSchema["Views"])
+    ? (DefaultSchema["Tables"] &
+        DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
+        Row: infer R
+      }
+      ? R
+      : never
+    : never
+
+export type TablesInsert<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Insert: infer I
+    }
+    ? I
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+        Insert: infer I
+      }
+      ? I
+      : never
+    : never
+
+export type TablesUpdate<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Update: infer U
+    }
+    ? U
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+        Update: infer U
+      }
+      ? U
+      : never
+    : never
+
+export type Enums<
+  DefaultSchemaEnumNameOrOptions extends
+    | keyof DefaultSchema["Enums"]
+    | { schema: keyof DatabaseWithoutInternals },
+  EnumName extends DefaultSchemaEnumNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
+    : never = never,
+> = DefaultSchemaEnumNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"][EnumName]
+  : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema["Enums"]
+    ? DefaultSchema["Enums"][DefaultSchemaEnumNameOrOptions]
+    : never
+
+export type CompositeTypes<
+  PublicCompositeTypeNameOrOptions extends
+    | keyof DefaultSchema["CompositeTypes"]
+    | { schema: keyof DatabaseWithoutInternals },
+  CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
+    : never = never,
+> = PublicCompositeTypeNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"][CompositeTypeName]
+  : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema["CompositeTypes"]
+    ? DefaultSchema["CompositeTypes"][PublicCompositeTypeNameOrOptions]
+    : never
+
+export const Constants = {
+  public: {
+    Enums: {
+      app_role: ["user", "moderator", "admin"],
+      circle_member_status: ["active", "waitlist", "removed"],
+      feedback_response: ["yes", "somewhat", "no"],
+      incident_type: [
+        "harassment",
+        "self_harm_language",
+        "medical_advice",
+        "boundary_violation",
+        "spam",
+        "other",
+      ],
+      module_status: ["draft", "published"],
+    },
+  },
+} as const

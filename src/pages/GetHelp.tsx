@@ -1,0 +1,249 @@
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { Heart, AlertTriangle, Phone, ExternalLink, Globe, ArrowLeft } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { useAuth } from '@/lib/auth';
+import { supabase } from '@/integrations/supabase/client';
+import { Footer } from '@/components/Footer';
+
+interface Resource {
+  id: string;
+  country: string | null;
+  title: string;
+  description: string | null;
+  phone: string | null;
+  url: string | null;
+  is_global: boolean;
+}
+
+const groundingTips = [
+  'Breathe slowly: inhale 4 seconds, exhale 6 seconds (repeat 5 times).',
+  'Name 5 things you see, 4 you feel, 3 you hear.',
+  'Move to a safer, brighter place if possible.',
+];
+
+export default function GetHelp() {
+  const [resources, setResources] = useState<Resource[]>([]);
+  const [userCountry, setUserCountry] = useState<string | null>(null);
+
+  const { user, profile, loading: authLoading } = useAuth();
+
+  useEffect(() => {
+    fetchResources();
+    if (profile?.country) {
+      setUserCountry(profile.country);
+    }
+  }, [profile]);
+
+  const fetchResources = async () => {
+    const { data } = await supabase
+      .from('resources')
+      .select('*')
+      .order('country', { nullsFirst: false });
+
+    if (data) setResources(data);
+  };
+
+  const localResources = resources.filter(
+    (r) => r.country === userCountry && !r.is_global
+  );
+  
+  const globalResources = resources.filter((r) => r.is_global);
+  
+  const otherResources = resources.filter(
+    (r) => r.country !== userCountry && !r.is_global && r.country
+  );
+
+  return (
+    <div className="min-h-screen flex flex-col bg-background">
+      {/* Header */}
+      <header className="border-b border-border bg-card/50 backdrop-blur-sm sticky top-0 z-40">
+        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
+          <Link to={user ? '/dashboard' : '/'} className="flex items-center gap-2">
+            <Heart className="h-7 w-7 text-primary" />
+            <span className="text-xl font-bold text-foreground">THERALINK</span>
+          </Link>
+          <Link to={user ? '/dashboard' : '/'}>
+            <Button variant="ghost" size="sm">
+              <ArrowLeft className="h-4 w-4 mr-2" />
+              {user ? 'Dashboard' : 'Home'}
+            </Button>
+          </Link>
+        </div>
+      </header>
+
+      <main className="flex-1 container mx-auto px-4 py-8">
+        <div className="max-w-2xl mx-auto">
+          {/* Emergency Notice */}
+          <div className="mb-8 p-6 bg-destructive/10 border-2 border-destructive/30 rounded-xl">
+            <div className="flex items-start gap-4">
+              <div className="w-12 h-12 rounded-full bg-destructive/20 flex items-center justify-center shrink-0">
+                <AlertTriangle className="h-6 w-6 text-destructive" />
+              </div>
+              <div>
+                <h1 className="text-xl font-bold text-destructive mb-2">Get Help Now</h1>
+                <p className="text-foreground">
+                  If you feel unsafe, are thinking about self-harm, or might hurt someone else, 
+                  contact your local emergency number immediately. THERALINK cannot provide emergency services.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Grounding Tips */}
+          <Card className="mb-8 border-primary/20">
+            <CardHeader>
+              <CardTitle className="text-lg">Grounding Techniques</CardTitle>
+              <CardDescription>
+                Try these simple techniques to help calm your nervous system right now.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <ul className="space-y-3">
+                {groundingTips.map((tip, i) => (
+                  <li key={i} className="flex items-start gap-3">
+                    <span className="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center text-sm font-medium text-primary shrink-0">
+                      {i + 1}
+                    </span>
+                    <span className="text-foreground">{tip}</span>
+                  </li>
+                ))}
+              </ul>
+            </CardContent>
+          </Card>
+
+          {/* Local Resources */}
+          {userCountry && localResources.length > 0 && (
+            <div className="mb-8">
+              <h2 className="text-lg font-semibold text-foreground mb-4 flex items-center gap-2">
+                <Phone className="h-5 w-5 text-primary" />
+                Resources in {userCountry}
+              </h2>
+              <div className="space-y-3">
+                {localResources.map((resource) => (
+                  <Card key={resource.id} className="border-success/30 bg-success/5">
+                    <CardContent className="p-4">
+                      <h3 className="font-semibold text-foreground">{resource.title}</h3>
+                      {resource.description && (
+                        <p className="text-sm text-muted-foreground mt-1">{resource.description}</p>
+                      )}
+                      <div className="flex flex-wrap gap-2 mt-3">
+                        {resource.phone && (
+                          <a href={`tel:${resource.phone.replace(/\D/g, '')}`}>
+                            <Button variant="success" size="sm">
+                              <Phone className="h-4 w-4" />
+                              {resource.phone}
+                            </Button>
+                          </a>
+                        )}
+                        {resource.url && (
+                          <a href={resource.url} target="_blank" rel="noopener noreferrer">
+                            <Button variant="outline" size="sm">
+                              <ExternalLink className="h-4 w-4" />
+                              Visit Website
+                            </Button>
+                          </a>
+                        )}
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* No Local Resources Notice */}
+          {userCountry && localResources.length === 0 && (
+            <div className="mb-8 p-4 bg-accent/50 border border-accent rounded-lg">
+              <p className="text-sm text-accent-foreground">
+                We don't have specific resources listed for {userCountry} yet. 
+                Please check the global resources below or search for local crisis services in your area.
+              </p>
+            </div>
+          )}
+
+          {/* Global Resources */}
+          <div className="mb-8">
+            <h2 className="text-lg font-semibold text-foreground mb-4 flex items-center gap-2">
+              <Globe className="h-5 w-5 text-primary" />
+              Global Resources
+            </h2>
+            <div className="space-y-3">
+              {globalResources.map((resource) => (
+                <Card key={resource.id}>
+                  <CardContent className="p-4">
+                    <h3 className="font-semibold text-foreground">{resource.title}</h3>
+                    {resource.description && (
+                      <p className="text-sm text-muted-foreground mt-1">{resource.description}</p>
+                    )}
+                    {resource.url && (
+                      <a href={resource.url} target="_blank" rel="noopener noreferrer" className="inline-block mt-3">
+                        <Button variant="soft" size="sm">
+                          <ExternalLink className="h-4 w-4" />
+                          Visit Website
+                        </Button>
+                      </a>
+                    )}
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+
+          {/* Other Countries */}
+          {otherResources.length > 0 && (
+            <div>
+              <h2 className="text-lg font-semibold text-foreground mb-4">
+                Resources by Country
+              </h2>
+              <div className="space-y-3">
+                {Object.entries(
+                  otherResources.reduce((acc, r) => {
+                    const country = r.country || 'Other';
+                    if (!acc[country]) acc[country] = [];
+                    acc[country].push(r);
+                    return acc;
+                  }, {} as Record<string, Resource[]>)
+                ).map(([country, countryResources]) => (
+                  <Card key={country}>
+                    <CardHeader className="pb-2">
+                      <CardTitle className="text-base">{country}</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-2">
+                      {countryResources.map((resource) => (
+                        <div key={resource.id} className="flex flex-wrap items-center gap-2">
+                          <span className="text-sm font-medium text-foreground">{resource.title}</span>
+                          {resource.phone && (
+                            <Badge variant="outline">{resource.phone}</Badge>
+                          )}
+                          {resource.url && (
+                            <a href={resource.url} target="_blank" rel="noopener noreferrer">
+                              <Button variant="ghost" size="sm" className="h-6 px-2">
+                                <ExternalLink className="h-3 w-3" />
+                              </Button>
+                            </a>
+                          )}
+                        </div>
+                      ))}
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      </main>
+
+      <Footer />
+    </div>
+  );
+}
+
+function Badge({ children, variant }: { children: React.ReactNode; variant?: string }) {
+  return (
+    <span className="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold text-muted-foreground">
+      {children}
+    </span>
+  );
+}
