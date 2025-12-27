@@ -14,6 +14,45 @@ export type Database = {
   }
   public: {
     Tables: {
+      agenda_templates: {
+        Row: {
+          agenda_steps: Json
+          agenda_title: string
+          created_at: string | null
+          guided_exercise: string | null
+          id: string
+          moderator_prompts: Json | null
+          objective: string
+          phase: string
+          red_flags_to_watch: Json | null
+          topic_category: string
+        }
+        Insert: {
+          agenda_steps?: Json
+          agenda_title: string
+          created_at?: string | null
+          guided_exercise?: string | null
+          id?: string
+          moderator_prompts?: Json | null
+          objective: string
+          phase?: string
+          red_flags_to_watch?: Json | null
+          topic_category: string
+        }
+        Update: {
+          agenda_steps?: Json
+          agenda_title?: string
+          created_at?: string | null
+          guided_exercise?: string | null
+          id?: string
+          moderator_prompts?: Json | null
+          objective?: string
+          phase?: string
+          red_flags_to_watch?: Json | null
+          topic_category?: string
+        }
+        Relationships: []
+      }
       check_ins: {
         Row: {
           created_at: string | null
@@ -75,6 +114,7 @@ export type Database = {
       }
       circles: {
         Row: {
+          agenda_template_id: string | null
           created_at: string | null
           description: string | null
           id: string
@@ -87,6 +127,7 @@ export type Database = {
           topic: string
         }
         Insert: {
+          agenda_template_id?: string | null
           created_at?: string | null
           description?: string | null
           id?: string
@@ -99,6 +140,7 @@ export type Database = {
           topic: string
         }
         Update: {
+          agenda_template_id?: string | null
           created_at?: string | null
           description?: string | null
           id?: string
@@ -110,7 +152,15 @@ export type Database = {
           title?: string
           topic?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "circles_agenda_template_id_fkey"
+            columns: ["agenda_template_id"]
+            isOneToOne: false
+            referencedRelation: "agenda_templates"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       moderation_logs: {
         Row: {
