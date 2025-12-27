@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Heart, AlertTriangle, Phone, ExternalLink, Globe, ArrowLeft } from 'lucide-react';
+import { Heart, AlertTriangle, Phone, ExternalLink, Globe, ArrowLeft, Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useAuth } from '@/lib/auth';
@@ -153,13 +153,51 @@ export default function GetHelp() {
             </div>
           )}
 
-          {/* No Local Resources Notice */}
+          {/* No Local Resources Notice - UPDATED */}
           {userCountry && localResources.length === 0 && (
-            <div className="mb-8 p-4 bg-accent/50 border border-accent rounded-lg">
-              <p className="text-sm text-accent-foreground">
-                We don't have specific resources listed for {userCountry} yet. 
-                Please check the global resources below or search for local crisis services in your area.
-              </p>
+            <div className="mb-8 p-5 bg-accent/50 border border-accent rounded-lg">
+              <div className="flex items-start gap-3 mb-4">
+                <AlertTriangle className="h-5 w-5 text-accent-foreground shrink-0 mt-0.5" />
+                <div>
+                  <p className="font-medium text-foreground mb-2">
+                    Emergency services vary by country.
+                  </p>
+                  <p className="text-sm text-accent-foreground">
+                    If you are in immediate danger, contact your local emergency number. 
+                    We don't have specific crisis resources for {userCountry} listed yet.
+                  </p>
+                </div>
+              </div>
+              
+              <div className="space-y-3 mt-4 pt-4 border-t border-border/50">
+                <p className="text-sm font-medium text-foreground">How to find local help:</p>
+                <ul className="text-sm text-muted-foreground space-y-2">
+                  <li className="flex items-start gap-2">
+                    <span className="text-primary">•</span>
+                    Search "[your country] crisis hotline" or "mental health helpline"
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-primary">•</span>
+                    Contact local hospitals or health services for emergency mental health support
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-primary">•</span>
+                    In many countries, general emergency services (like 911, 999, or 112) can help
+                  </li>
+                </ul>
+                
+                <a 
+                  href="https://findahelpline.com" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="inline-block mt-2"
+                >
+                  <Button variant="soft" size="sm">
+                    <Search className="h-4 w-4" />
+                    Find a Helpline (findahelpline.com)
+                  </Button>
+                </a>
+              </div>
             </div>
           )}
 

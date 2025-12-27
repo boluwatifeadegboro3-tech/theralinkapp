@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { Heart, Shield, Users, BookOpen, Flag, Database, ArrowLeft, Check, X, RefreshCw } from 'lucide-react';
+import { Heart, Shield, Users, BookOpen, Flag, ArrowLeft, Check, RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -33,10 +33,26 @@ interface RiskFlag {
   created_at: string;
 }
 
+interface AgendaTemplate {
+  id: string;
+  agenda_title: string;
+  objective: string;
+  phase: string;
+  topic_category: string;
+}
+
+interface Circle {
+  id: string;
+  title: string;
+  agenda_template_id: string | null;
+}
+
 export default function Admin() {
   const [profiles, setProfiles] = useState<Profile[]>([]);
   const [userRoles, setUserRoles] = useState<UserRole[]>([]);
   const [riskFlags, setRiskFlags] = useState<RiskFlag[]>([]);
+  const [agendaTemplates, setAgendaTemplates] = useState<AgendaTemplate[]>([]);
+  const [circles, setCircles] = useState<Circle[]>([]);
   const [stats, setStats] = useState({
     totalUsers: 0,
     activeCheckIns: 0,
@@ -92,6 +108,22 @@ export default function Admin() {
       .limit(50);
 
     if (flagData) setRiskFlags(flagData);
+
+    // Fetch agenda templates
+    const { data: agendaData } = await supabase
+      .from('agenda_templates')
+      .select('id, agenda_title, objective, phase, topic_category')
+      .order('phase', { ascending: true });
+
+    if (agendaData) setAgendaTemplates(agendaData);
+
+    // Fetch circles
+    const { data: circleData } = await supabase
+      .from('circles')
+      .select('id, title, agenda_template_id')
+      .order('title');
+
+    if (circleData) setCircles(circleData);
 
     // Fetch stats
     const { count: userCount } = await supabase
@@ -201,6 +233,37 @@ export default function Admin() {
     }
   };
 
+  const handleAssignAgenda = async (circleId: string, agendaId: string | null) => {
+    try {
+      await supabase
+        .from('circles')
+        .update({ agenda_template_id: agendaId === 'none' ? null : agendaId })
+        .eq('id', circleId);
+
+      await fetchData();
+      
+      toast({
+        title: 'Agenda assigned',
+        description: 'Circle agenda has been updated.',
+      });
+    } catch (error: any) {
+      toast({
+        title: 'Error',
+        description: error.message || 'Something went wrong.',
+        variant: 'destructive',
+      });
+    }
+  };
+
+  const getPhaseLabel = (phase: string) => {
+    switch (phase) {
+      case 'phase_1': return 'Phase 1';
+      case 'phase_2': return 'Phase 2';
+      case 'phase_3': return 'Phase 3';
+      default: return phase;
+    }
+  };
+
   if (authLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
@@ -276,6 +339,8 @@ export default function Admin() {
             <TabsList>
               <TabsTrigger value="users">Users</TabsTrigger>
               <TabsTrigger value="flags">Risk Flags</TabsTrigger>
+              <TabsTrigger value="agendas">Agendas</TabsTrigger>
+              <TabsTrigger value="circles">Circles</TabsTrigger>
             </TabsList>
 
             <TabsContent value="users" className="space-y-4">
@@ -387,6 +452,106 @@ export default function Admin() {
                     {riskFlags.length === 0 && (
                       <p className="text-center text-muted-foreground py-8">
                         No risk flags found.
+                      </p>
+                    )}
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            <TabsContent value="agendas" className="space-y-4">
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <BookOpen className="h-5 w-5 text-primary" />
+                    Agenda Templates
+                  </CardTitle>
+                  <CardDescription>
+                    View all available peer circle agenda templates.
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    {['phase_1', 'phase_2', 'phase_3'].map((phase) => (
+                      <div key={phase}>
+                        <h3 className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2">
+                          <Badge variant="outline">{getPhaseLabel(phase)}</Badge>
+                        </h3>
+                        <div className="space-y-2">
+                          {agendaTemplates
+                            .filter(a => a.phase === phase)
+                            .map((agenda) => (
+                              <div 
+                                key={agenda.id}
+                                className="p-3 border border-border rounded-lg"
+                              >
+                                <p className="font-medium text-foreground">{agenda.agenda_title}</p>
+                                <p className="text-sm text-muted-foreground mt-1">{agenda.objective}</p>
+                                <Badge variant="secondary" className="mt-2">
+                                  {agenda.topic_category}
+                                </Badge>
+                              </div>
+                            ))}
+                        </div>
+                      </div>
+                    ))}
+                    {agendaTemplates.length === 0 && (
+                      <p className="text-center text-muted-foreground py-8">
+                        No agenda templates found.
+                      </p>
+                    )}
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            <TabsContent value="circles" className="space-y-4">
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Users className="h-5 w-5 text-primary" />
+                    Circle Management
+                  </CardTitle>
+                  <CardDescription>
+                    Assign agenda templates to peer circles.
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    {circles.map((circle) => (
+                      <div 
+                        key={circle.id}
+                        className="flex items-center justify-between p-3 border border-border rounded-lg"
+                      >
+                        <div className="flex-1 min-w-0">
+                          <p className="font-medium text-foreground">{circle.title}</p>
+                          <p className="text-xs text-muted-foreground">
+                            {circle.agenda_template_id 
+                              ? agendaTemplates.find(a => a.id === circle.agenda_template_id)?.agenda_title || 'Unknown agenda'
+                              : 'No agenda assigned'}
+                          </p>
+                        </div>
+                        <Select
+                          value={circle.agenda_template_id || 'none'}
+                          onValueChange={(value) => handleAssignAgenda(circle.id, value)}
+                        >
+                          <SelectTrigger className="w-64">
+                            <SelectValue placeholder="Select agenda" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="none">No agenda</SelectItem>
+                            {agendaTemplates.map((agenda) => (
+                              <SelectItem key={agenda.id} value={agenda.id}>
+                                {agenda.agenda_title}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    ))}
+                    {circles.length === 0 && (
+                      <p className="text-center text-muted-foreground py-8">
+                        No circles found.
                       </p>
                     )}
                   </div>

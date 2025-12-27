@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { Heart, Users, Clock, Globe, ArrowLeft, UserPlus, UserMinus, ExternalLink, AlertTriangle, CheckCircle2 } from 'lucide-react';
+import { Heart, Users, Clock, Globe, ArrowLeft, UserPlus, UserMinus, ExternalLink, AlertTriangle, CheckCircle2, BookOpen, Target } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -8,11 +8,24 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Di
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { GetHelpButton } from '@/components/GetHelpButton';
 import { Footer } from '@/components/Footer';
+
+interface AgendaTemplate {
+  id: string;
+  agenda_title: string;
+  objective: string;
+  agenda_steps: unknown[];
+  moderator_prompts: unknown[];
+  guided_exercise: string | null;
+  red_flags_to_watch: unknown[];
+  phase: string;
+  topic_category: string;
+}
 
 interface Circle {
   id: string;
@@ -23,6 +36,7 @@ interface Circle {
   schedule_text: string;
   max_size: number;
   meeting_link: string;
+  agenda_template_id: string | null;
 }
 
 interface CircleMember {
@@ -43,6 +57,7 @@ const communityRules = [
 
 export default function Circles() {
   const [circles, setCircles] = useState<Circle[]>([]);
+  const [agendaTemplates, setAgendaTemplates] = useState<AgendaTemplate[]>([]);
   const [memberships, setMemberships] = useState<CircleMember[]>([]);
   const [memberCounts, setMemberCounts] = useState<Record<string, number>>({});
   const [hasRiskFlag, setHasRiskFlag] = useState(false);
@@ -51,8 +66,9 @@ export default function Circles() {
   const [reportType, setReportType] = useState('');
   const [reportingCircle, setReportingCircle] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [userTimezone, setUserTimezone] = useState<string>('UTC');
 
-  const { user, loading: authLoading } = useAuth();
+  const { user, profile, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
 
@@ -68,6 +84,14 @@ export default function Circles() {
     }
   }, [user]);
 
+  useEffect(() => {
+    if (profile?.timezone) {
+      setUserTimezone(profile.timezone);
+    } else {
+      setUserTimezone(Intl.DateTimeFormat().resolvedOptions().timeZone);
+    }
+  }, [profile]);
+
   const fetchData = async () => {
     // Fetch circles
     const { data: circleData } = await supabase
@@ -76,6 +100,16 @@ export default function Circles() {
       .order('title');
 
     if (circleData) setCircles(circleData);
+
+    // Fetch agenda templates
+    const { data: agendaData } = await supabase
+      .from('agenda_templates')
+      .select('*')
+      .order('phase', { ascending: true });
+
+    if (agendaData) {
+      setAgendaTemplates(agendaData as AgendaTemplate[]);
+    }
 
     // Fetch user's memberships
     const { data: memberData } = await supabase
@@ -110,6 +144,12 @@ export default function Circles() {
     setHasRiskFlag(flagData && flagData.length > 0);
   };
 
+  const getAgendaForCircle = (circleId: string): AgendaTemplate | null => {
+    const circle = circles.find(c => c.id === circleId);
+    if (!circle?.agenda_template_id) return null;
+    return agendaTemplates.find(a => a.id === circle.agenda_template_id) || null;
+  };
+
   const getMembershipStatus = (circleId: string) => {
     const membership = memberships.find((m) => m.circle_id === circleId);
     return membership?.status || null;
@@ -117,6 +157,14 @@ export default function Circles() {
 
   const hasActiveCircle = () => {
     return memberships.some((m) => m.status === 'active');
+  };
+
+  const formatScheduleInUserTimezone = (scheduleText: string, circleTimezone: string) => {
+    // Simple display showing both times
+    if (userTimezone !== circleTimezone) {
+      return `${scheduleText} (${circleTimezone}) — displayed in your timezone: ${userTimezone}`;
+    }
+    return scheduleText;
   };
 
   const handleJoinCircle = async (circleId: string) => {
@@ -304,6 +352,7 @@ export default function Circles() {
               const status = getMembershipStatus(circle.id);
               const memberCount = memberCounts[circle.id] || 0;
               const isFull = memberCount >= circle.max_size;
+              const agenda = getAgendaForCircle(circle.id);
 
               return (
                 <Card 
@@ -339,6 +388,59 @@ export default function Circles() {
                         {circle.timezone}
                       </div>
                     </div>
+
+                    {/* Show timezone note if different */}
+                    {circle.timezone && userTimezone && circle.timezone !== userTimezone && (
+                      <p className="text-xs text-muted-foreground bg-muted/50 p-2 rounded">
+                        Times shown in circle's timezone. Your timezone: {userTimezone}
+                      </p>
+                    )}
+
+                    {/* Agenda Section */}
+                    {agenda && (
+                      <Accordion type="single" collapsible className="w-full">
+                        <AccordionItem value="agenda" className="border-none">
+                          <AccordionTrigger className="text-sm py-2 hover:no-underline">
+                            <div className="flex items-center gap-2">
+                              <BookOpen className="h-4 w-4 text-primary" />
+                              <span>Session Agenda: {agenda.agenda_title}</span>
+                            </div>
+                          </AccordionTrigger>
+                          <AccordionContent>
+                            <div className="space-y-4 pt-2">
+                              <div className="flex items-start gap-2">
+                                <Target className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                                <div>
+                                  <p className="text-xs font-medium text-muted-foreground uppercase">Objective</p>
+                                  <p className="text-sm text-foreground">{agenda.objective}</p>
+                                </div>
+                              </div>
+                              
+                              <div>
+                                <p className="text-xs font-medium text-muted-foreground uppercase mb-2">Session Steps</p>
+                                <ul className="space-y-1">
+                                  {(agenda.agenda_steps as string[]).map((step, i) => (
+                                    <li key={i} className="text-sm text-muted-foreground flex items-start gap-2">
+                                      <span className="w-5 h-5 rounded-full bg-primary/10 flex items-center justify-center text-xs font-medium text-primary shrink-0">
+                                        {i + 1}
+                                      </span>
+                                      {step}
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+
+                              {agenda.guided_exercise && (
+                                <div className="p-3 bg-accent/50 rounded-lg">
+                                  <p className="text-xs font-medium text-muted-foreground uppercase mb-1">Guided Exercise</p>
+                                  <p className="text-sm text-foreground">{agenda.guided_exercise}</p>
+                                </div>
+                              )}
+                            </div>
+                          </AccordionContent>
+                        </AccordionItem>
+                      </Accordion>
+                    )}
 
                     <div className="flex flex-wrap gap-2">
                       {status === 'active' ? (
