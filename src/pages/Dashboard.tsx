@@ -141,7 +141,6 @@ export default function Dashboard() {
             )}
           </nav>
           <div className="flex items-center gap-3">
-            <GetHelpButton size="sm" />
             <Link to="/profile">
               <Button variant="ghost" size="icon">
                 <User className="h-5 w-5" />
