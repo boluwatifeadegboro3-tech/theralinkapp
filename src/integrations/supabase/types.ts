@@ -229,14 +229,53 @@ export type Database = {
           },
         ]
       }
+      module_feedback: {
+        Row: {
+          capacity_level: string | null
+          created_at: string | null
+          id: string
+          module_id: string
+          response: string
+          user_id: string
+        }
+        Insert: {
+          capacity_level?: string | null
+          created_at?: string | null
+          id?: string
+          module_id: string
+          response: string
+          user_id: string
+        }
+        Update: {
+          capacity_level?: string | null
+          created_at?: string | null
+          id?: string
+          module_id?: string
+          response?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "module_feedback_module_id_fkey"
+            columns: ["module_id"]
+            isOneToOne: false
+            referencedRelation: "modules"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       modules: {
         Row: {
           content_text: string | null
           created_at: string | null
           exercise_text: string | null
           id: string
+          low_energy_option: string | null
+          minimum_viable_action: string | null
           order_index: number
           status: Database["public"]["Enums"]["module_status"] | null
+          supports_silent_mode: boolean | null
+          time_anchor: string | null
           title: string
           track_id: string
         }
@@ -245,8 +284,12 @@ export type Database = {
           created_at?: string | null
           exercise_text?: string | null
           id?: string
+          low_energy_option?: string | null
+          minimum_viable_action?: string | null
           order_index: number
           status?: Database["public"]["Enums"]["module_status"] | null
+          supports_silent_mode?: boolean | null
+          time_anchor?: string | null
           title: string
           track_id: string
         }
@@ -255,8 +298,12 @@ export type Database = {
           created_at?: string | null
           exercise_text?: string | null
           id?: string
+          low_energy_option?: string | null
+          minimum_viable_action?: string | null
           order_index?: number
           status?: Database["public"]["Enums"]["module_status"] | null
+          supports_silent_mode?: boolean | null
+          time_anchor?: string | null
           title?: string
           track_id?: string
         }
@@ -381,6 +428,7 @@ export type Database = {
           icon: string | null
           id: string
           name: string
+          track_outcome_statement: string | null
         }
         Insert: {
           created_at?: string | null
@@ -388,6 +436,7 @@ export type Database = {
           icon?: string | null
           id?: string
           name: string
+          track_outcome_statement?: string | null
         }
         Update: {
           created_at?: string | null
@@ -395,8 +444,41 @@ export type Database = {
           icon?: string | null
           id?: string
           name?: string
+          track_outcome_statement?: string | null
         }
         Relationships: []
+      }
+      user_helpful_actions: {
+        Row: {
+          action_text: string
+          created_at: string | null
+          id: string
+          module_id: string
+          user_id: string
+        }
+        Insert: {
+          action_text: string
+          created_at?: string | null
+          id?: string
+          module_id: string
+          user_id: string
+        }
+        Update: {
+          action_text?: string
+          created_at?: string | null
+          id?: string
+          module_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_helpful_actions_module_id_fkey"
+            columns: ["module_id"]
+            isOneToOne: false
+            referencedRelation: "modules"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       user_roles: {
         Row: {
@@ -416,6 +498,53 @@ export type Database = {
         }
         Relationships: []
       }
+      user_track_progress: {
+        Row: {
+          created_at: string | null
+          id: string
+          is_active: boolean | null
+          last_active_at: string | null
+          low_capacity_count: number | null
+          negative_feedback_count: number | null
+          pacing_mode: string | null
+          skip_count: number | null
+          track_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          id?: string
+          is_active?: boolean | null
+          last_active_at?: string | null
+          low_capacity_count?: number | null
+          negative_feedback_count?: number | null
+          pacing_mode?: string | null
+          skip_count?: number | null
+          track_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          is_active?: boolean | null
+          last_active_at?: string | null
+          low_capacity_count?: number | null
+          negative_feedback_count?: number | null
+          pacing_mode?: string | null
+          skip_count?: number | null
+          track_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_track_progress_track_id_fkey"
+            columns: ["track_id"]
+            isOneToOne: false
+            referencedRelation: "tracks"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       weekly_feedback: {
         Row: {
           created_at: string | null
@@ -434,6 +563,33 @@ export type Database = {
           id?: string
           response?: Database["public"]["Enums"]["feedback_response"]
           user_id?: string
+        }
+        Relationships: []
+      }
+      weekly_integration: {
+        Row: {
+          created_at: string | null
+          id: string
+          note: string | null
+          source: string
+          user_id: string
+          week_of: string
+        }
+        Insert: {
+          created_at?: string | null
+          id?: string
+          note?: string | null
+          source: string
+          user_id: string
+          week_of: string
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          note?: string | null
+          source?: string
+          user_id?: string
+          week_of?: string
         }
         Relationships: []
       }
