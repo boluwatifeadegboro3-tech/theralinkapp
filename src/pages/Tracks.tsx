@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { Heart, BookOpen, Brain, Users, HeartHandshake, ChevronRight, CheckCircle2, Lock, ArrowLeft } from 'lucide-react';
+import { Heart, BookOpen, Brain, Users, HeartHandshake, ChevronRight, CheckCircle2, Lock, ArrowLeft, AlertTriangle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
@@ -35,6 +35,13 @@ const iconMap: Record<string, any> = {
   brain: Brain,
   users: Users,
   'heart-handshake': HeartHandshake,
+  'book-open': BookOpen,
+};
+
+// Check if track is the depression/low mood track
+const isDepressionTrack = (trackName: string) => {
+  return trackName.toLowerCase().includes('depression') || 
+         trackName.toLowerCase().includes('low mood');
 };
 
 export default function Tracks() {
@@ -244,6 +251,22 @@ export default function Tracks() {
                 </div>
               </div>
               <p className="text-muted-foreground mb-4">{selectedTrack.description}</p>
+              
+              {/* Safety note for depression track */}
+              {isDepressionTrack(selectedTrack.name) && (
+                <div className="mb-4 p-4 bg-amber-500/10 border border-amber-500/30 rounded-lg flex items-start gap-3">
+                  <AlertTriangle className="h-5 w-5 text-amber-500 shrink-0 mt-0.5" />
+                  <div>
+                    <p className="text-sm text-foreground font-medium">Important Safety Note</p>
+                    <p className="text-sm text-muted-foreground">
+                      If you are in crisis or thinking about self-harm, please use the{' '}
+                      <Link to="/get-help" className="text-primary underline hover:no-underline">Get Help Now</Link>{' '}
+                      page for immediate support.
+                    </p>
+                  </div>
+                </div>
+              )}
+
               <div className="flex items-center gap-3">
                 <Progress value={getTrackProgress(selectedTrack.id)} className="flex-1" />
                 <span className="text-sm font-medium text-foreground">
