@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { Heart, BookOpen, Brain, Users, HeartHandshake, ChevronRight, CheckCircle2, Lock, ArrowLeft, AlertTriangle, Sparkles } from 'lucide-react';
+import { Heart, BookOpen, Brain, Users, HeartHandshake, ChevronRight, CheckCircle2, Lock, ArrowLeft, AlertTriangle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
@@ -18,6 +18,8 @@ import {
   TimeAnchorBadge,
   TrackCompletionScreen,
   WeeklyIntegrationPrompt,
+  ModuleContent,
+  TrackIntro,
 } from '@/components/tracks';
 
 interface Track {
@@ -568,15 +570,21 @@ export default function Tracks() {
     );
   }
 
-  // Module View
+  // Module View with 3-layer structure
   if (viewState === 'module-view' && selectedModule && selectedTrack) {
     const trackModules = getTrackModules(selectedTrack.id);
     const currentIndex = trackModules.findIndex((m) => m.id === selectedModule.id);
     const isCompleted = isModuleCompleted(selectedModule.id);
     const isLowEnergy = currentCapacity === 'low';
-    const actionText = isLowEnergy && selectedModule.low_energy_option 
-      ? selectedModule.low_energy_option 
-      : selectedModule.minimum_viable_action;
+
+    // Parse content for 3-layer structure
+    // content_text = "What's happening" section
+    // exercise_text = "What this means for you" section (now repurposed)
+    const whatsHappening = selectedModule.content_text || '';
+    const whatThisMeans = selectedModule.exercise_text || 
+      "This means you're responding to real experiences. What you feel makes sense given what you're going through.";
+    const todaysAction = selectedModule.minimum_viable_action || '';
+    const lowEnergyOption = selectedModule.low_energy_option;
 
     return (
       <div className="min-h-screen bg-background py-8 px-4">
@@ -620,71 +628,46 @@ export default function Tracks() {
               </div>
               <CardTitle className="text-2xl">{selectedModule.title}</CardTitle>
             </CardHeader>
-            <CardContent className="space-y-6">
-              <div className="prose prose-sm max-w-none">
-                <p className="text-foreground leading-relaxed">{selectedModule.content_text}</p>
-              </div>
-
-              {/* Low energy encouragement */}
-              {isLowEnergy && (
-                <div className="p-3 bg-amber-500/10 border border-amber-500/20 rounded-lg">
-                  <p className="text-sm text-foreground italic">
-                    If today feels heavy, this still counts.
-                  </p>
-                </div>
-              )}
-
-              {/* Today's small action (MVA) */}
-              {actionText && (
-                <div className="p-4 bg-primary/5 border border-primary/20 rounded-lg">
-                  <div className="flex items-center gap-2 mb-2">
-                    <Sparkles className="h-4 w-4 text-primary" />
-                    <h4 className="font-semibold text-foreground text-sm">Today's small action</h4>
-                  </div>
-                  <p className="text-sm text-foreground">{actionText}</p>
-                </div>
-              )}
-
-              {/* Original exercise */}
-              {selectedModule.exercise_text && !isLowEnergy && (
-                <div className="p-4 bg-accent/50 rounded-lg">
-                  <h4 className="font-semibold text-accent-foreground mb-2">Full Exercise</h4>
-                  <p className="text-sm text-accent-foreground">{selectedModule.exercise_text}</p>
-                </div>
-              )}
+            <CardContent>
+              {/* 3-layer module content structure */}
+              <ModuleContent
+                whatsHappening={whatsHappening}
+                whatThisMeans={whatThisMeans}
+                todaysAction={todaysAction}
+                lowEnergyOption={lowEnergyOption}
+                timeAnchor={selectedModule.time_anchor}
+                isLowCapacity={isLowEnergy}
+              />
 
               {/* Silent support timer button */}
               {selectedModule.supports_silent_mode && (
                 <Button
                   variant="outline"
-                  className="w-full"
+                  className="w-full mt-6"
                   onClick={handleSilentTimer}
                 >
                   Do this with me (2 minutes)
                 </Button>
               )}
 
-              {isCompleted ? (
-                <div className="flex items-center gap-2 text-success">
-                  <CheckCircle2 className="h-5 w-5" />
-                  <span className="font-medium">Completed</span>
-                </div>
-              ) : (
-                <Button 
-                  variant="hero" 
-                  className="w-full"
-                  onClick={() => handleCompleteModule(selectedModule.id)}
-                  disabled={hasRiskFlag}
-                >
-                  Mark as Complete
-                  <CheckCircle2 className="h-4 w-4" />
-                </Button>
-              )}
-
-              {/* Supportive closing text */}
-              <p className="text-center text-sm text-muted-foreground">
-                Showing up counts. This is enough for today.
-              </p>
+              <div className="mt-6">
+                {isCompleted ? (
+                  <div className="flex items-center gap-2 text-success justify-center">
+                    <CheckCircle2 className="h-5 w-5" />
+                    <span className="font-medium">Completed</span>
+                  </div>
+                ) : (
+                  <Button 
+                    variant="hero" 
+                    className="w-full"
+                    onClick={() => handleCompleteModule(selectedModule.id)}
+                    disabled={hasRiskFlag}
+                  >
+                    Mark as Complete
+                    <CheckCircle2 className="h-4 w-4" />
+                  </Button>
+                )}
+              </div>
             </CardContent>
           </Card>
         </div>
@@ -698,6 +681,7 @@ export default function Tracks() {
     const trackModules = getTrackModules(selectedTrack.id);
     const Icon = iconMap[selectedTrack.icon] || BookOpen;
     const outcomePosition = getOutcomePosition(selectedTrack.id);
+    const progress = getTrackProgress(selectedTrack.id);
 
     return (
       <div className="min-h-screen flex flex-col bg-background">
@@ -726,8 +710,18 @@ export default function Tracks() {
               </div>
               <p className="text-muted-foreground mb-4">{selectedTrack.description}</p>
 
-              {/* Outcome statement at key positions */}
-              {selectedTrack.track_outcome_statement && outcomePosition && (
+              {/* Track Intro - "What this track helps with" */}
+              {progress === 0 && (
+                <div className="mb-4">
+                  <TrackIntro 
+                    trackName={selectedTrack.name}
+                    outcomeStatement={selectedTrack.track_outcome_statement}
+                  />
+                </div>
+              )}
+
+              {/* Outcome statement at key positions (midpoint/completion) */}
+              {selectedTrack.track_outcome_statement && outcomePosition && outcomePosition !== 'start' && (
                 <div className="mb-4">
                   <OutcomeStatement 
                     statement={selectedTrack.track_outcome_statement} 
