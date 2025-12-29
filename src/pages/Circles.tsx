@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { Heart, Users, Clock, Globe, ArrowLeft, UserPlus, UserMinus, ExternalLink, AlertTriangle, CheckCircle2, BookOpen, Target } from 'lucide-react';
+import { Heart, Users, Clock, ArrowLeft, UserPlus, UserMinus, ExternalLink, AlertTriangle, CheckCircle2, BookOpen, Target, Bell } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -37,6 +37,9 @@ interface Circle {
   max_size: number;
   meeting_link: string;
   agenda_template_id: string | null;
+  circle_label: string;
+  day_of_week: number | null;
+  start_time: string | null;
 }
 
 interface CircleMember {
@@ -44,6 +47,22 @@ interface CircleMember {
   circle_id: string;
   user_id: string;
   status: string;
+}
+
+interface WaitlistInvite {
+  id: string;
+  circle_id: string;
+  user_id: string;
+  invited_at: string;
+  expires_at: string;
+  status: string;
+}
+
+interface GroupedCircles {
+  topic: string;
+  topicLabel: string;
+  agenda: AgendaTemplate | null;
+  circles: Circle[];
 }
 
 const communityRules = [
@@ -55,12 +74,30 @@ const communityRules = [
   'Respect privacy — do not share personal details.'
 ];
 
+const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+const TOPIC_LABELS: Record<string, string> = {
+  anxiety: 'Anxiety',
+  burnout: 'Burnout Recovery',
+  emotional_regulation: 'Emotional Regulation',
+  conflict: 'Conflict & Communication',
+  focus: 'Focus & Clarity',
+  life_transitions: 'Life Transitions',
+  depression: 'Low Mood Support',
+  overthinking: 'Overthinking & Rumination',
+  self_worth: 'Self-Worth & Confidence',
+  loneliness: 'Loneliness & Connection',
+  relationships: 'Relationship Support'
+};
+
 export default function Circles() {
   const [circles, setCircles] = useState<Circle[]>([]);
   const [agendaTemplates, setAgendaTemplates] = useState<AgendaTemplate[]>([]);
   const [memberships, setMemberships] = useState<CircleMember[]>([]);
   const [memberCounts, setMemberCounts] = useState<Record<string, number>>({});
+  const [waitlistCounts, setWaitlistCounts] = useState<Record<string, number>>({});
   const [hasRiskFlag, setHasRiskFlag] = useState(false);
+  const [pendingInvite, setPendingInvite] = useState<WaitlistInvite | null>(null);
   const [reportDialogOpen, setReportDialogOpen] = useState(false);
   const [reportNotes, setReportNotes] = useState('');
   const [reportType, setReportType] = useState('');
@@ -97,9 +134,10 @@ export default function Circles() {
     const { data: circleData } = await supabase
       .from('circles')
       .select('*')
-      .order('title');
+      .order('topic')
+      .order('circle_label');
 
-    if (circleData) setCircles(circleData);
+    if (circleData) setCircles(circleData as Circle[]);
 
     // Fetch agenda templates
     const { data: agendaData } = await supabase
@@ -119,7 +157,7 @@ export default function Circles() {
 
     if (memberData) setMemberships(memberData);
 
-    // Fetch member counts for each circle
+    // Fetch active member counts for each circle
     const { data: countData } = await supabase
       .from('circle_members')
       .select('circle_id, status')
@@ -133,6 +171,35 @@ export default function Circles() {
       setMemberCounts(counts);
     }
 
+    // Fetch waitlist counts for each circle
+    const { data: waitlistData } = await supabase
+      .from('circle_members')
+      .select('circle_id, status')
+      .eq('status', 'waitlist');
+
+    if (waitlistData) {
+      const counts: Record<string, number> = {};
+      waitlistData.forEach((m) => {
+        counts[m.circle_id] = (counts[m.circle_id] || 0) + 1;
+      });
+      setWaitlistCounts(counts);
+    }
+
+    // Check for pending waitlist invites
+    const { data: inviteData } = await supabase
+      .from('circle_waitlist_invites')
+      .select('*')
+      .eq('user_id', user!.id)
+      .eq('status', 'pending')
+      .gt('expires_at', new Date().toISOString())
+      .limit(1);
+
+    if (inviteData && inviteData.length > 0) {
+      setPendingInvite(inviteData[0] as WaitlistInvite);
+    } else {
+      setPendingInvite(null);
+    }
+
     // Check for risk flags
     const { data: flagData } = await supabase
       .from('risk_flags')
@@ -144,9 +211,8 @@ export default function Circles() {
     setHasRiskFlag(flagData && flagData.length > 0);
   };
 
-  const getAgendaForCircle = (circleId: string): AgendaTemplate | null => {
-    const circle = circles.find(c => c.id === circleId);
-    if (!circle?.agenda_template_id) return null;
+  const getAgendaForCircle = (circle: Circle): AgendaTemplate | null => {
+    if (!circle.agenda_template_id) return null;
     return agendaTemplates.find(a => a.id === circle.agenda_template_id) || null;
   };
 
@@ -159,12 +225,44 @@ export default function Circles() {
     return memberships.some((m) => m.status === 'active');
   };
 
-  const formatScheduleInUserTimezone = (scheduleText: string, circleTimezone: string) => {
-    // Simple display showing both times
-    if (userTimezone !== circleTimezone) {
-      return `${scheduleText} (${circleTimezone}) — displayed in your timezone: ${userTimezone}`;
-    }
-    return scheduleText;
+  const getCircleDisplayName = (circle: Circle): string => {
+    const dayName = circle.day_of_week !== null ? DAY_NAMES[circle.day_of_week] : '';
+    const time = circle.start_time ? formatTime(circle.start_time) : '';
+    return `${circle.title} ${circle.circle_label} — ${dayName} ${time}`;
+  };
+
+  const formatTime = (timeStr: string): string => {
+    const [hours, minutes] = timeStr.split(':');
+    const hour = parseInt(hours);
+    const ampm = hour >= 12 ? 'PM' : 'AM';
+    const displayHour = hour > 12 ? hour - 12 : hour === 0 ? 12 : hour;
+    return `${displayHour}:${minutes} ${ampm}`;
+  };
+
+  const groupCirclesByTopic = (): GroupedCircles[] => {
+    const groups: Record<string, GroupedCircles> = {};
+    
+    circles.forEach(circle => {
+      if (!groups[circle.topic]) {
+        const agenda = getAgendaForCircle(circle);
+        groups[circle.topic] = {
+          topic: circle.topic,
+          topicLabel: TOPIC_LABELS[circle.topic] || circle.topic,
+          agenda,
+          circles: []
+        };
+      }
+      groups[circle.topic].circles.push(circle);
+    });
+
+    return Object.values(groups).sort((a, b) => a.topicLabel.localeCompare(b.topicLabel));
+  };
+
+  const isTopicFullyBooked = (group: GroupedCircles): boolean => {
+    return group.circles.every(circle => {
+      const count = memberCounts[circle.id] || 0;
+      return count >= circle.max_size;
+    });
   };
 
   const handleJoinCircle = async (circleId: string) => {
@@ -174,10 +272,42 @@ export default function Circles() {
     if (!circle) return;
 
     const currentCount = memberCounts[circleId] || 0;
-    const status = currentCount < circle.max_size ? 'active' : 'waitlist';
+    const isFull = currentCount >= circle.max_size;
+
+    // If full, add to waitlist
+    if (isFull) {
+      setLoading(true);
+      try {
+        const { error } = await supabase
+          .from('circle_members')
+          .insert({
+            circle_id: circleId,
+            user_id: user.id,
+            status: 'waitlist'
+          });
+
+        if (error) throw error;
+
+        await fetchData();
+        
+        toast({
+          title: "You're on the waitlist",
+          description: "We'll notify you when a spot opens or another session is scheduled.",
+        });
+      } catch (error: any) {
+        toast({
+          title: 'Error',
+          description: error.message || 'Something went wrong.',
+          variant: 'destructive',
+        });
+      } finally {
+        setLoading(false);
+      }
+      return;
+    }
 
     // Check if user already has an active circle
-    if (status === 'active' && hasActiveCircle()) {
+    if (hasActiveCircle()) {
       toast({
         title: 'Already in a circle',
         description: 'You can only be active in one circle at a time. Leave your current circle first.',
@@ -193,7 +323,7 @@ export default function Circles() {
         .insert({
           circle_id: circleId,
           user_id: user.id,
-          status
+          status: 'active'
         });
 
       if (error) throw error;
@@ -201,10 +331,8 @@ export default function Circles() {
       await fetchData();
       
       toast({
-        title: status === 'active' ? 'Joined circle' : 'Added to waitlist',
-        description: status === 'active' 
-          ? 'Welcome to the circle! Check the schedule for upcoming sessions.'
-          : "You're on the waitlist. We'll notify you when a spot opens.",
+        title: 'Joined circle',
+        description: 'Welcome to the circle! Check the schedule for upcoming sessions.',
       });
     } catch (error: any) {
       toast({
@@ -220,6 +348,9 @@ export default function Circles() {
   const handleLeaveCircle = async (circleId: string) => {
     if (!user) return;
 
+    const membership = memberships.find(m => m.circle_id === circleId);
+    const wasActive = membership?.status === 'active';
+
     setLoading(true);
     try {
       const { error } = await supabase
@@ -229,6 +360,11 @@ export default function Circles() {
         .eq('user_id', user.id);
 
       if (error) throw error;
+
+      // If user was active, trigger waitlist invite for next person
+      if (wasActive) {
+        await triggerWaitlistInvite(circleId);
+      }
 
       await fetchData();
       
@@ -245,6 +381,127 @@ export default function Circles() {
     } finally {
       setLoading(false);
     }
+  };
+
+  const triggerWaitlistInvite = async (circleId: string) => {
+    // Get the first person on the waitlist for this circle
+    const { data: waitlistMembers } = await supabase
+      .from('circle_members')
+      .select('*')
+      .eq('circle_id', circleId)
+      .eq('status', 'waitlist')
+      .order('joined_at', { ascending: true })
+      .limit(1);
+
+    if (waitlistMembers && waitlistMembers.length > 0) {
+      const nextUser = waitlistMembers[0];
+      
+      // Create a waitlist invite
+      await supabase
+        .from('circle_waitlist_invites')
+        .insert({
+          circle_id: circleId,
+          user_id: nextUser.user_id,
+          status: 'pending'
+        });
+    }
+  };
+
+  const handleAcceptInvite = async () => {
+    if (!pendingInvite || !user) return;
+
+    // Check if user already has an active circle
+    if (hasActiveCircle()) {
+      toast({
+        title: 'Already in a circle',
+        description: 'You can only be active in one circle at a time. Leave your current circle first.',
+        variant: 'destructive',
+      });
+      return;
+    }
+
+    setLoading(true);
+    try {
+      // Update invite status
+      await supabase
+        .from('circle_waitlist_invites')
+        .update({ status: 'accepted' })
+        .eq('id', pendingInvite.id);
+
+      // Update membership to active
+      await supabase
+        .from('circle_members')
+        .update({ status: 'active' })
+        .eq('circle_id', pendingInvite.circle_id)
+        .eq('user_id', user.id);
+
+      await fetchData();
+      
+      toast({
+        title: 'Welcome to the circle!',
+        description: 'You are now an active member. Check the schedule for upcoming sessions.',
+      });
+    } catch (error: any) {
+      toast({
+        title: 'Error',
+        description: error.message || 'Something went wrong.',
+        variant: 'destructive',
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleDeclineInvite = async () => {
+    if (!pendingInvite || !user) return;
+
+    setLoading(true);
+    try {
+      // Update invite status
+      await supabase
+        .from('circle_waitlist_invites')
+        .update({ status: 'declined' })
+        .eq('id', pendingInvite.id);
+
+      // Remove from waitlist
+      await supabase
+        .from('circle_members')
+        .delete()
+        .eq('circle_id', pendingInvite.circle_id)
+        .eq('user_id', user.id);
+
+      // Trigger invite for next person
+      await triggerWaitlistInvite(pendingInvite.circle_id);
+
+      await fetchData();
+      
+      toast({
+        title: 'Invite declined',
+        description: 'You have been removed from the waitlist.',
+      });
+    } catch (error: any) {
+      toast({
+        title: 'Error',
+        description: error.message || 'Something went wrong.',
+        variant: 'destructive',
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const getTimeRemaining = (expiresAt: string): string => {
+    const now = new Date();
+    const expires = new Date(expiresAt);
+    const diff = expires.getTime() - now.getTime();
+    
+    if (diff <= 0) return 'Expired';
+    
+    const hours = Math.floor(diff / (1000 * 60 * 60));
+    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    
+    if (hours > 0) return `${hours}h ${minutes}m remaining`;
+    return `${minutes}m remaining`;
   };
 
   const handleReport = async () => {
@@ -291,6 +548,8 @@ export default function Circles() {
     );
   }
 
+  const groupedCircles = groupCirclesByTopic();
+
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <header className="border-b border-border bg-card/50 backdrop-blur-sm sticky top-0 z-40">
@@ -326,6 +585,34 @@ export default function Circles() {
             </div>
           )}
 
+          {/* Pending Invite Banner */}
+          {pendingInvite && (
+            <Card className="mb-6 border-primary bg-primary/5">
+              <CardContent className="py-4">
+                <div className="flex items-start gap-3">
+                  <Bell className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                  <div className="flex-1">
+                    <p className="font-medium text-foreground mb-1">A spot has opened up!</p>
+                    <p className="text-sm text-muted-foreground mb-3">
+                      {circles.find(c => c.id === pendingInvite.circle_id)?.title || 'A circle'} has a spot available for you.
+                    </p>
+                    <p className="text-xs text-primary mb-3">
+                      {getTimeRemaining(pendingInvite.expires_at)}
+                    </p>
+                    <div className="flex gap-2">
+                      <Button size="sm" onClick={handleAcceptInvite} disabled={loading}>
+                        Accept & Join
+                      </Button>
+                      <Button variant="outline" size="sm" onClick={handleDeclineInvite} disabled={loading}>
+                        Decline
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          )}
+
           {/* Community Rules */}
           <Card className="mb-6 border-primary/20 bg-primary/5">
             <CardHeader className="pb-3">
@@ -346,199 +633,235 @@ export default function Circles() {
             </CardContent>
           </Card>
 
-          {/* Circles List */}
-          <div className="space-y-4">
-            {circles.map((circle, index) => {
-              const status = getMembershipStatus(circle.id);
-              const memberCount = memberCounts[circle.id] || 0;
-              const isFull = memberCount >= circle.max_size;
-              const agenda = getAgendaForCircle(circle.id);
-
+          {/* Circles Grouped by Topic */}
+          <div className="space-y-8">
+            {groupedCircles.map((group) => {
+              const allFull = isTopicFullyBooked(group);
+              
               return (
-                <Card 
-                  key={circle.id}
-                  className={`animate-slide-up ${hasRiskFlag ? 'opacity-50' : ''}`}
-                  style={{ animationDelay: `${index * 100}ms` }}
-                >
-                  <CardHeader>
-                    <div className="flex items-start justify-between">
-                      <div>
-                        <CardTitle className="text-lg">{circle.title}</CardTitle>
-                        <CardDescription className="mt-1">{circle.description}</CardDescription>
-                      </div>
-                      {status && (
-                        <Badge variant={status === 'active' ? 'default' : 'secondary'}>
-                          {status === 'active' ? 'Member' : 'Waitlisted'}
-                        </Badge>
-                      )}
-                    </div>
-                  </CardHeader>
-                  <CardContent className="space-y-4">
-                    <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
-                      <div className="flex items-center gap-1">
-                        <Users className="h-4 w-4" />
-                        {memberCount}/{circle.max_size} members
-                      </div>
-                      <div className="flex items-center gap-1">
-                        <Clock className="h-4 w-4" />
-                        {circle.schedule_text}
-                      </div>
-                      <div className="flex items-center gap-1">
-                        <Globe className="h-4 w-4" />
-                        {circle.timezone}
-                      </div>
-                    </div>
-
-                    {/* Show timezone note if different */}
-                    {circle.timezone && userTimezone && circle.timezone !== userTimezone && (
-                      <p className="text-xs text-muted-foreground bg-muted/50 p-2 rounded">
-                        Times shown in circle's timezone. Your timezone: {userTimezone}
-                      </p>
+                <div key={group.topic} className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <h2 className="text-xl font-semibold text-foreground">{group.topicLabel}</h2>
+                    {allFull && (
+                      <Badge variant="secondary" className="text-xs">All sessions full</Badge>
                     )}
+                  </div>
+                  
+                  {/* Topic-level full message */}
+                  {allFull && (
+                    <Card className="border-muted bg-muted/30">
+                      <CardContent className="py-4">
+                        <p className="text-sm text-muted-foreground">
+                          All circles for this topic are currently full. Join the waitlist to be notified when a spot opens or a new circle is created.
+                        </p>
+                      </CardContent>
+                    </Card>
+                  )}
 
-                    {/* Agenda Section */}
-                    {agenda && (
-                      <Accordion type="single" collapsible className="w-full">
-                        <AccordionItem value="agenda" className="border-none">
-                          <AccordionTrigger className="text-sm py-2 hover:no-underline">
-                            <div className="flex items-center gap-2">
-                              <BookOpen className="h-4 w-4 text-primary" />
-                              <span>Session Agenda: {agenda.agenda_title}</span>
-                            </div>
-                          </AccordionTrigger>
-                          <AccordionContent>
-                            <div className="space-y-4 pt-2">
-                              <div className="flex items-start gap-2">
-                                <Target className="h-4 w-4 text-primary shrink-0 mt-0.5" />
-                                <div>
-                                  <p className="text-xs font-medium text-muted-foreground uppercase">Objective</p>
-                                  <p className="text-sm text-foreground">{agenda.objective}</p>
-                                </div>
-                              </div>
-                              
+                  {/* Agenda Section (show once per topic) */}
+                  {group.agenda && (
+                    <Accordion type="single" collapsible className="w-full">
+                      <AccordionItem value="agenda" className="border rounded-lg bg-card">
+                        <AccordionTrigger className="px-4 text-sm hover:no-underline">
+                          <div className="flex items-center gap-2">
+                            <BookOpen className="h-4 w-4 text-primary" />
+                            <span>Session Agenda: {group.agenda.agenda_title}</span>
+                          </div>
+                        </AccordionTrigger>
+                        <AccordionContent className="px-4 pb-4">
+                          <div className="space-y-4 pt-2">
+                            <div className="flex items-start gap-2">
+                              <Target className="h-4 w-4 text-primary shrink-0 mt-0.5" />
                               <div>
-                                <p className="text-xs font-medium text-muted-foreground uppercase mb-2">Session Steps</p>
-                                <ul className="space-y-1">
-                                  {(agenda.agenda_steps as string[]).map((step, i) => (
-                                    <li key={i} className="text-sm text-muted-foreground flex items-start gap-2">
-                                      <span className="w-5 h-5 rounded-full bg-primary/10 flex items-center justify-center text-xs font-medium text-primary shrink-0">
-                                        {i + 1}
-                                      </span>
-                                      {step}
-                                    </li>
-                                  ))}
-                                </ul>
+                                <p className="text-xs font-medium text-muted-foreground uppercase">Objective</p>
+                                <p className="text-sm text-foreground">{group.agenda.objective}</p>
                               </div>
-
-                              {agenda.guided_exercise && (
-                                <div className="p-3 bg-accent/50 rounded-lg">
-                                  <p className="text-xs font-medium text-muted-foreground uppercase mb-1">Guided Exercise</p>
-                                  <p className="text-sm text-foreground">{agenda.guided_exercise}</p>
-                                </div>
-                              )}
                             </div>
-                          </AccordionContent>
-                        </AccordionItem>
-                      </Accordion>
-                    )}
+                            
+                            <div>
+                              <p className="text-xs font-medium text-muted-foreground uppercase mb-2">Session Steps</p>
+                              <ul className="space-y-1">
+                                {(group.agenda.agenda_steps as string[]).map((step, i) => (
+                                  <li key={i} className="text-sm text-muted-foreground flex items-start gap-2">
+                                    <span className="w-5 h-5 rounded-full bg-primary/10 flex items-center justify-center text-xs font-medium text-primary shrink-0">
+                                      {i + 1}
+                                    </span>
+                                    {step}
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
 
-                    <div className="flex flex-wrap gap-2">
-                      {status === 'active' ? (
-                        <>
-                          <a href={circle.meeting_link} target="_blank" rel="noopener noreferrer">
-                            <Button variant="hero" size="sm">
-                              <ExternalLink className="h-4 w-4" />
-                              Join Meeting
-                            </Button>
-                          </a>
-                          <Button 
-                            variant="outline" 
-                            size="sm"
-                            onClick={() => handleLeaveCircle(circle.id)}
-                            disabled={loading}
-                          >
-                            <UserMinus className="h-4 w-4" />
-                            Leave Circle
-                          </Button>
-                          <Dialog open={reportDialogOpen && reportingCircle === circle.id} onOpenChange={(open) => {
-                            setReportDialogOpen(open);
-                            if (open) setReportingCircle(circle.id);
-                          }}>
-                            <DialogTrigger asChild>
-                              <Button variant="ghost" size="sm">
-                                <AlertTriangle className="h-4 w-4" />
-                                Report Issue
-                              </Button>
-                            </DialogTrigger>
-                            <DialogContent>
-                              <DialogHeader>
-                                <DialogTitle>Report an Issue</DialogTitle>
-                                <DialogDescription>
-                                  Help us keep the community safe by reporting any concerns.
-                                </DialogDescription>
-                              </DialogHeader>
-                              <div className="space-y-4">
-                                <div className="space-y-2">
-                                  <Label>Type of Issue</Label>
-                                  <Select value={reportType} onValueChange={setReportType}>
-                                    <SelectTrigger>
-                                      <SelectValue placeholder="Select issue type" />
-                                    </SelectTrigger>
-                                    <SelectContent>
-                                      <SelectItem value="harassment">Harassment</SelectItem>
-                                      <SelectItem value="self_harm_language">Self-harm language</SelectItem>
-                                      <SelectItem value="medical_advice">Medical advice given</SelectItem>
-                                      <SelectItem value="boundary_violation">Boundary violation</SelectItem>
-                                      <SelectItem value="spam">Spam</SelectItem>
-                                      <SelectItem value="other">Other</SelectItem>
-                                    </SelectContent>
-                                  </Select>
-                                </div>
-                                <div className="space-y-2">
-                                  <Label>Details (optional)</Label>
-                                  <Textarea
-                                    value={reportNotes}
-                                    onChange={(e) => setReportNotes(e.target.value)}
-                                    placeholder="Describe what happened..."
-                                    rows={3}
-                                  />
-                                </div>
-                                <Button 
-                                  variant="destructive" 
-                                  className="w-full"
-                                  onClick={handleReport}
-                                  disabled={!reportType || loading}
-                                >
-                                  Submit Report
-                                </Button>
+                            {group.agenda.guided_exercise && (
+                              <div className="p-3 bg-accent/50 rounded-lg">
+                                <p className="text-xs font-medium text-muted-foreground uppercase mb-1">Guided Exercise</p>
+                                <p className="text-sm text-foreground">{group.agenda.guided_exercise}</p>
                               </div>
-                            </DialogContent>
-                          </Dialog>
-                        </>
-                      ) : status === 'waitlist' ? (
-                        <Button 
-                          variant="outline" 
-                          size="sm"
-                          onClick={() => handleLeaveCircle(circle.id)}
-                          disabled={loading}
+                            )}
+                          </div>
+                        </AccordionContent>
+                      </AccordionItem>
+                    </Accordion>
+                  )}
+
+                  {/* Circle Cards */}
+                  <div className="grid gap-3">
+                    {group.circles.map((circle) => {
+                      const status = getMembershipStatus(circle.id);
+                      const memberCount = memberCounts[circle.id] || 0;
+                      const isFull = memberCount >= circle.max_size;
+                      const spotsLeft = circle.max_size - memberCount;
+
+                      return (
+                        <Card 
+                          key={circle.id}
+                          className={`${hasRiskFlag ? 'opacity-50' : ''}`}
                         >
-                          <UserMinus className="h-4 w-4" />
-                          Leave Waitlist
-                        </Button>
-                      ) : (
-                        <Button 
-                          variant={isFull ? 'secondary' : 'hero'} 
-                          size="sm"
-                          onClick={() => handleJoinCircle(circle.id)}
-                          disabled={loading || hasRiskFlag || (hasActiveCircle() && !isFull)}
-                        >
-                          <UserPlus className="h-4 w-4" />
-                          {isFull ? 'Join Waitlist' : 'Join Circle'}
-                        </Button>
-                      )}
-                    </div>
-                  </CardContent>
-                </Card>
+                          <CardContent className="py-4">
+                            <div className="flex items-center justify-between flex-wrap gap-2">
+                              <div className="flex items-center gap-3">
+                                <div>
+                                  <p className="font-medium text-foreground">
+                                    {circle.title} {circle.circle_label} — {circle.day_of_week !== null ? DAY_NAMES[circle.day_of_week] : ''} {circle.start_time ? formatTime(circle.start_time) : ''}
+                                  </p>
+                                  <div className="flex items-center gap-3 mt-1 text-sm text-muted-foreground">
+                                    <span className="flex items-center gap-1">
+                                      <Users className="h-3 w-3" />
+                                      {memberCount}/{circle.max_size}
+                                    </span>
+                                    {isFull ? (
+                                      <Badge variant="secondary" className="text-xs">Full</Badge>
+                                    ) : (
+                                      <Badge variant="outline" className="text-xs text-primary border-primary/30">
+                                        {spotsLeft} {spotsLeft === 1 ? 'spot' : 'spots'} left
+                                      </Badge>
+                                    )}
+                                  </div>
+                                </div>
+                              </div>
+
+                              <div className="flex items-center gap-2">
+                                {status === 'active' ? (
+                                  <>
+                                    <Badge variant="default" className="mr-2">Member</Badge>
+                                    {circle.meeting_link && (
+                                      <a href={circle.meeting_link} target="_blank" rel="noopener noreferrer">
+                                        <Button variant="hero" size="sm">
+                                          <ExternalLink className="h-4 w-4" />
+                                          Join Meeting
+                                        </Button>
+                                      </a>
+                                    )}
+                                    <Button 
+                                      variant="outline" 
+                                      size="sm"
+                                      onClick={() => handleLeaveCircle(circle.id)}
+                                      disabled={loading}
+                                    >
+                                      <UserMinus className="h-4 w-4" />
+                                      Leave
+                                    </Button>
+                                    <Dialog open={reportDialogOpen && reportingCircle === circle.id} onOpenChange={(open) => {
+                                      setReportDialogOpen(open);
+                                      if (open) setReportingCircle(circle.id);
+                                    }}>
+                                      <DialogTrigger asChild>
+                                        <Button variant="ghost" size="sm">
+                                          <AlertTriangle className="h-4 w-4" />
+                                        </Button>
+                                      </DialogTrigger>
+                                      <DialogContent>
+                                        <DialogHeader>
+                                          <DialogTitle>Report an Issue</DialogTitle>
+                                          <DialogDescription>
+                                            Help us keep the community safe by reporting any concerns.
+                                          </DialogDescription>
+                                        </DialogHeader>
+                                        <div className="space-y-4">
+                                          <div className="space-y-2">
+                                            <Label>Type of Issue</Label>
+                                            <Select value={reportType} onValueChange={setReportType}>
+                                              <SelectTrigger>
+                                                <SelectValue placeholder="Select issue type" />
+                                              </SelectTrigger>
+                                              <SelectContent>
+                                                <SelectItem value="harassment">Harassment</SelectItem>
+                                                <SelectItem value="self_harm_language">Self-harm language</SelectItem>
+                                                <SelectItem value="medical_advice">Medical advice given</SelectItem>
+                                                <SelectItem value="boundary_violation">Boundary violation</SelectItem>
+                                                <SelectItem value="spam">Spam</SelectItem>
+                                                <SelectItem value="other">Other</SelectItem>
+                                              </SelectContent>
+                                            </Select>
+                                          </div>
+                                          <div className="space-y-2">
+                                            <Label>Details (optional)</Label>
+                                            <Textarea
+                                              value={reportNotes}
+                                              onChange={(e) => setReportNotes(e.target.value)}
+                                              placeholder="Describe what happened..."
+                                              rows={3}
+                                            />
+                                          </div>
+                                          <Button 
+                                            variant="destructive" 
+                                            className="w-full"
+                                            onClick={handleReport}
+                                            disabled={!reportType || loading}
+                                          >
+                                            Submit Report
+                                          </Button>
+                                        </div>
+                                      </DialogContent>
+                                    </Dialog>
+                                  </>
+                                ) : status === 'waitlist' ? (
+                                  <>
+                                    <Badge variant="secondary" className="mr-2">Waitlisted</Badge>
+                                    <Button 
+                                      variant="outline" 
+                                      size="sm"
+                                      onClick={() => handleLeaveCircle(circle.id)}
+                                      disabled={loading}
+                                    >
+                                      <UserMinus className="h-4 w-4" />
+                                      Leave Waitlist
+                                    </Button>
+                                  </>
+                                ) : isFull ? (
+                                  <div className="flex flex-col items-end gap-1">
+                                    <Button 
+                                      variant="secondary" 
+                                      size="sm"
+                                      onClick={() => handleJoinCircle(circle.id)}
+                                      disabled={loading || hasRiskFlag}
+                                    >
+                                      <UserPlus className="h-4 w-4" />
+                                      Join waitlist
+                                    </Button>
+                                    <p className="text-xs text-muted-foreground max-w-[200px] text-right">
+                                      This circle is currently full to keep it safe and supportive.
+                                    </p>
+                                  </div>
+                                ) : (
+                                  <Button 
+                                    variant="hero" 
+                                    size="sm"
+                                    onClick={() => handleJoinCircle(circle.id)}
+                                    disabled={loading || hasRiskFlag || hasActiveCircle()}
+                                  >
+                                    <UserPlus className="h-4 w-4" />
+                                    Join circle
+                                  </Button>
+                                )}
+                              </div>
+                            </div>
+                          </CardContent>
+                        </Card>
+                      );
+                    })}
+                  </div>
+                </div>
               );
             })}
           </div>
