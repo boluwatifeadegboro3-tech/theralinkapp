@@ -112,42 +112,81 @@ export type Database = {
           },
         ]
       }
+      circle_waitlist_invites: {
+        Row: {
+          circle_id: string
+          created_at: string | null
+          expires_at: string | null
+          id: string
+          invited_at: string | null
+          status: string | null
+          user_id: string
+        }
+        Insert: {
+          circle_id: string
+          created_at?: string | null
+          expires_at?: string | null
+          id?: string
+          invited_at?: string | null
+          status?: string | null
+          user_id: string
+        }
+        Update: {
+          circle_id?: string
+          created_at?: string | null
+          expires_at?: string | null
+          id?: string
+          invited_at?: string | null
+          status?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       circles: {
         Row: {
           agenda_template_id: string | null
+          circle_label: string | null
           created_at: string | null
+          day_of_week: number | null
           description: string | null
           id: string
           max_size: number | null
           meeting_link: string | null
           moderator_user_id: string | null
           schedule_text: string | null
+          start_time: string | null
           timezone: string | null
           title: string
           topic: string
         }
         Insert: {
           agenda_template_id?: string | null
+          circle_label?: string | null
           created_at?: string | null
+          day_of_week?: number | null
           description?: string | null
           id?: string
           max_size?: number | null
           meeting_link?: string | null
           moderator_user_id?: string | null
           schedule_text?: string | null
+          start_time?: string | null
           timezone?: string | null
           title: string
           topic: string
         }
         Update: {
           agenda_template_id?: string | null
+          circle_label?: string | null
           created_at?: string | null
+          day_of_week?: number | null
           description?: string | null
           id?: string
           max_size?: number | null
           meeting_link?: string | null
           moderator_user_id?: string | null
           schedule_text?: string | null
+          start_time?: string | null
           timezone?: string | null
           title?: string
           topic?: string
