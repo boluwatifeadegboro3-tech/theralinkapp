@@ -7,3 +7,5 @@ export { WeeklyIntegrationPrompt } from './WeeklyIntegrationPrompt';
 export { TrackCompletionScreen } from './TrackCompletionScreen';
 export { AdaptivePacingBanner } from './AdaptivePacingBanner';
 export { TimeAnchorBadge } from './TimeAnchorBadge';
+export { ModuleContent } from './ModuleContent';
+export { TrackIntro } from './TrackIntro';
