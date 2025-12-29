@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { DisclaimerBanner } from '@/components/DisclaimerBanner';
 import { Footer } from '@/components/Footer';
-import { GetHelpButton } from '@/components/GetHelpButton';
+
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/lib/auth';
 import { useEffect } from 'react';
@@ -67,7 +67,6 @@ export default function Landing() {
             <span className="text-xl font-bold text-foreground">THERALINK</span>
           </div>
           <div className="flex items-center gap-3">
-            <GetHelpButton size="sm" />
             <Link to="/auth">
               <Button variant="ghost" size="sm">Log in</Button>
             </Link>
