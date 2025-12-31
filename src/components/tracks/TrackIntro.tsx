@@ -1,5 +1,5 @@
 import { Card, CardContent } from '@/components/ui/card';
-import { Info, AlertCircle } from 'lucide-react';
+import { Info, AlertCircle, Brain, Heart, Shield, Anchor } from 'lucide-react';
 
 interface TrackIntroProps {
   /** Track name for display */
@@ -9,6 +9,29 @@ interface TrackIntroProps {
   /** Custom description of who it's for */
   whoItsFor?: string;
 }
+
+const learningObjectives = [
+  {
+    icon: Brain,
+    title: 'Understanding',
+    description: 'What is happening and why this makes sense',
+  },
+  {
+    icon: Heart,
+    title: 'Coping',
+    description: 'What you can do when this shows up',
+  },
+  {
+    icon: Shield,
+    title: 'Impact Reduction',
+    description: 'How to stop this from taking over your day',
+  },
+  {
+    icon: Anchor,
+    title: 'Stability',
+    description: 'How to rebuild routine and control over time',
+  },
+];
 
 export function TrackIntro({ 
   trackName, 
@@ -51,9 +74,30 @@ export function TrackIntro({
 
   return (
     <Card className="bg-primary/5 border-primary/20 animate-fade-in">
-      <CardContent className="py-5 space-y-4">
+      <CardContent className="py-5 space-y-5">
+        {/* Learning Objectives */}
+        <div className="space-y-3">
+          <h3 className="text-sm font-semibold text-foreground">
+            This track will help you with:
+          </h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            {learningObjectives.map((objective) => (
+              <div 
+                key={objective.title}
+                className="flex items-start gap-2.5 p-2.5 rounded-lg bg-background/50"
+              >
+                <objective.icon className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                <div>
+                  <p className="text-sm font-medium text-foreground">{objective.title}</p>
+                  <p className="text-xs text-muted-foreground">{objective.description}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
         {/* What this track helps with */}
-        <div className="flex items-start gap-3">
+        <div className="flex items-start gap-3 pt-2 border-t border-primary/10">
           <Info className="h-5 w-5 text-primary shrink-0 mt-0.5" />
           <div>
             <h3 className="text-sm font-semibold text-foreground mb-1">
