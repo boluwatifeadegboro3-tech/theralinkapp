@@ -56,6 +56,7 @@ export type Database = {
       check_ins: {
         Row: {
           created_at: string | null
+          feeling_tags: string[] | null
           id: string
           mood_int: number
           reflection_text: string | null
@@ -64,6 +65,7 @@ export type Database = {
         }
         Insert: {
           created_at?: string | null
+          feeling_tags?: string[] | null
           id?: string
           mood_int: number
           reflection_text?: string | null
@@ -72,6 +74,7 @@ export type Database = {
         }
         Update: {
           created_at?: string | null
+          feeling_tags?: string[] | null
           id?: string
           mood_int?: number
           reflection_text?: string | null
@@ -512,6 +515,35 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "user_helpful_actions_module_id_fkey"
+            columns: ["module_id"]
+            isOneToOne: false
+            referencedRelation: "modules"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_module_bookmarks: {
+        Row: {
+          created_at: string | null
+          id: string
+          module_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          id?: string
+          module_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          module_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_module_bookmarks_module_id_fkey"
             columns: ["module_id"]
             isOneToOne: false
             referencedRelation: "modules"

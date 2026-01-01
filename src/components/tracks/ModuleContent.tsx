@@ -1,5 +1,7 @@
-import { Sparkles, Sun, Clock, Moon, Zap } from 'lucide-react';
+import { useState } from 'react';
+import { Sparkles, Sun, Clock, Moon, Zap, Volume2, VolumeX, Pause, Play } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
 
 interface ModuleContentProps {
   /** "Why this happens" - educational explanation */
@@ -33,9 +35,55 @@ export function ModuleContent({
   timeAnchor = 'anytime',
 }: ModuleContentProps) {
   const TimeIcon = timeAnchorIcons[timeAnchor] || Zap;
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [speechSupported] = useState(() => 'speechSynthesis' in window);
+
+  const handleReadAloud = () => {
+    if (!speechSupported) return;
+
+    if (isPlaying) {
+      window.speechSynthesis.cancel();
+      setIsPlaying(false);
+      return;
+    }
+
+    const textToRead = `Why this happens. ${whyThisHappens}. What to do. ${todaysAction}. ${lowEnergyOption ? `If today feels heavy, this still counts: ${lowEnergyOption}` : ''}`;
+    
+    const utterance = new SpeechSynthesisUtterance(textToRead);
+    utterance.rate = 0.9;
+    utterance.onend = () => setIsPlaying(false);
+    utterance.onerror = () => setIsPlaying(false);
+    
+    window.speechSynthesis.speak(utterance);
+    setIsPlaying(true);
+  };
 
   return (
     <div className="space-y-6">
+      {/* Audio Read-Aloud Button */}
+      {speechSupported && (
+        <div className="flex justify-end">
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={handleReadAloud}
+            className="text-muted-foreground hover:text-primary"
+          >
+            {isPlaying ? (
+              <>
+                <Pause className="h-4 w-4 mr-1" />
+                Stop
+              </>
+            ) : (
+              <>
+                <Volume2 className="h-4 w-4 mr-1" />
+                Listen
+              </>
+            )}
+          </Button>
+        </div>
+      )}
+
       {/* Section 1: Why this happens (Education) */}
       <section className="space-y-2">
         <h3 className="text-sm font-semibold text-primary uppercase tracking-wide">
@@ -57,6 +105,7 @@ export function ModuleContent({
             <div className="flex items-center gap-2 text-xs text-muted-foreground">
               <TimeIcon className="h-3.5 w-3.5" />
               <span>Suggested time: {timeAnchorLabels[timeAnchor] || 'Anytime'}</span>
+              <span className="ml-auto">~5 min</span>
             </div>
             
             {/* Today's action */}

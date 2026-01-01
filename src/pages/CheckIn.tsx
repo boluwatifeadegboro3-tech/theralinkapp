@@ -3,34 +3,97 @@ import { useNavigate, Link } from 'react-router-dom';
 import { Heart, ArrowRight, AlertTriangle, CheckCircle2, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Slider } from '@/components/ui/slider';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
+import { EmojiMoodSelector, FeelingTags, StressLevelSelector } from '@/components/checkin';
+import { ConsistencyNudge } from '@/components/dashboard';
 
 const CRISIS_KEYWORDS = ['self-harm', 'suicide', 'kill myself', 'end it', "can't go on", 'want to die', 'hurt myself'];
 
+// Rotating daily prompts
+const DAILY_PROMPTS: Record<number, string> = {
+  0: "What's one thing you'd like to let go of before the new week?",
+  1: "What's one small thing you'd like to accomplish this week?",
+  2: "What's been on your mind lately?",
+  3: "What's something that brought you a moment of peace recently?",
+  4: "How are you feeling about the week so far?",
+  5: "What's one thing you're looking forward to?",
+  6: "How did you take care of yourself this week?",
+};
+
+// Time-based prompts
+const getTimeBasedPrompt = () => {
+  const hour = new Date().getHours();
+  if (hour < 12) {
+    return {
+      greeting: "Good morning",
+      prompt: "How are you feeling as you start your day?",
+    };
+  } else if (hour >= 18) {
+    return {
+      greeting: "Good evening",
+      prompt: "How was your day overall?",
+    };
+  }
+  return {
+    greeting: "Hello",
+    prompt: "How are you feeling right now?",
+  };
+};
+
 export default function CheckIn() {
-  const [mood, setMood] = useState([5]);
-  const [stress, setStress] = useState([5]);
+  const [mood, setMood] = useState(5);
+  const [stress, setStress] = useState(5);
+  const [feelingTags, setFeelingTags] = useState<string[]>([]);
   const [reflection, setReflection] = useState('');
   const [loading, setLoading] = useState(false);
   const [showCrisisModal, setShowCrisisModal] = useState(false);
   const [showSupportModal, setShowSupportModal] = useState(false);
   const [completed, setCompleted] = useState(false);
+  const [weeklyCheckInCount, setWeeklyCheckInCount] = useState(0);
 
   const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
+
+  const timeContext = getTimeBasedPrompt();
+  const dayOfWeek = new Date().getDay();
+  const dailyPrompt = DAILY_PROMPTS[dayOfWeek];
 
   useEffect(() => {
     if (!authLoading && !user) {
       navigate('/auth');
     }
   }, [user, authLoading, navigate]);
+
+  // Fetch weekly check-in count for consistency nudge
+  useEffect(() => {
+    if (user) {
+      const fetchWeeklyCount = async () => {
+        const sevenDaysAgo = new Date();
+        sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
+
+        const { data, error } = await supabase
+          .from('check_ins')
+          .select('id, created_at')
+          .eq('user_id', user.id)
+          .gte('created_at', sevenDaysAgo.toISOString());
+
+        if (data) {
+          // Count unique days
+          const uniqueDays = new Set(
+            data.map((c) => new Date(c.created_at).toDateString())
+          );
+          setWeeklyCheckInCount(uniqueDays.size);
+        }
+      };
+      fetchWeeklyCount();
+    }
+  }, [user]);
 
   const handleSubmit = async () => {
     if (!user) return;
@@ -39,18 +102,19 @@ export default function CheckIn() {
 
     const lowerReflection = reflection.toLowerCase();
     const hasCrisisKeywords = CRISIS_KEYWORDS.some((kw) => lowerReflection.includes(kw));
-    const hasLowMood = mood[0] <= 3;
-    const hasHighStress = stress[0] >= 8;
+    const hasLowMood = mood <= 3;
+    const hasHighStress = stress >= 8;
 
     try {
-      // Create check-in
+      // Create check-in with feeling tags
       const { data: checkIn, error: checkInError } = await supabase
         .from('check_ins')
         .insert({
           user_id: user.id,
-          mood_int: mood[0],
-          stress_int: stress[0],
-          reflection_text: reflection.trim() || null
+          mood_int: mood,
+          stress_int: stress,
+          reflection_text: reflection.trim() || null,
+          feeling_tags: feelingTags,
         })
         .select()
         .single();
@@ -60,8 +124,8 @@ export default function CheckIn() {
       // Tier 2: True crisis (keywords detected) - create risk flag
       if (hasCrisisKeywords) {
         let reason = [];
-        if (hasLowMood) reason.push(`Low mood: ${mood[0]}/10`);
-        if (hasHighStress) reason.push(`High stress: ${stress[0]}/10`);
+        if (hasLowMood) reason.push(`Low mood: ${mood}/10`);
+        if (hasHighStress) reason.push(`High stress: ${stress}/10`);
         reason.push('Crisis keywords detected in reflection');
 
         await supabase
@@ -115,9 +179,17 @@ export default function CheckIn() {
               <CheckCircle2 className="h-8 w-8 text-success" />
             </div>
             <h2 className="text-2xl font-bold text-foreground mb-2">Check-in Complete!</h2>
-            <p className="text-muted-foreground mb-6">
+            <p className="text-muted-foreground mb-4">
               Great job taking time to reflect today. Consistency builds self-awareness.
             </p>
+            
+            {/* Consistency nudge on completion */}
+            {weeklyCheckInCount > 0 && (
+              <div className="mb-6">
+                <ConsistencyNudge checkInCount={weeklyCheckInCount + 1} />
+              </div>
+            )}
+
             <div className="flex flex-col gap-3">
               <Link to="/tracks">
                 <Button variant="hero" className="w-full">
@@ -147,61 +219,40 @@ export default function CheckIn() {
 
         <Card className="animate-scale-in">
           <CardHeader className="text-center">
-            <CardTitle>Daily Check-in</CardTitle>
+            <CardTitle>{timeContext.greeting}</CardTitle>
             <CardDescription>
-              Take 60 seconds to reflect on how you're feeling right now.
+              {timeContext.prompt}
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-8">
-            {/* Mood Slider */}
-            <div className="space-y-4">
-              <div className="flex justify-between items-center">
-                <Label className="text-base">How is your mood?</Label>
-                <span className="text-2xl font-bold text-primary">{mood[0]}/10</span>
-              </div>
-              <Slider
-                value={mood}
-                onValueChange={setMood}
-                min={1}
-                max={10}
-                step={1}
-                className="py-4"
-              />
-              <div className="flex justify-between text-sm text-muted-foreground">
-                <span>Very low</span>
-                <span>Very good</span>
-              </div>
-            </div>
+            {/* Emoji Mood Selector */}
+            <EmojiMoodSelector
+              value={mood}
+              onChange={setMood}
+              label="How is your mood?"
+            />
 
-            {/* Stress Slider */}
-            <div className="space-y-4">
-              <div className="flex justify-between items-center">
-                <Label className="text-base">How stressed are you?</Label>
-                <span className="text-2xl font-bold text-primary">{stress[0]}/10</span>
-              </div>
-              <Slider
-                value={stress}
-                onValueChange={setStress}
-                min={1}
-                max={10}
-                step={1}
-                className="py-4"
-              />
-              <div className="flex justify-between text-sm text-muted-foreground">
-                <span>Very calm</span>
-                <span>Very stressed</span>
-              </div>
-            </div>
+            {/* Stress Level Selector */}
+            <StressLevelSelector
+              value={stress}
+              onChange={setStress}
+            />
+
+            {/* Feeling Tags */}
+            <FeelingTags
+              selected={feelingTags}
+              onChange={setFeelingTags}
+            />
 
             {/* Reflection */}
             <div className="space-y-3">
-              <Label className="text-base">Brief reflection (optional)</Label>
+              <Label className="text-base">{dailyPrompt}</Label>
               <div className="p-3 bg-accent/50 rounded-lg text-xs text-accent-foreground flex items-start gap-2">
                 <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
                 Please do not include names, addresses, or identifying details.
               </div>
               <Textarea
-                placeholder="What's on your mind today?"
+                placeholder="Take a moment to reflect..."
                 value={reflection}
                 onChange={(e) => setReflection(e.target.value.slice(0, 200))}
                 className="resize-none"

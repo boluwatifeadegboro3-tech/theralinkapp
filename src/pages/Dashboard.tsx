@@ -1,18 +1,20 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useMemo } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { Heart, TrendingUp, BookOpen, Users, CheckCircle2, AlertTriangle, LogOut, User, Settings } from 'lucide-react';
+import { Heart, BookOpen, Users, CheckCircle2, AlertTriangle, LogOut, User } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { GetHelpButton } from '@/components/GetHelpButton';
 import { Footer } from '@/components/Footer';
+import { TrendChart, ContinueTrackCard, TrackRecommendations, generateRecommendations } from '@/components/dashboard';
 
 interface CheckIn {
   id: string;
   mood_int: number;
   stress_int: number;
   created_at: string;
+  reflection_text?: string | null;
 }
 
 interface Track {
@@ -22,11 +24,31 @@ interface Track {
   icon: string;
 }
 
+interface Module {
+  id: string;
+  track_id: string;
+  title: string;
+  order_index: number;
+}
+
+interface TrackProgress {
+  track_id: string;
+  is_active: boolean;
+}
+
+interface Completion {
+  module_id: string;
+}
+
 export default function Dashboard() {
   const { user, profile, userRole, loading: authLoading, signOut } = useAuth();
   const navigate = useNavigate();
   const [checkIns, setCheckIns] = useState<CheckIn[]>([]);
+  const [previousWeekCheckIns, setPreviousWeekCheckIns] = useState<CheckIn[]>([]);
   const [tracks, setTracks] = useState<Track[]>([]);
+  const [modules, setModules] = useState<Module[]>([]);
+  const [completions, setCompletions] = useState<Completion[]>([]);
+  const [activeTrackProgress, setActiveTrackProgress] = useState<TrackProgress | null>(null);
   const [hasRiskFlag, setHasRiskFlag] = useState(false);
   const [todayCheckedIn, setTodayCheckedIn] = useState(false);
 
@@ -69,6 +91,22 @@ export default function Dashboard() {
       setTodayCheckedIn(!!todayCheckIn);
     }
 
+    // Fetch previous week check-ins for comparison
+    const fourteenDaysAgo = new Date();
+    fourteenDaysAgo.setDate(fourteenDaysAgo.getDate() - 14);
+    
+    const { data: prevWeekData } = await supabase
+      .from('check_ins')
+      .select('*')
+      .eq('user_id', user!.id)
+      .gte('created_at', fourteenDaysAgo.toISOString())
+      .lt('created_at', sevenDaysAgo.toISOString())
+      .order('created_at', { ascending: true });
+
+    if (prevWeekData) {
+      setPreviousWeekCheckIns(prevWeekData);
+    }
+
     // Fetch tracks
     const { data: trackData } = await supabase
       .from('tracks')
@@ -77,6 +115,40 @@ export default function Dashboard() {
 
     if (trackData) {
       setTracks(trackData);
+    }
+
+    // Fetch modules
+    const { data: moduleData } = await supabase
+      .from('modules')
+      .select('id, track_id, title, order_index')
+      .eq('status', 'published')
+      .order('order_index');
+
+    if (moduleData) {
+      setModules(moduleData);
+    }
+
+    // Fetch user's completions
+    const { data: completionData } = await supabase
+      .from('module_completions')
+      .select('module_id')
+      .eq('user_id', user!.id);
+
+    if (completionData) {
+      setCompletions(completionData);
+    }
+
+    // Fetch active track progress
+    const { data: progressData } = await supabase
+      .from('user_track_progress')
+      .select('track_id, is_active')
+      .eq('user_id', user!.id)
+      .eq('is_active', true)
+      .limit(1)
+      .maybeSingle();
+
+    if (progressData) {
+      setActiveTrackProgress(progressData);
     }
 
     // Check for active risk flags
@@ -89,6 +161,49 @@ export default function Dashboard() {
 
     setHasRiskFlag(flagData && flagData.length > 0);
   };
+
+  // Calculate active track info for "Continue" card
+  const activeTrackInfo = useMemo(() => {
+    if (!activeTrackProgress) return null;
+
+    const track = tracks.find((t) => t.id === activeTrackProgress.track_id);
+    if (!track) return null;
+
+    const trackModules = modules
+      .filter((m) => m.track_id === track.id)
+      .sort((a, b) => a.order_index - b.order_index);
+
+    if (trackModules.length === 0) return null;
+
+    const completedModuleIds = new Set(completions.map((c) => c.module_id));
+    const completedCount = trackModules.filter((m) => completedModuleIds.has(m.id)).length;
+    const nextModule = trackModules.find((m) => !completedModuleIds.has(m.id));
+
+    // If all completed, don't show continue card
+    if (!nextModule) return null;
+
+    const currentIndex = trackModules.findIndex((m) => m.id === nextModule.id) + 1;
+    const progress = Math.round((completedCount / trackModules.length) * 100);
+
+    return {
+      trackName: track.name,
+      trackId: track.id,
+      currentModuleTitle: nextModule.title,
+      currentModuleIndex: currentIndex,
+      totalModules: trackModules.length,
+      progress,
+    };
+  }, [activeTrackProgress, tracks, modules, completions]);
+
+  // Calculate recommendations based on check-in data
+  const recommendations = useMemo(() => {
+    if (checkIns.length === 0 || tracks.length === 0) return [];
+
+    const avgMood = checkIns.reduce((acc, c) => acc + c.mood_int, 0) / checkIns.length;
+    const avgStress = checkIns.reduce((acc, c) => acc + c.stress_int, 0) / checkIns.length;
+
+    return generateRecommendations(avgMood, avgStress, tracks);
+  }, [checkIns, tracks]);
 
   const handleSignOut = async () => {
     await signOut();
@@ -181,9 +296,16 @@ export default function Dashboard() {
           </p>
         </div>
 
+        {/* Continue Where You Left Off - Full Width */}
+        {activeTrackInfo && !hasRiskFlag && (
+          <div className="mb-6">
+            <ContinueTrackCard {...activeTrackInfo} />
+          </div>
+        )}
+
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {/* Daily Check-in Card */}
-          <Card className={`md:col-span-2 lg:col-span-1 border-2 transition-colors ${
+          <Card className={`border-2 transition-colors ${
             todayCheckedIn ? 'border-success/30 bg-success/5' : 'border-primary/30 bg-primary/5'
           }`}>
             <CardHeader>
@@ -211,48 +333,13 @@ export default function Dashboard() {
             </CardContent>
           </Card>
 
-          {/* Mood Trend Card */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <TrendingUp className="h-5 w-5 text-primary" />
-                7-Day Trend
-              </CardTitle>
-              <CardDescription>Your mood and stress over time</CardDescription>
-            </CardHeader>
-            <CardContent>
-              {checkIns.length > 0 ? (
-                <div className="space-y-4">
-                  <div className="flex justify-between text-sm">
-                    <span className="text-muted-foreground">Avg Mood</span>
-                    <span className="font-semibold text-foreground">
-                      {(checkIns.reduce((acc, c) => acc + c.mood_int, 0) / checkIns.length).toFixed(1)}/10
-                    </span>
-                  </div>
-                  <div className="flex justify-between text-sm">
-                    <span className="text-muted-foreground">Avg Stress</span>
-                    <span className="font-semibold text-foreground">
-                      {(checkIns.reduce((acc, c) => acc + c.stress_int, 0) / checkIns.length).toFixed(1)}/10
-                    </span>
-                  </div>
-                  <div className="flex gap-1 mt-4">
-                    {checkIns.slice(-7).map((c, i) => (
-                      <div
-                        key={c.id}
-                        className="flex-1 rounded-full bg-primary/20"
-                        style={{ height: `${c.mood_int * 4}px` }}
-                        title={`Mood: ${c.mood_int}`}
-                      />
-                    ))}
-                  </div>
-                </div>
-              ) : (
-                <p className="text-sm text-muted-foreground">
-                  Complete your first check-in to see trends.
-                </p>
-              )}
-            </CardContent>
-          </Card>
+          {/* 7-Day Trend Chart */}
+          <div className="md:col-span-1 lg:col-span-2">
+            <TrendChart 
+              checkIns={checkIns} 
+              previousWeekCheckIns={previousWeekCheckIns}
+            />
+          </div>
 
           {/* Guided Tracks Card */}
           <Card>
@@ -263,15 +350,24 @@ export default function Dashboard() {
               </CardTitle>
               <CardDescription>Self-help modules at your own pace</CardDescription>
             </CardHeader>
-            <CardContent>
-              <div className="space-y-2 mb-4">
-                {tracks.slice(0, 2).map((track) => (
-                  <div key={track.id} className="flex items-center gap-2 text-sm">
-                    <div className="w-2 h-2 rounded-full bg-primary" />
-                    <span className="text-foreground">{track.name}</span>
-                  </div>
-                ))}
-              </div>
+            <CardContent className="space-y-4">
+              {/* Smart Recommendations */}
+              {recommendations.length > 0 && (
+                <TrackRecommendations recommendations={recommendations} />
+              )}
+
+              {/* Fallback if no recommendations */}
+              {recommendations.length === 0 && (
+                <div className="space-y-2 mb-4">
+                  {tracks.slice(0, 2).map((track) => (
+                    <div key={track.id} className="flex items-center gap-2 text-sm">
+                      <div className="w-2 h-2 rounded-full bg-primary" />
+                      <span className="text-foreground">{track.name}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+
               <Link to="/tracks">
                 <Button variant="soft" className="w-full" disabled={hasRiskFlag}>
                   View All Tracks
@@ -281,7 +377,7 @@ export default function Dashboard() {
           </Card>
 
           {/* Peer Circles Card */}
-          <Card className="md:col-span-2 lg:col-span-1">
+          <Card className="md:col-span-2 lg:col-span-2">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Users className="h-5 w-5 text-primary" />
@@ -295,7 +391,7 @@ export default function Dashboard() {
                 All sessions are moderated for safety.
               </p>
               <Link to="/circles">
-                <Button variant="soft" className="w-full" disabled={hasRiskFlag}>
+                <Button variant="soft" className="w-full sm:w-auto" disabled={hasRiskFlag}>
                   Browse Circles
                 </Button>
               </Link>
