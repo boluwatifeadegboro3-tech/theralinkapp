@@ -42,6 +42,9 @@ export function TrackIntro({
     if (name.includes('sleep') || name.includes('rest')) {
       return 'Anyone struggling with rest or sleep patterns';
     }
+    if (name.includes('addiction') || name.includes('compulsive')) {
+      return 'Anyone working to regain control over addictive or compulsive patterns';
+    }
     return 'Anyone looking for gentle, practical support';
   };
 

@@ -9,7 +9,6 @@ import { supabase } from '@/integrations/supabase/client';
 import { GetHelpButton } from '@/components/GetHelpButton';
 import { Footer } from '@/components/Footer';
 import {
-  CapacitySelector,
   ModuleFeedback,
   SilentSupportTimer,
   OutcomeStatement,
@@ -76,6 +75,12 @@ const isDepressionTrack = (trackName: string) => {
          trackName.toLowerCase().includes('low mood');
 };
 
+// Check if track is addiction-related
+const isAddictionTrack = (trackName: string) => {
+  return trackName.toLowerCase().includes('addiction') || 
+         trackName.toLowerCase().includes('compulsive');
+};
+
 // Get the start of the current week (Monday)
 const getWeekStart = () => {
   const now = new Date();
@@ -89,7 +94,6 @@ const getWeekStart = () => {
 type ViewState = 
   | 'tracks-list'
   | 'track-detail'
-  | 'capacity-check'
   | 'module-view'
   | 'silent-timer'
   | 'module-feedback'
@@ -107,8 +111,7 @@ export default function Tracks() {
   const [helpfulActions, setHelpfulActions] = useState<string[]>([]);
   const [showWeeklyPrompt, setShowWeeklyPrompt] = useState(false);
   
-  // Capacity and feedback state
-  const [currentCapacity, setCurrentCapacity] = useState<'low' | 'medium' | 'high' | null>(null);
+  // View state
   const [viewState, setViewState] = useState<ViewState>('tracks-list');
   const [recommendedTrack, setRecommendedTrack] = useState<Track | null>(null);
 
@@ -270,41 +273,17 @@ export default function Tracks() {
     setViewState('track-detail');
   };
 
-  const handleStartModule = (module: Module) => {
+  const handleStartModule = async (module: Module) => {
     setSelectedModule(module);
-    setCurrentCapacity(null);
-    setViewState('capacity-check');
-  };
-
-  const handleCapacitySelect = async (capacity: 'low' | 'medium' | 'high') => {
-    setCurrentCapacity(capacity);
     
-    // Update track progress with capacity count
+    // Update last active timestamp
     if (user && selectedTrack && trackProgress) {
-      const updates: any = { last_active_at: new Date().toISOString() };
-      
-      if (capacity === 'low') {
-        updates.low_capacity_count = (trackProgress.low_capacity_count || 0) + 1;
-        
-        // Check if we need to enter stabilize mode
-        if (updates.low_capacity_count >= 3 || trackProgress.negative_feedback_count >= 2) {
-          updates.pacing_mode = 'stabilize';
-        }
-      } else {
-        // Reset low capacity count on medium/high
-        if (trackProgress.low_capacity_count > 0) {
-          updates.low_capacity_count = Math.max(0, trackProgress.low_capacity_count - 1);
-        }
-      }
-
       await supabase
         .from('user_track_progress')
-        .update(updates)
+        .update({ last_active_at: new Date().toISOString() })
         .eq('id', trackProgress.id);
-
-      setTrackProgress({ ...trackProgress, ...updates });
     }
-
+    
     setViewState('module-view');
   };
 
@@ -347,7 +326,6 @@ export default function Tracks() {
         user_id: user.id,
         module_id: selectedModule.id,
         response,
-        capacity_level: currentCapacity,
       });
 
     // If positive feedback, store as helpful action
@@ -357,9 +335,7 @@ export default function Tracks() {
         .insert({
           user_id: user.id,
           module_id: selectedModule.id,
-          action_text: currentCapacity === 'low' && selectedModule.low_energy_option 
-            ? selectedModule.low_energy_option 
-            : selectedModule.minimum_viable_action,
+          action_text: selectedModule.minimum_viable_action,
         });
     }
 
@@ -403,15 +379,13 @@ export default function Tracks() {
         if (Math.random() < 0.5) {
           const earlierIndex = Math.floor(Math.random() * currentIndex);
           setSelectedModule(trackModules[earlierIndex]);
-          setCurrentCapacity(null);
-          setViewState('capacity-check');
+          setViewState('module-view');
           return;
         }
       }
       
       setSelectedModule(trackModules[currentIndex + 1]);
-      setCurrentCapacity(null);
-      setViewState('capacity-check');
+      setViewState('module-view');
     } else {
       // End of track
       findRecommendedTrack();
@@ -527,34 +501,6 @@ export default function Tracks() {
     );
   }
 
-  // Capacity Check View
-  if (viewState === 'capacity-check' && selectedModule && selectedTrack) {
-    return (
-      <div className="min-h-screen bg-background py-8 px-4">
-        <div className="max-w-md mx-auto">
-          <button
-            onClick={() => {
-              setSelectedModule(null);
-              setViewState('track-detail');
-            }}
-            className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors mb-6"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            Back to {selectedTrack.name}
-          </button>
-
-          <div className="mb-6">
-            <h2 className="text-lg font-semibold text-foreground mb-1">{selectedModule.title}</h2>
-            <p className="text-sm text-muted-foreground">Before we begin...</p>
-          </div>
-
-          <CapacitySelector onSelect={handleCapacitySelect} />
-        </div>
-        <GetHelpButton fixed />
-      </div>
-    );
-  }
-
   // Module Feedback View
   if (viewState === 'module-feedback' && selectedModule) {
     return (
@@ -570,19 +516,14 @@ export default function Tracks() {
     );
   }
 
-  // Module View with 3-layer structure
+  // Module View with education + solution structure
   if (viewState === 'module-view' && selectedModule && selectedTrack) {
     const trackModules = getTrackModules(selectedTrack.id);
     const currentIndex = trackModules.findIndex((m) => m.id === selectedModule.id);
     const isCompleted = isModuleCompleted(selectedModule.id);
-    const isLowEnergy = currentCapacity === 'low';
 
-    // Parse content for 3-layer structure
-    // content_text = "What's happening" section
-    // exercise_text = "What this means for you" section (now repurposed)
-    const whatsHappening = selectedModule.content_text || '';
-    const whatThisMeans = selectedModule.exercise_text || 
-      "This means you're responding to real experiences. What you feel makes sense given what you're going through.";
+    // Education + Solution structure
+    const whyThisHappens = selectedModule.content_text || '';
     const todaysAction = selectedModule.minimum_viable_action || '';
     const lowEnergyOption = selectedModule.low_energy_option;
 
@@ -629,14 +570,12 @@ export default function Tracks() {
               <CardTitle className="text-2xl">{selectedModule.title}</CardTitle>
             </CardHeader>
             <CardContent>
-              {/* 3-layer module content structure */}
+              {/* Education + Solution module content structure */}
               <ModuleContent
-                whatsHappening={whatsHappening}
-                whatThisMeans={whatThisMeans}
+                whyThisHappens={whyThisHappens}
                 todaysAction={todaysAction}
                 lowEnergyOption={lowEnergyOption}
                 timeAnchor={selectedModule.time_anchor}
-                isLowCapacity={isLowEnergy}
               />
 
               {/* Silent support timer button */}
@@ -740,6 +679,22 @@ export default function Tracks() {
                       If you are in crisis or thinking about self-harm, please use the{' '}
                       <Link to="/get-help" className="text-primary underline hover:no-underline">Get Help Now</Link>{' '}
                       page for immediate support.
+                    </p>
+                  </div>
+                </div>
+              )}
+
+              {/* Safety note for addiction track */}
+              {isAddictionTrack(selectedTrack.name) && (
+                <div className="mb-4 p-4 bg-amber-500/10 border border-amber-500/30 rounded-lg flex items-start gap-3">
+                  <AlertTriangle className="h-5 w-5 text-amber-500 shrink-0 mt-0.5" />
+                  <div>
+                    <p className="text-sm text-foreground font-medium">Important Note</p>
+                    <p className="text-sm text-muted-foreground">
+                      This track supports self-help alongside recovery, not as a replacement for professional treatment. 
+                      Some addictions require medical supervision for safe withdrawal. If you need specialised support, 
+                      please seek help from a qualified provider or visit the{' '}
+                      <Link to="/get-help" className="text-primary underline hover:no-underline">Get Help</Link> page.
                     </p>
                   </div>
                 </div>
