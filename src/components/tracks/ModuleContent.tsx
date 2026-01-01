@@ -1,13 +1,32 @@
 import { useState } from 'react';
-import { Sparkles, Sun, Clock, Moon, Zap, Volume2, VolumeX, Pause, Play } from 'lucide-react';
+import { Sparkles, Sun, Clock, Moon, Zap, Volume2, Pause, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { LessonCard } from './LessonCard';
+
+interface Exercise {
+  name: string;
+  purpose: string;
+  instructions: string[];
+}
+
+interface Lesson {
+  number: number;
+  title: string;
+  content: string;
+  exercise: Exercise;
+}
+
+interface LessonsContent {
+  format: 'lessons';
+  lessons: Lesson[];
+}
 
 interface ModuleContentProps {
-  /** "Why this happens" - educational explanation */
-  whyThisHappens: string;
-  /** Today's action - MVA */
-  todaysAction: string;
+  /** "Why this happens" - educational explanation (legacy format) */
+  whyThisHappens?: string;
+  /** Today's action - MVA (legacy format) */
+  todaysAction?: string;
   /** Low energy alternative - always shown when available */
   lowEnergyOption?: string;
   /** Time anchor for the action */
@@ -28,15 +47,119 @@ const timeAnchorLabels: Record<string, string> = {
   anytime: 'Anytime',
 };
 
+// Check if content is in the new lessons format
+function isLessonsContent(content: string): LessonsContent | null {
+  try {
+    const parsed = JSON.parse(content);
+    if (parsed.format === 'lessons' && Array.isArray(parsed.lessons)) {
+      return parsed as LessonsContent;
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
 export function ModuleContent({
   whyThisHappens,
   todaysAction,
   lowEnergyOption,
   timeAnchor = 'anytime',
 }: ModuleContentProps) {
-  const TimeIcon = timeAnchorIcons[timeAnchor] || Zap;
+  const [currentLessonIndex, setCurrentLessonIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
   const [speechSupported] = useState(() => 'speechSynthesis' in window);
+
+  // Check if whyThisHappens contains lessons format JSON
+  const lessonsContent = whyThisHappens ? isLessonsContent(whyThisHappens) : null;
+
+  // If lessons format, render the multi-lesson UI
+  if (lessonsContent) {
+    const { lessons } = lessonsContent;
+    const currentLesson = lessons[currentLessonIndex];
+    const totalLessons = lessons.length;
+
+    const goToPrevious = () => {
+      if (currentLessonIndex > 0) {
+        setCurrentLessonIndex(currentLessonIndex - 1);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    };
+
+    const goToNext = () => {
+      if (currentLessonIndex < totalLessons - 1) {
+        setCurrentLessonIndex(currentLessonIndex + 1);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    };
+
+    return (
+      <div className="space-y-6">
+        {/* Progress indicator */}
+        <div className="flex items-center justify-between text-sm text-muted-foreground">
+          <span>Lesson {currentLessonIndex + 1} of {totalLessons}</span>
+          <div className="flex gap-1">
+            {lessons.map((_, idx) => (
+              <button
+                key={idx}
+                onClick={() => {
+                  setCurrentLessonIndex(idx);
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className={`w-2 h-2 rounded-full transition-colors ${
+                  idx === currentLessonIndex 
+                    ? 'bg-primary' 
+                    : idx < currentLessonIndex 
+                      ? 'bg-primary/50' 
+                      : 'bg-muted-foreground/30'
+                }`}
+                aria-label={`Go to lesson ${idx + 1}`}
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* Current lesson */}
+        <LessonCard
+          number={currentLesson.number}
+          title={currentLesson.title}
+          content={currentLesson.content}
+          exercise={currentLesson.exercise}
+        />
+
+        {/* Navigation */}
+        <div className="flex items-center justify-between pt-4 border-t border-border">
+          <Button
+            variant="ghost"
+            onClick={goToPrevious}
+            disabled={currentLessonIndex === 0}
+            className="gap-2"
+          >
+            <ChevronLeft className="h-4 w-4" />
+            Previous
+          </Button>
+          
+          <Button
+            variant="ghost"
+            onClick={goToNext}
+            disabled={currentLessonIndex === totalLessons - 1}
+            className="gap-2"
+          >
+            Next
+            <ChevronRight className="h-4 w-4" />
+          </Button>
+        </div>
+
+        {/* Supportive closing */}
+        <p className="text-center text-sm text-muted-foreground">
+          Take your time with each lesson.
+        </p>
+      </div>
+    );
+  }
+
+  // Legacy format: Education + Solution structure
+  const TimeIcon = timeAnchorIcons[timeAnchor] || Zap;
 
   const handleReadAloud = () => {
     if (!speechSupported) return;

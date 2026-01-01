@@ -9,3 +9,4 @@ export { AdaptivePacingBanner } from './AdaptivePacingBanner';
 export { TimeAnchorBadge } from './TimeAnchorBadge';
 export { ModuleContent } from './ModuleContent';
 export { TrackIntro } from './TrackIntro';
+export { LessonCard } from './LessonCard';
