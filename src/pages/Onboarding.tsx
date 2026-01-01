@@ -4,6 +4,7 @@ import { Heart, CheckCircle2, Globe, Shield, ArrowRight, ArrowLeft } from 'lucid
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
+import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useAuth } from '@/lib/auth';
@@ -47,6 +48,7 @@ export default function Onboarding() {
   const [step, setStep] = useState(1);
   const [eligibilityConfirmed, setEligibilityConfirmed] = useState(false);
   const [country, setCountry] = useState('');
+  const [nickname, setNickname] = useState('');
   const [detectedTimezone, setDetectedTimezone] = useState('');
   const [consent1, setConsent1] = useState(false);
   const [consent2, setConsent2] = useState(false);
@@ -87,7 +89,8 @@ export default function Onboarding() {
           eligibility_confirmed: true,
           onboarding_completed: true,
           country,
-          timezone: detectedTimezone
+          timezone: detectedTimezone,
+          nickname: nickname.trim() || null
         })
         .eq('id', user.id);
 
@@ -197,6 +200,19 @@ export default function Onboarding() {
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
+              <div className="space-y-2">
+                <Label>What should we call you?</Label>
+                <Input
+                  placeholder="Enter a nickname"
+                  value={nickname}
+                  onChange={(e) => setNickname(e.target.value)}
+                  maxLength={50}
+                />
+                <p className="text-xs text-muted-foreground">
+                  This is how you'll be greeted in the app.
+                </p>
+              </div>
+
               <div className="space-y-2">
                 <Label>Country</Label>
                 <Select value={country} onValueChange={setCountry}>
