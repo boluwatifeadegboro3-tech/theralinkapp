@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { Heart, ArrowRight, AlertTriangle, CheckCircle2 } from 'lucide-react';
+import { Heart, ArrowRight, AlertTriangle, CheckCircle2, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Slider } from '@/components/ui/slider';
@@ -19,6 +19,7 @@ export default function CheckIn() {
   const [reflection, setReflection] = useState('');
   const [loading, setLoading] = useState(false);
   const [showCrisisModal, setShowCrisisModal] = useState(false);
+  const [showSupportModal, setShowSupportModal] = useState(false);
   const [completed, setCompleted] = useState(false);
 
   const { user, loading: authLoading } = useAuth();
@@ -31,19 +32,15 @@ export default function CheckIn() {
     }
   }, [user, authLoading, navigate]);
 
-  const detectCrisis = () => {
-    const lowerReflection = reflection.toLowerCase();
-    const hasKeywords = CRISIS_KEYWORDS.some((kw) => lowerReflection.includes(kw));
-    const lowMood = mood[0] <= 3;
-    const highStress = stress[0] >= 8;
-    
-    return hasKeywords || lowMood || highStress;
-  };
-
   const handleSubmit = async () => {
     if (!user) return;
     
     setLoading(true);
+
+    const lowerReflection = reflection.toLowerCase();
+    const hasCrisisKeywords = CRISIS_KEYWORDS.some((kw) => lowerReflection.includes(kw));
+    const hasLowMood = mood[0] <= 3;
+    const hasHighStress = stress[0] >= 8;
 
     try {
       // Create check-in
@@ -60,17 +57,12 @@ export default function CheckIn() {
 
       if (checkInError) throw checkInError;
 
-      // Check for crisis indicators
-      const isCrisis = detectCrisis();
-
-      if (isCrisis) {
-        // Create risk flag
+      // Tier 2: True crisis (keywords detected) - create risk flag
+      if (hasCrisisKeywords) {
         let reason = [];
-        if (mood[0] <= 3) reason.push(`Low mood: ${mood[0]}/10`);
-        if (stress[0] >= 8) reason.push(`High stress: ${stress[0]}/10`);
-        if (CRISIS_KEYWORDS.some((kw) => reflection.toLowerCase().includes(kw))) {
-          reason.push('Crisis keywords detected in reflection');
-        }
+        if (hasLowMood) reason.push(`Low mood: ${mood[0]}/10`);
+        if (hasHighStress) reason.push(`High stress: ${stress[0]}/10`);
+        reason.push('Crisis keywords detected in reflection');
 
         await supabase
           .from('risk_flags')
@@ -81,7 +73,14 @@ export default function CheckIn() {
           });
 
         setShowCrisisModal(true);
-      } else {
+      } 
+      // Tier 1: Elevated concern (high stress/low mood without keywords)
+      else if (hasLowMood || hasHighStress) {
+        setShowSupportModal(true);
+        setCompleted(true);
+      } 
+      // Normal completion
+      else {
         setCompleted(true);
         toast({
           title: 'Check-in complete',
@@ -107,7 +106,7 @@ export default function CheckIn() {
     );
   }
 
-  if (completed) {
+  if (completed && !showSupportModal) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center p-4">
         <Card className="max-w-md w-full text-center animate-scale-in">
@@ -226,7 +225,45 @@ export default function CheckIn() {
         </Card>
       </div>
 
-      {/* Crisis Modal */}
+      {/* Support Modal - For elevated stress/low mood without crisis keywords */}
+      <Dialog open={showSupportModal} onOpenChange={setShowSupportModal}>
+        <DialogContent className="max-w-md">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2 text-primary">
+              <Sparkles className="h-5 w-5" />
+              We noticed you're going through a tough time
+            </DialogTitle>
+            <DialogDescription className="pt-4 text-foreground">
+              High stress and low mood are signals worth paying attention to. Here are some ways we can help:
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-3">
+            <Link to="/tracks" className="block">
+              <Button variant="hero" className="w-full justify-start h-auto py-3 px-4">
+                <div className="text-left">
+                  <div className="font-semibold">Explore Guided Tracks</div>
+                  <div className="text-xs opacity-80 font-normal">Learn practical skills for managing stress and mood</div>
+                </div>
+              </Button>
+            </Link>
+            <Link to="/get-help" className="block">
+              <Button variant="outline" className="w-full justify-start h-auto py-3 px-4">
+                <div className="text-left">
+                  <div className="font-semibold">Talk to Someone – Get Help</div>
+                  <div className="text-xs text-muted-foreground font-normal">Connect with crisis support if you need it</div>
+                </div>
+              </Button>
+            </Link>
+            <Link to="/dashboard" className="block">
+              <Button variant="ghost" className="w-full">
+                Continue to Dashboard
+              </Button>
+            </Link>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Crisis Modal - For true crisis (keywords detected) */}
       <Dialog open={showCrisisModal} onOpenChange={setShowCrisisModal}>
         <DialogContent className="max-w-md">
           <DialogHeader>
