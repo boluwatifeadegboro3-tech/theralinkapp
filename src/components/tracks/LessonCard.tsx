@@ -5,8 +5,8 @@ import { Card, CardContent } from '@/components/ui/card';
 
 interface Exercise {
   name: string;
-  purpose: string;
-  instructions: string[];
+  purpose?: string;
+  instructions: string[] | string;
 }
 
 interface LessonCardProps {
@@ -20,6 +20,11 @@ export function LessonCard({ number, title, content, exercise }: LessonCardProps
   const [isPlaying, setIsPlaying] = useState(false);
   const [speechSupported] = useState(() => 'speechSynthesis' in window);
 
+  // Normalize instructions to array
+  const normalizedInstructions = Array.isArray(exercise.instructions)
+    ? exercise.instructions
+    : exercise.instructions.split('\n').filter(line => line.trim());
+
   const handleReadAloud = () => {
     if (!speechSupported) return;
 
@@ -29,7 +34,7 @@ export function LessonCard({ number, title, content, exercise }: LessonCardProps
       return;
     }
 
-    const textToRead = `Lesson ${number}. ${title}. ${content}. Exercise: ${exercise.name}. Purpose: ${exercise.purpose}. ${exercise.instructions.join('. ')}`;
+    const textToRead = `Lesson ${number}. ${title}. ${content}. Exercise: ${exercise.name}. ${exercise.purpose ? `Purpose: ${exercise.purpose}. ` : ''}${normalizedInstructions.join('. ')}`;
     
     const utterance = new SpeechSynthesisUtterance(textToRead);
     utterance.rate = 0.9;
@@ -92,16 +97,18 @@ export function LessonCard({ number, title, content, exercise }: LessonCardProps
             </span>
           </div>
           
-          <p className="text-sm text-muted-foreground italic">
-            Purpose: {exercise.purpose}
-          </p>
+          {exercise.purpose && (
+            <p className="text-sm text-muted-foreground italic">
+              Purpose: {exercise.purpose}
+            </p>
+          )}
           
           <div className="space-y-2">
             <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
               Instructions
             </p>
             <ol className="list-decimal list-inside space-y-1.5">
-              {exercise.instructions.map((instruction, idx) => (
+              {normalizedInstructions.map((instruction, idx) => (
                 <li key={idx} className="text-sm text-foreground leading-relaxed">
                   {instruction}
                 </li>
