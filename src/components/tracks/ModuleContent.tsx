@@ -18,7 +18,7 @@ interface Lesson {
 }
 
 interface LessonsContent {
-  format: 'lessons';
+  format?: 'lessons';
   lessons: Lesson[];
 }
 
@@ -51,7 +51,7 @@ const timeAnchorLabels: Record<string, string> = {
 function isLessonsContent(content: string): LessonsContent | null {
   try {
     const parsed = JSON.parse(content);
-    if (parsed.format === 'lessons' && Array.isArray(parsed.lessons)) {
+    if (Array.isArray(parsed.lessons) && parsed.lessons.length > 0) {
       return parsed as LessonsContent;
     }
     return null;
