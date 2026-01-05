@@ -513,7 +513,7 @@ export default function Circles() {
         .from('moderation_logs')
         .insert({
           circle_id: reportingCircle,
-          moderator_user_id: user.id,
+          reporter_user_id: user.id,
           incident_type: reportType as any,
           notes: reportNotes
         });
