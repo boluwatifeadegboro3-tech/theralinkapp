@@ -7,7 +7,7 @@ import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { GetHelpButton } from '@/components/GetHelpButton';
 import { Footer } from '@/components/Footer';
-import { TrendChart, ContinueTrackCard, TrackRecommendations, generateRecommendations, FavoritesSection, TodaysPractice } from '@/components/dashboard';
+import { TrendChart, ContinueTrackCard, TrackRecommendations, generateRecommendations, FavoritesSection, TodaysPractice, WeeklyProgressSummary, PatternInsights, UpcomingCircleSession } from '@/components/dashboard';
 
 interface CheckIn {
   id: string;
@@ -15,6 +15,7 @@ interface CheckIn {
   stress_int: number;
   created_at: string;
   reflection_text?: string | null;
+  feeling_tags?: string[] | null;
 }
 
 interface Track {
@@ -38,6 +39,7 @@ interface TrackProgress {
 
 interface Completion {
   module_id: string;
+  completed_at?: string | null;
 }
 
 export default function Dashboard() {
@@ -51,6 +53,8 @@ export default function Dashboard() {
   const [activeTrackProgress, setActiveTrackProgress] = useState<TrackProgress | null>(null);
   const [hasRiskFlag, setHasRiskFlag] = useState(false);
   const [todayCheckedIn, setTodayCheckedIn] = useState(false);
+  const [modulesCompletedThisWeek, setModulesCompletedThisWeek] = useState(0);
+  const [modulesCompletedLastWeek, setModulesCompletedLastWeek] = useState(0);
 
   useEffect(() => {
     if (!authLoading && !user) {
@@ -131,11 +135,30 @@ export default function Dashboard() {
     // Fetch user's completions
     const { data: completionData } = await supabase
       .from('module_completions')
-      .select('module_id')
+      .select('module_id, completed_at')
       .eq('user_id', user!.id);
 
     if (completionData) {
       setCompletions(completionData);
+      
+      // Calculate weekly module completions
+      const sevenDaysAgoDate = new Date();
+      sevenDaysAgoDate.setDate(sevenDaysAgoDate.getDate() - 7);
+      const fourteenDaysAgoDate = new Date();
+      fourteenDaysAgoDate.setDate(fourteenDaysAgoDate.getDate() - 14);
+      
+      const thisWeekCompletions = completionData.filter(c => 
+        c.completed_at && new Date(c.completed_at) >= sevenDaysAgoDate
+      ).length;
+      
+      const lastWeekCompletions = completionData.filter(c => 
+        c.completed_at && 
+        new Date(c.completed_at) >= fourteenDaysAgoDate && 
+        new Date(c.completed_at) < sevenDaysAgoDate
+      ).length;
+      
+      setModulesCompletedThisWeek(thisWeekCompletions);
+      setModulesCompletedLastWeek(lastWeekCompletions);
     }
 
     // Fetch active track progress
@@ -304,9 +327,23 @@ export default function Dashboard() {
         )}
 
         {/* Secondary engagement row */}
-        <div className="grid md:grid-cols-2 gap-4 mb-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
           <FavoritesSection />
           <TodaysPractice />
+          <UpcomingCircleSession />
+        </div>
+
+        {/* Weekly Summary & Pattern Insights */}
+        <div className="grid md:grid-cols-2 gap-4 mb-6">
+          <WeeklyProgressSummary 
+            checkIns={checkIns}
+            previousWeekCheckIns={previousWeekCheckIns}
+            modulesCompletedThisWeek={modulesCompletedThisWeek}
+            modulesCompletedLastWeek={modulesCompletedLastWeek}
+          />
+          <div className="space-y-4">
+            <PatternInsights checkIns={checkIns} />
+          </div>
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">

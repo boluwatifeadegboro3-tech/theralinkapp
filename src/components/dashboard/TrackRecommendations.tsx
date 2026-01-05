@@ -1,11 +1,13 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Sparkles, ArrowRight } from 'lucide-react';
+import { Sparkles, ArrowRight, ChevronDown, ChevronUp, Info } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
-interface TrackRecommendation {
+export interface TrackRecommendation {
   id: string;
   name: string;
   reason: string;
+  explanation?: string;
 }
 
 interface TrackRecommendationsProps {
@@ -13,6 +15,8 @@ interface TrackRecommendationsProps {
 }
 
 export function TrackRecommendations({ recommendations }: TrackRecommendationsProps) {
+  const [expandedId, setExpandedId] = useState<string | null>(null);
+
   if (recommendations.length === 0) return null;
 
   return (
@@ -23,104 +27,221 @@ export function TrackRecommendations({ recommendations }: TrackRecommendationsPr
       </div>
       <div className="space-y-2">
         {recommendations.slice(0, 2).map((rec) => (
-          <Link
-            key={rec.id}
-            to="/tracks"
-            className="flex items-center justify-between p-3 rounded-lg bg-primary/5 border border-primary/20 hover:bg-primary/10 transition-colors group"
-          >
-            <div className="flex-1 min-w-0">
-              <p className="font-medium text-foreground text-sm truncate">{rec.name}</p>
-              <p className="text-xs text-muted-foreground truncate">{rec.reason}</p>
-            </div>
-            <ArrowRight className="h-4 w-4 text-primary shrink-0 group-hover:translate-x-1 transition-transform" />
-          </Link>
+          <div key={rec.id} className="rounded-lg bg-primary/5 border border-primary/20 overflow-hidden">
+            <Link
+              to="/tracks"
+              className="flex items-center justify-between p-3 hover:bg-primary/10 transition-colors group"
+            >
+              <div className="flex-1 min-w-0">
+                <p className="font-medium text-foreground text-sm truncate">{rec.name}</p>
+                <p className="text-xs text-muted-foreground truncate">{rec.reason}</p>
+              </div>
+              <ArrowRight className="h-4 w-4 text-primary shrink-0 group-hover:translate-x-1 transition-transform" />
+            </Link>
+            {rec.explanation && (
+              <button
+                onClick={(e) => {
+                  e.preventDefault();
+                  setExpandedId(expandedId === rec.id ? null : rec.id);
+                }}
+                className="w-full px-3 py-1.5 flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground border-t border-primary/10 transition-colors"
+              >
+                <Info className="h-3 w-3" />
+                <span>Why this recommendation?</span>
+                {expandedId === rec.id ? (
+                  <ChevronUp className="h-3 w-3 ml-auto" />
+                ) : (
+                  <ChevronDown className="h-3 w-3 ml-auto" />
+                )}
+              </button>
+            )}
+            {expandedId === rec.id && rec.explanation && (
+              <div className="px-3 pb-3 text-xs text-muted-foreground bg-primary/5 border-t border-primary/10">
+                {rec.explanation}
+              </div>
+            )}
+          </div>
         ))}
       </div>
     </div>
   );
 }
 
-// Helper function to generate recommendations based on check-in data
+// Types for the recommendation engine
+interface CheckInData {
+  mood_int: number;
+  stress_int: number;
+  feeling_tags?: string[] | null;
+}
+
+interface TrackData {
+  id: string;
+  name: string;
+  description: string;
+}
+
+interface CompletedTrack {
+  trackId: string;
+  trackName: string;
+}
+
+// Enhanced helper function to generate recommendations based on check-in data
 export function generateRecommendations(
   avgMood: number,
   avgStress: number,
-  tracks: Array<{ id: string; name: string; description: string }>
+  tracks: TrackData[],
+  options?: {
+    recentCheckIns?: CheckInData[];
+    completedTracks?: CompletedTrack[];
+    moodTrend?: 'improving' | 'declining' | 'stable';
+  }
 ): TrackRecommendation[] {
   const recommendations: TrackRecommendation[] = [];
+  const { recentCheckIns = [], completedTracks = [], moodTrend } = options || {};
 
-  // High stress recommendations
-  if (avgStress >= 6) {
-    const anxietyTrack = tracks.find((t) =>
-      t.name.toLowerCase().includes('anxiety')
-    );
-    const burnoutTrack = tracks.find((t) =>
-      t.name.toLowerCase().includes('burnout')
-    );
+  // Analyze feeling tags frequency
+  const tagCounts: Record<string, number> = {};
+  recentCheckIns.forEach(c => {
+    c.feeling_tags?.forEach(tag => {
+      tagCounts[tag.toLowerCase()] = (tagCounts[tag.toLowerCase()] || 0) + 1;
+    });
+  });
 
-    if (anxietyTrack) {
+  // Check for frequent anxiety-related tags
+  const anxietyTags = ['anxious', 'worried', 'nervous', 'overwhelmed', 'stressed'];
+  const anxietyCount = anxietyTags.reduce((sum, tag) => sum + (tagCounts[tag] || 0), 0);
+  
+  if (anxietyCount >= 2) {
+    const anxietyTrack = tracks.find(t => t.name.toLowerCase().includes('anxiety'));
+    if (anxietyTrack && !completedTracks.some(c => c.trackId === anxietyTrack.id)) {
       recommendations.push({
         id: anxietyTrack.id,
         name: anxietyTrack.name,
-        reason: 'Based on your elevated stress levels',
+        reason: 'Based on recurring anxious feelings',
+        explanation: `We noticed anxiety-related feelings in ${anxietyCount} of your recent check-ins. This track teaches practical techniques to manage worry and find calm.`,
       });
     }
-    if (burnoutTrack) {
+  }
+
+  // Check for loneliness/isolation tags
+  const lonelyTags = ['lonely', 'isolated', 'disconnected'];
+  const lonelyCount = lonelyTags.reduce((sum, tag) => sum + (tagCounts[tag] || 0), 0);
+  
+  if (lonelyCount >= 2 && recommendations.length < 2) {
+    const lonelinessTrack = tracks.find(t => t.name.toLowerCase().includes('loneliness'));
+    if (lonelinessTrack && !completedTracks.some(c => c.trackId === lonelinessTrack.id)) {
+      recommendations.push({
+        id: lonelinessTrack.id,
+        name: lonelinessTrack.name,
+        reason: 'To build connection and confidence',
+        explanation: 'Feelings of loneliness have come up in your check-ins. This track helps build social confidence and meaningful connections.',
+      });
+    }
+  }
+
+  // Declining mood trend
+  if (moodTrend === 'declining' && recommendations.length < 2) {
+    const moodTrack = tracks.find(t => 
+      t.name.toLowerCase().includes('mood') || t.name.toLowerCase().includes('depression')
+    );
+    if (moodTrack && !completedTracks.some(c => c.trackId === moodTrack.id)) {
+      recommendations.push({
+        id: moodTrack.id,
+        name: moodTrack.name,
+        reason: 'Your mood has been trending down',
+        explanation: 'We noticed your mood scores have been declining over the past week. This track offers evidence-based strategies to lift your mood.',
+      });
+    }
+  }
+
+  // High stress recommendations
+  if (avgStress >= 6 && recommendations.length < 2) {
+    const burnoutTrack = tracks.find(t => t.name.toLowerCase().includes('burnout'));
+    if (burnoutTrack && !completedTracks.some(c => c.trackId === burnoutTrack.id)) {
       recommendations.push({
         id: burnoutTrack.id,
         name: burnoutTrack.name,
-        reason: 'May help with ongoing stress',
+        reason: 'Based on your elevated stress levels',
+        explanation: `Your average stress level is ${avgStress.toFixed(1)}/10. This track helps identify burnout patterns and build sustainable energy.`,
       });
     }
   }
 
   // Low mood recommendations
-  if (avgMood <= 5) {
-    const moodTrack = tracks.find(
-      (t) =>
-        t.name.toLowerCase().includes('mood') ||
-        t.name.toLowerCase().includes('depression')
+  if (avgMood <= 5 && recommendations.length < 2) {
+    const moodTrack = tracks.find(t =>
+      t.name.toLowerCase().includes('mood') || t.name.toLowerCase().includes('depression')
     );
-    const selfWorthTrack = tracks.find((t) =>
-      t.name.toLowerCase().includes('self-worth')
-    );
-
-    if (moodTrack && !recommendations.find((r) => r.id === moodTrack.id)) {
+    if (moodTrack && !recommendations.find(r => r.id === moodTrack.id)) {
       recommendations.push({
         id: moodTrack.id,
         name: moodTrack.name,
         reason: 'Based on your recent mood patterns',
+        explanation: `Your average mood is ${avgMood.toFixed(1)}/10. This track offers gentle, practical steps to improve how you feel day-to-day.`,
       });
     }
-    if (selfWorthTrack && !recommendations.find((r) => r.id === selfWorthTrack.id)) {
-      recommendations.push({
-        id: selfWorthTrack.id,
-        name: selfWorthTrack.name,
-        reason: 'May support your wellbeing',
-      });
+  }
+
+  // Suggest next track after completing one
+  if (completedTracks.length > 0 && recommendations.length < 2) {
+    const lastCompleted = completedTracks[completedTracks.length - 1];
+    
+    // Related track suggestions based on completed tracks
+    const relatedMap: Record<string, string[]> = {
+      'anxiety': ['overthinking', 'emotional regulation'],
+      'overthinking': ['anxiety', 'focus'],
+      'depression': ['self-worth', 'loneliness'],
+      'burnout': ['focus', 'emotional regulation'],
+      'loneliness': ['self-worth', 'relationship'],
+      'emotional regulation': ['conflict', 'anxiety'],
+    };
+
+    for (const [pattern, related] of Object.entries(relatedMap)) {
+      if (lastCompleted.trackName.toLowerCase().includes(pattern)) {
+        for (const relatedPattern of related) {
+          const relatedTrack = tracks.find(t => 
+            t.name.toLowerCase().includes(relatedPattern) &&
+            !completedTracks.some(c => c.trackId === t.id) &&
+            !recommendations.some(r => r.id === t.id)
+          );
+          if (relatedTrack && recommendations.length < 2) {
+            recommendations.push({
+              id: relatedTrack.id,
+              name: relatedTrack.name,
+              reason: `Great next step after ${lastCompleted.trackName}`,
+              explanation: `Since you completed ${lastCompleted.trackName}, this related track can help you build on that foundation.`,
+            });
+            break;
+          }
+        }
+        break;
+      }
     }
   }
 
   // If no specific recommendations, suggest general ones
   if (recommendations.length === 0) {
-    const emotionalRegTrack = tracks.find((t) =>
+    const emotionalRegTrack = tracks.find(t =>
       t.name.toLowerCase().includes('emotional regulation')
     );
-    const overthinkingTrack = tracks.find((t) =>
+    const overthinkingTrack = tracks.find(t =>
       t.name.toLowerCase().includes('overthinking')
     );
 
-    if (emotionalRegTrack) {
+    if (emotionalRegTrack && !completedTracks.some(c => c.trackId === emotionalRegTrack.id)) {
       recommendations.push({
         id: emotionalRegTrack.id,
         name: emotionalRegTrack.name,
         reason: 'Build emotional awareness',
+        explanation: 'Emotional regulation is a foundational skill that helps with many aspects of mental wellness.',
       });
     }
-    if (overthinkingTrack) {
+    if (overthinkingTrack && !completedTracks.some(c => c.trackId === overthinkingTrack.id)) {
       recommendations.push({
         id: overthinkingTrack.id,
         name: overthinkingTrack.name,
         reason: 'Quiet racing thoughts',
+        explanation: 'Many people struggle with overthinking. This track teaches practical techniques to calm your mind.',
       });
     }
   }
