@@ -1,11 +1,25 @@
+import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { CheckCircle2, RotateCcw, ArrowRight, Users } from 'lucide-react';
+import { CheckCircle2, RotateCcw, ArrowRight, Users, Calendar, Clock } from 'lucide-react';
+import { supabase } from '@/integrations/supabase/client';
+import { getRelatedCircleTopics, getCircleTopicLabel } from '@/lib/trackCircleMapping';
 
 interface Track {
   id: string;
   name: string;
   description?: string;
+}
+
+interface Circle {
+  id: string;
+  title: string;
+  topic: string;
+  day_of_week: number | null;
+  start_time: string | null;
+  circle_label: string | null;
+  current_members: number;
+  max_size: number | null;
 }
 
 interface TrackCompletionScreenProps {
@@ -25,6 +39,63 @@ export function TrackCompletionScreen({
   onJoinCircle,
   onClose,
 }: TrackCompletionScreenProps) {
+  const [relatedCircle, setRelatedCircle] = useState<Circle | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetchRelatedCircle();
+  }, [completedTrack.name]);
+
+  const fetchRelatedCircle = async () => {
+    try {
+      const relatedTopics = getRelatedCircleTopics(completedTrack.name);
+      
+      if (relatedTopics.length > 0) {
+        // Find circles matching any of the related topics
+        const { data: circles } = await supabase
+          .from('circles')
+          .select('id, title, topic, day_of_week, start_time, circle_label, max_size')
+          .in('topic', relatedTopics)
+          .limit(1);
+
+        if (circles && circles.length > 0) {
+          // Get member count
+          const { count } = await supabase
+            .from('circle_members')
+            .select('*', { count: 'exact', head: true })
+            .eq('circle_id', circles[0].id)
+            .eq('status', 'active');
+
+          setRelatedCircle({
+            ...circles[0],
+            current_members: count || 0,
+          });
+        }
+      }
+    } catch (error) {
+      console.error('Error fetching related circle:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+  const formatCircleTime = (circle: Circle) => {
+    if (circle.day_of_week === null || !circle.start_time) return null;
+    
+    const timeStr = new Date(`2000-01-01T${circle.start_time}`).toLocaleTimeString([], {
+      hour: 'numeric',
+      minute: '2-digit',
+    });
+    
+    return `${dayNames[circle.day_of_week]}s at ${timeStr}`;
+  };
+
+  const spotsLeft = relatedCircle 
+    ? (relatedCircle.max_size || 10) - relatedCircle.current_members 
+    : 0;
+
   return (
     <div className="min-h-screen bg-background flex items-center justify-center p-4">
       <Card className="max-w-md w-full animate-scale-in">
@@ -73,17 +144,47 @@ export function TrackCompletionScreen({
               </Button>
             )}
 
-            <Button
-              variant="ghost"
-              className="w-full h-auto py-4 flex items-center gap-3 justify-start"
-              onClick={onJoinCircle}
-            >
-              <Users className="h-5 w-5 text-muted-foreground" />
-              <div className="text-left">
-                <p className="font-medium">Join a related peer circle</p>
-                <p className="text-sm text-muted-foreground">Connect with others (optional)</p>
-              </div>
-            </Button>
+            {/* Enhanced Circle Suggestion with related circle info */}
+            {relatedCircle ? (
+              <Button
+                variant="outline"
+                className="w-full h-auto py-4 flex items-center gap-3 justify-start border-primary/20 hover:border-primary/40 hover:bg-primary/5"
+                onClick={onJoinCircle}
+              >
+                <Users className="h-5 w-5 text-primary" />
+                <div className="text-left flex-1">
+                  <p className="font-medium">Join {relatedCircle.title}</p>
+                  <div className="flex items-center gap-2 text-xs text-muted-foreground mt-0.5">
+                    {relatedCircle.circle_label && (
+                      <span className="px-1.5 py-0.5 rounded bg-muted">
+                        Circle {relatedCircle.circle_label}
+                      </span>
+                    )}
+                    {formatCircleTime(relatedCircle) && (
+                      <span className="flex items-center gap-1">
+                        <Calendar className="h-3 w-3" />
+                        {formatCircleTime(relatedCircle)}
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-xs text-primary mt-1">
+                    {spotsLeft > 0 ? `${spotsLeft} spots available` : 'Join waitlist'}
+                  </p>
+                </div>
+              </Button>
+            ) : !loading && (
+              <Button
+                variant="ghost"
+                className="w-full h-auto py-4 flex items-center gap-3 justify-start"
+                onClick={onJoinCircle}
+              >
+                <Users className="h-5 w-5 text-muted-foreground" />
+                <div className="text-left">
+                  <p className="font-medium">Join a related peer circle</p>
+                  <p className="text-sm text-muted-foreground">Connect with others (optional)</p>
+                </div>
+              </Button>
+            )}
           </div>
 
           <Button variant="ghost" className="w-full" onClick={onClose}>
