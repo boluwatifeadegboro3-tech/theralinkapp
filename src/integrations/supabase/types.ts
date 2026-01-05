@@ -53,6 +53,36 @@ export type Database = {
         }
         Relationships: []
       }
+      audit_logs: {
+        Row: {
+          accessed_at: string | null
+          details: Json | null
+          id: string
+          operation: string
+          record_id: string | null
+          table_name: string
+          user_id: string | null
+        }
+        Insert: {
+          accessed_at?: string | null
+          details?: Json | null
+          id?: string
+          operation: string
+          record_id?: string | null
+          table_name: string
+          user_id?: string | null
+        }
+        Update: {
+          accessed_at?: string | null
+          details?: Json | null
+          id?: string
+          operation?: string
+          record_id?: string | null
+          table_name?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
       check_ins: {
         Row: {
           created_at: string | null
@@ -212,6 +242,7 @@ export type Database = {
           incident_type: Database["public"]["Enums"]["incident_type"]
           moderator_user_id: string | null
           notes: string | null
+          reporter_user_id: string | null
           user_id: string | null
         }
         Insert: {
@@ -221,6 +252,7 @@ export type Database = {
           incident_type: Database["public"]["Enums"]["incident_type"]
           moderator_user_id?: string | null
           notes?: string | null
+          reporter_user_id?: string | null
           user_id?: string | null
         }
         Update: {
@@ -230,6 +262,7 @@ export type Database = {
           incident_type?: Database["public"]["Enums"]["incident_type"]
           moderator_user_id?: string | null
           notes?: string | null
+          reporter_user_id?: string | null
           user_id?: string | null
         }
         Relationships: [
@@ -675,6 +708,14 @@ export type Database = {
           _role: Database["public"]["Enums"]["app_role"]
           _user_id: string
         }
+        Returns: boolean
+      }
+      is_circle_moderator: {
+        Args: { _circle_id: string; _user_id: string }
+        Returns: boolean
+      }
+      moderator_can_view_profile: {
+        Args: { _moderator_id: string; _profile_id: string }
         Returns: boolean
       }
     }
