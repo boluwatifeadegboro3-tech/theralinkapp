@@ -1,0 +1,115 @@
+import { useState } from 'react';
+import { Bookmark, BookmarkCheck, Loader2 } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { supabase } from '@/integrations/supabase/client';
+import { useAuth } from '@/lib/auth';
+import { cn } from '@/lib/utils';
+import { useToast } from '@/hooks/use-toast';
+
+interface BookmarkButtonProps {
+  moduleId: string;
+  isBookmarked: boolean;
+  onToggle: (isBookmarked: boolean) => void;
+  variant?: 'icon' | 'button';
+  className?: string;
+}
+
+export function BookmarkButton({
+  moduleId,
+  isBookmarked,
+  onToggle,
+  variant = 'icon',
+  className,
+}: BookmarkButtonProps) {
+  const [isLoading, setIsLoading] = useState(false);
+  const { user } = useAuth();
+  const { toast } = useToast();
+
+  const handleToggle = async () => {
+    if (!user || isLoading) return;
+
+    setIsLoading(true);
+    
+    try {
+      if (isBookmarked) {
+        // Remove bookmark
+        await supabase
+          .from('user_module_bookmarks')
+          .delete()
+          .eq('user_id', user.id)
+          .eq('module_id', moduleId);
+        
+        onToggle(false);
+        toast({
+          description: 'Removed from favorites',
+          duration: 2000,
+        });
+      } else {
+        // Add bookmark
+        await supabase
+          .from('user_module_bookmarks')
+          .insert({
+            user_id: user.id,
+            module_id: moduleId,
+          });
+        
+        onToggle(true);
+        toast({
+          description: 'Added to favorites',
+          duration: 2000,
+        });
+      }
+    } catch (error) {
+      toast({
+        title: 'Error',
+        description: 'Something went wrong. Please try again.',
+        variant: 'destructive',
+      });
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  if (variant === 'button') {
+    return (
+      <Button
+        variant="ghost"
+        size="sm"
+        onClick={handleToggle}
+        disabled={isLoading}
+        className={cn('gap-2', className)}
+      >
+        {isLoading ? (
+          <Loader2 className="h-4 w-4 animate-spin" />
+        ) : isBookmarked ? (
+          <BookmarkCheck className="h-4 w-4 text-primary" />
+        ) : (
+          <Bookmark className="h-4 w-4" />
+        )}
+        <span>{isBookmarked ? 'Saved' : 'Save'}</span>
+      </Button>
+    );
+  }
+
+  return (
+    <button
+      onClick={handleToggle}
+      disabled={isLoading}
+      className={cn(
+        'p-2 rounded-full transition-all duration-200',
+        'hover:bg-muted focus:outline-none focus:ring-2 focus:ring-primary/20',
+        isBookmarked && 'text-primary',
+        className
+      )}
+      aria-label={isBookmarked ? 'Remove from favorites' : 'Add to favorites'}
+    >
+      {isLoading ? (
+        <Loader2 className="h-5 w-5 animate-spin" />
+      ) : isBookmarked ? (
+        <BookmarkCheck className="h-5 w-5 fill-current" />
+      ) : (
+        <Bookmark className="h-5 w-5" />
+      )}
+    </button>
+  );
+}

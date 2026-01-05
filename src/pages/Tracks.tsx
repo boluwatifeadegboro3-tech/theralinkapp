@@ -3,7 +3,6 @@ import { useNavigate, Link } from 'react-router-dom';
 import { Heart, BookOpen, Brain, Users, HeartHandshake, ChevronRight, CheckCircle2, Lock, ArrowLeft, AlertTriangle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Progress } from '@/components/ui/progress';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { GetHelpButton } from '@/components/GetHelpButton';
@@ -19,6 +18,9 @@ import {
   WeeklyIntegrationPrompt,
   ModuleContent,
   TrackIntro,
+  TrackProgressBar,
+  MilestoneModal,
+  BookmarkButton,
 } from '@/components/tracks';
 
 interface Track {
@@ -110,6 +112,9 @@ export default function Tracks() {
   const [trackProgress, setTrackProgress] = useState<TrackProgress | null>(null);
   const [helpfulActions, setHelpfulActions] = useState<string[]>([]);
   const [showWeeklyPrompt, setShowWeeklyPrompt] = useState(false);
+  const [bookmarkedModules, setBookmarkedModules] = useState<Set<string>>(new Set());
+  const [milestoneToShow, setMilestoneToShow] = useState<25 | 50 | 75 | 100 | null>(null);
+  const [previousProgress, setPreviousProgress] = useState<number>(0);
   
   // View state
   const [viewState, setViewState] = useState<ViewState>('tracks-list');
@@ -166,6 +171,16 @@ export default function Tracks() {
       .limit(1);
 
     setHasRiskFlag(flagData && flagData.length > 0);
+
+    // Fetch user's bookmarks
+    const { data: bookmarkData } = await supabase
+      .from('user_module_bookmarks')
+      .select('module_id')
+      .eq('user_id', user!.id);
+
+    if (bookmarkData) {
+      setBookmarkedModules(new Set(bookmarkData.map(b => b.module_id)));
+    }
   };
 
   const checkWeeklyIntegration = async () => {
@@ -288,7 +303,14 @@ export default function Tracks() {
   };
 
   const handleCompleteModule = async (moduleId: string) => {
-    if (!user) return;
+    if (!user || !selectedModule) return;
+
+    // Calculate progress before completion
+    const trackModules = getTrackModules(selectedModule.track_id);
+    const oldCompletedCount = trackModules.filter(m => 
+      completions.some(c => c.module_id === m.id)
+    ).length;
+    const oldProgress = Math.round((oldCompletedCount / trackModules.length) * 100);
 
     await supabase
       .from('module_completions')
@@ -301,10 +323,19 @@ export default function Tracks() {
     setCompletions(newCompletions);
 
     // Check if this completes the track
-    const trackModules = getTrackModules(selectedModule!.track_id);
     const completedCount = trackModules.filter(m => 
       newCompletions.some(c => c.module_id === m.id)
     ).length;
+    const newProgress = Math.round((completedCount / trackModules.length) * 100);
+
+    // Check for milestone achievements
+    const milestones = [25, 50, 75, 100] as const;
+    for (const milestone of milestones) {
+      if (oldProgress < milestone && newProgress >= milestone) {
+        setMilestoneToShow(milestone);
+        break;
+      }
+    }
 
     if (completedCount === trackModules.length) {
       // Track completed!
@@ -452,6 +483,14 @@ export default function Tracks() {
     );
   }
 
+  // Calculate track info for milestone modal
+  const getMilestoneTrackInfo = () => {
+    if (!selectedTrack) return { completedModules: 0, totalModules: 0 };
+    const trackModules = getTrackModules(selectedTrack.id);
+    const completedCount = trackModules.filter(m => isModuleCompleted(m.id)).length;
+    return { completedModules: completedCount, totalModules: trackModules.length };
+  };
+
   // Weekly Integration Prompt (overlay)
   if (showWeeklyPrompt && viewState === 'tracks-list') {
     return (
@@ -563,9 +602,26 @@ export default function Tracks() {
                   <span>•</span>
                   <span>Module {currentIndex + 1} of {trackModules.length}</span>
                 </div>
-                {selectedModule.time_anchor && (
-                  <TimeAnchorBadge anchor={selectedModule.time_anchor} />
-                )}
+                <div className="flex items-center gap-2">
+                  {selectedModule.time_anchor && (
+                    <TimeAnchorBadge anchor={selectedModule.time_anchor} />
+                  )}
+                  <BookmarkButton
+                    moduleId={selectedModule.id}
+                    isBookmarked={bookmarkedModules.has(selectedModule.id)}
+                    onToggle={(isBookmarked) => {
+                      setBookmarkedModules(prev => {
+                        const newSet = new Set(prev);
+                        if (isBookmarked) {
+                          newSet.add(selectedModule.id);
+                        } else {
+                          newSet.delete(selectedModule.id);
+                        }
+                        return newSet;
+                      });
+                    }}
+                  />
+                </div>
               </div>
               <CardTitle className="text-2xl">{selectedModule.title}</CardTitle>
             </CardHeader>
@@ -707,12 +763,13 @@ export default function Tracks() {
                 </div>
               )}
 
-              <div className="flex items-center gap-3">
-                <Progress value={getTrackProgress(selectedTrack.id)} className="flex-1" />
-                <span className="text-sm font-medium text-foreground">
-                  {getTrackProgress(selectedTrack.id)}%
-                </span>
-              </div>
+              <TrackProgressBar 
+                progress={getTrackProgress(selectedTrack.id)} 
+                totalModules={trackModules.length}
+                completedModules={trackModules.filter(m => isModuleCompleted(m.id)).length}
+                showLabel
+                size="md"
+              />
             </div>
 
             <div className="space-y-3">
@@ -825,7 +882,12 @@ export default function Tracks() {
                         {track.description}
                       </p>
                       <div className="flex items-center gap-3">
-                        <Progress value={progress} className="flex-1 max-w-32" />
+                        <TrackProgressBar 
+                          progress={progress} 
+                          showMilestones={false}
+                          size="sm" 
+                          className="flex-1 max-w-32" 
+                        />
                         <span className="text-xs text-muted-foreground">
                           {progress}% • {moduleCount} modules
                         </span>
@@ -842,6 +904,17 @@ export default function Tracks() {
 
       <GetHelpButton fixed />
       <Footer />
+
+      {/* Milestone Modal */}
+      {milestoneToShow && selectedTrack && (
+        <MilestoneModal
+          milestone={milestoneToShow}
+          trackName={selectedTrack.name}
+          completedModules={getMilestoneTrackInfo().completedModules}
+          totalModules={getMilestoneTrackInfo().totalModules}
+          onClose={() => setMilestoneToShow(null)}
+        />
+      )}
     </div>
   );
 }
