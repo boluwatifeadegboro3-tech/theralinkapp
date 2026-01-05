@@ -584,6 +584,48 @@ export type Database = {
           },
         ]
       }
+      user_preferences: {
+        Row: {
+          checkin_reminder_enabled: boolean | null
+          checkin_reminder_time: string | null
+          created_at: string | null
+          default_capacity_level: string | null
+          email_circle_reminders: boolean | null
+          email_progress_milestones: boolean | null
+          email_weekly_summary: boolean | null
+          id: string
+          theme: string | null
+          updated_at: string | null
+          user_id: string
+        }
+        Insert: {
+          checkin_reminder_enabled?: boolean | null
+          checkin_reminder_time?: string | null
+          created_at?: string | null
+          default_capacity_level?: string | null
+          email_circle_reminders?: boolean | null
+          email_progress_milestones?: boolean | null
+          email_weekly_summary?: boolean | null
+          id?: string
+          theme?: string | null
+          updated_at?: string | null
+          user_id: string
+        }
+        Update: {
+          checkin_reminder_enabled?: boolean | null
+          checkin_reminder_time?: string | null
+          created_at?: string | null
+          default_capacity_level?: string | null
+          email_circle_reminders?: boolean | null
+          email_progress_milestones?: boolean | null
+          email_weekly_summary?: boolean | null
+          id?: string
+          theme?: string | null
+          updated_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           id: string
