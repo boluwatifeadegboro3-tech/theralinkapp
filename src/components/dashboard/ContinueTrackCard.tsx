@@ -9,6 +9,7 @@ interface ContinueTrackCardProps {
   trackId: string;
   currentModuleTitle: string;
   currentModuleIndex: number;
+  currentModuleId: string;
   totalModules: number;
   progress: number;
 }
@@ -18,6 +19,7 @@ export function ContinueTrackCard({
   trackId,
   currentModuleTitle,
   currentModuleIndex,
+  currentModuleId,
   totalModules,
   progress,
 }: ContinueTrackCardProps) {
@@ -43,7 +45,7 @@ export function ContinueTrackCard({
                 size="sm"
               />
             </div>
-            <Link to={`/tracks`}>
+            <Link to={`/tracks?trackId=${trackId}&moduleId=${currentModuleId}`}>
               <Button variant="hero" size="sm" className="w-full sm:w-auto">
                 Continue
                 <ArrowRight className="h-4 w-4" />

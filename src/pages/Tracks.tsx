@@ -1,5 +1,5 @@
 import { useEffect, useState, useCallback } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, Link, useSearchParams } from 'react-router-dom';
 import { Heart, BookOpen, Brain, Users, HeartHandshake, ChevronRight, CheckCircle2, Lock, ArrowLeft, AlertTriangle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -122,6 +122,7 @@ export default function Tracks() {
 
   const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
 
   useEffect(() => {
     if (!authLoading && !user) {
@@ -135,6 +136,29 @@ export default function Tracks() {
       checkWeeklyIntegration();
     }
   }, [user]);
+
+  // Handle deep linking from dashboard "Continue" button
+  useEffect(() => {
+    const trackId = searchParams.get('trackId');
+    const moduleId = searchParams.get('moduleId');
+    
+    if (trackId && moduleId && tracks.length > 0 && modules.length > 0) {
+      const track = tracks.find(t => t.id === trackId);
+      const module = modules.find(m => m.id === moduleId);
+      
+      if (track && module) {
+        // Clear URL params to prevent re-triggering
+        setSearchParams({});
+        
+        // Navigate directly to the module
+        setSelectedTrack(track);
+        fetchTrackProgress(track.id);
+        fetchHelpfulActions(track.id);
+        setSelectedModule(module);
+        setViewState('module-view');
+      }
+    }
+  }, [tracks, modules, searchParams]);
 
   const fetchData = async () => {
     // Fetch tracks
