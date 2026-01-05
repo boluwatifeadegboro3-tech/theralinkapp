@@ -213,6 +213,7 @@ export default function Dashboard() {
       trackId: track.id,
       currentModuleTitle: nextModule.title,
       currentModuleIndex: currentIndex,
+      currentModuleId: nextModule.id,
       totalModules: trackModules.length,
       progress,
     };
