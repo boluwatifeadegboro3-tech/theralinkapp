@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, BookOpen, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, BookOpen } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { Progress } from '@/components/ui/progress';
+import { TrackProgressBar } from '@/components/tracks/TrackProgressBar';
 
 interface ContinueTrackCardProps {
   trackName: string;
@@ -34,11 +34,14 @@ export function ContinueTrackCard({
             <p className="text-sm text-muted-foreground mb-3">
               Up next: <span className="text-foreground">{currentModuleTitle}</span>
             </p>
-            <div className="flex items-center gap-3 mb-4">
-              <Progress value={progress} className="flex-1" />
-              <span className="text-xs text-muted-foreground whitespace-nowrap">
-                {currentModuleIndex} of {totalModules}
-              </span>
+            <div className="mb-4">
+              <TrackProgressBar 
+                progress={progress} 
+                totalModules={totalModules}
+                completedModules={currentModuleIndex - 1}
+                showLabel
+                size="sm"
+              />
             </div>
             <Link to={`/tracks`}>
               <Button variant="hero" size="sm" className="w-full sm:w-auto">

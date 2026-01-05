@@ -7,7 +7,7 @@ import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { GetHelpButton } from '@/components/GetHelpButton';
 import { Footer } from '@/components/Footer';
-import { TrendChart, ContinueTrackCard, TrackRecommendations, generateRecommendations } from '@/components/dashboard';
+import { TrendChart, ContinueTrackCard, TrackRecommendations, generateRecommendations, FavoritesSection, TodaysPractice } from '@/components/dashboard';
 
 interface CheckIn {
   id: string;
@@ -302,6 +302,12 @@ export default function Dashboard() {
             <ContinueTrackCard {...activeTrackInfo} />
           </div>
         )}
+
+        {/* Secondary engagement row */}
+        <div className="grid md:grid-cols-2 gap-4 mb-6">
+          <FavoritesSection />
+          <TodaysPractice />
+        </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {/* Daily Check-in Card */}
