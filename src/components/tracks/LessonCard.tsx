@@ -45,8 +45,9 @@ export function LessonCard({ number, title, content, exercise }: LessonCardProps
     setIsPlaying(true);
   };
 
-  // Split content into paragraphs
-  const paragraphs = content.split('\n\n').filter(p => p.trim());
+  // Split content into paragraphs - handle non-string content
+  const contentStr = typeof content === 'string' ? content : String(content || '');
+  const paragraphs = contentStr.split('\n\n').filter(p => p.trim());
 
   return (
     <div className="space-y-4">
