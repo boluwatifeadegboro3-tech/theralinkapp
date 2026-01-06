@@ -81,7 +81,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   const checkSubscription = useCallback(async () => {
-    if (!session) {
+    // Get fresh session to avoid stale token issues
+    const { data: { session: currentSession } } = await supabase.auth.getSession();
+    
+    if (!currentSession?.access_token) {
       setSubscription({
         isSubscribed: false,
         productId: null,
@@ -96,7 +99,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     try {
       const { data, error } = await supabase.functions.invoke('check-subscription', {
         headers: {
-          Authorization: `Bearer ${session.access_token}`,
+          Authorization: `Bearer ${currentSession.access_token}`,
         },
       });
 
@@ -116,7 +119,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       console.error('Error checking subscription:', error);
       setSubscription(prev => ({ ...prev, isLoading: false }));
     }
-  }, [session]);
+  }, []);
 
   const createCheckout = useCallback(async () => {
     if (!session) {
