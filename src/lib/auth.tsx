@@ -212,12 +212,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => authSubscription.unsubscribe();
   }, []);
 
-  // Check subscription when session changes
+  // Check subscription when session changes (only after initial loading is complete)
   useEffect(() => {
-    if (session) {
+    if (session && !loading) {
       checkSubscription();
     }
-  }, [session, checkSubscription]);
+  }, [session, loading, checkSubscription]);
 
   // Periodically refresh subscription status (every 60 seconds)
   useEffect(() => {
