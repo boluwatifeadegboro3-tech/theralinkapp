@@ -1,10 +1,27 @@
-import { Heart } from 'lucide-react';
+import { Heart, Lock, Calendar, ThumbsUp, Smile } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 export function Footer() {
+  const reassurances = [
+    { icon: Lock, text: "Private and secure" },
+    { icon: Calendar, text: "Cancel anytime" },
+    { icon: ThumbsUp, text: "No judgment" },
+    { icon: Smile, text: "No pressure" },
+  ];
+
   return (
     <footer className="border-t border-border bg-card py-8 mt-auto">
       <div className="container mx-auto px-4">
+        {/* Reassurance badges */}
+        <div className="flex flex-wrap justify-center gap-4 mb-6">
+          {reassurances.map((item) => (
+            <div key={item.text} className="flex items-center gap-2 text-sm text-muted-foreground">
+              <item.icon className="h-4 w-4 text-primary" />
+              <span>{item.text}</span>
+            </div>
+          ))}
+        </div>
+
         <div className="flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <Heart className="h-5 w-5 text-primary" />

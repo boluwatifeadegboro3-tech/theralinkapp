@@ -56,6 +56,9 @@ export default function Dashboard() {
   const [modulesCompletedThisWeek, setModulesCompletedThisWeek] = useState(0);
   const [modulesCompletedLastWeek, setModulesCompletedLastWeek] = useState(0);
 
+  // Check if user has access (admin/moderator bypass subscription)
+  const hasAccess = userRole === 'admin' || userRole === 'moderator' || subscription.isSubscribed;
+
   useEffect(() => {
     if (!authLoading && !user) {
       navigate('/auth');
@@ -65,11 +68,11 @@ export default function Dashboard() {
       navigate('/onboarding');
       return;
     }
-    // Subscription check - redirect to subscribe if not subscribed
-    if (!authLoading && user && profile?.onboarding_completed && !subscription.isLoading && !subscription.isSubscribed) {
+    // Subscription check - redirect to subscribe if not subscribed (skip for admin/moderator)
+    if (!authLoading && user && profile?.onboarding_completed && !subscription.isLoading && !hasAccess) {
       navigate('/subscribe');
     }
-  }, [user, profile, authLoading, navigate, subscription.isLoading, subscription.isSubscribed]);
+  }, [user, profile, authLoading, navigate, subscription.isLoading, hasAccess]);
 
   useEffect(() => {
     if (user) {

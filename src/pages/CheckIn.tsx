@@ -56,7 +56,7 @@ export default function CheckIn() {
   const [completed, setCompleted] = useState(false);
   const [weeklyCheckInCount, setWeeklyCheckInCount] = useState(0);
 
-  const { user, loading: authLoading, subscription } = useAuth();
+  const { user, userRole, loading: authLoading, subscription } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
 
@@ -64,15 +64,18 @@ export default function CheckIn() {
   const dayOfWeek = new Date().getDay();
   const dailyPrompt = DAILY_PROMPTS[dayOfWeek];
 
+  // Check if user has access (admin/moderator bypass subscription)
+  const hasAccess = userRole === 'admin' || userRole === 'moderator' || subscription.isSubscribed;
+
   useEffect(() => {
     if (!authLoading && !user) {
       navigate('/auth');
       return;
     }
-    if (!authLoading && user && !subscription.isLoading && !subscription.isSubscribed) {
+    if (!authLoading && user && !subscription.isLoading && !hasAccess) {
       navigate('/subscribe');
     }
-  }, [user, authLoading, navigate, subscription.isLoading, subscription.isSubscribed]);
+  }, [user, authLoading, navigate, subscription.isLoading, hasAccess]);
 
   // Fetch weekly check-in count for consistency nudge
   useEffect(() => {
