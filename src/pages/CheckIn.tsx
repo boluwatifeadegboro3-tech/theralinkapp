@@ -56,7 +56,7 @@ export default function CheckIn() {
   const [completed, setCompleted] = useState(false);
   const [weeklyCheckInCount, setWeeklyCheckInCount] = useState(0);
 
-  const { user, loading: authLoading } = useAuth();
+  const { user, loading: authLoading, subscription } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
 
@@ -67,8 +67,12 @@ export default function CheckIn() {
   useEffect(() => {
     if (!authLoading && !user) {
       navigate('/auth');
+      return;
     }
-  }, [user, authLoading, navigate]);
+    if (!authLoading && user && !subscription.isLoading && !subscription.isSubscribed) {
+      navigate('/subscribe');
+    }
+  }, [user, authLoading, navigate, subscription.isLoading, subscription.isSubscribed]);
 
   // Fetch weekly check-in count for consistency nudge
   useEffect(() => {

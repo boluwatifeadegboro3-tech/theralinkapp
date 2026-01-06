@@ -105,15 +105,19 @@ export default function Circles() {
   const [loading, setLoading] = useState(false);
   const [userTimezone, setUserTimezone] = useState<string>('UTC');
 
-  const { user, profile, loading: authLoading } = useAuth();
+  const { user, profile, loading: authLoading, subscription } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
 
   useEffect(() => {
     if (!authLoading && !user) {
       navigate('/auth');
+      return;
     }
-  }, [user, authLoading, navigate]);
+    if (!authLoading && user && !subscription.isLoading && !subscription.isSubscribed) {
+      navigate('/subscribe');
+    }
+  }, [user, authLoading, navigate, subscription.isLoading, subscription.isSubscribed]);
 
   useEffect(() => {
     if (user) {

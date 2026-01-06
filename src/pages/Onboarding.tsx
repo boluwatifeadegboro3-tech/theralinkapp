@@ -55,7 +55,7 @@ export default function Onboarding() {
   const [consent3, setConsent3] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  const { user, profile, refreshProfile, loading: authLoading } = useAuth();
+  const { user, profile, refreshProfile, loading: authLoading, subscription } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
 
@@ -70,7 +70,12 @@ export default function Onboarding() {
       navigate('/auth');
     }
     if (!authLoading && profile?.onboarding_completed) {
-      navigate('/dashboard');
+      // If already subscribed, go to dashboard; otherwise go to subscribe
+      if (subscription.isSubscribed) {
+        navigate('/dashboard');
+      } else if (!subscription.isLoading) {
+        navigate('/subscribe');
+      }
     }
   }, [user, profile, authLoading, navigate]);
 
@@ -103,7 +108,12 @@ export default function Onboarding() {
         description: 'Your account is all set up. Let\'s start your journey.',
       });
       
-      navigate('/dashboard');
+      // Redirect to subscribe page after onboarding (unless already subscribed)
+      if (subscription.isSubscribed) {
+        navigate('/dashboard');
+      } else {
+        navigate('/subscribe');
+      }
     } catch (error: any) {
       toast({
         title: 'Error',

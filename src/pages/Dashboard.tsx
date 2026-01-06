@@ -43,7 +43,7 @@ interface Completion {
 }
 
 export default function Dashboard() {
-  const { user, profile, userRole, loading: authLoading, signOut } = useAuth();
+  const { user, profile, userRole, loading: authLoading, signOut, subscription } = useAuth();
   const navigate = useNavigate();
   const [checkIns, setCheckIns] = useState<CheckIn[]>([]);
   const [previousWeekCheckIns, setPreviousWeekCheckIns] = useState<CheckIn[]>([]);
@@ -65,7 +65,11 @@ export default function Dashboard() {
       navigate('/onboarding');
       return;
     }
-  }, [user, profile, authLoading, navigate]);
+    // Subscription check - redirect to subscribe if not subscribed
+    if (!authLoading && user && profile?.onboarding_completed && !subscription.isLoading && !subscription.isSubscribed) {
+      navigate('/subscribe');
+    }
+  }, [user, profile, authLoading, navigate, subscription.isLoading, subscription.isSubscribed]);
 
   useEffect(() => {
     if (user) {
