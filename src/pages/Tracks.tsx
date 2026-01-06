@@ -120,15 +120,19 @@ export default function Tracks() {
   const [viewState, setViewState] = useState<ViewState>('tracks-list');
   const [recommendedTrack, setRecommendedTrack] = useState<Track | null>(null);
 
-  const { user, loading: authLoading } = useAuth();
+  const { user, loading: authLoading, subscription } = useAuth();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
 
   useEffect(() => {
     if (!authLoading && !user) {
       navigate('/auth');
+      return;
     }
-  }, [user, authLoading, navigate]);
+    if (!authLoading && user && !subscription.isLoading && !subscription.isSubscribed) {
+      navigate('/subscribe');
+    }
+  }, [user, authLoading, navigate, subscription.isLoading, subscription.isSubscribed]);
 
   useEffect(() => {
     if (user) {

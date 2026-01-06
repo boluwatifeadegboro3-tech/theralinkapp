@@ -61,7 +61,7 @@ export default function Admin() {
   });
   const [loading, setLoading] = useState(false);
 
-  const { user, userRole, loading: authLoading } = useAuth();
+  const { user, userRole, loading: authLoading, subscription } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
 
@@ -72,8 +72,12 @@ export default function Admin() {
     }
     if (!authLoading && userRole !== 'admin') {
       navigate('/dashboard');
+      return;
     }
-  }, [user, userRole, authLoading, navigate]);
+    if (!authLoading && user && !subscription.isLoading && !subscription.isSubscribed) {
+      navigate('/subscribe');
+    }
+  }, [user, userRole, authLoading, navigate, subscription.isLoading, subscription.isSubscribed]);
 
   useEffect(() => {
     if (user && userRole === 'admin') {

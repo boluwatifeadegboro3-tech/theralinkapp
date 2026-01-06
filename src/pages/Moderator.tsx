@@ -47,7 +47,7 @@ export default function Moderator() {
   const [circles, setCircles] = useState<CircleWithMembers[]>([]);
   const [usersWithStrikes, setUsersWithStrikes] = useState<ProfileWithStrikes[]>([]);
 
-  const { user, userRole, loading: authLoading } = useAuth();
+  const { user, userRole, loading: authLoading, subscription } = useAuth();
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -57,8 +57,12 @@ export default function Moderator() {
     }
     if (!authLoading && userRole !== 'moderator' && userRole !== 'admin') {
       navigate('/dashboard');
+      return;
     }
-  }, [user, userRole, authLoading, navigate]);
+    if (!authLoading && user && !subscription.isLoading && !subscription.isSubscribed) {
+      navigate('/subscribe');
+    }
+  }, [user, userRole, authLoading, navigate, subscription.isLoading, subscription.isSubscribed]);
 
   useEffect(() => {
     if (user && (userRole === 'moderator' || userRole === 'admin')) {
