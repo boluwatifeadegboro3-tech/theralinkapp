@@ -120,19 +120,22 @@ export default function Tracks() {
   const [viewState, setViewState] = useState<ViewState>('tracks-list');
   const [recommendedTrack, setRecommendedTrack] = useState<Track | null>(null);
 
-  const { user, loading: authLoading, subscription } = useAuth();
+  const { user, userRole, loading: authLoading, subscription } = useAuth();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
+
+  // Check if user has access (admin/moderator bypass subscription)
+  const hasAccess = userRole === 'admin' || userRole === 'moderator' || subscription.isSubscribed;
 
   useEffect(() => {
     if (!authLoading && !user) {
       navigate('/auth');
       return;
     }
-    if (!authLoading && user && !subscription.isLoading && !subscription.isSubscribed) {
+    if (!authLoading && user && !subscription.isLoading && !hasAccess) {
       navigate('/subscribe');
     }
-  }, [user, authLoading, navigate, subscription.isLoading, subscription.isSubscribed]);
+  }, [user, authLoading, navigate, subscription.isLoading, hasAccess]);
 
   useEffect(() => {
     if (user) {
