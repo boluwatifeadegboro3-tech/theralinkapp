@@ -16,6 +16,9 @@ import Profile from "./pages/Profile";
 import Moderator from "./pages/Moderator";
 import Admin from "./pages/Admin";
 import NotFound from "./pages/NotFound";
+import Pricing from "./pages/Pricing";
+import PaymentSuccess from "./pages/PaymentSuccess";
+import PaymentCanceled from "./pages/PaymentCanceled";
 
 const queryClient = new QueryClient();
 
@@ -38,6 +41,9 @@ const App = () => (
             <Route path="/profile" element={<Profile />} />
             <Route path="/moderator" element={<Moderator />} />
             <Route path="/admin" element={<Admin />} />
+            <Route path="/pricing" element={<Pricing />} />
+            <Route path="/payment-success" element={<PaymentSuccess />} />
+            <Route path="/payment-canceled" element={<PaymentCanceled />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>

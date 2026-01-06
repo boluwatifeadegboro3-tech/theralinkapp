@@ -67,6 +67,9 @@ export default function Landing() {
             <span className="text-xl font-bold text-foreground">THERALINK</span>
           </div>
           <div className="flex items-center gap-3">
+            <Link to="/pricing">
+              <Button variant="ghost" size="sm">Pricing</Button>
+            </Link>
             <Link to="/auth">
               <Button variant="ghost" size="sm">Log in</Button>
             </Link>
