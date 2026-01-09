@@ -327,7 +327,7 @@ export default function Dashboard() {
           </p>
         </div>
 
-        {/* Continue Where You Left Off - Full Width */}
+        {/* Continue Where You Left Off - Full Width (only if user has started a track) */}
         {activeTrackInfo && !hasRiskFlag && (
           <div className="mb-6">
             <ContinueTrackCard {...activeTrackInfo} />
@@ -335,8 +335,12 @@ export default function Dashboard() {
         )}
 
         {/* Secondary engagement row */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-          <SubscriptionCard />
+        <div className={`grid gap-4 mb-6 ${
+          subscription.isSubscribed 
+            ? 'md:grid-cols-3' 
+            : 'md:grid-cols-2 lg:grid-cols-4'
+        }`}>
+          {!subscription.isSubscribed && <SubscriptionCard />}
           <FavoritesSection />
           <TodaysPractice />
           <UpcomingCircleSession />
