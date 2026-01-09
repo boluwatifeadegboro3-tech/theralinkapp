@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams, Link } from 'react-router-dom';
-import { Heart, Mail, Lock, ArrowRight, Eye, EyeOff, ArrowLeft } from 'lucide-react';
+import { Heart, Mail, Lock, ArrowRight, Eye, EyeOff, ArrowLeft, CheckCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -20,7 +20,15 @@ const emailSchema = z.object({
   email: z.string().email('Please enter a valid email address'),
 });
 
-type AuthMode = 'login' | 'signup' | 'reset';
+const passwordSchema = z.object({
+  password: z.string().min(6, 'Password must be at least 6 characters'),
+  confirmPassword: z.string().min(6, 'Password must be at least 6 characters'),
+}).refine((data) => data.password === data.confirmPassword, {
+  message: "Passwords don't match",
+  path: ["confirmPassword"],
+});
+
+type AuthMode = 'login' | 'signup' | 'reset' | 'update-password';
 
 export default function Auth() {
   const [searchParams] = useSearchParams();
@@ -29,25 +37,48 @@ export default function Auth() {
   );
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [resetSent, setResetSent] = useState(false);
-  const [errors, setErrors] = useState<{ email?: string; password?: string }>({});
+  const [passwordUpdated, setPasswordUpdated] = useState(false);
+  const [errors, setErrors] = useState<{ email?: string; password?: string; confirmPassword?: string }>({});
   
   const { signIn, signUp, user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
 
+  // Listen for password recovery event
   useEffect(() => {
-    if (!authLoading && user) {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
+      if (event === 'PASSWORD_RECOVERY') {
+        setMode('update-password');
+      }
+    });
+
+    // Check if we're coming from a recovery link (check URL hash for recovery type)
+    const hashParams = new URLSearchParams(window.location.hash.substring(1));
+    const type = hashParams.get('type');
+    if (type === 'recovery') {
+      setMode('update-password');
+    }
+
+    return () => subscription.unsubscribe();
+  }, []);
+
+  // Only redirect if user is logged in AND we're not in update-password mode
+  useEffect(() => {
+    if (!authLoading && user && mode !== 'update-password') {
       navigate('/dashboard');
     }
-  }, [user, authLoading, navigate]);
+  }, [user, authLoading, navigate, mode]);
 
   const validateForm = () => {
     try {
       if (mode === 'reset') {
         emailSchema.parse({ email });
+      } else if (mode === 'update-password') {
+        passwordSchema.parse({ password, confirmPassword });
       } else {
         authSchema.parse({ email, password });
       }
@@ -55,10 +86,11 @@ export default function Auth() {
       return true;
     } catch (error) {
       if (error instanceof z.ZodError) {
-        const fieldErrors: { email?: string; password?: string } = {};
+        const fieldErrors: { email?: string; password?: string; confirmPassword?: string } = {};
         error.errors.forEach((err) => {
           if (err.path[0] === 'email') fieldErrors.email = err.message;
           if (err.path[0] === 'password') fieldErrors.password = err.message;
+          if (err.path[0] === 'confirmPassword') fieldErrors.confirmPassword = err.message;
         });
         setErrors(fieldErrors);
       }
@@ -74,7 +106,23 @@ export default function Auth() {
     setLoading(true);
 
     try {
-      if (mode === 'reset') {
+      if (mode === 'update-password') {
+        const { error } = await supabase.auth.updateUser({ password });
+        
+        if (error) {
+          toast({
+            title: 'Error',
+            description: error.message,
+            variant: 'destructive',
+          });
+        } else {
+          setPasswordUpdated(true);
+          toast({
+            title: 'Password updated',
+            description: 'Your password has been successfully updated.',
+          });
+        }
+      } else if (mode === 'reset') {
         const redirectUrl = `${window.location.origin}/auth`;
         
         const { error } = await supabase.auth.resetPasswordForEmail(email, {
@@ -138,12 +186,53 @@ export default function Auth() {
     setMode(newMode);
     setErrors({});
     setResetSent(false);
+    setPasswordUpdated(false);
   };
 
   if (authLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="animate-pulse text-muted-foreground">Loading...</div>
+      </div>
+    );
+  }
+
+  // Password updated confirmation
+  if (passwordUpdated) {
+    return (
+      <div className="min-h-screen flex flex-col bg-background">
+        <DisclaimerBanner />
+        
+        <div className="flex-1 flex items-center justify-center p-4">
+          <div className="w-full max-w-md">
+            <Link to="/" className="flex items-center justify-center gap-2 mb-8">
+              <Heart className="h-8 w-8 text-primary" />
+              <span className="text-2xl font-bold text-foreground">THERALINK</span>
+            </Link>
+
+            <Card className="border-border shadow-medium animate-scale-in">
+              <CardHeader className="text-center">
+                <div className="w-16 h-16 rounded-full bg-success/10 flex items-center justify-center mx-auto mb-4">
+                  <CheckCircle className="h-8 w-8 text-success" />
+                </div>
+                <CardTitle className="text-2xl">Password Updated</CardTitle>
+                <CardDescription>
+                  Your password has been successfully changed.
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <Button 
+                  variant="hero" 
+                  className="w-full" 
+                  onClick={() => navigate('/dashboard')}
+                >
+                  Continue to Dashboard
+                  <ArrowRight className="h-4 w-4" />
+                </Button>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
       </div>
     );
   }
@@ -205,46 +294,54 @@ export default function Auth() {
           <Card className="border-border shadow-medium animate-scale-in">
             <CardHeader className="text-center">
               <CardTitle className="text-2xl">
-                {mode === 'reset' 
-                  ? 'Reset your password'
-                  : mode === 'signup' 
-                    ? 'Create your account' 
-                    : 'Welcome back'
+                {mode === 'update-password'
+                  ? 'Set your new password'
+                  : mode === 'reset' 
+                    ? 'Reset your password'
+                    : mode === 'signup' 
+                      ? 'Create your account' 
+                      : 'Welcome back'
                 }
               </CardTitle>
               <CardDescription>
-                {mode === 'reset'
-                  ? "Enter your email and we'll send you a reset link"
-                  : mode === 'signup' 
-                    ? 'Start your journey to better mental wellness'
-                    : 'Log in to continue your journey'
+                {mode === 'update-password'
+                  ? 'Choose a strong password for your account'
+                  : mode === 'reset'
+                    ? "Enter your email and we'll send you a reset link"
+                    : mode === 'signup' 
+                      ? 'Start your journey to better mental wellness'
+                      : 'Log in to continue your journey'
                 }
               </CardDescription>
             </CardHeader>
             <CardContent>
               <form onSubmit={handleSubmit} className="space-y-4">
-                <div className="space-y-2">
-                  <Label htmlFor="email">Email</Label>
-                  <div className="relative">
-                    <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                    <Input
-                      id="email"
-                      type="email"
-                      placeholder="you@example.com"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      className={`pl-10 ${errors.email ? 'border-destructive' : ''}`}
-                      required
-                    />
-                  </div>
-                  {errors.email && (
-                    <p className="text-sm text-destructive">{errors.email}</p>
-                  )}
-                </div>
-
-                {mode !== 'reset' && (
+                {mode !== 'update-password' && (
                   <div className="space-y-2">
-                    <Label htmlFor="password">Password</Label>
+                    <Label htmlFor="email">Email</Label>
+                    <div className="relative">
+                      <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                      <Input
+                        id="email"
+                        type="email"
+                        placeholder="you@example.com"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        className={`pl-10 ${errors.email ? 'border-destructive' : ''}`}
+                        required
+                      />
+                    </div>
+                    {errors.email && (
+                      <p className="text-sm text-destructive">{errors.email}</p>
+                    )}
+                  </div>
+                )}
+
+                {(mode === 'login' || mode === 'signup' || mode === 'update-password') && (
+                  <div className="space-y-2">
+                    <Label htmlFor="password">
+                      {mode === 'update-password' ? 'New Password' : 'Password'}
+                    </Label>
                     <div className="relative">
                       <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                       <Input
@@ -270,6 +367,27 @@ export default function Auth() {
                   </div>
                 )}
 
+                {mode === 'update-password' && (
+                  <div className="space-y-2">
+                    <Label htmlFor="confirmPassword">Confirm New Password</Label>
+                    <div className="relative">
+                      <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                      <Input
+                        id="confirmPassword"
+                        type={showPassword ? 'text' : 'password'}
+                        placeholder="••••••••"
+                        value={confirmPassword}
+                        onChange={(e) => setConfirmPassword(e.target.value)}
+                        className={`pl-10 ${errors.confirmPassword ? 'border-destructive' : ''}`}
+                        required
+                      />
+                    </div>
+                    {errors.confirmPassword && (
+                      <p className="text-sm text-destructive">{errors.confirmPassword}</p>
+                    )}
+                  </div>
+                )}
+
                 {mode === 'login' && (
                   <div className="text-right">
                     <button
@@ -290,39 +408,43 @@ export default function Auth() {
                 >
                   {loading 
                     ? 'Please wait...' 
-                    : mode === 'reset'
-                      ? 'Send Reset Link'
-                      : mode === 'signup' 
-                        ? 'Create Account' 
-                        : 'Log In'
+                    : mode === 'update-password'
+                      ? 'Update Password'
+                      : mode === 'reset'
+                        ? 'Send Reset Link'
+                        : mode === 'signup' 
+                          ? 'Create Account' 
+                          : 'Log In'
                   }
                   <ArrowRight className="h-4 w-4" />
                 </Button>
               </form>
 
-              <div className="mt-6 text-center">
-                {mode === 'reset' ? (
-                  <button
-                    type="button"
-                    onClick={() => handleModeChange('login')}
-                    className="text-sm text-muted-foreground hover:text-primary transition-colors"
-                  >
-                    <ArrowLeft className="h-4 w-4 inline mr-1" />
-                    Back to login
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => handleModeChange(mode === 'signup' ? 'login' : 'signup')}
-                    className="text-sm text-muted-foreground hover:text-primary transition-colors"
-                  >
-                    {mode === 'signup' 
-                      ? 'Already have an account? Log in'
-                      : "Don't have an account? Sign up"
-                    }
-                  </button>
-                )}
-              </div>
+              {mode !== 'update-password' && (
+                <div className="mt-6 text-center">
+                  {mode === 'reset' ? (
+                    <button
+                      type="button"
+                      onClick={() => handleModeChange('login')}
+                      className="text-sm text-muted-foreground hover:text-primary transition-colors"
+                    >
+                      <ArrowLeft className="h-4 w-4 inline mr-1" />
+                      Back to login
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => handleModeChange(mode === 'signup' ? 'login' : 'signup')}
+                      className="text-sm text-muted-foreground hover:text-primary transition-colors"
+                    >
+                      {mode === 'signup' 
+                        ? 'Already have an account? Log in'
+                        : "Don't have an account? Sign up"
+                      }
+                    </button>
+                  )}
+                </div>
+              )}
             </CardContent>
           </Card>
 
