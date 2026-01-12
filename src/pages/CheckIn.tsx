@@ -113,15 +113,18 @@ export default function CheckIn() {
     const hasHighStress = stress >= 8;
 
     try {
+      // Validate and sanitize reflection text
+      const sanitizedReflection = reflection.trim().slice(0, 200) || null;
+      
       // Create check-in with feeling tags
       const { data: checkIn, error: checkInError } = await supabase
         .from('check_ins')
         .insert({
           user_id: user.id,
-          mood_int: mood,
-          stress_int: stress,
-          reflection_text: reflection.trim() || null,
-          feeling_tags: feelingTags,
+          mood_int: Math.min(10, Math.max(1, Math.round(mood))),
+          stress_int: Math.min(10, Math.max(1, Math.round(stress))),
+          reflection_text: sanitizedReflection,
+          feeling_tags: feelingTags.slice(0, 10), // Limit number of tags
         })
         .select()
         .single();
