@@ -104,13 +104,26 @@ export default function Profile() {
   const handleSave = async () => {
     if (!user) return;
 
+    // Validate and sanitize nickname (limit to 50 characters, alphanumeric and spaces)
+    const sanitizedNickname = nickname.trim().slice(0, 50) || null;
+    
+    // Validate nickname contains only safe characters (letters, numbers, spaces, hyphens, underscores)
+    if (sanitizedNickname && !/^[\p{L}\p{N}\s\-_]+$/u.test(sanitizedNickname)) {
+      toast({
+        title: 'Invalid nickname',
+        description: 'Nickname can only contain letters, numbers, spaces, hyphens, and underscores.',
+        variant: 'destructive',
+      });
+      return;
+    }
+
     setLoading(true);
     try {
       // Update profile
       const { error: profileError } = await supabase
         .from('profiles')
         .update({
-          nickname: nickname.trim() || null,
+          nickname: sanitizedNickname,
           country,
           timezone
         })

@@ -514,6 +514,9 @@ export default function Circles() {
   const handleReport = async () => {
     if (!user || !reportingCircle || !reportType) return;
 
+    // Validate and sanitize report notes (limit to 1000 characters)
+    const sanitizedNotes = reportNotes.trim().slice(0, 1000) || null;
+
     setLoading(true);
     try {
       const { error } = await supabase
@@ -522,7 +525,7 @@ export default function Circles() {
           circle_id: reportingCircle,
           reporter_user_id: user.id,
           incident_type: reportType as any,
-          notes: reportNotes
+          notes: sanitizedNotes
         });
 
       if (error) throw error;
