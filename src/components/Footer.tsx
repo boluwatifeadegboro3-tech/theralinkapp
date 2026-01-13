@@ -1,5 +1,6 @@
-import { Heart, Lock, Calendar, ThumbsUp, Smile } from 'lucide-react';
+import { Lock, Calendar, ThumbsUp, Smile } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { TheralinkLogo } from '@/components/TheralinkLogo';
 
 export function Footer() {
   const reassurances = [
@@ -24,7 +25,7 @@ export function Footer() {
 
         <div className="flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
-            <Heart className="h-5 w-5 text-primary" />
+            <TheralinkLogo size="sm" />
             <span className="font-semibold text-foreground">THERALINK</span>
           </div>
           

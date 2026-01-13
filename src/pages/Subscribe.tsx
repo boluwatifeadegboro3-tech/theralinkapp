@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { Heart, Check, Crown, LogOut, Loader2 } from 'lucide-react';
+import { Check, Crown, LogOut, Loader2 } from 'lucide-react';
+import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useAuth } from '@/lib/auth';
@@ -44,7 +45,7 @@ export default function Subscribe() {
       <header className="border-b border-border bg-card/50 backdrop-blur-sm">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Heart className="h-7 w-7 text-primary" />
+            <TheralinkLogo size="md" />
             <span className="text-xl font-bold text-foreground">THERALINK</span>
           </div>
           <Button variant="ghost" size="sm" onClick={handleSignOut}>
