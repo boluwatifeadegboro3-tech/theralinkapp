@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams, Link } from 'react-router-dom';
-import { Heart, Mail, Lock, ArrowRight, Eye, EyeOff, ArrowLeft, CheckCircle } from 'lucide-react';
+import { Mail, Lock, ArrowRight, Eye, EyeOff, ArrowLeft, CheckCircle } from 'lucide-react';
+import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -206,7 +207,7 @@ export default function Auth() {
         <div className="flex-1 flex items-center justify-center p-4">
           <div className="w-full max-w-md">
             <Link to="/" className="flex items-center justify-center gap-2 mb-8">
-              <Heart className="h-8 w-8 text-primary" />
+              <TheralinkLogo size="lg" />
               <span className="text-2xl font-bold text-foreground">THERALINK</span>
             </Link>
 
@@ -246,7 +247,7 @@ export default function Auth() {
         <div className="flex-1 flex items-center justify-center p-4">
           <div className="w-full max-w-md">
             <Link to="/" className="flex items-center justify-center gap-2 mb-8">
-              <Heart className="h-8 w-8 text-primary" />
+              <TheralinkLogo size="lg" />
               <span className="text-2xl font-bold text-foreground">THERALINK</span>
             </Link>
 
@@ -287,7 +288,7 @@ export default function Auth() {
       <div className="flex-1 flex items-center justify-center p-4">
         <div className="w-full max-w-md">
           <Link to="/" className="flex items-center justify-center gap-2 mb-8">
-            <Heart className="h-8 w-8 text-primary" />
+            <TheralinkLogo size="lg" />
             <span className="text-2xl font-bold text-foreground">THERALINK</span>
           </Link>
 

@@ -1,4 +1,5 @@
-import { Heart, CheckCircle2, Users, BookOpen, Shield, ArrowRight, Brain, HeartHandshake, XCircle, Zap, RefreshCw, Sparkles, Lock, Calendar, Menu, X, ChevronDown } from 'lucide-react';
+import { CheckCircle2, Users, BookOpen, Shield, ArrowRight, Brain, HeartHandshake, XCircle, Zap, RefreshCw, Sparkles, Lock, Calendar, Menu, X, ChevronDown, Heart } from 'lucide-react';
+import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { DisclaimerBanner } from '@/components/DisclaimerBanner';
@@ -166,7 +167,7 @@ export default function Landing() {
       <header className="border-b border-border bg-card/50 backdrop-blur-sm sticky top-0 z-40">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Heart className="h-7 w-7 text-primary" />
+            <TheralinkLogo size="md" />
             <span className="text-xl font-bold text-foreground">THERALINK</span>
           </div>
           
