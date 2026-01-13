@@ -35,7 +35,6 @@ interface Circle {
   timezone: string;
   schedule_text: string;
   max_size: number;
-  meeting_link: string;
   agenda_template_id: string | null;
   circle_label: string;
   day_of_week: number | null;
@@ -92,6 +91,7 @@ const TOPIC_LABELS: Record<string, string> = {
 
 export default function Circles() {
   const [circles, setCircles] = useState<Circle[]>([]);
+  const [meetingLinks, setMeetingLinks] = useState<Record<string, string | null>>({});
   const [agendaTemplates, setAgendaTemplates] = useState<AgendaTemplate[]>([]);
   const [memberships, setMemberships] = useState<CircleMember[]>([]);
   const [memberCounts, setMemberCounts] = useState<Record<string, number>>({});
@@ -137,10 +137,10 @@ export default function Circles() {
   }, [profile]);
 
   const fetchData = async () => {
-    // Fetch circles
+    // Fetch circles (excluding meeting_link for security - fetched separately via RPC)
     const { data: circleData } = await supabase
       .from('circles')
-      .select('*')
+      .select('id, title, topic, description, timezone, schedule_text, max_size, agenda_template_id, circle_label, day_of_week, start_time')
       .order('topic')
       .order('circle_label');
 
@@ -162,7 +162,24 @@ export default function Circles() {
       .select('*')
       .eq('user_id', user!.id);
 
-    if (memberData) setMemberships(memberData);
+    if (memberData) {
+      setMemberships(memberData);
+      
+      // Fetch meeting links securely for active memberships
+      const activeMemberships = memberData.filter(m => m.status === 'active');
+      const linkPromises = activeMemberships.map(async (m) => {
+        const { data: linkData } = await supabase
+          .rpc('get_circle_meeting_link', { _circle_id: m.circle_id });
+        return { circleId: m.circle_id, link: linkData };
+      });
+      
+      const links = await Promise.all(linkPromises);
+      const linkMap: Record<string, string | null> = {};
+      links.forEach(({ circleId, link }) => {
+        linkMap[circleId] = link;
+      });
+      setMeetingLinks(linkMap);
+    }
 
     // Fetch active member counts for each circle
     const { data: countData } = await supabase
@@ -754,8 +771,8 @@ export default function Circles() {
                                 {status === 'active' ? (
                                   <>
                                     <Badge variant="default" className="mr-2">Member</Badge>
-                                    {circle.meeting_link && (
-                                      <a href={circle.meeting_link} target="_blank" rel="noopener noreferrer">
+                                    {meetingLinks[circle.id] && (
+                                      <a href={meetingLinks[circle.id]!} target="_blank" rel="noopener noreferrer">
                                         <Button variant="hero" size="sm">
                                           <ExternalLink className="h-4 w-4" />
                                           Join Meeting

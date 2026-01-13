@@ -13,13 +13,13 @@ interface Circle {
   day_of_week: number | null;
   start_time: string | null;
   timezone: string | null;
-  meeting_link: string | null;
   circle_label: string | null;
 }
 
 export function UpcomingCircleSession() {
   const { user, profile } = useAuth();
   const [circle, setCircle] = useState<Circle | null>(null);
+  const [meetingLink, setMeetingLink] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -40,15 +40,21 @@ export function UpcomingCircleSession() {
         .maybeSingle();
 
       if (membership) {
-        // Fetch circle details
+        // Fetch circle details (excluding meeting_link for security)
         const { data: circleData } = await supabase
           .from('circles')
-          .select('*')
+          .select('id, title, topic, day_of_week, start_time, timezone, circle_label')
           .eq('id', membership.circle_id)
           .single();
 
         if (circleData) {
           setCircle(circleData);
+          
+          // Fetch meeting link securely via database function
+          const { data: linkData } = await supabase
+            .rpc('get_circle_meeting_link', { _circle_id: membership.circle_id });
+          
+          setMeetingLink(linkData);
         }
       }
     } catch (error) {
@@ -146,8 +152,8 @@ export function UpcomingCircleSession() {
             </div>
 
             <div className="flex items-center gap-2">
-              {sessionInfo.isToday && circle.meeting_link ? (
-                <a href={circle.meeting_link} target="_blank" rel="noopener noreferrer">
+              {sessionInfo.isToday && meetingLink ? (
+                <a href={meetingLink} target="_blank" rel="noopener noreferrer">
                   <Button size="sm" variant="hero" className="h-7 text-xs">
                     Join Session
                     <ExternalLink className="h-3 w-3 ml-1" />
