@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { Heart, ArrowRight, AlertTriangle, CheckCircle2, Sparkles } from 'lucide-react';
+import { Heart, ArrowRight, AlertTriangle, CheckCircle2, Sparkles, Clock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
@@ -45,6 +45,23 @@ const getTimeBasedPrompt = () => {
   };
 };
 
+// Calculate time until next check-in (midnight local time)
+const getTimeUntilNextCheckIn = (): string => {
+  const now = new Date();
+  const tomorrow = new Date(now);
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  tomorrow.setHours(0, 0, 0, 0);
+  
+  const diffMs = tomorrow.getTime() - now.getTime();
+  const diffHours = Math.floor(diffMs / (1000 * 60 * 60));
+  const diffMins = Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60));
+  
+  if (diffHours > 0) {
+    return `${diffHours}h ${diffMins}m`;
+  }
+  return `${diffMins} minutes`;
+};
+
 export default function CheckIn() {
   const [mood, setMood] = useState(5);
   const [stress, setStress] = useState(5);
@@ -55,6 +72,8 @@ export default function CheckIn() {
   const [showSupportModal, setShowSupportModal] = useState(false);
   const [completed, setCompleted] = useState(false);
   const [weeklyCheckInCount, setWeeklyCheckInCount] = useState(0);
+  const [alreadyCheckedIn, setAlreadyCheckedIn] = useState(false);
+  const [checkingTodayStatus, setCheckingTodayStatus] = useState(true);
 
   const { user, userRole, loading: authLoading, subscription } = useAuth();
   const navigate = useNavigate();
@@ -76,6 +95,34 @@ export default function CheckIn() {
       navigate('/subscribe');
     }
   }, [user, authLoading, navigate, subscription.isLoading, hasAccess]);
+
+  // Check if user has already checked in today
+  useEffect(() => {
+    if (user) {
+      const checkTodayStatus = async () => {
+        setCheckingTodayStatus(true);
+        
+        // Get start of today in user's local time
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        
+        const { data, error } = await supabase
+          .from('check_ins')
+          .select('id, created_at')
+          .eq('user_id', user.id)
+          .gte('created_at', today.toISOString())
+          .limit(1);
+        
+        if (data && data.length > 0) {
+          setAlreadyCheckedIn(true);
+        }
+        
+        setCheckingTodayStatus(false);
+      };
+      
+      checkTodayStatus();
+    }
+  }, [user]);
 
   // Fetch weekly check-in count for consistency nudge
   useEffect(() => {
@@ -172,10 +219,53 @@ export default function CheckIn() {
     }
   };
 
-  if (authLoading) {
+  if (authLoading || checkingTodayStatus) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="animate-pulse text-muted-foreground">Loading...</div>
+      </div>
+    );
+  }
+
+  // Show "already checked in" screen
+  if (alreadyCheckedIn && !completed) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center p-4">
+        <Card className="max-w-md w-full text-center animate-scale-in">
+          <CardContent className="pt-8 pb-6">
+            <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
+              <Clock className="h-8 w-8 text-primary" />
+            </div>
+            <h2 className="text-2xl font-bold text-foreground mb-2">You've already checked in today</h2>
+            <p className="text-muted-foreground mb-2">
+              Great job taking time for yourself! Come back tomorrow for your next check-in.
+            </p>
+            <p className="text-sm text-primary font-medium mb-6">
+              Next check-in available in {getTimeUntilNextCheckIn()}
+            </p>
+            
+            {/* Consistency nudge */}
+            {weeklyCheckInCount > 0 && (
+              <div className="mb-6">
+                <ConsistencyNudge checkInCount={weeklyCheckInCount} />
+              </div>
+            )}
+
+            <div className="flex flex-col gap-3">
+              <Link to="/tracks">
+                <Button variant="hero" className="w-full">
+                  Explore Guided Tracks
+                  <ArrowRight className="h-4 w-4" />
+                </Button>
+              </Link>
+              <Link to="/dashboard">
+                <Button variant="outline" className="w-full">
+                  Back to Dashboard
+                </Button>
+              </Link>
+            </div>
+          </CardContent>
+        </Card>
       </div>
     );
   }

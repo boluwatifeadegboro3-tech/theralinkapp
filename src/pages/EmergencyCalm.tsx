@@ -1,0 +1,280 @@
+import { useState, useEffect, useCallback } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { X, Volume2, VolumeX } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { motion, AnimatePresence } from 'framer-motion';
+
+type SequenceType = 'breathing' | 'grounding' | 'body-scan';
+
+interface SequenceStep {
+  instruction: string;
+  duration: number; // seconds
+  breatheIn?: boolean;
+  breatheOut?: boolean;
+  hold?: boolean;
+}
+
+const BREATHING_SEQUENCE: SequenceStep[] = [
+  { instruction: 'Breathe in slowly...', duration: 4, breatheIn: true },
+  { instruction: 'Hold...', duration: 4, hold: true },
+  { instruction: 'Breathe out slowly...', duration: 6, breatheOut: true },
+  { instruction: 'Breathe in slowly...', duration: 4, breatheIn: true },
+  { instruction: 'Hold...', duration: 4, hold: true },
+  { instruction: 'Breathe out slowly...', duration: 6, breatheOut: true },
+  { instruction: 'Breathe in slowly...', duration: 4, breatheIn: true },
+  { instruction: 'Hold...', duration: 4, hold: true },
+  { instruction: 'Breathe out slowly...', duration: 6, breatheOut: true },
+  { instruction: 'You are safe. You are here.', duration: 4 },
+];
+
+const GROUNDING_SEQUENCE: SequenceStep[] = [
+  { instruction: 'Look around. Name 5 things you can see.', duration: 10 },
+  { instruction: 'Touch something near you. Notice 4 textures.', duration: 8 },
+  { instruction: 'Listen. Notice 3 sounds around you.', duration: 8 },
+  { instruction: 'Notice 2 things you can smell.', duration: 6 },
+  { instruction: 'Notice 1 thing you can taste.', duration: 5 },
+  { instruction: 'You are grounded. You are present.', duration: 4 },
+];
+
+const BODY_SCAN_SEQUENCE: SequenceStep[] = [
+  { instruction: 'Feel your feet on the ground.', duration: 5 },
+  { instruction: 'Relax your legs. Let them be heavy.', duration: 5 },
+  { instruction: 'Soften your belly. Release tension.', duration: 5 },
+  { instruction: 'Drop your shoulders down.', duration: 5 },
+  { instruction: 'Unclench your jaw.', duration: 4 },
+  { instruction: 'Relax your forehead.', duration: 4 },
+  { instruction: 'Your body is settling.', duration: 5 },
+];
+
+const SEQUENCES: Record<SequenceType, SequenceStep[]> = {
+  'breathing': BREATHING_SEQUENCE,
+  'grounding': GROUNDING_SEQUENCE,
+  'body-scan': BODY_SCAN_SEQUENCE,
+};
+
+export default function EmergencyCalm() {
+  const navigate = useNavigate();
+  const [selectedSequence, setSelectedSequence] = useState<SequenceType | null>(null);
+  const [currentStep, setCurrentStep] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [completed, setCompleted] = useState(false);
+  const [soundEnabled, setSoundEnabled] = useState(false);
+  const [timeRemaining, setTimeRemaining] = useState(0);
+
+  const sequence = selectedSequence ? SEQUENCES[selectedSequence] : null;
+  const step = sequence && currentStep < sequence.length ? sequence[currentStep] : null;
+
+  // Handle step progression
+  useEffect(() => {
+    if (!isPlaying || !step) return;
+
+    setTimeRemaining(step.duration);
+
+    const stepTimer = setInterval(() => {
+      setTimeRemaining((prev) => {
+        if (prev <= 1) {
+          // Move to next step
+          if (sequence && currentStep < sequence.length - 1) {
+            setCurrentStep((prev) => prev + 1);
+          } else {
+            setIsPlaying(false);
+            setCompleted(true);
+          }
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+
+    return () => clearInterval(stepTimer);
+  }, [isPlaying, currentStep, step, sequence]);
+
+  const startSequence = (type: SequenceType) => {
+    setSelectedSequence(type);
+    setCurrentStep(0);
+    setIsPlaying(true);
+    setCompleted(false);
+  };
+
+  const handleExit = () => {
+    navigate(-1);
+  };
+
+  const resetAndChoose = () => {
+    setSelectedSequence(null);
+    setCurrentStep(0);
+    setIsPlaying(false);
+    setCompleted(false);
+  };
+
+  // Selection screen
+  if (!selectedSequence) {
+    return (
+      <div className="min-h-screen bg-background flex flex-col items-center justify-center p-6">
+        <button
+          onClick={handleExit}
+          className="absolute top-4 right-4 p-2 text-muted-foreground hover:text-foreground transition-colors"
+          aria-label="Exit"
+        >
+          <X className="h-6 w-6" />
+        </button>
+
+        <div className="max-w-md w-full text-center space-y-8">
+          <div>
+            <h1 className="text-2xl font-bold text-foreground mb-2">You're safe here</h1>
+            <p className="text-muted-foreground">Choose what feels right for you now.</p>
+          </div>
+
+          <div className="space-y-4">
+            <button
+              onClick={() => startSequence('breathing')}
+              className="w-full p-6 rounded-xl bg-primary/10 border border-primary/20 hover:bg-primary/20 transition-colors text-left"
+            >
+              <h3 className="font-semibold text-foreground mb-1">Breathing Reset</h3>
+              <p className="text-sm text-muted-foreground">60 seconds of paced breathing</p>
+            </button>
+
+            <button
+              onClick={() => startSequence('grounding')}
+              className="w-full p-6 rounded-xl bg-secondary/10 border border-secondary/20 hover:bg-secondary/20 transition-colors text-left"
+            >
+              <h3 className="font-semibold text-foreground mb-1">5-4-3-2-1 Grounding</h3>
+              <p className="text-sm text-muted-foreground">Sensory awareness exercise</p>
+            </button>
+
+            <button
+              onClick={() => startSequence('body-scan')}
+              className="w-full p-6 rounded-xl bg-accent/50 border border-border hover:bg-accent transition-colors text-left"
+            >
+              <h3 className="font-semibold text-foreground mb-1">Quick Body Scan</h3>
+              <p className="text-sm text-muted-foreground">Release tension in 45 seconds</p>
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // Completed screen
+  if (completed) {
+    return (
+      <div className="min-h-screen bg-background flex flex-col items-center justify-center p-6">
+        <div className="max-w-md w-full text-center space-y-8">
+          <motion.div
+            initial={{ scale: 0.8, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            className="w-20 h-20 rounded-full bg-success/20 flex items-center justify-center mx-auto"
+          >
+            <span className="text-4xl">✓</span>
+          </motion.div>
+
+          <div>
+            <h2 className="text-2xl font-bold text-foreground mb-2">You did it</h2>
+            <p className="text-muted-foreground">
+              Take a moment. You are here. You are okay.
+            </p>
+          </div>
+
+          <div className="space-y-3">
+            <Button
+              variant="outline"
+              className="w-full"
+              onClick={resetAndChoose}
+            >
+              Try Another Exercise
+            </Button>
+            <Button
+              variant="ghost"
+              className="w-full"
+              onClick={handleExit}
+            >
+              I'm Feeling Better
+            </Button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // Active sequence screen
+  return (
+    <div className="min-h-screen bg-background flex flex-col items-center justify-center p-6 relative overflow-hidden">
+      {/* Exit button */}
+      <button
+        onClick={handleExit}
+        className="absolute top-4 right-4 p-2 text-muted-foreground hover:text-foreground transition-colors z-10"
+        aria-label="Exit"
+      >
+        <X className="h-6 w-6" />
+      </button>
+
+      {/* Sound toggle */}
+      <button
+        onClick={() => setSoundEnabled(!soundEnabled)}
+        className="absolute top-4 left-4 p-2 text-muted-foreground hover:text-foreground transition-colors z-10"
+        aria-label={soundEnabled ? 'Mute' : 'Unmute'}
+      >
+        {soundEnabled ? <Volume2 className="h-6 w-6" /> : <VolumeX className="h-6 w-6" />}
+      </button>
+
+      {/* Breathing animation circle */}
+      {step?.breatheIn || step?.breatheOut || step?.hold ? (
+        <motion.div
+          className="absolute inset-0 flex items-center justify-center pointer-events-none"
+          initial={false}
+        >
+          <motion.div
+            className="rounded-full bg-primary/10 border-2 border-primary/30"
+            animate={{
+              scale: step.breatheIn ? [1, 1.5] : step.breatheOut ? [1.5, 1] : 1.5,
+              opacity: step.hold ? 0.8 : 0.4,
+            }}
+            transition={{
+              duration: step.duration,
+              ease: 'easeInOut',
+            }}
+            style={{ width: 200, height: 200 }}
+          />
+        </motion.div>
+      ) : null}
+
+      {/* Main content */}
+      <div className="max-w-md w-full text-center space-y-8 z-10">
+        {/* Progress indicator */}
+        <div className="flex justify-center gap-1">
+          {sequence?.map((_, idx) => (
+            <div
+              key={idx}
+              className={`w-2 h-2 rounded-full transition-colors ${
+                idx === currentStep
+                  ? 'bg-primary'
+                  : idx < currentStep
+                  ? 'bg-primary/50'
+                  : 'bg-muted-foreground/30'
+              }`}
+            />
+          ))}
+        </div>
+
+        {/* Instruction */}
+        <AnimatePresence mode="wait">
+          <motion.h2
+            key={currentStep}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.3 }}
+            className="text-2xl md:text-3xl font-semibold text-foreground leading-relaxed"
+          >
+            {step?.instruction}
+          </motion.h2>
+        </AnimatePresence>
+
+        {/* Timer */}
+        <div className="text-4xl font-light text-muted-foreground">
+          {timeRemaining}
+        </div>
+      </div>
+    </div>
+  );
+}
