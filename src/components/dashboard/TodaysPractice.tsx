@@ -9,6 +9,7 @@ import { useAuth } from '@/lib/auth';
 
 interface Practice {
   moduleId: string;
+  trackId: string;
   moduleTitle: string;
   trackName: string;
   exercise: string;
@@ -61,6 +62,7 @@ export function TodaysPractice() {
 
           setPractice({
             moduleId: selectedModule.id,
+            trackId: selectedModule.track_id,
             moduleTitle: selectedModule.title,
             trackName: track?.name || '',
             exercise: extractExerciseSummary(selectedModule.exercise_text),
@@ -89,6 +91,7 @@ export function TodaysPractice() {
 
           setPractice({
             moduleId: selectedModule.id,
+            trackId: selectedModule.track_id,
             moduleTitle: selectedModule.title,
             trackName: track?.name || '',
             exercise: extractExerciseSummary(selectedModule.exercise_text),
@@ -172,7 +175,7 @@ export function TodaysPractice() {
           </div>
 
           {/* Action button */}
-          <Link to="/tracks">
+          <Link to={`/tracks?trackId=${practice.trackId}&moduleId=${practice.moduleId}`}>
             <Button variant="soft" size="sm" className="w-full gap-2">
               Try Now
               <ArrowRight className="h-4 w-4" />

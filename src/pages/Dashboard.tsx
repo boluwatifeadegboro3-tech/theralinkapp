@@ -209,6 +209,10 @@ export default function Dashboard() {
 
     const completedModuleIds = new Set(completions.map((c) => c.module_id));
     const completedCount = trackModules.filter((m) => completedModuleIds.has(m.id)).length;
+    
+    // Only show continue card if user has completed at least one module
+    if (completedCount === 0) return null;
+    
     const nextModule = trackModules.find((m) => !completedModuleIds.has(m.id));
 
     // If all completed, don't show continue card

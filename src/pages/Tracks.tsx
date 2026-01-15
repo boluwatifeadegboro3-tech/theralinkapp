@@ -10,7 +10,7 @@ import { Footer } from '@/components/Footer';
 import { EmergencyRegulationButton } from '@/components/emergency';
 import {
   ModuleFeedback,
-  SilentSupportTimer,
+  GuidedPracticeTimer,
   OutcomeStatement,
   PastSuccessRecall,
   AdaptivePacingBanner,
@@ -558,14 +558,16 @@ export default function Tracks() {
     );
   }
 
-  // Silent Timer View
+  // Guided Practice Timer View
   if (viewState === 'silent-timer' && selectedModule) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center p-4">
         <div className="max-w-md w-full">
-          <SilentSupportTimer
+          <GuidedPracticeTimer
             onComplete={handleSilentTimerComplete}
             onCancel={() => setViewState('module-view')}
+            exerciseText={selectedModule.exercise_text}
+            duration={120}
           />
         </div>
       </div>
@@ -670,10 +672,11 @@ export default function Tracks() {
               {selectedModule.supports_silent_mode && (
                 <Button
                   variant="outline"
-                  className="w-full mt-6"
+                  className="w-full mt-6 gap-2"
                   onClick={handleSilentTimer}
                 >
-                  Do this with me (2 minutes)
+                  <span className="inline-block w-2 h-2 rounded-full bg-primary animate-pulse" />
+                  Practice with Guidance (2 min)
                 </Button>
               )}
 

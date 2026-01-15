@@ -1,5 +1,6 @@
 export { CapacitySelector } from './CapacitySelector';
 export { ModuleFeedback } from './ModuleFeedback';
+export { GuidedPracticeTimer } from './GuidedPracticeTimer';
 export { SilentSupportTimer } from './SilentSupportTimer';
 export { OutcomeStatement } from './OutcomeStatement';
 export { PastSuccessRecall } from './PastSuccessRecall';
