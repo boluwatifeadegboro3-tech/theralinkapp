@@ -7,6 +7,7 @@ import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { GetHelpButton } from '@/components/GetHelpButton';
 import { Footer } from '@/components/Footer';
+import { EmergencyRegulationButton } from '@/components/emergency';
 import {
   ModuleFeedback,
   SilentSupportTimer,
@@ -933,6 +934,7 @@ export default function Tracks() {
         </div>
       </main>
 
+      <EmergencyRegulationButton />
       <GetHelpButton fixed />
       <Footer />
 
