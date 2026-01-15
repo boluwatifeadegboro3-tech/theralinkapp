@@ -8,6 +8,7 @@ import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { GetHelpButton } from '@/components/GetHelpButton';
 import { Footer } from '@/components/Footer';
+import { EmergencyRegulationButton } from '@/components/emergency';
 import { TrendChart, ContinueTrackCard, TrackRecommendations, generateRecommendations, FavoritesSection, TodaysPractice, WeeklyProgressSummary, PatternInsights, UpcomingCircleSession, SubscriptionCard } from '@/components/dashboard';
 
 interface CheckIn {
@@ -452,6 +453,7 @@ export default function Dashboard() {
         </div>
       </main>
 
+      <EmergencyRegulationButton />
       <GetHelpButton fixed />
       <Footer />
     </div>
