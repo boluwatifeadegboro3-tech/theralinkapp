@@ -8,6 +8,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { GetHelpButton } from '@/components/GetHelpButton';
 import { Footer } from '@/components/Footer';
 import { EmergencyRegulationButton } from '@/components/emergency';
+import { MobileBottomNav } from '@/components/MobileBottomNav';
 import {
   ModuleFeedback,
   GuidedPracticeTimer,
@@ -944,6 +945,7 @@ export default function Tracks() {
       <EmergencyRegulationButton />
       <GetHelpButton fixed />
       <Footer />
+      <MobileBottomNav />
 
       {/* Milestone Modal */}
       {milestoneToShow && selectedTrack && (

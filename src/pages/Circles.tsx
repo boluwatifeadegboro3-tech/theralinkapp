@@ -14,6 +14,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { GetHelpButton } from '@/components/GetHelpButton';
 import { Footer } from '@/components/Footer';
+import { MobileBottomNav } from '@/components/MobileBottomNav';
 
 interface AgendaTemplate {
   id: string;
@@ -897,6 +898,7 @@ export default function Circles() {
 
       <GetHelpButton fixed />
       <Footer />
+      <MobileBottomNav />
     </div>
   );
 }

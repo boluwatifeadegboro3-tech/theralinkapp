@@ -39,9 +39,10 @@ const SOUNDS: Sound[] = [
 
 interface AmbientSoundPlayerProps {
   className?: string;
+  compact?: boolean;
 }
 
-export function AmbientSoundPlayer({ className }: AmbientSoundPlayerProps) {
+export function AmbientSoundPlayer({ className, compact = false }: AmbientSoundPlayerProps) {
   const [activeSounds, setActiveSounds] = useState<Set<string>>(new Set());
   const [volumes, setVolumes] = useState<Record<string, number>>(() => {
     const stored = localStorage.getItem('ambient-volumes');
@@ -117,7 +118,9 @@ export function AmbientSoundPlayer({ className }: AmbientSoundPlayerProps) {
   return (
     <div className={cn('bg-card/80 backdrop-blur-sm rounded-xl p-4 border border-border', className)}>
       <div className="flex items-center justify-between mb-3">
-        <h3 className="text-sm font-medium text-foreground">Ambient Sounds</h3>
+        <h3 className="text-sm font-medium text-foreground">
+          {compact ? 'Sounds' : 'Ambient Sounds'}
+        </h3>
         <button
           onClick={toggleMasterMute}
           className="p-1.5 rounded-full hover:bg-muted transition-colors"
@@ -130,7 +133,7 @@ export function AmbientSoundPlayer({ className }: AmbientSoundPlayerProps) {
         </button>
       </div>
 
-      <div className="grid grid-cols-4 gap-2 mb-4">
+      <div className={cn('grid gap-2', compact ? 'grid-cols-4' : 'grid-cols-4', 'mb-4')}>
         {SOUNDS.map((sound) => {
           const Icon = sound.icon;
           const isActive = activeSounds.has(sound.id);
@@ -145,10 +148,12 @@ export function AmbientSoundPlayer({ className }: AmbientSoundPlayerProps) {
                   : 'bg-muted/50 border border-transparent hover:bg-muted'
               )}
             >
-              <Icon className={cn('h-5 w-5', isActive ? 'text-primary' : 'text-muted-foreground')} />
-              <span className={cn('text-xs', isActive ? 'text-primary' : 'text-muted-foreground')}>
-                {sound.name}
-              </span>
+              <Icon className={cn(compact ? 'h-4 w-4' : 'h-5 w-5', isActive ? 'text-primary' : 'text-muted-foreground')} />
+              {!compact && (
+                <span className={cn('text-xs', isActive ? 'text-primary' : 'text-muted-foreground')}>
+                  {sound.name}
+                </span>
+              )}
             </button>
           );
         })}
