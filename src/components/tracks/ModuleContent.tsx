@@ -1,9 +1,10 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Sparkles, Sun, Clock, Moon, Zap, Volume2, Pause, ChevronLeft, ChevronRight, Loader2 } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { LessonCard } from './LessonCard';
 import { useElevenLabsAudio } from '@/hooks/useElevenLabsAudio';
+import { useToast } from '@/hooks/use-toast';
 
 interface Exercise {
   name: string;
@@ -68,7 +69,18 @@ export function ModuleContent({
   timeAnchor = 'anytime',
 }: ModuleContentProps) {
   const [currentLessonIndex, setCurrentLessonIndex] = useState(0);
-  const { play, stop, isPlaying, isLoading } = useElevenLabsAudio({ voiceId: 'laura' });
+  const { play, stop, isPlaying, isLoading, error } = useElevenLabsAudio({ voiceId: 'laura' });
+  const { toast } = useToast();
+
+  useEffect(() => {
+    if (error) {
+      toast({
+        title: "Audio playback issue",
+        description: error,
+        variant: "destructive"
+      });
+    }
+  }, [error, toast]);
 
   // Check if whyThisHappens contains lessons format JSON
   const lessonsContent = whyThisHappens ? isLessonsContent(whyThisHappens) : null;

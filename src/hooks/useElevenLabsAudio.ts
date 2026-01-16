@@ -83,9 +83,24 @@ export function useElevenLabsAudio(options: UseElevenLabsAudioOptions = {}) {
         setState({ isPlaying: false, isLoading: false, error: 'Audio playback failed. Please try again.' });
       };
 
-      await audio.play();
-      setState({ isPlaying: true, isLoading: false, error: null });
-      
+      // Wait for audio to be ready, then play with autoplay policy handling
+      audio.oncanplaythrough = async () => {
+        try {
+          await audio.play();
+          setState({ isPlaying: true, isLoading: false, error: null });
+        } catch (playError) {
+          console.error('Autoplay blocked:', playError);
+          cleanup();
+          setState({ 
+            isPlaying: false, 
+            isLoading: false, 
+            error: 'Audio blocked by browser. Please click again.' 
+          });
+        }
+      };
+
+      // Explicitly trigger loading
+      audio.load();
     } catch (error) {
       console.error('ElevenLabs TTS error:', error);
       cleanup();

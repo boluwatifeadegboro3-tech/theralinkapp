@@ -1,8 +1,9 @@
+import { useEffect } from 'react';
 import { Volume2, Pause, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { useElevenLabsAudio } from '@/hooks/useElevenLabsAudio';
-
+import { useToast } from '@/hooks/use-toast';
 interface Exercise {
   name: string;
   purpose?: string;
@@ -17,7 +18,18 @@ interface LessonCardProps {
 }
 
 export function LessonCard({ number, title, content, exercise }: LessonCardProps) {
-  const { play, stop, isPlaying, isLoading } = useElevenLabsAudio({ voiceId: 'laura' });
+  const { play, stop, isPlaying, isLoading, error } = useElevenLabsAudio({ voiceId: 'laura' });
+  const { toast } = useToast();
+
+  useEffect(() => {
+    if (error) {
+      toast({
+        title: "Audio playback issue",
+        description: error,
+        variant: "destructive"
+      });
+    }
+  }, [error, toast]);
 
   // Normalize instructions to array
   const normalizedInstructions = Array.isArray(exercise.instructions)
