@@ -420,17 +420,34 @@ export function useElevenLabsAudio(options: UseElevenLabsAudioOptions = {}) {
     }
   }, [state.isPlaying]);
 
-  const resume = useCallback(() => {
+  const resume = useCallback(async () => {
     const audio = audioRef.current;
-    if (audio && !state.isPlaying && !state.isLoading) {
-      debugLog('resume()');
-      audio.play().then(() => {
+    
+    // If we have an active audio element, resume it
+    if (audio && audio.src && !state.isPlaying && !state.isLoading) {
+      debugLog('resume() - resuming HTMLAudio');
+      try {
+        await audio.play();
         setState(prev => ({ ...prev, isPlaying: true }));
-      }).catch(err => {
-        debugLog('resume() failed', err);
-      });
+        return;
+      } catch (err) {
+        debugLog('resume() HTMLAudio failed', err);
+        // Fall through to replay from cache
+      }
     }
-  }, [state.isPlaying, state.isLoading]);
+    
+    // No active audio element - try to replay from cache
+    const cacheKey = lastCacheKeyRef.current;
+    if (cacheKey && globalAudioCache.has(cacheKey)) {
+      debugLog('resume() - no active audio, replaying from cache');
+      const text = cacheKey.split('::').slice(1).join('::');
+      if (text) {
+        await play(text);
+      }
+    } else {
+      debugLog('resume() - nothing to resume, no cache available');
+    }
+  }, [state.isPlaying, state.isLoading, play]);
 
   const togglePlayPause = useCallback(() => {
     if (state.isPlaying) {

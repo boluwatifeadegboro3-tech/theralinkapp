@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { Sparkles, Sun, Clock, Moon, Zap, Volume2, Pause, ChevronLeft, ChevronRight, Loader2, Play } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -69,9 +69,8 @@ export function ModuleContent({
   timeAnchor = 'anytime',
 }: ModuleContentProps) {
   const [currentLessonIndex, setCurrentLessonIndex] = useState(0);
-  const { play, pause, resume, isPlaying, isLoading, error, hasCache } = useElevenLabsAudio({ voiceId: 'laura' });
+  const { play, pause, replayFromCache, isPlaying, isLoading, error, hasCache } = useElevenLabsAudio({ voiceId: 'laura' });
   const { toast } = useToast();
-  const hasStartedRef = useRef(false);
 
   useEffect(() => {
     if (error) {
@@ -178,18 +177,20 @@ export function ModuleContent({
     return `Why this happens. ${whyThisHappens}. What to do. ${todaysAction}. ${lowEnergyOption ? `If today feels heavy, this still counts: ${lowEnergyOption}` : ''}`;
   };
 
-  const handleAudioToggle = () => {
+  const handleAudioToggle = async () => {
     if (isLoading) return;
 
     if (isPlaying) {
-      // Pause - no regeneration
       pause();
-    } else if (hasStartedRef.current && hasCache) {
-      // Resume existing audio
-      resume();
+    } else if (hasCache) {
+      // Try to replay from cache first (no new API call)
+      const replayed = await replayFromCache();
+      if (!replayed) {
+        // Fallback to fresh play if cache somehow failed
+        play(getTextToRead());
+      }
     } else {
-      // Start fresh playback
-      hasStartedRef.current = true;
+      // No cache - generate new audio
       play(getTextToRead());
     }
   };
@@ -215,7 +216,7 @@ export function ModuleContent({
               <Pause className="h-4 w-4 mr-1" />
               Pause
             </>
-          ) : hasStartedRef.current && hasCache ? (
+          ) : hasCache ? (
             <>
               <Play className="h-4 w-4 mr-1" />
               Resume

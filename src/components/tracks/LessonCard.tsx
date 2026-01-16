@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import { Volume2, Pause, Loader2, Play } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -19,9 +19,8 @@ interface LessonCardProps {
 }
 
 export function LessonCard({ number, title, content, exercise }: LessonCardProps) {
-  const { play, pause, resume, isPlaying, isLoading, error, hasCache } = useElevenLabsAudio({ voiceId: 'laura' });
+  const { play, pause, replayFromCache, isPlaying, isLoading, error, hasCache } = useElevenLabsAudio({ voiceId: 'laura' });
   const { toast } = useToast();
-  const hasStartedRef = useRef(false);
 
   useEffect(() => {
     if (error) {
@@ -42,18 +41,20 @@ export function LessonCard({ number, title, content, exercise }: LessonCardProps
     return `Lesson ${number}. ${title}. ${content}. Exercise: ${exercise.name}. ${exercise.purpose ? `Purpose: ${exercise.purpose}. ` : ''}${normalizedInstructions.join('. ')}`;
   };
 
-  const handleAudioToggle = () => {
+  const handleAudioToggle = async () => {
     if (isLoading) return;
 
     if (isPlaying) {
-      // Pause - no regeneration
       pause();
-    } else if (hasStartedRef.current && hasCache) {
-      // Resume existing audio
-      resume();
+    } else if (hasCache) {
+      // Try to replay from cache first (no new API call)
+      const replayed = await replayFromCache();
+      if (!replayed) {
+        // Fallback to fresh play if cache somehow failed
+        play(getTextToRead());
+      }
     } else {
-      // Start fresh playback
-      hasStartedRef.current = true;
+      // No cache - generate new audio
       play(getTextToRead());
     }
   };
@@ -85,7 +86,7 @@ export function LessonCard({ number, title, content, exercise }: LessonCardProps
             <Loader2 className="h-4 w-4 animate-spin" />
           ) : isPlaying ? (
             <Pause className="h-4 w-4" />
-          ) : hasStartedRef.current && hasCache ? (
+          ) : hasCache ? (
             <Play className="h-4 w-4" />
           ) : (
             <Volume2 className="h-4 w-4" />
