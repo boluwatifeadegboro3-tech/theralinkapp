@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { Heart, ArrowLeft, Save } from 'lucide-react';
+import { Heart, ArrowLeft, Save, Shield, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { useAuth } from '@/lib/auth';
@@ -20,6 +20,7 @@ import {
 } from '@/components/settings';
 import { AchievementsList } from '@/components/achievements/AchievementsList';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 
 interface UserPreferences {
   theme: string;
@@ -271,6 +272,37 @@ export default function Profile() {
               </AccordionTrigger>
             </AccordionItem>
           </Accordion>
+
+          {/* Console Access - Only for moderators and admins */}
+          {(userRole === 'moderator' || userRole === 'admin') && (
+            <Card className="border-primary/20 bg-primary/5">
+              <CardHeader className="pb-3">
+                <CardTitle className="text-lg flex items-center gap-2">
+                  <Shield className="h-5 w-5 text-primary" />
+                  Console Access
+                </CardTitle>
+                <CardDescription>
+                  You have elevated privileges on this platform.
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                <Link to="/moderator" className="block">
+                  <Button variant="outline" className="w-full justify-start">
+                    <Users className="h-4 w-4 mr-2" />
+                    Moderator Console
+                  </Button>
+                </Link>
+                {userRole === 'admin' && (
+                  <Link to="/admin" className="block">
+                    <Button variant="outline" className="w-full justify-start">
+                      <Shield className="h-4 w-4 mr-2" />
+                      Admin Console
+                    </Button>
+                  </Link>
+                )}
+              </CardContent>
+            </Card>
+          )}
 
           {/* Save Button */}
           <Button 
