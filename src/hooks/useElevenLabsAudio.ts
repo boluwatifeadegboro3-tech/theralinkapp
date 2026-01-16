@@ -134,33 +134,55 @@ export function useElevenLabsAudio(options: UseElevenLabsAudioOptions = {}) {
 
     try {
       let audioBlob: Blob;
-      let audioBuffer: ArrayBuffer | null = null;
 
       if (cachedBlob) {
+        // Already have the blob—no network call needed
         audioBlob = cachedBlob;
       } else {
-        const response = await fetch(
-          `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/text-to-speech`,
-          {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'apikey': import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
-              'Authorization': `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
-            },
-            body: JSON.stringify({ text, voiceId }),
-          }
-        );
+        // De-duplicate in-flight requests for the same text
+        let blobPromise = inFlightRef.current.get(cacheKey);
 
-        if (!response.ok) {
-          const errorData = await response.json().catch(() => ({}));
-          throw new Error(errorData.error || `Request failed: ${response.status}`);
+        if (!blobPromise) {
+          const controller = new AbortController();
+          abortRef.current = controller;
+
+          blobPromise = (async () => {
+            const response = await fetch(
+              `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/text-to-speech`,
+              {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                  'apikey': import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
+                  'Authorization': `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
+                },
+                body: JSON.stringify({ text, voiceId }),
+                signal: controller.signal,
+              }
+            );
+
+            if (!response.ok) {
+              const errorData = await response.json().catch(() => ({}));
+              throw new Error(errorData.error || `Request failed: ${response.status}`);
+            }
+
+            const buf = await response.arrayBuffer();
+            return new Blob([buf], { type: 'audio/mpeg' });
+          })();
+
+          inFlightRef.current.set(cacheKey, blobPromise);
         }
 
-        audioBuffer = await response.arrayBuffer();
-        audioBlob = new Blob([audioBuffer], { type: 'audio/mpeg' });
+        try {
+          audioBlob = await blobPromise;
+        } finally {
+          inFlightRef.current.delete(cacheKey);
+        }
 
-        // Small in-memory LRU cache to avoid re-spending voice credits
+        // Check if this play call was cancelled while we were fetching
+        if (token !== playTokenRef.current) return;
+
+        // Cache the result
         const cache = audioCacheRef.current;
         if (cache.has(cacheKey)) cache.delete(cacheKey);
         cache.set(cacheKey, audioBlob);
@@ -171,9 +193,10 @@ export function useElevenLabsAudio(options: UseElevenLabsAudioOptions = {}) {
         }
       }
 
-      const bufferForFallbackPromise = audioBuffer
-        ? Promise.resolve(audioBuffer)
-        : audioBlob.arrayBuffer();
+      // Check again after any async work
+      if (token !== playTokenRef.current) return;
+
+      const bufferForFallbackPromise = audioBlob.arrayBuffer();
 
       const audioUrl = URL.createObjectURL(audioBlob);
       audioUrlRef.current = audioUrl;
