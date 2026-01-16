@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { Heart, Shield, Users, BookOpen, Flag, ArrowLeft, Check, RefreshCw } from 'lucide-react';
+import { Heart, Shield, Users, BookOpen, Flag, ArrowLeft, Check, RefreshCw, Search, CreditCard, Calendar, AlertTriangle } from 'lucide-react';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Input } from '@/components/ui/input';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
@@ -24,6 +25,12 @@ interface Profile {
 interface UserRole {
   user_id: string;
   role: string;
+}
+
+interface SubscriptionStatus {
+  user_id: string;
+  is_subscribed: boolean;
+  subscription_end: string | null;
 }
 
 interface RiskFlag {
@@ -45,12 +52,15 @@ interface AgendaTemplate {
 interface Circle {
   id: string;
   title: string;
+  topic: string;
   agenda_template_id: string | null;
+  moderator_user_id: string | null;
 }
 
 export default function Admin() {
   const [profiles, setProfiles] = useState<Profile[]>([]);
   const [userRoles, setUserRoles] = useState<UserRole[]>([]);
+  const [subscriptionStatuses, setSubscriptionStatuses] = useState<SubscriptionStatus[]>([]);
   const [riskFlags, setRiskFlags] = useState<RiskFlag[]>([]);
   const [agendaTemplates, setAgendaTemplates] = useState<AgendaTemplate[]>([]);
   const [circles, setCircles] = useState<Circle[]>([]);
@@ -58,9 +68,14 @@ export default function Admin() {
     totalUsers: 0,
     activeCheckIns: 0,
     activeCircleMembers: 0,
-    unresolvedFlags: 0
+    unresolvedFlags: 0,
+    subscribedUsers: 0
   });
   const [loading, setLoading] = useState(false);
+  
+  // Search and filter states
+  const [searchTerm, setSearchTerm] = useState('');
+  const [roleFilter, setRoleFilter] = useState<'all' | 'user' | 'moderator' | 'admin'>('all');
 
   const { user, userRole, loading: authLoading } = useAuth();
   const navigate = useNavigate();
@@ -92,7 +107,7 @@ export default function Admin() {
       .from('profiles')
       .select('*')
       .order('created_at', { ascending: false })
-      .limit(50);
+      .limit(100);
 
     if (profileData) setProfiles(profileData);
 
@@ -102,6 +117,13 @@ export default function Admin() {
       .select('*');
 
     if (roleData) setUserRoles(roleData);
+
+    // Fetch subscription statuses
+    const { data: subscriptionData } = await supabase
+      .from('subscription_status')
+      .select('user_id, is_subscribed, subscription_end');
+
+    if (subscriptionData) setSubscriptionStatuses(subscriptionData);
 
     // Fetch risk flags
     const { data: flagData } = await supabase
@@ -120,10 +142,10 @@ export default function Admin() {
 
     if (agendaData) setAgendaTemplates(agendaData);
 
-    // Fetch circles
+    // Fetch circles with moderator info
     const { data: circleData } = await supabase
       .from('circles')
-      .select('id, title, agenda_template_id')
+      .select('id, title, topic, agenda_template_id, moderator_user_id')
       .order('title');
 
     if (circleData) setCircles(circleData);
@@ -150,11 +172,17 @@ export default function Admin() {
       .select('*', { count: 'exact', head: true })
       .eq('resolved', false);
 
+    const { count: subscribedCount } = await supabase
+      .from('subscription_status')
+      .select('*', { count: 'exact', head: true })
+      .eq('is_subscribed', true);
+
     setStats({
       totalUsers: userCount || 0,
       activeCheckIns: checkInCount || 0,
       activeCircleMembers: memberCount || 0,
-      unresolvedFlags: flagCount || 0
+      unresolvedFlags: flagCount || 0,
+      subscribedUsers: subscribedCount || 0
     });
 
     setLoading(false);
@@ -162,6 +190,35 @@ export default function Admin() {
 
   const getUserRole = (userId: string) => {
     return userRoles.find((r) => r.user_id === userId)?.role || 'user';
+  };
+
+  const getSubscriptionStatus = (userId: string) => {
+    return subscriptionStatuses.find((s) => s.user_id === userId);
+  };
+
+  const isRoleExempt = (userId: string) => {
+    const role = getUserRole(userId);
+    return role === 'admin' || role === 'moderator';
+  };
+
+  // Filter profiles based on search and role
+  const filteredProfiles = profiles.filter(profile => {
+    const matchesSearch = 
+      profile.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      (profile.nickname?.toLowerCase().includes(searchTerm.toLowerCase()) ?? false);
+    
+    const profileRole = getUserRole(profile.id);
+    const matchesRole = roleFilter === 'all' || profileRole === roleFilter;
+    
+    return matchesSearch && matchesRole;
+  });
+
+  // Get counts for filter badges
+  const roleCounts = {
+    all: profiles.length,
+    user: profiles.filter(p => getUserRole(p.id) === 'user').length,
+    moderator: profiles.filter(p => getUserRole(p.id) === 'moderator').length,
+    admin: profiles.filter(p => getUserRole(p.id) === 'admin').length
   };
 
   const handleRoleChange = async (userId: string, newRole: string) => {
@@ -258,6 +315,28 @@ export default function Admin() {
     }
   };
 
+  const handleAssignModerator = async (circleId: string, moderatorId: string | null) => {
+    try {
+      await supabase
+        .from('circles')
+        .update({ moderator_user_id: moderatorId === 'none' ? null : moderatorId })
+        .eq('id', circleId);
+
+      await fetchData();
+      
+      toast({
+        title: 'Moderator assigned',
+        description: 'Circle moderator has been updated.',
+      });
+    } catch (error: any) {
+      toast({
+        title: 'Error',
+        description: error.message || 'Something went wrong.',
+        variant: 'destructive',
+      });
+    }
+  };
+
   const getPhaseLabel = (phase: string) => {
     switch (phase) {
       case 'phase_1': return 'Phase 1';
@@ -265,6 +344,18 @@ export default function Admin() {
       case 'phase_3': return 'Phase 3';
       default: return phase;
     }
+  };
+
+  // Get moderators for assignment dropdown
+  const moderators = profiles.filter(p => {
+    const role = getUserRole(p.id);
+    return role === 'moderator' || role === 'admin';
+  });
+
+  const getModeratorName = (userId: string | null) => {
+    if (!userId) return 'No moderator assigned';
+    const profile = profiles.find(p => p.id === userId);
+    return profile?.nickname || profile?.email || 'Unknown';
   };
 
   if (authLoading) {
@@ -301,7 +392,7 @@ export default function Admin() {
         </div>
       </header>
 
-      <main className="flex-1 container mx-auto px-4 py-8">
+      <main className="flex-1 container mx-auto px-4 py-8 pb-24 md:pb-8">
         <div className="max-w-5xl mx-auto">
           <div className="mb-8">
             <h1 className="text-2xl font-bold text-foreground mb-1">Admin Console</h1>
@@ -311,7 +402,7 @@ export default function Admin() {
           </div>
 
           {/* Stats */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-8">
             <Card>
               <CardContent className="pt-4 text-center">
                 <div className="text-3xl font-bold text-primary">{stats.totalUsers}</div>
@@ -320,20 +411,26 @@ export default function Admin() {
             </Card>
             <Card>
               <CardContent className="pt-4 text-center">
-                <div className="text-3xl font-bold text-success">{stats.activeCheckIns}</div>
+                <div className="text-3xl font-bold text-success">{stats.subscribedUsers}</div>
+                <div className="text-sm text-muted-foreground">Subscribers</div>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardContent className="pt-4 text-center">
+                <div className="text-3xl font-bold text-foreground">{stats.activeCheckIns}</div>
                 <div className="text-sm text-muted-foreground">Check-ins Today</div>
               </CardContent>
             </Card>
             <Card>
               <CardContent className="pt-4 text-center">
                 <div className="text-3xl font-bold text-foreground">{stats.activeCircleMembers}</div>
-                <div className="text-sm text-muted-foreground">Active Circle Members</div>
+                <div className="text-sm text-muted-foreground">Active Members</div>
               </CardContent>
             </Card>
             <Card>
               <CardContent className="pt-4 text-center">
                 <div className="text-3xl font-bold text-destructive">{stats.unresolvedFlags}</div>
-                <div className="text-sm text-muted-foreground">Unresolved Flags</div>
+                <div className="text-sm text-muted-foreground">Flags</div>
               </CardContent>
             </Card>
           </div>
@@ -351,37 +448,127 @@ export default function Admin() {
                 <CardHeader>
                   <CardTitle>User Management</CardTitle>
                   <CardDescription>
-                    Manage user roles and strikes.
+                    Manage user roles, subscriptions, and strikes.
                   </CardDescription>
                 </CardHeader>
-                <CardContent>
-                  <div className="space-y-4">
-                    {profiles.map((profile) => {
+                <CardContent className="space-y-4">
+                  {/* Search and Filter */}
+                  <div className="flex flex-col sm:flex-row gap-4">
+                    <div className="relative flex-1">
+                      <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                      <Input
+                        placeholder="Search by email or nickname..."
+                        value={searchTerm}
+                        onChange={(e) => setSearchTerm(e.target.value)}
+                        className="pl-9"
+                      />
+                    </div>
+                    <div className="flex gap-2 flex-wrap">
+                      <Button
+                        variant={roleFilter === 'all' ? 'default' : 'outline'}
+                        size="sm"
+                        onClick={() => setRoleFilter('all')}
+                      >
+                        All ({roleCounts.all})
+                      </Button>
+                      <Button
+                        variant={roleFilter === 'user' ? 'default' : 'outline'}
+                        size="sm"
+                        onClick={() => setRoleFilter('user')}
+                      >
+                        Users ({roleCounts.user})
+                      </Button>
+                      <Button
+                        variant={roleFilter === 'moderator' ? 'default' : 'outline'}
+                        size="sm"
+                        onClick={() => setRoleFilter('moderator')}
+                      >
+                        Mods ({roleCounts.moderator})
+                      </Button>
+                      <Button
+                        variant={roleFilter === 'admin' ? 'default' : 'outline'}
+                        size="sm"
+                        onClick={() => setRoleFilter('admin')}
+                      >
+                        Admins ({roleCounts.admin})
+                      </Button>
+                    </div>
+                  </div>
+
+                  {/* User count */}
+                  <p className="text-sm text-muted-foreground">
+                    Showing {filteredProfiles.length} of {profiles.length} users
+                  </p>
+
+                  {/* User list */}
+                  <div className="space-y-3">
+                    {filteredProfiles.map((profile) => {
                       const role = getUserRole(profile.id);
+                      const subscription = getSubscriptionStatus(profile.id);
+                      const exempt = isRoleExempt(profile.id);
+                      
                       return (
                         <div 
                           key={profile.id}
-                          className="flex items-center justify-between p-3 border border-border rounded-lg"
+                          className="p-4 border border-border rounded-lg space-y-3"
                         >
-                          <div className="flex-1 min-w-0">
-                            <p className="font-medium text-foreground truncate">
-                              {profile.nickname || profile.email}
-                            </p>
-                            <p className="text-xs text-muted-foreground">
-                              {profile.email} • Joined {new Date(profile.created_at).toLocaleDateString()}
-                            </p>
+                          {/* Top row: Name, role badge, subscription badge */}
+                          <div className="flex items-start justify-between gap-4">
+                            <div className="flex-1 min-w-0">
+                              <div className="flex items-center gap-2 flex-wrap">
+                                <p className="font-medium text-foreground">
+                                  {profile.nickname || 'No nickname'}
+                                </p>
+                                <Badge 
+                                  variant={role === 'admin' ? 'default' : role === 'moderator' ? 'secondary' : 'outline'}
+                                  className={role === 'admin' ? 'bg-primary' : ''}
+                                >
+                                  {role}
+                                </Badge>
+                                {exempt ? (
+                                  <Badge variant="outline" className="bg-primary/10 text-primary border-primary/30">
+                                    <Shield className="h-3 w-3 mr-1" />
+                                    Exempt
+                                  </Badge>
+                                ) : subscription?.is_subscribed ? (
+                                  <Badge variant="outline" className="bg-success/10 text-success border-success/30">
+                                    <CreditCard className="h-3 w-3 mr-1" />
+                                    Subscribed
+                                  </Badge>
+                                ) : (
+                                  <Badge variant="outline" className="text-muted-foreground">
+                                    Free
+                                  </Badge>
+                                )}
+                                {profile.strikes_count > 0 && (
+                                  <Badge variant={profile.strikes_count >= 3 ? 'destructive' : 'secondary'}>
+                                    <AlertTriangle className="h-3 w-3 mr-1" />
+                                    {profile.strikes_count} strike{profile.strikes_count > 1 ? 's' : ''}
+                                  </Badge>
+                                )}
+                              </div>
+                              <p className="text-sm text-muted-foreground mt-1">{profile.email}</p>
+                              <div className="flex items-center gap-3 mt-1 text-xs text-muted-foreground">
+                                <span className="flex items-center gap-1">
+                                  <Calendar className="h-3 w-3" />
+                                  Joined {new Date(profile.created_at).toLocaleDateString()}
+                                </span>
+                                {subscription?.subscription_end && (
+                                  <span>
+                                    Renews {new Date(subscription.subscription_end).toLocaleDateString()}
+                                  </span>
+                                )}
+                              </div>
+                            </div>
                           </div>
-                          <div className="flex items-center gap-3 shrink-0">
-                            {profile.strikes_count > 0 && (
-                              <Badge variant={profile.strikes_count >= 3 ? 'destructive' : 'secondary'}>
-                                {profile.strikes_count} strikes
-                              </Badge>
-                            )}
+                          
+                          {/* Bottom row: Actions */}
+                          <div className="flex items-center gap-3 pt-2 border-t border-border">
                             <Select
                               value={role}
                               onValueChange={(value) => handleRoleChange(profile.id, value)}
                             >
-                              <SelectTrigger className="w-28">
+                              <SelectTrigger className="w-32">
                                 <SelectValue />
                               </SelectTrigger>
                               <SelectContent>
@@ -391,7 +578,7 @@ export default function Admin() {
                               </SelectContent>
                             </Select>
                             <Button
-                              variant="ghost"
+                              variant="outline"
                               size="sm"
                               onClick={() => handleAddStrike(profile.id, profile.strikes_count)}
                             >
@@ -401,6 +588,11 @@ export default function Admin() {
                         </div>
                       );
                     })}
+                    {filteredProfiles.length === 0 && (
+                      <p className="text-center text-muted-foreground py-8">
+                        No users found matching your search.
+                      </p>
+                    )}
                   </div>
                 </CardContent>
               </Card>
@@ -416,42 +608,45 @@ export default function Admin() {
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-4">
-                    {riskFlags.map((flag) => (
-                      <div 
-                        key={flag.id}
-                        className={`p-4 border rounded-lg ${
-                          flag.resolved 
-                            ? 'border-border bg-muted/50' 
-                            : 'border-destructive/30 bg-destructive/5'
-                        }`}
-                      >
-                        <div className="flex items-start justify-between">
-                          <div>
-                            <div className="flex items-center gap-2 mb-1">
-                              <Flag className={`h-4 w-4 ${flag.resolved ? 'text-muted-foreground' : 'text-destructive'}`} />
-                              <span className={`font-medium ${flag.resolved ? 'text-muted-foreground' : 'text-foreground'}`}>
-                                {flag.resolved ? 'Resolved' : 'Active Flag'}
-                              </span>
+                    {riskFlags.map((flag) => {
+                      const flaggedUser = profiles.find(p => p.id === flag.user_id);
+                      return (
+                        <div 
+                          key={flag.id}
+                          className={`p-4 border rounded-lg ${
+                            flag.resolved 
+                              ? 'border-border bg-muted/50' 
+                              : 'border-destructive/30 bg-destructive/5'
+                          }`}
+                        >
+                          <div className="flex items-start justify-between">
+                            <div>
+                              <div className="flex items-center gap-2 mb-1">
+                                <Flag className={`h-4 w-4 ${flag.resolved ? 'text-muted-foreground' : 'text-destructive'}`} />
+                                <span className={`font-medium ${flag.resolved ? 'text-muted-foreground' : 'text-foreground'}`}>
+                                  {flag.resolved ? 'Resolved' : 'Active Flag'}
+                                </span>
+                              </div>
+                              <p className="text-sm text-muted-foreground mb-2">{flag.reason}</p>
+                              <p className="text-xs text-muted-foreground">
+                                User: {flaggedUser?.email || flag.user_id.slice(0, 8) + '...'} • 
+                                {new Date(flag.created_at).toLocaleString()}
+                              </p>
                             </div>
-                            <p className="text-sm text-muted-foreground mb-2">{flag.reason}</p>
-                            <p className="text-xs text-muted-foreground">
-                              User: {flag.user_id.slice(0, 8)}... • 
-                              {new Date(flag.created_at).toLocaleString()}
-                            </p>
+                            {!flag.resolved && (
+                              <Button
+                                variant="success"
+                                size="sm"
+                                onClick={() => handleResolveFlag(flag.id)}
+                              >
+                                <Check className="h-4 w-4" />
+                                Resolve
+                              </Button>
+                            )}
                           </div>
-                          {!flag.resolved && (
-                            <Button
-                              variant="success"
-                              size="sm"
-                              onClick={() => handleResolveFlag(flag.id)}
-                            >
-                              <Check className="h-4 w-4" />
-                              Resolve
-                            </Button>
-                          )}
                         </div>
-                      </div>
-                    ))}
+                      );
+                    })}
                     {riskFlags.length === 0 && (
                       <p className="text-center text-muted-foreground py-8">
                         No risk flags found.
@@ -516,7 +711,7 @@ export default function Admin() {
                     Circle Management
                   </CardTitle>
                   <CardDescription>
-                    Assign agenda templates to peer circles.
+                    Assign agenda templates and moderators to peer circles.
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -524,32 +719,58 @@ export default function Admin() {
                     {circles.map((circle) => (
                       <div 
                         key={circle.id}
-                        className="flex items-center justify-between p-3 border border-border rounded-lg"
+                        className="p-4 border border-border rounded-lg space-y-3"
                       >
-                        <div className="flex-1 min-w-0">
+                        <div>
                           <p className="font-medium text-foreground">{circle.title}</p>
-                          <p className="text-xs text-muted-foreground">
-                            {circle.agenda_template_id 
-                              ? agendaTemplates.find(a => a.id === circle.agenda_template_id)?.agenda_title || 'Unknown agenda'
-                              : 'No agenda assigned'}
-                          </p>
+                          <p className="text-sm text-muted-foreground">{circle.topic}</p>
                         </div>
-                        <Select
-                          value={circle.agenda_template_id || 'none'}
-                          onValueChange={(value) => handleAssignAgenda(circle.id, value)}
-                        >
-                          <SelectTrigger className="w-64">
-                            <SelectValue placeholder="Select agenda" />
-                          </SelectTrigger>
-                          <SelectContent>
-                            <SelectItem value="none">No agenda</SelectItem>
-                            {agendaTemplates.map((agenda) => (
-                              <SelectItem key={agenda.id} value={agenda.id}>
-                                {agenda.agenda_title}
-                              </SelectItem>
-                            ))}
-                          </SelectContent>
-                        </Select>
+                        
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-border">
+                          {/* Agenda selector */}
+                          <div>
+                            <label className="text-xs text-muted-foreground mb-1 block">Agenda Template</label>
+                            <Select
+                              value={circle.agenda_template_id || 'none'}
+                              onValueChange={(value) => handleAssignAgenda(circle.id, value)}
+                            >
+                              <SelectTrigger>
+                                <SelectValue placeholder="Select agenda" />
+                              </SelectTrigger>
+                              <SelectContent>
+                                <SelectItem value="none">No agenda</SelectItem>
+                                {agendaTemplates.map((agenda) => (
+                                  <SelectItem key={agenda.id} value={agenda.id}>
+                                    {agenda.agenda_title}
+                                  </SelectItem>
+                                ))}
+                              </SelectContent>
+                            </Select>
+                          </div>
+                          
+                          {/* Moderator selector */}
+                          <div>
+                            <label className="text-xs text-muted-foreground mb-1 block">Moderator</label>
+                            <Select
+                              value={circle.moderator_user_id || 'none'}
+                              onValueChange={(value) => handleAssignModerator(circle.id, value)}
+                            >
+                              <SelectTrigger>
+                                <SelectValue>
+                                  {getModeratorName(circle.moderator_user_id)}
+                                </SelectValue>
+                              </SelectTrigger>
+                              <SelectContent>
+                                <SelectItem value="none">No moderator</SelectItem>
+                                {moderators.map((mod) => (
+                                  <SelectItem key={mod.id} value={mod.id}>
+                                    {mod.nickname || mod.email}
+                                  </SelectItem>
+                                ))}
+                              </SelectContent>
+                            </Select>
+                          </div>
+                        </div>
                       </div>
                     ))}
                     {circles.length === 0 && (
