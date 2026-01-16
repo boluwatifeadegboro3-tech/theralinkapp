@@ -69,16 +69,31 @@ serve(async (req) => {
       const errorText = await response.text();
       console.error('ElevenLabs API error:', response.status, errorText);
       
-      if (response.status === 429) {
+      // Try to parse JSON error for specific handling
+      let errorDetail = '';
+      try {
+        const errorJson = JSON.parse(errorText);
+        errorDetail = errorJson?.detail?.status || errorJson?.detail?.message || errorJson?.error || '';
+      } catch { /* ignore parse errors */ }
+      
+      // Handle specific error types
+      if (response.status === 429 || errorDetail === 'rate_limited') {
         return new Response(
-          JSON.stringify({ error: 'Voice service rate limit exceeded. Please try again later.' }),
+          JSON.stringify({ error: 'Voice service is temporarily busy. Please try again in a moment.' }),
           { status: 429, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
         );
       }
       
+      if (errorDetail === 'quota_exceeded' || errorDetail.includes('quota')) {
+        return new Response(
+          JSON.stringify({ error: 'Voice credits exhausted. Please contact support or try again later.' }),
+          { status: 402, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        );
+      }
+      
       return new Response(
-        JSON.stringify({ error: 'Failed to generate speech' }),
-        { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        JSON.stringify({ error: 'Failed to generate speech. Please try again.' }),
+        { status: response.status, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
     }
 
