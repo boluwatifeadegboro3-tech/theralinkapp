@@ -31,9 +31,7 @@ export function useElevenLabsAudio(options: UseElevenLabsAudioOptions = {}) {
       // Prevent cleanup from triggering error handlers that overwrite the real error
       audio.onended = null;
       audio.onerror = null;
-      // @ts-expect-error - browser event exists, TS typing varies
       audio.oncanplaythrough = null;
-      // @ts-expect-error - browser event exists, TS typing varies
       audio.onloadeddata = null;
 
       audio.pause();
@@ -153,9 +151,7 @@ export function useElevenLabsAudio(options: UseElevenLabsAudioOptions = {}) {
       };
 
       // Start as soon as we have enough media data (more reliable than canplaythrough alone)
-      // @ts-expect-error - event exists, TS typing varies
       audio.onloadeddata = startPlayback;
-      // @ts-expect-error - event exists, TS typing varies
       audio.oncanplaythrough = startPlayback;
 
       // Explicitly trigger loading
