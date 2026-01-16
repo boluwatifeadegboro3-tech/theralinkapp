@@ -25,6 +25,7 @@ const PaymentSuccess = lazy(() => import("./pages/PaymentSuccess"));
 const PaymentCanceled = lazy(() => import("./pages/PaymentCanceled"));
 const Subscribe = lazy(() => import("./pages/Subscribe"));
 const EmergencyCalm = lazy(() => import("./pages/EmergencyCalm"));
+const SupportChat = lazy(() => import("./pages/SupportChat"));
 
 const queryClient = new QueryClient();
 
@@ -61,6 +62,7 @@ const App = () => (
                 <Route path="/payment-success" element={<PaymentSuccess />} />
                 <Route path="/payment-canceled" element={<PaymentCanceled />} />
                 <Route path="/emergency-calm" element={<EmergencyCalm />} />
+                <Route path="/support-chat" element={<SupportChat />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </Suspense>

@@ -8,3 +8,6 @@ verify_jwt = false
 
 [functions.customer-portal]
 verify_jwt = false
+
+[functions.support-chat]
+verify_jwt = false
