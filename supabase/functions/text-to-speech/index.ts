@@ -81,12 +81,15 @@ serve(async (req) => {
       );
     }
 
-    // Stream the audio response
-    return new Response(response.body, {
+    // Buffer the complete audio before responding (prevents truncation on mobile)
+    const audioBuffer = await response.arrayBuffer();
+    console.log(`Audio generated: ${audioBuffer.byteLength} bytes`);
+
+    return new Response(audioBuffer, {
       headers: {
         ...corsHeaders,
         'Content-Type': 'audio/mpeg',
-        'Transfer-Encoding': 'chunked',
+        'Content-Length': audioBuffer.byteLength.toString(),
       },
     });
     
