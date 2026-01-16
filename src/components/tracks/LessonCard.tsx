@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Volume2, Pause, Loader2, Play } from 'lucide-react';
+import { Volume2, Pause, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { useElevenLabsAudio } from '@/hooks/useElevenLabsAudio';
@@ -46,15 +46,8 @@ export function LessonCard({ number, title, content, exercise }: LessonCardProps
 
     if (isPlaying) {
       pause();
-    } else if (hasCache) {
-      // Try to replay from cache first (no new API call)
-      const replayed = await replayFromCache();
-      if (!replayed) {
-        // Fallback to fresh play if cache somehow failed
-        play(getTextToRead());
-      }
     } else {
-      // No cache - generate new audio
+      // Always play current lesson text - play() checks cache internally
       play(getTextToRead());
     }
   };
@@ -86,8 +79,6 @@ export function LessonCard({ number, title, content, exercise }: LessonCardProps
             <Loader2 className="h-4 w-4 animate-spin" />
           ) : isPlaying ? (
             <Pause className="h-4 w-4" />
-          ) : hasCache ? (
-            <Play className="h-4 w-4" />
           ) : (
             <Volume2 className="h-4 w-4" />
           )}

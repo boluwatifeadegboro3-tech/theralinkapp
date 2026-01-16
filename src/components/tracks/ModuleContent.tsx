@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Sparkles, Sun, Clock, Moon, Zap, Volume2, Pause, ChevronLeft, ChevronRight, Loader2, Play } from 'lucide-react';
+import { Sparkles, Sun, Clock, Moon, Zap, Volume2, Pause, ChevronLeft, ChevronRight, Loader2 } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { LessonCard } from './LessonCard';
@@ -69,7 +69,7 @@ export function ModuleContent({
   timeAnchor = 'anytime',
 }: ModuleContentProps) {
   const [currentLessonIndex, setCurrentLessonIndex] = useState(0);
-  const { play, pause, replayFromCache, isPlaying, isLoading, error, hasCache } = useElevenLabsAudio({ voiceId: 'laura' });
+  const { play, pause, isPlaying, isLoading, error } = useElevenLabsAudio({ voiceId: 'laura' });
   const { toast } = useToast();
 
   useEffect(() => {
@@ -131,8 +131,9 @@ export function ModuleContent({
           </div>
         </div>
 
-        {/* Current lesson */}
+        {/* Current lesson - key ensures remount on lesson change to stop audio */}
         <LessonCard
+          key={currentLesson.number}
           number={currentLesson.number}
           title={currentLesson.title}
           content={currentLesson.content}
@@ -182,15 +183,8 @@ export function ModuleContent({
 
     if (isPlaying) {
       pause();
-    } else if (hasCache) {
-      // Try to replay from cache first (no new API call)
-      const replayed = await replayFromCache();
-      if (!replayed) {
-        // Fallback to fresh play if cache somehow failed
-        play(getTextToRead());
-      }
     } else {
-      // No cache - generate new audio
+      // Always play current module text - play() checks cache internally
       play(getTextToRead());
     }
   };
@@ -215,11 +209,6 @@ export function ModuleContent({
             <>
               <Pause className="h-4 w-4 mr-1" />
               Pause
-            </>
-          ) : hasCache ? (
-            <>
-              <Play className="h-4 w-4 mr-1" />
-              Resume
             </>
           ) : (
             <>
