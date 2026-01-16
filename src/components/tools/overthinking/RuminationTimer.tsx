@@ -1,0 +1,251 @@
+import { useState, useEffect, useCallback } from 'react';
+import { motion } from 'framer-motion';
+import { Timer, Play, Pause, StopCircle, RotateCcw, CheckCircle } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Textarea } from '@/components/ui/textarea';
+import { Progress } from '@/components/ui/progress';
+import { supabase } from '@/integrations/supabase/client';
+import { useAuth } from '@/lib/auth';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { toast } from '@/hooks/use-toast';
+
+const DEFAULT_DURATION = 10 * 60; // 10 minutes in seconds
+
+export function RuminationTimer() {
+  const { user } = useAuth();
+  const queryClient = useQueryClient();
+  const [isRunning, setIsRunning] = useState(false);
+  const [timeRemaining, setTimeRemaining] = useState(DEFAULT_DURATION);
+  const [worryTopic, setWorryTopic] = useState('');
+  const [showReflection, setShowReflection] = useState(false);
+  const [reflection, setReflection] = useState('');
+
+  // Timer logic
+  useEffect(() => {
+    let interval: NodeJS.Timeout;
+    
+    if (isRunning && timeRemaining > 0) {
+      interval = setInterval(() => {
+        setTimeRemaining(prev => prev - 1);
+      }, 1000);
+    } else if (timeRemaining === 0 && isRunning) {
+      setIsRunning(false);
+      setShowReflection(true);
+      // Play a gentle sound or notification
+      toast({
+        title: "Time's up!",
+        description: "Your dedicated worry time has ended."
+      });
+    }
+
+    return () => clearInterval(interval);
+  }, [isRunning, timeRemaining]);
+
+  const formatTime = (seconds: number) => {
+    const mins = Math.floor(seconds / 60);
+    const secs = seconds % 60;
+    return `${mins}:${secs.toString().padStart(2, '0')}`;
+  };
+
+  const progress = ((DEFAULT_DURATION - timeRemaining) / DEFAULT_DURATION) * 100;
+
+  const handleStart = () => {
+    if (!worryTopic.trim()) {
+      toast({
+        variant: "destructive",
+        title: "Add a topic",
+        description: "What do you want to think about during this time?"
+      });
+      return;
+    }
+    setIsRunning(true);
+  };
+
+  const handlePause = () => {
+    setIsRunning(!isRunning);
+  };
+
+  const handleStop = () => {
+    setIsRunning(false);
+    setShowReflection(true);
+  };
+
+  const handleReset = () => {
+    setIsRunning(false);
+    setTimeRemaining(DEFAULT_DURATION);
+    setWorryTopic('');
+    setShowReflection(false);
+    setReflection('');
+  };
+
+  // Save session
+  const saveSession = useMutation({
+    mutationFn: async () => {
+      if (!user) throw new Error('Must be logged in');
+      
+      const { error } = await supabase
+        .from('user_tool_entries')
+        .insert({
+          user_id: user.id,
+          tool_type: 'rumination_timer',
+          entry_data: {
+            topic: worryTopic,
+            duration_used: DEFAULT_DURATION - timeRemaining,
+            reflection
+          }
+        });
+
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      toast({ 
+        title: "Session saved!", 
+        description: "You're building healthier thinking patterns." 
+      });
+      handleReset();
+    }
+  });
+
+  if (showReflection) {
+    return (
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2 text-base">
+            <CheckCircle className="w-5 h-5 text-green-500" />
+            Worry Time Complete
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="p-3 bg-muted/30 rounded-lg">
+            <p className="text-sm text-muted-foreground">You thought about:</p>
+            <p className="text-sm font-medium">{worryTopic}</p>
+          </div>
+
+          <div>
+            <label className="text-sm font-medium mb-2 block">
+              Quick reflection (optional)
+            </label>
+            <Textarea
+              value={reflection}
+              onChange={(e) => setReflection(e.target.value)}
+              placeholder="Did you gain any insights? Is this worry actionable?"
+              rows={3}
+            />
+          </div>
+
+          <div className="flex gap-2">
+            <Button
+              className="flex-1"
+              onClick={() => saveSession.mutate()}
+              disabled={saveSession.isPending}
+            >
+              Save & Close
+            </Button>
+            <Button
+              variant="outline"
+              onClick={handleReset}
+            >
+              <RotateCcw className="w-4 h-4" />
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
+    );
+  }
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2 text-base">
+          <Timer className="w-5 h-5" />
+          Rumination Timer
+        </CardTitle>
+        <p className="text-sm text-muted-foreground">
+          Give yourself permission to worry - but only for 10 minutes.
+        </p>
+      </CardHeader>
+      <CardContent className="space-y-4">
+        {/* Timer display */}
+        <div className="text-center py-6">
+          <motion.div
+            key={timeRemaining}
+            initial={{ scale: 1.05 }}
+            animate={{ scale: 1 }}
+            className="text-5xl font-mono font-bold mb-4"
+          >
+            {formatTime(timeRemaining)}
+          </motion.div>
+          <Progress value={progress} className="h-2" />
+        </div>
+
+        {/* Worry topic input */}
+        {!isRunning && timeRemaining === DEFAULT_DURATION && (
+          <div>
+            <label className="text-sm font-medium mb-2 block">
+              What will you focus on?
+            </label>
+            <Textarea
+              value={worryTopic}
+              onChange={(e) => setWorryTopic(e.target.value)}
+              placeholder="Write down what's on your mind..."
+              rows={2}
+            />
+          </div>
+        )}
+
+        {/* Currently worrying about */}
+        {(isRunning || timeRemaining < DEFAULT_DURATION) && worryTopic && (
+          <div className="p-3 bg-muted/30 rounded-lg">
+            <p className="text-xs text-muted-foreground">Focusing on:</p>
+            <p className="text-sm">{worryTopic}</p>
+          </div>
+        )}
+
+        {/* Controls */}
+        <div className="flex justify-center gap-2">
+          {!isRunning && timeRemaining === DEFAULT_DURATION ? (
+            <Button onClick={handleStart} className="w-full">
+              <Play className="w-4 h-4 mr-2" />
+              Start Worry Time
+            </Button>
+          ) : (
+            <>
+              <Button
+                variant="outline"
+                size="icon"
+                onClick={handlePause}
+              >
+                {isRunning ? (
+                  <Pause className="w-4 h-4" />
+                ) : (
+                  <Play className="w-4 h-4" />
+                )}
+              </Button>
+              <Button
+                variant="outline"
+                onClick={handleStop}
+              >
+                <StopCircle className="w-4 h-4 mr-2" />
+                End Early
+              </Button>
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={handleReset}
+              >
+                <RotateCcw className="w-4 h-4" />
+              </Button>
+            </>
+          )}
+        </div>
+
+        {isRunning && (
+          <p className="text-xs text-center text-muted-foreground">
+            Let yourself fully engage with this worry. When the timer ends, you'll move on.
+          </p>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
