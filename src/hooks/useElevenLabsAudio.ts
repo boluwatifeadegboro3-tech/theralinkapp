@@ -8,11 +8,10 @@ interface AudioState {
 
 interface UseElevenLabsAudioOptions {
   voiceId?: 'laura' | 'brian';
-  fallbackToBrowser?: boolean;
 }
 
 export function useElevenLabsAudio(options: UseElevenLabsAudioOptions = {}) {
-  const { voiceId = 'laura', fallbackToBrowser = true } = options;
+  const { voiceId = 'laura' } = options;
   
   const [state, setState] = useState<AudioState>({
     isPlaying: false,
@@ -37,24 +36,8 @@ export function useElevenLabsAudio(options: UseElevenLabsAudioOptions = {}) {
 
   const stop = useCallback(() => {
     cleanup();
-    window.speechSynthesis?.cancel();
     setState({ isPlaying: false, isLoading: false, error: null });
   }, [cleanup]);
-
-  const playWithBrowserFallback = useCallback((text: string) => {
-    if (!('speechSynthesis' in window)) {
-      setState(prev => ({ ...prev, error: 'Speech not supported in this browser' }));
-      return;
-    }
-
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.rate = 0.9;
-    utterance.onend = () => setState({ isPlaying: false, isLoading: false, error: null });
-    utterance.onerror = () => setState({ isPlaying: false, isLoading: false, error: 'Browser speech failed' });
-    
-    window.speechSynthesis.speak(utterance);
-    setState({ isPlaying: true, isLoading: false, error: null });
-  }, []);
 
   const play = useCallback(async (text: string) => {
     if (!text?.trim()) return;
@@ -97,12 +80,7 @@ export function useElevenLabsAudio(options: UseElevenLabsAudioOptions = {}) {
       
       audio.onerror = () => {
         cleanup();
-        if (fallbackToBrowser) {
-          console.log('ElevenLabs audio failed, falling back to browser TTS');
-          playWithBrowserFallback(text);
-        } else {
-          setState({ isPlaying: false, isLoading: false, error: 'Audio playback failed' });
-        }
+        setState({ isPlaying: false, isLoading: false, error: 'Audio playback failed. Please try again.' });
       };
 
       await audio.play();
@@ -111,19 +89,13 @@ export function useElevenLabsAudio(options: UseElevenLabsAudioOptions = {}) {
     } catch (error) {
       console.error('ElevenLabs TTS error:', error);
       cleanup();
-      
-      if (fallbackToBrowser) {
-        console.log('Falling back to browser TTS');
-        playWithBrowserFallback(text);
-      } else {
-        setState({ 
-          isPlaying: false, 
-          isLoading: false, 
-          error: error instanceof Error ? error.message : 'Failed to generate speech' 
-        });
-      }
+      setState({ 
+        isPlaying: false, 
+        isLoading: false, 
+        error: error instanceof Error ? error.message : 'Failed to generate speech' 
+      });
     }
-  }, [voiceId, stop, cleanup, fallbackToBrowser, playWithBrowserFallback]);
+  }, [voiceId, stop, cleanup]);
 
   const pause = useCallback(() => {
     if (audioRef.current && state.isPlaying) {
