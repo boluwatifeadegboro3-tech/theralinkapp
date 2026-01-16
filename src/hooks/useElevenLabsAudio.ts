@@ -13,9 +13,16 @@ interface UseElevenLabsAudioOptions {
 // ═══════════════════════════════════════════════════════════════════════════════
 // GLOBAL SINGLETONS - survive component remounts, prevent credit waste
 // ═══════════════════════════════════════════════════════════════════════════════
+const CACHE_VERSION = 'tts_v4_2026-01-16'; // Increment to invalidate stale caches
 const AUDIO_CACHE_MAX = 30;
 const globalAudioCache = new Map<string, Blob>();
 const globalInFlight = new Map<string, Promise<Blob>>();
+
+// Minimum expected bytes for audio sanity check (helps detect truncated audio)
+const getMinExpectedBytes = (textLength: number) => {
+  if (textLength <= 50) return 0; // Short text, no minimum
+  return Math.min(textLength * 50, 10000); // Rough heuristic: ~50 bytes per char, cap at 10KB
+};
 
 // Debug mode: enable via localStorage.setItem('ELEVEN_AUDIO_DEBUG', '1')
 const isDebug = () => typeof localStorage !== 'undefined' && localStorage.getItem('ELEVEN_AUDIO_DEBUG') === '1';
@@ -140,10 +147,25 @@ export function useElevenLabsAudio(options: UseElevenLabsAudioOptions = {}) {
       }
     } catch { /* ignore */ }
 
-    const cacheKey = `${voiceId}::${text.trim()}`;
+    const cacheKey = `${CACHE_VERSION}::${voiceId}::${text.trim()}`;
     lastCacheKeyRef.current = cacheKey;
     
-    const cachedBlob = globalAudioCache.get(cacheKey);
+    let cachedBlob = globalAudioCache.get(cacheKey);
+    
+    // Validate cached blob isn't suspiciously small (truncated audio from old bugs)
+    if (cachedBlob) {
+      const minBytes = getMinExpectedBytes(text.length);
+      if (minBytes > 0 && cachedBlob.size < minBytes) {
+        debugLog('Evicting invalid cached blob (too small)', { 
+          cacheKey, 
+          size: cachedBlob.size, 
+          minExpected: minBytes,
+          textLength: text.length 
+        });
+        globalAudioCache.delete(cacheKey);
+        cachedBlob = undefined;
+      }
+    }
 
     // Helper: play via WebAudio API (fallback for blocked HTML5 Audio)
     const playViaWebAudio = async (buffer: ArrayBuffer) => {
@@ -224,7 +246,15 @@ export function useElevenLabsAudio(options: UseElevenLabsAudioOptions = {}) {
             }
 
             const buf = await response.arrayBuffer();
-            debugLog('Fetch complete', { bytes: buf.byteLength });
+            debugLog('Fetch complete', { bytes: buf.byteLength, textLength: text.length });
+            
+            // Sanity check: don't cache suspiciously small audio
+            const minBytes = getMinExpectedBytes(text.length);
+            if (minBytes > 0 && buf.byteLength < minBytes) {
+              debugLog('Rejecting small audio buffer', { bytes: buf.byteLength, minExpected: minBytes });
+              throw new Error('Voice generation returned incomplete audio. Please try again.');
+            }
+            
             return new Blob([buf], { type: 'audio/mpeg' });
           })();
 
@@ -440,7 +470,8 @@ export function useElevenLabsAudio(options: UseElevenLabsAudioOptions = {}) {
     const cacheKey = lastCacheKeyRef.current;
     if (cacheKey && globalAudioCache.has(cacheKey)) {
       debugLog('resume() - no active audio, replaying from cache');
-      const text = cacheKey.split('::').slice(1).join('::');
+      const parts = cacheKey.split('::');
+      const text = parts.slice(2).join('::'); // Skip CACHE_VERSION and voiceId
       if (text) {
         await play(text);
       }
@@ -467,8 +498,9 @@ export function useElevenLabsAudio(options: UseElevenLabsAudioOptions = {}) {
 
     debugLog('replayFromCache', { cacheKey, size: cachedBlob.size });
     
-    // Extract text from cache key
-    const text = cacheKey.split('::').slice(1).join('::');
+    // Extract text from cache key (skip version and voiceId prefix)
+    const parts = cacheKey.split('::');
+    const text = parts.slice(2).join('::'); // Skip CACHE_VERSION and voiceId
     await play(text);
     return true;
   }, [play]);
