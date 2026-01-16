@@ -1,10 +1,11 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Play, Pause, RotateCcw, CheckCircle, Star } from 'lucide-react';
+import { Play, Pause, RotateCcw, CheckCircle, Star, Volume2, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { cn } from '@/lib/utils';
+import { useElevenLabsAudio } from '@/hooks/useElevenLabsAudio';
 import type { Skill } from '@/hooks/useSkillPractice';
 
 interface SkillPracticeModalProps {
@@ -32,6 +33,8 @@ export function SkillPracticeModal({
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
   const [notes, setNotes] = useState('');
   const [confidence, setConfidence] = useState(0);
+  
+  const { play, stop, isPlaying: isAudioPlaying, isLoading: isAudioLoading } = useElevenLabsAudio({ voiceId: 'laura' });
 
   // Reset state when modal opens/closes
   useEffect(() => {
@@ -41,8 +44,10 @@ export function SkillPracticeModal({
       setElapsedSeconds(0);
       setNotes('');
       setConfidence(0);
+    } else {
+      stop(); // Stop audio when modal closes
     }
-  }, [isOpen]);
+  }, [isOpen, stop]);
 
   // Timer logic
   useEffect(() => {
@@ -87,6 +92,19 @@ export function SkillPracticeModal({
     onClose();
   };
 
+  const handleReadInstructions = () => {
+    if (!skill) return;
+    
+    if (isAudioPlaying) {
+      stop();
+      return;
+    }
+    
+    const instructionSteps = skill.instructions.split(/\\n|\n/).filter(Boolean);
+    const textToRead = `${skill.name}. ${skill.description}. Instructions: ${instructionSteps.join('. ')}`;
+    play(textToRead);
+  };
+
   if (!skill) return null;
 
   const instructionSteps = skill.instructions.split(/\\n|\n/).filter(Boolean);
@@ -117,7 +135,24 @@ export function SkillPracticeModal({
               </p>
 
               <div className="bg-muted/50 rounded-lg p-4 space-y-2">
-                <h4 className="text-sm font-medium mb-2">Instructions</h4>
+                <div className="flex items-center justify-between">
+                  <h4 className="text-sm font-medium">Instructions</h4>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={handleReadInstructions}
+                    disabled={isAudioLoading}
+                    className="h-8 px-2 text-muted-foreground hover:text-primary"
+                  >
+                    {isAudioLoading ? (
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                    ) : isAudioPlaying ? (
+                      <Pause className="h-4 w-4" />
+                    ) : (
+                      <Volume2 className="h-4 w-4" />
+                    )}
+                  </Button>
+                </div>
                 {instructionSteps.map((instruction, index) => (
                   <p key={index} className="text-sm text-muted-foreground">
                     {instruction}

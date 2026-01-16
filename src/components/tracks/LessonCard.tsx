@@ -1,7 +1,7 @@
-import { useState } from 'react';
-import { Volume2, Pause } from 'lucide-react';
+import { Volume2, Pause, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
+import { useElevenLabsAudio } from '@/hooks/useElevenLabsAudio';
 
 interface Exercise {
   name: string;
@@ -17,32 +17,21 @@ interface LessonCardProps {
 }
 
 export function LessonCard({ number, title, content, exercise }: LessonCardProps) {
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [speechSupported] = useState(() => 'speechSynthesis' in window);
+  const { play, stop, isPlaying, isLoading } = useElevenLabsAudio({ voiceId: 'laura' });
 
   // Normalize instructions to array
   const normalizedInstructions = Array.isArray(exercise.instructions)
     ? exercise.instructions
-    : exercise.instructions.split('\n').filter(line => line.trim());
+    : exercise.instructions.split(/\\n|\n/).filter(line => line.trim());
 
   const handleReadAloud = () => {
-    if (!speechSupported) return;
-
     if (isPlaying) {
-      window.speechSynthesis.cancel();
-      setIsPlaying(false);
+      stop();
       return;
     }
 
     const textToRead = `Lesson ${number}. ${title}. ${content}. Exercise: ${exercise.name}. ${exercise.purpose ? `Purpose: ${exercise.purpose}. ` : ''}${normalizedInstructions.join('. ')}`;
-    
-    const utterance = new SpeechSynthesisUtterance(textToRead);
-    utterance.rate = 0.9;
-    utterance.onend = () => setIsPlaying(false);
-    utterance.onerror = () => setIsPlaying(false);
-    
-    window.speechSynthesis.speak(utterance);
-    setIsPlaying(true);
+    play(textToRead);
   };
 
   // Split content into paragraphs - handle non-string content
@@ -61,20 +50,21 @@ export function LessonCard({ number, title, content, exercise }: LessonCardProps
             {title}
           </h3>
         </div>
-        {speechSupported && (
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={handleReadAloud}
-            className="text-muted-foreground hover:text-primary flex-shrink-0"
-          >
-            {isPlaying ? (
-              <Pause className="h-4 w-4" />
-            ) : (
-              <Volume2 className="h-4 w-4" />
-            )}
-          </Button>
-        )}
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={handleReadAloud}
+          disabled={isLoading}
+          className="text-muted-foreground hover:text-primary flex-shrink-0"
+        >
+          {isLoading ? (
+            <Loader2 className="h-4 w-4 animate-spin" />
+          ) : isPlaying ? (
+            <Pause className="h-4 w-4" />
+          ) : (
+            <Volume2 className="h-4 w-4" />
+          )}
+        </Button>
       </div>
 
       {/* Lesson Content */}

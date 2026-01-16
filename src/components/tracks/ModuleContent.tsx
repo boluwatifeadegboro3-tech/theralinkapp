@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { Sparkles, Sun, Clock, Moon, Zap, Volume2, Pause, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Sparkles, Sun, Clock, Moon, Zap, Volume2, Pause, ChevronLeft, ChevronRight, Loader2 } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { LessonCard } from './LessonCard';
+import { useElevenLabsAudio } from '@/hooks/useElevenLabsAudio';
 
 interface Exercise {
   name: string;
@@ -67,8 +68,7 @@ export function ModuleContent({
   timeAnchor = 'anytime',
 }: ModuleContentProps) {
   const [currentLessonIndex, setCurrentLessonIndex] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [speechSupported] = useState(() => 'speechSynthesis' in window);
+  const { play, stop, isPlaying, isLoading } = useElevenLabsAudio({ voiceId: 'laura' });
 
   // Check if whyThisHappens contains lessons format JSON
   const lessonsContent = whyThisHappens ? isLessonsContent(whyThisHappens) : null;
@@ -162,50 +162,44 @@ export function ModuleContent({
   const TimeIcon = timeAnchorIcons[timeAnchor] || Zap;
 
   const handleReadAloud = () => {
-    if (!speechSupported) return;
-
     if (isPlaying) {
-      window.speechSynthesis.cancel();
-      setIsPlaying(false);
+      stop();
       return;
     }
 
     const textToRead = `Why this happens. ${whyThisHappens}. What to do. ${todaysAction}. ${lowEnergyOption ? `If today feels heavy, this still counts: ${lowEnergyOption}` : ''}`;
-    
-    const utterance = new SpeechSynthesisUtterance(textToRead);
-    utterance.rate = 0.9;
-    utterance.onend = () => setIsPlaying(false);
-    utterance.onerror = () => setIsPlaying(false);
-    
-    window.speechSynthesis.speak(utterance);
-    setIsPlaying(true);
+    play(textToRead);
   };
 
   return (
     <div className="space-y-6">
       {/* Audio Read-Aloud Button */}
-      {speechSupported && (
-        <div className="flex justify-end">
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={handleReadAloud}
-            className="text-muted-foreground hover:text-primary"
-          >
-            {isPlaying ? (
-              <>
-                <Pause className="h-4 w-4 mr-1" />
-                Stop
-              </>
-            ) : (
-              <>
-                <Volume2 className="h-4 w-4 mr-1" />
-                Listen
-              </>
-            )}
-          </Button>
-        </div>
-      )}
+      <div className="flex justify-end">
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={handleReadAloud}
+          disabled={isLoading}
+          className="text-muted-foreground hover:text-primary"
+        >
+          {isLoading ? (
+            <>
+              <Loader2 className="h-4 w-4 mr-1 animate-spin" />
+              Loading...
+            </>
+          ) : isPlaying ? (
+            <>
+              <Pause className="h-4 w-4 mr-1" />
+              Stop
+            </>
+          ) : (
+            <>
+              <Volume2 className="h-4 w-4 mr-1" />
+              Listen
+            </>
+          )}
+        </Button>
+      </div>
 
       {/* Section 1: Why this happens (Education) */}
       <section className="space-y-2">
