@@ -105,7 +105,10 @@ export function SkillPracticeModal({
     play(textToRead);
   };
 
-  if (!skill) return null;
+  // Early return AFTER all hooks have been called
+  if (!skill) {
+    return null;
+  }
 
   const instructionSteps = skill.instructions.split(/\\n|\n/).filter(Boolean);
 
