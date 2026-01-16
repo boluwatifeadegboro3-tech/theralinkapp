@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { Heart, Shield, Users, BookOpen, Flag, ArrowLeft, Check, RefreshCw } from 'lucide-react';
+import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -61,7 +62,7 @@ export default function Admin() {
   });
   const [loading, setLoading] = useState(false);
 
-  const { user, userRole, loading: authLoading, subscription } = useAuth();
+  const { user, userRole, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
 
@@ -74,10 +75,8 @@ export default function Admin() {
       navigate('/dashboard');
       return;
     }
-    if (!authLoading && user && !subscription.isLoading && !subscription.isSubscribed) {
-      navigate('/subscribe');
-    }
-  }, [user, userRole, authLoading, navigate, subscription.isLoading, subscription.isSubscribed]);
+    // Admins bypass subscription requirement
+  }, [user, userRole, authLoading, navigate]);
 
   useEffect(() => {
     if (user && userRole === 'admin') {
@@ -568,6 +567,7 @@ export default function Admin() {
 
       <GetHelpButton fixed />
       <Footer />
+      <MobileBottomNav />
     </div>
   );
 }
