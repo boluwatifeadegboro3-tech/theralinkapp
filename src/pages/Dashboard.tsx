@@ -1,6 +1,6 @@
 import { useEffect, useState, useMemo } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { BookOpen, Users, CheckCircle2, AlertTriangle, LogOut, User } from 'lucide-react';
+import { BookOpen, Users, CheckCircle2, AlertTriangle, LogOut, User, MessageCircle } from 'lucide-react';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -337,6 +337,35 @@ export default function Dashboard() {
         {activeTrackInfo && !hasRiskFlag && (
           <div className="mb-6">
             <ContinueTrackCard {...activeTrackInfo} />
+          </div>
+        )}
+
+        {/* Talk It Through - AI Support */}
+        {!hasRiskFlag && (
+          <div className="mb-6">
+            <Card className="border-2 border-primary/20 bg-gradient-to-r from-primary/5 to-accent/30">
+              <CardContent className="p-6">
+                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                  <div className="flex items-start gap-4">
+                    <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
+                      <MessageCircle className="w-6 h-6 text-primary" />
+                    </div>
+                    <div>
+                      <h3 className="font-semibold text-foreground mb-1">Need to talk it through?</h3>
+                      <p className="text-sm text-muted-foreground">
+                        Share what's on your mind with our supportive AI companion. Get personalized guidance and coping strategies in the moment.
+                      </p>
+                    </div>
+                  </div>
+                  <Link to="/support-chat" className="w-full sm:w-auto">
+                    <Button variant="hero" className="w-full sm:w-auto">
+                      <MessageCircle className="w-4 h-4 mr-2" />
+                      Start Conversation
+                    </Button>
+                  </Link>
+                </div>
+              </CardContent>
+            </Card>
           </div>
         )}
 
