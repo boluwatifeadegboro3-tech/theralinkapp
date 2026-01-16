@@ -1,0 +1,121 @@
+import { useState } from 'react';
+import { Wrench, ChevronDown, ChevronUp } from 'lucide-react';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
+import { ExposureLadder, ThoughtChallenger } from '@/components/tools/anxiety';
+import { BurnoutDiagnostic } from '@/components/tools/burnout';
+
+interface TrackToolsSectionProps {
+  trackName: string;
+}
+
+// Map track names to their available tools
+const getToolsForTrack = (trackName: string): { id: string; name: string; component: React.ReactNode }[] => {
+  const lowerName = trackName.toLowerCase();
+  
+  if (lowerName.includes('anxiety')) {
+    return [
+      { id: 'exposure-ladder', name: 'Exposure Ladder', component: <ExposureLadder /> },
+      { id: 'thought-challenger', name: 'Thought Challenger', component: <ThoughtChallenger /> },
+    ];
+  }
+  
+  if (lowerName.includes('burnout') || lowerName.includes('fatigue')) {
+    return [
+      { id: 'burnout-diagnostic', name: 'Burnout Diagnostic', component: <BurnoutDiagnostic /> },
+    ];
+  }
+  
+  if (lowerName.includes('stress')) {
+    return [
+      { id: 'thought-challenger', name: 'Thought Challenger', component: <ThoughtChallenger /> },
+    ];
+  }
+  
+  if (lowerName.includes('worry') || lowerName.includes('overthinking')) {
+    return [
+      { id: 'thought-challenger', name: 'Thought Challenger', component: <ThoughtChallenger /> },
+    ];
+  }
+  
+  // Default - no specialized tools yet
+  return [];
+};
+
+export function TrackToolsSection({ trackName }: TrackToolsSectionProps) {
+  const [isOpen, setIsOpen] = useState(false);
+  const [activeToolId, setActiveToolId] = useState<string | null>(null);
+  
+  const tools = getToolsForTrack(trackName);
+  
+  // Don't render if no tools available
+  if (tools.length === 0) {
+    return null;
+  }
+  
+  const activeTool = tools.find(t => t.id === activeToolId);
+
+  return (
+    <Card className="border-primary/20 bg-gradient-to-br from-primary/5 to-transparent">
+      <Collapsible open={isOpen} onOpenChange={setIsOpen}>
+        <CollapsibleTrigger asChild>
+          <CardHeader className="cursor-pointer hover:bg-accent/50 transition-colors rounded-t-lg">
+            <CardTitle className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <Wrench className="h-5 w-5 text-primary" />
+                <span>Track Tools</span>
+                <span className="text-sm font-normal text-muted-foreground">
+                  ({tools.length} available)
+                </span>
+              </div>
+              {isOpen ? (
+                <ChevronUp className="h-5 w-5 text-muted-foreground" />
+              ) : (
+                <ChevronDown className="h-5 w-5 text-muted-foreground" />
+              )}
+            </CardTitle>
+          </CardHeader>
+        </CollapsibleTrigger>
+        
+        <CollapsibleContent>
+          <CardContent className="pt-0">
+            {activeToolId && activeTool ? (
+              <div className="space-y-4">
+                <Button 
+                  variant="ghost" 
+                  size="sm" 
+                  onClick={() => setActiveToolId(null)}
+                  className="mb-2"
+                >
+                  ← Back to tools
+                </Button>
+                {activeTool.component}
+              </div>
+            ) : (
+              <div className="space-y-2">
+                <p className="text-sm text-muted-foreground mb-4">
+                  Specialized tools to support your journey through this track.
+                </p>
+                <div className="grid gap-2">
+                  {tools.map((tool) => (
+                    <Button
+                      key={tool.id}
+                      variant="outline"
+                      className="justify-start h-auto py-3 px-4"
+                      onClick={() => setActiveToolId(tool.id)}
+                    >
+                      <div className="text-left">
+                        <div className="font-medium">{tool.name}</div>
+                      </div>
+                    </Button>
+                  ))}
+                </div>
+              </div>
+            )}
+          </CardContent>
+        </CollapsibleContent>
+      </Collapsible>
+    </Card>
+  );
+}

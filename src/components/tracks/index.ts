@@ -14,3 +14,4 @@ export { LessonCard } from './LessonCard';
 export { TrackProgressBar } from './TrackProgressBar';
 export { MilestoneModal } from './MilestoneModal';
 export { BookmarkButton } from './BookmarkButton';
+export { TrackToolsSection } from './TrackToolsSection';
