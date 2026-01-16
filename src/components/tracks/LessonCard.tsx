@@ -1,9 +1,10 @@
-import { useEffect } from 'react';
-import { Volume2, Pause, Loader2 } from 'lucide-react';
+import { useEffect, useRef } from 'react';
+import { Volume2, Pause, Loader2, Play } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { useElevenLabsAudio } from '@/hooks/useElevenLabsAudio';
 import { useToast } from '@/hooks/use-toast';
+
 interface Exercise {
   name: string;
   purpose?: string;
@@ -18,8 +19,9 @@ interface LessonCardProps {
 }
 
 export function LessonCard({ number, title, content, exercise }: LessonCardProps) {
-  const { play, stop, isPlaying, isLoading, error } = useElevenLabsAudio({ voiceId: 'laura' });
+  const { play, pause, resume, isPlaying, isLoading, error, hasCache } = useElevenLabsAudio({ voiceId: 'laura' });
   const { toast } = useToast();
+  const hasStartedRef = useRef(false);
 
   useEffect(() => {
     if (error) {
@@ -36,14 +38,24 @@ export function LessonCard({ number, title, content, exercise }: LessonCardProps
     ? exercise.instructions
     : exercise.instructions.split(/\\n|\n/).filter(line => line.trim());
 
-  const handleReadAloud = () => {
-    if (isPlaying) {
-      stop();
-      return;
-    }
+  const getTextToRead = () => {
+    return `Lesson ${number}. ${title}. ${content}. Exercise: ${exercise.name}. ${exercise.purpose ? `Purpose: ${exercise.purpose}. ` : ''}${normalizedInstructions.join('. ')}`;
+  };
 
-    const textToRead = `Lesson ${number}. ${title}. ${content}. Exercise: ${exercise.name}. ${exercise.purpose ? `Purpose: ${exercise.purpose}. ` : ''}${normalizedInstructions.join('. ')}`;
-    play(textToRead);
+  const handleAudioToggle = () => {
+    if (isLoading) return;
+
+    if (isPlaying) {
+      // Pause - no regeneration
+      pause();
+    } else if (hasStartedRef.current && hasCache) {
+      // Resume existing audio
+      resume();
+    } else {
+      // Start fresh playback
+      hasStartedRef.current = true;
+      play(getTextToRead());
+    }
   };
 
   // Split content into paragraphs - handle non-string content
@@ -65,7 +77,7 @@ export function LessonCard({ number, title, content, exercise }: LessonCardProps
         <Button
           variant="ghost"
           size="sm"
-          onClick={handleReadAloud}
+          onClick={handleAudioToggle}
           disabled={isLoading}
           className="text-muted-foreground hover:text-primary flex-shrink-0"
         >
@@ -73,6 +85,8 @@ export function LessonCard({ number, title, content, exercise }: LessonCardProps
             <Loader2 className="h-4 w-4 animate-spin" />
           ) : isPlaying ? (
             <Pause className="h-4 w-4" />
+          ) : hasStartedRef.current && hasCache ? (
+            <Play className="h-4 w-4" />
           ) : (
             <Volume2 className="h-4 w-4" />
           )}

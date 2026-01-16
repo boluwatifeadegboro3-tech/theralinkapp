@@ -1,5 +1,5 @@
-import { useState, useEffect } from 'react';
-import { Sparkles, Sun, Clock, Moon, Zap, Volume2, Pause, ChevronLeft, ChevronRight, Loader2 } from 'lucide-react';
+import { useState, useEffect, useRef } from 'react';
+import { Sparkles, Sun, Clock, Moon, Zap, Volume2, Pause, ChevronLeft, ChevronRight, Loader2, Play } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { LessonCard } from './LessonCard';
@@ -69,8 +69,9 @@ export function ModuleContent({
   timeAnchor = 'anytime',
 }: ModuleContentProps) {
   const [currentLessonIndex, setCurrentLessonIndex] = useState(0);
-  const { play, stop, isPlaying, isLoading, error } = useElevenLabsAudio({ voiceId: 'laura' });
+  const { play, pause, resume, isPlaying, isLoading, error, hasCache } = useElevenLabsAudio({ voiceId: 'laura' });
   const { toast } = useToast();
+  const hasStartedRef = useRef(false);
 
   useEffect(() => {
     if (error) {
@@ -173,14 +174,24 @@ export function ModuleContent({
   // Legacy format: Education + Solution structure
   const TimeIcon = timeAnchorIcons[timeAnchor] || Zap;
 
-  const handleReadAloud = () => {
-    if (isPlaying) {
-      stop();
-      return;
-    }
+  const getTextToRead = () => {
+    return `Why this happens. ${whyThisHappens}. What to do. ${todaysAction}. ${lowEnergyOption ? `If today feels heavy, this still counts: ${lowEnergyOption}` : ''}`;
+  };
 
-    const textToRead = `Why this happens. ${whyThisHappens}. What to do. ${todaysAction}. ${lowEnergyOption ? `If today feels heavy, this still counts: ${lowEnergyOption}` : ''}`;
-    play(textToRead);
+  const handleAudioToggle = () => {
+    if (isLoading) return;
+
+    if (isPlaying) {
+      // Pause - no regeneration
+      pause();
+    } else if (hasStartedRef.current && hasCache) {
+      // Resume existing audio
+      resume();
+    } else {
+      // Start fresh playback
+      hasStartedRef.current = true;
+      play(getTextToRead());
+    }
   };
 
   return (
@@ -190,7 +201,7 @@ export function ModuleContent({
         <Button
           variant="ghost"
           size="sm"
-          onClick={handleReadAloud}
+          onClick={handleAudioToggle}
           disabled={isLoading}
           className="text-muted-foreground hover:text-primary"
         >
@@ -202,7 +213,12 @@ export function ModuleContent({
           ) : isPlaying ? (
             <>
               <Pause className="h-4 w-4 mr-1" />
-              Stop
+              Pause
+            </>
+          ) : hasStartedRef.current && hasCache ? (
+            <>
+              <Play className="h-4 w-4 mr-1" />
+              Resume
             </>
           ) : (
             <>

@@ -1,4 +1,4 @@
-import { useState, useRef, useCallback } from 'react';
+import { useState, useRef, useCallback, useEffect } from 'react';
 
 interface AudioState {
   isPlaying: boolean;
@@ -10,6 +10,22 @@ interface UseElevenLabsAudioOptions {
   voiceId?: 'laura' | 'brian';
 }
 
+// ═══════════════════════════════════════════════════════════════════════════════
+// GLOBAL SINGLETONS - survive component remounts, prevent credit waste
+// ═══════════════════════════════════════════════════════════════════════════════
+const AUDIO_CACHE_MAX = 30;
+const globalAudioCache = new Map<string, Blob>();
+const globalInFlight = new Map<string, Promise<Blob>>();
+
+// Debug mode: enable via localStorage.setItem('ELEVEN_AUDIO_DEBUG', '1')
+const isDebug = () => typeof localStorage !== 'undefined' && localStorage.getItem('ELEVEN_AUDIO_DEBUG') === '1';
+
+function debugLog(...args: unknown[]) {
+  if (isDebug()) {
+    console.log('[ElevenLabs Audio]', new Date().toISOString(), ...args);
+  }
+}
+
 export function useElevenLabsAudio(options: UseElevenLabsAudioOptions = {}) {
   const { voiceId = 'laura' } = options;
   
@@ -19,48 +35,56 @@ export function useElevenLabsAudio(options: UseElevenLabsAudioOptions = {}) {
     error: null,
   });
   
+  // Per-instance refs for audio elements
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const audioUrlRef = useRef<string | null>(null);
-  const audioCacheRef = useRef<Map<string, Blob>>(new Map());
-  const inFlightRef = useRef<Map<string, Promise<Blob>>>(new Map());
   const abortRef = useRef<AbortController | null>(null);
-  const playTokenRef = useRef(0);
-
+  
+  // Session ID - increments on each play(), guards async continuations
+  const sessionIdRef = useRef(0);
+  
+  // WebAudio refs
   const audioCtxRef = useRef<AudioContext | null>(null);
   const audioSourceRef = useRef<AudioBufferSourceNode | null>(null);
-  const AUDIO_CACHE_MAX = 20;
+  
+  // Track last played cache key for retry-from-cache
+  const lastCacheKeyRef = useRef<string | null>(null);
 
-  const cleanup = useCallback(() => {
-    // Stop WebAudio playback (fallback path)
+  // Cleanup only stops playback, does NOT clear global cache
+  const stopPlaybackOnly = useCallback((sessionId?: number) => {
+    // If sessionId provided, only cleanup if it matches current session
+    if (sessionId !== undefined && sessionId !== sessionIdRef.current) {
+      debugLog('stopPlaybackOnly skipped - stale session', { sessionId, current: sessionIdRef.current });
+      return;
+    }
+
+    // Stop WebAudio
     const source = audioSourceRef.current;
     if (source) {
       try {
         source.onended = null;
         source.stop();
-      } catch {
-        // ignore
-      }
+      } catch { /* ignore */ }
       try {
         source.disconnect();
-      } catch {
-        // ignore
-      }
+      } catch { /* ignore */ }
       audioSourceRef.current = null;
     }
 
+    // Stop HTMLAudio
     const audio = audioRef.current;
     if (audio) {
-      // Prevent cleanup from triggering handlers that overwrite the real error
       audio.onended = null;
       audio.onerror = null;
       audio.oncanplaythrough = null;
       audio.onloadeddata = null;
-
+      audio.ontimeupdate = null;
       audio.pause();
       audio.src = '';
       audioRef.current = null;
     }
 
+    // Revoke object URL
     if (audioUrlRef.current) {
       URL.revokeObjectURL(audioUrlRef.current);
       audioUrlRef.current = null;
@@ -68,44 +92,67 @@ export function useElevenLabsAudio(options: UseElevenLabsAudioOptions = {}) {
   }, []);
 
   const stop = useCallback(() => {
-    // Invalidate any pending async play and cancel in-flight request
-    playTokenRef.current += 1;
+    debugLog('stop() called');
+    // Increment session to invalidate any pending async work
+    sessionIdRef.current += 1;
+    
+    // Abort any in-flight fetch
     abortRef.current?.abort();
     abortRef.current = null;
 
-    cleanup();
+    stopPlaybackOnly();
     setState({ isPlaying: false, isLoading: false, error: null });
-  }, [cleanup]);
+  }, [stopPlaybackOnly]);
+
+  // Cleanup on unmount
+  useEffect(() => {
+    return () => {
+      debugLog('Hook unmounting, stopping playback');
+      sessionIdRef.current += 1;
+      abortRef.current?.abort();
+      stopPlaybackOnly();
+    };
+  }, [stopPlaybackOnly]);
 
   const play = useCallback(async (text: string) => {
     if (!text?.trim()) return;
 
-    // Stop any current playback + cancel any in-flight request
-    stop();
-    const token = playTokenRef.current;
+    // Increment session and capture it
+    sessionIdRef.current += 1;
+    const sessionId = sessionIdRef.current;
+    debugLog('play() started', { sessionId, textLength: text.length });
 
-    // Best-effort: unlock WebAudio on user gesture (helps Safari/iOS/iframe policies)
+    // Stop any current playback first
+    abortRef.current?.abort();
+    stopPlaybackOnly();
+    
+    setState({ isPlaying: false, isLoading: true, error: null });
+
+    // Best-effort: unlock WebAudio on user gesture
     try {
-      const Ctx = window.AudioContext || (window as any).webkitAudioContext;
+      const Ctx = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
       if (Ctx) {
         const ctx = audioCtxRef.current ?? new Ctx();
         audioCtxRef.current = ctx;
         if (ctx.state === 'suspended') {
-          // Don't await; keep it tied to the click gesture as much as possible
           void ctx.resume();
         }
       }
-    } catch {
-      // ignore
-    }
+    } catch { /* ignore */ }
 
     const cacheKey = `${voiceId}::${text.trim()}`;
-    const cachedBlob = audioCacheRef.current.get(cacheKey);
+    lastCacheKeyRef.current = cacheKey;
+    
+    const cachedBlob = globalAudioCache.get(cacheKey);
 
-    setState({ isPlaying: false, isLoading: true, error: null });
-
+    // Helper: play via WebAudio API (fallback for blocked HTML5 Audio)
     const playViaWebAudio = async (buffer: ArrayBuffer) => {
-      const Ctx = window.AudioContext || (window as any).webkitAudioContext;
+      if (sessionId !== sessionIdRef.current) {
+        debugLog('playViaWebAudio aborted - stale session');
+        return;
+      }
+
+      const Ctx = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
       if (!Ctx) throw new Error('WebAudio not supported');
 
       const ctx = audioCtxRef.current ?? new Ctx();
@@ -115,8 +162,13 @@ export function useElevenLabsAudio(options: UseElevenLabsAudioOptions = {}) {
         await ctx.resume();
       }
 
-      // decodeAudioData may detach/consume the buffer; pass a copy
       const decoded = await ctx.decodeAudioData(buffer.slice(0));
+      debugLog('WebAudio decoded', { duration: decoded.duration, sessionId });
+
+      if (sessionId !== sessionIdRef.current) {
+        debugLog('playViaWebAudio aborted after decode - stale session');
+        return;
+      }
 
       const source = ctx.createBufferSource();
       source.buffer = decoded;
@@ -124,11 +176,15 @@ export function useElevenLabsAudio(options: UseElevenLabsAudioOptions = {}) {
       audioSourceRef.current = source;
 
       source.onended = () => {
-        cleanup();
-        setState({ isPlaying: false, isLoading: false, error: null });
+        if (sessionId === sessionIdRef.current) {
+          debugLog('WebAudio ended naturally', { sessionId });
+          stopPlaybackOnly(sessionId);
+          setState({ isPlaying: false, isLoading: false, error: null });
+        }
       };
 
       source.start(0);
+      debugLog('WebAudio started', { sessionId });
       setState({ isPlaying: true, isLoading: false, error: null });
     };
 
@@ -136,13 +192,14 @@ export function useElevenLabsAudio(options: UseElevenLabsAudioOptions = {}) {
       let audioBlob: Blob;
 
       if (cachedBlob) {
-        // Already have the blob—no network call needed
+        debugLog('Using cached blob', { cacheKey, size: cachedBlob.size });
         audioBlob = cachedBlob;
       } else {
-        // De-duplicate in-flight requests for the same text
-        let blobPromise = inFlightRef.current.get(cacheKey);
+        // Check for in-flight request
+        let blobPromise = globalInFlight.get(cacheKey);
 
         if (!blobPromise) {
+          debugLog('Starting new fetch', { cacheKey });
           const controller = new AbortController();
           abortRef.current = controller;
 
@@ -167,36 +224,47 @@ export function useElevenLabsAudio(options: UseElevenLabsAudioOptions = {}) {
             }
 
             const buf = await response.arrayBuffer();
+            debugLog('Fetch complete', { bytes: buf.byteLength });
             return new Blob([buf], { type: 'audio/mpeg' });
           })();
 
-          inFlightRef.current.set(cacheKey, blobPromise);
+          globalInFlight.set(cacheKey, blobPromise);
+        } else {
+          debugLog('Joining existing in-flight request', { cacheKey });
         }
 
         try {
           audioBlob = await blobPromise;
         } finally {
-          inFlightRef.current.delete(cacheKey);
+          globalInFlight.delete(cacheKey);
         }
 
-        // Check if this play call was cancelled while we were fetching
-        if (token !== playTokenRef.current) return;
+        // Check session after async
+        if (sessionId !== sessionIdRef.current) {
+          debugLog('Aborted after fetch - stale session', { sessionId, current: sessionIdRef.current });
+          return;
+        }
 
-        // Cache the result
-        const cache = audioCacheRef.current;
-        if (cache.has(cacheKey)) cache.delete(cacheKey);
-        cache.set(cacheKey, audioBlob);
-        while (cache.size > AUDIO_CACHE_MAX) {
-          const firstKey = cache.keys().next().value as string | undefined;
+        // Cache the blob
+        if (globalAudioCache.has(cacheKey)) globalAudioCache.delete(cacheKey);
+        globalAudioCache.set(cacheKey, audioBlob);
+        
+        // LRU eviction
+        while (globalAudioCache.size > AUDIO_CACHE_MAX) {
+          const firstKey = globalAudioCache.keys().next().value as string | undefined;
           if (!firstKey) break;
-          cache.delete(firstKey);
+          globalAudioCache.delete(firstKey);
         }
       }
 
-      // Check again after any async work
-      if (token !== playTokenRef.current) return;
+      // Check session again
+      if (sessionId !== sessionIdRef.current) {
+        debugLog('Aborted before playback - stale session');
+        return;
+      }
 
-      const bufferForFallbackPromise = audioBlob.arrayBuffer();
+      // Get buffer for potential WebAudio fallback
+      const bufferPromise = audioBlob.arrayBuffer();
 
       const audioUrl = URL.createObjectURL(audioBlob);
       audioUrlRef.current = audioUrl;
@@ -204,111 +272,165 @@ export function useElevenLabsAudio(options: UseElevenLabsAudioOptions = {}) {
       const audio = new Audio(audioUrl);
       audioRef.current = audio;
       audio.preload = 'auto';
-      // @ts-ignore - supported on iOS Safari
-      audio.playsInline = true;
+      (audio as HTMLAudioElement & { playsInline?: boolean }).playsInline = true;
 
-      let started = false;
-      let webAudioTried = false;
+      let playbackStarted = false;
+      let webAudioAttempted = false;
+      let playStartTime = 0;
 
-      const startPlayback = async () => {
-        if (started) return;
-        started = true;
+      // Timeupdate logging for debug
+      if (isDebug()) {
+        audio.ontimeupdate = () => {
+          debugLog('timeupdate', { currentTime: audio.currentTime, duration: audio.duration, sessionId });
+        };
+      }
+
+      const tryWebAudioFallback = async (reason: string) => {
+        if (webAudioAttempted) return false;
+        webAudioAttempted = true;
+        debugLog('Trying WebAudio fallback', { reason, sessionId });
 
         try {
+          const buf = await bufferPromise;
+          if (sessionId !== sessionIdRef.current) return false;
+          stopPlaybackOnly(sessionId);
+          await playViaWebAudio(buf);
+          return true;
+        } catch (e) {
+          debugLog('WebAudio fallback failed', e);
+          return false;
+        }
+      };
+
+      const startPlayback = async () => {
+        if (playbackStarted) return;
+        if (sessionId !== sessionIdRef.current) return;
+        playbackStarted = true;
+
+        debugLog('Attempting audio.play()', { sessionId, duration: audio.duration });
+
+        try {
+          playStartTime = Date.now();
           await audio.play();
-          setState({ isPlaying: true, isLoading: false, error: null });
-        } catch (playError) {
-          // If HTMLAudio is blocked/rejected, try WebAudio (often works in Safari/iframes)
-          if (!webAudioTried) {
-            webAudioTried = true;
-            try {
-              const buf = await bufferForFallbackPromise;
-              cleanup();
-              await playViaWebAudio(buf);
-              return;
-            } catch {
-              // fall through
-            }
+          debugLog('audio.play() succeeded', { sessionId });
+          if (sessionId === sessionIdRef.current) {
+            setState({ isPlaying: true, isLoading: false, error: null });
           }
-
-          console.error('Audio play() rejected:', playError);
-
-          // Avoid our cleanup triggering audio.onerror and overwriting this message
-          audio.onerror = null;
-          audio.onended = null;
-
-          cleanup();
-          setState({
-            isPlaying: false,
-            isLoading: false,
-            error: 'Audio was blocked by the browser. Tap play again to allow sound.',
-          });
+        } catch (playError) {
+          debugLog('audio.play() failed', playError);
+          
+          const success = await tryWebAudioFallback('play() rejected');
+          if (!success && sessionId === sessionIdRef.current) {
+            audio.onerror = null;
+            audio.onended = null;
+            stopPlaybackOnly(sessionId);
+            setState({
+              isPlaying: false,
+              isLoading: false,
+              error: 'Audio was blocked by the browser. Tap play again to allow sound.',
+            });
+          }
         }
       };
 
       audio.onended = () => {
-        cleanup();
-        setState({ isPlaying: false, isLoading: false, error: null });
+        if (sessionId !== sessionIdRef.current) {
+          debugLog('onended ignored - stale session', { sessionId });
+          return;
+        }
+
+        const playDuration = Date.now() - playStartTime;
+        const blobSize = audioBlob.size;
+        debugLog('audio.onended', { sessionId, playDuration, blobSize, currentTime: audio.currentTime, duration: audio.duration });
+
+        // Early-stop detection: if audio ended suspiciously fast with a large blob, try WebAudio
+        if (playDuration < 1500 && blobSize > 20000 && audio.currentTime < 1.5) {
+          debugLog('Suspicious early stop detected - trying WebAudio');
+          (async () => {
+            const success = await tryWebAudioFallback('early stop');
+            if (!success && sessionId === sessionIdRef.current) {
+              stopPlaybackOnly(sessionId);
+              setState({ isPlaying: false, isLoading: false, error: null });
+            }
+          })();
+        } else {
+          stopPlaybackOnly(sessionId);
+          setState({ isPlaying: false, isLoading: false, error: null });
+        }
       };
 
       audio.onerror = () => {
-        (async () => {
-          if (!webAudioTried) {
-            webAudioTried = true;
-            try {
-              const buf = await bufferForFallbackPromise;
-              cleanup();
-              await playViaWebAudio(buf);
-              return;
-            } catch {
-              // fall through
-            }
-          }
+        if (sessionId !== sessionIdRef.current) {
+          debugLog('onerror ignored - stale session', { sessionId });
+          return;
+        }
 
-          const code = audio.error?.code;
-          cleanup();
-          setState({
-            isPlaying: false,
-            isLoading: false,
-            error: code
-              ? `Audio playback failed (code ${code}). Please try again.`
-              : 'Audio playback failed. Please try again.',
-          });
-        })().catch(() => {
-          cleanup();
-          setState({ isPlaying: false, isLoading: false, error: 'Audio playback failed. Please try again.' });
-        });
+        const code = audio.error?.code;
+        debugLog('audio.onerror', { code, sessionId });
+
+        (async () => {
+          const success = await tryWebAudioFallback('onerror');
+          if (!success && sessionId === sessionIdRef.current) {
+            stopPlaybackOnly(sessionId);
+            setState({
+              isPlaying: false,
+              isLoading: false,
+              error: code
+                ? `Audio playback failed (code ${code}). Please try again.`
+                : 'Audio playback failed. Please try again.',
+            });
+          }
+        })();
       };
 
-      // Start as soon as we have enough media data
       audio.onloadeddata = startPlayback;
       audio.oncanplaythrough = startPlayback;
 
       audio.load();
+      debugLog('audio.load() called', { sessionId });
+
     } catch (error) {
-      console.error('ElevenLabs TTS error:', error);
-      cleanup();
-      setState({
-        isPlaying: false,
-        isLoading: false,
-        error: error instanceof Error ? error.message : 'Failed to generate speech',
-      });
+      // Handle AbortError gracefully - not a real error
+      if (error instanceof Error && error.name === 'AbortError') {
+        debugLog('Fetch aborted', { sessionId });
+        if (sessionId === sessionIdRef.current) {
+          setState({ isPlaying: false, isLoading: false, error: null });
+        }
+        return;
+      }
+
+      debugLog('play() error', error);
+      if (sessionId === sessionIdRef.current) {
+        stopPlaybackOnly(sessionId);
+        setState({
+          isPlaying: false,
+          isLoading: false,
+          error: error instanceof Error ? error.message : 'Failed to generate speech',
+        });
+      }
     }
-  }, [voiceId, stop, cleanup]);
+  }, [voiceId, stopPlaybackOnly]);
 
   const pause = useCallback(() => {
-    if (audioRef.current && state.isPlaying) {
-      audioRef.current.pause();
+    const audio = audioRef.current;
+    if (audio && state.isPlaying) {
+      debugLog('pause()');
+      audio.pause();
       setState(prev => ({ ...prev, isPlaying: false }));
     }
   }, [state.isPlaying]);
 
   const resume = useCallback(() => {
-    if (audioRef.current && !state.isPlaying) {
-      audioRef.current.play();
-      setState(prev => ({ ...prev, isPlaying: true }));
+    const audio = audioRef.current;
+    if (audio && !state.isPlaying && !state.isLoading) {
+      debugLog('resume()');
+      audio.play().then(() => {
+        setState(prev => ({ ...prev, isPlaying: true }));
+      }).catch(err => {
+        debugLog('resume() failed', err);
+      });
     }
-  }, [state.isPlaying]);
+  }, [state.isPlaying, state.isLoading]);
 
   const togglePlayPause = useCallback(() => {
     if (state.isPlaying) {
@@ -318,14 +440,32 @@ export function useElevenLabsAudio(options: UseElevenLabsAudioOptions = {}) {
     }
   }, [state.isPlaying, pause, resume]);
 
+  // Replay from cache without regenerating (credit-saving retry)
+  const replayFromCache = useCallback(async () => {
+    const cacheKey = lastCacheKeyRef.current;
+    if (!cacheKey) return false;
+    
+    const cachedBlob = globalAudioCache.get(cacheKey);
+    if (!cachedBlob) return false;
+
+    debugLog('replayFromCache', { cacheKey, size: cachedBlob.size });
+    
+    // Extract text from cache key
+    const text = cacheKey.split('::').slice(1).join('::');
+    await play(text);
+    return true;
+  }, [play]);
+
   return {
     play,
     pause,
     resume,
     stop,
     togglePlayPause,
+    replayFromCache,
     isPlaying: state.isPlaying,
     isLoading: state.isLoading,
     error: state.error,
+    hasCache: lastCacheKeyRef.current ? globalAudioCache.has(lastCacheKeyRef.current) : false,
   };
 }
