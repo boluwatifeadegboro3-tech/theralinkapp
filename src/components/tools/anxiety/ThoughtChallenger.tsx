@@ -1,0 +1,408 @@
+import { useState, useEffect } from 'react';
+import { Brain, ChevronRight, ChevronLeft, Plus, History, Lightbulb } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Textarea } from '@/components/ui/textarea';
+import { Input } from '@/components/ui/input';
+import { Slider } from '@/components/ui/slider';
+import { Badge } from '@/components/ui/badge';
+import { supabase } from '@/integrations/supabase/client';
+import { useAuth } from '@/lib/auth';
+import { toast } from 'sonner';
+import { motion, AnimatePresence } from 'framer-motion';
+
+interface ThoughtChallenge {
+  id: string;
+  situation: string;
+  automatic_thought: string;
+  emotion: string;
+  emotion_intensity: number | null;
+  evidence_for: string | null;
+  evidence_against: string | null;
+  balanced_thought: string | null;
+  new_emotion_intensity: number | null;
+  created_at: string;
+}
+
+const STEPS = [
+  { id: 'situation', title: 'The Situation', prompt: 'What happened? Describe the situation briefly.' },
+  { id: 'thought', title: 'Automatic Thought', prompt: 'What thought popped into your head?' },
+  { id: 'emotion', title: 'The Emotion', prompt: 'What emotion did you feel? How intense was it?' },
+  { id: 'evidence_for', title: 'Evidence For', prompt: 'What evidence supports this thought?' },
+  { id: 'evidence_against', title: 'Evidence Against', prompt: 'What evidence contradicts this thought?' },
+  { id: 'balanced', title: 'Balanced Thought', prompt: 'What\'s a more balanced way to see this?' },
+];
+
+const COMMON_EMOTIONS = [
+  'Anxious', 'Sad', 'Angry', 'Frustrated', 'Overwhelmed', 
+  'Hopeless', 'Guilty', 'Ashamed', 'Lonely', 'Scared'
+];
+
+export function ThoughtChallenger() {
+  const { user } = useAuth();
+  const [step, setStep] = useState(0);
+  const [isActive, setIsActive] = useState(false);
+  const [history, setHistory] = useState<ThoughtChallenge[]>([]);
+  const [showHistory, setShowHistory] = useState(false);
+  
+  // Form state
+  const [situation, setSituation] = useState('');
+  const [automaticThought, setAutomaticThought] = useState('');
+  const [emotion, setEmotion] = useState('');
+  const [emotionIntensity, setEmotionIntensity] = useState([7]);
+  const [evidenceFor, setEvidenceFor] = useState('');
+  const [evidenceAgainst, setEvidenceAgainst] = useState('');
+  const [balancedThought, setBalancedThought] = useState('');
+  const [newEmotionIntensity, setNewEmotionIntensity] = useState([5]);
+
+  useEffect(() => {
+    if (user) {
+      fetchHistory();
+    }
+  }, [user]);
+
+  const fetchHistory = async () => {
+    if (!user) return;
+
+    const { data } = await supabase
+      .from('thought_challenges')
+      .select('*')
+      .eq('user_id', user.id)
+      .order('created_at', { ascending: false })
+      .limit(10);
+
+    if (data) {
+      setHistory(data);
+    }
+  };
+
+  const saveChallenge = async () => {
+    if (!user) return;
+
+    const { error } = await supabase
+      .from('thought_challenges')
+      .insert({
+        user_id: user.id,
+        situation,
+        automatic_thought: automaticThought,
+        emotion,
+        emotion_intensity: emotionIntensity[0],
+        evidence_for: evidenceFor || null,
+        evidence_against: evidenceAgainst || null,
+        balanced_thought: balancedThought || null,
+        new_emotion_intensity: newEmotionIntensity[0],
+      });
+
+    if (error) {
+      toast.error('Failed to save');
+    } else {
+      toast.success('Thought challenge saved!');
+      resetForm();
+      fetchHistory();
+    }
+  };
+
+  const resetForm = () => {
+    setIsActive(false);
+    setStep(0);
+    setSituation('');
+    setAutomaticThought('');
+    setEmotion('');
+    setEmotionIntensity([7]);
+    setEvidenceFor('');
+    setEvidenceAgainst('');
+    setBalancedThought('');
+    setNewEmotionIntensity([5]);
+  };
+
+  const canProceed = () => {
+    switch (step) {
+      case 0: return situation.trim().length > 0;
+      case 1: return automaticThought.trim().length > 0;
+      case 2: return emotion.trim().length > 0;
+      case 3: return true; // Evidence for is optional
+      case 4: return true; // Evidence against is optional
+      case 5: return true; // Balanced thought is optional but encouraged
+      default: return false;
+    }
+  };
+
+  const handleNext = () => {
+    if (step < STEPS.length - 1) {
+      setStep(step + 1);
+    } else {
+      saveChallenge();
+    }
+  };
+
+  const renderStepContent = () => {
+    switch (step) {
+      case 0:
+        return (
+          <Textarea
+            placeholder="e.g., I was about to give a presentation at work..."
+            value={situation}
+            onChange={(e) => setSituation(e.target.value)}
+            className="min-h-[100px]"
+          />
+        );
+      case 1:
+        return (
+          <Textarea
+            placeholder="e.g., I'm going to embarrass myself and everyone will think I'm incompetent..."
+            value={automaticThought}
+            onChange={(e) => setAutomaticThought(e.target.value)}
+            className="min-h-[100px]"
+          />
+        );
+      case 2:
+        return (
+          <div className="space-y-4">
+            <div className="flex flex-wrap gap-2">
+              {COMMON_EMOTIONS.map((e) => (
+                <Badge
+                  key={e}
+                  variant={emotion === e ? 'default' : 'outline'}
+                  className="cursor-pointer"
+                  onClick={() => setEmotion(e)}
+                >
+                  {e}
+                </Badge>
+              ))}
+            </div>
+            <Input
+              placeholder="Or type your own emotion..."
+              value={emotion}
+              onChange={(e) => setEmotion(e.target.value)}
+            />
+            <div className="space-y-2">
+              <div className="flex justify-between text-sm">
+                <span className="text-muted-foreground">Intensity</span>
+                <span className="font-medium">{emotionIntensity[0]}/10</span>
+              </div>
+              <Slider
+                value={emotionIntensity}
+                onValueChange={setEmotionIntensity}
+                min={1}
+                max={10}
+                step={1}
+              />
+            </div>
+          </div>
+        );
+      case 3:
+        return (
+          <Textarea
+            placeholder="What facts or experiences support this thought? Be honest..."
+            value={evidenceFor}
+            onChange={(e) => setEvidenceFor(e.target.value)}
+            className="min-h-[100px]"
+          />
+        );
+      case 4:
+        return (
+          <div className="space-y-3">
+            <Textarea
+              placeholder="What evidence contradicts this thought? Consider..."
+              value={evidenceAgainst}
+              onChange={(e) => setEvidenceAgainst(e.target.value)}
+              className="min-h-[100px]"
+            />
+            <div className="p-3 bg-muted/50 rounded-lg text-sm text-muted-foreground">
+              <p className="font-medium mb-1">Consider asking yourself:</p>
+              <ul className="list-disc list-inside space-y-1">
+                <li>What would I tell a friend in this situation?</li>
+                <li>Have I handled similar situations before?</li>
+                <li>Am I thinking in all-or-nothing terms?</li>
+                <li>What's the worst that could realistically happen?</li>
+              </ul>
+            </div>
+          </div>
+        );
+      case 5:
+        return (
+          <div className="space-y-4">
+            <Textarea
+              placeholder="e.g., Even if I stumble, most people will be supportive. I've prepared well and know my material..."
+              value={balancedThought}
+              onChange={(e) => setBalancedThought(e.target.value)}
+              className="min-h-[100px]"
+            />
+            <div className="space-y-2">
+              <div className="flex justify-between text-sm">
+                <span className="text-muted-foreground">How do you feel now?</span>
+                <span className="font-medium">{newEmotionIntensity[0]}/10</span>
+              </div>
+              <Slider
+                value={newEmotionIntensity}
+                onValueChange={setNewEmotionIntensity}
+                min={1}
+                max={10}
+                step={1}
+              />
+              {emotionIntensity[0] > newEmotionIntensity[0] && (
+                <p className="text-sm text-emerald-600">
+                  You've reduced your emotional intensity by {emotionIntensity[0] - newEmotionIntensity[0]} points!
+                </p>
+              )}
+            </div>
+          </div>
+        );
+      default:
+        return null;
+    }
+  };
+
+  if (showHistory) {
+    return (
+      <Card className="border-primary/20">
+        <CardHeader>
+          <div className="flex items-center justify-between">
+            <CardTitle className="flex items-center gap-2">
+              <History className="h-5 w-5 text-primary" />
+              Previous Challenges
+            </CardTitle>
+            <Button variant="ghost" size="sm" onClick={() => setShowHistory(false)}>
+              Back
+            </Button>
+          </div>
+        </CardHeader>
+        <CardContent>
+          {history.length === 0 ? (
+            <p className="text-center text-muted-foreground py-8">
+              No previous challenges yet.
+            </p>
+          ) : (
+            <div className="space-y-4">
+              {history.map((challenge) => (
+                <div key={challenge.id} className="p-4 rounded-lg border bg-card space-y-2">
+                  <p className="text-sm text-muted-foreground">
+                    {new Date(challenge.created_at).toLocaleDateString()}
+                  </p>
+                  <p className="font-medium">Situation: {challenge.situation}</p>
+                  <p className="text-sm"><span className="text-muted-foreground">Thought:</span> {challenge.automatic_thought}</p>
+                  {challenge.balanced_thought && (
+                    <p className="text-sm text-emerald-600">
+                      <span className="text-muted-foreground">Balanced:</span> {challenge.balanced_thought}
+                    </p>
+                  )}
+                  {challenge.emotion_intensity && challenge.new_emotion_intensity && (
+                    <Badge variant="outline" className="text-xs">
+                      {challenge.emotion_intensity} → {challenge.new_emotion_intensity} intensity
+                    </Badge>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+        </CardContent>
+      </Card>
+    );
+  }
+
+  if (!isActive) {
+    return (
+      <Card className="border-primary/20">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Brain className="h-5 w-5 text-primary" />
+            Thought Challenger
+          </CardTitle>
+          <CardDescription>
+            Use CBT techniques to examine and reframe anxious thoughts.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="p-4 bg-muted/50 rounded-lg">
+            <div className="flex items-start gap-3">
+              <Lightbulb className="h-5 w-5 text-amber-500 shrink-0 mt-0.5" />
+              <div className="text-sm">
+                <p className="font-medium mb-1">How it works</p>
+                <p className="text-muted-foreground">
+                  When anxious thoughts feel overwhelming, this tool guides you through 
+                  examining them objectively—finding evidence for and against—to develop 
+                  a more balanced perspective.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex gap-2">
+            <Button className="flex-1 gap-2" onClick={() => setIsActive(true)}>
+              <Plus className="h-4 w-4" />
+              New Challenge
+            </Button>
+            {history.length > 0 && (
+              <Button variant="outline" onClick={() => setShowHistory(true)}>
+                <History className="h-4 w-4" />
+              </Button>
+            )}
+          </div>
+        </CardContent>
+      </Card>
+    );
+  }
+
+  return (
+    <Card className="border-primary/20">
+      <CardHeader>
+        <div className="flex items-center justify-between">
+          <CardTitle className="text-lg">{STEPS[step].title}</CardTitle>
+          <Badge variant="outline">{step + 1} of {STEPS.length}</Badge>
+        </div>
+        <CardDescription>{STEPS[step].prompt}</CardDescription>
+      </CardHeader>
+      <CardContent className="space-y-4">
+        {/* Progress bar */}
+        <div className="flex gap-1">
+          {STEPS.map((_, i) => (
+            <div
+              key={i}
+              className={`h-1 flex-1 rounded-full transition-colors ${
+                i <= step ? 'bg-primary' : 'bg-muted'
+              }`}
+            />
+          ))}
+        </div>
+
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={step}
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -20 }}
+            transition={{ duration: 0.2 }}
+          >
+            {renderStepContent()}
+          </motion.div>
+        </AnimatePresence>
+
+        <div className="flex gap-2 pt-2">
+          {step > 0 && (
+            <Button variant="outline" onClick={() => setStep(step - 1)}>
+              <ChevronLeft className="h-4 w-4 mr-1" />
+              Back
+            </Button>
+          )}
+          <Button
+            className="flex-1"
+            onClick={handleNext}
+            disabled={!canProceed()}
+          >
+            {step === STEPS.length - 1 ? 'Save & Complete' : 'Next'}
+            {step < STEPS.length - 1 && <ChevronRight className="h-4 w-4 ml-1" />}
+          </Button>
+        </div>
+
+        <Button
+          variant="ghost"
+          size="sm"
+          className="w-full text-muted-foreground"
+          onClick={resetForm}
+        >
+          Cancel
+        </Button>
+      </CardContent>
+    </Card>
+  );
+}

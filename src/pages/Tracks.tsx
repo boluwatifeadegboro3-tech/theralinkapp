@@ -22,6 +22,7 @@ import {
   TrackProgressBar,
   MilestoneModal,
   BookmarkButton,
+  TrackToolsSection,
 } from '@/components/tracks';
 
 interface Track {
@@ -806,6 +807,9 @@ export default function Tracks() {
                 size="md"
               />
             </div>
+
+            {/* Track-specific tools section */}
+            <TrackToolsSection trackName={selectedTrack.name} />
 
             <div className="space-y-3">
               {trackModules.map((module, index) => {

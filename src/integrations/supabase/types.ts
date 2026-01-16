@@ -83,6 +83,42 @@ export type Database = {
         }
         Relationships: []
       }
+      burnout_assessments: {
+        Row: {
+          created_at: string | null
+          id: string
+          meaning_erosion_score: number
+          overload_score: number
+          primary_type: string | null
+          recommendations: Json | null
+          total_score: number
+          under_recovery_score: number
+          user_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          id?: string
+          meaning_erosion_score: number
+          overload_score: number
+          primary_type?: string | null
+          recommendations?: Json | null
+          total_score: number
+          under_recovery_score: number
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          meaning_erosion_score?: number
+          overload_score?: number
+          primary_type?: string | null
+          recommendations?: Json | null
+          total_score?: number
+          under_recovery_score?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
       check_ins: {
         Row: {
           created_at: string | null
@@ -233,6 +269,84 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      energy_audit_entries: {
+        Row: {
+          cognitive_load: number | null
+          created_at: string | null
+          decision_count: number | null
+          energy_drains: Json | null
+          energy_gains: Json | null
+          entry_date: string
+          id: string
+          notes: string | null
+          recovery_activities: Json | null
+          user_id: string
+        }
+        Insert: {
+          cognitive_load?: number | null
+          created_at?: string | null
+          decision_count?: number | null
+          energy_drains?: Json | null
+          energy_gains?: Json | null
+          entry_date?: string
+          id?: string
+          notes?: string | null
+          recovery_activities?: Json | null
+          user_id: string
+        }
+        Update: {
+          cognitive_load?: number | null
+          created_at?: string | null
+          decision_count?: number | null
+          energy_drains?: Json | null
+          energy_gains?: Json | null
+          entry_date?: string
+          id?: string
+          notes?: string | null
+          recovery_activities?: Json | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      exposure_ladder_items: {
+        Row: {
+          attempts: number
+          created_at: string | null
+          fear_description: string
+          id: string
+          intensity_level: number
+          last_attempt_at: string | null
+          notes: string | null
+          order_index: number
+          successful_attempts: number
+          user_id: string
+        }
+        Insert: {
+          attempts?: number
+          created_at?: string | null
+          fear_description: string
+          id?: string
+          intensity_level: number
+          last_attempt_at?: string | null
+          notes?: string | null
+          order_index?: number
+          successful_attempts?: number
+          user_id: string
+        }
+        Update: {
+          attempts?: number
+          created_at?: string | null
+          fear_description?: string
+          id?: string
+          intensity_level?: number
+          last_attempt_at?: string | null
+          notes?: string | null
+          order_index?: number
+          successful_attempts?: number
+          user_id?: string
+        }
+        Relationships: []
       }
       moderation_logs: {
         Row: {
@@ -496,6 +610,92 @@ export type Database = {
           },
         ]
       }
+      thought_challenges: {
+        Row: {
+          automatic_thought: string
+          balanced_thought: string | null
+          created_at: string | null
+          emotion: string
+          emotion_intensity: number | null
+          evidence_against: string | null
+          evidence_for: string | null
+          id: string
+          new_emotion_intensity: number | null
+          situation: string
+          user_id: string
+        }
+        Insert: {
+          automatic_thought: string
+          balanced_thought?: string | null
+          created_at?: string | null
+          emotion: string
+          emotion_intensity?: number | null
+          evidence_against?: string | null
+          evidence_for?: string | null
+          id?: string
+          new_emotion_intensity?: number | null
+          situation: string
+          user_id: string
+        }
+        Update: {
+          automatic_thought?: string
+          balanced_thought?: string | null
+          created_at?: string | null
+          emotion?: string
+          emotion_intensity?: number | null
+          evidence_against?: string | null
+          evidence_for?: string | null
+          id?: string
+          new_emotion_intensity?: number | null
+          situation?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      track_tools: {
+        Row: {
+          created_at: string | null
+          description: string | null
+          icon: string | null
+          id: string
+          is_active: boolean
+          name: string
+          order_index: number
+          tool_type: string
+          track_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          description?: string | null
+          icon?: string | null
+          id?: string
+          is_active?: boolean
+          name: string
+          order_index?: number
+          tool_type: string
+          track_id: string
+        }
+        Update: {
+          created_at?: string | null
+          description?: string | null
+          icon?: string | null
+          id?: string
+          is_active?: boolean
+          name?: string
+          order_index?: number
+          tool_type?: string
+          track_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "track_tools_track_id_fkey"
+            columns: ["track_id"]
+            isOneToOne: false
+            referencedRelation: "tracks"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       tracks: {
         Row: {
           created_at: string | null
@@ -640,6 +840,33 @@ export type Database = {
         Update: {
           id?: string
           role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
+      user_tool_entries: {
+        Row: {
+          created_at: string | null
+          entry_data: Json
+          id: string
+          tool_type: string
+          updated_at: string | null
+          user_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          entry_data?: Json
+          id?: string
+          tool_type: string
+          updated_at?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          entry_data?: Json
+          id?: string
+          tool_type?: string
+          updated_at?: string | null
           user_id?: string
         }
         Relationships: []
