@@ -42,8 +42,9 @@ serve(async (req) => {
 
     console.log(`Generating speech for ${text.length} chars with voice ${selectedVoiceId}`);
 
+    // Use non-streaming endpoint for reliable complete audio (streaming can truncate on mobile)
     const response = await fetch(
-      `https://api.elevenlabs.io/v1/text-to-speech/${selectedVoiceId}/stream?output_format=mp3_44100_128`,
+      `https://api.elevenlabs.io/v1/text-to-speech/${selectedVoiceId}?output_format=mp3_44100_128`,
       {
         method: 'POST',
         headers: {
@@ -83,7 +84,17 @@ serve(async (req) => {
 
     // Buffer the complete audio before responding (prevents truncation on mobile)
     const audioBuffer = await response.arrayBuffer();
-    console.log(`Audio generated: ${audioBuffer.byteLength} bytes`);
+    console.log(`Audio generated: ${audioBuffer.byteLength} bytes for ${text.length} chars`);
+
+    // Sanity check: if audio is suspiciously small for the text length, something went wrong
+    const minExpectedBytes = Math.min(text.length * 50, 10000); // Rough heuristic
+    if (audioBuffer.byteLength < minExpectedBytes && text.length > 50) {
+      console.error(`Audio too small: ${audioBuffer.byteLength} bytes for ${text.length} chars`);
+      return new Response(
+        JSON.stringify({ error: 'Voice generation returned incomplete audio. Please try again.' }),
+        { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
 
     return new Response(audioBuffer, {
       headers: {
