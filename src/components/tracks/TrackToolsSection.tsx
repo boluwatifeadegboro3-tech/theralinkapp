@@ -3,8 +3,11 @@ import { Wrench, ChevronDown, ChevronUp } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
-import { ExposureLadder, ThoughtChallenger } from '@/components/tools/anxiety';
-import { BurnoutDiagnostic } from '@/components/tools/burnout';
+import { ExposureLadder, ThoughtChallenger, WorryTimeScheduler } from '@/components/tools/anxiety';
+import { BurnoutDiagnostic, EnergyAudit } from '@/components/tools/burnout';
+import { BehavioralActivationLog } from '@/components/tools/depression';
+import { RuminationTimer } from '@/components/tools/overthinking';
+import { BoundaryBuilder } from '@/components/tools/relationships';
 
 interface TrackToolsSectionProps {
   trackName: string;
@@ -18,24 +21,41 @@ const getToolsForTrack = (trackName: string): { id: string; name: string; compon
     return [
       { id: 'exposure-ladder', name: 'Exposure Ladder', component: <ExposureLadder /> },
       { id: 'thought-challenger', name: 'Thought Challenger', component: <ThoughtChallenger /> },
+      { id: 'worry-time', name: 'Worry Time Scheduler', component: <WorryTimeScheduler /> },
     ];
   }
   
   if (lowerName.includes('burnout') || lowerName.includes('fatigue')) {
     return [
       { id: 'burnout-diagnostic', name: 'Burnout Diagnostic', component: <BurnoutDiagnostic /> },
+      { id: 'energy-audit', name: 'Energy Audit', component: <EnergyAudit /> },
+    ];
+  }
+  
+  if (lowerName.includes('depression') || lowerName.includes('low mood')) {
+    return [
+      { id: 'behavioral-activation', name: 'Behavioral Activation Log', component: <BehavioralActivationLog /> },
+      { id: 'thought-challenger', name: 'Thought Challenger', component: <ThoughtChallenger /> },
+    ];
+  }
+  
+  if (lowerName.includes('overthinking') || lowerName.includes('rumination')) {
+    return [
+      { id: 'rumination-timer', name: 'Rumination Timer', component: <RuminationTimer /> },
+      { id: 'thought-challenger', name: 'Thought Challenger', component: <ThoughtChallenger /> },
     ];
   }
   
   if (lowerName.includes('stress')) {
     return [
       { id: 'thought-challenger', name: 'Thought Challenger', component: <ThoughtChallenger /> },
+      { id: 'worry-time', name: 'Worry Time Scheduler', component: <WorryTimeScheduler /> },
     ];
   }
   
-  if (lowerName.includes('worry') || lowerName.includes('overthinking')) {
+  if (lowerName.includes('relationship') || lowerName.includes('conflict')) {
     return [
-      { id: 'thought-challenger', name: 'Thought Challenger', component: <ThoughtChallenger /> },
+      { id: 'boundary-builder', name: 'Boundary Builder', component: <BoundaryBuilder /> },
     ];
   }
   

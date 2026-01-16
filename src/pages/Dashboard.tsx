@@ -10,6 +10,8 @@ import { GetHelpButton } from '@/components/GetHelpButton';
 import { Footer } from '@/components/Footer';
 import { EmergencyRegulationButton } from '@/components/emergency';
 import { TrendChart, ContinueTrackCard, TrackRecommendations, generateRecommendations, FavoritesSection, TodaysPractice, WeeklyProgressSummary, PatternInsights, UpcomingCircleSession, SubscriptionCard } from '@/components/dashboard';
+import { DailySkillSuggestion } from '@/components/skills';
+import { WeeklyCheckinPrompt } from '@/components/outcomes';
 
 interface CheckIn {
   id: string;
@@ -278,6 +280,9 @@ export default function Dashboard() {
             <Link to="/circles" className="text-sm text-muted-foreground hover:text-primary transition-colors">
               Circles
             </Link>
+            <Link to="/skill-library" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+              Skills
+            </Link>
             <Link to="/get-help" className="text-sm text-muted-foreground hover:text-primary transition-colors">
               Get Help
             </Link>
@@ -370,11 +375,15 @@ export default function Dashboard() {
         )}
 
         {/* Secondary engagement row */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+          <DailySkillSuggestion />
           <FavoritesSection />
           <TodaysPractice />
           <UpcomingCircleSession />
         </div>
+
+        {/* Weekly Outcome Check-in Prompt */}
+        <WeeklyCheckinPrompt />
 
         {/* Weekly Summary & Pattern Insights */}
         <div className="grid md:grid-cols-2 gap-4 mb-6">

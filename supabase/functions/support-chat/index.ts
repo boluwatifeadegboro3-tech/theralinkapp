@@ -71,7 +71,7 @@ serve(async (req) => {
   }
 
   try {
-    const { messages, userId } = await req.json();
+    const { messages, userId, conversationId } = await req.json();
     
     const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
     if (!LOVABLE_API_KEY) {
@@ -82,14 +82,45 @@ serve(async (req) => {
     const latestMessage = messages[messages.length - 1]?.content?.toLowerCase() || "";
     const isCrisis = CRISIS_KEYWORDS.some(keyword => latestMessage.includes(keyword));
 
+    const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
+    const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+    const supabase = createClient(supabaseUrl, supabaseKey);
+
+    // Build full message history from database if conversationId is provided
+    let fullMessages = messages;
+    if (conversationId) {
+      try {
+        const { data: dbMessages } = await supabase
+          .from("chat_messages")
+          .select("role, content")
+          .eq("conversation_id", conversationId)
+          .order("created_at", { ascending: true });
+
+        if (dbMessages && dbMessages.length > 0) {
+          // Use database history, but include the latest message from the request
+          // in case it hasn't been saved yet
+          const latestDbMsg = dbMessages[dbMessages.length - 1];
+          const latestReqMsg = messages[messages.length - 1];
+          
+          // Check if the latest request message is already in the database
+          const isLatestAlreadySaved = 
+            latestDbMsg.role === latestReqMsg.role && 
+            latestDbMsg.content === latestReqMsg.content;
+          
+          fullMessages = isLatestAlreadySaved 
+            ? dbMessages 
+            : [...dbMessages, latestReqMsg];
+        }
+      } catch (e) {
+        console.error("Error fetching conversation history:", e);
+        // Fall back to provided messages
+      }
+    }
+
     // Fetch user context if userId is provided
     let userContext = "";
     if (userId) {
       try {
-        const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
-        const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-        const supabase = createClient(supabaseUrl, supabaseKey);
-
         // Get recent check-ins
         const { data: checkIns } = await supabase
           .from("check_ins")
@@ -168,7 +199,7 @@ The user's message contains indicators of crisis or self-harm. Respond with extr
         model: "google/gemini-3-flash-preview",
         messages: [
           { role: "system", content: systemPrompt },
-          ...messages,
+          ...fullMessages,
         ],
         stream: true,
       }),
