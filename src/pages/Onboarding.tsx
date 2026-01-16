@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Heart, CheckCircle2, Globe, Shield, ArrowRight, ArrowLeft } from 'lucide-react';
+import { Heart, CheckCircle2, Globe, Shield, ArrowRight, ArrowLeft, Target } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -10,6 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
+import { GoalSelector } from '@/components/onboarding/GoalSelector';
 
 // Complete list of all countries
 const countries = [
@@ -50,6 +51,7 @@ export default function Onboarding() {
   const [country, setCountry] = useState('');
   const [nickname, setNickname] = useState('');
   const [detectedTimezone, setDetectedTimezone] = useState('');
+  const [selectedGoals, setSelectedGoals] = useState<string[]>([]);
   const [consent1, setConsent1] = useState(false);
   const [consent2, setConsent2] = useState(false);
   const [consent3, setConsent3] = useState(false);
@@ -81,7 +83,8 @@ export default function Onboarding() {
 
   const canProceedStep1 = eligibilityConfirmed;
   const canProceedStep2 = country;
-  const canProceedStep3 = consent1 && consent2 && consent3;
+  const canProceedStep3 = selectedGoals.length > 0;
+  const canProceedStep4 = consent1 && consent2 && consent3;
 
   const handleComplete = async () => {
     if (!user) return;
@@ -95,7 +98,8 @@ export default function Onboarding() {
           onboarding_completed: true,
           country,
           timezone: detectedTimezone,
-          nickname: nickname.trim() || null
+          nickname: nickname.trim() || null,
+          onboarding_goals: selectedGoals.length > 0 ? selectedGoals : null
         })
         .eq('id', user.id);
 
@@ -143,10 +147,10 @@ export default function Onboarding() {
 
         {/* Progress */}
         <div className="flex items-center justify-center gap-2 mb-8">
-          {[1, 2, 3].map((s) => (
+          {[1, 2, 3, 4].map((s) => (
             <div
               key={s}
-              className={`h-2 w-16 rounded-full transition-colors ${
+              className={`h-2 w-12 rounded-full transition-colors ${
                 s <= step ? 'bg-primary' : 'bg-muted'
               }`}
             />
@@ -263,8 +267,18 @@ export default function Onboarding() {
           </Card>
         )}
 
-        {/* Step 3: Consent */}
+        {/* Step 3: Goals */}
         {step === 3 && (
+          <GoalSelector
+            selectedGoals={selectedGoals}
+            onChange={setSelectedGoals}
+            onNext={() => setStep(4)}
+            onBack={() => setStep(2)}
+          />
+        )}
+
+        {/* Step 4: Consent */}
+        {step === 4 && (
           <Card className="animate-scale-in">
             <CardHeader>
               <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-4">
@@ -324,14 +338,14 @@ export default function Onboarding() {
               </div>
 
               <div className="flex gap-3">
-                <Button variant="outline" onClick={() => setStep(2)}>
+                <Button variant="outline" onClick={() => setStep(3)}>
                   <ArrowLeft className="h-4 w-4" />
                   Back
                 </Button>
                 <Button
                   variant="hero"
                   className="flex-1"
-                  disabled={!canProceedStep3 || loading}
+                  disabled={!canProceedStep4 || loading}
                   onClick={handleComplete}
                 >
                   {loading ? 'Setting up...' : 'Complete Setup'}

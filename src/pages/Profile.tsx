@@ -18,6 +18,8 @@ import {
   SecuritySettings,
   DangerZone
 } from '@/components/settings';
+import { AchievementsList } from '@/components/achievements/AchievementsList';
+import { MobileBottomNav } from '@/components/MobileBottomNav';
 
 interface UserPreferences {
   theme: string;
@@ -281,6 +283,9 @@ export default function Profile() {
             {loading ? 'Saving...' : 'Save Changes'}
           </Button>
 
+          {/* Achievements Section */}
+          <AchievementsList showAll={true} />
+
           {/* Danger Zone - Outside accordion */}
           <DangerZone userId={user.id} />
         </div>
@@ -288,6 +293,7 @@ export default function Profile() {
 
       <GetHelpButton fixed />
       <Footer />
+      <MobileBottomNav />
     </div>
   );
 }

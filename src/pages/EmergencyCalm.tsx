@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { X, Volume2, VolumeX } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { motion, AnimatePresence } from 'framer-motion';
+import { AmbientSoundPlayer } from '@/components/emergency';
 
 type SequenceType = 'breathing' | 'grounding' | 'body-scan';
 
@@ -150,6 +151,11 @@ export default function EmergencyCalm() {
               <p className="text-sm text-muted-foreground">Release tension in 45 seconds</p>
             </button>
           </div>
+
+          {/* Ambient sounds for selection screen */}
+          <div className="mt-8">
+            <AmbientSoundPlayer compact />
+          </div>
         </div>
       </div>
     );
@@ -190,6 +196,11 @@ export default function EmergencyCalm() {
             >
               I'm Feeling Better
             </Button>
+          </div>
+
+          {/* Ambient sounds for completed screen */}
+          <div className="mt-8">
+            <AmbientSoundPlayer compact />
           </div>
         </div>
       </div>
@@ -273,6 +284,11 @@ export default function EmergencyCalm() {
         {/* Timer */}
         <div className="text-4xl font-light text-muted-foreground">
           {timeRemaining}
+        </div>
+
+        {/* Ambient sounds for active screen */}
+        <div className="mt-8">
+          <AmbientSoundPlayer compact />
         </div>
       </div>
     </div>
