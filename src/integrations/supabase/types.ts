@@ -14,6 +14,39 @@ export type Database = {
   }
   public: {
     Tables: {
+      achievements: {
+        Row: {
+          category: string
+          created_at: string | null
+          description: string
+          icon: string
+          id: string
+          name: string
+          requirement_type: string
+          requirement_value: number
+        }
+        Insert: {
+          category: string
+          created_at?: string | null
+          description: string
+          icon: string
+          id?: string
+          name: string
+          requirement_type: string
+          requirement_value: number
+        }
+        Update: {
+          category?: string
+          created_at?: string | null
+          description?: string
+          icon?: string
+          id?: string
+          name?: string
+          requirement_type?: string
+          requirement_value?: number
+        }
+        Relationships: []
+      }
       agenda_templates: {
         Row: {
           agenda_steps: Json
@@ -230,6 +263,47 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "circle_members_circle_id_fkey"
+            columns: ["circle_id"]
+            isOneToOne: false
+            referencedRelation: "circles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      circle_session_notes: {
+        Row: {
+          action_items: string | null
+          circle_id: string
+          created_at: string | null
+          id: string
+          key_takeaways: string | null
+          notes: string | null
+          session_date: string
+          user_id: string
+        }
+        Insert: {
+          action_items?: string | null
+          circle_id: string
+          created_at?: string | null
+          id?: string
+          key_takeaways?: string | null
+          notes?: string | null
+          session_date?: string
+          user_id: string
+        }
+        Update: {
+          action_items?: string | null
+          circle_id?: string
+          created_at?: string | null
+          id?: string
+          key_takeaways?: string | null
+          notes?: string | null
+          session_date?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "circle_session_notes_circle_id_fkey"
             columns: ["circle_id"]
             isOneToOne: false
             referencedRelation: "circles"
@@ -606,6 +680,7 @@ export type Database = {
           id: string
           nickname: string | null
           onboarding_completed: boolean | null
+          onboarding_goals: string[] | null
           strikes_count: number | null
           timezone: string | null
         }
@@ -617,6 +692,7 @@ export type Database = {
           id: string
           nickname?: string | null
           onboarding_completed?: boolean | null
+          onboarding_goals?: string[] | null
           strikes_count?: number | null
           timezone?: string | null
         }
@@ -628,8 +704,36 @@ export type Database = {
           id?: string
           nickname?: string | null
           onboarding_completed?: boolean | null
+          onboarding_goals?: string[] | null
           strikes_count?: number | null
           timezone?: string | null
+        }
+        Relationships: []
+      }
+      push_subscriptions: {
+        Row: {
+          auth: string
+          created_at: string | null
+          endpoint: string
+          id: string
+          p256dh: string
+          user_id: string
+        }
+        Insert: {
+          auth: string
+          created_at?: string | null
+          endpoint: string
+          id?: string
+          p256dh: string
+          user_id: string
+        }
+        Update: {
+          auth?: string
+          created_at?: string | null
+          endpoint?: string
+          id?: string
+          p256dh?: string
+          user_id?: string
         }
         Relationships: []
       }
@@ -954,6 +1058,35 @@ export type Database = {
           track_outcome_statement?: string | null
         }
         Relationships: []
+      }
+      user_achievements: {
+        Row: {
+          achievement_id: string
+          id: string
+          unlocked_at: string | null
+          user_id: string
+        }
+        Insert: {
+          achievement_id: string
+          id?: string
+          unlocked_at?: string | null
+          user_id: string
+        }
+        Update: {
+          achievement_id?: string
+          id?: string
+          unlocked_at?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_achievements_achievement_id_fkey"
+            columns: ["achievement_id"]
+            isOneToOne: false
+            referencedRelation: "achievements"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       user_helpful_actions: {
         Row: {

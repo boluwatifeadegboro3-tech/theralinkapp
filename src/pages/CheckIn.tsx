@@ -310,7 +310,7 @@ export default function CheckIn() {
   }
 
   return (
-    <div className="min-h-screen bg-background py-8 px-4">
+    <div className="min-h-screen bg-background py-8 px-4 pb-24 md:pb-8">
       <div className="max-w-lg mx-auto">
         <Link to="/dashboard" className="flex items-center justify-center gap-2 mb-8">
           <Heart className="h-8 w-8 text-primary" />
