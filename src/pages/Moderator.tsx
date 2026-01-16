@@ -1,14 +1,18 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { Heart, Shield, AlertTriangle, Users, Flag, ArrowLeft, Plus, Eye } from 'lucide-react';
+import { Heart, Shield, AlertTriangle, Users, Flag, ArrowLeft, Plus, Eye, Check, X, UserX } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from '@/components/ui/dialog';
+import { Textarea } from '@/components/ui/textarea';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
+import { useToast } from '@/hooks/use-toast';
 import { GetHelpButton } from '@/components/GetHelpButton';
 import { Footer } from '@/components/Footer';
+import { MobileBottomNav } from '@/components/MobileBottomNav';
 
 interface RiskFlag {
   id: string;
@@ -46,9 +50,17 @@ export default function Moderator() {
   const [logs, setLogs] = useState<ModerationLog[]>([]);
   const [circles, setCircles] = useState<CircleWithMembers[]>([]);
   const [usersWithStrikes, setUsersWithStrikes] = useState<ProfileWithStrikes[]>([]);
+  const [resolvingFlagId, setResolvingFlagId] = useState<string | null>(null);
+  const [resolveNotes, setResolveNotes] = useState('');
+  const [addingStrikeUserId, setAddingStrikeUserId] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
 
   const { user, userRole, loading: authLoading, subscription } = useAuth();
   const navigate = useNavigate();
+  const { toast } = useToast();
+
+  // Check if user has access (admin/moderator bypass subscription)
+  const hasAccess = userRole === 'admin' || userRole === 'moderator';
 
   useEffect(() => {
     if (!authLoading && !user) {
@@ -59,10 +71,7 @@ export default function Moderator() {
       navigate('/dashboard');
       return;
     }
-    if (!authLoading && user && !subscription.isLoading && !subscription.isSubscribed) {
-      navigate('/subscribe');
-    }
-  }, [user, userRole, authLoading, navigate, subscription.isLoading, subscription.isSubscribed]);
+  }, [user, userRole, authLoading, navigate]);
 
   useEffect(() => {
     if (user && (userRole === 'moderator' || userRole === 'admin')) {
@@ -122,6 +131,84 @@ export default function Moderator() {
       .order('strikes_count', { ascending: false });
 
     if (strikeData) setUsersWithStrikes(strikeData);
+  };
+
+  const handleResolveFlag = async (flagId: string) => {
+    setLoading(true);
+    try {
+      const { error } = await supabase
+        .from('risk_flags')
+        .update({ resolved: true })
+        .eq('id', flagId);
+
+      if (error) throw error;
+
+      // Log the moderation action
+      if (resolveNotes.trim()) {
+        await supabase.from('moderation_logs').insert({
+          moderator_user_id: user?.id,
+          incident_type: 'other',
+          notes: `Risk flag resolved: ${resolveNotes}`,
+        });
+      }
+
+      setRiskFlags(prev => prev.filter(f => f.id !== flagId));
+      setResolvingFlagId(null);
+      setResolveNotes('');
+      
+      toast({
+        title: 'Flag resolved',
+        description: 'The risk flag has been marked as resolved.',
+      });
+    } catch (error: any) {
+      toast({
+        title: 'Error',
+        description: error.message || 'Failed to resolve flag.',
+        variant: 'destructive',
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleAddStrike = async (userId: string) => {
+    setLoading(true);
+    try {
+      // Get current strike count
+      const userProfile = usersWithStrikes.find(u => u.id === userId);
+      const currentStrikes = userProfile?.strikes_count || 0;
+
+      const { error } = await supabase
+        .from('profiles')
+        .update({ strikes_count: currentStrikes + 1 })
+        .eq('id', userId);
+
+      if (error) throw error;
+
+      // Log the moderation action
+      await supabase.from('moderation_logs').insert({
+        moderator_user_id: user?.id,
+        user_id: userId,
+        incident_type: 'other',
+        notes: `Strike added. Total strikes: ${currentStrikes + 1}`,
+      });
+
+      setAddingStrikeUserId(null);
+      await fetchData();
+      
+      toast({
+        title: 'Strike added',
+        description: `User now has ${currentStrikes + 1} strike(s).`,
+      });
+    } catch (error: any) {
+      toast({
+        title: 'Error',
+        description: error.message || 'Failed to add strike.',
+        variant: 'destructive',
+      });
+    } finally {
+      setLoading(false);
+    }
   };
 
   if (authLoading) {
@@ -211,8 +298,8 @@ export default function Moderator() {
                 riskFlags.map((flag) => (
                   <Card key={flag.id} className="border-destructive/30">
                     <CardContent className="pt-4">
-                      <div className="flex items-start justify-between">
-                        <div>
+                      <div className="flex items-start justify-between gap-4">
+                        <div className="flex-1">
                           <div className="flex items-center gap-2 mb-1">
                             <AlertTriangle className="h-4 w-4 text-destructive" />
                             <span className="font-medium text-foreground">Risk Flag</span>
@@ -223,7 +310,46 @@ export default function Moderator() {
                             {new Date(flag.created_at).toLocaleDateString()}
                           </p>
                         </div>
-                        <Badge variant="destructive">Active</Badge>
+                        <div className="flex items-center gap-2">
+                          <Badge variant="destructive">Active</Badge>
+                          <Dialog open={resolvingFlagId === flag.id} onOpenChange={(open) => !open && setResolvingFlagId(null)}>
+                            <DialogTrigger asChild>
+                              <Button 
+                                variant="outline" 
+                                size="sm"
+                                onClick={() => setResolvingFlagId(flag.id)}
+                              >
+                                <Check className="h-4 w-4 mr-1" />
+                                Resolve
+                              </Button>
+                            </DialogTrigger>
+                            <DialogContent>
+                              <DialogHeader>
+                                <DialogTitle>Resolve Risk Flag</DialogTitle>
+                                <DialogDescription>
+                                  Add notes about how this flag was resolved.
+                                </DialogDescription>
+                              </DialogHeader>
+                              <Textarea
+                                placeholder="Resolution notes (optional)..."
+                                value={resolveNotes}
+                                onChange={(e) => setResolveNotes(e.target.value)}
+                              />
+                              <DialogFooter>
+                                <Button variant="outline" onClick={() => setResolvingFlagId(null)}>
+                                  Cancel
+                                </Button>
+                                <Button 
+                                  variant="hero" 
+                                  onClick={() => handleResolveFlag(flag.id)}
+                                  disabled={loading}
+                                >
+                                  {loading ? 'Resolving...' : 'Mark as Resolved'}
+                                </Button>
+                              </DialogFooter>
+                            </DialogContent>
+                          </Dialog>
+                        </div>
                       </div>
                     </CardContent>
                   </Card>
@@ -260,19 +386,54 @@ export default function Moderator() {
                   </CardContent>
                 </Card>
               ) : (
-                usersWithStrikes.map((user) => (
-                  <Card key={user.id} className={user.strikes_count >= 3 ? 'border-destructive/30' : ''}>
+                usersWithStrikes.map((userProfile) => (
+                  <Card key={userProfile.id} className={userProfile.strikes_count >= 3 ? 'border-destructive/30' : ''}>
                     <CardContent className="pt-4">
-                      <div className="flex items-center justify-between">
+                      <div className="flex items-center justify-between gap-4">
                         <div>
                           <p className="font-medium text-foreground">
-                            {user.nickname || user.email}
+                            {userProfile.nickname || userProfile.email}
                           </p>
-                          <p className="text-xs text-muted-foreground">{user.id.slice(0, 8)}...</p>
+                          <p className="text-xs text-muted-foreground">{userProfile.id.slice(0, 8)}...</p>
                         </div>
-                        <Badge variant={user.strikes_count >= 3 ? 'destructive' : 'secondary'}>
-                          {user.strikes_count} strike{user.strikes_count !== 1 ? 's' : ''}
-                        </Badge>
+                        <div className="flex items-center gap-2">
+                          <Badge variant={userProfile.strikes_count >= 3 ? 'destructive' : 'secondary'}>
+                            {userProfile.strikes_count} strike{userProfile.strikes_count !== 1 ? 's' : ''}
+                          </Badge>
+                          <Dialog open={addingStrikeUserId === userProfile.id} onOpenChange={(open) => !open && setAddingStrikeUserId(null)}>
+                            <DialogTrigger asChild>
+                              <Button 
+                                variant="outline" 
+                                size="sm"
+                                onClick={() => setAddingStrikeUserId(userProfile.id)}
+                              >
+                                <Plus className="h-4 w-4 mr-1" />
+                                Add Strike
+                              </Button>
+                            </DialogTrigger>
+                            <DialogContent>
+                              <DialogHeader>
+                                <DialogTitle>Add Strike</DialogTitle>
+                                <DialogDescription>
+                                  Are you sure you want to add a strike to {userProfile.nickname || userProfile.email}? 
+                                  They currently have {userProfile.strikes_count} strike(s).
+                                </DialogDescription>
+                              </DialogHeader>
+                              <DialogFooter>
+                                <Button variant="outline" onClick={() => setAddingStrikeUserId(null)}>
+                                  Cancel
+                                </Button>
+                                <Button 
+                                  variant="destructive" 
+                                  onClick={() => handleAddStrike(userProfile.id)}
+                                  disabled={loading}
+                                >
+                                  {loading ? 'Adding...' : 'Add Strike'}
+                                </Button>
+                              </DialogFooter>
+                            </DialogContent>
+                          </Dialog>
+                        </div>
                       </div>
                     </CardContent>
                   </Card>
@@ -315,6 +476,7 @@ export default function Moderator() {
 
       <GetHelpButton fixed />
       <Footer />
+      <MobileBottomNav />
     </div>
   );
 }

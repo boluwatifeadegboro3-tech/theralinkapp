@@ -9,9 +9,11 @@ import { supabase } from '@/integrations/supabase/client';
 import { GetHelpButton } from '@/components/GetHelpButton';
 import { Footer } from '@/components/Footer';
 import { EmergencyRegulationButton } from '@/components/emergency';
-import { TrendChart, ContinueTrackCard, TrackRecommendations, generateRecommendations, FavoritesSection, TodaysPractice, WeeklyProgressSummary, PatternInsights, UpcomingCircleSession, SubscriptionCard } from '@/components/dashboard';
+import { TrendChart, ContinueTrackCard, TrackRecommendations, generateRecommendations, FavoritesSection, TodaysPractice, WeeklyProgressSummary, PatternInsights, UpcomingCircleSession, SubscriptionCard, ConsistencyNudge } from '@/components/dashboard';
 import { DailySkillSuggestion } from '@/components/skills';
 import { WeeklyCheckinPrompt } from '@/components/outcomes';
+import { AchievementsList } from '@/components/achievements/AchievementsList';
+import { MobileBottomNav } from '@/components/MobileBottomNav';
 
 interface CheckIn {
   id: string;
@@ -57,6 +59,7 @@ export default function Dashboard() {
   const [activeTrackProgress, setActiveTrackProgress] = useState<TrackProgress | null>(null);
   const [hasRiskFlag, setHasRiskFlag] = useState(false);
   const [todayCheckedIn, setTodayCheckedIn] = useState(false);
+  const [lastCheckInDaysAgo, setLastCheckInDaysAgo] = useState<number | null>(null);
   const [modulesCompletedThisWeek, setModulesCompletedThisWeek] = useState(0);
   const [modulesCompletedLastWeek, setModulesCompletedLastWeek] = useState(0);
 
@@ -104,6 +107,17 @@ export default function Dashboard() {
         (c) => new Date(c.created_at).toDateString() === today
       );
       setTodayCheckedIn(!!todayCheckIn);
+      
+      // Calculate days since last check-in
+      if (checkInData.length > 0 && !todayCheckIn) {
+        const lastCheckIn = checkInData[checkInData.length - 1];
+        const daysSince = Math.floor(
+          (Date.now() - new Date(lastCheckIn.created_at).getTime()) / (1000 * 60 * 60 * 24)
+        );
+        setLastCheckInDaysAgo(daysSince);
+      } else {
+        setLastCheckInDaysAgo(null);
+      }
     }
 
     // Fetch previous week check-ins for comparison
@@ -338,6 +352,26 @@ export default function Dashboard() {
           </p>
         </div>
 
+        {/* Consistency Nudge */}
+        {!todayCheckedIn && lastCheckInDaysAgo !== null && lastCheckInDaysAgo >= 2 && (
+          <div className="mb-6 p-4 bg-primary/10 border border-primary/20 rounded-lg flex items-start gap-3">
+            <CheckCircle2 className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+            <div className="flex-1">
+              <p className="font-medium text-foreground">
+                {lastCheckInDaysAgo === 2 
+                  ? "It's been 2 days since your last check-in" 
+                  : `It's been ${lastCheckInDaysAgo} days since you last checked in`}
+              </p>
+              <p className="text-sm text-muted-foreground">
+                Regular check-ins help you track your progress and build self-awareness.
+              </p>
+            </div>
+            <Link to="/check-in">
+              <Button variant="hero" size="sm">Check in now</Button>
+            </Link>
+          </div>
+        )}
+
         {/* Continue Where You Left Off - Full Width */}
         {activeTrackInfo && !hasRiskFlag && (
           <div className="mb-6">
@@ -492,12 +526,18 @@ export default function Dashboard() {
               </Link>
             </CardContent>
           </Card>
+
+          {/* Achievements Section */}
+          <div className="md:col-span-2 lg:col-span-3">
+            <AchievementsList showAll={false} maxItems={6} />
+          </div>
         </div>
       </main>
 
       <EmergencyRegulationButton />
       <GetHelpButton fixed />
       <Footer />
+      <MobileBottomNav />
     </div>
   );
 }
