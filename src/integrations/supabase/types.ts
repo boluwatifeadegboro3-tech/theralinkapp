@@ -119,6 +119,62 @@ export type Database = {
         }
         Relationships: []
       }
+      chat_conversations: {
+        Row: {
+          created_at: string
+          id: string
+          title: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          title?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          title?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      chat_messages: {
+        Row: {
+          content: string
+          conversation_id: string
+          created_at: string
+          id: string
+          role: string
+        }
+        Insert: {
+          content: string
+          conversation_id: string
+          created_at?: string
+          id?: string
+          role: string
+        }
+        Update: {
+          content?: string
+          conversation_id?: string
+          created_at?: string
+          id?: string
+          role?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "chat_messages_conversation_id_fkey"
+            columns: ["conversation_id"]
+            isOneToOne: false
+            referencedRelation: "chat_conversations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       check_ins: {
         Row: {
           created_at: string | null
@@ -506,6 +562,41 @@ export type Database = {
           },
         ]
       }
+      outcome_metrics: {
+        Row: {
+          checkin_id: string
+          created_at: string
+          id: string
+          metric_type: string
+          metric_value: number
+          notes: string | null
+        }
+        Insert: {
+          checkin_id: string
+          created_at?: string
+          id?: string
+          metric_type: string
+          metric_value: number
+          notes?: string | null
+        }
+        Update: {
+          checkin_id?: string
+          created_at?: string
+          id?: string
+          metric_type?: string
+          metric_value?: number
+          notes?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "outcome_metrics_checkin_id_fkey"
+            columns: ["checkin_id"]
+            isOneToOne: false
+            referencedRelation: "weekly_outcome_checkins"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           country: string | null
@@ -609,6 +700,147 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      skill_confidence_ratings: {
+        Row: {
+          confidence_level: number
+          id: string
+          rated_at: string
+          skill_id: string
+          user_id: string
+        }
+        Insert: {
+          confidence_level: number
+          id?: string
+          rated_at?: string
+          skill_id: string
+          user_id: string
+        }
+        Update: {
+          confidence_level?: number
+          id?: string
+          rated_at?: string
+          skill_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "skill_confidence_ratings_skill_id_fkey"
+            columns: ["skill_id"]
+            isOneToOne: false
+            referencedRelation: "skill_library"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      skill_library: {
+        Row: {
+          category: string
+          created_at: string
+          description: string
+          difficulty: string
+          duration_minutes: number
+          icon: string | null
+          id: string
+          instructions: string
+          is_active: boolean
+          name: string
+          track_id: string | null
+        }
+        Insert: {
+          category: string
+          created_at?: string
+          description: string
+          difficulty?: string
+          duration_minutes?: number
+          icon?: string | null
+          id?: string
+          instructions: string
+          is_active?: boolean
+          name: string
+          track_id?: string | null
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          description?: string
+          difficulty?: string
+          duration_minutes?: number
+          icon?: string | null
+          id?: string
+          instructions?: string
+          is_active?: boolean
+          name?: string
+          track_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "skill_library_track_id_fkey"
+            columns: ["track_id"]
+            isOneToOne: false
+            referencedRelation: "tracks"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      skill_practice_log: {
+        Row: {
+          confidence_rating: number | null
+          duration_seconds: number | null
+          id: string
+          notes: string | null
+          practiced_at: string
+          skill_id: string
+          user_id: string
+        }
+        Insert: {
+          confidence_rating?: number | null
+          duration_seconds?: number | null
+          id?: string
+          notes?: string | null
+          practiced_at?: string
+          skill_id: string
+          user_id: string
+        }
+        Update: {
+          confidence_rating?: number | null
+          duration_seconds?: number | null
+          id?: string
+          notes?: string | null
+          practiced_at?: string
+          skill_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "skill_practice_log_skill_id_fkey"
+            columns: ["skill_id"]
+            isOneToOne: false
+            referencedRelation: "skill_library"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      skill_practice_streaks: {
+        Row: {
+          current_streak: number
+          last_practice_date: string | null
+          longest_streak: number
+          user_id: string
+        }
+        Insert: {
+          current_streak?: number
+          last_practice_date?: string | null
+          longest_streak?: number
+          user_id: string
+        }
+        Update: {
+          current_streak?: number
+          last_practice_date?: string | null
+          longest_streak?: number
+          user_id?: string
+        }
+        Relationships: []
       }
       thought_challenges: {
         Row: {
@@ -961,6 +1193,27 @@ export type Database = {
           id?: string
           note?: string | null
           source?: string
+          user_id?: string
+          week_of?: string
+        }
+        Relationships: []
+      }
+      weekly_outcome_checkins: {
+        Row: {
+          created_at: string
+          id: string
+          user_id: string
+          week_of: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          user_id: string
+          week_of: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
           user_id?: string
           week_of?: string
         }

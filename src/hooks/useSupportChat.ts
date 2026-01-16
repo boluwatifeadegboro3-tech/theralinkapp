@@ -1,11 +1,20 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import { useAuth } from '@/lib/auth';
 import { toast } from '@/hooks/use-toast';
+import { supabase } from '@/integrations/supabase/client';
 
 export type Message = {
+  id?: string;
   role: 'user' | 'assistant';
   content: string;
   timestamp: Date;
+};
+
+export type Conversation = {
+  id: string;
+  title: string | null;
+  created_at: string;
+  updated_at: string;
 };
 
 const CHAT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/support-chat`;
@@ -14,6 +23,112 @@ export function useSupportChat() {
   const { user } = useAuth();
   const [messages, setMessages] = useState<Message[]>([]);
   const [isLoading, setIsLoading] = useState(false);
+  const [conversations, setConversations] = useState<Conversation[]>([]);
+  const [currentConversationId, setCurrentConversationId] = useState<string | null>(null);
+  const [isLoadingConversations, setIsLoadingConversations] = useState(false);
+
+  // Fetch all conversations for the user
+  const fetchConversations = useCallback(async () => {
+    if (!user) return;
+    
+    setIsLoadingConversations(true);
+    try {
+      const { data, error } = await supabase
+        .from('chat_conversations')
+        .select('*')
+        .order('updated_at', { ascending: false });
+
+      if (error) throw error;
+      setConversations(data || []);
+    } catch (error) {
+      console.error('Error fetching conversations:', error);
+    } finally {
+      setIsLoadingConversations(false);
+    }
+  }, [user]);
+
+  // Load a specific conversation
+  const loadConversation = useCallback(async (conversationId: string) => {
+    if (!user) return;
+    
+    setIsLoading(true);
+    try {
+      const { data, error } = await supabase
+        .from('chat_messages')
+        .select('*')
+        .eq('conversation_id', conversationId)
+        .order('created_at', { ascending: true });
+
+      if (error) throw error;
+
+      const loadedMessages: Message[] = (data || []).map(msg => ({
+        id: msg.id,
+        role: msg.role as 'user' | 'assistant',
+        content: msg.content,
+        timestamp: new Date(msg.created_at)
+      }));
+
+      setMessages(loadedMessages);
+      setCurrentConversationId(conversationId);
+    } catch (error) {
+      console.error('Error loading conversation:', error);
+      toast({
+        variant: "destructive",
+        title: "Error loading conversation",
+        description: "Please try again"
+      });
+    } finally {
+      setIsLoading(false);
+    }
+  }, [user]);
+
+  // Create a new conversation
+  const createConversation = useCallback(async (firstMessage: string): Promise<string | null> => {
+    if (!user) return null;
+
+    try {
+      const title = firstMessage.slice(0, 50) + (firstMessage.length > 50 ? '...' : '');
+      
+      const { data, error } = await supabase
+        .from('chat_conversations')
+        .insert({
+          user_id: user.id,
+          title
+        })
+        .select()
+        .single();
+
+      if (error) throw error;
+      
+      setCurrentConversationId(data.id);
+      setConversations(prev => [data, ...prev]);
+      return data.id;
+    } catch (error) {
+      console.error('Error creating conversation:', error);
+      return null;
+    }
+  }, [user]);
+
+  // Save a message to the database
+  const saveMessage = useCallback(async (
+    conversationId: string, 
+    role: 'user' | 'assistant', 
+    content: string
+  ) => {
+    try {
+      const { error } = await supabase
+        .from('chat_messages')
+        .insert({
+          conversation_id: conversationId,
+          role,
+          content
+        });
+
+      if (error) throw error;
+    } catch (error) {
+      console.error('Error saving message:', error);
+    }
+  }, []);
 
   const sendMessage = useCallback(async (input: string) => {
     if (!input.trim()) return;
@@ -26,6 +141,17 @@ export function useSupportChat() {
     
     setMessages(prev => [...prev, userMsg]);
     setIsLoading(true);
+
+    // Create conversation if this is the first message
+    let convId = currentConversationId;
+    if (!convId) {
+      convId = await createConversation(input.trim());
+    }
+
+    // Save user message
+    if (convId) {
+      await saveMessage(convId, 'user', input.trim());
+    }
 
     let assistantContent = "";
     
@@ -62,7 +188,8 @@ export function useSupportChat() {
         },
         body: JSON.stringify({ 
           messages: chatMessages,
-          userId: user?.id
+          userId: user?.id,
+          conversationId: convId
         }),
       });
 
@@ -125,6 +252,12 @@ export function useSupportChat() {
           } catch { /* ignore */ }
         }
       }
+
+      // Save assistant message after streaming completes
+      if (convId && assistantContent) {
+        await saveMessage(convId, 'assistant', assistantContent);
+      }
+
     } catch (error) {
       console.error("Chat error:", error);
       toast({
@@ -139,16 +272,54 @@ export function useSupportChat() {
     } finally {
       setIsLoading(false);
     }
-  }, [messages, user?.id]);
+  }, [messages, user?.id, currentConversationId, createConversation, saveMessage]);
 
-  const clearMessages = useCallback(() => {
+  const startNewChat = useCallback(() => {
     setMessages([]);
+    setCurrentConversationId(null);
   }, []);
+
+  const deleteConversation = useCallback(async (conversationId: string) => {
+    try {
+      const { error } = await supabase
+        .from('chat_conversations')
+        .delete()
+        .eq('id', conversationId);
+
+      if (error) throw error;
+
+      setConversations(prev => prev.filter(c => c.id !== conversationId));
+      
+      if (currentConversationId === conversationId) {
+        startNewChat();
+      }
+    } catch (error) {
+      console.error('Error deleting conversation:', error);
+      toast({
+        variant: "destructive",
+        title: "Error deleting conversation",
+        description: "Please try again"
+      });
+    }
+  }, [currentConversationId, startNewChat]);
+
+  // Load conversations on mount
+  useEffect(() => {
+    if (user) {
+      fetchConversations();
+    }
+  }, [user, fetchConversations]);
 
   return {
     messages,
     isLoading,
     sendMessage,
-    clearMessages
+    startNewChat,
+    conversations,
+    currentConversationId,
+    isLoadingConversations,
+    loadConversation,
+    deleteConversation,
+    fetchConversations
   };
 }

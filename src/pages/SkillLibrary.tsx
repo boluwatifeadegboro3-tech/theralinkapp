@@ -1,0 +1,166 @@
+import { useState, useEffect } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { ArrowLeft, Search, Filter, Flame } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { SkillCard, SkillPracticeModal, SkillStreakBadge } from '@/components/skills';
+import { useSkillPractice, Skill } from '@/hooks/useSkillPractice';
+import { useAuth } from '@/lib/auth';
+
+const CATEGORIES = ['all', 'breathing', 'grounding', 'cognitive', 'behavioral', 'emotional', 'social'] as const;
+
+export default function SkillLibrary() {
+  const { user, loading } = useAuth();
+  const navigate = useNavigate();
+  const {
+    skills,
+    streak,
+    isLoading,
+    logPractice,
+    getSkillPracticeCount,
+    getSkillConfidence
+  } = useSkillPractice();
+
+  const [search, setSearch] = useState('');
+  const [category, setCategory] = useState<string>('all');
+  const [selectedSkill, setSelectedSkill] = useState<Skill | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  useEffect(() => {
+    if (!loading && !user) {
+      navigate('/auth');
+    }
+  }, [user, loading, navigate]);
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="animate-pulse text-muted-foreground">Loading...</div>
+      </div>
+    );
+  }
+
+  if (!user) return null;
+
+  const filteredSkills = skills.filter(skill => {
+    const matchesSearch = search === '' || 
+      skill.name.toLowerCase().includes(search.toLowerCase()) ||
+      skill.description.toLowerCase().includes(search.toLowerCase());
+    const matchesCategory = category === 'all' || skill.category === category;
+    return matchesSearch && matchesCategory;
+  });
+
+  const handlePractice = (skill: Skill) => {
+    setSelectedSkill(skill);
+    setIsModalOpen(true);
+  };
+
+  const handleComplete = (data: {
+    skillId: string;
+    durationSeconds: number;
+    notes?: string;
+    confidenceRating?: number;
+  }) => {
+    logPractice(data);
+  };
+
+  return (
+    <div className="min-h-screen bg-background">
+      {/* Header */}
+      <header className="sticky top-0 z-10 bg-background/95 backdrop-blur border-b border-border">
+        <div className="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <Button variant="ghost" size="sm" asChild>
+              <Link to="/dashboard">
+                <ArrowLeft className="w-4 h-4 mr-2" />
+                Dashboard
+              </Link>
+            </Button>
+          </div>
+          <SkillStreakBadge streak={streak} />
+        </div>
+      </header>
+
+      <main className="max-w-4xl mx-auto px-4 py-6">
+        {/* Title */}
+        <div className="mb-6">
+          <h1 className="text-2xl font-semibold mb-1">Skill Library</h1>
+          <p className="text-muted-foreground text-sm">
+            {skills.length} skills to help you regulate, reframe, and reconnect.
+          </p>
+        </div>
+
+        {/* Search */}
+        <div className="relative mb-4">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+          <Input
+            placeholder="Search skills..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="pl-9"
+          />
+        </div>
+
+        {/* Category tabs */}
+        <Tabs value={category} onValueChange={setCategory} className="mb-6">
+          <TabsList className="w-full justify-start overflow-x-auto flex-nowrap">
+            {CATEGORIES.map((cat) => (
+              <TabsTrigger key={cat} value={cat} className="capitalize text-xs">
+                {cat}
+              </TabsTrigger>
+            ))}
+          </TabsList>
+        </Tabs>
+
+        {/* Skills grid */}
+        {isLoading ? (
+          <div className="grid gap-4 md:grid-cols-2">
+            {[1, 2, 3, 4].map((i) => (
+              <div 
+                key={i} 
+                className="h-40 rounded-xl bg-muted animate-pulse" 
+              />
+            ))}
+          </div>
+        ) : filteredSkills.length === 0 ? (
+          <div className="text-center py-12">
+            <p className="text-muted-foreground">No skills found</p>
+            {search && (
+              <Button 
+                variant="ghost" 
+                size="sm" 
+                onClick={() => setSearch('')}
+                className="mt-2"
+              >
+                Clear search
+              </Button>
+            )}
+          </div>
+        ) : (
+          <div className="grid gap-4 md:grid-cols-2">
+            {filteredSkills.map((skill) => (
+              <SkillCard
+                key={skill.id}
+                skill={skill}
+                practiceCount={getSkillPracticeCount(skill.id)}
+                confidence={getSkillConfidence(skill.id)}
+                onPractice={handlePractice}
+              />
+            ))}
+          </div>
+        )}
+      </main>
+
+      <SkillPracticeModal
+        skill={selectedSkill}
+        isOpen={isModalOpen}
+        onClose={() => {
+          setIsModalOpen(false);
+          setSelectedSkill(null);
+        }}
+        onComplete={handleComplete}
+      />
+    </div>
+  );
+}

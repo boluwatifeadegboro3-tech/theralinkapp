@@ -1,0 +1,125 @@
+import { motion } from 'framer-motion';
+import { 
+  Wind, Eye, Brain, ArrowLeftRight, Heart, MessageSquare,
+  Clock, Zap, User, Cloud, Droplets, Waves, Calendar
+} from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { cn } from '@/lib/utils';
+import type { Skill } from '@/hooks/useSkillPractice';
+
+const iconMap: Record<string, React.ElementType> = {
+  Wind, Eye, Brain, ArrowLeftRight, Heart, MessageSquare,
+  Clock, Zap, User, Cloud, Droplets, Waves, Calendar
+};
+
+const categoryColors: Record<string, string> = {
+  breathing: 'bg-sky-500/10 text-sky-600 border-sky-500/20',
+  grounding: 'bg-emerald-500/10 text-emerald-600 border-emerald-500/20',
+  cognitive: 'bg-purple-500/10 text-purple-600 border-purple-500/20',
+  behavioral: 'bg-orange-500/10 text-orange-600 border-orange-500/20',
+  emotional: 'bg-pink-500/10 text-pink-600 border-pink-500/20',
+  social: 'bg-blue-500/10 text-blue-600 border-blue-500/20'
+};
+
+const difficultyColors: Record<string, string> = {
+  beginner: 'bg-green-500/10 text-green-600',
+  intermediate: 'bg-yellow-500/10 text-yellow-600',
+  advanced: 'bg-red-500/10 text-red-600'
+};
+
+interface SkillCardProps {
+  skill: Skill;
+  practiceCount?: number;
+  confidence?: number | null;
+  onPractice: (skill: Skill) => void;
+  compact?: boolean;
+}
+
+export function SkillCard({ 
+  skill, 
+  practiceCount = 0, 
+  confidence,
+  onPractice,
+  compact = false 
+}: SkillCardProps) {
+  const IconComponent = iconMap[skill.icon || 'Heart'] || Heart;
+
+  if (compact) {
+    return (
+      <motion.div
+        whileHover={{ scale: 1.02 }}
+        className="flex items-center gap-3 p-3 rounded-lg border border-border bg-card hover:bg-accent/50 transition-colors cursor-pointer"
+        onClick={() => onPractice(skill)}
+      >
+        <div className={cn(
+          "w-10 h-10 rounded-lg flex items-center justify-center",
+          categoryColors[skill.category]
+        )}>
+          <IconComponent className="w-5 h-5" />
+        </div>
+        <div className="flex-1 min-w-0">
+          <p className="font-medium text-sm truncate">{skill.name}</p>
+          <p className="text-xs text-muted-foreground">{skill.duration_minutes} min</p>
+        </div>
+        <Button size="sm" variant="ghost" className="text-xs">
+          Practice
+        </Button>
+      </motion.div>
+    );
+  }
+
+  return (
+    <motion.div
+      whileHover={{ y: -2 }}
+      className="flex flex-col p-4 rounded-xl border border-border bg-card"
+    >
+      <div className="flex items-start gap-3 mb-3">
+        <div className={cn(
+          "w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0",
+          categoryColors[skill.category]
+        )}>
+          <IconComponent className="w-6 h-6" />
+        </div>
+        <div className="flex-1 min-w-0">
+          <h3 className="font-medium text-sm mb-1">{skill.name}</h3>
+          <div className="flex flex-wrap gap-1.5">
+            <Badge variant="outline" className={cn("text-[10px] px-1.5 py-0", categoryColors[skill.category])}>
+              {skill.category}
+            </Badge>
+            <Badge variant="outline" className={cn("text-[10px] px-1.5 py-0", difficultyColors[skill.difficulty])}>
+              {skill.difficulty}
+            </Badge>
+            <Badge variant="outline" className="text-[10px] px-1.5 py-0 text-muted-foreground">
+              {skill.duration_minutes} min
+            </Badge>
+          </div>
+        </div>
+      </div>
+
+      <p className="text-xs text-muted-foreground mb-4 line-clamp-2">
+        {skill.description}
+      </p>
+
+      <div className="flex items-center justify-between mt-auto pt-2 border-t border-border">
+        <div className="flex items-center gap-3 text-xs text-muted-foreground">
+          {practiceCount > 0 && (
+            <span>Practiced {practiceCount}x</span>
+          )}
+          {confidence && (
+            <span className="flex items-center gap-1">
+              Confidence: {confidence}/5
+            </span>
+          )}
+        </div>
+        <Button 
+          size="sm" 
+          onClick={() => onPractice(skill)}
+          className="text-xs"
+        >
+          Practice
+        </Button>
+      </div>
+    </motion.div>
+  );
+}
