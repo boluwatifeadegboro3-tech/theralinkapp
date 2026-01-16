@@ -1,6 +1,6 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Play, Pause, RotateCcw, CheckCircle, Star } from 'lucide-react';
+import { Play, Pause, RotateCcw, CheckCircle, Star } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
@@ -89,7 +89,7 @@ export function SkillPracticeModal({
 
   if (!skill) return null;
 
-  const instructionSteps = skill.instructions.split('\n').filter(Boolean);
+  const instructionSteps = skill.instructions.split(/\\n|\n/).filter(Boolean);
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
