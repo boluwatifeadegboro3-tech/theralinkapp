@@ -22,13 +22,35 @@ export function useElevenLabsAudio(options: UseElevenLabsAudioOptions = {}) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const audioUrlRef = useRef<string | null>(null);
   const audioCacheRef = useRef<Map<string, Blob>>(new Map());
+  const inFlightRef = useRef<Map<string, Promise<Blob>>>(new Map());
+  const abortRef = useRef<AbortController | null>(null);
+  const playTokenRef = useRef(0);
+
+  const audioCtxRef = useRef<AudioContext | null>(null);
+  const audioSourceRef = useRef<AudioBufferSourceNode | null>(null);
   const AUDIO_CACHE_MAX = 20;
 
   const cleanup = useCallback(() => {
-    const audio = audioRef.current;
+    // Stop WebAudio playback (fallback path)
+    const source = audioSourceRef.current;
+    if (source) {
+      try {
+        source.onended = null;
+        source.stop();
+      } catch {
+        // ignore
+      }
+      try {
+        source.disconnect();
+      } catch {
+        // ignore
+      }
+      audioSourceRef.current = null;
+    }
 
+    const audio = audioRef.current;
     if (audio) {
-      // Prevent cleanup from triggering error handlers that overwrite the real error
+      // Prevent cleanup from triggering handlers that overwrite the real error
       audio.onended = null;
       audio.onerror = null;
       audio.oncanplaythrough = null;
@@ -46,6 +68,11 @@ export function useElevenLabsAudio(options: UseElevenLabsAudioOptions = {}) {
   }, []);
 
   const stop = useCallback(() => {
+    // Invalidate any pending async play and cancel in-flight request
+    playTokenRef.current += 1;
+    abortRef.current?.abort();
+    abortRef.current = null;
+
     cleanup();
     setState({ isPlaying: false, isLoading: false, error: null });
   }, [cleanup]);
@@ -53,16 +80,61 @@ export function useElevenLabsAudio(options: UseElevenLabsAudioOptions = {}) {
   const play = useCallback(async (text: string) => {
     if (!text?.trim()) return;
 
-    // Stop any current playback
+    // Stop any current playback + cancel any in-flight request
     stop();
+    const token = playTokenRef.current;
+
+    // Best-effort: unlock WebAudio on user gesture (helps Safari/iOS/iframe policies)
+    try {
+      const Ctx = window.AudioContext || (window as any).webkitAudioContext;
+      if (Ctx) {
+        const ctx = audioCtxRef.current ?? new Ctx();
+        audioCtxRef.current = ctx;
+        if (ctx.state === 'suspended') {
+          // Don't await; keep it tied to the click gesture as much as possible
+          void ctx.resume();
+        }
+      }
+    } catch {
+      // ignore
+    }
 
     const cacheKey = `${voiceId}::${text.trim()}`;
     const cachedBlob = audioCacheRef.current.get(cacheKey);
 
     setState({ isPlaying: false, isLoading: true, error: null });
 
+    const playViaWebAudio = async (buffer: ArrayBuffer) => {
+      const Ctx = window.AudioContext || (window as any).webkitAudioContext;
+      if (!Ctx) throw new Error('WebAudio not supported');
+
+      const ctx = audioCtxRef.current ?? new Ctx();
+      audioCtxRef.current = ctx;
+
+      if (ctx.state === 'suspended') {
+        await ctx.resume();
+      }
+
+      // decodeAudioData may detach/consume the buffer; pass a copy
+      const decoded = await ctx.decodeAudioData(buffer.slice(0));
+
+      const source = ctx.createBufferSource();
+      source.buffer = decoded;
+      source.connect(ctx.destination);
+      audioSourceRef.current = source;
+
+      source.onended = () => {
+        cleanup();
+        setState({ isPlaying: false, isLoading: false, error: null });
+      };
+
+      source.start(0);
+      setState({ isPlaying: true, isLoading: false, error: null });
+    };
+
     try {
       let audioBlob: Blob;
+      let audioBuffer: ArrayBuffer | null = null;
 
       if (cachedBlob) {
         audioBlob = cachedBlob;
@@ -85,8 +157,7 @@ export function useElevenLabsAudio(options: UseElevenLabsAudioOptions = {}) {
           throw new Error(errorData.error || `Request failed: ${response.status}`);
         }
 
-        // Force correct MIME type even if the proxy omits it
-        const audioBuffer = await response.arrayBuffer();
+        audioBuffer = await response.arrayBuffer();
         audioBlob = new Blob([audioBuffer], { type: 'audio/mpeg' });
 
         // Small in-memory LRU cache to avoid re-spending voice credits
@@ -100,16 +171,22 @@ export function useElevenLabsAudio(options: UseElevenLabsAudioOptions = {}) {
         }
       }
 
+      const bufferForFallbackPromise = audioBuffer
+        ? Promise.resolve(audioBuffer)
+        : audioBlob.arrayBuffer();
+
       const audioUrl = URL.createObjectURL(audioBlob);
       audioUrlRef.current = audioUrl;
 
       const audio = new Audio(audioUrl);
       audioRef.current = audio;
       audio.preload = 'auto';
-      // @ts-expect-error - supported on iOS Safari
+      // @ts-ignore - supported on iOS Safari
       audio.playsInline = true;
 
       let started = false;
+      let webAudioTried = false;
+
       const startPlayback = async () => {
         if (started) return;
         started = true;
@@ -118,6 +195,19 @@ export function useElevenLabsAudio(options: UseElevenLabsAudioOptions = {}) {
           await audio.play();
           setState({ isPlaying: true, isLoading: false, error: null });
         } catch (playError) {
+          // If HTMLAudio is blocked/rejected, try WebAudio (often works in Safari/iframes)
+          if (!webAudioTried) {
+            webAudioTried = true;
+            try {
+              const buf = await bufferForFallbackPromise;
+              cleanup();
+              await playViaWebAudio(buf);
+              return;
+            } catch {
+              // fall through
+            }
+          }
+
           console.error('Audio play() rejected:', playError);
 
           // Avoid our cleanup triggering audio.onerror and overwriting this message
@@ -139,30 +229,46 @@ export function useElevenLabsAudio(options: UseElevenLabsAudioOptions = {}) {
       };
 
       audio.onerror = () => {
-        const code = audio.error?.code;
-        cleanup();
-        setState({
-          isPlaying: false,
-          isLoading: false,
-          error: code
-            ? `Audio playback failed (code ${code}). Please try again.`
-            : 'Audio playback failed. Please try again.',
+        (async () => {
+          if (!webAudioTried) {
+            webAudioTried = true;
+            try {
+              const buf = await bufferForFallbackPromise;
+              cleanup();
+              await playViaWebAudio(buf);
+              return;
+            } catch {
+              // fall through
+            }
+          }
+
+          const code = audio.error?.code;
+          cleanup();
+          setState({
+            isPlaying: false,
+            isLoading: false,
+            error: code
+              ? `Audio playback failed (code ${code}). Please try again.`
+              : 'Audio playback failed. Please try again.',
+          });
+        })().catch(() => {
+          cleanup();
+          setState({ isPlaying: false, isLoading: false, error: 'Audio playback failed. Please try again.' });
         });
       };
 
-      // Start as soon as we have enough media data (more reliable than canplaythrough alone)
+      // Start as soon as we have enough media data
       audio.onloadeddata = startPlayback;
       audio.oncanplaythrough = startPlayback;
 
-      // Explicitly trigger loading
       audio.load();
     } catch (error) {
       console.error('ElevenLabs TTS error:', error);
       cleanup();
-      setState({ 
-        isPlaying: false, 
-        isLoading: false, 
-        error: error instanceof Error ? error.message : 'Failed to generate speech' 
+      setState({
+        isPlaying: false,
+        isLoading: false,
+        error: error instanceof Error ? error.message : 'Failed to generate speech',
       });
     }
   }, [voiceId, stop, cleanup]);
