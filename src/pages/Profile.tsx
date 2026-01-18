@@ -16,7 +16,8 @@ import {
   CircleMemberships,
   PrivacySettings,
   SecuritySettings,
-  DangerZone
+  DangerZone,
+  GoalSettings
 } from '@/components/settings';
 import { AchievementsList } from '@/components/achievements/AchievementsList';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
@@ -44,6 +45,7 @@ export default function Profile() {
   const [nickname, setNickname] = useState('');
   const [country, setCountry] = useState('');
   const [timezone, setTimezone] = useState('');
+  const [currentGoals, setCurrentGoals] = useState<string[]>([]);
   const [preferences, setPreferences] = useState<UserPreferences>(defaultPreferences);
   const [loading, setLoading] = useState(false);
   const [hasChanges, setHasChanges] = useState(false);
@@ -70,6 +72,7 @@ export default function Profile() {
       setNickname(profile.nickname || '');
       setCountry(profile.country || '');
       setTimezone(profile.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone);
+      setCurrentGoals(profile.onboarding_goals || []);
     }
   }, [profile]);
 
@@ -199,7 +202,23 @@ export default function Profile() {
             <p className="text-muted-foreground">Manage your account and preferences.</p>
           </div>
 
-          <Accordion type="multiple" defaultValue={['profile', 'location']} className="space-y-4">
+          <Accordion type="multiple" defaultValue={['goals', 'profile', 'location']} className="space-y-4">
+            {/* Goals Section - First */}
+            <AccordionItem value="goals" className="border-none">
+              <AccordionTrigger className="hover:no-underline p-0 [&>svg]:hidden">
+                <div className="w-full">
+                  <GoalSettings 
+                    userId={user.id}
+                    currentGoals={currentGoals}
+                    onGoalsUpdate={(goals) => {
+                      setCurrentGoals(goals);
+                      refreshProfile();
+                    }}
+                  />
+                </div>
+              </AccordionTrigger>
+            </AccordionItem>
+
             <AccordionItem value="profile" className="border-none">
               <AccordionTrigger className="hover:no-underline p-0 [&>svg]:hidden">
                 <div className="w-full">

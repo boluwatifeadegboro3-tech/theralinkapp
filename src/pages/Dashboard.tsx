@@ -9,7 +9,8 @@ import { supabase } from '@/integrations/supabase/client';
 import { GetHelpButton } from '@/components/GetHelpButton';
 import { Footer } from '@/components/Footer';
 import { EmergencyRegulationButton } from '@/components/emergency';
-import { TrendChart, ContinueTrackCard, TrackRecommendations, generateRecommendations, FavoritesSection, TodaysPractice, WeeklyProgressSummary, PatternInsights, UpcomingCircleSession, SubscriptionCard, ConsistencyNudge } from '@/components/dashboard';
+import { TrendChart, ContinueTrackCard, TrackRecommendations, generateRecommendations, FavoritesSection, TodaysPractice, WeeklyProgressSummary, PatternInsights, UpcomingCircleSession, SubscriptionCard, ConsistencyNudge, FocusAreas } from '@/components/dashboard';
+import { useUserContext } from '@/hooks/useUserContext';
 import { DailySkillSuggestion } from '@/components/skills';
 import { WeeklyCheckinPrompt } from '@/components/outcomes';
 import { AchievementsList } from '@/components/achievements/AchievementsList';
@@ -50,6 +51,7 @@ interface Completion {
 
 export default function Dashboard() {
   const { user, profile, userRole, loading: authLoading, signOut, subscription } = useAuth();
+  const userContext = useUserContext();
   const navigate = useNavigate();
   const [checkIns, setCheckIns] = useState<CheckIn[]>([]);
   const [previousWeekCheckIns, setPreviousWeekCheckIns] = useState<CheckIn[]>([]);
@@ -248,15 +250,30 @@ export default function Dashboard() {
     };
   }, [activeTrackProgress, tracks, modules, completions]);
 
-  // Calculate recommendations based on check-in data
+  // Calculate recommendations based on check-in data and onboarding goals
   const recommendations = useMemo(() => {
-    if (checkIns.length === 0 || tracks.length === 0) return [];
+    if (tracks.length === 0) return [];
 
-    const avgMood = checkIns.reduce((acc, c) => acc + c.mood_int, 0) / checkIns.length;
-    const avgStress = checkIns.reduce((acc, c) => acc + c.stress_int, 0) / checkIns.length;
+    const avgMood = checkIns.length > 0 
+      ? checkIns.reduce((acc, c) => acc + c.mood_int, 0) / checkIns.length 
+      : 5;
+    const avgStress = checkIns.length > 0 
+      ? checkIns.reduce((acc, c) => acc + c.stress_int, 0) / checkIns.length 
+      : 5;
 
-    return generateRecommendations(avgMood, avgStress, tracks);
-  }, [checkIns, tracks]);
+    // Get completed tracks from userContext
+    const completedTracks = userContext.completedTracks.map(name => {
+      const track = tracks.find(t => t.name === name);
+      return track ? { trackId: track.id, trackName: track.name } : null;
+    }).filter(Boolean) as { trackId: string; trackName: string }[];
+
+    return generateRecommendations(avgMood, avgStress, tracks, {
+      recentCheckIns: checkIns,
+      completedTracks,
+      moodTrend: userContext.moodTrend,
+      onboardingGoals: profile?.onboarding_goals || [],
+    });
+  }, [checkIns, tracks, userContext.completedTracks, userContext.moodTrend, profile?.onboarding_goals]);
 
   const handleSignOut = async () => {
     await signOut();
@@ -419,14 +436,15 @@ export default function Dashboard() {
         {/* Weekly Outcome Check-in Prompt */}
         <WeeklyCheckinPrompt />
 
-        {/* Weekly Summary & Pattern Insights */}
-        <div className="grid md:grid-cols-2 gap-4 mb-6">
+        {/* Weekly Summary, Focus Areas & Pattern Insights */}
+        <div className="grid md:grid-cols-3 gap-4 mb-6">
           <WeeklyProgressSummary 
             checkIns={checkIns}
             previousWeekCheckIns={previousWeekCheckIns}
             modulesCompletedThisWeek={modulesCompletedThisWeek}
             modulesCompletedLastWeek={modulesCompletedLastWeek}
           />
+          <FocusAreas userContext={userContext} />
           <div className="space-y-4">
             <PatternInsights checkIns={checkIns} />
           </div>

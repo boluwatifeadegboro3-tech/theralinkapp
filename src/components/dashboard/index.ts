@@ -8,3 +8,4 @@ export { WeeklyProgressSummary } from './WeeklyProgressSummary';
 export { PatternInsights } from './PatternInsights';
 export { UpcomingCircleSession } from './UpcomingCircleSession';
 export { SubscriptionCard } from './SubscriptionCard';
+export { FocusAreas } from './FocusAreas';
