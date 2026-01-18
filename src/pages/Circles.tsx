@@ -138,9 +138,9 @@ export default function Circles() {
   }, [profile]);
 
   const fetchData = async () => {
-    // Fetch circles (excluding meeting_link for security - fetched separately via RPC)
+    // Fetch circles from public view (excludes meeting_link for security)
     const { data: circleData } = await supabase
-      .from('circles')
+      .from('circles_public')
       .select('id, title, topic, description, timezone, schedule_text, max_size, agenda_template_id, circle_label, day_of_week, start_time')
       .order('topic')
       .order('circle_label');

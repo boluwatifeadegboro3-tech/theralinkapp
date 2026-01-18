@@ -99,9 +99,9 @@ export default function Moderator() {
 
     if (logData) setLogs(logData);
 
-    // Fetch circles with member counts
+    // Fetch circles with member counts from public view
     const { data: circleData } = await supabase
-      .from('circles')
+      .from('circles_public')
       .select('id, title, topic');
 
     if (circleData) {

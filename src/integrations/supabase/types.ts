@@ -268,6 +268,13 @@ export type Database = {
             referencedRelation: "circles"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "circle_members_circle_id_fkey"
+            columns: ["circle_id"]
+            isOneToOne: false
+            referencedRelation: "circles_public"
+            referencedColumns: ["id"]
+          },
         ]
       }
       circle_session_notes: {
@@ -307,6 +314,13 @@ export type Database = {
             columns: ["circle_id"]
             isOneToOne: false
             referencedRelation: "circles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "circle_session_notes_circle_id_fkey"
+            columns: ["circle_id"]
+            isOneToOne: false
+            referencedRelation: "circles_public"
             referencedColumns: ["id"]
           },
         ]
@@ -515,6 +529,13 @@ export type Database = {
             columns: ["circle_id"]
             isOneToOne: false
             referencedRelation: "circles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "moderation_logs_circle_id_fkey"
+            columns: ["circle_id"]
+            isOneToOne: false
+            referencedRelation: "circles_public"
             referencedColumns: ["id"]
           },
         ]
@@ -1387,7 +1408,62 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      circles_public: {
+        Row: {
+          agenda_template_id: string | null
+          circle_label: string | null
+          created_at: string | null
+          day_of_week: number | null
+          description: string | null
+          id: string | null
+          max_size: number | null
+          moderator_user_id: string | null
+          schedule_text: string | null
+          start_time: string | null
+          timezone: string | null
+          title: string | null
+          topic: string | null
+        }
+        Insert: {
+          agenda_template_id?: string | null
+          circle_label?: string | null
+          created_at?: string | null
+          day_of_week?: number | null
+          description?: string | null
+          id?: string | null
+          max_size?: number | null
+          moderator_user_id?: string | null
+          schedule_text?: string | null
+          start_time?: string | null
+          timezone?: string | null
+          title?: string | null
+          topic?: string | null
+        }
+        Update: {
+          agenda_template_id?: string | null
+          circle_label?: string | null
+          created_at?: string | null
+          day_of_week?: number | null
+          description?: string | null
+          id?: string | null
+          max_size?: number | null
+          moderator_user_id?: string | null
+          schedule_text?: string | null
+          start_time?: string | null
+          timezone?: string | null
+          title?: string | null
+          topic?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "circles_agenda_template_id_fkey"
+            columns: ["agenda_template_id"]
+            isOneToOne: false
+            referencedRelation: "agenda_templates"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Functions: {
       get_circle_meeting_link: { Args: { _circle_id: string }; Returns: string }
