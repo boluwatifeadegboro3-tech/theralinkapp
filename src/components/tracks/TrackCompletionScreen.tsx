@@ -51,9 +51,9 @@ export function TrackCompletionScreen({
       const relatedTopics = getRelatedCircleTopics(completedTrack.name);
       
       if (relatedTopics.length > 0) {
-        // Find circles matching any of the related topics
+        // Find circles matching any of the related topics from public view
         const { data: circles } = await supabase
-          .from('circles')
+          .from('circles_public')
           .select('id, title, topic, day_of_week, start_time, circle_label, max_size')
           .in('topic', relatedTopics)
           .limit(1);

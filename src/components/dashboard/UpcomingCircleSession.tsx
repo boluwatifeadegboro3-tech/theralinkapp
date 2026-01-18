@@ -40,9 +40,9 @@ export function UpcomingCircleSession() {
         .maybeSingle();
 
       if (membership) {
-        // Fetch circle details (excluding meeting_link for security)
+        // Fetch circle details from public view (excludes meeting_link)
         const { data: circleData } = await supabase
-          .from('circles')
+          .from('circles_public')
           .select('id, title, topic, day_of_week, start_time, timezone, circle_label')
           .eq('id', membership.circle_id)
           .single();
