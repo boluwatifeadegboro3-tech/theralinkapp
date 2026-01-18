@@ -121,6 +121,13 @@ serve(async (req) => {
     let userContext = "";
     if (userId) {
       try {
+        // Get user profile with goals
+        const { data: profile } = await supabase
+          .from("profiles")
+          .select("nickname, onboarding_goals, country")
+          .eq("id", userId)
+          .single();
+
         // Get recent check-ins
         const { data: checkIns } = await supabase
           .from("check_ins")
@@ -145,6 +152,25 @@ serve(async (req) => {
           .order("created_at", { ascending: false })
           .limit(5);
 
+        // Start building context
+        userContext += "\n\nUser Context:";
+
+        // Add onboarding goals (what they originally sought help with)
+        if (profile?.onboarding_goals?.length) {
+          const goalLabels: Record<string, string> = {
+            'anxiety': 'Anxiety & Worry',
+            'stress': 'Stress & Burnout',
+            'depression': 'Low Mood & Depression',
+            'overthinking': 'Overthinking & Rumination',
+            'relationships': 'Relationship Challenges',
+            'self_worth': 'Self-Worth & Confidence',
+            'focus': 'Focus & Productivity',
+            'life_transitions': 'Life Transitions',
+          };
+          const goals = profile.onboarding_goals.map((g: string) => goalLabels[g] || g);
+          userContext += `\n- Originally sought help with: ${goals.join(", ")}`;
+        }
+
         if (checkIns?.length) {
           const recentMoods = checkIns.map(c => c.mood_int);
           const avgMood = recentMoods.reduce((a, b) => a + b, 0) / recentMoods.length;
@@ -153,7 +179,7 @@ serve(async (req) => {
           const allTags = checkIns.flatMap(c => c.feeling_tags || []);
           const uniqueTags = [...new Set(allTags)].slice(0, 5);
 
-          userContext += `\n\nUser Context:
+          userContext += `
 - Recent average mood: ${avgMood.toFixed(1)}/5 (${avgMood < 2.5 ? "struggling" : avgMood < 3.5 ? "moderate" : "doing well"})
 - Recent average stress: ${avgStress.toFixed(1)}/5 (${avgStress > 3.5 ? "high stress" : avgStress > 2.5 ? "moderate stress" : "manageable"})
 - Common feelings: ${uniqueTags.join(", ") || "not specified"}`;

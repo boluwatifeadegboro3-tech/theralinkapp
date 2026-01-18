@@ -8,6 +8,7 @@ interface Profile {
   nickname: string | null;
   eligibility_confirmed: boolean;
   onboarding_completed: boolean;
+  onboarding_goals: string[] | null;
   country: string | null;
   timezone: string | null;
   strikes_count: number;

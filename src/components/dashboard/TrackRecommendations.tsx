@@ -85,6 +85,18 @@ interface CompletedTrack {
   trackName: string;
 }
 
+// Map onboarding goals to track keywords for matching
+const GOAL_TO_TRACK_KEYWORDS: Record<string, string[]> = {
+  'anxiety': ['anxiety', 'worry', 'calm'],
+  'stress': ['burnout', 'stress', 'balance'],
+  'depression': ['mood', 'depression', 'self-worth'],
+  'overthinking': ['overthinking', 'rumination', 'thoughts'],
+  'relationships': ['relationship', 'conflict', 'communication', 'loneliness'],
+  'self_worth': ['self-worth', 'confidence', 'loneliness'],
+  'focus': ['focus', 'discipline', 'productivity'],
+  'life_transitions': ['transitions', 'uncertainty', 'change'],
+};
+
 // Enhanced helper function to generate recommendations based on check-in data
 export function generateRecommendations(
   avgMood: number,
@@ -94,10 +106,45 @@ export function generateRecommendations(
     recentCheckIns?: CheckInData[];
     completedTracks?: CompletedTrack[];
     moodTrend?: 'improving' | 'declining' | 'stable';
+    onboardingGoals?: string[];
   }
 ): TrackRecommendation[] {
   const recommendations: TrackRecommendation[] = [];
-  const { recentCheckIns = [], completedTracks = [], moodTrend } = options || {};
+  const { recentCheckIns = [], completedTracks = [], moodTrend, onboardingGoals = [] } = options || {};
+
+  // PRIORITY 1: Recommend tracks based on onboarding goals first
+  if (onboardingGoals.length > 0) {
+    for (const goal of onboardingGoals) {
+      if (recommendations.length >= 2) break;
+      
+      const keywords = GOAL_TO_TRACK_KEYWORDS[goal] || [];
+      const matchingTrack = tracks.find(t => 
+        keywords.some(keyword => t.name.toLowerCase().includes(keyword)) &&
+        !completedTracks.some(c => c.trackId === t.id) &&
+        !recommendations.some(r => r.id === t.id)
+      );
+      
+      if (matchingTrack) {
+        const goalLabel = {
+          'anxiety': 'Anxiety & Worry',
+          'stress': 'Stress & Burnout',
+          'depression': 'Low Mood & Depression',
+          'overthinking': 'Overthinking & Rumination',
+          'relationships': 'Relationship Challenges',
+          'self_worth': 'Self-Worth & Confidence',
+          'focus': 'Focus & Productivity',
+          'life_transitions': 'Life Transitions',
+        }[goal] || goal;
+        
+        recommendations.push({
+          id: matchingTrack.id,
+          name: matchingTrack.name,
+          reason: `Matches your goal: ${goalLabel}`,
+          explanation: `You told us ${goalLabel.toLowerCase()} is something you want to work on. This track is designed specifically to help with that.`,
+        });
+      }
+    }
+  }
 
   // Analyze feeling tags frequency
   const tagCounts: Record<string, number> = {};
