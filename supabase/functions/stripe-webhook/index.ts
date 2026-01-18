@@ -33,13 +33,28 @@ serve(async (req) => {
 
     logStep("Received webhook", { hasSignature: !!signature });
 
-    // Parse the event (in production, you'd verify the signature)
+    // Verify webhook signature
+    const webhookSecret = Deno.env.get("STRIPE_WEBHOOK_SECRET");
+    if (!webhookSecret) {
+      logStep("STRIPE_WEBHOOK_SECRET is not set");
+      return new Response("Webhook secret not configured", { status: 500 });
+    }
+
+    if (!signature) {
+      logStep("Missing stripe-signature header");
+      return new Response("Missing stripe-signature header", { status: 400 });
+    }
+
     let event: Stripe.Event;
     try {
-      event = JSON.parse(body) as Stripe.Event;
+      event = stripe.webhooks.constructEvent(body, signature, webhookSecret);
+      logStep("Signature verified successfully");
     } catch (err) {
-      logStep("Failed to parse webhook body", { error: err });
-      return new Response("Invalid payload", { status: 400 });
+      const errorMessage = err instanceof Error ? err.message : "Unknown error";
+      logStep("Signature verification failed", { error: errorMessage });
+      return new Response(`Webhook signature verification failed: ${errorMessage}`, { 
+        status: 400 
+      });
     }
 
     logStep("Processing event", { type: event.type });
