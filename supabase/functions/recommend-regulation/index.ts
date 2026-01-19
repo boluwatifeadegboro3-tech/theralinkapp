@@ -23,6 +23,15 @@ serve(async (req) => {
       });
     }
 
+    // Parse request body
+    let problem = "";
+    try {
+      const body = await req.json();
+      problem = body.problem || "";
+    } catch {
+      // No body or invalid JSON - will use check-in data instead
+    }
+
     // Get user's recent check-in data
     const supabaseClient = createClient(
       Deno.env.get("SUPABASE_URL") ?? "",
@@ -38,7 +47,7 @@ serve(async (req) => {
       });
     }
 
-    // Get recent check-ins
+    // Get recent check-ins for additional context
     const { data: checkIns } = await supabaseClient
       .from('check_ins')
       .select('mood_int, stress_int, feeling_tags, created_at')
@@ -46,125 +55,162 @@ serve(async (req) => {
       .order('created_at', { ascending: false })
       .limit(3);
 
-    const techniques = [
-      { id: 'breathing', name: '4-7-8 Breathing', description: 'Activates parasympathetic nervous system, slowing heart rate and calming panic.' },
-      { id: 'grounding', name: '5-4-3-2-1 Grounding', description: 'Engage your senses to interrupt thought spirals and bring you back to the present moment.' },
-      { id: 'body-scan', name: 'Body Scan', description: 'Gently reconnect with your body through progressive awareness and release tension.' },
-      { id: 'box-breathing', name: 'Box Breathing', description: 'Equal-count breathing helps regulate the nervous system and create space between stimulus and response.' },
-      { id: 'bilateral', name: 'Bilateral Tapping (Butterfly Hug)', description: 'Gentle tapping helps process emotions and provides self-soothing.' },
-    ];
+    // Get user profile for additional context
+    const { data: profile } = await supabaseClient
+      .from('profiles')
+      .select('support_goals, coping_patterns')
+      .eq('id', userData.user.id)
+      .single();
 
-    let recommendation;
-
-    if (!checkIns || checkIns.length === 0) {
-      // No check-in data - default to breathing
-      recommendation = {
-        technique: techniques[0],
-        reason: "Let's start with a calming breathing exercise to help you feel grounded.",
-        confidence: 'low'
-      };
-    } else {
+    // Build context from check-ins
+    let contextInfo = "";
+    if (checkIns && checkIns.length > 0) {
       const latest = checkIns[0];
-      const mood = latest.mood_int;
-      const stress = latest.stress_int;
-      const tags = latest.feeling_tags || [];
-
-      // Use AI to analyze and recommend
-      const systemPrompt = `You are a therapeutic regulation technique recommender. Based on a user's emotional state, recommend the BEST technique from the available options.
-
-Available techniques:
-1. breathing - 4-7-8 Breathing: Best for panic, anxiety, high stress
-2. grounding - 5-4-3-2-1 Grounding: Best for racing thoughts, dissociation, feeling disconnected
-3. body-scan - Body Scan: Best for numbness, tension, feeling unfocused
-4. box-breathing - Box Breathing: Best for anger, frustration, needing control
-5. bilateral - Bilateral Tapping: Best for sadness, emotional processing, grief
-
-Respond with ONLY valid JSON:
-{
-  "technique_id": "one of: breathing, grounding, body-scan, box-breathing, bilateral",
-  "reason": "A brief, empathetic explanation of why this technique will help (1-2 sentences)",
-  "insight": "A personalized observation about their emotional pattern (optional, 1 sentence)"
-}`;
-
-      const userPrompt = `User's current state:
-- Mood: ${mood}/10 (10 is best)
-- Stress: ${stress}/10 (10 is most stressed)
-- Feeling tags: ${tags.length > 0 ? tags.join(', ') : 'none selected'}
-
-Recommend the best regulation technique.`;
-
-      const response = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${LOVABLE_API_KEY}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          model: "google/gemini-3-flash-preview",
-          messages: [
-            { role: "system", content: systemPrompt },
-            { role: "user", content: userPrompt },
-          ],
-        }),
-      });
-
-      if (!response.ok) {
-        // Fallback to rule-based recommendation
-        let techniqueId = 'breathing';
-        let reason = 'Start with calming breaths to regulate your nervous system.';
-
-        if (stress >= 7 || tags.some((t: string) => ['anxious', 'panicked', 'overwhelmed'].includes(t.toLowerCase()))) {
-          techniqueId = 'breathing';
-          reason = 'Your stress is elevated. Deep breathing will activate your calm response.';
-        } else if (tags.some((t: string) => ['racing thoughts', 'unfocused', 'scattered'].includes(t.toLowerCase()))) {
-          techniqueId = 'grounding';
-          reason = 'Grounding will help anchor you to the present moment.';
-        } else if (mood <= 3 || tags.some((t: string) => ['sad', 'low', 'down'].includes(t.toLowerCase()))) {
-          techniqueId = 'bilateral';
-          reason = 'Gentle self-soothing can help when you\'re feeling low.';
-        } else if (tags.some((t: string) => ['angry', 'frustrated', 'irritated'].includes(t.toLowerCase()))) {
-          techniqueId = 'box-breathing';
-          reason = 'Structured breathing creates space between feelings and reactions.';
-        } else if (tags.some((t: string) => ['numb', 'disconnected', 'empty'].includes(t.toLowerCase()))) {
-          techniqueId = 'body-scan';
-          reason = 'Reconnecting with your body can help you feel more present.';
-        }
-
-        const technique = techniques.find((t: { id: string }) => t.id === techniqueId) || techniques[0];
-        recommendation = { technique, reason, confidence: 'medium' };
-      } else {
-        const aiData = await response.json() as { choices?: Array<{ message?: { content?: string } }> };
-        const content = aiData.choices?.[0]?.message?.content || '';
-        
-        try {
-          // Extract JSON from response
-          const jsonMatch = content.match(/\{[\s\S]*\}/);
-          if (jsonMatch) {
-            const parsed = JSON.parse(jsonMatch[0]);
-            const technique = techniques.find((t: { id: string }) => t.id === parsed.technique_id) || techniques[0];
-            recommendation = {
-              technique,
-              reason: parsed.reason || 'This technique will help you feel more regulated.',
-              insight: parsed.insight,
-              confidence: 'high'
-            };
-          } else {
-            throw new Error('No JSON found');
-          }
-        } catch {
-          // Fallback
-          recommendation = {
-            technique: techniques[0],
-            reason: 'Based on your recent state, breathing exercises can help restore calm.',
-            confidence: 'medium'
-          };
-        }
+      contextInfo = `Recent emotional state: Mood ${latest.mood_int}/10, Stress ${latest.stress_int}/10`;
+      if (latest.feeling_tags && latest.feeling_tags.length > 0) {
+        contextInfo += `, feeling ${latest.feeling_tags.join(', ')}`;
       }
     }
 
-    return new Response(JSON.stringify(recommendation), {
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    if (profile?.coping_patterns && profile.coping_patterns.length > 0) {
+      contextInfo += `\nTheir coping patterns: ${profile.coping_patterns.join(', ')}`;
+    }
+
+    const systemPrompt = `You are a compassionate mental health support companion helping someone regulate their emotions in real-time. 
+
+Your role is to:
+1. Validate their experience with empathy
+2. Provide 3-5 concrete, actionable calming steps tailored to their specific situation
+3. Suggest a guided technique if appropriate (breathing, grounding, body-scan, box-breathing, or bilateral)
+
+Available guided techniques to recommend:
+- breathing: 4-7-8 Breathing - for panic, anxiety, racing heart
+- grounding: 5-4-3-2-1 Grounding - for racing thoughts, dissociation
+- body-scan: Body Scan - for tension, numbness, physical stress
+- box-breathing: Box Breathing - for anger, frustration
+- bilateral: Bilateral Tapping - for sadness, emotional processing
+
+Respond with ONLY valid JSON in this exact format:
+{
+  "insight": "A brief, validating statement acknowledging their experience (1-2 sentences)",
+  "steps": [
+    {
+      "step": 1,
+      "title": "Short title",
+      "instruction": "Clear, specific instruction they can do right now",
+      "duration": "Optional timing like '30 seconds' or '2 minutes'"
+    }
+  ],
+  "technique": "Optional: one of breathing, grounding, body-scan, box-breathing, bilateral - only if relevant",
+  "encouragement": "A warm, supportive closing message (1 sentence)"
+}
+
+Keep instructions simple, specific, and doable in the moment. Focus on what they CAN control right now.`;
+
+    const userPrompt = problem 
+      ? `The person says: "${problem}"${contextInfo ? `\n\nAdditional context:\n${contextInfo}` : ''}`
+      : contextInfo 
+        ? `Based on their recent check-in data:\n${contextInfo}\n\nProvide general calming support.`
+        : "Provide general calming support for someone feeling overwhelmed.";
+
+    console.log("Calling AI with problem:", problem);
+
+    const response = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${LOVABLE_API_KEY}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        model: "openai/gpt-5-mini",
+        messages: [
+          { role: "system", content: systemPrompt },
+          { role: "user", content: userPrompt },
+        ],
+        temperature: 0.7,
+      }),
     });
+
+    if (!response.ok) {
+      const errorText = await response.text();
+      console.error("AI API error:", response.status, errorText);
+      
+      if (response.status === 429) {
+        return new Response(JSON.stringify({ error: "Rate limit exceeded. Please try again in a moment." }), {
+          status: 429,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+      
+      if (response.status === 402) {
+        return new Response(JSON.stringify({ error: "Service temporarily unavailable." }), {
+          status: 402,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+
+      // Return fallback response
+      return new Response(JSON.stringify({
+        insight: "I can see you're going through something difficult right now. That's okay - let's work through this together.",
+        steps: [
+          { step: 1, title: "Pause", instruction: "Take a moment to acknowledge that you're seeking help - that takes courage.", duration: "10 seconds" },
+          { step: 2, title: "Ground yourself", instruction: "Feel your feet on the floor. Press them down gently.", duration: "15 seconds" },
+          { step: 3, title: "Breathe slowly", instruction: "Take one slow breath in through your nose, and let it out through your mouth.", duration: "30 seconds" },
+          { step: 4, title: "Notice your surroundings", instruction: "Look around and name 3 things you can see right now.", duration: "30 seconds" }
+        ],
+        technique: "breathing",
+        encouragement: "You're doing great by taking this step. Each breath brings you closer to feeling more regulated."
+      }), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    const aiData = await response.json() as { choices?: Array<{ message?: { content?: string } }> };
+    const content = aiData.choices?.[0]?.message?.content || '';
+    
+    console.log("AI response content:", content);
+
+    try {
+      // Extract JSON from response
+      const jsonMatch = content.match(/\{[\s\S]*\}/);
+      if (jsonMatch) {
+        const parsed = JSON.parse(jsonMatch[0]);
+        
+        // Validate required fields
+        if (!parsed.insight || !parsed.steps || !Array.isArray(parsed.steps)) {
+          throw new Error('Invalid response structure');
+        }
+
+        return new Response(JSON.stringify({
+          insight: parsed.insight,
+          steps: parsed.steps,
+          technique: parsed.technique || null,
+          encouragement: parsed.encouragement || "You're doing great. Take it one moment at a time."
+        }), {
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      } else {
+        throw new Error('No JSON found in response');
+      }
+    } catch (parseError) {
+      console.error("Parse error:", parseError);
+      
+      // Return fallback response
+      return new Response(JSON.stringify({
+        insight: "I hear you. Let's take a moment to help you feel more grounded.",
+        steps: [
+          { step: 1, title: "Stop and breathe", instruction: "Right where you are, take one deep breath in through your nose.", duration: "5 seconds" },
+          { step: 2, title: "Release tension", instruction: "Drop your shoulders away from your ears. Unclench your jaw.", duration: "10 seconds" },
+          { step: 3, title: "Ground yourself", instruction: "Press your feet firmly into the floor. Feel the solid ground beneath you.", duration: "15 seconds" },
+          { step: 4, title: "Slow exhale", instruction: "Breathe out slowly through your mouth, like you're blowing through a straw.", duration: "10 seconds" },
+          { step: 5, title: "Repeat", instruction: "Take two more slow breaths, focusing only on the sensation of breathing.", duration: "30 seconds" }
+        ],
+        technique: "breathing",
+        encouragement: "You've taken an important step by reaching out. Each breath helps your nervous system settle."
+      }), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
   } catch (error: unknown) {
     console.error("Error:", error);
     const errorMessage = error instanceof Error ? error.message : 'Unknown error';
