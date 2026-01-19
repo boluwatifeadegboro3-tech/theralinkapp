@@ -1488,6 +1488,14 @@ export type Database = {
     }
     Functions: {
       get_circle_meeting_link: { Args: { _circle_id: string }; Returns: string }
+      get_circle_member_counts: {
+        Args: never
+        Returns: {
+          active_count: number
+          circle_id: string
+          waitlist_count: number
+        }[]
+      }
       has_active_risk_flag: { Args: { _user_id: string }; Returns: boolean }
       has_role: {
         Args: {

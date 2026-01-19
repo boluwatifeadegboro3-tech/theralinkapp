@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
-import { Footer } from '@/components/Footer';
+
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 
 interface Resource {
@@ -313,7 +313,7 @@ export default function GetHelp() {
         </div>
       </main>
 
-      <Footer />
+      
     </div>
   );
 }

@@ -11,7 +11,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
-import { Footer } from '@/components/Footer';
+
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 
 interface RiskFlag {
@@ -629,7 +629,6 @@ export default function Moderator() {
         </div>
       </main>
 
-      <Footer />
       <MobileBottomNav />
     </div>
   );

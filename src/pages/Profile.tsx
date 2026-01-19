@@ -7,7 +7,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
-import { Footer } from '@/components/Footer';
+
 import {
   ProfileSection,
   LocationSection,
@@ -335,7 +335,6 @@ export default function Profile() {
         </div>
       </main>
 
-      <Footer />
       <MobileBottomNav />
     </div>
   );
