@@ -222,7 +222,7 @@ The user's message contains indicators of crisis or self-harm. Respond with extr
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        model: "google/gemini-3-flash-preview",
+        model: "openai/gpt-5-mini",
         messages: [
           { role: "system", content: systemPrompt },
           ...fullMessages,
