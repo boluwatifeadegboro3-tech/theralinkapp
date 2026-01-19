@@ -333,15 +333,43 @@ export default function Circles() {
 
     setLoading(true);
     try {
-      const { error } = await supabase
+      // Check if user already has ANY membership in this circle
+      const { data: existingMembership } = await supabase
         .from('circle_members')
-        .insert({
-          circle_id: circleId,
-          user_id: user.id,
-          status: 'active'
-        });
+        .select('id, status')
+        .eq('circle_id', circleId)
+        .eq('user_id', user.id)
+        .maybeSingle();
 
-      if (error) throw error;
+      if (existingMembership) {
+        // If already active, just show message
+        if (existingMembership.status === 'active') {
+          toast({
+            title: 'Already a member',
+            description: 'You are already an active member of this circle.',
+          });
+          return;
+        }
+        
+        // Update existing membership to active
+        const { error } = await supabase
+          .from('circle_members')
+          .update({ status: 'active' })
+          .eq('id', existingMembership.id);
+
+        if (error) throw error;
+      } else {
+        // No existing membership - insert new one
+        const { error } = await supabase
+          .from('circle_members')
+          .insert({
+            circle_id: circleId,
+            user_id: user.id,
+            status: 'active'
+          });
+
+        if (error) throw error;
+      }
 
       await fetchData();
       
