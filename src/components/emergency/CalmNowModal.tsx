@@ -7,6 +7,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/u
 import { Textarea } from '@/components/ui/textarea';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
+import { cn } from '@/lib/utils';
 
 interface CalmingStep {
   step: number;
@@ -35,6 +36,15 @@ const TECHNIQUE_ROUTES: Record<string, string> = {
   'bilateral': 'body-scan',
 };
 
+const QUICK_EMOTIONS = [
+  { label: 'Panicking', problem: "I'm having a panic attack and can't calm down" },
+  { label: 'Overwhelmed', problem: "I feel completely overwhelmed and can't think straight" },
+  { label: 'Anxious', problem: "I'm feeling very anxious and my thoughts are racing" },
+  { label: 'Sad', problem: "I'm feeling really down and have no motivation" },
+  { label: 'Angry', problem: "I'm really frustrated and angry right now" },
+  { label: "Can't focus", problem: "I can't concentrate and my mind keeps wandering" },
+];
+
 export function CalmNowModal({ open, onOpenChange }: CalmNowModalProps) {
   const navigate = useNavigate();
   const { user } = useAuth();
@@ -44,28 +54,29 @@ export function CalmNowModal({ open, onOpenChange }: CalmNowModalProps) {
   const [userProblem, setUserProblem] = useState('');
   const [aiResponse, setAiResponse] = useState<AIResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [selectedEmotion, setSelectedEmotion] = useState<string | null>(null);
 
   useEffect(() => {
     if (open) {
-      // Reset state when modal opens
       setStep('input');
       setUserProblem('');
       setAiResponse(null);
       setError(null);
-      // Focus textarea after a brief delay
+      setSelectedEmotion(null);
       setTimeout(() => textareaRef.current?.focus(), 100);
     }
   }, [open]);
 
-  const handleSubmit = async () => {
-    if (!userProblem.trim() || !user) return;
+  const handleSubmit = async (problemText?: string) => {
+    const problem = problemText || userProblem;
+    if (!problem.trim() || !user) return;
     
     setStep('loading');
     setError(null);
 
     try {
       const { data, error: fnError } = await supabase.functions.invoke('recommend-regulation', {
-        body: { problem: userProblem.trim() }
+        body: { problem: problem.trim() }
       });
       
       if (fnError) throw fnError;
@@ -81,6 +92,12 @@ export function CalmNowModal({ open, onOpenChange }: CalmNowModalProps) {
       setError('Unable to process your request. Please try again.');
       setStep('input');
     }
+  };
+
+  const handleQuickEmotion = (emotion: typeof QUICK_EMOTIONS[0]) => {
+    setSelectedEmotion(emotion.label);
+    setUserProblem(emotion.problem);
+    handleSubmit(emotion.problem);
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -104,6 +121,7 @@ export function CalmNowModal({ open, onOpenChange }: CalmNowModalProps) {
   const handleBack = () => {
     setStep('input');
     setAiResponse(null);
+    setSelectedEmotion(null);
   };
 
   const handleClose = () => {
@@ -127,7 +145,7 @@ export function CalmNowModal({ open, onOpenChange }: CalmNowModalProps) {
                 </Button>
               )}
               <Sparkles className="h-5 w-5 text-primary" />
-              {step === 'input' ? 'What\'s happening?' : 'Your Personalized Guide'}
+              {step === 'input' ? 'How are you feeling?' : 'Your Personalized Guide'}
             </DialogTitle>
             <Button
               variant="ghost"
@@ -150,9 +168,39 @@ export function CalmNowModal({ open, onOpenChange }: CalmNowModalProps) {
                 exit={{ opacity: 0 }}
                 className="space-y-4"
               >
-                <p className="text-sm text-muted-foreground">
-                  Tell me what you're experiencing right now, and I'll create personalized steps to help you feel better.
-                </p>
+                {/* Quick emotion buttons */}
+                <div className="space-y-2">
+                  <p className="text-sm text-muted-foreground">
+                    Tap how you're feeling, or describe it below:
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {QUICK_EMOTIONS.map((emotion) => (
+                      <Button
+                        key={emotion.label}
+                        variant="outline"
+                        size="sm"
+                        onClick={() => handleQuickEmotion(emotion)}
+                        className={cn(
+                          "rounded-full text-xs",
+                          selectedEmotion === emotion.label && "bg-primary/10 border-primary"
+                        )}
+                      >
+                        {emotion.label}
+                      </Button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="relative">
+                  <div className="absolute inset-0 flex items-center">
+                    <span className="w-full border-t border-border" />
+                  </div>
+                  <div className="relative flex justify-center">
+                    <span className="bg-background px-2 text-xs text-muted-foreground">
+                      or describe it
+                    </span>
+                  </div>
+                </div>
                 
                 <div className="space-y-2">
                   <Textarea
@@ -160,8 +208,8 @@ export function CalmNowModal({ open, onOpenChange }: CalmNowModalProps) {
                     value={userProblem}
                     onChange={(e) => setUserProblem(e.target.value)}
                     onKeyDown={handleKeyDown}
-                    placeholder="e.g., I can't stop worrying about tomorrow's meeting..."
-                    className="min-h-[100px] resize-none"
+                    placeholder="e.g., I can't stop worrying about tomorrow..."
+                    className="min-h-[80px] resize-none"
                     maxLength={500}
                   />
                   <div className="flex items-center justify-between">
@@ -176,17 +224,13 @@ export function CalmNowModal({ open, onOpenChange }: CalmNowModalProps) {
 
                 <Button
                   variant="hero"
-                  onClick={handleSubmit}
+                  onClick={() => handleSubmit()}
                   disabled={!userProblem.trim()}
                   className="w-full"
                 >
                   <Send className="h-4 w-4 mr-2" />
                   Get Personalized Help
                 </Button>
-
-                <p className="text-xs text-muted-foreground text-center">
-                  Powered by AI to understand your needs
-                </p>
               </motion.div>
             )}
 
@@ -196,11 +240,14 @@ export function CalmNowModal({ open, onOpenChange }: CalmNowModalProps) {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                className="py-8 flex flex-col items-center justify-center"
+                className="py-12 flex flex-col items-center justify-center"
               >
-                <Loader2 className="h-8 w-8 animate-spin text-primary mb-3" />
-                <p className="text-sm text-muted-foreground">
-                  Creating your personalized calming plan...
+                <div className="relative">
+                  <div className="absolute inset-0 bg-primary/20 rounded-full blur-xl animate-pulse" />
+                  <Loader2 className="relative h-10 w-10 animate-spin text-primary" />
+                </div>
+                <p className="text-sm text-muted-foreground mt-4">
+                  Finding the right technique for you...
                 </p>
               </motion.div>
             )}
