@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { Heart, Users, Clock, ArrowLeft, UserPlus, UserMinus, ExternalLink, AlertTriangle, CheckCircle2, BookOpen, Target, Bell } from 'lucide-react';
+import { Users, Clock, ArrowLeft, UserPlus, UserMinus, ExternalLink, AlertTriangle, CheckCircle2, BookOpen, Target, Bell } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
@@ -583,7 +584,7 @@ export default function Circles() {
       <header className="border-b border-border bg-card/50 backdrop-blur-sm sticky top-0 z-40">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <Link to="/dashboard" className="flex items-center gap-2">
-            <Heart className="h-7 w-7 text-primary" />
+            <TheralinkLogo size="md" />
             <span className="text-xl font-bold text-foreground">THERALINK</span>
           </Link>
           <Link to="/dashboard">

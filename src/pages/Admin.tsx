@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { Heart, Shield, Users, BookOpen, Flag, ArrowLeft, Check, RefreshCw, Search, CreditCard, Calendar, AlertTriangle } from 'lucide-react';
+import { Shield, Users, BookOpen, Flag, ArrowLeft, Check, RefreshCw, Search, CreditCard, Calendar, AlertTriangle } from 'lucide-react';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
+import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -371,7 +372,7 @@ export default function Admin() {
       <header className="border-b border-border bg-card/50 backdrop-blur-sm sticky top-0 z-40">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <Link to="/dashboard" className="flex items-center gap-2">
-            <Heart className="h-7 w-7 text-primary" />
+            <TheralinkLogo size="md" />
             <span className="text-xl font-bold text-foreground">THERALINK</span>
           </Link>
           <div className="flex items-center gap-2">

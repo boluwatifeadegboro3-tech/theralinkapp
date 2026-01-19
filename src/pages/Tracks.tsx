@@ -1,7 +1,8 @@
 import { useEffect, useState, useCallback } from 'react';
 import { useNavigate, Link, useSearchParams } from 'react-router-dom';
-import { Heart, BookOpen, Brain, Users, HeartHandshake, ChevronRight, CheckCircle2, Lock, ArrowLeft, AlertTriangle } from 'lucide-react';
+import { BookOpen, Brain, Users, HeartHandshake, ChevronRight, CheckCircle2, Lock, ArrowLeft, AlertTriangle, Heart } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';

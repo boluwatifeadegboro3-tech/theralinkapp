@@ -694,39 +694,60 @@ export type Database = {
       }
       profiles: {
         Row: {
+          additional_context: string | null
+          coping_patterns: string[] | null
           country: string | null
           created_at: string | null
           eligibility_confirmed: boolean | null
           email: string
+          energy_level: string | null
           id: string
+          intensity_level: string | null
+          intent_reasons: string[] | null
           nickname: string | null
           onboarding_completed: boolean | null
           onboarding_goals: string[] | null
           strikes_count: number | null
+          support_goals: string[] | null
+          support_preference: string | null
           timezone: string | null
         }
         Insert: {
+          additional_context?: string | null
+          coping_patterns?: string[] | null
           country?: string | null
           created_at?: string | null
           eligibility_confirmed?: boolean | null
           email: string
+          energy_level?: string | null
           id: string
+          intensity_level?: string | null
+          intent_reasons?: string[] | null
           nickname?: string | null
           onboarding_completed?: boolean | null
           onboarding_goals?: string[] | null
           strikes_count?: number | null
+          support_goals?: string[] | null
+          support_preference?: string | null
           timezone?: string | null
         }
         Update: {
+          additional_context?: string | null
+          coping_patterns?: string[] | null
           country?: string | null
           created_at?: string | null
           eligibility_confirmed?: boolean | null
           email?: string
+          energy_level?: string | null
           id?: string
+          intensity_level?: string | null
+          intent_reasons?: string[] | null
           nickname?: string | null
           onboarding_completed?: boolean | null
           onboarding_goals?: string[] | null
           strikes_count?: number | null
+          support_goals?: string[] | null
+          support_preference?: string | null
           timezone?: string | null
         }
         Relationships: []
