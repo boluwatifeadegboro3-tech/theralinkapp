@@ -123,7 +123,7 @@ export default function Tracks() {
   const [viewState, setViewState] = useState<ViewState>('tracks-list');
   const [recommendedTrack, setRecommendedTrack] = useState<Track | null>(null);
 
-  const { user, userRole, loading: authLoading, subscription } = useAuth();
+  const { user, userRole, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
 

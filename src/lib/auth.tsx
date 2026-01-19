@@ -15,27 +15,16 @@ interface Profile {
   created_at: string;
 }
 
-interface SubscriptionState {
-  isSubscribed: boolean;
-  productId: string | null;
-  subscriptionEnd: string | null;
-  isLoading: boolean;
-}
-
 interface AuthContextType {
   user: User | null;
   session: Session | null;
   profile: Profile | null;
   userRole: string | null;
   loading: boolean;
-  subscription: SubscriptionState;
   signUp: (email: string, password: string) => Promise<{ error: Error | null }>;
   signIn: (email: string, password: string) => Promise<{ error: Error | null }>;
   signOut: () => Promise<void>;
   refreshProfile: () => Promise<void>;
-  checkSubscription: () => Promise<void>;
-  createCheckout: () => Promise<void>;
-  openCustomerPortal: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -46,12 +35,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [profile, setProfile] = useState<Profile | null>(null);
   const [userRole, setUserRole] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
-  const [subscription, setSubscription] = useState<SubscriptionState>({
-    isSubscribed: true, // App is now free - all features unlocked
-    productId: null,
-    subscriptionEnd: null,
-    isLoading: false,
-  });
 
   const fetchProfile = async (userId: string) => {
     const { data: profileData } = await supabase
@@ -81,99 +64,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   };
 
-  const checkSubscription = useCallback(async () => {
-    // Get fresh session to avoid stale token issues
-    const { data: { session: currentSession } } = await supabase.auth.getSession();
-    
-    if (!currentSession?.access_token) {
-      setSubscription({
-        isSubscribed: false,
-        productId: null,
-        subscriptionEnd: null,
-        isLoading: false,
-      });
-      return;
-    }
-
-    setSubscription(prev => ({ ...prev, isLoading: true }));
-
-    try {
-      const { data, error } = await supabase.functions.invoke('check-subscription', {
-        headers: {
-          Authorization: `Bearer ${currentSession.access_token}`,
-        },
-      });
-
-      if (error) {
-        console.error('Error checking subscription:', error);
-        setSubscription(prev => ({ ...prev, isLoading: false }));
-        return;
-      }
-
-      setSubscription({
-        isSubscribed: data?.subscribed ?? false,
-        productId: data?.product_id ?? null,
-        subscriptionEnd: data?.subscription_end ?? null,
-        isLoading: false,
-      });
-    } catch (error) {
-      console.error('Error checking subscription:', error);
-      setSubscription(prev => ({ ...prev, isLoading: false }));
-    }
-  }, []);
-
-  const createCheckout = useCallback(async () => {
-    if (!session) {
-      console.error('User must be logged in to create checkout');
-      return;
-    }
-
-    try {
-      const { data, error } = await supabase.functions.invoke('create-checkout', {
-        headers: {
-          Authorization: `Bearer ${session.access_token}`,
-        },
-      });
-
-      if (error) {
-        console.error('Error creating checkout:', error);
-        return;
-      }
-
-      if (data?.url) {
-        window.open(data.url, '_blank');
-      }
-    } catch (error) {
-      console.error('Error creating checkout:', error);
-    }
-  }, [session]);
-
-  const openCustomerPortal = useCallback(async () => {
-    if (!session) {
-      console.error('User must be logged in to access customer portal');
-      return;
-    }
-
-    try {
-      const { data, error } = await supabase.functions.invoke('customer-portal', {
-        headers: {
-          Authorization: `Bearer ${session.access_token}`,
-        },
-      });
-
-      if (error) {
-        console.error('Error opening customer portal:', error);
-        return;
-      }
-
-      if (data?.url) {
-        window.open(data.url, '_blank');
-      }
-    } catch (error) {
-      console.error('Error opening customer portal:', error);
-    }
-  }, [session]);
-
   useEffect(() => {
     const { data: { subscription: authSubscription } } = supabase.auth.onAuthStateChange(
       (event, session) => {
@@ -187,12 +77,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         } else {
           setProfile(null);
           setUserRole(null);
-          setSubscription({
-            isSubscribed: false,
-            productId: null,
-            subscriptionEnd: null,
-            isLoading: false,
-          });
         }
         
         setLoading(false);
@@ -212,24 +96,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     return () => authSubscription.unsubscribe();
   }, []);
-
-  // Check subscription when session changes (only after initial loading is complete)
-  useEffect(() => {
-    if (session && !loading) {
-      checkSubscription();
-    }
-  }, [session, loading, checkSubscription]);
-
-  // Periodically refresh subscription status (every 60 seconds)
-  useEffect(() => {
-    if (!session) return;
-    
-    const interval = setInterval(() => {
-      checkSubscription();
-    }, 60000);
-
-    return () => clearInterval(interval);
-  }, [session, checkSubscription]);
 
   const signUp = async (email: string, password: string) => {
     const redirectUrl = `${window.location.origin}/`;
@@ -260,12 +126,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setSession(null);
     setProfile(null);
     setUserRole(null);
-    setSubscription({
-      isSubscribed: false,
-      productId: null,
-      subscriptionEnd: null,
-      isLoading: false,
-    });
   };
 
   return (
@@ -275,14 +135,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       profile,
       userRole,
       loading,
-      subscription,
       signUp,
       signIn,
       signOut,
       refreshProfile,
-      checkSubscription,
-      createCheckout,
-      openCustomerPortal,
     }}>
       {children}
     </AuthContext.Provider>

@@ -58,12 +58,9 @@ export default function Moderator() {
   const [joiningCircleId, setJoiningCircleId] = useState<string | null>(null);
   const [leavingCircleId, setLeavingCircleId] = useState<string | null>(null);
 
-  const { user, userRole, loading: authLoading, subscription } = useAuth();
+  const { user, userRole, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
-
-  // Check if user has access (admin/moderator bypass subscription)
-  const hasAccess = userRole === 'admin' || userRole === 'moderator';
 
   useEffect(() => {
     if (!authLoading && !user) {

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { Shield, Users, BookOpen, Flag, ArrowLeft, Check, RefreshCw, Search, CreditCard, Calendar, AlertTriangle, Layers } from 'lucide-react';
+import { Shield, Users, BookOpen, Flag, ArrowLeft, Check, RefreshCw, Search, Calendar, AlertTriangle, Layers } from 'lucide-react';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Button } from '@/components/ui/button';
@@ -25,12 +25,6 @@ interface Profile {
 interface UserRole {
   user_id: string;
   role: string;
-}
-
-interface SubscriptionStatus {
-  user_id: string;
-  is_subscribed: boolean;
-  subscription_end: string | null;
 }
 
 interface RiskFlag {
@@ -72,7 +66,6 @@ interface TrackAssignment {
 export default function Admin() {
   const [profiles, setProfiles] = useState<Profile[]>([]);
   const [userRoles, setUserRoles] = useState<UserRole[]>([]);
-  const [subscriptionStatuses, setSubscriptionStatuses] = useState<SubscriptionStatus[]>([]);
   const [riskFlags, setRiskFlags] = useState<RiskFlag[]>([]);
   const [agendaTemplates, setAgendaTemplates] = useState<AgendaTemplate[]>([]);
   const [circles, setCircles] = useState<Circle[]>([]);
@@ -83,7 +76,6 @@ export default function Admin() {
     activeCheckIns: 0,
     activeCircleMembers: 0,
     unresolvedFlags: 0,
-    subscribedUsers: 0
   });
   const [loading, setLoading] = useState(false);
   
@@ -131,13 +123,6 @@ export default function Admin() {
       .select('*');
 
     if (roleData) setUserRoles(roleData);
-
-    // Fetch subscription statuses
-    const { data: subscriptionData } = await supabase
-      .from('subscription_status')
-      .select('user_id, is_subscribed, subscription_end');
-
-    if (subscriptionData) setSubscriptionStatuses(subscriptionData);
 
     // Fetch risk flags
     const { data: flagData } = await supabase
@@ -201,17 +186,11 @@ export default function Admin() {
       .select('*', { count: 'exact', head: true })
       .eq('resolved', false);
 
-    const { count: subscribedCount } = await supabase
-      .from('subscription_status')
-      .select('*', { count: 'exact', head: true })
-      .eq('is_subscribed', true);
-
     setStats({
       totalUsers: userCount || 0,
       activeCheckIns: checkInCount || 0,
       activeCircleMembers: memberCount || 0,
       unresolvedFlags: flagCount || 0,
-      subscribedUsers: subscribedCount || 0
     });
 
     setLoading(false);
@@ -221,14 +200,6 @@ export default function Admin() {
     return userRoles.find((r) => r.user_id === userId)?.role || 'user';
   };
 
-  const getSubscriptionStatus = (userId: string) => {
-    return subscriptionStatuses.find((s) => s.user_id === userId);
-  };
-
-  const isRoleExempt = (userId: string) => {
-    const role = getUserRole(userId);
-    return role === 'admin' || role === 'moderator';
-  };
 
   // Filter profiles based on search and role
   const filteredProfiles = profiles.filter(profile => {
@@ -501,17 +472,11 @@ export default function Admin() {
           </div>
 
           {/* Stats */}
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
             <Card>
               <CardContent className="pt-4 text-center">
                 <div className="text-3xl font-bold text-primary">{stats.totalUsers}</div>
                 <div className="text-sm text-muted-foreground">Total Users</div>
-              </CardContent>
-            </Card>
-            <Card>
-              <CardContent className="pt-4 text-center">
-                <div className="text-3xl font-bold text-success">{stats.subscribedUsers}</div>
-                <div className="text-sm text-muted-foreground">Subscribers</div>
               </CardContent>
             </Card>
             <Card>
@@ -604,15 +569,13 @@ export default function Admin() {
                   <div className="space-y-3">
                     {filteredProfiles.map((profile) => {
                       const role = getUserRole(profile.id);
-                      const subscription = getSubscriptionStatus(profile.id);
-                      const exempt = isRoleExempt(profile.id);
                       
                       return (
                         <div 
                           key={profile.id}
                           className="p-4 border border-border rounded-lg space-y-3"
                         >
-                          {/* Top row: Name, role badge, subscription badge */}
+                          {/* Top row: Name, role badge */}
                           <div className="flex items-start justify-between gap-4">
                             <div className="flex-1 min-w-0">
                               <div className="flex items-center gap-2 flex-wrap">
@@ -625,21 +588,6 @@ export default function Admin() {
                                 >
                                   {role}
                                 </Badge>
-                                {exempt ? (
-                                  <Badge variant="outline" className="bg-primary/10 text-primary border-primary/30">
-                                    <Shield className="h-3 w-3 mr-1" />
-                                    Exempt
-                                  </Badge>
-                                ) : subscription?.is_subscribed ? (
-                                  <Badge variant="outline" className="bg-success/10 text-success border-success/30">
-                                    <CreditCard className="h-3 w-3 mr-1" />
-                                    Subscribed
-                                  </Badge>
-                                ) : (
-                                  <Badge variant="outline" className="text-muted-foreground">
-                                    Free
-                                  </Badge>
-                                )}
                                 {profile.strikes_count > 0 && (
                                   <Badge variant={profile.strikes_count >= 3 ? 'destructive' : 'secondary'}>
                                     <AlertTriangle className="h-3 w-3 mr-1" />
@@ -653,11 +601,6 @@ export default function Admin() {
                                   <Calendar className="h-3 w-3" />
                                   Joined {new Date(profile.created_at).toLocaleDateString()}
                                 </span>
-                                {subscription?.subscription_end && (
-                                  <span>
-                                    Renews {new Date(subscription.subscription_end).toLocaleDateString()}
-                                  </span>
-                                )}
                               </div>
                             </div>
                           </div>
