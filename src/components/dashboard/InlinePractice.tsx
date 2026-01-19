@@ -1,9 +1,10 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Play, CheckCircle2, Clock, ArrowRight, Pause, RotateCcw } from 'lucide-react';
+import { Play, CheckCircle2, Clock, ArrowRight, Pause, RotateCcw, Brain, Sparkles, ChevronDown, ChevronUp } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
+import { cn } from '@/lib/utils';
 
 interface PracticeStep {
   instruction: string;
@@ -17,16 +18,75 @@ interface InlinePracticeProps {
   trackId?: string;
   moduleId?: string;
   onComplete?: () => void;
+  // Enhanced content
+  whyItWorks?: string;
+  scienceNote?: string;
 }
 
-export function InlinePractice({ title, description, steps, trackId, moduleId, onComplete }: InlinePracticeProps) {
+// Science-backed explanations for common practice types
+const SCIENCE_NOTES: Record<string, { why: string; science: string }> = {
+  breath: {
+    why: "Controlled breathing activates your body's natural relaxation response, reducing stress hormones.",
+    science: "Deep breathing stimulates the vagus nerve, shifting your nervous system from 'fight-or-flight' to 'rest-and-digest'.",
+  },
+  ground: {
+    why: "Grounding techniques interrupt anxious thought patterns by engaging your senses in the present moment.",
+    science: "Sensory engagement activates the prefrontal cortex, reducing amygdala activity associated with anxiety.",
+  },
+  body: {
+    why: "Body awareness helps release physical tension you may not realize you're holding.",
+    science: "Progressive muscle awareness increases interoception—your ability to notice internal body signals.",
+  },
+  mindful: {
+    why: "Mindfulness strengthens your ability to observe thoughts without being controlled by them.",
+    science: "Regular practice increases gray matter in brain regions associated with emotional regulation.",
+  },
+  default: {
+    why: "This practice helps regulate your nervous system and build emotional resilience.",
+    science: "Therapeutic techniques like this have been shown to reduce cortisol levels and improve wellbeing.",
+  },
+};
+
+function getScienceNote(description: string): { why: string; science: string } {
+  const lower = description.toLowerCase();
+  if (lower.includes('breath') || lower.includes('inhale') || lower.includes('exhale')) {
+    return SCIENCE_NOTES.breath;
+  }
+  if (lower.includes('ground') || lower.includes('sense') || lower.includes('notice')) {
+    return SCIENCE_NOTES.ground;
+  }
+  if (lower.includes('body') || lower.includes('tension') || lower.includes('relax')) {
+    return SCIENCE_NOTES.body;
+  }
+  if (lower.includes('mindful') || lower.includes('thought') || lower.includes('observe')) {
+    return SCIENCE_NOTES.mindful;
+  }
+  return SCIENCE_NOTES.default;
+}
+
+export function InlinePractice({ 
+  title, 
+  description, 
+  steps, 
+  trackId, 
+  moduleId, 
+  onComplete,
+  whyItWorks,
+  scienceNote 
+}: InlinePracticeProps) {
   const [isActive, setIsActive] = useState(false);
   const [currentStepIndex, setCurrentStepIndex] = useState(0);
   const [timeRemaining, setTimeRemaining] = useState(0);
   const [isComplete, setIsComplete] = useState(false);
+  const [showDetails, setShowDetails] = useState(false);
 
   const totalDuration = steps.reduce((acc, step) => acc + step.duration, 0);
   const currentStep = steps[currentStepIndex];
+  
+  // Get science-backed content
+  const scienceContent = getScienceNote(description);
+  const displayWhy = whyItWorks || scienceContent.why;
+  const displayScience = scienceNote || scienceContent.science;
 
   useEffect(() => {
     if (!isActive || !currentStep) return;
@@ -74,25 +134,34 @@ export function InlinePractice({ title, description, steps, trackId, moduleId, o
     return (
       <Card className="border-success/30 bg-success/5">
         <CardContent className="p-4">
-          <div className="flex items-center gap-3 mb-3">
-            <div className="w-10 h-10 rounded-full bg-success/20 flex items-center justify-center">
-              <CheckCircle2 className="h-5 w-5 text-success" />
+          <div className="flex items-center gap-3 mb-4">
+            <div className="w-12 h-12 rounded-full bg-success/20 flex items-center justify-center">
+              <CheckCircle2 className="h-6 w-6 text-success" />
             </div>
             <div>
-              <h3 className="font-medium text-foreground">Practice Complete!</h3>
-              <p className="text-sm text-muted-foreground">Great job taking time for yourself.</p>
+              <h3 className="font-semibold text-foreground">Practice Complete!</h3>
+              <p className="text-sm text-muted-foreground">Great job taking time for yourself today.</p>
             </div>
           </div>
+          
+          {/* Reflection prompt */}
+          <div className="p-3 bg-background/50 rounded-lg mb-4 border border-border">
+            <p className="text-sm text-foreground flex items-start gap-2">
+              <Sparkles className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+              <span>Notice how your body feels now compared to before. This awareness builds over time.</span>
+            </p>
+          </div>
+
           <div className="flex gap-2">
-            <Button variant="outline" size="sm" onClick={handleReset}>
+            <Button variant="outline" size="sm" onClick={handleReset} className="flex-1">
               <RotateCcw className="h-4 w-4 mr-1" />
-              Again
+              Practice Again
             </Button>
             {trackId && moduleId && (
               <Link to={`/tracks?trackId=${trackId}&moduleId=${moduleId}`} className="flex-1">
-                <Button variant="ghost" size="sm" className="w-full">
+                <Button variant="soft" size="sm" className="w-full">
                   Go Deeper
-                  <ArrowRight className="h-4 w-4" />
+                  <ArrowRight className="h-4 w-4 ml-1" />
                 </Button>
               </Link>
             )}
@@ -103,39 +172,62 @@ export function InlinePractice({ title, description, steps, trackId, moduleId, o
   }
 
   if (isActive) {
+    const progress = ((currentStepIndex + (1 - timeRemaining / currentStep.duration)) / steps.length) * 100;
+    
     return (
-      <Card className="border-primary/30 bg-primary/5 overflow-hidden">
+      <Card className="border-primary/30 bg-gradient-to-br from-primary/5 to-primary/10 overflow-hidden">
         <CardContent className="p-4">
-          {/* Progress bar */}
+          {/* Overall progress */}
           <div className="mb-4">
-            <div className="flex justify-between items-center mb-1">
-              <span className="text-xs text-muted-foreground">
+            <div className="flex justify-between items-center mb-2">
+              <span className="text-sm font-medium text-foreground">
                 Step {currentStepIndex + 1} of {steps.length}
               </span>
-              <span className="text-xs text-primary font-medium">{timeRemaining}s</span>
+              <span className="text-sm text-primary font-semibold">{timeRemaining}s</span>
             </div>
-            <div className="h-1 bg-muted rounded-full overflow-hidden">
+            <div className="h-2 bg-muted rounded-full overflow-hidden">
               <motion.div
                 className="h-full bg-primary"
-                initial={{ width: '100%' }}
-                animate={{ width: `${(timeRemaining / currentStep.duration) * 100}%` }}
-                transition={{ duration: 0.5 }}
+                animate={{ width: `${progress}%` }}
+                transition={{ duration: 0.3 }}
               />
             </div>
           </div>
 
-          {/* Current instruction */}
-          <motion.p
-            key={currentStepIndex}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-lg font-medium text-foreground text-center py-4"
-          >
-            {currentStep.instruction}
-          </motion.p>
+          {/* Current instruction - larger, centered */}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={currentStepIndex}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              className="py-6 px-4 text-center"
+            >
+              <p className="text-xl font-medium text-foreground leading-relaxed">
+                {currentStep.instruction}
+              </p>
+            </motion.div>
+          </AnimatePresence>
+
+          {/* Breathing animation for breath-related steps */}
+          {currentStep.instruction.toLowerCase().includes('breath') && (
+            <div className="flex justify-center mb-4">
+              <motion.div
+                className="w-16 h-16 rounded-full bg-primary/20 border-2 border-primary"
+                animate={{
+                  scale: currentStep.instruction.toLowerCase().includes('inhale') 
+                    ? [1, 1.3] 
+                    : currentStep.instruction.toLowerCase().includes('exhale')
+                      ? [1.3, 1]
+                      : [1, 1.15, 1],
+                }}
+                transition={{ duration: currentStep.duration, ease: "easeInOut" }}
+              />
+            </div>
+          )}
 
           {/* Controls */}
-          <div className="flex justify-center gap-2">
+          <div className="flex justify-center gap-3">
             <Button variant="outline" size="sm" onClick={handlePause}>
               <Pause className="h-4 w-4 mr-1" />
               Pause
@@ -150,22 +242,54 @@ export function InlinePractice({ title, description, steps, trackId, moduleId, o
   }
 
   return (
-    <Card className="border-border hover:border-primary/30 transition-colors">
+    <Card className="border-primary/20 bg-gradient-to-br from-primary/5 to-transparent hover:border-primary/40 transition-all">
       <CardHeader className="pb-2">
         <CardTitle className="text-base flex items-center gap-2">
-          <Clock className="h-4 w-4 text-primary" />
+          <Sparkles className="h-4 w-4 text-primary" />
           {title}
         </CardTitle>
       </CardHeader>
-      <CardContent className="pb-4">
-        <p className="text-sm text-muted-foreground mb-3">{description}</p>
-        <div className="flex items-center justify-between">
+      <CardContent className="space-y-3">
+        <p className="text-sm text-foreground leading-relaxed">{description}</p>
+        
+        {/* Expandable "Why this works" section */}
+        <button
+          onClick={() => setShowDetails(!showDetails)}
+          className="w-full flex items-center justify-between text-xs text-muted-foreground hover:text-foreground transition-colors py-1"
+        >
+          <span className="flex items-center gap-1.5">
+            <Brain className="h-3.5 w-3.5" />
+            Why this works
+          </span>
+          {showDetails ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
+        </button>
+        
+        <AnimatePresence>
+          {showDetails && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: 'auto', opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              className="overflow-hidden"
+            >
+              <div className="space-y-2 pb-2">
+                <p className="text-sm text-foreground">{displayWhy}</p>
+                <p className="text-xs text-muted-foreground italic flex items-start gap-1.5">
+                  <span className="text-primary shrink-0">📊</span>
+                  {displayScience}
+                </p>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        <div className="flex items-center justify-between pt-1">
           <span className="text-xs text-muted-foreground">
-            {Math.round(totalDuration / 60)} min • {steps.length} steps
+            {Math.ceil(totalDuration / 60)} min • {steps.length} steps
           </span>
           <Button variant="hero" size="sm" onClick={handleStart}>
             <Play className="h-4 w-4 mr-1" />
-            Start
+            Start Practice
           </Button>
         </div>
       </CardContent>

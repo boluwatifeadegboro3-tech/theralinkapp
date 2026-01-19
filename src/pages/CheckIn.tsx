@@ -76,7 +76,7 @@ export default function CheckIn() {
   const [alreadyCheckedIn, setAlreadyCheckedIn] = useState(false);
   const [checkingTodayStatus, setCheckingTodayStatus] = useState(true);
 
-  const { user, userRole, loading: authLoading, subscription } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
 
@@ -84,18 +84,11 @@ export default function CheckIn() {
   const dayOfWeek = new Date().getDay();
   const dailyPrompt = DAILY_PROMPTS[dayOfWeek];
 
-  // Check if user has access (admin/moderator bypass subscription)
-  const hasAccess = userRole === 'admin' || userRole === 'moderator' || subscription.isSubscribed;
-
   useEffect(() => {
     if (!authLoading && !user) {
       navigate('/auth');
-      return;
     }
-    if (!authLoading && user && !subscription.isLoading && !hasAccess) {
-      navigate('/subscribe');
-    }
-  }, [user, authLoading, navigate, subscription.isLoading, hasAccess]);
+  }, [user, authLoading, navigate]);
 
   // Check if user has already checked in today
   useEffect(() => {
