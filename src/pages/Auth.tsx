@@ -59,6 +59,10 @@ export default function Auth() {
   const [passwordUpdated, setPasswordUpdated] = useState(false);
   const [errors, setErrors] = useState<{ email?: string; password?: string; confirmPassword?: string }>({});
   
+  // Questionnaire state
+  const [showQuestionnaire, setShowQuestionnaire] = useState(true);
+  const [questionnaireResponses, setQuestionnaireResponses] = useState<QuestionnaireResponses | null>(null);
+  
   const { signIn, signUp, user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
@@ -79,6 +83,19 @@ export default function Auth() {
     }
 
     return () => subscription.unsubscribe();
+  }, []);
+
+  // Check if questionnaire was already completed (stored in localStorage)
+  useEffect(() => {
+    const stored = localStorage.getItem(QUESTIONNAIRE_KEY);
+    if (stored) {
+      try {
+        setQuestionnaireResponses(JSON.parse(stored));
+        setShowQuestionnaire(false);
+      } catch {
+        localStorage.removeItem(QUESTIONNAIRE_KEY);
+      }
+    }
   }, []);
 
   // Only redirect if user is logged in AND we're not in update-password mode
@@ -110,6 +127,34 @@ export default function Auth() {
         setErrors(fieldErrors);
       }
       return false;
+    }
+  };
+
+  // Sync questionnaire responses to profile after signup
+  const syncQuestionnaireToProfile = async (userId: string) => {
+    const stored = localStorage.getItem(QUESTIONNAIRE_KEY);
+    if (!stored) return;
+
+    try {
+      const responses: QuestionnaireResponses = JSON.parse(stored);
+      
+      await supabase
+        .from('profiles')
+        .update({
+          intent_reasons: responses.intentReasons,
+          coping_patterns: responses.copingPatterns,
+          intensity_level: responses.intensityLevel,
+          support_goals: responses.supportGoals,
+          support_preference: responses.supportPreference,
+          energy_level: responses.energyLevel,
+          additional_context: responses.additionalContext,
+        })
+        .eq('id', userId);
+
+      // Clear localStorage after successful sync
+      localStorage.removeItem(QUESTIONNAIRE_KEY);
+    } catch (error) {
+      console.error('Failed to sync questionnaire responses:', error);
     }
   };
 
@@ -202,6 +247,20 @@ export default function Auth() {
     setErrors({});
     setResetSent(false);
     setPasswordUpdated(false);
+    // Reset questionnaire visibility when switching to signup
+    if (newMode === 'signup' && !questionnaireResponses) {
+      setShowQuestionnaire(true);
+    }
+  };
+
+  const handleQuestionnaireComplete = (responses: QuestionnaireResponses) => {
+    setQuestionnaireResponses(responses);
+    localStorage.setItem(QUESTIONNAIRE_KEY, JSON.stringify(responses));
+    setShowQuestionnaire(false);
+  };
+
+  const handleGetHelp = () => {
+    navigate('/get-help');
   };
 
   if (authLoading) {
@@ -289,6 +348,39 @@ export default function Auth() {
                 </Button>
               </CardContent>
             </Card>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // Show questionnaire before signup form
+  if (mode === 'signup' && showQuestionnaire) {
+    return (
+      <div className="min-h-screen flex flex-col bg-background">
+        <DisclaimerBanner />
+        
+        <div className="flex-1 flex items-center justify-center p-4">
+          <div className="w-full max-w-lg">
+            <Link to="/" className="flex items-center justify-center gap-2 mb-8">
+              <TheralinkLogo size="lg" />
+              <span className="text-2xl font-bold text-foreground">THERALINK</span>
+            </Link>
+
+            <PreSignupQuestionnaire
+              onComplete={handleQuestionnaireComplete}
+              onGetHelp={handleGetHelp}
+            />
+
+            <div className="mt-6 text-center">
+              <button
+                type="button"
+                onClick={() => handleModeChange('login')}
+                className="text-sm text-muted-foreground hover:text-primary transition-colors"
+              >
+                Already have an account? Log in
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -462,10 +554,6 @@ export default function Auth() {
               )}
             </CardContent>
           </Card>
-
-          <p className="text-xs text-muted-foreground text-center mt-6 max-w-sm mx-auto">
-            By continuing, you agree that THERALINK is not therapy or medical advice.
-          </p>
         </div>
       </div>
     </div>
