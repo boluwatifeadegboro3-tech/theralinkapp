@@ -540,6 +540,35 @@ export type Database = {
           },
         ]
       }
+      moderator_track_assignments: {
+        Row: {
+          assigned_at: string | null
+          id: string
+          moderator_user_id: string
+          track_id: string
+        }
+        Insert: {
+          assigned_at?: string | null
+          id?: string
+          moderator_user_id: string
+          track_id: string
+        }
+        Update: {
+          assigned_at?: string | null
+          id?: string
+          moderator_user_id?: string
+          track_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "moderator_track_assignments_track_id_fkey"
+            columns: ["track_id"]
+            isOneToOne: false
+            referencedRelation: "tracks"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       module_completions: {
         Row: {
           completed_at: string | null

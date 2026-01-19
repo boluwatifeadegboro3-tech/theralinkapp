@@ -82,7 +82,7 @@ export default function SkillLibrary() {
         </div>
       </header>
 
-      <main className="max-w-4xl mx-auto px-4 py-6">
+      <main className="max-w-4xl mx-auto px-4 py-6 pb-24 md:pb-8">
         {/* Title */}
         <div className="mb-6">
           <h1 className="text-2xl font-semibold mb-1">Skill Library</h1>
