@@ -1545,6 +1545,10 @@ export type Database = {
         Args: { _moderator_id: string; _profile_id: string }
         Returns: boolean
       }
+      user_is_active_member_of_circle: {
+        Args: { _circle_id: string; _user_id: string }
+        Returns: boolean
+      }
     }
     Enums: {
       app_role: "user" | "moderator" | "admin"
