@@ -11,6 +11,17 @@ import { useToast } from '@/hooks/use-toast';
 import { DisclaimerBanner } from '@/components/DisclaimerBanner';
 import { supabase } from '@/integrations/supabase/client';
 import { z } from 'zod';
+import { PreSignupQuestionnaire } from '@/components/onboarding/PreSignupQuestionnaire';
+
+interface QuestionnaireResponses {
+  intentReasons: string[];
+  copingPatterns: string[];
+  intensityLevel: string;
+  supportGoals: string[];
+  supportPreference: string;
+  energyLevel: string;
+  additionalContext: string;
+}
 
 const authSchema = z.object({
   email: z.string().email('Please enter a valid email address'),
@@ -30,6 +41,9 @@ const passwordSchema = z.object({
 });
 
 type AuthMode = 'login' | 'signup' | 'reset' | 'update-password';
+
+// Store questionnaire responses in localStorage until signup completes
+const QUESTIONNAIRE_KEY = 'theralink_presignup_responses';
 
 export default function Auth() {
   const [searchParams] = useSearchParams();

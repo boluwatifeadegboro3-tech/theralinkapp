@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Heart, AlertTriangle, Phone, ExternalLink, Globe, ArrowLeft, Search } from 'lucide-react';
+import { AlertTriangle, Phone, ExternalLink, Globe, ArrowLeft, Search, Shield } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { Footer } from '@/components/Footer';
+import { TheralinkLogo } from '@/components/TheralinkLogo';
 
 interface Resource {
   id: string;
@@ -61,7 +62,7 @@ export default function GetHelp() {
       <header className="border-b border-border bg-card/50 backdrop-blur-sm sticky top-0 z-40">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <Link to={user ? '/dashboard' : '/'} className="flex items-center gap-2">
-            <Heart className="h-7 w-7 text-primary" />
+            <TheralinkLogo size="md" />
             <span className="text-xl font-bold text-foreground">THERALINK</span>
           </Link>
           <Link to={user ? '/dashboard' : '/'}>

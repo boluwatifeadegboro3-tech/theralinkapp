@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { Heart, ArrowRight, AlertTriangle, CheckCircle2, Sparkles, Clock } from 'lucide-react';
+import { ArrowRight, AlertTriangle, CheckCircle2, Sparkles, Clock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
@@ -9,8 +9,9 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
-import { EmojiMoodSelector, FeelingTags, StressLevelSelector } from '@/components/checkin';
+import { EmojiMoodSelector, FeelingTags, StressLevelSelector, PostCheckinSuggestion } from '@/components/checkin';
 import { ConsistencyNudge } from '@/components/dashboard';
+import { TheralinkLogo } from '@/components/TheralinkLogo';
 
 const CRISIS_KEYWORDS = ['self-harm', 'suicide', 'kill myself', 'end it', "can't go on", 'want to die', 'hurt myself'];
 
@@ -313,7 +314,7 @@ export default function CheckIn() {
     <div className="min-h-screen bg-background py-8 px-4 pb-24 md:pb-8">
       <div className="max-w-lg mx-auto">
         <Link to="/dashboard" className="flex items-center justify-center gap-2 mb-8">
-          <Heart className="h-8 w-8 text-primary" />
+          <TheralinkLogo size="lg" />
           <span className="text-2xl font-bold text-foreground">THERALINK</span>
         </Link>
 
