@@ -13,6 +13,7 @@ import { DailySkillSuggestion } from '@/components/skills';
 import { WeeklyCheckinPrompt } from '@/components/outcomes';
 import { AchievementsList } from '@/components/achievements/AchievementsList';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
+import { EmergencyRegulationButton } from '@/components/emergency';
 
 interface CheckIn {
   id: string;
@@ -551,6 +552,7 @@ export default function Dashboard() {
 
       <Footer />
       <MobileBottomNav />
+      <EmergencyRegulationButton />
     </div>
   );
 }
