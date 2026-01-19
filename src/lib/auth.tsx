@@ -47,7 +47,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [userRole, setUserRole] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [subscription, setSubscription] = useState<SubscriptionState>({
-    isSubscribed: false,
+    isSubscribed: true, // App is now free - all features unlocked
     productId: null,
     subscriptionEnd: null,
     isLoading: false,

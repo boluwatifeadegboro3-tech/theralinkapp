@@ -1,0 +1,103 @@
+import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+
+const corsHeaders = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+};
+
+interface RequestBody {
+  goals: string[];
+  struggles: string[];
+  moodTrend: 'improving' | 'declining' | 'stable';
+  weeklyStats: {
+    checkInCount: number;
+    prevWeekCount: number;
+    skillPracticeCount: number;
+    completedModules: number;
+  } | null;
+}
+
+serve(async (req) => {
+  if (req.method === "OPTIONS") {
+    return new Response(null, { headers: corsHeaders });
+  }
+
+  try {
+    const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
+    if (!LOVABLE_API_KEY) throw new Error("LOVABLE_API_KEY is not configured");
+
+    const body: RequestBody = await req.json();
+    const { goals, struggles, moodTrend, weeklyStats } = body;
+
+    const systemPrompt = `You are a supportive mental wellness assistant providing brief, personalized insights.
+
+Generate a short observation and actionable suggestion based on the user's data.
+
+Rules:
+- Keep observations to 1 sentence (under 20 words)
+- Keep suggestions to 1 sentence (under 25 words)
+- Be warm and encouraging, not clinical
+- Focus on small, achievable actions
+- If mood is declining, be extra supportive
+- Reference their specific goals when possible
+
+Respond with ONLY valid JSON:
+{
+  "observation": "Brief observation about their progress or patterns",
+  "suggestion": "One specific, actionable thing they can do"
+}`;
+
+    const userPrompt = `User data:
+- Goals: ${goals.length > 0 ? goals.join(', ') : 'not set'}
+- Struggles: ${struggles.length > 0 ? struggles.join(', ') : 'none detected'}
+- Mood trend: ${moodTrend}
+- This week: ${weeklyStats?.checkInCount || 0} check-ins, ${weeklyStats?.skillPracticeCount || 0} skill practices
+- Last week: ${weeklyStats?.prevWeekCount || 0} check-ins
+- Modules completed this week: ${weeklyStats?.completedModules || 0}`;
+
+    const response = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${LOVABLE_API_KEY}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        model: "google/gemini-3-flash-preview",
+        messages: [
+          { role: "system", content: systemPrompt },
+          { role: "user", content: userPrompt },
+        ],
+      }),
+    });
+
+    if (!response.ok) {
+      throw new Error("AI request failed");
+    }
+
+    const aiData = await response.json() as { choices?: Array<{ message?: { content?: string } }> };
+    const content = aiData.choices?.[0]?.message?.content || '';
+
+    // Extract JSON from response
+    const jsonMatch = content.match(/\{[\s\S]*\}/);
+    if (jsonMatch) {
+      const parsed = JSON.parse(jsonMatch[0]);
+      return new Response(JSON.stringify({
+        observation: parsed.observation || "You're making progress with your wellness journey.",
+        suggestion: parsed.suggestion || "Keep building on your daily practice.",
+      }), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    throw new Error("Invalid AI response");
+  } catch (error: unknown) {
+    console.error("Error:", error);
+    // Return fallback insight
+    return new Response(JSON.stringify({
+      observation: "You're building awareness through regular engagement.",
+      suggestion: "Small consistent actions lead to lasting change.",
+    }), {
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
+  }
+});

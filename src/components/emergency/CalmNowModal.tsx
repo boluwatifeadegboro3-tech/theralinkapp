@@ -1,120 +1,104 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Wind, Brain, Heart, Flame, CloudRain, Zap, RotateCcw } from 'lucide-react';
+import { X, Wind, Brain, Heart, Sparkles, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { supabase } from '@/integrations/supabase/client';
+import { useAuth } from '@/lib/auth';
 
-interface Experience {
+interface Technique {
   id: string;
-  label: string;
-  icon: React.ElementType;
-  recommendation: {
-    title: string;
-    description: string;
-    technique: 'breathing' | 'grounding' | 'body-scan' | 'box-breathing' | 'bilateral';
-  };
+  name: string;
+  description: string;
 }
 
-const EXPERIENCES: Experience[] = [
-  {
-    id: 'panic',
-    label: 'Panic / Anxiety',
-    icon: Wind,
-    recommendation: {
-      title: '4-7-8 Breathing',
-      description: 'This technique activates your parasympathetic nervous system, slowing your heart rate and calming panic.',
-      technique: 'breathing',
-    },
-  },
-  {
-    id: 'racing',
-    label: 'Racing Thoughts',
-    icon: Brain,
-    recommendation: {
-      title: '5-4-3-2-1 Grounding',
-      description: 'Engage your senses to interrupt thought spirals and bring you back to the present moment.',
-      technique: 'grounding',
-    },
-  },
-  {
-    id: 'numb',
-    label: 'Feeling Numb',
-    icon: CloudRain,
-    recommendation: {
-      title: 'Body Scan',
-      description: 'Gently reconnect with your body through progressive awareness and release tension.',
-      technique: 'body-scan',
-    },
-  },
-  {
-    id: 'anger',
-    label: 'Anger / Frustration',
-    icon: Flame,
-    recommendation: {
-      title: 'Box Breathing',
-      description: 'Equal-count breathing helps regulate the nervous system and create space between stimulus and response.',
-      technique: 'breathing',
-    },
-  },
-  {
-    id: 'sadness',
-    label: 'Sadness',
-    icon: Heart,
-    recommendation: {
-      title: 'Bilateral Tapping',
-      description: 'The butterfly hug with gentle tapping helps process emotions and provides self-soothing.',
-      technique: 'body-scan',
-    },
-  },
-  {
-    id: 'unfocused',
-    label: "Can't Focus",
-    icon: Zap,
-    recommendation: {
-      title: 'Quick Body Scan',
-      description: 'Release physical tension and create mental clarity through progressive relaxation.',
-      technique: 'body-scan',
-    },
-  },
-  {
-    id: 'reset',
-    label: 'Just Need to Reset',
-    icon: RotateCcw,
-    recommendation: {
-      title: 'Breathing Reset',
-      description: 'A simple, effective way to reset your nervous system and start fresh.',
-      technique: 'breathing',
-    },
-  },
-];
+interface Recommendation {
+  technique: Technique;
+  reason: string;
+  insight?: string;
+  confidence: 'low' | 'medium' | 'high';
+}
 
 interface CalmNowModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }
 
+const TECHNIQUE_ROUTES: Record<string, string> = {
+  'breathing': 'breathing',
+  'grounding': 'grounding',
+  'body-scan': 'body-scan',
+  'box-breathing': 'breathing',
+  'bilateral': 'body-scan',
+};
+
 export function CalmNowModal({ open, onOpenChange }: CalmNowModalProps) {
   const navigate = useNavigate();
-  const [selectedExperience, setSelectedExperience] = useState<Experience | null>(null);
+  const { user } = useAuth();
+  const [loading, setLoading] = useState(true);
+  const [recommendation, setRecommendation] = useState<Recommendation | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
-  const handleExperienceSelect = (experience: Experience) => {
-    setSelectedExperience(experience);
-  };
+  useEffect(() => {
+    if (open && user) {
+      fetchRecommendation();
+    }
+  }, [open, user]);
 
-  const handleStartExercise = () => {
-    if (selectedExperience) {
-      onOpenChange(false);
-      navigate(`/emergency-calm?start=${selectedExperience.recommendation.technique}`);
+  const fetchRecommendation = async () => {
+    setLoading(true);
+    setError(null);
+
+    try {
+      const { data, error: fnError } = await supabase.functions.invoke('recommend-regulation');
+      
+      if (fnError) throw fnError;
+      
+      if (data && data.technique) {
+        setRecommendation(data);
+      } else {
+        // Fallback recommendation
+        setRecommendation({
+          technique: {
+            id: 'breathing',
+            name: '4-7-8 Breathing',
+            description: 'Activates your calm response by slowing heart rate.'
+          },
+          reason: 'Start with calming breaths to help you feel more grounded.',
+          confidence: 'low'
+        });
+      }
+    } catch (err: any) {
+      console.error('Failed to get recommendation:', err);
+      // Fallback on error
+      setRecommendation({
+        technique: {
+          id: 'breathing',
+          name: '4-7-8 Breathing',
+          description: 'Activates your calm response by slowing heart rate.'
+        },
+        reason: 'Let\'s start with a calming breathing exercise.',
+        confidence: 'low'
+      });
+    } finally {
+      setLoading(false);
     }
   };
 
-  const handleReset = () => {
-    setSelectedExperience(null);
+  const handleStartExercise = () => {
+    if (recommendation) {
+      const route = TECHNIQUE_ROUTES[recommendation.technique.id] || 'breathing';
+      onOpenChange(false);
+      navigate(`/emergency-calm?start=${route}`);
+    }
+  };
+
+  const handleTryAnother = () => {
+    fetchRecommendation();
   };
 
   const handleClose = () => {
-    setSelectedExperience(null);
     onOpenChange(false);
   };
 
@@ -123,8 +107,9 @@ export function CalmNowModal({ open, onOpenChange }: CalmNowModalProps) {
       <DialogContent className="max-w-md p-0 gap-0 overflow-hidden">
         <DialogHeader className="p-4 pb-0">
           <div className="flex items-center justify-between">
-            <DialogTitle className="text-lg font-semibold">
-              {selectedExperience ? 'Recommended for you' : 'What are you experiencing right now?'}
+            <DialogTitle className="text-lg font-semibold flex items-center gap-2">
+              <Sparkles className="h-5 w-5 text-primary" />
+              Personalized for you
             </DialogTitle>
             <Button
               variant="ghost"
@@ -139,34 +124,20 @@ export function CalmNowModal({ open, onOpenChange }: CalmNowModalProps) {
 
         <div className="p-4">
           <AnimatePresence mode="wait">
-            {!selectedExperience ? (
+            {loading ? (
               <motion.div
-                key="selection"
+                key="loading"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                className="space-y-2"
+                className="py-8 flex flex-col items-center justify-center"
               >
-                <p className="text-sm text-muted-foreground mb-4">
-                  Tap what feels closest to how you're feeling. We'll suggest a proven technique.
+                <Loader2 className="h-8 w-8 animate-spin text-primary mb-3" />
+                <p className="text-sm text-muted-foreground">
+                  Analyzing your recent patterns...
                 </p>
-                <div className="grid grid-cols-2 gap-2">
-                  {EXPERIENCES.map((experience) => {
-                    const Icon = experience.icon;
-                    return (
-                      <button
-                        key={experience.id}
-                        onClick={() => handleExperienceSelect(experience)}
-                        className="p-3 rounded-lg bg-card border border-border hover:border-primary/50 hover:bg-primary/5 transition-all text-left flex items-center gap-2"
-                      >
-                        <Icon className="h-4 w-4 text-primary shrink-0" />
-                        <span className="text-sm">{experience.label}</span>
-                      </button>
-                    );
-                  })}
-                </div>
               </motion.div>
-            ) : (
+            ) : recommendation ? (
               <motion.div
                 key="recommendation"
                 initial={{ opacity: 0, y: 10 }}
@@ -174,28 +145,39 @@ export function CalmNowModal({ open, onOpenChange }: CalmNowModalProps) {
                 exit={{ opacity: 0, y: -10 }}
                 className="space-y-4"
               >
+                {/* AI Insight */}
+                {recommendation.insight && (
+                  <div className="p-3 bg-accent/50 rounded-lg border border-accent">
+                    <p className="text-sm text-accent-foreground flex items-start gap-2">
+                      <Brain className="h-4 w-4 shrink-0 mt-0.5" />
+                      {recommendation.insight}
+                    </p>
+                  </div>
+                )}
+
+                {/* Recommendation Card */}
                 <div className="p-4 bg-primary/10 rounded-lg border border-primary/20">
                   <div className="flex items-center gap-2 mb-2">
-                    {(() => {
-                      const Icon = selectedExperience.icon;
-                      return <Icon className="h-5 w-5 text-primary" />;
-                    })()}
-                    <span className="text-sm text-muted-foreground">
-                      For {selectedExperience.label.toLowerCase()}
+                    <Wind className="h-5 w-5 text-primary" />
+                    <span className="text-xs text-muted-foreground uppercase tracking-wide">
+                      Recommended technique
                     </span>
                   </div>
-                  <h3 className="text-lg font-semibold text-foreground mb-1">
-                    {selectedExperience.recommendation.title}
+                  <h3 className="text-lg font-semibold text-foreground mb-2">
+                    {recommendation.technique.name}
                   </h3>
-                  <p className="text-sm text-muted-foreground">
-                    {selectedExperience.recommendation.description}
+                  <p className="text-sm text-muted-foreground mb-3">
+                    {recommendation.reason}
+                  </p>
+                  <p className="text-xs text-muted-foreground">
+                    {recommendation.technique.description}
                   </p>
                 </div>
 
                 <div className="flex gap-3">
                   <Button
                     variant="outline"
-                    onClick={handleReset}
+                    onClick={handleTryAnother}
                     className="flex-shrink-0"
                   >
                     Try another
@@ -205,13 +187,28 @@ export function CalmNowModal({ open, onOpenChange }: CalmNowModalProps) {
                     onClick={handleStartExercise}
                     className="flex-1"
                   >
-                    Start Exercise
+                    <Heart className="h-4 w-4 mr-2" />
+                    Start Now
                   </Button>
                 </div>
 
                 <p className="text-xs text-muted-foreground text-center">
-                  This technique is backed by research on nervous system regulation.
+                  Based on your recent check-ins and emotional patterns
                 </p>
+              </motion.div>
+            ) : (
+              <motion.div
+                key="error"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                className="py-6 text-center"
+              >
+                <p className="text-sm text-muted-foreground mb-4">
+                  Unable to load recommendation. Try a breathing exercise to start.
+                </p>
+                <Button variant="hero" onClick={() => navigate('/emergency-calm?start=breathing')}>
+                  Start Breathing Exercise
+                </Button>
               </motion.div>
             )}
           </AnimatePresence>

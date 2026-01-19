@@ -107,22 +107,15 @@ export default function Circles() {
   const [loading, setLoading] = useState(false);
   const [userTimezone, setUserTimezone] = useState<string>('UTC');
 
-  const { user, profile, userRole, loading: authLoading, subscription } = useAuth();
+  const { user, profile, userRole, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
-
-  // Check if user has access (admin/moderator bypass subscription)
-  const hasAccess = userRole === 'admin' || userRole === 'moderator' || subscription.isSubscribed;
 
   useEffect(() => {
     if (!authLoading && !user) {
       navigate('/auth');
-      return;
     }
-    if (!authLoading && user && !subscription.isLoading && !hasAccess) {
-      navigate('/subscribe');
-    }
-  }, [user, authLoading, navigate, subscription.isLoading, hasAccess]);
+  }, [user, authLoading, navigate]);
 
   useEffect(() => {
     if (user) {
