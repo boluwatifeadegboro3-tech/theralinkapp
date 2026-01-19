@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AlertTriangle, Phone, ExternalLink, Globe, ArrowLeft, Search, Shield } from 'lucide-react';
+import { AlertTriangle, Phone, ExternalLink, Globe, ArrowLeft, Search, Shield, Siren } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useAuth } from '@/lib/auth';
@@ -22,6 +22,14 @@ const groundingTips = [
   'Breathe slowly: inhale 4 seconds, exhale 6 seconds (repeat 5 times).',
   'Name 5 things you see, 4 you feel, 3 you hear.',
   'Move to a safer, brighter place if possible.',
+];
+
+// Common emergency numbers by region
+const emergencyNumbers = [
+  { region: 'International', number: '112', description: 'Works in EU, many other countries' },
+  { region: 'United States & Canada', number: '911', description: 'Police, Fire, Medical' },
+  { region: 'United Kingdom', number: '999', description: 'Emergency services' },
+  { region: 'Australia', number: '000', description: 'Emergency services' },
 ];
 
 export default function GetHelp() {
@@ -92,6 +100,37 @@ export default function GetHelp() {
             </div>
           </div>
 
+          {/* Emergency Services Quick Access */}
+          <Card className="mb-8 border-2 border-destructive/20 bg-destructive/5">
+            <CardHeader className="pb-3">
+              <CardTitle className="text-lg flex items-center gap-2 text-destructive">
+                <Siren className="h-5 w-5" />
+                Emergency Services
+              </CardTitle>
+              <CardDescription>
+                Call your local emergency number for immediate help with life-threatening situations.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="grid grid-cols-2 gap-3">
+                {emergencyNumbers.map((item) => (
+                  <a
+                    key={item.number}
+                    href={`tel:${item.number}`}
+                    className="flex flex-col p-3 rounded-lg bg-background border border-border hover:border-destructive/50 transition-colors"
+                  >
+                    <span className="text-lg font-bold text-destructive">{item.number}</span>
+                    <span className="text-xs font-medium text-foreground">{item.region}</span>
+                    <span className="text-xs text-muted-foreground">{item.description}</span>
+                  </a>
+                ))}
+              </div>
+              <p className="text-xs text-muted-foreground mt-3 text-center">
+                Tap a number to call. If you're unsure which to use, try 112 (works in many countries).
+              </p>
+            </CardContent>
+          </Card>
+
           {/* Grounding Tips */}
           <Card className="mb-8 border-primary/20">
             <CardHeader>
@@ -154,7 +193,7 @@ export default function GetHelp() {
             </div>
           )}
 
-          {/* No Local Resources Notice - UPDATED */}
+          {/* No Local Resources Notice */}
           {userCountry && localResources.length === 0 && (
             <div className="mb-8 p-5 bg-accent/50 border border-accent rounded-lg">
               <div className="flex items-start gap-3 mb-4">

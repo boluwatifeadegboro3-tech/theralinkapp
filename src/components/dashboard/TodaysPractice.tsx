@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
+import { InlinePractice } from './InlinePractice';
 
 interface Practice {
   moduleId: string;
@@ -14,6 +15,7 @@ interface Practice {
   trackName: string;
   exercise: string;
   timeAnchor?: string;
+  exerciseSteps?: { instruction: string; duration: number }[];
 }
 
 export function TodaysPractice() {
@@ -67,6 +69,7 @@ export function TodaysPractice() {
             trackName: track?.name || '',
             exercise: extractExerciseSummary(selectedModule.exercise_text),
             timeAnchor: selectedModule.time_anchor || undefined,
+            exerciseSteps: parseExerciseSteps(selectedModule.exercise_text),
           });
         }
       } else {
@@ -96,6 +99,7 @@ export function TodaysPractice() {
             trackName: track?.name || '',
             exercise: extractExerciseSummary(selectedModule.exercise_text),
             timeAnchor: selectedModule.time_anchor || undefined,
+            exerciseSteps: parseExerciseSteps(selectedModule.exercise_text),
           });
         }
       }
@@ -122,6 +126,53 @@ export function TodaysPractice() {
     return firstLine || 'Practice a quick mindfulness exercise';
   };
 
+  // Parse exercise text into structured steps for InlinePractice
+  const parseExerciseSteps = (text: string | null): { instruction: string; duration: number }[] | undefined => {
+    if (!text) return undefined;
+
+    const lines = text.split(/\n|\\n/).filter(l => l.trim());
+    
+    // Look for numbered steps or bullet points
+    const stepPatterns = [
+      /^\d+[\.\)]\s*(.+)/, // "1. Step" or "1) Step"
+      /^[-•]\s*(.+)/,      // "- Step" or "• Step"
+      /^Step\s*\d+:?\s*(.+)/i, // "Step 1: ..."
+    ];
+
+    const steps: { instruction: string; duration: number }[] = [];
+    
+    for (const line of lines) {
+      for (const pattern of stepPatterns) {
+        const match = line.match(pattern);
+        if (match) {
+          const instruction = match[1]?.trim() || line.trim();
+          if (instruction.length > 10 && instruction.length < 200) {
+            // Estimate duration based on content (seconds)
+            const hasBreathe = /breath|inhale|exhale/i.test(instruction);
+            const hasHold = /hold|pause|wait/i.test(instruction);
+            const duration = hasBreathe ? 10 : hasHold ? 5 : 8;
+            
+            steps.push({ instruction, duration });
+          }
+          break;
+        }
+      }
+    }
+
+    // If no structured steps found, create simple steps from paragraphs
+    if (steps.length === 0 && lines.length >= 2) {
+      const meaningfulLines = lines.filter(l => l.length > 20 && l.length < 200).slice(0, 4);
+      meaningfulLines.forEach((line, i) => {
+        steps.push({
+          instruction: line.trim(),
+          duration: i === 0 ? 5 : 10, // First step shorter
+        });
+      });
+    }
+
+    return steps.length >= 2 ? steps : undefined;
+  };
+
   const getTimeIcon = () => {
     if (!practice?.timeAnchor) return <Clock className="h-3 w-3" />;
     if (practice.timeAnchor.toLowerCase().includes('morning')) return <Sun className="h-3 w-3" />;
@@ -146,6 +197,20 @@ export function TodaysPractice() {
     return null; // Don't show if no practice available
   }
 
+  // If we have structured steps, show inline practice
+  if (practice.exerciseSteps && practice.exerciseSteps.length >= 2) {
+    return (
+      <InlinePractice
+        title="Today's Practice"
+        description={practice.exercise}
+        steps={practice.exerciseSteps}
+        trackId={practice.trackId}
+        moduleId={practice.moduleId}
+      />
+    );
+  }
+
+  // Fallback to link-based practice
   return (
     <Card className="border-primary/20 bg-gradient-to-br from-primary/5 to-transparent">
       <CardHeader className="pb-2">

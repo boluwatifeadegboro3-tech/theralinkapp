@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Heart, CheckCircle2, Globe, Shield, ArrowRight, ArrowLeft, Target } from 'lucide-react';
+import { CheckCircle2, Globe, Shield, ArrowRight, ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -11,6 +11,7 @@ import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { GoalSelector } from '@/components/onboarding/GoalSelector';
+import { TheralinkLogo } from '@/components/TheralinkLogo';
 
 // Complete list of all countries
 const countries = [
@@ -141,7 +142,7 @@ export default function Onboarding() {
     <div className="min-h-screen bg-background py-8 px-4">
       <div className="max-w-lg mx-auto">
         <div className="flex items-center justify-center gap-2 mb-8">
-          <Heart className="h-8 w-8 text-primary" />
+          <TheralinkLogo size="lg" />
           <span className="text-2xl font-bold text-foreground">THERALINK</span>
         </div>
 

@@ -272,6 +272,8 @@ export default function CheckIn() {
   }
 
   if (completed && !showSupportModal) {
+    const needsSuggestions = mood <= 5 || stress >= 6;
+    
     return (
       <div className="min-h-screen bg-background flex items-center justify-center p-4">
         <Card className="max-w-md w-full text-center animate-scale-in">
@@ -291,19 +293,33 @@ export default function CheckIn() {
               </div>
             )}
 
-            <div className="flex flex-col gap-3">
-              <Link to="/tracks">
-                <Button variant="hero" className="w-full">
-                  Continue to Guided Tracks
-                  <ArrowRight className="h-4 w-4" />
-                </Button>
-              </Link>
-              <Link to="/dashboard">
-                <Button variant="outline" className="w-full">
-                  Back to Dashboard
-                </Button>
-              </Link>
-            </div>
+            {/* Smart suggestions based on mood/stress */}
+            {needsSuggestions && (
+              <div className="mb-6 text-left">
+                <PostCheckinSuggestion
+                  mood={mood}
+                  stress={stress}
+                  feelingTags={feelingTags}
+                  onDismiss={() => navigate('/dashboard')}
+                />
+              </div>
+            )}
+
+            {!needsSuggestions && (
+              <div className="flex flex-col gap-3">
+                <Link to="/tracks">
+                  <Button variant="hero" className="w-full">
+                    Continue to Guided Tracks
+                    <ArrowRight className="h-4 w-4" />
+                  </Button>
+                </Link>
+                <Link to="/dashboard">
+                  <Button variant="outline" className="w-full">
+                    Back to Dashboard
+                  </Button>
+                </Link>
+              </div>
+            )}
           </CardContent>
         </Card>
       </div>
