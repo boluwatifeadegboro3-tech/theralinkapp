@@ -539,18 +539,18 @@ export default function Landing() {
       </div>
 
       {/* Navigation Controls */}
-      <div className="shrink-0 border-t border-border bg-card/50 backdrop-blur-sm py-6 px-4">
+      <div className="shrink-0 border-t border-border bg-card/50 backdrop-blur-sm py-4 px-4">
         <div className="container mx-auto max-w-2xl">
           {/* Progress Dots - centered at top */}
-          <div className="flex items-center justify-center gap-2 mb-4">
+          <div className="flex items-center justify-center gap-1.5 mb-3">
             {Array.from({ length: totalSlides }).map((_, index) => (
               <button
                 key={index}
                 onClick={() => goToSlide(index)}
                 className={`transition-all duration-300 rounded-full ${
                   index === currentSlide 
-                    ? 'w-6 h-2 bg-primary' 
-                    : 'w-2 h-2 bg-muted-foreground/30 hover:bg-muted-foreground/50'
+                    ? 'w-5 h-1.5 bg-primary' 
+                    : 'w-1.5 h-1.5 bg-muted-foreground/30 hover:bg-muted-foreground/50'
                 }`}
                 aria-label={`Go to ${slideNames[index]}`}
                 title={slideNames[index]}
@@ -559,7 +559,7 @@ export default function Landing() {
           </div>
 
           {/* Navigation Buttons - spaced apart */}
-          <div className="flex items-center justify-between gap-8">
+          <div className="flex items-center justify-between gap-4">
             {/* Previous Button */}
             <Button
               variant="ghost"
@@ -594,7 +594,7 @@ export default function Landing() {
           </div>
 
           {/* Slide Name */}
-          <p className="text-center text-xs text-muted-foreground mt-4">
+          <p className="text-center text-[10px] text-muted-foreground mt-2">
             {slideNames[currentSlide]} ({currentSlide + 1}/{totalSlides})
           </p>
         </div>
