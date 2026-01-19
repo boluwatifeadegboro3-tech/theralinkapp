@@ -226,6 +226,10 @@ export default function Circles() {
   };
 
   const hasActiveCircle = () => {
+    // Admins and moderators can join multiple circles
+    if (userRole === 'admin' || userRole === 'moderator') {
+      return false;
+    }
     return memberships.some((m) => m.status === 'active');
   };
 
@@ -310,8 +314,10 @@ export default function Circles() {
       return;
     }
 
-    // Check if user already has an active circle - provide detailed message
-    if (hasActiveCircle()) {
+    const isStaff = userRole === 'admin' || userRole === 'moderator';
+    
+    // Check if user already has an active circle - provide detailed message (skip for staff)
+    if (!isStaff && hasActiveCircle()) {
       const activeMembership = memberships.find(m => m.status === 'active');
       const activeCircle = circles.find(c => c.id === activeMembership?.circle_id);
       const circleDisplayName = activeCircle 
@@ -419,8 +425,10 @@ export default function Circles() {
   const handleAcceptInvite = async () => {
     if (!pendingInvite || !user) return;
 
-    // Check if user already has an active circle
-    if (hasActiveCircle()) {
+    const isStaff = userRole === 'admin' || userRole === 'moderator';
+    
+    // Check if user already has an active circle (skip for staff)
+    if (!isStaff && hasActiveCircle()) {
       toast({
         title: 'Already in a circle',
         description: 'You can only be active in one circle at a time. Leave your current circle first.',
