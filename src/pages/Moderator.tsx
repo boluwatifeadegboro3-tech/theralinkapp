@@ -233,32 +233,42 @@ export default function Moderator() {
   const handleJoinAsObserver = async (circleId: string) => {
     setJoiningCircleId(circleId);
     try {
-      // Check if already an observer
+      // Check if ANY membership exists (not just observer)
       const { data: existing } = await supabase
         .from('circle_members')
-        .select('id')
+        .select('id, status')
         .eq('circle_id', circleId)
         .eq('user_id', user!.id)
-        .eq('status', 'observer')
         .maybeSingle();
 
       if (existing) {
-        toast({
-          title: 'Already observing',
-          description: 'You are already an observer in this circle.',
-        });
-        return;
+        if (existing.status === 'observer') {
+          toast({
+            title: 'Already observing',
+            description: 'You are already an observer in this circle.',
+          });
+          setJoiningCircleId(null);
+          return;
+        }
+        // Update existing membership to observer status
+        const { error } = await supabase
+          .from('circle_members')
+          .update({ status: 'observer' as any })
+          .eq('id', existing.id);
+
+        if (error) throw error;
+      } else {
+        // Insert new observer membership
+        const { error } = await supabase
+          .from('circle_members')
+          .insert({
+            circle_id: circleId,
+            user_id: user!.id,
+            status: 'observer' as any,
+          });
+
+        if (error) throw error;
       }
-
-      const { error } = await supabase
-        .from('circle_members')
-        .insert({
-          circle_id: circleId,
-          user_id: user!.id,
-          status: 'observer' as any,
-        });
-
-      if (error) throw error;
 
       await fetchData();
       
@@ -350,7 +360,7 @@ export default function Moderator() {
         </div>
       </header>
 
-      <main className="flex-1 container mx-auto px-4 py-8">
+      <main className="flex-1 container mx-auto px-4 py-8 pb-24 md:pb-8">
         <div className="max-w-4xl mx-auto">
           <div className="mb-8">
             <h1 className="text-2xl font-bold text-foreground mb-1">Moderator Console</h1>

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { Shield, Users, BookOpen, Flag, ArrowLeft, Check, RefreshCw, Search, CreditCard, Calendar, AlertTriangle } from 'lucide-react';
+import { Shield, Users, BookOpen, Flag, ArrowLeft, Check, RefreshCw, Search, CreditCard, Calendar, AlertTriangle, Layers } from 'lucide-react';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Button } from '@/components/ui/button';
@@ -57,6 +57,18 @@ interface Circle {
   moderator_user_id: string | null;
 }
 
+interface Track {
+  id: string;
+  name: string;
+  description: string | null;
+}
+
+interface TrackAssignment {
+  id: string;
+  track_id: string;
+  moderator_user_id: string;
+}
+
 export default function Admin() {
   const [profiles, setProfiles] = useState<Profile[]>([]);
   const [userRoles, setUserRoles] = useState<UserRole[]>([]);
@@ -64,6 +76,8 @@ export default function Admin() {
   const [riskFlags, setRiskFlags] = useState<RiskFlag[]>([]);
   const [agendaTemplates, setAgendaTemplates] = useState<AgendaTemplate[]>([]);
   const [circles, setCircles] = useState<Circle[]>([]);
+  const [tracks, setTracks] = useState<Track[]>([]);
+  const [trackAssignments, setTrackAssignments] = useState<TrackAssignment[]>([]);
   const [stats, setStats] = useState({
     totalUsers: 0,
     activeCheckIns: 0,
@@ -149,6 +163,21 @@ export default function Admin() {
       .order('title');
 
     if (circleData) setCircles(circleData);
+
+    // Fetch tracks
+    const { data: trackData } = await supabase
+      .from('tracks')
+      .select('id, name, description')
+      .order('name');
+
+    if (trackData) setTracks(trackData);
+
+    // Fetch track assignments
+    const { data: assignmentData } = await supabase
+      .from('moderator_track_assignments')
+      .select('id, track_id, moderator_user_id');
+
+    if (assignmentData) setTrackAssignments(assignmentData);
 
     // Fetch stats
     const { count: userCount } = await supabase
@@ -337,6 +366,76 @@ export default function Admin() {
     }
   };
 
+  const handleAssignTrackModerator = async (trackId: string, moderatorId: string | null) => {
+    try {
+      if (moderatorId === 'none' || !moderatorId) {
+        // Remove assignment
+        await supabase
+          .from('moderator_track_assignments')
+          .delete()
+          .eq('track_id', trackId);
+      } else {
+        // Check if assignment exists
+        const existing = trackAssignments.find(
+          a => a.track_id === trackId && a.moderator_user_id === moderatorId
+        );
+        
+        if (existing) {
+          toast({ title: 'Already assigned', description: 'This moderator is already assigned to this track.' });
+          return;
+        }
+        
+        // Insert new assignment
+        const { error } = await supabase
+          .from('moderator_track_assignments')
+          .insert({ track_id: trackId, moderator_user_id: moderatorId });
+        
+        if (error) throw error;
+      }
+
+      await fetchData();
+      
+      toast({
+        title: 'Track assignment updated',
+        description: 'Moderator has been assigned to the track.',
+      });
+    } catch (error: any) {
+      toast({
+        title: 'Error',
+        description: error.message || 'Something went wrong.',
+        variant: 'destructive',
+      });
+    }
+  };
+
+  const handleRemoveTrackAssignment = async (assignmentId: string) => {
+    try {
+      const { error } = await supabase
+        .from('moderator_track_assignments')
+        .delete()
+        .eq('id', assignmentId);
+      
+      if (error) throw error;
+      
+      await fetchData();
+      
+      toast({
+        title: 'Assignment removed',
+        description: 'Moderator has been removed from the track.',
+      });
+    } catch (error: any) {
+      toast({
+        title: 'Error',
+        description: error.message || 'Something went wrong.',
+        variant: 'destructive',
+      });
+    }
+  };
+
+  const getTrackAssignments = (trackId: string) => {
+    return trackAssignments.filter(a => a.track_id === trackId);
+  };
+
   const getPhaseLabel = (phase: string) => {
     switch (phase) {
       case 'phase_1': return 'Phase 1';
@@ -441,6 +540,7 @@ export default function Admin() {
               <TabsTrigger value="flags">Risk Flags</TabsTrigger>
               <TabsTrigger value="agendas">Agendas</TabsTrigger>
               <TabsTrigger value="circles">Circles</TabsTrigger>
+              <TabsTrigger value="tracks">Tracks</TabsTrigger>
             </TabsList>
 
             <TabsContent value="users" className="space-y-4">
@@ -776,6 +876,85 @@ export default function Admin() {
                     {circles.length === 0 && (
                       <p className="text-center text-muted-foreground py-8">
                         No circles found.
+                      </p>
+                    )}
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            <TabsContent value="tracks" className="space-y-4">
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Layers className="h-5 w-5 text-primary" />
+                    Track Assignments
+                  </CardTitle>
+                  <CardDescription>
+                    Assign moderators to guided tracks for oversight.
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    {tracks.map((track) => {
+                      const assignments = getTrackAssignments(track.id);
+                      return (
+                        <div 
+                          key={track.id}
+                          className="p-4 border border-border rounded-lg space-y-3"
+                        >
+                          <div>
+                            <p className="font-medium text-foreground">{track.name}</p>
+                            <p className="text-sm text-muted-foreground">{track.description || 'No description'}</p>
+                          </div>
+                          
+                          {/* Current assignments */}
+                          {assignments.length > 0 && (
+                            <div className="flex flex-wrap gap-2">
+                              {assignments.map((assignment) => {
+                                const mod = profiles.find(p => p.id === assignment.moderator_user_id);
+                                return (
+                                  <Badge key={assignment.id} variant="secondary" className="flex items-center gap-1">
+                                    {mod?.nickname || mod?.email || 'Unknown'}
+                                    <button
+                                      onClick={() => handleRemoveTrackAssignment(assignment.id)}
+                                      className="ml-1 hover:text-destructive"
+                                    >
+                                      ×
+                                    </button>
+                                  </Badge>
+                                );
+                              })}
+                            </div>
+                          )}
+                          
+                          {/* Add moderator dropdown */}
+                          <div className="pt-2 border-t border-border">
+                            <label className="text-xs text-muted-foreground mb-1 block">Add Moderator</label>
+                            <Select
+                              value=""
+                              onValueChange={(value) => handleAssignTrackModerator(track.id, value)}
+                            >
+                              <SelectTrigger className="w-full max-w-xs">
+                                <SelectValue placeholder="Select moderator to add" />
+                              </SelectTrigger>
+                              <SelectContent>
+                                {moderators
+                                  .filter(mod => !assignments.some(a => a.moderator_user_id === mod.id))
+                                  .map((mod) => (
+                                    <SelectItem key={mod.id} value={mod.id}>
+                                      {mod.nickname || mod.email}
+                                    </SelectItem>
+                                  ))}
+                              </SelectContent>
+                            </Select>
+                          </div>
+                        </div>
+                      );
+                    })}
+                    {tracks.length === 0 && (
+                      <p className="text-center text-muted-foreground py-8">
+                        No tracks found.
                       </p>
                     )}
                   </div>
