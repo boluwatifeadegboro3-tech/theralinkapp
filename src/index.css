@@ -9,31 +9,35 @@
 
 @layer base {
   :root {
-    /* Calming sage green palette */
-    --background: 209 40% 96%;
-    --foreground: 222 47% 11%;
+    /* Warmer sage green palette - therapeutic and calming */
+    
+    /* Background - warm off-white with subtle sage undertone */
+    --background: 90 15% 97%;
+    --foreground: 160 30% 15%;
 
-    --card: 210 40% 98%;
-    --card-foreground: 222 47% 11%;
+    /* Cards - warm cream */
+    --card: 85 20% 98%;
+    --card-foreground: 160 30% 15%;
 
-    --popover: 214 31% 91%;
-    --popover-foreground: 222 47% 11%;
+    /* Popover - soft sage mist */
+    --popover: 100 15% 95%;
+    --popover-foreground: 160 30% 15%;
 
-    /* Sage green primary */
-    --primary: 216 19% 26%;
-    --primary-foreground: 210 19% 98%;
+    /* Primary - rich sage green */
+    --primary: 150 25% 35%;
+    --primary-foreground: 90 20% 98%;
 
-    /* Warm sand secondary */
-    --secondary: 215 19% 34%;
-    --secondary-foreground: 210 40% 98%;
+    /* Secondary - warm moss */
+    --secondary: 145 20% 45%;
+    --secondary-foreground: 90 20% 98%;
 
-    /* Muted sage */
-    --muted: 215 20% 65%;
-    --muted-foreground: 222 47% 11%;
+    /* Muted - soft sage gray */
+    --muted: 120 10% 90%;
+    --muted-foreground: 160 15% 40%;
 
-    /* Soft teal accent */
-    --accent: 210 40% 98%;
-    --accent-foreground: 215 16% 46%;
+    /* Accent - pale sage cream */
+    --accent: 95 15% 94%;
+    --accent-foreground: 150 25% 30%;
 
     /* Coral for warnings/destructive */
     --destructive: 0 72% 50%;
@@ -43,112 +47,141 @@
     --safety: 35 90% 55%;
     --safety-foreground: 35 90% 15%;
 
-    /* Success green */
-    --success: 145 60% 40%;
+    /* Warmer success green */
+    --success: 145 55% 42%;
     --success-foreground: 0 0% 100%;
 
-    --border: 212 26% 83%;
-    --input: 212 26% 83%;
-    --ring: 216 19% 26%;
+    /* Softer borders */
+    --border: 120 12% 85%;
+    --input: 120 12% 85%;
+    --ring: 150 25% 35%;
 
-    --radius: 0rem;
+    /* Soft rounded corners */
+    --radius: 0.75rem;
 
-    /* Custom gradients */
-    --gradient-calm: linear-gradient(135deg, hsl(150 25% 40%) 0%, hsl(175 35% 45%) 100%);
-    --gradient-hero: linear-gradient(180deg, hsl(90 20% 98%) 0%, hsl(100 20% 95%) 100%);
-    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%) 0%, hsl(100 15% 98%) 100%);
+    /* Warmer, harmonious gradients */
+    --gradient-calm: linear-gradient(135deg, hsl(145 28% 42%) 0%, hsl(160 30% 48%) 100%);
+    --gradient-hero: linear-gradient(180deg, hsl(85 20% 98%) 0%, hsl(95 18% 95%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(90 15% 99%) 0%, hsl(95 15% 97%) 100%);
     --gradient-safety: linear-gradient(135deg, hsl(35 90% 55%) 0%, hsl(25 85% 50%) 100%);
 
-    /* Shadows */
-    --shadow-sm: 0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 1px 2px -1px hsl(0 0% 0% / 0.1);
-    --shadow-md: 0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 2px 4px -1px hsl(0 0% 0% / 0.1);
-    --shadow-lg: 0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 4px 6px -1px hsl(0 0% 0% / 0.1);
-    --shadow-glow: 0 0 20px hsl(150 25% 40% / 0.15);
+    /* Sage-tinted shadows - organic and calming */
+    --shadow-2xs: 0 1px 2px 0px hsl(150 20% 20% / 0.04);
+    --shadow-xs: 0 1px 3px 0px hsl(150 20% 20% / 0.05);
+    --shadow-sm: 0 1px 3px 0px hsl(150 20% 20% / 0.06), 0 1px 2px -1px hsl(150 20% 20% / 0.04);
+    --shadow: 0 2px 4px 0px hsl(150 20% 20% / 0.06), 0 1px 2px -1px hsl(150 20% 20% / 0.04);
+    --shadow-md: 0 4px 6px -1px hsl(150 20% 20% / 0.07), 0 2px 4px -2px hsl(150 20% 20% / 0.05);
+    --shadow-lg: 0 10px 15px -3px hsl(150 20% 20% / 0.08), 0 4px 6px -4px hsl(150 20% 20% / 0.04);
+    --shadow-xl: 0 20px 25px -5px hsl(150 20% 20% / 0.08), 0 8px 10px -6px hsl(150 20% 20% / 0.04);
+    --shadow-2xl: 0 25px 50px -12px hsl(150 20% 20% / 0.15);
+    --shadow-glow: 0 0 25px hsl(150 30% 50% / 0.12);
 
-    /* Sidebar */
-    --sidebar-background: 100 15% 97%;
-    --sidebar-foreground: 222 47% 11%;
-    --sidebar-primary: 216 19% 26%;
-    --sidebar-primary-foreground: 210 19% 98%;
-    --sidebar-accent: 215 19% 34%;
-    --sidebar-accent-foreground: 210 40% 98%;
-    --sidebar-border: 212 26% 83%;
-    --sidebar-ring: 216 19% 26%;
-    --chart-1: 217 10% 64%;
-    --chart-2: 215 20% 65%;
-    --chart-3: 215 16% 46%;
-    --chart-4: 219 8% 46%;
-    --chart-5: 215 19% 34%;
-    --sidebar: 210 40% 98%;
+    /* Sidebar - matching sage theme */
+    --sidebar-background: 95 18% 97%;
+    --sidebar-foreground: 160 30% 15%;
+    --sidebar-primary: 150 25% 35%;
+    --sidebar-primary-foreground: 90 20% 98%;
+    --sidebar-accent: 145 20% 45%;
+    --sidebar-accent-foreground: 90 20% 98%;
+    --sidebar-border: 120 12% 88%;
+    --sidebar-ring: 150 25% 35%;
+    --sidebar: 85 20% 98%;
+
+    /* Chart colors - sage spectrum */
+    --chart-1: 145 25% 55%;
+    --chart-2: 150 20% 45%;
+    --chart-3: 155 18% 38%;
+    --chart-4: 140 15% 50%;
+    --chart-5: 160 22% 42%;
+
+    /* Typography */
     --font-sans: 'DM Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
     --font-serif: 'Crimson Pro', ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
     --font-mono: 'SF Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
-    --shadow-2xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
-    --shadow-xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
-    --shadow: 0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 1px 2px -1px hsl(0 0% 0% / 0.1);
-    --shadow-xl: 0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 8px 10px -1px hsl(0 0% 0% / 0.1);
-    --shadow-2xl: 0 1px 3px 0px hsl(0 0% 0% / 0.25);
+    
     --tracking-normal: 0em;
     --spacing: 0.25rem;
   }
 
   .dark {
-    --background: 222 47% 11%;
-    --foreground: 210 40% 98%;
+    /* Rich forest night - warm, not pure black */
+    --background: 160 25% 8%;
+    --foreground: 100 15% 92%;
 
-    --card: 217 32% 17%;
-    --card-foreground: 210 40% 98%;
+    /* Cards - elevated dark sage */
+    --card: 155 20% 12%;
+    --card-foreground: 100 15% 92%;
 
-    --popover: 215 24% 26%;
-    --popover-foreground: 210 40% 98%;
+    /* Popover - slightly lighter */
+    --popover: 150 18% 15%;
+    --popover-foreground: 100 15% 92%;
 
-    --primary: 212 26% 83%;
-    --primary-foreground: 228 84% 4%;
+    /* Primary - luminous sage (good contrast) */
+    --primary: 145 35% 65%;
+    --primary-foreground: 160 25% 8%;
 
-    --secondary: 215 19% 34%;
-    --secondary-foreground: 210 40% 98%;
+    /* Secondary - muted forest */
+    --secondary: 150 20% 25%;
+    --secondary-foreground: 100 15% 90%;
 
-    --muted: 215 16% 46%;
-    --muted-foreground: 210 40% 98%;
+    /* Muted - dim sage */
+    --muted: 155 15% 20%;
+    --muted-foreground: 110 12% 65%;
 
-    --accent: 228 84% 4%;
-    --accent-foreground: 215 20% 65%;
+    /* Accent - subtle glow */
+    --accent: 155 18% 16%;
+    --accent-foreground: 145 30% 70%;
 
+    /* Destructive stays vibrant */
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 85% 97%;
 
-    --safety: 35 80% 50%;
-    --safety-foreground: 35 90% 95%;
+    /* Warmer safety orange in dark */
+    --safety: 38 85% 55%;
+    --safety-foreground: 38 90% 12%;
 
-    --success: 145 50% 45%;
-    --success-foreground: 145 50% 10%;
+    /* Success stays vibrant */
+    --success: 145 50% 50%;
+    --success-foreground: 145 50% 8%;
 
-    --border: 215 19% 34%;
-    --input: 215 19% 34%;
-    --ring: 212 26% 83%;
+    /* Softer dark borders */
+    --border: 155 15% 22%;
+    --input: 155 15% 22%;
+    --ring: 145 35% 65%;
 
-    --sidebar-background: 160 20% 10%;
-    --sidebar-foreground: 210 40% 98%;
-    --sidebar-primary: 212 26% 83%;
-    --sidebar-primary-foreground: 228 84% 4%;
-    --sidebar-accent: 215 20% 65%;
-    --sidebar-accent-foreground: 228 84% 4%;
-    --sidebar-border: 215 19% 34%;
-    --sidebar-ring: 212 26% 83%;
-    --chart-1: 215 12% 83%;
-    --chart-2: 212 26% 83%;
-    --chart-3: 215 20% 65%;
-    --chart-4: 217 10% 64%;
-    --chart-5: 215 16% 46%;
-    --sidebar: 217 32% 17%;
-    --shadow-2xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
-    --shadow-xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
-    --shadow-sm: 0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 1px 2px -1px hsl(0 0% 0% / 0.1);
-    --shadow: 0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 1px 2px -1px hsl(0 0% 0% / 0.1);
-    --shadow-md: 0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 2px 4px -1px hsl(0 0% 0% / 0.1);
-    --shadow-lg: 0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 4px 6px -1px hsl(0 0% 0% / 0.1);
-    --shadow-xl: 0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 8px 10px -1px hsl(0 0% 0% / 0.1);
-    --shadow-2xl: 0 1px 3px 0px hsl(0 0% 0% / 0.25);
+    /* Dark mode gradients */
+    --gradient-calm: linear-gradient(135deg, hsl(145 30% 35%) 0%, hsl(160 25% 40%) 100%);
+    --gradient-hero: linear-gradient(180deg, hsl(158 20% 10%) 0%, hsl(155 18% 12%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(155 18% 13%) 0%, hsl(155 15% 11%) 100%);
+
+    /* Dark mode shadows - subtle sage tint */
+    --shadow-2xs: 0 1px 2px 0px hsl(160 30% 5% / 0.2);
+    --shadow-xs: 0 1px 3px 0px hsl(160 30% 5% / 0.25);
+    --shadow-sm: 0 1px 3px 0px hsl(160 30% 5% / 0.3), 0 1px 2px -1px hsl(160 30% 5% / 0.2);
+    --shadow: 0 2px 4px 0px hsl(160 30% 5% / 0.3), 0 1px 2px -1px hsl(160 30% 5% / 0.2);
+    --shadow-md: 0 4px 6px -1px hsl(160 30% 5% / 0.35), 0 2px 4px -2px hsl(160 30% 5% / 0.25);
+    --shadow-lg: 0 10px 15px -3px hsl(160 30% 5% / 0.4), 0 4px 6px -4px hsl(160 30% 5% / 0.3);
+    --shadow-xl: 0 20px 25px -5px hsl(160 30% 5% / 0.4), 0 8px 10px -6px hsl(160 30% 5% / 0.3);
+    --shadow-2xl: 0 25px 50px -12px hsl(160 30% 5% / 0.5);
+    --shadow-glow: 0 0 30px hsl(145 40% 50% / 0.15);
+
+    /* Dark sidebar */
+    --sidebar-background: 158 22% 10%;
+    --sidebar-foreground: 100 15% 92%;
+    --sidebar-primary: 145 35% 65%;
+    --sidebar-primary-foreground: 160 25% 8%;
+    --sidebar-accent: 150 20% 20%;
+    --sidebar-accent-foreground: 145 30% 70%;
+    --sidebar-border: 155 15% 18%;
+    --sidebar-ring: 145 35% 65%;
+    --sidebar: 155 20% 12%;
+
+    /* Chart colors - luminous sage for dark */
+    --chart-1: 145 35% 60%;
+    --chart-2: 150 30% 55%;
+    --chart-3: 155 25% 50%;
+    --chart-4: 140 28% 58%;
+    --chart-5: 160 32% 52%;
   }
 }
 
@@ -263,22 +296,27 @@
   }
 }
 
-/* Custom scrollbar */
+/* Custom scrollbar - refined and subtle */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: hsl(var(--muted));
-  border-radius: 4px;
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: hsl(var(--muted-foreground) / 0.3);
-  border-radius: 4px;
+  background: hsl(var(--muted-foreground) / 0.2);
+  border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: hsl(var(--muted-foreground) / 0.5);
+  background: hsl(var(--muted-foreground) / 0.35);
+}
+
+/* Focus states - accessible and on-brand */
+:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
 }
