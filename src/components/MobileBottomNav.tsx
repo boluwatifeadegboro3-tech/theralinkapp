@@ -1,12 +1,12 @@
 import { NavLink } from 'react-router-dom';
-import { Home, CheckCircle2, BookOpen, Users, User } from 'lucide-react';
+import { Home, CheckCircle2, BookOpen, AlertTriangle, User } from 'lucide-react';
 import { useIsMobile } from '@/hooks/use-mobile';
 
 const navItems = [
   { to: '/dashboard', icon: Home, label: 'Home' },
   { to: '/check-in', icon: CheckCircle2, label: 'Check-in' },
   { to: '/tracks', icon: BookOpen, label: 'Tracks' },
-  { to: '/circles', icon: Users, label: 'Circles' },
+  { to: '/get-help', icon: AlertTriangle, label: 'Help' },
   { to: '/profile', icon: User, label: 'Profile' },
 ];
 

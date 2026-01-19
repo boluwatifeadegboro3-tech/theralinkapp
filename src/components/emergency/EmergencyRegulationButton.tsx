@@ -9,7 +9,7 @@ export function EmergencyRegulationButton() {
     <>
       <button
         onClick={() => setModalOpen(true)}
-        className="fixed bottom-20 right-4 z-50 flex items-center gap-2 px-4 py-3 bg-primary text-primary-foreground rounded-full shadow-lg hover:shadow-xl transition-all hover:scale-105 animate-pulse-gentle"
+        className="fixed bottom-32 right-4 z-50 flex items-center gap-2 px-4 py-3 bg-primary text-primary-foreground rounded-full shadow-lg hover:shadow-xl transition-all hover:scale-105 animate-pulse-gentle md:bottom-20"
         aria-label="Emergency calm - one-tap regulation"
       >
         <Heart className="h-5 w-5" />
