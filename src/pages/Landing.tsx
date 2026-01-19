@@ -566,7 +566,7 @@ export default function Landing() {
               size="sm"
               onClick={prevSlide}
               disabled={currentSlide === 0}
-              className="w-28"
+              className="w-20"
             >
               <ChevronLeft className="h-4 w-4 mr-1" />
               Back
@@ -575,7 +575,7 @@ export default function Landing() {
             {/* Next Button */}
             {currentSlide === totalSlides - 1 ? (
               <Link to="/auth?mode=signup">
-                <Button variant="hero" size="sm" className="w-28">
+                <Button variant="hero" size="sm" className="w-20">
                   Start
                   <ArrowRight className="h-4 w-4 ml-1" />
                 </Button>
@@ -585,7 +585,7 @@ export default function Landing() {
                 variant="default"
                 size="sm"
                 onClick={nextSlide}
-                className="w-28"
+                className="w-20"
               >
                 Next
                 <ChevronRight className="h-4 w-4 ml-1" />
