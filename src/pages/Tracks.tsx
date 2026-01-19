@@ -6,9 +6,7 @@ import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
-import { GetHelpButton } from '@/components/GetHelpButton';
 import { Footer } from '@/components/Footer';
-import { EmergencyRegulationButton } from '@/components/emergency';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import {
   ModuleFeedback,
@@ -529,7 +527,6 @@ export default function Tracks() {
             onDismiss={() => setShowWeeklyPrompt(false)}
           />
         </div>
-        <GetHelpButton fixed />
       </div>
     );
   }
@@ -549,7 +546,6 @@ export default function Tracks() {
           onJoinCircle={() => handleTrackCompletionAction('circle')}
           onClose={() => navigate('/dashboard')}
         />
-        <GetHelpButton fixed />
       </>
     );
   }
@@ -580,7 +576,6 @@ export default function Tracks() {
             onSkip={handleSkipFeedback}
           />
         </div>
-        <GetHelpButton fixed />
       </div>
     );
   }
@@ -697,7 +692,6 @@ export default function Tracks() {
             </CardContent>
           </Card>
         </div>
-        <GetHelpButton fixed />
       </div>
     );
   }
@@ -846,7 +840,7 @@ export default function Tracks() {
             </div>
           </div>
         </div>
-        <GetHelpButton fixed />
+        
         <Footer />
       </div>
     );
@@ -936,8 +930,6 @@ export default function Tracks() {
         </div>
       </main>
 
-      <EmergencyRegulationButton />
-      <GetHelpButton fixed />
       <Footer />
       <MobileBottomNav />
 

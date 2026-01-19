@@ -12,7 +12,6 @@ import { Input } from '@/components/ui/input';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
-import { GetHelpButton } from '@/components/GetHelpButton';
 import { Footer } from '@/components/Footer';
 
 interface Profile {
@@ -787,7 +786,6 @@ export default function Admin() {
         </div>
       </main>
 
-      <GetHelpButton fixed />
       <Footer />
       <MobileBottomNav />
     </div>
