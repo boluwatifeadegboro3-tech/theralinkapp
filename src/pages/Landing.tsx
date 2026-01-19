@@ -539,22 +539,10 @@ export default function Landing() {
       </div>
 
       {/* Navigation Controls */}
-      <div className="shrink-0 border-t border-border bg-card/50 backdrop-blur-sm py-4 px-4">
-        <div className="container mx-auto flex items-center justify-between max-w-2xl">
-          {/* Previous Button */}
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={prevSlide}
-            disabled={currentSlide === 0}
-            className="w-24"
-          >
-            <ChevronLeft className="h-4 w-4 mr-1" />
-            Back
-          </Button>
-
-          {/* Progress Dots */}
-          <div className="flex items-center gap-1.5">
+      <div className="shrink-0 border-t border-border bg-card/50 backdrop-blur-sm py-6 px-4">
+        <div className="container mx-auto max-w-2xl">
+          {/* Progress Dots - centered at top */}
+          <div className="flex items-center justify-center gap-2 mb-4">
             {Array.from({ length: totalSlides }).map((_, index) => (
               <button
                 key={index}
@@ -570,31 +558,46 @@ export default function Landing() {
             ))}
           </div>
 
-          {/* Next Button */}
-          {currentSlide === totalSlides - 1 ? (
-            <Link to="/auth?mode=signup">
-              <Button variant="hero" size="sm" className="w-24">
-                Start
-                <ArrowRight className="h-4 w-4 ml-1" />
-              </Button>
-            </Link>
-          ) : (
+          {/* Navigation Buttons - spaced apart */}
+          <div className="flex items-center justify-between gap-8">
+            {/* Previous Button */}
             <Button
-              variant="default"
+              variant="ghost"
               size="sm"
-              onClick={nextSlide}
-              className="w-24"
+              onClick={prevSlide}
+              disabled={currentSlide === 0}
+              className="w-28"
             >
-              Next
-              <ChevronRight className="h-4 w-4 ml-1" />
+              <ChevronLeft className="h-4 w-4 mr-1" />
+              Back
             </Button>
-          )}
-        </div>
 
-        {/* Slide Name */}
-        <p className="text-center text-xs text-muted-foreground mt-2">
-          {slideNames[currentSlide]} ({currentSlide + 1}/{totalSlides})
-        </p>
+            {/* Next Button */}
+            {currentSlide === totalSlides - 1 ? (
+              <Link to="/auth?mode=signup">
+                <Button variant="hero" size="sm" className="w-28">
+                  Start
+                  <ArrowRight className="h-4 w-4 ml-1" />
+                </Button>
+              </Link>
+            ) : (
+              <Button
+                variant="default"
+                size="sm"
+                onClick={nextSlide}
+                className="w-28"
+              >
+                Next
+                <ChevronRight className="h-4 w-4 ml-1" />
+              </Button>
+            )}
+          </div>
+
+          {/* Slide Name */}
+          <p className="text-center text-xs text-muted-foreground mt-4">
+            {slideNames[currentSlide]} ({currentSlide + 1}/{totalSlides})
+          </p>
+        </div>
       </div>
     </div>
   );

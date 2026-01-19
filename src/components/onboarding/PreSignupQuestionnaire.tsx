@@ -278,13 +278,13 @@ export function PreSignupQuestionnaire({ onComplete, onGetHelp }: PreSignupQuest
       </div>
 
       {/* Navigation */}
-      <div className="p-4 border-t border-border bg-card/50 backdrop-blur-sm">
-        <div className="max-w-md mx-auto flex gap-3">
+      <div className="p-6 border-t border-border bg-card/50 backdrop-blur-sm">
+        <div className="max-w-md mx-auto flex gap-6">
           {currentStep > 0 && (
             <Button
               variant="outline"
               onClick={handleBack}
-              className="flex-shrink-0"
+              className="flex-shrink-0 px-5"
             >
               <ArrowLeft className="h-4 w-4" />
             </Button>
