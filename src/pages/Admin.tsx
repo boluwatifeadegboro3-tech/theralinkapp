@@ -12,7 +12,7 @@ import { Input } from '@/components/ui/input';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
-import { Footer } from '@/components/Footer';
+
 
 interface Profile {
   id: string;
@@ -786,7 +786,6 @@ export default function Admin() {
         </div>
       </main>
 
-      <Footer />
       <MobileBottomNav />
     </div>
   );

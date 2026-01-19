@@ -13,7 +13,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
-import { Footer } from '@/components/Footer';
+
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 
 interface AgendaTemplate {
@@ -175,32 +175,18 @@ export default function Circles() {
       setMeetingLinks(linkMap);
     }
 
-    // Fetch active member counts for each circle
-    const { data: countData } = await supabase
-      .from('circle_members')
-      .select('circle_id, status')
-      .eq('status', 'active');
+    // Fetch active member counts using RPC function (bypasses RLS for aggregate counts)
+    const { data: countData } = await supabase.rpc('get_circle_member_counts');
 
     if (countData) {
-      const counts: Record<string, number> = {};
-      countData.forEach((m) => {
-        counts[m.circle_id] = (counts[m.circle_id] || 0) + 1;
+      const activeCounts: Record<string, number> = {};
+      const waitCounts: Record<string, number> = {};
+      countData.forEach((row: { circle_id: string; active_count: number; waitlist_count: number }) => {
+        activeCounts[row.circle_id] = Number(row.active_count) || 0;
+        waitCounts[row.circle_id] = Number(row.waitlist_count) || 0;
       });
-      setMemberCounts(counts);
-    }
-
-    // Fetch waitlist counts for each circle
-    const { data: waitlistData } = await supabase
-      .from('circle_members')
-      .select('circle_id, status')
-      .eq('status', 'waitlist');
-
-    if (waitlistData) {
-      const counts: Record<string, number> = {};
-      waitlistData.forEach((m) => {
-        counts[m.circle_id] = (counts[m.circle_id] || 0) + 1;
-      });
-      setWaitlistCounts(counts);
+      setMemberCounts(activeCounts);
+      setWaitlistCounts(waitCounts);
     }
 
     // Check for pending waitlist invites
@@ -324,11 +310,16 @@ export default function Circles() {
       return;
     }
 
-    // Check if user already has an active circle
+    // Check if user already has an active circle - provide detailed message
     if (hasActiveCircle()) {
+      const activeMembership = memberships.find(m => m.status === 'active');
+      const activeCircle = circles.find(c => c.id === activeMembership?.circle_id);
+      const circleDisplayName = activeCircle 
+        ? `${activeCircle.title} ${activeCircle.circle_label}` 
+        : 'another circle';
       toast({
         title: 'Already in a circle',
-        description: 'You can only be active in one circle at a time. Leave your current circle first.',
+        description: `You're a member of ${circleDisplayName}. Leave it first to join another.`,
         variant: 'destructive',
       });
       return;
@@ -889,7 +880,6 @@ export default function Circles() {
         </div>
       </main>
 
-      <Footer />
       <MobileBottomNav />
     </div>
   );

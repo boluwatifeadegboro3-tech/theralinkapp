@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
-import { Footer } from '@/components/Footer';
+
 import { TrendChart, ContinueTrackCard, TrackRecommendations, generateRecommendations, FavoritesSection, WeeklyProgressSummary, PatternInsights, UpcomingCircleSession, FocusAreas } from '@/components/dashboard';
 import { useUserContext } from '@/hooks/useUserContext';
 import { DailySkillSuggestion } from '@/components/skills';
@@ -550,7 +550,6 @@ export default function Dashboard() {
         </div>
       </main>
 
-      <Footer />
       <MobileBottomNav />
       <EmergencyRegulationButton />
     </div>

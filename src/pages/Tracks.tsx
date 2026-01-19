@@ -6,7 +6,7 @@ import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
-import { Footer } from '@/components/Footer';
+
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { EmergencyRegulationButton } from '@/components/emergency';
 import {
@@ -842,7 +842,7 @@ export default function Tracks() {
           </div>
         </div>
         
-        <Footer />
+        
       </div>
     );
   }
@@ -931,7 +931,6 @@ export default function Tracks() {
         </div>
       </main>
 
-      <Footer />
       <MobileBottomNav />
 
       {/* Milestone Modal */}
