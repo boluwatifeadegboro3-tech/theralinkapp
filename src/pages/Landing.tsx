@@ -519,7 +519,7 @@ export default function Landing() {
       </header>
 
       {/* Slide Container */}
-      <div className="flex-1 relative flex items-center justify-center overflow-hidden">
+      <div className="flex-1 relative overflow-hidden">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={currentSlide}
@@ -529,9 +529,11 @@ export default function Landing() {
             animate="center"
             exit="exit"
             transition={{ duration: 0.3, ease: 'easeInOut' }}
-            className="w-full h-full flex items-center justify-center"
+            className="w-full h-full overflow-y-auto"
           >
-            {renderSlide(currentSlide)}
+            <div className="min-h-full flex items-center justify-center py-8">
+              {renderSlide(currentSlide)}
+            </div>
           </motion.div>
         </AnimatePresence>
       </div>
