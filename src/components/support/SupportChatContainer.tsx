@@ -1,20 +1,22 @@
 import { useRef, useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Heart, Sparkles, History, X } from 'lucide-react';
+import { HandHeart, History, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { ChatMessage } from './ChatMessage';
 import { ChatInput } from './ChatInput';
 import { ConversationList } from './ConversationList';
+import { TypingIndicator } from './TypingIndicator';
+import { QuickReplies } from './QuickReplies';
 import { useSupportChat } from '@/hooks/useSupportChat';
 import { useIsMobile } from '@/hooks/use-mobile';
 
 const WELCOME_SUGGESTIONS = [
-  "I'm feeling anxious right now",
-  "I need help calming down",
-  "I'm having a difficult day",
-  "Can you guide me through breathing?"
+  "I'm feeling anxious",
+  "I'm overwhelmed",
+  "I had a hard day",
+  "I can't stop overthinking"
 ];
 
 export function SupportChatContainer() {
@@ -54,6 +56,9 @@ export function SupportChatContainer() {
     startNewChat();
     setSidebarOpen(false);
   };
+
+  const lastMessage = messages[messages.length - 1];
+  const showQuickReplies = !isLoading && lastMessage?.role === 'assistant' && messages.length > 0;
 
   const conversationSidebar = (
     <ConversationList
@@ -98,12 +103,12 @@ export function SupportChatContainer() {
                 </SheetContent>
               </Sheet>
             )}
-            <div className="w-8 h-8 rounded-full bg-muted/50 flex items-center justify-center">
-              <Heart className="w-4 h-4 text-muted-foreground" />
+            <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
+              <HandHeart className="w-4 h-4 text-primary" />
             </div>
             <div>
               <h3 className="text-sm font-medium">Talk It Through</h3>
-              <p className="text-xs text-muted-foreground">Your supportive companion</p>
+              <p className="text-xs text-muted-foreground">Here to listen & help</p>
             </div>
           </div>
           {messages.length > 0 && (
@@ -127,24 +132,29 @@ export function SupportChatContainer() {
                 animate={{ opacity: 1 }}
                 className="flex flex-col items-center justify-center h-full min-h-[300px] text-center px-4"
               >
-                <div className="w-16 h-16 rounded-full bg-muted/30 flex items-center justify-center mb-4">
-                  <Sparkles className="w-8 h-8 text-muted-foreground" />
+                {/* Warm gradient background */}
+                <div className="relative mb-6">
+                  <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-accent/10 to-transparent rounded-full blur-2xl scale-150" />
+                  <div className="relative w-20 h-20 rounded-full bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center border border-primary/10">
+                    <HandHeart className="w-9 h-9 text-primary" />
+                  </div>
                 </div>
-                <h3 className="text-lg font-medium mb-2">
-                  What's on your mind?
+                
+                <h3 className="text-xl font-medium mb-2 text-foreground">
+                  I'm here for you
                 </h3>
-                <p className="text-sm text-muted-foreground mb-6 max-w-sm">
-                  I'm here to help you process what you're feeling and practice coping skills in the moment.
+                <p className="text-sm text-muted-foreground mb-6 max-w-xs">
+                  Share what you're going through. I'll listen first, then help you find what works.
                 </p>
                 
-                <div className="flex flex-wrap gap-2 justify-center max-w-md">
+                <div className="flex flex-wrap gap-2 justify-center max-w-sm">
                   {WELCOME_SUGGESTIONS.map((suggestion) => (
                     <Button
                       key={suggestion}
                       variant="outline"
                       size="sm"
                       onClick={() => handleSuggestionClick(suggestion)}
-                      className="text-xs rounded-full"
+                      className="text-xs rounded-full bg-background hover:bg-accent"
                     >
                       {suggestion}
                     </Button>
@@ -153,12 +163,12 @@ export function SupportChatContainer() {
 
                 {conversations.length > 0 && (
                   <p className="text-[10px] text-muted-foreground mt-6">
-                    {isMobile ? 'Tap the history icon to see past conversations' : 'See your past conversations in the sidebar'}
+                    {isMobile ? 'Tap history to see past conversations' : 'See past conversations in the sidebar'}
                   </p>
                 )}
 
-                <p className="text-[10px] text-muted-foreground mt-4 max-w-xs">
-                  This is a supportive tool, not therapy. If you're in crisis, please reach out to a professional or call 988.
+                <p className="text-[10px] text-muted-foreground mt-4 max-w-xs opacity-70">
+                  A supportive tool, not therapy. In crisis? Call 988.
                 </p>
               </motion.div>
             ) : (
@@ -167,23 +177,15 @@ export function SupportChatContainer() {
                   <ChatMessage key={message.id || index} message={message} />
                 ))}
                 
-                {isLoading && messages[messages.length - 1]?.role === 'user' && (
-                  <motion.div
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    className="flex gap-3"
-                  >
-                    <div className="w-8 h-8 rounded-full bg-muted/50 flex items-center justify-center">
-                      <Heart className="w-4 h-4 text-muted-foreground" />
-                    </div>
-                    <div className="bg-card border border-border rounded-2xl rounded-tl-sm px-4 py-3">
-                      <div className="flex gap-1">
-                        <span className="w-2 h-2 rounded-full bg-muted-foreground/40 animate-pulse" />
-                        <span className="w-2 h-2 rounded-full bg-muted-foreground/40 animate-pulse delay-100" />
-                        <span className="w-2 h-2 rounded-full bg-muted-foreground/40 animate-pulse delay-200" />
-                      </div>
-                    </div>
-                  </motion.div>
+                {isLoading && lastMessage?.role === 'user' && (
+                  <TypingIndicator />
+                )}
+
+                {showQuickReplies && (
+                  <QuickReplies 
+                    onSelect={sendMessage} 
+                    disabled={isLoading} 
+                  />
                 )}
               </div>
             )}
