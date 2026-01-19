@@ -344,6 +344,7 @@ export default function Circles() {
       if (existingMembership) {
         // If already active, just show message
         if (existingMembership.status === 'active') {
+          setLoading(false);
           toast({
             title: 'Already a member',
             description: 'You are already an active member of this circle.',
