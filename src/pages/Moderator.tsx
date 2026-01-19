@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { Shield, AlertTriangle, Users, Flag, ArrowLeft, Plus, Eye, Check, X, UserX } from 'lucide-react';
+import { Shield, AlertTriangle, Users, Flag, ArrowLeft, Plus, Eye, Check, X, UserX, ExternalLink, LogOut } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -11,7 +11,6 @@ import { Textarea } from '@/components/ui/textarea';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
-import { GetHelpButton } from '@/components/GetHelpButton';
 import { Footer } from '@/components/Footer';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 
@@ -37,6 +36,7 @@ interface CircleWithMembers {
   title: string;
   topic: string;
   member_count: number;
+  is_observing?: boolean;
 }
 
 interface ProfileWithStrikes {
@@ -55,6 +55,8 @@ export default function Moderator() {
   const [resolveNotes, setResolveNotes] = useState('');
   const [addingStrikeUserId, setAddingStrikeUserId] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [joiningCircleId, setJoiningCircleId] = useState<string | null>(null);
+  const [leavingCircleId, setLeavingCircleId] = useState<string | null>(null);
 
   const { user, userRole, loading: authLoading, subscription } = useAuth();
   const navigate = useNavigate();
@@ -108,18 +110,34 @@ export default function Moderator() {
     if (circleData) {
       const { data: memberData } = await supabase
         .from('circle_members')
-        .select('circle_id')
-        .eq('status', 'active');
+        .select('circle_id, status')
+        .in('status', ['active', 'observer']);
 
       const counts: Record<string, number> = {};
+      const observerMap: Record<string, boolean> = {};
+      
       memberData?.forEach((m) => {
-        counts[m.circle_id] = (counts[m.circle_id] || 0) + 1;
+        if (m.status === 'active') {
+          counts[m.circle_id] = (counts[m.circle_id] || 0) + 1;
+        }
+      });
+
+      // Check which circles the current user is observing
+      const { data: myObservations } = await supabase
+        .from('circle_members')
+        .select('circle_id')
+        .eq('user_id', user!.id)
+        .eq('status', 'observer');
+
+      myObservations?.forEach((o) => {
+        observerMap[o.circle_id] = true;
       });
 
       setCircles(
         circleData.map((c) => ({
           ...c,
-          member_count: counts[c.id] || 0
+          member_count: counts[c.id!] || 0,
+          is_observing: observerMap[c.id!] || false
         }))
       );
     }
@@ -209,6 +227,95 @@ export default function Moderator() {
       });
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleJoinAsObserver = async (circleId: string) => {
+    setJoiningCircleId(circleId);
+    try {
+      // Check if already an observer
+      const { data: existing } = await supabase
+        .from('circle_members')
+        .select('id')
+        .eq('circle_id', circleId)
+        .eq('user_id', user!.id)
+        .eq('status', 'observer')
+        .maybeSingle();
+
+      if (existing) {
+        toast({
+          title: 'Already observing',
+          description: 'You are already an observer in this circle.',
+        });
+        return;
+      }
+
+      const { error } = await supabase
+        .from('circle_members')
+        .insert({
+          circle_id: circleId,
+          user_id: user!.id,
+          status: 'observer' as any,
+        });
+
+      if (error) throw error;
+
+      await fetchData();
+      
+      toast({
+        title: 'Joined as observer',
+        description: 'You can now access this circle\'s meeting link.',
+      });
+    } catch (error: any) {
+      toast({
+        title: 'Error',
+        description: error.message || 'Failed to join as observer.',
+        variant: 'destructive',
+      });
+    } finally {
+      setJoiningCircleId(null);
+    }
+  };
+
+  const handleLeaveAsObserver = async (circleId: string) => {
+    setLeavingCircleId(circleId);
+    try {
+      const { error } = await supabase
+        .from('circle_members')
+        .delete()
+        .eq('circle_id', circleId)
+        .eq('user_id', user!.id)
+        .eq('status', 'observer');
+
+      if (error) throw error;
+
+      await fetchData();
+      
+      toast({
+        title: 'Left circle',
+        description: 'You are no longer observing this circle.',
+      });
+    } catch (error: any) {
+      toast({
+        title: 'Error',
+        description: error.message || 'Failed to leave circle.',
+        variant: 'destructive',
+      });
+    } finally {
+      setLeavingCircleId(null);
+    }
+  };
+
+  const getMeetingLink = async (circleId: string) => {
+    const { data } = await supabase.rpc('get_circle_meeting_link', { _circle_id: circleId });
+    if (data) {
+      window.open(data, '_blank');
+    } else {
+      toast({
+        title: 'No meeting link',
+        description: 'Meeting link is not available for this circle.',
+        variant: 'destructive',
+      });
     }
   };
 
@@ -359,24 +466,71 @@ export default function Moderator() {
             </TabsContent>
 
             <TabsContent value="circles" className="space-y-4">
-              {circles.map((circle) => (
-                <Card key={circle.id}>
-                  <CardContent className="pt-4">
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <h3 className="font-medium text-foreground">{circle.title}</h3>
-                        <p className="text-sm text-muted-foreground">{circle.topic}</p>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <Badge variant="secondary">
-                          <Users className="h-3 w-3 mr-1" />
-                          {circle.member_count}
-                        </Badge>
-                      </div>
-                    </div>
+              {circles.length === 0 ? (
+                <Card>
+                  <CardContent className="py-8 text-center text-muted-foreground">
+                    No circles available.
                   </CardContent>
                 </Card>
-              ))}
+              ) : (
+                circles.map((circle) => (
+                  <Card key={circle.id} className={circle.is_observing ? 'border-primary/30 bg-primary/5' : ''}>
+                    <CardContent className="pt-4">
+                      <div className="flex items-start justify-between gap-4">
+                        <div className="flex-1">
+                          <div className="flex items-center gap-2 mb-1">
+                            <h3 className="font-medium text-foreground">{circle.title}</h3>
+                            {circle.is_observing && (
+                              <Badge variant="outline" className="text-xs">
+                                <Eye className="h-3 w-3 mr-1" />
+                                Observing
+                              </Badge>
+                            )}
+                          </div>
+                          <p className="text-sm text-muted-foreground">{circle.topic}</p>
+                        </div>
+                        <div className="flex items-center gap-2 flex-wrap justify-end">
+                          <Badge variant="secondary">
+                            <Users className="h-3 w-3 mr-1" />
+                            {circle.member_count}/10
+                          </Badge>
+                          {circle.is_observing ? (
+                            <>
+                              <Button
+                                variant="hero"
+                                size="sm"
+                                onClick={() => getMeetingLink(circle.id)}
+                              >
+                                <ExternalLink className="h-4 w-4 mr-1" />
+                                Join Meeting
+                              </Button>
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={() => handleLeaveAsObserver(circle.id)}
+                                disabled={leavingCircleId === circle.id}
+                              >
+                                <LogOut className="h-4 w-4 mr-1" />
+                                {leavingCircleId === circle.id ? 'Leaving...' : 'Leave'}
+                              </Button>
+                            </>
+                          ) : (
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              onClick={() => handleJoinAsObserver(circle.id)}
+                              disabled={joiningCircleId === circle.id}
+                            >
+                              <Eye className="h-4 w-4 mr-1" />
+                              {joiningCircleId === circle.id ? 'Joining...' : 'Observe'}
+                            </Button>
+                          )}
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))
+              )}
             </TabsContent>
 
             <TabsContent value="strikes" className="space-y-4">
@@ -475,7 +629,6 @@ export default function Moderator() {
         </div>
       </main>
 
-      <GetHelpButton fixed />
       <Footer />
       <MobileBottomNav />
     </div>

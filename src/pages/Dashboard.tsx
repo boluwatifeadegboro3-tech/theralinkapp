@@ -6,10 +6,8 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
-import { GetHelpButton } from '@/components/GetHelpButton';
 import { Footer } from '@/components/Footer';
-import { EmergencyRegulationButton } from '@/components/emergency';
-import { TrendChart, ContinueTrackCard, TrackRecommendations, generateRecommendations, FavoritesSection, TodaysPractice, WeeklyProgressSummary, PatternInsights, UpcomingCircleSession, SubscriptionCard, ConsistencyNudge, FocusAreas } from '@/components/dashboard';
+import { TrendChart, ContinueTrackCard, TrackRecommendations, generateRecommendations, FavoritesSection, WeeklyProgressSummary, PatternInsights, UpcomingCircleSession, FocusAreas } from '@/components/dashboard';
 import { useUserContext } from '@/hooks/useUserContext';
 import { DailySkillSuggestion } from '@/components/skills';
 import { WeeklyCheckinPrompt } from '@/components/outcomes';
@@ -426,10 +424,9 @@ export default function Dashboard() {
         )}
 
         {/* Secondary engagement row */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
           <DailySkillSuggestion />
           <FavoritesSection />
-          <TodaysPractice />
           <UpcomingCircleSession />
         </div>
 
@@ -552,8 +549,6 @@ export default function Dashboard() {
         </div>
       </main>
 
-      <EmergencyRegulationButton />
-      <GetHelpButton fixed />
       <Footer />
       <MobileBottomNav />
     </div>

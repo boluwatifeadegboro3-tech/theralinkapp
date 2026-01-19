@@ -1511,7 +1511,7 @@ export type Database = {
     }
     Enums: {
       app_role: "user" | "moderator" | "admin"
-      circle_member_status: "active" | "waitlist" | "removed"
+      circle_member_status: "active" | "waitlist" | "removed" | "observer"
       feedback_response: "yes" | "somewhat" | "no"
       incident_type:
         | "harassment"
@@ -1649,7 +1649,7 @@ export const Constants = {
   public: {
     Enums: {
       app_role: ["user", "moderator", "admin"],
-      circle_member_status: ["active", "waitlist", "removed"],
+      circle_member_status: ["active", "waitlist", "removed", "observer"],
       feedback_response: ["yes", "somewhat", "no"],
       incident_type: [
         "harassment",
