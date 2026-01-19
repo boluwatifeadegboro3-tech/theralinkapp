@@ -8,6 +8,7 @@ import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { Footer } from '@/components/Footer';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
+import { EmergencyRegulationButton } from '@/components/emergency';
 import {
   ModuleFeedback,
   GuidedPracticeTimer,
@@ -943,6 +944,7 @@ export default function Tracks() {
           onClose={() => setMilestoneToShow(null)}
         />
       )}
+      <EmergencyRegulationButton />
     </div>
   );
 }
