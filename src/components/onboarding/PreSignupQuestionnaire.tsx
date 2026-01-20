@@ -13,6 +13,7 @@ interface QuestionnaireResponses {
   supportPreference: string;
   energyLevel: string;
   additionalContext: string;
+  customResponses: Record<string, string>;
 }
 
 interface PreSignupQuestionnaireProps {
@@ -104,6 +105,7 @@ const QUESTIONS = [
 
 export function PreSignupQuestionnaire({ onComplete, onGetHelp }: PreSignupQuestionnaireProps) {
   const [currentStep, setCurrentStep] = useState(0);
+  const [showCustomInput, setShowCustomInput] = useState<Record<string, boolean>>({});
   const [responses, setResponses] = useState<QuestionnaireResponses>({
     intentReasons: [],
     copingPatterns: [],
@@ -112,6 +114,7 @@ export function PreSignupQuestionnaire({ onComplete, onGetHelp }: PreSignupQuest
     supportPreference: '',
     energyLevel: '',
     additionalContext: '',
+    customResponses: {},
   });
 
   const currentQuestion = QUESTIONS[currentStep];
@@ -147,6 +150,24 @@ export function PreSignupQuestionnaire({ onComplete, onGetHelp }: PreSignupQuest
 
   const handleTextChange = (value: string) => {
     setResponses({ ...responses, additionalContext: value.slice(0, 300) });
+  };
+
+  const handleCustomTextChange = (questionId: string, value: string) => {
+    const sanitized = value.trim().slice(0, 150);
+    setResponses({
+      ...responses,
+      customResponses: {
+        ...responses.customResponses,
+        [questionId]: sanitized,
+      },
+    });
+  };
+
+  const toggleCustomInput = (questionId: string) => {
+    setShowCustomInput({
+      ...showCustomInput,
+      [questionId]: !showCustomInput[questionId],
+    });
   };
 
   const handleNext = () => {
@@ -265,6 +286,32 @@ export function PreSignupQuestionnaire({ onComplete, onGetHelp }: PreSignupQuest
                     <span className="text-sm md:text-base">{option.label}</span>
                   </button>
                 ))}
+                
+                {/* Something else option */}
+                <button
+                  onClick={() => toggleCustomInput(currentQuestion.id)}
+                  className={`w-full p-4 rounded-xl text-left transition-all border-2 border-dashed ${
+                    showCustomInput[currentQuestion.id]
+                      ? 'border-primary bg-primary/5 text-foreground'
+                      : 'border-border hover:border-primary/50 text-muted-foreground'
+                  }`}
+                >
+                  <span className="text-sm md:text-base">Something else...</span>
+                </button>
+                
+                {showCustomInput[currentQuestion.id] && (
+                  <div className="space-y-2 pt-1">
+                    <Textarea
+                      value={responses.customResponses[currentQuestion.id] || ''}
+                      onChange={(e) => handleCustomTextChange(currentQuestion.id, e.target.value)}
+                      placeholder="Tell us more..."
+                      className="min-h-[80px] resize-none"
+                    />
+                    <p className="text-xs text-muted-foreground text-right">
+                      {(responses.customResponses[currentQuestion.id] || '').length}/150
+                    </p>
+                  </div>
+                )}
               </div>
             )}
 
