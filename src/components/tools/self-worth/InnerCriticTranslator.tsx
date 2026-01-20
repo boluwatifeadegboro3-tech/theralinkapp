@@ -1,0 +1,282 @@
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Heart, ArrowRight, Sparkles, Save, Book, Trash2 } from 'lucide-react';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Textarea } from '@/components/ui/textarea';
+import { useAuth } from '@/lib/auth';
+import { supabase } from '@/integrations/supabase/client';
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { toast } from '@/hooks/use-toast';
+import { ScrollArea } from '@/components/ui/scroll-area';
+
+interface Translation {
+  id: string;
+  critic_statement: string;
+  compassionate_translation: string;
+  created_at: string;
+}
+
+const TRANSLATION_PROMPTS = [
+  "What would you say to a friend in this situation?",
+  "What's the fear or need behind this criticism?",
+  "Can you add context or acknowledge difficulty?",
+];
+
+const EXAMPLE_TRANSLATIONS = [
+  { critic: "You're so lazy.", compassionate: "You're feeling tired and struggling with motivation. That's okay—everyone has low-energy days." },
+  { critic: "You're a failure.", compassionate: "You're facing challenges right now. Struggling doesn't define your worth." },
+  { critic: "Nobody likes you.", compassionate: "You're feeling lonely and disconnected. Reaching out takes courage." },
+];
+
+export function InnerCriticTranslator() {
+  const { user } = useAuth();
+  const queryClient = useQueryClient();
+  
+  const [criticStatement, setCriticStatement] = useState('');
+  const [translation, setTranslation] = useState('');
+  const [showLibrary, setShowLibrary] = useState(false);
+  const [currentPromptIndex, setCurrentPromptIndex] = useState(0);
+
+  const { data: savedTranslations = [] } = useQuery({
+    queryKey: ['inner-critic-translations', user?.id],
+    queryFn: async () => {
+      if (!user) return [];
+      const { data, error } = await supabase
+        .from('user_tool_entries')
+        .select('*')
+        .eq('user_id', user.id)
+        .eq('tool_type', 'inner_critic_translator')
+        .order('created_at', { ascending: false });
+      
+      if (error) throw error;
+      return (data || []).map(entry => ({
+        id: entry.id,
+        critic_statement: (entry.entry_data as any)?.critic_statement || '',
+        compassionate_translation: (entry.entry_data as any)?.compassionate_translation || '',
+        created_at: entry.created_at,
+      })) as Translation[];
+    },
+    enabled: !!user,
+  });
+
+  const saveTranslation = useMutation({
+    mutationFn: async () => {
+      if (!user) throw new Error('Not authenticated');
+      
+      const { error } = await supabase
+        .from('user_tool_entries')
+        .insert({
+          user_id: user.id,
+          tool_type: 'inner_critic_translator',
+          entry_data: {
+            critic_statement: criticStatement,
+            compassionate_translation: translation,
+          },
+        });
+      
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['inner-critic-translations'] });
+      toast({
+        title: 'Translation saved',
+        description: 'Added to your kinder vocabulary library.',
+      });
+      setCriticStatement('');
+      setTranslation('');
+      setCurrentPromptIndex(0);
+    },
+  });
+
+  const deleteTranslation = useMutation({
+    mutationFn: async (id: string) => {
+      const { error } = await supabase
+        .from('user_tool_entries')
+        .delete()
+        .eq('id', id);
+      
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['inner-critic-translations'] });
+      toast({ title: 'Deleted', description: 'Translation removed.' });
+    },
+  });
+
+  const cyclePrompt = () => {
+    setCurrentPromptIndex((prev) => (prev + 1) % TRANSLATION_PROMPTS.length);
+  };
+
+  const useExample = (example: typeof EXAMPLE_TRANSLATIONS[0]) => {
+    setCriticStatement(example.critic);
+    setTranslation(example.compassionate);
+  };
+
+  return (
+    <Card>
+      <CardHeader className="pb-3">
+        <div className="flex items-center justify-between">
+          <div>
+            <CardTitle className="flex items-center gap-2">
+              <Heart className="w-5 h-5 text-primary" />
+              Inner Critic Translator
+            </CardTitle>
+            <CardDescription>
+              Transform harsh self-talk into self-compassion
+            </CardDescription>
+          </div>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => setShowLibrary(!showLibrary)}
+            className="gap-1"
+          >
+            <Book className="w-4 h-4" />
+            {savedTranslations.length > 0 && (
+              <span className="text-xs bg-primary/10 px-1.5 py-0.5 rounded-full">
+                {savedTranslations.length}
+              </span>
+            )}
+          </Button>
+        </div>
+      </CardHeader>
+      <CardContent>
+        <AnimatePresence mode="wait">
+          {showLibrary ? (
+            <motion.div
+              key="library"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+            >
+              <h3 className="font-medium mb-3">Your Kinder Vocabulary</h3>
+              {savedTranslations.length === 0 ? (
+                <div className="text-center py-8 text-muted-foreground">
+                  <Heart className="w-8 h-8 mx-auto mb-2 opacity-50" />
+                  <p className="text-sm">No translations saved yet</p>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => setShowLibrary(false)}
+                    className="mt-2"
+                  >
+                    Start translating
+                  </Button>
+                </div>
+              ) : (
+                <ScrollArea className="h-[300px]">
+                  <div className="space-y-3 pr-2">
+                    {savedTranslations.map((t) => (
+                      <div
+                        key={t.id}
+                        className="p-3 rounded-lg border bg-card hover:bg-accent/50 transition-colors group"
+                      >
+                        <div className="flex justify-between items-start gap-2">
+                          <div className="flex-1 space-y-2">
+                            <p className="text-sm text-muted-foreground line-through">
+                              "{t.critic_statement}"
+                            </p>
+                            <p className="text-sm font-medium text-primary">
+                              → "{t.compassionate_translation}"
+                            </p>
+                          </div>
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            className="opacity-0 group-hover:opacity-100 h-8 w-8"
+                            onClick={() => deleteTranslation.mutate(t.id)}
+                          >
+                            <Trash2 className="w-4 h-4 text-destructive" />
+                          </Button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </ScrollArea>
+              )}
+            </motion.div>
+          ) : (
+            <motion.div
+              key="translator"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              className="space-y-4"
+            >
+              {/* Inner Critic Statement */}
+              <div className="space-y-2">
+                <label className="text-sm font-medium flex items-center gap-2">
+                  <span className="text-destructive">Inner Critic says:</span>
+                </label>
+                <Textarea
+                  placeholder="Write the harsh thing you're telling yourself..."
+                  value={criticStatement}
+                  onChange={(e) => setCriticStatement(e.target.value)}
+                  className="resize-none min-h-[80px]"
+                />
+              </div>
+
+              {/* Translation prompt */}
+              {criticStatement.trim() && (
+                <motion.div
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: 'auto' }}
+                  className="p-3 bg-primary/5 rounded-lg border border-primary/20"
+                >
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="text-xs font-medium text-primary">Try this:</span>
+                    <Button variant="ghost" size="sm" onClick={cyclePrompt} className="h-6 text-xs">
+                      <Sparkles className="w-3 h-3 mr-1" /> Next tip
+                    </Button>
+                  </div>
+                  <p className="text-sm italic">{TRANSLATION_PROMPTS[currentPromptIndex]}</p>
+                </motion.div>
+              )}
+
+              {/* Compassionate Translation */}
+              <div className="space-y-2">
+                <label className="text-sm font-medium flex items-center gap-2">
+                  <span className="text-primary">Compassionate translation:</span>
+                </label>
+                <Textarea
+                  placeholder="Rewrite with kindness and understanding..."
+                  value={translation}
+                  onChange={(e) => setTranslation(e.target.value)}
+                  className="resize-none min-h-[80px]"
+                />
+              </div>
+
+              <Button
+                onClick={() => saveTranslation.mutate()}
+                disabled={!criticStatement.trim() || !translation.trim() || saveTranslation.isPending}
+                className="w-full"
+              >
+                <Save className="w-4 h-4 mr-2" />
+                Save to Library
+              </Button>
+
+              {/* Example translations */}
+              <div className="pt-4 border-t">
+                <p className="text-xs text-muted-foreground mb-2">Need inspiration? Try an example:</p>
+                <div className="flex flex-wrap gap-2">
+                  {EXAMPLE_TRANSLATIONS.map((ex, i) => (
+                    <Button
+                      key={i}
+                      variant="outline"
+                      size="sm"
+                      onClick={() => useExample(ex)}
+                      className="text-xs h-7"
+                    >
+                      "{ex.critic.slice(0, 15)}..."
+                    </Button>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </CardContent>
+    </Card>
+  );
+}

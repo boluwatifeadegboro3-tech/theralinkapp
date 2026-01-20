@@ -1,0 +1,1 @@
+export { InnerCriticTranslator } from './InnerCriticTranslator';
