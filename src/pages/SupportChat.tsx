@@ -47,7 +47,7 @@ export default function SupportChat() {
       </header>
 
       {/* Main chat area - full height */}
-      <main className="flex-1 max-w-6xl mx-auto w-full">
+      <main className="flex-1 w-full">
         <SupportChatContainer />
       </main>
     </div>

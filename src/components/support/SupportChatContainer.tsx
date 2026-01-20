@@ -70,7 +70,7 @@ export function SupportChatContainer() {
   );
 
   return (
-    <div className="flex h-full max-h-[calc(100vh-180px)] bg-background overflow-hidden">
+    <div className="flex h-full max-h-[calc(100vh-56px)] bg-background overflow-hidden">
       {/* Desktop sidebar */}
       {!isMobile && (
         <div className="w-64 border-r border-border bg-card/50 hidden md:block">
