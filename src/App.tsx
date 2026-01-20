@@ -11,6 +11,7 @@ import { ThemeProvider } from "next-themes";
 const Landing = lazy(() => import("./pages/Landing"));
 const Auth = lazy(() => import("./pages/Auth"));
 const Onboarding = lazy(() => import("./pages/Onboarding"));
+const PreAuthQuestionnaire = lazy(() => import("./pages/PreAuthQuestionnaire"));
 const Dashboard = lazy(() => import("./pages/Dashboard"));
 const CheckIn = lazy(() => import("./pages/CheckIn"));
 const Tracks = lazy(() => import("./pages/Tracks"));
@@ -46,6 +47,7 @@ const App = () => (
                 <Route path="/" element={<Landing />} />
                 <Route path="/auth" element={<Auth />} />
                 <Route path="/onboarding" element={<Onboarding />} />
+                <Route path="/questionnaire" element={<PreAuthQuestionnaire />} />
                 <Route path="/dashboard" element={<Dashboard />} />
                 <Route path="/check-in" element={<CheckIn />} />
                 <Route path="/tracks" element={<Tracks />} />
