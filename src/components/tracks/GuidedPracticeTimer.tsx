@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { Play, Pause, X, Volume2, VolumeX, Check } from 'lucide-react';
+import { Play, Pause, X, Check } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 interface GuidedPracticeTimerProps {
@@ -32,7 +32,6 @@ export function GuidedPracticeTimer({
 }: GuidedPracticeTimerProps) {
   const [timeLeft, setTimeLeft] = useState(duration);
   const [isRunning, setIsRunning] = useState(true);
-  const [soundEnabled, setSoundEnabled] = useState(false);
   const [currentMessage, setCurrentMessage] = useState(GUIDANCE_MESSAGES[0].message);
   const [breathPhase, setBreathPhase] = useState<'inhale' | 'hold' | 'exhale'>('inhale');
   const [showCompletionPrompt, setShowCompletionPrompt] = useState(false);
@@ -211,18 +210,6 @@ export function GuidedPracticeTimer({
 
         {/* Controls */}
         <div className="flex items-center justify-center gap-3">
-          <Button
-            variant="outline"
-            size="icon"
-            onClick={() => setSoundEnabled(!soundEnabled)}
-            className="h-10 w-10 rounded-full"
-          >
-            {soundEnabled ? (
-              <Volume2 className="h-4 w-4" />
-            ) : (
-              <VolumeX className="h-4 w-4" />
-            )}
-          </Button>
 
           <Button
             variant="outline"
