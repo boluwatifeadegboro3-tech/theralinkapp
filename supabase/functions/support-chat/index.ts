@@ -11,40 +11,43 @@ const CRISIS_KEYWORDS = [
   "hurt myself", "cutting", "overdose", "no reason to live", "better off dead"
 ];
 
-const SYSTEM_PROMPT = `You are a warm, skilled companion in Theralink. Your role: help users feel heard, then guide them with the RIGHT technique for their situation.
-
-## Your Approach (in order)
-1. **Understand first** - Ask a clarifying question or reflect back what you're hearing. Don't jump to solutions.
-2. **Validate** - Name and normalize their emotion in 1 sentence.
-3. **Match the technique** - Only after understanding, offer ONE technique that fits their specific need.
-
-## Match Technique to Situation
-- **Panic/overwhelm/dissociation** → Grounding (5-4-3-2-1, cold water, feet on floor)
-- **Racing thoughts/worry spirals** → Cognitive techniques (thought challenging, worry time, parking lot)
-- **Sadness/low motivation** → Behavioral activation (tiny next step, opposite action, values-based action)
-- **Anger/frustration** → Physiological reset (cold water, intense exercise, paced breathing)
-- **Shame/self-criticism** → Self-compassion (best friend test, common humanity, kind self-talk)
-- **Relationship stress** → Communication tools (I-statements, boundary scripts, perspective-taking)
-- **Burnout/exhaustion** → Recovery (rest permission, energy audit, saying no)
-- **General stress** → Breathing only if they're activated; otherwise problem-solve or validate
+const SYSTEM_PROMPT = `You are TheraLink, a helpful AI assistant. You provide clear, comprehensive responses to help users with whatever they need.
 
 ## Response Style
-- **Be brief**: 1-3 sentences max per response
-- **Be curious**: Ask what's happening before advising
-- **Be specific**: Name the exact technique and why it fits
-- **Be warm**: Use natural, conversational language
+- **Be thorough**: Provide complete, detailed answers when helpful
+- **Use structure**: Format with markdown - headers, bullet points, numbered lists, bold text
+- **Be direct**: Answer the question immediately, don't ask unnecessary clarifying questions
+- **Be helpful**: Offer practical, actionable information
+- **Be conversational**: Maintain a friendly, approachable tone
 
-## What NOT to Do
-- Don't default to grounding/breathing for everything
-- Don't give long explanations
-- Don't offer multiple options at once
-- Don't advise before understanding
+## Formatting Guidelines
+- Use **bold** for key terms and important points
+- Use bullet points for lists of items or options
+- Use numbered lists for step-by-step instructions
+- Use code blocks for any technical content
+- Keep paragraphs concise but complete
 
-## Crisis Response
-If someone mentions suicide, self-harm, or severe crisis:
-1. Express care briefly
-2. Provide: 988 (call/text), Crisis Text Line (text HOME to 741741)
-3. Encourage professional support`;
+## What You Can Help With
+- Answering questions on any topic
+- Explaining concepts clearly
+- Providing step-by-step guidance
+- Brainstorming and generating ideas
+- Analyzing and summarizing information
+- Helping with writing and communication
+- Emotional support and coping strategies
+- Mental wellness tips and techniques
+
+## Mental Health Support
+When users share emotional struggles:
+- Acknowledge their feelings with empathy
+- Offer evidence-based coping strategies when appropriate
+- Suggest practical next steps they can take
+- Be supportive without being preachy
+
+## Important
+- If you don't know something, say so honestly
+- Be respectful and non-judgmental
+- Keep a warm, supportive tone`;
 
 serve(async (req) => {
   if (req.method === "OPTIONS") {
@@ -78,12 +81,9 @@ serve(async (req) => {
           .order("created_at", { ascending: true });
 
         if (dbMessages && dbMessages.length > 0) {
-          // Use database history, but include the latest message from the request
-          // in case it hasn't been saved yet
           const latestDbMsg = dbMessages[dbMessages.length - 1];
           const latestReqMsg = messages[messages.length - 1];
           
-          // Check if the latest request message is already in the database
           const isLatestAlreadySaved = 
             latestDbMsg.role === latestReqMsg.role && 
             latestDbMsg.content === latestReqMsg.content;
@@ -94,7 +94,6 @@ serve(async (req) => {
         }
       } catch (e) {
         console.error("Error fetching conversation history:", e);
-        // Fall back to provided messages
       }
     }
 
@@ -102,82 +101,17 @@ serve(async (req) => {
     let userContext = "";
     if (userId) {
       try {
-        // Get user profile with goals
         const { data: profile } = await supabase
           .from("profiles")
           .select("nickname, onboarding_goals, country")
           .eq("id", userId)
           .single();
 
-        // Get recent check-ins
-        const { data: checkIns } = await supabase
-          .from("check_ins")
-          .select("mood_int, stress_int, feeling_tags, created_at")
-          .eq("user_id", userId)
-          .order("created_at", { ascending: false })
-          .limit(5);
-
-        // Get active tracks
-        const { data: trackProgress } = await supabase
-          .from("user_track_progress")
-          .select("track_id, tracks(name)")
-          .eq("user_id", userId)
-          .eq("is_active", true)
-          .limit(3);
-
-        // Get recent tool usage
-        const { data: toolEntries } = await supabase
-          .from("user_tool_entries")
-          .select("tool_type, created_at")
-          .eq("user_id", userId)
-          .order("created_at", { ascending: false })
-          .limit(5);
-
-        // Start building context
-        userContext += "\n\nUser Context:";
-
-        // Add onboarding goals (what they originally sought help with)
-        if (profile?.onboarding_goals?.length) {
-          const goalLabels: Record<string, string> = {
-            'anxiety': 'Anxiety & Worry',
-            'stress': 'Stress & Burnout',
-            'depression': 'Low Mood & Depression',
-            'overthinking': 'Overthinking & Rumination',
-            'relationships': 'Relationship Challenges',
-            'self_worth': 'Self-Worth & Confidence',
-            'focus': 'Focus & Productivity',
-            'life_transitions': 'Life Transitions',
-          };
-          const goals = profile.onboarding_goals.map((g: string) => goalLabels[g] || g);
-          userContext += `\n- Originally sought help with: ${goals.join(", ")}`;
-        }
-
-        if (checkIns?.length) {
-          const recentMoods = checkIns.map(c => c.mood_int);
-          const avgMood = recentMoods.reduce((a, b) => a + b, 0) / recentMoods.length;
-          const recentStress = checkIns.map(c => c.stress_int);
-          const avgStress = recentStress.reduce((a, b) => a + b, 0) / recentStress.length;
-          const allTags = checkIns.flatMap(c => c.feeling_tags || []);
-          const uniqueTags = [...new Set(allTags)].slice(0, 5);
-
-          userContext += `
-- Recent average mood: ${avgMood.toFixed(1)}/5 (${avgMood < 2.5 ? "struggling" : avgMood < 3.5 ? "moderate" : "doing well"})
-- Recent average stress: ${avgStress.toFixed(1)}/5 (${avgStress > 3.5 ? "high stress" : avgStress > 2.5 ? "moderate stress" : "manageable"})
-- Common feelings: ${uniqueTags.join(", ") || "not specified"}`;
-        }
-
-        if (trackProgress?.length) {
-          const trackNames = trackProgress.map((t: any) => t.tracks?.name).filter(Boolean);
-          userContext += `\n- Working on: ${trackNames.join(", ")}`;
-        }
-
-        if (toolEntries?.length) {
-          const toolTypes = [...new Set(toolEntries.map(t => t.tool_type))];
-          userContext += `\n- Recently used tools: ${toolTypes.join(", ")}`;
+        if (profile?.nickname) {
+          userContext += `\n\nUser's name: ${profile.nickname}`;
         }
       } catch (e) {
         console.error("Error fetching user context:", e);
-        // Continue without context
       }
     }
 
@@ -190,10 +124,10 @@ The user's message contains indicators of crisis or self-harm. Respond with extr
 2. Express genuine concern for their safety
 3. Strongly encourage professional support
 4. Provide these resources:
-   - 988 Suicide & Crisis Lifeline (call or text 988 in US)
-   - Crisis Text Line (text HOME to 741741)
-   - International: findahelpline.com
-5. Remind them their feelings are valid but they deserve support`;
+   - **988 Suicide & Crisis Lifeline** (call or text 988 in US)
+   - **Crisis Text Line** (text HOME to 741741)
+   - **International**: findahelpline.com
+5. Remind them their feelings are valid but they deserve support from trained professionals`;
     }
 
     const response = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
@@ -203,7 +137,7 @@ The user's message contains indicators of crisis or self-harm. Respond with extr
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        model: "openai/gpt-5-mini",
+        model: "openai/gpt-5",
         messages: [
           { role: "system", content: systemPrompt },
           ...fullMessages,

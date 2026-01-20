@@ -1,6 +1,6 @@
 import { useRef, useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { HandHeart, History, X } from 'lucide-react';
+import { Sparkles, History, X, Plus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
@@ -8,15 +8,14 @@ import { ChatMessage } from './ChatMessage';
 import { ChatInput } from './ChatInput';
 import { ConversationList } from './ConversationList';
 import { TypingIndicator } from './TypingIndicator';
-import { QuickReplies } from './QuickReplies';
 import { useSupportChat } from '@/hooks/useSupportChat';
 import { useIsMobile } from '@/hooks/use-mobile';
 
 const WELCOME_SUGGESTIONS = [
-  "I'm feeling anxious",
-  "I'm overwhelmed",
-  "I had a hard day",
-  "I can't stop overthinking"
+  "Explain quantum computing in simple terms",
+  "Help me brainstorm creative ideas",
+  "What are some tips for better sleep?",
+  "How can I manage stress better?"
 ];
 
 export function SupportChatContainer() {
@@ -58,7 +57,6 @@ export function SupportChatContainer() {
   };
 
   const lastMessage = messages[messages.length - 1];
-  const showQuickReplies = !isLoading && lastMessage?.role === 'assistant' && messages.length > 0;
 
   const conversationSidebar = (
     <ConversationList
@@ -72,23 +70,23 @@ export function SupportChatContainer() {
   );
 
   return (
-    <div className="flex h-full max-h-[calc(100vh-200px)] bg-background rounded-lg border border-border overflow-hidden">
+    <div className="flex h-full max-h-[calc(100vh-180px)] bg-background overflow-hidden">
       {/* Desktop sidebar */}
       {!isMobile && (
-        <div className="w-64 border-r border-border bg-card hidden md:block">
+        <div className="w-64 border-r border-border bg-card/50 hidden md:block">
           {conversationSidebar}
         </div>
       )}
 
       {/* Main chat area */}
       <div className="flex-1 flex flex-col">
-        {/* Header */}
-        <div className="flex items-center justify-between px-4 py-3 border-b border-border bg-card">
+        {/* Minimal header */}
+        <div className="flex items-center justify-between px-4 py-2 border-b border-border/50">
           <div className="flex items-center gap-2">
             {isMobile && (
               <Sheet open={sidebarOpen} onOpenChange={setSidebarOpen}>
                 <SheetTrigger asChild>
-                  <Button variant="ghost" size="icon" className="md:hidden">
+                  <Button variant="ghost" size="icon" className="md:hidden h-8 w-8">
                     <History className="w-4 h-4" />
                   </Button>
                 </SheetTrigger>
@@ -103,89 +101,60 @@ export function SupportChatContainer() {
                 </SheetContent>
               </Sheet>
             )}
-            <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
-              <HandHeart className="w-4 h-4 text-primary" />
-            </div>
-            <div>
-              <h3 className="text-sm font-medium">Talk It Through</h3>
-              <p className="text-xs text-muted-foreground">Here to listen & help</p>
-            </div>
+            <span className="text-sm font-medium">TheraLink</span>
           </div>
-          {messages.length > 0 && (
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={startNewChat}
-              className="text-muted-foreground hover:text-foreground text-xs"
-            >
-              New Chat
-            </Button>
-          )}
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={startNewChat}
+            className="h-8 w-8"
+          >
+            <Plus className="w-4 h-4" />
+          </Button>
         </div>
 
         {/* Messages area */}
-        <ScrollArea className="flex-1 p-4" ref={scrollRef}>
+        <ScrollArea className="flex-1" ref={scrollRef}>
           <AnimatePresence mode="popLayout">
             {messages.length === 0 ? (
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                className="flex flex-col items-center justify-center h-full min-h-[300px] text-center px-4"
+                className="flex flex-col items-center justify-center h-full min-h-[400px] text-center px-4"
               >
-                {/* Warm gradient background */}
-                <div className="relative mb-6">
-                  <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-accent/10 to-transparent rounded-full blur-2xl scale-150" />
-                  <div className="relative w-20 h-20 rounded-full bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center border border-primary/10">
-                    <HandHeart className="w-9 h-9 text-primary" />
+                {/* Large sparkle icon */}
+                <div className="relative mb-8">
+                  <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-accent/10 to-transparent rounded-full blur-3xl scale-150" />
+                  <div className="relative w-16 h-16 rounded-full bg-gradient-to-br from-primary/10 to-accent/10 flex items-center justify-center">
+                    <Sparkles className="w-8 h-8 text-primary" />
                   </div>
                 </div>
                 
-                <h3 className="text-xl font-medium mb-2 text-foreground">
-                  I'm here for you
-                </h3>
-                <p className="text-sm text-muted-foreground mb-6 max-w-xs">
-                  Share what you're going through. I'll listen first, then help you find what works.
-                </p>
+                <h2 className="text-2xl font-medium mb-8 text-foreground">
+                  How can I help you today?
+                </h2>
                 
-                <div className="flex flex-wrap gap-2 justify-center max-w-sm">
+                {/* Suggestion grid */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl w-full">
                   {WELCOME_SUGGESTIONS.map((suggestion) => (
-                    <Button
+                    <button
                       key={suggestion}
-                      variant="outline"
-                      size="sm"
                       onClick={() => handleSuggestionClick(suggestion)}
-                      className="text-xs rounded-full bg-background hover:bg-accent"
+                      className="text-left p-4 rounded-xl border border-border bg-card hover:bg-accent/50 transition-colors text-sm text-foreground"
                     >
                       {suggestion}
-                    </Button>
+                    </button>
                   ))}
                 </div>
-
-                {conversations.length > 0 && (
-                  <p className="text-[10px] text-muted-foreground mt-6">
-                    {isMobile ? 'Tap history to see past conversations' : 'See past conversations in the sidebar'}
-                  </p>
-                )}
-
-                <p className="text-[10px] text-muted-foreground mt-4 max-w-xs opacity-70">
-                  A supportive tool, not therapy. In crisis? Call 988.
-                </p>
               </motion.div>
             ) : (
-              <div className="space-y-4">
+              <div className="py-4">
                 {messages.map((message, index) => (
                   <ChatMessage key={message.id || index} message={message} />
                 ))}
                 
                 {isLoading && lastMessage?.role === 'user' && (
                   <TypingIndicator />
-                )}
-
-                {showQuickReplies && (
-                  <QuickReplies 
-                    onSelect={sendMessage} 
-                    disabled={isLoading} 
-                  />
                 )}
               </div>
             )}
@@ -196,7 +165,7 @@ export function SupportChatContainer() {
         <ChatInput 
           onSend={sendMessage} 
           isLoading={isLoading}
-          placeholder="Share what's on your mind..."
+          placeholder="Message TheraLink..."
         />
       </div>
     </div>

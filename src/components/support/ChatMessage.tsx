@@ -1,6 +1,9 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { User, Heart } from 'lucide-react';
+import { User, Sparkles, Copy, Check } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { Button } from '@/components/ui/button';
+import ReactMarkdown from 'react-markdown';
 import type { Message } from '@/hooks/useSupportChat';
 
 interface ChatMessageProps {
@@ -9,6 +12,13 @@ interface ChatMessageProps {
 
 export function ChatMessage({ message }: ChatMessageProps) {
   const isUser = message.role === 'user';
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = async () => {
+    await navigator.clipboard.writeText(message.content);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
 
   return (
     <motion.div
@@ -16,46 +26,103 @@ export function ChatMessage({ message }: ChatMessageProps) {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3 }}
       className={cn(
-        "flex gap-3",
-        isUser ? "flex-row-reverse" : "flex-row"
+        "group py-4 px-4 -mx-4 hover:bg-muted/30 transition-colors rounded-lg",
+        isUser ? "bg-transparent" : "bg-transparent"
       )}
     >
-      {/* Avatar */}
-      <div 
-        className={cn(
-          "flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center",
-          isUser 
-            ? "bg-primary text-primary-foreground" 
-            : "bg-muted/50 text-muted-foreground"
-        )}
-      >
-        {isUser ? (
-          <User className="w-4 h-4" />
-        ) : (
-          <Heart className="w-4 h-4" />
-        )}
-      </div>
-
-      {/* Message bubble */}
-      <div
-        className={cn(
-          "max-w-[80%] rounded-2xl px-4 py-3",
-          isUser 
-            ? "bg-primary text-primary-foreground rounded-tr-sm" 
-            : "bg-card border border-border rounded-tl-sm"
-        )}
-      >
-        <p className="text-sm leading-relaxed whitespace-pre-wrap">
-          {message.content}
-        </p>
-        <span 
+      <div className="flex gap-4 max-w-3xl mx-auto">
+        {/* Avatar */}
+        <div 
           className={cn(
-            "text-[10px] mt-1 block",
-            isUser ? "text-primary-foreground/60" : "text-muted-foreground"
+            "flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center mt-1",
+            isUser 
+              ? "bg-primary text-primary-foreground" 
+              : "bg-gradient-to-br from-primary/20 to-accent/20 border border-primary/20"
           )}
         >
-          {message.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-        </span>
+          {isUser ? (
+            <User className="w-4 h-4" />
+          ) : (
+            <Sparkles className="w-4 h-4 text-primary" />
+          )}
+        </div>
+
+        {/* Message content */}
+        <div className="flex-1 min-w-0">
+          <div className="flex items-center gap-2 mb-1">
+            <span className="text-sm font-semibold text-foreground">
+              {isUser ? 'You' : 'TheraLink'}
+            </span>
+          </div>
+          
+          {isUser ? (
+            <p className="text-sm leading-relaxed text-foreground whitespace-pre-wrap">
+              {message.content}
+            </p>
+          ) : (
+            <div className="prose prose-sm dark:prose-invert max-w-none text-foreground">
+              <ReactMarkdown
+                components={{
+                  p: ({ children }) => <p className="mb-3 last:mb-0 leading-relaxed">{children}</p>,
+                  ul: ({ children }) => <ul className="mb-3 ml-4 list-disc space-y-1">{children}</ul>,
+                  ol: ({ children }) => <ol className="mb-3 ml-4 list-decimal space-y-1">{children}</ol>,
+                  li: ({ children }) => <li className="leading-relaxed">{children}</li>,
+                  strong: ({ children }) => <strong className="font-semibold text-foreground">{children}</strong>,
+                  h1: ({ children }) => <h1 className="text-lg font-bold mb-2 mt-4 first:mt-0">{children}</h1>,
+                  h2: ({ children }) => <h2 className="text-base font-bold mb-2 mt-3 first:mt-0">{children}</h2>,
+                  h3: ({ children }) => <h3 className="text-sm font-bold mb-1 mt-2 first:mt-0">{children}</h3>,
+                  code: ({ children, className }) => {
+                    const isBlock = className?.includes('language-');
+                    if (isBlock) {
+                      return (
+                        <code className="block bg-muted p-3 rounded-lg text-xs overflow-x-auto my-2">
+                          {children}
+                        </code>
+                      );
+                    }
+                    return (
+                      <code className="bg-muted px-1.5 py-0.5 rounded text-xs">
+                        {children}
+                      </code>
+                    );
+                  },
+                  pre: ({ children }) => <>{children}</>,
+                  blockquote: ({ children }) => (
+                    <blockquote className="border-l-2 border-primary/30 pl-4 italic my-2 text-muted-foreground">
+                      {children}
+                    </blockquote>
+                  ),
+                }}
+              >
+                {message.content}
+              </ReactMarkdown>
+            </div>
+          )}
+
+          {/* Copy button for AI messages */}
+          {!isUser && (
+            <div className="mt-2 opacity-0 group-hover:opacity-100 transition-opacity">
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={handleCopy}
+                className="h-7 px-2 text-xs text-muted-foreground hover:text-foreground"
+              >
+                {copied ? (
+                  <>
+                    <Check className="w-3 h-3 mr-1" />
+                    Copied
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-3 h-3 mr-1" />
+                    Copy
+                  </>
+                )}
+              </Button>
+            </div>
+          )}
+        </div>
       </div>
     </motion.div>
   );
