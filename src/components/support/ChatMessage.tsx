@@ -30,20 +30,20 @@ export function ChatMessage({ message }: ChatMessageProps) {
         isUser ? "bg-transparent" : "bg-transparent"
       )}
     >
-      <div className="flex gap-4 max-w-3xl mx-auto">
+      <div className="flex gap-3 max-w-2xl mx-auto">
         {/* Avatar */}
         <div 
           className={cn(
-            "flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center mt-1",
+            "flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center mt-0.5",
             isUser 
               ? "bg-primary text-primary-foreground" 
               : "bg-gradient-to-br from-primary/20 to-accent/20 border border-primary/20"
           )}
         >
           {isUser ? (
-            <User className="w-4 h-4" />
+            <User className="w-3 h-3" />
           ) : (
-            <Sparkles className="w-4 h-4 text-primary" />
+            <Sparkles className="w-3 h-3 text-primary" />
           )}
         </div>
 
