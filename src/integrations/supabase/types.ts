@@ -1516,6 +1516,24 @@ export type Database = {
       }
     }
     Functions: {
+      admin_view_user_checkins: {
+        Args: { _reason: string; _user_id: string }
+        Returns: {
+          created_at: string | null
+          feeling_tags: string[] | null
+          id: string
+          mood_int: number
+          reflection_text: string | null
+          stress_int: number
+          user_id: string
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "check_ins"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
       get_circle_meeting_link: { Args: { _circle_id: string }; Returns: string }
       get_circle_member_counts: {
         Args: never
