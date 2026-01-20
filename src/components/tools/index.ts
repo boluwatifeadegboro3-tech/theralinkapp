@@ -12,3 +12,6 @@ export * from './overthinking';
 
 // Relationships track tools
 export * from './relationships';
+
+// Self-worth track tools
+export * from './self-worth';

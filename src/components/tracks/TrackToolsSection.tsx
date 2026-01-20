@@ -6,8 +6,9 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/component
 import { ExposureLadder, ThoughtChallenger, WorryTimeScheduler } from '@/components/tools/anxiety';
 import { BurnoutDiagnostic, EnergyAudit } from '@/components/tools/burnout';
 import { BehavioralActivationLog } from '@/components/tools/depression';
-import { RuminationTimer } from '@/components/tools/overthinking';
-import { BoundaryBuilder } from '@/components/tools/relationships';
+import { RuminationTimer, WorryTree } from '@/components/tools/overthinking';
+import { BoundaryBuilder, CommunicationTemplates } from '@/components/tools/relationships';
+import { InnerCriticTranslator } from '@/components/tools/self-worth';
 
 interface TrackToolsSectionProps {
   trackName: string;
@@ -41,6 +42,7 @@ const getToolsForTrack = (trackName: string): { id: string; name: string; compon
   
   if (lowerName.includes('overthinking') || lowerName.includes('rumination')) {
     return [
+      { id: 'worry-tree', name: 'Worry Tree', component: <WorryTree /> },
       { id: 'rumination-timer', name: 'Rumination Timer', component: <RuminationTimer /> },
       { id: 'thought-challenger', name: 'Thought Challenger', component: <ThoughtChallenger /> },
     ];
@@ -55,7 +57,15 @@ const getToolsForTrack = (trackName: string): { id: string; name: string; compon
   
   if (lowerName.includes('relationship') || lowerName.includes('conflict')) {
     return [
+      { id: 'communication-templates', name: 'Communication Templates', component: <CommunicationTemplates /> },
       { id: 'boundary-builder', name: 'Boundary Builder', component: <BoundaryBuilder /> },
+    ];
+  }
+  
+  if (lowerName.includes('self-worth') || lowerName.includes('confidence') || lowerName.includes('self-esteem')) {
+    return [
+      { id: 'inner-critic-translator', name: 'Inner Critic Translator', component: <InnerCriticTranslator /> },
+      { id: 'thought-challenger', name: 'Thought Challenger', component: <ThoughtChallenger /> },
     ];
   }
   
