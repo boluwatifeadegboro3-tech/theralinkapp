@@ -1,9 +1,8 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { X, Volume2, VolumeX } from 'lucide-react';
+import { X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { motion, AnimatePresence } from 'framer-motion';
-import { AmbientSoundPlayer } from '@/components/emergency';
 
 type SequenceType = 'breathing' | 'grounding' | 'body-scan';
 
@@ -59,7 +58,6 @@ export default function EmergencyCalm() {
   const [currentStep, setCurrentStep] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
   const [completed, setCompleted] = useState(false);
-  const [soundEnabled, setSoundEnabled] = useState(false);
   const [timeRemaining, setTimeRemaining] = useState(0);
 
   const sequence = selectedSequence ? SEQUENCES[selectedSequence] : null;
@@ -151,11 +149,6 @@ export default function EmergencyCalm() {
               <p className="text-sm text-muted-foreground">Release tension in 45 seconds</p>
             </button>
           </div>
-
-          {/* Ambient sounds for selection screen */}
-          <div className="mt-8">
-            <AmbientSoundPlayer compact />
-          </div>
         </div>
       </div>
     );
@@ -197,11 +190,6 @@ export default function EmergencyCalm() {
               I'm Feeling Better
             </Button>
           </div>
-
-          {/* Ambient sounds for completed screen */}
-          <div className="mt-8">
-            <AmbientSoundPlayer compact />
-          </div>
         </div>
       </div>
     );
@@ -217,15 +205,6 @@ export default function EmergencyCalm() {
         aria-label="Exit"
       >
         <X className="h-6 w-6" />
-      </button>
-
-      {/* Sound toggle */}
-      <button
-        onClick={() => setSoundEnabled(!soundEnabled)}
-        className="absolute top-4 left-4 p-2 text-muted-foreground hover:text-foreground transition-colors z-10"
-        aria-label={soundEnabled ? 'Mute' : 'Unmute'}
-      >
-        {soundEnabled ? <Volume2 className="h-6 w-6" /> : <VolumeX className="h-6 w-6" />}
       </button>
 
       {/* Breathing animation circle */}
@@ -284,11 +263,6 @@ export default function EmergencyCalm() {
         {/* Timer */}
         <div className="text-4xl font-light text-muted-foreground">
           {timeRemaining}
-        </div>
-
-        {/* Ambient sounds for active screen */}
-        <div className="mt-8">
-          <AmbientSoundPlayer compact />
         </div>
       </div>
     </div>
