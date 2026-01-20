@@ -475,7 +475,7 @@ export default function Landing() {
               <p className="text-muted-foreground mb-6">
                 Just start. See how it feels. Decide from there.
               </p>
-              <Link to="/auth?mode=signup">
+              <Link to="/questionnaire">
                 <Button variant="hero" size="xl">
                   Get started
                   <ArrowRight className="h-5 w-5" />
@@ -505,15 +505,6 @@ export default function Landing() {
           <div className="flex items-center gap-2">
             <TheralinkLogo size="sm" />
             <span className="text-lg font-bold text-foreground">THERALINK</span>
-          </div>
-          
-          <div className="flex items-center gap-2">
-            <Link to="/auth">
-              <Button variant="ghost" size="sm">Log in</Button>
-            </Link>
-            <Link to="/auth?mode=signup">
-              <Button variant="hero" size="sm">Sign up</Button>
-            </Link>
           </div>
         </div>
       </header>
@@ -574,7 +565,7 @@ export default function Landing() {
 
             {/* Next Button */}
             {currentSlide === totalSlides - 1 ? (
-              <Link to="/auth?mode=signup">
+              <Link to="/questionnaire">
                 <Button variant="hero" size="sm" className="w-20">
                   Start
                   <ArrowRight className="h-4 w-4 ml-1" />

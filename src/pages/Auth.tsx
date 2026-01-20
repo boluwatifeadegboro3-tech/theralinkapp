@@ -60,7 +60,7 @@ export default function Auth() {
   const [errors, setErrors] = useState<{ email?: string; password?: string; confirmPassword?: string }>({});
   
   // Questionnaire state
-  const [showQuestionnaire, setShowQuestionnaire] = useState(true);
+  const [showQuestionnaire, setShowQuestionnaire] = useState(false);
   const [questionnaireResponses, setQuestionnaireResponses] = useState<QuestionnaireResponses | null>(null);
   
   const { signIn, signUp, user, loading: authLoading } = useAuth();
@@ -354,38 +354,6 @@ export default function Auth() {
     );
   }
 
-  // Show questionnaire before signup form
-  if (mode === 'signup' && showQuestionnaire) {
-    return (
-      <div className="min-h-screen flex flex-col bg-background">
-        <DisclaimerBanner />
-        
-        <div className="flex-1 flex items-center justify-center p-4">
-          <div className="w-full max-w-lg">
-            <Link to="/" className="flex items-center justify-center gap-2 mb-8">
-              <TheralinkLogo size="lg" />
-              <span className="text-2xl font-bold text-foreground">THERALINK</span>
-            </Link>
-
-            <PreSignupQuestionnaire
-              onComplete={handleQuestionnaireComplete}
-              onGetHelp={handleGetHelp}
-            />
-
-            <div className="mt-6 text-center">
-              <button
-                type="button"
-                onClick={() => handleModeChange('login')}
-                className="text-sm text-muted-foreground hover:text-primary transition-colors"
-              >
-                Already have an account? Log in
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
