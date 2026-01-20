@@ -69,6 +69,51 @@ const getToolsForTrack = (trackName: string): { id: string; name: string; compon
     ];
   }
   
+  // Emotional Regulation
+  if (lowerName.includes('emotional regulation') || lowerName.includes('emotion')) {
+    return [
+      { id: 'thought-challenger', name: 'Thought Challenger', component: <ThoughtChallenger /> },
+      { id: 'rumination-timer', name: 'Rumination Timer', component: <RuminationTimer /> },
+      { id: 'worry-tree', name: 'Worry Tree', component: <WorryTree /> },
+    ];
+  }
+  
+  // Loneliness & Social Confidence
+  if (lowerName.includes('loneliness') || lowerName.includes('social')) {
+    return [
+      { id: 'inner-critic-translator', name: 'Inner Critic Translator', component: <InnerCriticTranslator /> },
+      { id: 'thought-challenger', name: 'Thought Challenger', component: <ThoughtChallenger /> },
+      { id: 'communication-templates', name: 'Communication Templates', component: <CommunicationTemplates /> },
+    ];
+  }
+  
+  // Focus, Discipline & Mental Clarity
+  if (lowerName.includes('focus') || lowerName.includes('discipline') || lowerName.includes('clarity')) {
+    return [
+      { id: 'rumination-timer', name: 'Rumination Timer', component: <RuminationTimer /> },
+      { id: 'worry-time', name: 'Worry Time Scheduler', component: <WorryTimeScheduler /> },
+      { id: 'energy-audit', name: 'Energy Audit', component: <EnergyAudit /> },
+    ];
+  }
+  
+  // Life Transitions & Uncertainty
+  if (lowerName.includes('transition') || lowerName.includes('uncertainty') || lowerName.includes('change')) {
+    return [
+      { id: 'worry-tree', name: 'Worry Tree', component: <WorryTree /> },
+      { id: 'thought-challenger', name: 'Thought Challenger', component: <ThoughtChallenger /> },
+      { id: 'energy-audit', name: 'Energy Audit', component: <EnergyAudit /> },
+    ];
+  }
+  
+  // Addiction Recovery
+  if (lowerName.includes('addiction') || lowerName.includes('regaining control') || lowerName.includes('habit')) {
+    return [
+      { id: 'behavioral-activation', name: 'Behavioral Activation Log', component: <BehavioralActivationLog /> },
+      { id: 'rumination-timer', name: 'Rumination Timer', component: <RuminationTimer /> },
+      { id: 'thought-challenger', name: 'Thought Challenger', component: <ThoughtChallenger /> },
+    ];
+  }
+  
   // Default - no specialized tools yet
   return [];
 };
