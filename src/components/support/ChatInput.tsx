@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { Send, Mic, MicOff } from 'lucide-react';
+import { ArrowUp, Mic, MicOff } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils';
@@ -73,63 +73,81 @@ export function ChatInput({ onSend, isLoading, placeholder }: ChatInputProps) {
     const textarea = textareaRef.current;
     if (textarea) {
       textarea.style.height = 'auto';
-      textarea.style.height = `${Math.min(textarea.scrollHeight, 120)}px`;
+      textarea.style.height = `${Math.min(textarea.scrollHeight, 200)}px`;
     }
   }, [input]);
 
   return (
-    <div 
-      className={cn(
-        "flex items-end gap-2 p-4 border-t bg-background transition-all duration-300",
-        isFocused 
-          ? "border-primary/30 shadow-[0_-4px_20px_-8px_hsl(var(--primary)/0.15)]" 
-          : "border-border"
-      )}
-    >
-      <div className="relative flex-1">
-        <Textarea
-          ref={textareaRef}
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          onKeyDown={handleKeyDown}
-          onFocus={() => setIsFocused(true)}
-          onBlur={() => setIsFocused(false)}
-          placeholder={placeholder || "Share what's on your mind..."}
+    <div className="border-t border-border bg-background p-4">
+      <div className="max-w-3xl mx-auto">
+        {/* Input container - ChatGPT style pill */}
+        <div 
           className={cn(
-            "min-h-[44px] max-h-[120px] resize-none rounded-xl pr-10 transition-shadow duration-300",
-            isFocused && "ring-2 ring-primary/20"
+            "relative flex items-end gap-2 rounded-2xl border bg-muted/50 px-4 py-3 transition-all duration-200",
+            isFocused 
+              ? "border-primary/50 shadow-sm ring-1 ring-primary/20" 
+              : "border-border"
           )}
-          disabled={isLoading}
-          rows={1}
-        />
-        {supportsVoice && (
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            onClick={toggleVoice}
-            disabled={isLoading}
+        >
+          {/* Voice button */}
+          {supportsVoice && (
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              onClick={toggleVoice}
+              disabled={isLoading}
+              className={cn(
+                "h-8 w-8 flex-shrink-0 rounded-full",
+                isListening && "text-primary bg-primary/10"
+              )}
+            >
+              {isListening ? (
+                <MicOff className="w-4 h-4" />
+              ) : (
+                <Mic className="w-4 h-4 text-muted-foreground" />
+              )}
+            </Button>
+          )}
+
+          {/* Textarea */}
+          <Textarea
+            ref={textareaRef}
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            onKeyDown={handleKeyDown}
+            onFocus={() => setIsFocused(true)}
+            onBlur={() => setIsFocused(false)}
+            placeholder={placeholder || "Message TheraLink..."}
             className={cn(
-              "absolute right-1 bottom-1 h-8 w-8",
-              isListening && "text-primary bg-primary/10"
+              "flex-1 min-h-[24px] max-h-[200px] resize-none border-0 bg-transparent p-0 text-sm",
+              "focus-visible:ring-0 focus-visible:ring-offset-0 placeholder:text-muted-foreground/70"
+            )}
+            disabled={isLoading}
+            rows={1}
+          />
+
+          {/* Send button */}
+          <Button
+            size="icon"
+            onClick={handleSubmit}
+            disabled={!input.trim() || isLoading}
+            className={cn(
+              "flex-shrink-0 rounded-full h-8 w-8 transition-all",
+              input.trim() 
+                ? "bg-primary text-primary-foreground" 
+                : "bg-muted-foreground/20 text-muted-foreground"
             )}
           >
-            {isListening ? (
-              <MicOff className="w-4 h-4" />
-            ) : (
-              <Mic className="w-4 h-4 text-muted-foreground" />
-            )}
+            <ArrowUp className="w-4 h-4" />
           </Button>
-        )}
+        </div>
+
+        {/* Disclaimer */}
+        <p className="text-[11px] text-muted-foreground text-center mt-2">
+          TheraLink can make mistakes. Not a substitute for professional care.
+        </p>
       </div>
-      <Button
-        size="icon"
-        onClick={handleSubmit}
-        disabled={!input.trim() || isLoading}
-        className="flex-shrink-0 rounded-xl h-11 w-11"
-      >
-        <Send className="w-4 h-4" />
-      </Button>
     </div>
   );
 }

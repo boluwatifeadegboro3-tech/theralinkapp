@@ -27,46 +27,29 @@ export default function SupportChat() {
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
-      {/* Top navigation */}
-      <header className="sticky top-0 z-10 bg-background/95 backdrop-blur border-b border-border">
-        <div className="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between">
-          <Button variant="ghost" size="sm" asChild>
+      {/* Minimal top navigation */}
+      <header className="border-b border-border/50 bg-background">
+        <div className="max-w-6xl mx-auto px-4 py-2 flex items-center justify-between">
+          <Button variant="ghost" size="sm" asChild className="h-8">
             <Link to="/dashboard">
               <ArrowLeft className="w-4 h-4 mr-2" />
-              Dashboard
+              Back
             </Link>
           </Button>
           
-          <Button variant="outline" size="sm" asChild>
+          <Button variant="ghost" size="sm" asChild className="h-8 text-muted-foreground">
             <Link to="/get-help">
-              <Shield className="w-4 h-4 mr-2" />
-              Crisis Resources
+              <Shield className="w-4 h-4 mr-1" />
+              Crisis
             </Link>
           </Button>
         </div>
       </header>
 
-      {/* Main chat area */}
-      <main className="flex-1 max-w-3xl mx-auto w-full px-4 py-6">
-        <div className="mb-6">
-          <h1 className="text-2xl font-semibold mb-1">Talk It Through</h1>
-          <p className="text-muted-foreground text-sm">
-            Share what's on your mind. I'm here to help you process and cope.
-          </p>
-        </div>
-
+      {/* Main chat area - full height */}
+      <main className="flex-1 max-w-6xl mx-auto w-full">
         <SupportChatContainer />
       </main>
-
-      {/* Footer disclaimer */}
-      <footer className="border-t border-border bg-muted/30">
-        <div className="max-w-3xl mx-auto px-4 py-3">
-          <p className="text-[11px] text-muted-foreground text-center">
-            This supportive companion is not a replacement for professional mental health care. 
-            If you're experiencing a crisis, please contact a mental health professional or call 988.
-          </p>
-        </div>
-      </footer>
     </div>
   );
 }
