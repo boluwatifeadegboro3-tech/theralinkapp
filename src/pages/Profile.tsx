@@ -24,6 +24,7 @@ import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
+import { ProgressReportGenerator } from '@/components/reports/ProgressReportGenerator';
 
 interface UserPreferences {
   theme: string;
@@ -318,6 +319,9 @@ export default function Profile() {
               </CardContent>
             </Card>
           )}
+
+          {/* Progress Report Generator */}
+          <ProgressReportGenerator userName={nickname || 'User'} />
 
           {/* Save Button */}
           <Button 
