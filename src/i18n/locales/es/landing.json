@@ -1,0 +1,121 @@
+{
+  "hero": {
+    "tagline": "THERALINK",
+    "headline": "Recupera Tu Vida",
+    "subheadline": "Herramientas basadas en evidencia para superar la ansiedad, depresión y agotamiento.",
+    "cta": "Comienza Gratis",
+    "loginCta": "Tengo una Cuenta"
+  },
+  "problem": {
+    "title": "No Estás Roto",
+    "subtitle": "Solo Estás Abrumado",
+    "description": "La vida nos presenta muchos desafíos. A veces se siente como demasiado.",
+    "painPoints": {
+      "anxiety": "Preocupación constante que no para",
+      "depression": "Sentirse atascado sin poder avanzar",
+      "burnout": "Agotado pero sin poder descansar",
+      "relationships": "Dificultad para conectar con otros",
+      "selfWorth": "Nunca sentirse suficiente",
+      "overthinking": "Mente acelerada con '¿y si...?'"
+    }
+  },
+  "triedMethods": {
+    "title": "Ya Has Intentado...",
+    "items": [
+      "Libros de autoayuda que acumulan polvo",
+      "Apps de meditación que te causaron más ansiedad",
+      "Listas de espera de terapia de meses",
+      "Amigos bien intencionados que no entienden",
+      "Seguir adelante y fingir que estás bien"
+    ]
+  },
+  "whatIs": {
+    "title": "¿Qué Es THERALINK?",
+    "description": "Un compañero guiado de salud mental que te acompaña en tu viaje—ya sea que estés en terapia, esperando una, o simplemente buscando apoyo diario.",
+    "notList": {
+      "title": "THERALINK No Es",
+      "items": [
+        "Un reemplazo de la terapia profesional",
+        "Soluciones rápidas o mágicas",
+        "Consejos genéricos para todos",
+        "Otra app de meditación"
+      ]
+    }
+  },
+  "howItWorks": {
+    "title": "Cómo Funciona",
+    "steps": {
+      "checkin": {
+        "title": "Registro Diario",
+        "description": "Registra tu estado de ánimo y estrés en segundos"
+      },
+      "tracks": {
+        "title": "Guías Estructuradas",
+        "description": "Módulos basados en evidencia para tus desafíos específicos"
+      },
+      "skills": {
+        "title": "Desarrollo de Habilidades",
+        "description": "Aprende técnicas prácticas que puedes usar en cualquier lugar"
+      },
+      "circles": {
+        "title": "Apoyo Entre Pares",
+        "description": "Conecta con otros que entienden"
+      }
+    }
+  },
+  "tracks": {
+    "title": "Guías Estructuradas",
+    "subtitle": "Elige tu área de enfoque",
+    "items": {
+      "anxiety": "Manejando la Ansiedad",
+      "depression": "Superando la Depresión",
+      "burnout": "Recuperación del Agotamiento",
+      "relationships": "Construyendo Mejores Relaciones",
+      "selfWorth": "Desarrollando Autoestima",
+      "overthinking": "Calmando el Pensamiento Excesivo"
+    }
+  },
+  "benefits": {
+    "title": "Lo Que Obtendrás",
+    "items": [
+      "Técnicas basadas en evidencia de TCC, TDC y ACT",
+      "Prácticas diarias que se ajustan a tu horario",
+      "Seguimiento de progreso para ver tu crecimiento",
+      "Apoyo comunitario de personas en viajes similares",
+      "Herramientas para momentos de crisis cuando más las necesitas"
+    ]
+  },
+  "whoItsFor": {
+    "title": "¿Para Quién Es Esto?",
+    "items": [
+      "Personas esperando que comience su terapia",
+      "Quienes quieren apoyo extra entre sesiones",
+      "Cualquiera listo para tomar control de su salud mental",
+      "Personas que han probado otras apps sin éxito"
+    ]
+  },
+  "promise": {
+    "title": "Nuestra Promesa",
+    "willNot": {
+      "title": "No Vamos A",
+      "items": [
+        "Pretender que podemos arreglar todo",
+        "Apresurarte o establecer expectativas irreales",
+        "Avergonzarte por tener dificultades"
+      ]
+    },
+    "willDo": {
+      "title": "Sí Vamos A",
+      "items": [
+        "Encontrarte donde estás",
+        "Proporcionar herramientas que realmente funcionan",
+        "Apoyarte a tu propio ritmo"
+      ]
+    }
+  },
+  "finalCta": {
+    "title": "¿Listo Para Empezar?",
+    "subtitle": "Da el primer paso hoy.",
+    "button": "Comienza Tu Viaje"
+  }
+}

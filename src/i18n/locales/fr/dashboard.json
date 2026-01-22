@@ -1,0 +1,57 @@
+{
+  "greeting": {
+    "morning": "Bonjour",
+    "afternoon": "Bon après-midi",
+    "evening": "Bonsoir"
+  },
+  "status": {
+    "checkedIn": "Vous avez fait votre bilan aujourd'hui. Voici vos progrès.",
+    "notCheckedIn": "Commencez votre journée avec un bilan rapide."
+  },
+  "riskWarning": {
+    "title": "Vous Nous Importez",
+    "message": "D'après vos réponses récentes, nous voulons nous assurer que vous avez du soutien. Veuillez consulter nos ressources ou parler à quelqu'un en qui vous avez confiance."
+  },
+  "checkIn": {
+    "title": "Bilan Quotidien",
+    "description": "Comment vous sentez-vous aujourd'hui?",
+    "button": "Faire Mon Bilan"
+  },
+  "continueTrack": {
+    "title": "Continuez Votre Parcours",
+    "progress": "{{percent}}% complété",
+    "nextModule": "Suivant: {{title}}",
+    "button": "Continuer"
+  },
+  "aiSupport": {
+    "title": "Support IA",
+    "description": "Obtenez des conseils personnalisés à tout moment",
+    "button": "Discuter Maintenant"
+  },
+  "weeklyProgress": {
+    "title": "Progrès Hebdomadaire",
+    "checkIns": "Bilans",
+    "modules": "Modules",
+    "skills": "Compétences"
+  },
+  "trends": {
+    "title": "Vos Tendances",
+    "mood": "Humeur",
+    "stress": "Stress",
+    "noData": "Complétez des bilans pour voir vos tendances"
+  },
+  "tracks": {
+    "title": "Parcours Guidés",
+    "viewAll": "Voir Tout",
+    "recommended": "Recommandé pour vous"
+  },
+  "circles": {
+    "title": "Cercles de Pairs",
+    "description": "Connectez-vous avec des communautés de soutien",
+    "viewAll": "Voir les Cercles"
+  },
+  "achievements": {
+    "title": "Vos Réussites",
+    "viewAll": "Voir Tout"
+  }
+}

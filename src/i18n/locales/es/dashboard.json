@@ -1,0 +1,57 @@
+{
+  "greeting": {
+    "morning": "Buenos días",
+    "afternoon": "Buenas tardes",
+    "evening": "Buenas noches"
+  },
+  "status": {
+    "checkedIn": "Ya hiciste tu registro hoy. Aquí está tu progreso.",
+    "notCheckedIn": "Comienza tu día con un registro rápido."
+  },
+  "riskWarning": {
+    "title": "Nos Importas",
+    "message": "Basándonos en tus respuestas recientes, queremos asegurarnos de que tengas apoyo. Por favor revisa nuestros recursos o habla con alguien de confianza."
+  },
+  "checkIn": {
+    "title": "Registro Diario",
+    "description": "¿Cómo te sientes hoy?",
+    "button": "Registrarme Ahora"
+  },
+  "continueTrack": {
+    "title": "Continúa Tu Viaje",
+    "progress": "{{percent}}% completado",
+    "nextModule": "Siguiente: {{title}}",
+    "button": "Continuar"
+  },
+  "aiSupport": {
+    "title": "Soporte IA",
+    "description": "Obtén orientación personalizada en cualquier momento",
+    "button": "Chatear Ahora"
+  },
+  "weeklyProgress": {
+    "title": "Progreso Semanal",
+    "checkIns": "Registros",
+    "modules": "Módulos",
+    "skills": "Habilidades"
+  },
+  "trends": {
+    "title": "Tus Tendencias",
+    "mood": "Ánimo",
+    "stress": "Estrés",
+    "noData": "Completa registros para ver tus tendencias"
+  },
+  "tracks": {
+    "title": "Guías Estructuradas",
+    "viewAll": "Ver Todas",
+    "recommended": "Recomendado para ti"
+  },
+  "circles": {
+    "title": "Círculos de Pares",
+    "description": "Conecta con comunidades de apoyo",
+    "viewAll": "Ver Círculos"
+  },
+  "achievements": {
+    "title": "Tus Logros",
+    "viewAll": "Ver Todos"
+  }
+}

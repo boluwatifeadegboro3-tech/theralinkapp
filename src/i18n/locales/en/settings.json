@@ -1,0 +1,71 @@
+{
+  "title": "Settings",
+  "save": "Save Changes",
+  "saving": "Saving...",
+  "saved": "Changes saved successfully",
+  "profile": {
+    "title": "Your Profile",
+    "email": "Email",
+    "nickname": "Nickname",
+    "nicknamePlaceholder": "How should we greet you?",
+    "memberSince": "Member since {{date}}",
+    "stats": {
+      "checkIns": "Check-ins",
+      "modules": "Modules",
+      "circles": "Circles"
+    }
+  },
+  "goals": {
+    "title": "Goal Settings",
+    "description": "Update your focus areas and goals"
+  },
+  "location": {
+    "title": "Location & Timezone",
+    "country": "Country",
+    "timezone": "Timezone"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "description": "Manage how and when you receive notifications",
+    "checkInReminder": "Daily check-in reminder",
+    "checkInTime": "Reminder time",
+    "circleReminders": "Circle session reminders",
+    "weeklySummary": "Weekly progress summary",
+    "milestones": "Achievement notifications"
+  },
+  "appearance": {
+    "title": "Appearance",
+    "description": "Customize how THERALINK looks",
+    "theme": "Theme",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "themeSystem": "System",
+    "voice": "Voice",
+    "voiceDescription": "Choose a voice for read-aloud content"
+  },
+  "language": {
+    "title": "Language",
+    "description": "Choose your preferred language",
+    "current": "Current language",
+    "select": "Select language"
+  },
+  "circles": {
+    "title": "My Circles",
+    "description": "Manage your circle memberships"
+  },
+  "privacy": {
+    "title": "Privacy & Data",
+    "description": "Control your data and privacy settings"
+  },
+  "security": {
+    "title": "Security",
+    "description": "Password and account security",
+    "changePassword": "Change Password"
+  },
+  "dangerZone": {
+    "title": "Danger Zone",
+    "description": "Irreversible account actions",
+    "deleteAccount": "Delete Account",
+    "deleteWarning": "This action cannot be undone. All your data will be permanently deleted."
+  }
+}
