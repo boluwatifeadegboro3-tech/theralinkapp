@@ -510,6 +510,7 @@ export default function Landing() {
             <TheralinkLogo size="sm" />
             <span className="text-lg font-bold text-foreground">THERALINK</span>
           </div>
+          <LanguageSelector />
         </div>
       </header>
 

@@ -50,7 +50,7 @@ export function LanguageSelector({ variant = 'compact', className }: LanguageSel
       </DropdownMenuTrigger>
       <DropdownMenuContent 
         align="end" 
-        className="max-h-[300px] overflow-y-auto w-[200px]"
+        className="max-h-[300px] overflow-y-auto w-[200px] z-50 bg-popover border border-border shadow-lg"
       >
         {languages.map((lang) => (
           <DropdownMenuItem
