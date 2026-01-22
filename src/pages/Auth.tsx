@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams, Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { Mail, Lock, ArrowRight, Eye, EyeOff, ArrowLeft, CheckCircle } from 'lucide-react';
 import { Checkbox } from '@/components/ui/checkbox';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
@@ -10,6 +11,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
 import { DisclaimerBanner } from '@/components/DisclaimerBanner';
+import { LanguageSelector } from '@/components/LanguageSelector';
 import { supabase } from '@/integrations/supabase/client';
 import { z } from 'zod';
 import { PreSignupQuestionnaire } from '@/components/onboarding/PreSignupQuestionnaire';
@@ -50,6 +52,7 @@ const QUESTIONNAIRE_KEY = 'theralink_presignup_responses';
 
 export default function Auth() {
   usePageMeta(PAGE_META.auth);
+  const { t } = useTranslation('auth');
   const [searchParams] = useSearchParams();
   const [mode, setMode] = useState<AuthMode>(
     searchParams.get('mode') === 'signup' ? 'signup' : 'login'
@@ -132,9 +135,9 @@ export default function Auth() {
       if (error instanceof z.ZodError) {
         const fieldErrors: { email?: string; password?: string; confirmPassword?: string } = {};
         error.errors.forEach((err) => {
-          if (err.path[0] === 'email') fieldErrors.email = err.message;
-          if (err.path[0] === 'password') fieldErrors.password = err.message;
-          if (err.path[0] === 'confirmPassword') fieldErrors.confirmPassword = err.message;
+          if (err.path[0] === 'email') fieldErrors.email = t('errors.invalidEmail');
+          if (err.path[0] === 'password') fieldErrors.password = t('errors.passwordTooShort');
+          if (err.path[0] === 'confirmPassword') fieldErrors.confirmPassword = t('errors.passwordsMismatch');
         });
         setErrors(fieldErrors);
       }
@@ -183,15 +186,15 @@ export default function Auth() {
         
         if (error) {
           toast({
-            title: 'Error',
+            title: t('errors.generic'),
             description: error.message,
             variant: 'destructive',
           });
         } else {
           setPasswordUpdated(true);
           toast({
-            title: 'Password updated',
-            description: 'Your password has been successfully updated.',
+            title: t('updatePassword.success.title'),
+            description: t('updatePassword.success.message'),
           });
         }
       } else if (mode === 'reset') {
@@ -203,15 +206,15 @@ export default function Auth() {
 
         if (error) {
           toast({
-            title: 'Error',
+            title: t('errors.generic'),
             description: error.message,
             variant: 'destructive',
           });
         } else {
           setResetSent(true);
           toast({
-            title: 'Check your email',
-            description: 'We sent you a password reset link.',
+            title: t('reset.success.title'),
+            description: t('reset.success.message'),
           });
         }
       } else if (mode === 'signup') {
@@ -219,21 +222,21 @@ export default function Auth() {
         if (error) {
           if (error.message.includes('already registered')) {
             toast({
-              title: 'Account exists',
-              description: 'This email is already registered. Please log in instead.',
+              title: t('errors.emailInUse'),
+              description: t('errors.emailInUse'),
               variant: 'destructive',
             });
           } else {
             toast({
-              title: 'Sign up failed',
+              title: t('errors.generic'),
               description: error.message,
               variant: 'destructive',
             });
           }
         } else {
           toast({
-            title: 'Welcome to THERALINK',
-            description: 'Your account has been created successfully.',
+            title: t('signup.title'),
+            description: t('signup.subtitle'),
           });
           navigate('/onboarding');
         }
@@ -241,8 +244,8 @@ export default function Auth() {
         const { error } = await signIn(email, password);
         if (error) {
           toast({
-            title: 'Login failed',
-            description: 'Invalid email or password. Please try again.',
+            title: t('errors.invalidCredentials'),
+            description: t('errors.invalidCredentials'),
             variant: 'destructive',
           });
         } else {
@@ -283,7 +286,7 @@ export default function Auth() {
   if (authLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
-        <div className="animate-pulse text-muted-foreground">Loading...</div>
+        <div className="animate-pulse text-muted-foreground">{t('loading', { ns: 'common' })}</div>
       </div>
     );
   }
@@ -306,9 +309,9 @@ export default function Auth() {
                 <div className="w-16 h-16 rounded-full bg-success/10 flex items-center justify-center mx-auto mb-4">
                   <CheckCircle className="h-8 w-8 text-success" />
                 </div>
-                <CardTitle className="text-2xl">Password Updated</CardTitle>
+                <CardTitle className="text-2xl">{t('updatePassword.success.title')}</CardTitle>
                 <CardDescription>
-                  Your password has been successfully changed.
+                  {t('updatePassword.success.message')}
                 </CardDescription>
               </CardHeader>
               <CardContent>
@@ -317,7 +320,7 @@ export default function Auth() {
                   className="w-full" 
                   onClick={() => navigate('/dashboard')}
                 >
-                  Continue to Dashboard
+                  {t('continue', { ns: 'common', defaultValue: 'Continue to Dashboard' })}
                   <ArrowRight className="h-4 w-4" />
                 </Button>
               </CardContent>
@@ -346,14 +349,14 @@ export default function Auth() {
                 <div className="w-16 h-16 rounded-full bg-success/10 flex items-center justify-center mx-auto mb-4">
                   <Mail className="h-8 w-8 text-success" />
                 </div>
-                <CardTitle className="text-2xl">Check your email</CardTitle>
+                <CardTitle className="text-2xl">{t('reset.success.title')}</CardTitle>
                 <CardDescription>
-                  We've sent a password reset link to <strong>{email}</strong>
+                  {t('reset.success.message')}
                 </CardDescription>
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-muted-foreground text-center mb-6">
-                  Click the link in the email to reset your password. If you don't see it, check your spam folder.
+                  {t('reset.subtitle')}
                 </p>
                 <Button 
                   variant="outline" 
@@ -361,7 +364,7 @@ export default function Auth() {
                   onClick={() => handleModeChange('login')}
                 >
                   <ArrowLeft className="h-4 w-4 mr-2" />
-                  Back to login
+                  {t('reset.backToLogin')}
                 </Button>
               </CardContent>
             </Card>
@@ -376,6 +379,11 @@ export default function Auth() {
     <div className="min-h-screen flex flex-col bg-background">
       <DisclaimerBanner />
       
+      {/* Language selector header */}
+      <div className="absolute top-4 right-4 z-50">
+        <LanguageSelector />
+      </div>
+      
       <div className="flex-1 flex items-center justify-center p-4">
         <div className="w-full max-w-md">
           <Link to="/" className="flex items-center justify-center gap-2 mb-8">
@@ -387,22 +395,22 @@ export default function Auth() {
             <CardHeader className="text-center">
               <CardTitle className="text-2xl">
                 {mode === 'update-password'
-                  ? 'Set your new password'
+                  ? t('updatePassword.title')
                   : mode === 'reset' 
-                    ? 'Reset your password'
+                    ? t('reset.title')
                     : mode === 'signup' 
-                      ? 'Create your account' 
-                      : 'Welcome back'
+                      ? t('signup.title')
+                      : t('login.title')
                 }
               </CardTitle>
               <CardDescription>
                 {mode === 'update-password'
-                  ? 'Choose a strong password for your account'
+                  ? t('updatePassword.subtitle')
                   : mode === 'reset'
-                    ? "Enter your email and we'll send you a reset link"
+                    ? t('reset.subtitle')
                     : mode === 'signup' 
-                      ? 'Start your journey to better mental wellness'
-                      : 'Log in to continue your journey'
+                      ? t('signup.subtitle')
+                      : t('login.subtitle')
                 }
               </CardDescription>
             </CardHeader>
@@ -410,13 +418,13 @@ export default function Auth() {
               <form onSubmit={handleSubmit} className="space-y-4">
                 {mode !== 'update-password' && (
                   <div className="space-y-2">
-                    <Label htmlFor="email">Email</Label>
+                    <Label htmlFor="email">{t('login.email')}</Label>
                     <div className="relative">
                       <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                       <Input
                         id="email"
                         type="email"
-                        placeholder="you@example.com"
+                        placeholder={t('login.emailPlaceholder')}
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         className={`pl-10 ${errors.email ? 'border-destructive' : ''}`}
@@ -432,14 +440,14 @@ export default function Auth() {
                 {(mode === 'login' || mode === 'signup' || mode === 'update-password') && (
                   <div className="space-y-2">
                     <Label htmlFor="password">
-                      {mode === 'update-password' ? 'New Password' : 'Password'}
+                      {mode === 'update-password' ? t('updatePassword.password') : t('login.password')}
                     </Label>
                     <div className="relative">
                       <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                       <Input
                         id="password"
                         type={showPassword ? 'text' : 'password'}
-                        placeholder="••••••••"
+                        placeholder={t('login.passwordPlaceholder')}
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         className={`pl-10 pr-10 ${errors.password ? 'border-destructive' : ''}`}
@@ -461,13 +469,13 @@ export default function Auth() {
 
                 {mode === 'update-password' && (
                   <div className="space-y-2">
-                    <Label htmlFor="confirmPassword">Confirm New Password</Label>
+                    <Label htmlFor="confirmPassword">{t('updatePassword.confirmPassword')}</Label>
                     <div className="relative">
                       <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                       <Input
                         id="confirmPassword"
                         type={showPassword ? 'text' : 'password'}
-                        placeholder="••••••••"
+                        placeholder={t('updatePassword.confirmPasswordPlaceholder')}
                         value={confirmPassword}
                         onChange={(e) => setConfirmPassword(e.target.value)}
                         className={`pl-10 ${errors.confirmPassword ? 'border-destructive' : ''}`}
@@ -489,7 +497,7 @@ export default function Auth() {
                         onCheckedChange={(checked) => setRememberMe(checked === true)}
                       />
                       <Label htmlFor="remember-me" className="text-sm font-normal cursor-pointer">
-                        Remember me
+                        {t('login.rememberMe')}
                       </Label>
                     </div>
                     <button
@@ -497,7 +505,7 @@ export default function Auth() {
                       onClick={() => handleModeChange('reset')}
                       className="text-sm text-muted-foreground hover:text-primary transition-colors"
                     >
-                      Forgot password?
+                      {t('login.forgotPassword')}
                     </button>
                   </div>
                 )}
@@ -509,14 +517,14 @@ export default function Auth() {
                   disabled={loading}
                 >
                   {loading 
-                    ? 'Please wait...' 
+                    ? t('loading', { ns: 'common', defaultValue: 'Please wait...' })
                     : mode === 'update-password'
-                      ? 'Update Password'
+                      ? t('updatePassword.submit')
                       : mode === 'reset'
-                        ? 'Send Reset Link'
+                        ? t('reset.submit')
                         : mode === 'signup' 
-                          ? 'Create Account' 
-                          : 'Log In'
+                          ? t('signup.submit')
+                          : t('login.submit')
                   }
                   <ArrowRight className="h-4 w-4" />
                 </Button>
@@ -531,7 +539,7 @@ export default function Auth() {
                       className="text-sm text-muted-foreground hover:text-primary transition-colors"
                     >
                       <ArrowLeft className="h-4 w-4 inline mr-1" />
-                      Back to login
+                      {t('reset.backToLogin')}
                     </button>
                   ) : (
                     <button
@@ -540,8 +548,8 @@ export default function Auth() {
                       className="text-sm text-muted-foreground hover:text-primary transition-colors"
                     >
                       {mode === 'signup' 
-                        ? 'Already have an account? Log in'
-                        : "Don't have an account? Sign up"
+                        ? t('signup.hasAccount') + ' ' + t('signup.loginLink')
+                        : t('login.noAccount') + ' ' + t('login.signupLink')
                       }
                     </button>
                   )}
