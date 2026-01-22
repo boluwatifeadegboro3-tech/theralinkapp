@@ -19,6 +19,7 @@ import {
   DangerZone,
   GoalSettings
 } from '@/components/settings';
+import { LanguageSettings } from '@/components/settings/LanguageSettings';
 import { AchievementsList } from '@/components/achievements/AchievementsList';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -260,6 +261,14 @@ export default function Profile() {
                     theme={preferences.theme}
                     onThemeChange={(value) => handlePreferenceChange('theme', value)}
                   />
+                </div>
+              </AccordionTrigger>
+            </AccordionItem>
+
+            <AccordionItem value="language" className="border-none">
+              <AccordionTrigger className="hover:no-underline p-0 [&>svg]:hidden">
+                <div className="w-full">
+                  <LanguageSettings />
                 </div>
               </AccordionTrigger>
             </AccordionItem>
