@@ -1,6 +1,7 @@
-import { createContext, useContext, useEffect, useState, ReactNode, useCallback } from 'react';
+import { createContext, useContext, useEffect, useState, ReactNode } from 'react';
 import { User, Session } from '@supabase/supabase-js';
 import { supabase } from '@/integrations/supabase/client';
+import i18n from '@/i18n';
 
 interface Profile {
   id: string;
@@ -55,6 +56,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     
     if (roleData) {
       setUserRole(roleData.role);
+    }
+
+    // Load language preference from user_preferences
+    const { data: prefsData } = await supabase
+      .from('user_preferences')
+      .select('language')
+      .eq('user_id', userId)
+      .maybeSingle();
+    
+    if (prefsData?.language && prefsData.language !== i18n.language) {
+      i18n.changeLanguage(prefsData.language);
     }
   };
 

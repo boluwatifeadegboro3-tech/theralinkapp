@@ -1,5 +1,6 @@
 import { useEffect, useState, useMemo } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { BookOpen, Users, CheckCircle2, AlertTriangle, LogOut, User, MessageCircle } from 'lucide-react';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Button } from '@/components/ui/button';
@@ -14,6 +15,7 @@ import { WeeklyCheckinPrompt } from '@/components/outcomes';
 import { AchievementsList } from '@/components/achievements/AchievementsList';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { EmergencyRegulationButton } from '@/components/emergency';
+import { LanguageSelector } from '@/components/LanguageSelector';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 
@@ -52,6 +54,8 @@ interface Completion {
 
 export default function Dashboard() {
   usePageMeta(PAGE_META.dashboard);
+  const { t } = useTranslation('dashboard');
+  const { t: tCommon } = useTranslation('common');
   const { user, profile, userRole, loading: authLoading, signOut } = useAuth();
   const userContext = useUserContext();
   const navigate = useNavigate();
@@ -278,16 +282,16 @@ export default function Dashboard() {
   if (authLoading || !profile) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
-        <div className="animate-pulse text-muted-foreground">Loading...</div>
+        <div className="animate-pulse text-muted-foreground">{tCommon('actions.loading')}</div>
       </div>
     );
   }
 
   const greeting = () => {
     const hour = new Date().getHours();
-    if (hour < 12) return 'Good morning';
-    if (hour < 18) return 'Good afternoon';
-    return 'Good evening';
+    if (hour < 12) return t('greeting.morning');
+    if (hour < 18) return t('greeting.afternoon');
+    return t('greeting.evening');
   };
 
   return (
@@ -301,16 +305,16 @@ export default function Dashboard() {
           </Link>
           <nav className="hidden md:flex items-center gap-6">
             <Link to="/tracks" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-              Tracks
+              {tCommon('nav.tracks')}
             </Link>
             <Link to="/circles" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-              Circles
+              {tCommon('nav.circles')}
             </Link>
             <Link to="/skill-library" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-              Skills
+              {tCommon('nav.skills')}
             </Link>
             <Link to="/get-help" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-              Get Help
+              {tCommon('nav.getHelp')}
             </Link>
             {(userRole === 'moderator' || userRole === 'admin') && (
               <Link to="/moderator" className="text-sm text-muted-foreground hover:text-primary transition-colors">
@@ -324,6 +328,7 @@ export default function Dashboard() {
             )}
           </nav>
           <div className="flex items-center gap-3">
+            <LanguageSelector />
             <Link to="/profile">
               <Button variant="ghost" size="icon">
                 <User className="h-5 w-5" />
@@ -342,10 +347,10 @@ export default function Dashboard() {
           <div className="mb-6 p-4 bg-destructive/10 border border-destructive/30 rounded-lg flex items-start gap-3">
             <AlertTriangle className="h-5 w-5 text-destructive shrink-0 mt-0.5" />
             <div>
-              <p className="font-medium text-destructive">Your access is currently limited</p>
+              <p className="font-medium text-destructive">{t('riskWarning.title')}</p>
               <p className="text-sm text-destructive/80">
-                Based on your recent check-in, we've temporarily limited some features for your safety.
-                Please visit the <Link to="/get-help" className="underline">Get Help page</Link> or contact support.
+                {t('riskWarning.message')}{' '}
+                <Link to="/get-help" className="underline">{tCommon('nav.getHelp')}</Link>
               </p>
             </div>
           </div>
@@ -358,8 +363,8 @@ export default function Dashboard() {
           </h1>
           <p className="text-muted-foreground">
             {todayCheckedIn 
-              ? "You've checked in today. Keep up the great work!"
-              : "Start your day with a quick check-in."
+              ? t('status.checkedIn')
+              : t('status.notCheckedIn')
             }
           </p>
         </div>
@@ -370,16 +375,14 @@ export default function Dashboard() {
             <CheckCircle2 className="h-5 w-5 text-primary shrink-0 mt-0.5" />
             <div className="flex-1">
               <p className="font-medium text-foreground">
-                {lastCheckInDaysAgo === 2 
-                  ? "It's been 2 days since your last check-in" 
-                  : `It's been ${lastCheckInDaysAgo} days since you last checked in`}
+                {tCommon('time.daysAgo', { count: lastCheckInDaysAgo })}
               </p>
               <p className="text-sm text-muted-foreground">
-                Regular check-ins help you track your progress and build self-awareness.
+                {t('checkIn.description')}
               </p>
             </div>
             <Link to="/check-in">
-              <Button variant="hero" size="sm">Check in now</Button>
+              <Button variant="hero" size="sm">{t('checkIn.button')}</Button>
             </Link>
           </div>
         )}
@@ -402,16 +405,16 @@ export default function Dashboard() {
                       <MessageCircle className="w-6 h-6 text-primary" />
                     </div>
                     <div>
-                      <h3 className="font-semibold text-foreground mb-1">Need to talk it through?</h3>
+                      <h3 className="font-semibold text-foreground mb-1">{t('aiSupport.title')}</h3>
                       <p className="text-sm text-muted-foreground">
-                        Share what's on your mind with our supportive AI companion. Get personalized guidance and coping strategies in the moment.
+                        {t('aiSupport.description')}
                       </p>
                     </div>
                   </div>
                   <Link to="/support-chat" className="w-full sm:w-auto">
                     <Button variant="hero" className="w-full sm:w-auto">
                       <MessageCircle className="w-4 h-4 mr-2" />
-                      Start Conversation
+                      {t('aiSupport.button')}
                     </Button>
                   </Link>
                 </div>
@@ -452,12 +455,12 @@ export default function Dashboard() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <CheckCircle2 className={`h-5 w-5 ${todayCheckedIn ? 'text-success' : 'text-primary'}`} />
-                Daily Check-in
+                {t('checkIn.title')}
               </CardTitle>
               <CardDescription>
                 {todayCheckedIn 
-                  ? "You've completed today's check-in"
-                  : "Take 60 seconds to reflect on how you're feeling"
+                  ? t('status.checkedIn')
+                  : t('checkIn.description')
                 }
               </CardDescription>
             </CardHeader>
@@ -468,7 +471,7 @@ export default function Dashboard() {
                   className="w-full"
                   disabled={hasRiskFlag}
                 >
-                  {todayCheckedIn ? 'View Check-in' : 'Start Check-in'}
+                  {todayCheckedIn ? t('checkIn.button') : t('checkIn.button')}
                 </Button>
               </Link>
             </CardContent>
@@ -487,9 +490,9 @@ export default function Dashboard() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <BookOpen className="h-5 w-5 text-primary" />
-                Guided Tracks
+                {t('tracks.title')}
               </CardTitle>
-              <CardDescription>Self-help modules at your own pace</CardDescription>
+              <CardDescription>{t('tracks.recommended')}</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               {/* Smart Recommendations */}
@@ -511,7 +514,7 @@ export default function Dashboard() {
 
               <Link to="/tracks">
                 <Button variant="soft" className="w-full" disabled={hasRiskFlag}>
-                  View All Tracks
+                  {t('tracks.viewAll')}
                 </Button>
               </Link>
             </CardContent>
@@ -522,18 +525,17 @@ export default function Dashboard() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Users className="h-5 w-5 text-primary" />
-                Peer Circles
+                {t('circles.title')}
               </CardTitle>
-              <CardDescription>Moderated group support sessions</CardDescription>
+              <CardDescription>{t('circles.description')}</CardDescription>
             </CardHeader>
             <CardContent>
               <p className="text-sm text-muted-foreground mb-4">
-                Join a circle to connect with others on similar journeys. 
-                All sessions are moderated for safety.
+                {t('circles.description')}
               </p>
               <Link to="/circles">
                 <Button variant="soft" className="w-full sm:w-auto" disabled={hasRiskFlag}>
-                  Browse Circles
+                  {t('circles.viewAll')}
                 </Button>
               </Link>
             </CardContent>

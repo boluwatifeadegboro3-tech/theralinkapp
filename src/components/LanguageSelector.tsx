@@ -9,6 +9,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { languages, getLanguageByCode } from '@/lib/languages';
+import { useLanguageSync } from '@/hooks/useLanguageSync';
 import { cn } from '@/lib/utils';
 
 interface LanguageSelectorProps {
@@ -18,13 +19,13 @@ interface LanguageSelectorProps {
 
 export function LanguageSelector({ variant = 'compact', className }: LanguageSelectorProps) {
   const { i18n } = useTranslation();
+  const { saveLanguage } = useLanguageSync();
   const [open, setOpen] = useState(false);
   
   const currentLanguage = getLanguageByCode(i18n.language) || languages[0];
 
   const handleLanguageChange = (code: string) => {
-    i18n.changeLanguage(code);
-    localStorage.setItem('theralink_language', code);
+    saveLanguage(code);
     setOpen(false);
   };
 
