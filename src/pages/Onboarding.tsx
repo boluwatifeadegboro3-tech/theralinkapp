@@ -12,6 +12,8 @@ import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { GoalSelector } from '@/components/onboarding/GoalSelector';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
+import { usePageMeta } from '@/hooks/usePageMeta';
+import { PAGE_META } from '@/config/pageMeta';
 
 // Complete list of all countries
 const countries = [
@@ -47,6 +49,7 @@ const communityRules = [
 ];
 
 export default function Onboarding() {
+  usePageMeta(PAGE_META.onboarding);
   const [step, setStep] = useState(1);
   const [eligibilityConfirmed, setEligibilityConfirmed] = useState(false);
   const [country, setCountry] = useState('');

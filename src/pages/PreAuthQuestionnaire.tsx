@@ -1,6 +1,8 @@
 import { useNavigate } from 'react-router-dom';
 import { PreSignupQuestionnaire } from '@/components/onboarding/PreSignupQuestionnaire';
 import { DisclaimerBanner } from '@/components/DisclaimerBanner';
+import { usePageMeta } from '@/hooks/usePageMeta';
+import { PAGE_META } from '@/config/pageMeta';
 
 interface QuestionnaireResponses {
   intentReasons: string[];
@@ -15,6 +17,7 @@ interface QuestionnaireResponses {
 const QUESTIONNAIRE_KEY = 'theralink_presignup_responses';
 
 export default function PreAuthQuestionnaire() {
+  usePageMeta(PAGE_META.questionnaire);
   const navigate = useNavigate();
 
   const handleQuestionnaireComplete = (responses: QuestionnaireResponses) => {

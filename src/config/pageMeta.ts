@@ -1,0 +1,62 @@
+export const PAGE_META = {
+  landing: {
+    title: 'Calm Your Mind & Regulate Emotions',
+    description: 'THERALINK helps you calm your mind, regulate emotions, and rebuild stability with structured mental health support. Not therapy, but structured support for people who are functional but not okay.'
+  },
+  auth: {
+    title: 'Sign In or Create Account',
+    description: 'Sign in to your THERALINK account or create a new one to start your journey toward emotional regulation and mental clarity.'
+  },
+  dashboard: {
+    title: 'Your Dashboard',
+    description: 'Track your progress, access guided tracks, and manage your emotional wellness journey with personalized recommendations.'
+  },
+  checkIn: {
+    title: 'Daily Check-In',
+    description: 'Take 60 seconds to reflect on how you are feeling. Track your mood, stress levels, and build self-awareness over time.'
+  },
+  tracks: {
+    title: 'Guided Tracks',
+    description: 'Explore 12 structured self-help tracks covering anxiety, depression, burnout, relationships, and emotional regulation.'
+  },
+  circles: {
+    title: 'Peer Support Circles',
+    description: 'Join moderated peer support groups to connect with others on similar journeys. Safe, structured, and supportive.'
+  },
+  skillLibrary: {
+    title: 'Skill Library',
+    description: 'Browse and practice coping skills for breathing, grounding, emotional regulation, and cognitive reframing.'
+  },
+  getHelp: {
+    title: 'Get Help Now',
+    description: 'Access crisis resources, emergency contacts, and immediate grounding techniques when you need support right away.'
+  },
+  emergencyCalm: {
+    title: 'Emergency Calm',
+    description: 'Guided breathing, grounding, and body scan exercises to help you regulate during moments of distress.'
+  },
+  supportChat: {
+    title: 'AI Support Chat',
+    description: 'Talk through what is on your mind with our supportive AI companion. Get personalized guidance and coping strategies.'
+  },
+  profile: {
+    title: 'Your Profile & Settings',
+    description: 'Manage your account settings, preferences, goals, and privacy options.'
+  },
+  questionnaire: {
+    title: 'Getting to Know You',
+    description: 'Answer a few questions to help us personalize your THERALINK experience.'
+  },
+  onboarding: {
+    title: 'Welcome to THERALINK',
+    description: 'Complete your setup to start your personalized emotional wellness journey.'
+  },
+  journal: {
+    title: 'Your Journal',
+    description: 'Reflect on your journey with personal notes, mood tracking history, and insights over time.'
+  },
+  notFound: {
+    title: 'Page Not Found',
+    description: 'The page you are looking for does not exist. Return to the homepage to continue.'
+  }
+};

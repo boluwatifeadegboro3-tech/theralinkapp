@@ -12,6 +12,8 @@ import { useToast } from '@/hooks/use-toast';
 import { EmojiMoodSelector, FeelingTags, StressLevelSelector, PostCheckinSuggestion } from '@/components/checkin';
 import { ConsistencyNudge } from '@/components/dashboard';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
+import { usePageMeta } from '@/hooks/usePageMeta';
+import { PAGE_META } from '@/config/pageMeta';
 
 const CRISIS_KEYWORDS = ['self-harm', 'suicide', 'kill myself', 'end it', "can't go on", 'want to die', 'hurt myself'];
 
@@ -64,6 +66,7 @@ const getTimeUntilNextCheckIn = (): string => {
 };
 
 export default function CheckIn() {
+  usePageMeta(PAGE_META.checkIn);
   const [mood, setMood] = useState(5);
   const [stress, setStress] = useState(5);
   const [feelingTags, setFeelingTags] = useState<string[]>([]);

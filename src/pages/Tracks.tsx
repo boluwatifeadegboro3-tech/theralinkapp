@@ -25,6 +25,8 @@ import {
   BookmarkButton,
   TrackToolsSection,
 } from '@/components/tracks';
+import { usePageMeta } from '@/hooks/usePageMeta';
+import { PAGE_META } from '@/config/pageMeta';
 
 interface Track {
   id: string;
@@ -106,6 +108,7 @@ type ViewState =
   | 'weekly-integration';
 
 export default function Tracks() {
+  usePageMeta(PAGE_META.tracks);
   const [tracks, setTracks] = useState<Track[]>([]);
   const [modules, setModules] = useState<Module[]>([]);
   const [completions, setCompletions] = useState<Completion[]>([]);

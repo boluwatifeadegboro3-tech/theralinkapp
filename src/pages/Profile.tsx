@@ -22,6 +22,8 @@ import {
 import { AchievementsList } from '@/components/achievements/AchievementsList';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { usePageMeta } from '@/hooks/usePageMeta';
+import { PAGE_META } from '@/config/pageMeta';
 
 interface UserPreferences {
   theme: string;
@@ -42,6 +44,7 @@ const defaultPreferences: UserPreferences = {
 };
 
 export default function Profile() {
+  usePageMeta(PAGE_META.profile);
   const [nickname, setNickname] = useState('');
   const [country, setCountry] = useState('');
   const [timezone, setTimezone] = useState('');

@@ -15,6 +15,8 @@ import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 
 import { MobileBottomNav } from '@/components/MobileBottomNav';
+import { usePageMeta } from '@/hooks/usePageMeta';
+import { PAGE_META } from '@/config/pageMeta';
 
 interface AgendaTemplate {
   id: string;
@@ -91,6 +93,7 @@ const TOPIC_LABELS: Record<string, string> = {
 };
 
 export default function Circles() {
+  usePageMeta(PAGE_META.circles);
   const [circles, setCircles] = useState<Circle[]>([]);
   const [meetingLinks, setMeetingLinks] = useState<Record<string, string | null>>({});
   const [agendaTemplates, setAgendaTemplates] = useState<AgendaTemplate[]>([]);

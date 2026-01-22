@@ -14,6 +14,8 @@ import { WeeklyCheckinPrompt } from '@/components/outcomes';
 import { AchievementsList } from '@/components/achievements/AchievementsList';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { EmergencyRegulationButton } from '@/components/emergency';
+import { usePageMeta } from '@/hooks/usePageMeta';
+import { PAGE_META } from '@/config/pageMeta';
 
 interface CheckIn {
   id: string;
@@ -49,6 +51,7 @@ interface Completion {
 }
 
 export default function Dashboard() {
+  usePageMeta(PAGE_META.dashboard);
   const { user, profile, userRole, loading: authLoading, signOut } = useAuth();
   const userContext = useUserContext();
   const navigate = useNavigate();

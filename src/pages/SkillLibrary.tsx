@@ -7,10 +7,13 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { SkillCard, SkillPracticeModal, SkillStreakBadge } from '@/components/skills';
 import { useSkillPractice, Skill } from '@/hooks/useSkillPractice';
 import { useAuth } from '@/lib/auth';
+import { usePageMeta } from '@/hooks/usePageMeta';
+import { PAGE_META } from '@/config/pageMeta';
 
 const CATEGORIES = ['all', 'breathing', 'grounding', 'cognitive', 'behavioral', 'emotional', 'social'] as const;
 
 export default function SkillLibrary() {
+  usePageMeta(PAGE_META.skillLibrary);
   const { user, loading } = useAuth();
   const navigate = useNavigate();
   const {
