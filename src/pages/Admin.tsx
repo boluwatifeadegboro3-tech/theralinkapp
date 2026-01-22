@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { Shield, Users, BookOpen, Flag, ArrowLeft, Check, RefreshCw, Search, Calendar, AlertTriangle, Layers } from 'lucide-react';
+import { Shield, Users, BookOpen, Flag, ArrowLeft, Check, RefreshCw, Search, Calendar, AlertTriangle, Layers, BarChart3 } from 'lucide-react';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Button } from '@/components/ui/button';
@@ -12,6 +12,7 @@ import { Input } from '@/components/ui/input';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
+import { AnalyticsDashboard } from '@/components/admin';
 
 
 interface Profile {
@@ -499,14 +500,22 @@ export default function Admin() {
             </Card>
           </div>
 
-          <Tabs defaultValue="users" className="space-y-4">
+          <Tabs defaultValue="analytics" className="space-y-4">
             <TabsList>
+              <TabsTrigger value="analytics">
+                <BarChart3 className="h-4 w-4 mr-1" />
+                Analytics
+              </TabsTrigger>
               <TabsTrigger value="users">Users</TabsTrigger>
               <TabsTrigger value="flags">Risk Flags</TabsTrigger>
               <TabsTrigger value="agendas">Agendas</TabsTrigger>
               <TabsTrigger value="circles">Circles</TabsTrigger>
               <TabsTrigger value="tracks">Tracks</TabsTrigger>
             </TabsList>
+
+            <TabsContent value="analytics">
+              <AnalyticsDashboard />
+            </TabsContent>
 
             <TabsContent value="users" className="space-y-4">
               <Card>
