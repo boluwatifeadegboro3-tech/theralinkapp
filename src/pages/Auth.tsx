@@ -12,6 +12,8 @@ import { DisclaimerBanner } from '@/components/DisclaimerBanner';
 import { supabase } from '@/integrations/supabase/client';
 import { z } from 'zod';
 import { PreSignupQuestionnaire } from '@/components/onboarding/PreSignupQuestionnaire';
+import { usePageMeta } from '@/hooks/usePageMeta';
+import { PAGE_META } from '@/config/pageMeta';
 
 interface QuestionnaireResponses {
   intentReasons: string[];
@@ -46,6 +48,7 @@ type AuthMode = 'login' | 'signup' | 'reset' | 'update-password';
 const QUESTIONNAIRE_KEY = 'theralink_presignup_responses';
 
 export default function Auth() {
+  usePageMeta(PAGE_META.auth);
   const [searchParams] = useSearchParams();
   const [mode, setMode] = useState<AuthMode>(
     searchParams.get('mode') === 'signup' ? 'signup' : 'login'

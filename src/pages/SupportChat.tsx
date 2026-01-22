@@ -4,8 +4,11 @@ import { ArrowLeft, Shield } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { SupportChatContainer } from '@/components/support';
 import { useAuth } from '@/lib/auth';
+import { usePageMeta } from '@/hooks/usePageMeta';
+import { PAGE_META } from '@/config/pageMeta';
 
 export default function SupportChat() {
+  usePageMeta(PAGE_META.supportChat);
   const { user, loading } = useAuth();
   const navigate = useNavigate();
 

@@ -9,6 +9,8 @@ import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { JournalEntry, MoodCalendar } from '@/components/journal';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
+import { usePageMeta } from '@/hooks/usePageMeta';
+import { PAGE_META } from '@/config/pageMeta';
 
 interface CheckIn {
   id: string;
@@ -23,6 +25,7 @@ type DateRange = '7' | '30' | '90' | 'all';
 type MoodFilter = 'all' | 'happy' | 'neutral' | 'struggling';
 
 export default function Journal() {
+  usePageMeta(PAGE_META.journal);
   const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const [checkIns, setCheckIns] = useState<CheckIn[]>([]);

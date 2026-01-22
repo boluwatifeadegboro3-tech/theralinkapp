@@ -7,6 +7,8 @@ import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 
 import { TheralinkLogo } from '@/components/TheralinkLogo';
+import { usePageMeta } from '@/hooks/usePageMeta';
+import { PAGE_META } from '@/config/pageMeta';
 
 interface Resource {
   id: string;
@@ -33,6 +35,7 @@ const emergencyNumbers = [
 ];
 
 export default function GetHelp() {
+  usePageMeta(PAGE_META.getHelp);
   const [resources, setResources] = useState<Resource[]>([]);
   const [userCountry, setUserCountry] = useState<string | null>(null);
 

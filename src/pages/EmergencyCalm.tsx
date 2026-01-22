@@ -3,6 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import { X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { motion, AnimatePresence } from 'framer-motion';
+import { usePageMeta } from '@/hooks/usePageMeta';
+import { PAGE_META } from '@/config/pageMeta';
 
 type SequenceType = 'breathing' | 'grounding' | 'body-scan';
 
@@ -53,6 +55,7 @@ const SEQUENCES: Record<SequenceType, SequenceStep[]> = {
 };
 
 export default function EmergencyCalm() {
+  usePageMeta(PAGE_META.emergencyCalm);
   const navigate = useNavigate();
   const [selectedSequence, setSelectedSequence] = useState<SequenceType | null>(null);
   const [currentStep, setCurrentStep] = useState(0);
