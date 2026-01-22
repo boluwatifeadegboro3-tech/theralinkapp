@@ -66,7 +66,7 @@ export default function Auth() {
   const [showQuestionnaire, setShowQuestionnaire] = useState(false);
   const [questionnaireResponses, setQuestionnaireResponses] = useState<QuestionnaireResponses | null>(null);
   
-  const { signIn, signUp, user, loading: authLoading } = useAuth();
+  const { signIn, signUp, user, profile, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
 
@@ -101,12 +101,19 @@ export default function Auth() {
     }
   }, []);
 
-  // Only redirect if user is logged in AND we're not in update-password mode
+  // Redirect based on onboarding status - skip onboarding for returning users
   useEffect(() => {
     if (!authLoading && user && mode !== 'update-password') {
-      navigate('/dashboard');
+      // Wait for profile to load before deciding where to redirect
+      if (profile !== null) {
+        if (profile.onboarding_completed) {
+          navigate('/dashboard');
+        } else {
+          navigate('/onboarding');
+        }
+      }
     }
-  }, [user, authLoading, navigate, mode]);
+  }, [user, profile, authLoading, navigate, mode]);
 
   const validateForm = () => {
     try {
