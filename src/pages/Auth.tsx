@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams, Link } from 'react-router-dom';
 import { Mail, Lock, ArrowRight, Eye, EyeOff, ArrowLeft, CheckCircle } from 'lucide-react';
+import { Checkbox } from '@/components/ui/checkbox';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -61,6 +62,7 @@ export default function Auth() {
   const [resetSent, setResetSent] = useState(false);
   const [passwordUpdated, setPasswordUpdated] = useState(false);
   const [errors, setErrors] = useState<{ email?: string; password?: string; confirmPassword?: string }>({});
+  const [rememberMe, setRememberMe] = useState(true);
   
   // Questionnaire state
   const [showQuestionnaire, setShowQuestionnaire] = useState(false);
@@ -244,7 +246,12 @@ export default function Auth() {
             variant: 'destructive',
           });
         } else {
-          navigate('/dashboard');
+          // Store remember me preference
+          if (!rememberMe) {
+            sessionStorage.setItem('theralink_session_only', 'true');
+          } else {
+            sessionStorage.removeItem('theralink_session_only');
+          }
         }
       }
     } finally {
@@ -474,7 +481,17 @@ export default function Auth() {
                 )}
 
                 {mode === 'login' && (
-                  <div className="text-right">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-2">
+                      <Checkbox 
+                        id="remember-me" 
+                        checked={rememberMe}
+                        onCheckedChange={(checked) => setRememberMe(checked === true)}
+                      />
+                      <Label htmlFor="remember-me" className="text-sm font-normal cursor-pointer">
+                        Remember me
+                      </Label>
+                    </div>
                     <button
                       type="button"
                       onClick={() => handleModeChange('reset')}
