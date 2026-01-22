@@ -1,0 +1,57 @@
+{
+  "greeting": {
+    "morning": "صباح الخير",
+    "afternoon": "مساء الخير",
+    "evening": "مساء الخير"
+  },
+  "status": {
+    "checkedIn": "لقد سجلت اليوم. إليك تقدمك.",
+    "notCheckedIn": "ابدأ يومك بتسجيل سريع."
+  },
+  "riskWarning": {
+    "title": "نحن نهتم بك",
+    "message": "بناءً على ردودك الأخيرة، نريد التأكد من أن لديك الدعم. يرجى مراجعة مواردنا أو التحدث مع شخص تثق به."
+  },
+  "checkIn": {
+    "title": "التسجيل اليومي",
+    "description": "كيف تشعر اليوم؟",
+    "button": "سجل الآن"
+  },
+  "continueTrack": {
+    "title": "تابع رحلتك",
+    "progress": "{{percent}}% مكتمل",
+    "nextModule": "التالي: {{title}}",
+    "button": "متابعة"
+  },
+  "aiSupport": {
+    "title": "دعم الذكاء الاصطناعي",
+    "description": "احصل على إرشادات شخصية في أي وقت",
+    "button": "تحدث الآن"
+  },
+  "weeklyProgress": {
+    "title": "التقدم الأسبوعي",
+    "checkIns": "التسجيلات",
+    "modules": "الوحدات",
+    "skills": "المهارات"
+  },
+  "trends": {
+    "title": "اتجاهاتك",
+    "mood": "المزاج",
+    "stress": "التوتر",
+    "noData": "أكمل التسجيلات لرؤية اتجاهاتك"
+  },
+  "tracks": {
+    "title": "المسارات الموجهة",
+    "viewAll": "عرض الكل",
+    "recommended": "موصى به لك"
+  },
+  "circles": {
+    "title": "دوائر الأقران",
+    "description": "تواصل مع مجتمعات داعمة",
+    "viewAll": "عرض الدوائر"
+  },
+  "achievements": {
+    "title": "إنجازاتك",
+    "viewAll": "عرض الكل"
+  }
+}

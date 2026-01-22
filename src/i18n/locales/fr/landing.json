@@ -1,0 +1,121 @@
+{
+  "hero": {
+    "tagline": "THERALINK",
+    "headline": "Reprenez Votre Vie",
+    "subheadline": "Des outils basés sur des preuves pour surmonter l'anxiété, la dépression et l'épuisement.",
+    "cta": "Commencer Gratuitement",
+    "loginCta": "J'ai un Compte"
+  },
+  "problem": {
+    "title": "Vous N'êtes Pas Cassé",
+    "subtitle": "Vous Êtes Juste Submergé",
+    "description": "La vie nous lance beaucoup de défis. Parfois ça semble trop.",
+    "painPoints": {
+      "anxiety": "Inquiétude constante qui ne s'arrête pas",
+      "depression": "Se sentir bloqué et incapable d'avancer",
+      "burnout": "Épuisé mais incapable de se reposer",
+      "relationships": "Difficultés à se connecter avec les autres",
+      "selfWorth": "Ne jamais se sentir assez bien",
+      "overthinking": "Esprit qui s'emballe avec des 'et si'"
+    }
+  },
+  "triedMethods": {
+    "title": "Vous Avez Déjà Essayé...",
+    "items": [
+      "Des livres de développement personnel qui prennent la poussière",
+      "Des applications de méditation qui vous ont rendu plus anxieux",
+      "Des listes d'attente de thérapie de plusieurs mois",
+      "Des amis bien intentionnés qui ne comprennent pas",
+      "Continuer et faire semblant que tout va bien"
+    ]
+  },
+  "whatIs": {
+    "title": "Qu'est-ce que THERALINK?",
+    "description": "Un compagnon de santé mentale guidé qui vous accompagne dans votre parcours—que vous soyez en thérapie, en attente d'une, ou simplement à la recherche d'un soutien quotidien.",
+    "notList": {
+      "title": "THERALINK N'est Pas",
+      "items": [
+        "Un remplacement de la thérapie professionnelle",
+        "Des solutions rapides ou magiques",
+        "Des conseils universels",
+        "Une autre application de méditation"
+      ]
+    }
+  },
+  "howItWorks": {
+    "title": "Comment Ça Marche",
+    "steps": {
+      "checkin": {
+        "title": "Bilan Quotidien",
+        "description": "Suivez votre humeur et votre stress en quelques secondes"
+      },
+      "tracks": {
+        "title": "Parcours Guidés",
+        "description": "Des modules basés sur des preuves pour vos défis spécifiques"
+      },
+      "skills": {
+        "title": "Développement de Compétences",
+        "description": "Apprenez des techniques pratiques utilisables partout"
+      },
+      "circles": {
+        "title": "Soutien Entre Pairs",
+        "description": "Connectez-vous avec d'autres qui comprennent"
+      }
+    }
+  },
+  "tracks": {
+    "title": "Parcours Guidés",
+    "subtitle": "Choisissez votre domaine de focus",
+    "items": {
+      "anxiety": "Gérer l'Anxiété",
+      "depression": "Surmonter la Dépression",
+      "burnout": "Récupération de l'Épuisement",
+      "relationships": "Construire de Meilleures Relations",
+      "selfWorth": "Développer l'Estime de Soi",
+      "overthinking": "Calmer la Rumination"
+    }
+  },
+  "benefits": {
+    "title": "Ce Que Vous Obtiendrez",
+    "items": [
+      "Des techniques basées sur des preuves de TCC, TCD et ACT",
+      "Des pratiques quotidiennes qui s'adaptent à votre emploi du temps",
+      "Un suivi des progrès pour voir votre croissance",
+      "Un soutien communautaire de pairs dans des parcours similaires",
+      "Des outils pour les moments de crise quand vous en avez le plus besoin"
+    ]
+  },
+  "whoItsFor": {
+    "title": "Pour Qui Est-Ce?",
+    "items": [
+      "Les personnes en attente de thérapie",
+      "Ceux qui veulent un soutien supplémentaire entre les sessions",
+      "Tous ceux qui sont prêts à prendre le contrôle de leur santé mentale",
+      "Les personnes qui ont essayé d'autres applications sans succès"
+    ]
+  },
+  "promise": {
+    "title": "Notre Promesse",
+    "willNot": {
+      "title": "Nous Ne Ferons Pas",
+      "items": [
+        "Prétendre que nous pouvons tout réparer",
+        "Vous presser ou fixer des attentes irréalistes",
+        "Vous faire honte de vos difficultés"
+      ]
+    },
+    "willDo": {
+      "title": "Nous Ferons",
+      "items": [
+        "Vous rencontrer là où vous êtes",
+        "Fournir des outils qui fonctionnent vraiment",
+        "Vous soutenir à votre propre rythme"
+      ]
+    }
+  },
+  "finalCta": {
+    "title": "Prêt à Commencer?",
+    "subtitle": "Faites le premier pas aujourd'hui.",
+    "button": "Commencer Votre Parcours"
+  }
+}

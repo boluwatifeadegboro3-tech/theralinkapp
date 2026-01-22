@@ -1263,6 +1263,7 @@ export type Database = {
           email_progress_milestones: boolean | null
           email_weekly_summary: boolean | null
           id: string
+          language: string | null
           theme: string | null
           updated_at: string | null
           user_id: string
@@ -1276,6 +1277,7 @@ export type Database = {
           email_progress_milestones?: boolean | null
           email_weekly_summary?: boolean | null
           id?: string
+          language?: string | null
           theme?: string | null
           updated_at?: string | null
           user_id: string
@@ -1289,6 +1291,7 @@ export type Database = {
           email_progress_milestones?: boolean | null
           email_weekly_summary?: boolean | null
           id?: string
+          language?: string | null
           theme?: string | null
           updated_at?: string | null
           user_id?: string

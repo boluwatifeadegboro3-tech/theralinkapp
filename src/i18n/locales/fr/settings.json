@@ -1,0 +1,71 @@
+{
+  "title": "Paramètres",
+  "save": "Enregistrer les Modifications",
+  "saving": "Enregistrement...",
+  "saved": "Modifications enregistrées avec succès",
+  "profile": {
+    "title": "Votre Profil",
+    "email": "Email",
+    "nickname": "Surnom",
+    "nicknamePlaceholder": "Comment devrions-nous vous saluer?",
+    "memberSince": "Membre depuis {{date}}",
+    "stats": {
+      "checkIns": "Bilans",
+      "modules": "Modules",
+      "circles": "Cercles"
+    }
+  },
+  "goals": {
+    "title": "Paramètres des Objectifs",
+    "description": "Mettez à jour vos domaines de focus et objectifs"
+  },
+  "location": {
+    "title": "Localisation et Fuseau Horaire",
+    "country": "Pays",
+    "timezone": "Fuseau horaire"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "description": "Gérez comment et quand vous recevez des notifications",
+    "checkInReminder": "Rappel de bilan quotidien",
+    "checkInTime": "Heure du rappel",
+    "circleReminders": "Rappels de session de cercle",
+    "weeklySummary": "Résumé de progrès hebdomadaire",
+    "milestones": "Notifications de réussite"
+  },
+  "appearance": {
+    "title": "Apparence",
+    "description": "Personnalisez l'apparence de THERALINK",
+    "theme": "Thème",
+    "themeLight": "Clair",
+    "themeDark": "Sombre",
+    "themeSystem": "Système",
+    "voice": "Voix",
+    "voiceDescription": "Choisissez une voix pour le contenu audio"
+  },
+  "language": {
+    "title": "Langue",
+    "description": "Choisissez votre langue préférée",
+    "current": "Langue actuelle",
+    "select": "Sélectionner la langue"
+  },
+  "circles": {
+    "title": "Mes Cercles",
+    "description": "Gérez vos adhésions aux cercles"
+  },
+  "privacy": {
+    "title": "Confidentialité et Données",
+    "description": "Contrôlez vos données et paramètres de confidentialité"
+  },
+  "security": {
+    "title": "Sécurité",
+    "description": "Mot de passe et sécurité du compte",
+    "changePassword": "Changer le Mot de Passe"
+  },
+  "dangerZone": {
+    "title": "Zone Dangereuse",
+    "description": "Actions de compte irréversibles",
+    "deleteAccount": "Supprimer le Compte",
+    "deleteWarning": "Cette action ne peut pas être annulée. Toutes vos données seront définitivement supprimées."
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "nav": {
+    "home": "Inicio",
+    "dashboard": "Panel",
+    "tracks": "Guías",
+    "circles": "Círculos",
+    "skills": "Habilidades",
+    "getHelp": "Obtener Ayuda",
+    "profile": "Perfil",
+    "logout": "Cerrar sesión",
+    "login": "Iniciar sesión",
+    "signup": "Registrarse"
+  },
+  "actions": {
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "continue": "Continuar",
+    "back": "Atrás",
+    "next": "Siguiente",
+    "submit": "Enviar",
+    "close": "Cerrar",
+    "edit": "Editar",
+    "delete": "Eliminar",
+    "loading": "Cargando...",
+    "tryAgain": "Intentar de nuevo"
+  },
+  "errors": {
+    "generic": "Algo salió mal",
+    "networkError": "Error de red. Por favor verifica tu conexión.",
+    "unauthorized": "No estás autorizado para realizar esta acción."
+  },
+  "time": {
+    "today": "Hoy",
+    "yesterday": "Ayer",
+    "daysAgo": "hace {{count}} días",
+    "weeksAgo": "hace {{count}} semanas",
+    "monthsAgo": "hace {{count}} meses"
+  },
+  "disclaimer": {
+    "title": "Aviso Importante",
+    "text": "THERALINK no reemplaza el tratamiento profesional de salud mental. Si estás en crisis, busca ayuda inmediata."
+  }
+}

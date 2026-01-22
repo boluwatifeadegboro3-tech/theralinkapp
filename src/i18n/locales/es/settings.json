@@ -1,0 +1,71 @@
+{
+  "title": "Configuración",
+  "save": "Guardar Cambios",
+  "saving": "Guardando...",
+  "saved": "Cambios guardados exitosamente",
+  "profile": {
+    "title": "Tu Perfil",
+    "email": "Correo electrónico",
+    "nickname": "Apodo",
+    "nicknamePlaceholder": "¿Cómo deberíamos saludarte?",
+    "memberSince": "Miembro desde {{date}}",
+    "stats": {
+      "checkIns": "Registros",
+      "modules": "Módulos",
+      "circles": "Círculos"
+    }
+  },
+  "goals": {
+    "title": "Configuración de Metas",
+    "description": "Actualiza tus áreas de enfoque y metas"
+  },
+  "location": {
+    "title": "Ubicación y Zona Horaria",
+    "country": "País",
+    "timezone": "Zona horaria"
+  },
+  "notifications": {
+    "title": "Notificaciones",
+    "description": "Administra cómo y cuándo recibes notificaciones",
+    "checkInReminder": "Recordatorio de registro diario",
+    "checkInTime": "Hora del recordatorio",
+    "circleReminders": "Recordatorios de sesión de círculo",
+    "weeklySummary": "Resumen de progreso semanal",
+    "milestones": "Notificaciones de logros"
+  },
+  "appearance": {
+    "title": "Apariencia",
+    "description": "Personaliza cómo se ve THERALINK",
+    "theme": "Tema",
+    "themeLight": "Claro",
+    "themeDark": "Oscuro",
+    "themeSystem": "Sistema",
+    "voice": "Voz",
+    "voiceDescription": "Elige una voz para contenido de lectura"
+  },
+  "language": {
+    "title": "Idioma",
+    "description": "Elige tu idioma preferido",
+    "current": "Idioma actual",
+    "select": "Seleccionar idioma"
+  },
+  "circles": {
+    "title": "Mis Círculos",
+    "description": "Administra tus membresías de círculos"
+  },
+  "privacy": {
+    "title": "Privacidad y Datos",
+    "description": "Controla tus datos y configuración de privacidad"
+  },
+  "security": {
+    "title": "Seguridad",
+    "description": "Contraseña y seguridad de cuenta",
+    "changePassword": "Cambiar Contraseña"
+  },
+  "dangerZone": {
+    "title": "Zona de Peligro",
+    "description": "Acciones irreversibles de cuenta",
+    "deleteAccount": "Eliminar Cuenta",
+    "deleteWarning": "Esta acción no se puede deshacer. Todos tus datos serán eliminados permanentemente."
+  }
+}

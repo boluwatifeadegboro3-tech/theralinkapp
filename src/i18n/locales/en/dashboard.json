@@ -1,0 +1,57 @@
+{
+  "greeting": {
+    "morning": "Good morning",
+    "afternoon": "Good afternoon",
+    "evening": "Good evening"
+  },
+  "status": {
+    "checkedIn": "You've checked in today. Here's your progress.",
+    "notCheckedIn": "Start your day with a quick check-in."
+  },
+  "riskWarning": {
+    "title": "We Care About You",
+    "message": "Based on your recent responses, we want to make sure you have support. Please check our resources or talk to someone you trust."
+  },
+  "checkIn": {
+    "title": "Daily Check-In",
+    "description": "How are you feeling today?",
+    "button": "Check In Now"
+  },
+  "continueTrack": {
+    "title": "Continue Your Journey",
+    "progress": "{{percent}}% complete",
+    "nextModule": "Next: {{title}}",
+    "button": "Continue"
+  },
+  "aiSupport": {
+    "title": "AI Support",
+    "description": "Get personalized guidance anytime",
+    "button": "Chat Now"
+  },
+  "weeklyProgress": {
+    "title": "Weekly Progress",
+    "checkIns": "Check-ins",
+    "modules": "Modules",
+    "skills": "Skills"
+  },
+  "trends": {
+    "title": "Your Trends",
+    "mood": "Mood",
+    "stress": "Stress",
+    "noData": "Complete check-ins to see your trends"
+  },
+  "tracks": {
+    "title": "Guided Tracks",
+    "viewAll": "View All",
+    "recommended": "Recommended for you"
+  },
+  "circles": {
+    "title": "Peer Circles",
+    "description": "Connect with supportive communities",
+    "viewAll": "View Circles"
+  },
+  "achievements": {
+    "title": "Your Achievements",
+    "viewAll": "View All"
+  }
+}

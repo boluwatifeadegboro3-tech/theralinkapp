@@ -1,0 +1,71 @@
+{
+  "title": "الإعدادات",
+  "save": "حفظ التغييرات",
+  "saving": "جاري الحفظ...",
+  "saved": "تم حفظ التغييرات بنجاح",
+  "profile": {
+    "title": "ملفك الشخصي",
+    "email": "البريد الإلكتروني",
+    "nickname": "الاسم المستعار",
+    "nicknamePlaceholder": "كيف يجب أن نحييك؟",
+    "memberSince": "عضو منذ {{date}}",
+    "stats": {
+      "checkIns": "التسجيلات",
+      "modules": "الوحدات",
+      "circles": "الدوائر"
+    }
+  },
+  "goals": {
+    "title": "إعدادات الأهداف",
+    "description": "حدّث مجالات تركيزك وأهدافك"
+  },
+  "location": {
+    "title": "الموقع والمنطقة الزمنية",
+    "country": "البلد",
+    "timezone": "المنطقة الزمنية"
+  },
+  "notifications": {
+    "title": "الإشعارات",
+    "description": "إدارة كيفية ووقت تلقي الإشعارات",
+    "checkInReminder": "تذكير التسجيل اليومي",
+    "checkInTime": "وقت التذكير",
+    "circleReminders": "تذكيرات جلسات الدائرة",
+    "weeklySummary": "ملخص التقدم الأسبوعي",
+    "milestones": "إشعارات الإنجازات"
+  },
+  "appearance": {
+    "title": "المظهر",
+    "description": "خصص مظهر ثيرالينك",
+    "theme": "السمة",
+    "themeLight": "فاتح",
+    "themeDark": "داكن",
+    "themeSystem": "النظام",
+    "voice": "الصوت",
+    "voiceDescription": "اختر صوتاً للمحتوى المسموع"
+  },
+  "language": {
+    "title": "اللغة",
+    "description": "اختر لغتك المفضلة",
+    "current": "اللغة الحالية",
+    "select": "اختر اللغة"
+  },
+  "circles": {
+    "title": "دوائري",
+    "description": "إدارة عضوياتك في الدوائر"
+  },
+  "privacy": {
+    "title": "الخصوصية والبيانات",
+    "description": "تحكم في بياناتك وإعدادات الخصوصية"
+  },
+  "security": {
+    "title": "الأمان",
+    "description": "كلمة المرور وأمان الحساب",
+    "changePassword": "تغيير كلمة المرور"
+  },
+  "dangerZone": {
+    "title": "منطقة الخطر",
+    "description": "إجراءات الحساب التي لا يمكن التراجع عنها",
+    "deleteAccount": "حذف الحساب",
+    "deleteWarning": "لا يمكن التراجع عن هذا الإجراء. سيتم حذف جميع بياناتك نهائياً."
+  }
+}

@@ -3,6 +3,7 @@ import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { DisclaimerBanner } from '@/components/DisclaimerBanner';
+import { LanguageSelector } from '@/components/LanguageSelector';
 
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/lib/auth';
