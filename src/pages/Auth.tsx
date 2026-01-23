@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Mail, Lock, ArrowRight, Eye, EyeOff, ArrowLeft, CheckCircle } from 'lucide-react';
+import { Mail, Lock, ArrowRight, Eye, EyeOff, ArrowLeft, CheckCircle, Gift } from 'lucide-react';
 import { Checkbox } from '@/components/ui/checkbox';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Button } from '@/components/ui/button';
@@ -533,10 +533,26 @@ export default function Auth() {
                 )}
 
                 {mode === 'signup' && (
-                  <ReferralInput
-                    value={referralCode}
-                    onChange={setReferralCode}
-                  />
+                  <div className="rounded-lg border-2 border-dashed border-primary/30 bg-primary/5 p-4 space-y-3">
+                    <div className="flex items-center gap-2 text-primary">
+                      <Gift className="h-5 w-5" />
+                      <span className="font-semibold text-sm">Have a referral code?</span>
+                      <span className="text-xs bg-primary/20 text-primary px-2 py-0.5 rounded-full">+7 days free</span>
+                    </div>
+                    <div className="flex gap-2">
+                      <Input
+                        type="text"
+                        placeholder="Enter code (e.g., HEAL7X2K)"
+                        value={referralCode}
+                        onChange={(e) => setReferralCode(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8))}
+                        className="font-mono uppercase tracking-wider flex-1"
+                        maxLength={8}
+                      />
+                    </div>
+                    <p className="text-xs text-muted-foreground">
+                      Enter a friend's code to get 7 days of premium free!
+                    </p>
+                  </div>
                 )}
 
                 {mode === 'login' && (
