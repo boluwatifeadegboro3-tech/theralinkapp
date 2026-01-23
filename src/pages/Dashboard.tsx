@@ -316,6 +316,11 @@ export default function Dashboard() {
             <Link to="/get-help" className="text-sm text-muted-foreground hover:text-primary transition-colors">
               {tCommon('nav.getHelp')}
             </Link>
+            {(userRole === 'therapist' || userRole === 'admin') && (
+              <Link to="/therapist" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                Therapist Portal
+              </Link>
+            )}
             {(userRole === 'moderator' || userRole === 'admin') && (
               <Link to="/moderator" className="text-sm text-muted-foreground hover:text-primary transition-colors">
                 Moderation

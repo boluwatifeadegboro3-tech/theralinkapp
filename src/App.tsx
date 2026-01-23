@@ -25,6 +25,8 @@ const NotFound = lazy(() => import("./pages/NotFound"));
 const EmergencyCalm = lazy(() => import("./pages/EmergencyCalm"));
 const SupportChat = lazy(() => import("./pages/SupportChat"));
 const SkillLibrary = lazy(() => import("./pages/SkillLibrary"));
+const Therapist = lazy(() => import("./pages/Therapist"));
+const TherapistClient = lazy(() => import("./pages/TherapistClient"));
 
 const queryClient = new QueryClient();
 
@@ -61,6 +63,8 @@ const App = () => (
                 <Route path="/emergency-calm" element={<EmergencyCalm />} />
                 <Route path="/support-chat" element={<SupportChat />} />
                 <Route path="/skill-library" element={<SkillLibrary />} />
+                <Route path="/therapist" element={<Therapist />} />
+                <Route path="/therapist/client/:clientId" element={<TherapistClient />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </Suspense>
