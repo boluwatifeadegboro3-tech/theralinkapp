@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { ArrowLeft, Save, Shield, Users } from 'lucide-react';
+import { ArrowLeft, Save, Shield, Users, Crown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
@@ -26,6 +26,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { ProgressReportGenerator } from '@/components/reports/ProgressReportGenerator';
+import { SubscriptionCard } from '@/components/subscription/SubscriptionCard';
 
 interface UserPreferences {
   theme: string;
@@ -199,6 +200,22 @@ export default function Profile() {
             <h1 className="text-2xl font-bold text-foreground mb-1">Settings</h1>
             <p className="text-muted-foreground">Manage your account and preferences.</p>
           </div>
+
+          {/* Subscription Section */}
+          <Card>
+            <CardHeader className="pb-3">
+              <CardTitle className="text-lg flex items-center gap-2">
+                <Crown className="h-5 w-5 text-primary" />
+                Subscription
+              </CardTitle>
+              <CardDescription>
+                Manage your Theralink subscription
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <SubscriptionCard />
+            </CardContent>
+          </Card>
 
           <Accordion type="multiple" defaultValue={['goals', 'profile', 'location']} className="space-y-4">
             {/* Goals Section - First */}

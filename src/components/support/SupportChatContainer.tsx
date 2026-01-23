@@ -10,11 +10,14 @@ import { ConversationList } from './ConversationList';
 import { TypingIndicator } from './TypingIndicator';
 import { useSupportChat } from '@/hooks/useSupportChat';
 import { useIsMobile } from '@/hooks/use-mobile';
+import { useAIChatUsage } from '@/hooks/useAIChatUsage';
+import { UsageLimitBanner } from '@/components/subscription/UsageLimitBanner';
+import { useToast } from '@/hooks/use-toast';
 
 const WELCOME_SUGGESTIONS = [
-  "Explain quantum computing in simple terms",
-  "Help me brainstorm creative ideas",
-  "What are some tips for better sleep?",
+  "I'm feeling anxious about an upcoming situation",
+  "Help me understand my mood patterns",
+  "What are some grounding techniques?",
   "How can I manage stress better?"
 ];
 
@@ -31,6 +34,8 @@ export function SupportChatContainer() {
     deleteConversation
   } = useSupportChat();
   
+  const { canSend, incrementUsage } = useAIChatUsage();
+  const { toast } = useToast();
   const scrollRef = useRef<HTMLDivElement>(null);
   const isMobile = useIsMobile();
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -42,8 +47,21 @@ export function SupportChatContainer() {
     }
   }, [messages]);
 
+  const handleSendMessage = async (message: string) => {
+    const allowed = await incrementUsage();
+    if (!allowed) {
+      toast({
+        title: "Daily limit reached",
+        description: "Upgrade to Premium for unlimited AI conversations.",
+        variant: "destructive",
+      });
+      return;
+    }
+    sendMessage(message);
+  };
+
   const handleSuggestionClick = (suggestion: string) => {
-    sendMessage(suggestion);
+    handleSendMessage(suggestion);
   };
 
   const handleSelectConversation = (id: string) => {
@@ -113,6 +131,9 @@ export function SupportChatContainer() {
           </Button>
         </div>
 
+        {/* Usage limit banner */}
+        <UsageLimitBanner />
+
         {/* Messages area */}
         <ScrollArea className="flex-1" ref={scrollRef}>
           <AnimatePresence mode="popLayout">
@@ -163,9 +184,9 @@ export function SupportChatContainer() {
 
         {/* Input area */}
         <ChatInput 
-          onSend={sendMessage} 
-          isLoading={isLoading}
-          placeholder="Message TheraLink..."
+          onSend={handleSendMessage} 
+          isLoading={isLoading || !canSend}
+          placeholder={canSend ? "Message TheraLink..." : "Daily limit reached - upgrade to continue"}
         />
       </div>
     </div>

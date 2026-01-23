@@ -51,6 +51,10 @@
     --success: 145 55% 42%;
     --success-foreground: 0 0% 100%;
 
+    /* Warning amber */
+    --warning: 38 92% 50%;
+    --warning-foreground: 38 92% 15%;
+
     /* Softer borders */
     --border: 120 12% 85%;
     --input: 120 12% 85%;
@@ -143,6 +147,10 @@
     /* Success stays vibrant */
     --success: 145 50% 50%;
     --success-foreground: 145 50% 8%;
+
+    /* Warning amber in dark */
+    --warning: 38 90% 55%;
+    --warning-foreground: 38 90% 12%;
 
     /* Softer dark borders */
     --border: 155 15% 22%;
