@@ -461,23 +461,23 @@ export default function Admin() {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <header className="border-b border-border bg-card/50 backdrop-blur-sm sticky top-0 z-40">
-        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
+        <div className="container mx-auto px-3 sm:px-4 py-3 flex items-center justify-between gap-2">
           <Link to="/dashboard" className="flex items-center gap-2">
             <TheralinkLogo size="md" />
-            <span className="text-xl font-bold text-foreground">THERALINK</span>
+            <span className="text-xl font-bold text-foreground hidden sm:inline">THERALINK</span>
           </Link>
-          <div className="flex items-center gap-2">
-            <Badge className="gradient-calm text-primary-foreground">
+          <div className="flex items-center gap-1 sm:gap-2">
+            <Badge className="gradient-calm text-primary-foreground text-xs">
               <Shield className="h-3 w-3 mr-1" />
               Admin
             </Badge>
-            <Button variant="ghost" size="icon" onClick={fetchData} disabled={loading}>
+            <Button variant="ghost" size="icon" onClick={fetchData} disabled={loading} className="h-8 w-8">
               <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
             </Button>
             <Link to="/dashboard">
-              <Button variant="ghost" size="sm">
-                <ArrowLeft className="h-4 w-4 mr-2" />
-                Dashboard
+              <Button variant="ghost" size="sm" className="h-8 px-2 sm:px-3">
+                <ArrowLeft className="h-4 w-4" />
+                <span className="hidden sm:inline ml-2">Dashboard</span>
               </Button>
             </Link>
           </div>
@@ -522,19 +522,31 @@ export default function Admin() {
           </div>
 
           <Tabs defaultValue="analytics" className="space-y-4">
-            <TabsList className="flex-wrap">
-              <TabsTrigger value="analytics">
-                <BarChart3 className="h-4 w-4 mr-1" />
-                Analytics
-              </TabsTrigger>
-              <TabsTrigger value="users">Users</TabsTrigger>
-              <TabsTrigger value="verification">Verification</TabsTrigger>
-              <TabsTrigger value="flags">Risk Flags</TabsTrigger>
-              <TabsTrigger value="moderators">Moderators</TabsTrigger>
-              <TabsTrigger value="agendas">Agendas</TabsTrigger>
-              <TabsTrigger value="circles">Circles</TabsTrigger>
-              <TabsTrigger value="tracks">Tracks</TabsTrigger>
-            </TabsList>
+            <div className="overflow-x-auto -mx-3 sm:-mx-4 px-3 sm:px-4 pb-2">
+              <TabsList className="inline-flex w-max min-w-full sm:w-auto gap-0.5 sm:gap-1">
+                <TabsTrigger value="analytics" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
+                  <BarChart3 className="h-3 w-3 sm:h-4 sm:w-4 mr-1" />
+                  <span className="hidden sm:inline">Analytics</span>
+                  <span className="sm:hidden">Stats</span>
+                </TabsTrigger>
+                <TabsTrigger value="users" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">Users</TabsTrigger>
+                <TabsTrigger value="verification" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
+                  <span className="hidden sm:inline">Verification</span>
+                  <span className="sm:hidden">Verify</span>
+                </TabsTrigger>
+                <TabsTrigger value="flags" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
+                  <span className="hidden sm:inline">Risk Flags</span>
+                  <span className="sm:hidden">Flags</span>
+                </TabsTrigger>
+                <TabsTrigger value="moderators" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
+                  <span className="hidden sm:inline">Moderators</span>
+                  <span className="sm:hidden">Mods</span>
+                </TabsTrigger>
+                <TabsTrigger value="agendas" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">Agendas</TabsTrigger>
+                <TabsTrigger value="circles" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">Circles</TabsTrigger>
+                <TabsTrigger value="tracks" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">Tracks</TabsTrigger>
+              </TabsList>
+            </div>
 
             <TabsContent value="analytics">
               <AnalyticsDashboard />
