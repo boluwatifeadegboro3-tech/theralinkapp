@@ -82,7 +82,7 @@ export default function Admin() {
   
   // Search and filter states
   const [searchTerm, setSearchTerm] = useState('');
-  const [roleFilter, setRoleFilter] = useState<'all' | 'user' | 'moderator' | 'admin'>('all');
+  const [roleFilter, setRoleFilter] = useState<'all' | 'user' | 'moderator' | 'therapist' | 'enterprise_admin' | 'partner' | 'admin'>('all');
 
   const { user, userRole, loading: authLoading } = useAuth();
   const navigate = useNavigate();
@@ -219,7 +219,28 @@ export default function Admin() {
     all: profiles.length,
     user: profiles.filter(p => getUserRole(p.id) === 'user').length,
     moderator: profiles.filter(p => getUserRole(p.id) === 'moderator').length,
+    therapist: profiles.filter(p => getUserRole(p.id) === 'therapist').length,
+    enterprise_admin: profiles.filter(p => getUserRole(p.id) === 'enterprise_admin').length,
+    partner: profiles.filter(p => getUserRole(p.id) === 'partner').length,
     admin: profiles.filter(p => getUserRole(p.id) === 'admin').length
+  };
+
+  // Helper to get role badge styling
+  const getRoleBadgeStyle = (role: string) => {
+    switch (role) {
+      case 'admin':
+        return 'bg-primary text-primary-foreground';
+      case 'moderator':
+        return 'bg-secondary text-secondary-foreground';
+      case 'therapist':
+        return 'bg-cyan-600 text-white';
+      case 'enterprise_admin':
+        return 'bg-indigo-600 text-white';
+      case 'partner':
+        return 'bg-purple-600 text-white';
+      default:
+        return '';
+    }
   };
 
   const handleRoleChange = async (userId: string, newRole: string) => {
@@ -560,6 +581,30 @@ export default function Admin() {
                         Mods ({roleCounts.moderator})
                       </Button>
                       <Button
+                        variant={roleFilter === 'therapist' ? 'default' : 'outline'}
+                        size="sm"
+                        onClick={() => setRoleFilter('therapist')}
+                        className={roleFilter === 'therapist' ? 'bg-cyan-600 hover:bg-cyan-700' : ''}
+                      >
+                        Therapists ({roleCounts.therapist})
+                      </Button>
+                      <Button
+                        variant={roleFilter === 'enterprise_admin' ? 'default' : 'outline'}
+                        size="sm"
+                        onClick={() => setRoleFilter('enterprise_admin')}
+                        className={roleFilter === 'enterprise_admin' ? 'bg-indigo-600 hover:bg-indigo-700' : ''}
+                      >
+                        Enterprise ({roleCounts.enterprise_admin})
+                      </Button>
+                      <Button
+                        variant={roleFilter === 'partner' ? 'default' : 'outline'}
+                        size="sm"
+                        onClick={() => setRoleFilter('partner')}
+                        className={roleFilter === 'partner' ? 'bg-purple-600 hover:bg-purple-700' : ''}
+                      >
+                        Partners ({roleCounts.partner})
+                      </Button>
+                      <Button
                         variant={roleFilter === 'admin' ? 'default' : 'outline'}
                         size="sm"
                         onClick={() => setRoleFilter('admin')}
@@ -592,10 +637,10 @@ export default function Admin() {
                                   {profile.nickname || 'No nickname'}
                                 </p>
                                 <Badge 
-                                  variant={role === 'admin' ? 'default' : role === 'moderator' ? 'secondary' : 'outline'}
-                                  className={role === 'admin' ? 'bg-primary' : ''}
+                                  variant={['admin', 'moderator', 'therapist', 'enterprise_admin', 'partner'].includes(role) ? 'default' : 'outline'}
+                                  className={getRoleBadgeStyle(role)}
                                 >
-                                  {role}
+                                  {role === 'enterprise_admin' ? 'enterprise' : role}
                                 </Badge>
                                 {profile.strikes_count > 0 && (
                                   <Badge variant={profile.strikes_count >= 3 ? 'destructive' : 'secondary'}>
@@ -626,6 +671,9 @@ export default function Admin() {
                               <SelectContent>
                                 <SelectItem value="user">User</SelectItem>
                                 <SelectItem value="moderator">Moderator</SelectItem>
+                                <SelectItem value="therapist">Therapist</SelectItem>
+                                <SelectItem value="enterprise_admin">Enterprise Admin</SelectItem>
+                                <SelectItem value="partner">Partner</SelectItem>
                                 <SelectItem value="admin">Admin</SelectItem>
                               </SelectContent>
                             </Select>
