@@ -1,0 +1,111 @@
+import { Star, Clock, Check, MapPin } from 'lucide-react';
+import { Card, CardContent } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+
+export interface TherapistData {
+  id: string;
+  nickname: string | null;
+  email: string;
+  therapist_bio: string | null;
+  therapist_specialties: string[] | null;
+  therapist_hourly_rate: number | null;
+  therapist_available: boolean;
+  therapist_verified: boolean;
+  therapist_avatar_url: string | null;
+  averageRating?: number;
+  reviewCount?: number;
+}
+
+interface TherapistCardProps {
+  therapist: TherapistData;
+  onClick: () => void;
+}
+
+export function TherapistCard({ therapist, onClick }: TherapistCardProps) {
+  const displayName = therapist.nickname || therapist.email.split('@')[0];
+  const specialties = therapist.therapist_specialties || [];
+
+  return (
+    <Card 
+      className="cursor-pointer hover:shadow-lg transition-all hover:border-primary/50"
+      onClick={onClick}
+    >
+      <CardContent className="p-4">
+        <div className="flex gap-4">
+          {/* Avatar */}
+          <div className="shrink-0">
+            {therapist.therapist_avatar_url ? (
+              <img
+                src={therapist.therapist_avatar_url}
+                alt={displayName}
+                className="w-16 h-16 rounded-full object-cover"
+              />
+            ) : (
+              <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center">
+                <span className="text-xl font-bold text-primary">
+                  {displayName[0].toUpperCase()}
+                </span>
+              </div>
+            )}
+          </div>
+
+          {/* Info */}
+          <div className="flex-1 min-w-0">
+            <div className="flex items-center gap-2 mb-1">
+              <h3 className="font-semibold text-foreground truncate">{displayName}</h3>
+              {therapist.therapist_verified && (
+                <Check className="w-4 h-4 text-success shrink-0" />
+              )}
+            </div>
+
+            {/* Rating */}
+            {therapist.averageRating && therapist.averageRating > 0 ? (
+              <div className="flex items-center gap-1 mb-2">
+                <Star className="w-4 h-4 text-warning fill-warning" />
+                <span className="text-sm font-medium">{therapist.averageRating.toFixed(1)}</span>
+                <span className="text-sm text-muted-foreground">
+                  ({therapist.reviewCount} review{therapist.reviewCount !== 1 ? 's' : ''})
+                </span>
+              </div>
+            ) : (
+              <p className="text-sm text-muted-foreground mb-2">New to platform</p>
+            )}
+
+            {/* Specialties */}
+            <div className="flex flex-wrap gap-1 mb-3">
+              {specialties.slice(0, 3).map((specialty) => (
+                <Badge key={specialty} variant="secondary" className="text-xs">
+                  {specialty}
+                </Badge>
+              ))}
+              {specialties.length > 3 && (
+                <Badge variant="outline" className="text-xs">
+                  +{specialties.length - 3}
+                </Badge>
+              )}
+            </div>
+
+            {/* Price and availability */}
+            <div className="flex items-center justify-between">
+              {therapist.therapist_hourly_rate ? (
+                <span className="text-sm font-medium">
+                  £{therapist.therapist_hourly_rate}/session
+                </span>
+              ) : (
+                <span className="text-sm text-muted-foreground">Contact for pricing</span>
+              )}
+              
+              <Badge 
+                variant={therapist.therapist_available ? 'default' : 'secondary'}
+                className={therapist.therapist_available ? 'bg-success text-success-foreground' : ''}
+              >
+                {therapist.therapist_available ? 'Available' : 'Unavailable'}
+              </Badge>
+            </div>
+          </div>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}

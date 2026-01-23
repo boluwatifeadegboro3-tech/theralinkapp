@@ -1268,6 +1268,8 @@ export type Database = {
       profiles: {
         Row: {
           additional_context: string | null
+          assessment_reminder_enabled: boolean | null
+          baseline_assessment_completed: boolean | null
           coping_patterns: string[] | null
           country: string | null
           created_at: string | null
@@ -1277,17 +1279,27 @@ export type Database = {
           id: string
           intensity_level: string | null
           intent_reasons: string[] | null
+          last_assessment_reminder: string | null
           nickname: string | null
           onboarding_completed: boolean | null
           onboarding_goals: string[] | null
+          organization_id: string | null
           referral_code: string | null
           strikes_count: number | null
           support_goals: string[] | null
           support_preference: string | null
+          therapist_available: boolean | null
+          therapist_avatar_url: string | null
+          therapist_bio: string | null
+          therapist_hourly_rate: number | null
+          therapist_specialties: string[] | null
+          therapist_verified: boolean | null
           timezone: string | null
         }
         Insert: {
           additional_context?: string | null
+          assessment_reminder_enabled?: boolean | null
+          baseline_assessment_completed?: boolean | null
           coping_patterns?: string[] | null
           country?: string | null
           created_at?: string | null
@@ -1297,17 +1309,27 @@ export type Database = {
           id: string
           intensity_level?: string | null
           intent_reasons?: string[] | null
+          last_assessment_reminder?: string | null
           nickname?: string | null
           onboarding_completed?: boolean | null
           onboarding_goals?: string[] | null
+          organization_id?: string | null
           referral_code?: string | null
           strikes_count?: number | null
           support_goals?: string[] | null
           support_preference?: string | null
+          therapist_available?: boolean | null
+          therapist_avatar_url?: string | null
+          therapist_bio?: string | null
+          therapist_hourly_rate?: number | null
+          therapist_specialties?: string[] | null
+          therapist_verified?: boolean | null
           timezone?: string | null
         }
         Update: {
           additional_context?: string | null
+          assessment_reminder_enabled?: boolean | null
+          baseline_assessment_completed?: boolean | null
           coping_patterns?: string[] | null
           country?: string | null
           created_at?: string | null
@@ -1317,16 +1339,32 @@ export type Database = {
           id?: string
           intensity_level?: string | null
           intent_reasons?: string[] | null
+          last_assessment_reminder?: string | null
           nickname?: string | null
           onboarding_completed?: boolean | null
           onboarding_goals?: string[] | null
+          organization_id?: string | null
           referral_code?: string | null
           strikes_count?: number | null
           support_goals?: string[] | null
           support_preference?: string | null
+          therapist_available?: boolean | null
+          therapist_avatar_url?: string | null
+          therapist_bio?: string | null
+          therapist_hourly_rate?: number | null
+          therapist_specialties?: string[] | null
+          therapist_verified?: boolean | null
           timezone?: string | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "profiles_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       progress_cards: {
         Row: {
@@ -1878,6 +1916,48 @@ export type Database = {
           },
           {
             foreignKeyName: "therapist_clients_therapist_user_id_fkey"
+            columns: ["therapist_user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      therapist_reviews: {
+        Row: {
+          created_at: string | null
+          id: string
+          rating: number
+          review_text: string | null
+          reviewer_user_id: string
+          therapist_user_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          id?: string
+          rating: number
+          review_text?: string | null
+          reviewer_user_id: string
+          therapist_user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          rating?: number
+          review_text?: string | null
+          reviewer_user_id?: string
+          therapist_user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "therapist_reviews_reviewer_user_id_fkey"
+            columns: ["reviewer_user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "therapist_reviews_therapist_user_id_fkey"
             columns: ["therapist_user_id"]
             isOneToOne: false
             referencedRelation: "profiles"

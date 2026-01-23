@@ -11,6 +11,7 @@ import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { GoalSelector } from '@/components/onboarding/GoalSelector';
+import { OnboardingAssessment } from '@/components/onboarding/OnboardingAssessment';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
@@ -56,6 +57,7 @@ export default function Onboarding() {
   const [nickname, setNickname] = useState('');
   const [detectedTimezone, setDetectedTimezone] = useState('');
   const [selectedGoals, setSelectedGoals] = useState<string[]>([]);
+  const [baselineCompleted, setBaselineCompleted] = useState(false);
   const [consent1, setConsent1] = useState(false);
   const [consent2, setConsent2] = useState(false);
   const [consent3, setConsent3] = useState(false);
@@ -83,7 +85,7 @@ export default function Onboarding() {
   const canProceedStep1 = eligibilityConfirmed;
   const canProceedStep2 = country;
   const canProceedStep3 = selectedGoals.length > 0;
-  const canProceedStep4 = consent1 && consent2 && consent3;
+  const canProceedStep5 = consent1 && consent2 && consent3;
 
   const handleComplete = async () => {
     if (!user) return;
@@ -98,7 +100,8 @@ export default function Onboarding() {
           country,
           timezone: detectedTimezone,
           nickname: nickname.trim() || null,
-          onboarding_goals: selectedGoals.length > 0 ? selectedGoals : null
+          onboarding_goals: selectedGoals.length > 0 ? selectedGoals : null,
+          baseline_assessment_completed: baselineCompleted
         })
         .eq('id', user.id);
 
@@ -141,10 +144,10 @@ export default function Onboarding() {
 
         {/* Progress */}
         <div className="flex items-center justify-center gap-2 mb-8">
-          {[1, 2, 3, 4].map((s) => (
+          {[1, 2, 3, 4, 5].map((s) => (
             <div
               key={s}
-              className={`h-2 w-12 rounded-full transition-colors ${
+              className={`h-2 w-10 rounded-full transition-colors ${
                 s <= step ? 'bg-primary' : 'bg-muted'
               }`}
             />
@@ -271,8 +274,20 @@ export default function Onboarding() {
           />
         )}
 
-        {/* Step 4: Consent */}
+        {/* Step 4: Baseline Assessment */}
         {step === 4 && (
+          <OnboardingAssessment
+            onComplete={() => {
+              setBaselineCompleted(true);
+              setStep(5);
+            }}
+            onBack={() => setStep(3)}
+            onSkip={() => setStep(5)}
+          />
+        )}
+
+        {/* Step 5: Consent */}
+        {step === 5 && (
           <Card className="animate-scale-in">
             <CardHeader>
               <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-4">
@@ -332,14 +347,14 @@ export default function Onboarding() {
               </div>
 
               <div className="flex gap-3">
-                <Button variant="outline" onClick={() => setStep(3)}>
+                <Button variant="outline" onClick={() => setStep(4)}>
                   <ArrowLeft className="h-4 w-4" />
                   Back
                 </Button>
                 <Button
                   variant="hero"
                   className="flex-1"
-                  disabled={!canProceedStep4 || loading}
+                  disabled={!canProceedStep5 || loading}
                   onClick={handleComplete}
                 >
                   {loading ? 'Setting up...' : 'Complete Setup'}
