@@ -6,6 +6,8 @@ import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
+import { useSubscription } from '@/hooks/useSubscription';
+import { SubscriptionCard } from '@/components/subscription/SubscriptionCard';
 
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { EmergencyRegulationButton } from '@/components/emergency';
@@ -127,6 +129,7 @@ export default function Tracks() {
   const [recommendedTrack, setRecommendedTrack] = useState<Track | null>(null);
 
   const { user, userRole, loading: authLoading } = useAuth();
+  const { isPremium, loading: subscriptionLoading } = useSubscription();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -505,10 +508,69 @@ export default function Tracks() {
     }
   };
 
-  if (authLoading) {
+  if (authLoading || subscriptionLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="animate-pulse text-muted-foreground">Loading...</div>
+      </div>
+    );
+  }
+
+  // Premium gate - show upgrade prompt for free users
+  if (!isPremium) {
+    return (
+      <div className="min-h-screen flex flex-col bg-background pb-20 md:pb-0">
+        {/* Header */}
+        <header className="border-b border-border bg-card/50 backdrop-blur-sm sticky top-0 z-40">
+          <div className="container mx-auto px-4 py-4 flex items-center justify-between">
+            <Link to="/dashboard" className="flex items-center gap-2">
+              <TheralinkLogo size="md" />
+              <span className="text-xl font-bold text-foreground">THERALINK</span>
+            </Link>
+            <Link to="/dashboard">
+              <Button variant="ghost" size="sm">
+                <ArrowLeft className="h-4 w-4 mr-2" />
+                Back
+              </Button>
+            </Link>
+          </div>
+        </header>
+
+        <main className="flex-1 flex items-center justify-center p-6">
+          <Card className="max-w-md text-center">
+            <CardHeader>
+              <div className="w-16 h-16 mx-auto rounded-full bg-muted flex items-center justify-center mb-4">
+                <Lock className="w-8 h-8 text-muted-foreground" />
+              </div>
+              <CardTitle>Guided Tracks are a Premium Feature</CardTitle>
+              <CardDescription>
+                Unlock all guided self-help tracks with structured modules to help you build lasting skills.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <ul className="text-left space-y-2 mb-6">
+                <li className="flex items-center gap-2 text-sm">
+                  <span className="text-primary">✓</span>
+                  6+ structured learning tracks
+                </li>
+                <li className="flex items-center gap-2 text-sm">
+                  <span className="text-primary">✓</span>
+                  Expert-designed modules
+                </li>
+                <li className="flex items-center gap-2 text-sm">
+                  <span className="text-primary">✓</span>
+                  Progress tracking & milestones
+                </li>
+                <li className="flex items-center gap-2 text-sm">
+                  <span className="text-primary">✓</span>
+                  Personalized pacing
+                </li>
+              </ul>
+              <SubscriptionCard compact />
+            </CardContent>
+          </Card>
+        </main>
+        <MobileBottomNav />
       </div>
     );
   }

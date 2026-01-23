@@ -1,0 +1,109 @@
+import { ReactNode } from 'react';
+import { Lock, BookOpen, Users, Brain, FileText } from 'lucide-react';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { useSubscription } from '@/hooks/useSubscription';
+import { SubscriptionCard } from './SubscriptionCard';
+
+interface PremiumGateProps {
+  feature: 'tracks' | 'circles' | 'ai_insights' | 'reports';
+  children: ReactNode;
+  compact?: boolean;
+}
+
+const featureConfig = {
+  tracks: {
+    icon: BookOpen,
+    title: 'Guided Tracks are a Premium Feature',
+    description: 'Unlock all guided self-help tracks with structured modules to help you build lasting skills.',
+    benefits: [
+      '6+ structured learning tracks',
+      'Expert-designed modules',
+      'Progress tracking & milestones',
+      'Personalized pacing',
+    ],
+  },
+  circles: {
+    icon: Users,
+    title: 'Peer Circles are a Premium Feature',
+    description: 'Connect with others on similar journeys in moderated, safe group sessions.',
+    benefits: [
+      '11 topic-based support groups',
+      'Weekly live sessions',
+      'Professional moderation',
+      'Structured agendas',
+    ],
+  },
+  ai_insights: {
+    icon: Brain,
+    title: 'AI Insights are a Premium Feature',
+    description: 'Get personalized AI-powered insights based on your check-ins and progress.',
+    benefits: [
+      'Pattern detection',
+      'Personalized recommendations',
+      'Progress predictions',
+      'Early warning alerts',
+    ],
+  },
+  reports: {
+    icon: FileText,
+    title: 'Progress Reports are a Premium Feature',
+    description: 'Generate detailed PDF reports to track your journey and share with your therapist.',
+    benefits: [
+      'Comprehensive progress tracking',
+      'Shareable with therapists',
+      'Mood & stress trends',
+      'Goal progress summaries',
+    ],
+  },
+};
+
+export function PremiumGate({ feature, children, compact = false }: PremiumGateProps) {
+  const { isPremium, loading } = useSubscription();
+
+  // Show children if premium or still loading (to avoid flash)
+  if (loading || isPremium) {
+    return <>{children}</>;
+  }
+
+  const config = featureConfig[feature];
+  const Icon = config.icon;
+
+  if (compact) {
+    return (
+      <Card className="relative overflow-hidden">
+        <CardContent className="p-6 text-center">
+          <div className="w-12 h-12 mx-auto rounded-full bg-muted flex items-center justify-center mb-4">
+            <Lock className="w-6 h-6 text-muted-foreground" />
+          </div>
+          <h3 className="font-semibold text-foreground mb-2">{config.title}</h3>
+          <p className="text-sm text-muted-foreground mb-4">{config.description}</p>
+          <SubscriptionCard compact />
+        </CardContent>
+      </Card>
+    );
+  }
+
+  return (
+    <Card className="max-w-lg mx-auto">
+      <CardHeader className="text-center">
+        <div className="w-16 h-16 mx-auto rounded-full bg-muted flex items-center justify-center mb-4">
+          <Icon className="w-8 h-8 text-muted-foreground" />
+        </div>
+        <CardTitle>{config.title}</CardTitle>
+        <CardDescription>{config.description}</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <ul className="space-y-2 mb-6">
+          {config.benefits.map((benefit, index) => (
+            <li key={index} className="flex items-center gap-2 text-sm text-foreground">
+              <span className="text-primary">✓</span>
+              {benefit}
+            </li>
+          ))}
+        </ul>
+        <SubscriptionCard compact />
+      </CardContent>
+    </Card>
+  );
+}

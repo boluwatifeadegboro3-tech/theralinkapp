@@ -5,9 +5,17 @@ export const SUBSCRIPTION_TIERS = {
     dailyAIChatLimit: 5,
     features: [
       'Basic mood tracking',
-      '1 guided track',
+      'Daily check-ins',
       '5 AI chat messages/day',
-      'Access to 1 peer circle',
+      'Journal entries',
+    ],
+    lockedFeatures: [
+      'Guided tracks',
+      'Peer circles',
+      'AI insights',
+      'Progress reports',
+      'Voice mode',
+      'Offline downloads',
     ],
   },
   premium: {
