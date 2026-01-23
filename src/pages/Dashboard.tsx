@@ -23,7 +23,7 @@ import { PAGE_META } from '@/config/pageMeta';
 import { ReferralBanner } from '@/components/referral/ReferralBanner';
 import { TherapistConnectionBanner, TherapistAssignmentsCard } from '@/components/therapist';
 import { TherapistChatWidget } from '@/components/client';
-import { SubscriptionCard } from '@/components/subscription/SubscriptionCard';
+import { SubscriptionCard, TrialBanner, TrialExpiredModal, SmartUpgradePrompt } from '@/components/subscription';
 
 interface CheckIn {
   id: string;
@@ -303,6 +303,9 @@ export default function Dashboard() {
 
   return (
     <div className="min-h-screen flex flex-col bg-background pb-20 md:pb-0">
+      {/* Trial Expired Modal */}
+      <TrialExpiredModal />
+      
       {/* Header */}
       <header className="border-b border-border bg-card/50 backdrop-blur-sm sticky top-0 z-40">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
@@ -360,6 +363,9 @@ export default function Dashboard() {
           </div>
         </div>
       </header>
+
+      {/* Trial Banner - Below header */}
+      <TrialBanner />
 
       <main className="flex-1 container mx-auto px-4 py-8">
         {/* Risk Flag Warning */}

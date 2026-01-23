@@ -1,9 +1,10 @@
 import { ReactNode } from 'react';
-import { Lock, BookOpen, Users, Brain, FileText } from 'lucide-react';
+import { Lock, BookOpen, Users, Brain, FileText, Clock } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
 import { useSubscription } from '@/hooks/useSubscription';
 import { SubscriptionCard } from './SubscriptionCard';
+
+const TRIAL_FLAG_KEY = 'theralink_had_trial';
 
 interface PremiumGateProps {
   feature: 'tracks' | 'circles' | 'ai_insights' | 'reports';
@@ -59,25 +60,41 @@ const featureConfig = {
 };
 
 export function PremiumGate({ feature, children, compact = false }: PremiumGateProps) {
-  const { isPremium, loading } = useSubscription();
+  const { isPremium, loading, isOnTrial } = useSubscription();
 
-  // Show children if premium or still loading (to avoid flash)
+  // Show children if premium (includes active trial) or still loading (to avoid flash)
   if (loading || isPremium) {
     return <>{children}</>;
   }
 
   const config = featureConfig[feature];
   const Icon = config.icon;
+  
+  // Check if user had a trial that expired
+  const hadTrial = typeof window !== 'undefined' && localStorage.getItem(TRIAL_FLAG_KEY);
+  const isExpiredTrial = hadTrial && !isPremium && !isOnTrial;
+
+  const title = isExpiredTrial 
+    ? "Your Free Trial Has Ended" 
+    : config.title;
+  
+  const description = isExpiredTrial
+    ? "Subscribe to continue using this feature and unlock your full mental wellness journey."
+    : config.description;
 
   if (compact) {
     return (
       <Card className="relative overflow-hidden">
         <CardContent className="p-6 text-center">
           <div className="w-12 h-12 mx-auto rounded-full bg-muted flex items-center justify-center mb-4">
-            <Lock className="w-6 h-6 text-muted-foreground" />
+            {isExpiredTrial ? (
+              <Clock className="w-6 h-6 text-muted-foreground" />
+            ) : (
+              <Lock className="w-6 h-6 text-muted-foreground" />
+            )}
           </div>
-          <h3 className="font-semibold text-foreground mb-2">{config.title}</h3>
-          <p className="text-sm text-muted-foreground mb-4">{config.description}</p>
+          <h3 className="font-semibold text-foreground mb-2">{title}</h3>
+          <p className="text-sm text-muted-foreground mb-4">{description}</p>
           <SubscriptionCard compact />
         </CardContent>
       </Card>
@@ -88,20 +105,31 @@ export function PremiumGate({ feature, children, compact = false }: PremiumGateP
     <Card className="max-w-lg mx-auto">
       <CardHeader className="text-center">
         <div className="w-16 h-16 mx-auto rounded-full bg-muted flex items-center justify-center mb-4">
-          <Icon className="w-8 h-8 text-muted-foreground" />
+          {isExpiredTrial ? (
+            <Clock className="w-8 h-8 text-muted-foreground" />
+          ) : (
+            <Icon className="w-8 h-8 text-muted-foreground" />
+          )}
         </div>
-        <CardTitle>{config.title}</CardTitle>
-        <CardDescription>{config.description}</CardDescription>
+        <CardTitle>{title}</CardTitle>
+        <CardDescription>{description}</CardDescription>
       </CardHeader>
       <CardContent>
-        <ul className="space-y-2 mb-6">
-          {config.benefits.map((benefit, index) => (
-            <li key={index} className="flex items-center gap-2 text-sm text-foreground">
-              <span className="text-primary">✓</span>
-              {benefit}
-            </li>
-          ))}
-        </ul>
+        {!isExpiredTrial && (
+          <ul className="space-y-2 mb-6">
+            {config.benefits.map((benefit, index) => (
+              <li key={index} className="flex items-center gap-2 text-sm text-foreground">
+                <span className="text-primary">✓</span>
+                {benefit}
+              </li>
+            ))}
+          </ul>
+        )}
+        {isExpiredTrial && (
+          <p className="text-sm text-muted-foreground mb-6 text-center">
+            You had full access during your 7-day trial. Upgrade now to pick up where you left off.
+          </p>
+        )}
         <SubscriptionCard compact />
       </CardContent>
     </Card>
