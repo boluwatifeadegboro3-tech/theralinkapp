@@ -193,17 +193,35 @@ export function ModeratorAssignmentsTab() {
     setLoading(false);
   };
 
+  const sendNotification = async (
+    type: 'assignment_created' | 'session_approved' | 'session_rejected',
+    data: { therapistId?: string; circleId?: string; rate?: number; sessionId?: string }
+  ) => {
+    try {
+      const { error } = await supabase.functions.invoke('send-moderator-notification', {
+        body: { type, ...data },
+      });
+      if (error) {
+        console.error('Failed to send notification:', error);
+      }
+    } catch (err) {
+      console.error('Error sending notification:', err);
+    }
+  };
+
   const handleCreateAssignment = async () => {
     if (!newCircleId || !newTherapistId) return;
     
     setAssigning(true);
+    
+    const rateValue = parseFloat(newRate) || 25.00;
     
     const { error } = await supabase
       .from('circle_moderator_assignments')
       .insert({
         circle_id: newCircleId,
         therapist_user_id: newTherapistId,
-        rate_per_session: parseFloat(newRate) || 25.00,
+        rate_per_session: rateValue,
         notes: newNotes.trim() || null,
       });
     
@@ -216,6 +234,13 @@ export function ModeratorAssignmentsTab() {
         variant: 'destructive',
       });
     } else {
+      // Send notification email
+      await sendNotification('assignment_created', {
+        therapistId: newTherapistId,
+        circleId: newCircleId,
+        rate: rateValue,
+      });
+      
       toast({
         title: 'Assignment created',
         description: 'Therapist has been assigned to moderate the circle.',
@@ -276,6 +301,9 @@ export function ModeratorAssignmentsTab() {
     if (error) {
       toast({ title: 'Error', description: error.message, variant: 'destructive' });
     } else {
+      // Send approval notification
+      await sendNotification('session_approved', { sessionId });
+      
       toast({ title: 'Session approved', description: 'The session has been approved for payment.' });
       fetchData();
     }
@@ -290,6 +318,9 @@ export function ModeratorAssignmentsTab() {
     if (error) {
       toast({ title: 'Error', description: error.message, variant: 'destructive' });
     } else {
+      // Send rejection notification
+      await sendNotification('session_rejected', { sessionId });
+      
       toast({ title: 'Session rejected' });
       fetchData();
     }
