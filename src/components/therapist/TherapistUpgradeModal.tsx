@@ -1,0 +1,204 @@
+import { useState } from 'react';
+import { Crown, Users, Check, Zap, AlertTriangle } from 'lucide-react';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { Card, CardContent } from '@/components/ui/card';
+import { useTherapistSubscription } from '@/hooks/useTherapistSubscription';
+import { THERAPIST_TIERS, THERAPIST_PRICING } from '@/lib/therapistSubscription';
+
+interface TherapistUpgradeModalProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  reason?: 'limit_reached' | 'approaching_limit' | 'upgrade';
+}
+
+export function TherapistUpgradeModal({ 
+  open, 
+  onOpenChange, 
+  reason = 'upgrade' 
+}: TherapistUpgradeModalProps) {
+  const { status, checkoutLoading, createCheckout } = useTherapistSubscription();
+  const [billingInterval, setBillingInterval] = useState<'monthly' | 'annual'>('annual');
+
+  if (!status) return null;
+
+  const isLimitReached = reason === 'limit_reached';
+  const isApproachingLimit = reason === 'approaching_limit';
+
+  const getTitle = () => {
+    if (isLimitReached) return 'Client Limit Reached';
+    if (isApproachingLimit) return 'Approaching Client Limit';
+    return 'Upgrade Your Plan';
+  };
+
+  const getDescription = () => {
+    if (isLimitReached) {
+      return `You've reached your limit of ${status.clientLimit} clients. Upgrade to add more clients to your practice.`;
+    }
+    if (isApproachingLimit) {
+      return `You're using ${status.currentClientCount} of ${status.clientLimit} client slots. Consider upgrading to ensure room for growth.`;
+    }
+    return 'Unlock more client slots and advanced features for your practice.';
+  };
+
+  // Determine which plans to show based on current tier
+  const showStarterPlan = status.tier === 'free';
+  const showProPlan = status.tier === 'free' || status.tier === 'starter';
+
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent className="max-w-2xl">
+        <DialogHeader>
+          <DialogTitle className="flex items-center gap-2">
+            {isLimitReached ? (
+              <AlertTriangle className="h-5 w-5 text-amber-500" />
+            ) : (
+              <Crown className="h-5 w-5 text-primary" />
+            )}
+            {getTitle()}
+          </DialogTitle>
+          <DialogDescription>{getDescription()}</DialogDescription>
+        </DialogHeader>
+
+        <div className="space-y-4">
+          {/* Current usage */}
+          <Card className="bg-muted/50">
+            <CardContent className="pt-4">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <Users className="h-4 w-4 text-muted-foreground" />
+                  <span className="text-sm">Current Usage</span>
+                </div>
+                <span className="font-medium">
+                  {status.currentClientCount} / {status.clientLimit} clients
+                </span>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Billing toggle */}
+          <div className="flex gap-2 justify-center">
+            <Button
+              variant={billingInterval === 'monthly' ? 'default' : 'outline'}
+              size="sm"
+              onClick={() => setBillingInterval('monthly')}
+            >
+              Monthly
+            </Button>
+            <Button
+              variant={billingInterval === 'annual' ? 'default' : 'outline'}
+              size="sm"
+              onClick={() => setBillingInterval('annual')}
+            >
+              Annual
+              <Badge variant="secondary" className="ml-1 text-xs">Save up to 30%</Badge>
+            </Button>
+          </div>
+
+          {/* Plan cards */}
+          <div className={`grid gap-4 ${showStarterPlan && showProPlan ? 'md:grid-cols-2' : ''}`}>
+            {showStarterPlan && (
+              <Card className="border-2 hover:border-primary/50 transition-colors">
+                <CardContent className="pt-6 space-y-4">
+                  <div>
+                    <h3 className="font-semibold text-lg">Starter</h3>
+                    <p className="text-sm text-muted-foreground">For growing practices</p>
+                    <div className="mt-2">
+                      <span className="text-2xl font-bold">
+                        £{billingInterval === 'monthly' 
+                          ? THERAPIST_PRICING.starter_monthly.amount 
+                          : THERAPIST_PRICING.starter_annual.amount}
+                      </span>
+                      <span className="text-muted-foreground">/{billingInterval === 'monthly' ? 'mo' : 'yr'}</span>
+                    </div>
+                  </div>
+                  
+                  <ul className="space-y-2">
+                    {THERAPIST_TIERS.starter.features.map((feature) => (
+                      <li key={feature} className="flex items-center gap-2 text-sm">
+                        <Check className="h-4 w-4 text-primary" />
+                        {feature}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <Button 
+                    className="w-full" 
+                    variant="outline"
+                    onClick={() => createCheckout('starter', billingInterval)}
+                    disabled={checkoutLoading}
+                  >
+                    {checkoutLoading ? 'Loading...' : 'Choose Starter'}
+                  </Button>
+                </CardContent>
+              </Card>
+            )}
+
+            {showProPlan && (
+              <Card className="border-2 border-primary bg-primary/5 relative">
+                <div className="absolute top-0 right-0 bg-primary text-primary-foreground px-2 py-1 text-xs font-medium rounded-bl-lg">
+                  Recommended
+                </div>
+                <CardContent className="pt-6 space-y-4">
+                  <div>
+                    <h3 className="font-semibold text-lg flex items-center gap-2">
+                      <Crown className="h-5 w-5 text-primary" />
+                      Pro
+                    </h3>
+                    <p className="text-sm text-muted-foreground">For established practices</p>
+                    <div className="mt-2">
+                      <span className="text-2xl font-bold">
+                        £{billingInterval === 'monthly' 
+                          ? THERAPIST_PRICING.pro_monthly.amount 
+                          : THERAPIST_PRICING.pro_annual.amount}
+                      </span>
+                      <span className="text-muted-foreground">/{billingInterval === 'monthly' ? 'mo' : 'yr'}</span>
+                      {billingInterval === 'annual' && (
+                        <Badge variant="secondary" className="ml-2 text-xs">
+                          {THERAPIST_PRICING.pro_annual.savings}
+                        </Badge>
+                      )}
+                    </div>
+                  </div>
+                  
+                  <ul className="space-y-2">
+                    {THERAPIST_TIERS.pro.features.map((feature) => (
+                      <li key={feature} className="flex items-center gap-2 text-sm">
+                        <Check className="h-4 w-4 text-primary" />
+                        {feature}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <Button 
+                    className="w-full"
+                    onClick={() => createCheckout('pro', billingInterval)}
+                    disabled={checkoutLoading}
+                  >
+                    {checkoutLoading ? 'Loading...' : (
+                      <>
+                        Upgrade to Pro
+                        <Zap className="h-4 w-4 ml-1" />
+                      </>
+                    )}
+                  </Button>
+                </CardContent>
+              </Card>
+            )}
+          </div>
+
+          <p className="text-center text-xs text-muted-foreground">
+            Secure payment via Stripe. Cancel anytime.
+          </p>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+}

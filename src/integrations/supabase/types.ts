@@ -1581,6 +1581,45 @@ export type Database = {
           },
         ]
       }
+      therapist_subscriptions: {
+        Row: {
+          client_limit: number
+          created_at: string | null
+          current_period_end: string | null
+          id: string
+          status: string
+          stripe_customer_id: string | null
+          stripe_subscription_id: string | null
+          therapist_id: string
+          tier: string
+          updated_at: string | null
+        }
+        Insert: {
+          client_limit?: number
+          created_at?: string | null
+          current_period_end?: string | null
+          id?: string
+          status?: string
+          stripe_customer_id?: string | null
+          stripe_subscription_id?: string | null
+          therapist_id: string
+          tier?: string
+          updated_at?: string | null
+        }
+        Update: {
+          client_limit?: number
+          created_at?: string | null
+          current_period_end?: string | null
+          id?: string
+          status?: string
+          stripe_customer_id?: string | null
+          stripe_subscription_id?: string | null
+          therapist_id?: string
+          tier?: string
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
       thought_challenges: {
         Row: {
           automatic_thought: string
@@ -2076,6 +2115,10 @@ export type Database = {
           circle_id: string
           waitlist_count: number
         }[]
+      }
+      get_therapist_client_count: {
+        Args: { p_therapist_id: string }
+        Returns: number
       }
       has_active_risk_flag: { Args: { _user_id: string }; Returns: boolean }
       has_role: {

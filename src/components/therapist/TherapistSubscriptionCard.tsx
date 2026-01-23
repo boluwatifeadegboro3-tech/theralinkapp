@@ -1,0 +1,265 @@
+import { useState } from 'react';
+import { Crown, Users, Check, Zap, ArrowRight } from 'lucide-react';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Progress } from '@/components/ui/progress';
+import { Badge } from '@/components/ui/badge';
+import { Skeleton } from '@/components/ui/skeleton';
+import { useTherapistSubscription } from '@/hooks/useTherapistSubscription';
+import { THERAPIST_TIERS, THERAPIST_PRICING } from '@/lib/therapistSubscription';
+
+interface TherapistSubscriptionCardProps {
+  compact?: boolean;
+}
+
+export function TherapistSubscriptionCard({ compact = false }: TherapistSubscriptionCardProps) {
+  const {
+    status,
+    loading,
+    checkoutLoading,
+    usagePercentage,
+    isNearLimit,
+    tierConfig,
+    createCheckout,
+    openCustomerPortal,
+  } = useTherapistSubscription();
+  
+  const [billingInterval, setBillingInterval] = useState<'monthly' | 'annual'>('monthly');
+
+  if (loading) {
+    return (
+      <Card>
+        <CardHeader>
+          <Skeleton className="h-6 w-32" />
+          <Skeleton className="h-4 w-48" />
+        </CardHeader>
+        <CardContent>
+          <Skeleton className="h-24 w-full" />
+        </CardContent>
+      </Card>
+    );
+  }
+
+  if (!status) return null;
+
+  const isPaid = status.tier !== 'free';
+
+  // Compact status display
+  if (compact) {
+    return (
+      <Card className={`border-2 ${isPaid ? 'border-primary/30 bg-primary/5' : 'border-border'}`}>
+        <CardContent className="pt-4 pb-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <Crown className={`h-5 w-5 ${isPaid ? 'text-primary' : 'text-muted-foreground'}`} />
+              <div>
+                <p className="font-medium">{tierConfig.name}</p>
+                <p className="text-sm text-muted-foreground">
+                  {status.currentClientCount}/{status.clientLimit} clients
+                </p>
+              </div>
+            </div>
+            <div className="flex items-center gap-2">
+              <Progress value={usagePercentage} className="w-24" />
+              {isPaid ? (
+                <Button variant="outline" size="sm" onClick={openCustomerPortal}>
+                  Manage
+                </Button>
+              ) : (
+                <Button size="sm" onClick={() => createCheckout('starter', 'monthly')}>
+                  Upgrade
+                </Button>
+              )}
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+    );
+  }
+
+  // Current subscription status card
+  if (isPaid) {
+    return (
+      <Card className="border-primary/30 bg-gradient-to-br from-primary/5 to-primary/10">
+        <CardHeader>
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <Crown className="h-5 w-5 text-primary" />
+              <CardTitle>{tierConfig.name} Plan</CardTitle>
+            </div>
+            <Badge variant="default">Active</Badge>
+          </div>
+          <CardDescription>
+            {status.subscriptionEnd 
+              ? `Renews ${new Date(status.subscriptionEnd).toLocaleDateString()}`
+              : 'Active subscription'
+            }
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div>
+            <div className="flex justify-between text-sm mb-2">
+              <span className="flex items-center gap-1">
+                <Users className="h-4 w-4" />
+                Client Usage
+              </span>
+              <span className={isNearLimit ? 'text-amber-600 font-medium' : ''}>
+                {status.currentClientCount} / {status.clientLimit}
+              </span>
+            </div>
+            <Progress 
+              value={usagePercentage} 
+              className={isNearLimit ? '[&>div]:bg-amber-500' : ''}
+            />
+            {isNearLimit && (
+              <p className="text-sm text-amber-600 mt-2">
+                You're approaching your client limit. Consider upgrading for more capacity.
+              </p>
+            )}
+          </div>
+
+          <div className="flex gap-2">
+            <Button variant="outline" className="flex-1" onClick={openCustomerPortal}>
+              Manage Subscription
+            </Button>
+            {status.tier === 'starter' && (
+              <Button 
+                className="flex-1" 
+                onClick={() => createCheckout('pro', billingInterval)}
+                disabled={checkoutLoading}
+              >
+                <Zap className="h-4 w-4 mr-1" />
+                Upgrade to Pro
+              </Button>
+            )}
+          </div>
+        </CardContent>
+      </Card>
+    );
+  }
+
+  // Upgrade cards for free tier
+  return (
+    <div className="space-y-4">
+      <Card className="border-amber-200 bg-amber-50/50 dark:bg-amber-950/20 dark:border-amber-800">
+        <CardContent className="pt-4">
+          <div className="flex items-start gap-3">
+            <Users className="h-5 w-5 text-amber-600 mt-0.5" />
+            <div>
+              <p className="font-medium text-amber-800 dark:text-amber-200">
+                Free Trial: {status.currentClientCount}/{status.clientLimit} clients
+              </p>
+              <p className="text-sm text-amber-700 dark:text-amber-300 mt-1">
+                Upgrade to add more clients and unlock advanced features.
+              </p>
+              <Progress value={usagePercentage} className="mt-2 [&>div]:bg-amber-500" />
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      <div className="flex gap-2 mb-4 justify-center">
+        <Button
+          variant={billingInterval === 'monthly' ? 'default' : 'outline'}
+          size="sm"
+          onClick={() => setBillingInterval('monthly')}
+        >
+          Monthly
+        </Button>
+        <Button
+          variant={billingInterval === 'annual' ? 'default' : 'outline'}
+          size="sm"
+          onClick={() => setBillingInterval('annual')}
+        >
+          Annual
+          <Badge variant="secondary" className="ml-1 text-xs">Save up to 30%</Badge>
+        </Button>
+      </div>
+
+      <div className="grid gap-4 md:grid-cols-2">
+        {/* Starter Plan */}
+        <Card className="relative overflow-hidden border-2 hover:border-primary/50 transition-colors">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              Starter
+            </CardTitle>
+            <CardDescription>For growing practices</CardDescription>
+            <div className="pt-2">
+              <span className="text-3xl font-bold">
+                £{billingInterval === 'monthly' 
+                  ? THERAPIST_PRICING.starter_monthly.amount 
+                  : THERAPIST_PRICING.starter_annual.amount}
+              </span>
+              <span className="text-muted-foreground">/{billingInterval === 'monthly' ? 'mo' : 'yr'}</span>
+              {billingInterval === 'annual' && THERAPIST_PRICING.starter_annual.savings && (
+                <Badge variant="secondary" className="ml-2">{THERAPIST_PRICING.starter_annual.savings}</Badge>
+              )}
+            </div>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <ul className="space-y-2">
+              {THERAPIST_TIERS.starter.features.map((feature) => (
+                <li key={feature} className="flex items-center gap-2 text-sm">
+                  <Check className="h-4 w-4 text-primary" />
+                  {feature}
+                </li>
+              ))}
+            </ul>
+            <Button 
+              className="w-full" 
+              onClick={() => createCheckout('starter', billingInterval)}
+              disabled={checkoutLoading}
+            >
+              {checkoutLoading ? 'Loading...' : 'Get Started'}
+              <ArrowRight className="h-4 w-4 ml-1" />
+            </Button>
+          </CardContent>
+        </Card>
+
+        {/* Pro Plan */}
+        <Card className="relative overflow-hidden border-2 border-primary bg-primary/5">
+          <div className="absolute top-0 right-0 bg-primary text-primary-foreground px-3 py-1 text-xs font-medium rounded-bl-lg">
+            Best Value
+          </div>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Crown className="h-5 w-5 text-primary" />
+              Pro
+            </CardTitle>
+            <CardDescription>For established practices</CardDescription>
+            <div className="pt-2">
+              <span className="text-3xl font-bold">
+                £{billingInterval === 'monthly' 
+                  ? THERAPIST_PRICING.pro_monthly.amount 
+                  : THERAPIST_PRICING.pro_annual.amount}
+              </span>
+              <span className="text-muted-foreground">/{billingInterval === 'monthly' ? 'mo' : 'yr'}</span>
+              {billingInterval === 'annual' && THERAPIST_PRICING.pro_annual.savings && (
+                <Badge variant="secondary" className="ml-2">{THERAPIST_PRICING.pro_annual.savings}</Badge>
+              )}
+            </div>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <ul className="space-y-2">
+              {THERAPIST_TIERS.pro.features.map((feature) => (
+                <li key={feature} className="flex items-center gap-2 text-sm">
+                  <Check className="h-4 w-4 text-primary" />
+                  {feature}
+                </li>
+              ))}
+            </ul>
+            <Button 
+              className="w-full" 
+              variant="default"
+              onClick={() => createCheckout('pro', billingInterval)}
+              disabled={checkoutLoading}
+            >
+              {checkoutLoading ? 'Loading...' : 'Upgrade to Pro'}
+              <Zap className="h-4 w-4 ml-1" />
+            </Button>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  );
+}

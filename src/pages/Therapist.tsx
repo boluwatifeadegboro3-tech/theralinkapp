@@ -1,14 +1,15 @@
 import { useEffect, useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, Link, useSearchParams } from 'react-router-dom';
 import { 
   Users, UserPlus, FileText, Calendar, ArrowLeft, 
   TrendingUp, TrendingDown, Minus, Clock, CheckCircle2,
-  AlertTriangle, ChevronRight, Brain, Clipboard, Mail
+  AlertTriangle, ChevronRight, Brain, Clipboard, Mail, Crown
 } from 'lucide-react';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { Progress } from '@/components/ui/progress';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
@@ -19,6 +20,8 @@ import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
+import { TherapistSubscriptionCard, TherapistUpgradeModal } from '@/components/therapist';
+import { useTherapistSubscription } from '@/hooks/useTherapistSubscription';
 import { format, differenceInDays, subDays } from 'date-fns';
 
 interface Client {
@@ -78,7 +81,17 @@ interface Skill {
 export default function Therapist() {
   const { user, userRole, loading: authLoading } = useAuth();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const { toast } = useToast();
+  
+  // Subscription hook
+  const { 
+    status: subscriptionStatus, 
+    canAddClient, 
+    usagePercentage, 
+    isNearLimit,
+    checkSubscription 
+  } = useTherapistSubscription();
   
   const [clients, setClients] = useState<Client[]>([]);
   const [assignments, setAssignments] = useState<Assignment[]>([]);
@@ -106,6 +119,31 @@ export default function Therapist() {
   const [prepClientId, setPrepClientId] = useState<string | null>(null);
   const [sessionPrep, setSessionPrep] = useState<string | null>(null);
   const [prepLoading, setPrepLoading] = useState(false);
+  
+  // Upgrade modal state
+  const [upgradeModalOpen, setUpgradeModalOpen] = useState(false);
+  const [upgradeReason, setUpgradeReason] = useState<'limit_reached' | 'approaching_limit' | 'upgrade'>('upgrade');
+
+  // Handle subscription success/cancel from URL params
+  useEffect(() => {
+    const subscriptionParam = searchParams.get('subscription');
+    if (subscriptionParam === 'success') {
+      toast({
+        title: 'Subscription activated!',
+        description: 'Your therapist subscription is now active.',
+      });
+      checkSubscription();
+      // Clean up URL
+      navigate('/therapist', { replace: true });
+    } else if (subscriptionParam === 'cancelled') {
+      toast({
+        title: 'Subscription cancelled',
+        description: 'You can subscribe anytime from the Subscription tab.',
+        variant: 'destructive',
+      });
+      navigate('/therapist', { replace: true });
+    }
+  }, [searchParams, toast, navigate, checkSubscription]);
 
   useEffect(() => {
     if (!authLoading) {
@@ -269,6 +307,13 @@ export default function Therapist() {
 
   const handleInviteClient = async () => {
     if (!inviteEmail.trim()) return;
+    
+    // Check client limit before inviting
+    if (!canAddClient) {
+      setUpgradeReason('limit_reached');
+      setUpgradeModalOpen(true);
+      return;
+    }
     
     setInviting(true);
     
@@ -503,6 +548,41 @@ export default function Therapist() {
           </Card>
         </div>
 
+        {/* Subscription Status Banner */}
+        {subscriptionStatus && (
+          <Card className={`mb-6 ${isNearLimit ? 'border-amber-500/50 bg-amber-50/50 dark:bg-amber-950/20' : 'border-primary/20'}`}>
+            <CardContent className="py-4">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div className="flex items-center gap-3">
+                  <Crown className={`h-5 w-5 ${subscriptionStatus.tier !== 'free' ? 'text-primary' : 'text-muted-foreground'}`} />
+                  <div>
+                    <p className="font-medium">
+                      {subscriptionStatus.tier === 'free' ? 'Free Trial' : 
+                       subscriptionStatus.tier === 'starter' ? 'Starter Plan' : 
+                       subscriptionStatus.tier === 'pro' ? 'Pro Plan' : 'Enterprise'}
+                    </p>
+                    <p className="text-sm text-muted-foreground">
+                      {subscriptionStatus.currentClientCount}/{subscriptionStatus.clientLimit} clients
+                      {isNearLimit && ' • Approaching limit'}
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3 w-full sm:w-auto">
+                  <Progress value={usagePercentage} className={`w-24 ${isNearLimit ? '[&>div]:bg-amber-500' : ''}`} />
+                  {subscriptionStatus.tier === 'free' && (
+                    <Button size="sm" onClick={() => {
+                      setUpgradeReason('upgrade');
+                      setUpgradeModalOpen(true);
+                    }}>
+                      Upgrade
+                    </Button>
+                  )}
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        )}
+
         {/* Main Content Tabs */}
         <Tabs defaultValue="clients" className="space-y-6">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
@@ -510,6 +590,7 @@ export default function Therapist() {
               <TabsTrigger value="clients">Clients</TabsTrigger>
               <TabsTrigger value="assignments">Assignments</TabsTrigger>
               <TabsTrigger value="session-prep">Session Prep</TabsTrigger>
+              <TabsTrigger value="subscription">Subscription</TabsTrigger>
             </TabsList>
             
             <div className="flex gap-2">
@@ -949,8 +1030,20 @@ export default function Therapist() {
               </CardContent>
             </Card>
           </TabsContent>
+
+          {/* Subscription Tab */}
+          <TabsContent value="subscription" className="space-y-4">
+            <TherapistSubscriptionCard />
+          </TabsContent>
         </Tabs>
       </main>
+
+      {/* Upgrade Modal */}
+      <TherapistUpgradeModal 
+        open={upgradeModalOpen} 
+        onOpenChange={setUpgradeModalOpen}
+        reason={upgradeReason}
+      />
 
       <MobileBottomNav />
     </div>
