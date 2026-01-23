@@ -10,7 +10,7 @@ import {
   getAssessmentInfo,
   getSeverityLabel,
   getSeverityBgColor,
-  RESPONSE_OPTIONS,
+  getWHO5Percentage,
 } from '@/hooks/useClinicalAssessments';
 
 interface AssessmentResultsProps {
@@ -27,19 +27,70 @@ export function AssessmentResults({
   showDetails = true,
 }: AssessmentResultsProps) {
   const info = getAssessmentInfo(assessment.assessment_type);
+  const isWho5 = assessment.assessment_type === 'who5';
   const scorePercentage = (assessment.total_score / info.maxScore) * 100;
   
   const trend = previousAssessment
     ? assessment.total_score - previousAssessment.total_score
     : null;
 
-  const TrendIcon = trend === null ? null : trend < 0 ? TrendingDown : trend > 0 ? TrendingUp : Minus;
-  const trendColor = trend === null ? '' : trend < 0 ? 'text-green-600' : trend > 0 ? 'text-red-600' : 'text-muted-foreground';
-  const trendText = trend === null ? '' : trend < 0 ? 'Improving' : trend > 0 ? 'Needs attention' : 'Stable';
+  // For WHO-5, higher scores are better, so trend interpretation is inverted
+  const TrendIcon = trend === null 
+    ? null 
+    : isWho5
+      ? trend > 0 ? TrendingUp : trend < 0 ? TrendingDown : Minus
+      : trend < 0 ? TrendingDown : trend > 0 ? TrendingUp : Minus;
+  
+  const trendColor = trend === null 
+    ? '' 
+    : isWho5
+      ? trend > 0 ? 'text-green-600' : trend < 0 ? 'text-red-600' : 'text-muted-foreground'
+      : trend < 0 ? 'text-green-600' : trend > 0 ? 'text-red-600' : 'text-muted-foreground';
+  
+  const trendText = trend === null 
+    ? '' 
+    : isWho5
+      ? trend > 0 ? 'Improving' : trend < 0 ? 'Needs attention' : 'Stable'
+      : trend < 0 ? 'Improving' : trend > 0 ? 'Needs attention' : 'Stable';
 
   const getRecommendations = () => {
     const recommendations = [];
     
+    // WHO-5 specific recommendations
+    if (isWho5) {
+      if (assessment.severity === 'minimal') {
+        recommendations.push({
+          icon: CheckCircle,
+          text: 'Your well-being is good! Keep up your positive habits and self-care practices.',
+          color: 'text-green-600',
+        });
+      } else if (assessment.severity === 'mild') {
+        recommendations.push({
+          icon: Info,
+          text: 'Consider adding more activities that bring you joy and fulfillment.',
+          color: 'text-yellow-600',
+        });
+        recommendations.push({
+          icon: Info,
+          text: 'Focus on sleep quality and maintaining social connections.',
+          color: 'text-yellow-600',
+        });
+      } else {
+        recommendations.push({
+          icon: AlertCircle,
+          text: 'Low well-being detected. Consider taking the PHQ-9 depression screening.',
+          color: 'text-orange-600',
+        });
+        recommendations.push({
+          icon: Info,
+          text: 'Speaking with a mental health professional may be beneficial.',
+          color: 'text-orange-600',
+        });
+      }
+      return recommendations;
+    }
+    
+    // PHQ-9 and GAD-7 recommendations
     if (assessment.severity === 'minimal') {
       recommendations.push({
         icon: CheckCircle,
@@ -91,8 +142,8 @@ export function AssessmentResults({
           <div>
             <CardTitle className="flex items-center gap-2">
               {info.name} Results
-              <Badge className={getSeverityBgColor(assessment.severity)}>
-                {getSeverityLabel(assessment.severity)}
+              <Badge className={getSeverityBgColor(assessment.severity, isWho5)}>
+                {getSeverityLabel(assessment.severity, isWho5)}
               </Badge>
             </CardTitle>
             <CardDescription>
@@ -115,6 +166,11 @@ export function AssessmentResults({
             <div className="flex items-center gap-2">
               <span className="text-2xl font-bold">{assessment.total_score}</span>
               <span className="text-muted-foreground">/ {info.maxScore}</span>
+              {isWho5 && (
+                <span className="text-sm text-muted-foreground">
+                  ({getWHO5Percentage(assessment.total_score)}%)
+                </span>
+              )}
               {TrendIcon && (
                 <div className={`flex items-center gap-1 ${trendColor}`}>
                   <TrendIcon className="h-4 w-4" />
@@ -125,10 +181,20 @@ export function AssessmentResults({
           </div>
           <Progress value={scorePercentage} className="h-3" />
           <div className="flex justify-between text-xs text-muted-foreground">
-            <span>Minimal</span>
-            <span>Mild</span>
-            <span>Moderate</span>
-            <span>Severe</span>
+            {isWho5 ? (
+              <>
+                <span>Low</span>
+                <span>Moderate</span>
+                <span>Good</span>
+              </>
+            ) : (
+              <>
+                <span>Minimal</span>
+                <span>Mild</span>
+                <span>Moderate</span>
+                <span>Severe</span>
+              </>
+            )}
           </div>
         </div>
 
@@ -159,7 +225,7 @@ export function AssessmentResults({
                     {q.text}
                   </span>
                   <Badge variant="outline" className="shrink-0">
-                    {RESPONSE_OPTIONS[assessment.responses[i]]?.label || 'N/A'}
+                    {info.responseOptions[assessment.responses[i]]?.label || 'N/A'}
                   </Badge>
                 </div>
               ))}

@@ -28,6 +28,7 @@ interface AssessmentTrendChartProps {
 
 export function AssessmentTrendChart({ assessments, type, className }: AssessmentTrendChartProps) {
   const info = getAssessmentInfo(type);
+  const isInverted = type === 'who5'; // WHO-5: higher = better
 
   const chartData = useMemo(() => {
     return [...assessments]
@@ -37,9 +38,9 @@ export function AssessmentTrendChart({ assessments, type, className }: Assessmen
         date: format(new Date(a.created_at), 'MMM d'),
         fullDate: format(new Date(a.created_at), 'MMMM d, yyyy'),
         score: a.total_score,
-        severity: getSeverityLabel(a.severity),
+        severity: getSeverityLabel(a.severity, isInverted),
       }));
-  }, [assessments, type]);
+  }, [assessments, type, isInverted]);
 
   if (chartData.length < 2) {
     return (
@@ -68,6 +69,13 @@ export function AssessmentTrendChart({ assessments, type, className }: Assessmen
         { y1: 14, y2: 19, fill: 'rgba(239, 68, 68, 0.1)', label: 'Mod. Severe' },
         { y1: 19, y2: 27, fill: 'rgba(185, 28, 28, 0.1)', label: 'Severe' },
       ]
+    : type === 'who5'
+    ? [
+        // WHO-5: Higher is better, so colors are inverted
+        { y1: 0, y2: 7, fill: 'rgba(239, 68, 68, 0.1)', label: 'Low' },
+        { y1: 7, y2: 13, fill: 'rgba(249, 115, 22, 0.1)', label: 'Moderate' },
+        { y1: 13, y2: 25, fill: 'rgba(34, 197, 94, 0.1)', label: 'Good' },
+      ]
     : [
         { y1: 0, y2: 4, fill: 'rgba(34, 197, 94, 0.1)', label: 'Minimal' },
         { y1: 4, y2: 9, fill: 'rgba(234, 179, 8, 0.1)', label: 'Mild' },
@@ -77,7 +85,9 @@ export function AssessmentTrendChart({ assessments, type, className }: Assessmen
 
   const latestScore = chartData[chartData.length - 1]?.score ?? 0;
   const firstScore = chartData[0]?.score ?? 0;
-  const improvement = firstScore - latestScore;
+  const improvement = isInverted 
+    ? latestScore - firstScore  // For WHO-5, positive change = improvement
+    : firstScore - latestScore; // For PHQ-9/GAD-7, negative change = improvement
 
   return (
     <Card className={className}>

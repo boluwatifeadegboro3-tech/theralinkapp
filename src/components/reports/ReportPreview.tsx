@@ -1,6 +1,6 @@
 import { forwardRef } from 'react';
 import { format } from 'date-fns';
-import { TrendingUp, TrendingDown, Minus, Calendar, Heart, Activity, BookOpen, Sparkles, Users, PenLine, Brain, ClipboardCheck } from 'lucide-react';
+import { TrendingUp, TrendingDown, Minus, Calendar, Heart, Activity, BookOpen, Sparkles, Users, PenLine, Brain, ClipboardCheck, Smile } from 'lucide-react';
 import type { ReportData } from '@/hooks/useProgressReport';
 
 interface ReportPreviewProps {
@@ -110,52 +110,82 @@ export const ReportPreview = forwardRef<HTMLDivElement, ReportPreviewProps>(
               Clinical Assessments
             </h2>
             <div className="grid grid-cols-2 gap-4">
-              {data.clinicalAssessments.map((assessment, index) => (
-                <div 
-                  key={index}
-                  className={`p-4 rounded-lg border ${
-                    assessment.type === 'phq9' 
-                      ? 'bg-rose-50 border-rose-200' 
-                      : 'bg-blue-50 border-blue-200'
-                  }`}
-                >
-                  <div className="flex items-center gap-2 mb-2">
-                    {assessment.type === 'phq9' ? (
-                      <Heart className="h-4 w-4 text-rose-500" />
-                    ) : (
-                      <Brain className="h-4 w-4 text-blue-500" />
-                    )}
-                    <span className="font-medium text-foreground">
-                      {assessment.type === 'phq9' ? 'PHQ-9 (Depression)' : 'GAD-7 (Anxiety)'}
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <p className="text-xl font-bold text-foreground">
-                        {assessment.latestScore}/{assessment.maxScore}
-                      </p>
-                      <p className="text-sm text-muted-foreground capitalize">
-                        {assessment.severity}
-                      </p>
+              {data.clinicalAssessments.map((assessment, index) => {
+                const getAssessmentStyle = () => {
+                  if (assessment.type === 'phq9') return 'bg-rose-50 border-rose-200';
+                  if (assessment.type === 'who5') return 'bg-emerald-50 border-emerald-200';
+                  return 'bg-blue-50 border-blue-200';
+                };
+                
+                const getIcon = () => {
+                  if (assessment.type === 'phq9') return <Heart className="h-4 w-4 text-rose-500" />;
+                  if (assessment.type === 'who5') return <Smile className="h-4 w-4 text-emerald-500" />;
+                  return <Brain className="h-4 w-4 text-blue-500" />;
+                };
+                
+                const getLabel = () => {
+                  if (assessment.type === 'phq9') return 'PHQ-9 (Depression)';
+                  if (assessment.type === 'who5') return 'WHO-5 (Well-Being)';
+                  return 'GAD-7 (Anxiety)';
+                };
+
+                // For WHO-5, trend icons are inverted
+                const getTrendIcon = () => {
+                  if (!assessment.trend) return null;
+                  if (assessment.isInverted) {
+                    // WHO-5: improving = up arrow (higher is better)
+                    if (assessment.trend === 'improving') return <TrendingUp className="h-4 w-4" />;
+                    if (assessment.trend === 'worsening') return <TrendingDown className="h-4 w-4" />;
+                  } else {
+                    // PHQ-9/GAD-7: improving = down arrow (lower is better)
+                    if (assessment.trend === 'improving') return <TrendingDown className="h-4 w-4" />;
+                    if (assessment.trend === 'worsening') return <TrendingUp className="h-4 w-4" />;
+                  }
+                  return <Minus className="h-4 w-4" />;
+                };
+
+                return (
+                  <div 
+                    key={index}
+                    className={`p-4 rounded-lg border ${getAssessmentStyle()}`}
+                  >
+                    <div className="flex items-center gap-2 mb-2">
+                      {getIcon()}
+                      <span className="font-medium text-foreground">
+                        {getLabel()}
+                      </span>
                     </div>
-                    {assessment.trend && (
-                      <div className={`flex items-center gap-1 ${
-                        assessment.trend === 'improving' ? 'text-green-600' :
-                        assessment.trend === 'worsening' ? 'text-red-600' :
-                        'text-muted-foreground'
-                      }`}>
-                        {assessment.trend === 'improving' && <TrendingDown className="h-4 w-4" />}
-                        {assessment.trend === 'worsening' && <TrendingUp className="h-4 w-4" />}
-                        {assessment.trend === 'stable' && <Minus className="h-4 w-4" />}
-                        <span className="text-sm capitalize">{assessment.trend}</span>
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="text-xl font-bold text-foreground">
+                          {assessment.latestScore}/{assessment.maxScore}
+                          {assessment.type === 'who5' && (
+                            <span className="text-sm font-normal text-muted-foreground ml-1">
+                              ({assessment.latestScore * 4}%)
+                            </span>
+                          )}
+                        </p>
+                        <p className="text-sm text-muted-foreground capitalize">
+                          {assessment.severity}
+                        </p>
                       </div>
-                    )}
+                      {assessment.trend && (
+                        <div className={`flex items-center gap-1 ${
+                          assessment.trend === 'improving' ? 'text-green-600' :
+                          assessment.trend === 'worsening' ? 'text-red-600' :
+                          'text-muted-foreground'
+                        }`}>
+                          {getTrendIcon()}
+                          <span className="text-sm capitalize">{assessment.trend}</span>
+                        </div>
+                      )}
+                    </div>
+                    <p className="text-xs text-muted-foreground mt-2">
+                      {assessment.count} assessment{assessment.count !== 1 ? 's' : ''} completed
+                    </p>
                   </div>
-                  <p className="text-xs text-muted-foreground mt-2">
-                    {assessment.count} assessment{assessment.count !== 1 ? 's' : ''} completed
-                  </p>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         )}

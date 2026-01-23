@@ -38,12 +38,13 @@ export interface ReportData {
   journalEntries: number;
   circlesJoined: number;
   clinicalAssessments: {
-    type: 'phq9' | 'gad7';
+    type: 'phq9' | 'gad7' | 'who5';
     latestScore: number;
     maxScore: number;
     severity: string;
     trend: 'improving' | 'worsening' | 'stable' | null;
     count: number;
+    isInverted?: boolean; // For WHO-5 where higher is better
   }[];
 }
 
@@ -234,18 +235,24 @@ export function useProgressReport() {
       const journalEntries = checkIns.filter(c => c.reflection_text && c.reflection_text.length > 0).length;
 
       // Process clinical assessments
-      const processAssessmentType = (type: 'phq9' | 'gad7') => {
+      const processAssessmentType = (type: 'phq9' | 'gad7' | 'who5') => {
         const typeAssessments = clinicalAssessments.filter((a: any) => a.assessment_type === type);
         if (typeAssessments.length === 0) return null;
 
         const latest = typeAssessments[0] as any;
-        const maxScore = type === 'phq9' ? 27 : 21;
+        const maxScore = type === 'phq9' ? 27 : type === 'gad7' ? 21 : 25;
+        const isInverted = type === 'who5';
         
         let trend: 'improving' | 'worsening' | 'stable' | null = null;
         if (typeAssessments.length >= 2) {
           const prev = typeAssessments[1] as any;
           const diff = latest.total_score - prev.total_score;
-          trend = diff < -2 ? 'improving' : diff > 2 ? 'worsening' : 'stable';
+          // For WHO-5, positive diff = improving; for others, negative diff = improving
+          if (isInverted) {
+            trend = diff > 2 ? 'improving' : diff < -2 ? 'worsening' : 'stable';
+          } else {
+            trend = diff < -2 ? 'improving' : diff > 2 ? 'worsening' : 'stable';
+          }
         }
 
         return {
@@ -255,12 +262,14 @@ export function useProgressReport() {
           severity: latest.severity.replace('_', ' '),
           trend,
           count: typeAssessments.length,
+          isInverted,
         };
       };
 
       const clinicalData = [
         processAssessmentType('phq9'),
         processAssessmentType('gad7'),
+        processAssessmentType('who5'),
       ].filter(Boolean) as ReportData['clinicalAssessments'];
 
       const data: ReportData = {
