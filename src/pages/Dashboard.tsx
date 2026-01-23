@@ -20,6 +20,7 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { ReferralBanner } from '@/components/referral/ReferralBanner';
 import { TherapistConnectionBanner, TherapistAssignmentsCard } from '@/components/therapist';
+import { TherapistChatWidget } from '@/components/client';
 
 interface CheckIn {
   id: string;
@@ -448,6 +449,11 @@ export default function Dashboard() {
             <TherapistAssignmentsCard userId={user.id} />
           </div>
         )}
+
+        {/* Therapist Chat Widget - Show if client has therapist connection */}
+        <div className="mb-6">
+          <TherapistChatWidget />
+        </div>
 
         {/* Secondary engagement row */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
