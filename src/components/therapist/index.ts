@@ -7,3 +7,4 @@ export { FeelingTagCloud } from './FeelingTagCloud';
 export { ClientTimeline } from './ClientTimeline';
 export { TherapistSubscriptionCard } from './TherapistSubscriptionCard';
 export { TherapistUpgradeModal } from './TherapistUpgradeModal';
+export { ModerationTab } from './ModerationTab';

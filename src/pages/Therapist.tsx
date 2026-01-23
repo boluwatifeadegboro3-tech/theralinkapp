@@ -20,7 +20,7 @@ import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
-import { TherapistSubscriptionCard, TherapistUpgradeModal } from '@/components/therapist';
+import { TherapistSubscriptionCard, TherapistUpgradeModal, ModerationTab } from '@/components/therapist';
 import { useTherapistSubscription } from '@/hooks/useTherapistSubscription';
 import { format, differenceInDays, subDays } from 'date-fns';
 
@@ -589,6 +589,7 @@ export default function Therapist() {
             <TabsList>
               <TabsTrigger value="clients">Clients</TabsTrigger>
               <TabsTrigger value="assignments">Assignments</TabsTrigger>
+              <TabsTrigger value="moderation">Moderation</TabsTrigger>
               <TabsTrigger value="session-prep">Session Prep</TabsTrigger>
               <TabsTrigger value="subscription">Subscription</TabsTrigger>
             </TabsList>
@@ -1029,6 +1030,11 @@ export default function Therapist() {
                 </div>
               </CardContent>
             </Card>
+          </TabsContent>
+
+          {/* Moderation Tab */}
+          <TabsContent value="moderation" className="space-y-4">
+            <ModerationTab />
           </TabsContent>
 
           {/* Subscription Tab */}
