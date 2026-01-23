@@ -3,13 +3,18 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { SubscriptionStatus, SubscriptionTier } from '@/lib/subscription';
 
+interface ExtendedSubscriptionStatus extends SubscriptionStatus {
+  bonusDaysRemaining: number;
+}
+
 export function useSubscription() {
   const { user, session } = useAuth();
-  const [status, setStatus] = useState<SubscriptionStatus>({
+  const [status, setStatus] = useState<ExtendedSubscriptionStatus>({
     subscribed: false,
     tier: 'free',
     subscriptionEnd: null,
     productId: null,
+    bonusDaysRemaining: 0,
   });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -21,6 +26,7 @@ export function useSubscription() {
         tier: 'free',
         subscriptionEnd: null,
         productId: null,
+        bonusDaysRemaining: 0,
       });
       setLoading(false);
       return;
@@ -28,6 +34,8 @@ export function useSubscription() {
 
     try {
       setError(null);
+      
+      // Check Stripe subscription
       const { data, error: fnError } = await supabase.functions.invoke('check-subscription', {
         headers: {
           Authorization: `Bearer ${session.access_token}`,
@@ -36,11 +44,30 @@ export function useSubscription() {
 
       if (fnError) throw fnError;
 
+      // Check for active referral bonus days
+      const now = new Date();
+      const { data: rewards } = await supabase
+        .from('referral_rewards')
+        .select('premium_days, expires_at')
+        .eq('user_id', user.id)
+        .gt('expires_at', now.toISOString());
+
+      const bonusDaysRemaining = (rewards || []).reduce((sum, r) => {
+        const expiresAt = new Date(r.expires_at);
+        const daysLeft = Math.max(0, Math.ceil((expiresAt.getTime() - now.getTime()) / (1000 * 60 * 60 * 24)));
+        return sum + Math.min(daysLeft, r.premium_days);
+      }, 0);
+
+      // User has premium if they have active subscription OR active bonus days
+      const hasActiveBonus = bonusDaysRemaining > 0;
+      const hasSubscription = data.subscribed;
+
       setStatus({
-        subscribed: data.subscribed,
-        tier: (data.tier as SubscriptionTier) || 'free',
+        subscribed: hasSubscription || hasActiveBonus,
+        tier: hasSubscription ? ((data.tier as SubscriptionTier) || 'free') : (hasActiveBonus ? 'premium' : 'free'),
         subscriptionEnd: data.subscription_end,
         productId: data.product_id,
+        bonusDaysRemaining,
       });
     } catch (err) {
       console.error('Error checking subscription:', err);
@@ -103,6 +130,6 @@ export function useSubscription() {
     checkSubscription,
     createCheckout,
     openCustomerPortal,
-    isPremium: status.tier === 'premium' || status.tier === 'premium_annual',
+    isPremium: status.tier === 'premium' || status.tier === 'premium_annual' || status.bonusDaysRemaining > 0,
   };
 }

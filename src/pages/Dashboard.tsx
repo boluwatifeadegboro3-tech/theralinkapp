@@ -18,6 +18,7 @@ import { EmergencyRegulationButton } from '@/components/emergency';
 import { LanguageSelector } from '@/components/LanguageSelector';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
+import { ReferralBanner } from '@/components/referral/ReferralBanner';
 
 interface CheckIn {
   id: string;
@@ -427,6 +428,11 @@ export default function Dashboard() {
             </Card>
           </div>
         )}
+
+        {/* Referral Banner */}
+        <div className="mb-6">
+          <ReferralBanner />
+        </div>
 
         {/* Secondary engagement row */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">

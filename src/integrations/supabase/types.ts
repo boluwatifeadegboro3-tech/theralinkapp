@@ -1055,6 +1055,7 @@ export type Database = {
           nickname: string | null
           onboarding_completed: boolean | null
           onboarding_goals: string[] | null
+          referral_code: string | null
           strikes_count: number | null
           support_goals: string[] | null
           support_preference: string | null
@@ -1074,6 +1075,7 @@ export type Database = {
           nickname?: string | null
           onboarding_completed?: boolean | null
           onboarding_goals?: string[] | null
+          referral_code?: string | null
           strikes_count?: number | null
           support_goals?: string[] | null
           support_preference?: string | null
@@ -1093,6 +1095,7 @@ export type Database = {
           nickname?: string | null
           onboarding_completed?: boolean | null
           onboarding_goals?: string[] | null
+          referral_code?: string | null
           strikes_count?: number | null
           support_goals?: string[] | null
           support_preference?: string | null
@@ -1165,6 +1168,66 @@ export type Database = {
           id?: string
           p256dh?: string
           user_id?: string
+        }
+        Relationships: []
+      }
+      referral_rewards: {
+        Row: {
+          created_at: string | null
+          expires_at: string
+          id: string
+          premium_days: number
+          reward_type: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          expires_at: string
+          id?: string
+          premium_days?: number
+          reward_type: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          expires_at?: string
+          id?: string
+          premium_days?: number
+          reward_type?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      referrals: {
+        Row: {
+          converted_at: string | null
+          created_at: string | null
+          id: string
+          referral_code: string
+          referred_id: string | null
+          referrer_id: string
+          reward_days_granted: number | null
+          status: string
+        }
+        Insert: {
+          converted_at?: string | null
+          created_at?: string | null
+          id?: string
+          referral_code: string
+          referred_id?: string | null
+          referrer_id: string
+          reward_days_granted?: number | null
+          status?: string
+        }
+        Update: {
+          converted_at?: string | null
+          created_at?: string | null
+          id?: string
+          referral_code?: string
+          referred_id?: string | null
+          referrer_id?: string
+          reward_days_granted?: number | null
+          status?: string
         }
         Relationships: []
       }

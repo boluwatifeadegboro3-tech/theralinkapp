@@ -14,6 +14,7 @@ interface Profile {
   timezone: string | null;
   strikes_count: number;
   created_at: string;
+  referral_code: string | null;
 }
 
 interface AuthContextType {
