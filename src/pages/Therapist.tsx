@@ -3,7 +3,8 @@ import { useNavigate, Link, useSearchParams } from 'react-router-dom';
 import { 
   Users, UserPlus, FileText, Calendar, ArrowLeft, 
   TrendingUp, TrendingDown, Minus, Clock, CheckCircle2,
-  AlertTriangle, ChevronRight, Brain, Clipboard, Mail, Crown
+  AlertTriangle, ChevronRight, Brain, Clipboard, Mail, Crown,
+  MessageCircle, Video
 } from 'lucide-react';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Button } from '@/components/ui/button';
@@ -23,6 +24,7 @@ import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { TherapistSubscriptionCard, TherapistUpgradeModal, ModerationTab } from '@/components/therapist';
 import { useTherapistSubscription } from '@/hooks/useTherapistSubscription';
 import { format, differenceInDays, subDays } from 'date-fns';
+import { ChatDrawer, ScheduleVideoModal } from '@/components/communication';
 
 interface Client {
   id: string;
@@ -43,6 +45,8 @@ interface Client {
   hasRiskFlag?: boolean;
   assignmentCount?: number;
   pendingAssignments?: number;
+  therapistClientId?: string;
+  unreadMessages?: number;
 }
 
 interface Assignment {
@@ -123,6 +127,12 @@ export default function Therapist() {
   // Upgrade modal state
   const [upgradeModalOpen, setUpgradeModalOpen] = useState(false);
   const [upgradeReason, setUpgradeReason] = useState<'limit_reached' | 'approaching_limit' | 'upgrade'>('upgrade');
+
+  // Chat and video state
+  const [chatOpen, setChatOpen] = useState(false);
+  const [chatClient, setChatClient] = useState<{ therapistClientId: string; name: string } | null>(null);
+  const [videoModalOpen, setVideoModalOpen] = useState(false);
+  const [videoClient, setVideoClient] = useState<{ therapistClientId: string; name: string } | null>(null);
 
   // Handle subscription success/cancel from URL params
   useEffect(() => {
@@ -243,11 +253,13 @@ export default function Therapist() {
             hasRiskFlag: flagData && flagData.length > 0,
             assignmentCount: assignmentData?.length || 0,
             pendingAssignments: assignmentData?.filter(a => a.status !== 'completed').length || 0,
+            therapistClientId: client.id,
           });
         } else {
           enrichedClients.push({
             ...client,
             profile: profileData || { nickname: null, email: '' },
+            therapistClientId: client.id,
           });
         }
       }
@@ -868,6 +880,34 @@ export default function Therapist() {
                             <div className="flex items-center gap-2">
                               <Button
                                 variant="ghost"
+                                size="icon"
+                                onClick={() => {
+                                  setChatClient({
+                                    therapistClientId: client.therapistClientId || client.id,
+                                    name: client.profile.nickname || client.profile.email,
+                                  });
+                                  setChatOpen(true);
+                                }}
+                                title="Chat"
+                              >
+                                <MessageCircle className="h-4 w-4" />
+                              </Button>
+                              <Button
+                                variant="ghost"
+                                size="icon"
+                                onClick={() => {
+                                  setVideoClient({
+                                    therapistClientId: client.therapistClientId || client.id,
+                                    name: client.profile.nickname || client.profile.email,
+                                  });
+                                  setVideoModalOpen(true);
+                                }}
+                                title="Schedule Video"
+                              >
+                                <Video className="h-4 w-4" />
+                              </Button>
+                              <Button
+                                variant="ghost"
                                 size="sm"
                                 onClick={() => handleGenerateSessionPrep(client.client_user_id)}
                               >
@@ -1050,6 +1090,26 @@ export default function Therapist() {
         onOpenChange={setUpgradeModalOpen}
         reason={upgradeReason}
       />
+
+      {/* Chat Drawer */}
+      {chatClient && (
+        <ChatDrawer
+          open={chatOpen}
+          onOpenChange={setChatOpen}
+          therapistClientId={chatClient.therapistClientId}
+          otherPartyName={chatClient.name}
+        />
+      )}
+
+      {/* Schedule Video Modal */}
+      {videoClient && (
+        <ScheduleVideoModal
+          open={videoModalOpen}
+          onOpenChange={setVideoModalOpen}
+          therapistClientId={videoClient.therapistClientId}
+          clientName={videoClient.name}
+        />
+      )}
 
       <MobileBottomNav />
     </div>

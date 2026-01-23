@@ -1728,6 +1728,85 @@ export type Database = {
           },
         ]
       }
+      therapist_client_messages: {
+        Row: {
+          content: string
+          created_at: string | null
+          id: string
+          read_at: string | null
+          sender_id: string
+          therapist_client_id: string
+        }
+        Insert: {
+          content: string
+          created_at?: string | null
+          id?: string
+          read_at?: string | null
+          sender_id: string
+          therapist_client_id: string
+        }
+        Update: {
+          content?: string
+          created_at?: string | null
+          id?: string
+          read_at?: string | null
+          sender_id?: string
+          therapist_client_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "therapist_client_messages_therapist_client_id_fkey"
+            columns: ["therapist_client_id"]
+            isOneToOne: false
+            referencedRelation: "therapist_clients"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      therapist_client_video_sessions: {
+        Row: {
+          created_at: string | null
+          created_by: string
+          duration_minutes: number | null
+          id: string
+          notes: string | null
+          room_name: string
+          scheduled_for: string
+          status: string | null
+          therapist_client_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          created_by: string
+          duration_minutes?: number | null
+          id?: string
+          notes?: string | null
+          room_name: string
+          scheduled_for: string
+          status?: string | null
+          therapist_client_id: string
+        }
+        Update: {
+          created_at?: string | null
+          created_by?: string
+          duration_minutes?: number | null
+          id?: string
+          notes?: string | null
+          room_name?: string
+          scheduled_for?: string
+          status?: string | null
+          therapist_client_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "therapist_client_video_sessions_therapist_client_id_fkey"
+            columns: ["therapist_client_id"]
+            isOneToOne: false
+            referencedRelation: "therapist_clients"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       therapist_clients: {
         Row: {
           client_user_id: string
@@ -2302,6 +2381,7 @@ export type Database = {
           isSetofReturn: true
         }
       }
+      generate_video_room_name: { Args: never; Returns: string }
       get_circle_meeting_link: { Args: { _circle_id: string }; Returns: string }
       get_circle_member_counts: {
         Args: never

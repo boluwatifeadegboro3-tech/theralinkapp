@@ -3,7 +3,7 @@ import { useNavigate, Link, useParams } from 'react-router-dom';
 import { 
   ArrowLeft, TrendingUp, TrendingDown, Minus, Calendar,
   CheckCircle2, AlertTriangle, BookOpen, Target, Brain,
-  FileText, Clock, BarChart3, StickyNote
+  FileText, Clock, BarChart3, StickyNote, MessageCircle, Video
 } from 'lucide-react';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Button } from '@/components/ui/button';
@@ -17,6 +17,8 @@ import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { SessionNotesEditor, SessionNotesHistory, ClientEngagementScore, FeelingTagCloud, ClientTimeline } from '@/components/therapist';
 import { format, subDays, differenceInDays } from 'date-fns';
 import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid } from 'recharts';
+import { ChatWindow, ScheduleVideoModal, VideoSessionCard } from '@/components/communication';
+import { useVideoSessions } from '@/hooks/useVideoSessions';
 
 interface ClientProfile {
   nickname: string | null;
@@ -62,6 +64,97 @@ interface ModuleCompletion {
   };
 }
 
+// Communication section component
+function CommunicationSection({ 
+  therapistClientId, 
+  clientName, 
+  onScheduleVideo 
+}: { 
+  therapistClientId: string | null; 
+  clientName: string; 
+  onScheduleVideo: () => void;
+}) {
+  const { sessions, upcomingSessions, cancelSession, getJitsiUrl, loading } = useVideoSessions({
+    therapistClientId: therapistClientId || undefined,
+  });
+
+  const handleJoinVideo = (roomName: string) => {
+    window.open(getJitsiUrl(roomName), '_blank');
+  };
+
+  if (!therapistClientId) {
+    return (
+      <Card>
+        <CardContent className="p-8 text-center">
+          <MessageCircle className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
+          <p className="text-muted-foreground">Loading communication...</p>
+        </CardContent>
+      </Card>
+    );
+  }
+
+  return (
+    <div className="grid md:grid-cols-2 gap-6">
+      {/* Chat Section */}
+      <Card className="md:col-span-1">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <MessageCircle className="h-5 w-5" />
+            Chat with {clientName}
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="p-0">
+          <div className="h-[400px] border-t">
+            <ChatWindow
+              therapistClientId={therapistClientId}
+              otherPartyName={clientName}
+            />
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Video Sessions Section */}
+      <Card className="md:col-span-1">
+        <CardHeader>
+          <div className="flex items-center justify-between">
+            <CardTitle className="flex items-center gap-2">
+              <Video className="h-5 w-5" />
+              Video Sessions
+            </CardTitle>
+            <Button size="sm" onClick={onScheduleVideo}>
+              Schedule Session
+            </Button>
+          </div>
+        </CardHeader>
+        <CardContent>
+          {loading ? (
+            <p className="text-muted-foreground text-sm">Loading sessions...</p>
+          ) : upcomingSessions.length === 0 ? (
+            <div className="text-center py-8">
+              <Video className="h-10 w-10 text-muted-foreground mx-auto mb-3" />
+              <p className="text-muted-foreground text-sm">No upcoming sessions</p>
+              <Button variant="outline" size="sm" className="mt-3" onClick={onScheduleVideo}>
+                Schedule your first session
+              </Button>
+            </div>
+          ) : (
+            <div className="space-y-3">
+              {upcomingSessions.map((session) => (
+                <VideoSessionCard
+                  key={session.id}
+                  session={session}
+                  onJoin={handleJoinVideo}
+                  onCancel={cancelSession}
+                />
+              ))}
+            </div>
+          )}
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
+
 export default function TherapistClient() {
   const { clientId } = useParams<{ clientId: string }>();
   const { user, userRole, loading: authLoading } = useAuth();
@@ -78,6 +171,8 @@ export default function TherapistClient() {
   const [sessionPrep, setSessionPrep] = useState<string | null>(null);
   const [prepLoading, setPrepLoading] = useState(false);
   const [notesRefreshTrigger, setNotesRefreshTrigger] = useState(0);
+  const [therapistClientId, setTherapistClientId] = useState<string | null>(null);
+  const [videoModalOpen, setVideoModalOpen] = useState(false);
 
   useEffect(() => {
     if (!authLoading) {
@@ -121,6 +216,9 @@ export default function TherapistClient() {
       navigate('/therapist');
       return;
     }
+
+    // Store therapist_client_id for chat/video
+    setTherapistClientId(relationship.id);
 
     // Fetch client profile
     const { data: profileData } = await supabase
@@ -447,6 +545,10 @@ export default function TherapistClient() {
         <Tabs defaultValue="overview" className="space-y-6">
           <TabsList className="flex-wrap">
             <TabsTrigger value="overview">Overview</TabsTrigger>
+            <TabsTrigger value="communication" className="flex items-center gap-1">
+              <MessageCircle className="h-3.5 w-3.5" />
+              Chat
+            </TabsTrigger>
             <TabsTrigger value="checkins">Check-ins</TabsTrigger>
             <TabsTrigger value="assignments">Assignments</TabsTrigger>
             <TabsTrigger value="notes">Session Notes</TabsTrigger>
@@ -566,6 +668,15 @@ export default function TherapistClient() {
                 </div>
               </CardContent>
             </Card>
+          </TabsContent>
+
+          {/* Communication Tab */}
+          <TabsContent value="communication" className="space-y-6">
+            <CommunicationSection 
+              therapistClientId={therapistClientId}
+              clientName={client?.nickname || client?.email || 'Client'}
+              onScheduleVideo={() => setVideoModalOpen(true)}
+            />
           </TabsContent>
 
           {/* Check-ins Tab */}
@@ -760,6 +871,16 @@ export default function TherapistClient() {
           </TabsContent>
         </Tabs>
       </main>
+
+      {/* Schedule Video Modal */}
+      {therapistClientId && (
+        <ScheduleVideoModal
+          open={videoModalOpen}
+          onOpenChange={setVideoModalOpen}
+          therapistClientId={therapistClientId}
+          clientName={client?.nickname || client?.email || 'Client'}
+        />
+      )}
 
       <MobileBottomNav />
     </div>

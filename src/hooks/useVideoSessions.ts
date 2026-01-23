@@ -1,0 +1,141 @@
+import { useState, useEffect, useCallback } from 'react';
+import { supabase } from '@/integrations/supabase/client';
+import { useAuth } from '@/lib/auth';
+import { useToast } from '@/hooks/use-toast';
+
+export interface VideoSession {
+  id: string;
+  therapist_client_id: string;
+  room_name: string;
+  scheduled_for: string;
+  duration_minutes: number;
+  status: 'scheduled' | 'active' | 'completed' | 'cancelled';
+  notes: string | null;
+  created_by: string;
+  created_at: string;
+}
+
+interface UseVideoSessionsProps {
+  therapistClientId?: string;
+}
+
+export function useVideoSessions({ therapistClientId }: UseVideoSessionsProps = {}) {
+  const { user } = useAuth();
+  const { toast } = useToast();
+  const [sessions, setSessions] = useState<VideoSession[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  // Generate Jitsi room URL
+  const getJitsiUrl = (roomName: string) => {
+    return `https://meet.jit.si/${roomName}`;
+  };
+
+  // Fetch sessions
+  const fetchSessions = useCallback(async () => {
+    if (!user) return;
+
+    try {
+      let query = supabase
+        .from('therapist_client_video_sessions')
+        .select('*')
+        .order('scheduled_for', { ascending: true });
+
+      if (therapistClientId) {
+        query = query.eq('therapist_client_id', therapistClientId);
+      }
+
+      const { data, error } = await query;
+
+      if (error) throw error;
+      setSessions((data as VideoSession[]) || []);
+    } catch (err) {
+      console.error('Error fetching video sessions:', err);
+    } finally {
+      setLoading(false);
+    }
+  }, [user, therapistClientId]);
+
+  useEffect(() => {
+    fetchSessions();
+  }, [fetchSessions]);
+
+  // Create a new session
+  const createSession = useCallback(
+    async (data: {
+      therapistClientId: string;
+      scheduledFor: Date;
+      durationMinutes?: number;
+      notes?: string;
+    }) => {
+      if (!user) throw new Error('Not authenticated');
+
+      // Generate unique room name
+      const roomName = `theralink-tc-${crypto.randomUUID().slice(0, 12)}`;
+
+      const { error } = await supabase
+        .from('therapist_client_video_sessions')
+        .insert({
+          therapist_client_id: data.therapistClientId,
+          room_name: roomName,
+          scheduled_for: data.scheduledFor.toISOString(),
+          duration_minutes: data.durationMinutes || 60,
+          notes: data.notes || null,
+          created_by: user.id,
+        });
+
+      if (error) throw error;
+
+      toast({
+        title: 'Session scheduled',
+        description: 'Video session has been scheduled successfully',
+      });
+
+      await fetchSessions();
+    },
+    [user, toast, fetchSessions]
+  );
+
+  // Update session status
+  const updateSessionStatus = useCallback(
+    async (sessionId: string, status: VideoSession['status']) => {
+      const { error } = await supabase
+        .from('therapist_client_video_sessions')
+        .update({ status })
+        .eq('id', sessionId);
+
+      if (error) throw error;
+      await fetchSessions();
+    },
+    [fetchSessions]
+  );
+
+  // Cancel a session
+  const cancelSession = useCallback(
+    async (sessionId: string) => {
+      await updateSessionStatus(sessionId, 'cancelled');
+      toast({
+        title: 'Session cancelled',
+        description: 'The video session has been cancelled',
+      });
+    },
+    [updateSessionStatus, toast]
+  );
+
+  // Get upcoming sessions
+  const upcomingSessions = sessions.filter(
+    (s) =>
+      s.status === 'scheduled' &&
+      new Date(s.scheduled_for) > new Date()
+  );
+
+  return {
+    sessions,
+    upcomingSessions,
+    loading,
+    createSession,
+    updateSessionStatus,
+    cancelSession,
+    getJitsiUrl,
+    refetch: fetchSessions,
+  };
+}
