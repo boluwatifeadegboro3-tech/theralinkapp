@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { ArrowLeft, Save, Shield, Users, Crown } from 'lucide-react';
+import { ArrowLeft, Save, Shield, Users, Crown, Stethoscope } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
@@ -319,8 +319,8 @@ export default function Profile() {
             </AccordionItem>
           </Accordion>
 
-          {/* Console Access - Only for moderators and admins */}
-          {(userRole === 'moderator' || userRole === 'admin') && (
+          {/* Console Access - For therapists, moderators, and admins */}
+          {(userRole === 'therapist' || userRole === 'moderator' || userRole === 'admin') && (
             <Card className="border-primary/20 bg-primary/5">
               <CardHeader className="pb-3">
                 <CardTitle className="text-lg flex items-center gap-2">
@@ -328,16 +328,26 @@ export default function Profile() {
                   Console Access
                 </CardTitle>
                 <CardDescription>
-                  You have elevated privileges on this platform.
+                  You have professional access on this platform.
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-3">
-                <Link to="/moderator" className="block">
-                  <Button variant="outline" className="w-full justify-start">
-                    <Users className="h-4 w-4 mr-2" />
-                    Moderator Console
-                  </Button>
-                </Link>
+                {(userRole === 'therapist' || userRole === 'admin') && (
+                  <Link to="/therapist" className="block">
+                    <Button variant="outline" className="w-full justify-start">
+                      <Stethoscope className="h-4 w-4 mr-2" />
+                      Therapist Portal
+                    </Button>
+                  </Link>
+                )}
+                {(userRole === 'moderator' || userRole === 'admin') && (
+                  <Link to="/moderator" className="block">
+                    <Button variant="outline" className="w-full justify-start">
+                      <Users className="h-4 w-4 mr-2" />
+                      Moderator Console
+                    </Button>
+                  </Link>
+                )}
                 {userRole === 'admin' && (
                   <Link to="/admin" className="block">
                     <Button variant="outline" className="w-full justify-start">
