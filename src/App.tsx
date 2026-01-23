@@ -28,6 +28,9 @@ const SkillLibrary = lazy(() => import("./pages/SkillLibrary"));
 const Therapist = lazy(() => import("./pages/Therapist"));
 const Assessment = lazy(() => import("./pages/Assessment"));
 const TherapistClient = lazy(() => import("./pages/TherapistClient"));
+const Enterprise = lazy(() => import("./pages/Enterprise"));
+const EnterpriseSetup = lazy(() => import("./pages/EnterpriseSetup"));
+const TherapistMarketplace = lazy(() => import("./pages/TherapistMarketplace"));
 
 const queryClient = new QueryClient();
 
@@ -66,6 +69,9 @@ const App = () => (
                 <Route path="/skill-library" element={<SkillLibrary />} />
                 <Route path="/therapist" element={<Therapist />} />
                 <Route path="/therapist/client/:clientId" element={<TherapistClient />} />
+                <Route path="/therapists" element={<TherapistMarketplace />} />
+                <Route path="/enterprise" element={<Enterprise />} />
+                <Route path="/enterprise/setup" element={<EnterpriseSetup />} />
                 <Route path="/assessment/:type" element={<Assessment />} />
                 <Route path="/assessment" element={<Assessment />} />
                 <Route path="*" element={<NotFound />} />
