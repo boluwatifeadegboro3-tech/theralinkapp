@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { format } from 'date-fns';
-import { Brain, Heart, ChevronRight, Calendar, TrendingDown, TrendingUp, Minus } from 'lucide-react';
+import { Brain, Heart, Smile, ChevronRight, Calendar, TrendingDown, TrendingUp, Minus } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -26,9 +26,12 @@ export function AssessmentHistory({ assessments, onSelectAssessment }: Assessmen
   const [expandedId, setExpandedId] = useState<string | null>(null);
 
   const filteredAssessments = assessments.filter(a => a.assessment_type === selectedType);
+  const isInverted = selectedType === 'who5';
 
   const getIcon = (type: AssessmentType) => {
-    return type === 'phq9' ? Heart : Brain;
+    if (type === 'phq9') return Heart;
+    if (type === 'who5') return Smile;
+    return Brain;
   };
 
   const getTrend = (index: number) => {
@@ -36,20 +39,29 @@ export function AssessmentHistory({ assessments, onSelectAssessment }: Assessmen
     const current = filteredAssessments[index];
     const previous = filteredAssessments[index + 1];
     const diff = current.total_score - previous.total_score;
+    
+    // For WHO-5, higher scores are better
+    if (isInverted) {
+      return diff > 0 ? 'improving' : diff < 0 ? 'worsening' : 'stable';
+    }
     return diff < 0 ? 'improving' : diff > 0 ? 'worsening' : 'stable';
   };
 
   return (
     <div className="space-y-6">
       <Tabs value={selectedType} onValueChange={(v) => setSelectedType(v as AssessmentType)}>
-        <TabsList className="grid w-full grid-cols-2">
+        <TabsList className="grid w-full grid-cols-3">
           <TabsTrigger value="phq9" className="flex items-center gap-2">
             <Heart className="h-4 w-4" />
-            PHQ-9 (Depression)
+            <span className="hidden sm:inline">PHQ-9</span>
           </TabsTrigger>
           <TabsTrigger value="gad7" className="flex items-center gap-2">
             <Brain className="h-4 w-4" />
-            GAD-7 (Anxiety)
+            <span className="hidden sm:inline">GAD-7</span>
+          </TabsTrigger>
+          <TabsTrigger value="who5" className="flex items-center gap-2">
+            <Smile className="h-4 w-4" />
+            <span className="hidden sm:inline">WHO-5</span>
           </TabsTrigger>
         </TabsList>
 
@@ -81,7 +93,12 @@ export function AssessmentHistory({ assessments, onSelectAssessment }: Assessmen
                     const info = getAssessmentInfo(assessment.assessment_type);
                     const Icon = getIcon(assessment.assessment_type);
                     const trend = getTrend(index);
-                    const TrendIcon = trend === 'improving' ? TrendingDown : trend === 'worsening' ? TrendingUp : Minus;
+                    // For WHO-5, flip the icons since higher is better
+                    const TrendIcon = trend === 'improving' 
+                      ? (isInverted ? TrendingUp : TrendingDown) 
+                      : trend === 'worsening' 
+                        ? (isInverted ? TrendingDown : TrendingUp) 
+                        : Minus;
                     const isExpanded = expandedId === assessment.id;
 
                     return (
@@ -102,8 +119,8 @@ export function AssessmentHistory({ assessments, onSelectAssessment }: Assessmen
                                   <span className="font-medium">
                                     Score: {assessment.total_score}/{info.maxScore}
                                   </span>
-                                  <Badge className={getSeverityBgColor(assessment.severity)}>
-                                    {getSeverityLabel(assessment.severity)}
+                                  <Badge className={getSeverityBgColor(assessment.severity, isInverted)}>
+                                    {getSeverityLabel(assessment.severity, isInverted)}
                                   </Badge>
                                   {trend && (
                                     <TrendIcon

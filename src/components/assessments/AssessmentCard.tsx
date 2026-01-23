@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { format, formatDistanceToNow } from 'date-fns';
-import { Brain, Heart, TrendingDown, TrendingUp, Minus, Clock, ChevronRight } from 'lucide-react';
+import { Brain, Heart, Smile, TrendingDown, TrendingUp, Minus, Clock, ChevronRight } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -36,6 +36,7 @@ export function AssessmentCard() {
       icon: Heart,
       color: 'text-rose-500',
       bgColor: 'bg-rose-50 dark:bg-rose-950/30',
+      isInverted: false,
       ...stats.phq9,
     },
     {
@@ -44,7 +45,17 @@ export function AssessmentCard() {
       icon: Brain,
       color: 'text-blue-500',
       bgColor: 'bg-blue-50 dark:bg-blue-950/30',
+      isInverted: false,
       ...stats.gad7,
+    },
+    {
+      type: 'who5' as const,
+      label: 'Well-Being (WHO-5)',
+      icon: Smile,
+      color: 'text-emerald-500',
+      bgColor: 'bg-emerald-50 dark:bg-emerald-950/30',
+      isInverted: true, // Higher is better for WHO-5
+      ...stats.who5,
     },
   ];
 
@@ -63,12 +74,26 @@ export function AssessmentCard() {
       <CardContent className="space-y-4">
         {assessments.map(assessment => {
           const info = getAssessmentInfo(assessment.type);
+          // For WHO-5, trend interpretation is inverted (higher is better)
           const TrendIcon = assessment.trend
-            ? assessment.trend.trend === 'improving'
-              ? TrendingDown
-              : assessment.trend.trend === 'worsening'
-              ? TrendingUp
-              : Minus
+            ? assessment.isInverted
+              ? assessment.trend.trend === 'improving' // For WHO-5: diff > 0 = improving
+                ? TrendingUp
+                : assessment.trend.trend === 'worsening'
+                ? TrendingDown
+                : Minus
+              : assessment.trend.trend === 'improving' // For PHQ-9/GAD-7: diff < 0 = improving
+                ? TrendingDown
+                : assessment.trend.trend === 'worsening'
+                ? TrendingUp
+                : Minus
+            : null;
+          
+          // For WHO-5, recalculate trend since hook uses standard logic
+          const trendLabel = assessment.trend
+            ? assessment.isInverted
+              ? assessment.trend.diff > 0 ? 'improving' : assessment.trend.diff < 0 ? 'worsening' : 'stable'
+              : assessment.trend.trend
             : null;
 
           return (
@@ -83,8 +108,8 @@ export function AssessmentCard() {
                     <h4 className="font-medium">{assessment.label}</h4>
                     {assessment.latest ? (
                       <div className="flex items-center gap-2 mt-1">
-                        <Badge className={getSeverityBgColor(assessment.latest.severity)}>
-                          {getSeverityLabel(assessment.latest.severity)}
+                        <Badge className={getSeverityBgColor(assessment.latest.severity, assessment.isInverted)}>
+                          {getSeverityLabel(assessment.latest.severity, assessment.isInverted)}
                         </Badge>
                         <span className="text-xs text-muted-foreground">
                           Score: {assessment.latest.total_score}/{info.maxScore}
@@ -92,9 +117,9 @@ export function AssessmentCard() {
                         {TrendIcon && (
                           <TrendIcon
                             className={`h-3 w-3 ${
-                              assessment.trend?.trend === 'improving'
+                              trendLabel === 'improving'
                                 ? 'text-green-600'
-                                : assessment.trend?.trend === 'worsening'
+                                : trendLabel === 'worsening'
                                 ? 'text-red-600'
                                 : 'text-muted-foreground'
                             }`}

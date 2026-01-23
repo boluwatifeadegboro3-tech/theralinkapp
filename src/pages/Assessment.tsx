@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
-import { ArrowLeft, Brain, Heart, History } from 'lucide-react';
+import { ArrowLeft, Brain, Heart, History, Smile } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useAuth } from '@/lib/auth';
@@ -26,7 +26,7 @@ export default function Assessment() {
   const [justCompleted, setJustCompleted] = useState(false);
   
   const isHistoryView = type === 'history';
-  const assessmentType = (type === 'phq9' || type === 'gad7') ? type as AssessmentType : null;
+  const assessmentType = (type === 'phq9' || type === 'gad7' || type === 'who5') ? type as AssessmentType : null;
   
   const { assessments, loading, getLatestAssessment, getAssessmentsByType, refetch } = useClinicalAssessments();
 
@@ -135,6 +135,20 @@ export default function Assessment() {
                 </Card>
               </Link>
 
+              <Link to="/assessment/who5">
+                <Card className="cursor-pointer hover:shadow-md transition-shadow">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Smile className="h-5 w-5 text-emerald-500" />
+                      WHO-5 (Well-Being)
+                    </CardTitle>
+                    <CardDescription>
+                      WHO Well-Being Index — Track your overall psychological well-being
+                    </CardDescription>
+                  </CardHeader>
+                </Card>
+              </Link>
+
               <Link to="/assessment/history">
                 <Card className="cursor-pointer hover:shadow-md transition-shadow">
                   <CardHeader>
@@ -169,8 +183,9 @@ export default function Assessment() {
     refetch();
   };
 
-  const Icon = assessmentType === 'phq9' ? Heart : Brain;
-  const iconColor = assessmentType === 'phq9' ? 'text-rose-500' : 'text-blue-500';
+  const Icon = assessmentType === 'phq9' ? Heart : assessmentType === 'who5' ? Smile : Brain;
+  const iconColor = assessmentType === 'phq9' ? 'text-rose-500' : assessmentType === 'who5' ? 'text-emerald-500' : 'text-blue-500';
+  const isWho5 = assessmentType === 'who5';
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-background to-muted/20 pb-20 md:pb-8">
@@ -233,7 +248,8 @@ export default function Assessment() {
                     how you've been feeling over the past 2 weeks.
                   </p>
                   <p>
-                    <strong>Scoring:</strong> Each question is scored 0-3, with a maximum score of {info.maxScore}.
+                    <strong>Scoring:</strong> Each question is scored 0-{isWho5 ? '5' : '3'}, with a maximum score of {info.maxScore}.
+                    {isWho5 && ' Higher scores indicate better well-being.'}
                   </p>
                   <p>
                     <strong>Privacy:</strong> Your responses are private and only visible to you and 

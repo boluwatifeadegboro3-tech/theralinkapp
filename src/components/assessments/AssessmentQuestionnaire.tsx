@@ -8,7 +8,6 @@ import { Label } from '@/components/ui/label';
 import { Progress } from '@/components/ui/progress';
 import { 
   AssessmentType, 
-  RESPONSE_OPTIONS, 
   getAssessmentInfo,
   useClinicalAssessments 
 } from '@/hooks/useClinicalAssessments';
@@ -27,6 +26,10 @@ export function AssessmentQuestionnaire({ type, onComplete, onCancel }: Assessme
   );
   const [submitting, setSubmitting] = useState(false);
   const { submitAssessment } = useClinicalAssessments();
+
+  // Use appropriate response options based on assessment type
+  const responseOptions = info.responseOptions;
+  const isWho5 = type === 'who5';
 
   const progress = ((currentQuestion + 1) / info.questions.length) * 100;
   const currentResponse = responses[currentQuestion];
@@ -73,6 +76,11 @@ export function AssessmentQuestionnaire({ type, onComplete, onCancel }: Assessme
   // Check for critical question (PHQ-9 Q9 - self-harm)
   const isCriticalQuestion = type === 'phq9' && currentQuestion === 8;
 
+  // Intro text varies by assessment type
+  const introText = isWho5
+    ? 'Over the last 2 weeks, how much of the time...'
+    : 'Over the last 2 weeks, how often have you been bothered by:';
+
   return (
     <div className="max-w-2xl mx-auto">
       <Card>
@@ -104,7 +112,7 @@ export function AssessmentQuestionnaire({ type, onComplete, onCancel }: Assessme
               <div className="space-y-6">
                 <div className="space-y-2">
                   <p className="text-sm text-muted-foreground">
-                    Over the last 2 weeks, how often have you been bothered by:
+                    {introText}
                   </p>
                   <h3 className="text-lg font-medium">{question.text}</h3>
                 </div>
@@ -130,7 +138,7 @@ export function AssessmentQuestionnaire({ type, onComplete, onCancel }: Assessme
                   onValueChange={handleResponse}
                   className="space-y-3"
                 >
-                  {RESPONSE_OPTIONS.map(option => (
+                  {responseOptions.map(option => (
                     <div
                       key={option.value}
                       className={`flex items-center space-x-3 p-4 rounded-lg border transition-colors cursor-pointer ${

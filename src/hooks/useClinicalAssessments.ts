@@ -4,7 +4,7 @@ import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
 import { subWeeks, isAfter } from 'date-fns';
 
-export type AssessmentType = 'phq9' | 'gad7';
+export type AssessmentType = 'phq9' | 'gad7' | 'who5';
 export type SeverityLevel = 'minimal' | 'mild' | 'moderate' | 'moderately_severe' | 'severe';
 
 export interface ClinicalAssessment {
@@ -46,11 +46,30 @@ export const GAD7_QUESTIONS: AssessmentQuestion[] = [
   { id: 7, text: "Feeling afraid as if something awful might happen" },
 ];
 
+// WHO-5 Questions (WHO Well-Being Index)
+export const WHO5_QUESTIONS: AssessmentQuestion[] = [
+  { id: 1, text: "I have felt cheerful and in good spirits" },
+  { id: 2, text: "I have felt calm and relaxed" },
+  { id: 3, text: "I have felt active and vigorous" },
+  { id: 4, text: "I woke up feeling fresh and rested" },
+  { id: 5, text: "My daily life has been filled with things that interest me" },
+];
+
 export const RESPONSE_OPTIONS = [
   { value: 0, label: "Not at all" },
   { value: 1, label: "Several days" },
   { value: 2, label: "More than half the days" },
   { value: 3, label: "Nearly every day" },
+];
+
+// WHO-5 uses a 0-5 scale (different from PHQ-9/GAD-7)
+export const WHO5_RESPONSE_OPTIONS = [
+  { value: 0, label: "At no time" },
+  { value: 1, label: "Some of the time" },
+  { value: 2, label: "Less than half the time" },
+  { value: 3, label: "More than half the time" },
+  { value: 4, label: "Most of the time" },
+  { value: 5, label: "All of the time" },
 ];
 
 // PHQ-9 Severity Thresholds
@@ -70,7 +89,32 @@ export function getGAD7Severity(score: number): SeverityLevel {
   return 'severe';
 }
 
-export function getSeverityLabel(severity: SeverityLevel): string {
+// WHO-5 Severity Thresholds (inverted - higher is better)
+// Raw score 0-25, percentage = raw * 4 (0-100%)
+// Higher scores = better well-being
+export function getWHO5Severity(score: number): SeverityLevel {
+  const percentage = score * 4;
+  if (percentage >= 51) return 'minimal'; // Good well-being
+  if (percentage >= 29) return 'mild';    // Moderate well-being
+  return 'moderate'; // Low well-being - consider depression screening
+}
+
+// Get percentage score for WHO-5 (0-100)
+export function getWHO5Percentage(score: number): number {
+  return score * 4;
+}
+
+export function getSeverityLabel(severity: SeverityLevel, isWho5 = false): string {
+  if (isWho5) {
+    const labels: Record<SeverityLevel, string> = {
+      minimal: 'Good',
+      mild: 'Moderate',
+      moderate: 'Low',
+      moderately_severe: 'Low',
+      severe: 'Very Low',
+    };
+    return labels[severity];
+  }
   const labels: Record<SeverityLevel, string> = {
     minimal: 'Minimal',
     mild: 'Mild',
@@ -81,7 +125,18 @@ export function getSeverityLabel(severity: SeverityLevel): string {
   return labels[severity];
 }
 
-export function getSeverityColor(severity: SeverityLevel): string {
+export function getSeverityColor(severity: SeverityLevel, isWho5 = false): string {
+  if (isWho5) {
+    // Inverted colors for WHO-5 (good = green, low = red)
+    const colors: Record<SeverityLevel, string> = {
+      minimal: 'text-green-600',
+      mild: 'text-yellow-600',
+      moderate: 'text-orange-500',
+      moderately_severe: 'text-orange-600',
+      severe: 'text-red-600',
+    };
+    return colors[severity];
+  }
   const colors: Record<SeverityLevel, string> = {
     minimal: 'text-green-600',
     mild: 'text-yellow-600',
@@ -92,7 +147,18 @@ export function getSeverityColor(severity: SeverityLevel): string {
   return colors[severity];
 }
 
-export function getSeverityBgColor(severity: SeverityLevel): string {
+export function getSeverityBgColor(severity: SeverityLevel, isWho5 = false): string {
+  if (isWho5) {
+    // Inverted colors for WHO-5
+    const colors: Record<SeverityLevel, string> = {
+      minimal: 'bg-green-100 text-green-800',
+      mild: 'bg-yellow-100 text-yellow-800',
+      moderate: 'bg-orange-100 text-orange-800',
+      moderately_severe: 'bg-orange-200 text-orange-900',
+      severe: 'bg-red-100 text-red-800',
+    };
+    return colors[severity];
+  }
   const colors: Record<SeverityLevel, string> = {
     minimal: 'bg-green-100 text-green-800',
     mild: 'bg-yellow-100 text-yellow-800',
@@ -112,6 +178,20 @@ export function getAssessmentInfo(type: AssessmentType) {
       questions: PHQ9_QUESTIONS,
       maxScore: 27,
       getSeverity: getPHQ9Severity,
+      responseOptions: RESPONSE_OPTIONS,
+      isInverted: false,
+    };
+  }
+  if (type === 'who5') {
+    return {
+      name: 'WHO-5',
+      fullName: 'WHO Well-Being Index',
+      description: 'A validated measure of positive psychological well-being',
+      questions: WHO5_QUESTIONS,
+      maxScore: 25,
+      getSeverity: getWHO5Severity,
+      responseOptions: WHO5_RESPONSE_OPTIONS,
+      isInverted: true, // Higher score = better
     };
   }
   return {
@@ -121,6 +201,8 @@ export function getAssessmentInfo(type: AssessmentType) {
     questions: GAD7_QUESTIONS,
     maxScore: 21,
     getSeverity: getGAD7Severity,
+    responseOptions: RESPONSE_OPTIONS,
+    isInverted: false,
   };
 }
 
@@ -238,8 +320,10 @@ export function useClinicalAssessments(clientId?: string) {
   const stats = useMemo(() => {
     const phq9Latest = getLatestAssessment('phq9');
     const gad7Latest = getLatestAssessment('gad7');
+    const who5Latest = getLatestAssessment('who5');
     const phq9Trend = getScoreTrend('phq9');
     const gad7Trend = getScoreTrend('gad7');
+    const who5Trend = getScoreTrend('who5');
 
     return {
       phq9: {
@@ -253,6 +337,12 @@ export function useClinicalAssessments(clientId?: string) {
         trend: gad7Trend,
         isDue: isDueForAssessment('gad7'),
         count: getAssessmentsByType('gad7').length,
+      },
+      who5: {
+        latest: who5Latest,
+        trend: who5Trend,
+        isDue: isDueForAssessment('who5'),
+        count: getAssessmentsByType('who5').length,
       },
     };
   }, [getLatestAssessment, getScoreTrend, isDueForAssessment, getAssessmentsByType]);
