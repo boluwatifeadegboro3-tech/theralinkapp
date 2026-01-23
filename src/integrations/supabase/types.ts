@@ -1572,7 +1572,13 @@ export type Database = {
       }
     }
     Enums: {
-      app_role: "user" | "moderator" | "admin"
+      app_role:
+        | "user"
+        | "moderator"
+        | "admin"
+        | "therapist"
+        | "enterprise_admin"
+        | "partner"
       circle_member_status: "active" | "waitlist" | "removed" | "observer"
       feedback_response: "yes" | "somewhat" | "no"
       incident_type:
@@ -1710,7 +1716,14 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
-      app_role: ["user", "moderator", "admin"],
+      app_role: [
+        "user",
+        "moderator",
+        "admin",
+        "therapist",
+        "enterprise_admin",
+        "partner",
+      ],
       circle_member_status: ["active", "waitlist", "removed", "observer"],
       feedback_response: ["yes", "somewhat", "no"],
       incident_type: [
