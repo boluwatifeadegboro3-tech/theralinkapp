@@ -330,10 +330,23 @@ export function useAdminCredentials() {
 
       if (profileError) throw profileError;
 
+      // Send approval notification email
+      try {
+        await supabase.functions.invoke('send-credential-notification', {
+          body: {
+            type: 'credential_approved',
+            therapistId: cred.therapist_user_id,
+          },
+        });
+      } catch (emailErr) {
+        console.error('Failed to send approval email:', emailErr);
+        // Don't fail the whole operation if email fails
+      }
+
       await fetchAllCredentials();
       toast({
         title: 'Credential approved',
-        description: 'The therapist has been verified and is now visible in the marketplace.',
+        description: 'The therapist has been verified and notified via email.',
       });
       return { success: true };
     } catch (err: any) {
@@ -349,6 +362,10 @@ export function useAdminCredentials() {
 
   const rejectCredential = async (credentialId: string, reviewerId: string, reason: string) => {
     try {
+      // Get credential to find therapist_user_id
+      const cred = credentials.find(c => c.id === credentialId);
+      if (!cred) throw new Error('Credential not found');
+
       const { error } = await supabase
         .from('therapist_credentials')
         .update({
@@ -361,10 +378,24 @@ export function useAdminCredentials() {
 
       if (error) throw error;
 
+      // Send rejection notification email with reason
+      try {
+        await supabase.functions.invoke('send-credential-notification', {
+          body: {
+            type: 'credential_rejected',
+            therapistId: cred.therapist_user_id,
+            rejectionReason: reason,
+          },
+        });
+      } catch (emailErr) {
+        console.error('Failed to send rejection email:', emailErr);
+        // Don't fail the whole operation if email fails
+      }
+
       await fetchAllCredentials();
       toast({
         title: 'Credential rejected',
-        description: 'The therapist has been notified of the rejection.',
+        description: 'The therapist has been notified via email with the rejection reason.',
       });
       return { success: true };
     } catch (err: any) {
