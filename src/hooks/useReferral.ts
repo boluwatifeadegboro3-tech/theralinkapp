@@ -140,7 +140,7 @@ export function useReferral() {
   const getShareUrl = useCallback(() => {
     const code = referralCode || profile?.referral_code;
     if (!code) return null;
-    const baseUrl = 'https://theralinkapp.lovable.app';
+    const baseUrl = 'https://theralinkapp.me';
     return `${baseUrl}/?ref=${code}`;
   }, [referralCode, profile]);
 
