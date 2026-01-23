@@ -1,0 +1,688 @@
+import { useEffect, useState } from 'react';
+import { useNavigate, Link, useParams } from 'react-router-dom';
+import { 
+  ArrowLeft, TrendingUp, TrendingDown, Minus, Calendar,
+  CheckCircle2, AlertTriangle, BookOpen, Target, Brain,
+  FileText, Clock, BarChart3
+} from 'lucide-react';
+import { TheralinkLogo } from '@/components/TheralinkLogo';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { useAuth } from '@/lib/auth';
+import { supabase } from '@/integrations/supabase/client';
+import { useToast } from '@/hooks/use-toast';
+import { MobileBottomNav } from '@/components/MobileBottomNav';
+import { format, subDays } from 'date-fns';
+import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid } from 'recharts';
+
+interface ClientProfile {
+  nickname: string | null;
+  email: string;
+  onboarding_goals: string[] | null;
+}
+
+interface CheckIn {
+  id: string;
+  mood_int: number;
+  stress_int: number;
+  created_at: string;
+  reflection_text: string | null;
+  feeling_tags: string[] | null;
+}
+
+interface Assignment {
+  id: string;
+  assignment_type: string;
+  title: string;
+  instructions: string | null;
+  due_date: string | null;
+  status: string;
+  created_at: string;
+  completed_at: string | null;
+  client_notes: string | null;
+}
+
+interface TrackProgress {
+  track_id: string;
+  is_active: boolean;
+  track?: {
+    name: string;
+  };
+}
+
+interface ModuleCompletion {
+  module_id: string;
+  completed_at: string;
+  module?: {
+    title: string;
+    track_id: string;
+  };
+}
+
+export default function TherapistClient() {
+  const { clientId } = useParams<{ clientId: string }>();
+  const { user, userRole, loading: authLoading } = useAuth();
+  const navigate = useNavigate();
+  const { toast } = useToast();
+  
+  const [client, setClient] = useState<ClientProfile | null>(null);
+  const [checkIns, setCheckIns] = useState<CheckIn[]>([]);
+  const [assignments, setAssignments] = useState<Assignment[]>([]);
+  const [trackProgress, setTrackProgress] = useState<TrackProgress[]>([]);
+  const [completions, setCompletions] = useState<ModuleCompletion[]>([]);
+  const [hasRiskFlag, setHasRiskFlag] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [sessionPrep, setSessionPrep] = useState<string | null>(null);
+  const [prepLoading, setPrepLoading] = useState(false);
+
+  useEffect(() => {
+    if (!authLoading) {
+      if (!user) {
+        navigate('/auth');
+        return;
+      }
+      if (userRole !== 'therapist' && userRole !== 'admin') {
+        navigate('/dashboard');
+        return;
+      }
+    }
+  }, [user, userRole, authLoading, navigate]);
+
+  useEffect(() => {
+    if (user && clientId && (userRole === 'therapist' || userRole === 'admin')) {
+      fetchClientData();
+    }
+  }, [user, clientId, userRole]);
+
+  const fetchClientData = async () => {
+    if (!clientId) return;
+    
+    setLoading(true);
+
+    // Verify therapist-client relationship
+    const { data: relationship } = await supabase
+      .from('therapist_clients')
+      .select('*')
+      .eq('therapist_user_id', user!.id)
+      .eq('client_user_id', clientId)
+      .eq('status', 'active')
+      .single();
+
+    if (!relationship) {
+      toast({
+        title: "Access denied",
+        description: "You don't have access to this client's data.",
+        variant: "destructive",
+      });
+      navigate('/therapist');
+      return;
+    }
+
+    // Fetch client profile
+    const { data: profileData } = await supabase
+      .from('profiles')
+      .select('nickname, email, onboarding_goals')
+      .eq('id', clientId)
+      .single();
+
+    if (profileData) {
+      setClient(profileData);
+    }
+
+    // Fetch check-ins (last 30 days)
+    const thirtyDaysAgo = subDays(new Date(), 30);
+    const { data: checkInData } = await supabase
+      .from('check_ins')
+      .select('*')
+      .eq('user_id', clientId)
+      .gte('created_at', thirtyDaysAgo.toISOString())
+      .order('created_at', { ascending: true });
+
+    if (checkInData) {
+      setCheckIns(checkInData);
+    }
+
+    // Fetch assignments
+    const { data: assignmentsData } = await supabase
+      .from('therapist_assignments')
+      .select('*')
+      .eq('therapist_id', user!.id)
+      .eq('client_id', clientId)
+      .order('created_at', { ascending: false });
+
+    if (assignmentsData) {
+      setAssignments(assignmentsData);
+    }
+
+    // Fetch track progress
+    const { data: progressData } = await supabase
+      .from('user_track_progress')
+      .select('track_id, is_active')
+      .eq('user_id', clientId);
+
+    if (progressData) {
+      // Enrich with track names
+      const enriched: TrackProgress[] = [];
+      for (const p of progressData) {
+        const { data: trackData } = await supabase
+          .from('tracks')
+          .select('name')
+          .eq('id', p.track_id)
+          .single();
+        enriched.push({ ...p, track: trackData || undefined });
+      }
+      setTrackProgress(enriched);
+    }
+
+    // Fetch module completions
+    const { data: completionsData } = await supabase
+      .from('module_completions')
+      .select('module_id, completed_at')
+      .eq('user_id', clientId)
+      .order('completed_at', { ascending: false })
+      .limit(20);
+
+    if (completionsData) {
+      // Enrich with module titles
+      const enriched: ModuleCompletion[] = [];
+      for (const c of completionsData) {
+        const { data: moduleData } = await supabase
+          .from('modules')
+          .select('title, track_id')
+          .eq('id', c.module_id)
+          .single();
+        enriched.push({ ...c, module: moduleData || undefined });
+      }
+      setCompletions(enriched);
+    }
+
+    // Check for risk flags
+    const { data: flagData } = await supabase
+      .from('risk_flags')
+      .select('id')
+      .eq('user_id', clientId)
+      .eq('resolved', false)
+      .limit(1);
+
+    setHasRiskFlag(flagData && flagData.length > 0);
+    setLoading(false);
+  };
+
+  const handleGenerateSessionPrep = async () => {
+    if (!clientId) return;
+    
+    setPrepLoading(true);
+    setSessionPrep(null);
+
+    try {
+      const { data, error } = await supabase.functions.invoke('generate-session-prep', {
+        body: { clientId },
+      });
+
+      if (error) throw error;
+      setSessionPrep(data.summary);
+    } catch (err) {
+      console.error('Error generating session prep:', err);
+      toast({
+        title: "Error",
+        description: "Failed to generate session prep. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setPrepLoading(false);
+    }
+  };
+
+  // Calculate mood trend
+  const moodTrend = (() => {
+    if (checkIns.length < 3) return 'stable';
+    const recent = checkIns.slice(-3);
+    const older = checkIns.slice(-6, -3);
+    if (older.length === 0) return 'stable';
+    
+    const recentAvg = recent.reduce((a, b) => a + b.mood_int, 0) / recent.length;
+    const olderAvg = older.reduce((a, b) => a + b.mood_int, 0) / older.length;
+    
+    if (recentAvg - olderAvg > 0.5) return 'up';
+    if (olderAvg - recentAvg > 0.5) return 'down';
+    return 'stable';
+  })();
+
+  // Chart data
+  const chartData = checkIns.map(c => ({
+    date: format(new Date(c.created_at), 'MMM d'),
+    mood: c.mood_int,
+    stress: c.stress_int,
+  }));
+
+  if (authLoading || loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-background">
+        <div className="animate-pulse text-muted-foreground">Loading...</div>
+      </div>
+    );
+  }
+
+  if (!client) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-background">
+        <div className="text-muted-foreground">Client not found</div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen flex flex-col bg-background pb-20 md:pb-0">
+      {/* Header */}
+      <header className="border-b border-border bg-card/50 backdrop-blur-sm sticky top-0 z-40">
+        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
+          <div className="flex items-center gap-4">
+            <Link to="/therapist" className="flex items-center gap-2 text-muted-foreground hover:text-foreground">
+              <ArrowLeft className="h-4 w-4" />
+              Back
+            </Link>
+            <div className="h-6 w-px bg-border" />
+            <div className="flex items-center gap-2">
+              <TheralinkLogo size="sm" />
+              <span className="font-semibold text-foreground">
+                {client.nickname || client.email}
+              </span>
+            </div>
+          </div>
+          <Button onClick={handleGenerateSessionPrep} disabled={prepLoading}>
+            <Brain className="h-4 w-4 mr-2" />
+            {prepLoading ? 'Generating...' : 'Session Prep'}
+          </Button>
+        </div>
+      </header>
+
+      <main className="flex-1 container mx-auto px-4 py-8">
+        {/* Risk Flag Warning */}
+        {hasRiskFlag && (
+          <div className="mb-6 p-4 bg-destructive/10 border border-destructive/30 rounded-lg flex items-start gap-3">
+            <AlertTriangle className="h-5 w-5 text-destructive shrink-0 mt-0.5" />
+            <div>
+              <p className="font-medium text-destructive">Active Risk Flag</p>
+              <p className="text-sm text-destructive/80">
+                This client has been flagged for potential risk. Review their recent activity carefully.
+              </p>
+            </div>
+          </div>
+        )}
+
+        {/* Session Prep Result */}
+        {sessionPrep && (
+          <Card className="mb-6 border-primary/30 bg-primary/5">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Brain className="h-5 w-5 text-primary" />
+                AI Session Prep
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="prose prose-sm max-w-none text-foreground whitespace-pre-wrap">
+                {sessionPrep}
+              </div>
+            </CardContent>
+          </Card>
+        )}
+
+        {/* Quick Stats */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+          <Card>
+            <CardContent className="p-4">
+              <div className="flex items-center gap-3">
+                <div className={`w-10 h-10 rounded-full flex items-center justify-center ${
+                  moodTrend === 'up' ? 'bg-success/10' :
+                  moodTrend === 'down' ? 'bg-destructive/10' : 'bg-muted'
+                }`}>
+                  {moodTrend === 'up' && <TrendingUp className="h-5 w-5 text-success" />}
+                  {moodTrend === 'down' && <TrendingDown className="h-5 w-5 text-destructive" />}
+                  {moodTrend === 'stable' && <Minus className="h-5 w-5 text-muted-foreground" />}
+                </div>
+                <div>
+                  <p className="text-2xl font-bold">
+                    {checkIns.length > 0 ? (checkIns[checkIns.length - 1].mood_int).toFixed(0) : '-'}
+                  </p>
+                  <p className="text-xs text-muted-foreground">Latest Mood</p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+          
+          <Card>
+            <CardContent className="p-4">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+                  <Calendar className="h-5 w-5 text-primary" />
+                </div>
+                <div>
+                  <p className="text-2xl font-bold">{checkIns.length}</p>
+                  <p className="text-xs text-muted-foreground">Check-ins (30d)</p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+          
+          <Card>
+            <CardContent className="p-4">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center">
+                  <BookOpen className="h-5 w-5 text-accent-foreground" />
+                </div>
+                <div>
+                  <p className="text-2xl font-bold">{completions.length}</p>
+                  <p className="text-xs text-muted-foreground">Modules Done</p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+          
+          <Card>
+            <CardContent className="p-4">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-warning/10 flex items-center justify-center">
+                  <FileText className="h-5 w-5 text-warning" />
+                </div>
+                <div>
+                  <p className="text-2xl font-bold">
+                    {assignments.filter(a => a.status !== 'completed').length}
+                  </p>
+                  <p className="text-xs text-muted-foreground">Pending Tasks</p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Main Content Tabs */}
+        <Tabs defaultValue="overview" className="space-y-6">
+          <TabsList>
+            <TabsTrigger value="overview">Overview</TabsTrigger>
+            <TabsTrigger value="checkins">Check-ins</TabsTrigger>
+            <TabsTrigger value="assignments">Assignments</TabsTrigger>
+            <TabsTrigger value="progress">Progress</TabsTrigger>
+          </TabsList>
+
+          {/* Overview Tab */}
+          <TabsContent value="overview" className="space-y-6">
+            {/* Mood/Stress Chart */}
+            {chartData.length > 0 && (
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <BarChart3 className="h-5 w-5" />
+                    30-Day Trend
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="h-64">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <LineChart data={chartData}>
+                        <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
+                        <XAxis dataKey="date" className="text-xs" />
+                        <YAxis domain={[0, 10]} className="text-xs" />
+                        <Tooltip />
+                        <Line 
+                          type="monotone" 
+                          dataKey="mood" 
+                          stroke="hsl(var(--primary))" 
+                          strokeWidth={2}
+                          dot={{ fill: 'hsl(var(--primary))' }}
+                          name="Mood"
+                        />
+                        <Line 
+                          type="monotone" 
+                          dataKey="stress" 
+                          stroke="hsl(var(--destructive))" 
+                          strokeWidth={2}
+                          dot={{ fill: 'hsl(var(--destructive))' }}
+                          name="Stress"
+                        />
+                      </LineChart>
+                    </ResponsiveContainer>
+                  </div>
+                  <div className="flex justify-center gap-6 mt-4">
+                    <div className="flex items-center gap-2">
+                      <div className="w-3 h-3 rounded-full bg-primary" />
+                      <span className="text-sm text-muted-foreground">Mood</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <div className="w-3 h-3 rounded-full bg-destructive" />
+                      <span className="text-sm text-muted-foreground">Stress</span>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            )}
+
+            {/* Goals */}
+            {client.onboarding_goals && client.onboarding_goals.length > 0 && (
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Target className="h-5 w-5" />
+                    Client Goals
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="flex flex-wrap gap-2">
+                    {client.onboarding_goals.map((goal, i) => (
+                      <Badge key={i} variant="secondary">{goal}</Badge>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            )}
+
+            {/* Recent Activity */}
+            <Card>
+              <CardHeader>
+                <CardTitle>Recent Activity</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  {completions.slice(0, 5).map((completion) => (
+                    <div key={completion.module_id} className="flex items-center gap-3">
+                      <CheckCircle2 className="h-4 w-4 text-success" />
+                      <div className="flex-1">
+                        <p className="text-sm font-medium">{completion.module?.title || 'Module'}</p>
+                        <p className="text-xs text-muted-foreground">
+                          Completed {format(new Date(completion.completed_at), 'MMM d, yyyy')}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                  {completions.length === 0 && (
+                    <p className="text-sm text-muted-foreground">No recent module completions</p>
+                  )}
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          {/* Check-ins Tab */}
+          <TabsContent value="checkins" className="space-y-4">
+            {checkIns.length === 0 ? (
+              <Card>
+                <CardContent className="p-8 text-center">
+                  <Calendar className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
+                  <h3 className="text-lg font-semibold mb-2">No check-ins yet</h3>
+                  <p className="text-muted-foreground">
+                    This client hasn't submitted any check-ins in the last 30 days.
+                  </p>
+                </CardContent>
+              </Card>
+            ) : (
+              <div className="space-y-3">
+                {[...checkIns].reverse().map((checkIn) => (
+                  <Card key={checkIn.id}>
+                    <CardContent className="p-4">
+                      <div className="flex items-start justify-between mb-3">
+                        <div>
+                          <p className="font-medium">
+                            {format(new Date(checkIn.created_at), 'EEEE, MMMM d, yyyy')}
+                          </p>
+                          <p className="text-sm text-muted-foreground">
+                            {format(new Date(checkIn.created_at), 'h:mm a')}
+                          </p>
+                        </div>
+                        <div className="flex gap-4 text-sm">
+                          <div className="text-center">
+                            <p className="text-2xl font-bold text-primary">{checkIn.mood_int}</p>
+                            <p className="text-xs text-muted-foreground">Mood</p>
+                          </div>
+                          <div className="text-center">
+                            <p className="text-2xl font-bold text-destructive">{checkIn.stress_int}</p>
+                            <p className="text-xs text-muted-foreground">Stress</p>
+                          </div>
+                        </div>
+                      </div>
+                      {checkIn.feeling_tags && checkIn.feeling_tags.length > 0 && (
+                        <div className="flex flex-wrap gap-1 mb-2">
+                          {checkIn.feeling_tags.map((tag, i) => (
+                            <Badge key={i} variant="outline" className="text-xs">{tag}</Badge>
+                          ))}
+                        </div>
+                      )}
+                      {checkIn.reflection_text && (
+                        <p className="text-sm text-muted-foreground italic">
+                          "{checkIn.reflection_text}"
+                        </p>
+                      )}
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            )}
+          </TabsContent>
+
+          {/* Assignments Tab */}
+          <TabsContent value="assignments" className="space-y-4">
+            {assignments.length === 0 ? (
+              <Card>
+                <CardContent className="p-8 text-center">
+                  <FileText className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
+                  <h3 className="text-lg font-semibold mb-2">No assignments</h3>
+                  <p className="text-muted-foreground">
+                    You haven't created any assignments for this client yet.
+                  </p>
+                  <Link to="/therapist" className="inline-block mt-4">
+                    <Button>Create Assignment</Button>
+                  </Link>
+                </CardContent>
+              </Card>
+            ) : (
+              <div className="space-y-3">
+                {assignments.map((assignment) => (
+                  <Card key={assignment.id}>
+                    <CardContent className="p-4">
+                      <div className="flex items-start justify-between">
+                        <div className="flex-1">
+                          <div className="flex items-center gap-2 mb-1">
+                            <Badge variant={
+                              assignment.status === 'completed' ? 'default' :
+                              assignment.status === 'started' ? 'secondary' : 'outline'
+                            }>
+                              {assignment.status}
+                            </Badge>
+                            <Badge variant="outline" className="capitalize">
+                              {assignment.assignment_type.replace('_', ' ')}
+                            </Badge>
+                          </div>
+                          <h4 className="font-medium">{assignment.title}</h4>
+                          {assignment.instructions && (
+                            <p className="text-sm text-muted-foreground mt-1">
+                              {assignment.instructions}
+                            </p>
+                          )}
+                          <div className="flex gap-4 mt-2 text-xs text-muted-foreground">
+                            <span>Created: {format(new Date(assignment.created_at), 'MMM d')}</span>
+                            {assignment.due_date && (
+                              <span>Due: {format(new Date(assignment.due_date), 'MMM d')}</span>
+                            )}
+                            {assignment.completed_at && (
+                              <span className="text-success">
+                                Completed: {format(new Date(assignment.completed_at), 'MMM d')}
+                              </span>
+                            )}
+                          </div>
+                          {assignment.client_notes && (
+                            <div className="mt-2 p-2 bg-muted/50 rounded text-sm">
+                              <span className="font-medium">Client notes: </span>
+                              {assignment.client_notes}
+                            </div>
+                          )}
+                        </div>
+                        {assignment.status === 'completed' && (
+                          <CheckCircle2 className="h-5 w-5 text-success shrink-0" />
+                        )}
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            )}
+          </TabsContent>
+
+          {/* Progress Tab */}
+          <TabsContent value="progress" className="space-y-4">
+            <Card>
+              <CardHeader>
+                <CardTitle>Track Progress</CardTitle>
+              </CardHeader>
+              <CardContent>
+                {trackProgress.length === 0 ? (
+                  <p className="text-muted-foreground">No track progress yet</p>
+                ) : (
+                  <div className="space-y-3">
+                    {trackProgress.map((progress) => (
+                      <div key={progress.track_id} className="flex items-center justify-between p-3 bg-muted/50 rounded-lg">
+                        <div className="flex items-center gap-3">
+                          <BookOpen className="h-5 w-5 text-primary" />
+                          <span className="font-medium">{progress.track?.name || 'Track'}</span>
+                        </div>
+                        <Badge variant={progress.is_active ? 'default' : 'secondary'}>
+                          {progress.is_active ? 'Active' : 'Paused'}
+                        </Badge>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle>Module Completions</CardTitle>
+              </CardHeader>
+              <CardContent>
+                {completions.length === 0 ? (
+                  <p className="text-muted-foreground">No modules completed yet</p>
+                ) : (
+                  <div className="space-y-2">
+                    {completions.map((completion) => (
+                      <div key={completion.module_id} className="flex items-center justify-between py-2 border-b border-border last:border-0">
+                        <div className="flex items-center gap-2">
+                          <CheckCircle2 className="h-4 w-4 text-success" />
+                          <span className="text-sm">{completion.module?.title || 'Module'}</span>
+                        </div>
+                        <span className="text-xs text-muted-foreground">
+                          {format(new Date(completion.completed_at), 'MMM d, yyyy')}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+          </TabsContent>
+        </Tabs>
+      </main>
+
+      <MobileBottomNav />
+    </div>
+  );
+}
