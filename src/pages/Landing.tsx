@@ -5,22 +5,33 @@ import { Card, CardContent } from '@/components/ui/card';
 import { DisclaimerBanner } from '@/components/DisclaimerBanner';
 import { LanguageSelector } from '@/components/LanguageSelector';
 
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '@/lib/auth';
 import { useEffect, useState, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 
+const REFERRAL_CODE_KEY = 'theralink_referral_code';
+
 export default function Landing() {
   usePageMeta(PAGE_META.landing);
   const { user, loading } = useAuth();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const [currentSlide, setCurrentSlide] = useState(0);
   const touchStartRef = useRef<number | null>(null);
   const touchEndRef = useRef<number | null>(null);
   
   const totalSlides = 8;
+
+  // Capture referral code from URL
+  useEffect(() => {
+    const refCode = searchParams.get('ref');
+    if (refCode && refCode.length >= 6) {
+      localStorage.setItem(REFERRAL_CODE_KEY, refCode.toUpperCase());
+    }
+  }, [searchParams]);
 
   useEffect(() => {
     if (!loading && user) {

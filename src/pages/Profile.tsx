@@ -27,6 +27,7 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { ProgressReportGenerator } from '@/components/reports/ProgressReportGenerator';
 import { SubscriptionCard } from '@/components/subscription/SubscriptionCard';
+import { ReferralCard } from '@/components/referral/ReferralCard';
 
 interface UserPreferences {
   theme: string;
@@ -216,6 +217,9 @@ export default function Profile() {
               <SubscriptionCard />
             </CardContent>
           </Card>
+
+          {/* Referral Section */}
+          <ReferralCard />
 
           <Accordion type="multiple" defaultValue={['goals', 'profile', 'location']} className="space-y-4">
             {/* Goals Section - First */}

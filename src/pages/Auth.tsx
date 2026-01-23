@@ -17,6 +17,7 @@ import { z } from 'zod';
 import { PreSignupQuestionnaire } from '@/components/onboarding/PreSignupQuestionnaire';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
+import { ReferralInput } from '@/components/referral/ReferralInput';
 
 interface QuestionnaireResponses {
   intentReasons: string[];
@@ -49,6 +50,7 @@ type AuthMode = 'login' | 'signup' | 'reset' | 'update-password';
 
 // Store questionnaire responses in localStorage until signup completes
 const QUESTIONNAIRE_KEY = 'theralink_presignup_responses';
+const REFERRAL_CODE_KEY = 'theralink_referral_code';
 
 export default function Auth() {
   usePageMeta(PAGE_META.auth);
@@ -70,6 +72,9 @@ export default function Auth() {
   // Questionnaire state
   const [showQuestionnaire, setShowQuestionnaire] = useState(false);
   const [questionnaireResponses, setQuestionnaireResponses] = useState<QuestionnaireResponses | null>(null);
+  
+  // Referral state
+  const [referralCode, setReferralCode] = useState('');
   
   const { signIn, signUp, user, profile, loading: authLoading } = useAuth();
   const navigate = useNavigate();
@@ -104,13 +109,27 @@ export default function Auth() {
         localStorage.removeItem(QUESTIONNAIRE_KEY);
       }
     }
+    
+    // Check for stored referral code
+    const storedRef = localStorage.getItem(REFERRAL_CODE_KEY);
+    if (storedRef) {
+      setReferralCode(storedRef);
+    }
   }, []);
 
   // Redirect based on onboarding status - skip onboarding for returning users
+  // Also process referral for new users
   useEffect(() => {
     if (!authLoading && user && mode !== 'update-password') {
       // Wait for profile to load before deciding where to redirect
       if (profile !== null) {
+        // Check if this is a new user who might have a referral code
+        const storedRef = localStorage.getItem(REFERRAL_CODE_KEY);
+        if (storedRef && !profile.onboarding_completed) {
+          // Process referral for new signups
+          processReferralCode(user.id);
+        }
+        
         if (profile.onboarding_completed) {
           navigate('/dashboard');
         } else {
@@ -170,6 +189,31 @@ export default function Auth() {
       localStorage.removeItem(QUESTIONNAIRE_KEY);
     } catch (error) {
       console.error('Failed to sync questionnaire responses:', error);
+    }
+  };
+
+  // Process referral after signup
+  const processReferralCode = async (userId: string) => {
+    const code = referralCode || localStorage.getItem(REFERRAL_CODE_KEY);
+    if (!code) return;
+
+    try {
+      const { error } = await supabase.functions.invoke('track-referral', {
+        body: { referralCode: code, referredUserId: userId }
+      });
+
+      if (!error) {
+        toast({
+          title: '🎉 Welcome bonus applied!',
+          description: 'You\'ve received 7 days of premium access.',
+        });
+      }
+      
+      // Clear the referral code regardless of success
+      localStorage.removeItem(REFERRAL_CODE_KEY);
+    } catch (error) {
+      console.error('Failed to process referral:', error);
+      localStorage.removeItem(REFERRAL_CODE_KEY);
     }
   };
 
@@ -486,6 +530,13 @@ export default function Auth() {
                       <p className="text-sm text-destructive">{errors.confirmPassword}</p>
                     )}
                   </div>
+                )}
+
+                {mode === 'signup' && (
+                  <ReferralInput
+                    value={referralCode}
+                    onChange={setReferralCode}
+                  />
                 )}
 
                 {mode === 'login' && (
