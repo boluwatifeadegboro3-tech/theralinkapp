@@ -2617,6 +2617,10 @@ export type Database = {
         Args: { _circle_id: string; _user_id: string }
         Returns: boolean
       }
+      is_org_admin: {
+        Args: { check_org_id: string; check_user_id: string }
+        Returns: boolean
+      }
       moderator_can_view_profile: {
         Args: { _moderator_id: string; _profile_id: string }
         Returns: boolean
