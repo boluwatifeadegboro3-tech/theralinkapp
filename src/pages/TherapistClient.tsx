@@ -3,7 +3,7 @@ import { useNavigate, Link, useParams } from 'react-router-dom';
 import { 
   ArrowLeft, TrendingUp, TrendingDown, Minus, Calendar,
   CheckCircle2, AlertTriangle, BookOpen, Target, Brain,
-  FileText, Clock, BarChart3, StickyNote, MessageCircle, Video
+  FileText, Clock, BarChart3, StickyNote, MessageCircle, Video, Heart
 } from 'lucide-react';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Button } from '@/components/ui/button';
@@ -15,6 +15,8 @@ import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { SessionNotesEditor, SessionNotesHistory, ClientEngagementScore, FeelingTagCloud, ClientTimeline } from '@/components/therapist';
+import { AssessmentHistory, AssessmentTrendChart } from '@/components/assessments';
+import { useClinicalAssessments } from '@/hooks/useClinicalAssessments';
 import { format, subDays, differenceInDays } from 'date-fns';
 import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid } from 'recharts';
 import { ChatWindow, ScheduleVideoModal, VideoSessionCard } from '@/components/communication';
@@ -151,6 +153,125 @@ function CommunicationSection({
           )}
         </CardContent>
       </Card>
+    </div>
+  );
+}
+
+// Client assessments section for therapist view
+function ClientAssessmentsSection({ clientId }: { clientId: string }) {
+  const { assessments, loading, stats } = useClinicalAssessments(clientId);
+
+  if (loading) {
+    return (
+      <Card>
+        <CardContent className="p-8 text-center">
+          <div className="animate-pulse text-muted-foreground">Loading assessments...</div>
+        </CardContent>
+      </Card>
+    );
+  }
+
+  if (assessments.length === 0) {
+    return (
+      <Card>
+        <CardContent className="p-8 text-center">
+          <Brain className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
+          <h3 className="text-lg font-semibold mb-2">No clinical assessments yet</h3>
+          <p className="text-muted-foreground">
+            This client hasn't completed any PHQ-9 or GAD-7 assessments.
+          </p>
+        </CardContent>
+      </Card>
+    );
+  }
+
+  return (
+    <div className="space-y-6">
+      {/* Summary Cards */}
+      <div className="grid md:grid-cols-2 gap-4">
+        {stats.phq9.latest && (
+          <Card>
+            <CardHeader className="pb-2">
+              <CardTitle className="text-base flex items-center gap-2">
+                <Heart className="h-4 w-4 text-rose-500" />
+                PHQ-9 (Depression)
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-2xl font-bold">{stats.phq9.latest.total_score}/27</p>
+                  <Badge className={
+                    stats.phq9.latest.severity === 'minimal' ? 'bg-green-100 text-green-800' :
+                    stats.phq9.latest.severity === 'mild' ? 'bg-yellow-100 text-yellow-800' :
+                    stats.phq9.latest.severity === 'moderate' ? 'bg-orange-100 text-orange-800' :
+                    'bg-red-100 text-red-800'
+                  }>
+                    {stats.phq9.latest.severity.replace('_', ' ')}
+                  </Badge>
+                </div>
+                {stats.phq9.trend && (
+                  <div className={`text-sm ${
+                    stats.phq9.trend.trend === 'improving' ? 'text-green-600' :
+                    stats.phq9.trend.trend === 'worsening' ? 'text-red-600' :
+                    'text-muted-foreground'
+                  }`}>
+                    {stats.phq9.trend.trend === 'improving' ? '↓ Improving' :
+                     stats.phq9.trend.trend === 'worsening' ? '↑ Worsening' :
+                     '→ Stable'}
+                  </div>
+                )}
+              </div>
+            </CardContent>
+          </Card>
+        )}
+
+        {stats.gad7.latest && (
+          <Card>
+            <CardHeader className="pb-2">
+              <CardTitle className="text-base flex items-center gap-2">
+                <Brain className="h-4 w-4 text-blue-500" />
+                GAD-7 (Anxiety)
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-2xl font-bold">{stats.gad7.latest.total_score}/21</p>
+                  <Badge className={
+                    stats.gad7.latest.severity === 'minimal' ? 'bg-green-100 text-green-800' :
+                    stats.gad7.latest.severity === 'mild' ? 'bg-yellow-100 text-yellow-800' :
+                    stats.gad7.latest.severity === 'moderate' ? 'bg-orange-100 text-orange-800' :
+                    'bg-red-100 text-red-800'
+                  }>
+                    {stats.gad7.latest.severity.replace('_', ' ')}
+                  </Badge>
+                </div>
+                {stats.gad7.trend && (
+                  <div className={`text-sm ${
+                    stats.gad7.trend.trend === 'improving' ? 'text-green-600' :
+                    stats.gad7.trend.trend === 'worsening' ? 'text-red-600' :
+                    'text-muted-foreground'
+                  }`}>
+                    {stats.gad7.trend.trend === 'improving' ? '↓ Improving' :
+                     stats.gad7.trend.trend === 'worsening' ? '↑ Worsening' :
+                     '→ Stable'}
+                  </div>
+                )}
+              </div>
+            </CardContent>
+          </Card>
+        )}
+      </div>
+
+      {/* Trend Charts */}
+      <div className="grid md:grid-cols-2 gap-4">
+        <AssessmentTrendChart assessments={assessments} type="phq9" />
+        <AssessmentTrendChart assessments={assessments} type="gad7" />
+      </div>
+
+      {/* Full History */}
+      <AssessmentHistory assessments={assessments} />
     </div>
   );
 }
@@ -545,6 +666,10 @@ export default function TherapistClient() {
         <Tabs defaultValue="overview" className="space-y-6">
           <TabsList className="flex-wrap">
             <TabsTrigger value="overview">Overview</TabsTrigger>
+            <TabsTrigger value="assessments" className="flex items-center gap-1">
+              <Brain className="h-3.5 w-3.5" />
+              Assessments
+            </TabsTrigger>
             <TabsTrigger value="communication" className="flex items-center gap-1">
               <MessageCircle className="h-3.5 w-3.5" />
               Chat
@@ -668,6 +793,11 @@ export default function TherapistClient() {
                 </div>
               </CardContent>
             </Card>
+          </TabsContent>
+
+          {/* Assessments Tab */}
+          <TabsContent value="assessments" className="space-y-6">
+            <ClientAssessmentsSection clientId={clientId!} />
           </TabsContent>
 
           {/* Communication Tab */}

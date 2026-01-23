@@ -13,6 +13,7 @@ import { useUserContext } from '@/hooks/useUserContext';
 import { DailySkillSuggestion } from '@/components/skills';
 import { WeeklyCheckinPrompt } from '@/components/outcomes';
 import { AchievementsList } from '@/components/achievements/AchievementsList';
+import { AssessmentCard } from '@/components/assessments';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { EmergencyRegulationButton } from '@/components/emergency';
 import { LanguageSelector } from '@/components/LanguageSelector';
@@ -457,9 +458,14 @@ export default function Dashboard() {
 
         {/* Secondary engagement row */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+          <AssessmentCard />
           <DailySkillSuggestion />
-          <FavoritesSection />
           <UpcomingCircleSession />
+        </div>
+
+        {/* Favorites Section */}
+        <div className="mb-6">
+          <FavoritesSection />
         </div>
 
         {/* Weekly Outcome Check-in Prompt */}
