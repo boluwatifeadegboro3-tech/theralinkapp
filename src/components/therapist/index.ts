@@ -8,3 +8,5 @@ export { ClientTimeline } from './ClientTimeline';
 export { TherapistSubscriptionCard } from './TherapistSubscriptionCard';
 export { TherapistUpgradeModal } from './TherapistUpgradeModal';
 export { ModerationTab } from './ModerationTab';
+export { CredentialSubmissionForm } from './CredentialSubmissionForm';
+export { VerificationStatus } from './VerificationStatus';

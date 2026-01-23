@@ -54,8 +54,10 @@ export function TherapistCard({ therapist, onClick }: TherapistCardProps) {
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 mb-1">
               <h3 className="font-semibold text-foreground truncate">{displayName}</h3>
-              {therapist.therapist_verified && (
+              {therapist.therapist_verified ? (
                 <Check className="w-4 h-4 text-success shrink-0" />
+              ) : (
+                <span className="text-xs text-muted-foreground">(Pending)</span>
               )}
             </div>
 

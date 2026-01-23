@@ -21,7 +21,7 @@ import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
-import { TherapistSubscriptionCard, TherapistUpgradeModal, ModerationTab } from '@/components/therapist';
+import { TherapistSubscriptionCard, TherapistUpgradeModal, ModerationTab, CredentialSubmissionForm, VerificationStatus } from '@/components/therapist';
 import { useTherapistSubscription } from '@/hooks/useTherapistSubscription';
 import { format, differenceInDays, subDays } from 'date-fns';
 import { ChatDrawer, ScheduleVideoModal } from '@/components/communication';
@@ -598,11 +598,12 @@ export default function Therapist() {
         {/* Main Content Tabs */}
         <Tabs defaultValue="clients" className="space-y-6">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <TabsList>
+            <TabsList className="flex-wrap">
               <TabsTrigger value="clients">Clients</TabsTrigger>
               <TabsTrigger value="assignments">Assignments</TabsTrigger>
               <TabsTrigger value="moderation">Moderation</TabsTrigger>
               <TabsTrigger value="session-prep">Session Prep</TabsTrigger>
+              <TabsTrigger value="verification">Verification</TabsTrigger>
               <TabsTrigger value="subscription">Subscription</TabsTrigger>
             </TabsList>
             
@@ -1075,6 +1076,12 @@ export default function Therapist() {
           {/* Moderation Tab */}
           <TabsContent value="moderation" className="space-y-4">
             <ModerationTab />
+          </TabsContent>
+
+          {/* Verification Tab */}
+          <TabsContent value="verification" className="space-y-6">
+            <VerificationStatus />
+            <CredentialSubmissionForm />
           </TabsContent>
 
           {/* Subscription Tab */}

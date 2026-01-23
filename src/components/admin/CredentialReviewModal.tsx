@@ -1,0 +1,293 @@
+import { useState } from 'react';
+import { CheckCircle2, XCircle, FileText, ExternalLink, Loader2 } from 'lucide-react';
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { Button } from '@/components/ui/button';
+import { Textarea } from '@/components/ui/textarea';
+import { Label } from '@/components/ui/label';
+import { Badge } from '@/components/ui/badge';
+import { Separator } from '@/components/ui/separator';
+import { TherapistCredential } from '@/hooks/useTherapistCredentials';
+import { useAuth } from '@/lib/auth';
+import { supabase } from '@/integrations/supabase/client';
+import { format } from 'date-fns';
+
+interface CredentialReviewModalProps {
+  credential: TherapistCredential & { therapist?: { nickname: string | null; email: string } };
+  onClose: () => void;
+  onApprove: (credentialId: string, reviewerId: string) => Promise<{ success: boolean }>;
+  onReject: (credentialId: string, reviewerId: string, reason: string) => Promise<{ success: boolean }>;
+  onRefresh: () => void;
+}
+
+export function CredentialReviewModal({
+  credential,
+  onClose,
+  onApprove,
+  onReject,
+  onRefresh,
+}: CredentialReviewModalProps) {
+  const { user } = useAuth();
+  const [rejectionReason, setRejectionReason] = useState('');
+  const [showRejectForm, setShowRejectForm] = useState(false);
+  const [processing, setProcessing] = useState(false);
+
+  const handleApprove = async () => {
+    if (!user) return;
+    setProcessing(true);
+    const result = await onApprove(credential.id, user.id);
+    setProcessing(false);
+    if (result.success) {
+      onRefresh();
+      onClose();
+    }
+  };
+
+  const handleReject = async () => {
+    if (!user || !rejectionReason.trim()) return;
+    setProcessing(true);
+    const result = await onReject(credential.id, user.id, rejectionReason.trim());
+    setProcessing(false);
+    if (result.success) {
+      onRefresh();
+      onClose();
+    }
+  };
+
+  const getDocumentUrl = (filePath: string) => {
+    const { data } = supabase.storage
+      .from('therapist-credentials')
+      .getPublicUrl(filePath);
+    return data?.publicUrl;
+  };
+
+  const isPending = credential.status === 'pending';
+
+  return (
+    <Dialog open onOpenChange={onClose}>
+      <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+        <DialogHeader>
+          <DialogTitle>Review Credential Application</DialogTitle>
+          <DialogDescription>
+            {credential.therapist?.nickname || credential.therapist?.email}
+          </DialogDescription>
+        </DialogHeader>
+
+        <div className="space-y-6 py-4">
+          {/* Status */}
+          <div className="flex items-center gap-2">
+            <span className="text-sm text-muted-foreground">Current Status:</span>
+            <Badge variant={
+              credential.status === 'approved' ? 'default' :
+              credential.status === 'rejected' ? 'destructive' :
+              'outline'
+            }>
+              {credential.status.charAt(0).toUpperCase() + credential.status.slice(1)}
+            </Badge>
+          </div>
+
+          <Separator />
+
+          {/* Professional License */}
+          <div>
+            <h4 className="font-medium mb-3">Professional License</h4>
+            <div className="grid grid-cols-2 gap-3 text-sm">
+              <div>
+                <span className="text-muted-foreground">Type</span>
+                <p className="font-medium">{credential.license_type}</p>
+              </div>
+              <div>
+                <span className="text-muted-foreground">Number</span>
+                <p className="font-medium">{credential.license_number}</p>
+              </div>
+              <div>
+                <span className="text-muted-foreground">State/Region</span>
+                <p className="font-medium">{credential.license_state}</p>
+              </div>
+              <div>
+                <span className="text-muted-foreground">Expiry</span>
+                <p className="font-medium">
+                  {credential.license_expiry 
+                    ? format(new Date(credential.license_expiry), 'MMM d, yyyy')
+                    : 'Not provided'}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <Separator />
+
+          {/* Education */}
+          <div>
+            <h4 className="font-medium mb-3">Education</h4>
+            <div className="grid grid-cols-2 gap-3 text-sm">
+              <div>
+                <span className="text-muted-foreground">Degree</span>
+                <p className="font-medium">{credential.degree || 'Not provided'}</p>
+              </div>
+              <div>
+                <span className="text-muted-foreground">Institution</span>
+                <p className="font-medium">{credential.institution || 'Not provided'}</p>
+              </div>
+              <div>
+                <span className="text-muted-foreground">Graduation Year</span>
+                <p className="font-medium">{credential.graduation_year || 'Not provided'}</p>
+              </div>
+            </div>
+          </div>
+
+          <Separator />
+
+          {/* Insurance */}
+          <div>
+            <h4 className="font-medium mb-3">Malpractice Insurance</h4>
+            <p className="text-sm">
+              {credential.insurance_provider || 'Not provided'}
+            </p>
+          </div>
+
+          {/* Additional Certifications */}
+          {credential.additional_certifications && credential.additional_certifications.length > 0 && (
+            <>
+              <Separator />
+              <div>
+                <h4 className="font-medium mb-3">Additional Certifications</h4>
+                <div className="flex flex-wrap gap-2">
+                  {credential.additional_certifications.map((cert, idx) => (
+                    <Badge key={idx} variant="secondary">{cert}</Badge>
+                  ))}
+                </div>
+              </div>
+            </>
+          )}
+
+          {/* Documents */}
+          {credential.document_urls && credential.document_urls.length > 0 && (
+            <>
+              <Separator />
+              <div>
+                <h4 className="font-medium mb-3">Uploaded Documents</h4>
+                <div className="space-y-2">
+                  {credential.document_urls.map((url, idx) => (
+                    <a
+                      key={idx}
+                      href={getDocumentUrl(url)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2 p-3 bg-secondary/50 rounded-lg hover:bg-secondary transition-colors"
+                    >
+                      <FileText className="h-4 w-4 text-muted-foreground" />
+                      <span className="text-sm flex-1 truncate">{url.split('/').pop()}</span>
+                      <ExternalLink className="h-4 w-4 text-muted-foreground" />
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </>
+          )}
+
+          {/* Timeline */}
+          <Separator />
+          <div>
+            <h4 className="font-medium mb-3">Timeline</h4>
+            <div className="text-sm space-y-1">
+              <p>
+                <span className="text-muted-foreground">Submitted:</span>{' '}
+                {credential.submitted_at 
+                  ? format(new Date(credential.submitted_at), 'MMM d, yyyy h:mm a')
+                  : 'Not submitted'}
+              </p>
+              {credential.reviewed_at && (
+                <p>
+                  <span className="text-muted-foreground">Reviewed:</span>{' '}
+                  {format(new Date(credential.reviewed_at), 'MMM d, yyyy h:mm a')}
+                </p>
+              )}
+            </div>
+          </div>
+
+          {/* Previous Rejection Reason */}
+          {credential.status === 'rejected' && credential.rejection_reason && (
+            <>
+              <Separator />
+              <div>
+                <h4 className="font-medium mb-2 text-destructive">Rejection Reason</h4>
+                <p className="text-sm bg-destructive/10 p-3 rounded-lg">
+                  {credential.rejection_reason}
+                </p>
+              </div>
+            </>
+          )}
+
+          {/* Rejection Form */}
+          {showRejectForm && (
+            <div className="space-y-3">
+              <Label htmlFor="rejection-reason">Reason for Rejection</Label>
+              <Textarea
+                id="rejection-reason"
+                placeholder="Explain why this application is being rejected..."
+                value={rejectionReason}
+                onChange={(e) => setRejectionReason(e.target.value)}
+                rows={3}
+              />
+            </div>
+          )}
+        </div>
+
+        <DialogFooter className="flex-col sm:flex-row gap-2">
+          {isPending && !showRejectForm && (
+            <>
+              <Button variant="outline" onClick={onClose}>
+                Cancel
+              </Button>
+              <Button
+                variant="destructive"
+                onClick={() => setShowRejectForm(true)}
+              >
+                <XCircle className="h-4 w-4 mr-2" />
+                Reject
+              </Button>
+              <Button
+                onClick={handleApprove}
+                disabled={processing}
+                className="bg-success hover:bg-success/90"
+              >
+                {processing ? (
+                  <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                ) : (
+                  <CheckCircle2 className="h-4 w-4 mr-2" />
+                )}
+                Approve
+              </Button>
+            </>
+          )}
+          
+          {showRejectForm && (
+            <>
+              <Button variant="outline" onClick={() => setShowRejectForm(false)}>
+                Back
+              </Button>
+              <Button
+                variant="destructive"
+                onClick={handleReject}
+                disabled={processing || !rejectionReason.trim()}
+              >
+                {processing ? (
+                  <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                ) : (
+                  <XCircle className="h-4 w-4 mr-2" />
+                )}
+                Confirm Rejection
+              </Button>
+            </>
+          )}
+
+          {!isPending && (
+            <Button variant="outline" onClick={onClose}>
+              Close
+            </Button>
+          )}
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}
