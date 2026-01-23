@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Check, Sparkles, Zap, Crown, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -16,20 +16,7 @@ interface SubscriptionCardProps {
 export function SubscriptionCard({ compact = false }: SubscriptionCardProps) {
   const { tier, isPremium, subscriptionEnd, loading, createCheckout, openCustomerPortal } = useSubscription();
   const [checkoutLoading, setCheckoutLoading] = useState<'monthly' | 'annual' | null>(null);
-  const [loadingTimeout, setLoadingTimeout] = useState(false);
   const { toast } = useToast();
-
-  // Timeout fallback to prevent infinite loading
-  useEffect(() => {
-    if (loading) {
-      const timeout = setTimeout(() => {
-        setLoadingTimeout(true);
-      }, 5000);
-      return () => clearTimeout(timeout);
-    } else {
-      setLoadingTimeout(false);
-    }
-  }, [loading]);
 
   const handleSubscribe = async (priceType: 'monthly' | 'annual') => {
     try {
@@ -61,8 +48,7 @@ export function SubscriptionCard({ compact = false }: SubscriptionCardProps) {
     }
   };
 
-  // Show loading only if not timed out
-  if (loading && !loadingTimeout) {
+  if (loading) {
     return (
       <Card className="animate-pulse">
         <CardHeader>
