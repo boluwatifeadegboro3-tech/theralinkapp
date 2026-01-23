@@ -38,3 +38,9 @@ verify_jwt = false
 
 [functions.send-assessment-reminder]
 verify_jwt = false
+
+[functions.create-enterprise-checkout]
+verify_jwt = false
+
+[functions.verify-enterprise-payment]
+verify_jwt = false

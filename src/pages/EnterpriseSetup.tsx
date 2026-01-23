@@ -1,6 +1,6 @@
-import { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
-import { Building2, ArrowRight, ArrowLeft, Check } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { useNavigate, Link, useSearchParams } from 'react-router-dom';
+import { Building2, ArrowRight, ArrowLeft, Check, CreditCard, Loader2 } from 'lucide-react';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -31,6 +31,7 @@ export default function EnterpriseSetup() {
   const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
+  const [searchParams] = useSearchParams();
   
   const [step, setStep] = useState(1);
   const [orgName, setOrgName] = useState('');
@@ -38,64 +39,103 @@ export default function EnterpriseSetup() {
   const [seatCount, setSeatCount] = useState(10);
   const [inviteCode, setInviteCode] = useState('');
   const [loading, setLoading] = useState(false);
+  const [verifyingPayment, setVerifyingPayment] = useState(false);
 
-  const handleCreateOrganization = async () => {
+  // Handle payment verification on return from Stripe
+  useEffect(() => {
+    const success = searchParams.get('success');
+    const sessionId = searchParams.get('session_id');
+    const canceled = searchParams.get('canceled');
+
+    if (canceled === 'true') {
+      toast({
+        title: 'Payment Cancelled',
+        description: 'Your organization setup was cancelled. You can try again.',
+        variant: 'destructive',
+      });
+      // Clear URL params
+      window.history.replaceState({}, '', '/enterprise/setup');
+      return;
+    }
+
+    if (success === 'true' && sessionId) {
+      verifyPaymentAndCreateOrg(sessionId);
+    }
+  }, [searchParams]);
+
+  const verifyPaymentAndCreateOrg = async (sessionId: string) => {
+    if (!user) return;
+
+    setVerifyingPayment(true);
+    try {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session) throw new Error('Not authenticated');
+
+      const { data, error } = await supabase.functions.invoke('verify-enterprise-payment', {
+        body: { sessionId },
+      });
+
+      if (error) throw error;
+
+      if (data?.success) {
+        toast({
+          title: 'Organization Created!',
+          description: 'Your payment was successful and your organization is ready.',
+        });
+        // Clear URL params and navigate
+        window.history.replaceState({}, '', '/enterprise/setup');
+        navigate('/enterprise');
+      } else {
+        throw new Error(data?.error || 'Failed to verify payment');
+      }
+    } catch (error: any) {
+      console.error('Payment verification error:', error);
+      toast({
+        title: 'Verification Error',
+        description: error.message || 'Failed to verify payment. Please contact support.',
+        variant: 'destructive',
+      });
+      // Clear URL params
+      window.history.replaceState({}, '', '/enterprise/setup');
+    } finally {
+      setVerifyingPayment(false);
+    }
+  };
+
+  const handleStartCheckout = async () => {
     if (!user || !orgName.trim() || !orgType) return;
 
     setLoading(true);
+    
+    // Pre-open window to avoid popup blocker
+    const checkoutWindow = window.open('about:blank', '_blank');
+    
     try {
-      // Create organization
-      const { data: org, error: orgError } = await supabase
-        .from('organizations')
-        .insert({
-          name: orgName.trim(),
-          type: orgType,
-        })
-        .select()
-        .single();
-
-      if (orgError) throw orgError;
-
-      // Add user as admin member
-      const { error: memberError } = await supabase
-        .from('organization_members')
-        .insert({
-          organization_id: org.id,
-          user_id: user.id,
-          role: 'admin',
-        });
-
-      if (memberError) throw memberError;
-
-      // Update profile with organization
-      await supabase
-        .from('profiles')
-        .update({ organization_id: org.id })
-        .eq('id', user.id);
-
-      // Create license
-      const { error: licenseError } = await supabase
-        .from('organization_licenses')
-        .insert({
-          organization_id: org.id,
-          seat_count: seatCount,
-          used_seats: 1,
-          license_type: 'standard',
-          billing_period: 'monthly',
-        });
-
-      if (licenseError) throw licenseError;
-
-      toast({
-        title: 'Organization created!',
-        description: 'You can now invite team members.',
+      const { data, error } = await supabase.functions.invoke('create-enterprise-checkout', {
+        body: {
+          seatCount,
+          orgName: orgName.trim(),
+          orgType,
+        },
       });
 
-      navigate('/enterprise');
+      if (error) throw error;
+
+      if (data?.url) {
+        if (checkoutWindow) {
+          checkoutWindow.location.href = data.url;
+        } else {
+          // Fallback if popup was blocked
+          window.location.href = data.url;
+        }
+      } else {
+        throw new Error('No checkout URL returned');
+      }
     } catch (error: any) {
+      checkoutWindow?.close();
       toast({
         title: 'Error',
-        description: error.message || 'Failed to create organization.',
+        description: error.message || 'Failed to start checkout.',
         variant: 'destructive',
       });
     } finally {
@@ -185,10 +225,13 @@ export default function EnterpriseSetup() {
     }
   };
 
-  if (authLoading) {
+  if (authLoading || verifyingPayment) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-background">
-        <div className="animate-pulse text-muted-foreground">Loading...</div>
+      <div className="min-h-screen flex flex-col items-center justify-center bg-background gap-4">
+        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+        <p className="text-muted-foreground">
+          {verifyingPayment ? 'Setting up your organization...' : 'Loading...'}
+        </p>
       </div>
     );
   }
@@ -336,10 +379,19 @@ export default function EnterpriseSetup() {
                   variant="hero"
                   className="flex-1"
                   disabled={loading}
-                  onClick={handleCreateOrganization}
+                  onClick={handleStartCheckout}
                 >
-                  {loading ? 'Creating...' : 'Create Organization'}
-                  <ArrowRight className="h-4 w-4" />
+                  {loading ? (
+                    <>
+                      <Loader2 className="h-4 w-4 animate-spin mr-2" />
+                      Processing...
+                    </>
+                  ) : (
+                    <>
+                      <CreditCard className="h-4 w-4 mr-2" />
+                      Continue to Payment
+                    </>
+                  )}
                 </Button>
               </div>
             </CardContent>
