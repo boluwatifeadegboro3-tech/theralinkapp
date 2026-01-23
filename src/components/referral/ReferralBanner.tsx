@@ -36,23 +36,21 @@ export function ReferralBanner() {
       return;
     }
 
-    const url = `${window.location.origin}/?ref=${code}`;
     const shareData = {
       title: 'Join me on Theralink',
-      text: 'I\'ve been using Theralink for my mental wellness journey. Join using my link and we both get 7 days of premium free!',
-      url
+      text: `I've been using Theralink for my mental wellness journey. Use my code ${code} when you sign up at theralinkapp.me and we both get 7 days of premium free!`,
     };
 
-    if (navigator.share && navigator.canShare(shareData)) {
+    if (navigator.share) {
       try {
         await navigator.share(shareData);
       } catch {
-        await navigator.clipboard.writeText(url);
-        toast({ title: 'Link copied!', description: 'Share this link with friends.' });
+        await navigator.clipboard.writeText(code);
+        toast({ title: 'Code copied!', description: `Share code: ${code}` });
       }
     } else {
-      await navigator.clipboard.writeText(url);
-      toast({ title: 'Link copied!', description: 'Share this link with friends.' });
+      await navigator.clipboard.writeText(code);
+      toast({ title: 'Code copied!', description: `Share code: ${code}` });
     }
   };
 

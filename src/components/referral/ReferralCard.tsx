@@ -26,41 +26,37 @@ export function ReferralCard() {
   };
 
   const handleCopyCode = async () => {
-    const url = getShareUrl();
-    if (!url) return;
+    if (!referralCode) return;
 
     try {
-      await navigator.clipboard.writeText(url);
+      await navigator.clipboard.writeText(referralCode);
       setCopied(true);
       toast({
-        title: 'Link copied!',
-        description: 'Share this link with your friends.',
+        title: 'Code copied!',
+        description: `Share code: ${referralCode}`,
       });
       setTimeout(() => setCopied(false), 2000);
     } catch {
       toast({
         title: 'Failed to copy',
-        description: 'Please copy the link manually.',
+        description: 'Please copy the code manually.',
         variant: 'destructive',
       });
     }
   };
 
   const handleShare = async () => {
-    const url = getShareUrl();
-    if (!url) return;
+    if (!referralCode) return;
 
     const shareData = {
       title: 'Join me on Theralink',
-      text: 'I\'ve been using Theralink for my mental wellness journey. Join using my link and we both get 7 days of premium free!',
-      url
+      text: `Join Theralink for your mental wellness journey! Use my code ${referralCode} when you sign up at theralinkapp.me and we both get 7 days of premium free!`,
     };
 
-    if (navigator.share && navigator.canShare(shareData)) {
+    if (navigator.share) {
       try {
         await navigator.share(shareData);
-      } catch (error) {
-        // User cancelled or share failed
+      } catch {
         handleCopyCode();
       }
     } else {
@@ -130,7 +126,7 @@ export function ReferralCard() {
             {/* Share Button */}
             <Button onClick={handleShare} className="w-full" variant="hero">
               <Share2 className="h-4 w-4 mr-2" />
-              Share Invite Link
+              Share Invite Code
             </Button>
 
             {/* Stats */}
