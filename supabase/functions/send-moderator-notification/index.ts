@@ -312,7 +312,7 @@ const handler = async (req: Request): Promise<Response> => {
     if (finalTherapistId) {
       const { data: profileData, error: profileError } = await supabaseClient
         .from("profiles")
-        .select("email, nickname, first_name")
+        .select("email, nickname")
         .eq("id", finalTherapistId)
         .single();
 
@@ -322,7 +322,7 @@ const handler = async (req: Request): Promise<Response> => {
       }
 
       therapistEmail = profileData.email;
-      therapistName = profileData.first_name || profileData.nickname || "Therapist";
+      therapistName = profileData.nickname || "Therapist";
       logStep("Found therapist", { email: therapistEmail, name: therapistName });
     }
 
