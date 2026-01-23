@@ -12,7 +12,7 @@ import { Input } from '@/components/ui/input';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
-import { AnalyticsDashboard } from '@/components/admin';
+import { AnalyticsDashboard, ModeratorAssignmentsTab } from '@/components/admin';
 
 
 interface Profile {
@@ -529,6 +529,7 @@ export default function Admin() {
               </TabsTrigger>
               <TabsTrigger value="users">Users</TabsTrigger>
               <TabsTrigger value="flags">Risk Flags</TabsTrigger>
+              <TabsTrigger value="moderators">Moderators</TabsTrigger>
               <TabsTrigger value="agendas">Agendas</TabsTrigger>
               <TabsTrigger value="circles">Circles</TabsTrigger>
               <TabsTrigger value="tracks">Tracks</TabsTrigger>
@@ -755,6 +756,10 @@ export default function Admin() {
                   </div>
                 </CardContent>
               </Card>
+            </TabsContent>
+
+            <TabsContent value="moderators" className="space-y-4">
+              <ModeratorAssignmentsTab />
             </TabsContent>
 
             <TabsContent value="agendas" className="space-y-4">

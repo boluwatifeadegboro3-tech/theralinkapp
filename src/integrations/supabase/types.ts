@@ -396,6 +396,64 @@ export type Database = {
           },
         ]
       }
+      circle_moderator_assignments: {
+        Row: {
+          assigned_at: string | null
+          circle_id: string
+          created_at: string | null
+          currency: string
+          id: string
+          notes: string | null
+          rate_per_session: number
+          status: string
+          therapist_user_id: string
+        }
+        Insert: {
+          assigned_at?: string | null
+          circle_id: string
+          created_at?: string | null
+          currency?: string
+          id?: string
+          notes?: string | null
+          rate_per_session?: number
+          status?: string
+          therapist_user_id: string
+        }
+        Update: {
+          assigned_at?: string | null
+          circle_id?: string
+          created_at?: string | null
+          currency?: string
+          id?: string
+          notes?: string | null
+          rate_per_session?: number
+          status?: string
+          therapist_user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "circle_moderator_assignments_circle_id_fkey"
+            columns: ["circle_id"]
+            isOneToOne: false
+            referencedRelation: "circles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "circle_moderator_assignments_circle_id_fkey"
+            columns: ["circle_id"]
+            isOneToOne: false
+            referencedRelation: "circles_public"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "circle_moderator_assignments_therapist_user_id_fkey"
+            columns: ["therapist_user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       circle_session_notes: {
         Row: {
           action_items: string | null
@@ -710,6 +768,143 @@ export type Database = {
             columns: ["circle_id"]
             isOneToOne: false
             referencedRelation: "circles_public"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      moderator_payouts: {
+        Row: {
+          created_at: string | null
+          currency: string
+          id: string
+          notes: string | null
+          period_end: string
+          period_start: string
+          processed_at: string | null
+          status: string
+          stripe_transfer_id: string | null
+          therapist_user_id: string
+          total_amount: number
+          total_sessions: number
+        }
+        Insert: {
+          created_at?: string | null
+          currency?: string
+          id?: string
+          notes?: string | null
+          period_end: string
+          period_start: string
+          processed_at?: string | null
+          status?: string
+          stripe_transfer_id?: string | null
+          therapist_user_id: string
+          total_amount: number
+          total_sessions: number
+        }
+        Update: {
+          created_at?: string | null
+          currency?: string
+          id?: string
+          notes?: string | null
+          period_end?: string
+          period_start?: string
+          processed_at?: string | null
+          status?: string
+          stripe_transfer_id?: string | null
+          therapist_user_id?: string
+          total_amount?: number
+          total_sessions?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "moderator_payouts_therapist_user_id_fkey"
+            columns: ["therapist_user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      moderator_sessions: {
+        Row: {
+          approved_at: string | null
+          approved_by: string | null
+          assignment_id: string
+          attendee_count: number | null
+          circle_id: string
+          created_at: string | null
+          duration_minutes: number | null
+          id: string
+          notes: string | null
+          rate_applied: number
+          session_date: string
+          status: string
+          therapist_user_id: string
+        }
+        Insert: {
+          approved_at?: string | null
+          approved_by?: string | null
+          assignment_id: string
+          attendee_count?: number | null
+          circle_id: string
+          created_at?: string | null
+          duration_minutes?: number | null
+          id?: string
+          notes?: string | null
+          rate_applied: number
+          session_date: string
+          status?: string
+          therapist_user_id: string
+        }
+        Update: {
+          approved_at?: string | null
+          approved_by?: string | null
+          assignment_id?: string
+          attendee_count?: number | null
+          circle_id?: string
+          created_at?: string | null
+          duration_minutes?: number | null
+          id?: string
+          notes?: string | null
+          rate_applied?: number
+          session_date?: string
+          status?: string
+          therapist_user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "moderator_sessions_approved_by_fkey"
+            columns: ["approved_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "moderator_sessions_assignment_id_fkey"
+            columns: ["assignment_id"]
+            isOneToOne: false
+            referencedRelation: "circle_moderator_assignments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "moderator_sessions_circle_id_fkey"
+            columns: ["circle_id"]
+            isOneToOne: false
+            referencedRelation: "circles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "moderator_sessions_circle_id_fkey"
+            columns: ["circle_id"]
+            isOneToOne: false
+            referencedRelation: "circles_public"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "moderator_sessions_therapist_user_id_fkey"
+            columns: ["therapist_user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
         ]
@@ -2120,6 +2315,17 @@ export type Database = {
         Args: { p_therapist_id: string }
         Returns: number
       }
+      get_therapist_earnings: {
+        Args: { p_therapist_id: string }
+        Returns: {
+          approved_amount: number
+          approved_sessions: number
+          paid_amount: number
+          paid_sessions: number
+          pending_amount: number
+          pending_sessions: number
+        }[]
+      }
       has_active_risk_flag: { Args: { _user_id: string }; Returns: boolean }
       has_role: {
         Args: {
@@ -2130,6 +2336,10 @@ export type Database = {
       }
       is_active_circle_member: {
         Args: { _circle_id: string; _user_id: string }
+        Returns: boolean
+      }
+      is_assigned_circle_moderator: {
+        Args: { p_circle_id: string; p_user_id: string }
         Returns: boolean
       }
       is_circle_moderator: {
