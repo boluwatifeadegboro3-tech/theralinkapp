@@ -8,7 +8,7 @@ interface ExtendedSubscriptionStatus extends SubscriptionStatus {
 }
 
 export function useSubscription() {
-  const { user, session } = useAuth();
+  const { user, session, userRole } = useAuth();
   const [status, setStatus] = useState<ExtendedSubscriptionStatus>({
     subscribed: false,
     tier: 'free',
@@ -18,6 +18,35 @@ export function useSubscription() {
   });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [isAdmin, setIsAdmin] = useState(false);
+
+  // Check if user has admin role
+  useEffect(() => {
+    const checkAdminRole = async () => {
+      if (!user) {
+        setIsAdmin(false);
+        return;
+      }
+
+      // First check userRole from auth context
+      if (userRole === 'admin') {
+        setIsAdmin(true);
+        return;
+      }
+
+      // Also check user_roles table directly for admin role
+      const { data } = await supabase
+        .from('user_roles')
+        .select('role')
+        .eq('user_id', user.id)
+        .eq('role', 'admin')
+        .maybeSingle();
+
+      setIsAdmin(!!data);
+    };
+
+    checkAdminRole();
+  }, [user, userRole]);
 
   const checkSubscription = useCallback(async () => {
     if (!user || !session) {
@@ -169,6 +198,8 @@ export function useSubscription() {
     checkSubscription,
     createCheckout,
     openCustomerPortal,
-    isPremium: status.tier === 'premium' || status.tier === 'premium_annual' || status.bonusDaysRemaining > 0,
+    // Admins get premium features for free
+    isPremium: isAdmin || status.tier === 'premium' || status.tier === 'premium_annual' || status.bonusDaysRemaining > 0,
+    isAdmin,
   };
 }
