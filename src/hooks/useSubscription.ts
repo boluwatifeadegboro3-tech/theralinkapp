@@ -5,6 +5,9 @@ import { SubscriptionStatus, SubscriptionTier } from '@/lib/subscription';
 
 interface ExtendedSubscriptionStatus extends SubscriptionStatus {
   bonusDaysRemaining: number;
+  isOnTrial: boolean;
+  trialDaysRemaining: number;
+  trialExpiresAt: Date | null;
 }
 
 export function useSubscription() {
@@ -15,6 +18,9 @@ export function useSubscription() {
     subscriptionEnd: null,
     productId: null,
     bonusDaysRemaining: 0,
+    isOnTrial: false,
+    trialDaysRemaining: 0,
+    trialExpiresAt: null,
   });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -56,6 +62,9 @@ export function useSubscription() {
         subscriptionEnd: null,
         productId: null,
         bonusDaysRemaining: 0,
+        isOnTrial: false,
+        trialDaysRemaining: 0,
+        trialExpiresAt: null,
       });
       setLoading(false);
       return;
@@ -73,30 +82,53 @@ export function useSubscription() {
 
       if (fnError) throw fnError;
 
-      // Check for active referral bonus days
       const now = new Date();
-      const { data: rewards } = await supabase
+
+      // Check for active free trial specifically
+      const { data: trialData } = await supabase
         .from('referral_rewards')
         .select('premium_days, expires_at')
         .eq('user_id', user.id)
+        .eq('reward_type', 'free_trial')
+        .gt('expires_at', now.toISOString())
+        .maybeSingle();
+
+      const isOnTrial = !!trialData;
+      const trialExpiresAt = trialData ? new Date(trialData.expires_at) : null;
+      const trialDaysRemaining = trialExpiresAt 
+        ? Math.max(0, Math.ceil((trialExpiresAt.getTime() - now.getTime()) / (1000 * 60 * 60 * 24)))
+        : 0;
+
+      // Check for other referral bonus days (excluding trial)
+      const { data: otherRewards } = await supabase
+        .from('referral_rewards')
+        .select('premium_days, expires_at')
+        .eq('user_id', user.id)
+        .neq('reward_type', 'free_trial')
         .gt('expires_at', now.toISOString());
 
-      const bonusDaysRemaining = (rewards || []).reduce((sum, r) => {
+      const otherBonusDays = (otherRewards || []).reduce((sum, r) => {
         const expiresAt = new Date(r.expires_at);
         const daysLeft = Math.max(0, Math.ceil((expiresAt.getTime() - now.getTime()) / (1000 * 60 * 60 * 24)));
         return sum + Math.min(daysLeft, r.premium_days);
       }, 0);
 
-      // User has premium if they have active subscription OR active bonus days
+      // Total bonus days includes trial + other referrals
+      const bonusDaysRemaining = trialDaysRemaining + otherBonusDays;
+
+      // User has premium if they have active subscription OR active bonus days (including trial)
       const hasActiveBonus = bonusDaysRemaining > 0;
       const hasSubscription = data.subscribed;
 
       setStatus({
-        subscribed: hasSubscription || hasActiveBonus,
+        subscribed: hasSubscription,
         tier: hasSubscription ? ((data.tier as SubscriptionTier) || 'free') : (hasActiveBonus ? 'premium' : 'free'),
         subscriptionEnd: data.subscription_end,
         productId: data.product_id,
         bonusDaysRemaining,
+        isOnTrial,
+        trialDaysRemaining,
+        trialExpiresAt,
       });
     } catch (err) {
       console.error('Error checking subscription:', err);
@@ -107,6 +139,9 @@ export function useSubscription() {
         subscriptionEnd: null,
         productId: null,
         bonusDaysRemaining: 0,
+        isOnTrial: false,
+        trialDaysRemaining: 0,
+        trialExpiresAt: null,
       });
     } finally {
       setLoading(false);
