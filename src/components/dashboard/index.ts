@@ -9,3 +9,4 @@ export { PatternInsights } from './PatternInsights';
 export { UpcomingCircleSession } from './UpcomingCircleSession';
 export { FocusAreas } from './FocusAreas';
 export { InlinePractice } from './InlinePractice';
+export { AIInsightsPanel } from './AIInsightsPanel';

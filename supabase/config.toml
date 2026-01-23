@@ -17,3 +17,12 @@ verify_jwt = false
 
 [functions.generate-session-prep]
 verify_jwt = false
+
+[functions.generate-focus-insight]
+verify_jwt = false
+
+[functions.recommend-regulation]
+verify_jwt = false
+
+[functions.generate-ai-insights]
+verify_jwt = false
