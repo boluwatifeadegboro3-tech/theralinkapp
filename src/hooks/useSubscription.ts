@@ -87,34 +87,66 @@ export function useSubscription() {
   const createCheckout = useCallback(async (priceType: 'monthly' | 'annual' = 'monthly') => {
     if (!session) throw new Error('Not authenticated');
 
-    const { data, error } = await supabase.functions.invoke('create-checkout', {
-      body: { priceType },
-      headers: {
-        Authorization: `Bearer ${session.access_token}`,
-      },
-    });
+    // Pre-open window synchronously to avoid popup blocker
+    const newWindow = window.open('about:blank', '_blank');
+    
+    try {
+      const { data, error } = await supabase.functions.invoke('create-checkout', {
+        body: { priceType },
+        headers: {
+          Authorization: `Bearer ${session.access_token}`,
+        },
+      });
 
-    if (error) throw error;
-    if (data?.url) {
-      window.location.href = data.url;
+      if (error) {
+        newWindow?.close();
+        throw error;
+      }
+      
+      if (data?.url && newWindow) {
+        newWindow.location.href = data.url;
+      } else if (data?.url) {
+        // Fallback to same-tab redirect if popup was blocked
+        window.location.href = data.url;
+      }
+      
+      return data;
+    } catch (err) {
+      newWindow?.close();
+      throw err;
     }
-    return data;
   }, [session]);
 
   const openCustomerPortal = useCallback(async () => {
     if (!session) throw new Error('Not authenticated');
 
-    const { data, error } = await supabase.functions.invoke('customer-portal', {
-      headers: {
-        Authorization: `Bearer ${session.access_token}`,
-      },
-    });
+    // Pre-open window synchronously to avoid popup blocker
+    const newWindow = window.open('about:blank', '_blank');
+    
+    try {
+      const { data, error } = await supabase.functions.invoke('customer-portal', {
+        headers: {
+          Authorization: `Bearer ${session.access_token}`,
+        },
+      });
 
-    if (error) throw error;
-    if (data?.url) {
-      window.location.href = data.url;
+      if (error) {
+        newWindow?.close();
+        throw error;
+      }
+      
+      if (data?.url && newWindow) {
+        newWindow.location.href = data.url;
+      } else if (data?.url) {
+        // Fallback to same-tab redirect if popup was blocked
+        window.location.href = data.url;
+      }
+      
+      return data;
+    } catch (err) {
+      newWindow?.close();
+      throw err;
     }
-    return data;
   }, [session]);
 
   // Check subscription on mount and when user changes
