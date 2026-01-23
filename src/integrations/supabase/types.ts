@@ -14,6 +14,54 @@ export type Database = {
   }
   public: {
     Tables: {
+      accountability_partners: {
+        Row: {
+          connected_at: string | null
+          created_at: string | null
+          id: string
+          initiated_by: string
+          status: string
+          user_a: string
+          user_b: string
+          visibility_settings: Json | null
+        }
+        Insert: {
+          connected_at?: string | null
+          created_at?: string | null
+          id?: string
+          initiated_by: string
+          status?: string
+          user_a: string
+          user_b: string
+          visibility_settings?: Json | null
+        }
+        Update: {
+          connected_at?: string | null
+          created_at?: string | null
+          id?: string
+          initiated_by?: string
+          status?: string
+          user_a?: string
+          user_b?: string
+          visibility_settings?: Json | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "accountability_partners_user_a_fkey"
+            columns: ["user_a"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "accountability_partners_user_b_fkey"
+            columns: ["user_b"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       achievements: {
         Row: {
           category: string
@@ -85,6 +133,50 @@ export type Database = {
           topic_category?: string
         }
         Relationships: []
+      }
+      ai_insights: {
+        Row: {
+          acted_on: boolean | null
+          confidence: number | null
+          created_at: string | null
+          dismissed: boolean | null
+          expires_at: string | null
+          id: string
+          insight_data: Json
+          insight_type: string
+          user_id: string
+        }
+        Insert: {
+          acted_on?: boolean | null
+          confidence?: number | null
+          created_at?: string | null
+          dismissed?: boolean | null
+          expires_at?: string | null
+          id?: string
+          insight_data: Json
+          insight_type: string
+          user_id: string
+        }
+        Update: {
+          acted_on?: boolean | null
+          confidence?: number | null
+          created_at?: string | null
+          dismissed?: boolean | null
+          expires_at?: string | null
+          id?: string
+          insight_data?: Json
+          insight_type?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_insights_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       audit_logs: {
         Row: {
@@ -414,6 +506,61 @@ export type Database = {
           },
         ]
       }
+      encouragement_messages: {
+        Row: {
+          created_at: string | null
+          from_user: string
+          id: string
+          message: string
+          message_type: string
+          partnership_id: string | null
+          read_at: string | null
+          to_user: string
+        }
+        Insert: {
+          created_at?: string | null
+          from_user: string
+          id?: string
+          message: string
+          message_type?: string
+          partnership_id?: string | null
+          read_at?: string | null
+          to_user: string
+        }
+        Update: {
+          created_at?: string | null
+          from_user?: string
+          id?: string
+          message?: string
+          message_type?: string
+          partnership_id?: string | null
+          read_at?: string | null
+          to_user?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "encouragement_messages_from_user_fkey"
+            columns: ["from_user"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "encouragement_messages_partnership_id_fkey"
+            columns: ["partnership_id"]
+            isOneToOne: false
+            referencedRelation: "accountability_partners"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "encouragement_messages_to_user_fkey"
+            columns: ["to_user"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       energy_audit_entries: {
         Row: {
           cognitive_load: number | null
@@ -686,6 +833,151 @@ export type Database = {
           },
         ]
       }
+      org_invite_codes: {
+        Row: {
+          code: string
+          created_at: string | null
+          expires_at: string | null
+          id: string
+          organization_id: string
+          uses_remaining: number | null
+        }
+        Insert: {
+          code: string
+          created_at?: string | null
+          expires_at?: string | null
+          id?: string
+          organization_id: string
+          uses_remaining?: number | null
+        }
+        Update: {
+          code?: string
+          created_at?: string | null
+          expires_at?: string | null
+          id?: string
+          organization_id?: string
+          uses_remaining?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "org_invite_codes_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      organization_licenses: {
+        Row: {
+          billing_period: string
+          expires_at: string | null
+          id: string
+          license_type: string
+          organization_id: string
+          seat_count: number
+          started_at: string | null
+          stripe_subscription_id: string | null
+          used_seats: number
+        }
+        Insert: {
+          billing_period?: string
+          expires_at?: string | null
+          id?: string
+          license_type?: string
+          organization_id: string
+          seat_count?: number
+          started_at?: string | null
+          stripe_subscription_id?: string | null
+          used_seats?: number
+        }
+        Update: {
+          billing_period?: string
+          expires_at?: string | null
+          id?: string
+          license_type?: string
+          organization_id?: string
+          seat_count?: number
+          started_at?: string | null
+          stripe_subscription_id?: string | null
+          used_seats?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "organization_licenses_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      organization_members: {
+        Row: {
+          id: string
+          joined_at: string | null
+          organization_id: string
+          role: string
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          joined_at?: string | null
+          organization_id: string
+          role?: string
+          user_id: string
+        }
+        Update: {
+          id?: string
+          joined_at?: string | null
+          organization_id?: string
+          role?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "organization_members_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "organization_members_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      organizations: {
+        Row: {
+          created_at: string | null
+          id: string
+          logo_url: string | null
+          name: string
+          settings: Json | null
+          type: string
+        }
+        Insert: {
+          created_at?: string | null
+          id?: string
+          logo_url?: string | null
+          name: string
+          settings?: Json | null
+          type?: string
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          logo_url?: string | null
+          name?: string
+          settings?: Json | null
+          type?: string
+        }
+        Relationships: []
+      }
       outcome_metrics: {
         Row: {
           checkin_id: string
@@ -780,6 +1072,47 @@ export type Database = {
           timezone?: string | null
         }
         Relationships: []
+      }
+      progress_cards: {
+        Row: {
+          card_data: Json
+          card_type: string
+          created_at: string | null
+          id: string
+          is_public: boolean | null
+          share_token: string | null
+          user_id: string
+          views_count: number | null
+        }
+        Insert: {
+          card_data: Json
+          card_type: string
+          created_at?: string | null
+          id?: string
+          is_public?: boolean | null
+          share_token?: string | null
+          user_id: string
+          views_count?: number | null
+        }
+        Update: {
+          card_data?: Json
+          card_type?: string
+          created_at?: string | null
+          id?: string
+          is_public?: boolean | null
+          share_token?: string | null
+          user_id?: string
+          views_count?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "progress_cards_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       push_subscriptions: {
         Row: {
@@ -1049,6 +1382,114 @@ export type Database = {
           user_id?: string
         }
         Relationships: []
+      }
+      therapist_assignments: {
+        Row: {
+          assignment_id: string | null
+          assignment_type: string
+          client_id: string
+          client_notes: string | null
+          completed_at: string | null
+          created_at: string | null
+          due_date: string | null
+          id: string
+          instructions: string | null
+          status: string
+          therapist_id: string
+          title: string
+        }
+        Insert: {
+          assignment_id?: string | null
+          assignment_type: string
+          client_id: string
+          client_notes?: string | null
+          completed_at?: string | null
+          created_at?: string | null
+          due_date?: string | null
+          id?: string
+          instructions?: string | null
+          status?: string
+          therapist_id: string
+          title: string
+        }
+        Update: {
+          assignment_id?: string | null
+          assignment_type?: string
+          client_id?: string
+          client_notes?: string | null
+          completed_at?: string | null
+          created_at?: string | null
+          due_date?: string | null
+          id?: string
+          instructions?: string | null
+          status?: string
+          therapist_id?: string
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "therapist_assignments_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "therapist_assignments_therapist_id_fkey"
+            columns: ["therapist_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      therapist_clients: {
+        Row: {
+          client_user_id: string
+          connected_at: string | null
+          created_at: string | null
+          id: string
+          invited_at: string | null
+          settings: Json | null
+          status: string
+          therapist_user_id: string
+        }
+        Insert: {
+          client_user_id: string
+          connected_at?: string | null
+          created_at?: string | null
+          id?: string
+          invited_at?: string | null
+          settings?: Json | null
+          status?: string
+          therapist_user_id: string
+        }
+        Update: {
+          client_user_id?: string
+          connected_at?: string | null
+          created_at?: string | null
+          id?: string
+          invited_at?: string | null
+          settings?: Json | null
+          status?: string
+          therapist_user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "therapist_clients_client_user_id_fkey"
+            columns: ["client_user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "therapist_clients_therapist_user_id_fkey"
+            columns: ["therapist_user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       thought_challenges: {
         Row: {
@@ -1564,6 +2005,10 @@ export type Database = {
       }
       moderator_can_view_profile: {
         Args: { _moderator_id: string; _profile_id: string }
+        Returns: boolean
+      }
+      therapist_can_view_client: {
+        Args: { client_uuid: string; therapist_uuid: string }
         Returns: boolean
       }
       user_is_active_member_of_circle: {
