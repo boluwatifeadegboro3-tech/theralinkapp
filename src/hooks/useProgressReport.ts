@@ -37,6 +37,14 @@ export interface ReportData {
   }[];
   journalEntries: number;
   circlesJoined: number;
+  clinicalAssessments: {
+    type: 'phq9' | 'gad7';
+    latestScore: number;
+    maxScore: number;
+    severity: string;
+    trend: 'improving' | 'worsening' | 'stable' | null;
+    count: number;
+  }[];
 }
 
 export function useProgressReport() {
@@ -65,6 +73,7 @@ export function useProgressReport() {
         circleMembersResult,
         tracksResult,
         skillsResult,
+        clinicalAssessmentsResult,
       ] = await Promise.all([
         // Check-ins
         supabase
@@ -113,6 +122,13 @@ export function useProgressReport() {
 
         // Skills metadata
         supabase.from('skill_library').select('id, name, category'),
+
+        // Clinical assessments
+        supabase
+          .from('clinical_assessments')
+          .select('*')
+          .eq('user_id', user.id)
+          .order('created_at', { ascending: false }),
       ]);
 
       const checkIns = checkInsResult.data || [];
@@ -123,6 +139,7 @@ export function useProgressReport() {
       const circleMembers = circleMembersResult.data || [];
       const tracks = tracksResult.data || [];
       const skills = skillsResult.data || [];
+      const clinicalAssessments = clinicalAssessmentsResult.data || [];
 
       // Calculate mood stats
       const moodValues = checkIns.map(c => c.mood_int);
@@ -216,6 +233,36 @@ export function useProgressReport() {
       // Count journal entries (check-ins with reflection text)
       const journalEntries = checkIns.filter(c => c.reflection_text && c.reflection_text.length > 0).length;
 
+      // Process clinical assessments
+      const processAssessmentType = (type: 'phq9' | 'gad7') => {
+        const typeAssessments = clinicalAssessments.filter((a: any) => a.assessment_type === type);
+        if (typeAssessments.length === 0) return null;
+
+        const latest = typeAssessments[0] as any;
+        const maxScore = type === 'phq9' ? 27 : 21;
+        
+        let trend: 'improving' | 'worsening' | 'stable' | null = null;
+        if (typeAssessments.length >= 2) {
+          const prev = typeAssessments[1] as any;
+          const diff = latest.total_score - prev.total_score;
+          trend = diff < -2 ? 'improving' : diff > 2 ? 'worsening' : 'stable';
+        }
+
+        return {
+          type,
+          latestScore: latest.total_score,
+          maxScore,
+          severity: latest.severity.replace('_', ' '),
+          trend,
+          count: typeAssessments.length,
+        };
+      };
+
+      const clinicalData = [
+        processAssessmentType('phq9'),
+        processAssessmentType('gad7'),
+      ].filter(Boolean) as ReportData['clinicalAssessments'];
+
       const data: ReportData = {
         period: {
           start: startDate,
@@ -238,6 +285,7 @@ export function useProgressReport() {
         achievements: achievementData,
         journalEntries,
         circlesJoined: circleMembers.length,
+        clinicalAssessments: clinicalData,
       };
 
       setReportData(data);

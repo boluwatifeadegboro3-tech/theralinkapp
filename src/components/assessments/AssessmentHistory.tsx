@@ -1,0 +1,154 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { format } from 'date-fns';
+import { Brain, Heart, ChevronRight, Calendar, TrendingDown, TrendingUp, Minus } from 'lucide-react';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import {
+  ClinicalAssessment,
+  AssessmentType,
+  getAssessmentInfo,
+  getSeverityLabel,
+  getSeverityBgColor,
+} from '@/hooks/useClinicalAssessments';
+import { AssessmentResults } from './AssessmentResults';
+import { AssessmentTrendChart } from './AssessmentTrendChart';
+
+interface AssessmentHistoryProps {
+  assessments: ClinicalAssessment[];
+  onSelectAssessment?: (assessment: ClinicalAssessment) => void;
+}
+
+export function AssessmentHistory({ assessments, onSelectAssessment }: AssessmentHistoryProps) {
+  const [selectedType, setSelectedType] = useState<AssessmentType>('phq9');
+  const [expandedId, setExpandedId] = useState<string | null>(null);
+
+  const filteredAssessments = assessments.filter(a => a.assessment_type === selectedType);
+
+  const getIcon = (type: AssessmentType) => {
+    return type === 'phq9' ? Heart : Brain;
+  };
+
+  const getTrend = (index: number) => {
+    if (index >= filteredAssessments.length - 1) return null;
+    const current = filteredAssessments[index];
+    const previous = filteredAssessments[index + 1];
+    const diff = current.total_score - previous.total_score;
+    return diff < 0 ? 'improving' : diff > 0 ? 'worsening' : 'stable';
+  };
+
+  return (
+    <div className="space-y-6">
+      <Tabs value={selectedType} onValueChange={(v) => setSelectedType(v as AssessmentType)}>
+        <TabsList className="grid w-full grid-cols-2">
+          <TabsTrigger value="phq9" className="flex items-center gap-2">
+            <Heart className="h-4 w-4" />
+            PHQ-9 (Depression)
+          </TabsTrigger>
+          <TabsTrigger value="gad7" className="flex items-center gap-2">
+            <Brain className="h-4 w-4" />
+            GAD-7 (Anxiety)
+          </TabsTrigger>
+        </TabsList>
+
+        <TabsContent value={selectedType} className="mt-6 space-y-6">
+          {/* Trend Chart */}
+          <AssessmentTrendChart assessments={assessments} type={selectedType} />
+
+          {/* Assessment List */}
+          <Card>
+            <CardHeader>
+              <CardTitle>Assessment History</CardTitle>
+              <CardDescription>
+                {filteredAssessments.length} {getAssessmentInfo(selectedType).name} assessments
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              {filteredAssessments.length === 0 ? (
+                <div className="text-center py-8">
+                  <p className="text-muted-foreground mb-4">
+                    No {getAssessmentInfo(selectedType).name} assessments yet
+                  </p>
+                  <Link to={`/assessment/${selectedType}`}>
+                    <Button>Take Your First Assessment</Button>
+                  </Link>
+                </div>
+              ) : (
+                <div className="space-y-3">
+                  {filteredAssessments.map((assessment, index) => {
+                    const info = getAssessmentInfo(assessment.assessment_type);
+                    const Icon = getIcon(assessment.assessment_type);
+                    const trend = getTrend(index);
+                    const TrendIcon = trend === 'improving' ? TrendingDown : trend === 'worsening' ? TrendingUp : Minus;
+                    const isExpanded = expandedId === assessment.id;
+
+                    return (
+                      <div key={assessment.id}>
+                        <div
+                          className={`p-4 rounded-lg border cursor-pointer transition-colors hover:bg-muted/50 ${
+                            isExpanded ? 'bg-muted/50' : ''
+                          }`}
+                          onClick={() => setExpandedId(isExpanded ? null : assessment.id)}
+                        >
+                          <div className="flex items-center justify-between">
+                            <div className="flex items-center gap-3">
+                              <div className="p-2 rounded-full bg-primary/10">
+                                <Icon className="h-4 w-4 text-primary" />
+                              </div>
+                              <div>
+                                <div className="flex items-center gap-2">
+                                  <span className="font-medium">
+                                    Score: {assessment.total_score}/{info.maxScore}
+                                  </span>
+                                  <Badge className={getSeverityBgColor(assessment.severity)}>
+                                    {getSeverityLabel(assessment.severity)}
+                                  </Badge>
+                                  {trend && (
+                                    <TrendIcon
+                                      className={`h-4 w-4 ${
+                                        trend === 'improving'
+                                          ? 'text-green-600'
+                                          : trend === 'worsening'
+                                          ? 'text-red-600'
+                                          : 'text-muted-foreground'
+                                      }`}
+                                    />
+                                  )}
+                                </div>
+                                <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                                  <Calendar className="h-3 w-3" />
+                                  {format(new Date(assessment.created_at), 'MMMM d, yyyy')}
+                                </div>
+                              </div>
+                            </div>
+                            <ChevronRight
+                              className={`h-5 w-5 text-muted-foreground transition-transform ${
+                                isExpanded ? 'rotate-90' : ''
+                              }`}
+                            />
+                          </div>
+                        </div>
+
+                        {isExpanded && (
+                          <div className="mt-2 ml-4">
+                            <AssessmentResults
+                              assessment={assessment}
+                              previousAssessment={filteredAssessments[index + 1]}
+                              showDetails={true}
+                            />
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </CardContent>
+          </Card>
+        </TabsContent>
+      </Tabs>
+    </div>
+  );
+}

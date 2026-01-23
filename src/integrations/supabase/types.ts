@@ -591,6 +591,36 @@ export type Database = {
           },
         ]
       }
+      clinical_assessments: {
+        Row: {
+          assessment_type: string
+          created_at: string
+          id: string
+          responses: Json
+          severity: string
+          total_score: number
+          user_id: string
+        }
+        Insert: {
+          assessment_type: string
+          created_at?: string
+          id?: string
+          responses?: Json
+          severity: string
+          total_score: number
+          user_id: string
+        }
+        Update: {
+          assessment_type?: string
+          created_at?: string
+          id?: string
+          responses?: Json
+          severity?: string
+          total_score?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
       encouragement_messages: {
         Row: {
           created_at: string | null
