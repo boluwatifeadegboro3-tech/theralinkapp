@@ -72,6 +72,13 @@ export function useSubscription() {
     } catch (err) {
       console.error('Error checking subscription:', err);
       setError(err instanceof Error ? err.message : 'Failed to check subscription');
+      setStatus({
+        subscribed: false,
+        tier: 'free',
+        subscriptionEnd: null,
+        productId: null,
+        bonusDaysRemaining: 0,
+      });
     } finally {
       setLoading(false);
     }
