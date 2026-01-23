@@ -337,20 +337,21 @@ export default function Moderator() {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <header className="border-b border-border bg-card/50 backdrop-blur-sm sticky top-0 z-40">
-        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-          <Link to="/dashboard" className="flex items-center gap-2">
-            <TheralinkLogo size="md" />
-            <span className="text-xl font-bold text-foreground">THERALINK</span>
+        <div className="container mx-auto px-3 sm:px-4 py-3 flex items-center justify-between gap-2">
+          <Link to="/dashboard" className="flex items-center gap-2 shrink-0">
+            <TheralinkLogo size="lg" />
+            <span className="text-xl font-bold text-foreground hidden sm:inline">THERALINK</span>
           </Link>
-          <div className="flex items-center gap-2">
-            <Badge variant="secondary">
+          <div className="flex items-center gap-1 sm:gap-2 shrink-0">
+            <Badge variant="secondary" className="text-xs sm:text-sm">
               <Shield className="h-3 w-3 mr-1" />
-              Moderator
+              <span className="hidden sm:inline">Moderator</span>
+              <span className="sm:hidden">Mod</span>
             </Badge>
             <Link to="/dashboard">
-              <Button variant="ghost" size="sm">
-                <ArrowLeft className="h-4 w-4 mr-2" />
-                Dashboard
+              <Button variant="ghost" size="sm" className="h-8 px-2 sm:px-3">
+                <ArrowLeft className="h-4 w-4" />
+                <span className="hidden sm:inline ml-2">Dashboard</span>
               </Button>
             </Link>
           </div>
@@ -395,12 +396,17 @@ export default function Moderator() {
           </div>
 
           <Tabs defaultValue="flags" className="space-y-4">
-            <TabsList className="grid w-full grid-cols-4">
-              <TabsTrigger value="flags">Risk Flags</TabsTrigger>
-              <TabsTrigger value="circles">Circles</TabsTrigger>
-              <TabsTrigger value="strikes">Strikes</TabsTrigger>
-              <TabsTrigger value="logs">Logs</TabsTrigger>
-            </TabsList>
+            <div className="overflow-x-auto -mx-4 px-4 pb-2">
+              <TabsList className="inline-flex w-max min-w-full sm:w-auto sm:grid sm:grid-cols-4 gap-0.5">
+                <TabsTrigger value="flags" className="text-xs sm:text-sm px-2 sm:px-3">
+                  <span className="hidden sm:inline">Risk Flags</span>
+                  <span className="sm:hidden">Flags</span>
+                </TabsTrigger>
+                <TabsTrigger value="circles" className="text-xs sm:text-sm px-2 sm:px-3">Circles</TabsTrigger>
+                <TabsTrigger value="strikes" className="text-xs sm:text-sm px-2 sm:px-3">Strikes</TabsTrigger>
+                <TabsTrigger value="logs" className="text-xs sm:text-sm px-2 sm:px-3">Logs</TabsTrigger>
+              </TabsList>
+            </div>
 
             <TabsContent value="flags" className="space-y-4">
               {riskFlags.length === 0 ? (

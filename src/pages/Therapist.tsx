@@ -477,20 +477,21 @@ export default function Therapist() {
     <div className="min-h-screen flex flex-col bg-background pb-20 md:pb-0">
       {/* Header */}
       <header className="border-b border-border bg-card/50 backdrop-blur-sm sticky top-0 z-40">
-        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-4">
-            <Link to="/dashboard" className="flex items-center gap-2">
+        <div className="container mx-auto px-3 sm:px-4 py-3 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 sm:gap-4 min-w-0">
+            <Link to="/dashboard" className="flex items-center gap-2 shrink-0">
               <TheralinkLogo size="lg" />
-              <span className="text-xl font-bold text-foreground">THERALINK</span>
+              <span className="text-xl font-bold text-foreground hidden sm:inline">THERALINK</span>
             </Link>
-            <Badge variant="secondary" className="bg-primary/10 text-primary">
-              Therapist Portal
+            <Badge variant="secondary" className="bg-primary/10 text-primary text-xs sm:text-sm shrink-0">
+              <span className="hidden sm:inline">Therapist Portal</span>
+              <span className="sm:hidden">Therapist</span>
             </Badge>
           </div>
-          <Link to="/dashboard">
-            <Button variant="ghost" size="sm">
-              <ArrowLeft className="h-4 w-4 mr-2" />
-              Back to Dashboard
+          <Link to="/dashboard" className="shrink-0">
+            <Button variant="ghost" size="sm" className="h-8 px-2 sm:px-3">
+              <ArrowLeft className="h-4 w-4" />
+              <span className="hidden sm:inline ml-2">Dashboard</span>
             </Button>
           </Link>
         </div>
@@ -597,66 +598,86 @@ export default function Therapist() {
 
         {/* Main Content Tabs */}
         <Tabs defaultValue="clients" className="space-y-6">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <TabsList className="flex-wrap">
-              <TabsTrigger value="clients">Clients</TabsTrigger>
-              <TabsTrigger value="assignments">Assignments</TabsTrigger>
-              <TabsTrigger value="moderation">Moderation</TabsTrigger>
-              <TabsTrigger value="session-prep">Session Prep</TabsTrigger>
-              <TabsTrigger value="verification">Verification</TabsTrigger>
-              <TabsTrigger value="subscription">Subscription</TabsTrigger>
+          {/* Scrollable Tabs Container */}
+          <div className="overflow-x-auto -mx-4 px-4 pb-2">
+            <TabsList className="inline-flex w-max min-w-full sm:w-auto gap-0.5">
+              <TabsTrigger value="clients" className="text-xs sm:text-sm px-2 sm:px-3">Clients</TabsTrigger>
+              <TabsTrigger value="assignments" className="text-xs sm:text-sm px-2 sm:px-3">
+                <span className="hidden sm:inline">Assignments</span>
+                <span className="sm:hidden">Assign</span>
+              </TabsTrigger>
+              <TabsTrigger value="moderation" className="text-xs sm:text-sm px-2 sm:px-3">
+                <span className="hidden sm:inline">Moderation</span>
+                <span className="sm:hidden">Mod</span>
+              </TabsTrigger>
+              <TabsTrigger value="session-prep" className="text-xs sm:text-sm px-2 sm:px-3">
+                <span className="hidden sm:inline">Session Prep</span>
+                <span className="sm:hidden">Prep</span>
+              </TabsTrigger>
+              <TabsTrigger value="verification" className="text-xs sm:text-sm px-2 sm:px-3">
+                <span className="hidden sm:inline">Verification</span>
+                <span className="sm:hidden">Verify</span>
+              </TabsTrigger>
+              <TabsTrigger value="subscription" className="text-xs sm:text-sm px-2 sm:px-3">
+                <span className="hidden sm:inline">Subscription</span>
+                <span className="sm:hidden">Plan</span>
+              </TabsTrigger>
             </TabsList>
-            
-            <div className="flex gap-2">
-              <Dialog open={inviteOpen} onOpenChange={setInviteOpen}>
-                <DialogTrigger asChild>
-                  <Button variant="outline" size="sm">
-                    <UserPlus className="h-4 w-4 mr-2" />
-                    Invite Client
-                  </Button>
-                </DialogTrigger>
-                <DialogContent>
-                  <DialogHeader>
-                    <DialogTitle>Invite a Client</DialogTitle>
-                    <DialogDescription>
-                      Enter your client's email address. They must have a TheraLink account.
-                    </DialogDescription>
-                  </DialogHeader>
-                  <div className="space-y-4 py-4">
-                    <div className="space-y-2">
-                      <Label htmlFor="email">Client Email</Label>
-                      <Input
-                        id="email"
-                        type="email"
-                        placeholder="client@example.com"
-                        value={inviteEmail}
-                        onChange={(e) => setInviteEmail(e.target.value)}
-                      />
-                    </div>
+          </div>
+          
+          {/* Action Buttons - Separate Row */}
+          <div className="flex gap-2 flex-wrap">
+            <Dialog open={inviteOpen} onOpenChange={setInviteOpen}>
+              <DialogTrigger asChild>
+                <Button variant="outline" size="sm">
+                  <UserPlus className="h-4 w-4 mr-2" />
+                  <span className="hidden sm:inline">Invite Client</span>
+                  <span className="sm:hidden">Invite</span>
+                </Button>
+              </DialogTrigger>
+              <DialogContent>
+                <DialogHeader>
+                  <DialogTitle>Invite a Client</DialogTitle>
+                  <DialogDescription>
+                    Enter your client's email address. They must have a TheraLink account.
+                  </DialogDescription>
+                </DialogHeader>
+                <div className="space-y-4 py-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="email">Client Email</Label>
+                    <Input
+                      id="email"
+                      type="email"
+                      placeholder="client@example.com"
+                      value={inviteEmail}
+                      onChange={(e) => setInviteEmail(e.target.value)}
+                    />
                   </div>
-                  <DialogFooter>
-                    <Button variant="outline" onClick={() => setInviteOpen(false)}>
-                      Cancel
-                    </Button>
-                    <Button onClick={handleInviteClient} disabled={inviting || !inviteEmail.trim()}>
-                      {inviting ? 'Sending...' : 'Send Invitation'}
-                    </Button>
-                  </DialogFooter>
-                </DialogContent>
-              </Dialog>
-
-              <Dialog open={assignOpen} onOpenChange={setAssignOpen}>
-                <DialogTrigger asChild>
-                  <Button size="sm">
-                    <FileText className="h-4 w-4 mr-2" />
-                    New Assignment
+                </div>
+                <DialogFooter>
+                  <Button variant="outline" onClick={() => setInviteOpen(false)}>
+                    Cancel
                   </Button>
-                </DialogTrigger>
-                <DialogContent className="max-w-lg">
-                  <DialogHeader>
-                    <DialogTitle>Create Assignment</DialogTitle>
-                    <DialogDescription>
-                      Assign homework to your client. They'll see it in their dashboard.
+                  <Button onClick={handleInviteClient} disabled={inviting || !inviteEmail.trim()}>
+                    {inviting ? 'Sending...' : 'Send Invitation'}
+                  </Button>
+                </DialogFooter>
+              </DialogContent>
+            </Dialog>
+
+            <Dialog open={assignOpen} onOpenChange={setAssignOpen}>
+              <DialogTrigger asChild>
+                <Button size="sm">
+                  <FileText className="h-4 w-4 mr-2" />
+                  <span className="hidden sm:inline">New Assignment</span>
+                  <span className="sm:hidden">Assign</span>
+                </Button>
+              </DialogTrigger>
+              <DialogContent className="max-w-lg">
+                <DialogHeader>
+                  <DialogTitle>Create Assignment</DialogTitle>
+                  <DialogDescription>
+                    Assign homework to your client. They'll see it in their dashboard.
                     </DialogDescription>
                   </DialogHeader>
                   <div className="space-y-4 py-4">
@@ -780,7 +801,6 @@ export default function Therapist() {
                   </DialogFooter>
                 </DialogContent>
               </Dialog>
-            </div>
           </div>
 
           {/* Clients Tab */}

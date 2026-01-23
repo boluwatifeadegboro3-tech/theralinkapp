@@ -181,15 +181,15 @@ export default function Profile() {
   return (
     <div className="min-h-screen flex flex-col bg-background pb-20 md:pb-0">
       <header className="border-b border-border bg-card/50 backdrop-blur-sm sticky top-0 z-40">
-        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-          <Link to="/dashboard" className="flex items-center gap-2">
-            <TheralinkLogo size="md" />
-            <span className="text-xl font-bold text-foreground">THERALINK</span>
+        <div className="container mx-auto px-3 sm:px-4 py-3 flex items-center justify-between gap-2">
+          <Link to="/dashboard" className="flex items-center gap-2 shrink-0">
+            <TheralinkLogo size="lg" />
+            <span className="text-xl font-bold text-foreground hidden sm:inline">THERALINK</span>
           </Link>
-          <Link to="/dashboard">
-            <Button variant="ghost" size="sm">
-              <ArrowLeft className="h-4 w-4 mr-2" />
-              Dashboard
+          <Link to="/dashboard" className="shrink-0">
+            <Button variant="ghost" size="sm" className="h-8 px-2 sm:px-3">
+              <ArrowLeft className="h-4 w-4" />
+              <span className="hidden sm:inline ml-2">Dashboard</span>
             </Button>
           </Link>
         </div>
