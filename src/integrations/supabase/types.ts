@@ -1923,6 +1923,87 @@ export type Database = {
           },
         ]
       }
+      therapist_credentials: {
+        Row: {
+          additional_certifications: string[] | null
+          created_at: string
+          degree: string | null
+          document_urls: string[] | null
+          graduation_year: number | null
+          id: string
+          institution: string | null
+          insurance_provider: string | null
+          license_expiry: string | null
+          license_number: string
+          license_state: string
+          license_type: string
+          rejection_reason: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+          status: string
+          submitted_at: string | null
+          therapist_user_id: string
+          updated_at: string
+        }
+        Insert: {
+          additional_certifications?: string[] | null
+          created_at?: string
+          degree?: string | null
+          document_urls?: string[] | null
+          graduation_year?: number | null
+          id?: string
+          institution?: string | null
+          insurance_provider?: string | null
+          license_expiry?: string | null
+          license_number: string
+          license_state: string
+          license_type: string
+          rejection_reason?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          submitted_at?: string | null
+          therapist_user_id: string
+          updated_at?: string
+        }
+        Update: {
+          additional_certifications?: string[] | null
+          created_at?: string
+          degree?: string | null
+          document_urls?: string[] | null
+          graduation_year?: number | null
+          id?: string
+          institution?: string | null
+          insurance_provider?: string | null
+          license_expiry?: string | null
+          license_number?: string
+          license_state?: string
+          license_type?: string
+          rejection_reason?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          submitted_at?: string | null
+          therapist_user_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "therapist_credentials_reviewed_by_fkey"
+            columns: ["reviewed_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "therapist_credentials_therapist_user_id_fkey"
+            columns: ["therapist_user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       therapist_reviews: {
         Row: {
           created_at: string | null

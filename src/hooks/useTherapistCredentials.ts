@@ -1,0 +1,388 @@
+import { useState, useEffect, useCallback } from 'react';
+import { supabase } from '@/integrations/supabase/client';
+import { useAuth } from '@/lib/auth';
+import { useToast } from '@/hooks/use-toast';
+
+export interface TherapistCredential {
+  id: string;
+  therapist_user_id: string;
+  license_type: string;
+  license_number: string;
+  license_state: string;
+  license_expiry: string | null;
+  degree: string | null;
+  institution: string | null;
+  graduation_year: number | null;
+  insurance_provider: string | null;
+  additional_certifications: string[];
+  document_urls: string[];
+  status: 'draft' | 'pending' | 'approved' | 'rejected';
+  submitted_at: string | null;
+  reviewed_at: string | null;
+  reviewed_by: string | null;
+  rejection_reason: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface CredentialFormData {
+  license_type: string;
+  license_number: string;
+  license_state: string;
+  license_expiry?: string;
+  degree?: string;
+  institution?: string;
+  graduation_year?: number;
+  insurance_provider?: string;
+  additional_certifications?: string[];
+}
+
+export function useTherapistCredentials() {
+  const { user } = useAuth();
+  const { toast } = useToast();
+  const [credential, setCredential] = useState<TherapistCredential | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [uploading, setUploading] = useState(false);
+
+  const fetchCredential = useCallback(async () => {
+    if (!user) return;
+    
+    setLoading(true);
+    try {
+      const { data, error } = await supabase
+        .from('therapist_credentials')
+        .select('*')
+        .eq('therapist_user_id', user.id)
+        .maybeSingle();
+
+      if (error) throw error;
+      setCredential(data as TherapistCredential | null);
+    } catch (err: any) {
+      console.error('Error fetching credentials:', err);
+    } finally {
+      setLoading(false);
+    }
+  }, [user]);
+
+  useEffect(() => {
+    fetchCredential();
+  }, [fetchCredential]);
+
+  const saveCredential = async (data: CredentialFormData) => {
+    if (!user) return { success: false };
+    
+    setSaving(true);
+    try {
+      if (credential) {
+        // Update existing
+        const { error } = await supabase
+          .from('therapist_credentials')
+          .update({
+            ...data,
+            updated_at: new Date().toISOString(),
+          })
+          .eq('id', credential.id);
+
+        if (error) throw error;
+      } else {
+        // Insert new
+        const { error } = await supabase
+          .from('therapist_credentials')
+          .insert({
+            therapist_user_id: user.id,
+            ...data,
+            status: 'draft',
+          });
+
+        if (error) throw error;
+      }
+
+      await fetchCredential();
+      toast({
+        title: 'Credentials saved',
+        description: 'Your credentials have been saved as a draft.',
+      });
+      return { success: true };
+    } catch (err: any) {
+      console.error('Error saving credentials:', err);
+      toast({
+        title: 'Error',
+        description: err.message || 'Failed to save credentials.',
+        variant: 'destructive',
+      });
+      return { success: false };
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const submitForReview = async () => {
+    if (!credential) return { success: false };
+
+    setSaving(true);
+    try {
+      const { error } = await supabase
+        .from('therapist_credentials')
+        .update({
+          status: 'pending',
+          submitted_at: new Date().toISOString(),
+        })
+        .eq('id', credential.id);
+
+      if (error) throw error;
+
+      await fetchCredential();
+      toast({
+        title: 'Submitted for review',
+        description: 'Your credentials have been submitted. We\'ll review them soon.',
+      });
+      return { success: true };
+    } catch (err: any) {
+      console.error('Error submitting credentials:', err);
+      toast({
+        title: 'Error',
+        description: err.message || 'Failed to submit credentials.',
+        variant: 'destructive',
+      });
+      return { success: false };
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const uploadDocument = async (file: File): Promise<string | null> => {
+    if (!user) return null;
+
+    const maxSize = 5 * 1024 * 1024; // 5MB
+    if (file.size > maxSize) {
+      toast({
+        title: 'File too large',
+        description: 'Maximum file size is 5MB.',
+        variant: 'destructive',
+      });
+      return null;
+    }
+
+    const allowedTypes = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'];
+    if (!allowedTypes.includes(file.type)) {
+      toast({
+        title: 'Invalid file type',
+        description: 'Please upload a JPG, PNG, WebP, or PDF file.',
+        variant: 'destructive',
+      });
+      return null;
+    }
+
+    setUploading(true);
+    try {
+      const fileExt = file.name.split('.').pop();
+      const fileName = `${user.id}/${Date.now()}.${fileExt}`;
+
+      const { error: uploadError } = await supabase.storage
+        .from('therapist-credentials')
+        .upload(fileName, file);
+
+      if (uploadError) throw uploadError;
+
+      const { data: urlData } = supabase.storage
+        .from('therapist-credentials')
+        .getPublicUrl(fileName);
+
+      // Update document_urls in credential
+      if (credential) {
+        const newUrls = [...(credential.document_urls || []), fileName];
+        await supabase
+          .from('therapist_credentials')
+          .update({ document_urls: newUrls })
+          .eq('id', credential.id);
+        await fetchCredential();
+      }
+
+      toast({
+        title: 'Document uploaded',
+        description: 'Your document has been uploaded successfully.',
+      });
+
+      return fileName;
+    } catch (err: any) {
+      console.error('Error uploading document:', err);
+      toast({
+        title: 'Upload failed',
+        description: err.message || 'Failed to upload document.',
+        variant: 'destructive',
+      });
+      return null;
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  const removeDocument = async (filePath: string) => {
+    if (!credential) return;
+
+    try {
+      await supabase.storage
+        .from('therapist-credentials')
+        .remove([filePath]);
+
+      const newUrls = credential.document_urls.filter(url => url !== filePath);
+      await supabase
+        .from('therapist_credentials')
+        .update({ document_urls: newUrls })
+        .eq('id', credential.id);
+
+      await fetchCredential();
+      toast({
+        title: 'Document removed',
+        description: 'The document has been removed.',
+      });
+    } catch (err: any) {
+      console.error('Error removing document:', err);
+      toast({
+        title: 'Error',
+        description: 'Failed to remove document.',
+        variant: 'destructive',
+      });
+    }
+  };
+
+  return {
+    credential,
+    loading,
+    saving,
+    uploading,
+    saveCredential,
+    submitForReview,
+    uploadDocument,
+    removeDocument,
+    refreshCredential: fetchCredential,
+  };
+}
+
+// Admin hook for managing all credentials
+export function useAdminCredentials() {
+  const { toast } = useToast();
+  const [credentials, setCredentials] = useState<(TherapistCredential & { therapist?: { nickname: string | null; email: string } })[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  const fetchAllCredentials = useCallback(async () => {
+    setLoading(true);
+    try {
+      const { data, error } = await supabase
+        .from('therapist_credentials')
+        .select('*')
+        .order('submitted_at', { ascending: false, nullsFirst: false });
+
+      if (error) throw error;
+
+      // Enrich with therapist profile info
+      const enriched = [];
+      for (const cred of data || []) {
+        const { data: profile } = await supabase
+          .from('profiles')
+          .select('nickname, email')
+          .eq('id', cred.therapist_user_id)
+          .single();
+
+        enriched.push({
+          ...cred,
+          therapist: profile || undefined,
+        } as TherapistCredential & { therapist?: { nickname: string | null; email: string } });
+      }
+
+      setCredentials(enriched);
+    } catch (err: any) {
+      console.error('Error fetching credentials:', err);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    fetchAllCredentials();
+  }, [fetchAllCredentials]);
+
+  const approveCredential = async (credentialId: string, reviewerId: string) => {
+    try {
+      // Get credential to find therapist_user_id
+      const cred = credentials.find(c => c.id === credentialId);
+      if (!cred) throw new Error('Credential not found');
+
+      // Update credential status
+      const { error: credError } = await supabase
+        .from('therapist_credentials')
+        .update({
+          status: 'approved',
+          reviewed_at: new Date().toISOString(),
+          reviewed_by: reviewerId,
+          rejection_reason: null,
+        })
+        .eq('id', credentialId);
+
+      if (credError) throw credError;
+
+      // Set therapist as verified
+      const { error: profileError } = await supabase
+        .from('profiles')
+        .update({ therapist_verified: true })
+        .eq('id', cred.therapist_user_id);
+
+      if (profileError) throw profileError;
+
+      await fetchAllCredentials();
+      toast({
+        title: 'Credential approved',
+        description: 'The therapist has been verified and is now visible in the marketplace.',
+      });
+      return { success: true };
+    } catch (err: any) {
+      console.error('Error approving credential:', err);
+      toast({
+        title: 'Error',
+        description: err.message || 'Failed to approve credential.',
+        variant: 'destructive',
+      });
+      return { success: false };
+    }
+  };
+
+  const rejectCredential = async (credentialId: string, reviewerId: string, reason: string) => {
+    try {
+      const { error } = await supabase
+        .from('therapist_credentials')
+        .update({
+          status: 'rejected',
+          reviewed_at: new Date().toISOString(),
+          reviewed_by: reviewerId,
+          rejection_reason: reason,
+        })
+        .eq('id', credentialId);
+
+      if (error) throw error;
+
+      await fetchAllCredentials();
+      toast({
+        title: 'Credential rejected',
+        description: 'The therapist has been notified of the rejection.',
+      });
+      return { success: true };
+    } catch (err: any) {
+      console.error('Error rejecting credential:', err);
+      toast({
+        title: 'Error',
+        description: err.message || 'Failed to reject credential.',
+        variant: 'destructive',
+      });
+      return { success: false };
+    }
+  };
+
+  return {
+    credentials,
+    loading,
+    approveCredential,
+    rejectCredential,
+    refreshCredentials: fetchAllCredentials,
+  };
+}
