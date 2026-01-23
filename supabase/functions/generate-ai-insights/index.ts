@@ -49,25 +49,36 @@ serve(async (req) => {
 
     // Get the user from the auth header
     const authHeader = req.headers.get("Authorization");
-    if (!authHeader) {
+    if (!authHeader?.startsWith("Bearer ")) {
       return new Response(JSON.stringify({ error: "Unauthorized" }), {
         status: 401,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
+    }
+
+    const SUPABASE_ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY");
+    if (!SUPABASE_ANON_KEY) {
+      throw new Error("SUPABASE_ANON_KEY is not configured");
     }
 
     const supabaseAdmin = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
-    const supabaseUser = createClient(SUPABASE_URL, authHeader.replace("Bearer ", ""), {
+    const supabaseAuth = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
       global: { headers: { Authorization: authHeader } },
     });
 
-    const { data: { user }, error: authError } = await supabaseUser.auth.getUser();
-    if (authError || !user) {
+    // Validate the JWT using getClaims
+    const token = authHeader.replace("Bearer ", "");
+    const { data: claimsData, error: claimsError } = await supabaseAuth.auth.getClaims(token);
+    
+    if (claimsError || !claimsData?.claims?.sub) {
+      console.error("Auth error:", claimsError);
       return new Response(JSON.stringify({ error: "Unauthorized" }), {
         status: 401,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
+
+    const userId = claimsData.claims.sub as string;
 
     // Check if we already generated insights today
     const today = new Date();
@@ -76,7 +87,7 @@ serve(async (req) => {
     const { data: existingInsights } = await supabaseAdmin
       .from('ai_insights')
       .select('id, created_at')
-      .eq('user_id', user.id)
+      .eq('user_id', userId)
       .gte('created_at', today.toISOString())
       .limit(1);
 
@@ -103,27 +114,27 @@ serve(async (req) => {
       supabaseAdmin
         .from('check_ins')
         .select('*')
-        .eq('user_id', user.id)
+        .eq('user_id', userId)
         .gte('created_at', thirtyDaysAgo.toISOString())
         .order('created_at', { ascending: false }),
       supabaseAdmin
         .from('profiles')
         .select('onboarding_goals, support_goals')
-        .eq('id', user.id)
+        .eq('id', userId)
         .single(),
       supabaseAdmin
         .from('user_track_progress')
         .select('track_id, is_active, pacing_mode')
-        .eq('user_id', user.id),
+        .eq('user_id', userId),
       supabaseAdmin
         .from('module_completions')
         .select('module_id, completed_at')
-        .eq('user_id', user.id)
+        .eq('user_id', userId)
         .gte('completed_at', thirtyDaysAgo.toISOString()),
       supabaseAdmin
         .from('user_tool_entries')
         .select('tool_type, created_at')
-        .eq('user_id', user.id)
+        .eq('user_id', userId)
         .gte('created_at', thirtyDaysAgo.toISOString())
     ]);
 
@@ -131,7 +142,7 @@ serve(async (req) => {
     const patterns = analyzePatterns(checkIns || []);
     
     // Fetch cohort data for "users like you" insights
-    const cohortData = await fetchCohortData(supabaseAdmin, profile?.onboarding_goals || [], user.id);
+    const cohortData = await fetchCohortData(supabaseAdmin, profile?.onboarding_goals || [], userId);
 
     // Build AI prompt
     const userDataSummary = buildUserDataSummary(
@@ -197,7 +208,7 @@ Respond with ONLY valid JSON array:
       console.error("AI request failed:", response.status);
       // Generate fallback insights
       const fallbackInsights = generateFallbackInsights(patterns, checkIns || []);
-      await saveInsights(supabaseAdmin, user.id, fallbackInsights);
+      await saveInsights(supabaseAdmin, userId, fallbackInsights);
       return new Response(JSON.stringify({ 
         insights: fallbackInsights,
         source: 'fallback'
@@ -240,7 +251,7 @@ Respond with ONLY valid JSON array:
     }
 
     // Save insights to database
-    await saveInsights(supabaseAdmin, user.id, generatedInsights);
+    await saveInsights(supabaseAdmin, userId, generatedInsights);
 
     return new Response(JSON.stringify({ 
       insights: generatedInsights,
