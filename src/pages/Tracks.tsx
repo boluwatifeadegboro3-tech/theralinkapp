@@ -524,7 +524,7 @@ export default function Tracks() {
         <header className="border-b border-border bg-card/50 backdrop-blur-sm sticky top-0 z-40">
           <div className="container mx-auto px-4 py-4 flex items-center justify-between">
             <Link to="/dashboard" className="flex items-center gap-2">
-              <TheralinkLogo size="md" />
+              <TheralinkLogo size="lg" />
               <span className="text-xl font-bold text-foreground">THERALINK</span>
             </Link>
             <Link to="/dashboard">

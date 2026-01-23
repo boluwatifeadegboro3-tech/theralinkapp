@@ -225,7 +225,7 @@ export default function Landing() {
         return (
           <div className="flex flex-col items-center justify-center text-center px-4">
             <div className="mb-6">
-              <TheralinkLogo size="lg" />
+              <TheralinkLogo size="xl" />
             </div>
             <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6 text-balance leading-tight max-w-3xl">
               Calm your mind. Regulate your emotions.{' '}
@@ -518,7 +518,7 @@ export default function Landing() {
       <header className="border-b border-border bg-card/50 backdrop-blur-sm shrink-0 z-40">
         <div className="container mx-auto px-4 py-3 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <TheralinkLogo size="sm" />
+            <TheralinkLogo size="md" />
             <span className="text-lg font-bold text-foreground">THERALINK</span>
           </div>
           <LanguageSelector />

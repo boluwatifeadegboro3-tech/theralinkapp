@@ -463,7 +463,7 @@ export default function Admin() {
       <header className="border-b border-border bg-card/50 backdrop-blur-sm sticky top-0 z-40">
         <div className="container mx-auto px-3 sm:px-4 py-3 flex items-center justify-between gap-2">
           <Link to="/dashboard" className="flex items-center gap-2">
-            <TheralinkLogo size="md" />
+            <TheralinkLogo size="lg" />
             <span className="text-xl font-bold text-foreground hidden sm:inline">THERALINK</span>
           </Link>
           <div className="flex items-center gap-1 sm:gap-2">

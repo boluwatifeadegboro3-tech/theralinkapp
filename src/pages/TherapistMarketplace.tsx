@@ -49,7 +49,7 @@ export default function TherapistMarketplace() {
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center gap-4">
             <Link to="/dashboard" className="flex items-center gap-2">
-              <TheralinkLogo size="md" />
+              <TheralinkLogo size="lg" />
               <span className="text-xl font-bold text-foreground">THERALINK</span>
             </Link>
             <Badge variant="secondary" className="bg-primary/10 text-primary">
