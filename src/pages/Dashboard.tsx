@@ -8,7 +8,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 
-import { TrendChart, ContinueTrackCard, TrackRecommendations, generateRecommendations, FavoritesSection, WeeklyProgressSummary, PatternInsights, UpcomingCircleSession, FocusAreas } from '@/components/dashboard';
+import { TrendChart, ContinueTrackCard, TrackRecommendations, generateRecommendations, FavoritesSection, WeeklyProgressSummary, PatternInsights, UpcomingCircleSession, FocusAreas, AIInsightsPanel } from '@/components/dashboard';
 import { useUserContext } from '@/hooks/useUserContext';
 import { DailySkillSuggestion } from '@/components/skills';
 import { WeeklyCheckinPrompt } from '@/components/outcomes';
@@ -438,7 +438,7 @@ export default function Dashboard() {
         {/* Weekly Outcome Check-in Prompt */}
         <WeeklyCheckinPrompt />
 
-        {/* Weekly Summary, Focus Areas & Pattern Insights */}
+        {/* Weekly Summary, Focus Areas & AI Insights */}
         <div className="grid md:grid-cols-3 gap-4 mb-6">
           <WeeklyProgressSummary 
             checkIns={checkIns}
@@ -448,7 +448,7 @@ export default function Dashboard() {
           />
           <FocusAreas userContext={userContext} />
           <div className="space-y-4">
-            <PatternInsights checkIns={checkIns} />
+            <AIInsightsPanel maxInsights={3} />
           </div>
         </div>
 
