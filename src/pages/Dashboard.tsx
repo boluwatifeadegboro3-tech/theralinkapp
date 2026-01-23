@@ -19,6 +19,7 @@ import { LanguageSelector } from '@/components/LanguageSelector';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { ReferralBanner } from '@/components/referral/ReferralBanner';
+import { TherapistConnectionBanner, TherapistAssignmentsCard } from '@/components/therapist';
 
 interface CheckIn {
   id: string;
@@ -362,6 +363,13 @@ export default function Dashboard() {
           </div>
         )}
 
+        {/* Therapist Connection Banner - Show pending invites */}
+        {user && (
+          <div className="mb-6">
+            <TherapistConnectionBanner userId={user.id} />
+          </div>
+        )}
+
         {/* Greeting */}
         <div className="mb-8">
           <h1 className="text-2xl md:text-3xl font-bold text-foreground mb-1">
@@ -433,6 +441,13 @@ export default function Dashboard() {
         <div className="mb-6">
           <ReferralBanner />
         </div>
+
+        {/* Therapist Assignments Card - Show pending assignments */}
+        {user && (
+          <div className="mb-6">
+            <TherapistAssignmentsCard userId={user.id} />
+          </div>
+        )}
 
         {/* Secondary engagement row */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
