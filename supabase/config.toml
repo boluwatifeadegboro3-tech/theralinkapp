@@ -29,3 +29,9 @@ verify_jwt = false
 
 [functions.track-referral]
 verify_jwt = false
+
+[functions.create-therapist-checkout]
+verify_jwt = false
+
+[functions.check-therapist-subscription]
+verify_jwt = false
