@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { Users, Clock, ArrowLeft, UserPlus, UserMinus, ExternalLink, AlertTriangle, CheckCircle2, BookOpen, Target, Bell } from 'lucide-react';
+import { Users, Clock, ArrowLeft, UserPlus, UserMinus, ExternalLink, AlertTriangle, CheckCircle2, BookOpen, Target, Bell, Lock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -13,6 +13,8 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
+import { useSubscription } from '@/hooks/useSubscription';
+import { SubscriptionCard } from '@/components/subscription/SubscriptionCard';
 
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -110,6 +112,7 @@ export default function Circles() {
   const [userTimezone, setUserTimezone] = useState<string>('UTC');
 
   const { user, profile, userRole, loading: authLoading } = useAuth();
+  const { isPremium, loading: subscriptionLoading } = useSubscription();
   const navigate = useNavigate();
   const { toast } = useToast();
 
@@ -592,10 +595,69 @@ export default function Circles() {
     }
   };
 
-  if (authLoading) {
+  if (authLoading || subscriptionLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="animate-pulse text-muted-foreground">Loading...</div>
+      </div>
+    );
+  }
+
+  // Premium gate - show upgrade prompt for free users
+  if (!isPremium) {
+    return (
+      <div className="min-h-screen flex flex-col bg-background pb-20 md:pb-0">
+        {/* Header */}
+        <header className="border-b border-border bg-card/50 backdrop-blur-sm sticky top-0 z-40">
+          <div className="container mx-auto px-4 py-4 flex items-center justify-between">
+            <Link to="/dashboard" className="flex items-center gap-2">
+              <TheralinkLogo size="md" />
+              <span className="text-xl font-bold text-foreground">THERALINK</span>
+            </Link>
+            <Link to="/dashboard">
+              <Button variant="ghost" size="sm">
+                <ArrowLeft className="h-4 w-4 mr-2" />
+                Back
+              </Button>
+            </Link>
+          </div>
+        </header>
+
+        <main className="flex-1 flex items-center justify-center p-6">
+          <Card className="max-w-md text-center">
+            <CardHeader>
+              <div className="w-16 h-16 mx-auto rounded-full bg-muted flex items-center justify-center mb-4">
+                <Lock className="w-8 h-8 text-muted-foreground" />
+              </div>
+              <CardTitle>Peer Circles are a Premium Feature</CardTitle>
+              <CardDescription>
+                Connect with others on similar journeys in moderated, safe group sessions.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <ul className="text-left space-y-2 mb-6">
+                <li className="flex items-center gap-2 text-sm">
+                  <span className="text-primary">✓</span>
+                  11 topic-based support groups
+                </li>
+                <li className="flex items-center gap-2 text-sm">
+                  <span className="text-primary">✓</span>
+                  Weekly live sessions
+                </li>
+                <li className="flex items-center gap-2 text-sm">
+                  <span className="text-primary">✓</span>
+                  Professional moderation
+                </li>
+                <li className="flex items-center gap-2 text-sm">
+                  <span className="text-primary">✓</span>
+                  Structured agendas
+                </li>
+              </ul>
+              <SubscriptionCard compact />
+            </CardContent>
+          </Card>
+        </main>
+        <MobileBottomNav />
       </div>
     );
   }

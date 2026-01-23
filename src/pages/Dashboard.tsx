@@ -1,12 +1,13 @@
 import { useEffect, useState, useMemo } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { BookOpen, Users, CheckCircle2, AlertTriangle, LogOut, User, MessageCircle } from 'lucide-react';
+import { BookOpen, Users, CheckCircle2, AlertTriangle, LogOut, User, MessageCircle, Lock, Crown } from 'lucide-react';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
+import { useSubscription } from '@/hooks/useSubscription';
 
 import { TrendChart, ContinueTrackCard, TrackRecommendations, generateRecommendations, FavoritesSection, WeeklyProgressSummary, PatternInsights, UpcomingCircleSession, FocusAreas, AIInsightsPanel } from '@/components/dashboard';
 import { useUserContext } from '@/hooks/useUserContext';
@@ -22,6 +23,7 @@ import { PAGE_META } from '@/config/pageMeta';
 import { ReferralBanner } from '@/components/referral/ReferralBanner';
 import { TherapistConnectionBanner, TherapistAssignmentsCard } from '@/components/therapist';
 import { TherapistChatWidget } from '@/components/client';
+import { SubscriptionCard } from '@/components/subscription/SubscriptionCard';
 
 interface CheckIn {
   id: string;
@@ -61,6 +63,7 @@ export default function Dashboard() {
   const { t } = useTranslation('dashboard');
   const { t: tCommon } = useTranslation('common');
   const { user, profile, userRole, loading: authLoading, signOut } = useAuth();
+  const { isPremium, loading: subscriptionLoading } = useSubscription();
   const userContext = useUserContext();
   const navigate = useNavigate();
   const [checkIns, setCheckIns] = useState<CheckIn[]>([]);
@@ -411,10 +414,39 @@ export default function Dashboard() {
           </div>
         )}
 
-        {/* Continue Where You Left Off - Full Width */}
-        {activeTrackInfo && !hasRiskFlag && (
+        {/* Continue Where You Left Off - Full Width (Premium only) */}
+        {isPremium && activeTrackInfo && !hasRiskFlag && (
           <div className="mb-6">
             <ContinueTrackCard {...activeTrackInfo} />
+          </div>
+        )}
+
+        {/* Premium Upgrade Banner for Free Users */}
+        {!isPremium && (
+          <div className="mb-6">
+            <Card className="border-2 border-accent/50 bg-gradient-to-r from-accent/10 to-primary/10">
+              <CardContent className="p-6">
+                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                  <div className="flex items-start gap-4">
+                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center flex-shrink-0">
+                      <Crown className="w-6 h-6 text-primary-foreground" />
+                    </div>
+                    <div>
+                      <h3 className="font-semibold text-foreground mb-1">Upgrade to Premium</h3>
+                      <p className="text-sm text-muted-foreground">
+                        Unlock guided tracks, peer circles, AI insights, and more.
+                      </p>
+                    </div>
+                  </div>
+                  <Link to="/profile" className="w-full sm:w-auto">
+                    <Button variant="hero" className="w-full sm:w-auto">
+                      <Crown className="w-4 h-4 mr-2" />
+                      View Plans
+                    </Button>
+                  </Link>
+                </div>
+              </CardContent>
+            </Card>
           </div>
         )}
 
@@ -468,7 +500,7 @@ export default function Dashboard() {
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
           <AssessmentCard />
           <DailySkillSuggestion />
-          <UpcomingCircleSession />
+          {isPremium && <UpcomingCircleSession />}
         </div>
 
         {/* Favorites Section */}
@@ -489,7 +521,32 @@ export default function Dashboard() {
           />
           <FocusAreas userContext={userContext} />
           <div className="space-y-4">
-            <AIInsightsPanel maxInsights={3} />
+            {isPremium ? (
+              <AIInsightsPanel maxInsights={3} />
+            ) : (
+              <Card className="relative overflow-hidden">
+                <div className="blur-sm pointer-events-none opacity-60">
+                  <CardHeader>
+                    <CardTitle className="text-sm">AI Insights</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-2">
+                    <div className="h-4 bg-muted rounded w-3/4"></div>
+                    <div className="h-4 bg-muted rounded w-1/2"></div>
+                  </CardContent>
+                </div>
+                <div className="absolute inset-0 flex items-center justify-center bg-background/60">
+                  <div className="text-center p-4">
+                    <Lock className="w-6 h-6 mx-auto mb-2 text-muted-foreground" />
+                    <p className="text-sm font-medium text-foreground">Premium Feature</p>
+                    <Link to="/profile">
+                      <Button size="sm" variant="hero" className="mt-2">
+                        Upgrade
+                      </Button>
+                    </Link>
+                  </div>
+                </div>
+              </Card>
+            )}
           </div>
         </div>
 
@@ -532,58 +589,92 @@ export default function Dashboard() {
           </div>
 
           {/* Guided Tracks Card */}
-          <Card>
+          <Card className={!isPremium ? 'relative overflow-hidden' : ''}>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <BookOpen className="h-5 w-5 text-primary" />
                 {t('tracks.title')}
+                {!isPremium && <Lock className="h-4 w-4 text-muted-foreground" />}
               </CardTitle>
               <CardDescription>{t('tracks.recommended')}</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
-              {/* Smart Recommendations */}
-              {recommendations.length > 0 && (
-                <TrackRecommendations recommendations={recommendations} />
-              )}
+              {isPremium ? (
+                <>
+                  {/* Smart Recommendations */}
+                  {recommendations.length > 0 && (
+                    <TrackRecommendations recommendations={recommendations} />
+                  )}
 
-              {/* Fallback if no recommendations */}
-              {recommendations.length === 0 && (
-                <div className="space-y-2 mb-4">
-                  {tracks.slice(0, 2).map((track) => (
-                    <div key={track.id} className="flex items-center gap-2 text-sm">
-                      <div className="w-2 h-2 rounded-full bg-primary" />
-                      <span className="text-foreground">{track.name}</span>
+                  {/* Fallback if no recommendations */}
+                  {recommendations.length === 0 && (
+                    <div className="space-y-2 mb-4">
+                      {tracks.slice(0, 2).map((track) => (
+                        <div key={track.id} className="flex items-center gap-2 text-sm">
+                          <div className="w-2 h-2 rounded-full bg-primary" />
+                          <span className="text-foreground">{track.name}</span>
+                        </div>
+                      ))}
                     </div>
-                  ))}
+                  )}
+
+                  <Link to="/tracks">
+                    <Button variant="soft" className="w-full" disabled={hasRiskFlag}>
+                      {t('tracks.viewAll')}
+                    </Button>
+                  </Link>
+                </>
+              ) : (
+                <div className="text-center py-2">
+                  <p className="text-sm text-muted-foreground mb-3">
+                    Unlock structured learning paths designed by mental health experts.
+                  </p>
+                  <Link to="/profile">
+                    <Button variant="hero" size="sm">
+                      <Crown className="w-4 h-4 mr-2" />
+                      Upgrade to Access
+                    </Button>
+                  </Link>
                 </div>
               )}
-
-              <Link to="/tracks">
-                <Button variant="soft" className="w-full" disabled={hasRiskFlag}>
-                  {t('tracks.viewAll')}
-                </Button>
-              </Link>
             </CardContent>
           </Card>
 
           {/* Peer Circles Card */}
-          <Card className="md:col-span-2 lg:col-span-2">
+          <Card className={`md:col-span-2 lg:col-span-2 ${!isPremium ? 'relative overflow-hidden' : ''}`}>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Users className="h-5 w-5 text-primary" />
                 {t('circles.title')}
+                {!isPremium && <Lock className="h-4 w-4 text-muted-foreground" />}
               </CardTitle>
               <CardDescription>{t('circles.description')}</CardDescription>
             </CardHeader>
             <CardContent>
-              <p className="text-sm text-muted-foreground mb-4">
-                {t('circles.description')}
-              </p>
-              <Link to="/circles">
-                <Button variant="soft" className="w-full sm:w-auto" disabled={hasRiskFlag}>
-                  {t('circles.viewAll')}
-                </Button>
-              </Link>
+              {isPremium ? (
+                <>
+                  <p className="text-sm text-muted-foreground mb-4">
+                    {t('circles.description')}
+                  </p>
+                  <Link to="/circles">
+                    <Button variant="soft" className="w-full sm:w-auto" disabled={hasRiskFlag}>
+                      {t('circles.viewAll')}
+                    </Button>
+                  </Link>
+                </>
+              ) : (
+                <div className="text-center py-2">
+                  <p className="text-sm text-muted-foreground mb-3">
+                    Join moderated peer support groups on topics like anxiety, burnout, and relationships.
+                  </p>
+                  <Link to="/profile">
+                    <Button variant="hero" size="sm">
+                      <Crown className="w-4 h-4 mr-2" />
+                      Upgrade to Access
+                    </Button>
+                  </Link>
+                </div>
+              )}
             </CardContent>
           </Card>
 
