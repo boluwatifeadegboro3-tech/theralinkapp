@@ -317,6 +317,9 @@ export default function Dashboard() {
             <Link to="/skill-library" className="text-sm text-muted-foreground hover:text-primary transition-colors">
               {tCommon('nav.skills')}
             </Link>
+            <Link to="/therapists" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+              Find a Therapist
+            </Link>
             <Link to="/get-help" className="text-sm text-muted-foreground hover:text-primary transition-colors">
               {tCommon('nav.getHelp')}
             </Link>
@@ -331,9 +334,14 @@ export default function Dashboard() {
               </Link>
             )}
             {userRole === 'admin' && (
-              <Link to="/admin" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-                Admin
-              </Link>
+              <>
+                <Link to="/admin" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                  Admin
+                </Link>
+                <Link to="/enterprise" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                  Enterprise
+                </Link>
+              </>
             )}
           </nav>
           <div className="flex items-center gap-3">

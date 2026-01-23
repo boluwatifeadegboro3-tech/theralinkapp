@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { ArrowLeft, Save, Shield, Users, Crown, Stethoscope } from 'lucide-react';
+import { ArrowLeft, Save, Shield, Users, Crown, Stethoscope, Heart, Building2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
@@ -318,6 +318,35 @@ export default function Profile() {
               </AccordionTrigger>
             </AccordionItem>
           </Accordion>
+
+          {/* More Features Section */}
+          <Card>
+            <CardHeader className="pb-3">
+              <CardTitle className="text-lg flex items-center gap-2">
+                <Heart className="h-5 w-5 text-primary" />
+                More Features
+              </CardTitle>
+              <CardDescription>
+                Explore additional support options
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-3">
+              <Link to="/therapists" className="block">
+                <Button variant="outline" className="w-full justify-start">
+                  <Stethoscope className="h-4 w-4 mr-2" />
+                  Find a Therapist
+                </Button>
+              </Link>
+              {userRole === 'admin' && (
+                <Link to="/enterprise" className="block">
+                  <Button variant="outline" className="w-full justify-start">
+                    <Building2 className="h-4 w-4 mr-2" />
+                    Enterprise Portal
+                  </Button>
+                </Link>
+              )}
+            </CardContent>
+          </Card>
 
           {/* Console Access - For therapists, moderators, and admins */}
           {(userRole === 'therapist' || userRole === 'moderator' || userRole === 'admin') && (

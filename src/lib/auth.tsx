@@ -107,20 +107,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setLoading(false);
     });
 
-    // Handle "remember me" - sign out on browser close if not remembered
-    const handleBeforeUnload = () => {
-      const sessionOnly = sessionStorage.getItem('theralink_session_only');
-      if (sessionOnly === 'true') {
-        // Clear the auth session from localStorage when browser closes
-        localStorage.removeItem('sb-wkhdtaxhbsfuwvyofesz-auth-token');
-      }
-    };
-
-    window.addEventListener('beforeunload', handleBeforeUnload);
-
     return () => {
       authSubscription.unsubscribe();
-      window.removeEventListener('beforeunload', handleBeforeUnload);
     };
   }, []);
 
