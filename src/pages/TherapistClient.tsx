@@ -1,9 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useMemo } from 'react';
 import { useNavigate, Link, useParams } from 'react-router-dom';
 import { 
   ArrowLeft, TrendingUp, TrendingDown, Minus, Calendar,
   CheckCircle2, AlertTriangle, BookOpen, Target, Brain,
-  FileText, Clock, BarChart3
+  FileText, Clock, BarChart3, StickyNote
 } from 'lucide-react';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Button } from '@/components/ui/button';
@@ -14,7 +14,8 @@ import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
-import { format, subDays } from 'date-fns';
+import { SessionNotesEditor, SessionNotesHistory, ClientEngagementScore, FeelingTagCloud, ClientTimeline } from '@/components/therapist';
+import { format, subDays, differenceInDays } from 'date-fns';
 import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid } from 'recharts';
 
 interface ClientProfile {
@@ -76,6 +77,7 @@ export default function TherapistClient() {
   const [loading, setLoading] = useState(true);
   const [sessionPrep, setSessionPrep] = useState<string | null>(null);
   const [prepLoading, setPrepLoading] = useState(false);
+  const [notesRefreshTrigger, setNotesRefreshTrigger] = useState(0);
 
   useEffect(() => {
     if (!authLoading) {
@@ -257,6 +259,50 @@ export default function TherapistClient() {
     stress: c.stress_int,
   }));
 
+  // All feeling tags from check-ins
+  const allFeelingTags = checkIns.flatMap(c => c.feeling_tags || []);
+
+  // Engagement metrics
+  const completedAssignments = assignments.filter(a => a.status === 'completed').length;
+  const daysActive = checkIns.length > 0 
+    ? Math.min(30, differenceInDays(new Date(), new Date(checkIns[0].created_at)) + 1)
+    : 0;
+
+  // Timeline events
+  const timelineEvents = useMemo(() => {
+    const events: Array<{
+      id: string;
+      type: 'joined' | 'track_started' | 'track_completed' | 'module_completed' | 'risk_flag' | 'milestone';
+      title: string;
+      date: Date;
+      details?: string;
+    }> = [];
+
+    // Add module completions
+    completions.forEach((c, i) => {
+      events.push({
+        id: `module-${c.module_id}-${i}`,
+        type: 'module_completed',
+        title: `Completed: ${c.module?.title || 'Module'}`,
+        date: new Date(c.completed_at),
+      });
+    });
+
+    // Add milestones for track progress
+    trackProgress.forEach((p, i) => {
+      if (p.is_active) {
+        events.push({
+          id: `track-${p.track_id}-${i}`,
+          type: 'track_started',
+          title: `Started: ${p.track?.name || 'Track'}`,
+          date: new Date(), // We don't have exact start date, use now
+        });
+      }
+    });
+
+    return events;
+  }, [completions, trackProgress]);
+
   if (authLoading || loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
@@ -399,10 +445,11 @@ export default function TherapistClient() {
 
         {/* Main Content Tabs */}
         <Tabs defaultValue="overview" className="space-y-6">
-          <TabsList>
+          <TabsList className="flex-wrap">
             <TabsTrigger value="overview">Overview</TabsTrigger>
             <TabsTrigger value="checkins">Check-ins</TabsTrigger>
             <TabsTrigger value="assignments">Assignments</TabsTrigger>
+            <TabsTrigger value="notes">Session Notes</TabsTrigger>
             <TabsTrigger value="progress">Progress</TabsTrigger>
           </TabsList>
 
@@ -475,6 +522,24 @@ export default function TherapistClient() {
                   </div>
                 </CardContent>
               </Card>
+            )}
+
+            {/* Analytics Row */}
+            <div className="grid md:grid-cols-2 gap-4">
+              <ClientEngagementScore
+                checkInCount={checkIns.length}
+                targetCheckIns={7}
+                completedAssignments={completedAssignments}
+                totalAssignments={assignments.length}
+                modulesCompleted={completions.length}
+                daysActive={daysActive}
+              />
+              <FeelingTagCloud feelingTags={allFeelingTags} />
+            </div>
+
+            {/* Timeline */}
+            {timelineEvents.length > 0 && (
+              <ClientTimeline events={timelineEvents} />
             )}
 
             {/* Recent Activity */}
@@ -625,6 +690,20 @@ export default function TherapistClient() {
                 ))}
               </div>
             )}
+          </TabsContent>
+
+          {/* Session Notes Tab */}
+          <TabsContent value="notes" className="space-y-6">
+            <SessionNotesEditor 
+              therapistId={user!.id} 
+              clientId={clientId!}
+              onSave={() => setNotesRefreshTrigger(prev => prev + 1)}
+            />
+            <SessionNotesHistory 
+              therapistId={user!.id} 
+              clientId={clientId!}
+              refreshTrigger={notesRefreshTrigger}
+            />
           </TabsContent>
 
           {/* Progress Tab */}
