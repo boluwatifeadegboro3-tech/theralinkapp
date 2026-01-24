@@ -62,6 +62,7 @@ export function useEnterprise() {
   const [loading, setLoading] = useState(true);
   const [isOrgAdmin, setIsOrgAdmin] = useState(false);
   const [userOrgId, setUserOrgId] = useState<string | null>(null);
+  const [forceRefresh, setForceRefresh] = useState(0);
 
   // Fetch user's organization_id from profile
   useEffect(() => {
@@ -75,7 +76,7 @@ export function useEnterprise() {
       setUserOrgId(data?.organization_id || null);
     }
     fetchUserOrg();
-  }, [user]);
+  }, [user, forceRefresh]);
 
   const fetchData = useCallback(async () => {
     if (!user || !userOrgId) {
@@ -248,5 +249,6 @@ export function useEnterprise() {
     loading,
     isOrgAdmin,
     refreshData: fetchData,
+    triggerProfileRefresh: () => setForceRefresh(prev => prev + 1),
   };
 }

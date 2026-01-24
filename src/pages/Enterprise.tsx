@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useEffect } from 'react';
+import { useNavigate, Link, useLocation } from 'react-router-dom';
 import { 
   Building2, Users, BarChart3, UserPlus, Settings, 
   ArrowLeft, TrendingUp, TrendingDown, Minus, Copy, Check,
@@ -25,7 +25,9 @@ import { PageLoader } from '@/components/ui/page-loader';
 export default function Enterprise() {
   const { user, userRole, loading: authLoading } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
   const { toast } = useToast();
+  const justCreated = (location.state as { justCreated?: boolean })?.justCreated;
   const { 
     organization, 
     members, 
@@ -45,12 +47,18 @@ export default function Enterprise() {
     }
   }, [user, authLoading, navigate]);
 
-  // Redirect if no organization
+  // Redirect if no organization (skip if just created to allow data to load)
   useEffect(() => {
+    if (justCreated) {
+      // Clear the state to prevent issues on refresh
+      window.history.replaceState({}, '', '/enterprise');
+      return;
+    }
+    
     if (!loading && !organization) {
       navigate('/enterprise/setup');
     }
-  }, [loading, organization, navigate]);
+  }, [loading, organization, navigate, justCreated]);
 
   if (authLoading || loading) {
     return (
