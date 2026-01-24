@@ -140,7 +140,10 @@ serve(async (req) => {
       ? new Date(subscription.current_period_end * 1000).toISOString()
       : null;
 
-    // Create organization license
+    // Get customer ID from session
+    const customerId = session.customer as string;
+
+    // Create organization license with customer ID
     const { error: licenseError } = await supabaseAdmin
       .from("organization_licenses")
       .insert({
@@ -150,11 +153,12 @@ serve(async (req) => {
         license_type: "standard",
         billing_period: "monthly",
         stripe_subscription_id: subscription?.id || null,
+        stripe_customer_id: customerId,
         expires_at: subscriptionEndDate,
       });
 
     if (licenseError) throw new Error(`Failed to create license: ${licenseError.message}`);
-    logStep("License created", { seatCount, subscriptionId: subscription?.id });
+    logStep("License created", { seatCount, subscriptionId: subscription?.id, customerId });
 
     return new Response(JSON.stringify({ 
       success: true, 

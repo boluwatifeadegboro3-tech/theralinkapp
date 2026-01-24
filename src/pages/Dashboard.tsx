@@ -24,6 +24,7 @@ import { ReferralBanner } from '@/components/referral/ReferralBanner';
 import { TherapistConnectionBanner, TherapistAssignmentsCard } from '@/components/therapist';
 import { TherapistChatWidget } from '@/components/client';
 import { SubscriptionCard, TrialBanner, TrialExpiredModal, SmartUpgradePrompt } from '@/components/subscription';
+import { MessageNotificationBell } from '@/components/notifications';
 
 interface CheckIn {
   id: string;
@@ -350,8 +351,9 @@ export default function Dashboard() {
               </>
             )}
           </nav>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2">
             <LanguageSelector />
+            <MessageNotificationBell />
             <Link to="/profile">
               <Button variant="ghost" size="icon">
                 <User className="h-5 w-5" />

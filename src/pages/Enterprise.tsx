@@ -3,7 +3,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import { 
   Building2, Users, BarChart3, UserPlus, Settings, 
   ArrowLeft, TrendingUp, TrendingDown, Minus, Copy, Check,
-  Mail, Download
+  Mail, Download, CreditCard, FolderKanban
 } from 'lucide-react';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Button } from '@/components/ui/button';
@@ -15,7 +15,10 @@ import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
-import { OrgDashboard, OrgMemberList, OrgInviteManager, OrgAnalytics } from '@/components/enterprise';
+import { 
+  OrgDashboard, OrgMemberList, OrgInviteManager, OrgAnalytics,
+  OrgSettingsTab, OrgBillingTab, OrgDepartmentsTab 
+} from '@/components/enterprise';
 import { useEnterprise } from '@/hooks/useEnterprise';
 import { PageLoader } from '@/components/ui/page-loader';
 
@@ -137,24 +140,41 @@ export default function Enterprise() {
         )}
 
         <Tabs defaultValue="dashboard" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-4 lg:w-auto lg:inline-grid">
-            <TabsTrigger value="dashboard" className="gap-2">
-              <BarChart3 className="h-4 w-4" />
-              <span className="hidden sm:inline">Dashboard</span>
-            </TabsTrigger>
-            <TabsTrigger value="members" className="gap-2">
-              <Users className="h-4 w-4" />
-              <span className="hidden sm:inline">Members</span>
-            </TabsTrigger>
-            <TabsTrigger value="invite" className="gap-2">
-              <UserPlus className="h-4 w-4" />
-              <span className="hidden sm:inline">Invite</span>
-            </TabsTrigger>
-            <TabsTrigger value="analytics" className="gap-2">
-              <TrendingUp className="h-4 w-4" />
-              <span className="hidden sm:inline">Analytics</span>
-            </TabsTrigger>
-          </TabsList>
+          <div className="relative">
+            <div className="overflow-x-auto scrollbar-hide -mx-4 px-4 pb-2">
+              <TabsList className="inline-flex h-10 items-center gap-1 bg-muted p-1 w-max">
+                <TabsTrigger value="dashboard" className="whitespace-nowrap gap-2">
+                  <BarChart3 className="h-4 w-4" />
+                  <span className="hidden sm:inline">Dashboard</span>
+                </TabsTrigger>
+                <TabsTrigger value="members" className="whitespace-nowrap gap-2">
+                  <Users className="h-4 w-4" />
+                  <span className="hidden sm:inline">Members</span>
+                </TabsTrigger>
+                <TabsTrigger value="departments" className="whitespace-nowrap gap-2">
+                  <FolderKanban className="h-4 w-4" />
+                  <span className="hidden sm:inline">Departments</span>
+                </TabsTrigger>
+                <TabsTrigger value="invite" className="whitespace-nowrap gap-2">
+                  <UserPlus className="h-4 w-4" />
+                  <span className="hidden sm:inline">Invite</span>
+                </TabsTrigger>
+                <TabsTrigger value="analytics" className="whitespace-nowrap gap-2">
+                  <TrendingUp className="h-4 w-4" />
+                  <span className="hidden sm:inline">Analytics</span>
+                </TabsTrigger>
+                <TabsTrigger value="billing" className="whitespace-nowrap gap-2">
+                  <CreditCard className="h-4 w-4" />
+                  <span className="hidden sm:inline">Billing</span>
+                </TabsTrigger>
+                <TabsTrigger value="settings" className="whitespace-nowrap gap-2">
+                  <Settings className="h-4 w-4" />
+                  <span className="hidden sm:inline">Settings</span>
+                </TabsTrigger>
+              </TabsList>
+            </div>
+            <div className="absolute right-0 top-0 bottom-2 w-8 bg-gradient-to-l from-background to-transparent pointer-events-none sm:hidden" />
+          </div>
 
           <TabsContent value="dashboard">
             <OrgDashboard 
@@ -174,6 +194,15 @@ export default function Enterprise() {
             />
           </TabsContent>
 
+          <TabsContent value="departments">
+            <OrgDepartmentsTab 
+              organizationId={organization.id}
+              members={members}
+              isAdmin={isOrgAdmin}
+              onRefresh={refreshData}
+            />
+          </TabsContent>
+
           <TabsContent value="invite">
             <OrgInviteManager 
               organizationId={organization.id}
@@ -184,6 +213,22 @@ export default function Enterprise() {
 
           <TabsContent value="analytics">
             <OrgAnalytics analytics={analytics} memberCount={members.length} />
+          </TabsContent>
+
+          <TabsContent value="billing">
+            <OrgBillingTab 
+              license={license} 
+              isAdmin={isOrgAdmin}
+              organizationId={organization.id}
+            />
+          </TabsContent>
+
+          <TabsContent value="settings">
+            <OrgSettingsTab 
+              organization={organization}
+              isAdmin={isOrgAdmin}
+              onUpdate={refreshData}
+            />
           </TabsContent>
         </Tabs>
       </main>

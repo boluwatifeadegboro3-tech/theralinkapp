@@ -44,3 +44,6 @@ verify_jwt = false
 
 [functions.verify-enterprise-payment]
 verify_jwt = false
+
+[functions.enterprise-billing-portal]
+verify_jwt = false
