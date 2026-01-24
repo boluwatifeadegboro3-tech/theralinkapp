@@ -312,7 +312,7 @@ export default function Dashboard() {
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <Link to="/dashboard" className="flex items-center gap-2">
             <TheralinkLogo size="lg" />
-            <span className="hidden md:inline text-xl font-bold text-foreground">THERALINK</span>
+            <span className="text-lg md:text-xl font-bold text-foreground">THERALINK</span>
           </Link>
           <nav className="hidden md:flex items-center gap-6">
             <Link to="/tracks" className="text-sm text-muted-foreground hover:text-primary transition-colors">
