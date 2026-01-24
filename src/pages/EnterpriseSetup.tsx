@@ -1,12 +1,13 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, Link, useSearchParams } from 'react-router-dom';
-import { Building2, ArrowRight, ArrowLeft, Check, CreditCard, Loader2 } from 'lucide-react';
+import { Building2, ArrowRight, ArrowLeft, Check, CreditCard, Loader2, Shield } from 'lucide-react';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Badge } from '@/components/ui/badge';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
@@ -40,6 +41,35 @@ export default function EnterpriseSetup() {
   const [inviteCode, setInviteCode] = useState('');
   const [loading, setLoading] = useState(false);
   const [verifyingPayment, setVerifyingPayment] = useState(false);
+  const [isAdmin, setIsAdmin] = useState(false);
+  const [checkingAdmin, setCheckingAdmin] = useState(true);
+
+  // Check if user is an admin
+  useEffect(() => {
+    const checkAdminStatus = async () => {
+      if (!user) {
+        setCheckingAdmin(false);
+        return;
+      }
+
+      try {
+        const { data } = await supabase
+          .from('user_roles')
+          .select('role')
+          .eq('user_id', user.id)
+          .eq('role', 'admin')
+          .maybeSingle();
+
+        setIsAdmin(!!data);
+      } catch (error) {
+        console.error('Error checking admin status:', error);
+      } finally {
+        setCheckingAdmin(false);
+      }
+    };
+
+    checkAdminStatus();
+  }, [user]);
 
   // Handle payment verification on return from Stripe
   useEffect(() => {
@@ -99,6 +129,42 @@ export default function EnterpriseSetup() {
       window.history.replaceState({}, '', '/enterprise/setup');
     } finally {
       setVerifyingPayment(false);
+    }
+  };
+
+  // Handle free organization creation for admins
+  const handleCreateFreeOrg = async () => {
+    if (!user || !orgName.trim() || !orgType) return;
+
+    setLoading(true);
+    try {
+      const { data, error } = await supabase.functions.invoke('create-free-enterprise', {
+        body: {
+          seatCount,
+          orgName: orgName.trim(),
+          orgType,
+        },
+      });
+
+      if (error) throw error;
+
+      if (data?.success) {
+        toast({
+          title: 'Organization Created!',
+          description: 'Your free organization is ready.',
+        });
+        navigate('/enterprise');
+      } else {
+        throw new Error(data?.error || 'Failed to create organization');
+      }
+    } catch (error: any) {
+      toast({
+        title: 'Error',
+        description: error.message || 'Failed to create organization.',
+        variant: 'destructive',
+      });
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -225,7 +291,7 @@ export default function EnterpriseSetup() {
     }
   };
 
-  if (authLoading || verifyingPayment) {
+  if (authLoading || verifyingPayment || checkingAdmin) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-background gap-4">
         <Loader2 className="h-8 w-8 animate-spin text-primary" />
@@ -341,9 +407,20 @@ export default function EnterpriseSetup() {
         {step === 3 && (
           <Card className="animate-scale-in">
             <CardHeader>
-              <CardTitle>Choose Your Plan</CardTitle>
+              <div className="flex items-center justify-between">
+                <CardTitle>Choose Your Plan</CardTitle>
+                {isAdmin && (
+                  <Badge variant="secondary" className="gap-1">
+                    <Shield className="h-3 w-3" />
+                    Admin - Free Access
+                  </Badge>
+                )}
+              </div>
               <CardDescription>
-                Select the number of seats for your team.
+                {isAdmin 
+                  ? 'As an admin, you can create organizations for free.'
+                  : 'Select the number of seats for your team.'
+                }
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
@@ -359,16 +436,26 @@ export default function EnterpriseSetup() {
                     }`}
                   >
                     <span className="font-medium">{option.label}</span>
-                    <span className="text-muted-foreground">
-                      £{option.price}/month
+                    <span className={isAdmin ? 'text-primary font-medium' : 'text-muted-foreground'}>
+                      {isAdmin ? 'Free' : `£${option.price}/month`}
                     </span>
                   </button>
                 ))}
               </div>
 
-              <p className="text-sm text-muted-foreground text-center">
-                Need more seats? Contact us for custom enterprise pricing.
-              </p>
+              {!isAdmin && (
+                <p className="text-sm text-muted-foreground text-center">
+                  Need more seats? Contact us for custom enterprise pricing.
+                </p>
+              )}
+
+              {isAdmin && (
+                <div className="p-3 bg-primary/10 border border-primary/20 rounded-lg">
+                  <p className="text-sm text-primary text-center">
+                    🎉 Admin privilege: Organization will be created at no cost
+                  </p>
+                </div>
+              )}
 
               <div className="flex gap-3">
                 <Button variant="outline" onClick={() => setStep(2)}>
@@ -379,12 +466,17 @@ export default function EnterpriseSetup() {
                   variant="hero"
                   className="flex-1"
                   disabled={loading}
-                  onClick={handleStartCheckout}
+                  onClick={isAdmin ? handleCreateFreeOrg : handleStartCheckout}
                 >
                   {loading ? (
                     <>
                       <Loader2 className="h-4 w-4 animate-spin mr-2" />
-                      Processing...
+                      {isAdmin ? 'Creating...' : 'Processing...'}
+                    </>
+                  ) : isAdmin ? (
+                    <>
+                      <Shield className="h-4 w-4 mr-2" />
+                      Create Free Organization
                     </>
                   ) : (
                     <>
