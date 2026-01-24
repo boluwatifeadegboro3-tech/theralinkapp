@@ -93,6 +93,9 @@ export function OrgBillingTab({ license, isAdmin, organizationId }: OrgBillingTa
   const nextBillingDate = license.expires_at 
     ? format(new Date(license.expires_at), 'MMMM d, yyyy')
     : 'N/A';
+  
+  // Detect admin-free or free licenses
+  const isFreeLicense = license.license_type === 'admin_free' || license.billing_period === 'free';
 
   return (
     <div className="space-y-6">
@@ -118,12 +121,21 @@ export function OrgBillingTab({ license, isAdmin, organizationId }: OrgBillingTa
               </p>
             </div>
             <div className="text-right">
-              <p className="text-2xl font-bold">
-                £{monthlyPrice}<span className="text-sm font-normal text-muted-foreground">/month</span>
-              </p>
-              <Badge variant="secondary" className="capitalize">
-                {license.billing_period}
-              </Badge>
+              {isFreeLicense ? (
+                <>
+                  <Badge className="bg-green-600 text-white">Complimentary</Badge>
+                  <p className="text-sm text-muted-foreground mt-1">Admin Plan</p>
+                </>
+              ) : (
+                <>
+                  <p className="text-2xl font-bold">
+                    £{monthlyPrice}<span className="text-sm font-normal text-muted-foreground">/month</span>
+                  </p>
+                  <Badge variant="secondary" className="capitalize">
+                    {license.billing_period}
+                  </Badge>
+                </>
+              )}
             </div>
           </div>
 
@@ -144,115 +156,137 @@ export function OrgBillingTab({ license, isAdmin, organizationId }: OrgBillingTa
             </p>
           </div>
 
-          {/* Next Billing */}
-          <div className="flex items-center gap-3 p-3 bg-muted/50 rounded-lg">
-            <Calendar className="w-5 h-5 text-muted-foreground" />
-            <div>
-              <p className="text-sm font-medium">Next Billing Date</p>
-              <p className="text-sm text-muted-foreground">{nextBillingDate}</p>
+          {/* Next Billing - hide for free licenses */}
+          {!isFreeLicense && (
+            <div className="flex items-center gap-3 p-3 bg-muted/50 rounded-lg">
+              <Calendar className="w-5 h-5 text-muted-foreground" />
+              <div>
+                <p className="text-sm font-medium">Next Billing Date</p>
+                <p className="text-sm text-muted-foreground">{nextBillingDate}</p>
+              </div>
             </div>
-          </div>
+          )}
         </CardContent>
       </Card>
 
-      {/* Billing Actions */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Receipt className="w-5 h-5" />
-            Billing Management
-          </CardTitle>
-          <CardDescription>
-            Manage your subscription and payment methods
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Button 
-              variant="outline" 
-              className="justify-between"
-              onClick={openBillingPortal}
-              disabled={loadingPortal}
-            >
-              {loadingPortal ? (
-                <>
-                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                  Loading...
-                </>
-              ) : (
-                <>
-                  <span>Upgrade / Downgrade Plan</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </>
-              )}
-            </Button>
+      {/* Billing Actions - show different UI for free vs paid licenses */}
+      {isFreeLicense ? (
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Receipt className="w-5 h-5" />
+              Plan Information
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-center py-4">
+              <Badge className="bg-green-600 text-white mb-3">Complimentary Admin Plan</Badge>
+              <p className="text-muted-foreground">
+                This organization is on a complimentary plan for platform administrators.
+                No billing management is required.
+              </p>
+            </div>
+          </CardContent>
+        </Card>
+      ) : (
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Receipt className="w-5 h-5" />
+              Billing Management
+            </CardTitle>
+            <CardDescription>
+              Manage your subscription and payment methods
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Button 
+                variant="outline" 
+                className="justify-between"
+                onClick={openBillingPortal}
+                disabled={loadingPortal}
+              >
+                {loadingPortal ? (
+                  <>
+                    <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                    Loading...
+                  </>
+                ) : (
+                  <>
+                    <span>Upgrade / Downgrade Plan</span>
+                    <ArrowUpRight className="w-4 h-4" />
+                  </>
+                )}
+              </Button>
 
-            <Button 
-              variant="outline" 
-              className="justify-between"
-              onClick={openBillingPortal}
-              disabled={loadingPortal}
-            >
-              {loadingPortal ? (
-                <>
-                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                  Loading...
-                </>
-              ) : (
-                <>
-                  <span>Update Payment Method</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </>
-              )}
-            </Button>
+              <Button 
+                variant="outline" 
+                className="justify-between"
+                onClick={openBillingPortal}
+                disabled={loadingPortal}
+              >
+                {loadingPortal ? (
+                  <>
+                    <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                    Loading...
+                  </>
+                ) : (
+                  <>
+                    <span>Update Payment Method</span>
+                    <ArrowUpRight className="w-4 h-4" />
+                  </>
+                )}
+              </Button>
 
-            <Button 
-              variant="outline" 
-              className="justify-between"
-              onClick={openBillingPortal}
-              disabled={loadingPortal}
-            >
-              {loadingPortal ? (
-                <>
-                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                  Loading...
-                </>
-              ) : (
-                <>
-                  <span>View Invoices</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </>
-              )}
-            </Button>
+              <Button 
+                variant="outline" 
+                className="justify-between"
+                onClick={openBillingPortal}
+                disabled={loadingPortal}
+              >
+                {loadingPortal ? (
+                  <>
+                    <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                    Loading...
+                  </>
+                ) : (
+                  <>
+                    <span>View Invoices</span>
+                    <ArrowUpRight className="w-4 h-4" />
+                  </>
+                )}
+              </Button>
 
-            <Button 
-              variant="outline" 
-              className="justify-between text-destructive hover:text-destructive"
-              onClick={openBillingPortal}
-              disabled={loadingPortal}
-            >
-              {loadingPortal ? (
-                <>
-                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                  Loading...
-                </>
-              ) : (
-                <>
-                  <span>Cancel Subscription</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </>
-              )}
-            </Button>
-          </div>
+              <Button 
+                variant="outline" 
+                className="justify-between text-destructive hover:text-destructive"
+                onClick={openBillingPortal}
+                disabled={loadingPortal}
+              >
+                {loadingPortal ? (
+                  <>
+                    <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                    Loading...
+                  </>
+                ) : (
+                  <>
+                    <span>Cancel Subscription</span>
+                    <ArrowUpRight className="w-4 h-4" />
+                  </>
+                )}
+              </Button>
+            </div>
 
-          <p className="text-xs text-muted-foreground">
-            You'll be redirected to our secure billing portal powered by Stripe
-          </p>
-        </CardContent>
-      </Card>
+            <p className="text-xs text-muted-foreground">
+              You'll be redirected to our secure billing portal powered by Stripe
+            </p>
+          </CardContent>
+        </Card>
+      )}
 
-      {/* Upgrade Options */}
-      {license.seat_count < 250 && (
+      {/* Upgrade Options - hide for free licenses */}
+      {!isFreeLicense && license.seat_count < 250 && (
         <Card className="border-primary/20 bg-primary/5">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
