@@ -44,6 +44,30 @@ export default function EnterpriseSetup() {
   const [isAdmin, setIsAdmin] = useState(false);
   const [checkingAdmin, setCheckingAdmin] = useState(true);
 
+  // Check if user already has an organization and redirect if so
+  useEffect(() => {
+    const checkExistingOrg = async () => {
+      if (!user) return;
+
+      try {
+        const { data: profile } = await supabase
+          .from('profiles')
+          .select('organization_id')
+          .eq('id', user.id)
+          .single();
+
+        if (profile?.organization_id) {
+          // User already has an organization, redirect to enterprise dashboard
+          navigate('/enterprise');
+        }
+      } catch (error) {
+        console.error('Error checking existing org:', error);
+      }
+    };
+
+    checkExistingOrg();
+  }, [user, navigate]);
+
   // Check if user is an admin
   useEffect(() => {
     const checkAdminStatus = async () => {
