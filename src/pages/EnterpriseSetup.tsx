@@ -112,9 +112,9 @@ export default function EnterpriseSetup() {
           title: 'Organization Created!',
           description: 'Your payment was successful and your organization is ready.',
         });
-        // Clear URL params and navigate
+        // Clear URL params and navigate with state to prevent redirect loop
         window.history.replaceState({}, '', '/enterprise/setup');
-        navigate('/enterprise');
+        navigate('/enterprise', { state: { justCreated: true } });
       } else {
         throw new Error(data?.error || 'Failed to verify payment');
       }
@@ -153,7 +153,7 @@ export default function EnterpriseSetup() {
           title: 'Organization Created!',
           description: 'Your free organization is ready.',
         });
-        navigate('/enterprise');
+        navigate('/enterprise', { state: { justCreated: true } });
       } else {
         throw new Error(data?.error || 'Failed to create organization');
       }
@@ -279,7 +279,7 @@ export default function EnterpriseSetup() {
         description: 'You have joined the organization.',
       });
 
-      navigate('/enterprise');
+      navigate('/enterprise', { state: { justCreated: true } });
     } catch (error: any) {
       toast({
         title: 'Error',
