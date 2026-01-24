@@ -20,9 +20,10 @@ const baseNavItems: NavItem[] = [
 
 export function MobileBottomNav() {
   const isMobile = useIsMobile();
-  const { userRole, profile } = useAuth();
+  const { userRole, profile, loading } = useAuth();
 
-  if (!isMobile) return null;
+  // Wait for auth to fully load before determining nav items
+  if (!isMobile || loading) return null;
 
   // Get role-based or organization-based portal item
   const getPortalItem = (): NavItem | null => {
