@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useNavigate, Link, useLocation } from 'react-router-dom';
 import { 
   Building2, Users, BarChart3, UserPlus, Settings, 
@@ -28,6 +28,7 @@ export default function Enterprise() {
   const location = useLocation();
   const { toast } = useToast();
   const justCreated = (location.state as { justCreated?: boolean })?.justCreated;
+  const didClearJustCreatedRef = useRef(false);
   const { 
     organization, 
     members, 
@@ -49,19 +50,16 @@ export default function Enterprise() {
 
   // Redirect if no organization (skip if just created to allow data to load)
   useEffect(() => {
-    // Skip redirect logic while loading or if just created
-    if (loading || justCreated) {
-      if (justCreated) {
-        // Clear the state to prevent issues on refresh
-        window.history.replaceState({}, '', '/enterprise');
-      }
+    // Clear the "justCreated" navigation state once to prevent redirect loops.
+    // IMPORTANT: Using the native history API here can trigger a SecurityError if it runs repeatedly.
+    if (justCreated && !didClearJustCreatedRef.current) {
+      didClearJustCreatedRef.current = true;
+      navigate('/enterprise', { replace: true, state: {} });
       return;
     }
-    
-    // Only redirect if we've finished loading AND there's no organization
-    if (!organization) {
-      navigate('/enterprise/setup', { replace: true });
-    }
+
+    if (loading) return;
+    if (!organization) navigate('/enterprise/setup', { replace: true });
   }, [loading, organization, navigate, justCreated]);
 
   if (authLoading || loading) {
