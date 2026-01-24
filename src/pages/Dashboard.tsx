@@ -312,7 +312,7 @@ export default function Dashboard() {
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <Link to="/dashboard" className="flex items-center gap-2">
             <TheralinkLogo size="lg" />
-            <span className="text-xl font-bold text-foreground">THERALINK</span>
+            <span className="hidden md:inline text-xl font-bold text-foreground">THERALINK</span>
           </Link>
           <nav className="hidden md:flex items-center gap-6">
             <Link to="/tracks" className="text-sm text-muted-foreground hover:text-primary transition-colors">
@@ -352,14 +352,16 @@ export default function Dashboard() {
             )}
           </nav>
           <div className="flex items-center gap-2">
-            <LanguageSelector />
+            <div className="hidden md:block">
+              <LanguageSelector />
+            </div>
             <MessageNotificationBell />
             <Link to="/profile">
               <Button variant="ghost" size="icon">
                 <User className="h-5 w-5" />
               </Button>
             </Link>
-            <Button variant="ghost" size="icon" onClick={handleSignOut}>
+            <Button variant="ghost" size="icon" onClick={handleSignOut} className="hidden md:flex">
               <LogOut className="h-5 w-5" />
             </Button>
           </div>
