@@ -341,14 +341,14 @@ export default function Dashboard() {
               </Link>
             )}
             {userRole === 'admin' && (
-              <>
-                <Link to="/admin" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-                  Admin
-                </Link>
-                <Link to="/enterprise" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-                  Enterprise
-                </Link>
-              </>
+              <Link to="/admin" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                Admin
+              </Link>
+            )}
+            {(userRole === 'admin' || profile?.organization_id) && (
+              <Link to="/enterprise" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                Enterprise
+              </Link>
             )}
           </nav>
           <div className="flex items-center gap-2">

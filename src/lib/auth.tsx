@@ -15,6 +15,7 @@ interface Profile {
   strikes_count: number;
   created_at: string;
   referral_code: string | null;
+  organization_id: string | null;
 }
 
 interface AuthContextType {
