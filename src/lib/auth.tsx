@@ -168,3 +168,8 @@ export function useAuth() {
   }
   return context;
 }
+
+// Safe version that doesn't throw - useful for components that may render during HMR
+export function useAuthSafe() {
+  return useContext(AuthContext);
+}
