@@ -7,6 +7,11 @@ interface Organization {
   name: string;
   type: string;
   logo_url: string | null;
+  settings?: {
+    allow_analytics_opt_out?: boolean;
+    show_individual_engagement?: boolean;
+    require_checkin_frequency?: string;
+  };
 }
 
 interface OrganizationMember {
@@ -14,6 +19,7 @@ interface OrganizationMember {
   user_id: string;
   role: string;
   joined_at: string;
+  department_id?: string | null;
   profile?: {
     nickname: string | null;
     email: string;
@@ -27,6 +33,8 @@ interface OrganizationLicense {
   license_type: string;
   billing_period: string;
   expires_at: string | null;
+  stripe_subscription_id?: string | null;
+  stripe_customer_id?: string | null;
 }
 
 interface OrgAnalytics {
@@ -78,15 +86,20 @@ export function useEnterprise() {
     setLoading(true);
 
     try {
-      // Fetch organization
+      // Fetch organization with settings
       const { data: orgData } = await supabase
         .from('organizations')
-        .select('id, name, type, logo_url')
+        .select('id, name, type, logo_url, settings')
         .eq('id', userOrgId)
         .single();
 
       if (orgData) {
-        setOrganization(orgData);
+        // Parse settings from JSON
+        const settings = typeof orgData.settings === 'object' ? orgData.settings : {};
+        setOrganization({
+          ...orgData,
+          settings: settings as Organization['settings'],
+        });
       }
 
       // Fetch members

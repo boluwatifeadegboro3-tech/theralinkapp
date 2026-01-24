@@ -754,6 +754,33 @@ export type Database = {
         }
         Relationships: []
       }
+      message_notifications: {
+        Row: {
+          created_at: string | null
+          id: string
+          message_type: string
+          read_at: string | null
+          reference_id: string | null
+          user_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          id?: string
+          message_type: string
+          read_at?: string | null
+          reference_id?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          message_type?: string
+          read_at?: string | null
+          reference_id?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       moderation_logs: {
         Row: {
           circle_id: string | null
@@ -1120,6 +1147,38 @@ export type Database = {
           },
         ]
       }
+      organization_departments: {
+        Row: {
+          created_at: string | null
+          description: string | null
+          id: string
+          name: string
+          organization_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          description?: string | null
+          id?: string
+          name: string
+          organization_id: string
+        }
+        Update: {
+          created_at?: string | null
+          description?: string | null
+          id?: string
+          name?: string
+          organization_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "organization_departments_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       organization_licenses: {
         Row: {
           billing_period: string
@@ -1129,6 +1188,7 @@ export type Database = {
           organization_id: string
           seat_count: number
           started_at: string | null
+          stripe_customer_id: string | null
           stripe_subscription_id: string | null
           used_seats: number
         }
@@ -1140,6 +1200,7 @@ export type Database = {
           organization_id: string
           seat_count?: number
           started_at?: string | null
+          stripe_customer_id?: string | null
           stripe_subscription_id?: string | null
           used_seats?: number
         }
@@ -1151,6 +1212,7 @@ export type Database = {
           organization_id?: string
           seat_count?: number
           started_at?: string | null
+          stripe_customer_id?: string | null
           stripe_subscription_id?: string | null
           used_seats?: number
         }
@@ -1166,6 +1228,7 @@ export type Database = {
       }
       organization_members: {
         Row: {
+          department_id: string | null
           id: string
           joined_at: string | null
           organization_id: string
@@ -1173,6 +1236,7 @@ export type Database = {
           user_id: string
         }
         Insert: {
+          department_id?: string | null
           id?: string
           joined_at?: string | null
           organization_id: string
@@ -1180,6 +1244,7 @@ export type Database = {
           user_id: string
         }
         Update: {
+          department_id?: string | null
           id?: string
           joined_at?: string | null
           organization_id?: string
@@ -1187,6 +1252,13 @@ export type Database = {
           user_id?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "organization_members_department_id_fkey"
+            columns: ["department_id"]
+            isOneToOne: false
+            referencedRelation: "organization_departments"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "organization_members_organization_id_fkey"
             columns: ["organization_id"]
