@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useNavigate, Link, useSearchParams } from 'react-router-dom';
 import { Building2, ArrowRight, ArrowLeft, Check, CreditCard, Loader2, Shield } from 'lucide-react';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
@@ -33,6 +33,7 @@ export default function EnterpriseSetup() {
   const navigate = useNavigate();
   const { toast } = useToast();
   const [searchParams] = useSearchParams();
+  const handledPaymentCallbackRef = useRef(false);
   
   const [step, setStep] = useState(1);
   const [orgName, setOrgName] = useState('');
@@ -106,25 +107,32 @@ export default function EnterpriseSetup() {
 
   // Handle payment verification on return from Stripe
   useEffect(() => {
+    // NOTE: Avoid depending on the `searchParams` object identity here.
+    // In some react-router versions it can change between renders, causing this effect
+    // (and any history.replaceState calls) to run repeatedly.
     const success = searchParams.get('success');
     const sessionId = searchParams.get('session_id');
     const canceled = searchParams.get('canceled');
 
+    if (handledPaymentCallbackRef.current) return;
+
     if (canceled === 'true') {
+      handledPaymentCallbackRef.current = true;
       toast({
         title: 'Payment Cancelled',
         description: 'Your organization setup was cancelled. You can try again.',
         variant: 'destructive',
       });
-      // Clear URL params
-      window.history.replaceState({}, '', '/enterprise/setup');
+      // Clear URL params safely
+      navigate('/enterprise/setup', { replace: true });
       return;
     }
 
     if (success === 'true' && sessionId) {
+      handledPaymentCallbackRef.current = true;
       verifyPaymentAndCreateOrg(sessionId);
     }
-  }, [searchParams]);
+  }, [searchParams, toast, navigate]);
 
   const verifyPaymentAndCreateOrg = async (sessionId: string) => {
     if (!user) return;
@@ -145,9 +153,8 @@ export default function EnterpriseSetup() {
           title: 'Organization Created!',
           description: 'Your payment was successful and your organization is ready.',
         });
-        // Clear URL params and navigate with state to prevent redirect loop
-        window.history.replaceState({}, '', '/enterprise/setup');
-        navigate('/enterprise', { state: { justCreated: true } });
+        // Navigate with state to prevent redirect loop; also clears URL params via `replace`.
+        navigate('/enterprise', { replace: true, state: { justCreated: true } });
       } else {
         throw new Error(data?.error || 'Failed to verify payment');
       }
@@ -158,8 +165,8 @@ export default function EnterpriseSetup() {
         description: error.message || 'Failed to verify payment. Please contact support.',
         variant: 'destructive',
       });
-      // Clear URL params
-      window.history.replaceState({}, '', '/enterprise/setup');
+      // Clear URL params safely (prevents callback loop)
+      navigate('/enterprise/setup', { replace: true });
     } finally {
       setVerifyingPayment(false);
     }
