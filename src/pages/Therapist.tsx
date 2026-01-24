@@ -599,30 +599,18 @@ export default function Therapist() {
         {/* Main Content Tabs */}
         <Tabs defaultValue="clients" className="space-y-6">
           {/* Scrollable Tabs Container */}
-          <div className="overflow-x-auto -mx-4 px-4 pb-2">
-            <TabsList className="inline-flex w-max min-w-full sm:w-auto gap-0.5">
-              <TabsTrigger value="clients" className="text-xs sm:text-sm px-2 sm:px-3">Clients</TabsTrigger>
-              <TabsTrigger value="assignments" className="text-xs sm:text-sm px-2 sm:px-3">
-                <span className="hidden sm:inline">Assignments</span>
-                <span className="sm:hidden">Assign</span>
-              </TabsTrigger>
-              <TabsTrigger value="moderation" className="text-xs sm:text-sm px-2 sm:px-3">
-                <span className="hidden sm:inline">Moderation</span>
-                <span className="sm:hidden">Mod</span>
-              </TabsTrigger>
-              <TabsTrigger value="session-prep" className="text-xs sm:text-sm px-2 sm:px-3">
-                <span className="hidden sm:inline">Session Prep</span>
-                <span className="sm:hidden">Prep</span>
-              </TabsTrigger>
-              <TabsTrigger value="verification" className="text-xs sm:text-sm px-2 sm:px-3">
-                <span className="hidden sm:inline">Verification</span>
-                <span className="sm:hidden">Verify</span>
-              </TabsTrigger>
-              <TabsTrigger value="subscription" className="text-xs sm:text-sm px-2 sm:px-3">
-                <span className="hidden sm:inline">Subscription</span>
-                <span className="sm:hidden">Plan</span>
-              </TabsTrigger>
-            </TabsList>
+          <div className="relative">
+            <div className="overflow-x-auto scrollbar-hide -mx-4 px-4 pb-2">
+              <TabsList className="inline-flex h-10 items-center gap-1 bg-muted p-1 w-max">
+                <TabsTrigger value="clients" className="whitespace-nowrap text-xs sm:text-sm px-3">Clients</TabsTrigger>
+                <TabsTrigger value="assignments" className="whitespace-nowrap text-xs sm:text-sm px-3">Assignments</TabsTrigger>
+                <TabsTrigger value="moderation" className="whitespace-nowrap text-xs sm:text-sm px-3">Moderation</TabsTrigger>
+                <TabsTrigger value="session-prep" className="whitespace-nowrap text-xs sm:text-sm px-3">Session Prep</TabsTrigger>
+                <TabsTrigger value="verification" className="whitespace-nowrap text-xs sm:text-sm px-3">Verification</TabsTrigger>
+                <TabsTrigger value="subscription" className="whitespace-nowrap text-xs sm:text-sm px-3">Subscription</TabsTrigger>
+              </TabsList>
+            </div>
+            <div className="absolute right-0 top-0 bottom-2 w-8 bg-gradient-to-l from-background to-transparent pointer-events-none sm:hidden" />
           </div>
           
           {/* Action Buttons - Separate Row */}
