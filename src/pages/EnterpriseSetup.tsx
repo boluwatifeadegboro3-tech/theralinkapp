@@ -43,30 +43,39 @@ export default function EnterpriseSetup() {
   const [verifyingPayment, setVerifyingPayment] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
   const [checkingAdmin, setCheckingAdmin] = useState(true);
+  const [checkingExistingOrg, setCheckingExistingOrg] = useState(true);
+  const [hasRedirected, setHasRedirected] = useState(false);
 
   // Check if user already has an organization and redirect if so
   useEffect(() => {
     const checkExistingOrg = async () => {
-      if (!user) return;
+      // Prevent multiple checks/redirects
+      if (!user || hasRedirected) {
+        setCheckingExistingOrg(false);
+        return;
+      }
 
       try {
         const { data: profile } = await supabase
           .from('profiles')
           .select('organization_id')
           .eq('id', user.id)
-          .single();
+          .maybeSingle();
 
         if (profile?.organization_id) {
           // User already has an organization, redirect to enterprise dashboard
-          navigate('/enterprise');
+          setHasRedirected(true);
+          navigate('/enterprise', { replace: true });
+          return;
         }
       } catch (error) {
         console.error('Error checking existing org:', error);
       }
+      setCheckingExistingOrg(false);
     };
 
     checkExistingOrg();
-  }, [user, navigate]);
+  }, [user, navigate, hasRedirected]);
 
   // Check if user is an admin
   useEffect(() => {
@@ -315,7 +324,7 @@ export default function EnterpriseSetup() {
     }
   };
 
-  if (authLoading || verifyingPayment || checkingAdmin) {
+  if (authLoading || verifyingPayment || checkingAdmin || checkingExistingOrg) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-background gap-4">
         <Loader2 className="h-8 w-8 animate-spin text-primary" />
