@@ -27,6 +27,10 @@ export function MobileBottomNav() {
 
   // Get role-based or organization-based portal item
   const getPortalItem = (): NavItem | null => {
+    // Admins always get Admin access (takes priority)
+    if (userRole === 'admin') {
+      return { to: '/admin', icon: Shield, label: 'Admin' };
+    }
     // Organization members get Enterprise access
     if (profile?.organization_id) {
       return { to: '/enterprise', icon: Building2, label: 'Org' };
@@ -36,9 +40,6 @@ export function MobileBottomNav() {
     }
     if (userRole === 'moderator') {
       return { to: '/moderator', icon: Shield, label: 'Moderate' };
-    }
-    if (userRole === 'admin') {
-      return { to: '/admin', icon: Shield, label: 'Admin' };
     }
     return null;
   };

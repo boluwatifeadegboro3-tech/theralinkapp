@@ -49,14 +49,18 @@ export default function Enterprise() {
 
   // Redirect if no organization (skip if just created to allow data to load)
   useEffect(() => {
-    if (justCreated) {
-      // Clear the state to prevent issues on refresh
-      window.history.replaceState({}, '', '/enterprise');
+    // Skip redirect logic while loading or if just created
+    if (loading || justCreated) {
+      if (justCreated) {
+        // Clear the state to prevent issues on refresh
+        window.history.replaceState({}, '', '/enterprise');
+      }
       return;
     }
     
-    if (!loading && !organization) {
-      navigate('/enterprise/setup');
+    // Only redirect if we've finished loading AND there's no organization
+    if (!organization) {
+      navigate('/enterprise/setup', { replace: true });
     }
   }, [loading, organization, navigate, justCreated]);
 
