@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback } from 'react';
 import { supabase } from '@/integrations/supabase/client';
-import { useAuth } from '@/lib/auth';
+import { useAuthSafe } from '@/lib/auth';
 import { 
   getPendingCheckIns, 
   markCheckInSynced, 
@@ -54,7 +54,8 @@ const EMERGENCY_EXERCISES = [
 ];
 
 export function useOfflineSync() {
-  const { user } = useAuth();
+  const auth = useAuthSafe();
+  const user = auth?.user;
   const { toast } = useToast();
   const [isOnline, setIsOnline] = useState(navigator.onLine);
   const [isSyncing, setIsSyncing] = useState(false);
