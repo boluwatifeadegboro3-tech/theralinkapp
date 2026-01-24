@@ -1,6 +1,5 @@
 import { useNavigate } from 'react-router-dom';
 import { PreSignupQuestionnaire } from '@/components/onboarding/PreSignupQuestionnaire';
-import { DisclaimerBanner } from '@/components/DisclaimerBanner';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 
@@ -31,7 +30,6 @@ export default function PreAuthQuestionnaire() {
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
-      <DisclaimerBanner />
       <PreSignupQuestionnaire
         onComplete={handleQuestionnaireComplete}
         onGetHelp={handleGetHelp}

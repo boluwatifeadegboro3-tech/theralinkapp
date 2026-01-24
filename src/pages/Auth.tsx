@@ -10,7 +10,7 @@ import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
-import { DisclaimerBanner } from '@/components/DisclaimerBanner';
+
 import { LanguageSelector } from '@/components/LanguageSelector';
 import { supabase } from '@/integrations/supabase/client';
 import { z } from 'zod';
@@ -339,8 +339,6 @@ export default function Auth() {
   if (passwordUpdated) {
     return (
       <div className="min-h-screen flex flex-col bg-background">
-        <DisclaimerBanner />
-        
         <div className="flex-1 flex items-center justify-center p-4">
           <div className="w-full max-w-md">
             <Link to="/" className="flex items-center justify-center gap-2 mb-8">
@@ -379,8 +377,6 @@ export default function Auth() {
   if (resetSent) {
     return (
       <div className="min-h-screen flex flex-col bg-background">
-        <DisclaimerBanner />
-        
         <div className="flex-1 flex items-center justify-center p-4">
           <div className="w-full max-w-md">
             <Link to="/" className="flex items-center justify-center gap-2 mb-8">
@@ -421,8 +417,6 @@ export default function Auth() {
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
-      <DisclaimerBanner />
-      
       {/* Language selector header */}
       <div className="absolute top-4 right-4 z-50">
         <LanguageSelector />
