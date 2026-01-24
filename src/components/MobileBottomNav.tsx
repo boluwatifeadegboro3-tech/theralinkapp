@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom';
-import { Home, CheckCircle2, BookOpen, AlertTriangle, User, Stethoscope, Shield } from 'lucide-react';
+import { Home, CheckCircle2, BookOpen, AlertTriangle, User, Stethoscope, Shield, Building2 } from 'lucide-react';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { useAuth } from '@/lib/auth';
 import type { LucideIcon } from 'lucide-react';
@@ -20,12 +20,16 @@ const baseNavItems: NavItem[] = [
 
 export function MobileBottomNav() {
   const isMobile = useIsMobile();
-  const { userRole } = useAuth();
+  const { userRole, profile } = useAuth();
 
   if (!isMobile) return null;
 
-  // Get role-based portal item
+  // Get role-based or organization-based portal item
   const getPortalItem = (): NavItem | null => {
+    // Organization members get Enterprise access
+    if (profile?.organization_id) {
+      return { to: '/enterprise', icon: Building2, label: 'Org' };
+    }
     if (userRole === 'therapist') {
       return { to: '/therapist', icon: Stethoscope, label: 'Clients' };
     }
@@ -40,7 +44,7 @@ export function MobileBottomNav() {
 
   const portalItem = getPortalItem();
   
-  // If user has a professional role, replace Help (index 3) with their portal
+  // If user has a professional role or belongs to an org, replace Help (index 3) with their portal
   const navItems = portalItem 
     ? [...baseNavItems.slice(0, 3), portalItem, baseNavItems[4]]
     : baseNavItems;

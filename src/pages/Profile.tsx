@@ -337,7 +337,7 @@ export default function Profile() {
                   Find a Therapist
                 </Button>
               </Link>
-              {userRole === 'admin' && (
+              {(userRole === 'admin' || profile?.organization_id) && (
                 <Link to="/enterprise" className="block">
                   <Button variant="outline" className="w-full justify-start">
                     <Building2 className="h-4 w-4 mr-2" />
