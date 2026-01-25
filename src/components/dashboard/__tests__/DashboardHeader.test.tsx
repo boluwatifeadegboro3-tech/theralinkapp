@@ -69,7 +69,7 @@ describe("DashboardHeader", () => {
       />
     );
     
-    const profileLink = screen.getByRole("link", { name: "" });
+    const profileLink = screen.getByRole("link", { name: /view profile/i });
     expect(profileLink).toHaveAttribute("href", "/profile");
   });
 

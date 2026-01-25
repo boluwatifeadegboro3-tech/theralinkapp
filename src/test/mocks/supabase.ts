@@ -39,6 +39,8 @@ export const mockSupabaseClient = {
     maybeSingle: vi.fn().mockResolvedValue({ data: null, error: null }),
     order: vi.fn().mockReturnThis(),
     limit: vi.fn().mockReturnThis(),
+    count: vi.fn().mockReturnThis(),
+    head: vi.fn().mockReturnThis(),
     then: vi.fn().mockResolvedValue({ data: [], error: null }),
   }),
   rpc: vi.fn().mockResolvedValue({ data: null, error: null }),
