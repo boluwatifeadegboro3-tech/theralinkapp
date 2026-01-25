@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { Calendar, AlertTriangle } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -12,7 +13,7 @@ interface UserCardProps {
   onAddStrike: (userId: string, currentStrikes: number) => void;
 }
 
-export function UserCard({ profile, role, onRoleChange, onAddStrike }: UserCardProps) {
+export const UserCard = memo(function UserCard({ profile, role, onRoleChange, onAddStrike }: UserCardProps) {
   const getBadgeStyle = () => ROLE_BADGE_STYLES[role] || '';
 
   return (
@@ -75,4 +76,4 @@ export function UserCard({ profile, role, onRoleChange, onAddStrike }: UserCardP
       </div>
     </div>
   );
-}
+});

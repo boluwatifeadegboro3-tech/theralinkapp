@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { Users, UserPlus, UserMinus, ExternalLink, AlertTriangle } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -37,7 +38,7 @@ const formatTime = (timeStr: string): string => {
   return `${displayHour}:${minutes} ${ampm}`;
 };
 
-export function CircleCard({
+export const CircleCard = memo(function CircleCard({
   circle,
   memberStatus,
   memberCount,
@@ -171,4 +172,4 @@ export function CircleCard({
       </CardContent>
     </Card>
   );
-}
+});

@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { Link } from 'react-router-dom';
 import { TrendingUp, TrendingDown, Minus, Brain, MessageCircle, Video, ChevronRight } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
@@ -12,7 +13,7 @@ interface ClientCardProps {
   onGeneratePrep: (clientId: string) => void;
 }
 
-export function ClientCard({ client, onChat, onVideo, onGeneratePrep }: ClientCardProps) {
+export const ClientCard = memo(function ClientCard({ client, onChat, onVideo, onGeneratePrep }: ClientCardProps) {
   const clientName = client.profile.nickname || 'Client';
   const therapistClientId = client.therapistClientId || client.id;
 
@@ -84,4 +85,4 @@ export function ClientCard({ client, onChat, onVideo, onGeneratePrep }: ClientCa
       </CardContent>
     </Card>
   );
-}
+});

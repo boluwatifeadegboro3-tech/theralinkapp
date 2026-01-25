@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { motion } from 'framer-motion';
 import { 
   Wind, Eye, Brain, ArrowLeftRight, Heart, MessageSquare,
@@ -36,7 +37,7 @@ interface SkillCardProps {
   compact?: boolean;
 }
 
-export function SkillCard({ 
+export const SkillCard = memo(function SkillCard({ 
   skill, 
   practiceCount = 0, 
   confidence,
@@ -122,4 +123,4 @@ export function SkillCard({
       </div>
     </motion.div>
   );
-}
+});
