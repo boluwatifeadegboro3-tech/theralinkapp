@@ -1,0 +1,85 @@
+import { Search } from 'lucide-react';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { RoleFilterBar } from './RoleFilterBar';
+import { UserCard } from './UserCard';
+import type { Profile, RoleFilter, RoleCounts } from './types';
+
+interface UsersTabProps {
+  profiles: Profile[];
+  filteredProfiles: Profile[];
+  searchTerm: string;
+  roleFilter: RoleFilter;
+  roleCounts: RoleCounts;
+  getUserRole: (userId: string) => string;
+  onSearchChange: (term: string) => void;
+  onFilterChange: (filter: RoleFilter) => void;
+  onRoleChange: (userId: string, newRole: string) => void;
+  onAddStrike: (userId: string, currentStrikes: number) => void;
+}
+
+export function UsersTab({
+  profiles,
+  filteredProfiles,
+  searchTerm,
+  roleFilter,
+  roleCounts,
+  getUserRole,
+  onSearchChange,
+  onFilterChange,
+  onRoleChange,
+  onAddStrike,
+}: UsersTabProps) {
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>User Management</CardTitle>
+        <CardDescription>
+          Manage user roles, subscriptions, and strikes.
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="space-y-4">
+        {/* Search and Filter */}
+        <div className="flex flex-col sm:flex-row gap-4">
+          <div className="relative flex-1">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+            <Input
+              placeholder="Search by email or nickname..."
+              value={searchTerm}
+              onChange={(e) => onSearchChange(e.target.value)}
+              className="pl-9"
+            />
+          </div>
+          <RoleFilterBar 
+            roleFilter={roleFilter}
+            roleCounts={roleCounts}
+            onFilterChange={onFilterChange}
+          />
+        </div>
+
+        {/* User count */}
+        <p className="text-sm text-muted-foreground">
+          Showing {filteredProfiles.length} of {profiles.length} users
+        </p>
+
+        {/* User list */}
+        <div className="space-y-3">
+          {filteredProfiles.map((profile) => (
+            <UserCard
+              key={profile.id}
+              profile={profile}
+              role={getUserRole(profile.id)}
+              onRoleChange={onRoleChange}
+              onAddStrike={onAddStrike}
+            />
+          ))}
+          {filteredProfiles.length === 0 && (
+            <p className="text-center text-muted-foreground py-8">
+              No users found matching your search.
+            </p>
+          )}
+        </div>
+      </CardContent>
+    </Card>
+  );
+}

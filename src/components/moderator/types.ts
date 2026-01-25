@@ -1,0 +1,37 @@
+export interface RiskFlag {
+  id: string;
+  user_id: string;
+  reason: string;
+  resolved: boolean;
+  created_at: string;
+}
+
+export interface ModerationLog {
+  id: string;
+  circle_id: string;
+  user_id: string;
+  incident_type: string;
+  notes: string;
+  created_at: string;
+}
+
+export interface CircleWithMembers {
+  id: string;
+  title: string;
+  topic: string;
+  member_count: number;
+  is_observing?: boolean;
+}
+
+export interface ProfileWithStrikes {
+  id: string;
+  nickname: string | null;
+  strikes_count: number;
+}
+
+export interface ModeratorStats {
+  activeFlags: number;
+  activeCircles: number;
+  recentLogs: number;
+  usersWithStrikes: number;
+}
