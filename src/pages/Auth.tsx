@@ -331,7 +331,8 @@ export default function Auth() {
     navigate('/get-help');
   };
 
-  if (authLoading) {
+  // Early return for loading or authenticated users - prevents flash of auth form
+  if (authLoading || (user && profile?.onboarding_completed && mode !== 'update-password')) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="animate-pulse text-muted-foreground">{t('loading', { ns: 'common' })}</div>
