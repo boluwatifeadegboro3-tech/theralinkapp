@@ -65,6 +65,20 @@ export function OrgMemberList({ members, isAdmin, organizationId, onRefresh }: O
         .update({ organization_id: null })
         .eq('id', confirmRemove.user_id);
 
+      // Decrement used_seats on the license
+      const { data: currentLicense } = await supabase
+        .from('organization_licenses')
+        .select('id, used_seats')
+        .eq('organization_id', organizationId)
+        .maybeSingle();
+
+      if (currentLicense && currentLicense.used_seats > 0) {
+        await supabase
+          .from('organization_licenses')
+          .update({ used_seats: currentLicense.used_seats - 1 })
+          .eq('id', currentLicense.id);
+      }
+
       toast({
         title: 'Member removed',
         description: 'The member has been removed from the organization.',
