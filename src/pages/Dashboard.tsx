@@ -9,7 +9,13 @@ import { useAuth } from '@/lib/auth';
 import { useSubscription } from '@/hooks/useSubscription';
 import { useDashboardData, calculateTodayCheckedIn, calculateLastCheckInDaysAgo, calculateWeeklyModuleStats } from '@/hooks/useDashboardData';
 
-import { TrendChart, ContinueTrackCard, TrackRecommendations, generateRecommendations, FavoritesSection, WeeklyProgressSummary, PatternInsights, UpcomingCircleSession, FocusAreas, AIInsightsPanel } from '@/components/dashboard';
+import { 
+  TrendChart, ContinueTrackCard, TrackRecommendations, generateRecommendations, 
+  FavoritesSection, WeeklyProgressSummary, PatternInsights, UpcomingCircleSession, 
+  FocusAreas, AIInsightsPanel,
+  TrendChartSkeleton, WeeklyProgressSkeleton, FocusAreasSkeleton, 
+  CheckInCardSkeleton, AIInsightsSkeleton, TracksCardSkeleton, CirclesCardSkeleton, ContinueTrackSkeleton
+} from '@/components/dashboard';
 import { useUserContext } from '@/hooks/useUserContext';
 import { DailySkillSuggestion } from '@/components/skills';
 import { WeeklyCheckinPrompt } from '@/components/outcomes';
@@ -36,7 +42,10 @@ export default function Dashboard() {
   const navigate = useNavigate();
   
   // Use batched dashboard data with React Query caching
-  const { data: dashboardData, isLoading: dataLoading } = useDashboardData();
+  const { data: dashboardData, isLoading: dataLoading, isFetching } = useDashboardData();
+  
+  // Show skeletons during initial load
+  const showSkeletons = dataLoading;
   
   // Extract data with defaults
   const checkIns = dashboardData?.checkIns || [];
@@ -371,41 +380,51 @@ export default function Dashboard() {
 
         {/* Weekly Summary, Focus Areas & AI Insights */}
         <div className="grid md:grid-cols-3 gap-4 mb-6">
-          <WeeklyProgressSummary 
-            checkIns={checkIns}
-            previousWeekCheckIns={previousWeekCheckIns}
-            modulesCompletedThisWeek={modulesCompletedThisWeek}
-            modulesCompletedLastWeek={modulesCompletedLastWeek}
-          />
-          <FocusAreas userContext={userContext} />
-          <div className="space-y-4">
-            {isPremium ? (
-              <AIInsightsPanel maxInsights={3} />
-            ) : (
-              <Card className="relative overflow-hidden">
-                <div className="blur-sm pointer-events-none opacity-60">
-                  <CardHeader>
-                    <CardTitle className="text-sm">AI Insights</CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-2">
-                    <div className="h-4 bg-muted rounded w-3/4"></div>
-                    <div className="h-4 bg-muted rounded w-1/2"></div>
-                  </CardContent>
-                </div>
-                <div className="absolute inset-0 flex items-center justify-center bg-background/60">
-                  <div className="text-center p-4">
-                    <Lock className="w-6 h-6 mx-auto mb-2 text-muted-foreground" />
-                    <p className="text-sm font-medium text-foreground">Premium Feature</p>
-                    <Link to="/profile">
-                      <Button size="sm" variant="hero" className="mt-2">
-                        Upgrade
-                      </Button>
-                    </Link>
-                  </div>
-                </div>
-              </Card>
-            )}
-          </div>
+          {showSkeletons ? (
+            <>
+              <WeeklyProgressSkeleton />
+              <FocusAreasSkeleton />
+              <AIInsightsSkeleton />
+            </>
+          ) : (
+            <>
+              <WeeklyProgressSummary 
+                checkIns={checkIns}
+                previousWeekCheckIns={previousWeekCheckIns}
+                modulesCompletedThisWeek={modulesCompletedThisWeek}
+                modulesCompletedLastWeek={modulesCompletedLastWeek}
+              />
+              <FocusAreas userContext={userContext} />
+              <div className="space-y-4">
+                {isPremium ? (
+                  <AIInsightsPanel maxInsights={3} />
+                ) : (
+                  <Card className="relative overflow-hidden">
+                    <div className="blur-sm pointer-events-none opacity-60">
+                      <CardHeader>
+                        <CardTitle className="text-sm">AI Insights</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-2">
+                        <div className="h-4 bg-muted rounded w-3/4"></div>
+                        <div className="h-4 bg-muted rounded w-1/2"></div>
+                      </CardContent>
+                    </div>
+                    <div className="absolute inset-0 flex items-center justify-center bg-background/60">
+                      <div className="text-center p-4">
+                        <Lock className="w-6 h-6 mx-auto mb-2 text-muted-foreground" />
+                        <p className="text-sm font-medium text-foreground">Premium Feature</p>
+                        <Link to="/profile">
+                          <Button size="sm" variant="hero" className="mt-2">
+                            Upgrade
+                          </Button>
+                        </Link>
+                      </div>
+                    </div>
+                  </Card>
+                )}
+              </div>
+            </>
+          )}
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -440,10 +459,14 @@ export default function Dashboard() {
 
           {/* 7-Day Trend Chart */}
           <div className="md:col-span-1 lg:col-span-2">
-            <TrendChart 
-              checkIns={checkIns} 
-              previousWeekCheckIns={previousWeekCheckIns}
-            />
+            {showSkeletons ? (
+              <TrendChartSkeleton />
+            ) : (
+              <TrendChart 
+                checkIns={checkIns} 
+                previousWeekCheckIns={previousWeekCheckIns}
+              />
+            )}
           </div>
 
           {/* Guided Tracks Card */}
