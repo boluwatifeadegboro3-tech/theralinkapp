@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { memo, useMemo, useState } from 'react';
 import { format, parseISO } from 'date-fns';
 import { TrendingUp, TrendingDown, Minus, Info } from 'lucide-react';
 import {
@@ -34,7 +34,7 @@ interface DayData {
   reflection?: string | null;
 }
 
-export function TrendChart({ checkIns, previousWeekCheckIns = [] }: TrendChartProps) {
+export const TrendChart = memo(function TrendChart({ checkIns, previousWeekCheckIns = [] }: TrendChartProps) {
   const [selectedDay, setSelectedDay] = useState<DayData | null>(null);
 
   // Process check-ins into chart data
@@ -278,4 +278,4 @@ export function TrendChart({ checkIns, previousWeekCheckIns = [] }: TrendChartPr
       </CardContent>
     </Card>
   );
-}
+});

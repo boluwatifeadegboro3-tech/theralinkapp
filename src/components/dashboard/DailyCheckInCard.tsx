@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { CheckCircle2 } from 'lucide-react';
@@ -9,7 +10,7 @@ interface DailyCheckInCardProps {
   hasRiskFlag: boolean;
 }
 
-export function DailyCheckInCard({ todayCheckedIn, hasRiskFlag }: DailyCheckInCardProps) {
+export const DailyCheckInCard = memo(function DailyCheckInCard({ todayCheckedIn, hasRiskFlag }: DailyCheckInCardProps) {
   const { t } = useTranslation('dashboard');
 
   return (
@@ -41,4 +42,4 @@ export function DailyCheckInCard({ todayCheckedIn, hasRiskFlag }: DailyCheckInCa
       </CardContent>
     </Card>
   );
-}
+});
