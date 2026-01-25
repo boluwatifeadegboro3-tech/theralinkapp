@@ -360,7 +360,15 @@ export default function Profile() {
                   You have professional access on this platform.
                 </CardDescription>
               </CardHeader>
-              <CardContent className="space-y-3">
+            <CardContent className="space-y-3">
+                {userRole === 'admin' && profile?.organization_id && (
+                  <Link to="/enterprise" className="block">
+                    <Button variant="outline" className="w-full justify-start">
+                      <Building2 className="h-4 w-4 mr-2" />
+                      Enterprise Portal
+                    </Button>
+                  </Link>
+                )}
                 {(userRole === 'therapist' || userRole === 'admin') && (
                   <Link to="/therapist" className="block">
                     <Button variant="outline" className="w-full justify-start">
