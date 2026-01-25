@@ -6,7 +6,6 @@ import { Button } from '@/components/ui/button';
 export interface TherapistData {
   id: string;
   nickname: string | null;
-  email: string;
   therapist_bio: string | null;
   therapist_specialties: string[] | null;
   therapist_hourly_rate: number | null;
@@ -23,7 +22,7 @@ interface TherapistCardProps {
 }
 
 export function TherapistCard({ therapist, onClick }: TherapistCardProps) {
-  const displayName = therapist.nickname || therapist.email.split('@')[0];
+  const displayName = therapist.nickname || 'Therapist';
   const specialties = therapist.therapist_specialties || [];
 
   return (

@@ -4,7 +4,6 @@ import { supabase } from '@/integrations/supabase/client';
 interface TherapistData {
   id: string;
   nickname: string | null;
-  email: string;
   therapist_bio: string | null;
   therapist_specialties: string[] | null;
   therapist_hourly_rate: number | null;
@@ -32,11 +31,10 @@ export function useTherapistMarketplace(options: UseTherapistMarketplaceOptions 
     setError(null);
 
     try {
-      // Build query
+      // Build query using secure view that excludes email
       let query = supabase
-        .from('profiles')
-        .select('id, nickname, email, therapist_bio, therapist_specialties, therapist_hourly_rate, therapist_available, therapist_verified, therapist_avatar_url')
-        .eq('therapist_available', true);
+        .from('therapist_profiles_public')
+        .select('id, nickname, therapist_bio, therapist_specialties, therapist_hourly_rate, therapist_available, therapist_verified, therapist_avatar_url');
 
       // Apply filters
       if (options.minPrice !== undefined && options.minPrice > 0) {

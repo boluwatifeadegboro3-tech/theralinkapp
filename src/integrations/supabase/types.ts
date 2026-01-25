@@ -2991,6 +2991,19 @@ export type Database = {
           timezone: string
         }[]
       }
+      get_marketplace_therapists: {
+        Args: never
+        Returns: {
+          id: string
+          nickname: string
+          therapist_available: boolean
+          therapist_avatar_url: string
+          therapist_bio: string
+          therapist_hourly_rate: number
+          therapist_specialties: string[]
+          therapist_verified: boolean
+        }[]
+      }
       get_profile_for_moderator: {
         Args: { p_moderator_id: string; p_user_id: string }
         Returns: {
