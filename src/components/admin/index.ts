@@ -5,3 +5,27 @@ export { VerificationRequestsTab } from './VerificationRequestsTab';
 export { CredentialReviewModal } from './CredentialReviewModal';
 export * from './charts';
 
+// Refactored components
+export { AdminHeader } from './AdminHeader';
+export { AdminStatsGrid } from './AdminStatsGrid';
+export { RoleFilterBar } from './RoleFilterBar';
+export { UserCard } from './UserCard';
+export { UsersTab } from './UsersTab';
+export { RiskFlagsTab } from './RiskFlagsTab';
+export { AgendasTab } from './AgendasTab';
+export { CirclesTab } from './CirclesTab';
+export { TracksTab } from './TracksTab';
+
+// Types
+export type {
+  Profile,
+  UserRole,
+  RiskFlag,
+  AgendaTemplate,
+  Circle,
+  Track,
+  TrackAssignment,
+  AdminStats,
+  RoleFilter,
+  RoleCounts,
+} from './types';
