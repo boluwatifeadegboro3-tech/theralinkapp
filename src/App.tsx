@@ -8,6 +8,7 @@ import { AuthProvider } from "@/lib/auth";
 import { ThemeProvider } from "next-themes";
 import { OfflineIndicator } from "@/components/OfflineIndicator";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
+import { SkipLink } from "@/components/SkipLink";
 
 // Lazy load pages for code splitting - reduces initial bundle size
 const Landing = lazy(() => import("./pages/Landing"));
@@ -49,6 +50,7 @@ const App = () => (
         <BrowserRouter>
           <AuthProvider>
             <TooltipProvider>
+              <SkipLink />
               <Toaster />
               <Sonner />
               <OfflineIndicator />

@@ -57,15 +57,18 @@ export function LessonCard({ number, title, content, exercise }: LessonCardProps
   const paragraphs = contentStr.split('\n\n').filter(p => p.trim());
 
   return (
-    <div className="space-y-4">
+    <article className="space-y-4" aria-labelledby={`lesson-${number}-title`}>
       {/* Lesson Header */}
       <div className="flex items-start justify-between gap-4">
         <div className="flex items-start gap-3">
-          <div className="flex-shrink-0 w-8 h-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-sm font-bold">
+          <div 
+            className="flex-shrink-0 w-8 h-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-sm font-bold"
+            aria-hidden="true"
+          >
             {number}
           </div>
-          <h3 className="text-lg font-semibold text-foreground leading-tight pt-1">
-            {title}
+          <h3 id={`lesson-${number}-title`} className="text-lg font-semibold text-foreground leading-tight pt-1">
+            <span className="sr-only">Lesson {number}: </span>{title}
           </h3>
         </div>
         <Button
@@ -74,13 +77,15 @@ export function LessonCard({ number, title, content, exercise }: LessonCardProps
           onClick={handleAudioToggle}
           disabled={isLoading}
           className="text-muted-foreground hover:text-primary flex-shrink-0"
+          aria-label={isLoading ? 'Loading audio' : isPlaying ? 'Pause audio' : 'Play audio for this lesson'}
+          aria-pressed={isPlaying}
         >
           {isLoading ? (
-            <Loader2 className="h-4 w-4 animate-spin" />
+            <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
           ) : isPlaying ? (
-            <Pause className="h-4 w-4" />
+            <Pause className="h-4 w-4" aria-hidden="true" />
           ) : (
-            <Volume2 className="h-4 w-4" />
+            <Volume2 className="h-4 w-4" aria-hidden="true" />
           )}
         </Button>
       </div>
@@ -126,6 +131,6 @@ export function LessonCard({ number, title, content, exercise }: LessonCardProps
           </div>
         </CardContent>
       </Card>
-    </div>
+    </article>
   );
 }

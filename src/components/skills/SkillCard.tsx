@@ -48,43 +48,53 @@ export const SkillCard = memo(function SkillCard({
 
   if (compact) {
     return (
-      <motion.div
+      <motion.article
         whileHover={{ scale: 1.02 }}
-        className="flex items-center gap-3 p-3 rounded-lg border border-border bg-card hover:bg-accent/50 transition-colors cursor-pointer"
+        className="flex items-center gap-3 p-3 rounded-lg border border-border bg-card hover:bg-accent/50 transition-colors cursor-pointer focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2"
         onClick={() => onPractice(skill)}
+        role="button"
+        tabIndex={0}
+        aria-label={`Practice ${skill.name}, ${skill.duration_minutes} minutes, ${skill.category} skill`}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            onPractice(skill);
+          }
+        }}
       >
         <div className={cn(
           "w-10 h-10 rounded-lg flex items-center justify-center",
           categoryColors[skill.category]
-        )}>
+        )} aria-hidden="true">
           <IconComponent className="w-5 h-5" />
         </div>
         <div className="flex-1 min-w-0">
           <p className="font-medium text-sm truncate">{skill.name}</p>
           <p className="text-xs text-muted-foreground">{skill.duration_minutes} min</p>
         </div>
-        <Button size="sm" variant="ghost" className="text-xs">
+        <Button size="sm" variant="ghost" className="text-xs" tabIndex={-1} aria-hidden="true">
           Practice
         </Button>
-      </motion.div>
+      </motion.article>
     );
   }
 
   return (
-    <motion.div
+    <motion.article
       whileHover={{ y: -2 }}
       className="flex flex-col p-4 rounded-xl border border-border bg-card"
+      aria-labelledby={`skill-${skill.id}-name`}
     >
       <div className="flex items-start gap-3 mb-3">
         <div className={cn(
           "w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0",
           categoryColors[skill.category]
-        )}>
+        )} aria-hidden="true">
           <IconComponent className="w-6 h-6" />
         </div>
         <div className="flex-1 min-w-0">
-          <h3 className="font-medium text-sm mb-1">{skill.name}</h3>
-          <div className="flex flex-wrap gap-1.5">
+          <h3 id={`skill-${skill.id}-name`} className="font-medium text-sm mb-1">{skill.name}</h3>
+          <div className="flex flex-wrap gap-1.5" aria-label={`${skill.category} skill, ${skill.difficulty} difficulty, ${skill.duration_minutes} minutes`}>
             <Badge variant="outline" className={cn("text-[10px] px-1.5 py-0", categoryColors[skill.category])}>
               {skill.category}
             </Badge>
@@ -103,7 +113,7 @@ export const SkillCard = memo(function SkillCard({
       </p>
 
       <div className="flex items-center justify-between mt-auto pt-2 border-t border-border">
-        <div className="flex items-center gap-3 text-xs text-muted-foreground">
+        <div className="flex items-center gap-3 text-xs text-muted-foreground" aria-live="polite">
           {practiceCount > 0 && (
             <span>Practiced {practiceCount}x</span>
           )}
@@ -117,10 +127,11 @@ export const SkillCard = memo(function SkillCard({
           size="sm" 
           onClick={() => onPractice(skill)}
           className="text-xs"
+          aria-label={`Practice ${skill.name}`}
         >
           Practice
         </Button>
       </div>
-    </motion.div>
+    </motion.article>
   );
 });

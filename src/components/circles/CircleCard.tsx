@@ -61,17 +61,21 @@ export const CircleCard = memo(function CircleCard({
   const spotsLeft = circle.max_size - memberCount;
 
   return (
-    <Card className={`${hasRiskFlag ? 'opacity-50' : ''}`}>
+    <Card 
+      className={`${hasRiskFlag ? 'opacity-50' : ''}`}
+      role="article"
+      aria-label={`${circle.title} ${circle.circle_label} circle`}
+    >
       <CardContent className="py-4">
         <div className="flex items-center justify-between flex-wrap gap-2">
           <div className="flex items-center gap-3">
             <div>
-              <p className="font-medium text-foreground">
+              <h3 className="font-medium text-foreground">
                 {circle.title} {circle.circle_label} — {circle.day_of_week !== null ? DAY_NAMES[circle.day_of_week] : ''} {circle.start_time ? formatTime(circle.start_time) : ''}
-              </p>
+              </h3>
               <div className="flex items-center gap-3 mt-1 text-sm text-muted-foreground">
-                <span className="flex items-center gap-1">
-                  <Users className="h-3 w-3" />
+                <span className="flex items-center gap-1" aria-label={`${memberCount} of ${circle.max_size} members`}>
+                  <Users className="h-3 w-3" aria-hidden="true" />
                   {memberCount}/{circle.max_size}
                 </span>
                 {isFull ? (
@@ -85,14 +89,19 @@ export const CircleCard = memo(function CircleCard({
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2" role="group" aria-label="Circle actions">
             {memberStatus === 'active' ? (
               <>
                 <Badge variant="default" className="mr-2">Member</Badge>
                 {meetingLink && (
-                  <a href={meetingLink} target="_blank" rel="noopener noreferrer">
+                  <a 
+                    href={meetingLink} 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    aria-label={`Join ${circle.title} meeting in new tab`}
+                  >
                     <Button variant="hero" size="sm">
-                      <ExternalLink className="h-4 w-4" />
+                      <ExternalLink className="h-4 w-4" aria-hidden="true" />
                       Join Meeting
                     </Button>
                   </a>
@@ -102,8 +111,9 @@ export const CircleCard = memo(function CircleCard({
                   size="sm"
                   onClick={onLeave}
                   disabled={loading}
+                  aria-label={`Leave ${circle.title} circle`}
                 >
-                  <UserMinus className="h-4 w-4" />
+                  <UserMinus className="h-4 w-4" aria-hidden="true" />
                   Leave
                 </Button>
                 <Dialog 
@@ -111,8 +121,8 @@ export const CircleCard = memo(function CircleCard({
                   onOpenChange={onReportDialogChange}
                 >
                   <DialogTrigger asChild>
-                    <Button variant="ghost" size="sm">
-                      <AlertTriangle className="h-4 w-4" />
+                    <Button variant="ghost" size="sm" aria-label="Report an issue with this circle">
+                      <AlertTriangle className="h-4 w-4" aria-hidden="true" />
                     </Button>
                   </DialogTrigger>
                   <DialogContent>
@@ -162,8 +172,9 @@ export const CircleCard = memo(function CircleCard({
                 onClick={onJoin}
                 disabled={loading || hasRiskFlag || (hasActiveCircle && !isFull)}
                 variant={isFull ? 'outline' : 'default'}
+                aria-label={isFull ? `Join waitlist for ${circle.title}` : `Join ${circle.title} circle`}
               >
-                <UserPlus className="h-4 w-4" />
+                <UserPlus className="h-4 w-4" aria-hidden="true" />
                 {isFull ? 'Join Waitlist' : 'Join'}
               </Button>
             )}

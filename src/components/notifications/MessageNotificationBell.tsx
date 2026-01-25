@@ -34,16 +34,27 @@ export function MessageNotificationBell() {
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <Button variant="ghost" size="icon" className="relative">
-          <Bell className="h-5 w-5" />
+        <Button 
+          variant="ghost" 
+          size="icon" 
+          className="relative"
+          aria-label={unreadCount > 0 ? `Notifications, ${unreadCount} unread` : 'Notifications'}
+          aria-haspopup="true"
+          aria-expanded={open}
+        >
+          <Bell className="h-5 w-5" aria-hidden="true" />
           {unreadCount > 0 && (
             <Badge 
               variant="destructive" 
               className="absolute -top-1 -right-1 h-5 w-5 flex items-center justify-center p-0 text-xs"
+              aria-hidden="true"
             >
               {unreadCount > 9 ? '9+' : unreadCount}
             </Badge>
           )}
+          <span className="sr-only">
+            {unreadCount > 0 ? `${unreadCount} unread notifications` : 'No new notifications'}
+          </span>
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-80 p-0" align="end">
@@ -62,49 +73,52 @@ export function MessageNotificationBell() {
           )}
         </div>
 
-        <ScrollArea className="h-[300px]">
+        <ScrollArea className="h-[300px]" aria-label="Notification list">
           {loading ? (
-            <div className="flex items-center justify-center p-6">
-              <Loader2 className="w-5 h-5 animate-spin text-muted-foreground" />
+            <div className="flex items-center justify-center p-6" role="status" aria-live="polite">
+              <Loader2 className="w-5 h-5 animate-spin text-muted-foreground" aria-hidden="true" />
+              <span className="sr-only">Loading notifications</span>
             </div>
           ) : notifications.length === 0 ? (
-            <div className="flex flex-col items-center justify-center p-6 text-center">
-              <Bell className="w-8 h-8 text-muted-foreground mb-2" />
+            <div className="flex flex-col items-center justify-center p-6 text-center" role="status">
+              <Bell className="w-8 h-8 text-muted-foreground mb-2" aria-hidden="true" />
               <p className="text-sm text-muted-foreground">No notifications yet</p>
             </div>
           ) : (
-            <div className="divide-y">
+            <ul className="divide-y" role="list" aria-label="Notifications">
               {notifications.map((notification) => (
-                <button
-                  key={notification.id}
-                  onClick={() => handleNotificationClick(notification)}
-                  className={`w-full p-3 text-left hover:bg-muted/50 transition-colors flex items-start gap-3 ${
-                    !notification.read_at ? 'bg-primary/5' : ''
-                  }`}
-                >
-                  <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${
-                    notification.message_type === 'therapist_client' 
-                      ? 'bg-primary/10 text-primary' 
-                      : 'bg-muted text-muted-foreground'
-                  }`}>
-                    <MessageCircle className="w-4 h-4" />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <p className="text-sm font-medium truncate">
-                      {notification.message_type === 'therapist_client' 
-                        ? 'New message' 
-                        : 'Notification'}
-                    </p>
-                    <p className="text-xs text-muted-foreground">
-                      {formatDistanceToNow(new Date(notification.created_at), { addSuffix: true })}
-                    </p>
-                  </div>
-                  {!notification.read_at && (
-                    <div className="w-2 h-2 rounded-full bg-primary shrink-0 mt-2" />
-                  )}
-                </button>
+                <li key={notification.id}>
+                  <button
+                    onClick={() => handleNotificationClick(notification)}
+                    className={`w-full p-3 text-left hover:bg-muted/50 transition-colors flex items-start gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring ${
+                      !notification.read_at ? 'bg-primary/5' : ''
+                    }`}
+                    aria-label={`${notification.message_type === 'therapist_client' ? 'New message' : 'Notification'}, ${formatDistanceToNow(new Date(notification.created_at), { addSuffix: true })}${!notification.read_at ? ', unread' : ''}`}
+                  >
+                    <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${
+                      notification.message_type === 'therapist_client' 
+                        ? 'bg-primary/10 text-primary' 
+                        : 'bg-muted text-muted-foreground'
+                    }`} aria-hidden="true">
+                      <MessageCircle className="w-4 h-4" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-sm font-medium truncate">
+                        {notification.message_type === 'therapist_client' 
+                          ? 'New message' 
+                          : 'Notification'}
+                      </p>
+                      <p className="text-xs text-muted-foreground">
+                        {formatDistanceToNow(new Date(notification.created_at), { addSuffix: true })}
+                      </p>
+                    </div>
+                    {!notification.read_at && (
+                      <div className="w-2 h-2 rounded-full bg-primary shrink-0 mt-2" aria-hidden="true" />
+                    )}
+                  </button>
+                </li>
               ))}
-            </div>
+            </ul>
           )}
         </ScrollArea>
       </PopoverContent>
