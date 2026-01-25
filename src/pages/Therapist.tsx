@@ -278,7 +278,7 @@ export default function Therapist() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-background pb-20 md:pb-0">
+    <div className="min-h-screen flex flex-col bg-background pb-28 md:pb-0">
       <TherapistHeader />
 
       <main className="flex-1 container mx-auto px-4 py-8">

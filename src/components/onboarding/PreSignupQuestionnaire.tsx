@@ -304,7 +304,7 @@ export function PreSignupQuestionnaire({ onComplete, onGetHelp }: PreSignupQuest
                   <button
                     key={option.value}
                     onClick={() => handleOptionToggle(option.value)}
-                    className={`w-full p-4 rounded-xl text-left transition-all ${
+                    className={`w-full p-4 min-h-[56px] rounded-xl text-left transition-all active:scale-[0.98] ${
                       isOptionSelected(option.value)
                         ? 'bg-primary/10 border-2 border-primary text-foreground'
                         : 'bg-card border-2 border-border hover:border-primary/50 text-foreground'
@@ -317,7 +317,7 @@ export function PreSignupQuestionnaire({ onComplete, onGetHelp }: PreSignupQuest
                 {/* Something else option */}
                 <button
                   onClick={() => toggleCustomInput(currentQuestion.id)}
-                  className={`w-full p-4 rounded-xl text-left transition-all border-2 border-dashed ${
+                  className={`w-full p-4 min-h-[56px] rounded-xl text-left transition-all active:scale-[0.98] border-2 border-dashed ${
                     showCustomInput[currentQuestion.id]
                       ? 'border-primary bg-primary/5 text-foreground'
                       : 'border-border hover:border-primary/50 text-muted-foreground'

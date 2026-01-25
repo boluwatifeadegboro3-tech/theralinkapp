@@ -53,13 +53,13 @@ export function MobileBottomNav() {
 
   return (
     <nav className="fixed bottom-0 left-0 right-0 z-50 bg-card/95 backdrop-blur-sm border-t border-border safe-area-pb">
-      <div className="flex items-center justify-around py-2">
+      <div className="flex items-center justify-around py-3">
         {navItems.map(({ to, icon: Icon, label }) => (
           <NavLink
             key={to}
             to={to}
             className={({ isActive }) =>
-              `flex flex-col items-center gap-1 px-3 py-2 rounded-lg transition-colors ${
+              `flex flex-col items-center gap-1 min-w-[64px] min-h-[48px] px-3 py-2 rounded-lg transition-all active:scale-95 ${
                 isActive
                   ? 'text-primary'
                   : 'text-muted-foreground hover:text-foreground'
@@ -68,10 +68,10 @@ export function MobileBottomNav() {
           >
             {({ isActive }) => (
               <>
-                <div className={`p-1.5 rounded-full transition-colors ${isActive ? 'bg-primary/10' : ''}`}>
+                <div className={`p-2 rounded-full transition-colors ${isActive ? 'bg-primary/10' : ''}`}>
                   <Icon className="h-5 w-5" />
                 </div>
-                <span className="text-xs font-medium">{label}</span>
+                <span className="text-[11px] font-medium">{label}</span>
               </>
             )}
           </NavLink>

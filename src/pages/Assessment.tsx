@@ -58,7 +58,7 @@ export default function Assessment() {
   // History view
   if (isHistoryView) {
     return (
-      <div className="min-h-screen bg-gradient-to-b from-background to-muted/20 pb-20 md:pb-8">
+      <div className="min-h-screen bg-gradient-to-b from-background to-muted/20 pb-28 md:pb-8">
         <header className="sticky top-0 z-50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b">
           <div className="container mx-auto px-4 h-16 flex items-center justify-between">
             <div className="flex items-center gap-4">
@@ -85,7 +85,7 @@ export default function Assessment() {
   // Invalid type
   if (!assessmentType) {
     return (
-      <div className="min-h-screen bg-gradient-to-b from-background to-muted/20 pb-20 md:pb-8">
+      <div className="min-h-screen bg-gradient-to-b from-background to-muted/20 pb-28 md:pb-8">
         <header className="sticky top-0 z-50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b">
           <div className="container mx-auto px-4 h-16 flex items-center justify-between">
             <div className="flex items-center gap-4">
@@ -188,7 +188,7 @@ export default function Assessment() {
   const isWho5 = assessmentType === 'who5';
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-background to-muted/20 pb-20 md:pb-8">
+    <div className="min-h-screen bg-gradient-to-b from-background to-muted/20 pb-28 md:pb-8">
       <header className="sticky top-0 z-50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b">
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">
           <div className="flex items-center gap-4">
