@@ -223,7 +223,8 @@ export default function Landing() {
 
   const slideNames = ['Welcome', 'The Problem', 'What We Are', "What We're Not", 'How It Works', '12 Tracks', "Who It's For", 'Get Started'];
 
-  if (loading) {
+  // Early return for authenticated users - prevents flash of landing page
+  if (loading || user) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="animate-pulse text-muted-foreground">Loading...</div>
