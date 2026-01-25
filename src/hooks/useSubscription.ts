@@ -26,32 +26,36 @@ export function useSubscription() {
   const [error, setError] = useState<string | null>(null);
   const [isAdmin, setIsAdmin] = useState(false);
 
-  // Check if user has admin role
+  // Check if user has admin role - prioritize auth context to avoid redundant queries
   useEffect(() => {
-    const checkAdminRole = async () => {
-      if (!user) {
-        setIsAdmin(false);
-        return;
-      }
+    if (!user) {
+      setIsAdmin(false);
+      return;
+    }
 
-      // First check userRole from auth context
-      if (userRole === 'admin') {
-        setIsAdmin(true);
-        return;
-      }
+    // Trust userRole from auth context if it's populated
+    if (userRole === 'admin') {
+      setIsAdmin(true);
+      return;
+    }
 
-      // Also check user_roles table directly for admin role
-      const { data } = await supabase
-        .from('user_roles')
-        .select('role')
-        .eq('user_id', user.id)
-        .eq('role', 'admin')
-        .maybeSingle();
+    // Only fallback to database check if userRole is null/undefined
+    // (handles edge case during initial auth load)
+    if (userRole === null || userRole === undefined) {
+      const checkAdminRole = async () => {
+        const { data } = await supabase
+          .from('user_roles')
+          .select('role')
+          .eq('user_id', user.id)
+          .eq('role', 'admin')
+          .maybeSingle();
 
-      setIsAdmin(!!data);
-    };
-
-    checkAdminRole();
+        setIsAdmin(!!data);
+      };
+      checkAdminRole();
+    } else {
+      setIsAdmin(false);
+    }
   }, [user, userRole]);
 
   const checkSubscription = useCallback(async () => {
