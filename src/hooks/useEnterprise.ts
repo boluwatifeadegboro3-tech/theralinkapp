@@ -60,6 +60,7 @@ export function useEnterprise() {
   const [license, setLicense] = useState<OrganizationLicense | null>(null);
   const [analytics, setAnalytics] = useState<OrgAnalytics | null>(null);
   const [loading, setLoading] = useState(true);
+  const [userOrgLoading, setUserOrgLoading] = useState(true);
   const [isOrgAdmin, setIsOrgAdmin] = useState(false);
   const [userOrgId, setUserOrgId] = useState<string | null>(null);
   const [forceRefresh, setForceRefresh] = useState(0);
@@ -67,19 +68,51 @@ export function useEnterprise() {
   // Fetch user's organization_id from profile
   useEffect(() => {
     async function fetchUserOrg() {
-      if (!user) return;
-      const { data } = await supabase
-        .from('profiles')
-        .select('organization_id')
-        .eq('id', user.id)
-        .single();
-      setUserOrgId(data?.organization_id || null);
+      if (!user) {
+        setUserOrgId(null);
+        setUserOrgLoading(false);
+        return;
+      }
+
+      setUserOrgLoading(true);
+      try {
+        const { data, error } = await supabase
+          .from('profiles')
+          .select('organization_id')
+          .eq('id', user.id)
+          .single();
+
+        if (error) {
+          console.error('Error fetching user organization:', error);
+          setUserOrgId(null);
+          return;
+        }
+
+        setUserOrgId(data?.organization_id || null);
+      } finally {
+        setUserOrgLoading(false);
+      }
     }
     fetchUserOrg();
   }, [user, forceRefresh]);
 
   const fetchData = useCallback(async () => {
-    if (!user || !userOrgId) {
+    // IMPORTANT: Don't mark the enterprise portal as "not loading" until we've
+    // actually finished checking whether the user has an organization.
+    // Otherwise Enterprise.tsx can redirect to /enterprise/setup prematurely,
+    // while EnterpriseSetup.tsx redirects back to /enterprise, causing a
+    // rapid replaceState loop and a browser SecurityError.
+    if (!user) {
+      setLoading(false);
+      return;
+    }
+
+    if (userOrgLoading) {
+      setLoading(true);
+      return;
+    }
+
+    if (!userOrgId) {
       setLoading(false);
       return;
     }
@@ -153,7 +186,7 @@ export function useEnterprise() {
     } finally {
       setLoading(false);
     }
-  }, [user, userOrgId]);
+  }, [user, userOrgId, userOrgLoading]);
 
   const calculateAnalytics = async (memberIds: string[]) => {
     const sevenDaysAgo = new Date();
