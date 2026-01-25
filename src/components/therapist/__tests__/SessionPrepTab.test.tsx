@@ -12,7 +12,7 @@ describe("SessionPrepTab", () => {
     { id: "2", client_user_id: "u2", status: "active", therapistClientId: "tc2", connected_at: null, invited_at: "2024-01-01", profile: { nickname: "Jane Smith" } },
   ];
 
-  it("shows empty state when no clients", () => {
+  it("shows select placeholder when no clients", () => {
     render(
       <SessionPrepTab
         activeClients={[]}
@@ -23,7 +23,8 @@ describe("SessionPrepTab", () => {
         isLoading={false}
       />
     );
-    expect(screen.getByText(/No active clients/i)).toBeInTheDocument();
+    expect(screen.getByText(/Select a client/i)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Generate/i })).toBeDisabled();
   });
 
   it("renders client selector when clients available", () => {

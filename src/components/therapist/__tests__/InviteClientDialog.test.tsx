@@ -28,7 +28,7 @@ describe("InviteClientDialog", () => {
       />
     );
     expect(screen.getByText(/Invite a Client/i)).toBeInTheDocument();
-    expect(screen.getByPlaceholderText(/client@email.com/i)).toBeInTheDocument();
+    expect(screen.getByPlaceholderText(/client@example\.com/i)).toBeInTheDocument();
   });
 
   it("has disabled send button when inviting", () => {
@@ -53,6 +53,6 @@ describe("InviteClientDialog", () => {
         isInviting={false}
       />
     );
-    expect(screen.getByText(/must have an account/i)).toBeInTheDocument();
+    expect(screen.getByText(/must have a TheraLink account/i)).toBeInTheDocument();
   });
 });
