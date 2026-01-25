@@ -1,0 +1,79 @@
+import { 
+  TrendChart, 
+  TrendChartSkeleton 
+} from '@/components/dashboard';
+import { AchievementsList } from '@/components/achievements/AchievementsList';
+import { DailyCheckInCard } from './DailyCheckInCard';
+import { GuidedTracksCard } from './GuidedTracksCard';
+import { PeerCirclesCard } from './PeerCirclesCard';
+import type { TrackRecommendation } from './TrackRecommendations';
+
+interface CheckIn {
+  id: string;
+  mood_int: number;
+  stress_int: number;
+  created_at: string | null;
+  feeling_tags?: string[] | null;
+}
+
+interface Track {
+  id: string;
+  name: string;
+}
+
+interface DashboardMainGridProps {
+  showSkeletons: boolean;
+  todayCheckedIn: boolean;
+  hasRiskFlag: boolean;
+  checkIns: CheckIn[];
+  previousWeekCheckIns: CheckIn[];
+  isPremium: boolean;
+  recommendations: TrackRecommendation[];
+  tracks: Track[];
+}
+
+export function DashboardMainGrid({
+  showSkeletons,
+  todayCheckedIn,
+  hasRiskFlag,
+  checkIns,
+  previousWeekCheckIns,
+  isPremium,
+  recommendations,
+  tracks,
+}: DashboardMainGridProps) {
+  return (
+    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {/* Daily Check-in Card */}
+      <DailyCheckInCard todayCheckedIn={todayCheckedIn} hasRiskFlag={hasRiskFlag} />
+
+      {/* 7-Day Trend Chart */}
+      <div className="md:col-span-1 lg:col-span-2">
+        {showSkeletons ? (
+          <TrendChartSkeleton />
+        ) : (
+          <TrendChart 
+            checkIns={checkIns} 
+            previousWeekCheckIns={previousWeekCheckIns}
+          />
+        )}
+      </div>
+
+      {/* Guided Tracks Card */}
+      <GuidedTracksCard 
+        isPremium={isPremium} 
+        recommendations={recommendations} 
+        tracks={tracks} 
+        hasRiskFlag={hasRiskFlag} 
+      />
+
+      {/* Peer Circles Card */}
+      <PeerCirclesCard isPremium={isPremium} hasRiskFlag={hasRiskFlag} />
+
+      {/* Achievements Section */}
+      <div className="md:col-span-2 lg:col-span-3">
+        <AchievementsList showAll={false} maxItems={6} />
+      </div>
+    </div>
+  );
+}
