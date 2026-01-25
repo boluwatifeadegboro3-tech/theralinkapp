@@ -93,12 +93,12 @@ describe("Profile Page", () => {
     expect(screen.getByText("Loading...")).toBeInTheDocument();
   });
 
-  it("displays user email in profile section", async () => {
+  it("displays subscription section", async () => {
     render(<Profile />, { initialEntries: ["/profile"] });
 
     await waitFor(() => {
-      // Email appears in Profile section as muted text
-      expect(screen.getByText("Profile")).toBeInTheDocument();
+      // Profile page shows subscription section
+      expect(screen.getByText(/manage your theralink subscription/i)).toBeInTheDocument();
     });
   });
 
