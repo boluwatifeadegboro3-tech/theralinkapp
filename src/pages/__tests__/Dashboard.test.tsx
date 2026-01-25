@@ -34,6 +34,10 @@ vi.mock("@/hooks/useUserContext", () => ({
     moodTrend: "stable",
     completedTracks: [],
     favoriteModules: [],
+    primaryGoals: [],
+    primaryStruggles: [],
+    recommendedFocus: null,
+    strengthAreas: [],
   }),
 }));
 
