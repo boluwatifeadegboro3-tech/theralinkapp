@@ -3,7 +3,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { createBrowserRouter, RouterProvider, Outlet } from "react-router-dom";
 import { AuthProvider } from "@/lib/auth";
 import { ThemeProvider } from "next-themes";
 import { OfflineIndicator } from "@/components/OfflineIndicator";
@@ -43,47 +43,65 @@ const PageLoader = () => (
   </div>
 );
 
+// Root layout component with providers
+const RootLayout = () => (
+  <AuthProvider>
+    <TooltipProvider>
+      <SkipLink />
+      <Toaster />
+      <Sonner />
+      <OfflineIndicator />
+      <Suspense fallback={<PageLoader />}>
+        <Outlet />
+      </Suspense>
+    </TooltipProvider>
+  </AuthProvider>
+);
+
+// Create router with v7 future flags enabled
+const router = createBrowserRouter(
+  [
+    {
+      element: <RootLayout />,
+      children: [
+        { path: "/", element: <Landing /> },
+        { path: "/auth", element: <Auth /> },
+        { path: "/onboarding", element: <Onboarding /> },
+        { path: "/questionnaire", element: <PreAuthQuestionnaire /> },
+        { path: "/dashboard", element: <Dashboard /> },
+        { path: "/check-in", element: <CheckIn /> },
+        { path: "/tracks", element: <Tracks /> },
+        { path: "/circles", element: <Circles /> },
+        { path: "/get-help", element: <GetHelp /> },
+        { path: "/profile", element: <Profile /> },
+        { path: "/moderator", element: <Moderator /> },
+        { path: "/admin", element: <Admin /> },
+        { path: "/emergency-calm", element: <EmergencyCalm /> },
+        { path: "/support-chat", element: <SupportChat /> },
+        { path: "/skill-library", element: <SkillLibrary /> },
+        { path: "/therapist", element: <Therapist /> },
+        { path: "/therapist/client/:clientId", element: <TherapistClient /> },
+        { path: "/therapists", element: <TherapistMarketplace /> },
+        { path: "/enterprise", element: <Enterprise /> },
+        { path: "/enterprise/setup", element: <EnterpriseSetup /> },
+        { path: "/assessment/:type", element: <Assessment /> },
+        { path: "/assessment", element: <Assessment /> },
+        { path: "*", element: <NotFound /> },
+      ],
+    },
+  ],
+  {
+    future: {
+      v7_relativeSplatPath: true,
+    },
+  }
+);
+
 const App = () => (
   <ErrorBoundary>
     <QueryClientProvider client={queryClient}>
       <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
-        <BrowserRouter>
-          <AuthProvider>
-            <TooltipProvider>
-              <SkipLink />
-              <Toaster />
-              <Sonner />
-              <OfflineIndicator />
-              <Suspense fallback={<PageLoader />}>
-                <Routes>
-                  <Route path="/" element={<Landing />} />
-                  <Route path="/auth" element={<Auth />} />
-                  <Route path="/onboarding" element={<Onboarding />} />
-                  <Route path="/questionnaire" element={<PreAuthQuestionnaire />} />
-                  <Route path="/dashboard" element={<Dashboard />} />
-                  <Route path="/check-in" element={<CheckIn />} />
-                  <Route path="/tracks" element={<Tracks />} />
-                  <Route path="/circles" element={<Circles />} />
-                  <Route path="/get-help" element={<GetHelp />} />
-                  <Route path="/profile" element={<Profile />} />
-                  <Route path="/moderator" element={<Moderator />} />
-                  <Route path="/admin" element={<Admin />} />
-                  <Route path="/emergency-calm" element={<EmergencyCalm />} />
-                  <Route path="/support-chat" element={<SupportChat />} />
-                  <Route path="/skill-library" element={<SkillLibrary />} />
-                  <Route path="/therapist" element={<Therapist />} />
-                  <Route path="/therapist/client/:clientId" element={<TherapistClient />} />
-                  <Route path="/therapists" element={<TherapistMarketplace />} />
-                  <Route path="/enterprise" element={<Enterprise />} />
-                  <Route path="/enterprise/setup" element={<EnterpriseSetup />} />
-                  <Route path="/assessment/:type" element={<Assessment />} />
-                  <Route path="/assessment" element={<Assessment />} />
-                  <Route path="*" element={<NotFound />} />
-                </Routes>
-              </Suspense>
-            </TooltipProvider>
-          </AuthProvider>
-        </BrowserRouter>
+        <RouterProvider router={router} />
       </ThemeProvider>
     </QueryClientProvider>
   </ErrorBoundary>

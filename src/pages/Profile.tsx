@@ -3,7 +3,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import { ArrowLeft, Save, Shield, Users, Crown, Stethoscope, Heart, Building2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
@@ -221,103 +221,49 @@ export default function Profile() {
           {/* Referral Section */}
           <ReferralCard />
 
-          <Accordion type="multiple" defaultValue={['goals', 'profile', 'location']} className="space-y-4">
+          <div className="space-y-4">
             {/* Goals Section - First */}
-            <AccordionItem value="goals" className="border-none">
-              <AccordionTrigger className="hover:no-underline p-0 [&>svg]:hidden">
-                <div className="w-full">
-                  <GoalSettings 
-                    userId={user.id}
-                    currentGoals={currentGoals}
-                    onGoalsUpdate={(goals) => {
-                      setCurrentGoals(goals);
-                      refreshProfile();
-                    }}
-                  />
-                </div>
-              </AccordionTrigger>
-            </AccordionItem>
+            <GoalSettings 
+              userId={user.id}
+              currentGoals={currentGoals}
+              onGoalsUpdate={(goals) => {
+                setCurrentGoals(goals);
+                refreshProfile();
+              }}
+            />
 
-            <AccordionItem value="profile" className="border-none">
-              <AccordionTrigger className="hover:no-underline p-0 [&>svg]:hidden">
-                <div className="w-full">
-                  <ProfileSection
-                    profile={{ email: profile.email, nickname: profile.nickname, created_at: profile.created_at }}
-                    nickname={nickname}
-                    onNicknameChange={(value) => { setNickname(value); setHasChanges(true); }}
-                    userId={user.id}
-                  />
-                </div>
-              </AccordionTrigger>
-            </AccordionItem>
+            <ProfileSection
+              profile={{ email: profile.email, nickname: profile.nickname, created_at: profile.created_at }}
+              nickname={nickname}
+              onNicknameChange={(value) => { setNickname(value); setHasChanges(true); }}
+              userId={user.id}
+            />
 
-            <AccordionItem value="location" className="border-none">
-              <AccordionTrigger className="hover:no-underline p-0 [&>svg]:hidden">
-                <div className="w-full">
-                  <LocationSection
-                    country={country}
-                    timezone={timezone}
-                    onCountryChange={(value) => { setCountry(value); setHasChanges(true); }}
-                    onTimezoneChange={(value) => { setTimezone(value); setHasChanges(true); }}
-                  />
-                </div>
-              </AccordionTrigger>
-            </AccordionItem>
+            <LocationSection
+              country={country}
+              timezone={timezone}
+              onCountryChange={(value) => { setCountry(value); setHasChanges(true); }}
+              onTimezoneChange={(value) => { setTimezone(value); setHasChanges(true); }}
+            />
 
-            <AccordionItem value="notifications" className="border-none">
-              <AccordionTrigger className="hover:no-underline p-0 [&>svg]:hidden">
-                <div className="w-full">
-                  <NotificationSettings
-                    preferences={preferences}
-                    onPreferenceChange={(key, value) => handlePreferenceChange(key, value)}
-                  />
-                </div>
-              </AccordionTrigger>
-            </AccordionItem>
+            <NotificationSettings
+              preferences={preferences}
+              onPreferenceChange={(key, value) => handlePreferenceChange(key, value)}
+            />
 
-            <AccordionItem value="appearance" className="border-none">
-              <AccordionTrigger className="hover:no-underline p-0 [&>svg]:hidden">
-                <div className="w-full">
-                  <AppearanceSettings
-                    theme={preferences.theme}
-                    onThemeChange={(value) => handlePreferenceChange('theme', value)}
-                  />
-                </div>
-              </AccordionTrigger>
-            </AccordionItem>
+            <AppearanceSettings
+              theme={preferences.theme}
+              onThemeChange={(value) => handlePreferenceChange('theme', value)}
+            />
 
-            <AccordionItem value="language" className="border-none">
-              <AccordionTrigger className="hover:no-underline p-0 [&>svg]:hidden">
-                <div className="w-full">
-                  <LanguageSettings />
-                </div>
-              </AccordionTrigger>
-            </AccordionItem>
+            <LanguageSettings />
 
-            <AccordionItem value="circles" className="border-none">
-              <AccordionTrigger className="hover:no-underline p-0 [&>svg]:hidden">
-                <div className="w-full">
-                  <CircleMemberships userId={user.id} />
-                </div>
-              </AccordionTrigger>
-            </AccordionItem>
+            <CircleMemberships userId={user.id} />
 
-            <AccordionItem value="privacy" className="border-none">
-              <AccordionTrigger className="hover:no-underline p-0 [&>svg]:hidden">
-                <div className="w-full">
-                  <PrivacySettings userId={user.id} userEmail={profile.email} />
-                </div>
-              </AccordionTrigger>
-            </AccordionItem>
+            <PrivacySettings userId={user.id} userEmail={profile.email} />
 
-            <AccordionItem value="security" className="border-none">
-              <AccordionTrigger className="hover:no-underline p-0 [&>svg]:hidden">
-                <div className="w-full">
-                  <SecuritySettings />
-                </div>
-              </AccordionTrigger>
-            </AccordionItem>
-          </Accordion>
+            <SecuritySettings />
+          </div>
 
           {/* More Features Section */}
           <Card>

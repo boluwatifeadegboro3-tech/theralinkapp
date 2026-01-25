@@ -1,7 +1,7 @@
 import React, { ReactElement, ReactNode } from "react";
 import { render, RenderOptions, cleanup, renderHook as rtlRenderHook, act, RenderHookOptions } from "@testing-library/react";
 import { screen, fireEvent, waitFor, within } from "@testing-library/react";
-import { BrowserRouter, MemoryRouter } from "react-router-dom";
+import { createMemoryRouter, RouterProvider } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { vi } from "vitest";
 
@@ -37,19 +37,23 @@ export const mockAuthContext = {
   refreshProfile: vi.fn().mockResolvedValue(undefined),
 };
 
-// Wrapper with all providers
+// Wrapper with all providers using createMemoryRouter with v7 future flags
 function AllTheProviders({ children, initialEntries }: AllTheProvidersProps) {
   const queryClient = createTestQueryClient();
   
-  const Router = initialEntries ? 
-    ({ children }: { children: ReactNode }) => (
-      <MemoryRouter initialEntries={initialEntries}>{children}</MemoryRouter>
-    ) : 
-    BrowserRouter;
+  const router = createMemoryRouter(
+    [{ path: "*", element: children }],
+    {
+      initialEntries: initialEntries || ["/"],
+      future: {
+        v7_relativeSplatPath: true,
+      },
+    }
+  );
 
   return (
     <QueryClientProvider client={queryClient}>
-      <Router>{children}</Router>
+      <RouterProvider router={router} />
     </QueryClientProvider>
   );
 }
@@ -75,7 +79,7 @@ const customRender = (
   });
 };
 
-// Custom renderHook function with providers
+// Custom renderHook function with providers using v7 future flags
 function renderHook<Result, Props>(
   renderCallback: (initialProps: Props) => Result,
   options?: Omit<RenderHookOptions<Props>, 'wrapper'> & { initialEntries?: string[] }
@@ -84,15 +88,19 @@ function renderHook<Result, Props>(
   
   const Wrapper = ({ children }: { children: ReactNode }) => {
     const queryClient = createTestQueryClient();
-    const Router = initialEntries ? 
-      ({ children: c }: { children: ReactNode }) => (
-        <MemoryRouter initialEntries={initialEntries}>{c}</MemoryRouter>
-      ) : 
-      BrowserRouter;
+    const router = createMemoryRouter(
+      [{ path: "*", element: children }],
+      {
+        initialEntries: initialEntries || ["/"],
+        future: {
+          v7_relativeSplatPath: true,
+        },
+      }
+    );
       
     return (
       <QueryClientProvider client={queryClient}>
-        <Router>{children}</Router>
+        <RouterProvider router={router} />
       </QueryClientProvider>
     );
   };
