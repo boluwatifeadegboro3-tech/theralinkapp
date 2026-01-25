@@ -275,6 +275,23 @@ export default function EnterpriseSetup() {
         throw new Error('This invite code has no uses remaining');
       }
 
+      // Check seat availability BEFORE joining
+      const { data: license, error: licenseError } = await supabase
+        .from('organization_licenses')
+        .select('id, seat_count, used_seats')
+        .eq('organization_id', invite.organization_id)
+        .maybeSingle();
+
+      if (licenseError) throw licenseError;
+
+      if (!license) {
+        throw new Error('This organization does not have a valid license');
+      }
+
+      if (license.used_seats >= license.seat_count) {
+        throw new Error('This organization has no available seats. Please contact the administrator.');
+      }
+
       // Add user as member
       const { error: memberError } = await supabase
         .from('organization_members')
@@ -300,19 +317,11 @@ export default function EnterpriseSetup() {
           .eq('code', inviteCode.trim().toUpperCase());
       }
 
-      // Update license seat count - fetch current and increment
-      const { data: currentLicense } = await supabase
+      // Increment used_seats on the license
+      await supabase
         .from('organization_licenses')
-        .select('id, used_seats')
-        .eq('organization_id', invite.organization_id)
-        .single();
-
-      if (currentLicense) {
-        await supabase
-          .from('organization_licenses')
-          .update({ used_seats: currentLicense.used_seats + 1 })
-          .eq('id', currentLicense.id);
-      }
+        .update({ used_seats: license.used_seats + 1 })
+        .eq('id', license.id);
 
       toast({
         title: 'Welcome!',
