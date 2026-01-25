@@ -66,14 +66,15 @@ describe("CheckIn Page", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     
-    // Mock successful check-in query (empty history)
-    mockSupabaseClient.from.mockImplementation(() => ({
+    // Mock successful check-in query with proper chain
+    mockSupabaseClient.from.mockReturnValue({
       select: vi.fn().mockReturnThis(),
       insert: vi.fn().mockReturnThis(),
       eq: vi.fn().mockReturnThis(),
+      gte: vi.fn().mockReturnThis(),
       order: vi.fn().mockReturnThis(),
       limit: vi.fn().mockResolvedValue({ data: [], error: null, count: 0 }),
-    }));
+    });
   });
 
   it("renders check-in page", async () => {
