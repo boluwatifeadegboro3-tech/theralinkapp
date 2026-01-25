@@ -185,13 +185,13 @@ export function SubscriptionCard({ compact = false }: SubscriptionCardProps) {
               <Crown className="w-5 h-5 text-primary" />
               <CardTitle>Annual</CardTitle>
             </div>
-            <CardDescription>
+            <div className="mt-1">
               <span className="text-2xl font-bold text-foreground">£{PRICING.annual.amount}</span>
               <span className="text-muted-foreground">/year</span>
               <Badge variant="outline" className="ml-2 text-xs bg-primary/10 text-primary border-primary/30">
                 {PRICING.annual.savings}
               </Badge>
-            </CardDescription>
+            </div>
           </CardHeader>
           <CardContent className="space-y-2">
             {SUBSCRIPTION_TIERS.premium_annual.features.map((feature) => (
