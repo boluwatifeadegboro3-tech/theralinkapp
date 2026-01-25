@@ -17,7 +17,7 @@ describe("SubscriptionStatusBanner", () => {
       />
     );
     expect(screen.getByText(/Free Trial/i)).toBeInTheDocument();
-    expect(screen.getByText(/1 of 3 clients/i)).toBeInTheDocument();
+    expect(screen.getByText(/1\/3 clients/i)).toBeInTheDocument();
   });
 
   it("shows warning when near limit", () => {
