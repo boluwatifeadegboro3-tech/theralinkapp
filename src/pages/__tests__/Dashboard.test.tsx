@@ -186,8 +186,9 @@ describe("Dashboard Page", () => {
     render(<Dashboard />, { initialEntries: ["/dashboard"] });
 
     await waitFor(() => {
-      // Admin should see their dashboard
-      expect(screen.getByText(/Admin/)).toBeInTheDocument();
+      // Admin should see their greeting with their nickname and admin link
+      const adminLinks = screen.getAllByText(/Admin/);
+      expect(adminLinks.length).toBeGreaterThanOrEqual(1);
     });
   });
 

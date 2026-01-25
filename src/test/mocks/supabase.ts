@@ -31,10 +31,15 @@ export const mockSupabaseClient = {
     contains: vi.fn().mockReturnThis(),
     containedBy: vi.fn().mockReturnThis(),
     range: vi.fn().mockReturnThis(),
+    or: vi.fn().mockReturnThis(),
+    and: vi.fn().mockReturnThis(),
+    not: vi.fn().mockReturnThis(),
+    filter: vi.fn().mockReturnThis(),
     single: vi.fn().mockResolvedValue({ data: null, error: null }),
     maybeSingle: vi.fn().mockResolvedValue({ data: null, error: null }),
     order: vi.fn().mockReturnThis(),
-    limit: vi.fn().mockResolvedValue({ data: [], error: null }),
+    limit: vi.fn().mockReturnThis(),
+    then: vi.fn().mockResolvedValue({ data: [], error: null }),
   }),
   rpc: vi.fn().mockResolvedValue({ data: null, error: null }),
   functions: {
@@ -43,7 +48,9 @@ export const mockSupabaseClient = {
   channel: vi.fn().mockReturnValue({
     on: vi.fn().mockReturnThis(),
     subscribe: vi.fn().mockReturnThis(),
+    unsubscribe: vi.fn().mockReturnThis(),
   }),
+  removeChannel: vi.fn().mockResolvedValue({ error: null }),
 };
 
 // Reset all mocks between tests

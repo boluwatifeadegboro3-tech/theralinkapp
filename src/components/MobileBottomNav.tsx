@@ -52,14 +52,20 @@ export function MobileBottomNav() {
     : baseNavItems;
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-50 bg-card/95 backdrop-blur-sm border-t border-border safe-area-pb">
-      <div className="flex items-center justify-around py-3">
+    <nav 
+      className="fixed bottom-0 left-0 right-0 z-50 bg-card/95 backdrop-blur-sm border-t border-border safe-area-pb"
+      aria-label="Main navigation"
+      role="navigation"
+    >
+      <div className="flex items-center justify-around py-3" role="menubar">
         {navItems.map(({ to, icon: Icon, label }) => (
           <NavLink
             key={to}
             to={to}
+            aria-label={`Navigate to ${label}`}
+            role="menuitem"
             className={({ isActive }) =>
-              `flex flex-col items-center gap-1 min-w-[64px] min-h-[48px] px-3 py-2 rounded-lg transition-all active:scale-95 ${
+              `flex flex-col items-center gap-1 min-w-[64px] min-h-[48px] px-3 py-2 rounded-lg transition-all active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
                 isActive
                   ? 'text-primary'
                   : 'text-muted-foreground hover:text-foreground'
@@ -68,8 +74,8 @@ export function MobileBottomNav() {
           >
             {({ isActive }) => (
               <>
-                <div className={`p-2 rounded-full transition-colors ${isActive ? 'bg-primary/10' : ''}`}>
-                  <Icon className="h-5 w-5" />
+                <div className={`p-2 rounded-full transition-colors ${isActive ? 'bg-primary/10' : ''}`} aria-hidden="true">
+                  <Icon className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <span className="text-[11px] font-medium">{label}</span>
               </>
