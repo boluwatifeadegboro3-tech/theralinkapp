@@ -11,6 +11,7 @@ import { useEffect, useState, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
+import { useAnalytics } from '@/hooks/useAnalytics';
 
 const REFERRAL_CODE_KEY = 'theralink_referral_code';
 
@@ -22,8 +23,14 @@ export default function Landing() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const touchStartRef = useRef<number | null>(null);
   const touchEndRef = useRef<number | null>(null);
+  const { track, trackPageView } = useAnalytics();
   
   const totalSlides = 8;
+
+  // Track initial page view
+  useEffect(() => {
+    trackPageView('landing_slide_0', { slide_index: 0 });
+  }, []);
 
   // Capture referral code from URL
   useEffect(() => {
@@ -41,7 +48,12 @@ export default function Landing() {
 
   const goToSlide = useCallback((index: number) => {
     setCurrentSlide(Math.max(0, Math.min(index, totalSlides - 1)));
-  }, []);
+    // Track slide view
+    track({
+      eventName: 'landing_slide_viewed',
+      eventData: { slide_index: index },
+    });
+  }, [track]);
 
   const nextSlide = useCallback(() => {
     if (currentSlide < totalSlides - 1) {

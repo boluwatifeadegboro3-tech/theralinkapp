@@ -1,9 +1,10 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, ArrowLeft, SkipForward, Shield } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
+import { useAnalytics } from '@/hooks/useAnalytics';
 
 interface QuestionnaireResponses {
   intentReasons: string[];
@@ -116,10 +117,19 @@ export function PreSignupQuestionnaire({ onComplete, onGetHelp }: PreSignupQuest
     additionalContext: '',
     customResponses: {},
   });
+  const { track } = useAnalytics();
 
   const currentQuestion = QUESTIONS[currentStep];
   const isLastQuestion = currentStep === QUESTIONS.length - 1;
   const progress = ((currentStep + 1) / QUESTIONS.length) * 100;
+
+  // Track questionnaire started on mount
+  useEffect(() => {
+    track({
+      eventName: 'questionnaire_started',
+      eventData: { total_questions: QUESTIONS.length },
+    });
+  }, []);
 
   const getResponseKey = (id: string): keyof QuestionnaireResponses => {
     const map: Record<string, keyof QuestionnaireResponses> = {
@@ -171,7 +181,20 @@ export function PreSignupQuestionnaire({ onComplete, onGetHelp }: PreSignupQuest
   };
 
   const handleNext = () => {
+    // Track question answered
+    track({
+      eventName: 'questionnaire_question_answered',
+      eventData: { 
+        question_index: currentStep, 
+        question_id: currentQuestion.id,
+      },
+    });
+
     if (isLastQuestion) {
+      track({
+        eventName: 'questionnaire_completed',
+        eventData: { total_questions: QUESTIONS.length },
+      });
       onComplete(responses);
     } else {
       setCurrentStep(currentStep + 1);
@@ -185,6 +208,10 @@ export function PreSignupQuestionnaire({ onComplete, onGetHelp }: PreSignupQuest
   };
 
   const handleSkip = () => {
+    track({
+      eventName: 'questionnaire_question_skipped',
+      eventData: { question_index: currentStep, question_id: currentQuestion.id },
+    });
     handleNext();
   };
 

@@ -14,6 +14,7 @@ import { ConsistencyNudge } from '@/components/dashboard';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
+import { useAnalytics } from '@/hooks/useAnalytics';
 
 const CRISIS_KEYWORDS = ['self-harm', 'suicide', 'kill myself', 'end it', "can't go on", 'want to die', 'hurt myself'];
 
@@ -78,10 +79,12 @@ export default function CheckIn() {
   const [weeklyCheckInCount, setWeeklyCheckInCount] = useState(0);
   const [alreadyCheckedIn, setAlreadyCheckedIn] = useState(false);
   const [checkingTodayStatus, setCheckingTodayStatus] = useState(true);
+  const [isFirstCheckIn, setIsFirstCheckIn] = useState(false);
 
   const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
+  const { track } = useAnalytics();
 
   const timeContext = getTimeBasedPrompt();
   const dayOfWeek = new Date().getDay();
@@ -121,7 +124,7 @@ export default function CheckIn() {
     }
   }, [user]);
 
-  // Fetch weekly check-in count for consistency nudge
+  // Fetch weekly check-in count for consistency nudge and check if first check-in
   useEffect(() => {
     if (user) {
       const fetchWeeklyCount = async () => {
@@ -141,6 +144,14 @@ export default function CheckIn() {
           );
           setWeeklyCheckInCount(uniqueDays.size);
         }
+        
+        // Check if this is user's first-ever check-in
+        const { count } = await supabase
+          .from('check_ins')
+          .select('*', { count: 'exact', head: true })
+          .eq('user_id', user.id);
+        
+        setIsFirstCheckIn(count === 0);
       };
       fetchWeeklyCount();
     }
@@ -174,6 +185,11 @@ export default function CheckIn() {
         .single();
 
       if (checkInError) throw checkInError;
+
+      // Track first check-in for funnel analytics
+      if (isFirstCheckIn) {
+        track({ eventName: 'first_checkin_completed' });
+      }
 
       // Tier 2: True crisis (keywords detected) - create risk flag
       if (hasCrisisKeywords) {

@@ -247,6 +247,36 @@ export type Database = {
           },
         ]
       }
+      analytics_events: {
+        Row: {
+          anonymous_id: string | null
+          created_at: string | null
+          event_data: Json | null
+          event_name: string
+          id: string
+          page_path: string | null
+          user_id: string | null
+        }
+        Insert: {
+          anonymous_id?: string | null
+          created_at?: string | null
+          event_data?: Json | null
+          event_name: string
+          id?: string
+          page_path?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          anonymous_id?: string | null
+          created_at?: string | null
+          event_data?: Json | null
+          event_name?: string
+          id?: string
+          page_path?: string | null
+          user_id?: string | null
+        }
+        Relationships: []
+      }
       audit_logs: {
         Row: {
           accessed_at: string | null

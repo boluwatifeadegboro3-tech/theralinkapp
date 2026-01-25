@@ -12,7 +12,7 @@ import { Input } from '@/components/ui/input';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
-import { AnalyticsDashboard, ModeratorAssignmentsTab, VerificationRequestsTab } from '@/components/admin';
+import { AnalyticsDashboard, FunnelAnalyticsDashboard, ModeratorAssignmentsTab, VerificationRequestsTab } from '@/components/admin';
 
 
 interface Profile {
@@ -529,6 +529,10 @@ export default function Admin() {
                   <span className="hidden sm:inline">Analytics</span>
                   <span className="sm:hidden">Stats</span>
                 </TabsTrigger>
+                <TabsTrigger value="funnel" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
+                  <span className="hidden sm:inline">Funnel</span>
+                  <span className="sm:hidden">Funnel</span>
+                </TabsTrigger>
                 <TabsTrigger value="users" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">Users</TabsTrigger>
                 <TabsTrigger value="verification" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
                   <span className="hidden sm:inline">Verification</span>
@@ -550,6 +554,10 @@ export default function Admin() {
 
             <TabsContent value="analytics">
               <AnalyticsDashboard />
+            </TabsContent>
+
+            <TabsContent value="funnel">
+              <FunnelAnalyticsDashboard />
             </TabsContent>
 
             <TabsContent value="verification">
