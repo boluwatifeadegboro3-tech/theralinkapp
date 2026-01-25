@@ -1,0 +1,129 @@
+import { useQuery } from '@tanstack/react-query';
+import { supabase } from '@/integrations/supabase/client';
+import { useAuth } from '@/lib/auth';
+
+interface CheckIn {
+  id: string;
+  mood_int: number;
+  stress_int: number;
+  created_at: string;
+  reflection_text?: string | null;
+  feeling_tags?: string[] | null;
+}
+
+interface Track {
+  id: string;
+  name: string;
+  description: string;
+  icon: string;
+}
+
+interface Module {
+  id: string;
+  track_id: string;
+  title: string;
+  order_index: number;
+}
+
+interface Completion {
+  module_id: string;
+  completed_at?: string | null;
+}
+
+interface TrackProgress {
+  track_id: string;
+  is_active: boolean;
+}
+
+interface DashboardData {
+  checkIns: CheckIn[];
+  previousWeekCheckIns: CheckIn[];
+  tracks: Track[];
+  modules: Module[];
+  completions: Completion[];
+  activeTrackProgress: TrackProgress | null;
+  hasRiskFlag: boolean;
+}
+
+async function fetchDashboardData(userId: string): Promise<DashboardData> {
+  const { data, error } = await supabase.rpc('get_dashboard_data', {
+    p_user_id: userId
+  });
+
+  if (error) {
+    console.error('Dashboard data fetch error:', error);
+    throw error;
+  }
+
+  // Cast the JSON response to the expected shape
+  const result = data as unknown as {
+    checkIns: CheckIn[];
+    previousWeekCheckIns: CheckIn[];
+    tracks: Track[];
+    modules: Module[];
+    completions: Completion[];
+    activeTrackProgress: TrackProgress | null;
+    hasRiskFlag: boolean;
+  } | null;
+
+  return {
+    checkIns: result?.checkIns || [],
+    previousWeekCheckIns: result?.previousWeekCheckIns || [],
+    tracks: result?.tracks || [],
+    modules: result?.modules || [],
+    completions: result?.completions || [],
+    activeTrackProgress: result?.activeTrackProgress || null,
+    hasRiskFlag: result?.hasRiskFlag || false,
+  };
+}
+
+export function useDashboardData() {
+  const { user } = useAuth();
+
+  return useQuery({
+    queryKey: ['dashboard-data', user?.id],
+    queryFn: () => fetchDashboardData(user!.id),
+    enabled: !!user?.id,
+    staleTime: 30 * 1000, // 30 seconds - data is fresh for this period
+    gcTime: 5 * 60 * 1000, // 5 minutes - cache is kept for this period (formerly cacheTime)
+    refetchOnWindowFocus: true, // Refetch when user returns to tab
+    refetchOnMount: true, // Refetch when component mounts
+  });
+}
+
+// Helper functions for derived data
+export function calculateTodayCheckedIn(checkIns: CheckIn[]): boolean {
+  const today = new Date().toDateString();
+  return checkIns.some(c => new Date(c.created_at).toDateString() === today);
+}
+
+export function calculateLastCheckInDaysAgo(checkIns: CheckIn[], todayCheckedIn: boolean): number | null {
+  if (checkIns.length === 0 || todayCheckedIn) return null;
+  
+  const lastCheckIn = checkIns[checkIns.length - 1];
+  return Math.floor(
+    (Date.now() - new Date(lastCheckIn.created_at).getTime()) / (1000 * 60 * 60 * 24)
+  );
+}
+
+export function calculateWeeklyModuleStats(completions: Completion[]): {
+  thisWeek: number;
+  lastWeek: number;
+} {
+  const sevenDaysAgo = new Date();
+  sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
+  const fourteenDaysAgo = new Date();
+  fourteenDaysAgo.setDate(fourteenDaysAgo.getDate() - 14);
+
+  const thisWeek = completions.filter(c =>
+    c.completed_at && new Date(c.completed_at) >= sevenDaysAgo
+  ).length;
+
+  const lastWeek = completions.filter(c =>
+    c.completed_at &&
+    new Date(c.completed_at) >= fourteenDaysAgo &&
+    new Date(c.completed_at) < sevenDaysAgo
+  ).length;
+
+  return { thisWeek, lastWeek };
+}

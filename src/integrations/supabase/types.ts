@@ -3021,6 +3021,7 @@ export type Database = {
           timezone: string
         }[]
       }
+      get_dashboard_data: { Args: { p_user_id: string }; Returns: Json }
       get_marketplace_therapists: {
         Args: never
         Returns: {

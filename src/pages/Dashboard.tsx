@@ -1,4 +1,4 @@
-import { useEffect, useState, useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { BookOpen, Users, CheckCircle2, AlertTriangle, LogOut, User, MessageCircle, Lock, Crown } from 'lucide-react';
@@ -6,8 +6,8 @@ import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useAuth } from '@/lib/auth';
-import { supabase } from '@/integrations/supabase/client';
 import { useSubscription } from '@/hooks/useSubscription';
+import { useDashboardData, calculateTodayCheckedIn, calculateLastCheckInDaysAgo, calculateWeeklyModuleStats } from '@/hooks/useDashboardData';
 
 import { TrendChart, ContinueTrackCard, TrackRecommendations, generateRecommendations, FavoritesSection, WeeklyProgressSummary, PatternInsights, UpcomingCircleSession, FocusAreas, AIInsightsPanel } from '@/components/dashboard';
 import { useUserContext } from '@/hooks/useUserContext';
@@ -26,39 +26,6 @@ import { TherapistChatWidget } from '@/components/client';
 import { SubscriptionCard, TrialBanner, TrialExpiredModal, SmartUpgradePrompt } from '@/components/subscription';
 import { MessageNotificationBell } from '@/components/notifications';
 
-interface CheckIn {
-  id: string;
-  mood_int: number;
-  stress_int: number;
-  created_at: string;
-  reflection_text?: string | null;
-  feeling_tags?: string[] | null;
-}
-
-interface Track {
-  id: string;
-  name: string;
-  description: string;
-  icon: string;
-}
-
-interface Module {
-  id: string;
-  track_id: string;
-  title: string;
-  order_index: number;
-}
-
-interface TrackProgress {
-  track_id: string;
-  is_active: boolean;
-}
-
-interface Completion {
-  module_id: string;
-  completed_at?: string | null;
-}
-
 export default function Dashboard() {
   usePageMeta(PAGE_META.dashboard);
   const { t } = useTranslation('dashboard');
@@ -67,17 +34,26 @@ export default function Dashboard() {
   const { isPremium, loading: subscriptionLoading } = useSubscription();
   const userContext = useUserContext();
   const navigate = useNavigate();
-  const [checkIns, setCheckIns] = useState<CheckIn[]>([]);
-  const [previousWeekCheckIns, setPreviousWeekCheckIns] = useState<CheckIn[]>([]);
-  const [tracks, setTracks] = useState<Track[]>([]);
-  const [modules, setModules] = useState<Module[]>([]);
-  const [completions, setCompletions] = useState<Completion[]>([]);
-  const [activeTrackProgress, setActiveTrackProgress] = useState<TrackProgress | null>(null);
-  const [hasRiskFlag, setHasRiskFlag] = useState(false);
-  const [todayCheckedIn, setTodayCheckedIn] = useState(false);
-  const [lastCheckInDaysAgo, setLastCheckInDaysAgo] = useState<number | null>(null);
-  const [modulesCompletedThisWeek, setModulesCompletedThisWeek] = useState(0);
-  const [modulesCompletedLastWeek, setModulesCompletedLastWeek] = useState(0);
+  
+  // Use batched dashboard data with React Query caching
+  const { data: dashboardData, isLoading: dataLoading } = useDashboardData();
+  
+  // Extract data with defaults
+  const checkIns = dashboardData?.checkIns || [];
+  const previousWeekCheckIns = dashboardData?.previousWeekCheckIns || [];
+  const tracks = dashboardData?.tracks || [];
+  const modules = dashboardData?.modules || [];
+  const completions = dashboardData?.completions || [];
+  const activeTrackProgress = dashboardData?.activeTrackProgress || null;
+  const hasRiskFlag = dashboardData?.hasRiskFlag || false;
+  
+  // Calculate derived state
+  const todayCheckedIn = useMemo(() => calculateTodayCheckedIn(checkIns), [checkIns]);
+  const lastCheckInDaysAgo = useMemo(() => calculateLastCheckInDaysAgo(checkIns, todayCheckedIn), [checkIns, todayCheckedIn]);
+  const { thisWeek: modulesCompletedThisWeek, lastWeek: modulesCompletedLastWeek } = useMemo(
+    () => calculateWeeklyModuleStats(completions),
+    [completions]
+  );
 
   useEffect(() => {
     if (!authLoading && !user) {
@@ -90,134 +66,6 @@ export default function Dashboard() {
     }
   }, [user, profile, authLoading, navigate]);
 
-  useEffect(() => {
-    if (user) {
-      fetchData();
-    }
-  }, [user]);
-
-  const fetchData = async () => {
-    // Fetch last 7 days of check-ins
-    const sevenDaysAgo = new Date();
-    sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
-
-    const { data: checkInData } = await supabase
-      .from('check_ins')
-      .select('*')
-      .eq('user_id', user!.id)
-      .gte('created_at', sevenDaysAgo.toISOString())
-      .order('created_at', { ascending: true });
-
-    if (checkInData) {
-      setCheckIns(checkInData);
-      // Check if checked in today
-      const today = new Date().toDateString();
-      const todayCheckIn = checkInData.find(
-        (c) => new Date(c.created_at).toDateString() === today
-      );
-      setTodayCheckedIn(!!todayCheckIn);
-      
-      // Calculate days since last check-in
-      if (checkInData.length > 0 && !todayCheckIn) {
-        const lastCheckIn = checkInData[checkInData.length - 1];
-        const daysSince = Math.floor(
-          (Date.now() - new Date(lastCheckIn.created_at).getTime()) / (1000 * 60 * 60 * 24)
-        );
-        setLastCheckInDaysAgo(daysSince);
-      } else {
-        setLastCheckInDaysAgo(null);
-      }
-    }
-
-    // Fetch previous week check-ins for comparison
-    const fourteenDaysAgo = new Date();
-    fourteenDaysAgo.setDate(fourteenDaysAgo.getDate() - 14);
-    
-    const { data: prevWeekData } = await supabase
-      .from('check_ins')
-      .select('*')
-      .eq('user_id', user!.id)
-      .gte('created_at', fourteenDaysAgo.toISOString())
-      .lt('created_at', sevenDaysAgo.toISOString())
-      .order('created_at', { ascending: true });
-
-    if (prevWeekData) {
-      setPreviousWeekCheckIns(prevWeekData);
-    }
-
-    // Fetch tracks
-    const { data: trackData } = await supabase
-      .from('tracks')
-      .select('*')
-      .order('name');
-
-    if (trackData) {
-      setTracks(trackData);
-    }
-
-    // Fetch modules
-    const { data: moduleData } = await supabase
-      .from('modules')
-      .select('id, track_id, title, order_index')
-      .eq('status', 'published')
-      .order('order_index');
-
-    if (moduleData) {
-      setModules(moduleData);
-    }
-
-    // Fetch user's completions
-    const { data: completionData } = await supabase
-      .from('module_completions')
-      .select('module_id, completed_at')
-      .eq('user_id', user!.id);
-
-    if (completionData) {
-      setCompletions(completionData);
-      
-      // Calculate weekly module completions
-      const sevenDaysAgoDate = new Date();
-      sevenDaysAgoDate.setDate(sevenDaysAgoDate.getDate() - 7);
-      const fourteenDaysAgoDate = new Date();
-      fourteenDaysAgoDate.setDate(fourteenDaysAgoDate.getDate() - 14);
-      
-      const thisWeekCompletions = completionData.filter(c => 
-        c.completed_at && new Date(c.completed_at) >= sevenDaysAgoDate
-      ).length;
-      
-      const lastWeekCompletions = completionData.filter(c => 
-        c.completed_at && 
-        new Date(c.completed_at) >= fourteenDaysAgoDate && 
-        new Date(c.completed_at) < sevenDaysAgoDate
-      ).length;
-      
-      setModulesCompletedThisWeek(thisWeekCompletions);
-      setModulesCompletedLastWeek(lastWeekCompletions);
-    }
-
-    // Fetch active track progress
-    const { data: progressData } = await supabase
-      .from('user_track_progress')
-      .select('track_id, is_active')
-      .eq('user_id', user!.id)
-      .eq('is_active', true)
-      .limit(1)
-      .maybeSingle();
-
-    if (progressData) {
-      setActiveTrackProgress(progressData);
-    }
-
-    // Check for active risk flags
-    const { data: flagData } = await supabase
-      .from('risk_flags')
-      .select('id')
-      .eq('user_id', user!.id)
-      .eq('resolved', false)
-      .limit(1);
-
-    setHasRiskFlag(flagData && flagData.length > 0);
-  };
 
   // Calculate active track info for "Continue" card
   const activeTrackInfo = useMemo(() => {
