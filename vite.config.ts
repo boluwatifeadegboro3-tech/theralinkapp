@@ -98,8 +98,18 @@ export default defineConfig(({ mode }) => ({
           'vendor-query': ['@tanstack/react-query'],
           // Supabase
           'vendor-supabase': ['@supabase/supabase-js'],
+          // i18n bundle
+          'vendor-i18n': ['i18next', 'react-i18next', 'i18next-browser-languagedetector'],
+          // Date utilities
+          'vendor-date': ['date-fns'],
+          // Form handling
+          'vendor-forms': ['react-hook-form', '@hookform/resolvers', 'zod'],
+          // PDF/Report generation (used infrequently)
+          'vendor-pdf': ['jspdf', 'html2canvas'],
         },
       },
     },
+    // Reduce chunk size warnings threshold
+    chunkSizeWarningLimit: 600,
   },
 }));

@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Users, Lock, Crown } from 'lucide-react';
@@ -9,7 +10,7 @@ interface PeerCirclesCardProps {
   hasRiskFlag: boolean;
 }
 
-export function PeerCirclesCard({ isPremium, hasRiskFlag }: PeerCirclesCardProps) {
+export const PeerCirclesCard = memo(function PeerCirclesCard({ isPremium, hasRiskFlag }: PeerCirclesCardProps) {
   const { t } = useTranslation('dashboard');
 
   return (
@@ -50,4 +51,4 @@ export function PeerCirclesCard({ isPremium, hasRiskFlag }: PeerCirclesCardProps
       </CardContent>
     </Card>
   );
-}
+});

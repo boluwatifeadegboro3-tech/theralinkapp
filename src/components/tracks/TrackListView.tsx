@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { BookOpen, Brain, Users, HeartHandshake, Heart, ChevronRight, Lock } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardTitle } from '@/components/ui/card';
 import { TrackProgressBar } from './TrackProgressBar';
@@ -19,7 +20,7 @@ interface TrackListViewProps {
   onSelectTrack: (track: Track) => void;
 }
 
-export function TrackListView({
+export const TrackListView = memo(function TrackListView({
   tracks,
   getTrackProgress,
   getTrackModulesCount,
@@ -69,4 +70,4 @@ export function TrackListView({
       })}
     </div>
   );
-}
+});

@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { BookOpen, Lock, Crown } from 'lucide-react';
@@ -17,7 +18,7 @@ interface GuidedTracksCardProps {
   hasRiskFlag: boolean;
 }
 
-export function GuidedTracksCard({ isPremium, recommendations, tracks, hasRiskFlag }: GuidedTracksCardProps) {
+export const GuidedTracksCard = memo(function GuidedTracksCard({ isPremium, recommendations, tracks, hasRiskFlag }: GuidedTracksCardProps) {
   const { t } = useTranslation('dashboard');
 
   return (
@@ -70,4 +71,4 @@ export function GuidedTracksCard({ isPremium, recommendations, tracks, hasRiskFl
       </CardContent>
     </Card>
   );
-}
+});

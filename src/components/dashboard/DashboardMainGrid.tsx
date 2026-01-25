@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { 
   TrendChart, 
   TrendChartSkeleton 
@@ -32,7 +33,7 @@ interface DashboardMainGridProps {
   tracks: Track[];
 }
 
-export function DashboardMainGrid({
+export const DashboardMainGrid = memo(function DashboardMainGrid({
   showSkeletons,
   todayCheckedIn,
   hasRiskFlag,
@@ -76,4 +77,4 @@ export function DashboardMainGrid({
       </div>
     </div>
   );
-}
+});
