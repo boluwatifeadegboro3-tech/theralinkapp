@@ -19,7 +19,6 @@ interface TherapistProfileProps {
 interface TherapistDetails {
   id: string;
   nickname: string | null;
-  email: string;
   therapist_bio: string | null;
   therapist_specialties: string[] | null;
   therapist_hourly_rate: number | null;
@@ -44,9 +43,10 @@ export function TherapistProfile({ therapistId, onClose, onRefresh }: TherapistP
 
   const fetchTherapist = async () => {
     setLoading(true);
+    // Use secure view that excludes email
     const { data, error } = await supabase
-      .from('profiles')
-      .select('id, nickname, email, therapist_bio, therapist_specialties, therapist_hourly_rate, therapist_available, therapist_verified, therapist_avatar_url')
+      .from('therapist_profiles_public')
+      .select('id, nickname, therapist_bio, therapist_specialties, therapist_hourly_rate, therapist_available, therapist_verified, therapist_avatar_url')
       .eq('id', therapistId)
       .single();
 
@@ -122,7 +122,7 @@ export function TherapistProfile({ therapistId, onClose, onRefresh }: TherapistP
     );
   }
 
-  const displayName = therapist.nickname || therapist.email.split('@')[0];
+  const displayName = therapist.nickname || 'Therapist';
   const specialties = therapist.therapist_specialties || [];
 
   return (
