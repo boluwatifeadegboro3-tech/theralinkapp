@@ -2,6 +2,7 @@ export { TrendChart } from './TrendChart';
 export * from './DashboardSkeletons';
 export { ContinueTrackCard } from './ContinueTrackCard';
 export { TrackRecommendations, generateRecommendations } from './TrackRecommendations';
+export type { TrackRecommendation } from './TrackRecommendations';
 export { ConsistencyNudge } from './ConsistencyNudge';
 export { FavoritesSection } from './FavoritesSection';
 export { TodaysPractice } from './TodaysPractice';
@@ -11,3 +12,17 @@ export { UpcomingCircleSession } from './UpcomingCircleSession';
 export { FocusAreas } from './FocusAreas';
 export { InlinePractice } from './InlinePractice';
 export { AIInsightsPanel } from './AIInsightsPanel';
+
+// New extracted components
+export { DashboardHeader } from './DashboardHeader';
+export { DashboardNav } from './DashboardNav';
+export { DashboardGreeting } from './DashboardGreeting';
+export { RiskFlagWarning } from './RiskFlagWarning';
+export { ConsistencyNudgeBanner } from './ConsistencyNudgeBanner';
+export { PremiumUpgradeBanner } from './PremiumUpgradeBanner';
+export { AISupportBanner } from './AISupportBanner';
+export { DailyCheckInCard } from './DailyCheckInCard';
+export { GuidedTracksCard } from './GuidedTracksCard';
+export { PeerCirclesCard } from './PeerCirclesCard';
+export { DashboardInsightsRow } from './DashboardInsightsRow';
+export { DashboardMainGrid } from './DashboardMainGrid';
