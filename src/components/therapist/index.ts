@@ -10,3 +10,19 @@ export { TherapistUpgradeModal } from './TherapistUpgradeModal';
 export { ModerationTab } from './ModerationTab';
 export { CredentialSubmissionForm } from './CredentialSubmissionForm';
 export { VerificationStatus } from './VerificationStatus';
+
+// New refactored components
+export { TherapistHeader } from './TherapistHeader';
+export { TherapistStatsGrid } from './TherapistStatsGrid';
+export { SubscriptionStatusBanner } from './SubscriptionStatusBanner';
+export { InviteClientDialog } from './InviteClientDialog';
+export { CreateAssignmentDialog } from './CreateAssignmentDialog';
+export { ClientCard } from './ClientCard';
+export { RiskFlagClientCard } from './RiskFlagClientCard';
+export { PendingClientCard } from './PendingClientCard';
+export { ClientsTab } from './ClientsTab';
+export { AssignmentsTab } from './AssignmentsTab';
+export { SessionPrepTab } from './SessionPrepTab';
+
+// Types
+export type { Client, Assignment, Track, Module, Skill } from './types';
