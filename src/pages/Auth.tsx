@@ -10,6 +10,7 @@ import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
+import { useAnalytics } from '@/hooks/useAnalytics';
 
 import { LanguageSelector } from '@/components/LanguageSelector';
 import { supabase } from '@/integrations/supabase/client';
@@ -79,6 +80,7 @@ export default function Auth() {
   const { signIn, signUp, user, profile, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
+  const { track } = useAnalytics();
 
   // Listen for password recovery event
   useEffect(() => {
@@ -262,6 +264,7 @@ export default function Auth() {
           });
         }
       } else if (mode === 'signup') {
+        track({ eventName: 'signup_started' });
         const { error } = await signUp(email, password);
         if (error) {
           if (error.message.includes('already registered')) {
@@ -278,6 +281,7 @@ export default function Auth() {
             });
           }
         } else {
+          track({ eventName: 'signup_completed' });
           toast({
             title: t('signup.title'),
             description: t('signup.subtitle'),
