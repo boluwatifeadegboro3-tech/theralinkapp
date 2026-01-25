@@ -1,5 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
-import { render, screen, fireEvent } from "@/test/test-utils";
+import { screen, fireEvent } from "@testing-library/react";
+import { render } from "@/test/test-utils";
 import { ModuleView } from "../ModuleView";
 
 const mockTrack = {
@@ -53,7 +54,9 @@ describe("ModuleView", () => {
   it("displays track name in header", () => {
     render(<ModuleView {...defaultProps} />);
 
-    expect(screen.getByText(/Managing Anxiety/)).toBeInTheDocument();
+    // Use getAllByText since track name appears in back button and header
+    const trackNames = screen.getAllByText(/Managing Anxiety/);
+    expect(trackNames.length).toBeGreaterThan(0);
   });
 
   it("shows module position (e.g., 1 of 2)", () => {
@@ -130,8 +133,8 @@ describe("ModuleView", () => {
   it("shows time anchor badge when present", () => {
     render(<ModuleView {...defaultProps} />);
 
-    // TimeAnchorBadge should show "morning"
-    expect(document.body.textContent).toContain("morning");
+    // TimeAnchorBadge should show "Morning anchor"
+    expect(screen.getByText(/Morning anchor/i)).toBeInTheDocument();
   });
 
   it("shows past success recall for returning users", () => {

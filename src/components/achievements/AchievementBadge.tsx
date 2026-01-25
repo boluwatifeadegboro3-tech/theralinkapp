@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { 
   Footprints, Flame, Trophy, BookOpen, Compass, Award, 
   Users, Sparkles, Star, Sunrise, Moon, CalendarCheck 
@@ -36,7 +37,7 @@ const categoryColors: Record<string, string> = {
   exploration: 'from-warning to-warning/60',
 };
 
-export function AchievementBadge({
+export const AchievementBadge = memo(function AchievementBadge({
   name,
   description,
   icon,
@@ -92,4 +93,4 @@ export function AchievementBadge({
       </div>
     </div>
   );
-}
+});
