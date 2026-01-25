@@ -1,4 +1,5 @@
 import { useState, useRef, useCallback, useEffect } from 'react';
+import { supabase } from '@/integrations/supabase/client';
 
 interface AudioState {
   isPlaying: boolean;
@@ -31,6 +32,12 @@ function debugLog(...args: unknown[]) {
   if (isDebug()) {
     console.log('[ElevenLabs Audio]', new Date().toISOString(), ...args);
   }
+}
+
+// Helper to get current user's access token
+async function getAccessToken(): Promise<string | null> {
+  const { data: { session } } = await supabase.auth.getSession();
+  return session?.access_token ?? null;
 }
 
 export function useElevenLabsAudio(options: UseElevenLabsAudioOptions = {}) {
@@ -226,6 +233,12 @@ export function useElevenLabsAudio(options: UseElevenLabsAudioOptions = {}) {
           abortRef.current = controller;
 
           blobPromise = (async () => {
+            // Get the user's session token for authentication
+            const accessToken = await getAccessToken();
+            if (!accessToken) {
+              throw new Error('Please sign in to use voice features');
+            }
+
             const response = await fetch(
               `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/text-to-speech`,
               {
@@ -233,7 +246,7 @@ export function useElevenLabsAudio(options: UseElevenLabsAudioOptions = {}) {
                 headers: {
                   'Content-Type': 'application/json',
                   'apikey': import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
-                  'Authorization': `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
+                  'Authorization': `Bearer ${accessToken}`,
                 },
                 body: JSON.stringify({ text, voiceId }),
                 signal: controller.signal,
