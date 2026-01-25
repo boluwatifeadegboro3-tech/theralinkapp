@@ -40,6 +40,8 @@ vi.mock("react-i18next", () => ({
         "login.submit": "Sign In",
         "login.signupLink": "Sign up",
         "login.rememberMe": "Remember me",
+        "login.emailPlaceholder": "you@example.com",
+        "login.passwordPlaceholder": "••••••••",
         "signup.title": "Create Account",
         "signup.submit": "Create Account",
       };
