@@ -1,7 +1,32 @@
 import { describe, it, expect, vi } from "vitest";
-import { screen, fireEvent } from "@testing-library/react";
-import { render } from "@/test/test-utils";
+import { screen, fireEvent, render } from "@/test/test-utils";
 import { ModuleView } from "../ModuleView";
+
+// Mock supabase client
+vi.mock("@/integrations/supabase/client", () => ({
+  supabase: {
+    from: vi.fn().mockReturnValue({
+      select: vi.fn().mockReturnThis(),
+      eq: vi.fn().mockReturnThis(),
+      delete: vi.fn().mockReturnThis(),
+      insert: vi.fn().mockResolvedValue({ error: null }),
+    }),
+  },
+}));
+
+// Mock useAuth for BookmarkButton
+vi.mock("@/lib/auth", () => ({
+  useAuth: () => ({
+    user: { id: "test-user-id" },
+  }),
+}));
+
+// Mock useToast
+vi.mock("@/hooks/use-toast", () => ({
+  useToast: () => ({
+    toast: vi.fn(),
+  }),
+}));
 
 const mockTrack = {
   id: "track-1",

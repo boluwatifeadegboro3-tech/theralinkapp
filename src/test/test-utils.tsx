@@ -1,5 +1,5 @@
 import React, { ReactElement, ReactNode } from "react";
-import { render, RenderOptions, cleanup, renderHook, act } from "@testing-library/react";
+import { render, RenderOptions, cleanup, renderHook as rtlRenderHook, act, RenderHookOptions } from "@testing-library/react";
 import { screen, fireEvent, waitFor, within } from "@testing-library/react";
 import { BrowserRouter, MemoryRouter } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -24,7 +24,7 @@ interface AllTheProvidersProps {
   initialEntries?: string[];
 }
 
-// Mock Auth Context - matches what useAuth returns
+// Mock Auth Context - exported for tests to use when needed
 export const mockAuthContext = {
   user: { id: 'test-user-id', email: 'test@example.com' },
   session: null,
@@ -36,12 +36,6 @@ export const mockAuthContext = {
   signOut: vi.fn().mockResolvedValue(undefined),
   refreshProfile: vi.fn().mockResolvedValue(undefined),
 };
-
-// Mock the auth module globally
-vi.mock('@/lib/auth', () => ({
-  useAuth: () => mockAuthContext,
-  AuthProvider: ({ children }: { children: ReactNode }) => <>{children}</>,
-}));
 
 // Wrapper with all providers
 function AllTheProviders({ children, initialEntries }: AllTheProvidersProps) {
@@ -80,6 +74,31 @@ const customRender = (
     ...renderOptions,
   });
 };
+
+// Custom renderHook function with providers
+function renderHook<Result, Props>(
+  renderCallback: (initialProps: Props) => Result,
+  options?: Omit<RenderHookOptions<Props>, 'wrapper'> & { initialEntries?: string[] }
+) {
+  const { initialEntries, ...restOptions } = options || {};
+  
+  const Wrapper = ({ children }: { children: ReactNode }) => {
+    const queryClient = createTestQueryClient();
+    const Router = initialEntries ? 
+      ({ children: c }: { children: ReactNode }) => (
+        <MemoryRouter initialEntries={initialEntries}>{c}</MemoryRouter>
+      ) : 
+      BrowserRouter;
+      
+    return (
+      <QueryClientProvider client={queryClient}>
+        <Router>{children}</Router>
+      </QueryClientProvider>
+    );
+  };
+  
+  return rtlRenderHook(renderCallback, { wrapper: Wrapper, ...restOptions });
+}
 
 // Re-export from testing library
 export { screen, fireEvent, waitFor, within, act, cleanup, renderHook };
