@@ -7,6 +7,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { AuthProvider } from "@/lib/auth";
 import { ThemeProvider } from "next-themes";
 import { OfflineIndicator } from "@/components/OfflineIndicator";
+import { ErrorBoundary } from "@/components/ErrorBoundary";
 
 // Lazy load pages for code splitting - reduces initial bundle size
 const Landing = lazy(() => import("./pages/Landing"));
@@ -42,46 +43,48 @@ const PageLoader = () => (
 );
 
 const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
-      <BrowserRouter>
-        <AuthProvider>
-          <TooltipProvider>
-            <Toaster />
-            <Sonner />
-            <OfflineIndicator />
-            <Suspense fallback={<PageLoader />}>
-              <Routes>
-                <Route path="/" element={<Landing />} />
-                <Route path="/auth" element={<Auth />} />
-                <Route path="/onboarding" element={<Onboarding />} />
-                <Route path="/questionnaire" element={<PreAuthQuestionnaire />} />
-                <Route path="/dashboard" element={<Dashboard />} />
-                <Route path="/check-in" element={<CheckIn />} />
-                <Route path="/tracks" element={<Tracks />} />
-                <Route path="/circles" element={<Circles />} />
-                <Route path="/get-help" element={<GetHelp />} />
-                <Route path="/profile" element={<Profile />} />
-                <Route path="/moderator" element={<Moderator />} />
-                <Route path="/admin" element={<Admin />} />
-                <Route path="/emergency-calm" element={<EmergencyCalm />} />
-                <Route path="/support-chat" element={<SupportChat />} />
-                <Route path="/skill-library" element={<SkillLibrary />} />
-                <Route path="/therapist" element={<Therapist />} />
-                <Route path="/therapist/client/:clientId" element={<TherapistClient />} />
-                <Route path="/therapists" element={<TherapistMarketplace />} />
-                <Route path="/enterprise" element={<Enterprise />} />
-                <Route path="/enterprise/setup" element={<EnterpriseSetup />} />
-                <Route path="/assessment/:type" element={<Assessment />} />
-                <Route path="/assessment" element={<Assessment />} />
-                <Route path="*" element={<NotFound />} />
-              </Routes>
-            </Suspense>
-          </TooltipProvider>
-        </AuthProvider>
-      </BrowserRouter>
-    </ThemeProvider>
-  </QueryClientProvider>
+  <ErrorBoundary>
+    <QueryClientProvider client={queryClient}>
+      <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
+        <BrowserRouter>
+          <AuthProvider>
+            <TooltipProvider>
+              <Toaster />
+              <Sonner />
+              <OfflineIndicator />
+              <Suspense fallback={<PageLoader />}>
+                <Routes>
+                  <Route path="/" element={<Landing />} />
+                  <Route path="/auth" element={<Auth />} />
+                  <Route path="/onboarding" element={<Onboarding />} />
+                  <Route path="/questionnaire" element={<PreAuthQuestionnaire />} />
+                  <Route path="/dashboard" element={<Dashboard />} />
+                  <Route path="/check-in" element={<CheckIn />} />
+                  <Route path="/tracks" element={<Tracks />} />
+                  <Route path="/circles" element={<Circles />} />
+                  <Route path="/get-help" element={<GetHelp />} />
+                  <Route path="/profile" element={<Profile />} />
+                  <Route path="/moderator" element={<Moderator />} />
+                  <Route path="/admin" element={<Admin />} />
+                  <Route path="/emergency-calm" element={<EmergencyCalm />} />
+                  <Route path="/support-chat" element={<SupportChat />} />
+                  <Route path="/skill-library" element={<SkillLibrary />} />
+                  <Route path="/therapist" element={<Therapist />} />
+                  <Route path="/therapist/client/:clientId" element={<TherapistClient />} />
+                  <Route path="/therapists" element={<TherapistMarketplace />} />
+                  <Route path="/enterprise" element={<Enterprise />} />
+                  <Route path="/enterprise/setup" element={<EnterpriseSetup />} />
+                  <Route path="/assessment/:type" element={<Assessment />} />
+                  <Route path="/assessment" element={<Assessment />} />
+                  <Route path="*" element={<NotFound />} />
+                </Routes>
+              </Suspense>
+            </TooltipProvider>
+          </AuthProvider>
+        </BrowserRouter>
+      </ThemeProvider>
+    </QueryClientProvider>
+  </ErrorBoundary>
 );
 
 export default App;

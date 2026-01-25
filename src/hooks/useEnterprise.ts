@@ -144,25 +144,33 @@ export function useEnterprise() {
         .order('joined_at', { ascending: false });
 
       if (membersData) {
-        // Enrich with profiles
-        const enrichedMembers: OrganizationMember[] = [];
-        for (const member of membersData) {
-          const { data: profileData } = await supabase
-            .from('profiles')
-            .select('nickname, email')
-            .eq('id', member.user_id)
-            .single();
+        // Batch fetch all member profiles in a single query (fixes N+1)
+        const memberUserIds = membersData.map(m => m.user_id);
+        const { data: profilesData } = await supabase
+          .from('profiles')
+          .select('id, nickname, email')
+          .in('id', memberUserIds);
 
-          enrichedMembers.push({
-            ...member,
-            profile: profileData || undefined,
-          });
+        // Create a map for quick lookup
+        const profileMap = new Map(
+          (profilesData || []).map(p => [p.id, { nickname: p.nickname, email: p.email }])
+        );
+
+        // Enrich members with profiles using the map
+        const enrichedMembers: OrganizationMember[] = membersData.map(member => {
+          const profile = profileMap.get(member.user_id);
 
           // Check if current user is admin
           if (member.user_id === user.id && member.role === 'admin') {
             setIsOrgAdmin(true);
           }
-        }
+
+          return {
+            ...member,
+            profile: profile || undefined,
+          };
+        });
+
         setMembers(enrichedMembers);
       }
 
@@ -192,12 +200,23 @@ export function useEnterprise() {
     const sevenDaysAgo = new Date();
     sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
 
-    // Fetch check-ins for all members
+    const fourteenDaysAgo = new Date();
+    fourteenDaysAgo.setDate(fourteenDaysAgo.getDate() - 14);
+
+    // Fetch current week check-ins for all members
     const { data: checkIns } = await supabase
       .from('check_ins')
       .select('user_id, mood_int, stress_int, created_at')
       .in('user_id', memberIds)
       .gte('created_at', sevenDaysAgo.toISOString());
+
+    // Fetch previous week check-ins for trend calculation
+    const { data: previousWeekCheckIns } = await supabase
+      .from('check_ins')
+      .select('mood_int')
+      .in('user_id', memberIds)
+      .gte('created_at', fourteenDaysAgo.toISOString())
+      .lt('created_at', sevenDaysAgo.toISOString());
 
     // Fetch assessments
     const { data: assessments } = await supabase
@@ -220,13 +239,26 @@ export function useEnterprise() {
     const usersWithAssessments = new Set(assessments?.map(a => a.user_id) || []);
     const assessmentCompletionRate = (usersWithAssessments.size / memberIds.length) * 100;
 
-    // Average mood and stress
+    // Average mood and stress for current week
     const avgMood = checkIns && checkIns.length > 0
       ? checkIns.reduce((sum, c) => sum + c.mood_int, 0) / checkIns.length
       : 0;
     const avgStress = checkIns && checkIns.length > 0
       ? checkIns.reduce((sum, c) => sum + c.stress_int, 0) / checkIns.length
       : 0;
+
+    // Calculate mood trend by comparing current week to previous week
+    const previousAvgMood = previousWeekCheckIns && previousWeekCheckIns.length > 0
+      ? previousWeekCheckIns.reduce((sum, c) => sum + c.mood_int, 0) / previousWeekCheckIns.length
+      : 0;
+
+    let moodTrend: 'up' | 'down' | 'stable' = 'stable';
+    if (previousAvgMood > 0 && avgMood > 0) {
+      const difference = avgMood - previousAvgMood;
+      // Use 0.5 point threshold for meaningful change
+      if (difference >= 0.5) moodTrend = 'up';
+      else if (difference <= -0.5) moodTrend = 'down';
+    }
 
     // Well-being distribution based on WHO-5
     const latestWho5ByUser = new Map<string, number>();
@@ -264,7 +296,7 @@ export function useEnterprise() {
       wellBeingDistribution,
       engagementRate,
       assessmentCompletionRate,
-      moodTrend: 'stable', // Would need historical data to calculate
+      moodTrend,
       checkInsThisWeek: checkIns?.length || 0,
       modulesCompletedThisWeek: completions?.length || 0,
     });
