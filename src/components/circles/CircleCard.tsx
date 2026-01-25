@@ -1,0 +1,174 @@
+import { Users, UserPlus, UserMinus, ExternalLink, AlertTriangle } from 'lucide-react';
+import { Card, CardContent } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { Textarea } from '@/components/ui/textarea';
+import { Label } from '@/components/ui/label';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import type { Circle } from './types';
+import { DAY_NAMES } from './types';
+
+interface CircleCardProps {
+  circle: Circle;
+  memberStatus: string | null;
+  memberCount: number;
+  meetingLink: string | null;
+  hasRiskFlag: boolean;
+  hasActiveCircle: boolean;
+  loading: boolean;
+  reportDialogOpen: boolean;
+  reportingCircle: string | null;
+  reportType: string;
+  reportNotes: string;
+  onJoin: () => void;
+  onLeave: () => void;
+  onReportDialogChange: (open: boolean) => void;
+  onReportTypeChange: (type: string) => void;
+  onReportNotesChange: (notes: string) => void;
+  onSubmitReport: () => void;
+}
+
+const formatTime = (timeStr: string): string => {
+  const [hours, minutes] = timeStr.split(':');
+  const hour = parseInt(hours);
+  const ampm = hour >= 12 ? 'PM' : 'AM';
+  const displayHour = hour > 12 ? hour - 12 : hour === 0 ? 12 : hour;
+  return `${displayHour}:${minutes} ${ampm}`;
+};
+
+export function CircleCard({
+  circle,
+  memberStatus,
+  memberCount,
+  meetingLink,
+  hasRiskFlag,
+  hasActiveCircle,
+  loading,
+  reportDialogOpen,
+  reportingCircle,
+  reportType,
+  reportNotes,
+  onJoin,
+  onLeave,
+  onReportDialogChange,
+  onReportTypeChange,
+  onReportNotesChange,
+  onSubmitReport,
+}: CircleCardProps) {
+  const isFull = memberCount >= circle.max_size;
+  const spotsLeft = circle.max_size - memberCount;
+
+  return (
+    <Card className={`${hasRiskFlag ? 'opacity-50' : ''}`}>
+      <CardContent className="py-4">
+        <div className="flex items-center justify-between flex-wrap gap-2">
+          <div className="flex items-center gap-3">
+            <div>
+              <p className="font-medium text-foreground">
+                {circle.title} {circle.circle_label} — {circle.day_of_week !== null ? DAY_NAMES[circle.day_of_week] : ''} {circle.start_time ? formatTime(circle.start_time) : ''}
+              </p>
+              <div className="flex items-center gap-3 mt-1 text-sm text-muted-foreground">
+                <span className="flex items-center gap-1">
+                  <Users className="h-3 w-3" />
+                  {memberCount}/{circle.max_size}
+                </span>
+                {isFull ? (
+                  <Badge variant="secondary" className="text-xs">Full</Badge>
+                ) : (
+                  <Badge variant="outline" className="text-xs text-primary border-primary/30">
+                    {spotsLeft} {spotsLeft === 1 ? 'spot' : 'spots'} left
+                  </Badge>
+                )}
+              </div>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2">
+            {memberStatus === 'active' ? (
+              <>
+                <Badge variant="default" className="mr-2">Member</Badge>
+                {meetingLink && (
+                  <a href={meetingLink} target="_blank" rel="noopener noreferrer">
+                    <Button variant="hero" size="sm">
+                      <ExternalLink className="h-4 w-4" />
+                      Join Meeting
+                    </Button>
+                  </a>
+                )}
+                <Button 
+                  variant="outline" 
+                  size="sm"
+                  onClick={onLeave}
+                  disabled={loading}
+                >
+                  <UserMinus className="h-4 w-4" />
+                  Leave
+                </Button>
+                <Dialog 
+                  open={reportDialogOpen && reportingCircle === circle.id} 
+                  onOpenChange={onReportDialogChange}
+                >
+                  <DialogTrigger asChild>
+                    <Button variant="ghost" size="sm">
+                      <AlertTriangle className="h-4 w-4" />
+                    </Button>
+                  </DialogTrigger>
+                  <DialogContent>
+                    <DialogHeader>
+                      <DialogTitle>Report an Issue</DialogTitle>
+                      <DialogDescription>
+                        Help us keep the community safe by reporting any concerns.
+                      </DialogDescription>
+                    </DialogHeader>
+                    <div className="space-y-4">
+                      <div className="space-y-2">
+                        <Label>Type of Issue</Label>
+                        <Select value={reportType} onValueChange={onReportTypeChange}>
+                          <SelectTrigger>
+                            <SelectValue placeholder="Select issue type" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="harassment">Harassment</SelectItem>
+                            <SelectItem value="inappropriate_content">Inappropriate Content</SelectItem>
+                            <SelectItem value="crisis_behavior">Crisis Behavior</SelectItem>
+                            <SelectItem value="rule_violation">Rule Violation</SelectItem>
+                            <SelectItem value="other">Other</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                      <div className="space-y-2">
+                        <Label>Additional Notes (Optional)</Label>
+                        <Textarea
+                          value={reportNotes}
+                          onChange={(e) => onReportNotesChange(e.target.value)}
+                          placeholder="Provide any additional context..."
+                          maxLength={1000}
+                        />
+                      </div>
+                      <Button onClick={onSubmitReport} disabled={!reportType || loading}>
+                        Submit Report
+                      </Button>
+                    </div>
+                  </DialogContent>
+                </Dialog>
+              </>
+            ) : memberStatus === 'waitlist' ? (
+              <Badge variant="secondary">On Waitlist</Badge>
+            ) : (
+              <Button 
+                size="sm"
+                onClick={onJoin}
+                disabled={loading || hasRiskFlag || (hasActiveCircle && !isFull)}
+                variant={isFull ? 'outline' : 'default'}
+              >
+                <UserPlus className="h-4 w-4" />
+                {isFull ? 'Join Waitlist' : 'Join'}
+              </Button>
+            )}
+          </div>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}

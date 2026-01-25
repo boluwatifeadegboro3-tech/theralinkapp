@@ -1,0 +1,28 @@
+import { Link } from 'react-router-dom';
+import { ArrowLeft, Heart } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+
+interface TracksHeaderProps {
+  showDashboardLink?: boolean;
+}
+
+export function TracksHeader({ showDashboardLink = true }: TracksHeaderProps) {
+  return (
+    <header className="border-b border-border bg-card/50 backdrop-blur-sm sticky top-0 z-40">
+      <div className="container mx-auto px-4 py-4 flex items-center justify-between">
+        <Link to="/dashboard" className="flex items-center gap-2">
+          <Heart className="h-7 w-7 text-primary" />
+          <span className="text-xl font-bold text-foreground">THERALINK</span>
+        </Link>
+        {showDashboardLink && (
+          <Link to="/dashboard">
+            <Button variant="ghost" size="sm">
+              <ArrowLeft className="h-4 w-4 mr-2" />
+              Dashboard
+            </Button>
+          </Link>
+        )}
+      </div>
+    </header>
+  );
+}
