@@ -50,6 +50,13 @@ export type Database = {
             foreignKeyName: "accountability_partners_user_a_fkey"
             columns: ["user_a"]
             isOneToOne: false
+            referencedRelation: "client_profiles_safe"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "accountability_partners_user_a_fkey"
+            columns: ["user_a"]
+            isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
@@ -58,6 +65,13 @@ export type Database = {
             columns: ["user_a"]
             isOneToOne: false
             referencedRelation: "therapist_profiles_public"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "accountability_partners_user_b_fkey"
+            columns: ["user_b"]
+            isOneToOne: false
+            referencedRelation: "client_profiles_safe"
             referencedColumns: ["id"]
           },
           {
@@ -210,6 +224,13 @@ export type Database = {
           user_id?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "ai_insights_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "client_profiles_safe"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "ai_insights_user_id_fkey"
             columns: ["user_id"]
@@ -470,6 +491,13 @@ export type Database = {
             foreignKeyName: "circle_moderator_assignments_therapist_user_id_fkey"
             columns: ["therapist_user_id"]
             isOneToOne: false
+            referencedRelation: "client_profiles_safe"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "circle_moderator_assignments_therapist_user_id_fkey"
+            columns: ["therapist_user_id"]
+            isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
@@ -685,6 +713,13 @@ export type Database = {
             foreignKeyName: "encouragement_messages_from_user_fkey"
             columns: ["from_user"]
             isOneToOne: false
+            referencedRelation: "client_profiles_safe"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "encouragement_messages_from_user_fkey"
+            columns: ["from_user"]
+            isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
@@ -700,6 +735,13 @@ export type Database = {
             columns: ["partnership_id"]
             isOneToOne: false
             referencedRelation: "accountability_partners"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "encouragement_messages_to_user_fkey"
+            columns: ["to_user"]
+            isOneToOne: false
+            referencedRelation: "client_profiles_safe"
             referencedColumns: ["id"]
           },
           {
@@ -919,6 +961,13 @@ export type Database = {
             foreignKeyName: "moderator_payouts_therapist_user_id_fkey"
             columns: ["therapist_user_id"]
             isOneToOne: false
+            referencedRelation: "client_profiles_safe"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "moderator_payouts_therapist_user_id_fkey"
+            columns: ["therapist_user_id"]
+            isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
@@ -982,6 +1031,13 @@ export type Database = {
             foreignKeyName: "moderator_sessions_approved_by_fkey"
             columns: ["approved_by"]
             isOneToOne: false
+            referencedRelation: "client_profiles_safe"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "moderator_sessions_approved_by_fkey"
+            columns: ["approved_by"]
+            isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
@@ -1011,6 +1067,13 @@ export type Database = {
             columns: ["circle_id"]
             isOneToOne: false
             referencedRelation: "circles_public"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "moderator_sessions_therapist_user_id_fkey"
+            columns: ["therapist_user_id"]
+            isOneToOne: false
+            referencedRelation: "client_profiles_safe"
             referencedColumns: ["id"]
           },
           {
@@ -1333,6 +1396,13 @@ export type Database = {
             foreignKeyName: "organization_members_user_id_fkey"
             columns: ["user_id"]
             isOneToOne: false
+            referencedRelation: "client_profiles_safe"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "organization_members_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
@@ -1540,6 +1610,13 @@ export type Database = {
           views_count?: number | null
         }
         Relationships: [
+          {
+            foreignKeyName: "progress_cards_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "client_profiles_safe"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "progress_cards_user_id_fkey"
             columns: ["user_id"]
@@ -1933,6 +2010,13 @@ export type Database = {
             foreignKeyName: "therapist_assignments_client_id_fkey"
             columns: ["client_id"]
             isOneToOne: false
+            referencedRelation: "client_profiles_safe"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "therapist_assignments_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
@@ -1941,6 +2025,13 @@ export type Database = {
             columns: ["client_id"]
             isOneToOne: false
             referencedRelation: "therapist_profiles_public"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "therapist_assignments_therapist_id_fkey"
+            columns: ["therapist_id"]
+            isOneToOne: false
+            referencedRelation: "client_profiles_safe"
             referencedColumns: ["id"]
           },
           {
@@ -2074,6 +2165,13 @@ export type Database = {
             foreignKeyName: "therapist_clients_client_user_id_fkey"
             columns: ["client_user_id"]
             isOneToOne: false
+            referencedRelation: "client_profiles_safe"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "therapist_clients_client_user_id_fkey"
+            columns: ["client_user_id"]
+            isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
@@ -2082,6 +2180,13 @@ export type Database = {
             columns: ["client_user_id"]
             isOneToOne: false
             referencedRelation: "therapist_profiles_public"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "therapist_clients_therapist_user_id_fkey"
+            columns: ["therapist_user_id"]
+            isOneToOne: false
+            referencedRelation: "client_profiles_safe"
             referencedColumns: ["id"]
           },
           {
@@ -2169,6 +2274,13 @@ export type Database = {
             foreignKeyName: "therapist_credentials_reviewed_by_fkey"
             columns: ["reviewed_by"]
             isOneToOne: false
+            referencedRelation: "client_profiles_safe"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "therapist_credentials_reviewed_by_fkey"
+            columns: ["reviewed_by"]
+            isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
@@ -2177,6 +2289,13 @@ export type Database = {
             columns: ["reviewed_by"]
             isOneToOne: false
             referencedRelation: "therapist_profiles_public"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "therapist_credentials_therapist_user_id_fkey"
+            columns: ["therapist_user_id"]
+            isOneToOne: true
+            referencedRelation: "client_profiles_safe"
             referencedColumns: ["id"]
           },
           {
@@ -2225,6 +2344,13 @@ export type Database = {
             foreignKeyName: "therapist_reviews_reviewer_user_id_fkey"
             columns: ["reviewer_user_id"]
             isOneToOne: false
+            referencedRelation: "client_profiles_safe"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "therapist_reviews_reviewer_user_id_fkey"
+            columns: ["reviewer_user_id"]
+            isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
@@ -2233,6 +2359,13 @@ export type Database = {
             columns: ["reviewer_user_id"]
             isOneToOne: false
             referencedRelation: "therapist_profiles_public"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "therapist_reviews_therapist_user_id_fkey"
+            columns: ["therapist_user_id"]
+            isOneToOne: false
+            referencedRelation: "client_profiles_safe"
             referencedColumns: ["id"]
           },
           {
@@ -2757,6 +2890,33 @@ export type Database = {
           },
         ]
       }
+      client_profiles_safe: {
+        Row: {
+          country: string | null
+          created_at: string | null
+          id: string | null
+          nickname: string | null
+          onboarding_goals: string[] | null
+          timezone: string | null
+        }
+        Insert: {
+          country?: string | null
+          created_at?: string | null
+          id?: string | null
+          nickname?: string | null
+          onboarding_goals?: string[] | null
+          timezone?: string | null
+        }
+        Update: {
+          country?: string | null
+          created_at?: string | null
+          id?: string | null
+          nickname?: string | null
+          onboarding_goals?: string[] | null
+          timezone?: string | null
+        }
+        Relationships: []
+      }
       therapist_profiles_public: {
         Row: {
           id: string | null
@@ -2820,6 +2980,26 @@ export type Database = {
           waitlist_count: number
         }[]
       }
+      get_client_profile_for_therapist: {
+        Args: { p_client_id: string; p_therapist_id: string }
+        Returns: {
+          country: string
+          created_at: string
+          id: string
+          nickname: string
+          onboarding_goals: string[]
+          timezone: string
+        }[]
+      }
+      get_profile_for_moderator: {
+        Args: { p_moderator_id: string; p_user_id: string }
+        Returns: {
+          created_at: string
+          id: string
+          nickname: string
+          strikes_count: number
+        }[]
+      }
       get_therapist_client_count: {
         Args: { p_therapist_id: string }
         Returns: number
@@ -2833,6 +3013,14 @@ export type Database = {
           paid_sessions: number
           pending_amount: number
           pending_sessions: number
+        }[]
+      }
+      get_users_with_strikes: {
+        Args: never
+        Returns: {
+          id: string
+          nickname: string
+          strikes_count: number
         }[]
       }
       has_active_risk_flag: { Args: { _user_id: string }; Returns: boolean }

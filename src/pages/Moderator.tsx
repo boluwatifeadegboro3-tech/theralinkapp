@@ -41,8 +41,7 @@ interface CircleWithMembers {
 
 interface ProfileWithStrikes {
   id: string;
-  email: string;
-  nickname: string;
+  nickname: string | null;
   strikes_count: number;
 }
 
@@ -139,12 +138,9 @@ export default function Moderator() {
       );
     }
 
-    // Fetch users with strikes
+    // Fetch users with strikes using secure RPC function (excludes email for privacy)
     const { data: strikeData } = await supabase
-      .from('profiles')
-      .select('id, email, nickname, strikes_count')
-      .gt('strikes_count', 0)
-      .order('strikes_count', { ascending: false });
+      .rpc('get_users_with_strikes');
 
     if (strikeData) setUsersWithStrikes(strikeData);
   };
@@ -560,7 +556,7 @@ export default function Moderator() {
                       <div className="flex items-center justify-between gap-4">
                         <div>
                           <p className="font-medium text-foreground">
-                            {userProfile.nickname || userProfile.email}
+                            {userProfile.nickname || 'User'}
                           </p>
                           <p className="text-xs text-muted-foreground">{userProfile.id.slice(0, 8)}...</p>
                         </div>
@@ -583,7 +579,7 @@ export default function Moderator() {
                               <DialogHeader>
                                 <DialogTitle>Add Strike</DialogTitle>
                                 <DialogDescription>
-                                  Are you sure you want to add a strike to {userProfile.nickname || userProfile.email}? 
+                                  Are you sure you want to add a strike to {userProfile.nickname || 'this user'}? 
                                   They currently have {userProfile.strikes_count} strike(s).
                                 </DialogDescription>
                               </DialogHeader>

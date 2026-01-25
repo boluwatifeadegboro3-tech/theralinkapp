@@ -24,8 +24,9 @@ import { useVideoSessions } from '@/hooks/useVideoSessions';
 
 interface ClientProfile {
   nickname: string | null;
-  email: string;
   onboarding_goals: string[] | null;
+  country?: string | null;
+  timezone?: string | null;
 }
 
 interface CheckIn {
@@ -341,15 +342,17 @@ export default function TherapistClient() {
     // Store therapist_client_id for chat/video
     setTherapistClientId(relationship.id);
 
-    // Fetch client profile
-    const { data: profileData } = await supabase
-      .from('profiles')
-      .select('nickname, email, onboarding_goals')
-      .eq('id', clientId)
-      .single();
+    // Fetch client profile using secure RPC function (excludes email for privacy)
+    const { data: profileData, error: profileError } = await supabase
+      .rpc('get_client_profile_for_therapist', {
+        p_therapist_id: user!.id,
+        p_client_id: clientId
+      });
 
-    if (profileData) {
-      setClient(profileData);
+    if (profileData && profileData.length > 0) {
+      setClient(profileData[0]);
+    } else if (profileError) {
+      console.error('Error fetching client profile:', profileError);
     }
 
     // Fetch check-ins (last 30 days)
@@ -552,7 +555,7 @@ export default function TherapistClient() {
             <div className="flex items-center gap-2">
               <TheralinkLogo size="sm" />
               <span className="font-semibold text-foreground">
-                {client.nickname || client.email}
+                {client.nickname || 'Client'}
               </span>
             </div>
           </div>
@@ -804,7 +807,7 @@ export default function TherapistClient() {
           <TabsContent value="communication" className="space-y-6">
             <CommunicationSection 
               therapistClientId={therapistClientId}
-              clientName={client?.nickname || client?.email || 'Client'}
+              clientName={client?.nickname || 'Client'}
               onScheduleVideo={() => setVideoModalOpen(true)}
             />
           </TabsContent>
@@ -1008,7 +1011,7 @@ export default function TherapistClient() {
           open={videoModalOpen}
           onOpenChange={setVideoModalOpen}
           therapistClientId={therapistClientId}
-          clientName={client?.nickname || client?.email || 'Client'}
+          clientName={client?.nickname || 'Client'}
         />
       )}
 

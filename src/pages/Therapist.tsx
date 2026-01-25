@@ -34,7 +34,6 @@ interface Client {
   invited_at: string;
   profile: {
     nickname: string | null;
-    email: string;
   };
   lastCheckIn?: {
     mood_int: number;
@@ -60,7 +59,6 @@ interface Assignment {
   created_at: string;
   client?: {
     nickname: string | null;
-    email: string;
   };
 }
 
@@ -194,17 +192,17 @@ export default function Therapist() {
       console.error('Error fetching clients:', clientsError);
     }
 
-    // Fetch client profiles and enrich data
+    // Fetch client profiles and enrich data using secure RPC function
     if (clientsData && clientsData.length > 0) {
       const enrichedClients: Client[] = [];
       
       for (const client of clientsData) {
-        // Get profile
+        // Get profile using secure RPC function (excludes email for privacy)
         const { data: profileData } = await supabase
-          .from('profiles')
-          .select('nickname, email')
-          .eq('id', client.client_user_id)
-          .single();
+          .rpc('get_client_profile_for_therapist', {
+            p_therapist_id: user!.id,
+            p_client_id: client.client_user_id
+          });
 
         // Get last check-in (only for active clients)
         let lastCheckIn = null;
@@ -245,9 +243,13 @@ export default function Therapist() {
             .eq('client_id', client.client_user_id)
             .eq('therapist_id', user!.id);
 
+          const clientProfile = profileData && profileData.length > 0 
+            ? { nickname: profileData[0].nickname, email: '' }
+            : { nickname: null, email: '' };
+          
           enrichedClients.push({
             ...client,
-            profile: profileData || { nickname: null, email: '' },
+            profile: clientProfile,
             lastCheckIn,
             moodTrend,
             hasRiskFlag: flagData && flagData.length > 0,
@@ -256,9 +258,13 @@ export default function Therapist() {
             therapistClientId: client.id,
           });
         } else {
+          const clientProfile = profileData && profileData.length > 0 
+            ? { nickname: profileData[0].nickname }
+            : { nickname: null };
+          
           enrichedClients.push({
             ...client,
-            profile: profileData || { nickname: null, email: '' },
+            profile: clientProfile,
             therapistClientId: client.id,
           });
         }
@@ -678,7 +684,7 @@ export default function Therapist() {
                         <SelectContent>
                           {activeClients.map((client) => (
                             <SelectItem key={client.client_user_id} value={client.client_user_id}>
-                              {client.profile.nickname || client.profile.email}
+                              {client.profile.nickname || 'Client'}
                             </SelectItem>
                           ))}
                         </SelectContent>
@@ -827,7 +833,7 @@ export default function Therapist() {
                                 </div>
                                 <div>
                                   <p className="font-medium">
-                                    {client.profile.nickname || client.profile.email}
+                                    {client.profile.nickname || 'Client'}
                                   </p>
                                   <p className="text-sm text-destructive">Active risk flag</p>
                                 </div>
@@ -859,12 +865,12 @@ export default function Therapist() {
                             <div className="flex items-center gap-4">
                               <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
                                 <span className="text-lg font-semibold text-primary">
-                                  {(client.profile.nickname || client.profile.email)[0].toUpperCase()}
+                                  {(client.profile.nickname || 'C')[0].toUpperCase()}
                                 </span>
                               </div>
                               <div>
                                 <p className="font-medium">
-                                  {client.profile.nickname || client.profile.email}
+                                  {client.profile.nickname || 'Client'}
                                 </p>
                                 <div className="flex items-center gap-4 text-sm text-muted-foreground">
                                   {client.lastCheckIn && (
@@ -893,7 +899,7 @@ export default function Therapist() {
                                 onClick={() => {
                                   setChatClient({
                                     therapistClientId: client.therapistClientId || client.id,
-                                    name: client.profile.nickname || client.profile.email,
+                                    name: client.profile.nickname || 'Client',
                                   });
                                   setChatOpen(true);
                                 }}
@@ -907,7 +913,7 @@ export default function Therapist() {
                                 onClick={() => {
                                   setVideoClient({
                                     therapistClientId: client.therapistClientId || client.id,
-                                    name: client.profile.nickname || client.profile.email,
+                                    name: client.profile.nickname || 'Client',
                                   });
                                   setVideoModalOpen(true);
                                 }}
@@ -953,7 +959,7 @@ export default function Therapist() {
                                   <Mail className="h-5 w-5 text-muted-foreground" />
                                 </div>
                                 <div>
-                                  <p className="font-medium">{client.profile.email}</p>
+                                  <p className="font-medium">Pending Client</p>
                                   <p className="text-sm text-muted-foreground">
                                     Invited {format(new Date(client.invited_at), 'MMM d, yyyy')}
                                   </p>
@@ -1007,7 +1013,7 @@ export default function Therapist() {
                           </div>
                           <h4 className="font-medium">{assignment.title}</h4>
                           <p className="text-sm text-muted-foreground">
-                            For: {assignment.client?.nickname || assignment.client?.email || 'Unknown'}
+                            For: {assignment.client?.nickname || 'Unknown'}
                           </p>
                           {assignment.due_date && (
                             <p className="text-sm text-muted-foreground">
@@ -1048,7 +1054,7 @@ export default function Therapist() {
                       <SelectContent>
                         {activeClients.map((client) => (
                           <SelectItem key={client.client_user_id} value={client.client_user_id}>
-                            {client.profile.nickname || client.profile.email}
+                            {client.profile.nickname || 'Client'}
                           </SelectItem>
                         ))}
                       </SelectContent>
