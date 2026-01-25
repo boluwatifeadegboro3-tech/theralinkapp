@@ -41,11 +41,9 @@ export function DashboardNav({ userRole, hasOrganization }: DashboardNavProps) {
           Admin
         </Link>
       )}
-      {(userRole === 'admin' || hasOrganization) && (
-        <Link to="/enterprise" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-          Enterprise
-        </Link>
-      )}
+      <Link to="/enterprise" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+        Enterprise
+      </Link>
     </nav>
   );
 }

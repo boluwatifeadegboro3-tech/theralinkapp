@@ -283,14 +283,12 @@ export default function Profile() {
                   Find a Therapist
                 </Button>
               </Link>
-              {(userRole === 'admin' || profile?.organization_id) && (
-                <Link to="/enterprise" className="block">
-                  <Button variant="outline" className="w-full justify-start">
-                    <Building2 className="h-4 w-4 mr-2" />
-                    Enterprise Portal
-                  </Button>
-                </Link>
-              )}
+              <Link to="/enterprise" className="block">
+                <Button variant="outline" className="w-full justify-start">
+                  <Building2 className="h-4 w-4 mr-2" />
+                  Enterprise Portal
+                </Button>
+              </Link>
             </CardContent>
           </Card>
 
@@ -307,14 +305,6 @@ export default function Profile() {
                 </CardDescription>
               </CardHeader>
             <CardContent className="space-y-3">
-                {userRole === 'admin' && profile?.organization_id && (
-                  <Link to="/enterprise" className="block">
-                    <Button variant="outline" className="w-full justify-start">
-                      <Building2 className="h-4 w-4 mr-2" />
-                      Enterprise Portal
-                    </Button>
-                  </Link>
-                )}
                 {(userRole === 'therapist' || userRole === 'admin') && (
                   <Link to="/therapist" className="block">
                     <Button variant="outline" className="w-full justify-start">
