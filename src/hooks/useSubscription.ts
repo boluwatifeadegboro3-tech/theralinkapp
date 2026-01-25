@@ -11,7 +11,7 @@ interface ExtendedSubscriptionStatus extends SubscriptionStatus {
 }
 
 export function useSubscription() {
-  const { user, session, userRole } = useAuth();
+  const { user, session, userRole, profile } = useAuth();
   const [status, setStatus] = useState<ExtendedSubscriptionStatus>({
     subscribed: false,
     tier: 'free',
@@ -25,6 +25,7 @@ export function useSubscription() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [isAdmin, setIsAdmin] = useState(false);
+  const [isOrgMember, setIsOrgMember] = useState(false);
 
   // Check if user has admin role - prioritize auth context to avoid redundant queries
   useEffect(() => {
@@ -57,6 +58,27 @@ export function useSubscription() {
       setIsAdmin(false);
     }
   }, [user, userRole]);
+
+  // Check if user is part of an organization with a valid license
+  useEffect(() => {
+    if (!user || !profile?.organization_id) {
+      setIsOrgMember(false);
+      return;
+    }
+
+    const checkOrgLicense = async () => {
+      const { data } = await supabase
+        .from('organization_licenses')
+        .select('expires_at')
+        .eq('organization_id', profile.organization_id)
+        .gt('expires_at', new Date().toISOString())
+        .maybeSingle();
+
+      setIsOrgMember(!!data);
+    };
+
+    checkOrgLicense();
+  }, [user, profile?.organization_id]);
 
   const checkSubscription = useCallback(async () => {
     if (!user || !session) {
@@ -237,8 +259,9 @@ export function useSubscription() {
     checkSubscription,
     createCheckout,
     openCustomerPortal,
-    // Admins get premium features for free
-    isPremium: isAdmin || status.tier === 'premium' || status.tier === 'premium_annual' || status.bonusDaysRemaining > 0,
+    // Premium access: admins, org members with valid license, or paid subscribers
+    isPremium: isAdmin || isOrgMember || status.tier === 'premium' || status.tier === 'premium_annual' || status.bonusDaysRemaining > 0,
     isAdmin,
+    isOrgMember,
   };
 }
