@@ -15,8 +15,36 @@ import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { useAnalytics } from '@/hooks/useAnalytics';
+import { useAchievements } from '@/hooks/useAchievements';
+import { AchievementUnlockModal } from '@/components/achievements';
 
 const CRISIS_KEYWORDS = ['self-harm', 'suicide', 'kill myself', 'end it', "can't go on", 'want to die', 'hurt myself'];
+
+// Calculate consecutive check-in streak
+const calculateStreak = (checkIns: { created_at: string }[]): number => {
+  if (checkIns.length === 0) return 0;
+  
+  const dates = checkIns.map(c => new Date(c.created_at).toDateString());
+  const uniqueDates = [...new Set(dates)].sort((a, b) => 
+    new Date(b).getTime() - new Date(a).getTime()
+  );
+  
+  if (uniqueDates.length === 0) return 0;
+  
+  let streak = 1;
+  for (let i = 1; i < uniqueDates.length; i++) {
+    const current = new Date(uniqueDates[i - 1]);
+    const previous = new Date(uniqueDates[i]);
+    const diffDays = Math.floor((current.getTime() - previous.getTime()) / (1000 * 60 * 60 * 24));
+    
+    if (diffDays === 1) {
+      streak++;
+    } else {
+      break;
+    }
+  }
+  return streak;
+};
 
 // Rotating daily prompts
 const DAILY_PROMPTS: Record<number, string> = {
@@ -85,6 +113,7 @@ export default function CheckIn() {
   const navigate = useNavigate();
   const { toast } = useToast();
   const { track } = useAnalytics();
+  const { checkAndUnlockAchievements, newlyUnlocked, dismissNewlyUnlocked } = useAchievements();
 
   const timeContext = getTimeBasedPrompt();
   const dayOfWeek = new Date().getDay();
@@ -190,6 +219,24 @@ export default function CheckIn() {
       if (isFirstCheckIn) {
         track({ eventName: 'first_checkin_completed' });
       }
+
+      // Check achievements after successful check-in
+      const { data: allCheckIns } = await supabase
+        .from('check_ins')
+        .select('created_at')
+        .eq('user_id', user.id)
+        .order('created_at', { ascending: false });
+
+      const hour = new Date().getHours();
+      const isMorningCheckin = hour < 8;
+      const isEveningCheckin = hour >= 22;
+
+      await checkAndUnlockAchievements({
+        checkinCount: (allCheckIns?.length || 0),
+        checkinStreak: calculateStreak(allCheckIns || []),
+        morningCheckin: isMorningCheckin,
+        eveningCheckin: isEveningCheckin,
+      });
 
       // Tier 2: True crisis (keywords detected) - create risk flag
       if (hasCrisisKeywords) {
@@ -477,6 +524,12 @@ export default function CheckIn() {
           </div>
         </DialogContent>
       </Dialog>
+
+      {/* Achievement Unlock Modal */}
+      <AchievementUnlockModal
+        achievement={newlyUnlocked}
+        onClose={dismissNewlyUnlocked}
+      />
     </div>
   );
 }

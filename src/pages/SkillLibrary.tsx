@@ -9,6 +9,9 @@ import { useSkillPractice, Skill } from '@/hooks/useSkillPractice';
 import { useAuth } from '@/lib/auth';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
+import { supabase } from '@/integrations/supabase/client';
+import { useAchievements } from '@/hooks/useAchievements';
+import { AchievementUnlockModal } from '@/components/achievements';
 
 const CATEGORIES = ['all', 'breathing', 'grounding', 'cognitive', 'behavioral', 'emotional', 'social'] as const;
 
@@ -24,6 +27,7 @@ export default function SkillLibrary() {
     getSkillPracticeCount,
     getSkillConfidence
   } = useSkillPractice();
+  const { checkAndUnlockAchievements, newlyUnlocked, dismissNewlyUnlocked } = useAchievements();
 
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState<string>('all');
@@ -59,13 +63,29 @@ export default function SkillLibrary() {
     setIsModalOpen(true);
   };
 
-  const handleComplete = (data: {
+  const handleComplete = async (data: {
     skillId: string;
     durationSeconds: number;
     notes?: string;
     confidenceRating?: number;
   }) => {
-    logPractice(data);
+    await logPractice(data);
+
+    // Check achievements for skill practice
+    if (user) {
+      const { data: practiceLogs } = await supabase
+        .from('skill_practice_log')
+        .select('skill_id')
+        .eq('user_id', user.id);
+
+      const uniqueSkills = new Set(practiceLogs?.map(p => p.skill_id) || []);
+      const totalPractices = practiceLogs?.length || 0;
+
+      await checkAndUnlockAchievements({
+        skillCount: uniqueSkills.size,
+        skillPractice: totalPractices,
+      });
+    }
   };
 
   return (
@@ -163,6 +183,12 @@ export default function SkillLibrary() {
           setSelectedSkill(null);
         }}
         onComplete={handleComplete}
+      />
+
+      {/* Achievement Unlock Modal */}
+      <AchievementUnlockModal
+        achievement={newlyUnlocked}
+        onClose={dismissNewlyUnlocked}
       />
     </div>
   );
