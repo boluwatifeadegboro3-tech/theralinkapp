@@ -1,0 +1,65 @@
+{
+  "plans": {
+    "free": "Gratis",
+    "premium": "Premium",
+    "professional": "Profesional"
+  },
+  "features": {
+    "basicCheckins": "Check-ins Básicos",
+    "limitedTracks": "Pistas Limitadas",
+    "unlimitedTracks": "Pistas Ilimitadas",
+    "allCircles": "Todos los Círculos",
+    "prioritySupport": "Soporte Prioritario",
+    "advancedInsights": "Insights IA Avanzados",
+    "noAds": "Sin Anuncios"
+  },
+  "trial": {
+    "title": "Prueba Premium",
+    "daysLeft": "{{days}} días restantes",
+    "expired": "Prueba Expirada",
+    "upgrade": "Actualizar Ahora",
+    "features": "Lo que obtienes con Premium"
+  },
+  "upgrade": {
+    "title": "Actualizar a Premium",
+    "subtitle": "Desbloquea todas las funciones",
+    "monthly": "Mensual",
+    "yearly": "Anual",
+    "save": "Ahorra {{percent}}%",
+    "perMonth": "/mes",
+    "perYear": "/año",
+    "subscribe": "Suscribirse",
+    "currentPlan": "Plan Actual"
+  },
+  "gate": {
+    "title": "Función Premium",
+    "description": "Esta función requiere una suscripción Premium",
+    "unlock": "Desbloquear con Premium",
+    "learnMore": "Más Información"
+  },
+  "limit": {
+    "title": "Límite de Uso Alcanzado",
+    "aiMessages": "Has usado todos tus mensajes de chat IA hoy",
+    "tracks": "Desbloquea más pistas con Premium",
+    "circles": "Únete a más círculos con Premium"
+  },
+  "manage": {
+    "title": "Gestionar Suscripción",
+    "currentPlan": "Plan Actual",
+    "nextBilling": "Próxima Fecha de Facturación",
+    "cancel": "Cancelar Suscripción",
+    "resume": "Reanudar Suscripción",
+    "updatePayment": "Actualizar Método de Pago"
+  },
+  "referral": {
+    "title": "Referir un Amigo",
+    "description": "Obtén {{days}} días gratis por cada amigo que se registre",
+    "yourCode": "Tu Código de Referido",
+    "copy": "Copiar Código",
+    "copied": "¡Copiado!",
+    "share": "Compartir",
+    "referrals": "Tus Referidos",
+    "pending": "Pendientes",
+    "converted": "Convertidos"
+  }
+}

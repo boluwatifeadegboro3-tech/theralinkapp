@@ -1,0 +1,56 @@
+{
+  "header": {
+    "title": "احصل على مساعدة الآن",
+    "backToDashboard": "لوحة التحكم"
+  },
+  "emergency": {
+    "title": "خدمات الطوارئ",
+    "call": "اتصل",
+    "police": "الشرطة",
+    "ambulance": "الإسعاف",
+    "fire": "الإطفاء",
+    "crisis": "خط الأزمات"
+  },
+  "crisis": {
+    "title": "دعم الأزمات",
+    "subtitle": "إذا كنت في خطر فوري، اتصل بخدمات الطوارئ",
+    "hotlines": "خطوط المساعدة",
+    "text": "دعم نصي",
+    "chat": "محادثة عبر الإنترنت"
+  },
+  "grounding": {
+    "title": "تقنيات التأريض",
+    "subtitle": "جرب هذه للمساعدة في تهدئتك",
+    "breathing": "التنفس المربع",
+    "breathingDesc": "استنشق 4 ثوان، احبس 4 ثوان، ازفر 4 ثوان، احبس 4 ثوان",
+    "fiveSenses": "تقنية 5-4-3-2-1",
+    "fiveSensesDesc": "لاحظ 5 أشياء تراها، 4 تسمعها، 3 تلمسها، 2 تشمها، 1 تتذوقها",
+    "coldWater": "ماء بارد",
+    "coldWaterDesc": "رش ماء بارد على وجهك أو امسك ثلجاً"
+  },
+  "resources": {
+    "title": "موارد مفيدة",
+    "articles": "مقالات",
+    "videos": "فيديوهات",
+    "apps": "تطبيقات موصى بها"
+  },
+  "calm": {
+    "title": "هدوء الآن",
+    "subtitle": "أدوات تنظيم طارئة",
+    "startExercise": "بدء التمرين",
+    "breathe": "تنفس معي",
+    "youAreSafe": "أنت في أمان"
+  },
+  "professional": {
+    "title": "مساعدة متخصصة",
+    "findTherapist": "ابحث عن معالج",
+    "talkToSomeone": "تحدث مع شخص",
+    "scheduleSession": "حجز جلسة"
+  },
+  "safety": {
+    "title": "خطة السلامة",
+    "warningSigns": "علامات التحذير",
+    "copingStrategies": "استراتيجيات التأقلم",
+    "supportContacts": "جهات اتصال الدعم"
+  }
+}

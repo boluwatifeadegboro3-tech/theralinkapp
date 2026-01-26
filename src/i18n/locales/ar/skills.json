@@ -1,0 +1,54 @@
+{
+  "header": {
+    "title": "مكتبة المهارات",
+    "backToDashboard": "لوحة التحكم"
+  },
+  "list": {
+    "allSkills": "جميع المهارات",
+    "favorites": "المفضلة",
+    "practiced": "تم التدرب عليها مؤخراً",
+    "recommended": "موصى بها"
+  },
+  "card": {
+    "practice": "تدرب",
+    "duration": "{{minutes}} دقيقة",
+    "practiced": "تم التدرب {{count}} مرات",
+    "lastPracticed": "آخر تدريب {{date}}"
+  },
+  "practice": {
+    "start": "بدء التدريب",
+    "pause": "إيقاف مؤقت",
+    "resume": "استئناف",
+    "complete": "إتمام",
+    "skip": "تخطي",
+    "instructions": "التعليمات",
+    "listenAloud": "استمع بصوت عالٍ",
+    "stopAudio": "إيقاف الصوت"
+  },
+  "confidence": {
+    "title": "ما مدى ثقتك؟",
+    "notConfident": "غير واثق",
+    "somewhat": "نوعاً ما",
+    "confident": "واثق",
+    "veryConfident": "واثق جداً"
+  },
+  "streak": {
+    "title": "سلسلة التدريب",
+    "days": "{{count}} أيام",
+    "keepGoing": "استمر!"
+  },
+  "categories": {
+    "breathing": "التنفس",
+    "grounding": "التأريض",
+    "mindfulness": "اليقظة الذهنية",
+    "relaxation": "الاسترخاء",
+    "cognitive": "معرفي",
+    "emotional": "التنظيم العاطفي",
+    "all": "جميع الفئات"
+  },
+  "daily": {
+    "title": "مهارة اليوم المقترحة",
+    "basedOn": "بناءً على تسجيلاتك الأخيرة",
+    "tryThis": "جرب هذا"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "header": {
+    "title": "Chat de Soutien IA",
+    "backToDashboard": "Tableau de bord"
+  },
+  "chat": {
+    "placeholder": "Tapez votre message...",
+    "send": "Envoyer",
+    "typing": "L'IA écrit...",
+    "newConversation": "Nouvelle Conversation",
+    "conversations": "Conversations",
+    "noConversations": "Aucune conversation",
+    "startChat": "Commencer une conversation"
+  },
+  "messages": {
+    "welcome": "Bonjour ! Je suis là pour vous soutenir. Comment vous sentez-vous aujourd'hui ?",
+    "error": "Désolé, quelque chose s'est mal passé. Veuillez réessayer.",
+    "limit": "Vous avez atteint votre limite quotidienne de messages.",
+    "upgradePrompt": "Passez à Premium pour des messages illimités"
+  },
+  "suggestions": {
+    "title": "Sujets Suggérés",
+    "anxiety": "Je me sens anxieux/anxieuse",
+    "stress": "Je suis stressé(e) par le travail",
+    "sleep": "Je n'arrive pas à bien dormir",
+    "mood": "Mon humeur est basse",
+    "relationships": "J'ai des problèmes relationnels"
+  },
+  "disclaimer": {
+    "title": "Avertissement IA",
+    "text": "Cette IA fournit une conversation de soutien mais ne remplace pas les soins professionnels de santé mentale. Si vous êtes en crise, veuillez contacter un professionnel de santé mentale ou les services d'urgence."
+  },
+  "feedback": {
+    "helpful": "Était-ce utile ?",
+    "yes": "Oui",
+    "no": "Non",
+    "thankYou": "Merci pour votre retour"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "title": "Réalisations",
+  "subtitle": "Suivez votre progression et gagnez des badges",
+  "unlocked": "Débloqué !",
+  "locked": "Verrouillé",
+  "unlockedAt": "Débloqué le {{date}}",
+  "progress": "{{current}}/{{total}}",
+  "modal": {
+    "title": "Réalisation Débloquée !",
+    "congratulations": "Félicitations !",
+    "youEarned": "Vous avez obtenu le badge",
+    "badge": "",
+    "continue": "Continuer"
+  },
+  "categories": {
+    "checkins": "Check-ins",
+    "tracks": "Parcours",
+    "circles": "Cercles",
+    "skills": "Compétences",
+    "streaks": "Séries",
+    "special": "Spécial"
+  },
+  "badges": {
+    "first_checkin": "Premier Check-in",
+    "checkin_streak_7": "Guerrier de la Semaine",
+    "checkin_streak_30": "Maître Mensuel",
+    "morning_checkin": "Lève-Tôt",
+    "evening_checkin": "Noctambule",
+    "first_track": "Début de Parcours",
+    "track_complete": "Parcours Terminé",
+    "all_tracks": "Champion des Parcours",
+    "first_circle": "Cercle Rejoint",
+    "skill_master": "Maître des Compétences",
+    "first_skill": "Première Pratique"
+  },
+  "descriptions": {
+    "first_checkin": "Complétez votre premier check-in quotidien",
+    "checkin_streak_7": "Faites un check-in 7 jours consécutifs",
+    "checkin_streak_30": "Faites un check-in 30 jours consécutifs",
+    "morning_checkin": "Faites un check-in avant 9h",
+    "evening_checkin": "Faites un check-in après 20h",
+    "first_track": "Commencez votre premier parcours guidé",
+    "track_complete": "Terminez un parcours guidé",
+    "all_tracks": "Terminez tous les parcours guidés",
+    "first_circle": "Rejoignez votre premier cercle de soutien",
+    "skill_master": "Pratiquez 10 compétences différentes",
+    "first_skill": "Pratiquez votre première compétence"
+  }
+}

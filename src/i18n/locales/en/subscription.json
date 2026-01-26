@@ -1,0 +1,65 @@
+{
+  "plans": {
+    "free": "Free",
+    "premium": "Premium",
+    "professional": "Professional"
+  },
+  "features": {
+    "basicCheckins": "Basic Check-ins",
+    "limitedTracks": "Limited Tracks",
+    "unlimitedTracks": "Unlimited Tracks",
+    "allCircles": "All Peer Circles",
+    "prioritySupport": "Priority Support",
+    "advancedInsights": "Advanced AI Insights",
+    "noAds": "No Advertisements"
+  },
+  "trial": {
+    "title": "Premium Trial",
+    "daysLeft": "{{days}} days left",
+    "expired": "Trial Expired",
+    "upgrade": "Upgrade Now",
+    "features": "What you get with Premium"
+  },
+  "upgrade": {
+    "title": "Upgrade to Premium",
+    "subtitle": "Unlock all features",
+    "monthly": "Monthly",
+    "yearly": "Yearly",
+    "save": "Save {{percent}}%",
+    "perMonth": "/month",
+    "perYear": "/year",
+    "subscribe": "Subscribe",
+    "currentPlan": "Current Plan"
+  },
+  "gate": {
+    "title": "Premium Feature",
+    "description": "This feature requires a Premium subscription",
+    "unlock": "Unlock with Premium",
+    "learnMore": "Learn More"
+  },
+  "limit": {
+    "title": "Usage Limit Reached",
+    "aiMessages": "You've used all your AI chat messages today",
+    "tracks": "Unlock more tracks with Premium",
+    "circles": "Join more circles with Premium"
+  },
+  "manage": {
+    "title": "Manage Subscription",
+    "currentPlan": "Current Plan",
+    "nextBilling": "Next Billing Date",
+    "cancel": "Cancel Subscription",
+    "resume": "Resume Subscription",
+    "updatePayment": "Update Payment Method"
+  },
+  "referral": {
+    "title": "Refer a Friend",
+    "description": "Get {{days}} days free for each friend who signs up",
+    "yourCode": "Your Referral Code",
+    "copy": "Copy Code",
+    "copied": "Copied!",
+    "share": "Share",
+    "referrals": "Your Referrals",
+    "pending": "Pending",
+    "converted": "Converted"
+  }
+}

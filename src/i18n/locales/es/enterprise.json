@@ -1,0 +1,85 @@
+{
+  "header": {
+    "title": "Portal Empresarial",
+    "backToDashboard": "Panel"
+  },
+  "tabs": {
+    "dashboard": "Panel",
+    "members": "Miembros",
+    "departments": "Departamentos",
+    "invite": "Invitar",
+    "analytics": "Analíticas",
+    "billing": "Facturación",
+    "settings": "Configuración"
+  },
+  "stats": {
+    "totalMembers": "Total de Miembros",
+    "activeThisWeek": "Activos Esta Semana",
+    "avgEngagement": "Compromiso Promedio",
+    "seatsUsed": "Licencias Usadas"
+  },
+  "dashboard": {
+    "title": "Resumen de Organización",
+    "welcome": "Bienvenido a {{orgName}}",
+    "quickStats": "Estadísticas Rápidas",
+    "recentActivity": "Actividad Reciente"
+  },
+  "members": {
+    "title": "Gestión de Miembros",
+    "search": "Buscar miembros...",
+    "viewProfile": "Ver Perfil",
+    "remove": "Eliminar Miembro",
+    "changeDepartment": "Cambiar Departamento",
+    "lastActive": "Última Actividad",
+    "joined": "Registrado",
+    "department": "Departamento"
+  },
+  "departments": {
+    "title": "Gestión de Departamentos",
+    "create": "Crear Departamento",
+    "edit": "Editar Departamento",
+    "delete": "Eliminar Departamento",
+    "name": "Nombre del Departamento",
+    "description": "Descripción",
+    "members": "Miembros",
+    "noDepartments": "Sin departamentos creados"
+  },
+  "invite": {
+    "title": "Invitar Miembros",
+    "email": "Invitar por Email",
+    "code": "Código de Invitación",
+    "generateCode": "Generar Código",
+    "copyCode": "Copiar Código",
+    "codeCopied": "¡Código Copiado!",
+    "send": "Enviar Invitación",
+    "seatsAvailable": "{{count}} licencias disponibles"
+  },
+  "analytics": {
+    "title": "Analíticas de Organización",
+    "engagement": "Métricas de Compromiso",
+    "usage": "Uso de Plataforma",
+    "trends": "Tendencias",
+    "export": "Exportar Informe"
+  },
+  "billing": {
+    "title": "Facturación y Suscripción",
+    "currentPlan": "Plan Actual",
+    "seats": "Licencias",
+    "renewalDate": "Fecha de Renovación",
+    "managePayment": "Gestionar Pago",
+    "addSeats": "Añadir Licencias",
+    "viewInvoices": "Ver Facturas"
+  },
+  "settings": {
+    "title": "Configuración de Organización",
+    "name": "Nombre de Organización",
+    "logo": "Logo de Organización",
+    "type": "Tipo de Organización",
+    "save": "Guardar Cambios"
+  },
+  "license": {
+    "standard": "Estándar",
+    "premium": "Premium",
+    "enterprise": "Empresarial"
+  }
+}

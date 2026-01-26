@@ -1,0 +1,65 @@
+{
+  "header": {
+    "title": "لوحة الإشراف",
+    "backToDashboard": "لوحة التحكم"
+  },
+  "tabs": {
+    "flags": "التنبيهات",
+    "circles": "دوائري",
+    "strikes": "الإنذارات",
+    "logs": "السجلات"
+  },
+  "stats": {
+    "openFlags": "تنبيهات مفتوحة",
+    "assignedCircles": "دوائر معينة",
+    "totalStrikes": "إجمالي الإنذارات",
+    "resolvedToday": "محلولة اليوم"
+  },
+  "flags": {
+    "title": "قائمة التنبيهات",
+    "noFlags": "لا توجد تنبيهات مفتوحة",
+    "priority": "الأولوية",
+    "high": "عالية",
+    "medium": "متوسطة",
+    "low": "منخفضة",
+    "review": "مراجعة",
+    "resolve": "حل",
+    "escalate": "تصعيد للمسؤول",
+    "user": "المستخدم",
+    "reason": "السبب",
+    "createdAt": "تم الإبلاغ في"
+  },
+  "circles": {
+    "title": "الدوائر المعينة",
+    "noCircles": "لا توجد دوائر معينة",
+    "nextSession": "الجلسة القادمة",
+    "members": "الأعضاء",
+    "observe": "مراقبة",
+    "notes": "ملاحظات الجلسة"
+  },
+  "strikes": {
+    "title": "إنذارات المستخدمين",
+    "issueStrike": "إصدار إنذار",
+    "reason": "السبب",
+    "violationType": "نوع المخالفة",
+    "user": "المستخدم",
+    "issuedBy": "صدر بواسطة",
+    "issuedAt": "صدر في",
+    "noStrikes": "لا توجد إنذارات صادرة"
+  },
+  "logs": {
+    "title": "سجلات الإشراف",
+    "noLogs": "لا توجد سجلات",
+    "action": "الإجراء",
+    "moderator": "المشرف",
+    "timestamp": "الوقت",
+    "details": "التفاصيل"
+  },
+  "violations": {
+    "harassment": "مضايقة",
+    "spam": "بريد مزعج",
+    "inappropriateContent": "محتوى غير لائق",
+    "privacyViolation": "انتهاك خصوصية",
+    "other": "أخرى"
+  }
+}

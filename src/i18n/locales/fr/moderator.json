@@ -1,0 +1,65 @@
+{
+  "header": {
+    "title": "Tableau de Modération",
+    "backToDashboard": "Tableau de bord"
+  },
+  "tabs": {
+    "flags": "Alertes",
+    "circles": "Mes Cercles",
+    "strikes": "Avertissements",
+    "logs": "Journaux"
+  },
+  "stats": {
+    "openFlags": "Alertes Ouvertes",
+    "assignedCircles": "Cercles Assignés",
+    "totalStrikes": "Total Avertissements",
+    "resolvedToday": "Résolues Aujourd'hui"
+  },
+  "flags": {
+    "title": "File d'Alertes",
+    "noFlags": "Aucune alerte ouverte",
+    "priority": "Priorité",
+    "high": "Haute",
+    "medium": "Moyenne",
+    "low": "Basse",
+    "review": "Examiner",
+    "resolve": "Résoudre",
+    "escalate": "Escalader à l'Admin",
+    "user": "Utilisateur",
+    "reason": "Raison",
+    "createdAt": "Signalé Le"
+  },
+  "circles": {
+    "title": "Cercles Assignés",
+    "noCircles": "Aucun cercle assigné",
+    "nextSession": "Prochaine Session",
+    "members": "Membres",
+    "observe": "Observer",
+    "notes": "Notes de Session"
+  },
+  "strikes": {
+    "title": "Avertissements Utilisateurs",
+    "issueStrike": "Émettre un Avertissement",
+    "reason": "Raison",
+    "violationType": "Type de Violation",
+    "user": "Utilisateur",
+    "issuedBy": "Émis Par",
+    "issuedAt": "Émis Le",
+    "noStrikes": "Aucun avertissement émis"
+  },
+  "logs": {
+    "title": "Journaux de Modération",
+    "noLogs": "Aucun journal",
+    "action": "Action",
+    "moderator": "Modérateur",
+    "timestamp": "Horodatage",
+    "details": "Détails"
+  },
+  "violations": {
+    "harassment": "Harcèlement",
+    "spam": "Spam",
+    "inappropriateContent": "Contenu Inapproprié",
+    "privacyViolation": "Violation de Vie Privée",
+    "other": "Autre"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "header": {
+    "title": "Peer Support Circles",
+    "backToDashboard": "Dashboard"
+  },
+  "list": {
+    "myCircles": "My Circles",
+    "availableCircles": "Available Circles",
+    "noCircles": "No circles available",
+    "joinWaitlist": "Join Waitlist"
+  },
+  "card": {
+    "members": "{{count}} members",
+    "maxSize": "Max {{count}}",
+    "spotsLeft": "{{count}} spots left",
+    "full": "Full",
+    "join": "Join Circle",
+    "leave": "Leave Circle",
+    "joined": "Joined",
+    "waitlisted": "On Waitlist",
+    "nextSession": "Next Session",
+    "schedule": "Schedule"
+  },
+  "session": {
+    "notes": "Session Notes",
+    "keyTakeaways": "Key Takeaways",
+    "actionItems": "Action Items",
+    "saveNotes": "Save Notes",
+    "noNotes": "No notes yet"
+  },
+  "agenda": {
+    "title": "Session Agenda",
+    "objective": "Objective",
+    "steps": "Discussion Steps",
+    "exercise": "Guided Exercise"
+  },
+  "rules": {
+    "title": "Community Guidelines",
+    "respectful": "Be respectful and supportive",
+    "confidential": "Keep discussions confidential",
+    "noAdvice": "Share experiences, not advice",
+    "safeSpace": "This is a safe space"
+  },
+  "waitlist": {
+    "invited": "You're Invited!",
+    "spotAvailable": "A spot is available",
+    "acceptInvite": "Accept Invite",
+    "declineInvite": "Decline",
+    "expiresIn": "Expires in {{hours}} hours"
+  },
+  "topics": {
+    "anxiety": "Anxiety",
+    "depression": "Depression",
+    "burnout": "Burnout",
+    "relationships": "Relationships",
+    "self-worth": "Self-Worth",
+    "overthinking": "Overthinking",
+    "general": "General Support"
+  },
+  "days": {
+    "sunday": "Sunday",
+    "monday": "Monday",
+    "tuesday": "Tuesday",
+    "wednesday": "Wednesday",
+    "thursday": "Thursday",
+    "friday": "Friday",
+    "saturday": "Saturday"
+  }
+}

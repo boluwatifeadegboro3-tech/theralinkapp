@@ -1,0 +1,91 @@
+{
+  "header": {
+    "title": "Portail Thérapeute",
+    "backToDashboard": "Tableau de bord"
+  },
+  "tabs": {
+    "clients": "Clients",
+    "assignments": "Devoirs",
+    "sessionPrep": "Prép. Séance",
+    "moderation": "Modération"
+  },
+  "stats": {
+    "activeClients": "Clients Actifs",
+    "pendingInvites": "Invitations en Attente",
+    "riskFlags": "Alertes de Risque",
+    "sessionsThisWeek": "Séances Cette Semaine"
+  },
+  "clients": {
+    "title": "Mes Clients",
+    "noClients": "Pas encore de clients",
+    "inviteClient": "Inviter un Client",
+    "viewProfile": "Voir le Profil",
+    "sendMessage": "Envoyer un Message",
+    "scheduleSession": "Planifier une Séance",
+    "removeClient": "Supprimer le Client",
+    "lastActive": "Dernière activité {{date}}",
+    "riskFlag": "Alerte de Risque Active"
+  },
+  "invite": {
+    "title": "Inviter un Client",
+    "email": "Email du Client",
+    "message": "Message Personnel (optionnel)",
+    "send": "Envoyer l'Invitation",
+    "sent": "Invitation Envoyée",
+    "pending": "En Attente",
+    "accepted": "Acceptée",
+    "expired": "Expirée"
+  },
+  "assignments": {
+    "title": "Devoirs des Clients",
+    "create": "Créer un Devoir",
+    "noAssignments": "Aucun devoir",
+    "dueDate": "Date Limite",
+    "status": "Statut",
+    "completed": "Terminé",
+    "pending": "En Attente",
+    "overdue": "En Retard"
+  },
+  "sessionNotes": {
+    "title": "Notes de Séance",
+    "new": "Nouvelle Note",
+    "type": "Type de Note",
+    "initial": "Séance Initiale",
+    "followUp": "Suivi",
+    "crisis": "Intervention de Crise",
+    "content": "Notes",
+    "save": "Sauvegarder les Notes",
+    "history": "Historique des Notes"
+  },
+  "sessionPrep": {
+    "title": "Préparation de Séance",
+    "clientOverview": "Aperçu du Client",
+    "recentActivity": "Activité Récente",
+    "moodTrends": "Tendances d'Humeur",
+    "suggestedTopics": "Sujets Suggérés",
+    "generateInsights": "Générer des Insights IA"
+  },
+  "engagement": {
+    "title": "Score d'Engagement",
+    "high": "Élevé",
+    "medium": "Moyen",
+    "low": "Faible",
+    "checkIns": "Check-ins",
+    "modulesCompleted": "Modules Terminés",
+    "lastLogin": "Dernière Connexion"
+  },
+  "subscription": {
+    "title": "Abonnement",
+    "currentPlan": "Plan Actuel",
+    "clientLimit": "Limite de Clients",
+    "upgrade": "Passer au Niveau Supérieur",
+    "manage": "Gérer l'Abonnement"
+  },
+  "verification": {
+    "title": "Statut de Vérification",
+    "verified": "Vérifié",
+    "pending": "En Cours de Révision",
+    "notVerified": "Non Vérifié",
+    "submitCredentials": "Soumettre les Diplômes"
+  }
+}

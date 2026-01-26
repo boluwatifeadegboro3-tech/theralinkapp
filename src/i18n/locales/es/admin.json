@@ -1,0 +1,86 @@
+{
+  "header": {
+    "title": "Consola de Administración",
+    "backToDashboard": "Panel"
+  },
+  "tabs": {
+    "users": "Usuarios",
+    "circles": "Círculos",
+    "tracks": "Pistas",
+    "agendas": "Agendas",
+    "riskFlags": "Alertas",
+    "moderators": "Moderadores",
+    "verifications": "Verificaciones",
+    "analytics": "Analíticas"
+  },
+  "stats": {
+    "totalUsers": "Total de Usuarios",
+    "activeToday": "Activos Hoy",
+    "premiumUsers": "Usuarios Premium",
+    "openRiskFlags": "Alertas Abiertas",
+    "pendingVerifications": "Verificaciones Pendientes"
+  },
+  "users": {
+    "title": "Gestión de Usuarios",
+    "search": "Buscar usuarios...",
+    "filter": "Filtrar por rol",
+    "allRoles": "Todos los Roles",
+    "viewProfile": "Ver Perfil",
+    "editRole": "Editar Rol",
+    "suspend": "Suspender Usuario",
+    "delete": "Eliminar Usuario",
+    "lastActive": "Última Actividad",
+    "joined": "Registrado",
+    "role": "Rol"
+  },
+  "roles": {
+    "user": "Usuario",
+    "therapist": "Terapeuta",
+    "moderator": "Moderador",
+    "admin": "Administrador",
+    "enterprise_admin": "Admin Empresarial"
+  },
+  "circles": {
+    "title": "Gestión de Círculos",
+    "create": "Crear Círculo",
+    "edit": "Editar Círculo",
+    "delete": "Eliminar Círculo",
+    "assignModerator": "Asignar Moderador",
+    "viewMembers": "Ver Miembros"
+  },
+  "tracks": {
+    "title": "Gestión de Pistas",
+    "create": "Crear Pista",
+    "edit": "Editar Pista",
+    "publish": "Publicar",
+    "unpublish": "Despublicar",
+    "modules": "Módulos"
+  },
+  "riskFlags": {
+    "title": "Gestión de Alertas",
+    "open": "Abiertas",
+    "resolved": "Resueltas",
+    "review": "Revisar",
+    "resolve": "Marcar Resuelta",
+    "escalate": "Escalar",
+    "reason": "Razón",
+    "createdAt": "Creada"
+  },
+  "verifications": {
+    "title": "Verificaciones de Credenciales",
+    "pending": "Pendientes",
+    "approved": "Aprobadas",
+    "rejected": "Rechazadas",
+    "review": "Revisar Credenciales",
+    "approve": "Aprobar",
+    "reject": "Rechazar"
+  },
+  "analytics": {
+    "title": "Analíticas de Plataforma",
+    "userGrowth": "Crecimiento de Usuarios",
+    "engagement": "Métricas de Compromiso",
+    "circleAnalytics": "Analíticas de Círculos",
+    "trackPopularity": "Popularidad de Pistas",
+    "funnelAnalysis": "Análisis de Embudo"
+  }
+}

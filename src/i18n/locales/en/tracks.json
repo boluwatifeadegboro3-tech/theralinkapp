@@ -1,0 +1,67 @@
+{
+  "header": {
+    "title": "Guided Tracks",
+    "backToDashboard": "Dashboard"
+  },
+  "list": {
+    "recommended": "Recommended for you",
+    "allTracks": "All Tracks",
+    "progress": "{{percent}}% complete",
+    "modules": "{{count}} modules",
+    "estimatedTime": "{{minutes}} min"
+  },
+  "module": {
+    "complete": "Complete Module",
+    "markComplete": "Mark as Complete",
+    "next": "Next Module",
+    "previous": "Previous",
+    "practice": "Practice Now",
+    "exercise": "Exercise",
+    "content": "Content",
+    "bookmark": "Bookmark",
+    "bookmarked": "Bookmarked",
+    "silentMode": "Silent Mode",
+    "lowEnergy": "Low Energy Option",
+    "minimumAction": "Minimum Viable Action"
+  },
+  "premium": {
+    "locked": "Premium Content",
+    "upgrade": "Upgrade to Access",
+    "unlockAll": "Unlock All Tracks"
+  },
+  "completion": {
+    "congratulations": "Congratulations!",
+    "trackComplete": "You've completed this track",
+    "nextSteps": "What's Next?",
+    "exploreMore": "Explore More Tracks",
+    "returnToDashboard": "Return to Dashboard"
+  },
+  "intro": {
+    "startTrack": "Start Track",
+    "continueTrack": "Continue Track",
+    "about": "About This Track",
+    "whatYouWillLearn": "What You'll Learn",
+    "duration": "Duration",
+    "difficulty": "Difficulty"
+  },
+  "feedback": {
+    "howWasIt": "How was this module?",
+    "helpful": "Helpful",
+    "notHelpful": "Not Helpful",
+    "neutral": "Neutral",
+    "thankYou": "Thank you for your feedback!"
+  },
+  "pacing": {
+    "adaptive": "Adaptive Pacing",
+    "adjustedForYou": "Adjusted based on your energy level",
+    "capacity": "Current Capacity"
+  },
+  "names": {
+    "managing-anxiety": "Managing Anxiety",
+    "overcoming-depression": "Overcoming Depression",
+    "building-self-worth": "Building Self-Worth",
+    "healing-relationships": "Healing Relationships",
+    "beating-burnout": "Beating Burnout",
+    "stopping-overthinking": "Stopping Overthinking"
+  }
+}

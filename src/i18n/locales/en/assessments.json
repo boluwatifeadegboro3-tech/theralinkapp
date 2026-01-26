@@ -1,0 +1,54 @@
+{
+  "title": "Clinical Assessments",
+  "subtitle": "Evidence-based mental health screenings",
+  "backToDashboard": "Dashboard",
+  "types": {
+    "phq9": "PHQ-9 Depression",
+    "gad7": "GAD-7 Anxiety",
+    "burnout": "Burnout Assessment"
+  },
+  "start": "Start Assessment",
+  "continue": "Continue Assessment",
+  "retake": "Retake Assessment",
+  "lastTaken": "Last taken {{date}}",
+  "questions": {
+    "instructions": "Over the last 2 weeks, how often have you been bothered by the following?",
+    "previous": "Previous",
+    "next": "Next",
+    "submit": "Submit",
+    "questionOf": "Question {{current}} of {{total}}"
+  },
+  "options": {
+    "notAtAll": "Not at all",
+    "severalDays": "Several days",
+    "moreThanHalf": "More than half the days",
+    "nearlyEveryDay": "Nearly every day"
+  },
+  "results": {
+    "title": "Your Results",
+    "score": "Score",
+    "severity": "Severity Level",
+    "minimal": "Minimal",
+    "mild": "Mild",
+    "moderate": "Moderate",
+    "moderatelySevere": "Moderately Severe",
+    "severe": "Severe",
+    "recommendations": "Recommendations",
+    "history": "Assessment History",
+    "trends": "Trend Over Time",
+    "improvement": "Improvement",
+    "decline": "Decline",
+    "noChange": "No Change"
+  },
+  "reminder": {
+    "title": "Assessment Reminder",
+    "message": "It's been {{days}} days since your last assessment",
+    "takeNow": "Take Now",
+    "later": "Remind Me Later",
+    "disable": "Disable Reminders"
+  },
+  "disclaimer": {
+    "title": "Important Notice",
+    "text": "These assessments are for screening purposes only and do not constitute a medical diagnosis. Please consult a healthcare professional for proper evaluation."
+  }
+}

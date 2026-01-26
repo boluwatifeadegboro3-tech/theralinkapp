@@ -1,0 +1,39 @@
+{
+  "header": {
+    "title": "AI Support Chat",
+    "backToDashboard": "Dashboard"
+  },
+  "chat": {
+    "placeholder": "Type your message...",
+    "send": "Send",
+    "typing": "AI is typing...",
+    "newConversation": "New Conversation",
+    "conversations": "Conversations",
+    "noConversations": "No conversations yet",
+    "startChat": "Start a conversation"
+  },
+  "messages": {
+    "welcome": "Hi! I'm here to support you. How are you feeling today?",
+    "error": "Sorry, something went wrong. Please try again.",
+    "limit": "You've reached your daily message limit.",
+    "upgradePrompt": "Upgrade to Premium for unlimited messages"
+  },
+  "suggestions": {
+    "title": "Suggested Topics",
+    "anxiety": "I'm feeling anxious",
+    "stress": "I'm stressed about work",
+    "sleep": "I can't sleep well",
+    "mood": "My mood has been low",
+    "relationships": "I'm having relationship issues"
+  },
+  "disclaimer": {
+    "title": "AI Support Disclaimer",
+    "text": "This AI provides supportive conversation but is not a replacement for professional mental health care. If you're in crisis, please reach out to a mental health professional or emergency services."
+  },
+  "feedback": {
+    "helpful": "Was this helpful?",
+    "yes": "Yes",
+    "no": "No",
+    "thankYou": "Thank you for your feedback"
+  }
+}

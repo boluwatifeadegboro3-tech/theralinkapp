@@ -1,0 +1,54 @@
+{
+  "header": {
+    "title": "Bibliothèque de Compétences",
+    "backToDashboard": "Tableau de bord"
+  },
+  "list": {
+    "allSkills": "Toutes les Compétences",
+    "favorites": "Favoris",
+    "practiced": "Pratiquées Récemment",
+    "recommended": "Recommandées"
+  },
+  "card": {
+    "practice": "Pratiquer",
+    "duration": "{{minutes}} min",
+    "practiced": "Pratiquée {{count}} fois",
+    "lastPracticed": "Dernière pratique {{date}}"
+  },
+  "practice": {
+    "start": "Commencer la Pratique",
+    "pause": "Pause",
+    "resume": "Reprendre",
+    "complete": "Terminer",
+    "skip": "Passer",
+    "instructions": "Instructions",
+    "listenAloud": "Écouter à Voix Haute",
+    "stopAudio": "Arrêter l'Audio"
+  },
+  "confidence": {
+    "title": "Quel est votre niveau de confiance ?",
+    "notConfident": "Pas confiant",
+    "somewhat": "Un peu",
+    "confident": "Confiant",
+    "veryConfident": "Très confiant"
+  },
+  "streak": {
+    "title": "Série de Pratique",
+    "days": "{{count}} jours",
+    "keepGoing": "Continuez comme ça !"
+  },
+  "categories": {
+    "breathing": "Respiration",
+    "grounding": "Ancrage",
+    "mindfulness": "Pleine Conscience",
+    "relaxation": "Relaxation",
+    "cognitive": "Cognitif",
+    "emotional": "Régulation Émotionnelle",
+    "all": "Toutes les Catégories"
+  },
+  "daily": {
+    "title": "Compétence Suggérée du Jour",
+    "basedOn": "Basé sur vos check-ins récents",
+    "tryThis": "Essayez Ceci"
+  }
+}

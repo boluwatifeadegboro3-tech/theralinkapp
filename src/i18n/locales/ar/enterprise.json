@@ -1,0 +1,85 @@
+{
+  "header": {
+    "title": "بوابة المؤسسات",
+    "backToDashboard": "لوحة التحكم"
+  },
+  "tabs": {
+    "dashboard": "لوحة التحكم",
+    "members": "الأعضاء",
+    "departments": "الأقسام",
+    "invite": "دعوة",
+    "analytics": "التحليلات",
+    "billing": "الفوترة",
+    "settings": "الإعدادات"
+  },
+  "stats": {
+    "totalMembers": "إجمالي الأعضاء",
+    "activeThisWeek": "نشطون هذا الأسبوع",
+    "avgEngagement": "متوسط المشاركة",
+    "seatsUsed": "التراخيص المستخدمة"
+  },
+  "dashboard": {
+    "title": "نظرة عامة على المؤسسة",
+    "welcome": "مرحباً في {{orgName}}",
+    "quickStats": "إحصائيات سريعة",
+    "recentActivity": "النشاط الأخير"
+  },
+  "members": {
+    "title": "إدارة الأعضاء",
+    "search": "البحث عن أعضاء...",
+    "viewProfile": "عرض الملف",
+    "remove": "إزالة العضو",
+    "changeDepartment": "تغيير القسم",
+    "lastActive": "آخر نشاط",
+    "joined": "انضم",
+    "department": "القسم"
+  },
+  "departments": {
+    "title": "إدارة الأقسام",
+    "create": "إنشاء قسم",
+    "edit": "تعديل القسم",
+    "delete": "حذف القسم",
+    "name": "اسم القسم",
+    "description": "الوصف",
+    "members": "الأعضاء",
+    "noDepartments": "لا توجد أقسام"
+  },
+  "invite": {
+    "title": "دعوة أعضاء",
+    "email": "دعوة بالبريد",
+    "code": "رمز الدعوة",
+    "generateCode": "توليد رمز",
+    "copyCode": "نسخ الرمز",
+    "codeCopied": "تم نسخ الرمز!",
+    "send": "إرسال الدعوة",
+    "seatsAvailable": "{{count}} تراخيص متاحة"
+  },
+  "analytics": {
+    "title": "تحليلات المؤسسة",
+    "engagement": "مقاييس المشاركة",
+    "usage": "استخدام المنصة",
+    "trends": "الاتجاهات",
+    "export": "تصدير التقرير"
+  },
+  "billing": {
+    "title": "الفوترة والاشتراك",
+    "currentPlan": "الخطة الحالية",
+    "seats": "التراخيص",
+    "renewalDate": "تاريخ التجديد",
+    "managePayment": "إدارة الدفع",
+    "addSeats": "إضافة تراخيص",
+    "viewInvoices": "عرض الفواتير"
+  },
+  "settings": {
+    "title": "إعدادات المؤسسة",
+    "name": "اسم المؤسسة",
+    "logo": "شعار المؤسسة",
+    "type": "نوع المؤسسة",
+    "save": "حفظ التغييرات"
+  },
+  "license": {
+    "standard": "عادي",
+    "premium": "مميز",
+    "enterprise": "مؤسسات"
+  }
+}

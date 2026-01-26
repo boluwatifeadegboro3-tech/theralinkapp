@@ -9,7 +9,18 @@
     "profile": "الملف الشخصي",
     "logout": "تسجيل الخروج",
     "login": "تسجيل الدخول",
-    "signup": "إنشاء حساب"
+    "signup": "إنشاء حساب",
+    "findTherapist": "ابحث عن معالج",
+    "therapistPortal": "بوابة المعالج",
+    "moderation": "الإشراف",
+    "admin": "الإدارة",
+    "enterprise": "المؤسسات",
+    "checkIn": "التسجيل",
+    "clients": "العملاء",
+    "org": "المؤسسة",
+    "moderate": "إشراف",
+    "back": "رجوع",
+    "crisis": "أزمة"
   },
   "actions": {
     "save": "حفظ",

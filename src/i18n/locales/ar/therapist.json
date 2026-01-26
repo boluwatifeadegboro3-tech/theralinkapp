@@ -1,0 +1,91 @@
+{
+  "header": {
+    "title": "بوابة المعالج",
+    "backToDashboard": "لوحة التحكم"
+  },
+  "tabs": {
+    "clients": "العملاء",
+    "assignments": "المهام",
+    "sessionPrep": "تحضير الجلسة",
+    "moderation": "الإشراف"
+  },
+  "stats": {
+    "activeClients": "العملاء النشطون",
+    "pendingInvites": "الدعوات المعلقة",
+    "riskFlags": "تنبيهات الخطر",
+    "sessionsThisWeek": "جلسات هذا الأسبوع"
+  },
+  "clients": {
+    "title": "عملائي",
+    "noClients": "لا يوجد عملاء بعد",
+    "inviteClient": "دعوة عميل",
+    "viewProfile": "عرض الملف الشخصي",
+    "sendMessage": "إرسال رسالة",
+    "scheduleSession": "جدولة جلسة",
+    "removeClient": "إزالة العميل",
+    "lastActive": "آخر نشاط {{date}}",
+    "riskFlag": "تنبيه خطر نشط"
+  },
+  "invite": {
+    "title": "دعوة عميل",
+    "email": "بريد العميل",
+    "message": "رسالة شخصية (اختياري)",
+    "send": "إرسال الدعوة",
+    "sent": "تم إرسال الدعوة",
+    "pending": "معلق",
+    "accepted": "مقبول",
+    "expired": "منتهي"
+  },
+  "assignments": {
+    "title": "مهام العميل",
+    "create": "إنشاء مهمة",
+    "noAssignments": "لا توجد مهام",
+    "dueDate": "تاريخ الاستحقاق",
+    "status": "الحالة",
+    "completed": "مكتمل",
+    "pending": "معلق",
+    "overdue": "متأخر"
+  },
+  "sessionNotes": {
+    "title": "ملاحظات الجلسة",
+    "new": "ملاحظة جديدة",
+    "type": "نوع الملاحظة",
+    "initial": "جلسة أولية",
+    "followUp": "متابعة",
+    "crisis": "تدخل أزمات",
+    "content": "الملاحظات",
+    "save": "حفظ الملاحظات",
+    "history": "سجل الملاحظات"
+  },
+  "sessionPrep": {
+    "title": "تحضير الجلسة",
+    "clientOverview": "نظرة عامة على العميل",
+    "recentActivity": "النشاط الأخير",
+    "moodTrends": "اتجاهات المزاج",
+    "suggestedTopics": "مواضيع مقترحة",
+    "generateInsights": "توليد رؤى الذكاء الاصطناعي"
+  },
+  "engagement": {
+    "title": "درجة المشاركة",
+    "high": "عالي",
+    "medium": "متوسط",
+    "low": "منخفض",
+    "checkIns": "التسجيلات",
+    "modulesCompleted": "الوحدات المكتملة",
+    "lastLogin": "آخر تسجيل دخول"
+  },
+  "subscription": {
+    "title": "الاشتراك",
+    "currentPlan": "الخطة الحالية",
+    "clientLimit": "حد العملاء",
+    "upgrade": "ترقية الخطة",
+    "manage": "إدارة الاشتراك"
+  },
+  "verification": {
+    "title": "حالة التحقق",
+    "verified": "موثق",
+    "pending": "قيد المراجعة",
+    "notVerified": "غير موثق",
+    "submitCredentials": "تقديم الشهادات"
+  }
+}

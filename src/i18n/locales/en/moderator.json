@@ -1,0 +1,65 @@
+{
+  "header": {
+    "title": "Moderation Dashboard",
+    "backToDashboard": "Dashboard"
+  },
+  "tabs": {
+    "flags": "Risk Flags",
+    "circles": "My Circles",
+    "strikes": "Strikes",
+    "logs": "Logs"
+  },
+  "stats": {
+    "openFlags": "Open Flags",
+    "assignedCircles": "Assigned Circles",
+    "totalStrikes": "Total Strikes",
+    "resolvedToday": "Resolved Today"
+  },
+  "flags": {
+    "title": "Risk Flag Queue",
+    "noFlags": "No open flags",
+    "priority": "Priority",
+    "high": "High",
+    "medium": "Medium",
+    "low": "Low",
+    "review": "Review",
+    "resolve": "Resolve",
+    "escalate": "Escalate to Admin",
+    "user": "User",
+    "reason": "Reason",
+    "createdAt": "Flagged At"
+  },
+  "circles": {
+    "title": "Assigned Circles",
+    "noCircles": "No assigned circles",
+    "nextSession": "Next Session",
+    "members": "Members",
+    "observe": "Observe",
+    "notes": "Session Notes"
+  },
+  "strikes": {
+    "title": "User Strikes",
+    "issueStrike": "Issue Strike",
+    "reason": "Reason",
+    "violationType": "Violation Type",
+    "user": "User",
+    "issuedBy": "Issued By",
+    "issuedAt": "Issued At",
+    "noStrikes": "No strikes issued"
+  },
+  "logs": {
+    "title": "Moderation Logs",
+    "noLogs": "No logs",
+    "action": "Action",
+    "moderator": "Moderator",
+    "timestamp": "Timestamp",
+    "details": "Details"
+  },
+  "violations": {
+    "harassment": "Harassment",
+    "spam": "Spam",
+    "inappropriateContent": "Inappropriate Content",
+    "privacyViolation": "Privacy Violation",
+    "other": "Other"
+  }
+}

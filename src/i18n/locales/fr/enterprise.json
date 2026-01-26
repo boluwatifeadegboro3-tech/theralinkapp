@@ -1,0 +1,85 @@
+{
+  "header": {
+    "title": "Portail Entreprise",
+    "backToDashboard": "Tableau de bord"
+  },
+  "tabs": {
+    "dashboard": "Tableau de Bord",
+    "members": "Membres",
+    "departments": "Départements",
+    "invite": "Inviter",
+    "analytics": "Analytiques",
+    "billing": "Facturation",
+    "settings": "Paramètres"
+  },
+  "stats": {
+    "totalMembers": "Total Membres",
+    "activeThisWeek": "Actifs Cette Semaine",
+    "avgEngagement": "Engagement Moyen",
+    "seatsUsed": "Licences Utilisées"
+  },
+  "dashboard": {
+    "title": "Aperçu de l'Organisation",
+    "welcome": "Bienvenue chez {{orgName}}",
+    "quickStats": "Statistiques Rapides",
+    "recentActivity": "Activité Récente"
+  },
+  "members": {
+    "title": "Gestion des Membres",
+    "search": "Rechercher des membres...",
+    "viewProfile": "Voir le Profil",
+    "remove": "Supprimer le Membre",
+    "changeDepartment": "Changer de Département",
+    "lastActive": "Dernière Activité",
+    "joined": "Inscrit",
+    "department": "Département"
+  },
+  "departments": {
+    "title": "Gestion des Départements",
+    "create": "Créer un Département",
+    "edit": "Modifier le Département",
+    "delete": "Supprimer le Département",
+    "name": "Nom du Département",
+    "description": "Description",
+    "members": "Membres",
+    "noDepartments": "Aucun département créé"
+  },
+  "invite": {
+    "title": "Inviter des Membres",
+    "email": "Inviter par Email",
+    "code": "Code d'Invitation",
+    "generateCode": "Générer un Code",
+    "copyCode": "Copier le Code",
+    "codeCopied": "Code Copié !",
+    "send": "Envoyer l'Invitation",
+    "seatsAvailable": "{{count}} licences disponibles"
+  },
+  "analytics": {
+    "title": "Analytiques de l'Organisation",
+    "engagement": "Métriques d'Engagement",
+    "usage": "Utilisation de la Plateforme",
+    "trends": "Tendances",
+    "export": "Exporter le Rapport"
+  },
+  "billing": {
+    "title": "Facturation et Abonnement",
+    "currentPlan": "Plan Actuel",
+    "seats": "Licences",
+    "renewalDate": "Date de Renouvellement",
+    "managePayment": "Gérer le Paiement",
+    "addSeats": "Ajouter des Licences",
+    "viewInvoices": "Voir les Factures"
+  },
+  "settings": {
+    "title": "Paramètres de l'Organisation",
+    "name": "Nom de l'Organisation",
+    "logo": "Logo de l'Organisation",
+    "type": "Type d'Organisation",
+    "save": "Sauvegarder les Modifications"
+  },
+  "license": {
+    "standard": "Standard",
+    "premium": "Premium",
+    "enterprise": "Entreprise"
+  }
+}

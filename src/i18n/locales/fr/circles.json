@@ -1,0 +1,69 @@
+{
+  "header": {
+    "title": "Cercles de Soutien",
+    "backToDashboard": "Tableau de bord"
+  },
+  "list": {
+    "myCircles": "Mes Cercles",
+    "availableCircles": "Cercles Disponibles",
+    "noCircles": "Aucun cercle disponible",
+    "joinWaitlist": "Rejoindre la Liste d'Attente"
+  },
+  "card": {
+    "members": "{{count}} membres",
+    "maxSize": "Max {{count}}",
+    "spotsLeft": "{{count}} places disponibles",
+    "full": "Complet",
+    "join": "Rejoindre le Cercle",
+    "leave": "Quitter le Cercle",
+    "joined": "Rejoint",
+    "waitlisted": "En Liste d'Attente",
+    "nextSession": "Prochaine Session",
+    "schedule": "Horaire"
+  },
+  "session": {
+    "notes": "Notes de Session",
+    "keyTakeaways": "Points Clés",
+    "actionItems": "Actions à Entreprendre",
+    "saveNotes": "Sauvegarder les Notes",
+    "noNotes": "Pas encore de notes"
+  },
+  "agenda": {
+    "title": "Ordre du Jour",
+    "objective": "Objectif",
+    "steps": "Étapes de Discussion",
+    "exercise": "Exercice Guidé"
+  },
+  "rules": {
+    "title": "Règles de la Communauté",
+    "respectful": "Soyez respectueux et solidaire",
+    "confidential": "Gardez les discussions confidentielles",
+    "noAdvice": "Partagez des expériences, pas des conseils",
+    "safeSpace": "C'est un espace sûr"
+  },
+  "waitlist": {
+    "invited": "Vous Êtes Invité !",
+    "spotAvailable": "Une place est disponible",
+    "acceptInvite": "Accepter l'Invitation",
+    "declineInvite": "Refuser",
+    "expiresIn": "Expire dans {{hours}} heures"
+  },
+  "topics": {
+    "anxiety": "Anxiété",
+    "depression": "Dépression",
+    "burnout": "Épuisement",
+    "relationships": "Relations",
+    "self-worth": "Estime de Soi",
+    "overthinking": "Rumination",
+    "general": "Soutien Général"
+  },
+  "days": {
+    "sunday": "Dimanche",
+    "monday": "Lundi",
+    "tuesday": "Mardi",
+    "wednesday": "Mercredi",
+    "thursday": "Jeudi",
+    "friday": "Vendredi",
+    "saturday": "Samedi"
+  }
+}

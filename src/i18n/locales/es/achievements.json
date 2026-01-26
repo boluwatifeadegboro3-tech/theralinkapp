@@ -1,0 +1,49 @@
+{
+  "title": "Logros",
+  "subtitle": "Sigue tu progreso y gana insignias",
+  "unlocked": "¡Desbloqueado!",
+  "locked": "Bloqueado",
+  "unlockedAt": "Desbloqueado el {{date}}",
+  "progress": "{{current}}/{{total}}",
+  "modal": {
+    "title": "¡Logro Desbloqueado!",
+    "congratulations": "¡Felicitaciones!",
+    "youEarned": "Has ganado la insignia",
+    "badge": "",
+    "continue": "Continuar"
+  },
+  "categories": {
+    "checkins": "Check-ins",
+    "tracks": "Pistas",
+    "circles": "Círculos",
+    "skills": "Habilidades",
+    "streaks": "Rachas",
+    "special": "Especial"
+  },
+  "badges": {
+    "first_checkin": "Primer Check-in",
+    "checkin_streak_7": "Guerrero de la Semana",
+    "checkin_streak_30": "Maestro Mensual",
+    "morning_checkin": "Madrugador",
+    "evening_checkin": "Noctámbulo",
+    "first_track": "Inicio de Pista",
+    "track_complete": "Pista Completada",
+    "all_tracks": "Campeón de Pistas",
+    "first_circle": "Unido al Círculo",
+    "skill_master": "Maestro de Habilidades",
+    "first_skill": "Primera Práctica"
+  },
+  "descriptions": {
+    "first_checkin": "Completa tu primer check-in diario",
+    "checkin_streak_7": "Haz check-in 7 días seguidos",
+    "checkin_streak_30": "Haz check-in 30 días seguidos",
+    "morning_checkin": "Haz check-in antes de las 9 AM",
+    "evening_checkin": "Haz check-in después de las 8 PM",
+    "first_track": "Comienza tu primera pista guiada",
+    "track_complete": "Completa una pista guiada",
+    "all_tracks": "Completa todas las pistas guiadas",
+    "first_circle": "Únete a tu primer círculo de apoyo",
+    "skill_master": "Practica 10 habilidades diferentes",
+    "first_skill": "Practica tu primera habilidad"
+  }
+}

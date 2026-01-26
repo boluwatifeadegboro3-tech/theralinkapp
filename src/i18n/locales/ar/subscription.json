@@ -1,0 +1,65 @@
+{
+  "plans": {
+    "free": "مجاني",
+    "premium": "مميز",
+    "professional": "احترافي"
+  },
+  "features": {
+    "basicCheckins": "تسجيلات أساسية",
+    "limitedTracks": "مسارات محدودة",
+    "unlimitedTracks": "مسارات غير محدودة",
+    "allCircles": "جميع الدوائر",
+    "prioritySupport": "دعم أولوي",
+    "advancedInsights": "رؤى ذكاء اصطناعي متقدمة",
+    "noAds": "بدون إعلانات"
+  },
+  "trial": {
+    "title": "فترة تجريبية مميزة",
+    "daysLeft": "{{days}} أيام متبقية",
+    "expired": "انتهت الفترة التجريبية",
+    "upgrade": "ترقية الآن",
+    "features": "ما تحصل عليه مع المميز"
+  },
+  "upgrade": {
+    "title": "الترقية للمميز",
+    "subtitle": "افتح جميع الميزات",
+    "monthly": "شهري",
+    "yearly": "سنوي",
+    "save": "وفر {{percent}}%",
+    "perMonth": "/شهر",
+    "perYear": "/سنة",
+    "subscribe": "اشترك",
+    "currentPlan": "الخطة الحالية"
+  },
+  "gate": {
+    "title": "ميزة مميزة",
+    "description": "هذه الميزة تتطلب اشتراك مميز",
+    "unlock": "افتح مع المميز",
+    "learnMore": "اعرف المزيد"
+  },
+  "limit": {
+    "title": "تم الوصول لحد الاستخدام",
+    "aiMessages": "استخدمت جميع رسائل الذكاء الاصطناعي اليوم",
+    "tracks": "افتح المزيد من المسارات مع المميز",
+    "circles": "انضم لمزيد من الدوائر مع المميز"
+  },
+  "manage": {
+    "title": "إدارة الاشتراك",
+    "currentPlan": "الخطة الحالية",
+    "nextBilling": "تاريخ الفوترة التالي",
+    "cancel": "إلغاء الاشتراك",
+    "resume": "استئناف الاشتراك",
+    "updatePayment": "تحديث طريقة الدفع"
+  },
+  "referral": {
+    "title": "ادعُ صديقاً",
+    "description": "احصل على {{days}} أيام مجانية لكل صديق يسجل",
+    "yourCode": "رمز الإحالة الخاص بك",
+    "copy": "نسخ الرمز",
+    "copied": "تم النسخ!",
+    "share": "مشاركة",
+    "referrals": "إحالاتك",
+    "pending": "معلقة",
+    "converted": "محولة"
+  }
+}

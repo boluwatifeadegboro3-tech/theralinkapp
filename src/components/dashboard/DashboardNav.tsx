@@ -7,42 +7,42 @@ interface DashboardNavProps {
 }
 
 export function DashboardNav({ userRole, hasOrganization }: DashboardNavProps) {
-  const { t: tCommon } = useTranslation('common');
+  const { t } = useTranslation('common');
 
   return (
     <nav className="hidden md:flex items-center gap-6">
       <Link to="/tracks" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-        {tCommon('nav.tracks')}
+        {t('nav.tracks')}
       </Link>
       <Link to="/circles" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-        {tCommon('nav.circles')}
+        {t('nav.circles')}
       </Link>
       <Link to="/skill-library" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-        {tCommon('nav.skills')}
+        {t('nav.skills')}
       </Link>
       <Link to="/therapists" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-        Find a Therapist
+        {t('nav.findTherapist')}
       </Link>
       <Link to="/get-help" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-        {tCommon('nav.getHelp')}
+        {t('nav.getHelp')}
       </Link>
       {(userRole === 'therapist' || userRole === 'admin') && (
         <Link to="/therapist" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-          Therapist Portal
+          {t('nav.therapistPortal')}
         </Link>
       )}
       {(userRole === 'moderator' || userRole === 'admin') && (
         <Link to="/moderator" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-          Moderation
+          {t('nav.moderation')}
         </Link>
       )}
       {userRole === 'admin' && (
         <Link to="/admin" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-          Admin
+          {t('nav.admin')}
         </Link>
       )}
       <Link to="/enterprise" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-        Enterprise
+        {t('nav.enterprise')}
       </Link>
     </nav>
   );

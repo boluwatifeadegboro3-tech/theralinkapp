@@ -1,0 +1,39 @@
+{
+  "header": {
+    "title": "Chat de Apoyo IA",
+    "backToDashboard": "Panel"
+  },
+  "chat": {
+    "placeholder": "Escribe tu mensaje...",
+    "send": "Enviar",
+    "typing": "IA está escribiendo...",
+    "newConversation": "Nueva Conversación",
+    "conversations": "Conversaciones",
+    "noConversations": "Sin conversaciones aún",
+    "startChat": "Iniciar una conversación"
+  },
+  "messages": {
+    "welcome": "¡Hola! Estoy aquí para apoyarte. ¿Cómo te sientes hoy?",
+    "error": "Lo siento, algo salió mal. Por favor intenta de nuevo.",
+    "limit": "Has alcanzado tu límite diario de mensajes.",
+    "upgradePrompt": "Actualiza a Premium para mensajes ilimitados"
+  },
+  "suggestions": {
+    "title": "Temas Sugeridos",
+    "anxiety": "Me siento ansioso/a",
+    "stress": "Estoy estresado/a por el trabajo",
+    "sleep": "No puedo dormir bien",
+    "mood": "Mi ánimo ha estado bajo",
+    "relationships": "Tengo problemas de relación"
+  },
+  "disclaimer": {
+    "title": "Aviso de Apoyo IA",
+    "text": "Esta IA proporciona conversación de apoyo pero no reemplaza la atención profesional de salud mental. Si estás en crisis, por favor contacta a un profesional de salud mental o servicios de emergencia."
+  },
+  "feedback": {
+    "helpful": "¿Fue útil?",
+    "yes": "Sí",
+    "no": "No",
+    "thankYou": "Gracias por tu comentario"
+  }
+}

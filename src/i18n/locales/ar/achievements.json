@@ -1,0 +1,49 @@
+{
+  "title": "الإنجازات",
+  "subtitle": "تتبع تقدمك واكسب شارات",
+  "unlocked": "مفتوح!",
+  "locked": "مقفل",
+  "unlockedAt": "فُتح في {{date}}",
+  "progress": "{{current}}/{{total}}",
+  "modal": {
+    "title": "إنجاز مفتوح!",
+    "congratulations": "تهانينا!",
+    "youEarned": "لقد حصلت على شارة",
+    "badge": "",
+    "continue": "متابعة"
+  },
+  "categories": {
+    "checkins": "التسجيلات",
+    "tracks": "المسارات",
+    "circles": "الدوائر",
+    "skills": "المهارات",
+    "streaks": "السلاسل",
+    "special": "خاص"
+  },
+  "badges": {
+    "first_checkin": "التسجيل الأول",
+    "checkin_streak_7": "محارب الأسبوع",
+    "checkin_streak_30": "سيد الشهر",
+    "morning_checkin": "طائر الصباح",
+    "evening_checkin": "بومة الليل",
+    "first_track": "بداية المسار",
+    "track_complete": "إتمام المسار",
+    "all_tracks": "بطل المسارات",
+    "first_circle": "الانضمام للدائرة",
+    "skill_master": "سيد المهارات",
+    "first_skill": "التدريب الأول"
+  },
+  "descriptions": {
+    "first_checkin": "أكمل تسجيلك اليومي الأول",
+    "checkin_streak_7": "سجل 7 أيام متتالية",
+    "checkin_streak_30": "سجل 30 يوماً متتالياً",
+    "morning_checkin": "سجل قبل الساعة 9 صباحاً",
+    "evening_checkin": "سجل بعد الساعة 8 مساءً",
+    "first_track": "ابدأ مسارك الموجه الأول",
+    "track_complete": "أكمل مساراً موجهاً",
+    "all_tracks": "أكمل جميع المسارات الموجهة",
+    "first_circle": "انضم لدائرة دعمك الأولى",
+    "skill_master": "تدرب على 10 مهارات مختلفة",
+    "first_skill": "تدرب على مهارتك الأولى"
+  }
+}

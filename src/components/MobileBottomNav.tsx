@@ -1,5 +1,6 @@
 import { NavLink } from 'react-router-dom';
 import { Home, CheckCircle2, BookOpen, AlertTriangle, User, Stethoscope, Shield, Building2 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { useAuth } from '@/lib/auth';
 import type { LucideIcon } from 'lucide-react';
@@ -7,20 +8,21 @@ import type { LucideIcon } from 'lucide-react';
 interface NavItem {
   to: string;
   icon: LucideIcon;
-  label: string;
+  labelKey: string;
 }
 
 const baseNavItems: NavItem[] = [
-  { to: '/dashboard', icon: Home, label: 'Home' },
-  { to: '/check-in', icon: CheckCircle2, label: 'Check-in' },
-  { to: '/tracks', icon: BookOpen, label: 'Tracks' },
-  { to: '/get-help', icon: AlertTriangle, label: 'Help' },
-  { to: '/profile', icon: User, label: 'Profile' },
+  { to: '/dashboard', icon: Home, labelKey: 'nav.home' },
+  { to: '/check-in', icon: CheckCircle2, labelKey: 'nav.checkIn' },
+  { to: '/tracks', icon: BookOpen, labelKey: 'nav.tracks' },
+  { to: '/get-help', icon: AlertTriangle, labelKey: 'nav.getHelp' },
+  { to: '/profile', icon: User, labelKey: 'nav.profile' },
 ];
 
 export function MobileBottomNav() {
   const isMobile = useIsMobile();
   const { userRole, profile, loading } = useAuth();
+  const { t } = useTranslation('common');
 
   // Wait for auth to fully load before determining nav items
   if (!isMobile || loading) return null;
@@ -29,17 +31,17 @@ export function MobileBottomNav() {
   const getPortalItem = (): NavItem | null => {
     // Admins always get Admin access (takes priority)
     if (userRole === 'admin') {
-      return { to: '/admin', icon: Shield, label: 'Admin' };
+      return { to: '/admin', icon: Shield, labelKey: 'nav.admin' };
     }
     // Organization members get Enterprise access
     if (profile?.organization_id) {
-      return { to: '/enterprise', icon: Building2, label: 'Org' };
+      return { to: '/enterprise', icon: Building2, labelKey: 'nav.org' };
     }
     if (userRole === 'therapist') {
-      return { to: '/therapist', icon: Stethoscope, label: 'Clients' };
+      return { to: '/therapist', icon: Stethoscope, labelKey: 'nav.clients' };
     }
     if (userRole === 'moderator') {
-      return { to: '/moderator', icon: Shield, label: 'Moderate' };
+      return { to: '/moderator', icon: Shield, labelKey: 'nav.moderate' };
     }
     return null;
   };
@@ -58,11 +60,11 @@ export function MobileBottomNav() {
       role="navigation"
     >
       <div className="flex items-center justify-around py-3" role="menubar">
-        {navItems.map(({ to, icon: Icon, label }) => (
+        {navItems.map(({ to, icon: Icon, labelKey }) => (
           <NavLink
             key={to}
             to={to}
-            aria-label={`Navigate to ${label}`}
+            aria-label={`Navigate to ${t(labelKey)}`}
             role="menuitem"
             className={({ isActive }) =>
               `flex flex-col items-center gap-1 min-w-[64px] min-h-[48px] px-3 py-2 rounded-lg transition-all active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
@@ -77,7 +79,7 @@ export function MobileBottomNav() {
                 <div className={`p-2 rounded-full transition-colors ${isActive ? 'bg-primary/10' : ''}`} aria-hidden="true">
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </div>
-                <span className="text-[11px] font-medium">{label}</span>
+                <span className="text-[11px] font-medium">{t(labelKey)}</span>
               </>
             )}
           </NavLink>

@@ -1,0 +1,91 @@
+{
+  "header": {
+    "title": "Therapist Portal",
+    "backToDashboard": "Dashboard"
+  },
+  "tabs": {
+    "clients": "Clients",
+    "assignments": "Assignments",
+    "sessionPrep": "Session Prep",
+    "moderation": "Moderation"
+  },
+  "stats": {
+    "activeClients": "Active Clients",
+    "pendingInvites": "Pending Invites",
+    "riskFlags": "Risk Flags",
+    "sessionsThisWeek": "Sessions This Week"
+  },
+  "clients": {
+    "title": "My Clients",
+    "noClients": "No clients yet",
+    "inviteClient": "Invite Client",
+    "viewProfile": "View Profile",
+    "sendMessage": "Send Message",
+    "scheduleSession": "Schedule Session",
+    "removeClient": "Remove Client",
+    "lastActive": "Last active {{date}}",
+    "riskFlag": "Risk Flag Active"
+  },
+  "invite": {
+    "title": "Invite Client",
+    "email": "Client Email",
+    "message": "Personal Message (optional)",
+    "send": "Send Invitation",
+    "sent": "Invitation Sent",
+    "pending": "Pending",
+    "accepted": "Accepted",
+    "expired": "Expired"
+  },
+  "assignments": {
+    "title": "Client Assignments",
+    "create": "Create Assignment",
+    "noAssignments": "No assignments",
+    "dueDate": "Due Date",
+    "status": "Status",
+    "completed": "Completed",
+    "pending": "Pending",
+    "overdue": "Overdue"
+  },
+  "sessionNotes": {
+    "title": "Session Notes",
+    "new": "New Note",
+    "type": "Note Type",
+    "initial": "Initial Session",
+    "followUp": "Follow-up",
+    "crisis": "Crisis Intervention",
+    "content": "Notes",
+    "save": "Save Notes",
+    "history": "Note History"
+  },
+  "sessionPrep": {
+    "title": "Session Preparation",
+    "clientOverview": "Client Overview",
+    "recentActivity": "Recent Activity",
+    "moodTrends": "Mood Trends",
+    "suggestedTopics": "Suggested Topics",
+    "generateInsights": "Generate AI Insights"
+  },
+  "engagement": {
+    "title": "Engagement Score",
+    "high": "High",
+    "medium": "Medium",
+    "low": "Low",
+    "checkIns": "Check-ins",
+    "modulesCompleted": "Modules Completed",
+    "lastLogin": "Last Login"
+  },
+  "subscription": {
+    "title": "Subscription",
+    "currentPlan": "Current Plan",
+    "clientLimit": "Client Limit",
+    "upgrade": "Upgrade Plan",
+    "manage": "Manage Subscription"
+  },
+  "verification": {
+    "title": "Verification Status",
+    "verified": "Verified",
+    "pending": "Pending Review",
+    "notVerified": "Not Verified",
+    "submitCredentials": "Submit Credentials"
+  }
+}

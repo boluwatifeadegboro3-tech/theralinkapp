@@ -1,0 +1,69 @@
+{
+  "header": {
+    "title": "دوائر الدعم",
+    "backToDashboard": "لوحة التحكم"
+  },
+  "list": {
+    "myCircles": "دوائري",
+    "availableCircles": "الدوائر المتاحة",
+    "noCircles": "لا توجد دوائر متاحة",
+    "joinWaitlist": "الانضمام لقائمة الانتظار"
+  },
+  "card": {
+    "members": "{{count}} أعضاء",
+    "maxSize": "الحد الأقصى {{count}}",
+    "spotsLeft": "{{count}} أماكن متبقية",
+    "full": "مكتمل",
+    "join": "انضم للدائرة",
+    "leave": "مغادرة الدائرة",
+    "joined": "منضم",
+    "waitlisted": "في قائمة الانتظار",
+    "nextSession": "الجلسة القادمة",
+    "schedule": "الجدول"
+  },
+  "session": {
+    "notes": "ملاحظات الجلسة",
+    "keyTakeaways": "النقاط الرئيسية",
+    "actionItems": "الإجراءات المطلوبة",
+    "saveNotes": "حفظ الملاحظات",
+    "noNotes": "لا توجد ملاحظات بعد"
+  },
+  "agenda": {
+    "title": "جدول أعمال الجلسة",
+    "objective": "الهدف",
+    "steps": "خطوات النقاش",
+    "exercise": "تمرين موجه"
+  },
+  "rules": {
+    "title": "قواعد المجتمع",
+    "respectful": "كن محترماً وداعماً",
+    "confidential": "حافظ على سرية المناقشات",
+    "noAdvice": "شارك التجارب لا النصائح",
+    "safeSpace": "هذا مكان آمن"
+  },
+  "waitlist": {
+    "invited": "أنت مدعو!",
+    "spotAvailable": "مكان متاح",
+    "acceptInvite": "قبول الدعوة",
+    "declineInvite": "رفض",
+    "expiresIn": "تنتهي خلال {{hours}} ساعات"
+  },
+  "topics": {
+    "anxiety": "القلق",
+    "depression": "الاكتئاب",
+    "burnout": "الإرهاق",
+    "relationships": "العلاقات",
+    "self-worth": "تقدير الذات",
+    "overthinking": "التفكير الزائد",
+    "general": "دعم عام"
+  },
+  "days": {
+    "sunday": "الأحد",
+    "monday": "الإثنين",
+    "tuesday": "الثلاثاء",
+    "wednesday": "الأربعاء",
+    "thursday": "الخميس",
+    "friday": "الجمعة",
+    "saturday": "السبت"
+  }
+}
