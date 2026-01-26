@@ -121,20 +121,23 @@ export const TrendChart = memo(function TrendChart({ checkIns, previousWeekCheck
 
   if (checkIns.length === 0) {
     return (
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <TrendingUp className="h-5 w-5 text-primary" />
-            7-Day Trend
-          </CardTitle>
-          <CardDescription>Your mood and stress over time</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <p className="text-sm text-muted-foreground">
-            Complete your first check-in to see trends.
-          </p>
-        </CardContent>
-      </Card>
+      <div className="p-6 rounded-2xl bg-card border border-border/50 shadow-sm">
+        <div className="flex flex-col sm:flex-row items-center gap-4 mb-4">
+          <div className="relative w-16 h-20 mx-auto sm:mx-0">
+            <div className="absolute inset-0 rounded-t-full rounded-b-2xl bg-gradient-to-b from-primary/15 to-primary/5 border border-primary/15" />
+            <div className="relative flex items-center justify-center h-full pt-1">
+              <TrendingUp className="w-8 h-8 text-primary" />
+            </div>
+          </div>
+          <div className="text-center sm:text-left">
+            <h3 className="text-lg font-semibold text-foreground">7-Day Trend</h3>
+            <p className="text-sm text-muted-foreground">Your mood and stress over time</p>
+          </div>
+        </div>
+        <p className="text-sm text-muted-foreground text-center">
+          Complete your first check-in to see trends.
+        </p>
+      </div>
     );
   }
 
@@ -162,39 +165,41 @@ export const TrendChart = memo(function TrendChart({ checkIns, previousWeekCheck
   };
 
   return (
-    <Card>
-      <CardHeader className="pb-2">
-        <div className="flex items-start justify-between">
-          <div>
-            <CardTitle className="flex items-center gap-2">
-              <TrendingUp className="h-5 w-5 text-primary" />
-              7-Day Trend
-            </CardTitle>
-            <CardDescription>Your mood and stress over time</CardDescription>
+    <div className="p-6 rounded-2xl bg-card border border-border/50 shadow-sm">
+      {/* Visual Header */}
+      <div className="flex flex-col sm:flex-row items-center gap-4 mb-4">
+        <div className="relative w-16 h-20 mx-auto sm:mx-0 shrink-0">
+          <div className="absolute inset-0 rounded-t-full rounded-b-2xl bg-gradient-to-b from-primary/15 to-primary/5 border border-primary/15" />
+          <div className="relative flex items-center justify-center h-full pt-1">
+            <TrendingUp className="w-8 h-8 text-primary" />
           </div>
-          {moodTrend && (
-            <div
-              className={`flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium ${
-                moodTrend === 'up'
-                  ? 'bg-success/10 text-success'
-                  : moodTrend === 'down'
-                  ? 'bg-destructive/10 text-destructive'
-                  : 'bg-muted text-muted-foreground'
-              }`}
-            >
-              {moodTrend === 'up' && <TrendingUp className="h-3 w-3" />}
-              {moodTrend === 'down' && <TrendingDown className="h-3 w-3" />}
-              {moodTrend === 'stable' && <Minus className="h-3 w-3" />}
-              {moodTrend === 'up'
-                ? 'Improving'
-                : moodTrend === 'down'
-                ? 'Declining'
-                : 'Stable'}
-            </div>
-          )}
         </div>
-      </CardHeader>
-      <CardContent>
+        <div className="flex-1 text-center sm:text-left">
+          <div className="flex items-center justify-center sm:justify-start gap-2">
+            <h3 className="text-lg font-semibold text-foreground">7-Day Trend</h3>
+            {moodTrend && (
+              <div
+                className={`flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium ${
+                  moodTrend === 'up'
+                    ? 'bg-success/10 text-success'
+                    : moodTrend === 'down'
+                    ? 'bg-destructive/10 text-destructive'
+                    : 'bg-muted text-muted-foreground'
+                }`}
+              >
+                {moodTrend === 'up' && <TrendingUp className="h-3 w-3" />}
+                {moodTrend === 'down' && <TrendingDown className="h-3 w-3" />}
+                {moodTrend === 'stable' && <Minus className="h-3 w-3" />}
+                {moodTrend === 'up' ? 'Improving' : moodTrend === 'down' ? 'Declining' : 'Stable'}
+              </div>
+            )}
+          </div>
+          <p className="text-sm text-muted-foreground">Your mood and stress over time</p>
+        </div>
+      </div>
+
+      {/* Chart content */}
+      <div>
         {/* Chart */}
         <div className="h-[160px] mt-2">
           <ResponsiveContainer width="100%" height="100%">
@@ -275,7 +280,7 @@ export const TrendChart = memo(function TrendChart({ checkIns, previousWeekCheck
             <p className="text-xs text-muted-foreground">{pattern}</p>
           </div>
         )}
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   );
 });
