@@ -4,23 +4,29 @@
     "backToDashboard": "Dashboard"
   },
   "chat": {
-    "placeholder": "Type your message...",
+    "placeholder": "Message TheraLink...",
+    "limitReachedPlaceholder": "Daily limit reached - upgrade to continue",
     "send": "Send",
     "typing": "AI is typing...",
     "newConversation": "New Conversation",
     "conversations": "Conversations",
     "noConversations": "No conversations yet",
-    "startChat": "Start a conversation"
+    "startChat": "Start a conversation",
+    "welcomeTitle": "How can I help you today?"
   },
   "messages": {
     "welcome": "Hi! I'm here to support you. How are you feeling today?",
     "error": "Sorry, something went wrong. Please try again.",
     "limit": "You've reached your daily message limit.",
-    "upgradePrompt": "Upgrade to Premium for unlimited messages"
+    "limitReached": "Daily limit reached",
+    "upgradePrompt": "Upgrade to Premium for unlimited AI conversations."
   },
   "suggestions": {
     "title": "Suggested Topics",
-    "anxiety": "I'm feeling anxious",
+    "anxiety": "I'm feeling anxious about an upcoming situation",
+    "moodPatterns": "Help me understand my mood patterns",
+    "groundingTechniques": "What are some grounding techniques?",
+    "stressManagement": "How can I manage stress better?",
     "stress": "I'm stressed about work",
     "sleep": "I can't sleep well",
     "mood": "My mood has been low",

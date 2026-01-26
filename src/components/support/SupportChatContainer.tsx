@@ -1,4 +1,5 @@
 import { useRef, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Sparkles, History, X, Plus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -14,14 +15,15 @@ import { useAIChatUsage } from '@/hooks/useAIChatUsage';
 import { UsageLimitBanner } from '@/components/subscription/UsageLimitBanner';
 import { useToast } from '@/hooks/use-toast';
 
-const WELCOME_SUGGESTIONS = [
-  "I'm feeling anxious about an upcoming situation",
-  "Help me understand my mood patterns",
-  "What are some grounding techniques?",
-  "How can I manage stress better?"
-];
-
 export function SupportChatContainer() {
+  const { t } = useTranslation(['support', 'common']);
+  
+  const WELCOME_SUGGESTIONS = [
+    t('support:suggestions.anxiety', "I'm feeling anxious about an upcoming situation"),
+    t('support:suggestions.moodPatterns', "Help me understand my mood patterns"),
+    t('support:suggestions.groundingTechniques', "What are some grounding techniques?"),
+    t('support:suggestions.stressManagement', "How can I manage stress better?")
+  ];
   const { 
     messages, 
     isLoading, 
@@ -51,8 +53,8 @@ export function SupportChatContainer() {
     const allowed = await incrementUsage();
     if (!allowed) {
       toast({
-        title: "Daily limit reached",
-        description: "Upgrade to Premium for unlimited AI conversations.",
+        title: t('support:messages.limitReached', 'Daily limit reached'),
+        description: t('support:messages.upgradePrompt', 'Upgrade to Premium for unlimited AI conversations.'),
         variant: "destructive",
       });
       return;
@@ -110,7 +112,7 @@ export function SupportChatContainer() {
                 </SheetTrigger>
                 <SheetContent side="left" className="w-72 p-0">
                   <div className="flex items-center justify-between p-3 border-b border-border">
-                    <h3 className="font-medium text-sm">Conversations</h3>
+                    <h3 className="font-medium text-sm">{t('support:chat.conversations')}</h3>
                     <Button variant="ghost" size="icon" onClick={() => setSidebarOpen(false)}>
                       <X className="w-4 h-4" />
                     </Button>
@@ -152,9 +154,8 @@ export function SupportChatContainer() {
                 </div>
                 
                 <h2 className="text-2xl font-medium mb-8 text-foreground">
-                  How can I help you today?
+                  {t('support:chat.welcomeTitle', 'How can I help you today?')}
                 </h2>
-                
                 {/* Suggestion grid */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl w-full">
                   {WELCOME_SUGGESTIONS.map((suggestion) => (
@@ -186,7 +187,7 @@ export function SupportChatContainer() {
         <ChatInput 
           onSend={handleSendMessage} 
           isLoading={isLoading || !canSend}
-          placeholder={canSend ? "Message TheraLink..." : "Daily limit reached - upgrade to continue"}
+          placeholder={canSend ? t('support:chat.placeholder', 'Message TheraLink...') : t('support:chat.limitReachedPlaceholder', 'Daily limit reached - upgrade to continue')}
         />
       </div>
     </div>

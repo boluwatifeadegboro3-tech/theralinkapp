@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AlertTriangle, Phone, ExternalLink, Globe, ArrowLeft, Search, Shield, Siren } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import { AlertTriangle, Phone, ExternalLink, Globe, ArrowLeft, Search, Siren } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useAuth } from '@/lib/auth';
@@ -20,26 +21,26 @@ interface Resource {
   is_global: boolean;
 }
 
-const groundingTips = [
-  'Breathe slowly: inhale 4 seconds, exhale 6 seconds (repeat 5 times).',
-  'Name 5 things you see, 4 you feel, 3 you hear.',
-  'Move to a safer, brighter place if possible.',
-];
-
-// Common emergency numbers by region
-const emergencyNumbers = [
-  { region: 'International', number: '112', description: 'Works in EU, many other countries' },
-  { region: 'United States & Canada', number: '911', description: 'Police, Fire, Medical' },
-  { region: 'United Kingdom', number: '999', description: 'Emergency services' },
-  { region: 'Australia', number: '000', description: 'Emergency services' },
-];
-
 export default function GetHelp() {
   usePageMeta(PAGE_META.getHelp);
+  const { t } = useTranslation(['help', 'common']);
   const [resources, setResources] = useState<Resource[]>([]);
   const [userCountry, setUserCountry] = useState<string | null>(null);
 
-  const { user, profile, loading: authLoading } = useAuth();
+  const { user, profile } = useAuth();
+
+  const groundingTips = [
+    t('help:grounding.tip1', 'Breathe slowly: inhale 4 seconds, exhale 6 seconds (repeat 5 times).'),
+    t('help:grounding.tip2', 'Name 5 things you see, 4 you feel, 3 you hear.'),
+    t('help:grounding.tip3', 'Move to a safer, brighter place if possible.'),
+  ];
+
+  const emergencyNumbers = [
+    { region: t('help:emergency.international', 'International'), number: '112', description: t('help:emergency.worksInEU', 'Works in EU, many other countries') },
+    { region: t('help:emergency.usCanada', 'United States & Canada'), number: '911', description: t('help:emergency.policeFireMedical', 'Police, Fire, Medical') },
+    { region: t('help:emergency.uk', 'United Kingdom'), number: '999', description: t('help:emergency.emergencyServices', 'Emergency services') },
+    { region: t('help:emergency.australia', 'Australia'), number: '000', description: t('help:emergency.emergencyServices', 'Emergency services') },
+  ];
 
   useEffect(() => {
     fetchResources();
@@ -79,7 +80,7 @@ export default function GetHelp() {
           <Link to={user ? '/dashboard' : '/'}>
             <Button variant="ghost" size="sm">
               <ArrowLeft className="h-4 w-4 mr-2" />
-              {user ? 'Dashboard' : 'Home'}
+              {user ? t('common:nav.dashboard') : t('common:nav.home')}
             </Button>
           </Link>
         </div>
@@ -94,10 +95,9 @@ export default function GetHelp() {
                 <AlertTriangle className="h-6 w-6 text-destructive" />
               </div>
               <div>
-                <h1 className="text-xl font-bold text-destructive mb-2">Get Help Now</h1>
+                <h1 className="text-xl font-bold text-destructive mb-2">{t('help:header.title')}</h1>
                 <p className="text-foreground">
-                  If you feel unsafe, are thinking about self-harm, or might hurt someone else, 
-                  contact your local emergency number immediately. THERALINK cannot provide emergency services.
+                  {t('help:crisis.emergencyNotice', 'If you feel unsafe, are thinking about self-harm, or might hurt someone else, contact your local emergency number immediately. THERALINK cannot provide emergency services.')}
                 </p>
               </div>
             </div>
@@ -108,10 +108,10 @@ export default function GetHelp() {
             <CardHeader className="pb-3">
               <CardTitle className="text-lg flex items-center gap-2 text-destructive">
                 <Siren className="h-5 w-5" />
-                Emergency Services
+                {t('help:emergency.title')}
               </CardTitle>
               <CardDescription>
-                Call your local emergency number for immediate help with life-threatening situations.
+                {t('help:emergency.description', 'Call your local emergency number for immediate help with life-threatening situations.')}
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -129,7 +129,7 @@ export default function GetHelp() {
                 ))}
               </div>
               <p className="text-xs text-muted-foreground mt-3 text-center">
-                Tap a number to call. If you're unsure which to use, try 112 (works in many countries).
+                {t('help:emergency.tapToCall', "Tap a number to call. If you're unsure which to use, try 112 (works in many countries).")}
               </p>
             </CardContent>
           </Card>
@@ -137,9 +137,9 @@ export default function GetHelp() {
           {/* Grounding Tips */}
           <Card className="mb-8 border-primary/20">
             <CardHeader>
-              <CardTitle className="text-lg">Grounding Techniques</CardTitle>
+              <CardTitle className="text-lg">{t('help:grounding.title')}</CardTitle>
               <CardDescription>
-                Try these simple techniques to help calm your nervous system right now.
+                {t('help:grounding.subtitle')}
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -161,7 +161,7 @@ export default function GetHelp() {
             <div className="mb-8">
               <h2 className="text-lg font-semibold text-foreground mb-4 flex items-center gap-2">
                 <Phone className="h-5 w-5 text-primary" />
-                Resources in {userCountry}
+                {t('help:resources.inCountry', 'Resources in {{country}}', { country: userCountry })}
               </h2>
               <div className="space-y-3">
                 {localResources.map((resource) => (
@@ -184,7 +184,7 @@ export default function GetHelp() {
                           <a href={resource.url} target="_blank" rel="noopener noreferrer">
                             <Button variant="outline" size="sm">
                               <ExternalLink className="h-4 w-4" />
-                              Visit Website
+                              {t('help:resources.visitWebsite', 'Visit Website')}
                             </Button>
                           </a>
                         )}
@@ -203,29 +203,28 @@ export default function GetHelp() {
                 <AlertTriangle className="h-5 w-5 text-accent-foreground shrink-0 mt-0.5" />
                 <div>
                   <p className="font-medium text-foreground mb-2">
-                    Emergency services vary by country.
+                    {t('help:resources.varyByCountry', 'Emergency services vary by country.')}
                   </p>
                   <p className="text-sm text-accent-foreground">
-                    If you are in immediate danger, contact your local emergency number. 
-                    We don't have specific crisis resources for {userCountry} listed yet.
+                    {t('help:resources.noResourcesNotice', "If you are in immediate danger, contact your local emergency number. We don't have specific crisis resources for {{country}} listed yet.", { country: userCountry })}
                   </p>
                 </div>
               </div>
               
               <div className="space-y-3 mt-4 pt-4 border-t border-border/50">
-                <p className="text-sm font-medium text-foreground">How to find local help:</p>
+                <p className="text-sm font-medium text-foreground">{t('help:resources.howToFind', 'How to find local help:')}</p>
                 <ul className="text-sm text-muted-foreground space-y-2">
                   <li className="flex items-start gap-2">
                     <span className="text-primary">•</span>
-                    Search "[your country] crisis hotline" or "mental health helpline"
+                    {t('help:resources.searchTip', 'Search "[your country] crisis hotline" or "mental health helpline"')}
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="text-primary">•</span>
-                    Contact local hospitals or health services for emergency mental health support
+                    {t('help:resources.hospitalTip', 'Contact local hospitals or health services for emergency mental health support')}
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="text-primary">•</span>
-                    In many countries, general emergency services (like 911, 999, or 112) can help
+                    {t('help:resources.generalEmergencyTip', 'In many countries, general emergency services (like 911, 999, or 112) can help')}
                   </li>
                 </ul>
                 
@@ -237,7 +236,7 @@ export default function GetHelp() {
                 >
                   <Button variant="soft" size="sm">
                     <Search className="h-4 w-4" />
-                    Find a Helpline (findahelpline.com)
+                    {t('help:resources.findHelpline', 'Find a Helpline (findahelpline.com)')}
                   </Button>
                 </a>
               </div>
@@ -248,7 +247,7 @@ export default function GetHelp() {
           <div className="mb-8">
             <h2 className="text-lg font-semibold text-foreground mb-4 flex items-center gap-2">
               <Globe className="h-5 w-5 text-primary" />
-              Global Resources
+              {t('help:resources.globalResources', 'Global Resources')}
             </h2>
             <div className="space-y-3">
               {globalResources.map((resource) => (
@@ -262,7 +261,7 @@ export default function GetHelp() {
                       <a href={resource.url} target="_blank" rel="noopener noreferrer" className="inline-block mt-3">
                         <Button variant="soft" size="sm">
                           <ExternalLink className="h-4 w-4" />
-                          Visit Website
+                          {t('help:resources.visitWebsite', 'Visit Website')}
                         </Button>
                       </a>
                     )}
@@ -276,7 +275,7 @@ export default function GetHelp() {
           {otherResources.length > 0 && (
             <div>
               <h2 className="text-lg font-semibold text-foreground mb-4">
-                Resources by Country
+                {t('help:resources.byCountry', 'Resources by Country')}
               </h2>
               <div className="space-y-3">
                 {Object.entries(
@@ -315,8 +314,6 @@ export default function GetHelp() {
           )}
         </div>
       </main>
-
-      
     </div>
   );
 }

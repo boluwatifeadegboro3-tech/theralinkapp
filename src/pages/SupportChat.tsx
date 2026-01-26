@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { ArrowLeft, Shield } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { SupportChatContainer } from '@/components/support';
@@ -8,6 +9,7 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 
 export default function SupportChat() {
+  const { t } = useTranslation('common');
   usePageMeta(PAGE_META.supportChat);
   const { user, loading } = useAuth();
   const navigate = useNavigate();
@@ -21,7 +23,7 @@ export default function SupportChat() {
   if (loading) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
-        <div className="animate-pulse text-muted-foreground">Loading...</div>
+        <div className="animate-pulse text-muted-foreground">{t('actions.loading')}</div>
       </div>
     );
   }
@@ -36,14 +38,14 @@ export default function SupportChat() {
           <Button variant="ghost" size="sm" asChild className="h-8">
             <Link to="/dashboard">
               <ArrowLeft className="w-4 h-4 mr-2" />
-              Back
+              {t('nav.back')}
             </Link>
           </Button>
           
           <Button variant="ghost" size="sm" asChild className="h-8 text-muted-foreground">
             <Link to="/get-help">
               <Shield className="w-4 h-4 mr-1" />
-              Crisis
+              {t('nav.crisis')}
             </Link>
           </Button>
         </div>

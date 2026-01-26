@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { ArrowLeft, Save, Shield, Users, Crown, Stethoscope, Heart, Building2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
@@ -49,6 +50,7 @@ const defaultPreferences: UserPreferences = {
 
 export default function Profile() {
   usePageMeta(PAGE_META.profile);
+  const { t } = useTranslation(['settings', 'common']);
   const [nickname, setNickname] = useState('');
   const [country, setCountry] = useState('');
   const [timezone, setTimezone] = useState('');
@@ -173,7 +175,7 @@ export default function Profile() {
   if (authLoading || !profile || !user) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
-        <div className="animate-pulse text-muted-foreground">Loading...</div>
+        <div className="animate-pulse text-muted-foreground">{t('common:actions.loading')}</div>
       </div>
     );
   }
@@ -189,7 +191,7 @@ export default function Profile() {
           <Link to="/dashboard" className="shrink-0">
             <Button variant="ghost" size="sm" className="h-8 px-2 sm:px-3">
               <ArrowLeft className="h-4 w-4" />
-              <span className="hidden sm:inline ml-2">Dashboard</span>
+              <span className="hidden sm:inline ml-2">{t('common:nav.dashboard')}</span>
             </Button>
           </Link>
         </div>
@@ -198,8 +200,8 @@ export default function Profile() {
       <main className="flex-1 container mx-auto px-4 py-8">
         <div className="max-w-lg mx-auto space-y-6">
           <div>
-            <h1 className="text-2xl font-bold text-foreground mb-1">Settings</h1>
-            <p className="text-muted-foreground">Manage your account and preferences.</p>
+            <h1 className="text-2xl font-bold text-foreground mb-1">{t('settings:title')}</h1>
+            <p className="text-muted-foreground">{t('settings:profile.description', 'Manage your account and preferences.')}</p>
           </div>
 
           {/* Subscription Section */}
@@ -207,10 +209,10 @@ export default function Profile() {
             <CardHeader className="pb-3">
               <CardTitle className="text-lg flex items-center gap-2">
                 <Crown className="h-5 w-5 text-primary" />
-                Subscription
+                {t('settings:subscription.title', 'Subscription')}
               </CardTitle>
               <CardDescription>
-                Manage your Theralink subscription
+                {t('settings:subscription.description', 'Manage your Theralink subscription')}
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -270,23 +272,23 @@ export default function Profile() {
             <CardHeader className="pb-3">
               <CardTitle className="text-lg flex items-center gap-2">
                 <Heart className="h-5 w-5 text-primary" />
-                More Features
+                {t('settings:moreFeatures.title', 'More Features')}
               </CardTitle>
               <CardDescription>
-                Explore additional support options
+                {t('settings:moreFeatures.description', 'Explore additional support options')}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-3">
               <Link to="/therapists" className="block">
                 <Button variant="outline" className="w-full justify-start">
                   <Stethoscope className="h-4 w-4 mr-2" />
-                  Find a Therapist
+                  {t('common:nav.findTherapist')}
                 </Button>
               </Link>
               <Link to="/enterprise" className="block">
                 <Button variant="outline" className="w-full justify-start">
                   <Building2 className="h-4 w-4 mr-2" />
-                  Enterprise Portal
+                  {t('settings:moreFeatures.enterprisePortal', 'Enterprise Portal')}
                 </Button>
               </Link>
             </CardContent>
@@ -298,10 +300,10 @@ export default function Profile() {
               <CardHeader className="pb-3">
                 <CardTitle className="text-lg flex items-center gap-2">
                   <Shield className="h-5 w-5 text-primary" />
-                  Console Access
+                  {t('settings:consoleAccess.title', 'Console Access')}
                 </CardTitle>
                 <CardDescription>
-                  You have professional access on this platform.
+                  {t('settings:consoleAccess.description', 'You have professional access on this platform.')}
                 </CardDescription>
               </CardHeader>
             <CardContent className="space-y-3">
@@ -309,7 +311,7 @@ export default function Profile() {
                   <Link to="/therapist" className="block">
                     <Button variant="outline" className="w-full justify-start">
                       <Stethoscope className="h-4 w-4 mr-2" />
-                      Therapist Portal
+                      {t('common:nav.therapistPortal')}
                     </Button>
                   </Link>
                 )}
@@ -317,7 +319,7 @@ export default function Profile() {
                   <Link to="/moderator" className="block">
                     <Button variant="outline" className="w-full justify-start">
                       <Users className="h-4 w-4 mr-2" />
-                      Moderator Console
+                      {t('settings:consoleAccess.moderatorConsole', 'Moderator Console')}
                     </Button>
                   </Link>
                 )}
@@ -325,7 +327,7 @@ export default function Profile() {
                   <Link to="/admin" className="block">
                     <Button variant="outline" className="w-full justify-start">
                       <Shield className="h-4 w-4 mr-2" />
-                      Admin Console
+                      {t('settings:consoleAccess.adminConsole', 'Admin Console')}
                     </Button>
                   </Link>
                 )}
@@ -344,7 +346,7 @@ export default function Profile() {
             disabled={loading || !hasChanges}
           >
             <Save className="h-4 w-4" />
-            {loading ? 'Saving...' : 'Save Changes'}
+            {loading ? t('settings:saving') : t('settings:save')}
           </Button>
 
           {/* Achievements Section */}
