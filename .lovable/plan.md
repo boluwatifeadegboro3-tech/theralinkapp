@@ -1,208 +1,262 @@
 
-# AI Chat Language-Aware Response Plan
 
-## Current State
+# Dashboard Visual Redesign Plan
 
-The support chat edge function (`supabase/functions/support-chat/index.ts`) has a **hardcoded English system prompt** and receives no information about the user's selected language. This means the AI always responds in English regardless of the app's language setting.
+## Target Design (Based on Reference Image)
 
-### Current Flow
+Transform the current card-heavy dashboard into a **clean, visual design** with:
+- **Arch-shaped illustration backgrounds** (rounded top, soft bottom)
+- **Minimal color palette** with soft gradients
+- **Large icons/illustrations** in curved containers
+- **Bold, centered typography**
+- **Soft shadows and ample white space**
+
+---
+
+## Current State Analysis
+
+The current dashboard has:
+- Traditional card-based grid layout with headers
+- Standard shadcn/ui Card components
+- Lucide icons at 20px (small)
+- Dense information layout
+- Primary color accents throughout
+
+---
+
+## Implementation Approach
+
+### 1. Create Reusable Visual Components
+
+**New Component: `IllustrationCard.tsx`**
+
+A new card style matching the reference with:
+- Large arch-shaped background container
+- Centered illustration area with gradient background
+- Bold title below the illustration
+- Subtle description text
+- Clean action button
+
 ```text
-Frontend (language: Spanish) 
-    → Edge Function (no language info) 
-        → AI (responds in English)
+┌─────────────────────────────────────┐
+│                                     │
+│    ┌─────────────────────────┐      │
+│    │   ╭─────────────────╮   │      │
+│    │   │   🧠 ICON        │   │      │  ← Arch background with icon
+│    │   ╰─────────────────╯   │      │
+│    └─────────────────────────┘      │
+│                                     │
+│         Daily Check-in              │  ← Bold title
+│     How are you feeling today?      │  ← Muted description
+│                                     │
+│         [ Check In Now ]            │  ← Action button
+│                                     │
+└─────────────────────────────────────┘
 ```
 
-## Solution Overview
+### 2. Redesign Core Dashboard Cards
 
-Pass the user's selected language to the edge function and modify the system prompt to instruct the AI to respond in that language.
+| Current Card | New Design |
+|--------------|------------|
+| **DailyCheckInCard** | Large arch illustration with heart/brain icon, centered text |
+| **GuidedTracksCard** | Book/learning illustration with progress visual |
+| **PeerCirclesCard** | Community illustration with people icons |
+| **TrendChart** | Keep chart but add visual header with graph illustration |
+| **AISupportBanner** | Large chat bubble illustration in arch container |
 
-### Target Flow
+### 3. Create Dashboard Illustrations
+
+**New Component: `DashboardIllustration.tsx`**
+
+SVG-based illustrations using Lucide icons combined creatively:
+
+```typescript
+type IllustrationType = 
+  | 'check-in'     // Heart + Sparkles
+  | 'tracks'       // BookOpen + Lightbulb  
+  | 'circles'      // Users + MessageCircle
+  | 'ai-support'   // Bot + Sparkles
+  | 'trends'       // TrendingUp + ChartLine
+  | 'achievements' // Trophy + Star
+```
+
+Each illustration has:
+- Arch-shaped background (CSS: `rounded-t-full rounded-b-3xl`)
+- Soft gradient fill (sage greens from theme)
+- Centered icon composition (multiple Lucide icons arranged together)
+- Optional subtle animation on hover
+
+### 4. Layout Restructure
+
+**New Dashboard Layout:**
+
 ```text
-Frontend (language: Spanish) 
-    → Edge Function (language: "es") 
-        → AI System Prompt: "Respond in Spanish (Español)"
-            → AI (responds in Spanish)
+┌─────────────────────────────────────────────────────────────┐
+│                    [Header / Greeting]                       │
+├─────────────────────────────────────────────────────────────┤
+│                                                              │
+│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐       │
+│  │   Check-In   │  │   Tracks     │  │   Circles    │       │
+│  │   [arch]     │  │   [arch]     │  │   [arch]     │       │
+│  │   🧠❤️       │  │   📚💡       │  │   👥💬       │       │
+│  │              │  │              │  │              │       │
+│  │  How are you │  │  Continue    │  │  Join your   │       │
+│  │   feeling?   │  │  learning    │  │    circle    │       │
+│  │              │  │              │  │              │       │
+│  │ [Check In]   │  │ [Continue]   │  │ [View]       │       │
+│  └──────────────┘  └──────────────┘  └──────────────┘       │
+│                                                              │
+│  ┌──────────────────────────────────────────────────┐       │
+│  │                 AI Support                        │       │
+│  │  [Large illustration]    Get personalized help    │       │
+│  │                          [ Chat Now ]             │       │
+│  └──────────────────────────────────────────────────┘       │
+│                                                              │
+│  ┌──────────────────────────────────────────────────┐       │
+│  │                 7-Day Trends                      │       │
+│  │  [Trend chart with improved header]               │       │
+│  └──────────────────────────────────────────────────┘       │
+│                                                              │
+└─────────────────────────────────────────────────────────────┘
 ```
 
 ---
 
-## Implementation Details
+## Files to Create/Modify
 
-### 1. Update Frontend: Pass Language to Edge Function
+| File | Action | Description |
+|------|--------|-------------|
+| `src/components/dashboard/IllustrationCard.tsx` | **Create** | New reusable visual card component |
+| `src/components/dashboard/DashboardIllustration.tsx` | **Create** | SVG illustrations with arch backgrounds |
+| `src/components/dashboard/DailyCheckInCard.tsx` | **Modify** | Redesign with illustration style |
+| `src/components/dashboard/GuidedTracksCard.tsx` | **Modify** | Redesign with illustration style |
+| `src/components/dashboard/PeerCirclesCard.tsx` | **Modify** | Redesign with illustration style |
+| `src/components/dashboard/AISupportBanner.tsx` | **Modify** | Redesign as visual card with illustration |
+| `src/components/dashboard/TrendChart.tsx` | **Modify** | Add visual header with illustration |
+| `src/components/dashboard/DashboardMainGrid.tsx` | **Modify** | Update grid layout for new card sizes |
+| `src/components/dashboard/index.ts` | **Modify** | Export new components |
 
-**File: `src/hooks/useSupportChat.ts`**
+---
 
-Modify the `sendMessage` function to include the current i18n language in the request body:
+## Technical Details
 
-```typescript
-// Add import
-import { useTranslation } from 'react-i18next';
-
-// In the hook, get i18n
-const { i18n } = useTranslation();
-
-// In the fetch call, add language parameter
-body: JSON.stringify({ 
-  messages: chatMessages,
-  userId: user?.id,
-  conversationId: convId,
-  language: i18n.language  // NEW: Pass current language
-})
-```
-
-### 2. Update Edge Function: Use Language in System Prompt
-
-**File: `supabase/functions/support-chat/index.ts`**
-
-Modify the edge function to:
-1. Accept the `language` parameter from the request
-2. Look up the language's native name for the AI instruction
-3. Add a language instruction to the system prompt
+### IllustrationCard Component
 
 ```typescript
-// Extract language from request
-const { messages, userId, conversationId, language } = await req.json();
-
-// Language mapping for native names
-const LANGUAGE_NAMES: Record<string, string> = {
-  en: "English",
-  es: "Spanish (Español)",
-  fr: "French (Français)",
-  ar: "Arabic (العربية)",
-  pt: "Portuguese (Português)",
-  de: "German (Deutsch)",
-  zh: "Chinese (中文)",
-  hi: "Hindi (हिन्दी)",
-  ja: "Japanese (日本語)",
-  ko: "Korean (한국어)",
-  ru: "Russian (Русский)",
-  tr: "Turkish (Türkçe)",
-  it: "Italian (Italiano)",
-  nl: "Dutch (Nederlands)",
-  id: "Indonesian (Bahasa Indonesia)"
-};
-
-// Add language instruction to system prompt
-let systemPrompt = SYSTEM_PROMPT + userContext;
-
-// Add language directive
-if (language && language !== 'en') {
-  const langName = LANGUAGE_NAMES[language] || language;
-  systemPrompt += `\n\n## LANGUAGE INSTRUCTION
-**CRITICAL**: You MUST respond entirely in ${langName}. 
-- All your responses should be in ${langName}
-- Use culturally appropriate expressions for ${langName} speakers
-- Maintain the same helpful, empathetic tone in ${langName}`;
+interface IllustrationCardProps {
+  illustration: 'check-in' | 'tracks' | 'circles' | 'ai-support' | 'trends';
+  title: string;
+  description?: string;
+  actionLabel?: string;
+  actionHref?: string;
+  onClick?: () => void;
+  variant?: 'primary' | 'success' | 'muted';
+  completed?: boolean;
+  children?: React.ReactNode;
 }
 ```
 
-### 3. Also Update Crisis Resources by Language
-
-When in crisis mode, provide country-appropriate resources based on language:
+### DashboardIllustration Component
 
 ```typescript
-if (isCrisis) {
-  let crisisResources = "";
-  
-  switch(language) {
-    case 'es':
-      crisisResources = `
-   - **Teléfono de la Esperanza** (España): 717 003 717
-   - **SAPTEL** (México): 55 5259-8121
-   - **Internacional**: findahelpline.com`;
-      break;
-    case 'fr':
-      crisisResources = `
-   - **SOS Amitié** (France): 09 72 39 40 50
-   - **Tel-Aide** (Canada): 514 935-1101
-   - **International**: findahelpline.com`;
-      break;
-    case 'ar':
-      crisisResources = `
-   - **خط الدعم النفسي** (مصر): 08008880700
-   - **دولي**: findahelpline.com`;
-      break;
-    default:
-      crisisResources = `
-   - **988 Suicide & Crisis Lifeline** (call or text 988 in US)
-   - **Crisis Text Line** (text HOME to 741741)
-   - **International**: findahelpline.com`;
-  }
-  
-  systemPrompt += `\n\n## CRISIS ALERT
-The user's message contains indicators of crisis. Respond in ${langName} with extra care:
-1. Lead with empathy and validation
-2. Express genuine concern for their safety  
-3. Strongly encourage professional support
-4. Provide these resources:${crisisResources}
-5. Remind them their feelings are valid but they deserve support from trained professionals`;
+interface DashboardIllustrationProps {
+  type: 'check-in' | 'tracks' | 'circles' | 'ai-support' | 'trends' | 'achievements';
+  size?: 'sm' | 'md' | 'lg';
+  className?: string;
 }
+
+// Arch background with gradient
+<div className="relative mx-auto" style={{ width: size, height: size }}>
+  {/* Arch background */}
+  <div className={cn(
+    "absolute inset-0 rounded-t-full rounded-b-3xl",
+    "bg-gradient-to-b from-primary/10 to-primary/5",
+    "border border-primary/10"
+  )} />
+  
+  {/* Icon composition */}
+  <div className="relative flex items-center justify-center h-full">
+    {renderIcons(type)}
+  </div>
+</div>
 ```
 
----
+### Redesigned DailyCheckInCard
 
-## Files to Modify
+```typescript
+// Before: Standard card with small icon in header
+// After: Visual card with centered illustration
 
-| File | Changes |
-|------|---------|
-| `src/hooks/useSupportChat.ts` | Add `useTranslation` hook, pass `language` parameter to edge function |
-| `supabase/functions/support-chat/index.ts` | Accept `language` param, add language instruction to system prompt, localize crisis resources |
+<div className="flex flex-col items-center text-center p-6">
+  <DashboardIllustration 
+    type="check-in" 
+    size="lg"
+    className={todayCheckedIn ? 'opacity-60' : ''}
+  />
+  
+  <h3 className="text-xl font-bold mt-4 mb-2">
+    {t('checkIn.title')}
+  </h3>
+  
+  <p className="text-sm text-muted-foreground mb-4">
+    {todayCheckedIn ? t('status.checkedIn') : t('checkIn.description')}
+  </p>
+  
+  <Link to="/check-in" className="w-full max-w-xs">
+    <Button 
+      variant={todayCheckedIn ? 'outline' : 'hero'} 
+      className="w-full rounded-full"
+    >
+      {todayCheckedIn ? '✓ Complete' : t('checkIn.button')}
+    </Button>
+  </Link>
+</div>
+```
 
----
-
-## Technical Flow
+### Icon Compositions for Each Card Type
 
 ```text
-┌─────────────────────────────────────────────────────────────┐
-│                        Frontend                              │
-├─────────────────────────────────────────────────────────────┤
-│  User selects French (fr) in Language Settings               │
-│                          ↓                                   │
-│  useSupportChat hook reads i18n.language → "fr"              │
-│                          ↓                                   │
-│  Sends to edge function: { messages, language: "fr" }        │
-└─────────────────────────────────────────────────────────────┘
-                           ↓
-┌─────────────────────────────────────────────────────────────┐
-│                    Edge Function                             │
-├─────────────────────────────────────────────────────────────┤
-│  Receives language: "fr"                                     │
-│                          ↓                                   │
-│  Builds system prompt with:                                  │
-│  "You MUST respond entirely in French (Français)..."         │
-│                          ↓                                   │
-│  Sends to Lovable AI Gateway                                 │
-└─────────────────────────────────────────────────────────────┘
-                           ↓
-┌─────────────────────────────────────────────────────────────┐
-│                    AI Response                               │
-├─────────────────────────────────────────────────────────────┤
-│  AI receives language instruction in system prompt           │
-│                          ↓                                   │
-│  Responds in French: "Bonjour! Comment puis-je vous aider?"  │
-└─────────────────────────────────────────────────────────────┘
+check-in:   Heart (large, center) + Sparkles (small, corners)
+tracks:     BookOpen (large) + Lightbulb (top-right accent)
+circles:    3x User icons (arranged in triangle) + speech bubbles
+ai-support: Bot/Sparkles (large) + message dots
+trends:     TrendingUp + BarChart (stacked)
+achievements: Trophy (center) + Stars (orbiting)
 ```
 
 ---
 
-## User Experience
+## Color Palette for Illustrations
 
-**Before (current)**:
-- User sets app to Spanish
-- Types: "Me siento ansioso"  
-- AI responds: "I understand you're feeling anxious..."
+Using the therapeutic sage theme:
 
-**After (with this change)**:
-- User sets app to Spanish
-- Types: "Me siento ansioso"
-- AI responds: "Entiendo que te sientes ansioso. Aquí hay algunas técnicas que pueden ayudarte..."
+| Element | Light Mode | Dark Mode |
+|---------|------------|-----------|
+| Arch Background | `from-primary/10 to-primary/5` | `from-primary/15 to-primary/8` |
+| Icon Primary | `text-primary` | `text-primary` |
+| Icon Secondary | `text-primary/60` | `text-primary/70` |
+| Border | `border-primary/10` | `border-primary/20` |
 
 ---
 
-## Edge Cases Handled
+## Mobile Considerations
 
-1. **Language not specified**: Falls back to English (default)
-2. **Unknown language code**: Uses the code as-is in the prompt
-3. **RTL languages (Arabic)**: AI will naturally respond in Arabic script
-4. **Mixed language input**: AI will still respond in the selected language
-5. **Crisis detection**: Works across all languages (keywords are expanded or AI detects intent)
+- Cards stack vertically on mobile
+- Illustrations scale down (size="md" on mobile, size="lg" on desktop)
+- Touch targets remain 48px minimum
+- Horizontal scroll for secondary features if needed
+
+---
+
+## Summary
+
+This redesign transforms the dashboard from a dense, information-heavy layout into a **visual, friendly experience** that matches the onboarding reference. Key features:
+
+1. **Arch-shaped illustration backgrounds** for all major action cards
+2. **Centered, bold typography** for better visual hierarchy
+3. **Soft gradients and shadows** for depth without harshness
+4. **Consistent icon compositions** for each feature area
+5. **Rounded action buttons** for a friendlier feel
+
+The result will be a cohesive, calming dashboard that invites users to engage with their wellness journey.
+
