@@ -6,6 +6,9 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
+// Admin free orgs can have up to 10,000 seats
+const MAX_ADMIN_SEATS = 10000;
+
 const logStep = (step: string, details?: Record<string, unknown>) => {
   const detailsStr = details ? ` - ${JSON.stringify(details)}` : '';
   console.log(`[CREATE-FREE-ENTERPRISE] ${step}${detailsStr}`);
@@ -68,7 +71,16 @@ serve(async (req) => {
       throw new Error("Missing required fields: seatCount, orgName, orgType");
     }
 
-    logStep("Creating free organization for admin", { seatCount, orgName, orgType });
+    const seatCountNum = parseInt(String(seatCount), 10);
+    if (isNaN(seatCountNum) || seatCountNum < 1) {
+      throw new Error("Invalid seat count");
+    }
+
+    if (seatCountNum > MAX_ADMIN_SEATS) {
+      throw new Error(`Seat count exceeds maximum allowed (${MAX_ADMIN_SEATS})`);
+    }
+
+    logStep("Creating free organization for admin", { seatCount: seatCountNum, orgName, orgType });
 
     // Create organization
     const { data: orgData, error: orgError } = await supabaseAdmin
@@ -95,7 +107,7 @@ serve(async (req) => {
       .from('organization_licenses')
       .insert({
         organization_id: orgData.id,
-        seat_count: seatCount,
+        seat_count: seatCountNum,
         used_seats: 1,
         license_type: 'admin_free',
         billing_period: 'free',
@@ -109,7 +121,7 @@ serve(async (req) => {
       throw new Error(`Failed to create license: ${licenseError.message}`);
     }
 
-    logStep("License created");
+    logStep("License created", { seatCount: seatCountNum });
 
     // Add user as admin member
     const { error: memberError } = await supabaseAdmin
@@ -133,7 +145,7 @@ serve(async (req) => {
       .update({ organization_id: orgData.id })
       .eq('id', user.id);
 
-    logStep("Organization setup complete", { orgId: orgData.id });
+    logStep("Organization setup complete", { orgId: orgData.id, seatCount: seatCountNum });
 
     return new Response(JSON.stringify({ 
       success: true,
