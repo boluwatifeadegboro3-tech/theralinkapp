@@ -26,8 +26,3 @@ export { GuidedTracksCard } from './GuidedTracksCard';
 export { PeerCirclesCard } from './PeerCirclesCard';
 export { DashboardInsightsRow } from './DashboardInsightsRow';
 export { DashboardMainGrid } from './DashboardMainGrid';
-
-// New visual components
-export { DashboardIllustration } from './DashboardIllustration';
-export type { IllustrationType } from './DashboardIllustration';
-export { IllustrationCard } from './IllustrationCard';

@@ -1,8 +1,9 @@
 import { memo } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { CheckCircle2 } from 'lucide-react';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { DashboardIllustration } from './DashboardIllustration';
 
 interface DailyCheckInCardProps {
   todayCheckedIn: boolean;
@@ -13,37 +14,32 @@ export const DailyCheckInCard = memo(function DailyCheckInCard({ todayCheckedIn,
   const { t } = useTranslation('dashboard');
 
   return (
-    <div 
-      className="flex flex-col items-center text-center p-6 rounded-2xl bg-card border border-border/50 shadow-sm hover:shadow-md transition-shadow duration-200"
-    >
-      <DashboardIllustration 
-        type="check-in" 
-        size="lg"
-        variant={todayCheckedIn ? 'success' : 'primary'}
-        className={todayCheckedIn ? 'opacity-80' : ''}
-      />
-      
-      <h3 className="text-lg font-semibold mt-4 mb-1.5 text-foreground">
-        {t('checkIn.title')}
-      </h3>
-      
-      <p className="text-sm text-muted-foreground mb-4 max-w-[200px]">
-        {todayCheckedIn 
-          ? t('status.checkedIn')
-          : t('checkIn.description')
-        }
-      </p>
-      
-      <Link to="/check-in" className="w-full max-w-[200px]">
-        <Button 
-          variant={todayCheckedIn ? 'outline' : 'hero'} 
-          className="w-full rounded-full"
-          disabled={hasRiskFlag}
-        >
-          {todayCheckedIn && <span className="mr-1">✓</span>}
-          {t('checkIn.button')}
-        </Button>
-      </Link>
-    </div>
+    <Card className={`border-2 transition-colors ${
+      todayCheckedIn ? 'border-success/30 bg-success/5' : 'border-primary/30 bg-primary/5'
+    }`}>
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2">
+          <CheckCircle2 className={`h-5 w-5 ${todayCheckedIn ? 'text-success' : 'text-primary'}`} />
+          {t('checkIn.title')}
+        </CardTitle>
+        <CardDescription>
+          {todayCheckedIn 
+            ? t('status.checkedIn')
+            : t('checkIn.description')
+          }
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        <Link to="/check-in">
+          <Button 
+            variant={todayCheckedIn ? 'outline' : 'hero'} 
+            className="w-full"
+            disabled={hasRiskFlag}
+          >
+            {t('checkIn.button')}
+          </Button>
+        </Link>
+      </CardContent>
+    </Card>
   );
 });

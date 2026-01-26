@@ -1,9 +1,9 @@
 import { memo } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Crown } from 'lucide-react';
+import { Users, Lock, Crown } from 'lucide-react';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { DashboardIllustration } from './DashboardIllustration';
 
 interface PeerCirclesCardProps {
   isPremium: boolean;
@@ -14,42 +14,41 @@ export const PeerCirclesCard = memo(function PeerCirclesCard({ isPremium, hasRis
   const { t } = useTranslation('dashboard');
 
   return (
-    <div 
-      className="flex flex-col items-center text-center p-6 rounded-2xl bg-card border border-border/50 shadow-sm hover:shadow-md transition-shadow duration-200 md:col-span-2 lg:col-span-2"
-    >
-      <DashboardIllustration 
-        type="circles" 
-        size="lg"
-        variant={isPremium ? 'primary' : 'muted'}
-      />
-      
-      <h3 className="text-lg font-semibold mt-4 mb-1.5 text-foreground">
-        {t('circles.title')}
-      </h3>
-      
-      <p className="text-sm text-muted-foreground mb-4 max-w-[280px]">
-        {t('circles.description')}
-      </p>
-
-      {isPremium ? (
-        <Link to="/circles" className="w-full max-w-[200px]">
-          <Button variant="soft" className="w-full rounded-full" disabled={hasRiskFlag}>
-            {t('circles.viewAll')}
-          </Button>
-        </Link>
-      ) : (
-        <>
-          <p className="text-sm text-muted-foreground mb-4 max-w-[280px]">
-            Join moderated peer support groups on topics like anxiety, burnout, and relationships.
-          </p>
-          <Link to="/profile" className="w-full max-w-[200px]">
-            <Button variant="hero" size="sm" className="w-full rounded-full">
-              <Crown className="w-4 h-4 mr-2" />
-              Upgrade to Access
-            </Button>
-          </Link>
-        </>
-      )}
-    </div>
+    <Card className={`md:col-span-2 lg:col-span-2 ${!isPremium ? 'relative overflow-hidden' : ''}`}>
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2">
+          <Users className="h-5 w-5 text-primary" />
+          {t('circles.title')}
+          {!isPremium && <Lock className="h-4 w-4 text-muted-foreground" />}
+        </CardTitle>
+        <CardDescription>{t('circles.description')}</CardDescription>
+      </CardHeader>
+      <CardContent>
+        {isPremium ? (
+          <>
+            <p className="text-sm text-muted-foreground mb-4">
+              {t('circles.description')}
+            </p>
+            <Link to="/circles">
+              <Button variant="soft" className="w-full sm:w-auto" disabled={hasRiskFlag}>
+                {t('circles.viewAll')}
+              </Button>
+            </Link>
+          </>
+        ) : (
+          <div className="text-center py-2">
+            <p className="text-sm text-muted-foreground mb-3">
+              Join moderated peer support groups on topics like anxiety, burnout, and relationships.
+            </p>
+            <Link to="/profile">
+              <Button variant="hero" size="sm">
+                <Crown className="w-4 h-4 mr-2" />
+                Upgrade to Access
+              </Button>
+            </Link>
+          </div>
+        )}
+      </CardContent>
+    </Card>
   );
 });

@@ -44,26 +44,12 @@ export const DashboardMainGrid = memo(function DashboardMainGrid({
   tracks,
 }: DashboardMainGridProps) {
   return (
-    <div className="space-y-6">
-      {/* Main Action Cards - Visual Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {/* Daily Check-in Card */}
-        <DailyCheckInCard todayCheckedIn={todayCheckedIn} hasRiskFlag={hasRiskFlag} />
-
-        {/* Guided Tracks Card */}
-        <GuidedTracksCard 
-          isPremium={isPremium} 
-          recommendations={recommendations} 
-          tracks={tracks} 
-          hasRiskFlag={hasRiskFlag} 
-        />
-
-        {/* Peer Circles Card - spans 2 on larger screens */}
-        <PeerCirclesCard isPremium={isPremium} hasRiskFlag={hasRiskFlag} />
-      </div>
+    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {/* Daily Check-in Card */}
+      <DailyCheckInCard todayCheckedIn={todayCheckedIn} hasRiskFlag={hasRiskFlag} />
 
       {/* 7-Day Trend Chart */}
-      <div>
+      <div className="md:col-span-1 lg:col-span-2">
         {showSkeletons ? (
           <TrendChartSkeleton />
         ) : (
@@ -74,8 +60,19 @@ export const DashboardMainGrid = memo(function DashboardMainGrid({
         )}
       </div>
 
+      {/* Guided Tracks Card */}
+      <GuidedTracksCard 
+        isPremium={isPremium} 
+        recommendations={recommendations} 
+        tracks={tracks} 
+        hasRiskFlag={hasRiskFlag} 
+      />
+
+      {/* Peer Circles Card */}
+      <PeerCirclesCard isPremium={isPremium} hasRiskFlag={hasRiskFlag} />
+
       {/* Achievements Section */}
-      <div>
+      <div className="md:col-span-2 lg:col-span-3">
         <AchievementsList showAll={false} maxItems={6} />
       </div>
     </div>
