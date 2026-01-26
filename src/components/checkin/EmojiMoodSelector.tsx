@@ -1,20 +1,22 @@
 import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 
 interface EmojiMoodSelectorProps {
   value: number;
   onChange: (value: number) => void;
-  label: string;
 }
 
-const moods = [
-  { emoji: '😔', label: 'Very low', value: 2 },
-  { emoji: '😕', label: 'Low', value: 4 },
-  { emoji: '😐', label: 'Neutral', value: 5 },
-  { emoji: '🙂', label: 'Good', value: 7 },
-  { emoji: '😊', label: 'Great', value: 9 },
-];
+export function EmojiMoodSelector({ value, onChange }: EmojiMoodSelectorProps) {
+  const { t } = useTranslation('dashboard');
 
-export function EmojiMoodSelector({ value, onChange, label }: EmojiMoodSelectorProps) {
+  const moods = [
+    { emoji: '😔', labelKey: 'mood.veryLow', value: 2 },
+    { emoji: '😕', labelKey: 'mood.low', value: 4 },
+    { emoji: '😐', labelKey: 'mood.neutral', value: 5 },
+    { emoji: '🙂', labelKey: 'mood.good', value: 7 },
+    { emoji: '😊', labelKey: 'mood.great', value: 9 },
+  ];
+
   // Find closest mood based on value
   const getSelectedIndex = () => {
     let closest = 0;
@@ -30,6 +32,7 @@ export function EmojiMoodSelector({ value, onChange, label }: EmojiMoodSelectorP
   };
 
   const selectedIndex = getSelectedIndex();
+  const label = t('checkIn.moodQuestion');
 
   return (
     <fieldset className="space-y-4">
@@ -41,13 +44,14 @@ export function EmojiMoodSelector({ value, onChange, label }: EmojiMoodSelectorP
       >
         {moods.map((mood, index) => {
           const isSelected = selectedIndex === index;
+          const moodLabel = t(mood.labelKey);
           return (
             <motion.button
               key={mood.value}
               type="button"
               role="radio"
               aria-checked={isSelected}
-              aria-label={`${mood.label} mood`}
+              aria-label={`${moodLabel} mood`}
               onClick={() => onChange(mood.value)}
               onKeyDown={(e) => {
                 if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
@@ -75,7 +79,7 @@ export function EmojiMoodSelector({ value, onChange, label }: EmojiMoodSelectorP
                 {mood.emoji}
               </span>
               <span className={`text-xs ${isSelected ? 'text-primary font-medium' : 'text-muted-foreground'}`}>
-                {mood.label}
+                {moodLabel}
               </span>
             </motion.button>
           );

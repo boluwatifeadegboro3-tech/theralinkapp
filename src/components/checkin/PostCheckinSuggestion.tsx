@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { Sparkles, Wind, Brain, Heart, ArrowRight, Zap } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -12,9 +13,9 @@ interface PostCheckinSuggestionProps {
 
 interface Suggestion {
   icon: React.ElementType;
-  title: string;
-  description: string;
-  action: string;
+  titleKey: string;
+  descriptionKey: string;
+  actionKey: string;
   link: string;
   color: string;
 }
@@ -27,9 +28,9 @@ const getSuggestions = (mood: number, stress: number, feelingTags: string[]): Su
   if (stress >= 7) {
     suggestions.push({
       icon: Wind,
-      title: 'Quick Breathing Exercise',
-      description: 'Your stress is elevated. A 60-second breathing reset can help activate your calm response.',
-      action: 'Try Now',
+      titleKey: 'suggestions.breathing.title',
+      descriptionKey: 'suggestions.breathing.description',
+      actionKey: 'suggestions.breathing.action',
       link: '/emergency-calm?start=breathing',
       color: 'text-primary',
     });
@@ -39,9 +40,9 @@ const getSuggestions = (mood: number, stress: number, feelingTags: string[]): Su
   if (mood <= 4) {
     suggestions.push({
       icon: Heart,
-      title: 'Gentle Body Scan',
-      description: 'When mood is low, reconnecting with your body can help. This takes less than 2 minutes.',
-      action: 'Start Scan',
+      titleKey: 'suggestions.bodyScan.title',
+      descriptionKey: 'suggestions.bodyScan.description',
+      actionKey: 'suggestions.bodyScan.action',
       link: '/emergency-calm?start=body-scan',
       color: 'text-rose-500',
     });
@@ -51,9 +52,9 @@ const getSuggestions = (mood: number, stress: number, feelingTags: string[]): Su
   if (tagsLower.some(t => ['anxious', 'worried', 'nervous', 'overwhelmed', 'stressed'].includes(t))) {
     suggestions.push({
       icon: Brain,
-      title: '5-4-3-2-1 Grounding',
-      description: 'Your mind seems busy. This sensory exercise interrupts anxious thought patterns.',
-      action: 'Ground Yourself',
+      titleKey: 'suggestions.grounding.title',
+      descriptionKey: 'suggestions.grounding.description',
+      actionKey: 'suggestions.grounding.action',
       link: '/emergency-calm?start=grounding',
       color: 'text-blue-500',
     });
@@ -63,9 +64,9 @@ const getSuggestions = (mood: number, stress: number, feelingTags: string[]): Su
   if (tagsLower.some(t => ['overthinking', 'ruminating', 'stuck', 'confused'].includes(t))) {
     suggestions.push({
       icon: Zap,
-      title: 'Thought Reset',
-      description: 'When thoughts spiral, a structured breathing exercise can help create mental space.',
-      action: 'Reset',
+      titleKey: 'suggestions.thoughtReset.title',
+      descriptionKey: 'suggestions.thoughtReset.description',
+      actionKey: 'suggestions.thoughtReset.action',
       link: '/emergency-calm?start=breathing',
       color: 'text-amber-500',
     });
@@ -76,6 +77,7 @@ const getSuggestions = (mood: number, stress: number, feelingTags: string[]): Su
 };
 
 export function PostCheckinSuggestion({ mood, stress, feelingTags, onDismiss }: PostCheckinSuggestionProps) {
+  const { t } = useTranslation('dashboard');
   const suggestions = getSuggestions(mood, stress, feelingTags);
 
   if (suggestions.length === 0) {
@@ -86,7 +88,7 @@ export function PostCheckinSuggestion({ mood, stress, feelingTags, onDismiss }: 
     <div className="space-y-4">
       <div className="flex items-center gap-2 text-primary">
         <Sparkles className="h-5 w-5" />
-        <span className="font-medium">Based on how you're feeling</span>
+        <span className="font-medium">{t('suggestions.title')}</span>
       </div>
 
       <div className="space-y-3">
@@ -100,11 +102,11 @@ export function PostCheckinSuggestion({ mood, stress, feelingTags, onDismiss }: 
                     <Icon className={`h-5 w-5 ${suggestion.color}`} />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <h4 className="font-medium text-foreground mb-1">{suggestion.title}</h4>
-                    <p className="text-sm text-muted-foreground mb-3">{suggestion.description}</p>
+                    <h4 className="font-medium text-foreground mb-1">{t(suggestion.titleKey)}</h4>
+                    <p className="text-sm text-muted-foreground mb-3">{t(suggestion.descriptionKey)}</p>
                     <Link to={suggestion.link}>
                       <Button variant="hero" size="sm" className="w-full sm:w-auto">
-                        {suggestion.action}
+                        {t(suggestion.actionKey)}
                         <ArrowRight className="h-4 w-4" />
                       </Button>
                     </Link>
@@ -119,12 +121,12 @@ export function PostCheckinSuggestion({ mood, stress, feelingTags, onDismiss }: 
       <div className="flex flex-col gap-2 pt-2">
         <Link to="/tracks">
           <Button variant="outline" className="w-full">
-            Explore Guided Tracks
+            {t('suggestions.exploreTracks')}
             <ArrowRight className="h-4 w-4" />
           </Button>
         </Link>
         <Button variant="ghost" onClick={onDismiss} className="w-full text-muted-foreground">
-          Continue to Dashboard
+          {t('suggestions.continueDashboard')}
         </Button>
       </div>
     </div>

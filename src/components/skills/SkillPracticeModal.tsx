@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import { Play, Pause, RotateCcw, CheckCircle, Star, Volume2, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
@@ -28,6 +29,7 @@ export function SkillPracticeModal({
   onClose, 
   onComplete 
 }: SkillPracticeModalProps) {
+  const { t } = useTranslation('skills');
   const [step, setStep] = useState<Step>('intro');
   const [isTimerRunning, setIsTimerRunning] = useState(false);
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
@@ -139,7 +141,7 @@ export function SkillPracticeModal({
 
               <div className="bg-muted/50 rounded-lg p-4 space-y-2">
                 <div className="flex items-center justify-between">
-                  <h4 className="text-sm font-medium">Instructions</h4>
+                  <h4 className="text-sm font-medium">{t('practice.instructions')}</h4>
                   <Button
                     variant="ghost"
                     size="sm"
@@ -169,7 +171,7 @@ export function SkillPracticeModal({
                 size="lg"
               >
                 <Play className="w-4 h-4 mr-2" />
-                Begin Practice
+                {t('practice.beginPractice')}
               </Button>
             </motion.div>
           )}
@@ -211,7 +213,7 @@ export function SkillPracticeModal({
 
               {/* Instructions reference */}
               <div className="bg-muted/50 rounded-lg p-4 max-h-40 overflow-y-auto">
-                <h4 className="text-xs font-medium mb-2 text-muted-foreground">Quick Reference</h4>
+                <h4 className="text-xs font-medium mb-2 text-muted-foreground">{t('practice.quickReference')}</h4>
                 {instructionSteps.map((instruction, index) => (
                   <p key={index} className="text-xs text-muted-foreground">
                     {instruction}
@@ -225,7 +227,7 @@ export function SkillPracticeModal({
                 variant="outline"
               >
                 <CheckCircle className="w-4 h-4 mr-2" />
-                Done Practicing
+                {t('practice.donePracticing')}
               </Button>
             </motion.div>
           )}
@@ -240,16 +242,16 @@ export function SkillPracticeModal({
             >
               <div className="text-center py-4">
                 <CheckCircle className="w-12 h-12 text-green-500 mx-auto mb-2" />
-                <h3 className="font-medium">Nice work!</h3>
+                <h3 className="font-medium">{t('practice.niceWork')}</h3>
                 <p className="text-sm text-muted-foreground">
-                  You practiced for {formatTime(elapsedSeconds)}
+                  {t('practice.practicedFor', { time: formatTime(elapsedSeconds) })}
                 </p>
               </div>
 
               {/* Confidence rating */}
               <div>
                 <label className="text-sm font-medium mb-2 block">
-                  How confident do you feel using this skill? (optional)
+                  {t('practice.confidenceQuestion')}
                 </label>
                 <div className="flex gap-1">
                   {[1, 2, 3, 4, 5].map((rating) => (
@@ -275,12 +277,12 @@ export function SkillPracticeModal({
               {/* Notes */}
               <div>
                 <label className="text-sm font-medium mb-2 block">
-                  Any reflections? (optional)
+                  {t('practice.reflectionsQuestion')}
                 </label>
                 <Textarea
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  placeholder="How did it go? What did you notice?"
+                  placeholder={t('practice.reflectionsPlaceholder')}
                   className="resize-none"
                   rows={3}
                 />
@@ -291,7 +293,7 @@ export function SkillPracticeModal({
                 className="w-full"
                 size="lg"
               >
-                Log Practice
+                {t('practice.logPractice')}
               </Button>
             </motion.div>
           )}

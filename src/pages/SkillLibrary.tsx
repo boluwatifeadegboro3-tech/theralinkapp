@@ -12,11 +12,13 @@ import { PAGE_META } from '@/config/pageMeta';
 import { supabase } from '@/integrations/supabase/client';
 import { useAchievements } from '@/hooks/useAchievements';
 import { AchievementUnlockModal } from '@/components/achievements';
+import { useTranslation } from 'react-i18next';
 
 const CATEGORIES = ['all', 'breathing', 'grounding', 'cognitive', 'behavioral', 'emotional', 'social'] as const;
 
 export default function SkillLibrary() {
   usePageMeta(PAGE_META.skillLibrary);
+  const { t } = useTranslation(['skills', 'common']);
   const { user, loading } = useAuth();
   const navigate = useNavigate();
   const {
@@ -43,7 +45,7 @@ export default function SkillLibrary() {
   if (loading) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
-        <div className="animate-pulse text-muted-foreground">Loading...</div>
+        <div className="animate-pulse text-muted-foreground">{t('common:actions.loading')}</div>
       </div>
     );
   }
@@ -97,7 +99,7 @@ export default function SkillLibrary() {
             <Button variant="ghost" size="sm" asChild>
               <Link to="/dashboard">
                 <ArrowLeft className="w-4 h-4 mr-2" />
-                Dashboard
+                {t('skills:header.backToDashboard')}
               </Link>
             </Button>
           </div>
@@ -108,9 +110,9 @@ export default function SkillLibrary() {
       <main className="max-w-4xl mx-auto px-4 py-6 pb-24 md:pb-8">
         {/* Title */}
         <div className="mb-6">
-          <h1 className="text-2xl font-semibold mb-1">Skill Library</h1>
+          <h1 className="text-2xl font-semibold mb-1">{t('skills:header.title')}</h1>
           <p className="text-muted-foreground text-sm">
-            {skills.length} skills to help you regulate, reframe, and reconnect.
+            {t('skills:description', { count: skills.length })}
           </p>
         </div>
 
@@ -118,7 +120,7 @@ export default function SkillLibrary() {
         <div className="relative mb-4">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
           <Input
-            placeholder="Search skills..."
+            placeholder={t('skills:search.placeholder')}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="pl-9"
@@ -130,7 +132,7 @@ export default function SkillLibrary() {
           <TabsList className="w-full justify-start overflow-x-auto flex-nowrap">
             {CATEGORIES.map((cat) => (
               <TabsTrigger key={cat} value={cat} className="capitalize text-xs">
-                {cat}
+                {t(`skills:categories.${cat}`)}
               </TabsTrigger>
             ))}
           </TabsList>
@@ -148,7 +150,7 @@ export default function SkillLibrary() {
           </div>
         ) : filteredSkills.length === 0 ? (
           <div className="text-center py-12">
-            <p className="text-muted-foreground">No skills found</p>
+            <p className="text-muted-foreground">{t('skills:search.noResults')}</p>
             {search && (
               <Button 
                 variant="ghost" 
@@ -156,7 +158,7 @@ export default function SkillLibrary() {
                 onClick={() => setSearch('')}
                 className="mt-2"
               >
-                Clear search
+                {t('skills:search.clearSearch')}
               </Button>
             )}
           </div>

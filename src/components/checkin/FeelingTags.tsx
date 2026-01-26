@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import { 
   CloudRain, Battery, Sparkles, Waves, Heart, Frown, 
   Sun, Users, Wind, BrainCircuit
@@ -10,19 +11,21 @@ interface FeelingTagsProps {
 }
 
 const feelingOptions = [
-  { id: 'anxious', label: 'Anxious', icon: Wind },
-  { id: 'tired', label: 'Tired', icon: Battery },
-  { id: 'hopeful', label: 'Hopeful', icon: Sparkles },
-  { id: 'overwhelmed', label: 'Overwhelmed', icon: Waves },
-  { id: 'grateful', label: 'Grateful', icon: Heart },
-  { id: 'frustrated', label: 'Frustrated', icon: Frown },
-  { id: 'calm', label: 'Calm', icon: Sun },
-  { id: 'lonely', label: 'Lonely', icon: Users },
-  { id: 'sad', label: 'Sad', icon: CloudRain },
-  { id: 'focused', label: 'Focused', icon: BrainCircuit },
+  { id: 'anxious', icon: Wind },
+  { id: 'tired', icon: Battery },
+  { id: 'hopeful', icon: Sparkles },
+  { id: 'overwhelmed', icon: Waves },
+  { id: 'grateful', icon: Heart },
+  { id: 'frustrated', icon: Frown },
+  { id: 'calm', icon: Sun },
+  { id: 'lonely', icon: Users },
+  { id: 'sad', icon: CloudRain },
+  { id: 'focused', icon: BrainCircuit },
 ];
 
 export function FeelingTags({ selected, onChange }: FeelingTagsProps) {
+  const { t } = useTranslation('dashboard');
+
   const toggleTag = (tagId: string) => {
     if (selected.includes(tagId)) {
       onChange(selected.filter((t) => t !== tagId));
@@ -34,12 +37,13 @@ export function FeelingTags({ selected, onChange }: FeelingTagsProps) {
   return (
     <div className="space-y-3">
       <p className="text-base font-medium text-foreground">
-        What feelings are present? <span className="text-muted-foreground font-normal">(optional)</span>
+        {t('checkIn.feelingsQuestion')} <span className="text-muted-foreground font-normal">{t('checkIn.feelingsOptional')}</span>
       </p>
       <div className="flex flex-wrap gap-2">
         {feelingOptions.map((feeling) => {
           const isSelected = selected.includes(feeling.id);
           const Icon = feeling.icon;
+          const label = t(`feelings.${feeling.id}`);
           return (
             <motion.button
               key={feeling.id}
@@ -54,7 +58,7 @@ export function FeelingTags({ selected, onChange }: FeelingTagsProps) {
               whileTap={{ scale: 0.95 }}
             >
               <Icon className="h-3.5 w-3.5" />
-              {feeling.label}
+              {label}
             </motion.button>
           );
         })}

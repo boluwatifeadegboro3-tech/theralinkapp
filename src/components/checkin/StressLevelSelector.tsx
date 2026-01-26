@@ -1,19 +1,22 @@
 import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 
 interface StressLevelSelectorProps {
   value: number;
   onChange: (value: number) => void;
 }
 
-const stressLevels = [
-  { emoji: '😌', label: 'Very calm', value: 2 },
-  { emoji: '😊', label: 'Calm', value: 4 },
-  { emoji: '😐', label: 'Neutral', value: 5 },
-  { emoji: '😟', label: 'Stressed', value: 7 },
-  { emoji: '😰', label: 'Very stressed', value: 9 },
-];
-
 export function StressLevelSelector({ value, onChange }: StressLevelSelectorProps) {
+  const { t } = useTranslation('dashboard');
+
+  const stressLevels = [
+    { emoji: '😌', labelKey: 'stress.veryCalm', value: 2 },
+    { emoji: '😊', labelKey: 'stress.calm', value: 4 },
+    { emoji: '😐', labelKey: 'stress.neutral', value: 5 },
+    { emoji: '😟', labelKey: 'stress.stressed', value: 7 },
+    { emoji: '😰', labelKey: 'stress.veryStressed', value: 9 },
+  ];
+
   // Find closest level based on value
   const getSelectedIndex = () => {
     let closest = 0;
@@ -29,13 +32,15 @@ export function StressLevelSelector({ value, onChange }: StressLevelSelectorProp
   };
 
   const selectedIndex = getSelectedIndex();
+  const label = t('checkIn.stressQuestion');
 
   return (
     <div className="space-y-4">
-      <p className="text-base font-medium text-foreground">How stressed are you?</p>
+      <p className="text-base font-medium text-foreground">{label}</p>
       <div className="flex justify-between gap-2">
         {stressLevels.map((level, index) => {
           const isSelected = selectedIndex === index;
+          const levelLabel = t(level.labelKey);
           return (
             <motion.button
               key={level.value}
@@ -51,11 +56,11 @@ export function StressLevelSelector({ value, onChange }: StressLevelSelectorProp
               animate={isSelected ? { scale: [1, 1.1, 1] } : {}}
               transition={{ duration: 0.2 }}
             >
-              <span className="text-2xl sm:text-3xl" role="img" aria-label={level.label}>
+              <span className="text-2xl sm:text-3xl" role="img" aria-label={levelLabel}>
                 {level.emoji}
               </span>
               <span className={`text-xs text-center ${isSelected ? 'text-primary font-medium' : 'text-muted-foreground'}`}>
-                {level.label}
+                {levelLabel}
               </span>
             </motion.button>
           );
