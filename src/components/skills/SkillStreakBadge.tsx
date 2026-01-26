@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import { Flame, Trophy } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { Streak } from '@/hooks/useSkillPractice';
@@ -9,6 +10,8 @@ interface SkillStreakBadgeProps {
 }
 
 export function SkillStreakBadge({ streak, size = 'md' }: SkillStreakBadgeProps) {
+  const { t } = useTranslation('skills');
+
   if (!streak || streak.current_streak === 0) {
     return (
       <div className={cn(
@@ -22,7 +25,7 @@ export function SkillStreakBadge({ streak, size = 'md' }: SkillStreakBadgeProps)
           size === 'md' && "w-4 h-4",
           size === 'lg' && "w-5 h-5"
         )} />
-        <span>Start your streak!</span>
+        <span>{t('streak.startStreak')}</span>
       </div>
     );
   }
@@ -62,7 +65,7 @@ export function SkillStreakBadge({ streak, size = 'md' }: SkillStreakBadgeProps)
         size === 'sm' && "hidden",
         "font-medium"
       )}>
-        day{streak.current_streak !== 1 ? 's' : ''}
+        {streak.current_streak !== 1 ? t('streak.days') : t('streak.day')}
       </span>
 
       {streak.current_streak === streak.longest_streak && streak.current_streak > 1 && (

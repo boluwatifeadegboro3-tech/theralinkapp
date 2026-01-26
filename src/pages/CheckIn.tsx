@@ -17,6 +17,7 @@ import { PAGE_META } from '@/config/pageMeta';
 import { useAnalytics } from '@/hooks/useAnalytics';
 import { useAchievements } from '@/hooks/useAchievements';
 import { AchievementUnlockModal } from '@/components/achievements';
+import { useTranslation } from 'react-i18next';
 
 const CRISIS_KEYWORDS = ['self-harm', 'suicide', 'kill myself', 'end it', "can't go on", 'want to die', 'hurt myself'];
 
@@ -46,37 +47,6 @@ const calculateStreak = (checkIns: { created_at: string }[]): number => {
   return streak;
 };
 
-// Rotating daily prompts
-const DAILY_PROMPTS: Record<number, string> = {
-  0: "What's one thing you'd like to let go of before the new week?",
-  1: "What's one small thing you'd like to accomplish this week?",
-  2: "What's been on your mind lately?",
-  3: "What's something that brought you a moment of peace recently?",
-  4: "How are you feeling about the week so far?",
-  5: "What's one thing you're looking forward to?",
-  6: "How did you take care of yourself this week?",
-};
-
-// Time-based prompts
-const getTimeBasedPrompt = () => {
-  const hour = new Date().getHours();
-  if (hour < 12) {
-    return {
-      greeting: "Good morning",
-      prompt: "How are you feeling as you start your day?",
-    };
-  } else if (hour >= 18) {
-    return {
-      greeting: "Good evening",
-      prompt: "How was your day overall?",
-    };
-  }
-  return {
-    greeting: "Hello",
-    prompt: "How are you feeling right now?",
-  };
-};
-
 // Calculate time until next check-in (midnight local time)
 const getTimeUntilNextCheckIn = (): string => {
   const now = new Date();
@@ -96,6 +66,8 @@ const getTimeUntilNextCheckIn = (): string => {
 
 export default function CheckIn() {
   usePageMeta(PAGE_META.checkIn);
+  const { t } = useTranslation(['dashboard', 'common']);
+  
   const [mood, setMood] = useState(5);
   const [stress, setStress] = useState(5);
   const [feelingTags, setFeelingTags] = useState<string[]>([]);
@@ -115,9 +87,35 @@ export default function CheckIn() {
   const { track } = useAnalytics();
   const { checkAndUnlockAchievements, newlyUnlocked, dismissNewlyUnlocked } = useAchievements();
 
-  const timeContext = getTimeBasedPrompt();
-  const dayOfWeek = new Date().getDay();
-  const dailyPrompt = DAILY_PROMPTS[dayOfWeek];
+  // Time-based greeting and prompt
+  const getTimeContext = () => {
+    const hour = new Date().getHours();
+    if (hour < 12) {
+      return {
+        greeting: t('dashboard:greeting.morning'),
+        prompt: t('dashboard:prompts.morning'),
+      };
+    } else if (hour >= 18) {
+      return {
+        greeting: t('dashboard:greeting.evening'),
+        prompt: t('dashboard:prompts.evening'),
+      };
+    }
+    return {
+      greeting: t('dashboard:greeting.hello'),
+      prompt: t('dashboard:prompts.default'),
+    };
+  };
+
+  // Get daily prompt based on day of week
+  const getDailyPrompt = () => {
+    const dayOfWeek = new Date().getDay();
+    const days = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
+    return t(`dashboard:prompts.${days[dayOfWeek]}`);
+  };
+
+  const timeContext = getTimeContext();
+  const dailyPrompt = getDailyPrompt();
 
   useEffect(() => {
     if (!authLoading && !user) {
@@ -264,14 +262,14 @@ export default function CheckIn() {
       else {
         setCompleted(true);
         toast({
-          title: 'Check-in complete',
-          description: 'Great job taking time to reflect today.',
+          title: t('dashboard:checkIn.toastComplete'),
+          description: t('dashboard:checkIn.toastCompleteDesc'),
         });
       }
     } catch (error: any) {
       toast({
-        title: 'Error',
-        description: error.message || 'Something went wrong. Please try again.',
+        title: t('common:errors.generic'),
+        description: error.message || t('common:errors.generic'),
         variant: 'destructive',
       });
     } finally {
@@ -282,7 +280,7 @@ export default function CheckIn() {
   if (authLoading || checkingTodayStatus) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
-        <div className="animate-pulse text-muted-foreground">Loading...</div>
+        <div className="animate-pulse text-muted-foreground">{t('common:actions.loading')}</div>
       </div>
     );
   }
@@ -296,12 +294,12 @@ export default function CheckIn() {
             <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
               <Clock className="h-8 w-8 text-primary" />
             </div>
-            <h2 className="text-2xl font-bold text-foreground mb-2">You've already checked in today</h2>
+            <h2 className="text-2xl font-bold text-foreground mb-2">{t('dashboard:checkIn.alreadyCheckedIn')}</h2>
             <p className="text-muted-foreground mb-2">
-              Great job taking time for yourself! Come back tomorrow for your next check-in.
+              {t('dashboard:checkIn.alreadyCheckedInDesc')}
             </p>
             <p className="text-sm text-primary font-medium mb-6">
-              Next check-in available in {getTimeUntilNextCheckIn()}
+              {t('dashboard:checkIn.nextCheckIn', { time: getTimeUntilNextCheckIn() })}
             </p>
             
             {/* Consistency nudge */}
@@ -314,13 +312,13 @@ export default function CheckIn() {
             <div className="flex flex-col gap-3">
               <Link to="/tracks">
                 <Button variant="hero" className="w-full">
-                  Explore Guided Tracks
+                  {t('dashboard:suggestions.exploreTracks')}
                   <ArrowRight className="h-4 w-4" />
                 </Button>
               </Link>
               <Link to="/dashboard">
                 <Button variant="outline" className="w-full">
-                  Back to Dashboard
+                  {t('common:nav.dashboard')}
                 </Button>
               </Link>
             </div>
@@ -340,9 +338,9 @@ export default function CheckIn() {
             <div className="w-16 h-16 rounded-full bg-success/10 flex items-center justify-center mx-auto mb-4">
               <CheckCircle2 className="h-8 w-8 text-success" />
             </div>
-            <h2 className="text-2xl font-bold text-foreground mb-2">Check-in Complete!</h2>
+            <h2 className="text-2xl font-bold text-foreground mb-2">{t('dashboard:checkIn.checkInComplete')}</h2>
             <p className="text-muted-foreground mb-4">
-              Great job taking time to reflect today. Consistency builds self-awareness.
+              {t('dashboard:checkIn.checkInCompleteDesc')}
             </p>
             
             {/* Consistency nudge on completion */}
@@ -368,13 +366,13 @@ export default function CheckIn() {
               <div className="flex flex-col gap-3">
                 <Link to="/tracks">
                   <Button variant="hero" className="w-full">
-                    Continue to Guided Tracks
+                    {t('dashboard:suggestions.exploreTracks')}
                     <ArrowRight className="h-4 w-4" />
                   </Button>
                 </Link>
                 <Link to="/dashboard">
                   <Button variant="outline" className="w-full">
-                    Back to Dashboard
+                    {t('common:nav.dashboard')}
                   </Button>
                 </Link>
               </div>
@@ -405,7 +403,6 @@ export default function CheckIn() {
             <EmojiMoodSelector
               value={mood}
               onChange={setMood}
-              label="How is your mood?"
             />
 
             {/* Stress Level Selector */}
@@ -425,17 +422,17 @@ export default function CheckIn() {
               <Label className="text-base">{dailyPrompt}</Label>
               <div className="p-3 bg-accent/50 rounded-lg text-xs text-accent-foreground flex items-start gap-2">
                 <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
-                Please do not include names, addresses, or identifying details.
+                {t('dashboard:checkIn.privacyNotice')}
               </div>
               <Textarea
-                placeholder="Take a moment to reflect..."
+                placeholder={t('dashboard:checkIn.reflectionPlaceholder')}
                 value={reflection}
                 onChange={(e) => setReflection(e.target.value.slice(0, 200))}
                 className="resize-none"
                 rows={3}
               />
               <p className="text-xs text-muted-foreground text-right">
-                {reflection.length}/200 characters
+                {reflection.length}/200 {t('dashboard:checkIn.characters', { current: reflection.length, max: 200 }).split('/')[1]?.trim() || 'characters'}
               </p>
             </div>
 
@@ -445,7 +442,7 @@ export default function CheckIn() {
               onClick={handleSubmit}
               disabled={loading}
             >
-              {loading ? 'Saving...' : 'Complete Check-in'}
+              {loading ? t('dashboard:checkIn.saving') : t('dashboard:checkIn.complete')}
               <ArrowRight className="h-4 w-4" />
             </Button>
           </CardContent>
@@ -458,69 +455,72 @@ export default function CheckIn() {
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-primary">
               <Sparkles className="h-5 w-5" />
-              We noticed you're going through a tough time
+              {t('dashboard:supportModal.title')}
             </DialogTitle>
             <DialogDescription className="pt-4 text-foreground">
-              High stress and low mood are signals worth paying attention to. Here are some ways we can help:
+              {t('dashboard:supportModal.description')}
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-3">
             <Link to="/tracks" className="block">
               <Button variant="hero" className="w-full justify-start h-auto py-3 px-4">
                 <div className="text-left">
-                  <div className="font-semibold">Explore Guided Tracks</div>
-                  <div className="text-xs opacity-80 font-normal">Learn practical skills for managing stress and mood</div>
+                  <div className="font-semibold">{t('dashboard:supportModal.exploreTracks')}</div>
+                  <div className="text-xs opacity-80 font-normal">{t('dashboard:supportModal.exploreTracksDesc')}</div>
                 </div>
               </Button>
             </Link>
             <Link to="/get-help" className="block">
               <Button variant="outline" className="w-full justify-start h-auto py-3 px-4">
                 <div className="text-left">
-                  <div className="font-semibold">Talk to Someone – Get Help</div>
-                  <div className="text-xs text-muted-foreground font-normal">Connect with crisis support if you need it</div>
+                  <div className="font-semibold">{t('dashboard:supportModal.talkToSomeone')}</div>
+                  <div className="text-xs text-muted-foreground font-normal">{t('dashboard:supportModal.talkToSomeoneDesc')}</div>
                 </div>
               </Button>
             </Link>
             <Link to="/dashboard" className="block">
               <Button variant="ghost" className="w-full">
-                Continue to Dashboard
+                {t('dashboard:supportModal.continueDashboard')}
               </Button>
             </Link>
           </div>
         </DialogContent>
       </Dialog>
 
-      {/* Crisis Modal - For true crisis (keywords detected) */}
-      <Dialog open={showCrisisModal} onOpenChange={setShowCrisisModal}>
+      {/* Crisis Modal - For true crisis with keywords */}
+      <Dialog open={showCrisisModal} onOpenChange={(open) => {
+        if (!open) {
+          navigate('/get-help');
+        }
+        setShowCrisisModal(open);
+      }}>
         <DialogContent className="max-w-md">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-destructive">
               <AlertTriangle className="h-5 w-5" />
-              We're concerned about you
+              {t('dashboard:crisisModal.title')}
             </DialogTitle>
-            <DialogDescription className="pt-4 text-foreground">
-              Based on your check-in, it seems like you might be going through a difficult time. 
-              Your safety is our priority.
+            <DialogDescription className="pt-4 text-foreground space-y-4">
+              <p>{t('dashboard:crisisModal.description')}</p>
+              <p>{t('dashboard:crisisModal.recommendation')}</p>
             </DialogDescription>
           </DialogHeader>
-          <div className="space-y-4">
-            <p className="text-sm text-muted-foreground">
-              We've temporarily limited some features to prioritize your safety. 
-              Please reach out to professional support services.
-            </p>
-            <div className="flex flex-col gap-3">
-              <Link to="/get-help">
-                <Button variant="safety" className="w-full">
-                  <AlertTriangle className="h-4 w-4" />
-                  Get Help Now
-                </Button>
-              </Link>
-              <Link to="/dashboard">
-                <Button variant="outline" className="w-full">
-                  Return to Dashboard
-                </Button>
-              </Link>
-            </div>
+          <div className="space-y-3">
+            <Link to="/get-help" className="block">
+              <Button variant="destructive" className="w-full">
+                {t('dashboard:crisisModal.crisisResources')}
+              </Button>
+            </Link>
+            <Button 
+              variant="outline" 
+              className="w-full"
+              onClick={() => {
+                setShowCrisisModal(false);
+                navigate('/get-help');
+              }}
+            >
+              {t('dashboard:crisisModal.close')}
+            </Button>
           </div>
         </DialogContent>
       </Dialog>

@@ -1,5 +1,6 @@
 import { memo } from 'react';
 import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import { 
   Wind, Eye, Brain, ArrowLeftRight, Heart, MessageSquare,
   Clock, Zap, User, Cloud, Droplets, Waves, Calendar
@@ -44,6 +45,7 @@ export const SkillCard = memo(function SkillCard({
   onPractice,
   compact = false 
 }: SkillCardProps) {
+  const { t } = useTranslation('skills');
   const IconComponent = iconMap[skill.icon || 'Heart'] || Heart;
 
   if (compact) {
@@ -54,7 +56,7 @@ export const SkillCard = memo(function SkillCard({
         onClick={() => onPractice(skill)}
         role="button"
         tabIndex={0}
-        aria-label={`Practice ${skill.name}, ${skill.duration_minutes} minutes, ${skill.category} skill`}
+        aria-label={`${t('card.practice')} ${skill.name}, ${skill.duration_minutes} ${t('card.duration', { minutes: '' }).trim()}, ${t(`categories.${skill.category}`)}`}
         onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
@@ -70,10 +72,10 @@ export const SkillCard = memo(function SkillCard({
         </div>
         <div className="flex-1 min-w-0">
           <p className="font-medium text-sm truncate">{skill.name}</p>
-          <p className="text-xs text-muted-foreground">{skill.duration_minutes} min</p>
+          <p className="text-xs text-muted-foreground">{t('card.duration', { minutes: skill.duration_minutes })}</p>
         </div>
         <Button size="sm" variant="ghost" className="text-xs" tabIndex={-1} aria-hidden="true">
-          Practice
+          {t('card.practice')}
         </Button>
       </motion.article>
     );
@@ -94,15 +96,15 @@ export const SkillCard = memo(function SkillCard({
         </div>
         <div className="flex-1 min-w-0">
           <h3 id={`skill-${skill.id}-name`} className="font-medium text-sm mb-1">{skill.name}</h3>
-          <div className="flex flex-wrap gap-1.5" aria-label={`${skill.category} skill, ${skill.difficulty} difficulty, ${skill.duration_minutes} minutes`}>
+          <div className="flex flex-wrap gap-1.5" aria-label={`${t(`categories.${skill.category}`)}, ${t(`difficulty.${skill.difficulty}`)}, ${t('card.duration', { minutes: skill.duration_minutes })}`}>
             <Badge variant="outline" className={cn("text-[10px] px-1.5 py-0", categoryColors[skill.category])}>
-              {skill.category}
+              {t(`categories.${skill.category}`)}
             </Badge>
             <Badge variant="outline" className={cn("text-[10px] px-1.5 py-0", difficultyColors[skill.difficulty])}>
-              {skill.difficulty}
+              {t(`difficulty.${skill.difficulty}`)}
             </Badge>
             <Badge variant="outline" className="text-[10px] px-1.5 py-0 text-muted-foreground">
-              {skill.duration_minutes} min
+              {t('card.duration', { minutes: skill.duration_minutes })}
             </Badge>
           </div>
         </div>
@@ -115,11 +117,11 @@ export const SkillCard = memo(function SkillCard({
       <div className="flex items-center justify-between mt-auto pt-2 border-t border-border">
         <div className="flex items-center gap-3 text-xs text-muted-foreground" aria-live="polite">
           {practiceCount > 0 && (
-            <span>Practiced {practiceCount}x</span>
+            <span>{t('card.practiced', { count: practiceCount })}</span>
           )}
           {confidence && (
             <span className="flex items-center gap-1">
-              Confidence: {confidence}/5
+              {t('card.confidence', { level: confidence })}
             </span>
           )}
         </div>
@@ -127,9 +129,9 @@ export const SkillCard = memo(function SkillCard({
           size="sm" 
           onClick={() => onPractice(skill)}
           className="text-xs"
-          aria-label={`Practice ${skill.name}`}
+          aria-label={`${t('card.practice')} ${skill.name}`}
         >
-          Practice
+          {t('card.practice')}
         </Button>
       </div>
     </motion.article>

@@ -2,7 +2,8 @@
   "greeting": {
     "morning": "Good morning",
     "afternoon": "Good afternoon",
-    "evening": "Good evening"
+    "evening": "Good evening",
+    "hello": "Hello"
   },
   "status": {
     "checkedIn": "You've checked in today. Here's your progress.",
@@ -15,7 +16,102 @@
   "checkIn": {
     "title": "Daily Check-In",
     "description": "How are you feeling today?",
-    "button": "Check In Now"
+    "button": "Check In Now",
+    "complete": "Complete Check-in",
+    "saving": "Saving...",
+    "moodQuestion": "How is your mood?",
+    "stressQuestion": "How stressed are you?",
+    "feelingsQuestion": "What feelings are present?",
+    "feelingsOptional": "(optional)",
+    "reflectionPlaceholder": "Take a moment to reflect...",
+    "characters": "{{current}}/{{max}} characters",
+    "privacyNotice": "Please do not include names, addresses, or identifying details.",
+    "alreadyCheckedIn": "You've already checked in today",
+    "alreadyCheckedInDesc": "Great job taking time for yourself! Come back tomorrow for your next check-in.",
+    "nextCheckIn": "Next check-in available in {{time}}",
+    "checkInComplete": "Check-in Complete!",
+    "checkInCompleteDesc": "Great job taking time to reflect today. Consistency builds self-awareness.",
+    "toastComplete": "Check-in complete",
+    "toastCompleteDesc": "Great job taking time to reflect today."
+  },
+  "prompts": {
+    "morning": "How are you feeling as you start your day?",
+    "evening": "How was your day overall?",
+    "default": "How are you feeling right now?",
+    "sunday": "What's one thing you'd like to let go of before the new week?",
+    "monday": "What's one small thing you'd like to accomplish this week?",
+    "tuesday": "What's been on your mind lately?",
+    "wednesday": "What's something that brought you a moment of peace recently?",
+    "thursday": "How are you feeling about the week so far?",
+    "friday": "What's one thing you're looking forward to?",
+    "saturday": "How did you take care of yourself this week?"
+  },
+  "mood": {
+    "veryLow": "Very low",
+    "low": "Low",
+    "neutral": "Neutral",
+    "good": "Good",
+    "great": "Great"
+  },
+  "stress": {
+    "veryCalm": "Very calm",
+    "calm": "Calm",
+    "neutral": "Neutral",
+    "stressed": "Stressed",
+    "veryStressed": "Very stressed"
+  },
+  "feelings": {
+    "anxious": "Anxious",
+    "tired": "Tired",
+    "hopeful": "Hopeful",
+    "overwhelmed": "Overwhelmed",
+    "grateful": "Grateful",
+    "frustrated": "Frustrated",
+    "calm": "Calm",
+    "lonely": "Lonely",
+    "sad": "Sad",
+    "focused": "Focused"
+  },
+  "suggestions": {
+    "title": "Based on how you're feeling",
+    "breathing": {
+      "title": "Quick Breathing Exercise",
+      "description": "Your stress is elevated. A 60-second breathing reset can help activate your calm response.",
+      "action": "Try Now"
+    },
+    "bodyScan": {
+      "title": "Gentle Body Scan",
+      "description": "When mood is low, reconnecting with your body can help. This takes less than 2 minutes.",
+      "action": "Start Scan"
+    },
+    "grounding": {
+      "title": "5-4-3-2-1 Grounding",
+      "description": "Your mind seems busy. This sensory exercise interrupts anxious thought patterns.",
+      "action": "Ground Yourself"
+    },
+    "thoughtReset": {
+      "title": "Thought Reset",
+      "description": "When thoughts spiral, a structured breathing exercise can help create mental space.",
+      "action": "Reset"
+    },
+    "exploreTracks": "Explore Guided Tracks",
+    "continueDashboard": "Continue to Dashboard"
+  },
+  "supportModal": {
+    "title": "We noticed you're going through a tough time",
+    "description": "High stress and low mood are signals worth paying attention to. Here are some ways we can help:",
+    "exploreTracks": "Explore Guided Tracks",
+    "exploreTracksDesc": "Learn practical skills for managing stress and mood",
+    "talkToSomeone": "Talk to Someone – Get Help",
+    "talkToSomeoneDesc": "Connect with crisis support if you need it",
+    "continueDashboard": "Continue to Dashboard"
+  },
+  "crisisModal": {
+    "title": "We're Here for You",
+    "description": "We noticed some of what you shared seems really difficult. Your safety matters most.",
+    "recommendation": "We encourage you to reach out to someone who can help right now:",
+    "crisisResources": "Crisis Resources",
+    "close": "I understand"
   },
   "continueTrack": {
     "title": "Continue Your Journey",
