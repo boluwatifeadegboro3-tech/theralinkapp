@@ -1,268 +1,280 @@
 
-# Full Internationalization (i18n) Implementation Plan
+# Full i18n Implementation Plan - Phase 2: Component Updates
 
-## Current State Analysis
+## Overview
+The translation namespace files (48 JSON files across 12 namespaces and 4 languages) were created in the previous phase. Now we need to update all pages and components to use these translation keys, replacing all hardcoded English strings.
 
-### What's Already Translated
-The app has translation infrastructure with 5 namespaces (common, landing, auth, dashboard, settings) in 4 languages (English, Spanish, French, Arabic). However, only a small portion of the app uses translations.
-
-**Components using i18n**: 24 files
-- Dashboard header/nav (partial)
-- Auth page
-- Check-in prompts
-- Settings page labels
-
-### What's NOT Translated (Hardcoded Strings)
-
-**Over 50+ pages and components contain hardcoded English text**, including:
-
-| Area | Examples of Hardcoded Text |
-|------|---------------------------|
-| Navigation | "Find a Therapist", "Therapist Portal", "Moderation", "Admin", "Enterprise" |
-| MobileBottomNav | "Home", "Check-in", "Tracks", "Help", "Profile", "Clients", "Admin", "Org", "Moderate" |
-| Check-In Page | "You've already checked in today", "Check-in Complete!", "Explore Guided Tracks", "Talk to Someone – Get Help" |
-| Tracks Page | "Dashboard", module content, practice instructions |
-| Circles Page | Day names, topic labels, join/leave buttons |
-| Skills Page | "Dashboard", category names, practice UI |
-| GetHelp Page | "Get Help Now", grounding tips, emergency guidance |
-| Profile Page | Section headers, button labels, achievement titles |
-| Therapist Portal | All tab labels, client management UI, session notes |
-| Admin Portal | All analytics labels, user management UI |
-| Moderator Portal | Flag management, strike system UI |
-| Enterprise Portal | Organization management, billing UI |
-| Support Chat | Navigation labels, AI chat interface |
-| Subscription UI | Plan names, upgrade prompts, billing terms |
+## Scope Summary
+| Category | Files to Update | Priority |
+|----------|----------------|----------|
+| Core Navigation | 2 files | HIGH (Done) |
+| Main Pages | 12 files | HIGH |
+| Check-in Components | 5 files | HIGH |
+| Portal Pages | 4 files | MEDIUM |
+| Subscription Components | 6 files | MEDIUM |
+| Skills Components | 4 files | MEDIUM |
+| Settings Components | 10+ files | MEDIUM |
 
 ---
 
-## Implementation Plan
+## Phase 1: Main Pages (Core User Journey)
 
-### Phase 1: Expand Translation Namespaces
+### 1.1 CheckIn.tsx
+Replace all hardcoded strings with translations from `dashboard` and new `checkin` namespace:
+- Time-based greetings ("Good morning", "Good evening")
+- Daily prompts (rotate by day of week)
+- "You've already checked in today"
+- "Check-in Complete!"
+- "Explore Guided Tracks", "Talk to Someone - Get Help"
+- Loading states, button labels
+- Crisis modal text
 
-Create additional namespace files for comprehensive coverage:
+### 1.2 Tracks.tsx
+Use `tracks` namespace:
+- Loading state text
+- Premium gate content ("Guided Tracks are a Premium Feature")
+- All feature bullet points
+- Button labels
 
-**New Namespaces to Create:**
-| Namespace | Purpose |
-|-----------|---------|
-| tracks.json | Guided tracks, modules, practice content |
-| circles.json | Peer circles, session UI, moderation |
-| skills.json | Skill library, practice modal, categories |
-| help.json | Get Help page, crisis resources, grounding |
-| therapist.json | Therapist portal, client management |
-| admin.json | Admin console, analytics, user management |
-| moderator.json | Moderation tools, flags, strikes |
-| enterprise.json | Organization management, billing |
-| subscription.json | Plans, upgrades, billing terms |
-| achievements.json | Badge names, descriptions, unlock messages |
-| assessments.json | Clinical assessments, questionnaires |
-| support.json | AI chat, conversation UI |
+### 1.3 Circles.tsx  
+Use `circles` namespace:
+- Premium gate content
+- Toast messages ("Joined circle", "Left circle", "You're on the waitlist")
+- All action button labels
+- Day names, topic labels (already have translation keys)
 
-### Phase 2: Update i18n Configuration
+### 1.4 SkillLibrary.tsx
+Use `skills` namespace:
+- Page title, description
+- Category names (all, breathing, grounding, cognitive, behavioral, emotional, social)
+- Search placeholder
+- "No skills found", "Clear search"
+- Loading state
+
+### 1.5 GetHelp.tsx
+Use `help` namespace:
+- "Get Help Now" title
+- Emergency notice text
+- Grounding tips (all 3)
+- Emergency service labels
+- "Resources in {{country}}", "Global Resources"
+- Section headers
+
+### 1.6 Profile.tsx
+Use `settings` namespace:
+- Page title ("Settings")
+- Section headers ("Subscription", "More Features", "Console Access")
+- Button labels ("Find a Therapist", "Enterprise Portal", etc.)
+- Console access descriptions
+
+### 1.7 SupportChat.tsx
+Use `support` namespace:
+- Navigation labels ("Back", "Crisis")
+
+---
+
+## Phase 2: Portal Pages
+
+### 2.1 Therapist.tsx
+Use `therapist` namespace:
+- All tab labels ("Clients", "Assignments", "Session Prep", etc.)
+- Stats grid labels
+- Toast messages
+- Dialog titles and content
+
+### 2.2 Admin.tsx
+Use `admin` namespace:
+- Page title ("Admin Console")
+- All tab labels ("Analytics", "Funnel", "Users", "Verification", etc.)
+- Stats grid labels
+- Toast messages
+
+### 2.3 Moderator.tsx
+Use `moderator` namespace:
+- Page title ("Moderator Console")
+- Tab labels ("Risk Flags", "Circles", "Strikes", "Logs")
+- Stats grid labels
+- Toast messages
+
+### 2.4 Enterprise.tsx
+Use `enterprise` namespace:
+- Organization header
+- Tab labels ("Dashboard", "Members", "Departments", etc.)
+- License status text
+- Toast messages
+
+---
+
+## Phase 3: Check-in Components
+
+### 3.1 EmojiMoodSelector.tsx
+- "How is your mood?" label
+
+### 3.2 StressLevelSelector.tsx
+- "Stress Level" label
+- Scale labels ("Low", "High")
+
+### 3.3 FeelingTags.tsx
+- Section header
+- All feeling tag labels
+
+### 3.4 PostCheckinSuggestion.tsx
+- Suggestion titles and descriptions
+
+---
+
+## Phase 4: Subscription Components
+
+### 4.1 PremiumGate.tsx
+Use `subscription` namespace for all premium gate UI
+
+### 4.2 SubscriptionCard.tsx
+- Plan names, status labels
+
+### 4.3 UpgradeModal.tsx
+- Modal title, descriptions, feature lists
+
+### 4.4 TrialBanner.tsx / TrialExpiredModal.tsx
+- Trial-related messaging
+
+---
+
+## Phase 5: Skills Components
+
+### 5.1 SkillCard.tsx
+- Practice count, confidence labels
+
+### 5.2 SkillPracticeModal.tsx
+- Timer labels, completion messages
+
+### 5.3 SkillStreakBadge.tsx
+- Streak text
+
+---
+
+## Technical Implementation Pattern
+
+For each component, the pattern is:
 
 ```typescript
-// src/i18n/index.ts additions
-ns: [
-  'common', 'landing', 'auth', 'dashboard', 'settings',
-  'tracks', 'circles', 'skills', 'help', 'therapist',
-  'admin', 'moderator', 'enterprise', 'subscription',
-  'achievements', 'assessments', 'support'
-],
+// 1. Import useTranslation
+import { useTranslation } from 'react-i18next';
+
+// 2. Inside component, get t function with namespace
+const { t } = useTranslation('namespace');
+// Or for multiple namespaces:
+const { t } = useTranslation(['namespace1', 'namespace2']);
+
+// 3. Replace hardcoded strings
+// Before:
+<h1>Loading...</h1>
+// After:
+<h1>{t('common:actions.loading')}</h1>
+
+// 4. For interpolation:
+// Before:
+<p>You have {count} messages</p>
+// After:
+<p>{t('messages.count', { count })}</p>
 ```
 
-### Phase 3: Create Translation Files
+---
 
-For each of the 4 supported languages (en, es, fr, ar), create the new namespace files with all required keys.
+## Files to be Modified
 
-**Example structure for tracks.json:**
+| File | Namespace(s) Used |
+|------|-------------------|
+| src/pages/CheckIn.tsx | dashboard, common |
+| src/pages/Tracks.tsx | tracks, common |
+| src/pages/Circles.tsx | circles, common |
+| src/pages/SkillLibrary.tsx | skills, common |
+| src/pages/GetHelp.tsx | help, common |
+| src/pages/Profile.tsx | settings, common |
+| src/pages/SupportChat.tsx | support, common |
+| src/pages/Therapist.tsx | therapist, common |
+| src/pages/Admin.tsx | admin, common |
+| src/pages/Moderator.tsx | moderator, common |
+| src/pages/Enterprise.tsx | enterprise, common |
+| src/components/checkin/EmojiMoodSelector.tsx | dashboard |
+| src/components/checkin/StressLevelSelector.tsx | dashboard |
+| src/components/checkin/FeelingTags.tsx | dashboard |
+| src/components/checkin/PostCheckinSuggestion.tsx | dashboard |
+| src/components/skills/SkillCard.tsx | skills |
+| src/components/skills/SkillPracticeModal.tsx | skills |
+| src/components/skills/SkillStreakBadge.tsx | skills |
+| src/components/subscription/PremiumGate.tsx | subscription |
+| src/components/subscription/SubscriptionCard.tsx | subscription |
+| src/components/subscription/UpgradeModal.tsx | subscription |
+| src/components/subscription/TrialBanner.tsx | subscription |
+| src/components/subscription/TrialExpiredModal.tsx | subscription |
+
+---
+
+## Translation Keys to Add
+
+Some translation keys may need to be added to the namespace files for comprehensive coverage:
+
+### dashboard.json additions:
 ```json
 {
-  "header": {
-    "title": "Guided Tracks",
-    "backToDashboard": "Dashboard"
-  },
-  "list": {
-    "recommended": "Recommended for you",
-    "allTracks": "All Tracks",
-    "progress": "{{percent}}% complete"
-  },
-  "module": {
-    "complete": "Complete Module",
-    "next": "Next Module",
-    "practice": "Practice Now"
-  },
-  "premium": {
-    "locked": "Premium Content",
-    "upgrade": "Upgrade to Access"
+  "checkin": {
+    "moodQuestion": "How is your mood?",
+    "stressLevel": "Stress Level",
+    "lowStress": "Low",
+    "highStress": "High",
+    "feelings": "How are you feeling?",
+    "reflection": "Reflection",
+    "dailyPrompts": {
+      "sunday": "What's one thing you'd like to let go of before the new week?",
+      "monday": "What's one small thing you'd like to accomplish this week?",
+      // ... etc
+    }
   }
 }
 ```
 
-### Phase 4: Update Components (Systematic)
-
-**Group 1: Core Navigation (8 files)**
-- MobileBottomNav.tsx
-- DashboardNav.tsx
-- CirclesHeader.tsx
-- TracksHeader.tsx
-- GetHelp.tsx (header)
-- SupportChat.tsx (header)
-- Various portal headers
-
-**Group 2: Main Pages (12 files)**
-- CheckIn.tsx (all hardcoded strings)
-- Tracks.tsx
-- Circles.tsx
-- SkillLibrary.tsx
-- GetHelp.tsx
-- Profile.tsx
-- SupportChat.tsx
-- Assessment.tsx
-- Onboarding.tsx
-- TherapistMarketplace.tsx
-- Journal.tsx
-- EmergencyCalm.tsx
-
-**Group 3: Portal Pages (4 files)**
-- Therapist.tsx
-- Admin.tsx
-- Moderator.tsx
-- Enterprise.tsx
-
-**Group 4: Supporting Components (30+ files)**
-- All components in /tracks
-- All components in /circles
-- All components in /skills
-- All components in /therapist
-- All components in /admin
-- All components in /moderator
-- All components in /enterprise
-- All components in /subscription
-- All components in /achievements
-- All components in /support
-
-### Phase 5: Handle Dynamic Content
-
-Some content comes from the database and needs special handling:
-
-| Content Type | Current | Solution |
-|--------------|---------|----------|
-| Track names | English in DB | Add translation keys, map in component |
-| Circle topics | English in DB | Use TOPIC_LABELS translation object |
-| Skill categories | Hardcoded | Move to skills.json namespace |
-| Achievement names | English in DB | Add translation keys, map in component |
-| Assessment questions | English in DB | Add translations, use i18n lookup |
-
-**Pattern for database content:**
-```typescript
-// Map database values to translation keys
-const getTrackTitle = (track: Track) => {
-  return t(`tracks.names.${track.slug}`, { defaultValue: track.name });
-};
-```
-
----
-
-## Technical Details
-
-### Updated common.json (nav section)
+### help.json additions:
 ```json
 {
-  "nav": {
-    "home": "Home",
-    "dashboard": "Dashboard",
-    "tracks": "Tracks",
-    "circles": "Circles",
-    "skills": "Skills",
-    "getHelp": "Get Help",
-    "profile": "Profile",
-    "logout": "Logout",
-    "login": "Log In",
-    "signup": "Sign Up",
-    "findTherapist": "Find a Therapist",
-    "therapistPortal": "Therapist Portal",
-    "moderation": "Moderation",
-    "admin": "Admin",
-    "enterprise": "Enterprise",
-    "checkIn": "Check-in",
-    "clients": "Clients",
-    "org": "Org",
-    "moderate": "Moderate",
-    "back": "Back",
-    "crisis": "Crisis"
-  }
+  "getHelpNow": "Get Help Now",
+  "emergencyNotice": "If you feel unsafe...",
+  "groundingTechniques": "Grounding Techniques",
+  "tips": ["Breathe slowly...", "Name 5 things...", "Move to a safer place..."]
 }
 ```
 
-### MobileBottomNav Update Pattern
-```typescript
-const { t } = useTranslation('common');
-
-const baseNavItems: NavItem[] = [
-  { to: '/dashboard', icon: Home, label: t('nav.home') },
-  { to: '/check-in', icon: CheckCircle2, label: t('nav.checkIn') },
-  { to: '/tracks', icon: BookOpen, label: t('nav.tracks') },
-  { to: '/get-help', icon: AlertTriangle, label: t('nav.getHelp') },
-  { to: '/profile', icon: User, label: t('nav.profile') },
-];
-```
-
 ---
 
-## Files to Create
+## Execution Order
 
-| File | Lines (approx) |
-|------|----------------|
-| src/i18n/locales/en/tracks.json | 80 |
-| src/i18n/locales/en/circles.json | 60 |
-| src/i18n/locales/en/skills.json | 50 |
-| src/i18n/locales/en/help.json | 70 |
-| src/i18n/locales/en/therapist.json | 100 |
-| src/i18n/locales/en/admin.json | 80 |
-| src/i18n/locales/en/moderator.json | 60 |
-| src/i18n/locales/en/enterprise.json | 60 |
-| src/i18n/locales/en/subscription.json | 50 |
-| src/i18n/locales/en/achievements.json | 40 |
-| src/i18n/locales/en/assessments.json | 40 |
-| src/i18n/locales/en/support.json | 30 |
-| (Same for es, fr, ar - 48 files total) | - |
-
-## Files to Modify
-
-| File | Changes |
-|------|---------|
-| src/i18n/index.ts | Add new namespace imports and configuration |
-| src/components/MobileBottomNav.tsx | Use translation keys for labels |
-| src/components/dashboard/DashboardNav.tsx | Translate remaining hardcoded strings |
-| src/pages/CheckIn.tsx | Full translation coverage |
-| src/pages/Tracks.tsx | Add useTranslation, replace strings |
-| src/pages/Circles.tsx | Translate UI text |
-| src/pages/SkillLibrary.tsx | Translate categories and UI |
-| src/pages/GetHelp.tsx | Translate all emergency content |
-| src/pages/Profile.tsx | Translate section headers |
-| src/pages/Therapist.tsx | Full portal translation |
-| src/pages/Admin.tsx | Full portal translation |
-| src/pages/Moderator.tsx | Full portal translation |
-| src/pages/Enterprise.tsx | Full portal translation |
-| src/pages/SupportChat.tsx | Translate navigation |
-| src/components/circles/CirclesHeader.tsx | Translate button text |
-| src/components/tracks/TracksHeader.tsx | Translate button text |
-| + 30 additional component files | Various string replacements |
-
----
-
-## Execution Priority
-
-1. **Core navigation** - Highest visibility, affects all users
-2. **Main pages** (CheckIn, Tracks, Circles, Skills) - Primary user journey
-3. **GetHelp page** - Critical for crisis support accessibility
-4. **Profile/Settings** - User-facing configuration
-5. **Portals** (Therapist, Admin, Moderator, Enterprise) - Role-specific
+1. **Batch 1 (Core Pages)**: CheckIn, Tracks, Circles, SkillLibrary, GetHelp
+2. **Batch 2 (User Management)**: Profile, SupportChat
+3. **Batch 3 (Check-in Components)**: All 4 checkin components
+4. **Batch 4 (Skills Components)**: All 4 skills components
+5. **Batch 5 (Portals)**: Therapist, Admin, Moderator, Enterprise
+6. **Batch 6 (Subscription)**: All subscription components
 
 ---
 
 ## Quality Assurance
 
-- All new translation files will include the same keys across all 4 languages
-- Arabic translations will maintain RTL compatibility (already configured)
-- Fallback to English for any missing keys (already configured)
-- Test language switching across all major pages
+After implementation:
+- Test language switching on each page
+- Verify Arabic RTL layout works correctly
+- Check fallback to English for missing keys
+- Verify interpolation variables work ({{count}}, {{name}}, etc.)
+- Test all dynamic content (day names, topic labels, etc.)
+
+---
+
+## Estimated Changes
+
+| Batch | Files | Estimated Lines Changed |
+|-------|-------|------------------------|
+| 1 | 5 | ~300 |
+| 2 | 2 | ~100 |
+| 3 | 4 | ~150 |
+| 4 | 4 | ~100 |
+| 5 | 4 | ~400 |
+| 6 | 5 | ~200 |
+| **Total** | **24** | **~1,250** |
