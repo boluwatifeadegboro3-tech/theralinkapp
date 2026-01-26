@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { MessageCircle } from 'lucide-react';
-import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { DashboardIllustration } from './DashboardIllustration';
 
 interface AISupportBannerProps {
   hasRiskFlag: boolean;
@@ -15,29 +15,29 @@ export function AISupportBanner({ hasRiskFlag }: AISupportBannerProps) {
 
   return (
     <div className="mb-6">
-      <Card className="border-2 border-primary/20 bg-gradient-to-r from-primary/5 to-accent/30">
-        <CardContent className="p-6">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <div className="flex items-start gap-4">
-              <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
-                <MessageCircle className="w-6 h-6 text-primary" />
-              </div>
-              <div>
-                <h3 className="font-semibold text-foreground mb-1">{t('aiSupport.title')}</h3>
-                <p className="text-sm text-muted-foreground">
-                  {t('aiSupport.description')}
-                </p>
-              </div>
-            </div>
-            <Link to="/support-chat" className="w-full sm:w-auto">
-              <Button variant="hero" className="w-full sm:w-auto">
-                <MessageCircle className="w-4 h-4 mr-2" />
-                {t('aiSupport.button')}
-              </Button>
-            </Link>
-          </div>
-        </CardContent>
-      </Card>
+      <div className="flex flex-col sm:flex-row items-center gap-6 p-6 rounded-2xl bg-card border border-border/50 shadow-sm">
+        <DashboardIllustration 
+          type="ai-support" 
+          size="md"
+          variant="primary"
+        />
+        
+        <div className="flex-1 text-center sm:text-left">
+          <h3 className="text-lg font-semibold mb-1.5 text-foreground">
+            {t('aiSupport.title')}
+          </h3>
+          <p className="text-sm text-muted-foreground max-w-md">
+            {t('aiSupport.description')}
+          </p>
+        </div>
+        
+        <Link to="/support-chat" className="w-full sm:w-auto">
+          <Button variant="hero" className="w-full sm:w-auto rounded-full">
+            <MessageCircle className="w-4 h-4 mr-2" />
+            {t('aiSupport.button')}
+          </Button>
+        </Link>
+      </div>
     </div>
   );
 }
