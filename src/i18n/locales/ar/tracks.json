@@ -1,0 +1,67 @@
+{
+  "header": {
+    "title": "المسارات الموجهة",
+    "backToDashboard": "لوحة التحكم"
+  },
+  "list": {
+    "recommended": "موصى بها لك",
+    "allTracks": "جميع المسارات",
+    "progress": "{{percent}}% مكتمل",
+    "modules": "{{count}} وحدات",
+    "estimatedTime": "{{minutes}} دقيقة"
+  },
+  "module": {
+    "complete": "إتمام الوحدة",
+    "markComplete": "تحديد كمكتمل",
+    "next": "الوحدة التالية",
+    "previous": "السابق",
+    "practice": "تدرب الآن",
+    "exercise": "تمرين",
+    "content": "المحتوى",
+    "bookmark": "إضافة للمفضلة",
+    "bookmarked": "في المفضلة",
+    "silentMode": "الوضع الصامت",
+    "lowEnergy": "خيار الطاقة المنخفضة",
+    "minimumAction": "الحد الأدنى من العمل"
+  },
+  "premium": {
+    "locked": "محتوى مميز",
+    "upgrade": "ترقية للوصول",
+    "unlockAll": "فتح جميع المسارات"
+  },
+  "completion": {
+    "congratulations": "تهانينا!",
+    "trackComplete": "لقد أتممت هذا المسار",
+    "nextSteps": "ما التالي؟",
+    "exploreMore": "استكشف المزيد من المسارات",
+    "returnToDashboard": "العودة للوحة التحكم"
+  },
+  "intro": {
+    "startTrack": "بدء المسار",
+    "continueTrack": "متابعة المسار",
+    "about": "عن هذا المسار",
+    "whatYouWillLearn": "ما ستتعلمه",
+    "duration": "المدة",
+    "difficulty": "الصعوبة"
+  },
+  "feedback": {
+    "howWasIt": "كيف كانت هذه الوحدة؟",
+    "helpful": "مفيد",
+    "notHelpful": "غير مفيد",
+    "neutral": "محايد",
+    "thankYou": "شكراً لملاحظاتك!"
+  },
+  "pacing": {
+    "adaptive": "سرعة تكيفية",
+    "adjustedForYou": "معدل حسب مستوى طاقتك",
+    "capacity": "القدرة الحالية"
+  },
+  "names": {
+    "managing-anxiety": "إدارة القلق",
+    "overcoming-depression": "التغلب على الاكتئاب",
+    "building-self-worth": "بناء تقدير الذات",
+    "healing-relationships": "شفاء العلاقات",
+    "beating-burnout": "التغلب على الإرهاق",
+    "stopping-overthinking": "التوقف عن التفكير الزائد"
+  }
+}

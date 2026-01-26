@@ -1,0 +1,54 @@
+{
+  "title": "Evaluaciones Clínicas",
+  "subtitle": "Pruebas de salud mental basadas en evidencia",
+  "backToDashboard": "Panel",
+  "types": {
+    "phq9": "PHQ-9 Depresión",
+    "gad7": "GAD-7 Ansiedad",
+    "burnout": "Evaluación de Agotamiento"
+  },
+  "start": "Iniciar Evaluación",
+  "continue": "Continuar Evaluación",
+  "retake": "Repetir Evaluación",
+  "lastTaken": "Última vez {{date}}",
+  "questions": {
+    "instructions": "En las últimas 2 semanas, ¿con qué frecuencia te han molestado los siguientes problemas?",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "submit": "Enviar",
+    "questionOf": "Pregunta {{current}} de {{total}}"
+  },
+  "options": {
+    "notAtAll": "Para nada",
+    "severalDays": "Varios días",
+    "moreThanHalf": "Más de la mitad de los días",
+    "nearlyEveryDay": "Casi todos los días"
+  },
+  "results": {
+    "title": "Tus Resultados",
+    "score": "Puntuación",
+    "severity": "Nivel de Severidad",
+    "minimal": "Mínimo",
+    "mild": "Leve",
+    "moderate": "Moderado",
+    "moderatelySevere": "Moderadamente Severo",
+    "severe": "Severo",
+    "recommendations": "Recomendaciones",
+    "history": "Historial de Evaluaciones",
+    "trends": "Tendencia a lo Largo del Tiempo",
+    "improvement": "Mejora",
+    "decline": "Declive",
+    "noChange": "Sin Cambio"
+  },
+  "reminder": {
+    "title": "Recordatorio de Evaluación",
+    "message": "Han pasado {{days}} días desde tu última evaluación",
+    "takeNow": "Hacer Ahora",
+    "later": "Recordarme Después",
+    "disable": "Desactivar Recordatorios"
+  },
+  "disclaimer": {
+    "title": "Aviso Importante",
+    "text": "Estas evaluaciones son solo para fines de detección y no constituyen un diagnóstico médico. Por favor consulta a un profesional de la salud para una evaluación adecuada."
+  }
+}

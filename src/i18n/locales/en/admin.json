@@ -1,0 +1,86 @@
+{
+  "header": {
+    "title": "Admin Console",
+    "backToDashboard": "Dashboard"
+  },
+  "tabs": {
+    "users": "Users",
+    "circles": "Circles",
+    "tracks": "Tracks",
+    "agendas": "Agendas",
+    "riskFlags": "Risk Flags",
+    "moderators": "Moderators",
+    "verifications": "Verifications",
+    "analytics": "Analytics"
+  },
+  "stats": {
+    "totalUsers": "Total Users",
+    "activeToday": "Active Today",
+    "premiumUsers": "Premium Users",
+    "openRiskFlags": "Open Risk Flags",
+    "pendingVerifications": "Pending Verifications"
+  },
+  "users": {
+    "title": "User Management",
+    "search": "Search users...",
+    "filter": "Filter by role",
+    "allRoles": "All Roles",
+    "viewProfile": "View Profile",
+    "editRole": "Edit Role",
+    "suspend": "Suspend User",
+    "delete": "Delete User",
+    "lastActive": "Last Active",
+    "joined": "Joined",
+    "role": "Role"
+  },
+  "roles": {
+    "user": "User",
+    "therapist": "Therapist",
+    "moderator": "Moderator",
+    "admin": "Admin",
+    "enterprise_admin": "Enterprise Admin"
+  },
+  "circles": {
+    "title": "Circle Management",
+    "create": "Create Circle",
+    "edit": "Edit Circle",
+    "delete": "Delete Circle",
+    "assignModerator": "Assign Moderator",
+    "viewMembers": "View Members"
+  },
+  "tracks": {
+    "title": "Track Management",
+    "create": "Create Track",
+    "edit": "Edit Track",
+    "publish": "Publish",
+    "unpublish": "Unpublish",
+    "modules": "Modules"
+  },
+  "riskFlags": {
+    "title": "Risk Flag Management",
+    "open": "Open",
+    "resolved": "Resolved",
+    "review": "Review",
+    "resolve": "Mark Resolved",
+    "escalate": "Escalate",
+    "reason": "Reason",
+    "createdAt": "Created"
+  },
+  "verifications": {
+    "title": "Credential Verifications",
+    "pending": "Pending",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "review": "Review Credentials",
+    "approve": "Approve",
+    "reject": "Reject"
+  },
+  "analytics": {
+    "title": "Platform Analytics",
+    "userGrowth": "User Growth",
+    "engagement": "Engagement Metrics",
+    "circleAnalytics": "Circle Analytics",
+    "trackPopularity": "Track Popularity",
+    "funnelAnalysis": "Funnel Analysis"
+  }
+}

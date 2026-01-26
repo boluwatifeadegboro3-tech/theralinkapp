@@ -1,0 +1,67 @@
+{
+  "header": {
+    "title": "Pistas Guiadas",
+    "backToDashboard": "Panel"
+  },
+  "list": {
+    "recommended": "Recomendadas para ti",
+    "allTracks": "Todas las Pistas",
+    "progress": "{{percent}}% completado",
+    "modules": "{{count}} módulos",
+    "estimatedTime": "{{minutes}} min"
+  },
+  "module": {
+    "complete": "Completar Módulo",
+    "markComplete": "Marcar como Completado",
+    "next": "Siguiente Módulo",
+    "previous": "Anterior",
+    "practice": "Practicar Ahora",
+    "exercise": "Ejercicio",
+    "content": "Contenido",
+    "bookmark": "Guardar",
+    "bookmarked": "Guardado",
+    "silentMode": "Modo Silencioso",
+    "lowEnergy": "Opción Baja Energía",
+    "minimumAction": "Acción Mínima Viable"
+  },
+  "premium": {
+    "locked": "Contenido Premium",
+    "upgrade": "Actualizar para Acceder",
+    "unlockAll": "Desbloquear Todas las Pistas"
+  },
+  "completion": {
+    "congratulations": "¡Felicitaciones!",
+    "trackComplete": "Has completado esta pista",
+    "nextSteps": "¿Qué Sigue?",
+    "exploreMore": "Explorar Más Pistas",
+    "returnToDashboard": "Volver al Panel"
+  },
+  "intro": {
+    "startTrack": "Iniciar Pista",
+    "continueTrack": "Continuar Pista",
+    "about": "Sobre Esta Pista",
+    "whatYouWillLearn": "Lo Que Aprenderás",
+    "duration": "Duración",
+    "difficulty": "Dificultad"
+  },
+  "feedback": {
+    "howWasIt": "¿Cómo fue este módulo?",
+    "helpful": "Útil",
+    "notHelpful": "No Útil",
+    "neutral": "Neutral",
+    "thankYou": "¡Gracias por tu comentario!"
+  },
+  "pacing": {
+    "adaptive": "Ritmo Adaptativo",
+    "adjustedForYou": "Ajustado según tu nivel de energía",
+    "capacity": "Capacidad Actual"
+  },
+  "names": {
+    "managing-anxiety": "Manejar la Ansiedad",
+    "overcoming-depression": "Superar la Depresión",
+    "building-self-worth": "Construir Autoestima",
+    "healing-relationships": "Sanar Relaciones",
+    "beating-burnout": "Vencer el Agotamiento",
+    "stopping-overthinking": "Dejar de Pensar Demasiado"
+  }
+}

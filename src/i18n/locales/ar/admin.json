@@ -1,0 +1,86 @@
+{
+  "header": {
+    "title": "وحدة تحكم المسؤول",
+    "backToDashboard": "لوحة التحكم"
+  },
+  "tabs": {
+    "users": "المستخدمون",
+    "circles": "الدوائر",
+    "tracks": "المسارات",
+    "agendas": "جداول الأعمال",
+    "riskFlags": "التنبيهات",
+    "moderators": "المشرفون",
+    "verifications": "التحققات",
+    "analytics": "التحليلات"
+  },
+  "stats": {
+    "totalUsers": "إجمالي المستخدمين",
+    "activeToday": "نشطون اليوم",
+    "premiumUsers": "مستخدمون مميزون",
+    "openRiskFlags": "تنبيهات مفتوحة",
+    "pendingVerifications": "تحققات معلقة"
+  },
+  "users": {
+    "title": "إدارة المستخدمين",
+    "search": "البحث عن مستخدمين...",
+    "filter": "تصفية حسب الدور",
+    "allRoles": "جميع الأدوار",
+    "viewProfile": "عرض الملف",
+    "editRole": "تعديل الدور",
+    "suspend": "تعليق المستخدم",
+    "delete": "حذف المستخدم",
+    "lastActive": "آخر نشاط",
+    "joined": "انضم",
+    "role": "الدور"
+  },
+  "roles": {
+    "user": "مستخدم",
+    "therapist": "معالج",
+    "moderator": "مشرف",
+    "admin": "مسؤول",
+    "enterprise_admin": "مسؤول مؤسسة"
+  },
+  "circles": {
+    "title": "إدارة الدوائر",
+    "create": "إنشاء دائرة",
+    "edit": "تعديل الدائرة",
+    "delete": "حذف الدائرة",
+    "assignModerator": "تعيين مشرف",
+    "viewMembers": "عرض الأعضاء"
+  },
+  "tracks": {
+    "title": "إدارة المسارات",
+    "create": "إنشاء مسار",
+    "edit": "تعديل المسار",
+    "publish": "نشر",
+    "unpublish": "إلغاء النشر",
+    "modules": "الوحدات"
+  },
+  "riskFlags": {
+    "title": "إدارة التنبيهات",
+    "open": "مفتوحة",
+    "resolved": "محلولة",
+    "review": "مراجعة",
+    "resolve": "تحديد كمحلول",
+    "escalate": "تصعيد",
+    "reason": "السبب",
+    "createdAt": "أنشئت"
+  },
+  "verifications": {
+    "title": "تحققات الشهادات",
+    "pending": "معلقة",
+    "approved": "موافق عليها",
+    "rejected": "مرفوضة",
+    "review": "مراجعة الشهادات",
+    "approve": "موافقة",
+    "reject": "رفض"
+  },
+  "analytics": {
+    "title": "تحليلات المنصة",
+    "userGrowth": "نمو المستخدمين",
+    "engagement": "مقاييس المشاركة",
+    "circleAnalytics": "تحليلات الدوائر",
+    "trackPopularity": "شعبية المسارات",
+    "funnelAnalysis": "تحليل القمع"
+  }
+}

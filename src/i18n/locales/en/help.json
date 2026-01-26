@@ -1,0 +1,56 @@
+{
+  "header": {
+    "title": "Get Help Now",
+    "backToDashboard": "Dashboard"
+  },
+  "emergency": {
+    "title": "Emergency Services",
+    "call": "Call",
+    "police": "Police",
+    "ambulance": "Ambulance",
+    "fire": "Fire",
+    "crisis": "Crisis Line"
+  },
+  "crisis": {
+    "title": "Crisis Support",
+    "subtitle": "If you're in immediate danger, call emergency services",
+    "hotlines": "Crisis Hotlines",
+    "text": "Text Support",
+    "chat": "Online Chat"
+  },
+  "grounding": {
+    "title": "Grounding Techniques",
+    "subtitle": "Try these to help calm yourself",
+    "breathing": "Box Breathing",
+    "breathingDesc": "Breathe in 4s, hold 4s, out 4s, hold 4s",
+    "fiveSenses": "5-4-3-2-1 Technique",
+    "fiveSensesDesc": "Notice 5 things you see, 4 you hear, 3 you feel, 2 you smell, 1 you taste",
+    "coldWater": "Cold Water",
+    "coldWaterDesc": "Splash cold water on your face or hold ice"
+  },
+  "resources": {
+    "title": "Helpful Resources",
+    "articles": "Articles",
+    "videos": "Videos",
+    "apps": "Recommended Apps"
+  },
+  "calm": {
+    "title": "Calm Now",
+    "subtitle": "Emergency regulation tools",
+    "startExercise": "Start Exercise",
+    "breathe": "Breathe with me",
+    "youAreSafe": "You are safe"
+  },
+  "professional": {
+    "title": "Professional Help",
+    "findTherapist": "Find a Therapist",
+    "talkToSomeone": "Talk to Someone",
+    "scheduleSession": "Schedule a Session"
+  },
+  "safety": {
+    "title": "Safety Planning",
+    "warningSigns": "Warning Signs",
+    "copingStrategies": "Coping Strategies",
+    "supportContacts": "Support Contacts"
+  }
+}

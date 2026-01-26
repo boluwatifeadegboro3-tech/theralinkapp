@@ -1,0 +1,54 @@
+{
+  "title": "Évaluations Cliniques",
+  "subtitle": "Tests de santé mentale basés sur des preuves",
+  "backToDashboard": "Tableau de bord",
+  "types": {
+    "phq9": "PHQ-9 Dépression",
+    "gad7": "GAD-7 Anxiété",
+    "burnout": "Évaluation d'Épuisement"
+  },
+  "start": "Commencer l'Évaluation",
+  "continue": "Continuer l'Évaluation",
+  "retake": "Refaire l'Évaluation",
+  "lastTaken": "Dernière fois {{date}}",
+  "questions": {
+    "instructions": "Au cours des 2 dernières semaines, à quelle fréquence avez-vous été gêné par les problèmes suivants ?",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "submit": "Soumettre",
+    "questionOf": "Question {{current}} sur {{total}}"
+  },
+  "options": {
+    "notAtAll": "Pas du tout",
+    "severalDays": "Plusieurs jours",
+    "moreThanHalf": "Plus de la moitié des jours",
+    "nearlyEveryDay": "Presque tous les jours"
+  },
+  "results": {
+    "title": "Vos Résultats",
+    "score": "Score",
+    "severity": "Niveau de Sévérité",
+    "minimal": "Minimal",
+    "mild": "Léger",
+    "moderate": "Modéré",
+    "moderatelySevere": "Modérément Sévère",
+    "severe": "Sévère",
+    "recommendations": "Recommandations",
+    "history": "Historique des Évaluations",
+    "trends": "Tendance dans le Temps",
+    "improvement": "Amélioration",
+    "decline": "Déclin",
+    "noChange": "Pas de Changement"
+  },
+  "reminder": {
+    "title": "Rappel d'Évaluation",
+    "message": "Cela fait {{days}} jours depuis votre dernière évaluation",
+    "takeNow": "Faire Maintenant",
+    "later": "Me Rappeler Plus Tard",
+    "disable": "Désactiver les Rappels"
+  },
+  "disclaimer": {
+    "title": "Avis Important",
+    "text": "Ces évaluations sont uniquement à des fins de dépistage et ne constituent pas un diagnostic médical. Veuillez consulter un professionnel de santé pour une évaluation appropriée."
+  }
+}

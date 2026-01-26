@@ -1,0 +1,54 @@
+{
+  "header": {
+    "title": "Skill Library",
+    "backToDashboard": "Dashboard"
+  },
+  "list": {
+    "allSkills": "All Skills",
+    "favorites": "Favorites",
+    "practiced": "Recently Practiced",
+    "recommended": "Recommended"
+  },
+  "card": {
+    "practice": "Practice",
+    "duration": "{{minutes}} min",
+    "practiced": "Practiced {{count}} times",
+    "lastPracticed": "Last practiced {{date}}"
+  },
+  "practice": {
+    "start": "Start Practice",
+    "pause": "Pause",
+    "resume": "Resume",
+    "complete": "Complete",
+    "skip": "Skip",
+    "instructions": "Instructions",
+    "listenAloud": "Listen Aloud",
+    "stopAudio": "Stop Audio"
+  },
+  "confidence": {
+    "title": "How confident do you feel?",
+    "notConfident": "Not confident",
+    "somewhat": "Somewhat",
+    "confident": "Confident",
+    "veryConfident": "Very confident"
+  },
+  "streak": {
+    "title": "Practice Streak",
+    "days": "{{count}} days",
+    "keepGoing": "Keep it going!"
+  },
+  "categories": {
+    "breathing": "Breathing",
+    "grounding": "Grounding",
+    "mindfulness": "Mindfulness",
+    "relaxation": "Relaxation",
+    "cognitive": "Cognitive",
+    "emotional": "Emotional Regulation",
+    "all": "All Categories"
+  },
+  "daily": {
+    "title": "Today's Suggested Skill",
+    "basedOn": "Based on your recent check-ins",
+    "tryThis": "Try This"
+  }
+}

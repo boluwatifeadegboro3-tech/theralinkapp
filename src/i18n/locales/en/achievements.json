@@ -1,0 +1,49 @@
+{
+  "title": "Achievements",
+  "subtitle": "Track your progress and earn badges",
+  "unlocked": "Unlocked!",
+  "locked": "Locked",
+  "unlockedAt": "Unlocked on {{date}}",
+  "progress": "{{current}}/{{total}}",
+  "modal": {
+    "title": "Achievement Unlocked!",
+    "congratulations": "Congratulations!",
+    "youEarned": "You've earned the",
+    "badge": "badge",
+    "continue": "Continue"
+  },
+  "categories": {
+    "checkins": "Check-ins",
+    "tracks": "Tracks",
+    "circles": "Circles",
+    "skills": "Skills",
+    "streaks": "Streaks",
+    "special": "Special"
+  },
+  "badges": {
+    "first_checkin": "First Check-in",
+    "checkin_streak_7": "Week Warrior",
+    "checkin_streak_30": "Monthly Master",
+    "morning_checkin": "Early Bird",
+    "evening_checkin": "Night Owl",
+    "first_track": "Track Starter",
+    "track_complete": "Track Finisher",
+    "all_tracks": "Track Champion",
+    "first_circle": "Circle Joiner",
+    "skill_master": "Skill Master",
+    "first_skill": "First Practice"
+  },
+  "descriptions": {
+    "first_checkin": "Complete your first daily check-in",
+    "checkin_streak_7": "Check in 7 days in a row",
+    "checkin_streak_30": "Check in 30 days in a row",
+    "morning_checkin": "Check in before 9 AM",
+    "evening_checkin": "Check in after 8 PM",
+    "first_track": "Start your first guided track",
+    "track_complete": "Complete a guided track",
+    "all_tracks": "Complete all guided tracks",
+    "first_circle": "Join your first peer circle",
+    "skill_master": "Practice 10 different skills",
+    "first_skill": "Practice your first skill"
+  }
+}

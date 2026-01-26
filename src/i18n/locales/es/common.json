@@ -9,7 +9,18 @@
     "profile": "Perfil",
     "logout": "Cerrar sesión",
     "login": "Iniciar sesión",
-    "signup": "Registrarse"
+    "signup": "Registrarse",
+    "findTherapist": "Encontrar un Terapeuta",
+    "therapistPortal": "Portal del Terapeuta",
+    "moderation": "Moderación",
+    "admin": "Administración",
+    "enterprise": "Empresa",
+    "checkIn": "Check-in",
+    "clients": "Clientes",
+    "org": "Org",
+    "moderate": "Moderar",
+    "back": "Atrás",
+    "crisis": "Crisis"
   },
   "actions": {
     "save": "Guardar",

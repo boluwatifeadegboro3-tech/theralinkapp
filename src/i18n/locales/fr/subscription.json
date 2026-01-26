@@ -1,0 +1,65 @@
+{
+  "plans": {
+    "free": "Gratuit",
+    "premium": "Premium",
+    "professional": "Professionnel"
+  },
+  "features": {
+    "basicCheckins": "Check-ins de Base",
+    "limitedTracks": "Parcours Limités",
+    "unlimitedTracks": "Parcours Illimités",
+    "allCircles": "Tous les Cercles",
+    "prioritySupport": "Support Prioritaire",
+    "advancedInsights": "Insights IA Avancés",
+    "noAds": "Sans Publicités"
+  },
+  "trial": {
+    "title": "Essai Premium",
+    "daysLeft": "{{days}} jours restants",
+    "expired": "Essai Expiré",
+    "upgrade": "Passer au Niveau Supérieur",
+    "features": "Ce que vous obtenez avec Premium"
+  },
+  "upgrade": {
+    "title": "Passer à Premium",
+    "subtitle": "Débloquez toutes les fonctionnalités",
+    "monthly": "Mensuel",
+    "yearly": "Annuel",
+    "save": "Économisez {{percent}}%",
+    "perMonth": "/mois",
+    "perYear": "/an",
+    "subscribe": "S'abonner",
+    "currentPlan": "Plan Actuel"
+  },
+  "gate": {
+    "title": "Fonctionnalité Premium",
+    "description": "Cette fonctionnalité nécessite un abonnement Premium",
+    "unlock": "Débloquer avec Premium",
+    "learnMore": "En Savoir Plus"
+  },
+  "limit": {
+    "title": "Limite d'Utilisation Atteinte",
+    "aiMessages": "Vous avez utilisé tous vos messages IA aujourd'hui",
+    "tracks": "Débloquez plus de parcours avec Premium",
+    "circles": "Rejoignez plus de cercles avec Premium"
+  },
+  "manage": {
+    "title": "Gérer l'Abonnement",
+    "currentPlan": "Plan Actuel",
+    "nextBilling": "Prochaine Date de Facturation",
+    "cancel": "Annuler l'Abonnement",
+    "resume": "Reprendre l'Abonnement",
+    "updatePayment": "Mettre à Jour le Moyen de Paiement"
+  },
+  "referral": {
+    "title": "Parrainez un Ami",
+    "description": "Obtenez {{days}} jours gratuits pour chaque ami qui s'inscrit",
+    "yourCode": "Votre Code de Parrainage",
+    "copy": "Copier le Code",
+    "copied": "Copié !",
+    "share": "Partager",
+    "referrals": "Vos Parrainages",
+    "pending": "En Attente",
+    "converted": "Convertis"
+  }
+}

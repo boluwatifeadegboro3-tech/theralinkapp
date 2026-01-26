@@ -1,0 +1,54 @@
+{
+  "title": "التقييمات السريرية",
+  "subtitle": "اختبارات صحة نفسية مبنية على الأدلة",
+  "backToDashboard": "لوحة التحكم",
+  "types": {
+    "phq9": "PHQ-9 الاكتئاب",
+    "gad7": "GAD-7 القلق",
+    "burnout": "تقييم الإرهاق"
+  },
+  "start": "بدء التقييم",
+  "continue": "متابعة التقييم",
+  "retake": "إعادة التقييم",
+  "lastTaken": "آخر مرة {{date}}",
+  "questions": {
+    "instructions": "خلال الأسبوعين الماضيين، كم مرة أزعجتك المشاكل التالية؟",
+    "previous": "السابق",
+    "next": "التالي",
+    "submit": "إرسال",
+    "questionOf": "السؤال {{current}} من {{total}}"
+  },
+  "options": {
+    "notAtAll": "أبداً",
+    "severalDays": "عدة أيام",
+    "moreThanHalf": "أكثر من نصف الأيام",
+    "nearlyEveryDay": "كل يوم تقريباً"
+  },
+  "results": {
+    "title": "نتائجك",
+    "score": "الدرجة",
+    "severity": "مستوى الشدة",
+    "minimal": "أدنى",
+    "mild": "خفيف",
+    "moderate": "متوسط",
+    "moderatelySevere": "متوسط إلى شديد",
+    "severe": "شديد",
+    "recommendations": "التوصيات",
+    "history": "سجل التقييمات",
+    "trends": "الاتجاه عبر الوقت",
+    "improvement": "تحسن",
+    "decline": "تراجع",
+    "noChange": "لا تغيير"
+  },
+  "reminder": {
+    "title": "تذكير بالتقييم",
+    "message": "مضى {{days}} أيام منذ تقييمك الأخير",
+    "takeNow": "قم به الآن",
+    "later": "ذكرني لاحقاً",
+    "disable": "تعطيل التذكيرات"
+  },
+  "disclaimer": {
+    "title": "ملاحظة مهمة",
+    "text": "هذه التقييمات لأغراض الفحص فقط ولا تشكل تشخيصاً طبياً. يرجى استشارة متخصص صحي للتقييم المناسب."
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "header": {
+    "title": "Enterprise Portal",
+    "backToDashboard": "Dashboard"
+  },
+  "tabs": {
+    "dashboard": "Dashboard",
+    "members": "Members",
+    "departments": "Departments",
+    "invite": "Invite",
+    "analytics": "Analytics",
+    "billing": "Billing",
+    "settings": "Settings"
+  },
+  "stats": {
+    "totalMembers": "Total Members",
+    "activeThisWeek": "Active This Week",
+    "avgEngagement": "Avg. Engagement",
+    "seatsUsed": "Seats Used"
+  },
+  "dashboard": {
+    "title": "Organization Overview",
+    "welcome": "Welcome to {{orgName}}",
+    "quickStats": "Quick Stats",
+    "recentActivity": "Recent Activity"
+  },
+  "members": {
+    "title": "Member Management",
+    "search": "Search members...",
+    "viewProfile": "View Profile",
+    "remove": "Remove Member",
+    "changeDepartment": "Change Department",
+    "lastActive": "Last Active",
+    "joined": "Joined",
+    "department": "Department"
+  },
+  "departments": {
+    "title": "Department Management",
+    "create": "Create Department",
+    "edit": "Edit Department",
+    "delete": "Delete Department",
+    "name": "Department Name",
+    "description": "Description",
+    "members": "Members",
+    "noDepartments": "No departments created"
+  },
+  "invite": {
+    "title": "Invite Members",
+    "email": "Invite by Email",
+    "code": "Invite Code",
+    "generateCode": "Generate Code",
+    "copyCode": "Copy Code",
+    "codeCopied": "Code Copied!",
+    "send": "Send Invite",
+    "seatsAvailable": "{{count}} seats available"
+  },
+  "analytics": {
+    "title": "Organization Analytics",
+    "engagement": "Engagement Metrics",
+    "usage": "Platform Usage",
+    "trends": "Trends",
+    "export": "Export Report"
+  },
+  "billing": {
+    "title": "Billing & Subscription",
+    "currentPlan": "Current Plan",
+    "seats": "Seats",
+    "renewalDate": "Renewal Date",
+    "managePayment": "Manage Payment",
+    "addSeats": "Add Seats",
+    "viewInvoices": "View Invoices"
+  },
+  "settings": {
+    "title": "Organization Settings",
+    "name": "Organization Name",
+    "logo": "Organization Logo",
+    "type": "Organization Type",
+    "save": "Save Changes"
+  },
+  "license": {
+    "standard": "Standard",
+    "premium": "Premium",
+    "enterprise": "Enterprise"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "header": {
+    "title": "Obtener Ayuda Ahora",
+    "backToDashboard": "Panel"
+  },
+  "emergency": {
+    "title": "Servicios de Emergencia",
+    "call": "Llamar",
+    "police": "Policía",
+    "ambulance": "Ambulancia",
+    "fire": "Bomberos",
+    "crisis": "Línea de Crisis"
+  },
+  "crisis": {
+    "title": "Apoyo en Crisis",
+    "subtitle": "Si estás en peligro inmediato, llama a servicios de emergencia",
+    "hotlines": "Líneas de Ayuda",
+    "text": "Soporte por Texto",
+    "chat": "Chat en Línea"
+  },
+  "grounding": {
+    "title": "Técnicas de Conexión a Tierra",
+    "subtitle": "Prueba estas para ayudarte a calmarte",
+    "breathing": "Respiración Cuadrada",
+    "breathingDesc": "Inhala 4s, sostén 4s, exhala 4s, sostén 4s",
+    "fiveSenses": "Técnica 5-4-3-2-1",
+    "fiveSensesDesc": "Nota 5 cosas que ves, 4 que oyes, 3 que sientes, 2 que hueles, 1 que saboreas",
+    "coldWater": "Agua Fría",
+    "coldWaterDesc": "Salpica agua fría en tu cara o sostén hielo"
+  },
+  "resources": {
+    "title": "Recursos Útiles",
+    "articles": "Artículos",
+    "videos": "Videos",
+    "apps": "Aplicaciones Recomendadas"
+  },
+  "calm": {
+    "title": "Calma Ahora",
+    "subtitle": "Herramientas de regulación de emergencia",
+    "startExercise": "Iniciar Ejercicio",
+    "breathe": "Respira conmigo",
+    "youAreSafe": "Estás a salvo"
+  },
+  "professional": {
+    "title": "Ayuda Profesional",
+    "findTherapist": "Encontrar un Terapeuta",
+    "talkToSomeone": "Hablar con Alguien",
+    "scheduleSession": "Programar una Sesión"
+  },
+  "safety": {
+    "title": "Planificación de Seguridad",
+    "warningSigns": "Señales de Advertencia",
+    "copingStrategies": "Estrategias de Afrontamiento",
+    "supportContacts": "Contactos de Apoyo"
+  }
+}

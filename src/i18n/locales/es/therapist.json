@@ -1,0 +1,91 @@
+{
+  "header": {
+    "title": "Portal del Terapeuta",
+    "backToDashboard": "Panel"
+  },
+  "tabs": {
+    "clients": "Clientes",
+    "assignments": "Tareas",
+    "sessionPrep": "Prep. Sesión",
+    "moderation": "Moderación"
+  },
+  "stats": {
+    "activeClients": "Clientes Activos",
+    "pendingInvites": "Invitaciones Pendientes",
+    "riskFlags": "Alertas de Riesgo",
+    "sessionsThisWeek": "Sesiones Esta Semana"
+  },
+  "clients": {
+    "title": "Mis Clientes",
+    "noClients": "Sin clientes aún",
+    "inviteClient": "Invitar Cliente",
+    "viewProfile": "Ver Perfil",
+    "sendMessage": "Enviar Mensaje",
+    "scheduleSession": "Programar Sesión",
+    "removeClient": "Eliminar Cliente",
+    "lastActive": "Última actividad {{date}}",
+    "riskFlag": "Alerta de Riesgo Activa"
+  },
+  "invite": {
+    "title": "Invitar Cliente",
+    "email": "Email del Cliente",
+    "message": "Mensaje Personal (opcional)",
+    "send": "Enviar Invitación",
+    "sent": "Invitación Enviada",
+    "pending": "Pendiente",
+    "accepted": "Aceptada",
+    "expired": "Expirada"
+  },
+  "assignments": {
+    "title": "Tareas del Cliente",
+    "create": "Crear Tarea",
+    "noAssignments": "Sin tareas",
+    "dueDate": "Fecha Límite",
+    "status": "Estado",
+    "completed": "Completada",
+    "pending": "Pendiente",
+    "overdue": "Atrasada"
+  },
+  "sessionNotes": {
+    "title": "Notas de Sesión",
+    "new": "Nueva Nota",
+    "type": "Tipo de Nota",
+    "initial": "Sesión Inicial",
+    "followUp": "Seguimiento",
+    "crisis": "Intervención de Crisis",
+    "content": "Notas",
+    "save": "Guardar Notas",
+    "history": "Historial de Notas"
+  },
+  "sessionPrep": {
+    "title": "Preparación de Sesión",
+    "clientOverview": "Resumen del Cliente",
+    "recentActivity": "Actividad Reciente",
+    "moodTrends": "Tendencias de Ánimo",
+    "suggestedTopics": "Temas Sugeridos",
+    "generateInsights": "Generar Insights IA"
+  },
+  "engagement": {
+    "title": "Puntuación de Compromiso",
+    "high": "Alto",
+    "medium": "Medio",
+    "low": "Bajo",
+    "checkIns": "Check-ins",
+    "modulesCompleted": "Módulos Completados",
+    "lastLogin": "Último Acceso"
+  },
+  "subscription": {
+    "title": "Suscripción",
+    "currentPlan": "Plan Actual",
+    "clientLimit": "Límite de Clientes",
+    "upgrade": "Mejorar Plan",
+    "manage": "Gestionar Suscripción"
+  },
+  "verification": {
+    "title": "Estado de Verificación",
+    "verified": "Verificado",
+    "pending": "En Revisión",
+    "notVerified": "No Verificado",
+    "submitCredentials": "Enviar Credenciales"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "header": {
+    "title": "Console d'Administration",
+    "backToDashboard": "Tableau de bord"
+  },
+  "tabs": {
+    "users": "Utilisateurs",
+    "circles": "Cercles",
+    "tracks": "Parcours",
+    "agendas": "Agendas",
+    "riskFlags": "Alertes",
+    "moderators": "Modérateurs",
+    "verifications": "Vérifications",
+    "analytics": "Analytiques"
+  },
+  "stats": {
+    "totalUsers": "Total Utilisateurs",
+    "activeToday": "Actifs Aujourd'hui",
+    "premiumUsers": "Utilisateurs Premium",
+    "openRiskFlags": "Alertes Ouvertes",
+    "pendingVerifications": "Vérifications en Attente"
+  },
+  "users": {
+    "title": "Gestion des Utilisateurs",
+    "search": "Rechercher des utilisateurs...",
+    "filter": "Filtrer par rôle",
+    "allRoles": "Tous les Rôles",
+    "viewProfile": "Voir le Profil",
+    "editRole": "Modifier le Rôle",
+    "suspend": "Suspendre l'Utilisateur",
+    "delete": "Supprimer l'Utilisateur",
+    "lastActive": "Dernière Activité",
+    "joined": "Inscrit",
+    "role": "Rôle"
+  },
+  "roles": {
+    "user": "Utilisateur",
+    "therapist": "Thérapeute",
+    "moderator": "Modérateur",
+    "admin": "Administrateur",
+    "enterprise_admin": "Admin Entreprise"
+  },
+  "circles": {
+    "title": "Gestion des Cercles",
+    "create": "Créer un Cercle",
+    "edit": "Modifier le Cercle",
+    "delete": "Supprimer le Cercle",
+    "assignModerator": "Assigner un Modérateur",
+    "viewMembers": "Voir les Membres"
+  },
+  "tracks": {
+    "title": "Gestion des Parcours",
+    "create": "Créer un Parcours",
+    "edit": "Modifier le Parcours",
+    "publish": "Publier",
+    "unpublish": "Dépublier",
+    "modules": "Modules"
+  },
+  "riskFlags": {
+    "title": "Gestion des Alertes",
+    "open": "Ouvertes",
+    "resolved": "Résolues",
+    "review": "Examiner",
+    "resolve": "Marquer comme Résolue",
+    "escalate": "Escalader",
+    "reason": "Raison",
+    "createdAt": "Créée"
+  },
+  "verifications": {
+    "title": "Vérifications des Diplômes",
+    "pending": "En Attente",
+    "approved": "Approuvées",
+    "rejected": "Rejetées",
+    "review": "Examiner les Diplômes",
+    "approve": "Approuver",
+    "reject": "Rejeter"
+  },
+  "analytics": {
+    "title": "Analytiques de la Plateforme",
+    "userGrowth": "Croissance des Utilisateurs",
+    "engagement": "Métriques d'Engagement",
+    "circleAnalytics": "Analytiques des Cercles",
+    "trackPopularity": "Popularité des Parcours",
+    "funnelAnalysis": "Analyse d'Entonnoir"
+  }
+}

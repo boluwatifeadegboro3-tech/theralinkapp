@@ -1,0 +1,65 @@
+{
+  "header": {
+    "title": "Panel de Moderación",
+    "backToDashboard": "Panel"
+  },
+  "tabs": {
+    "flags": "Alertas",
+    "circles": "Mis Círculos",
+    "strikes": "Amonestaciones",
+    "logs": "Registros"
+  },
+  "stats": {
+    "openFlags": "Alertas Abiertas",
+    "assignedCircles": "Círculos Asignados",
+    "totalStrikes": "Total de Amonestaciones",
+    "resolvedToday": "Resueltas Hoy"
+  },
+  "flags": {
+    "title": "Cola de Alertas",
+    "noFlags": "Sin alertas abiertas",
+    "priority": "Prioridad",
+    "high": "Alta",
+    "medium": "Media",
+    "low": "Baja",
+    "review": "Revisar",
+    "resolve": "Resolver",
+    "escalate": "Escalar a Admin",
+    "user": "Usuario",
+    "reason": "Razón",
+    "createdAt": "Marcado En"
+  },
+  "circles": {
+    "title": "Círculos Asignados",
+    "noCircles": "Sin círculos asignados",
+    "nextSession": "Próxima Sesión",
+    "members": "Miembros",
+    "observe": "Observar",
+    "notes": "Notas de Sesión"
+  },
+  "strikes": {
+    "title": "Amonestaciones de Usuarios",
+    "issueStrike": "Emitir Amonestación",
+    "reason": "Razón",
+    "violationType": "Tipo de Violación",
+    "user": "Usuario",
+    "issuedBy": "Emitida Por",
+    "issuedAt": "Emitida En",
+    "noStrikes": "Sin amonestaciones emitidas"
+  },
+  "logs": {
+    "title": "Registros de Moderación",
+    "noLogs": "Sin registros",
+    "action": "Acción",
+    "moderator": "Moderador",
+    "timestamp": "Fecha/Hora",
+    "details": "Detalles"
+  },
+  "violations": {
+    "harassment": "Acoso",
+    "spam": "Spam",
+    "inappropriateContent": "Contenido Inapropiado",
+    "privacyViolation": "Violación de Privacidad",
+    "other": "Otro"
+  }
+}

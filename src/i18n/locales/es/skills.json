@@ -1,0 +1,54 @@
+{
+  "header": {
+    "title": "Biblioteca de Habilidades",
+    "backToDashboard": "Panel"
+  },
+  "list": {
+    "allSkills": "Todas las Habilidades",
+    "favorites": "Favoritos",
+    "practiced": "Practicadas Recientemente",
+    "recommended": "Recomendadas"
+  },
+  "card": {
+    "practice": "Practicar",
+    "duration": "{{minutes}} min",
+    "practiced": "Practicada {{count}} veces",
+    "lastPracticed": "Última práctica {{date}}"
+  },
+  "practice": {
+    "start": "Iniciar Práctica",
+    "pause": "Pausar",
+    "resume": "Reanudar",
+    "complete": "Completar",
+    "skip": "Omitir",
+    "instructions": "Instrucciones",
+    "listenAloud": "Escuchar en Voz Alta",
+    "stopAudio": "Detener Audio"
+  },
+  "confidence": {
+    "title": "¿Qué tan seguro te sientes?",
+    "notConfident": "No seguro",
+    "somewhat": "Algo seguro",
+    "confident": "Seguro",
+    "veryConfident": "Muy seguro"
+  },
+  "streak": {
+    "title": "Racha de Práctica",
+    "days": "{{count}} días",
+    "keepGoing": "¡Sigue así!"
+  },
+  "categories": {
+    "breathing": "Respiración",
+    "grounding": "Conexión a Tierra",
+    "mindfulness": "Atención Plena",
+    "relaxation": "Relajación",
+    "cognitive": "Cognitivo",
+    "emotional": "Regulación Emocional",
+    "all": "Todas las Categorías"
+  },
+  "daily": {
+    "title": "Habilidad Sugerida para Hoy",
+    "basedOn": "Basado en tus check-ins recientes",
+    "tryThis": "Prueba Esto"
+  }
+}

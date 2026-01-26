@@ -1,0 +1,56 @@
+{
+  "header": {
+    "title": "Obtenir de l'Aide Maintenant",
+    "backToDashboard": "Tableau de bord"
+  },
+  "emergency": {
+    "title": "Services d'Urgence",
+    "call": "Appeler",
+    "police": "Police",
+    "ambulance": "Ambulance",
+    "fire": "Pompiers",
+    "crisis": "Ligne de Crise"
+  },
+  "crisis": {
+    "title": "Soutien en Crise",
+    "subtitle": "Si vous êtes en danger immédiat, appelez les services d'urgence",
+    "hotlines": "Lignes d'Aide",
+    "text": "Support par SMS",
+    "chat": "Chat en Ligne"
+  },
+  "grounding": {
+    "title": "Techniques d'Ancrage",
+    "subtitle": "Essayez ces techniques pour vous calmer",
+    "breathing": "Respiration Carrée",
+    "breathingDesc": "Inspirez 4s, retenez 4s, expirez 4s, retenez 4s",
+    "fiveSenses": "Technique 5-4-3-2-1",
+    "fiveSensesDesc": "Remarquez 5 choses que vous voyez, 4 que vous entendez, 3 que vous touchez, 2 que vous sentez, 1 que vous goûtez",
+    "coldWater": "Eau Froide",
+    "coldWaterDesc": "Aspergez votre visage d'eau froide ou tenez de la glace"
+  },
+  "resources": {
+    "title": "Ressources Utiles",
+    "articles": "Articles",
+    "videos": "Vidéos",
+    "apps": "Applications Recommandées"
+  },
+  "calm": {
+    "title": "Calme Maintenant",
+    "subtitle": "Outils de régulation d'urgence",
+    "startExercise": "Commencer l'Exercice",
+    "breathe": "Respirez avec moi",
+    "youAreSafe": "Vous êtes en sécurité"
+  },
+  "professional": {
+    "title": "Aide Professionnelle",
+    "findTherapist": "Trouver un Thérapeute",
+    "talkToSomeone": "Parler à Quelqu'un",
+    "scheduleSession": "Planifier une Séance"
+  },
+  "safety": {
+    "title": "Plan de Sécurité",
+    "warningSigns": "Signes d'Alerte",
+    "copingStrategies": "Stratégies d'Adaptation",
+    "supportContacts": "Contacts de Soutien"
+  }
+}
