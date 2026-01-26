@@ -20,6 +20,8 @@ import {
 import type { Track, Module, Completion, TrackProgress, ViewState } from '@/components/tracks';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
+import { useAchievements } from '@/hooks/useAchievements';
+import { AchievementUnlockModal } from '@/components/achievements';
 
 // Get the start of the current week (Monday)
 const getWeekStart = () => {
@@ -53,6 +55,7 @@ export default function Tracks() {
   const { isPremium, loading: subscriptionLoading } = useSubscription();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
+  const { checkAndUnlockAchievements, newlyUnlocked, dismissNewlyUnlocked } = useAchievements();
 
   useEffect(() => {
     if (!authLoading && !user) {
@@ -259,6 +262,34 @@ export default function Tracks() {
       newCompletions.some(c => c.module_id === m.id)
     ).length;
     const newProgress = Math.round((completedCount / trackModules.length) * 100);
+
+    // Check achievements for module and track completions
+    const { count: totalModuleCount } = await supabase
+      .from('module_completions')
+      .select('*', { count: 'exact', head: true })
+      .eq('user_id', user.id);
+
+    const isTrackComplete = completedCount === trackModules.length;
+    
+    // Count how many tracks the user has completed
+    let trackCompleteCount = 0;
+    if (isTrackComplete) {
+      const allTracks = tracks;
+      for (const track of allTracks) {
+        const tModules = modules.filter(m => m.track_id === track.id);
+        const tCompleted = tModules.filter(m => 
+          newCompletions.some(c => c.module_id === m.id)
+        ).length;
+        if (tCompleted === tModules.length && tModules.length > 0) {
+          trackCompleteCount++;
+        }
+      }
+    }
+
+    await checkAndUnlockAchievements({
+      moduleCount: totalModuleCount || 0,
+      trackComplete: trackCompleteCount,
+    });
 
     const milestones = [25, 50, 75, 100] as const;
     for (const milestone of milestones) {
@@ -594,6 +625,12 @@ export default function Tracks() {
 
       <EmergencyRegulationButton />
       <MobileBottomNav />
+
+      {/* Achievement Unlock Modal */}
+      <AchievementUnlockModal
+        achievement={newlyUnlocked}
+        onClose={dismissNewlyUnlocked}
+      />
     </div>
   );
 }
