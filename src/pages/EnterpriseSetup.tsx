@@ -20,13 +20,20 @@ const ORGANIZATION_TYPES = [
   { value: 'government', label: 'Government Agency' },
 ];
 
-const SEAT_OPTIONS = [
+const SEAT_OPTIONS: Array<{ value: number | 'custom'; label: string; price: number | null }> = [
   { value: 10, label: '10 seats', price: 99 },
   { value: 25, label: '25 seats', price: 199 },
   { value: 50, label: '50 seats', price: 349 },
   { value: 100, label: '100 seats', price: 599 },
   { value: 250, label: '250 seats', price: 1299 },
+  { value: 'custom', label: 'Custom', price: null },
 ];
+
+const MIN_CUSTOM_SEATS = 300;
+const MAX_CUSTOM_SEATS = 1000;
+const PER_SEAT_RATE = 5.5; // £5.50 per seat
+
+const calculateCustomPrice = (seats: number) => Math.ceil(seats * PER_SEAT_RATE);
 
 export default function EnterpriseSetup() {
   const { user, loading: authLoading } = useAuth();
@@ -38,7 +45,8 @@ export default function EnterpriseSetup() {
   const [step, setStep] = useState(1);
   const [orgName, setOrgName] = useState('');
   const [orgType, setOrgType] = useState('');
-  const [seatCount, setSeatCount] = useState(10);
+  const [seatCount, setSeatCount] = useState<number | 'custom'>(10);
+  const [customSeatCount, setCustomSeatCount] = useState(MIN_CUSTOM_SEATS);
   const [inviteCode, setInviteCode] = useState('');
   const [loading, setLoading] = useState(false);
   const [verifyingPayment, setVerifyingPayment] = useState(false);
@@ -176,11 +184,14 @@ export default function EnterpriseSetup() {
   const handleCreateFreeOrg = async () => {
     if (!user || !orgName.trim() || !orgType) return;
 
+    // Determine actual seat count
+    const actualSeatCount = seatCount === 'custom' ? customSeatCount : seatCount;
+
     setLoading(true);
     try {
       const { data, error } = await supabase.functions.invoke('create-free-enterprise', {
         body: {
-          seatCount,
+          seatCount: actualSeatCount,
           orgName: orgName.trim(),
           orgType,
         },
@@ -211,6 +222,9 @@ export default function EnterpriseSetup() {
   const handleStartCheckout = async () => {
     if (!user || !orgName.trim() || !orgType) return;
 
+    // Determine actual seat count
+    const actualSeatCount = seatCount === 'custom' ? customSeatCount : seatCount;
+
     setLoading(true);
     
     // Pre-open window to avoid popup blocker
@@ -219,7 +233,7 @@ export default function EnterpriseSetup() {
     try {
       const { data, error } = await supabase.functions.invoke('create-enterprise-checkout', {
         body: {
-          seatCount,
+          seatCount: actualSeatCount,
           orgName: orgName.trim(),
           orgType,
         },
@@ -486,15 +500,50 @@ export default function EnterpriseSetup() {
                   >
                     <span className="font-medium">{option.label}</span>
                     <span className={isAdmin ? 'text-primary font-medium' : 'text-muted-foreground'}>
-                      {isAdmin ? 'Free' : `£${option.price}/month`}
+                      {option.value === 'custom' 
+                        ? (isAdmin ? 'Free' : 'Dynamic pricing')
+                        : (isAdmin ? 'Free' : `£${option.price}/month`)
+                      }
                     </span>
                   </button>
                 ))}
               </div>
 
-              {!isAdmin && (
+              {/* Custom seat input */}
+              {seatCount === 'custom' && (
+                <div className="p-4 bg-muted/50 rounded-lg border border-border space-y-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="customSeats">Number of Seats</Label>
+                    <div className="flex items-center gap-3">
+                      <Input
+                        id="customSeats"
+                        type="number"
+                        min={MIN_CUSTOM_SEATS}
+                        max={MAX_CUSTOM_SEATS}
+                        value={customSeatCount}
+                        onChange={(e) => {
+                          const value = parseInt(e.target.value, 10);
+                          if (!isNaN(value)) {
+                            setCustomSeatCount(Math.min(MAX_CUSTOM_SEATS, Math.max(MIN_CUSTOM_SEATS, value)));
+                          }
+                        }}
+                        className="w-32 text-center"
+                      />
+                      <span className="text-muted-foreground">seats</span>
+                      <span className="ml-auto text-lg font-semibold text-primary">
+                        {isAdmin ? 'Free' : `£${calculateCustomPrice(customSeatCount).toLocaleString()}/month`}
+                      </span>
+                    </div>
+                  </div>
+                  <p className="text-xs text-muted-foreground">
+                    {MIN_CUSTOM_SEATS} - {MAX_CUSTOM_SEATS} seats available • £{PER_SEAT_RATE.toFixed(2)}/seat/month
+                  </p>
+                </div>
+              )}
+
+              {!isAdmin && seatCount !== 'custom' && (
                 <p className="text-sm text-muted-foreground text-center">
-                  Need more seats? Contact us for custom enterprise pricing.
+                  Need more seats? Select "Custom" for teams of {MIN_CUSTOM_SEATS}+ members.
                 </p>
               )}
 
