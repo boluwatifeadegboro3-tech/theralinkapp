@@ -5,22 +5,35 @@
   },
   "emergency": {
     "title": "Emergency Services",
+    "description": "Call your local emergency number for immediate help with life-threatening situations.",
     "call": "Call",
     "police": "Police",
     "ambulance": "Ambulance",
     "fire": "Fire",
-    "crisis": "Crisis Line"
+    "crisis": "Crisis Line",
+    "international": "International",
+    "usCanada": "United States & Canada",
+    "uk": "United Kingdom",
+    "australia": "Australia",
+    "worksInEU": "Works in EU, many other countries",
+    "policeFireMedical": "Police, Fire, Medical",
+    "emergencyServices": "Emergency services",
+    "tapToCall": "Tap a number to call. If you're unsure which to use, try 112 (works in many countries)."
   },
   "crisis": {
     "title": "Crisis Support",
     "subtitle": "If you're in immediate danger, call emergency services",
     "hotlines": "Crisis Hotlines",
     "text": "Text Support",
-    "chat": "Online Chat"
+    "chat": "Online Chat",
+    "emergencyNotice": "If you feel unsafe, are thinking about self-harm, or might hurt someone else, contact your local emergency number immediately. THERALINK cannot provide emergency services."
   },
   "grounding": {
     "title": "Grounding Techniques",
-    "subtitle": "Try these to help calm yourself",
+    "subtitle": "Try these simple techniques to help calm your nervous system right now.",
+    "tip1": "Breathe slowly: inhale 4 seconds, exhale 6 seconds (repeat 5 times).",
+    "tip2": "Name 5 things you see, 4 you feel, 3 you hear.",
+    "tip3": "Move to a safer, brighter place if possible.",
     "breathing": "Box Breathing",
     "breathingDesc": "Breathe in 4s, hold 4s, out 4s, hold 4s",
     "fiveSenses": "5-4-3-2-1 Technique",
@@ -32,7 +45,18 @@
     "title": "Helpful Resources",
     "articles": "Articles",
     "videos": "Videos",
-    "apps": "Recommended Apps"
+    "apps": "Recommended Apps",
+    "inCountry": "Resources in {{country}}",
+    "globalResources": "Global Resources",
+    "byCountry": "Resources by Country",
+    "visitWebsite": "Visit Website",
+    "varyByCountry": "Emergency services vary by country.",
+    "noResourcesNotice": "If you are in immediate danger, contact your local emergency number. We don't have specific crisis resources for {{country}} listed yet.",
+    "howToFind": "How to find local help:",
+    "searchTip": "Search \"[your country] crisis hotline\" or \"mental health helpline\"",
+    "hospitalTip": "Contact local hospitals or health services for emergency mental health support",
+    "generalEmergencyTip": "In many countries, general emergency services (like 911, 999, or 112) can help",
+    "findHelpline": "Find a Helpline (findahelpline.com)"
   },
   "calm": {
     "title": "Calm Now",

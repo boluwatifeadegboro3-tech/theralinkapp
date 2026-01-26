@@ -5,6 +5,7 @@
   "saved": "Changes saved successfully",
   "profile": {
     "title": "Your Profile",
+    "description": "Manage your account and preferences.",
     "email": "Email",
     "nickname": "Nickname",
     "nicknamePlaceholder": "How should we greet you?",
@@ -14,6 +15,10 @@
       "modules": "Modules",
       "circles": "Circles"
     }
+  },
+  "subscription": {
+    "title": "Subscription",
+    "description": "Manage your Theralink subscription"
   },
   "goals": {
     "title": "Goal Settings",
@@ -61,6 +66,19 @@
     "title": "Security",
     "description": "Password and account security",
     "changePassword": "Change Password"
+  },
+  "moreFeatures": {
+    "title": "More Features",
+    "description": "Explore additional support options",
+    "findTherapist": "Find a Therapist",
+    "enterprisePortal": "Enterprise Portal"
+  },
+  "consoleAccess": {
+    "title": "Console Access",
+    "description": "You have professional access on this platform.",
+    "therapistPortal": "Therapist Portal",
+    "moderatorConsole": "Moderator Console",
+    "adminConsole": "Admin Console"
   },
   "dangerZone": {
     "title": "Danger Zone",
