@@ -11,6 +11,24 @@ const CRISIS_KEYWORDS = [
   "hurt myself", "cutting", "overdose", "no reason to live", "better off dead"
 ];
 
+const LANGUAGE_NAMES: Record<string, string> = {
+  en: "English",
+  es: "Spanish (Español)",
+  fr: "French (Français)",
+  ar: "Arabic (العربية)",
+  pt: "Portuguese (Português)",
+  de: "German (Deutsch)",
+  zh: "Chinese (中文)",
+  hi: "Hindi (हिन्दी)",
+  ja: "Japanese (日本語)",
+  ko: "Korean (한국어)",
+  ru: "Russian (Русский)",
+  tr: "Turkish (Türkçe)",
+  it: "Italian (Italiano)",
+  nl: "Dutch (Nederlands)",
+  id: "Indonesian (Bahasa Indonesia)"
+};
+
 const SYSTEM_PROMPT = `You are TheraLink, a helpful AI assistant. You provide clear, comprehensive responses to help users with whatever they need.
 
 ## Response Style
@@ -55,7 +73,7 @@ serve(async (req) => {
   }
 
   try {
-    const { messages, userId, conversationId } = await req.json();
+    const { messages, userId, conversationId, language } = await req.json();
     
     const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
     if (!LOVABLE_API_KEY) {
@@ -117,16 +135,57 @@ serve(async (req) => {
 
     // Add crisis-specific guidance if needed
     let systemPrompt = SYSTEM_PROMPT + userContext;
+    
+    // Add language instruction for non-English languages
+    const langName = LANGUAGE_NAMES[language] || language || "English";
+    if (language && language !== 'en') {
+      systemPrompt += `\n\n## LANGUAGE INSTRUCTION
+**CRITICAL**: You MUST respond entirely in ${langName}. 
+- All your responses should be in ${langName}
+- Use culturally appropriate expressions for ${langName} speakers
+- Maintain the same helpful, empathetic tone in ${langName}`;
+    }
+    
     if (isCrisis) {
+      let crisisResources = "";
+      
+      switch(language) {
+        case 'es':
+          crisisResources = `
+   - **Teléfono de la Esperanza** (España): 717 003 717
+   - **SAPTEL** (México): 55 5259-8121
+   - **Internacional**: findahelpline.com`;
+          break;
+        case 'fr':
+          crisisResources = `
+   - **SOS Amitié** (France): 09 72 39 40 50
+   - **Tel-Aide** (Canada): 514 935-1101
+   - **International**: findahelpline.com`;
+          break;
+        case 'ar':
+          crisisResources = `
+   - **خط الدعم النفسي** (مصر): 08008880700
+   - **دولي**: findahelpline.com`;
+          break;
+        case 'pt':
+          crisisResources = `
+   - **CVV** (Brasil): 188
+   - **SOS Voz Amiga** (Portugal): 213 544 545
+   - **Internacional**: findahelpline.com`;
+          break;
+        default:
+          crisisResources = `
+   - **988 Suicide & Crisis Lifeline** (call or text 988 in US)
+   - **Crisis Text Line** (text HOME to 741741)
+   - **International**: findahelpline.com`;
+      }
+      
       systemPrompt += `\n\n## CRISIS ALERT
-The user's message contains indicators of crisis or self-harm. Respond with extra care:
+The user's message contains indicators of crisis or self-harm. Respond in ${langName} with extra care:
 1. Lead with empathy and validation
 2. Express genuine concern for their safety
 3. Strongly encourage professional support
-4. Provide these resources:
-   - **988 Suicide & Crisis Lifeline** (call or text 988 in US)
-   - **Crisis Text Line** (text HOME to 741741)
-   - **International**: findahelpline.com
+4. Provide these resources:${crisisResources}
 5. Remind them their feelings are valid but they deserve support from trained professionals`;
     }
 

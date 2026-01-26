@@ -1,4 +1,5 @@
 import { useState, useCallback, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/lib/auth';
 import { toast } from '@/hooks/use-toast';
 import { supabase } from '@/integrations/supabase/client';
@@ -21,6 +22,7 @@ const CHAT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/support-chat
 
 export function useSupportChat() {
   const { user } = useAuth();
+  const { i18n } = useTranslation();
   const [messages, setMessages] = useState<Message[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [conversations, setConversations] = useState<Conversation[]>([]);
@@ -189,7 +191,8 @@ export function useSupportChat() {
         body: JSON.stringify({ 
           messages: chatMessages,
           userId: user?.id,
-          conversationId: convId
+          conversationId: convId,
+          language: i18n.language
         }),
       });
 
@@ -272,7 +275,7 @@ export function useSupportChat() {
     } finally {
       setIsLoading(false);
     }
-  }, [messages, user?.id, currentConversationId, createConversation, saveMessage]);
+  }, [messages, user?.id, currentConversationId, createConversation, saveMessage, i18n.language]);
 
   const startNewChat = useCallback(() => {
     setMessages([]);
