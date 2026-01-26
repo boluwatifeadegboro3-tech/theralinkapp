@@ -1,280 +1,208 @@
 
-# Full i18n Implementation Plan - Phase 2: Component Updates
+# AI Chat Language-Aware Response Plan
 
-## Overview
-The translation namespace files (48 JSON files across 12 namespaces and 4 languages) were created in the previous phase. Now we need to update all pages and components to use these translation keys, replacing all hardcoded English strings.
+## Current State
 
-## Scope Summary
-| Category | Files to Update | Priority |
-|----------|----------------|----------|
-| Core Navigation | 2 files | HIGH (Done) |
-| Main Pages | 12 files | HIGH |
-| Check-in Components | 5 files | HIGH |
-| Portal Pages | 4 files | MEDIUM |
-| Subscription Components | 6 files | MEDIUM |
-| Skills Components | 4 files | MEDIUM |
-| Settings Components | 10+ files | MEDIUM |
+The support chat edge function (`supabase/functions/support-chat/index.ts`) has a **hardcoded English system prompt** and receives no information about the user's selected language. This means the AI always responds in English regardless of the app's language setting.
 
----
+### Current Flow
+```text
+Frontend (language: Spanish) 
+    → Edge Function (no language info) 
+        → AI (responds in English)
+```
 
-## Phase 1: Main Pages (Core User Journey)
+## Solution Overview
 
-### 1.1 CheckIn.tsx
-Replace all hardcoded strings with translations from `dashboard` and new `checkin` namespace:
-- Time-based greetings ("Good morning", "Good evening")
-- Daily prompts (rotate by day of week)
-- "You've already checked in today"
-- "Check-in Complete!"
-- "Explore Guided Tracks", "Talk to Someone - Get Help"
-- Loading states, button labels
-- Crisis modal text
+Pass the user's selected language to the edge function and modify the system prompt to instruct the AI to respond in that language.
 
-### 1.2 Tracks.tsx
-Use `tracks` namespace:
-- Loading state text
-- Premium gate content ("Guided Tracks are a Premium Feature")
-- All feature bullet points
-- Button labels
-
-### 1.3 Circles.tsx  
-Use `circles` namespace:
-- Premium gate content
-- Toast messages ("Joined circle", "Left circle", "You're on the waitlist")
-- All action button labels
-- Day names, topic labels (already have translation keys)
-
-### 1.4 SkillLibrary.tsx
-Use `skills` namespace:
-- Page title, description
-- Category names (all, breathing, grounding, cognitive, behavioral, emotional, social)
-- Search placeholder
-- "No skills found", "Clear search"
-- Loading state
-
-### 1.5 GetHelp.tsx
-Use `help` namespace:
-- "Get Help Now" title
-- Emergency notice text
-- Grounding tips (all 3)
-- Emergency service labels
-- "Resources in {{country}}", "Global Resources"
-- Section headers
-
-### 1.6 Profile.tsx
-Use `settings` namespace:
-- Page title ("Settings")
-- Section headers ("Subscription", "More Features", "Console Access")
-- Button labels ("Find a Therapist", "Enterprise Portal", etc.)
-- Console access descriptions
-
-### 1.7 SupportChat.tsx
-Use `support` namespace:
-- Navigation labels ("Back", "Crisis")
+### Target Flow
+```text
+Frontend (language: Spanish) 
+    → Edge Function (language: "es") 
+        → AI System Prompt: "Respond in Spanish (Español)"
+            → AI (responds in Spanish)
+```
 
 ---
 
-## Phase 2: Portal Pages
+## Implementation Details
 
-### 2.1 Therapist.tsx
-Use `therapist` namespace:
-- All tab labels ("Clients", "Assignments", "Session Prep", etc.)
-- Stats grid labels
-- Toast messages
-- Dialog titles and content
+### 1. Update Frontend: Pass Language to Edge Function
 
-### 2.2 Admin.tsx
-Use `admin` namespace:
-- Page title ("Admin Console")
-- All tab labels ("Analytics", "Funnel", "Users", "Verification", etc.)
-- Stats grid labels
-- Toast messages
+**File: `src/hooks/useSupportChat.ts`**
 
-### 2.3 Moderator.tsx
-Use `moderator` namespace:
-- Page title ("Moderator Console")
-- Tab labels ("Risk Flags", "Circles", "Strikes", "Logs")
-- Stats grid labels
-- Toast messages
-
-### 2.4 Enterprise.tsx
-Use `enterprise` namespace:
-- Organization header
-- Tab labels ("Dashboard", "Members", "Departments", etc.)
-- License status text
-- Toast messages
-
----
-
-## Phase 3: Check-in Components
-
-### 3.1 EmojiMoodSelector.tsx
-- "How is your mood?" label
-
-### 3.2 StressLevelSelector.tsx
-- "Stress Level" label
-- Scale labels ("Low", "High")
-
-### 3.3 FeelingTags.tsx
-- Section header
-- All feeling tag labels
-
-### 3.4 PostCheckinSuggestion.tsx
-- Suggestion titles and descriptions
-
----
-
-## Phase 4: Subscription Components
-
-### 4.1 PremiumGate.tsx
-Use `subscription` namespace for all premium gate UI
-
-### 4.2 SubscriptionCard.tsx
-- Plan names, status labels
-
-### 4.3 UpgradeModal.tsx
-- Modal title, descriptions, feature lists
-
-### 4.4 TrialBanner.tsx / TrialExpiredModal.tsx
-- Trial-related messaging
-
----
-
-## Phase 5: Skills Components
-
-### 5.1 SkillCard.tsx
-- Practice count, confidence labels
-
-### 5.2 SkillPracticeModal.tsx
-- Timer labels, completion messages
-
-### 5.3 SkillStreakBadge.tsx
-- Streak text
-
----
-
-## Technical Implementation Pattern
-
-For each component, the pattern is:
+Modify the `sendMessage` function to include the current i18n language in the request body:
 
 ```typescript
-// 1. Import useTranslation
+// Add import
 import { useTranslation } from 'react-i18next';
 
-// 2. Inside component, get t function with namespace
-const { t } = useTranslation('namespace');
-// Or for multiple namespaces:
-const { t } = useTranslation(['namespace1', 'namespace2']);
+// In the hook, get i18n
+const { i18n } = useTranslation();
 
-// 3. Replace hardcoded strings
-// Before:
-<h1>Loading...</h1>
-// After:
-<h1>{t('common:actions.loading')}</h1>
-
-// 4. For interpolation:
-// Before:
-<p>You have {count} messages</p>
-// After:
-<p>{t('messages.count', { count })}</p>
+// In the fetch call, add language parameter
+body: JSON.stringify({ 
+  messages: chatMessages,
+  userId: user?.id,
+  conversationId: convId,
+  language: i18n.language  // NEW: Pass current language
+})
 ```
 
----
+### 2. Update Edge Function: Use Language in System Prompt
 
-## Files to be Modified
+**File: `supabase/functions/support-chat/index.ts`**
 
-| File | Namespace(s) Used |
-|------|-------------------|
-| src/pages/CheckIn.tsx | dashboard, common |
-| src/pages/Tracks.tsx | tracks, common |
-| src/pages/Circles.tsx | circles, common |
-| src/pages/SkillLibrary.tsx | skills, common |
-| src/pages/GetHelp.tsx | help, common |
-| src/pages/Profile.tsx | settings, common |
-| src/pages/SupportChat.tsx | support, common |
-| src/pages/Therapist.tsx | therapist, common |
-| src/pages/Admin.tsx | admin, common |
-| src/pages/Moderator.tsx | moderator, common |
-| src/pages/Enterprise.tsx | enterprise, common |
-| src/components/checkin/EmojiMoodSelector.tsx | dashboard |
-| src/components/checkin/StressLevelSelector.tsx | dashboard |
-| src/components/checkin/FeelingTags.tsx | dashboard |
-| src/components/checkin/PostCheckinSuggestion.tsx | dashboard |
-| src/components/skills/SkillCard.tsx | skills |
-| src/components/skills/SkillPracticeModal.tsx | skills |
-| src/components/skills/SkillStreakBadge.tsx | skills |
-| src/components/subscription/PremiumGate.tsx | subscription |
-| src/components/subscription/SubscriptionCard.tsx | subscription |
-| src/components/subscription/UpgradeModal.tsx | subscription |
-| src/components/subscription/TrialBanner.tsx | subscription |
-| src/components/subscription/TrialExpiredModal.tsx | subscription |
+Modify the edge function to:
+1. Accept the `language` parameter from the request
+2. Look up the language's native name for the AI instruction
+3. Add a language instruction to the system prompt
 
----
+```typescript
+// Extract language from request
+const { messages, userId, conversationId, language } = await req.json();
 
-## Translation Keys to Add
+// Language mapping for native names
+const LANGUAGE_NAMES: Record<string, string> = {
+  en: "English",
+  es: "Spanish (Español)",
+  fr: "French (Français)",
+  ar: "Arabic (العربية)",
+  pt: "Portuguese (Português)",
+  de: "German (Deutsch)",
+  zh: "Chinese (中文)",
+  hi: "Hindi (हिन्दी)",
+  ja: "Japanese (日本語)",
+  ko: "Korean (한국어)",
+  ru: "Russian (Русский)",
+  tr: "Turkish (Türkçe)",
+  it: "Italian (Italiano)",
+  nl: "Dutch (Nederlands)",
+  id: "Indonesian (Bahasa Indonesia)"
+};
 
-Some translation keys may need to be added to the namespace files for comprehensive coverage:
+// Add language instruction to system prompt
+let systemPrompt = SYSTEM_PROMPT + userContext;
 
-### dashboard.json additions:
-```json
-{
-  "checkin": {
-    "moodQuestion": "How is your mood?",
-    "stressLevel": "Stress Level",
-    "lowStress": "Low",
-    "highStress": "High",
-    "feelings": "How are you feeling?",
-    "reflection": "Reflection",
-    "dailyPrompts": {
-      "sunday": "What's one thing you'd like to let go of before the new week?",
-      "monday": "What's one small thing you'd like to accomplish this week?",
-      // ... etc
-    }
+// Add language directive
+if (language && language !== 'en') {
+  const langName = LANGUAGE_NAMES[language] || language;
+  systemPrompt += `\n\n## LANGUAGE INSTRUCTION
+**CRITICAL**: You MUST respond entirely in ${langName}. 
+- All your responses should be in ${langName}
+- Use culturally appropriate expressions for ${langName} speakers
+- Maintain the same helpful, empathetic tone in ${langName}`;
+}
+```
+
+### 3. Also Update Crisis Resources by Language
+
+When in crisis mode, provide country-appropriate resources based on language:
+
+```typescript
+if (isCrisis) {
+  let crisisResources = "";
+  
+  switch(language) {
+    case 'es':
+      crisisResources = `
+   - **Teléfono de la Esperanza** (España): 717 003 717
+   - **SAPTEL** (México): 55 5259-8121
+   - **Internacional**: findahelpline.com`;
+      break;
+    case 'fr':
+      crisisResources = `
+   - **SOS Amitié** (France): 09 72 39 40 50
+   - **Tel-Aide** (Canada): 514 935-1101
+   - **International**: findahelpline.com`;
+      break;
+    case 'ar':
+      crisisResources = `
+   - **خط الدعم النفسي** (مصر): 08008880700
+   - **دولي**: findahelpline.com`;
+      break;
+    default:
+      crisisResources = `
+   - **988 Suicide & Crisis Lifeline** (call or text 988 in US)
+   - **Crisis Text Line** (text HOME to 741741)
+   - **International**: findahelpline.com`;
   }
+  
+  systemPrompt += `\n\n## CRISIS ALERT
+The user's message contains indicators of crisis. Respond in ${langName} with extra care:
+1. Lead with empathy and validation
+2. Express genuine concern for their safety  
+3. Strongly encourage professional support
+4. Provide these resources:${crisisResources}
+5. Remind them their feelings are valid but they deserve support from trained professionals`;
 }
 ```
 
-### help.json additions:
-```json
-{
-  "getHelpNow": "Get Help Now",
-  "emergencyNotice": "If you feel unsafe...",
-  "groundingTechniques": "Grounding Techniques",
-  "tips": ["Breathe slowly...", "Name 5 things...", "Move to a safer place..."]
-}
+---
+
+## Files to Modify
+
+| File | Changes |
+|------|---------|
+| `src/hooks/useSupportChat.ts` | Add `useTranslation` hook, pass `language` parameter to edge function |
+| `supabase/functions/support-chat/index.ts` | Accept `language` param, add language instruction to system prompt, localize crisis resources |
+
+---
+
+## Technical Flow
+
+```text
+┌─────────────────────────────────────────────────────────────┐
+│                        Frontend                              │
+├─────────────────────────────────────────────────────────────┤
+│  User selects French (fr) in Language Settings               │
+│                          ↓                                   │
+│  useSupportChat hook reads i18n.language → "fr"              │
+│                          ↓                                   │
+│  Sends to edge function: { messages, language: "fr" }        │
+└─────────────────────────────────────────────────────────────┘
+                           ↓
+┌─────────────────────────────────────────────────────────────┐
+│                    Edge Function                             │
+├─────────────────────────────────────────────────────────────┤
+│  Receives language: "fr"                                     │
+│                          ↓                                   │
+│  Builds system prompt with:                                  │
+│  "You MUST respond entirely in French (Français)..."         │
+│                          ↓                                   │
+│  Sends to Lovable AI Gateway                                 │
+└─────────────────────────────────────────────────────────────┘
+                           ↓
+┌─────────────────────────────────────────────────────────────┐
+│                    AI Response                               │
+├─────────────────────────────────────────────────────────────┤
+│  AI receives language instruction in system prompt           │
+│                          ↓                                   │
+│  Responds in French: "Bonjour! Comment puis-je vous aider?"  │
+└─────────────────────────────────────────────────────────────┘
 ```
 
 ---
 
-## Execution Order
+## User Experience
 
-1. **Batch 1 (Core Pages)**: CheckIn, Tracks, Circles, SkillLibrary, GetHelp
-2. **Batch 2 (User Management)**: Profile, SupportChat
-3. **Batch 3 (Check-in Components)**: All 4 checkin components
-4. **Batch 4 (Skills Components)**: All 4 skills components
-5. **Batch 5 (Portals)**: Therapist, Admin, Moderator, Enterprise
-6. **Batch 6 (Subscription)**: All subscription components
+**Before (current)**:
+- User sets app to Spanish
+- Types: "Me siento ansioso"  
+- AI responds: "I understand you're feeling anxious..."
 
----
-
-## Quality Assurance
-
-After implementation:
-- Test language switching on each page
-- Verify Arabic RTL layout works correctly
-- Check fallback to English for missing keys
-- Verify interpolation variables work ({{count}}, {{name}}, etc.)
-- Test all dynamic content (day names, topic labels, etc.)
+**After (with this change)**:
+- User sets app to Spanish
+- Types: "Me siento ansioso"
+- AI responds: "Entiendo que te sientes ansioso. Aquí hay algunas técnicas que pueden ayudarte..."
 
 ---
 
-## Estimated Changes
+## Edge Cases Handled
 
-| Batch | Files | Estimated Lines Changed |
-|-------|-------|------------------------|
-| 1 | 5 | ~300 |
-| 2 | 2 | ~100 |
-| 3 | 4 | ~150 |
-| 4 | 4 | ~100 |
-| 5 | 4 | ~400 |
-| 6 | 5 | ~200 |
-| **Total** | **24** | **~1,250** |
+1. **Language not specified**: Falls back to English (default)
+2. **Unknown language code**: Uses the code as-is in the prompt
+3. **RTL languages (Arabic)**: AI will naturally respond in Arabic script
+4. **Mixed language input**: AI will still respond in the selected language
+5. **Crisis detection**: Works across all languages (keywords are expanded or AI detects intent)
