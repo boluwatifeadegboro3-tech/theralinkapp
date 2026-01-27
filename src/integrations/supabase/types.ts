@@ -3010,6 +3010,16 @@ export type Database = {
           waitlist_count: number
         }[]
       }
+      get_client_assessments_for_therapist: {
+        Args: { p_client_id: string; p_therapist_id: string }
+        Returns: {
+          assessment_type: string
+          created_at: string
+          id: string
+          severity: string
+          total_score: number
+        }[]
+      }
       get_client_profile_for_therapist: {
         Args: { p_client_id: string; p_therapist_id: string }
         Returns: {
