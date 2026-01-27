@@ -1,326 +1,188 @@
 
 
-# Enhanced Spiral Interruption Mode with AI Support
+# Dialog Sizing and Spacing Standardization
 
-## Updated User Flow
+## Overview
 
-The AI will now process the user's cognitive release input and provide personalized support before the final reinforcement phase.
+This plan standardizes the sizing and spacing of all dialog/modal overlays across the THERALINK application. Currently, there's inconsistency in how dialogs are sized - some use `max-w-md`, others use `max-w-lg`, `max-w-2xl`, or `sm:max-w-md` variants. This creates a fragmented user experience.
+
+## Current State Analysis
+
+After reviewing all 30 files containing dialogs, here are the current sizing patterns:
+
+| Pattern | Files Using It |
+|---------|---------------|
+| `max-w-md` | CheckIn.tsx, WeeklyOutcomeCheckin.tsx, CalmNowModal.tsx, SpiralInterruptionModal.tsx |
+| `sm:max-w-md` | UpgradeModal.tsx, TrialExpiredModal.tsx, AchievementUnlockModal.tsx, ScheduleVideoModal.tsx |
+| `max-w-lg` | SessionNotes.tsx, CreateAssignmentDialog.tsx |
+| `max-w-2xl` | TherapistProfile.tsx, CredentialReviewModal.tsx, TherapistUpgradeModal.tsx |
+| `max-w-3xl` | ProgressReportGenerator.tsx |
+| No explicit width | InviteClientDialog.tsx, PrivacySettings.tsx, RiskFlagCard.tsx, WorryTimeScheduler.tsx |
+
+## Proposed Standardization
+
+### Size Categories
+
+Create three standard dialog sizes based on content type:
 
 ```text
-Step 1: TRIGGER
-┌─────────────────────────────────────┐
-│    [I'm Spiraling] - One button     │
-│    No menus. No choices.            │
-└─────────────────────────────────────┘
-                  ↓
-Step 2: FORCED INTERRUPTION (30-90 sec)
-┌─────────────────────────────────────┐
-│  Random technique auto-starts:      │
-│  • Guided breath + haptic feedback  │
-│  • Grounding instruction            │
-│  • Pattern-break audio message      │
-│                                     │
-│  [No skip. No customize.]           │
-└─────────────────────────────────────┘
-                  ↓
-Step 3: COGNITIVE RELEASE
-┌─────────────────────────────────────┐
-│  "What is your mind stuck on?"      │
-│  [One sentence max - 100 chars]     │
-│                                     │
-│  [Skip] [Share with AI]             │
-└─────────────────────────────────────┘
-                  ↓
-Step 4: AI PROCESSING (NEW)
-┌─────────────────────────────────────┐
-│  "Finding personalized support..."  │
-│  [Loading animation]                │
-└─────────────────────────────────────┘
-                  ↓
-Step 5: AI PERSONALIZED SUPPORT (NEW)
-┌─────────────────────────────────────┐
-│  ❤️ AI Insight                      │
-│  "I hear you. When work feels..."   │
-│                                     │
-│  Personalized Steps:                │
-│  1. [Tailored instruction]          │
-│  2. [Tailored instruction]          │
-│  3. [Tailored instruction]          │
-│                                     │
-│  [Continue to Reinforcement]        │
-└─────────────────────────────────────┘
-                  ↓
-Step 6: REGULATION REINFORCEMENT
-┌─────────────────────────────────────┐
-│  Normalization message              │
-│  "This is a stress response,        │
-│   not a failure."                   │
-│                                     │
-│  💬 AI Encouragement                │
-│  "You've done the hard part..."     │
-│                                     │
-│  [I'm Feeling Better]               │
-│  [Start Guided Exercise]            │
-└─────────────────────────────────────┘
+SMALL (max-w-sm → 384px)
+├── Simple confirmations
+├── Single input dialogs
+└── Alert-style messages
+
+MEDIUM (max-w-md → 448px)
+├── Forms with 2-3 fields
+├── Standard content dialogs
+├── Subscription/upgrade modals
+└── Default for most dialogs
+
+LARGE (max-w-2xl → 672px)
+├── Complex forms (5+ fields)
+├── Preview content (reports)
+├── Detailed profiles
+└── Multi-step workflows
 ```
 
----
+### Spacing Standardization
 
-## Technical Implementation
+Update the base `DialogContent` component in `src/components/ui/dialog.tsx`:
 
-### 1. Updated State Machine
+| Property | Current | Proposed |
+|----------|---------|----------|
+| Default max-width | `max-w-lg` | `max-w-md` |
+| Padding | `p-6` | `p-6` (keep) |
+| Gap | `gap-4` | `gap-4` (keep) |
+| Mobile width | `w-full` | `w-[calc(100%-2rem)]` |
+| Mobile margin | none | `mx-4` (implicit via calc) |
+| Max height | none | `max-h-[90vh]` |
+| Overflow | none | `overflow-y-auto` |
+| Border radius | `sm:rounded-lg` | `rounded-xl` |
 
-**File:** `src/components/emergency/SpiralInterruptionModal.tsx`
+### Mobile-Specific Adjustments
+
+For mobile devices (under 768px):
+- Reduce horizontal padding from `p-6` to `p-4`
+- Ensure dialogs don't touch screen edges (4rem total margin)
+- Add safe-area padding for notched devices
+
+## Implementation Details
+
+### 1. Update Base Dialog Component
+
+**File:** `src/components/ui/dialog.tsx`
+
+Changes to `DialogContent`:
+- Add default `max-h-[90vh]` to prevent overflow
+- Add `overflow-y-auto` for scrollable content
+- Update responsive sizing: `w-[calc(100%-2rem)] sm:w-full`
+- Increase border radius to `rounded-xl` for softer feel
+- Add responsive padding: `p-4 sm:p-6`
+
+### 2. Categorize and Update Individual Dialogs
+
+**Small Dialogs (max-w-sm):**
+| File | Dialog Purpose |
+|------|---------------|
+| `PrivacySettings.tsx` | Clear history confirmation |
+| `InviteClientDialog.tsx` | Single email input |
+| `RiskFlagCard.tsx` | Resolve flag with notes |
+| `TherapistAssignmentsCard.tsx` | Complete assignment |
+
+**Medium Dialogs (max-w-md) - Default:**
+| File | Dialog Purpose |
+|------|---------------|
+| `CheckIn.tsx` | Support modal, Crisis modal |
+| `WeeklyOutcomeCheckin.tsx` | Weekly check-in |
+| `CalmNowModal.tsx` | Emergency calm |
+| `SpiralInterruptionModal.tsx` | Spiral interruption flow |
+| `UpgradeModal.tsx` | Subscription upgrade |
+| `TrialExpiredModal.tsx` | Trial expired |
+| `AchievementUnlockModal.tsx` | Achievement unlock |
+| `ScheduleVideoModal.tsx` | Schedule video call |
+| `SessionNotes.tsx` | Circle session notes |
+| `WorryTimeScheduler.tsx` | Process worry |
+| `SkillPracticeModal.tsx` | Skill practice |
+| `ModerationTab.tsx` | Log session |
+| `CircleCard.tsx` | Report issue |
+
+**Large Dialogs (max-w-2xl):**
+| File | Dialog Purpose |
+|------|---------------|
+| `TherapistProfile.tsx` | Full therapist profile |
+| `CredentialReviewModal.tsx` | Admin credential review |
+| `TherapistUpgradeModal.tsx` | Therapist subscription tiers |
+| `CreateAssignmentDialog.tsx` | Multi-field assignment form |
+| `ProgressReportGenerator.tsx` | Report preview (max-w-3xl) |
+
+### 3. Update Close Button Positioning
+
+Ensure consistent close button placement:
+- Position: `right-4 top-4`
+- Size: `h-4 w-4` icon
+- Accessibility: `sr-only` label
+
+### 4. Add DialogScrollContent Variant
+
+Create a new variant for scrollable dialogs with fixed headers/footers:
 
 ```typescript
-type Phase = 
-  | 'interruption'      // Step 2: Forced technique (30-90 sec)
-  | 'release'           // Step 3: Cognitive offload input
-  | 'ai-processing'     // Step 4: AI loading state (NEW)
-  | 'ai-support'        // Step 5: AI personalized response (NEW)
-  | 'reinforcement';    // Step 6: Final normalization
-
-interface SpiralInterruptionState {
-  phase: Phase;
-  selectedTechnique: InterruptionTechnique;
-  releaseText: string;
-  aiResponse: AIResponse | null;
-  skippedRelease: boolean;
-}
+const DialogScrollContent = React.forwardRef<...>(
+  ({ className, children, ...props }, ref) => (
+    // Fixed header area
+    // Scrollable content area
+    // Fixed footer area (optional)
+  )
+);
 ```
-
-### 2. New Edge Function: `spiral-support`
-
-**File:** `supabase/functions/spiral-support/index.ts`
-
-A specialized AI prompt optimized for post-spiral support:
-
-```typescript
-const systemPrompt = `You are a crisis-trained companion helping someone who just completed a spiral interruption exercise. They have already done breathing/grounding work.
-
-CONTEXT: The user was spiraling and has just completed a forced regulation technique. Their nervous system is settling. They shared what was on their mind.
-
-Your role:
-1. Validate their specific concern with deep empathy (not generic)
-2. Provide 2-3 SHORT, specific next steps they can do right now
-3. Connect their concern to the regulation work they just did
-4. Offer a technique suggestion ONLY if highly relevant
-
-IMPORTANT GUIDELINES:
-- Keep responses SHORT - they are still recovering
-- No advice or problem-solving - just support
-- Acknowledge the courage it took to pause and breathe
-- Focus on present moment, not the future
-
-Respond with JSON:
-{
-  "insight": "1-2 sentences validating their SPECIFIC concern",
-  "steps": [
-    { "step": 1, "title": "Short title", "instruction": "Brief, doable now" }
-  ],
-  "technique": "Optional: breathing, grounding, body-scan, box-breathing, bilateral",
-  "encouragement": "Warm closing that references their spiral recovery"
-}`;
-```
-
-### 3. AI Processing Phase Component
-
-**File:** `src/components/emergency/AIProcessingPhase.tsx`
-
-```typescript
-// Calm loading state with breathing animation
-<motion.div className="flex flex-col items-center py-12">
-  <div className="relative w-16 h-16">
-    <motion.div 
-      className="absolute inset-0 bg-primary/20 rounded-full"
-      animate={{ scale: [1, 1.2, 1] }}
-      transition={{ duration: 4, repeat: Infinity }}
-    />
-    <Brain className="absolute inset-0 m-auto h-8 w-8 text-primary" />
-  </div>
-  <p className="text-sm text-muted-foreground mt-4">
-    Finding personalized support...
-  </p>
-</motion.div>
-```
-
-### 4. AI Support Phase Component
-
-**File:** `src/components/emergency/AISupportPhase.tsx`
-
-Displays the AI's personalized response:
-
-```typescript
-interface AISupportPhaseProps {
-  aiResponse: AIResponse;
-  onContinue: () => void;
-}
-
-// Shows:
-// - AI insight with Brain icon
-// - 2-3 personalized calming steps
-// - Continue button to reinforcement phase
-```
-
-### 5. Updated Reinforcement Phase
-
-**File:** `src/components/emergency/RegulationReinforcement.tsx`
-
-Now includes both static normalization AND AI encouragement:
-
-```typescript
-interface RegulationReinforcementProps {
-  aiEncouragement?: string;  // From AI response
-  suggestedTechnique?: string;
-  onComplete: () => void;
-  onStartExercise: () => void;
-}
-
-// Shows:
-// 1. Static normalization: "This is a stress response, not a failure."
-// 2. AI encouragement (if available): personalized closing message
-// 3. Two action buttons
-```
-
-### 6. Skip Handling
-
-If user skips cognitive release:
-- Skip AI processing phase
-- Go directly to reinforcement with generic normalization
-- No personalized AI content shown
-
-```typescript
-const handleSkipRelease = () => {
-  setState(prev => ({
-    ...prev,
-    phase: 'reinforcement',
-    skippedRelease: true,
-    aiResponse: null
-  }));
-};
-```
-
----
-
-## Files to Create
-
-| File | Purpose |
-|------|---------|
-| `src/components/emergency/SpiralInterruptionModal.tsx` | Main modal with 6-phase flow |
-| `src/components/emergency/InterruptionBreathing.tsx` | Animated breathing with haptics |
-| `src/components/emergency/InterruptionGrounding.tsx` | Sensory grounding sequence |
-| `src/components/emergency/InterruptionAudio.tsx` | Pattern-break TTS component |
-| `src/components/emergency/CognitiveRelease.tsx` | One-sentence input |
-| `src/components/emergency/AIProcessingPhase.tsx` | Loading state with breathing animation |
-| `src/components/emergency/AISupportPhase.tsx` | AI personalized response display |
-| `src/components/emergency/RegulationReinforcement.tsx` | Final screen with AI + static content |
-| `src/utils/haptics.ts` | Haptic feedback utility |
-| `supabase/functions/spiral-support/index.ts` | Specialized AI edge function |
 
 ## Files to Modify
 
 | File | Changes |
 |------|---------|
-| `src/components/emergency/EmergencyRegulationButton.tsx` | Change to "I'm Spiraling", add new modal |
-| `src/components/emergency/index.ts` | Export new components |
-| `supabase/config.toml` | Add spiral-support function |
+| `src/components/ui/dialog.tsx` | Update base component with new defaults |
+| `src/components/settings/PrivacySettings.tsx` | Change to `max-w-sm` |
+| `src/components/therapist/InviteClientDialog.tsx` | Add `max-w-sm` |
+| `src/components/moderator/RiskFlagCard.tsx` | Add `max-w-sm` |
+| `src/components/therapist/TherapistAssignmentsCard.tsx` | Add `max-w-sm` |
+| `src/components/therapist/ModerationTab.tsx` | Add `max-w-md` |
+| `src/components/tools/anxiety/WorryTimeScheduler.tsx` | Add `max-w-md` |
+| `src/components/circles/CircleCard.tsx` | Add `max-w-md` |
+| `src/components/subscription/UpgradeModal.tsx` | Change `sm:max-w-md` to `max-w-md` |
+| `src/components/subscription/TrialExpiredModal.tsx` | Change `sm:max-w-md` to `max-w-md` |
+| `src/components/achievements/AchievementUnlockModal.tsx` | Change `sm:max-w-md` to `max-w-md` |
+| `src/components/communication/ScheduleVideoModal.tsx` | Change `sm:max-w-[425px]` to `max-w-md` |
+| `src/components/circles/SessionNotes.tsx` | Change `max-w-lg` to `max-w-md` |
+| `src/components/therapist/CreateAssignmentDialog.tsx` | Change `max-w-lg` to `max-w-2xl` |
+| `src/components/emergency/SpiralInterruptionModal.tsx` | Standardize height and overflow |
+| `src/components/emergency/CalmNowModal.tsx` | Align with new standards |
 
----
-
-## Flow Diagram
+## Visual Comparison
 
 ```text
-┌──────────────┐
-│   TRIGGER    │  User taps "I'm Spiraling"
-└──────┬───────┘
-       ↓
-┌──────────────┐
-│ INTERRUPTION │  30-90 sec forced technique
-│  (no skip)   │  Random: breathing/grounding/audio
-└──────┬───────┘
-       ↓
-┌──────────────┐
-│   RELEASE    │  "What's on your mind?"
-│              │  [Skip] or [Share]
-└──────┬───────┘
-       │
-   ┌───┴───┐
-   ↓       ↓
-[Skip]  [Share]
-   │       │
-   │       ↓
-   │  ┌──────────────┐
-   │  │ AI PROCESSING│  Call spiral-support edge fn
-   │  └──────┬───────┘
-   │         ↓
-   │  ┌──────────────┐
-   │  │  AI SUPPORT  │  Show personalized insight + steps
-   │  └──────┬───────┘
-   │         │
-   └────┬────┘
-        ↓
-┌──────────────┐
-│REINFORCEMENT │  Normalization + AI encouragement
-│              │  [Feeling Better] [Start Exercise]
-└──────────────┘
+BEFORE:                           AFTER:
+┌────────────────────────────┐   ┌──────────────────────────────┐
+│ Inconsistent widths        │   │ Standardized 3-tier system   │
+│ Random padding values      │   │ Consistent p-4 sm:p-6        │
+│ Some overflow issues       │   │ max-h-[90vh] + overflow      │
+│ Mixed border radius        │   │ rounded-xl everywhere        │
+│ Touch screen edges         │   │ 1rem margin on mobile        │
+└────────────────────────────┘   └──────────────────────────────┘
 ```
 
----
+## Testing Considerations
 
-## AI Prompt Comparison
+After implementation, verify:
+1. All dialogs respect viewport height on mobile
+2. Content scrolls within dialog, not the page
+3. Close buttons are accessible and visible
+4. Forms remain usable with keyboard
+5. No content is cut off at any breakpoint
 
-| Current `recommend-regulation` | New `spiral-support` |
-|-------------------------------|---------------------|
-| For general distress | For post-spiral recovery |
-| 3-5 detailed steps | 2-3 short steps |
-| Full problem-solving mode | Validation-only mode |
-| Generic context | Knows user just did breathing/grounding |
-| No reference to prior work | Acknowledges their courage |
+## Accessibility Notes
 
----
-
-## Key Design Decisions
-
-### Why Add AI Between Release and Reinforcement?
-
-1. **Personalization**: Generic normalization feels hollow after sharing something specific
-2. **Validation**: AI can acknowledge their exact concern, not just "stress response"
-3. **Continuity**: Creates a bridge between "dumping thoughts" and "feeling better"
-4. **Guidance**: AI can suggest if they need more grounding vs breathing
-
-### Why Keep Reinforcement Separate?
-
-1. **Consistency**: Every user sees the normalization message
-2. **Closure**: Clear endpoint to the spiral interruption flow
-3. **Action**: Clear next steps (feel better or continue to exercise)
-
-### Fallback Handling
-
-If AI call fails:
-- Log error silently
-- Skip to reinforcement phase with generic content
-- Never block the user's recovery flow
-
----
-
-## Mobile Considerations
-
-- Full-screen modal throughout
-- Breathing animation uses CSS transforms (GPU accelerated)
-- Haptics via `navigator.vibrate` (graceful degradation)
-- AI loading shows calming animation, not spinner
-- Large touch targets (min 56px) for all buttons
-
----
-
-## Summary
-
-This enhanced flow adds **AI personalization** at the critical moment between cognitive offload and final reinforcement, while preserving the zero-decision trigger and forced interruption that makes spiral mode effective. The AI:
-
-1. Validates the user's specific concern
-2. Provides 2-3 short, actionable next steps
-3. Connects their concern to the regulation work they just completed
-4. Offers a warm, personalized closing message
-
-Users who skip the cognitive release still get the full interruption and reinforcement experience, just without the personalized AI layer.
+- Maintain existing ARIA attributes
+- Ensure focus trap works correctly
+- Keep `DialogTitle` and `DialogDescription` for screen readers
+- Test with VoiceOver/NVDA after changes
 
