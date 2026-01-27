@@ -1,117 +1,65 @@
 
-# Fix Crowded Dashboard Navigation Menu
 
-## Problem Identified
+# Reduce Disclaimer Size and Timer
 
-The desktop navigation bar displays up to 9 links horizontally, causing visual overcrowding especially for admin users with all role-based links visible:
+## Overview
 
-| Current Items (All Visible) |
-|----------------------------|
-| Tracks, Circles, Skills, Find a Therapist, Get Help, Therapist Portal, Moderation, Admin, Enterprise |
+Adjust the DisclaimerBanner component to be more compact and reduce the dismissal timer from 15 seconds to 3 seconds.
 
-This creates a cramped, cluttered header that's difficult to scan and doesn't scale well across screen sizes.
+## Current State
 
-## Solution: Grouped Dropdown Navigation
+Looking at `src/components/DisclaimerBanner.tsx`:
+- **Timer**: Starts at 15 seconds (`useState(15)`)
+- **Padding**: `px-4 py-3` (generous padding)
+- **Text size**: `text-sm` (14px)
+- **Icon size**: `h-5 w-5` (20px)
 
-Reorganize navigation items into logical dropdown groups while keeping primary actions immediately visible.
+## Changes
 
-### New Navigation Structure
+### 1. Reduce Timer (15s → 3s)
 
-```text
-[THERALINK Logo]
+Update the initial state:
+```typescript
+// Before
+const [secondsRemaining, setSecondsRemaining] = useState(15);
 
-Primary Links (always visible):
-├── Circles
-├── Skills  
-└── Get Help
-
-Resources Dropdown (▾):
-├── Guided Tracks
-└── Find a Therapist
-
-Console Access Dropdown (▾) - only if user has roles:
-├── Therapist Portal (therapist/admin)
-├── Moderation (moderator/admin)
-└── Admin (admin only)
-
-Standalone:
-└── Enterprise (B2B discovery - always visible)
-
-[Language] [Bell] [Profile] [Logout]
+// After  
+const [secondsRemaining, setSecondsRemaining] = useState(3);
 ```
 
-### Visual Comparison
+### 2. Reduce Size
 
-```text
-BEFORE (9 items cramped):
-┌─────────────────────────────────────────────────────────────────────────┐
-│ Logo │ Circles Skills Find... Get Help Therapist Mod Admin Enterprise │ 
-└─────────────────────────────────────────────────────────────────────────┘
+| Element | Current | New |
+|---------|---------|-----|
+| Container padding | `px-4 py-3` | `px-3 py-2` |
+| Text size | `text-sm` | `text-xs` |
+| Info icon | `h-5 w-5` | `h-4 w-4` |
+| Close button | `h-8 w-8` | `h-6 w-6` |
 
-AFTER (5 items, clean):
-┌─────────────────────────────────────────────────────────────────────┐
-│ Logo │ Circles  Skills  Get Help  Resources▾  Console▾  Enterprise │
-└─────────────────────────────────────────────────────────────────────┘
-```
-
-## Implementation Details
-
-### File: `src/components/dashboard/DashboardNav.tsx`
-
-**Changes:**
-1. Import dropdown menu components from `@/components/ui/dropdown-menu`
-2. Import icons for visual clarity (Menu, ChevronDown, Book, Users, Shield, Stethoscope, Building2)
-3. Create a "Resources" dropdown containing:
-   - Tracks (Book icon)
-   - Find a Therapist (Users icon)
-4. Create a "Console" dropdown (only shown if user has any portal access) containing:
-   - Therapist Portal (Stethoscope icon) - shown for therapist/admin
-   - Moderation (Shield icon) - shown for moderator/admin  
-   - Admin (Shield icon) - shown for admin only
-5. Keep primary items as direct links: Circles, Skills, Get Help
-6. Keep Enterprise as standalone link
-
-### Styling Approach
-
-- Dropdown triggers styled consistently with existing nav links
-- Use `text-sm text-muted-foreground hover:text-primary` for triggers
-- Add subtle chevron indicator for dropdowns
-- Dropdown content uses existing `DropdownMenuContent` styling
-- Menu items use icons for quick visual scanning
-
-### Translation Keys
-
-No new translation keys needed - all existing keys in `common.json` are reused:
-- `nav.tracks`, `nav.circles`, `nav.skills`
-- `nav.findTherapist`, `nav.getHelp`
-- `nav.therapistPortal`, `nav.moderation`, `nav.admin`
-- `nav.enterprise`
-
-New labels for dropdown triggers:
-- "Resources" - add to common.json as `nav.resources`
-- "Console" - add to common.json as `nav.console`
-
-### Files to Modify
+## File to Modify
 
 | File | Changes |
 |------|---------|
-| `src/components/dashboard/DashboardNav.tsx` | Refactor to use dropdown menus for grouped items |
-| `src/i18n/locales/en/common.json` | Add `nav.resources` and `nav.console` keys |
-| `src/i18n/locales/es/common.json` | Add Spanish translations |
-| `src/i18n/locales/ar/common.json` | Add Arabic translations |
+| `src/components/DisclaimerBanner.tsx` | Reduce timer to 3s, reduce padding, reduce text and icon sizes |
 
-### Accessibility Considerations
+## Visual Comparison
 
-- Dropdown menus inherit Radix UI's built-in keyboard navigation
-- Arrow key navigation within menus
-- Escape to close
-- Screen reader announcements for menu state
-- Focus management on open/close
+```text
+BEFORE (larger, 15s timer):
+┌──────────────────────────────────────────────────────────────────┐
+│ (i) THERALINK provides structured self-help tools and       [14]│
+│     moderated peer support. It is not a medical service...      │
+└──────────────────────────────────────────────────────────────────┘
 
-### Benefits
+AFTER (compact, 3s timer):
+┌────────────────────────────────────────────────────────────────┐
+│ (i) THERALINK provides structured self-help tools...       [3] │
+└────────────────────────────────────────────────────────────────┘
+```
 
-1. **Cleaner visual hierarchy** - Primary actions (Circles, Skills, Get Help) immediately visible
-2. **Scalable** - Works for users with any role combination
-3. **Discoverable** - Related items grouped logically
-4. **Consistent** - Uses existing dropdown component patterns
-5. **Mobile-ready** - Fewer items means better fit on medium screens (md breakpoint)
+## Implementation Notes
+
+- The 3-second timer provides enough time to acknowledge the disclaimer while reducing friction
+- Smaller sizing keeps the important safety message visible without dominating the viewport
+- The disclaimer remains fully readable but takes up less vertical space
+
