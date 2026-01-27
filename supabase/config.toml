@@ -50,3 +50,6 @@ verify_jwt = false
 
 [functions.spiral-support]
 verify_jwt = false
+
+[functions.spiral-chat]
+verify_jwt = false
