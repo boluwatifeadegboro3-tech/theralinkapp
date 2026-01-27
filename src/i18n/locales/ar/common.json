@@ -20,7 +20,9 @@
     "org": "المؤسسة",
     "moderate": "إشراف",
     "back": "رجوع",
-    "crisis": "أزمة"
+    "crisis": "أزمة",
+    "resources": "الموارد",
+    "console": "لوحة التحكم"
   },
   "actions": {
     "save": "حفظ",

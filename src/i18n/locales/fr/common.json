@@ -20,7 +20,9 @@
     "org": "Org",
     "moderate": "Modérer",
     "back": "Retour",
-    "crisis": "Crise"
+    "crisis": "Crise",
+    "resources": "Ressources",
+    "console": "Console"
   },
   "actions": {
     "save": "Enregistrer",
