@@ -6,6 +6,9 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
+// Input validation constants
+const MAX_PROBLEM_LENGTH = 2000; // Max chars for problem text
+
 serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
@@ -23,11 +26,25 @@ serve(async (req) => {
       });
     }
 
-    // Parse request body
+    // Parse request body with input validation
     let problem = "";
     try {
       const body = await req.json();
       problem = body.problem || "";
+      
+      // Input validation - defense in depth
+      if (typeof problem !== 'string') {
+        return new Response(JSON.stringify({ error: "Invalid problem format" }), {
+          status: 400,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+      if (problem.length > MAX_PROBLEM_LENGTH) {
+        return new Response(JSON.stringify({ error: "Problem text exceeds maximum length (2000 characters)" }), {
+          status: 400,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
     } catch {
       // No body or invalid JSON - will use check-in data instead
     }

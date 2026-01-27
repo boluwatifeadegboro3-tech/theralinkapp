@@ -6,6 +6,10 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
+// Input validation constants
+const MAX_CONCERN_LENGTH = 2000; // Max chars for concern text
+const MAX_TECHNIQUE_LENGTH = 50; // Max chars for technique name
+
 serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
@@ -25,6 +29,31 @@ serve(async (req) => {
 
     // Parse request body
     const { concern, technique } = await req.json();
+
+    // Input validation - defense in depth
+    if (concern !== undefined && concern !== null) {
+      if (typeof concern !== 'string') {
+        return new Response(JSON.stringify({ error: "Invalid concern format" }), {
+          status: 400,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+      if (concern.length > MAX_CONCERN_LENGTH) {
+        return new Response(JSON.stringify({ error: "Concern text exceeds maximum length (2000 characters)" }), {
+          status: 400,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+    }
+    
+    if (technique !== undefined && technique !== null) {
+      if (typeof technique !== 'string' || technique.length > MAX_TECHNIQUE_LENGTH) {
+        return new Response(JSON.stringify({ error: "Invalid technique parameter" }), {
+          status: 400,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+    }
 
     // Get user context
     const supabaseClient = createClient(
