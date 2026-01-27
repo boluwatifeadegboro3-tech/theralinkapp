@@ -247,7 +247,7 @@ export function WorryTimeScheduler() {
 
         {/* Process worry dialog */}
         <Dialog open={!!processingWorry} onOpenChange={() => setProcessingWorry(null)}>
-          <DialogContent>
+          <DialogContent className="max-w-md">
             <DialogHeader>
               <DialogTitle>Process This Worry</DialogTitle>
             </DialogHeader>

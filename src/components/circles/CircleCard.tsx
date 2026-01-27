@@ -125,7 +125,7 @@ export const CircleCard = memo(function CircleCard({
                       <AlertTriangle className="h-4 w-4" aria-hidden="true" />
                     </Button>
                   </DialogTrigger>
-                  <DialogContent>
+                  <DialogContent className="max-w-md">
                     <DialogHeader>
                       <DialogTitle>Report an Issue</DialogTitle>
                       <DialogDescription>

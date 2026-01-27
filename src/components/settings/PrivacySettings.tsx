@@ -145,7 +145,7 @@ export function PrivacySettings({ userId, userEmail }: PrivacySettingsProps) {
         </p>
 
         <Dialog open={clearDialogOpen} onOpenChange={setClearDialogOpen}>
-          <DialogContent>
+          <DialogContent className="max-w-sm">
             <DialogHeader>
               <DialogTitle>Clear Check-in History?</DialogTitle>
               <DialogDescription>

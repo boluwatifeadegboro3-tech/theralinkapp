@@ -41,7 +41,7 @@ export function UpgradeModal({ open, onOpenChange, feature }: UpgradeModalProps)
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent className="max-w-md">
         <DialogHeader className="text-center">
           <div className="w-16 h-16 mx-auto rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center mb-4">
             <Crown className="w-8 h-8 text-primary-foreground" />

@@ -42,7 +42,7 @@ export function InviteClientDialog({
           <span className="sm:hidden">Invite</span>
         </Button>
       </DialogTrigger>
-      <DialogContent>
+      <DialogContent className="max-w-sm">
         <DialogHeader>
           <DialogTitle>Invite a Client</DialogTitle>
           <DialogDescription>

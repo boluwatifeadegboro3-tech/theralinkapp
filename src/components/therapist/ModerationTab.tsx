@@ -447,7 +447,7 @@ export function ModerationTab() {
 
       {/* Log Session Dialog */}
       <Dialog open={logDialogOpen} onOpenChange={setLogDialogOpen}>
-        <DialogContent>
+        <DialogContent className="max-w-md">
           <DialogHeader>
             <DialogTitle>Log Moderation Session</DialogTitle>
             <DialogDescription>

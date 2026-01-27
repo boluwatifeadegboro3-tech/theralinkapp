@@ -176,7 +176,7 @@ export const TherapistAssignmentsCard = ({ userId }: TherapistAssignmentsCardPro
       </Card>
 
       <Dialog open={showCompletionDialog} onOpenChange={setShowCompletionDialog}>
-        <DialogContent>
+        <DialogContent className="max-w-sm">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <CheckCircle2 className="h-5 w-5 text-primary" />

@@ -53,7 +53,7 @@ export function RiskFlagCard({
                   Resolve
                 </Button>
               </DialogTrigger>
-              <DialogContent>
+              <DialogContent className="max-w-sm">
                 <DialogHeader>
                   <DialogTitle>Resolve Risk Flag</DialogTitle>
                   <DialogDescription>
