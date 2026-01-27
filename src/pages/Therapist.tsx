@@ -108,12 +108,12 @@ export default function Therapist() {
         let moodTrend: 'up' | 'down' | 'stable' = 'stable';
         
         if (client.status === 'active') {
-          const { data: checkInData } = await supabase
-            .from('check_ins')
-            .select('mood_int, stress_int, created_at')
-            .eq('user_id', client.client_user_id)
-            .order('created_at', { ascending: false })
-            .limit(7);
+          // Use secure function with audit logging for HIPAA compliance
+          const { data: checkInData } = await supabase.rpc('get_client_checkins_for_therapist', {
+            p_therapist_id: user.id,
+            p_client_id: client.client_user_id,
+            p_limit: 7
+          });
 
           if (checkInData && checkInData.length > 0) {
             lastCheckIn = checkInData[0];
@@ -125,12 +125,11 @@ export default function Therapist() {
             }
           }
 
-          const { data: flagData } = await supabase
-            .from('risk_flags')
-            .select('id')
-            .eq('user_id', client.client_user_id)
-            .eq('resolved', false)
-            .limit(1);
+          // Use secure function with audit logging for risk flag access
+          const { data: flagData } = await supabase.rpc('get_client_risk_flags_for_therapist', {
+            p_therapist_id: user.id,
+            p_client_id: client.client_user_id
+          });
 
           const { data: assignmentData } = await supabase
             .from('therapist_assignments')
@@ -145,7 +144,7 @@ export default function Therapist() {
             profile: clientProfile,
             lastCheckIn,
             moodTrend,
-            hasRiskFlag: flagData && flagData.length > 0,
+            hasRiskFlag: flagData && flagData.some(f => !f.resolved),
             assignmentCount: assignmentData?.length || 0,
             pendingAssignments: assignmentData?.filter(a => a.status !== 'completed').length || 0,
             therapistClientId: client.id,
