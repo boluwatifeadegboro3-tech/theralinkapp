@@ -67,6 +67,13 @@ When users share emotional struggles:
 - Be respectful and non-judgmental
 - Keep a warm, supportive tone`;
 
+// Input validation constants
+const MAX_MESSAGE_LENGTH = 10000; // Max chars per message
+const MAX_MESSAGES_COUNT = 50; // Max messages in conversation
+const MAX_USER_ID_LENGTH = 100;
+const MAX_CONVERSATION_ID_LENGTH = 100;
+const MAX_LANGUAGE_LENGTH = 10;
+
 serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
@@ -74,6 +81,54 @@ serve(async (req) => {
 
   try {
     const { messages, userId, conversationId, language } = await req.json();
+    
+    // Input validation - defense in depth
+    if (!Array.isArray(messages)) {
+      return new Response(JSON.stringify({ error: "Invalid messages format" }), {
+        status: 400,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+    
+    // Validate message count to prevent abuse
+    if (messages.length > MAX_MESSAGES_COUNT) {
+      return new Response(JSON.stringify({ error: "Too many messages in conversation" }), {
+        status: 400,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+    
+    // Validate each message content length
+    for (const msg of messages) {
+      if (typeof msg.content === 'string' && msg.content.length > MAX_MESSAGE_LENGTH) {
+        return new Response(JSON.stringify({ error: "Message exceeds maximum length" }), {
+          status: 400,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+    }
+    
+    // Validate optional parameters
+    if (userId && (typeof userId !== 'string' || userId.length > MAX_USER_ID_LENGTH)) {
+      return new Response(JSON.stringify({ error: "Invalid userId" }), {
+        status: 400,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+    
+    if (conversationId && (typeof conversationId !== 'string' || conversationId.length > MAX_CONVERSATION_ID_LENGTH)) {
+      return new Response(JSON.stringify({ error: "Invalid conversationId" }), {
+        status: 400,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+    
+    if (language && (typeof language !== 'string' || language.length > MAX_LANGUAGE_LENGTH)) {
+      return new Response(JSON.stringify({ error: "Invalid language" }), {
+        status: 400,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
     
     const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
     if (!LOVABLE_API_KEY) {
