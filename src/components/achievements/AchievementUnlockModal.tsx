@@ -29,7 +29,7 @@ export function AchievementUnlockModal({ achievement, onClose }: AchievementUnlo
 
   return (
     <Dialog open={!!achievement} onOpenChange={() => onClose()}>
-      <DialogContent className="sm:max-w-md text-center">
+      <DialogContent className="max-w-md text-center">
         <AnimatePresence>
           {achievement && (
             <motion.div

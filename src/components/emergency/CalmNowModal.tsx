@@ -130,7 +130,7 @@ export function CalmNowModal({ open, onOpenChange }: CalmNowModalProps) {
 
   return (
     <Dialog open={open} onOpenChange={handleClose}>
-      <DialogContent className="max-w-md p-0 gap-0 overflow-hidden max-h-[85vh] flex flex-col">
+      <DialogContent className="max-w-md w-[calc(100%-2rem)] sm:w-full p-0 gap-0 overflow-hidden max-h-[85vh] flex flex-col">
         <DialogHeader className="p-4 pb-0 shrink-0">
           <div className="flex items-center justify-between">
             <DialogTitle className="text-lg font-semibold flex items-center gap-2">

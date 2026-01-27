@@ -85,7 +85,7 @@ export function CreateAssignmentDialog({
           <span className="sm:hidden">Assign</span>
         </Button>
       </DialogTrigger>
-      <DialogContent className="max-w-lg">
+      <DialogContent className="max-w-2xl">
         <DialogHeader>
           <DialogTitle>Create Assignment</DialogTitle>
           <DialogDescription>

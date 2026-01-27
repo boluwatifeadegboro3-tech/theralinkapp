@@ -151,7 +151,7 @@ export function SpiralInterruptionModal({ open, onOpenChange }: SpiralInterrupti
   return (
     <Dialog open={open} onOpenChange={phase === 'interruption' ? undefined : onOpenChange}>
       <DialogContent 
-        className="max-w-md w-full h-[90vh] max-h-[700px] p-0 gap-0 overflow-hidden bg-background [&>button]:hidden"
+        className="max-w-md w-[calc(100%-2rem)] sm:w-full h-[85vh] max-h-[700px] p-0 gap-0 overflow-hidden bg-background [&>button]:hidden"
       >
         <div className="flex flex-col h-full">
           {/* Phase indicator - only show after interruption */}
