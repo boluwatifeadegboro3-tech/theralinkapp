@@ -1,188 +1,117 @@
 
+# Fix Crowded Dashboard Navigation Menu
 
-# Dialog Sizing and Spacing Standardization
+## Problem Identified
 
-## Overview
+The desktop navigation bar displays up to 9 links horizontally, causing visual overcrowding especially for admin users with all role-based links visible:
 
-This plan standardizes the sizing and spacing of all dialog/modal overlays across the THERALINK application. Currently, there's inconsistency in how dialogs are sized - some use `max-w-md`, others use `max-w-lg`, `max-w-2xl`, or `sm:max-w-md` variants. This creates a fragmented user experience.
+| Current Items (All Visible) |
+|----------------------------|
+| Tracks, Circles, Skills, Find a Therapist, Get Help, Therapist Portal, Moderation, Admin, Enterprise |
 
-## Current State Analysis
+This creates a cramped, cluttered header that's difficult to scan and doesn't scale well across screen sizes.
 
-After reviewing all 30 files containing dialogs, here are the current sizing patterns:
+## Solution: Grouped Dropdown Navigation
 
-| Pattern | Files Using It |
-|---------|---------------|
-| `max-w-md` | CheckIn.tsx, WeeklyOutcomeCheckin.tsx, CalmNowModal.tsx, SpiralInterruptionModal.tsx |
-| `sm:max-w-md` | UpgradeModal.tsx, TrialExpiredModal.tsx, AchievementUnlockModal.tsx, ScheduleVideoModal.tsx |
-| `max-w-lg` | SessionNotes.tsx, CreateAssignmentDialog.tsx |
-| `max-w-2xl` | TherapistProfile.tsx, CredentialReviewModal.tsx, TherapistUpgradeModal.tsx |
-| `max-w-3xl` | ProgressReportGenerator.tsx |
-| No explicit width | InviteClientDialog.tsx, PrivacySettings.tsx, RiskFlagCard.tsx, WorryTimeScheduler.tsx |
+Reorganize navigation items into logical dropdown groups while keeping primary actions immediately visible.
 
-## Proposed Standardization
-
-### Size Categories
-
-Create three standard dialog sizes based on content type:
+### New Navigation Structure
 
 ```text
-SMALL (max-w-sm → 384px)
-├── Simple confirmations
-├── Single input dialogs
-└── Alert-style messages
+[THERALINK Logo]
 
-MEDIUM (max-w-md → 448px)
-├── Forms with 2-3 fields
-├── Standard content dialogs
-├── Subscription/upgrade modals
-└── Default for most dialogs
+Primary Links (always visible):
+├── Circles
+├── Skills  
+└── Get Help
 
-LARGE (max-w-2xl → 672px)
-├── Complex forms (5+ fields)
-├── Preview content (reports)
-├── Detailed profiles
-└── Multi-step workflows
+Resources Dropdown (▾):
+├── Guided Tracks
+└── Find a Therapist
+
+Console Access Dropdown (▾) - only if user has roles:
+├── Therapist Portal (therapist/admin)
+├── Moderation (moderator/admin)
+└── Admin (admin only)
+
+Standalone:
+└── Enterprise (B2B discovery - always visible)
+
+[Language] [Bell] [Profile] [Logout]
 ```
 
-### Spacing Standardization
+### Visual Comparison
 
-Update the base `DialogContent` component in `src/components/ui/dialog.tsx`:
+```text
+BEFORE (9 items cramped):
+┌─────────────────────────────────────────────────────────────────────────┐
+│ Logo │ Circles Skills Find... Get Help Therapist Mod Admin Enterprise │ 
+└─────────────────────────────────────────────────────────────────────────┘
 
-| Property | Current | Proposed |
-|----------|---------|----------|
-| Default max-width | `max-w-lg` | `max-w-md` |
-| Padding | `p-6` | `p-6` (keep) |
-| Gap | `gap-4` | `gap-4` (keep) |
-| Mobile width | `w-full` | `w-[calc(100%-2rem)]` |
-| Mobile margin | none | `mx-4` (implicit via calc) |
-| Max height | none | `max-h-[90vh]` |
-| Overflow | none | `overflow-y-auto` |
-| Border radius | `sm:rounded-lg` | `rounded-xl` |
-
-### Mobile-Specific Adjustments
-
-For mobile devices (under 768px):
-- Reduce horizontal padding from `p-6` to `p-4`
-- Ensure dialogs don't touch screen edges (4rem total margin)
-- Add safe-area padding for notched devices
+AFTER (5 items, clean):
+┌─────────────────────────────────────────────────────────────────────┐
+│ Logo │ Circles  Skills  Get Help  Resources▾  Console▾  Enterprise │
+└─────────────────────────────────────────────────────────────────────┘
+```
 
 ## Implementation Details
 
-### 1. Update Base Dialog Component
+### File: `src/components/dashboard/DashboardNav.tsx`
 
-**File:** `src/components/ui/dialog.tsx`
+**Changes:**
+1. Import dropdown menu components from `@/components/ui/dropdown-menu`
+2. Import icons for visual clarity (Menu, ChevronDown, Book, Users, Shield, Stethoscope, Building2)
+3. Create a "Resources" dropdown containing:
+   - Tracks (Book icon)
+   - Find a Therapist (Users icon)
+4. Create a "Console" dropdown (only shown if user has any portal access) containing:
+   - Therapist Portal (Stethoscope icon) - shown for therapist/admin
+   - Moderation (Shield icon) - shown for moderator/admin  
+   - Admin (Shield icon) - shown for admin only
+5. Keep primary items as direct links: Circles, Skills, Get Help
+6. Keep Enterprise as standalone link
 
-Changes to `DialogContent`:
-- Add default `max-h-[90vh]` to prevent overflow
-- Add `overflow-y-auto` for scrollable content
-- Update responsive sizing: `w-[calc(100%-2rem)] sm:w-full`
-- Increase border radius to `rounded-xl` for softer feel
-- Add responsive padding: `p-4 sm:p-6`
+### Styling Approach
 
-### 2. Categorize and Update Individual Dialogs
+- Dropdown triggers styled consistently with existing nav links
+- Use `text-sm text-muted-foreground hover:text-primary` for triggers
+- Add subtle chevron indicator for dropdowns
+- Dropdown content uses existing `DropdownMenuContent` styling
+- Menu items use icons for quick visual scanning
 
-**Small Dialogs (max-w-sm):**
-| File | Dialog Purpose |
-|------|---------------|
-| `PrivacySettings.tsx` | Clear history confirmation |
-| `InviteClientDialog.tsx` | Single email input |
-| `RiskFlagCard.tsx` | Resolve flag with notes |
-| `TherapistAssignmentsCard.tsx` | Complete assignment |
+### Translation Keys
 
-**Medium Dialogs (max-w-md) - Default:**
-| File | Dialog Purpose |
-|------|---------------|
-| `CheckIn.tsx` | Support modal, Crisis modal |
-| `WeeklyOutcomeCheckin.tsx` | Weekly check-in |
-| `CalmNowModal.tsx` | Emergency calm |
-| `SpiralInterruptionModal.tsx` | Spiral interruption flow |
-| `UpgradeModal.tsx` | Subscription upgrade |
-| `TrialExpiredModal.tsx` | Trial expired |
-| `AchievementUnlockModal.tsx` | Achievement unlock |
-| `ScheduleVideoModal.tsx` | Schedule video call |
-| `SessionNotes.tsx` | Circle session notes |
-| `WorryTimeScheduler.tsx` | Process worry |
-| `SkillPracticeModal.tsx` | Skill practice |
-| `ModerationTab.tsx` | Log session |
-| `CircleCard.tsx` | Report issue |
+No new translation keys needed - all existing keys in `common.json` are reused:
+- `nav.tracks`, `nav.circles`, `nav.skills`
+- `nav.findTherapist`, `nav.getHelp`
+- `nav.therapistPortal`, `nav.moderation`, `nav.admin`
+- `nav.enterprise`
 
-**Large Dialogs (max-w-2xl):**
-| File | Dialog Purpose |
-|------|---------------|
-| `TherapistProfile.tsx` | Full therapist profile |
-| `CredentialReviewModal.tsx` | Admin credential review |
-| `TherapistUpgradeModal.tsx` | Therapist subscription tiers |
-| `CreateAssignmentDialog.tsx` | Multi-field assignment form |
-| `ProgressReportGenerator.tsx` | Report preview (max-w-3xl) |
+New labels for dropdown triggers:
+- "Resources" - add to common.json as `nav.resources`
+- "Console" - add to common.json as `nav.console`
 
-### 3. Update Close Button Positioning
-
-Ensure consistent close button placement:
-- Position: `right-4 top-4`
-- Size: `h-4 w-4` icon
-- Accessibility: `sr-only` label
-
-### 4. Add DialogScrollContent Variant
-
-Create a new variant for scrollable dialogs with fixed headers/footers:
-
-```typescript
-const DialogScrollContent = React.forwardRef<...>(
-  ({ className, children, ...props }, ref) => (
-    // Fixed header area
-    // Scrollable content area
-    // Fixed footer area (optional)
-  )
-);
-```
-
-## Files to Modify
+### Files to Modify
 
 | File | Changes |
 |------|---------|
-| `src/components/ui/dialog.tsx` | Update base component with new defaults |
-| `src/components/settings/PrivacySettings.tsx` | Change to `max-w-sm` |
-| `src/components/therapist/InviteClientDialog.tsx` | Add `max-w-sm` |
-| `src/components/moderator/RiskFlagCard.tsx` | Add `max-w-sm` |
-| `src/components/therapist/TherapistAssignmentsCard.tsx` | Add `max-w-sm` |
-| `src/components/therapist/ModerationTab.tsx` | Add `max-w-md` |
-| `src/components/tools/anxiety/WorryTimeScheduler.tsx` | Add `max-w-md` |
-| `src/components/circles/CircleCard.tsx` | Add `max-w-md` |
-| `src/components/subscription/UpgradeModal.tsx` | Change `sm:max-w-md` to `max-w-md` |
-| `src/components/subscription/TrialExpiredModal.tsx` | Change `sm:max-w-md` to `max-w-md` |
-| `src/components/achievements/AchievementUnlockModal.tsx` | Change `sm:max-w-md` to `max-w-md` |
-| `src/components/communication/ScheduleVideoModal.tsx` | Change `sm:max-w-[425px]` to `max-w-md` |
-| `src/components/circles/SessionNotes.tsx` | Change `max-w-lg` to `max-w-md` |
-| `src/components/therapist/CreateAssignmentDialog.tsx` | Change `max-w-lg` to `max-w-2xl` |
-| `src/components/emergency/SpiralInterruptionModal.tsx` | Standardize height and overflow |
-| `src/components/emergency/CalmNowModal.tsx` | Align with new standards |
+| `src/components/dashboard/DashboardNav.tsx` | Refactor to use dropdown menus for grouped items |
+| `src/i18n/locales/en/common.json` | Add `nav.resources` and `nav.console` keys |
+| `src/i18n/locales/es/common.json` | Add Spanish translations |
+| `src/i18n/locales/ar/common.json` | Add Arabic translations |
 
-## Visual Comparison
+### Accessibility Considerations
 
-```text
-BEFORE:                           AFTER:
-┌────────────────────────────┐   ┌──────────────────────────────┐
-│ Inconsistent widths        │   │ Standardized 3-tier system   │
-│ Random padding values      │   │ Consistent p-4 sm:p-6        │
-│ Some overflow issues       │   │ max-h-[90vh] + overflow      │
-│ Mixed border radius        │   │ rounded-xl everywhere        │
-│ Touch screen edges         │   │ 1rem margin on mobile        │
-└────────────────────────────┘   └──────────────────────────────┘
-```
+- Dropdown menus inherit Radix UI's built-in keyboard navigation
+- Arrow key navigation within menus
+- Escape to close
+- Screen reader announcements for menu state
+- Focus management on open/close
 
-## Testing Considerations
+### Benefits
 
-After implementation, verify:
-1. All dialogs respect viewport height on mobile
-2. Content scrolls within dialog, not the page
-3. Close buttons are accessible and visible
-4. Forms remain usable with keyboard
-5. No content is cut off at any breakpoint
-
-## Accessibility Notes
-
-- Maintain existing ARIA attributes
-- Ensure focus trap works correctly
-- Keep `DialogTitle` and `DialogDescription` for screen readers
-- Test with VoiceOver/NVDA after changes
-
+1. **Cleaner visual hierarchy** - Primary actions (Circles, Skills, Get Help) immediately visible
+2. **Scalable** - Works for users with any role combination
+3. **Discoverable** - Related items grouped logically
+4. **Consistent** - Uses existing dropdown component patterns
+5. **Mobile-ready** - Fewer items means better fit on medium screens (md breakpoint)
