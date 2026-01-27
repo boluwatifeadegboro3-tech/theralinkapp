@@ -47,3 +47,6 @@ verify_jwt = false
 
 [functions.enterprise-billing-portal]
 verify_jwt = false
+
+[functions.spiral-support]
+verify_jwt = false

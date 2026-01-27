@@ -1,2 +1,10 @@
 export { EmergencyRegulationButton } from './EmergencyRegulationButton';
 export { CalmNowModal } from './CalmNowModal';
+export { SpiralInterruptionModal } from './SpiralInterruptionModal';
+export { InterruptionBreathing } from './InterruptionBreathing';
+export { InterruptionGrounding } from './InterruptionGrounding';
+export { InterruptionAudio } from './InterruptionAudio';
+export { CognitiveRelease } from './CognitiveRelease';
+export { AIProcessingPhase } from './AIProcessingPhase';
+export { AISupportPhase } from './AISupportPhase';
+export { RegulationReinforcement } from './RegulationReinforcement';
