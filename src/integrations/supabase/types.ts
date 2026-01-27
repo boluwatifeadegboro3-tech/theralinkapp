@@ -3054,6 +3054,18 @@ export type Database = {
           strikes_count: number
         }[]
       }
+      get_subscription_status_for_admin: {
+        Args: { p_user_id?: string }
+        Returns: {
+          created_at: string
+          id: string
+          is_subscribed: boolean
+          product_id: string
+          subscription_end: string
+          updated_at: string
+          user_id: string
+        }[]
+      }
       get_therapist_client_count: {
         Args: { p_therapist_id: string }
         Returns: number
