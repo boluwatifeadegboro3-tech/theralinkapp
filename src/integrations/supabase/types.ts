@@ -3020,6 +3020,17 @@ export type Database = {
           total_score: number
         }[]
       }
+      get_client_checkins_for_therapist: {
+        Args: { p_client_id: string; p_limit?: number; p_therapist_id: string }
+        Returns: {
+          created_at: string
+          feeling_tags: string[]
+          id: string
+          mood_int: number
+          reflection_text: string
+          stress_int: number
+        }[]
+      }
       get_client_profile_for_therapist: {
         Args: { p_client_id: string; p_therapist_id: string }
         Returns: {
@@ -3029,6 +3040,15 @@ export type Database = {
           nickname: string
           onboarding_goals: string[]
           timezone: string
+        }[]
+      }
+      get_client_risk_flags_for_therapist: {
+        Args: { p_client_id: string; p_therapist_id: string }
+        Returns: {
+          created_at: string
+          id: string
+          reason: string
+          resolved: boolean
         }[]
       }
       get_dashboard_data: { Args: { p_user_id: string }; Returns: Json }
