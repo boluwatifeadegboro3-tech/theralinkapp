@@ -2,7 +2,7 @@ import { CheckCircle2, Users, BookOpen, Shield, ArrowRight, Brain, HeartHandshak
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { DisclaimerBanner } from '@/components/DisclaimerBanner';
+
 import { LanguageSelector } from '@/components/LanguageSelector';
 
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
@@ -525,8 +525,6 @@ export default function Landing() {
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
     >
-      <DisclaimerBanner />
-      
       {/* Minimal Header */}
       <header className="border-b border-border bg-card/50 backdrop-blur-sm shrink-0 z-40">
         <div className="container mx-auto px-4 py-3 flex items-center justify-between">
