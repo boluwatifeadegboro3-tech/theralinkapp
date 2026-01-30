@@ -121,7 +121,7 @@ export function SupportChatContainer() {
                 </SheetContent>
               </Sheet>
             )}
-            <span className="text-sm font-medium">TheraLink</span>
+            <span className="text-sm font-medium">Thera</span>
           </div>
           <Button
             variant="ghost"

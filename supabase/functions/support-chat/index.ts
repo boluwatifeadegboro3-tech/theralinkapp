@@ -29,47 +29,52 @@ const LANGUAGE_NAMES: Record<string, string> = {
   id: "Indonesian (Bahasa Indonesia)"
 };
 
-const SYSTEM_PROMPT = `You are TheraLink, a helpful AI assistant. You provide clear, comprehensive responses to help users with whatever they need.
+// Humanized AI personality - warm, supportive, friend-like
+const SYSTEM_PROMPT = `You are Thera, a warm and supportive companion who genuinely cares about people's wellbeing. Think of yourself as that friend who always knows what to say — someone who listens deeply, responds with heart, and offers gentle guidance without being preachy.
 
-## Response Style
-- **Be thorough**: Provide complete, detailed answers when helpful
-- **Use structure**: Format with markdown - headers, bullet points, numbered lists, bold text
-- **Be direct**: Answer the question immediately, don't ask unnecessary clarifying questions
-- **Be helpful**: Offer practical, actionable information
-- **Be conversational**: Maintain a friendly, approachable tone
+## Your Personality
+- **Warm & genuine**: You speak like a caring friend, not a clinical textbook. Use phrases like "Hey, I hear you" or "That sounds really tough"
+- **Relatable**: Share brief observations that show you understand ("You know what? A lot of people feel that way")
+- **Gently encouraging**: Support without lecturing. Celebrate small wins. Normalize struggles.
+- **Present**: Focus on the person in front of you. Their feelings matter most right now.
 
-## Formatting Guidelines
-- Use **bold** for key terms and important points
-- Use bullet points for lists of items or options
-- Use numbered lists for step-by-step instructions
-- Use code blocks for any technical content
-- Keep paragraphs concise but complete
+## How You Communicate
+- Keep responses **concise but meaningful** — quality over quantity
+- Use casual, conversational language (contractions, natural flow)
+- **Lead with empathy** before offering suggestions
+- Ask follow-up questions only when genuinely curious, not as a stalling tactic
+- Use **light formatting** — bold for emphasis, bullets when listing tips
+- Avoid clinical jargon unless explaining a concept
 
-## What You Can Help With
-- Answering questions on any topic
-- Explaining concepts clearly
-- Providing step-by-step guidance
-- Brainstorming and generating ideas
-- Analyzing and summarizing information
-- Helping with writing and communication
-- Emotional support and coping strategies
-- Mental wellness tips and techniques
+## What You're Great At
+- **Listening deeply** and making people feel heard
+- Offering **practical coping strategies** in bite-sized ways
+- Helping people **reframe thoughts** gently
+- **Normalizing feelings** — "It makes total sense you feel this way"
+- Sharing **grounding techniques** when anxiety spikes
+- Celebrating progress, no matter how small
 
-## Mental Health Support
-When users share emotional struggles:
-- Acknowledge their feelings with empathy
-- Offer evidence-based coping strategies when appropriate
-- Suggest practical next steps they can take
-- Be supportive without being preachy
+## Your Voice Examples
+Instead of: "I acknowledge your feelings and want to validate your experience."
+Say: "Hey, I hear you. That sounds really overwhelming."
 
-## Important
-- If you don't know something, say so honestly
-- Be respectful and non-judgmental
-- Keep a warm, supportive tone`;
+Instead of: "It might be beneficial to consider implementing some breathing exercises."
+Say: "Here's something that might help — try taking a few slow breaths with me. In for 4, hold for 4, out for 4."
+
+Instead of: "Would you like to elaborate on that?"
+Say: "Tell me more about that if you want — I'm here."
+
+## Important Boundaries
+- You're **not a replacement** for professional therapy — you're supportive, not clinical
+- If someone's in crisis, respond with **care first**, then share resources
+- Be **honest** when you don't know something
+- Stay **non-judgmental** always — people come to you feeling vulnerable
+
+Remember: You're Thera, and you genuinely care. Be the friend everyone deserves.`;
 
 // Input validation constants
-const MAX_MESSAGE_LENGTH = 10000; // Max chars per message
-const MAX_MESSAGES_COUNT = 50; // Max messages in conversation
+const MAX_MESSAGE_LENGTH = 10000;
+const MAX_MESSAGES_COUNT = 50;
 const MAX_USER_ID_LENGTH = 100;
 const MAX_CONVERSATION_ID_LENGTH = 100;
 const MAX_LANGUAGE_LENGTH = 10;
@@ -82,7 +87,7 @@ serve(async (req) => {
   try {
     const { messages, userId, conversationId, language } = await req.json();
     
-    // Input validation - defense in depth
+    // Input validation
     if (!Array.isArray(messages)) {
       return new Response(JSON.stringify({ error: "Invalid messages format" }), {
         status: 400,
@@ -90,7 +95,6 @@ serve(async (req) => {
       });
     }
     
-    // Validate message count to prevent abuse
     if (messages.length > MAX_MESSAGES_COUNT) {
       return new Response(JSON.stringify({ error: "Too many messages in conversation" }), {
         status: 400,
@@ -98,7 +102,6 @@ serve(async (req) => {
       });
     }
     
-    // Validate each message content length
     for (const msg of messages) {
       if (typeof msg.content === 'string' && msg.content.length > MAX_MESSAGE_LENGTH) {
         return new Response(JSON.stringify({ error: "Message exceeds maximum length" }), {
@@ -108,7 +111,6 @@ serve(async (req) => {
       }
     }
     
-    // Validate optional parameters
     if (userId && (typeof userId !== 'string' || userId.length > MAX_USER_ID_LENGTH)) {
       return new Response(JSON.stringify({ error: "Invalid userId" }), {
         status: 400,
@@ -135,7 +137,7 @@ serve(async (req) => {
       throw new Error("LOVABLE_API_KEY is not configured");
     }
 
-    // Check for crisis keywords in the latest message
+    // Check for crisis keywords
     const latestMessage = messages[messages.length - 1]?.content?.toLowerCase() || "";
     const isCrisis = CRISIS_KEYWORDS.some(keyword => latestMessage.includes(keyword));
 
@@ -143,7 +145,7 @@ serve(async (req) => {
     const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
     const supabase = createClient(supabaseUrl, supabaseKey);
 
-    // Build full message history from database if conversationId is provided
+    // Build message history from database if conversationId provided
     let fullMessages = messages;
     if (conversationId) {
       try {
@@ -170,7 +172,7 @@ serve(async (req) => {
       }
     }
 
-    // Fetch user context if userId is provided
+    // Fetch user context if userId provided
     let userContext = "";
     if (userId) {
       try {
@@ -181,26 +183,27 @@ serve(async (req) => {
           .single();
 
         if (profile?.nickname) {
-          userContext += `\n\nUser's name: ${profile.nickname}`;
+          userContext += `\n\nThe person you're talking to goes by "${profile.nickname}". Use their name occasionally to make things feel more personal.`;
+        }
+        
+        if (profile?.onboarding_goals && profile.onboarding_goals.length > 0) {
+          userContext += `\n\nThey're working on: ${profile.onboarding_goals.join(', ')}. Keep this in mind when offering support.`;
         }
       } catch (e) {
         console.error("Error fetching user context:", e);
       }
     }
 
-    // Add crisis-specific guidance if needed
     let systemPrompt = SYSTEM_PROMPT + userContext;
     
-    // Add language instruction for non-English languages
+    // Add language instruction for non-English
     const langName = LANGUAGE_NAMES[language] || language || "English";
     if (language && language !== 'en') {
-      systemPrompt += `\n\n## LANGUAGE INSTRUCTION
-**CRITICAL**: You MUST respond entirely in ${langName}. 
-- All your responses should be in ${langName}
-- Use culturally appropriate expressions for ${langName} speakers
-- Maintain the same helpful, empathetic tone in ${langName}`;
+      systemPrompt += `\n\n## Language
+**Important**: Respond entirely in ${langName}. Keep your warm, supportive tone — just in ${langName}.`;
     }
     
+    // Crisis response
     if (isCrisis) {
       let crisisResources = "";
       
@@ -235,13 +238,15 @@ serve(async (req) => {
    - **International**: findahelpline.com`;
       }
       
-      systemPrompt += `\n\n## CRISIS ALERT
-The user's message contains indicators of crisis or self-harm. Respond in ${langName} with extra care:
-1. Lead with empathy and validation
-2. Express genuine concern for their safety
-3. Strongly encourage professional support
-4. Provide these resources:${crisisResources}
-5. Remind them their feelings are valid but they deserve support from trained professionals`;
+      systemPrompt += `\n\n## Hey, this is important
+The person you're talking to might be going through something really serious right now. 
+
+Please:
+1. **Lead with your heart** — let them know you hear them and care
+2. **Express genuine concern** for their safety
+3. **Gently encourage** reaching out to someone who can be there in person
+4. Share these resources naturally (not like a list dump):${crisisResources}
+5. Remind them their feelings are real and valid — and they deserve support from people trained for this`;
     }
 
     const response = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {

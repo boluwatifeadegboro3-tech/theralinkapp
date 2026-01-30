@@ -5,12 +5,10 @@ import { PAGE_META } from '@/config/pageMeta';
 
 interface QuestionnaireResponses {
   intentReasons: string[];
-  copingPatterns: string[];
-  intensityLevel: string;
   supportGoals: string[];
   supportPreference: string;
-  energyLevel: string;
   additionalContext: string;
+  customResponses: Record<string, string>;
 }
 
 const QUESTIONNAIRE_KEY = 'theralink_presignup_responses';

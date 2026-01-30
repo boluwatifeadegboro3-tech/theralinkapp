@@ -36,6 +36,7 @@ interface UserPreferences {
   email_circle_reminders: boolean;
   email_weekly_summary: boolean;
   email_progress_milestones: boolean;
+  daily_quote_enabled: boolean;
   default_capacity_level: string;
 }
 
@@ -45,6 +46,7 @@ const defaultPreferences: UserPreferences = {
   email_circle_reminders: true,
   email_weekly_summary: true,
   email_progress_milestones: true,
+  daily_quote_enabled: true,
   default_capacity_level: 'moderate',
 };
 
@@ -96,6 +98,7 @@ export default function Profile() {
           email_circle_reminders: data.email_circle_reminders ?? true,
           email_weekly_summary: data.email_weekly_summary ?? true,
           email_progress_milestones: data.email_progress_milestones ?? true,
+          daily_quote_enabled: data.daily_quote_enabled ?? true,
           default_capacity_level: data.default_capacity_level || 'moderate',
         });
       }

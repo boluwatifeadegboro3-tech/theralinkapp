@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Bell, MessageCircle, Check, Loader2 } from 'lucide-react';
+import { Bell, MessageCircle, Sparkles, Check, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import {
@@ -26,9 +26,32 @@ export function MessageNotificationBell() {
     // Navigate based on type
     if (notification.message_type === 'therapist_client') {
       navigate('/therapist-client');
+    } else if (notification.message_type === 'daily_quote') {
+      navigate('/dashboard');
     }
 
     setOpen(false);
+  };
+
+  const getNotificationIcon = (type: string) => {
+    if (type === 'daily_quote') {
+      return <Sparkles className="w-4 h-4" />;
+    }
+    return <MessageCircle className="w-4 h-4" />;
+  };
+
+  const getNotificationLabel = (type: string) => {
+    if (type === 'daily_quote') {
+      return 'Daily inspiration';
+    }
+    return 'New message';
+  };
+
+  const getNotificationColor = (type: string) => {
+    if (type === 'daily_quote') {
+      return 'bg-amber-500/10 text-amber-600';
+    }
+    return 'bg-primary/10 text-primary';
   };
 
   return (
@@ -93,20 +116,14 @@ export function MessageNotificationBell() {
                     className={`w-full p-3 text-left hover:bg-muted/50 transition-colors flex items-start gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring ${
                       !notification.read_at ? 'bg-primary/5' : ''
                     }`}
-                    aria-label={`${notification.message_type === 'therapist_client' ? 'New message' : 'Notification'}, ${formatDistanceToNow(new Date(notification.created_at), { addSuffix: true })}${!notification.read_at ? ', unread' : ''}`}
+                    aria-label={`${getNotificationLabel(notification.message_type)}, ${formatDistanceToNow(new Date(notification.created_at), { addSuffix: true })}${!notification.read_at ? ', unread' : ''}`}
                   >
-                    <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${
-                      notification.message_type === 'therapist_client' 
-                        ? 'bg-primary/10 text-primary' 
-                        : 'bg-muted text-muted-foreground'
-                    }`} aria-hidden="true">
-                      <MessageCircle className="w-4 h-4" />
+                    <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${getNotificationColor(notification.message_type)}`} aria-hidden="true">
+                      {getNotificationIcon(notification.message_type)}
                     </div>
                     <div className="flex-1 min-w-0">
                       <p className="text-sm font-medium truncate">
-                        {notification.message_type === 'therapist_client' 
-                          ? 'New message' 
-                          : 'Notification'}
+                        {getNotificationLabel(notification.message_type)}
                       </p>
                       <p className="text-xs text-muted-foreground">
                         {formatDistanceToNow(new Date(notification.created_at), { addSuffix: true })}

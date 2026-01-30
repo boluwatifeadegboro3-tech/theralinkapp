@@ -12,6 +12,7 @@ export { UpcomingCircleSession } from './UpcomingCircleSession';
 export { FocusAreas } from './FocusAreas';
 export { InlinePractice } from './InlinePractice';
 export { AIInsightsPanel } from './AIInsightsPanel';
+export { DailyQuote } from './DailyQuote';
 
 // New extracted components
 export { DashboardHeader } from './DashboardHeader';
