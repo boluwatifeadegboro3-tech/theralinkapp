@@ -8,11 +8,8 @@ import { useAnalytics } from '@/hooks/useAnalytics';
 
 interface QuestionnaireResponses {
   intentReasons: string[];
-  copingPatterns: string[];
-  intensityLevel: string;
   supportGoals: string[];
   supportPreference: string;
-  energyLevel: string;
   additionalContext: string;
   customResponses: Record<string, string>;
 }
@@ -22,6 +19,7 @@ interface PreSignupQuestionnaireProps {
   onGetHelp: () => void;
 }
 
+// Streamlined to 4 essential questions for faster onboarding
 const QUESTIONS = [
   {
     id: 'intent',
@@ -38,32 +36,8 @@ const QUESTIONS = [
     ],
   },
   {
-    id: 'coping',
-    question: 'When things feel difficult, what usually happens for you?',
-    multiSelect: true,
-    options: [
-      { value: 'spiral', label: 'My thoughts spiral' },
-      { value: 'react', label: 'I react emotionally' },
-      { value: 'shutdown', label: 'I shut down or withdraw' },
-      { value: 'avoid', label: 'I avoid or procrastinate' },
-      { value: 'numb', label: 'I numb or distract myself' },
-      { value: 'crash', label: 'I push through and crash later' },
-    ],
-  },
-  {
-    id: 'intensity',
-    question: 'How intense does this feel most days?',
-    multiSelect: false,
-    options: [
-      { value: 'mild', label: 'Mild but persistent' },
-      { value: 'fluctuates', label: 'Comes and goes' },
-      { value: 'overwhelming', label: 'Often overwhelming' },
-      { value: 'hard_to_say', label: 'Hard to say' },
-    ],
-  },
-  {
     id: 'goals',
-    question: 'What are you hoping THERALINK helps you with?',
+    question: 'What are you hoping Thera helps you with?',
     multiSelect: true,
     options: [
       { value: 'calmer', label: 'Feeling calmer' },
@@ -86,21 +60,10 @@ const QUESTIONS = [
     ],
   },
   {
-    id: 'energy',
-    question: 'How much energy do you have right now?',
-    multiSelect: false,
-    options: [
-      { value: 'very_low', label: 'Very low' },
-      { value: 'limited', label: 'Some, but limited' },
-      { value: 'enough', label: 'Enough to engage' },
-      { value: 'varies', label: 'It varies' },
-    ],
-  },
-  {
     id: 'context',
-    question: 'Is there anything important you want us to know?',
+    question: 'Anything else you want to share?',
     isOpenText: true,
-    placeholder: 'You can keep this brief — or skip it.',
+    placeholder: 'Optional — keep it brief or skip this.',
   },
 ];
 
@@ -109,11 +72,8 @@ export function PreSignupQuestionnaire({ onComplete, onGetHelp }: PreSignupQuest
   const [showCustomInput, setShowCustomInput] = useState<Record<string, boolean>>({});
   const [responses, setResponses] = useState<QuestionnaireResponses>({
     intentReasons: [],
-    copingPatterns: [],
-    intensityLevel: '',
     supportGoals: [],
     supportPreference: '',
-    energyLevel: '',
     additionalContext: '',
     customResponses: {},
   });
@@ -134,11 +94,8 @@ export function PreSignupQuestionnaire({ onComplete, onGetHelp }: PreSignupQuest
   const getResponseKey = (id: string): keyof QuestionnaireResponses => {
     const map: Record<string, keyof QuestionnaireResponses> = {
       intent: 'intentReasons',
-      coping: 'copingPatterns',
-      intensity: 'intensityLevel',
       goals: 'supportGoals',
       preference: 'supportPreference',
-      energy: 'energyLevel',
       context: 'additionalContext',
     };
     return map[id];
@@ -374,14 +331,14 @@ export function PreSignupQuestionnaire({ onComplete, onGetHelp }: PreSignupQuest
           </Button>
         </div>
 
-        {/* Safety check - only show after first question if concerning options selected */}
+        {/* Safety check - only show on first question */}
         {currentStep === 0 && (
           <div className="max-w-md mx-auto mt-4 p-3 bg-muted/50 rounded-lg">
             <div className="flex items-start gap-2">
               <Shield className="h-4 w-4 text-muted-foreground shrink-0 mt-0.5" />
               <div className="text-xs text-muted-foreground">
                 <p>
-                  THERALINK isn't designed for crisis support. If you're feeling unsafe right now,{' '}
+                  TheraLink isn't designed for crisis support. If you're feeling unsafe right now,{' '}
                   <button
                     onClick={onGetHelp}
                     className="text-primary underline hover:no-underline"

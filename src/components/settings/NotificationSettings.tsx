@@ -8,6 +8,7 @@ interface UserPreferences {
   email_weekly_summary: boolean;
   email_progress_milestones: boolean;
   checkin_reminder_enabled: boolean;
+  daily_quote_enabled: boolean;
 }
 
 interface NotificationSettingsProps {
@@ -28,6 +29,20 @@ export function NotificationSettings({ preferences, onPreferenceChange }: Notifi
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">
+        <div className="flex items-center justify-between">
+          <div className="space-y-0.5">
+            <Label htmlFor="daily-quote">Daily Inspirational Quote</Label>
+            <p className="text-sm text-muted-foreground">
+              Receive a personalized motivational quote each day
+            </p>
+          </div>
+          <Switch
+            id="daily-quote"
+            checked={preferences.daily_quote_enabled}
+            onCheckedChange={(checked) => onPreferenceChange('daily_quote_enabled', checked)}
+          />
+        </div>
+
         <div className="flex items-center justify-between">
           <div className="space-y-0.5">
             <Label htmlFor="circle-reminders">Circle Session Reminders</Label>

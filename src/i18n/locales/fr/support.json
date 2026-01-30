@@ -1,22 +1,22 @@
 {
   "header": {
-    "title": "Chat de Soutien IA",
+    "title": "Chat de Soutien",
     "backToDashboard": "Tableau de bord"
   },
   "chat": {
-    "placeholder": "Tapez votre message...",
+    "placeholder": "Écrivez à Thera...",
     "send": "Envoyer",
-    "typing": "L'IA écrit...",
+    "typing": "Thera écrit...",
     "newConversation": "Nouvelle Conversation",
     "conversations": "Conversations",
     "noConversations": "Aucune conversation",
     "startChat": "Commencer une conversation"
   },
   "messages": {
-    "welcome": "Bonjour ! Je suis là pour vous soutenir. Comment vous sentez-vous aujourd'hui ?",
+    "welcome": "Salut ! Je suis Thera, et je suis là pour toi. Comment te sens-tu aujourd'hui ?",
     "error": "Désolé, quelque chose s'est mal passé. Veuillez réessayer.",
     "limit": "Vous avez atteint votre limite quotidienne de messages.",
-    "upgradePrompt": "Passez à Premium pour des messages illimités"
+    "upgradePrompt": "Passez à Premium pour des conversations illimitées avec moi"
   },
   "suggestions": {
     "title": "Sujets Suggérés",
@@ -27,8 +27,8 @@
     "relationships": "J'ai des problèmes relationnels"
   },
   "disclaimer": {
-    "title": "Avertissement IA",
-    "text": "Cette IA fournit une conversation de soutien mais ne remplace pas les soins professionnels de santé mentale. Si vous êtes en crise, veuillez contacter un professionnel de santé mentale ou les services d'urgence."
+    "title": "Avertissement",
+    "text": "Thera fournit une conversation de soutien mais ne remplace pas les soins professionnels de santé mentale. Si vous êtes en crise, veuillez contacter un professionnel de santé mentale ou les services d'urgence."
   },
   "feedback": {
     "helpful": "Était-ce utile ?",

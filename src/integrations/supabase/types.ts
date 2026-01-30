@@ -1515,6 +1515,7 @@ export type Database = {
           coping_patterns: string[] | null
           country: string | null
           created_at: string | null
+          daily_quote_enabled: boolean | null
           eligibility_confirmed: boolean | null
           email: string
           energy_level: string | null
@@ -1522,6 +1523,7 @@ export type Database = {
           intensity_level: string | null
           intent_reasons: string[] | null
           last_assessment_reminder: string | null
+          last_quote_notification: string | null
           nickname: string | null
           onboarding_completed: boolean | null
           onboarding_goals: string[] | null
@@ -1545,6 +1547,7 @@ export type Database = {
           coping_patterns?: string[] | null
           country?: string | null
           created_at?: string | null
+          daily_quote_enabled?: boolean | null
           eligibility_confirmed?: boolean | null
           email: string
           energy_level?: string | null
@@ -1552,6 +1555,7 @@ export type Database = {
           intensity_level?: string | null
           intent_reasons?: string[] | null
           last_assessment_reminder?: string | null
+          last_quote_notification?: string | null
           nickname?: string | null
           onboarding_completed?: boolean | null
           onboarding_goals?: string[] | null
@@ -1575,6 +1579,7 @@ export type Database = {
           coping_patterns?: string[] | null
           country?: string | null
           created_at?: string | null
+          daily_quote_enabled?: boolean | null
           eligibility_confirmed?: boolean | null
           email?: string
           energy_level?: string | null
@@ -1582,6 +1587,7 @@ export type Database = {
           intensity_level?: string | null
           intent_reasons?: string[] | null
           last_assessment_reminder?: string | null
+          last_quote_notification?: string | null
           nickname?: string | null
           onboarding_completed?: boolean | null
           onboarding_goals?: string[] | null
@@ -2661,6 +2667,7 @@ export type Database = {
           checkin_reminder_enabled: boolean | null
           checkin_reminder_time: string | null
           created_at: string | null
+          daily_quote_enabled: boolean | null
           default_capacity_level: string | null
           email_circle_reminders: boolean | null
           email_progress_milestones: boolean | null
@@ -2675,6 +2682,7 @@ export type Database = {
           checkin_reminder_enabled?: boolean | null
           checkin_reminder_time?: string | null
           created_at?: string | null
+          daily_quote_enabled?: boolean | null
           default_capacity_level?: string | null
           email_circle_reminders?: boolean | null
           email_progress_milestones?: boolean | null
@@ -2689,6 +2697,7 @@ export type Database = {
           checkin_reminder_enabled?: boolean | null
           checkin_reminder_time?: string | null
           created_at?: string | null
+          daily_quote_enabled?: boolean | null
           default_capacity_level?: string | null
           email_circle_reminders?: boolean | null
           email_progress_milestones?: boolean | null

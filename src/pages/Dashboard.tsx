@@ -21,6 +21,7 @@ import {
   UpcomingCircleSession,
   DashboardInsightsRow,
   DashboardMainGrid,
+  DailyQuote,
 } from '@/components/dashboard';
 
 import { DailySkillSuggestion } from '@/components/skills';
@@ -170,7 +171,12 @@ export default function Dashboard() {
 
         <DashboardGreeting nickname={profile.nickname} todayCheckedIn={todayCheckedIn} />
 
-        <ConsistencyNudgeBanner 
+        {/* Daily personalized quote */}
+        <div className="mb-6">
+          <DailyQuote />
+        </div>
+
+        <ConsistencyNudgeBanner
           lastCheckInDaysAgo={lastCheckInDaysAgo} 
           todayCheckedIn={todayCheckedIn} 
         />

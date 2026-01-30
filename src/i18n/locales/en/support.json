@@ -4,10 +4,10 @@
     "backToDashboard": "Dashboard"
   },
   "chat": {
-    "placeholder": "Message TheraLink...",
+    "placeholder": "Message Thera...",
     "limitReachedPlaceholder": "Daily limit reached - upgrade to continue",
     "send": "Send",
-    "typing": "AI is typing...",
+    "typing": "Thera is typing...",
     "newConversation": "New Conversation",
     "conversations": "Conversations",
     "noConversations": "No conversations yet",
@@ -15,11 +15,11 @@
     "welcomeTitle": "How can I help you today?"
   },
   "messages": {
-    "welcome": "Hi! I'm here to support you. How are you feeling today?",
+    "welcome": "Hey! I'm Thera, and I'm here for you. How are you feeling today?",
     "error": "Sorry, something went wrong. Please try again.",
     "limit": "You've reached your daily message limit.",
     "limitReached": "Daily limit reached",
-    "upgradePrompt": "Upgrade to Premium for unlimited AI conversations."
+    "upgradePrompt": "Upgrade to Premium for unlimited conversations with me."
   },
   "suggestions": {
     "title": "Suggested Topics",
@@ -34,7 +34,7 @@
   },
   "disclaimer": {
     "title": "AI Support Disclaimer",
-    "text": "This AI provides supportive conversation but is not a replacement for professional mental health care. If you're in crisis, please reach out to a mental health professional or emergency services."
+    "text": "Thera provides supportive conversation but is not a replacement for professional mental health care. If you're in crisis, please reach out to a mental health professional or emergency services."
   },
   "feedback": {
     "helpful": "Was this helpful?",
