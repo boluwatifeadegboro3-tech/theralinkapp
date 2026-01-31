@@ -61,11 +61,6 @@ export function DailyQuote() {
                 <p className="text-foreground font-medium leading-relaxed pl-4 pr-2">
                   {quote.text}
                 </p>
-                <footer className="mt-2 pl-4">
-                  <cite className="text-sm text-muted-foreground not-italic">
-                    — {quote.author}
-                  </cite>
-                </footer>
               </blockquote>
             </div>
           </div>
