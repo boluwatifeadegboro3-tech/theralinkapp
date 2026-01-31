@@ -1,124 +1,157 @@
 
-# Plan: Auto Sign-in, Dashboard Redirect, Rename AI Support, and Remove Quote Authors
+# Plan: Reduce Price to £4.99 and Add Country-Based Pricing
 
 ## Overview
 
-This plan addresses four requests:
-1. **Keep users signed in after signup** - Ensure seamless session persistence
-2. **Auto-redirect to dashboard** - Already working, just needs verification
-3. **Rename "AI Support"** - Change to something friendlier like "Chat with Thera"
-4. **Remove quote attributions** - Hide author names from quotes
+This plan updates the subscription pricing from £9.99 to £4.99/month and implements dynamic pricing based on the user's country.
 
 ---
 
-## 1. Auto Sign-in After Account Creation
+## Pricing Strategy
 
-**Current behavior:** After signup, users are redirected to `/onboarding` but may need email verification first.
+**Base Price (UK/US/Western Europe):** £4.99/month or $4.99/month
+**Reduced Price (Developing Markets):** £2.99 or equivalent
 
-**Solution:** The redirect is already in place (`Auth.tsx` line 289). The user is signed in automatically after successful signup. If email confirmation is enabled in your backend settings, users would need to confirm first.
+| Region | Monthly | Annual | Currency |
+|--------|---------|--------|----------|
+| UK | £4.99 | £39.99 | GBP |
+| US | $4.99 | $39.99 | USD |
+| Europe | €4.99 | €39.99 | EUR |
+| India | ₹149 | ₹1,199 | INR |
+| Brazil | R$19.99 | R$159.99 | BRL |
+| Other | $4.99 | $39.99 | USD (default) |
 
-**Changes needed:**
-- None for the redirect logic (already works)
-- If you want users to skip email verification, that can be configured in Cloud settings
-
----
-
-## 2. Auto-redirect Logged-in Users to Dashboard
-
-**Current behavior:** This already works in two places:
-- `Landing.tsx` (lines 43-47): Redirects authenticated users to `/dashboard`
-- `Auth.tsx` (lines 122-142): Redirects based on onboarding status
-
-**Changes needed:** None - this is already implemented correctly.
-
----
-
-## 3. Rename "AI Support" → "Chat with Thera"
-
-**What changes:**
-- The dashboard card title and description
-- Translation files in all languages (EN, ES, FR, AR)
-
-**Files to modify:**
-
-| File | Change |
-|------|--------|
-| `src/i18n/locales/en/dashboard.json` | Change `aiSupport.title` from "AI Support" to "Chat with Thera" |
-| `src/i18n/locales/es/dashboard.json` | Change to "Habla con Thera" |
-| `src/i18n/locales/fr/dashboard.json` | Change to "Discuter avec Thera" |
-| `src/i18n/locales/ar/dashboard.json` | Change to Arabic equivalent |
-| `src/i18n/locales/en/support.json` | Update header title |
-| `src/components/emergency/AISupportPhase.tsx` | Update hardcoded text |
-
----
-
-## 4. Remove Quote Authors
-
-**Current behavior:** Quotes show with author attribution like "— Victor Hugo"
-
-**What changes:**
-- Remove the author display from the quote component
-- Simplify the quote data structure
-
-**Files to modify:**
-
-| File | Change |
-|------|--------|
-| `src/data/quotes.ts` | Remove `author` field from `Quote` interface and all quote entries |
-| `src/components/dashboard/DailyQuote.tsx` | Remove the footer section showing author |
-
-**Before:**
-```text
-"Even the darkest night will end and the sun will rise."
-— Victor Hugo
-```
-
-**After:**
-```text
-"Even the darkest night will end and the sun will rise."
-```
+Annual pricing gives ~2 months free (10 months cost for 12 months).
 
 ---
 
 ## Technical Implementation
 
-### Quote Data Structure Change
+### 1. Create New Stripe Prices
 
-**Current:**
+Create prices in multiple currencies for both monthly and annual plans:
+
+**Monthly Prices:**
+- GBP: £4.99/month
+- USD: $4.99/month  
+- EUR: €4.99/month
+- INR: ₹149/month
+- BRL: R$19.99/month
+
+**Annual Prices:**
+- GBP: £39.99/year
+- USD: $39.99/year
+- EUR: €39.99/year
+- INR: ₹1,199/year
+- BRL: R$159.99/year
+
+### 2. Update Subscription Configuration
+
+**File: `src/lib/subscription.ts`**
+
+Replace the single-currency PRICING with a multi-currency structure:
+
 ```typescript
-export interface Quote {
-  text: string;
-  author: string;
-}
+export const REGIONAL_PRICING = {
+  GBP: {
+    monthly: { priceId: 'price_xxx', amount: 4.99, symbol: '£' },
+    annual: { priceId: 'price_xxx', amount: 39.99, symbol: '£', savings: '2 months free' },
+  },
+  USD: {
+    monthly: { priceId: 'price_xxx', amount: 4.99, symbol: '$' },
+    annual: { priceId: 'price_xxx', amount: 39.99, symbol: '$', savings: '2 months free' },
+  },
+  EUR: {
+    monthly: { priceId: 'price_xxx', amount: 4.99, symbol: '€' },
+    annual: { priceId: 'price_xxx', amount: 39.99, symbol: '€', savings: '2 months free' },
+  },
+  INR: {
+    monthly: { priceId: 'price_xxx', amount: 149, symbol: '₹' },
+    annual: { priceId: 'price_xxx', amount: 1199, symbol: '₹', savings: '2 months free' },
+  },
+  BRL: {
+    monthly: { priceId: 'price_xxx', amount: 19.99, symbol: 'R$' },
+    annual: { priceId: 'price_xxx', amount: 159.99, symbol: 'R$', savings: '2 months free' },
+  },
+};
+
+// Country to currency mapping
+export const COUNTRY_CURRENCY_MAP: Record<string, string> = {
+  GB: 'GBP', UK: 'GBP',
+  US: 'USD', CA: 'USD',
+  DE: 'EUR', FR: 'EUR', IT: 'EUR', ES: 'EUR', NL: 'EUR',
+  IN: 'INR',
+  BR: 'BRL',
+  // Default: USD
+};
 ```
 
-**New:**
+### 3. Create Country Detection Hook
+
+**New File: `src/hooks/useUserCountry.ts`**
+
 ```typescript
-export interface Quote {
-  text: string;
-}
+// Detects user country from:
+// 1. Profile (if saved)
+// 2. IP geolocation API (fallback)
+// 3. Browser locale (final fallback)
 ```
 
-### DailyQuote Component Change
+### 4. Update Create-Checkout Edge Function
 
-Remove lines 64-68:
-```tsx
-<footer className="mt-2 pl-4">
-  <cite className="text-sm text-muted-foreground not-italic">
-    — {quote.author}
-  </cite>
-</footer>
+**File: `supabase/functions/create-checkout/index.ts`**
+
+Modify to accept currency parameter and select the correct price:
+
+```typescript
+// Accept { priceType, currency } in request body
+// Look up price ID from regional pricing map
+// Pass correct price to Stripe checkout
 ```
+
+### 5. Update UI Components
+
+**Files to update:**
+- `src/components/subscription/UpgradeModal.tsx` - Show regional prices
+- `src/components/subscription/SubscriptionCard.tsx` - Show regional prices
+- `src/hooks/useSubscription.ts` - Pass currency to checkout
+
+---
+
+## Files to Create
+
+| File | Purpose |
+|------|---------|
+| `src/hooks/useUserCountry.ts` | Detect user's country and currency |
+
+## Files to Modify
+
+| File | Changes |
+|------|---------|
+| `src/lib/subscription.ts` | Add regional pricing config, country-currency map |
+| `supabase/functions/create-checkout/index.ts` | Accept currency, select regional price |
+| `src/components/subscription/UpgradeModal.tsx` | Display regional prices with correct currency |
+| `src/components/subscription/SubscriptionCard.tsx` | Display regional prices |
+| `src/hooks/useSubscription.ts` | Pass currency to checkout |
+
+---
+
+## User Experience
+
+1. User opens upgrade modal
+2. App detects their country (from profile or IP)
+3. Prices display in their local currency (e.g., ₹149/month for India)
+4. User clicks Subscribe
+5. Stripe checkout opens with the correct regional price
+6. User completes payment in their currency
 
 ---
 
 ## Summary
 
-| Change | Files Affected | Status |
-|--------|----------------|--------|
-| Auto sign-in after signup | None needed | ✅ Already working |
-| Auto-redirect to dashboard | None needed | ✅ Already working |
-| Rename "AI Support" | 6 translation/component files | ✅ Complete |
-| Remove quote authors | 2 files (quotes.ts, DailyQuote.tsx) | ✅ Complete |
-
-**All changes implemented!**
+| Change | Benefit |
+|--------|---------|
+| £4.99 base price | More accessible pricing |
+| Regional currencies | Local payment experience |
+| Purchasing power parity | Fair pricing globally |
+| Auto-detection | Seamless UX |
