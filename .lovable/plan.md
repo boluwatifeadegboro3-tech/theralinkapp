@@ -1,170 +1,124 @@
 
-# Plan: Personalized Quotes, Streamlined Onboarding & Humanized AI
+# Plan: Auto Sign-in, Dashboard Redirect, Rename AI Support, and Remove Quote Authors
 
 ## Overview
 
-This plan addresses five related requests to make TheraLink more personal and engaging:
-1. **Personalized Quotes** - Display contextual quotes based on user's challenges
-2. **Quote Notifications** - Send daily motivational quotes as in-app and push notifications
-3. **Reduced Pre-signup Questions** - Streamline from 7 to 4 questions
-4. **AI Name Change** - Rename "TheraLink" to "Thera"
-5. **More Human AI** - Rewrite the AI personality to feel more supportive
+This plan addresses four requests:
+1. **Keep users signed in after signup** - Ensure seamless session persistence
+2. **Auto-redirect to dashboard** - Already working, just needs verification
+3. **Rename "AI Support"** - Change to something friendlier like "Chat with Thera"
+4. **Remove quote attributions** - Hide author names from quotes
 
 ---
 
-## 1. Personalized Quotes System
+## 1. Auto Sign-in After Account Creation
 
-**What it does:** Shows motivational quotes on the dashboard that match what you're working on (anxiety, mood, burnout, etc.)
+**Current behavior:** After signup, users are redirected to `/onboarding` but may need email verification first.
 
-**How it works:**
-- Quotes are organized by category matching your goals
-- A new dashboard component selects a relevant quote based on your profile
-- Quotes rotate daily so you see fresh inspiration
+**Solution:** The redirect is already in place (`Auth.tsx` line 289). The user is signed in automatically after successful signup. If email confirmation is enabled in your backend settings, users would need to confirm first.
 
-**Quote Categories:**
-- Anxiety/Overthinking
-- Low Mood/Depression
-- Burnout/Exhaustion
-- Relationships
-- Self-worth
-- General wellness
+**Changes needed:**
+- None for the redirect logic (already works)
+- If you want users to skip email verification, that can be configured in Cloud settings
 
 ---
 
-## 2. Quote Notifications (NEW)
+## 2. Auto-redirect Logged-in Users to Dashboard
 
-**What it does:** Sends you a personalized motivational quote each day as a notification
+**Current behavior:** This already works in two places:
+- `Landing.tsx` (lines 43-47): Redirects authenticated users to `/dashboard`
+- `Auth.tsx` (lines 122-142): Redirects based on onboarding status
 
-**Two notification types:**
-
-| Type | How it works |
-|------|--------------|
-| In-App | Appears in the notification bell with a special quote icon |
-| Push | Sent to your device if push notifications are enabled |
-
-**User control:**
-- New toggle in Profile Settings: "Daily Quote Notifications"
-- Choose to enable/disable independently from other notifications
-
-**Timing:** Quotes are delivered in the morning (configurable) to start your day positively
+**Changes needed:** None - this is already implemented correctly.
 
 ---
 
-## 3. Reduced Pre-signup Questionnaire
+## 3. Rename "AI Support" → "Chat with Thera"
 
-**Current:** 7 questions before signing up
+**What changes:**
+- The dashboard card title and description
+- Translation files in all languages (EN, ES, FR, AR)
 
-**Proposed:** 4 questions - keeping what matters most for personalization
+**Files to modify:**
 
-| Question | Purpose |
-|----------|---------|
-| What brought you here today? | Powers quote selection & recommendations |
-| What are you hoping for help with? | Defines your focus areas |
-| How do you prefer support? | Adjusts AI communication style |
-| Anything else to share? (optional) | Free-text for context |
-
-**Result:** 43% faster signup while keeping personalization quality
-
----
-
-## 4. AI Name Change
-
-**Current:** "TheraLink" in the chat
-
-**New:** "Thera" - shorter, friendlier, more personal
-
-**Where it changes:**
-- Chat header
-- Input placeholder ("Message Thera...")
-- Welcome messages
+| File | Change |
+|------|--------|
+| `src/i18n/locales/en/dashboard.json` | Change `aiSupport.title` from "AI Support" to "Chat with Thera" |
+| `src/i18n/locales/es/dashboard.json` | Change to "Habla con Thera" |
+| `src/i18n/locales/fr/dashboard.json` | Change to "Discuter avec Thera" |
+| `src/i18n/locales/ar/dashboard.json` | Change to Arabic equivalent |
+| `src/i18n/locales/en/support.json` | Update header title |
+| `src/components/emergency/AISupportPhase.tsx` | Update hardcoded text |
 
 ---
 
-## 5. More Human AI Personality
+## 4. Remove Quote Authors
 
-**Current tone:** Professional, structured, somewhat clinical
+**Current behavior:** Quotes show with author attribution like "— Victor Hugo"
 
-**New tone:** Warm, conversational, like a supportive friend
+**What changes:**
+- Remove the author display from the quote component
+- Simplify the quote data structure
 
-**Example change:**
-- Before: "I acknowledge your feelings and want to validate your experience."
-- After: "Hey, I hear you. That sounds really tough."
+**Files to modify:**
 
-**New personality traits:**
-- Uses casual, warm language
-- Shares brief relatable observations
-- Gently encouraging without being preachy
-- Shorter, more digestible responses by default
+| File | Change |
+|------|--------|
+| `src/data/quotes.ts` | Remove `author` field from `Quote` interface and all quote entries |
+| `src/components/dashboard/DailyQuote.tsx` | Remove the footer section showing author |
+
+**Before:**
+```text
+"Even the darkest night will end and the sun will rise."
+— Victor Hugo
+```
+
+**After:**
+```text
+"Even the darkest night will end and the sun will rise."
+```
 
 ---
 
 ## Technical Implementation
 
-### New Components & Files
+### Quote Data Structure Change
 
-| File | Purpose |
-|------|---------|
-| `src/data/quotes.ts` | Quote database with 50+ quotes organized by category |
-| `src/components/dashboard/DailyQuote.tsx` | Quote display component for dashboard |
-| `supabase/functions/send-daily-quote/index.ts` | Scheduled function to send quote notifications |
-
-### Database Changes
-
-**Add to profiles table:**
-- `daily_quote_enabled` (boolean, default: true)
-- `last_quote_notification` (timestamp)
-
-**Add new message_type:**
-- `daily_quote` type in message_notifications table
-
-### Files to Modify
-
-| File | Changes |
-|------|---------|
-| `src/components/onboarding/PreSignupQuestionnaire.tsx` | Reduce to 4 questions |
-| `src/components/support/SupportChatContainer.tsx` | Change name to "Thera" |
-| `src/i18n/locales/*/support.json` | Update translations |
-| `supabase/functions/support-chat/index.ts` | Rewrite AI personality |
-| `src/pages/Dashboard.tsx` | Add DailyQuote component |
-| `src/components/notifications/MessageNotificationBell.tsx` | Handle quote notification type |
-| `src/components/profile/NotificationSettings.tsx` | Add quote toggle |
-
----
-
-## User Experience Flow
-
-```text
-1. Landing Page → Start Journey
-2. Questionnaire (4 quick questions) → Sign Up
-3. Dashboard shows personalized quote
-4. Daily notification with motivational quote (if enabled)
-5. AI Support chat with "Thera" - warmer interactions
+**Current:**
+```typescript
+export interface Quote {
+  text: string;
+  author: string;
+}
 ```
 
----
+**New:**
+```typescript
+export interface Quote {
+  text: string;
+}
+```
 
-## Sample Quotes
+### DailyQuote Component Change
 
-**Anxiety:**
-> "Anxiety is the dizziness of freedom." - Soren Kierkegaard
-
-**Low Mood:**
-> "Even the darkest night will end and the sun will rise." - Victor Hugo
-
-**Burnout:**
-> "Rest is not idleness... it is sometimes necessary to keep going." - John Lubbock
-
-**Relationships:**
-> "The greatest thing you'll ever learn is just to love and be loved in return." - Eden Ahbez
+Remove lines 64-68:
+```tsx
+<footer className="mt-2 pl-4">
+  <cite className="text-sm text-muted-foreground not-italic">
+    — {quote.author}
+  </cite>
+</footer>
+```
 
 ---
 
 ## Summary
 
-| Change | Benefit |
-|--------|---------|
-| Personalized quotes | Daily motivation tailored to your journey |
-| Quote notifications | Gentle daily reminders you're on the right path |
-| 4 questions vs 7 | Faster, friendlier onboarding |
-| "Thera" name | More approachable AI identity |
-| Human AI personality | Better engagement and trust |
+| Change | Files Affected | Status |
+|--------|----------------|--------|
+| Auto sign-in after signup | None needed | Already working |
+| Auto-redirect to dashboard | None needed | Already working |
+| Rename "AI Support" | 6 translation/component files | Needs implementation |
+| Remove quote authors | 2 files (quotes.ts, DailyQuote.tsx) | Needs implementation |
+
+**Estimated changes:** ~50 quote entries simplified + 6 files modified
