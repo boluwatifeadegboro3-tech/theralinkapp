@@ -1,217 +1,296 @@
 
-# Plan: Update Spiral Timing & Restructure Subscription Tiers
+# Plan: Complete Spiral & Subscription Overhaul with UX Improvements
 
 ## Overview
 
-This plan addresses three changes:
-1. **Reduce spiral pause** from 12 seconds to 5 seconds max
-2. **Restructure free/premium features** with the new split you defined
-3. **Update pricing** to £7.99 early / £9.99 standard
+This plan addresses all requested changes:
+1. **Reduce spiral pause** from 12 seconds to 5 seconds
+2. **Restructure subscription tiers** with new free/premium split
+3. **Add back buttons** in every section
+4. **Add logout button** visibility
+5. **Subscription menu** instead of direct Stripe redirect
+6. **Fix Stripe loading** issues
+7. **Make screens scrollable**
+8. **Restructure "I'm Spiraling"** as a proper emergency state machine
 
 ---
 
-## 1. Reduce Spiral Interruption Pause
-
-**Current:** 12-second forced wait before Continue button appears
-
-**New:** 5-second wait (still therapeutic, but less frustrating)
-
-### File Change
+## 1. Reduce Spiral Pause Time
 
 **File: `src/components/emergency/spiral/DecelerationScreen.tsx`**
 
+Change line 9:
 ```typescript
-// Change line 9 from:
-const DELAY_SECONDS = 12;
-
-// To:
-const DELAY_SECONDS = 5;
+const DELAY_SECONDS = 5;  // Was 12
 ```
 
 ---
 
-## 2. Restructure Free vs Premium Features
-
-### New Feature Split
-
-| Free Tier | Premium Tier |
-|-----------|--------------|
-| Limited Spiral Interruption (1-2 basic exercises) | Full Spiral Interruption (unlimited, dynamic) |
-| Calm-Now Button (1-2 uses/day, same response) | Advanced AI Coaching (unlimited, memory) |
-| Read-only content (scripts, validation, psychoeducation) | Personalized regulation paths |
-| 1 AI check-in/day (no memory, no follow-ups) | Context-aware responses |
-| Basic grounding | Human coaching access |
-| Breath pacing | Night-time mode responses |
-
-### Updated Configuration
+## 2. Restructure Subscription Tiers & Pricing
 
 **File: `src/lib/subscription.ts`**
 
-```typescript
-export const SUBSCRIPTION_TIERS = {
-  free: {
-    name: 'Free',
-    dailyAIChatLimit: 1,           // Down from 5 to 1
-    dailySpiralLimit: 2,           // NEW: Limited spiral uses
-    dailyCalmNowLimit: 2,          // NEW: Limited Calm-Now uses
-    features: [
-      '1 AI check-in/day',
-      'Basic grounding exercises',
-      'Breath pacing',
-      'Read-only support content',
-      'Limited Spiral Interruption (2/day)',
-    ],
-    lockedFeatures: [
-      'Unlimited AI with memory',
-      'Full Spiral Interruption',
-      'Personalized regulation',
-      'Context-aware responses',
-      'Night-time mode',
-    ],
-  },
-  premium: {
-    name: 'Premium',
-    dailyAIChatLimit: Infinity,
-    dailySpiralLimit: Infinity,
-    dailyCalmNowLimit: Infinity,
-    features: [
-      'Unlimited AI coaching with memory',
-      'Full Spiral Interruption',
-      'Dynamic pacing & intensity',
-      'Context-aware responses',
-      'Personalized regulation paths',
-      'Night-time mode',
-      'Human coaching access',
-    ],
-  },
-  // ... premium_annual stays similar
-};
-```
+| Free Tier | Premium Tier (£7.99/£9.99) |
+|-----------|---------------------------|
+| 1 AI check-in/day (no memory) | Unlimited AI with memory |
+| Limited Spiral (2/day) | Full Spiral Interruption |
+| Limited Calm-Now (2/day) | Unlimited Calm-Now |
+| Basic grounding | Personalized regulation |
+| Read-only content | Context-aware responses |
+| Breath pacing | Night-time mode |
 
-### Pricing Update
-
-```typescript
-export const PRICING = {
-  monthly: {
-    priceId: 'price_xxx',  // Will create new Stripe price
-    amount: 7.99,          // Early bird price
-    standardAmount: 9.99,  // Standard price
-    currency: 'GBP',
-    interval: 'month',
-  },
-  annual: {
-    priceId: 'price_xxx',  // Will create new Stripe price
-    amount: 63.99,         // £7.99 x 8 months (4 months free)
-    currency: 'GBP',
-    interval: 'year',
-    savings: '4 months free',
-  },
-};
-```
+**Pricing Update:**
+- Monthly: £7.99 (early bird) / £9.99 (standard)
+- Annual: £63.99 (4 months free)
 
 ---
 
-## 3. Implement Usage Tracking for Free Tier Limits
+## 3. Database Table for Usage Tracking
 
-### New Database Table
+**New Table: `daily_feature_usage`**
 
 ```sql
 CREATE TABLE daily_feature_usage (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  user_id UUID REFERENCES auth.users(id) ON DELETE CASCADE,
-  feature TEXT NOT NULL,  -- 'spiral', 'calm_now', 'ai_chat'
+  user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  feature TEXT NOT NULL,
   usage_count INTEGER DEFAULT 0,
   date DATE DEFAULT CURRENT_DATE,
   UNIQUE(user_id, feature, date)
 );
+
+-- RLS Policy
+ALTER TABLE daily_feature_usage ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "Users can manage own feature usage"
+ON daily_feature_usage FOR ALL
+USING (auth.uid() = user_id)
+WITH CHECK (auth.uid() = user_id);
 ```
 
-### New Hook: `useFeatureUsage.ts`
+---
 
-Tracks and enforces daily limits:
-- `checkCanUseFeature(feature)` - returns true/false
-- `incrementUsage(feature)` - records usage
-- `getRemainingUses(feature)` - shows count
+## 4. New Hook: `useFeatureUsage.ts`
+
+Tracks daily limits for spiral and calm-now features:
+- `checkCanUse()` - returns true/false
+- `incrementUsage()` - records usage
+- `remaining` - shows count left
 
 ---
 
-## 4. Gate Premium Features
+## 5. Back Button in Every Section
 
-### Update Spiral Interruption Modal
+**Files to update:**
+- Add consistent back navigation using `useNavigate()` from react-router
+- Create a reusable `BackButton` component
+- Add to: Profile, Settings, Tracks detail, Check-in, Get Help sub-pages
 
-**File: `src/components/emergency/SpiralInterruptionModal.tsx`**
-
-Add limit check before allowing full spiral flow:
-- Free users: Show basic grounding only after 2 daily uses
-- Premium users: Full dynamic experience
-
-### Update Calm-Now Modal
-
-**File: `src/components/emergency/CalmNowModal.tsx`**
-
-Add limit check:
-- Free users: After 2 uses, show generic response OR upgrade prompt
-- Premium users: Personalized AI recommendations
-
-### Update AI Chat
-
-Already gated by `useAIChatUsage.ts` - just change limit from 5 to 1
+**New Component: `src/components/ui/BackButton.tsx`**
+```typescript
+// Simple back navigation component with consistent styling
+```
 
 ---
 
-## Files to Create
+## 6. Logout Button Improvements
+
+**File: `src/components/dashboard/DashboardHeader.tsx`**
+
+Make logout button always visible (remove `hidden md:flex`):
+```typescript
+<Button 
+  variant="ghost" 
+  size="icon" 
+  onClick={onSignOut} 
+  aria-label="Sign out"
+>
+  <LogOut className="h-5 w-5" />
+</Button>
+```
+
+---
+
+## 7. Subscription Menu (Not Direct Stripe)
+
+**New Component: `src/components/subscription/SubscriptionMenu.tsx`**
+
+Instead of redirecting to Stripe immediately, show a menu with:
+- Current subscription status
+- Usage statistics (AI chats, spiral uses remaining)
+- Upgrade options with pricing
+- Manage subscription button (for existing subscribers)
+
+**Implementation:**
+- Create a dedicated `/subscription` page
+- Add menu item in navigation
+- Show subscription status, usage limits, upgrade prompts
+
+---
+
+## 8. Fix Stripe Loading Issues
+
+**Improvements to checkout flow:**
+
+1. **Add timeout handling** in `create-checkout` edge function
+2. **Better error states** in `SubscriptionCard.tsx`
+3. **Retry logic** with exponential backoff
+4. **Loading spinner with timeout message**
+
+**File: `src/hooks/useSubscription.ts`**
+- Add timeout detection (60s)
+- Show user-friendly error if Stripe doesn't load
+- Add fallback contact support option
+
+---
+
+## 9. Make All Screens Scrollable
+
+**Update layout containers** across all pages:
+
+```typescript
+// Standard scrollable container pattern
+<div className="min-h-screen overflow-y-auto pb-28">
+  {/* Content */}
+</div>
+```
+
+**Files to update:**
+- All page components in `src/pages/`
+- Modal content areas
+- Settings panels
+
+---
+
+## 10. Restructure "I'm Spiraling" - Emergency State Machine
+
+### Current Flow vs New Flow
+
+| Current | New (State Machine) |
+|---------|---------------------|
+| Containment → Deceleration → Orientation → Support → Stabilization | Autopilot → Loop Interruption → Co-Regulation → Containment |
+
+### STATE 1: AUTOPILOT MODE (0-90 seconds)
+
+**Purpose:** Interrupt the nervous system loop
+
+**UI Changes:**
+- Dark/neutral background fade
+- No scrolling
+- One instruction at a time
+- Large single-tap interactions only
+
+**Flow:**
+1. "You're safe. I've got you." (with haptic)
+2. Breathing module with visual pulse (4s in / 6s out)
+3. Simple grounding cue: "Press your feet into the floor"
+
+### STATE 2: LOOP INTERRUPTION (90s-3min)
+
+**Purpose:** Stop mental replay without overload
+
+**UI:**
+- One question per screen
+- Binary/constrained answers only
+
+**Questions:**
+- "What's strongest right now?" → Fear / Sadness / Numbness
+- "Where is this coming from?" → Past / Present / Future
+
+**System mirrors back:** "Okay. Fear + future thoughts. That combination is brutal."
+
+### STATE 3: CO-REGULATION (3-7min)
+
+**Purpose:** Replace isolation with presence
+
+**Tone rules:**
+- Calm, certain, non-judgmental
+- No reassurance clichés
+- No problem-solving
+
+**Examples:**
+- "You don't need to solve anything tonight."
+- "This feels unbearable right now. That doesn't mean it always will."
+
+### STATE 4: CONTAINMENT (Optional)
+
+**Purpose:** One anchor, not homework
+
+**Options (choose ONE):**
+- "Stay here with me for 2 more minutes"
+- "Write one sentence and stop"
+- "Save this feeling and rest"
+
+### Data Logging (Silent)
+
+Store:
+- Time of spiral
+- Duration
+- Emotional category
+- Trigger type
+- Key words used
+
+### Hard Rules
+
+- No long text during spirals
+- No "why do you feel this way?"
+- No motivational language
+- No therapy jargon
+- No multiple options at once
+
+---
+
+## Files Summary
+
+### Files to Create
 
 | File | Purpose |
 |------|---------|
-| `src/hooks/useFeatureUsage.ts` | Track daily feature usage |
+| `src/hooks/useFeatureUsage.ts` | Track spiral/calm-now daily usage |
+| `src/components/ui/BackButton.tsx` | Reusable back navigation |
+| `src/pages/Subscription.tsx` | Subscription management page |
+| `src/components/emergency/spiral/AutopilotScreen.tsx` | New autopilot state |
+| `src/components/emergency/spiral/LoopInterruptionScreen.tsx` | New loop interruption state |
+| `src/components/emergency/spiral/CoRegulationScreen.tsx` | New co-regulation state |
 
-## Files to Modify
+### Files to Modify
 
 | File | Changes |
 |------|---------|
-| `src/components/emergency/spiral/DecelerationScreen.tsx` | Change 12s to 5s |
-| `src/lib/subscription.ts` | Update tiers, pricing, add limits |
-| `src/components/emergency/SpiralInterruptionModal.tsx` | Add usage check |
-| `src/components/emergency/CalmNowModal.tsx` | Add usage check |
-| `src/components/subscription/SubscriptionCard.tsx` | Update displayed features |
-| `src/hooks/useAIChatUsage.ts` | Limit updates automatically from tier config |
+| `DecelerationScreen.tsx` | Change 12s → 5s |
+| `src/lib/subscription.ts` | New tiers, pricing, limits |
+| `SpiralInterruptionModal.tsx` | New state machine flow |
+| `CalmNowModal.tsx` | Add usage limit checks |
+| `SubscriptionCard.tsx` | New features, pricing display |
+| `DashboardHeader.tsx` | Always-visible logout |
+| `useSubscription.ts` | Fix loading, add timeout |
+| All page files | Add scrollable containers |
 
-## Database Changes
+### Database Changes
 
 | Change | Purpose |
 |--------|---------|
-| New `daily_feature_usage` table | Track spiral, calm-now usage per day |
+| New `daily_feature_usage` table | Track spiral/calm-now usage |
 
 ---
 
-## User Experience
+## User Experience Summary
 
-### Free User Flow
+### Free User Journey
+1. Uses Spiral Interruption → Works (1st use)
+2. Uses it again → Works (2nd use)
+3. Tries 3rd time → "You've reached today's limit. Upgrade for unlimited support."
 
-1. Opens app, uses Spiral Interruption → Works (1st use)
-2. Later, uses it again → Works (2nd use)
-3. Tries 3rd time → Sees "You've used your daily limit. Upgrade for unlimited access."
-4. Same pattern for Calm-Now and AI Chat
-
-### What Free Users Feel
-
-> "This helps... but I want more support when it happens again."
-
-### Premium User Flow
-
+### Premium User Journey
 - Unlimited everything
 - AI remembers patterns
-- Personalized, context-aware responses
+- Full state-machine spiral experience
+- Context-aware, personalized responses
 
----
-
-## Summary
-
-| Change | Before | After |
-|--------|--------|-------|
-| Spiral pause | 12 seconds | 5 seconds |
-| AI chat limit | 5/day | 1/day |
-| Spiral limit | Unlimited | 2/day free, unlimited premium |
-| Calm-Now limit | Unlimited | 2/day free, unlimited premium |
-| Monthly price | £9.99 | £7.99 early / £9.99 standard |
-| Annual price | £79.99 | £63.99 (4 months free) |
+### "I'm Spiraling" New Feel
+- Immediate takeover (<300ms)
+- Dark, calm interface
+- One instruction at a time
+- No thinking required
+- App leads, user follows
+- Ends with gentle anchoring
