@@ -1,120 +1,161 @@
 
-# Plan: Reduce Price to £4.99 and Add Country-Based Pricing
+# Plan: Update Spiral Timing & Restructure Subscription Tiers
 
 ## Overview
 
-This plan updates the subscription pricing from £9.99 to £4.99/month and implements dynamic pricing based on the user's country.
+This plan addresses three changes:
+1. **Reduce spiral pause** from 12 seconds to 5 seconds max
+2. **Restructure free/premium features** with the new split you defined
+3. **Update pricing** to £7.99 early / £9.99 standard
 
 ---
 
-## Pricing Strategy
+## 1. Reduce Spiral Interruption Pause
 
-**Base Price (UK/US/Western Europe):** £4.99/month or $4.99/month
-**Reduced Price (Developing Markets):** £2.99 or equivalent
+**Current:** 12-second forced wait before Continue button appears
 
-| Region | Monthly | Annual | Currency |
-|--------|---------|--------|----------|
-| UK | £4.99 | £39.99 | GBP |
-| US | $4.99 | $39.99 | USD |
-| Europe | €4.99 | €39.99 | EUR |
-| India | ₹149 | ₹1,199 | INR |
-| Brazil | R$19.99 | R$159.99 | BRL |
-| Other | $4.99 | $39.99 | USD (default) |
+**New:** 5-second wait (still therapeutic, but less frustrating)
 
-Annual pricing gives ~2 months free (10 months cost for 12 months).
+### File Change
+
+**File: `src/components/emergency/spiral/DecelerationScreen.tsx`**
+
+```typescript
+// Change line 9 from:
+const DELAY_SECONDS = 12;
+
+// To:
+const DELAY_SECONDS = 5;
+```
 
 ---
 
-## Technical Implementation
+## 2. Restructure Free vs Premium Features
 
-### 1. Create New Stripe Prices
+### New Feature Split
 
-Create prices in multiple currencies for both monthly and annual plans:
+| Free Tier | Premium Tier |
+|-----------|--------------|
+| Limited Spiral Interruption (1-2 basic exercises) | Full Spiral Interruption (unlimited, dynamic) |
+| Calm-Now Button (1-2 uses/day, same response) | Advanced AI Coaching (unlimited, memory) |
+| Read-only content (scripts, validation, psychoeducation) | Personalized regulation paths |
+| 1 AI check-in/day (no memory, no follow-ups) | Context-aware responses |
+| Basic grounding | Human coaching access |
+| Breath pacing | Night-time mode responses |
 
-**Monthly Prices:**
-- GBP: £4.99/month
-- USD: $4.99/month  
-- EUR: €4.99/month
-- INR: ₹149/month
-- BRL: R$19.99/month
-
-**Annual Prices:**
-- GBP: £39.99/year
-- USD: $39.99/year
-- EUR: €39.99/year
-- INR: ₹1,199/year
-- BRL: R$159.99/year
-
-### 2. Update Subscription Configuration
+### Updated Configuration
 
 **File: `src/lib/subscription.ts`**
 
-Replace the single-currency PRICING with a multi-currency structure:
+```typescript
+export const SUBSCRIPTION_TIERS = {
+  free: {
+    name: 'Free',
+    dailyAIChatLimit: 1,           // Down from 5 to 1
+    dailySpiralLimit: 2,           // NEW: Limited spiral uses
+    dailyCalmNowLimit: 2,          // NEW: Limited Calm-Now uses
+    features: [
+      '1 AI check-in/day',
+      'Basic grounding exercises',
+      'Breath pacing',
+      'Read-only support content',
+      'Limited Spiral Interruption (2/day)',
+    ],
+    lockedFeatures: [
+      'Unlimited AI with memory',
+      'Full Spiral Interruption',
+      'Personalized regulation',
+      'Context-aware responses',
+      'Night-time mode',
+    ],
+  },
+  premium: {
+    name: 'Premium',
+    dailyAIChatLimit: Infinity,
+    dailySpiralLimit: Infinity,
+    dailyCalmNowLimit: Infinity,
+    features: [
+      'Unlimited AI coaching with memory',
+      'Full Spiral Interruption',
+      'Dynamic pacing & intensity',
+      'Context-aware responses',
+      'Personalized regulation paths',
+      'Night-time mode',
+      'Human coaching access',
+    ],
+  },
+  // ... premium_annual stays similar
+};
+```
+
+### Pricing Update
 
 ```typescript
-export const REGIONAL_PRICING = {
-  GBP: {
-    monthly: { priceId: 'price_xxx', amount: 4.99, symbol: '£' },
-    annual: { priceId: 'price_xxx', amount: 39.99, symbol: '£', savings: '2 months free' },
+export const PRICING = {
+  monthly: {
+    priceId: 'price_xxx',  // Will create new Stripe price
+    amount: 7.99,          // Early bird price
+    standardAmount: 9.99,  // Standard price
+    currency: 'GBP',
+    interval: 'month',
   },
-  USD: {
-    monthly: { priceId: 'price_xxx', amount: 4.99, symbol: '$' },
-    annual: { priceId: 'price_xxx', amount: 39.99, symbol: '$', savings: '2 months free' },
-  },
-  EUR: {
-    monthly: { priceId: 'price_xxx', amount: 4.99, symbol: '€' },
-    annual: { priceId: 'price_xxx', amount: 39.99, symbol: '€', savings: '2 months free' },
-  },
-  INR: {
-    monthly: { priceId: 'price_xxx', amount: 149, symbol: '₹' },
-    annual: { priceId: 'price_xxx', amount: 1199, symbol: '₹', savings: '2 months free' },
-  },
-  BRL: {
-    monthly: { priceId: 'price_xxx', amount: 19.99, symbol: 'R$' },
-    annual: { priceId: 'price_xxx', amount: 159.99, symbol: 'R$', savings: '2 months free' },
+  annual: {
+    priceId: 'price_xxx',  // Will create new Stripe price
+    amount: 63.99,         // £7.99 x 8 months (4 months free)
+    currency: 'GBP',
+    interval: 'year',
+    savings: '4 months free',
   },
 };
-
-// Country to currency mapping
-export const COUNTRY_CURRENCY_MAP: Record<string, string> = {
-  GB: 'GBP', UK: 'GBP',
-  US: 'USD', CA: 'USD',
-  DE: 'EUR', FR: 'EUR', IT: 'EUR', ES: 'EUR', NL: 'EUR',
-  IN: 'INR',
-  BR: 'BRL',
-  // Default: USD
-};
 ```
 
-### 3. Create Country Detection Hook
+---
 
-**New File: `src/hooks/useUserCountry.ts`**
+## 3. Implement Usage Tracking for Free Tier Limits
 
-```typescript
-// Detects user country from:
-// 1. Profile (if saved)
-// 2. IP geolocation API (fallback)
-// 3. Browser locale (final fallback)
+### New Database Table
+
+```sql
+CREATE TABLE daily_feature_usage (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID REFERENCES auth.users(id) ON DELETE CASCADE,
+  feature TEXT NOT NULL,  -- 'spiral', 'calm_now', 'ai_chat'
+  usage_count INTEGER DEFAULT 0,
+  date DATE DEFAULT CURRENT_DATE,
+  UNIQUE(user_id, feature, date)
+);
 ```
 
-### 4. Update Create-Checkout Edge Function
+### New Hook: `useFeatureUsage.ts`
 
-**File: `supabase/functions/create-checkout/index.ts`**
+Tracks and enforces daily limits:
+- `checkCanUseFeature(feature)` - returns true/false
+- `incrementUsage(feature)` - records usage
+- `getRemainingUses(feature)` - shows count
 
-Modify to accept currency parameter and select the correct price:
+---
 
-```typescript
-// Accept { priceType, currency } in request body
-// Look up price ID from regional pricing map
-// Pass correct price to Stripe checkout
-```
+## 4. Gate Premium Features
 
-### 5. Update UI Components
+### Update Spiral Interruption Modal
 
-**Files to update:**
-- `src/components/subscription/UpgradeModal.tsx` - Show regional prices
-- `src/components/subscription/SubscriptionCard.tsx` - Show regional prices
-- `src/hooks/useSubscription.ts` - Pass currency to checkout
+**File: `src/components/emergency/SpiralInterruptionModal.tsx`**
+
+Add limit check before allowing full spiral flow:
+- Free users: Show basic grounding only after 2 daily uses
+- Premium users: Full dynamic experience
+
+### Update Calm-Now Modal
+
+**File: `src/components/emergency/CalmNowModal.tsx`**
+
+Add limit check:
+- Free users: After 2 uses, show generic response OR upgrade prompt
+- Premium users: Personalized AI recommendations
+
+### Update AI Chat
+
+Already gated by `useAIChatUsage.ts` - just change limit from 5 to 1
 
 ---
 
@@ -122,36 +163,55 @@ Modify to accept currency parameter and select the correct price:
 
 | File | Purpose |
 |------|---------|
-| `src/hooks/useUserCountry.ts` | Detect user's country and currency |
+| `src/hooks/useFeatureUsage.ts` | Track daily feature usage |
 
 ## Files to Modify
 
 | File | Changes |
 |------|---------|
-| `src/lib/subscription.ts` | Add regional pricing config, country-currency map |
-| `supabase/functions/create-checkout/index.ts` | Accept currency, select regional price |
-| `src/components/subscription/UpgradeModal.tsx` | Display regional prices with correct currency |
-| `src/components/subscription/SubscriptionCard.tsx` | Display regional prices |
-| `src/hooks/useSubscription.ts` | Pass currency to checkout |
+| `src/components/emergency/spiral/DecelerationScreen.tsx` | Change 12s to 5s |
+| `src/lib/subscription.ts` | Update tiers, pricing, add limits |
+| `src/components/emergency/SpiralInterruptionModal.tsx` | Add usage check |
+| `src/components/emergency/CalmNowModal.tsx` | Add usage check |
+| `src/components/subscription/SubscriptionCard.tsx` | Update displayed features |
+| `src/hooks/useAIChatUsage.ts` | Limit updates automatically from tier config |
+
+## Database Changes
+
+| Change | Purpose |
+|--------|---------|
+| New `daily_feature_usage` table | Track spiral, calm-now usage per day |
 
 ---
 
 ## User Experience
 
-1. User opens upgrade modal
-2. App detects their country (from profile or IP)
-3. Prices display in their local currency (e.g., ₹149/month for India)
-4. User clicks Subscribe
-5. Stripe checkout opens with the correct regional price
-6. User completes payment in their currency
+### Free User Flow
+
+1. Opens app, uses Spiral Interruption → Works (1st use)
+2. Later, uses it again → Works (2nd use)
+3. Tries 3rd time → Sees "You've used your daily limit. Upgrade for unlimited access."
+4. Same pattern for Calm-Now and AI Chat
+
+### What Free Users Feel
+
+> "This helps... but I want more support when it happens again."
+
+### Premium User Flow
+
+- Unlimited everything
+- AI remembers patterns
+- Personalized, context-aware responses
 
 ---
 
 ## Summary
 
-| Change | Benefit |
-|--------|---------|
-| £4.99 base price | More accessible pricing |
-| Regional currencies | Local payment experience |
-| Purchasing power parity | Fair pricing globally |
-| Auto-detection | Seamless UX |
+| Change | Before | After |
+|--------|--------|-------|
+| Spiral pause | 12 seconds | 5 seconds |
+| AI chat limit | 5/day | 1/day |
+| Spiral limit | Unlimited | 2/day free, unlimited premium |
+| Calm-Now limit | Unlimited | 2/day free, unlimited premium |
+| Monthly price | £9.99 | £7.99 early / £9.99 standard |
+| Annual price | £79.99 | £63.99 (4 months free) |
