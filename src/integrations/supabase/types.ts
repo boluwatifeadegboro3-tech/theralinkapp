@@ -707,6 +707,36 @@ export type Database = {
         }
         Relationships: []
       }
+      daily_feature_usage: {
+        Row: {
+          created_at: string | null
+          date: string | null
+          feature: string
+          id: string
+          updated_at: string | null
+          usage_count: number | null
+          user_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          date?: string | null
+          feature: string
+          id?: string
+          updated_at?: string | null
+          usage_count?: number | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          date?: string | null
+          feature?: string
+          id?: string
+          updated_at?: string | null
+          usage_count?: number | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       encouragement_messages: {
         Row: {
           created_at: string | null

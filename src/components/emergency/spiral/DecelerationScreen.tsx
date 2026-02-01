@@ -6,7 +6,7 @@ interface DecelerationScreenProps {
   onContinue: () => void;
 }
 
-const DELAY_SECONDS = 12;
+const DELAY_SECONDS = 5;
 
 export function DecelerationScreen({ onContinue }: DecelerationScreenProps) {
   const [showButton, setShowButton] = useState(false);

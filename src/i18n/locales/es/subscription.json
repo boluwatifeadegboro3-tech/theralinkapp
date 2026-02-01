@@ -2,16 +2,24 @@
   "plans": {
     "free": "Gratis",
     "premium": "Premium",
-    "professional": "Profesional"
+    "premiumAnnual": "Premium Anual"
   },
   "features": {
-    "basicCheckins": "Check-ins Básicos",
-    "limitedTracks": "Pistas Limitadas",
-    "unlimitedTracks": "Pistas Ilimitadas",
-    "allCircles": "Todos los Círculos",
+    "basicCheckins": "1 consulta IA/día",
+    "basicGrounding": "Ejercicios básicos de anclaje",
+    "breathPacing": "Ritmo de respiración",
+    "readOnlyContent": "Contenido de apoyo de solo lectura",
+    "limitedSpiral": "Interrupción de espiral limitada (2/día)",
+    "limitedCalmNow": "Calma-Ahora limitado (2/día)",
+    "unlimitedAI": "Coaching IA ilimitado con memoria",
+    "fullSpiral": "Interrupción de espiral completa",
+    "unlimitedCalmNow": "Calma-Ahora ilimitado",
+    "personalizedRegulation": "Rutas de regulación personalizadas",
+    "contextAware": "Respuestas conscientes del contexto",
+    "nightMode": "Modo nocturno",
+    "humanCoaching": "Acceso a coaching humano",
     "prioritySupport": "Soporte Prioritario",
-    "advancedInsights": "Insights IA Avanzados",
-    "noAds": "Sin Anuncios"
+    "fourMonthsFree": "4 meses gratis"
   },
   "trial": {
     "title": "Prueba Premium",
@@ -29,7 +37,8 @@
     "perMonth": "/mes",
     "perYear": "/año",
     "subscribe": "Suscribirse",
-    "currentPlan": "Plan Actual"
+    "currentPlan": "Plan Actual",
+    "earlyBird": "Precio de lanzamiento"
   },
   "gate": {
     "title": "Función Premium",
@@ -39,9 +48,10 @@
   },
   "limit": {
     "title": "Límite de Uso Alcanzado",
-    "aiMessages": "Has usado todos tus mensajes de chat IA hoy",
-    "tracks": "Desbloquea más pistas con Premium",
-    "circles": "Únete a más círculos con Premium"
+    "aiMessages": "Has usado tu consulta IA de hoy",
+    "spiral": "Has alcanzado el límite diario de interrupción de espiral",
+    "calmNow": "Has alcanzado el límite diario de Calma-Ahora",
+    "upgradePrompt": "Actualiza para acceso ilimitado"
   },
   "manage": {
     "title": "Gestionar Suscripción",

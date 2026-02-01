@@ -2,41 +2,50 @@
 export const SUBSCRIPTION_TIERS = {
   free: {
     name: 'Free',
-    dailyAIChatLimit: 5,
+    dailyAIChatLimit: 1,
+    dailySpiralLimit: 2,
+    dailyCalmNowLimit: 2,
     features: [
-      'Basic mood tracking',
-      'Daily check-ins',
-      '5 AI chat messages/day',
-      'Journal entries',
+      '1 AI check-in/day',
+      'Basic grounding exercises',
+      'Breath pacing',
+      'Read-only support content',
+      'Limited Spiral Interruption (2/day)',
+      'Limited Calm-Now (2/day)',
     ],
     lockedFeatures: [
-      'Guided tracks',
-      'Peer circles',
-      'AI insights',
-      'Progress reports',
-      'Voice mode',
-      'Offline downloads',
+      'Unlimited AI with memory',
+      'Full Spiral Interruption',
+      'Personalized regulation',
+      'Context-aware responses',
+      'Night-time mode',
+      'Human coaching access',
     ],
   },
   premium: {
     name: 'Premium',
     dailyAIChatLimit: Infinity,
+    dailySpiralLimit: Infinity,
+    dailyCalmNowLimit: Infinity,
     features: [
-      'Unlimited AI chat',
-      'All guided tracks',
-      'Voice conversations',
-      'Advanced insights & patterns',
-      'Priority circle access',
-      'Therapist-shareable reports',
-      'Offline content downloads',
+      'Unlimited AI coaching with memory',
+      'Full Spiral Interruption',
+      'Unlimited Calm-Now',
+      'Dynamic pacing & intensity',
+      'Context-aware responses',
+      'Personalized regulation paths',
+      'Night-time mode',
+      'Human coaching access',
     ],
   },
   premium_annual: {
     name: 'Premium Annual',
     dailyAIChatLimit: Infinity,
+    dailySpiralLimit: Infinity,
+    dailyCalmNowLimit: Infinity,
     features: [
       'All Premium features',
-      '2 months free',
+      '4 months free',
       'Priority support',
     ],
   },
@@ -54,26 +63,52 @@ export interface SubscriptionStatus {
 export const PRICING = {
   monthly: {
     priceId: 'price_1SmanRRHrxzpkxJHpkJEAyt7',
-    amount: 9.99,
+    amount: 7.99,
+    standardAmount: 9.99,
     currency: 'GBP',
-    interval: 'month',
+    interval: 'month' as const,
   },
   annual: {
     priceId: 'price_1SsZxjRHrxzpkxJHUswlvBHP',
-    amount: 79.99,
+    amount: 63.99,
     currency: 'GBP',
-    interval: 'year',
-    savings: '2 months free',
+    interval: 'year' as const,
+    savings: '4 months free',
   },
 } as const;
 
-export function canUseAIChat(tier: SubscriptionTier, currentUsage: number): boolean {
-  const limit = SUBSCRIPTION_TIERS[tier].dailyAIChatLimit;
+export type FeatureType = 'ai_chat' | 'spiral' | 'calm_now';
+
+export function getFeatureLimit(tier: SubscriptionTier, feature: FeatureType): number {
+  const tierConfig = SUBSCRIPTION_TIERS[tier];
+  switch (feature) {
+    case 'ai_chat':
+      return tierConfig.dailyAIChatLimit;
+    case 'spiral':
+      return tierConfig.dailySpiralLimit;
+    case 'calm_now':
+      return tierConfig.dailyCalmNowLimit;
+    default:
+      return 0;
+  }
+}
+
+export function canUseFeature(tier: SubscriptionTier, feature: FeatureType, currentUsage: number): boolean {
+  const limit = getFeatureLimit(tier, feature);
   return currentUsage < limit;
 }
 
-export function getRemainingAIChatMessages(tier: SubscriptionTier, currentUsage: number): number | 'unlimited' {
-  const limit = SUBSCRIPTION_TIERS[tier].dailyAIChatLimit;
+export function getRemainingUses(tier: SubscriptionTier, feature: FeatureType, currentUsage: number): number | 'unlimited' {
+  const limit = getFeatureLimit(tier, feature);
   if (limit === Infinity) return 'unlimited';
   return Math.max(0, limit - currentUsage);
+}
+
+// Legacy functions for backward compatibility
+export function canUseAIChat(tier: SubscriptionTier, currentUsage: number): boolean {
+  return canUseFeature(tier, 'ai_chat', currentUsage);
+}
+
+export function getRemainingAIChatMessages(tier: SubscriptionTier, currentUsage: number): number | 'unlimited' {
+  return getRemainingUses(tier, 'ai_chat', currentUsage);
 }
