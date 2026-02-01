@@ -1,242 +1,196 @@
 
-# Plan: Complete Spiral & Subscription Overhaul with UX Improvements
+# Plan: Navigation Improvements, Subscription Page & Stripe Fixes
 
 ## Overview
 
-This plan addresses all requested changes:
-1. **Reduce spiral pause** from 12 seconds to 5 seconds
-2. **Restructure subscription tiers** with new free/premium split
-3. **Add back buttons** in every section
-4. **Add logout button** visibility
-5. **Subscription menu** instead of direct Stripe redirect
-6. **Fix Stripe loading** issues
-7. **Make screens scrollable**
-8. **Restructure "I'm Spiraling"** as a proper emergency state machine
+This plan implements three key improvements:
+1. **Add back buttons** to all sections for consistent navigation
+2. **Create subscription management page** with usage statistics
+3. **Fix Stripe checkout loading** with timeout handling and error states
 
 ---
 
-## 1. Reduce Spiral Pause Time
+## 1. Create Reusable BackButton Component
 
-**File: `src/components/emergency/spiral/DecelerationScreen.tsx`**
-
-Change line 9:
-```typescript
-const DELAY_SECONDS = 5;  // Was 12
-```
-
----
-
-## 2. Restructure Subscription Tiers & Pricing
-
-**File: `src/lib/subscription.ts`**
-
-| Free Tier | Premium Tier (£7.99/£9.99) |
-|-----------|---------------------------|
-| 1 AI check-in/day (no memory) | Unlimited AI with memory |
-| Limited Spiral (2/day) | Full Spiral Interruption |
-| Limited Calm-Now (2/day) | Unlimited Calm-Now |
-| Basic grounding | Personalized regulation |
-| Read-only content | Context-aware responses |
-| Breath pacing | Night-time mode |
-
-**Pricing Update:**
-- Monthly: £7.99 (early bird) / £9.99 (standard)
-- Annual: £63.99 (4 months free)
-
----
-
-## 3. Database Table for Usage Tracking
-
-**New Table: `daily_feature_usage`**
-
-```sql
-CREATE TABLE daily_feature_usage (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
-  feature TEXT NOT NULL,
-  usage_count INTEGER DEFAULT 0,
-  date DATE DEFAULT CURRENT_DATE,
-  UNIQUE(user_id, feature, date)
-);
-
--- RLS Policy
-ALTER TABLE daily_feature_usage ENABLE ROW LEVEL SECURITY;
-
-CREATE POLICY "Users can manage own feature usage"
-ON daily_feature_usage FOR ALL
-USING (auth.uid() = user_id)
-WITH CHECK (auth.uid() = user_id);
-```
-
----
-
-## 4. New Hook: `useFeatureUsage.ts`
-
-Tracks daily limits for spiral and calm-now features:
-- `checkCanUse()` - returns true/false
-- `incrementUsage()` - records usage
-- `remaining` - shows count left
-
----
-
-## 5. Back Button in Every Section
-
-**Files to update:**
-- Add consistent back navigation using `useNavigate()` from react-router
-- Create a reusable `BackButton` component
-- Add to: Profile, Settings, Tracks detail, Check-in, Get Help sub-pages
-
-**New Component: `src/components/ui/BackButton.tsx`**
-```typescript
-// Simple back navigation component with consistent styling
-```
-
----
-
-## 6. Logout Button Improvements
-
-**File: `src/components/dashboard/DashboardHeader.tsx`**
-
-Make logout button always visible (remove `hidden md:flex`):
-```typescript
-<Button 
-  variant="ghost" 
-  size="icon" 
-  onClick={onSignOut} 
-  aria-label="Sign out"
->
-  <LogOut className="h-5 w-5" />
-</Button>
-```
-
----
-
-## 7. Subscription Menu (Not Direct Stripe)
-
-**New Component: `src/components/subscription/SubscriptionMenu.tsx`**
-
-Instead of redirecting to Stripe immediately, show a menu with:
-- Current subscription status
-- Usage statistics (AI chats, spiral uses remaining)
-- Upgrade options with pricing
-- Manage subscription button (for existing subscribers)
-
-**Implementation:**
-- Create a dedicated `/subscription` page
-- Add menu item in navigation
-- Show subscription status, usage limits, upgrade prompts
-
----
-
-## 8. Fix Stripe Loading Issues
-
-**Improvements to checkout flow:**
-
-1. **Add timeout handling** in `create-checkout` edge function
-2. **Better error states** in `SubscriptionCard.tsx`
-3. **Retry logic** with exponential backoff
-4. **Loading spinner with timeout message**
-
-**File: `src/hooks/useSubscription.ts`**
-- Add timeout detection (60s)
-- Show user-friendly error if Stripe doesn't load
-- Add fallback contact support option
-
----
-
-## 9. Make All Screens Scrollable
-
-**Update layout containers** across all pages:
+### New File: `src/components/ui/BackButton.tsx`
 
 ```typescript
-// Standard scrollable container pattern
-<div className="min-h-screen overflow-y-auto pb-28">
-  {/* Content */}
-</div>
+// Reusable back button with consistent styling
+// Props: to (destination), label (optional)
+// Uses react-router-dom useNavigate for -1 fallback
 ```
 
-**Files to update:**
-- All page components in `src/pages/`
-- Modal content areas
-- Settings panels
+**Features:**
+- Takes optional `to` prop for explicit destination
+- Falls back to `navigate(-1)` if no destination
+- Consistent ghost button styling
+- Mobile-responsive (icon only on small screens)
 
 ---
 
-## 10. Restructure "I'm Spiraling" - Emergency State Machine
+## 2. Improve DashboardHeader with Always-Visible Logout
 
-### Current Flow vs New Flow
+### File: `src/components/dashboard/DashboardHeader.tsx`
 
-| Current | New (State Machine) |
-|---------|---------------------|
-| Containment → Deceleration → Orientation → Support → Stabilization | Autopilot → Loop Interruption → Co-Regulation → Containment |
+**Changes:**
+- Remove `hidden md:flex` from logout button
+- Add subscription link to navigation
+- Ensure logout is always accessible
 
-### STATE 1: AUTOPILOT MODE (0-90 seconds)
+```typescript
+// Before
+<Button className="hidden md:flex" ...>
 
-**Purpose:** Interrupt the nervous system loop
+// After  
+<Button ...>
+```
 
-**UI Changes:**
-- Dark/neutral background fade
-- No scrolling
-- One instruction at a time
-- Large single-tap interactions only
+---
 
-**Flow:**
-1. "You're safe. I've got you." (with haptic)
-2. Breathing module with visual pulse (4s in / 6s out)
-3. Simple grounding cue: "Press your feet into the floor"
+## 3. Create Subscription Management Page
 
-### STATE 2: LOOP INTERRUPTION (90s-3min)
+### New File: `src/pages/Subscription.tsx`
 
-**Purpose:** Stop mental replay without overload
+A dedicated page showing:
 
-**UI:**
-- One question per screen
-- Binary/constrained answers only
+**Current Status Section:**
+- Subscription tier (Free/Premium)
+- Trial status with days remaining
+- Renewal date (for subscribers)
 
-**Questions:**
-- "What's strongest right now?" → Fear / Sadness / Numbness
-- "Where is this coming from?" → Past / Present / Future
+**Usage Statistics Section:**
+- AI Chat: X/1 used today (free) or "Unlimited"
+- Spiral Interruption: X/2 used today
+- Calm-Now: X/2 used today
+- Visual progress bars
 
-**System mirrors back:** "Okay. Fear + future thoughts. That combination is brutal."
+**Upgrade Options:**
+- Monthly plan card (£7.99)
+- Annual plan card (£63.99 - 4 months free)
+- Feature comparison table
 
-### STATE 3: CO-REGULATION (3-7min)
+**For Subscribers:**
+- Manage Subscription button (Stripe portal)
+- Cancel subscription option
 
-**Purpose:** Replace isolation with presence
+### Route Addition: `src/App.tsx`
 
-**Tone rules:**
-- Calm, certain, non-judgmental
-- No reassurance clichés
-- No problem-solving
+```typescript
+const Subscription = lazy(() => import("./pages/Subscription"));
+// Add route: { path: "/subscription", element: <Subscription /> }
+```
 
-**Examples:**
-- "You don't need to solve anything tonight."
-- "This feels unbearable right now. That doesn't mean it always will."
+---
 
-### STATE 4: CONTAINMENT (Optional)
+## 4. Fix Stripe Checkout Loading Issues
 
-**Purpose:** One anchor, not homework
+### File: `src/hooks/useSubscription.ts`
 
-**Options (choose ONE):**
-- "Stay here with me for 2 more minutes"
-- "Write one sentence and stop"
-- "Save this feeling and rest"
+**Add timeout handling:**
 
-### Data Logging (Silent)
+```typescript
+const CHECKOUT_TIMEOUT = 30000; // 30 seconds
 
-Store:
-- Time of spiral
-- Duration
-- Emotional category
-- Trigger type
-- Key words used
+const createCheckout = useCallback(async (priceType) => {
+  const newWindow = window.open('about:blank', '_blank');
+  
+  // Create abort controller for timeout
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => {
+    controller.abort();
+  }, CHECKOUT_TIMEOUT);
 
-### Hard Rules
+  try {
+    const { data, error } = await supabase.functions.invoke('create-checkout', {
+      body: { priceType },
+      headers: { Authorization: `Bearer ${session.access_token}` },
+    });
 
-- No long text during spirals
-- No "why do you feel this way?"
-- No motivational language
-- No therapy jargon
-- No multiple options at once
+    clearTimeout(timeoutId);
+
+    if (error) {
+      newWindow?.close();
+      throw error;
+    }
+    
+    if (data?.url && newWindow) {
+      newWindow.location.href = data.url;
+    }
+    
+    return { success: true };
+  } catch (err) {
+    clearTimeout(timeoutId);
+    newWindow?.close();
+    
+    // Return structured error for UI handling
+    return { 
+      success: false, 
+      error: err.name === 'AbortError' 
+        ? 'Request timed out. Please try again.' 
+        : err.message 
+    };
+  }
+}, [session]);
+```
+
+### File: `src/components/subscription/SubscriptionCard.tsx`
+
+**Improvements:**
+- Add timeout state with user-friendly message
+- Show "Taking longer than expected..." after 10 seconds
+- Add retry button on timeout
+- Better error messages with contact support option
+
+```typescript
+const [timeoutWarning, setTimeoutWarning] = useState(false);
+
+// Show warning after 10 seconds of loading
+useEffect(() => {
+  if (checkoutLoading) {
+    const timer = setTimeout(() => setTimeoutWarning(true), 10000);
+    return () => clearTimeout(timer);
+  }
+  setTimeoutWarning(false);
+}, [checkoutLoading]);
+```
+
+---
+
+## 5. Update Edge Function Prices
+
+### File: `supabase/functions/create-checkout/index.ts`
+
+Update price IDs to match new £7.99/£63.99 pricing:
+
+```typescript
+const PRICES = {
+  monthly: "price_XXXXX",  // £7.99/month
+  annual: "price_XXXXX",   // £63.99/year
+};
+```
+
+*Note: Will need to create new prices in Stripe if they don't exist*
+
+---
+
+## 6. Add Back Buttons to All Pages
+
+### Pages requiring back button additions:
+
+| Page | Current State | Target |
+|------|---------------|--------|
+| `Profile.tsx` | Has back to dashboard | ✓ Keep |
+| `CheckIn.tsx` | Logo links to dashboard | Add explicit back |
+| `GetHelp.tsx` | Has back button | ✓ Keep |
+| `Tracks.tsx` | TracksHeader has link | ✓ Keep |
+| `Circles.tsx` | Needs back button | Add |
+| `SkillLibrary.tsx` | Needs back button | Add |
+| `Assessment.tsx` | Needs back button | Add |
+| `SupportChat.tsx` | Needs back button | Add |
+| `Therapist.tsx` | Needs back button | Add |
+| `Enterprise.tsx` | Needs back button | Add |
+| `Moderator.tsx` | Needs back button | Add |
+| `Admin.tsx` | Needs back button | Add |
 
 ---
 
@@ -246,51 +200,52 @@ Store:
 
 | File | Purpose |
 |------|---------|
-| `src/hooks/useFeatureUsage.ts` | Track spiral/calm-now daily usage |
 | `src/components/ui/BackButton.tsx` | Reusable back navigation |
 | `src/pages/Subscription.tsx` | Subscription management page |
-| `src/components/emergency/spiral/AutopilotScreen.tsx` | New autopilot state |
-| `src/components/emergency/spiral/LoopInterruptionScreen.tsx` | New loop interruption state |
-| `src/components/emergency/spiral/CoRegulationScreen.tsx` | New co-regulation state |
 
 ### Files to Modify
 
 | File | Changes |
 |------|---------|
-| `DecelerationScreen.tsx` | Change 12s → 5s |
-| `src/lib/subscription.ts` | New tiers, pricing, limits |
-| `SpiralInterruptionModal.tsx` | New state machine flow |
-| `CalmNowModal.tsx` | Add usage limit checks |
-| `SubscriptionCard.tsx` | New features, pricing display |
-| `DashboardHeader.tsx` | Always-visible logout |
-| `useSubscription.ts` | Fix loading, add timeout |
-| All page files | Add scrollable containers |
-
-### Database Changes
-
-| Change | Purpose |
-|--------|---------|
-| New `daily_feature_usage` table | Track spiral/calm-now usage |
+| `src/App.tsx` | Add `/subscription` route |
+| `src/hooks/useSubscription.ts` | Add timeout handling |
+| `src/components/subscription/SubscriptionCard.tsx` | Better loading/error states |
+| `src/components/dashboard/DashboardHeader.tsx` | Always-visible logout |
+| `src/components/dashboard/DashboardNav.tsx` | Add subscription link |
+| `supabase/functions/create-checkout/index.ts` | Update price IDs |
+| Multiple page files | Add BackButton component |
 
 ---
 
-## User Experience Summary
+## User Experience
 
-### Free User Journey
-1. Uses Spiral Interruption → Works (1st use)
-2. Uses it again → Works (2nd use)
-3. Tries 3rd time → "You've reached today's limit. Upgrade for unlimited support."
+### Navigation Flow
+1. User can always go back from any page
+2. Logout button visible on all screen sizes
+3. Clear path to subscription management
 
-### Premium User Journey
-- Unlimited everything
-- AI remembers patterns
-- Full state-machine spiral experience
-- Context-aware, personalized responses
+### Subscription Page Flow
+1. User clicks "Subscription" in nav or profile
+2. Sees current status and usage statistics
+3. Can upgrade (shows plans) or manage (Stripe portal)
+4. Clear feedback on actions
 
-### "I'm Spiraling" New Feel
-- Immediate takeover (<300ms)
-- Dark, calm interface
-- One instruction at a time
-- No thinking required
-- App leads, user follows
-- Ends with gentle anchoring
+### Stripe Checkout Flow
+1. User clicks subscribe
+2. Button shows loading state
+3. After 10s, shows "Taking longer than expected..."
+4. After 30s, shows timeout error with retry option
+5. On success, redirects to Stripe checkout
+
+---
+
+## Implementation Order
+
+1. Create `BackButton.tsx` component
+2. Update `DashboardHeader.tsx` for logout visibility
+3. Create `Subscription.tsx` page
+4. Add route to `App.tsx`
+5. Update `useSubscription.ts` with timeout handling
+6. Update `SubscriptionCard.tsx` with better states
+7. Add back buttons to all pages
+8. Update edge function prices (if needed)
