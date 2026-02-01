@@ -2,16 +2,24 @@
   "plans": {
     "free": "Free",
     "premium": "Premium",
-    "professional": "Professional"
+    "premiumAnnual": "Premium Annual"
   },
   "features": {
-    "basicCheckins": "Basic Check-ins",
-    "limitedTracks": "Limited Tracks",
-    "unlimitedTracks": "Unlimited Tracks",
-    "allCircles": "All Peer Circles",
+    "basicCheckins": "1 AI check-in/day",
+    "basicGrounding": "Basic grounding exercises",
+    "breathPacing": "Breath pacing",
+    "readOnlyContent": "Read-only support content",
+    "limitedSpiral": "Limited Spiral Interruption (2/day)",
+    "limitedCalmNow": "Limited Calm-Now (2/day)",
+    "unlimitedAI": "Unlimited AI coaching with memory",
+    "fullSpiral": "Full Spiral Interruption",
+    "unlimitedCalmNow": "Unlimited Calm-Now",
+    "personalizedRegulation": "Personalized regulation paths",
+    "contextAware": "Context-aware responses",
+    "nightMode": "Night-time mode",
+    "humanCoaching": "Human coaching access",
     "prioritySupport": "Priority Support",
-    "advancedInsights": "Advanced AI Insights",
-    "noAds": "No Advertisements"
+    "fourMonthsFree": "4 months free"
   },
   "trial": {
     "title": "Premium Trial",
@@ -29,7 +37,8 @@
     "perMonth": "/month",
     "perYear": "/year",
     "subscribe": "Subscribe",
-    "currentPlan": "Current Plan"
+    "currentPlan": "Current Plan",
+    "earlyBird": "Early bird price"
   },
   "gate": {
     "title": "Premium Feature",
@@ -39,9 +48,10 @@
   },
   "limit": {
     "title": "Usage Limit Reached",
-    "aiMessages": "You've used all your AI chat messages today",
-    "tracks": "Unlock more tracks with Premium",
-    "circles": "Join more circles with Premium"
+    "aiMessages": "You've used your AI check-in for today",
+    "spiral": "You've reached your daily spiral interruption limit",
+    "calmNow": "You've reached your daily Calm-Now limit",
+    "upgradePrompt": "Upgrade for unlimited access"
   },
   "manage": {
     "title": "Manage Subscription",
