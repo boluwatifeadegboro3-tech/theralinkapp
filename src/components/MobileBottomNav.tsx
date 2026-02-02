@@ -55,7 +55,7 @@ export function MobileBottomNav() {
 
   return (
     <nav 
-      className="fixed bottom-0 left-0 right-0 z-50 bg-card/95 backdrop-blur-sm border-t border-border safe-area-pb"
+      className="bg-card/95 backdrop-blur-sm border-t border-border mt-auto"
       aria-label="Main navigation"
       role="navigation"
     >

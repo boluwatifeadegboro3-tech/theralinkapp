@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { render, screen, fireEvent } from "@/test/test-utils";
+import { render, screen } from "@/test/test-utils";
 import { DashboardHeader } from "../DashboardHeader";
 
 // Mock the child components
@@ -12,8 +12,8 @@ vi.mock("@/components/notifications", () => ({
 }));
 
 vi.mock("../DashboardNav", () => ({
-  DashboardNav: ({ userRole, hasOrganization }: { userRole: string | null; hasOrganization: boolean }) => (
-    <nav data-testid="dashboard-nav" data-role={userRole} data-org={hasOrganization}>
+  DashboardNav: ({ hasOrganization }: { hasOrganization: boolean }) => (
+    <nav data-testid="dashboard-nav" data-org={hasOrganization}>
       Nav
     </nav>
   ),
@@ -44,7 +44,6 @@ describe("DashboardHeader", () => {
     );
     
     const nav = screen.getByTestId("dashboard-nav");
-    expect(nav).toHaveAttribute("data-role", "admin");
     expect(nav).toHaveAttribute("data-org", "true");
   });
 

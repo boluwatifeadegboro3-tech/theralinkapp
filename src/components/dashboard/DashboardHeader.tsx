@@ -1,8 +1,16 @@
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import { ChevronDown, Book, Users, Shield, Stethoscope, Building2, UserPlus, Search } from 'lucide-react';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { LanguageSelector } from '@/components/LanguageSelector';
 import { MessageNotificationBell } from '@/components/notifications';
 import { DashboardNav } from './DashboardNav';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 
 interface DashboardHeaderProps {
   userRole: string | null;
@@ -11,6 +19,9 @@ interface DashboardHeaderProps {
 }
 
 export function DashboardHeader({ userRole, hasOrganization, onSignOut }: DashboardHeaderProps) {
+  const { t } = useTranslation('common');
+  const hasConsoleAccess = userRole === 'therapist' || userRole === 'moderator' || userRole === 'admin';
+
   return (
     <header 
       className="border-b border-border bg-card/50 backdrop-blur-sm z-40"
@@ -26,12 +37,93 @@ export function DashboardHeader({ userRole, hasOrganization, onSignOut }: Dashbo
           <span className="text-lg md:text-xl font-bold text-foreground" aria-hidden="true">THERALINK</span>
         </Link>
         
-        <DashboardNav userRole={userRole} hasOrganization={hasOrganization} />
+        <DashboardNav hasOrganization={hasOrganization} />
         
-        <div className="flex items-center gap-2" role="group" aria-label="User actions">
-          <div className="hidden md:block">
-            <LanguageSelector />
-          </div>
+        <div className="hidden md:flex items-center gap-2" role="group" aria-label="User actions">
+          {/* Resources Dropdown */}
+          <DropdownMenu>
+            <DropdownMenuTrigger className="flex items-center gap-1 text-sm text-muted-foreground hover:text-primary transition-colors focus:outline-none px-3 py-2">
+              {t('nav.resources')}
+              <ChevronDown className="h-3.5 w-3.5" />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="min-w-[200px] bg-popover border border-border shadow-lg">
+              <DropdownMenuItem asChild>
+                <Link to="/therapists" className="flex items-center gap-2 cursor-pointer">
+                  <Search className="h-4 w-4" />
+                  {t('nav.findTherapist')}
+                </Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild>
+                <Link to="/circles" className="flex items-center gap-2 cursor-pointer">
+                  <Users className="h-4 w-4" />
+                  {t('nav.circles')}
+                </Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild>
+                <Link to="/become-therapist" className="flex items-center gap-2 cursor-pointer">
+                  <UserPlus className="h-4 w-4" />
+                  {t('nav.applyTherapist')}
+                </Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild>
+                <Link to="/tracks" className="flex items-center gap-2 cursor-pointer">
+                  <Book className="h-4 w-4" />
+                  {t('nav.tracks')}
+                </Link>
+              </DropdownMenuItem>
+              {!hasOrganization && (
+                <DropdownMenuItem asChild>
+                  <Link to="/enterprise" className="flex items-center gap-2 cursor-pointer">
+                    <Building2 className="h-4 w-4" />
+                    {t('nav.enterprise')}
+                  </Link>
+                </DropdownMenuItem>
+              )}
+            </DropdownMenuContent>
+          </DropdownMenu>
+
+          {/* Console Dropdown (role-gated) */}
+          {hasConsoleAccess && (
+            <DropdownMenu>
+              <DropdownMenuTrigger className="flex items-center gap-1 text-sm text-muted-foreground hover:text-primary transition-colors focus:outline-none px-3 py-2">
+                {t('nav.console')}
+                <ChevronDown className="h-3.5 w-3.5" />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="min-w-[180px] bg-popover border border-border shadow-lg">
+                {(userRole === 'therapist' || userRole === 'admin') && (
+                  <DropdownMenuItem asChild>
+                    <Link to="/therapist" className="flex items-center gap-2 cursor-pointer">
+                      <Stethoscope className="h-4 w-4" />
+                      {t('nav.therapistPortal')}
+                    </Link>
+                  </DropdownMenuItem>
+                )}
+                {(userRole === 'moderator' || userRole === 'admin') && (
+                  <DropdownMenuItem asChild>
+                    <Link to="/moderator" className="flex items-center gap-2 cursor-pointer">
+                      <Shield className="h-4 w-4" />
+                      {t('nav.moderation')}
+                    </Link>
+                  </DropdownMenuItem>
+                )}
+                {userRole === 'admin' && (
+                  <DropdownMenuItem asChild>
+                    <Link to="/admin" className="flex items-center gap-2 cursor-pointer">
+                      <Shield className="h-4 w-4" />
+                      {t('nav.admin')}
+                    </Link>
+                  </DropdownMenuItem>
+                )}
+              </DropdownMenuContent>
+            </DropdownMenu>
+          )}
+
+          <LanguageSelector />
+          <MessageNotificationBell />
+        </div>
+
+        {/* Mobile: Only show notification bell */}
+        <div className="flex md:hidden items-center gap-2">
           <MessageNotificationBell />
         </div>
       </div>
