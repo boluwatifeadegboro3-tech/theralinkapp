@@ -12,10 +12,10 @@ const logStep = (step: string, details?: Record<string, unknown>) => {
   console.log(`[CREATE-CHECKOUT] ${step}${detailsStr}`);
 };
 
-// Price configuration
+// Price configuration - Updated to correct £7.99/£63.99 prices
 const PRICES = {
-  monthly: "price_1SmanRRHrxzpkxJHpkJEAyt7",      // £9.99/month
-  annual: "price_1SsZxjRHrxzpkxJHUswlvBHP",       // £79.99/year
+  monthly: "price_1SvphbRHrxzpkxJHatqLby77",      // £7.99/month
+  annual: "price_1SvphcRHrxzpkxJHd4zQeFRG",       // £63.99/year
 };
 
 serve(async (req) => {
