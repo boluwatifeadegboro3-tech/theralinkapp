@@ -42,7 +42,7 @@ export function DashboardHeader({ userRole, hasOrganization, onSignOut }: Dashbo
         <div className="hidden md:flex items-center gap-2" role="group" aria-label="User actions">
           {/* Resources Dropdown */}
           <DropdownMenu>
-            <DropdownMenuTrigger className="flex items-center gap-1 text-sm text-muted-foreground hover:text-primary transition-colors focus:outline-none px-3 py-2">
+            <DropdownMenuTrigger className="flex items-center gap-1 text-sm font-medium text-foreground hover:text-primary transition-colors focus:outline-none px-3 py-2 rounded-md hover:bg-accent">
               {t('nav.resources')}
               <ChevronDown className="h-3.5 w-3.5" />
             </DropdownMenuTrigger>
@@ -85,7 +85,7 @@ export function DashboardHeader({ userRole, hasOrganization, onSignOut }: Dashbo
           {/* Console Dropdown (role-gated) */}
           {hasConsoleAccess && (
             <DropdownMenu>
-              <DropdownMenuTrigger className="flex items-center gap-1 text-sm text-muted-foreground hover:text-primary transition-colors focus:outline-none px-3 py-2">
+              <DropdownMenuTrigger className="flex items-center gap-1 text-sm font-medium text-foreground hover:text-primary transition-colors focus:outline-none px-3 py-2 rounded-md hover:bg-accent">
                 {t('nav.console')}
                 <ChevronDown className="h-3.5 w-3.5" />
               </DropdownMenuTrigger>

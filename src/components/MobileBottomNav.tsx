@@ -1,3 +1,4 @@
+import { useState, useEffect } from 'react';
 import { NavLink } from 'react-router-dom';
 import { Home, CheckCircle2, Sparkles, AlertTriangle, User, Stethoscope, Shield, Building2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -23,6 +24,30 @@ export function MobileBottomNav() {
   const isMobile = useIsMobile();
   const { userRole, profile, loading } = useAuth();
   const { t } = useTranslation('common');
+  const [isVisible, setIsVisible] = useState(true);
+  const [lastScrollY, setLastScrollY] = useState(0);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      const maxScroll = document.body.scrollHeight - window.innerHeight;
+      
+      // Always show at bottom of page
+      if (currentScrollY >= maxScroll - 10) {
+        setIsVisible(true);
+      } 
+      // Hide when scrolling down, show when scrolling up
+      else if (currentScrollY > lastScrollY && currentScrollY > 50) {
+        setIsVisible(false);
+      } else {
+        setIsVisible(true);
+      }
+      setLastScrollY(currentScrollY);
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [lastScrollY]);
 
   // Wait for auth to fully load before determining nav items
   if (!isMobile || loading) return null;
@@ -55,7 +80,9 @@ export function MobileBottomNav() {
 
   return (
     <nav 
-      className="bg-card/95 backdrop-blur-sm border-t border-border mt-auto"
+      className={`fixed bottom-0 left-0 right-0 z-50 bg-card/95 backdrop-blur-sm border-t border-border transition-transform duration-300 ${
+        isVisible ? 'translate-y-0' : 'translate-y-full'
+      }`}
       aria-label="Main navigation"
       role="navigation"
     >
