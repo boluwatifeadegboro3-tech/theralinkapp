@@ -1,62 +1,75 @@
 
-# Plan: Move Resources/Console to Header & Make Footer Non-Sticky
+# Plan: Restore Sticky Footer with Hide-on-Scroll & Fix Dropdown Visibility
 
-## Summary of Changes
+## Issues Identified
 
-1. **Move Resources and Console dropdowns** to the header's right side (next to notification bell and language selector)
-2. **Remove sticky positioning from mobile bottom nav** - it will scroll with the page content
-
----
-
-## 1. Restructure Dashboard Header
-
-**File:** `src/components/dashboard/DashboardHeader.tsx`
-
-Move the Resources and Console dropdowns from `DashboardNav` into the header's right section, alongside the notification bell.
-
-**New layout:**
-```
-Logo | THERALINK          [Circles] [Skills] [Get Help]     Resources ▼ | Console ▼ | 🌐 | 🔔
-```
-
-Changes:
-- Import dropdown components and icons
-- Add Resources dropdown next to LanguageSelector
-- Add Console dropdown (role-gated) next to Resources
-- Keep LanguageSelector and MessageNotificationBell at the end
+1. **Mobile Footer**: Currently scrolls with page - needs to be sticky but hide while scrolling
+2. **Dropdowns**: May have visibility issues due to text color or z-index conflicts
 
 ---
 
-## 2. Simplify Dashboard Nav
-
-**File:** `src/components/dashboard/DashboardNav.tsx`
-
-Remove the Resources and Console dropdowns from this component since they're moving to the header.
-
-**Keep only:**
-- Circles (direct link)
-- Skills (direct link)
-- Get Help (direct link)
-- Enterprise (direct link, for org members only)
-
----
-
-## 3. Make Mobile Bottom Nav Non-Sticky
+## 1. Restore Sticky Mobile Footer with Hide-on-Scroll
 
 **File:** `src/components/MobileBottomNav.tsx`
 
-Remove fixed positioning so it scrolls with page content.
+Create a new hook or add scroll logic to:
+- Restore `fixed bottom-0` positioning
+- Track scroll direction
+- Hide nav when scrolling down
+- Show nav when scrolling up or at bottom of page
 
-**Change:**
+**Implementation:**
 ```typescript
-// Before
-className="fixed bottom-0 left-0 right-0 z-50 bg-card/95 backdrop-blur-sm border-t border-border safe-area-pb"
+// Add useState and useEffect for scroll tracking
+const [isVisible, setIsVisible] = useState(true);
+const [lastScrollY, setLastScrollY] = useState(0);
 
-// After
-className="bg-card/95 backdrop-blur-sm border-t border-border mt-auto"
+useEffect(() => {
+  const handleScroll = () => {
+    const currentScrollY = window.scrollY;
+    const maxScroll = document.body.scrollHeight - window.innerHeight;
+    
+    // Always show at bottom of page
+    if (currentScrollY >= maxScroll - 10) {
+      setIsVisible(true);
+    } 
+    // Hide when scrolling down, show when scrolling up
+    else if (currentScrollY > lastScrollY && currentScrollY > 50) {
+      setIsVisible(false);
+    } else {
+      setIsVisible(true);
+    }
+    setLastScrollY(currentScrollY);
+  };
+
+  window.addEventListener('scroll', handleScroll, { passive: true });
+  return () => window.removeEventListener('scroll', handleScroll);
+}, [lastScrollY]);
+
+// Update nav className
+className={`fixed bottom-0 left-0 right-0 z-50 bg-card/95 backdrop-blur-sm border-t border-border safe-area-pb transition-transform duration-300 ${
+  isVisible ? 'translate-y-0' : 'translate-y-full'
+}`}
 ```
 
-This will require pages to include the MobileBottomNav at the bottom of their scrollable content area.
+---
+
+## 2. Fix Dropdown Visibility
+
+**File:** `src/components/dashboard/DashboardHeader.tsx`
+
+The dropdowns are inside `hidden md:flex` which hides them on mobile (correct behavior). On desktop, the issue may be:
+- Text color too light (`text-muted-foreground`)
+- Need higher contrast or background for trigger
+
+**Changes:**
+- Add `bg-card/80` or border to dropdown triggers for better visibility
+- Ensure proper z-index stacking (`z-50` on dropdown content)
+
+```typescript
+// Update trigger styling for better visibility
+<DropdownMenuTrigger className="flex items-center gap-1 text-sm font-medium text-foreground hover:text-primary transition-colors focus:outline-none px-3 py-2 rounded-md hover:bg-accent">
+```
 
 ---
 
@@ -64,70 +77,29 @@ This will require pages to include the MobileBottomNav at the bottom of their sc
 
 | File | Changes |
 |------|---------|
-| `src/components/dashboard/DashboardHeader.tsx` | Add Resources and Console dropdowns to header right section |
-| `src/components/dashboard/DashboardNav.tsx` | Remove dropdowns, keep only direct links |
-| `src/components/MobileBottomNav.tsx` | Remove `fixed bottom-0` positioning |
+| `src/components/MobileBottomNav.tsx` | Restore fixed positioning + hide-on-scroll logic |
+| `src/components/dashboard/DashboardHeader.tsx` | Improve dropdown trigger visibility |
 
 ---
 
 ## Technical Details
 
-### DashboardHeader.tsx
-```typescript
-// Add imports for dropdown components and icons
-import { ChevronDown, Book, Users, Shield, Stethoscope, Building2, UserPlus, Search } from 'lucide-react';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+### MobileBottomNav Scroll Behavior
 
-// In the header's right section:
-<div className="flex items-center gap-2">
-  {/* Resources Dropdown */}
-  <DropdownMenu>
-    <DropdownMenuTrigger>Resources ▼</DropdownMenuTrigger>
-    <DropdownMenuContent>
-      {/* Find Therapist, Circles, Apply, Tracks, Enterprise */}
-    </DropdownMenuContent>
-  </DropdownMenu>
-  
-  {/* Console Dropdown (role-gated) */}
-  {hasConsoleAccess && (
-    <DropdownMenu>
-      <DropdownMenuTrigger>Console ▼</DropdownMenuTrigger>
-      <DropdownMenuContent>
-        {/* Therapist Portal, Moderation, Admin */}
-      </DropdownMenuContent>
-    </DropdownMenu>
-  )}
-  
-  <LanguageSelector />
-  <MessageNotificationBell />
-</div>
-```
+The footer will:
+1. Stay fixed at the bottom (restored)
+2. Hide with smooth slide-down animation when scrolling down
+3. Reappear when scrolling up
+4. Always show when reaching the bottom of the page (no more content to scroll)
 
-### DashboardNav.tsx (Simplified)
-```typescript
-// Only keep direct navigation links
-<nav className="hidden md:flex items-center gap-6">
-  <Link to="/circles">Circles</Link>
-  <Link to="/skill-library">Skills</Link>
-  <Link to="/get-help">Get Help</Link>
-  {hasOrganization && <Link to="/enterprise">Enterprise</Link>}
-</nav>
-```
+### Dropdown Trigger Improvements
 
-### MobileBottomNav.tsx
-```typescript
-// Remove fixed positioning
-<nav className="bg-card/95 backdrop-blur-sm border-t border-border mt-auto">
-  {/* ... nav items ... */}
-</nav>
-```
+Change text color from `text-muted-foreground` to `text-foreground` for better visibility, and add hover background for better UX feedback.
 
 ---
 
 ## Result After Implementation
 
-**Header:** Logo + Nav Links + Resources ▼ + Console ▼ + 🌐 + 🔔
+**Mobile Footer:** Sticky at bottom, hides while scrolling, reappears at page end
 
-**Mobile Footer:** Scrolls with page content (not sticky at bottom)
-
-**Navigation:** Clean separation - direct links in nav bar, dropdowns in header utilities area
+**Dropdowns:** More visible with stronger text color and hover states
