@@ -18,7 +18,39 @@ serve(async (req) => {
   }
 
   try {
-    const { message, history, userId } = await req.json();
+    // Authentication validation
+    const authHeader = req.headers.get('authorization');
+    if (!authHeader) {
+      return new Response(
+        JSON.stringify({ error: 'Unauthorized' }),
+        { status: 401, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+
+    const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
+    const supabaseAnonKey = Deno.env.get('SUPABASE_ANON_KEY')!;
+    const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
+    
+    // Create client with user's auth token for verification
+    const supabaseAuth = createClient(supabaseUrl, supabaseAnonKey, {
+      global: { headers: { Authorization: authHeader } }
+    });
+
+    // Verify JWT and get authenticated user
+    const token = authHeader.replace('Bearer ', '');
+    const { data: claimsData, error: claimsError } = await supabaseAuth.auth.getClaims(token);
+    
+    if (claimsError || !claimsData?.claims) {
+      console.error('Auth validation failed:', claimsError);
+      return new Response(
+        JSON.stringify({ error: 'Invalid token' }),
+        { status: 401, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+
+    const authenticatedUserId = claimsData.claims.sub as string;
+    
+    const { message, history } = await req.json();
 
     if (!message || typeof message !== 'string') {
       return new Response(
@@ -33,63 +65,59 @@ serve(async (req) => {
     // Build conversation history (last 10 messages for better context)
     const recentHistory = (history || []).slice(-10) as ChatMessage[];
 
-    // Fetch user context for personalization
+    // Fetch user context for personalization using service role (for database access)
     let userContext = "";
     let nickname = "";
     
-    if (userId) {
-      try {
-        const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
-        const supabaseKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
-        const supabase = createClient(supabaseUrl, supabaseKey);
-        
-        // Fetch user profile
-        const { data: profile } = await supabase
-          .from("profiles")
-          .select("nickname, onboarding_goals, country")
-          .eq("id", userId)
-          .single();
+    const supabase = createClient(supabaseUrl, supabaseServiceKey);
+    
+    try {
+      // Fetch user profile - only for the authenticated user
+      const { data: profile } = await supabase
+        .from("profiles")
+        .select("nickname, onboarding_goals, country")
+        .eq("id", authenticatedUserId)
+        .single();
 
-        if (profile?.nickname) {
-          nickname = profile.nickname;
-          userContext += `\nYou're talking to ${profile.nickname}. Use their name occasionally to make it feel personal.`;
-        }
-        
-        if (profile?.onboarding_goals && profile.onboarding_goals.length > 0) {
-          userContext += `\nThey're working on: ${profile.onboarding_goals.join(', ')}.`;
-        }
-
-        // Fetch recent check-in patterns for context
-        const { data: recentCheckIns } = await supabase
-          .from("check_ins")
-          .select("mood_int, stress_int, feeling_tags, created_at")
-          .eq("user_id", userId)
-          .order("created_at", { ascending: false })
-          .limit(5);
-
-        if (recentCheckIns && recentCheckIns.length > 0) {
-          const avgMood = recentCheckIns.reduce((sum, c) => sum + c.mood_int, 0) / recentCheckIns.length;
-          const avgStress = recentCheckIns.reduce((sum, c) => sum + c.stress_int, 0) / recentCheckIns.length;
-          
-          // Gather common feeling tags
-          const allTags = recentCheckIns.flatMap(c => c.feeling_tags || []);
-          const tagCounts: Record<string, number> = {};
-          allTags.forEach(tag => {
-            tagCounts[tag] = (tagCounts[tag] || 0) + 1;
-          });
-          const commonTags = Object.entries(tagCounts)
-            .sort((a, b) => b[1] - a[1])
-            .slice(0, 3)
-            .map(([tag]) => tag);
-          
-          userContext += `\nRecent patterns: Average mood ${avgMood.toFixed(1)}/10, stress ${avgStress.toFixed(1)}/10.`;
-          if (commonTags.length > 0) {
-            userContext += ` Common feelings: ${commonTags.join(', ')}.`;
-          }
-        }
-      } catch (e) {
-        console.error("Error fetching user context:", e);
+      if (profile?.nickname) {
+        nickname = profile.nickname;
+        userContext += `\nYou're talking to ${profile.nickname}. Use their name occasionally to make it feel personal.`;
       }
+      
+      if (profile?.onboarding_goals && profile.onboarding_goals.length > 0) {
+        userContext += `\nThey're working on: ${profile.onboarding_goals.join(', ')}.`;
+      }
+
+      // Fetch recent check-in patterns for context
+      const { data: recentCheckIns } = await supabase
+        .from("check_ins")
+        .select("mood_int, stress_int, feeling_tags, created_at")
+        .eq("user_id", authenticatedUserId)
+        .order("created_at", { ascending: false })
+        .limit(5);
+
+      if (recentCheckIns && recentCheckIns.length > 0) {
+        const avgMood = recentCheckIns.reduce((sum, c) => sum + c.mood_int, 0) / recentCheckIns.length;
+        const avgStress = recentCheckIns.reduce((sum, c) => sum + c.stress_int, 0) / recentCheckIns.length;
+        
+        // Gather common feeling tags
+        const allTags = recentCheckIns.flatMap(c => c.feeling_tags || []);
+        const tagCounts: Record<string, number> = {};
+        allTags.forEach(tag => {
+          tagCounts[tag] = (tagCounts[tag] || 0) + 1;
+        });
+        const commonTags = Object.entries(tagCounts)
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 3)
+          .map(([tag]) => tag);
+        
+        userContext += `\nRecent patterns: Average mood ${avgMood.toFixed(1)}/10, stress ${avgStress.toFixed(1)}/10.`;
+        if (commonTags.length > 0) {
+          userContext += ` Common feelings: ${commonTags.join(', ')}.`;
+        }
+      }
+    } catch (e) {
+      console.error("Error fetching user context:", e);
     }
 
     const systemPrompt = `You are a calm, supportive presence for ${nickname || 'someone'} who has just come out of an emotional spiral. Your role is to listen, validate, and gently support—not to solve problems or give advice.
