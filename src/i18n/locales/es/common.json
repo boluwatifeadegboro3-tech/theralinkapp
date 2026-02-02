@@ -22,7 +22,8 @@
     "back": "Atrás",
     "crisis": "Crisis",
     "resources": "Recursos",
-    "console": "Consola"
+    "console": "Consola",
+    "applyTherapist": "Solicitar ser Terapeuta"
   },
   "actions": {
     "save": "Guardar",

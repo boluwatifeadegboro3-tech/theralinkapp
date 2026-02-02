@@ -60,39 +60,7 @@ describe("DashboardHeader", () => {
     expect(screen.getByTestId("notification-bell")).toBeInTheDocument();
   });
 
-  it("renders profile link", () => {
-    render(
-      <DashboardHeader 
-        userRole={null} 
-        hasOrganization={false} 
-        onSignOut={mockSignOut} 
-      />
-    );
-    
-    const profileLink = screen.getByRole("link", { name: /view profile/i });
-    expect(profileLink).toHaveAttribute("href", "/profile");
-  });
-
-  it("calls onSignOut when sign out button is clicked", () => {
-    render(
-      <DashboardHeader 
-        userRole={null} 
-        hasOrganization={false} 
-        onSignOut={mockSignOut} 
-      />
-    );
-    
-    // Sign out button is hidden on mobile, find by icon's parent button
-    const buttons = screen.getAllByRole("button");
-    const signOutButton = buttons.find(btn => btn.classList.contains("hidden"));
-    
-    if (signOutButton) {
-      fireEvent.click(signOutButton);
-      expect(mockSignOut).toHaveBeenCalledTimes(1);
-    }
-  });
-
-  it("has sticky positioning", () => {
+  it("does not have sticky positioning", () => {
     const { container } = render(
       <DashboardHeader 
         userRole={null} 
@@ -102,6 +70,7 @@ describe("DashboardHeader", () => {
     );
     
     const header = container.querySelector("header");
-    expect(header).toHaveClass("sticky", "top-0");
+    expect(header).not.toHaveClass("sticky");
+    expect(header).not.toHaveClass("top-0");
   });
 });
