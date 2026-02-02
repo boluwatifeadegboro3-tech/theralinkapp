@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CreditCard, Receipt, ArrowUpRight, Users, Calendar, Loader2 } from 'lucide-react';
+import { CreditCard, Receipt, ArrowUpRight, Users, Calendar, Loader2, Mail } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
@@ -303,6 +303,28 @@ export function OrgBillingTab({ license, isAdmin, organizationId }: OrgBillingTa
                   'Upgrade Now'
                 )}
               </Button>
+            </div>
+          </CardContent>
+        </Card>
+      )}
+
+      {/* Contact option for large organizations */}
+      {!isFreeLicense && license.seat_count >= 250 && (
+        <Card className="border-primary/20 bg-primary/5">
+          <CardContent className="p-6">
+            <div className="flex items-center justify-between flex-wrap gap-4">
+              <div>
+                <p className="font-medium">Need more than {license.seat_count} seats?</p>
+                <p className="text-sm text-muted-foreground">
+                  Contact our enterprise team for custom pricing and solutions
+                </p>
+              </div>
+              <a href="mailto:enterprise@theralink.app?subject=Enterprise Seat Upgrade Request">
+                <Button variant="outline">
+                  <Mail className="w-4 h-4 mr-2" />
+                  Contact Us
+                </Button>
+              </a>
             </div>
           </CardContent>
         </Card>

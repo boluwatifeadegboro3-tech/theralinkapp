@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { useNavigate, Link, useSearchParams } from 'react-router-dom';
-import { Building2, ArrowRight, ArrowLeft, Check, CreditCard, Loader2, Shield } from 'lucide-react';
+import { Building2, ArrowRight, ArrowLeft, Check, CreditCard, Loader2, Shield, Mail } from 'lucide-react';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -20,17 +20,18 @@ const ORGANIZATION_TYPES = [
   { value: 'government', label: 'Government Agency' },
 ];
 
-const SEAT_OPTIONS: Array<{ value: number | 'custom'; label: string; price: number | null }> = [
+const SEAT_OPTIONS: Array<{ value: number | 'custom' | 'contact'; label: string; price: number | null }> = [
   { value: 10, label: '10 seats', price: 99 },
   { value: 25, label: '25 seats', price: 199 },
   { value: 50, label: '50 seats', price: 349 },
   { value: 100, label: '100 seats', price: 599 },
   { value: 250, label: '250 seats', price: 1299 },
-  { value: 'custom', label: 'Custom', price: null },
+  { value: 'custom', label: 'Custom (300+)', price: null },
+  { value: 'contact', label: 'Need more? Contact us', price: null },
 ];
 
 const MIN_CUSTOM_SEATS = 300;
-const MAX_CUSTOM_SEATS = 1000;
+const MAX_CUSTOM_SEATS = 10000; // Increased max for flexibility
 const PER_SEAT_RATE = 5.5; // £5.50 per seat
 
 const calculateCustomPrice = (seats: number) => Math.ceil(seats * PER_SEAT_RATE);
@@ -45,7 +46,7 @@ export default function EnterpriseSetup() {
   const [step, setStep] = useState(1);
   const [orgName, setOrgName] = useState('');
   const [orgType, setOrgType] = useState('');
-  const [seatCount, setSeatCount] = useState<number | 'custom'>(10);
+  const [seatCount, setSeatCount] = useState<number | 'custom' | 'contact'>(10);
   const [customSeatCount, setCustomSeatCount] = useState(MIN_CUSTOM_SEATS);
   const [inviteCode, setInviteCode] = useState('');
   const [loading, setLoading] = useState(false);
@@ -536,12 +537,35 @@ export default function EnterpriseSetup() {
                     </div>
                   </div>
                   <p className="text-xs text-muted-foreground">
-                    {MIN_CUSTOM_SEATS} - {MAX_CUSTOM_SEATS} seats available • £{PER_SEAT_RATE.toFixed(2)}/seat/month
+                    Enter any number of seats • £{PER_SEAT_RATE.toFixed(2)}/seat/month
                   </p>
                 </div>
               )}
 
-              {!isAdmin && seatCount !== 'custom' && (
+              {/* Contact option for enterprise inquiries */}
+              {seatCount === 'contact' && (
+                <Card className="border-primary/20 bg-primary/5">
+                  <CardContent className="p-6 space-y-4">
+                    <p className="text-foreground">
+                      Need a customized enterprise solution or have special requirements?
+                    </p>
+                    <a 
+                      href="mailto:enterprise@theralink.app?subject=Custom Enterprise Inquiry"
+                      className="block"
+                    >
+                      <Button variant="hero" className="w-full">
+                        <Mail className="h-4 w-4 mr-2" />
+                        Contact TheraLink Team
+                      </Button>
+                    </a>
+                    <p className="text-sm text-muted-foreground text-center">
+                      We'll get back to you within 24 hours
+                    </p>
+                  </CardContent>
+                </Card>
+              )}
+
+              {!isAdmin && seatCount !== 'custom' && seatCount !== 'contact' && (
                 <p className="text-sm text-muted-foreground text-center">
                   Need more seats? Select "Custom" for teams of {MIN_CUSTOM_SEATS}+ members.
                 </p>
@@ -555,35 +579,44 @@ export default function EnterpriseSetup() {
                 </div>
               )}
 
-              <div className="flex gap-3">
-                <Button variant="outline" onClick={() => setStep(2)}>
-                  <ArrowLeft className="h-4 w-4" />
+              {seatCount !== 'contact' && (
+                <div className="flex gap-3">
+                  <Button variant="outline" onClick={() => setStep(2)}>
+                    <ArrowLeft className="h-4 w-4" />
+                    Back
+                  </Button>
+                  <Button
+                    variant="hero"
+                    className="flex-1"
+                    disabled={loading}
+                    onClick={isAdmin ? handleCreateFreeOrg : handleStartCheckout}
+                  >
+                    {loading ? (
+                      <>
+                        <Loader2 className="h-4 w-4 animate-spin mr-2" />
+                        {isAdmin ? 'Creating...' : 'Processing...'}
+                      </>
+                    ) : isAdmin ? (
+                      <>
+                        <Shield className="h-4 w-4 mr-2" />
+                        Create Free Organization
+                      </>
+                    ) : (
+                      <>
+                        <CreditCard className="h-4 w-4 mr-2" />
+                        Continue to Payment
+                      </>
+                    )}
+                  </Button>
+                </div>
+              )}
+              
+              {seatCount === 'contact' && (
+                <Button variant="outline" onClick={() => setStep(2)} className="w-full">
+                  <ArrowLeft className="h-4 w-4 mr-2" />
                   Back
                 </Button>
-                <Button
-                  variant="hero"
-                  className="flex-1"
-                  disabled={loading}
-                  onClick={isAdmin ? handleCreateFreeOrg : handleStartCheckout}
-                >
-                  {loading ? (
-                    <>
-                      <Loader2 className="h-4 w-4 animate-spin mr-2" />
-                      {isAdmin ? 'Creating...' : 'Processing...'}
-                    </>
-                  ) : isAdmin ? (
-                    <>
-                      <Shield className="h-4 w-4 mr-2" />
-                      Create Free Organization
-                    </>
-                  ) : (
-                    <>
-                      <CreditCard className="h-4 w-4 mr-2" />
-                      Continue to Payment
-                    </>
-                  )}
-                </Button>
-              </div>
+              )}
             </CardContent>
           </Card>
         )}

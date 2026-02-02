@@ -1,0 +1,22 @@
+{
+  "greeting": {
+    "morning": "おはようございます",
+    "afternoon": "こんにちは",
+    "evening": "こんばんは"
+  },
+  "checkIn": {
+    "title": "デイリーチェックイン",
+    "description": "今日の気分はいかがですか？",
+    "button": "今すぐチェックイン"
+  },
+  "suggestions": {
+    "title": "あなたの気持ちに基づいて",
+    "talkToThera": {
+      "title": "Theraと話す",
+      "description": "判断なしに聞いてくれる人と感情を共有することは時に役立ちます。",
+      "action": "会話を始める"
+    },
+    "exploreTracks": "ガイド付きトラックを探索",
+    "continueDashboard": "ダッシュボードに続く"
+  }
+}

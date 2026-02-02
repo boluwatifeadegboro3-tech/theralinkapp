@@ -1,0 +1,33 @@
+{
+  "nav": {
+    "home": "ホーム",
+    "dashboard": "ダッシュボード",
+    "tracks": "トラック",
+    "circles": "サークル",
+    "skills": "スキル",
+    "getHelp": "ヘルプを取得",
+    "profile": "プロフィール",
+    "logout": "ログアウト",
+    "login": "ログイン",
+    "signup": "サインアップ",
+    "back": "戻る"
+  },
+  "actions": {
+    "save": "保存",
+    "cancel": "キャンセル",
+    "continue": "続行",
+    "back": "戻る",
+    "next": "次へ",
+    "submit": "送信",
+    "close": "閉じる",
+    "loading": "読み込み中..."
+  },
+  "errors": {
+    "generic": "問題が発生しました",
+    "networkError": "ネットワークエラー。接続を確認してください。"
+  },
+  "disclaimer": {
+    "title": "重要なお知らせ",
+    "text": "THERALINKは専門的なメンタルヘルス治療の代わりにはなりません。"
+  }
+}

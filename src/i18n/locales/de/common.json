@@ -1,0 +1,56 @@
+{
+  "nav": {
+    "home": "Startseite",
+    "dashboard": "Dashboard",
+    "tracks": "Kurse",
+    "circles": "Kreise",
+    "skills": "Fähigkeiten",
+    "getHelp": "Hilfe holen",
+    "profile": "Profil",
+    "logout": "Abmelden",
+    "login": "Anmelden",
+    "signup": "Registrieren",
+    "findTherapist": "Therapeuten finden",
+    "therapistPortal": "Therapeuten-Portal",
+    "moderation": "Moderation",
+    "admin": "Admin",
+    "enterprise": "Unternehmen",
+    "checkIn": "Check-in",
+    "clients": "Klienten",
+    "org": "Org",
+    "moderate": "Moderieren",
+    "back": "Zurück",
+    "crisis": "Krise",
+    "resources": "Ressourcen",
+    "console": "Konsole"
+  },
+  "actions": {
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "continue": "Fortfahren",
+    "back": "Zurück",
+    "next": "Weiter",
+    "submit": "Absenden",
+    "close": "Schließen",
+    "edit": "Bearbeiten",
+    "delete": "Löschen",
+    "loading": "Lädt...",
+    "tryAgain": "Erneut versuchen"
+  },
+  "errors": {
+    "generic": "Etwas ist schiefgelaufen",
+    "networkError": "Netzwerkfehler. Bitte überprüfen Sie Ihre Verbindung.",
+    "unauthorized": "Sie sind nicht berechtigt, diese Aktion durchzuführen."
+  },
+  "time": {
+    "today": "Heute",
+    "yesterday": "Gestern",
+    "daysAgo": "vor {{count}} Tagen",
+    "weeksAgo": "vor {{count}} Wochen",
+    "monthsAgo": "vor {{count}} Monaten"
+  },
+  "disclaimer": {
+    "title": "Wichtiger Hinweis",
+    "text": "THERALINK ersetzt keine professionelle psychische Behandlung. Wenn Sie sich in einer Krise befinden, suchen Sie bitte sofort Hilfe."
+  }
+}

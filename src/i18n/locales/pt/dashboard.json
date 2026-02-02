@@ -1,0 +1,67 @@
+{
+  "greeting": {
+    "morning": "Bom dia",
+    "afternoon": "Boa tarde",
+    "evening": "Boa noite",
+    "hello": "Olá"
+  },
+  "status": {
+    "checkedIn": "Você já fez o check-in hoje. Aqui está seu progresso.",
+    "notCheckedIn": "Comece seu dia com um check-in rápido."
+  },
+  "riskWarning": {
+    "title": "Nos Preocupamos com Você",
+    "message": "Com base em suas respostas recentes, queremos garantir que você tenha apoio. Por favor, verifique nossos recursos ou converse com alguém de confiança."
+  },
+  "checkIn": {
+    "title": "Check-in Diário",
+    "description": "Como você está se sentindo hoje?",
+    "button": "Fazer Check-in",
+    "complete": "Completar Check-in",
+    "saving": "Salvando...",
+    "moodQuestion": "Como está seu humor?",
+    "stressQuestion": "Quão estressado você está?",
+    "feelingsQuestion": "Quais sentimentos estão presentes?",
+    "feelingsOptional": "(opcional)",
+    "reflectionPlaceholder": "Tire um momento para refletir...",
+    "characters": "{{current}}/{{max}} caracteres",
+    "privacyNotice": "Por favor, não inclua nomes, endereços ou detalhes de identificação.",
+    "alreadyCheckedIn": "Você já fez o check-in hoje",
+    "alreadyCheckedInDesc": "Ótimo trabalho dedicando tempo para si mesmo! Volte amanhã para seu próximo check-in.",
+    "nextCheckIn": "Próximo check-in disponível em {{time}}",
+    "checkInComplete": "Check-in Completo!",
+    "checkInCompleteDesc": "Ótimo trabalho dedicando tempo para refletir hoje. Consistência constrói autoconhecimento.",
+    "toastComplete": "Check-in completo",
+    "toastCompleteDesc": "Ótimo trabalho dedicando tempo para refletir hoje."
+  },
+  "suggestions": {
+    "title": "Com base em como você está se sentindo",
+    "talkToThera": {
+      "title": "Falar com Thera",
+      "description": "Às vezes ajuda compartilhar o que você está sentindo com alguém que ouve sem julgamento.",
+      "action": "Iniciar conversa"
+    },
+    "breathing": {
+      "title": "Exercício de Respiração",
+      "description": "Seu estresse está elevado. Uma reinicialização de respiração de 60 segundos pode ajudar.",
+      "action": "Tentar Agora"
+    },
+    "bodyScan": {
+      "title": "Escaneamento Corporal",
+      "description": "Quando o humor está baixo, reconectar-se com seu corpo pode ajudar.",
+      "action": "Iniciar Escaneamento"
+    },
+    "grounding": {
+      "title": "Técnica 5-4-3-2-1",
+      "description": "Sua mente parece ocupada. Este exercício sensorial interrompe padrões ansiosos.",
+      "action": "Aterrar-se"
+    },
+    "thoughtReset": {
+      "title": "Reinício de Pensamentos",
+      "description": "Quando os pensamentos espiralam, um exercício de respiração estruturado pode ajudar.",
+      "action": "Reiniciar"
+    },
+    "exploreTracks": "Explorar Trilhas Guiadas",
+    "continueDashboard": "Continuar para o Painel"
+  }
+}

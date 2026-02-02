@@ -79,6 +79,31 @@ import arAchievements from './locales/ar/achievements.json';
 import arAssessments from './locales/ar/assessments.json';
 import arSupport from './locales/ar/support.json';
 
+// Import Portuguese translations
+import ptCommon from './locales/pt/common.json';
+import ptAuth from './locales/pt/auth.json';
+import ptDashboard from './locales/pt/dashboard.json';
+
+// Import German translations
+import deCommon from './locales/de/common.json';
+import deAuth from './locales/de/auth.json';
+import deDashboard from './locales/de/dashboard.json';
+
+// Import Chinese translations
+import zhCommon from './locales/zh/common.json';
+import zhAuth from './locales/zh/auth.json';
+import zhDashboard from './locales/zh/dashboard.json';
+
+// Import Hindi translations
+import hiCommon from './locales/hi/common.json';
+import hiAuth from './locales/hi/auth.json';
+import hiDashboard from './locales/hi/dashboard.json';
+
+// Import Japanese translations
+import jaCommon from './locales/ja/common.json';
+import jaAuth from './locales/ja/auth.json';
+import jaDashboard from './locales/ja/dashboard.json';
+
 export const resources = {
   en: {
     common: enCommon,
@@ -156,6 +181,11 @@ export const resources = {
     assessments: arAssessments,
     support: arSupport,
   },
+  pt: { common: ptCommon, auth: ptAuth, dashboard: ptDashboard },
+  de: { common: deCommon, auth: deAuth, dashboard: deDashboard },
+  zh: { common: zhCommon, auth: zhAuth, dashboard: zhDashboard },
+  hi: { common: hiCommon, auth: hiAuth, dashboard: hiDashboard },
+  ja: { common: jaCommon, auth: jaAuth, dashboard: jaDashboard },
 } as const;
 
 i18n
