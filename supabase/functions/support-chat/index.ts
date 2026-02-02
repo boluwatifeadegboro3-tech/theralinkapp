@@ -75,7 +75,6 @@ Remember: You're Thera, and you genuinely care. Be the friend everyone deserves.
 // Input validation constants
 const MAX_MESSAGE_LENGTH = 10000;
 const MAX_MESSAGES_COUNT = 50;
-const MAX_USER_ID_LENGTH = 100;
 const MAX_CONVERSATION_ID_LENGTH = 100;
 const MAX_LANGUAGE_LENGTH = 10;
 
@@ -85,7 +84,39 @@ serve(async (req) => {
   }
 
   try {
-    const { messages, userId, conversationId, language } = await req.json();
+    // Authentication validation
+    const authHeader = req.headers.get("authorization");
+    if (!authHeader) {
+      return new Response(JSON.stringify({ error: "Unauthorized" }), {
+        status: 401,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
+    const supabaseAnonKey = Deno.env.get("SUPABASE_ANON_KEY")!;
+    const supabaseServiceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+
+    // Create client with user's auth token for verification
+    const supabaseAuth = createClient(supabaseUrl, supabaseAnonKey, {
+      global: { headers: { Authorization: authHeader } }
+    });
+
+    // Verify JWT and get authenticated user
+    const token = authHeader.replace("Bearer ", "");
+    const { data: claimsData, error: claimsError } = await supabaseAuth.auth.getClaims(token);
+    
+    if (claimsError || !claimsData?.claims) {
+      console.error("Auth validation failed:", claimsError);
+      return new Response(JSON.stringify({ error: "Invalid token" }), {
+        status: 401,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    const authenticatedUserId = claimsData.claims.sub as string;
+
+    const { messages, conversationId, language } = await req.json();
     
     // Input validation
     if (!Array.isArray(messages)) {
@@ -111,13 +142,6 @@ serve(async (req) => {
       }
     }
     
-    if (userId && (typeof userId !== 'string' || userId.length > MAX_USER_ID_LENGTH)) {
-      return new Response(JSON.stringify({ error: "Invalid userId" }), {
-        status: 400,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
-    }
-    
     if (conversationId && (typeof conversationId !== 'string' || conversationId.length > MAX_CONVERSATION_ID_LENGTH)) {
       return new Response(JSON.stringify({ error: "Invalid conversationId" }), {
         status: 400,
@@ -141,9 +165,7 @@ serve(async (req) => {
     const latestMessage = messages[messages.length - 1]?.content?.toLowerCase() || "";
     const isCrisis = CRISIS_KEYWORDS.some(keyword => latestMessage.includes(keyword));
 
-    const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
-    const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-    const supabase = createClient(supabaseUrl, supabaseKey);
+    const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
     // Build message history from database if conversationId provided
     let fullMessages = messages;
@@ -172,26 +194,24 @@ serve(async (req) => {
       }
     }
 
-    // Fetch user context if userId provided
+    // Fetch user context using the authenticated user's ID (not from request body)
     let userContext = "";
-    if (userId) {
-      try {
-        const { data: profile } = await supabase
-          .from("profiles")
-          .select("nickname, onboarding_goals, country")
-          .eq("id", userId)
-          .single();
+    try {
+      const { data: profile } = await supabase
+        .from("profiles")
+        .select("nickname, onboarding_goals, country")
+        .eq("id", authenticatedUserId)
+        .single();
 
-        if (profile?.nickname) {
-          userContext += `\n\nThe person you're talking to goes by "${profile.nickname}". Use their name occasionally to make things feel more personal.`;
-        }
-        
-        if (profile?.onboarding_goals && profile.onboarding_goals.length > 0) {
-          userContext += `\n\nThey're working on: ${profile.onboarding_goals.join(', ')}. Keep this in mind when offering support.`;
-        }
-      } catch (e) {
-        console.error("Error fetching user context:", e);
+      if (profile?.nickname) {
+        userContext += `\n\nThe person you're talking to goes by "${profile.nickname}". Use their name occasionally to make things feel more personal.`;
       }
+      
+      if (profile?.onboarding_goals && profile.onboarding_goals.length > 0) {
+        userContext += `\n\nThey're working on: ${profile.onboarding_goals.join(', ')}. Keep this in mind when offering support.`;
+      }
+    } catch (e) {
+      console.error("Error fetching user context:", e);
     }
 
     let systemPrompt = SYSTEM_PROMPT + userContext;
