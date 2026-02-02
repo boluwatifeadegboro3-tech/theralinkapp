@@ -1,105 +1,43 @@
 
-# Plan: Restore Sticky Footer with Hide-on-Scroll & Fix Dropdown Visibility
+# Plan: Make Top Navigation Menus Visible on Mobile
 
-## Issues Identified
+## Problem
+The navigation links and dropdown menus are hidden on mobile devices due to `hidden md:flex` classes. Currently, mobile users only see the notification bell in the header.
 
-1. **Mobile Footer**: Currently scrolls with page - needs to be sticky but hide while scrolling
-2. **Dropdowns**: May have visibility issues due to text color or z-index conflicts
+## Solution
+Make the Resources and Console dropdowns visible on both mobile and desktop by changing their visibility classes.
 
 ---
 
-## 1. Restore Sticky Mobile Footer with Hide-on-Scroll
+## File to Modify
 
-**File:** `src/components/MobileBottomNav.tsx`
+**`src/components/dashboard/DashboardHeader.tsx`**
 
-Create a new hook or add scroll logic to:
-- Restore `fixed bottom-0` positioning
-- Track scroll direction
-- Hide nav when scrolling down
-- Show nav when scrolling up or at bottom of page
+### Changes:
 
-**Implementation:**
+1. **Change line 42** - Remove `hidden` from the dropdown container so it's always visible:
 ```typescript
-// Add useState and useEffect for scroll tracking
-const [isVisible, setIsVisible] = useState(true);
-const [lastScrollY, setLastScrollY] = useState(0);
+// Before
+<div className="hidden md:flex items-center gap-2">
 
-useEffect(() => {
-  const handleScroll = () => {
-    const currentScrollY = window.scrollY;
-    const maxScroll = document.body.scrollHeight - window.innerHeight;
-    
-    // Always show at bottom of page
-    if (currentScrollY >= maxScroll - 10) {
-      setIsVisible(true);
-    } 
-    // Hide when scrolling down, show when scrolling up
-    else if (currentScrollY > lastScrollY && currentScrollY > 50) {
-      setIsVisible(false);
-    } else {
-      setIsVisible(true);
-    }
-    setLastScrollY(currentScrollY);
-  };
-
-  window.addEventListener('scroll', handleScroll, { passive: true });
-  return () => window.removeEventListener('scroll', handleScroll);
-}, [lastScrollY]);
-
-// Update nav className
-className={`fixed bottom-0 left-0 right-0 z-50 bg-card/95 backdrop-blur-sm border-t border-border safe-area-pb transition-transform duration-300 ${
-  isVisible ? 'translate-y-0' : 'translate-y-full'
-}`}
+// After  
+<div className="flex items-center gap-2">
 ```
 
----
-
-## 2. Fix Dropdown Visibility
-
-**File:** `src/components/dashboard/DashboardHeader.tsx`
-
-The dropdowns are inside `hidden md:flex` which hides them on mobile (correct behavior). On desktop, the issue may be:
-- Text color too light (`text-muted-foreground`)
-- Need higher contrast or background for trigger
-
-**Changes:**
-- Add `bg-card/80` or border to dropdown triggers for better visibility
-- Ensure proper z-index stacking (`z-50` on dropdown content)
-
-```typescript
-// Update trigger styling for better visibility
-<DropdownMenuTrigger className="flex items-center gap-1 text-sm font-medium text-foreground hover:text-primary transition-colors focus:outline-none px-3 py-2 rounded-md hover:bg-accent">
-```
-
----
-
-## Files to Modify
-
-| File | Changes |
-|------|---------|
-| `src/components/MobileBottomNav.tsx` | Restore fixed positioning + hide-on-scroll logic |
-| `src/components/dashboard/DashboardHeader.tsx` | Improve dropdown trigger visibility |
-
----
-
-## Technical Details
-
-### MobileBottomNav Scroll Behavior
-
-The footer will:
-1. Stay fixed at the bottom (restored)
-2. Hide with smooth slide-down animation when scrolling down
-3. Reappear when scrolling up
-4. Always show when reaching the bottom of the page (no more content to scroll)
-
-### Dropdown Trigger Improvements
-
-Change text color from `text-muted-foreground` to `text-foreground` for better visibility, and add hover background for better UX feedback.
+This will make **Resources**, **Console** (if applicable), **Language selector**, and **Notification bell** all visible on mobile in the header.
 
 ---
 
 ## Result After Implementation
 
-**Mobile Footer:** Sticky at bottom, hides while scrolling, reappears at page end
+**Mobile Header Layout:**
+```
+Logo | THERALINK     Resources ▼ | Console ▼ | 🌐 | 🔔
+```
 
-**Dropdowns:** More visible with stronger text color and hover states
+**Desktop Header Layout (unchanged):**
+```
+Logo | THERALINK   [Circles] [Skills] [Get Help]   Resources ▼ | Console ▼ | 🌐 | 🔔
+```
+
+The main nav links (Circles, Skills, Get Help) will remain desktop-only since they're accessible via the mobile bottom nav. Only the dropdown menus will become visible on mobile.
