@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeft, Save, Shield, Users, Crown, Stethoscope, Heart, Building2 } from 'lucide-react';
+import { ArrowLeft, Save, Shield, Users, Crown, Stethoscope, Heart, Building2, LogOut } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 
@@ -191,12 +191,26 @@ export default function Profile() {
             <TheralinkLogo size="lg" />
             <span className="text-xl font-bold text-foreground hidden sm:inline">THERALINK</span>
           </Link>
-          <Link to="/dashboard" className="shrink-0">
-            <Button variant="ghost" size="sm" className="h-8 px-2 sm:px-3">
-              <ArrowLeft className="h-4 w-4" />
-              <span className="hidden sm:inline ml-2">{t('common:nav.dashboard')}</span>
+          <div className="flex items-center gap-2">
+            <Link to="/dashboard" className="shrink-0">
+              <Button variant="ghost" size="sm" className="h-8 px-2 sm:px-3">
+                <ArrowLeft className="h-4 w-4" />
+                <span className="hidden sm:inline ml-2">{t('common:nav.dashboard')}</span>
+              </Button>
+            </Link>
+            <Button 
+              variant="ghost" 
+              size="sm" 
+              className="h-8 px-2 sm:px-3 text-destructive hover:text-destructive hover:bg-destructive/10"
+              onClick={async () => {
+                await supabase.auth.signOut();
+                navigate('/');
+              }}
+            >
+              <LogOut className="h-4 w-4" />
+              <span className="hidden sm:inline ml-2">{t('common:nav.logout')}</span>
             </Button>
-          </Link>
+          </div>
         </div>
       </header>
 
@@ -340,6 +354,32 @@ export default function Profile() {
 
           {/* Progress Report Generator */}
           <ProgressReportGenerator userName={nickname || 'User'} />
+
+          {/* Account Actions - Sign Out */}
+          <Card>
+            <CardHeader className="pb-3">
+              <CardTitle className="text-lg flex items-center gap-2">
+                <LogOut className="h-5 w-5 text-destructive" />
+                {t('settings:account.title', 'Account')}
+              </CardTitle>
+              <CardDescription>
+                {t('settings:account.description', 'Sign out of your account')}
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Button 
+                variant="outline" 
+                className="w-full justify-start text-destructive hover:text-destructive hover:bg-destructive/10"
+                onClick={async () => {
+                  await supabase.auth.signOut();
+                  navigate('/');
+                }}
+              >
+                <LogOut className="h-4 w-4 mr-2" />
+                {t('common:nav.logout')}
+              </Button>
+            </CardContent>
+          </Card>
 
           {/* Save Button */}
           <Button 

@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ChevronDown, Book, Users, Shield, Stethoscope } from 'lucide-react';
+import { ChevronDown, Book, Users, Shield, Stethoscope, Building2 } from 'lucide-react';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -20,12 +20,15 @@ export function DashboardNav({ userRole, hasOrganization }: DashboardNavProps) {
 
   return (
     <nav className="hidden md:flex items-center gap-6">
-      {/* Primary Links - Always visible */}
+      {/* Primary Links - Most important first */}
+      <Link to="/skill-library" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+        {t('nav.skills')}
+      </Link>
       <Link to="/circles" className="text-sm text-muted-foreground hover:text-primary transition-colors">
         {t('nav.circles')}
       </Link>
-      <Link to="/skill-library" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-        {t('nav.skills')}
+      <Link to="/therapists" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+        {t('nav.findTherapist')}
       </Link>
       <Link to="/get-help" className="text-sm text-muted-foreground hover:text-primary transition-colors">
         {t('nav.getHelp')}
@@ -45,9 +48,9 @@ export function DashboardNav({ userRole, hasOrganization }: DashboardNavProps) {
             </Link>
           </DropdownMenuItem>
           <DropdownMenuItem asChild>
-            <Link to="/therapists" className="flex items-center gap-2 cursor-pointer">
-              <Users className="h-4 w-4" />
-              {t('nav.findTherapist')}
+            <Link to="/enterprise" className="flex items-center gap-2 cursor-pointer">
+              <Building2 className="h-4 w-4" />
+              {t('nav.enterprise')}
             </Link>
           </DropdownMenuItem>
         </DropdownMenuContent>
@@ -88,11 +91,6 @@ export function DashboardNav({ userRole, hasOrganization }: DashboardNavProps) {
           </DropdownMenuContent>
         </DropdownMenu>
       )}
-
-      {/* Enterprise - Standalone */}
-      <Link to="/enterprise" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-        {t('nav.enterprise')}
-      </Link>
     </nav>
   );
 }
