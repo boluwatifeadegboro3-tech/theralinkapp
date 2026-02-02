@@ -2030,31 +2030,76 @@ export type Database = {
       }
       therapist_applications: {
         Row: {
+          bio: string | null
+          degree: string | null
+          full_name: string | null
+          graduation_year: number | null
+          hourly_rate: number | null
           id: string
+          institution: string | null
+          license_expiry: string | null
+          license_number: string | null
+          license_state: string | null
+          license_type: string | null
+          phone: string | null
+          professional_title: string | null
           rejection_reason: string | null
           reviewed_at: string | null
           reviewed_by: string | null
+          specialties: string[] | null
           status: string
           submitted_at: string | null
           user_id: string
+          website: string | null
+          years_experience: number | null
         }
         Insert: {
+          bio?: string | null
+          degree?: string | null
+          full_name?: string | null
+          graduation_year?: number | null
+          hourly_rate?: number | null
           id?: string
+          institution?: string | null
+          license_expiry?: string | null
+          license_number?: string | null
+          license_state?: string | null
+          license_type?: string | null
+          phone?: string | null
+          professional_title?: string | null
           rejection_reason?: string | null
           reviewed_at?: string | null
           reviewed_by?: string | null
+          specialties?: string[] | null
           status?: string
           submitted_at?: string | null
           user_id: string
+          website?: string | null
+          years_experience?: number | null
         }
         Update: {
+          bio?: string | null
+          degree?: string | null
+          full_name?: string | null
+          graduation_year?: number | null
+          hourly_rate?: number | null
           id?: string
+          institution?: string | null
+          license_expiry?: string | null
+          license_number?: string | null
+          license_state?: string | null
+          license_type?: string | null
+          phone?: string | null
+          professional_title?: string | null
           rejection_reason?: string | null
           reviewed_at?: string | null
           reviewed_by?: string | null
+          specialties?: string[] | null
           status?: string
           submitted_at?: string | null
           user_id?: string
+          website?: string | null
+          years_experience?: number | null
         }
         Relationships: []
       }
