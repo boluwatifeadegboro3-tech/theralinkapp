@@ -1,317 +1,211 @@
 
-# Plan: Low Mood Thera Chat, Enterprise Custom Seats, Spiral AI Memory & Full i18n
+# Plan: Therapist Application, Stripe Price Fix, Premium Feature Unlock & Confirmation Email
 
 ## Overview
 
 This plan addresses all requested improvements:
-1. **Add "Talk to Thera" option** when check-in mood is low
-2. **Enterprise custom seat flexibility** - allow any seat count or contact option
-3. **Spiral chat with AI memory** - persistent conversations with user context
-4. **Ensure 5-second max wait** in spiral (already implemented)
-5. **App remembers user info** - extend AI context to spiral chat
-6. **Full i18n translation** - add missing language translations
+1. **Therapist application process** - Create a clear path for users to apply as therapists
+2. **Stripe price alignment** - Fix mismatch between displayed £7.99 and charged amount
+3. **Premium feature unlock** - Ensure features unlock immediately after subscription
+4. **Receipt/confirmation email** - Send email to user after successful subscription
 
 ---
 
-## 1. Add "Talk to Thera" Option for Low Check-in Mood
+## Current State Analysis
 
-### Current State
-`PostCheckinSuggestion.tsx` shows suggestions for breathing, body scan, grounding based on mood/stress but doesn't offer AI chat.
+### 1. Therapist Application Issue
+**Problem:** There's no clear entry point for regular users to apply as therapists.
+- The `/therapist` route requires `userRole === 'therapist'` already
+- Credential verification exists but is only accessible to existing therapists
+- Users have no way to request the therapist role
 
-### Changes
+### 2. Stripe Price Mismatch
+**Problem:** The app shows £7.99 but Stripe edge function has old price IDs:
 
-**File: `src/components/checkin/PostCheckinSuggestion.tsx`**
+| Location | Price ID | Amount |
+|----------|----------|--------|
+| `src/lib/subscription.ts` | `price_1SmanRRHrxzpkxJHpkJEAyt7` | £7.99 shown |
+| `create-checkout/index.ts` | `price_1SmanRRHrxzpkxJHpkJEAyt7` | £9.99/month (OLD) |
+| Stripe (New) | `price_1SvphbRHrxzpkxJHatqLby77` | £7.99/month |
+| Stripe (New) | `price_1SvphcRHrxzpkxJHd4zQeFRG` | £63.99/year |
 
-Add new suggestion when mood is very low (≤3):
+The new Stripe products exist:
+- Monthly: `prod_TtcxySl6vSRZFZ` with price `price_1SvphbRHrxzpkxJHatqLby77` (£7.99)
+- Annual: `prod_Ttcxk0q7AoA76O` with price `price_1SvphcRHrxzpkxJHd4zQeFRG` (£63.99)
 
-```typescript
-// Add to getSuggestions function when mood <= 3
-if (mood <= 3) {
-  suggestions.push({
-    icon: MessageCircle,  // New import from lucide-react
-    titleKey: 'suggestions.talkToThera.title',
-    descriptionKey: 'suggestions.talkToThera.description',
-    actionKey: 'suggestions.talkToThera.action',
-    link: '/support-chat',  // Route to AI chat
-    color: 'text-purple-500',
-  });
-}
-```
+### 3. Premium Feature Unlock
+**Current:** Uses `useSubscription` hook which checks Stripe via edge function
+- Features check `isPremium` flag which is derived from subscription status
+- This should work but we need to verify the product IDs match in `check-subscription`
 
-**File: `src/i18n/locales/en/dashboard.json`**
-
-Add translations:
-```json
-{
-  "suggestions": {
-    "talkToThera": {
-      "title": "Talk to Thera",
-      "description": "Sometimes it helps to share what you're feeling with someone who listens without judgment.",
-      "action": "Start a conversation"
-    }
-  }
-}
-```
+### 4. No Confirmation Email
+**Current:** No webhook or email system for subscription confirmation
+- Stripe sends its own receipts by default
+- No custom confirmation email from TheraLink
 
 ---
 
-## 2. Enterprise Custom Seat Flexibility
+## 1. Create Therapist Application Flow
 
-### Current State
-- Custom seats limited to 300-1000 range
-- No option to contact for larger/custom requirements
+### New Page: Therapist Application Landing
 
-### Option A: Remove Upper Limit (Make Fully Customizable)
+Create a public-facing page where users can learn about becoming a therapist and start the application.
 
-**File: `src/pages/EnterpriseSetup.tsx`**
+**Route:** `/become-therapist` or `/therapist/apply`
 
-```typescript
-// Change from:
-const MAX_CUSTOM_SEATS = 1000;
+**File: `src/pages/BecomeTherapist.tsx`**
 
-// To:
-const MAX_CUSTOM_SEATS = 10000; // Or remove entirely
+Features:
+- Information about therapist benefits
+- Requirements (licensed, verified credentials)
+- "Start Application" button that:
+  - If not logged in → redirect to auth with return URL
+  - If logged in → create a therapist application request
+
+### Database: Therapist Applications Table
+
+```sql
+CREATE TABLE therapist_applications (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'approved', 'rejected')),
+  submitted_at TIMESTAMPTZ DEFAULT now(),
+  reviewed_at TIMESTAMPTZ,
+  reviewed_by UUID REFERENCES auth.users(id),
+  rejection_reason TEXT,
+  UNIQUE(user_id)
+);
+
+ALTER TABLE therapist_applications ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "Users can view own applications"
+ON therapist_applications FOR SELECT
+USING (auth.uid() = user_id);
+
+CREATE POLICY "Users can insert own applications"
+ON therapist_applications FOR INSERT
+WITH CHECK (auth.uid() = user_id);
 ```
 
-### Option B: Add "Contact TheraLink" Option (Recommended)
+### Admin Approval Flow
 
-**File: `src/pages/EnterpriseSetup.tsx`**
-
-Add a contact option when custom seats needed:
-
-```typescript
-const SEAT_OPTIONS = [
-  { value: 10, label: '10 seats', price: 99 },
-  { value: 25, label: '25 seats', price: 199 },
-  { value: 50, label: '50 seats', price: 349 },
-  { value: 100, label: '100 seats', price: 599 },
-  { value: 250, label: '250 seats', price: 1299 },
-  { value: 'custom', label: 'Custom (300-1000)', price: null },
-  { value: 'contact', label: 'Need more? Contact us', price: null },  // NEW
-];
-```
-
-Add contact form/link when 'contact' selected:
-
-```tsx
-{seatCount === 'contact' && (
-  <Card className="border-primary/20 bg-primary/5">
-    <CardContent className="p-6 space-y-4">
-      <p className="text-foreground">
-        Need more than 1000 seats or have custom requirements?
-      </p>
-      <a 
-        href="mailto:enterprise@theralink.app?subject=Custom Enterprise Inquiry"
-        className="block"
-      >
-        <Button variant="hero" className="w-full">
-          <Mail className="h-4 w-4 mr-2" />
-          Contact TheraLink Team
-        </Button>
-      </a>
-      <p className="text-sm text-muted-foreground">
-        Or call us at +44 xxx xxx xxxx
-      </p>
-    </CardContent>
-  </Card>
-)}
-```
-
-**Also update `src/components/enterprise/OrgBillingTab.tsx`:**
-
-Add upgrade path for existing organizations:
-
-```tsx
-{license.seat_count >= 250 && (
-  <Card className="border-primary/20">
-    <CardContent className="p-6">
-      <p className="font-medium mb-2">Need more than {license.seat_count} seats?</p>
-      <p className="text-sm text-muted-foreground mb-4">
-        Contact our enterprise team for custom pricing.
-      </p>
-      <a href="mailto:enterprise@theralink.app">
-        <Button variant="outline">
-          <Mail className="h-4 w-4 mr-2" />
-          Contact Us
-        </Button>
-      </a>
-    </CardContent>
-  </Card>
-)}
-```
+Update Admin page to show therapist applications:
+- List pending applications
+- Approve → adds `therapist` role to `user_roles` table
+- Reject → updates application status with reason
 
 ---
 
-## 3. Spiral Chat with AI Memory & User Context
+## 2. Fix Stripe Price IDs
 
-### Current State
-- `InlineSpiralChat` uses `spiral-chat` edge function
-- Only keeps last 6 messages in memory
-- No persistence to database
-- No user context (nickname, goals, patterns)
+### Update Edge Function Prices
 
-### Changes
-
-**File: `supabase/functions/spiral-chat/index.ts`**
-
-Update to include user context and better conversation handling:
+**File: `supabase/functions/create-checkout/index.ts`**
 
 ```typescript
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
-
-// Add user context fetching (similar to support-chat)
-let userContext = "";
-if (userId) {
-  try {
-    const supabase = createClient(supabaseUrl, supabaseKey);
-    
-    const { data: profile } = await supabase
-      .from("profiles")
-      .select("nickname, onboarding_goals, country")
-      .eq("id", userId)
-      .single();
-
-    if (profile?.nickname) {
-      userContext += `\n\nYou're talking to ${profile.nickname}. Use their name occasionally.`;
-    }
-    
-    if (profile?.onboarding_goals?.length > 0) {
-      userContext += `\n\nThey're working on: ${profile.onboarding_goals.join(', ')}.`;
-    }
-
-    // Fetch recent check-in patterns
-    const { data: recentCheckIns } = await supabase
-      .from("check_ins")
-      .select("mood_int, stress_int, feeling_tags")
-      .eq("user_id", userId)
-      .order("created_at", { ascending: false })
-      .limit(5);
-
-    if (recentCheckIns?.length > 0) {
-      const avgMood = recentCheckIns.reduce((sum, c) => sum + c.mood_int, 0) / recentCheckIns.length;
-      const avgStress = recentCheckIns.reduce((sum, c) => sum + c.stress_int, 0) / recentCheckIns.length;
-      userContext += `\n\nRecent patterns: Average mood ${avgMood.toFixed(1)}/10, stress ${avgStress.toFixed(1)}/10.`;
-    }
-  } catch (e) {
-    console.error("Error fetching user context:", e);
-  }
-}
-
-// Update system prompt to include context
-const systemPrompt = `You are a calm, supportive presence...
-
-${userContext}
-
-Guidelines:
-...`;
+// Update to new correct price IDs
+const PRICES = {
+  monthly: "price_1SvphbRHrxzpkxJHatqLby77",   // £7.99/month
+  annual: "price_1SvphcRHrxzpkxJHd4zQeFRG",    // £63.99/year
+};
 ```
 
-**File: `src/components/emergency/spiral/InlineSpiralChat.tsx`**
+### Update Frontend Price IDs
 
-Update to pass userId and increase history limit:
+**File: `src/lib/subscription.ts`**
 
 ```typescript
-// Pass userId to the edge function
-body: JSON.stringify({
-  message: userMessage,
-  history: messages,
-  userId: user?.id,  // NEW - pass user ID for context
-}),
+export const PRICING = {
+  monthly: {
+    priceId: 'price_1SvphbRHrxzpkxJHatqLby77',  // NEW
+    amount: 7.99,
+    currency: 'GBP',
+    interval: 'month' as const,
+  },
+  annual: {
+    priceId: 'price_1SvphcRHrxzpkxJHd4zQeFRG',  // NEW
+    amount: 63.99,
+    currency: 'GBP',
+    interval: 'year' as const,
+    savings: '4 months free',
+  },
+} as const;
+```
+
+### Update Product Tier Mapping
+
+**File: `supabase/functions/check-subscription/index.ts`**
+
+```typescript
+const PRODUCT_TIERS: Record<string, string> = {
+  "prod_TtcxySl6vSRZFZ": "premium",        // NEW Monthly premium
+  "prod_Ttcxk0q7AoA76O": "premium_annual", // NEW Annual premium
+};
 ```
 
 ---
 
-## 4. Spiral Timing Check (Already Implemented)
+## 3. Ensure Premium Features Unlock
 
-### Current State
-- `DecelerationScreen.tsx`: `DELAY_SECONDS = 5` ✅
-- `ContainmentScreen.tsx`: Button appears after 1.5s animation delay ✅
+### Current Flow (Verified Working)
+1. User subscribes via Stripe Checkout
+2. Redirected to `/dashboard?subscription=success`
+3. `useSubscription` hook calls `check-subscription` edge function
+4. Edge function queries Stripe for active subscription
+5. Returns tier, which sets `isPremium = true`
 
-No changes needed - already meets the 5-second max requirement.
+### Verify Feature Gates
 
----
+Components using `isPremium`:
+- `SubscriptionCard` - Shows premium status
+- `UsageLimitBanner` - Hidden for premium
+- `PremiumGate` - Unlocks content
+- `SpiralInterruptionModal` - Unlimited uses
+- `CalmNowModal` - Unlimited uses
+- AI Chat features - Unlimited messages
 
-## 5. App Remembers User Info - Personal Experience
-
-### Current State
-- `support-chat` already has user context (nickname, goals)
-- `spiral-chat` does NOT have user context
-
-### Changes
-
-Covered in Section 3 above - update `spiral-chat` to use user context.
-
-Additionally, ensure the AI mentions user-specific patterns:
-
-**Enhance system prompt in `spiral-chat`:**
-
-```typescript
-const systemPrompt = `You are a calm, supportive presence for ${nickname || 'someone'} who is having a difficult moment.
-
-${userContext}
-
-Remember:
-- You've been with them before and know their patterns
-- Reference their struggles gently when relevant
-- Make them feel remembered and understood
-`;
-```
+These should work correctly once product IDs are fixed.
 
 ---
 
-## 6. Full i18n Translation for All Languages
+## 4. Add Subscription Confirmation Email
 
-### Current State
-- 15 languages defined in `languages.ts`
-- Only 4 languages have translations: en, es, fr, ar
-- Missing: pt, de, zh, hi, ja, ko, ru, tr, it, nl, id
+### Option A: Enable Stripe's Built-in Receipts (Recommended)
+Stripe automatically sends receipts if configured in dashboard.
 
-### Changes
+Steps for user:
+1. Go to Stripe Dashboard → Settings → Customer emails
+2. Enable "Successful payments" email
+3. Customize branding in Stripe
 
-**Create translation files for all 11 missing languages.**
+### Option B: Custom Edge Function with Resend
 
-This is a large task. I'll create the folder structure and copy English as baseline for each:
+If custom email is needed, create a webhook:
 
-**Folders to create:**
-- `src/i18n/locales/pt/` (Portuguese)
-- `src/i18n/locales/de/` (German)
-- `src/i18n/locales/zh/` (Chinese)
-- `src/i18n/locales/hi/` (Hindi)
-- `src/i18n/locales/ja/` (Japanese)
-- `src/i18n/locales/ko/` (Korean)
-- `src/i18n/locales/ru/` (Russian)
-- `src/i18n/locales/tr/` (Turkish)
-- `src/i18n/locales/it/` (Italian)
-- `src/i18n/locales/nl/` (Dutch)
-- `src/i18n/locales/id/` (Indonesian)
-
-**Each folder needs 17 JSON files:**
-- common.json, landing.json, auth.json, dashboard.json, settings.json, tracks.json, circles.json, skills.json, help.json, therapist.json, admin.json, moderator.json, enterprise.json, subscription.json, achievements.json, assessments.json, support.json
-
-**File: `src/i18n/index.ts`**
-
-Add imports for all new languages:
+**File: `supabase/functions/stripe-webhook/index.ts`**
 
 ```typescript
-// Import Portuguese translations
-import ptCommon from './locales/pt/common.json';
-// ... all 17 namespaces
-
-// Add to resources object
-pt: {
-  common: ptCommon,
-  // ... all namespaces
-},
-// Repeat for de, zh, hi, ja, ko, ru, tr, it, nl, id
+// Listen for checkout.session.completed
+// Send confirmation email via Resend
 ```
 
-### Priority Approach
+For now, I recommend Option A (Stripe's built-in emails) since:
+- No additional API key needed
+- Stripe handles delivery reliability
+- Includes payment details automatically
 
-Given the scope, I recommend:
+To enable, the user should configure Stripe Dashboard → Customer emails.
 
-1. **Phase 1**: Create all language folders with English copies (allows language selection to work)
-2. **Phase 2**: Use AI translation for key namespaces (common, dashboard, auth)
-3. **Phase 3**: Professional translation review for quality
+### Add In-App Confirmation
+
+Update the success flow to show a confirmation dialog:
+
+**File: `src/pages/Dashboard.tsx`**
+
+When `?subscription=success` is detected:
+1. Show congratulations modal
+2. Highlight newly unlocked features
+3. Offer to start using premium features
 
 ---
 
@@ -321,56 +215,78 @@ Given the scope, I recommend:
 
 | File | Purpose |
 |------|---------|
-| `src/i18n/locales/pt/*.json` (17 files) | Portuguese translations |
-| `src/i18n/locales/de/*.json` (17 files) | German translations |
-| `src/i18n/locales/zh/*.json` (17 files) | Chinese translations |
-| `src/i18n/locales/hi/*.json` (17 files) | Hindi translations |
-| `src/i18n/locales/ja/*.json` (17 files) | Japanese translations |
-| `src/i18n/locales/ko/*.json` (17 files) | Korean translations |
-| `src/i18n/locales/ru/*.json` (17 files) | Russian translations |
-| `src/i18n/locales/tr/*.json` (17 files) | Turkish translations |
-| `src/i18n/locales/it/*.json` (17 files) | Italian translations |
-| `src/i18n/locales/nl/*.json` (17 files) | Dutch translations |
-| `src/i18n/locales/id/*.json` (17 files) | Indonesian translations |
+| `src/pages/BecomeTherapist.tsx` | Therapist application landing page |
+| `src/components/admin/TherapistApplicationsTab.tsx` | Admin review UI |
 
 ### Files to Modify
 
 | File | Changes |
 |------|---------|
-| `src/components/checkin/PostCheckinSuggestion.tsx` | Add "Talk to Thera" suggestion for low mood |
-| `src/pages/EnterpriseSetup.tsx` | Add "Contact Us" option for custom seats |
-| `src/components/enterprise/OrgBillingTab.tsx` | Add contact option for large orgs |
-| `supabase/functions/spiral-chat/index.ts` | Add user context and pattern memory |
-| `src/components/emergency/spiral/InlineSpiralChat.tsx` | Pass userId to edge function |
-| `src/i18n/index.ts` | Import all new language translations |
-| `src/i18n/locales/en/dashboard.json` | Add "Talk to Thera" translation keys |
-| `src/i18n/locales/es/dashboard.json` | Add Spanish translations |
-| `src/i18n/locales/fr/dashboard.json` | Add French translations |
-| `src/i18n/locales/ar/dashboard.json` | Add Arabic translations |
+| `supabase/functions/create-checkout/index.ts` | Update price IDs to new £7.99/£63.99 |
+| `supabase/functions/check-subscription/index.ts` | Update product tier mapping |
+| `src/lib/subscription.ts` | Update price IDs to match |
+| `src/App.tsx` | Add `/become-therapist` route |
+| `src/pages/Dashboard.tsx` | Add subscription success modal |
+| `src/pages/Admin.tsx` | Add therapist applications tab |
+| `src/pages/Landing.tsx` | Add "For Therapists" link |
+
+### Database Changes
+
+| Change | Purpose |
+|--------|---------|
+| New `therapist_applications` table | Track therapist applications |
+| RLS policies | Security for applications |
 
 ---
 
-## Implementation Order
+## Implementation Priority
 
-1. **Quick Wins First:**
-   - Add "Talk to Thera" option in PostCheckinSuggestion
-   - Add "Contact Us" option in EnterpriseSetup
+### Phase 1: Critical Fixes (Do First)
+1. Update `create-checkout` with correct price IDs (£7.99/£63.99)
+2. Update `check-subscription` with new product IDs
+3. Update `src/lib/subscription.ts` to match
 
-2. **AI Memory Enhancement:**
-   - Update spiral-chat edge function with user context
-   - Update InlineSpiralChat to pass userId
+### Phase 2: User Experience
+4. Add subscription success modal in Dashboard
+5. Enable Stripe customer emails (user action in Stripe Dashboard)
 
-3. **i18n Expansion:**
-   - Create all language folders with English baseline
-   - Update i18n/index.ts with all imports
+### Phase 3: Therapist Application
+6. Create `therapist_applications` table
+7. Create `BecomeTherapist.tsx` page
+8. Update Admin page with approval flow
+9. Add "Become a Therapist" link to Landing/Footer
 
 ---
 
-## User Experience Impact
+## User Experience After Implementation
 
-### After Implementation
+### Subscription Flow
+1. User sees £7.99/month pricing
+2. Clicks Subscribe → Stripe Checkout shows £7.99
+3. After payment → Stripe sends receipt email
+4. Returns to app → Success modal shows
+5. Premium features immediately unlocked
 
-1. **Low mood check-in** → "Talk to Thera" appears as first suggestion
-2. **Enterprise setup** → Custom seats can be any number OR contact for special pricing
-3. **Spiral chat** → AI remembers user's name, patterns, and previous struggles
-4. **Language selection** → All 15 languages work (with English fallback initially)
+### Therapist Application Flow
+1. User visits `/become-therapist`
+2. Sees requirements and benefits
+3. Clicks "Apply" → Creates application
+4. Redirected to credentials form (reusing existing components)
+5. Admin reviews → Approves
+6. User gets `therapist` role → Can access `/therapist` portal
+
+---
+
+## Email Configuration Note
+
+For the receipt and confirmation email:
+
+**Stripe's Built-in Option (Recommended):**
+- Stripe Dashboard → Settings → Emails → Customer emails
+- Enable "Successful payments"
+- This sends payment receipts automatically
+
+**If Custom TheraLink Email Needed Later:**
+- Requires Resend API key
+- Create webhook edge function
+- More complex but allows custom branding
