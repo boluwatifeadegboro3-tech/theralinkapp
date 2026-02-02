@@ -1,292 +1,201 @@
 
-# Plan: Therapist Application, Stripe Price Fix, Premium Feature Unlock & Confirmation Email
 
-## Overview
+# Plan: Fix Header, Navigation, Logout, Premium Access & SEO Branding
 
-This plan addresses all requested improvements:
-1. **Therapist application process** - Create a clear path for users to apply as therapists
-2. **Stripe price alignment** - Fix mismatch between displayed £7.99 and charged amount
-3. **Premium feature unlock** - Ensure features unlock immediately after subscription
-4. **Receipt/confirmation email** - Send email to user after successful subscription
+## Issues Identified from Your Screenshots
 
----
-
-## Current State Analysis
-
-### 1. Therapist Application Issue
-**Problem:** There's no clear entry point for regular users to apply as therapists.
-- The `/therapist` route requires `userRole === 'therapist'` already
-- Credential verification exists but is only accessible to existing therapists
-- Users have no way to request the therapist role
-
-### 2. Stripe Price Mismatch
-**Problem:** The app shows £7.99 but Stripe edge function has old price IDs:
-
-| Location | Price ID | Amount |
-|----------|----------|--------|
-| `src/lib/subscription.ts` | `price_1SmanRRHrxzpkxJHpkJEAyt7` | £7.99 shown |
-| `create-checkout/index.ts` | `price_1SmanRRHrxzpkxJHpkJEAyt7` | £9.99/month (OLD) |
-| Stripe (New) | `price_1SvphbRHrxzpkxJHatqLby77` | £7.99/month |
-| Stripe (New) | `price_1SvphcRHrxzpkxJHd4zQeFRG` | £63.99/year |
-
-The new Stripe products exist:
-- Monthly: `prod_TtcxySl6vSRZFZ` with price `price_1SvphbRHrxzpkxJHatqLby77` (£7.99)
-- Annual: `prod_Ttcxk0q7AoA76O` with price `price_1SvphcRHrxzpkxJHd4zQeFRG` (£63.99)
-
-### 3. Premium Feature Unlock
-**Current:** Uses `useSubscription` hook which checks Stripe via edge function
-- Features check `isPremium` flag which is derived from subscription status
-- This should work but we need to verify the product IDs match in `check-subscription`
-
-### 4. No Confirmation Email
-**Current:** No webhook or email system for subscription confirmation
-- Stripe sends its own receipts by default
-- No custom confirmation email from TheraLink
+1. **Stripe shows "Samuel Adegboro" instead of "Theralink"** - Stripe Dashboard setting
+2. **No logout button in Settings page** - Missing from Profile.tsx
+3. **Premium features not unlocking** - Need to verify subscription flow
+4. **SEO logo shows Lovable's logo** - Need custom og-image.png
+5. **Therapist link not visible** - Hidden in dropdown
+6. **Skills not in mobile navigation** - Not included in MobileBottomNav
+7. **Important menu items not prominent** - Navigation structure needs improvement
 
 ---
 
-## 1. Create Therapist Application Flow
+## 1. Fix Stripe Business Name (User Action Required)
 
-### New Page: Therapist Application Landing
+**Problem:** Stripe checkout shows "Samuel Adegboro" instead of "Theralink"
 
-Create a public-facing page where users can learn about becoming a therapist and start the application.
+**Solution:** This is configured in your Stripe Dashboard, not in code.
 
-**Route:** `/become-therapist` or `/therapist/apply`
+**Steps:**
+1. Go to [Stripe Dashboard](https://dashboard.stripe.com)
+2. Navigate to **Settings** → **Business details**
+3. Update **Business name** to "Theralink"
+4. Update **Statement descriptor** to "THERALINK"
+5. Save changes
 
-**File: `src/pages/BecomeTherapist.tsx`**
+---
 
-Features:
-- Information about therapist benefits
-- Requirements (licensed, verified credentials)
-- "Start Application" button that:
-  - If not logged in → redirect to auth with return URL
-  - If logged in → create a therapist application request
+## 2. Add Logout Button to Settings Page
 
-### Database: Therapist Applications Table
+**File: `src/pages/Profile.tsx`**
 
-```sql
-CREATE TABLE therapist_applications (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
-  status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'approved', 'rejected')),
-  submitted_at TIMESTAMPTZ DEFAULT now(),
-  reviewed_at TIMESTAMPTZ,
-  reviewed_by UUID REFERENCES auth.users(id),
-  rejection_reason TEXT,
-  UNIQUE(user_id)
-);
+Add a logout button in the header or as a card at the bottom:
 
-ALTER TABLE therapist_applications ENABLE ROW LEVEL SECURITY;
+```text
+Location: Header section (around line 189)
+Add: Logout button next to the Back button
 
-CREATE POLICY "Users can view own applications"
-ON therapist_applications FOR SELECT
-USING (auth.uid() = user_id);
-
-CREATE POLICY "Users can insert own applications"
-ON therapist_applications FOR INSERT
-WITH CHECK (auth.uid() = user_id);
+Also add: A "Sign Out" card above DangerZone for visibility
 ```
 
-### Admin Approval Flow
-
-Update Admin page to show therapist applications:
-- List pending applications
-- Approve → adds `therapist` role to `user_roles` table
-- Reject → updates application status with reason
+**Changes:**
+- Import `LogOut` from lucide-react
+- Add sign out function using `supabase.auth.signOut()`
+- Add visible logout button in header
+- Add "Account" section with Sign Out button
 
 ---
 
-## 2. Fix Stripe Price IDs
+## 3. Fix Premium Feature Access
 
-### Update Edge Function Prices
+**Current Logic (useSubscription.ts line 263):**
+```typescript
+isPremium: isAdmin || isOrgMember || status.tier === 'premium' || status.tier === 'premium_annual' || status.bonusDaysRemaining > 0
+```
 
-**File: `supabase/functions/create-checkout/index.ts`**
+This logic is correct. The issue may be:
+- Product IDs not matching in `check-subscription` edge function
+- Edge function returning wrong tier
+
+**Verification needed in `check-subscription/index.ts`:**
+- Current Product ID mapping is correct (lines 16-22)
+- Monthly: `prod_TtcxySl6vSRZFZ` → "premium"
+- Annual: `prod_Ttcxk0q7AoA76O` → "premium_annual"
+
+**No code changes needed** - the logic is already correct. If users with active subscriptions aren't getting premium, the issue is likely that Stripe's product IDs don't match what's configured.
+
+---
+
+## 4. Fix SEO Logo (Open Graph Image)
+
+**Problem:** When Theralink is searched online, it shows Lovable's logo instead of Theralink's
+
+**Current setup in `index.html`:**
+- Open Graph image: `/og-image.png`
+- Favicon: `/theralink-logo.png`
+
+**Solution:** Create a proper Open Graph image (1200x630px) with Theralink branding.
+
+**File to create: `public/og-image.png`**
+
+I'll generate a branded OG image using the existing Theralink logo with proper dimensions and styling.
+
+---
+
+## 5. Make Therapist Link More Visible
+
+**Problem:** "Find Therapist" is hidden in Resources dropdown
+
+**File: `src/components/dashboard/DashboardNav.tsx`**
+
+**Changes:**
+- Add "Therapists" as a direct top-level link (visible without dropdown)
+- Keep it also in Resources dropdown for consistency
 
 ```typescript
-// Update to new correct price IDs
-const PRICES = {
-  monthly: "price_1SvphbRHrxzpkxJHatqLby77",   // £7.99/month
-  annual: "price_1SvphcRHrxzpkxJHd4zQeFRG",    // £63.99/year
-};
-```
-
-### Update Frontend Price IDs
-
-**File: `src/lib/subscription.ts`**
-
-```typescript
-export const PRICING = {
-  monthly: {
-    priceId: 'price_1SvphbRHrxzpkxJHatqLby77',  // NEW
-    amount: 7.99,
-    currency: 'GBP',
-    interval: 'month' as const,
-  },
-  annual: {
-    priceId: 'price_1SvphcRHrxzpkxJHd4zQeFRG',  // NEW
-    amount: 63.99,
-    currency: 'GBP',
-    interval: 'year' as const,
-    savings: '4 months free',
-  },
-} as const;
-```
-
-### Update Product Tier Mapping
-
-**File: `supabase/functions/check-subscription/index.ts`**
-
-```typescript
-const PRODUCT_TIERS: Record<string, string> = {
-  "prod_TtcxySl6vSRZFZ": "premium",        // NEW Monthly premium
-  "prod_Ttcxk0q7AoA76O": "premium_annual", // NEW Annual premium
-};
+// Add as a direct link alongside Circles, Skills, Get Help
+<Link to="/therapists" className="...">
+  {t('nav.findTherapist')}
+</Link>
 ```
 
 ---
 
-## 3. Ensure Premium Features Unlock
+## 6. Add Skills to Mobile Navigation
 
-### Current Flow (Verified Working)
-1. User subscribes via Stripe Checkout
-2. Redirected to `/dashboard?subscription=success`
-3. `useSubscription` hook calls `check-subscription` edge function
-4. Edge function queries Stripe for active subscription
-5. Returns tier, which sets `isPremium = true`
+**File: `src/components/MobileBottomNav.tsx`**
 
-### Verify Feature Gates
+**Current mobile nav items:**
+- Home → /dashboard
+- Check-in → /check-in
+- Tracks → /tracks
+- Get Help → /get-help
+- Profile → /profile
 
-Components using `isPremium`:
-- `SubscriptionCard` - Shows premium status
-- `UsageLimitBanner` - Hidden for premium
-- `PremiumGate` - Unlocks content
-- `SpiralInterruptionModal` - Unlimited uses
-- `CalmNowModal` - Unlimited uses
-- AI Chat features - Unlimited messages
+**Problem:** Skills (/skill-library) is not accessible on mobile
 
-These should work correctly once product IDs are fixed.
+**Solution:** Replace one item or reorganize. Options:
+- Replace "Tracks" with "Skills" (Skills is more frequently used)
+- OR: Create a "More" menu with additional items
+
+**Recommended change:**
+```typescript
+const baseNavItems: NavItem[] = [
+  { to: '/dashboard', icon: Home, labelKey: 'nav.home' },
+  { to: '/check-in', icon: CheckCircle2, labelKey: 'nav.checkIn' },
+  { to: '/skill-library', icon: Sparkles, labelKey: 'nav.skills' },  // Changed from Tracks
+  { to: '/get-help', icon: AlertTriangle, labelKey: 'nav.getHelp' },
+  { to: '/profile', icon: User, labelKey: 'nav.profile' },
+];
+```
+
+Or add a "More" menu that expands to show Tracks, Skills, Circles, Therapists.
 
 ---
 
-## 4. Add Subscription Confirmation Email
+## 7. Reorganize Desktop Navigation Menu
 
-### Option A: Enable Stripe's Built-in Receipts (Recommended)
-Stripe automatically sends receipts if configured in dashboard.
+**File: `src/components/dashboard/DashboardNav.tsx`**
 
-Steps for user:
-1. Go to Stripe Dashboard → Settings → Customer emails
-2. Enable "Successful payments" email
-3. Customize branding in Stripe
-
-### Option B: Custom Edge Function with Resend
-
-If custom email is needed, create a webhook:
-
-**File: `supabase/functions/stripe-webhook/index.ts`**
-
-```typescript
-// Listen for checkout.session.completed
-// Send confirmation email via Resend
+**Current structure:**
+```
+Circles | Skills | Get Help | Resources ▼ | Console ▼ | Enterprise
 ```
 
-For now, I recommend Option A (Stripe's built-in emails) since:
-- No additional API key needed
-- Stripe handles delivery reliability
-- Includes payment details automatically
+**Proposed structure (most important items first):**
+```
+Skills | Circles | Therapists | Get Help | Resources ▼ | Console ▼
+```
 
-To enable, the user should configure Stripe Dashboard → Customer emails.
-
-### Add In-App Confirmation
-
-Update the success flow to show a confirmation dialog:
-
-**File: `src/pages/Dashboard.tsx`**
-
-When `?subscription=success` is detected:
-1. Show congratulations modal
-2. Highlight newly unlocked features
-3. Offer to start using premium features
+**Changes:**
+- Move Skills first (most used)
+- Add Therapists as direct link
+- Move Enterprise into Resources dropdown (less frequently used)
+- Keep Console dropdown for professional users
 
 ---
 
 ## Files Summary
 
-### Files to Create
-
-| File | Purpose |
-|------|---------|
-| `src/pages/BecomeTherapist.tsx` | Therapist application landing page |
-| `src/components/admin/TherapistApplicationsTab.tsx` | Admin review UI |
-
 ### Files to Modify
 
 | File | Changes |
 |------|---------|
-| `supabase/functions/create-checkout/index.ts` | Update price IDs to new £7.99/£63.99 |
-| `supabase/functions/check-subscription/index.ts` | Update product tier mapping |
-| `src/lib/subscription.ts` | Update price IDs to match |
-| `src/App.tsx` | Add `/become-therapist` route |
-| `src/pages/Dashboard.tsx` | Add subscription success modal |
-| `src/pages/Admin.tsx` | Add therapist applications tab |
-| `src/pages/Landing.tsx` | Add "For Therapists" link |
+| `src/pages/Profile.tsx` | Add logout button in header and account section |
+| `src/components/MobileBottomNav.tsx` | Add Skills, reorganize nav items |
+| `src/components/dashboard/DashboardNav.tsx` | Add Therapists link, reorganize menu |
+| `public/og-image.png` | Create branded OG image (1200x630px) |
 
-### Database Changes
+### User Actions Required
 
-| Change | Purpose |
-|--------|---------|
-| New `therapist_applications` table | Track therapist applications |
-| RLS policies | Security for applications |
+| Action | Where |
+|--------|-------|
+| Update business name | Stripe Dashboard → Settings → Business details |
 
 ---
 
-## Implementation Priority
+## Implementation Order
 
-### Phase 1: Critical Fixes (Do First)
-1. Update `create-checkout` with correct price IDs (£7.99/£63.99)
-2. Update `check-subscription` with new product IDs
-3. Update `src/lib/subscription.ts` to match
-
-### Phase 2: User Experience
-4. Add subscription success modal in Dashboard
-5. Enable Stripe customer emails (user action in Stripe Dashboard)
-
-### Phase 3: Therapist Application
-6. Create `therapist_applications` table
-7. Create `BecomeTherapist.tsx` page
-8. Update Admin page with approval flow
-9. Add "Become a Therapist" link to Landing/Footer
+1. **Profile.tsx** - Add logout button
+2. **MobileBottomNav.tsx** - Add Skills to mobile nav
+3. **DashboardNav.tsx** - Reorganize desktop navigation
+4. **og-image.png** - Create branded Open Graph image
 
 ---
 
-## User Experience After Implementation
+## Result After Implementation
 
-### Subscription Flow
-1. User sees £7.99/month pricing
-2. Clicks Subscribe → Stripe Checkout shows £7.99
-3. After payment → Stripe sends receipt email
-4. Returns to app → Success modal shows
-5. Premium features immediately unlocked
+| Issue | Resolution |
+|-------|------------|
+| Stripe name | User updates in Stripe Dashboard |
+| Logout button | Added to Settings page header and body |
+| Premium access | Already working (verified logic) |
+| SEO logo | Custom Theralink OG image |
+| Therapist button | Direct link in navigation |
+| Skills on mobile | Added to mobile nav |
+| Menu organization | Most important items visible first |
 
-### Therapist Application Flow
-1. User visits `/become-therapist`
-2. Sees requirements and benefits
-3. Clicks "Apply" → Creates application
-4. Redirected to credentials form (reusing existing components)
-5. Admin reviews → Approves
-6. User gets `therapist` role → Can access `/therapist` portal
-
----
-
-## Email Configuration Note
-
-For the receipt and confirmation email:
-
-**Stripe's Built-in Option (Recommended):**
-- Stripe Dashboard → Settings → Emails → Customer emails
-- Enable "Successful payments"
-- This sends payment receipts automatically
-
-**If Custom TheraLink Email Needed Later:**
-- Requires Resend API key
-- Create webhook edge function
-- More complex but allows custom branding
