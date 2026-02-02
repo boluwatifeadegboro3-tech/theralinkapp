@@ -39,7 +39,7 @@ export function DashboardHeader({ userRole, hasOrganization, onSignOut }: Dashbo
         
         <DashboardNav hasOrganization={hasOrganization} />
         
-        <div className="hidden md:flex items-center gap-2" role="group" aria-label="User actions">
+        <div className="flex items-center gap-2" role="group" aria-label="User actions">
           {/* Resources Dropdown */}
           <DropdownMenu>
             <DropdownMenuTrigger className="flex items-center gap-1 text-sm font-medium text-foreground hover:text-primary transition-colors focus:outline-none px-3 py-2 rounded-md hover:bg-accent">
@@ -122,10 +122,6 @@ export function DashboardHeader({ userRole, hasOrganization, onSignOut }: Dashbo
           <MessageNotificationBell />
         </div>
 
-        {/* Mobile: Only show notification bell */}
-        <div className="flex md:hidden items-center gap-2">
-          <MessageNotificationBell />
-        </div>
       </div>
     </header>
   );
