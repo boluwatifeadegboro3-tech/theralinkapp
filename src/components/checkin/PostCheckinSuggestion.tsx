@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Sparkles, Wind, Brain, Heart, ArrowRight, Zap } from 'lucide-react';
+import { Sparkles, Wind, Brain, Heart, ArrowRight, Zap, MessageCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 
@@ -24,6 +24,18 @@ const getSuggestions = (mood: number, stress: number, feelingTags: string[]): Su
   const suggestions: Suggestion[] = [];
   const tagsLower = feelingTags.map(t => t.toLowerCase());
 
+  // Very low mood - offer to talk to Thera (AI support)
+  if (mood <= 3) {
+    suggestions.push({
+      icon: MessageCircle,
+      titleKey: 'suggestions.talkToThera.title',
+      descriptionKey: 'suggestions.talkToThera.description',
+      actionKey: 'suggestions.talkToThera.action',
+      link: '/support-chat',
+      color: 'text-purple-500',
+    });
+  }
+
   // High stress scenario
   if (stress >= 7) {
     suggestions.push({
@@ -36,8 +48,8 @@ const getSuggestions = (mood: number, stress: number, feelingTags: string[]): Su
     });
   }
 
-  // Low mood scenario
-  if (mood <= 4) {
+  // Low mood scenario (4 or below but not very low)
+  if (mood <= 4 && mood > 3) {
     suggestions.push({
       icon: Heart,
       titleKey: 'suggestions.bodyScan.title',

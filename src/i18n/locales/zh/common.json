@@ -1,0 +1,56 @@
+{
+  "nav": {
+    "home": "首页",
+    "dashboard": "仪表板",
+    "tracks": "课程",
+    "circles": "圈子",
+    "skills": "技能",
+    "getHelp": "获取帮助",
+    "profile": "个人资料",
+    "logout": "退出",
+    "login": "登录",
+    "signup": "注册",
+    "findTherapist": "寻找治疗师",
+    "therapistPortal": "治疗师门户",
+    "moderation": "管理",
+    "admin": "管理员",
+    "enterprise": "企业",
+    "checkIn": "签到",
+    "clients": "客户",
+    "org": "组织",
+    "moderate": "管理",
+    "back": "返回",
+    "crisis": "危机",
+    "resources": "资源",
+    "console": "控制台"
+  },
+  "actions": {
+    "save": "保存",
+    "cancel": "取消",
+    "continue": "继续",
+    "back": "返回",
+    "next": "下一步",
+    "submit": "提交",
+    "close": "关闭",
+    "edit": "编辑",
+    "delete": "删除",
+    "loading": "加载中...",
+    "tryAgain": "重试"
+  },
+  "errors": {
+    "generic": "出现问题",
+    "networkError": "网络错误。请检查您的连接。",
+    "unauthorized": "您无权执行此操作。"
+  },
+  "time": {
+    "today": "今天",
+    "yesterday": "昨天",
+    "daysAgo": "{{count}}天前",
+    "weeksAgo": "{{count}}周前",
+    "monthsAgo": "{{count}}月前"
+  },
+  "disclaimer": {
+    "title": "重要提示",
+    "text": "THERALINK不能替代专业心理健康治疗。如果您处于危机中，请立即寻求帮助。"
+  }
+}

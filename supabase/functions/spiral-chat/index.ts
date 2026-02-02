@@ -1,4 +1,5 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -17,7 +18,7 @@ serve(async (req) => {
   }
 
   try {
-    const { message, history } = await req.json();
+    const { message, history, userId } = await req.json();
 
     if (!message || typeof message !== 'string') {
       return new Response(
@@ -27,12 +28,72 @@ serve(async (req) => {
     }
 
     // Limit message length for safety
-    const safeMessage = message.slice(0, 1000);
+    const safeMessage = message.slice(0, 2000);
     
-    // Build conversation history (last 6 messages max)
-    const recentHistory = (history || []).slice(-6) as ChatMessage[];
+    // Build conversation history (last 10 messages for better context)
+    const recentHistory = (history || []).slice(-10) as ChatMessage[];
 
-    const systemPrompt = `You are a calm, supportive presence for someone who has just come out of an emotional spiral. Your role is to listen, validate, and gently support—not to solve problems or give advice.
+    // Fetch user context for personalization
+    let userContext = "";
+    let nickname = "";
+    
+    if (userId) {
+      try {
+        const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
+        const supabaseKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
+        const supabase = createClient(supabaseUrl, supabaseKey);
+        
+        // Fetch user profile
+        const { data: profile } = await supabase
+          .from("profiles")
+          .select("nickname, onboarding_goals, country")
+          .eq("id", userId)
+          .single();
+
+        if (profile?.nickname) {
+          nickname = profile.nickname;
+          userContext += `\nYou're talking to ${profile.nickname}. Use their name occasionally to make it feel personal.`;
+        }
+        
+        if (profile?.onboarding_goals && profile.onboarding_goals.length > 0) {
+          userContext += `\nThey're working on: ${profile.onboarding_goals.join(', ')}.`;
+        }
+
+        // Fetch recent check-in patterns for context
+        const { data: recentCheckIns } = await supabase
+          .from("check_ins")
+          .select("mood_int, stress_int, feeling_tags, created_at")
+          .eq("user_id", userId)
+          .order("created_at", { ascending: false })
+          .limit(5);
+
+        if (recentCheckIns && recentCheckIns.length > 0) {
+          const avgMood = recentCheckIns.reduce((sum, c) => sum + c.mood_int, 0) / recentCheckIns.length;
+          const avgStress = recentCheckIns.reduce((sum, c) => sum + c.stress_int, 0) / recentCheckIns.length;
+          
+          // Gather common feeling tags
+          const allTags = recentCheckIns.flatMap(c => c.feeling_tags || []);
+          const tagCounts: Record<string, number> = {};
+          allTags.forEach(tag => {
+            tagCounts[tag] = (tagCounts[tag] || 0) + 1;
+          });
+          const commonTags = Object.entries(tagCounts)
+            .sort((a, b) => b[1] - a[1])
+            .slice(0, 3)
+            .map(([tag]) => tag);
+          
+          userContext += `\nRecent patterns: Average mood ${avgMood.toFixed(1)}/10, stress ${avgStress.toFixed(1)}/10.`;
+          if (commonTags.length > 0) {
+            userContext += ` Common feelings: ${commonTags.join(', ')}.`;
+          }
+        }
+      } catch (e) {
+        console.error("Error fetching user context:", e);
+      }
+    }
+
+    const systemPrompt = `You are a calm, supportive presence for ${nickname || 'someone'} who has just come out of an emotional spiral. Your role is to listen, validate, and gently support—not to solve problems or give advice.
+${userContext}
 
 Guidelines:
 - Keep responses to 2-3 sentences maximum
@@ -43,6 +104,8 @@ Guidelines:
 - If they share something heavy, acknowledge it with compassion
 - Avoid clinical language or therapy-speak
 - Be present, not performative
+- You've been with them before and know their patterns—reference their struggles gently when relevant
+- Make them feel remembered and understood
 
 If the user expresses thoughts of self-harm or suicide, gently acknowledge their pain and encourage them to reach out to a crisis line or trusted person, but stay warm and non-clinical.`;
 
@@ -62,7 +125,7 @@ If the user expresses thoughts of self-harm or suicide, gently acknowledge their
       body: JSON.stringify({
         model: 'openai/gpt-5-mini',
         messages,
-        max_tokens: 150,
+        max_tokens: 200,
         temperature: 0.7,
       }),
     });

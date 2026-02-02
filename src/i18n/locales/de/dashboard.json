@@ -1,0 +1,42 @@
+{
+  "greeting": {
+    "morning": "Guten Morgen",
+    "afternoon": "Guten Tag",
+    "evening": "Guten Abend",
+    "hello": "Hallo"
+  },
+  "status": {
+    "checkedIn": "Sie haben heute bereits eingecheckt. Hier ist Ihr Fortschritt.",
+    "notCheckedIn": "Beginnen Sie Ihren Tag mit einem kurzen Check-in."
+  },
+  "riskWarning": {
+    "title": "Wir sorgen uns um Sie",
+    "message": "Basierend auf Ihren letzten Antworten möchten wir sicherstellen, dass Sie Unterstützung haben."
+  },
+  "checkIn": {
+    "title": "Täglicher Check-in",
+    "description": "Wie fühlen Sie sich heute?",
+    "button": "Jetzt einchecken",
+    "complete": "Check-in abschließen",
+    "saving": "Wird gespeichert...",
+    "moodQuestion": "Wie ist Ihre Stimmung?",
+    "stressQuestion": "Wie gestresst sind Sie?",
+    "feelingsQuestion": "Welche Gefühle sind präsent?",
+    "feelingsOptional": "(optional)"
+  },
+  "suggestions": {
+    "title": "Basierend auf Ihrem Befinden",
+    "talkToThera": {
+      "title": "Mit Thera sprechen",
+      "description": "Manchmal hilft es, Gefühle mit jemandem zu teilen, der ohne Urteil zuhört.",
+      "action": "Gespräch starten"
+    },
+    "breathing": {
+      "title": "Atemübung",
+      "description": "Ihr Stresslevel ist erhöht. Eine 60-Sekunden-Atemübung kann helfen.",
+      "action": "Jetzt versuchen"
+    },
+    "exploreTracks": "Geführte Kurse erkunden",
+    "continueDashboard": "Weiter zum Dashboard"
+  }
+}

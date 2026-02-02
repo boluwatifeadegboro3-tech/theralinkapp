@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Send, ArrowLeft, Loader2 } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
+import { useAuth } from '@/lib/auth';
 import type { ChatMessage } from './types';
 
 interface InlineSpiralChatProps {
@@ -12,6 +13,7 @@ interface InlineSpiralChatProps {
 }
 
 export function InlineSpiralChat({ onBack, onComplete }: InlineSpiralChatProps) {
+  const { user } = useAuth();
   const [messages, setMessages] = useState<ChatMessage[]>([
     { role: 'assistant', content: "I'm here. Take your time. What's on your mind?" }
   ]);
@@ -47,6 +49,7 @@ export function InlineSpiralChat({ onBack, onComplete }: InlineSpiralChatProps) 
           body: JSON.stringify({
             message: userMessage,
             history: messages,
+            userId: user?.id,
           }),
         }
       );

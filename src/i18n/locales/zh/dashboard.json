@@ -1,0 +1,27 @@
+{
+  "greeting": {
+    "morning": "早上好",
+    "afternoon": "下午好",
+    "evening": "晚上好",
+    "hello": "你好"
+  },
+  "status": {
+    "checkedIn": "您今天已经签到了。这是您的进度。",
+    "notCheckedIn": "开始您的一天，快速签到。"
+  },
+  "checkIn": {
+    "title": "每日签到",
+    "description": "今天感觉怎么样？",
+    "button": "立即签到"
+  },
+  "suggestions": {
+    "title": "根据您的感受",
+    "talkToThera": {
+      "title": "与Thera交谈",
+      "description": "有时与不评判的人分享感受会有帮助。",
+      "action": "开始对话"
+    },
+    "exploreTracks": "探索指导课程",
+    "continueDashboard": "继续到仪表板"
+  }
+}

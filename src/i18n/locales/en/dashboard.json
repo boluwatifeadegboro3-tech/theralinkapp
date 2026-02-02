@@ -74,6 +74,11 @@
   },
   "suggestions": {
     "title": "Based on how you're feeling",
+    "talkToThera": {
+      "title": "Talk to Thera",
+      "description": "Sometimes it helps to share what you're feeling with someone who listens without judgment.",
+      "action": "Start a conversation"
+    },
     "breathing": {
       "title": "Quick Breathing Exercise",
       "description": "Your stress is elevated. A 60-second breathing reset can help activate your calm response.",
