@@ -1,83 +1,62 @@
 
-# Plan: Header, Navigation & Back Button Improvements
+# Plan: Move Resources/Console to Header & Make Footer Non-Sticky
 
 ## Summary of Changes
 
-Based on your screenshot and requirements, I'll make the following updates:
-
-1. **Remove sticky header** - Header will scroll with page content
-2. **Remove profile icon from header** - Only keep language selector and notification bell
-3. **Reorganize navigation** - Match screenshot layout with improved Resources dropdown
-4. **Add back button to Check-in** - Visible during and after check-in
-5. **Role-based menu variations** - Different menus based on user status
+1. **Move Resources and Console dropdowns** to the header's right side (next to notification bell and language selector)
+2. **Remove sticky positioning from mobile bottom nav** - it will scroll with the page content
 
 ---
 
-## 1. Update Dashboard Header
+## 1. Restructure Dashboard Header
 
 **File:** `src/components/dashboard/DashboardHeader.tsx`
 
-Changes:
-- Remove `sticky top-0` class (header scrolls with content)
-- Remove the profile icon/link
-- Keep: Logo, Navigation, Language selector (globe), Notification bell
+Move the Resources and Console dropdowns from `DashboardNav` into the header's right section, alongside the notification bell.
 
-```text
-Before: Logo | Nav | Globe | Bell | Profile | Logout
-After:  Logo | Nav | Globe | Bell
+**New layout:**
 ```
+Logo | THERALINK          [Circles] [Skills] [Get Help]     Resources ▼ | Console ▼ | 🌐 | 🔔
+```
+
+Changes:
+- Import dropdown components and icons
+- Add Resources dropdown next to LanguageSelector
+- Add Console dropdown (role-gated) next to Resources
+- Keep LanguageSelector and MessageNotificationBell at the end
 
 ---
 
-## 2. Reorganize Navigation Menu
+## 2. Simplify Dashboard Nav
 
 **File:** `src/components/dashboard/DashboardNav.tsx`
 
-New structure based on screenshot:
+Remove the Resources and Console dropdowns from this component since they're moving to the header.
 
-**Top-level Links (always visible):**
-- Circles
-- Skills  
-- Get Help
-- Resources ▼ (dropdown)
-- Enterprise (if user has org) OR role-based portal link
-
-**Resources Dropdown Contents:**
-- Find a Therapist
-- Circles (duplicate for discoverability)
-- Apply to be a Therapist
-- Tracks
-- Enterprise (for general users)
-
-**Console Dropdown (role-gated):**
-- Therapist Portal (therapist/admin)
-- Moderation (moderator/admin)
-- Admin (admin only)
+**Keep only:**
+- Circles (direct link)
+- Skills (direct link)
+- Get Help (direct link)
+- Enterprise (direct link, for org members only)
 
 ---
 
-## 3. Add Back Button to Check-in Page
+## 3. Make Mobile Bottom Nav Non-Sticky
 
-**File:** `src/pages/CheckIn.tsx`
+**File:** `src/components/MobileBottomNav.tsx`
 
-Add a back button in the header area that navigates to dashboard:
-- Visible during check-in form
-- Also visible on completion/already-checked-in screens
+Remove fixed positioning so it scrolls with page content.
 
----
+**Change:**
+```typescript
+// Before
+className="fixed bottom-0 left-0 right-0 z-50 bg-card/95 backdrop-blur-sm border-t border-border safe-area-pb"
 
-## 4. Role-Based Menu Logic
+// After
+className="bg-card/95 backdrop-blur-sm border-t border-border mt-auto"
+```
 
-The navigation will adapt based on user status:
-
-| User Type | Main Nav | Resources Contents | Console |
-|-----------|----------|-------------------|---------|
-| Regular User | Circles, Skills, Get Help, Resources | Find Therapist, Apply, Tracks, Enterprise | Hidden |
-| Premium User | Same | Same | Hidden |
-| Org Member | Same + Enterprise link | Same (no Enterprise in dropdown) | Hidden |
-| Therapist | Same | Same | Therapist Portal |
-| Moderator | Same | Same | Moderation |
-| Admin | Same | Same | All portals |
+This will require pages to include the MobileBottomNav at the bottom of their scrollable content area.
 
 ---
 
@@ -85,78 +64,70 @@ The navigation will adapt based on user status:
 
 | File | Changes |
 |------|---------|
-| `src/components/dashboard/DashboardHeader.tsx` | Remove sticky, remove profile icon |
-| `src/components/dashboard/DashboardNav.tsx` | Reorganize nav, expand Resources dropdown |
-| `src/pages/CheckIn.tsx` | Add back button to header |
-| `src/i18n/locales/en/common.json` | Add "applyTherapist" translation key |
+| `src/components/dashboard/DashboardHeader.tsx` | Add Resources and Console dropdowns to header right section |
+| `src/components/dashboard/DashboardNav.tsx` | Remove dropdowns, keep only direct links |
+| `src/components/MobileBottomNav.tsx` | Remove `fixed bottom-0` positioning |
 
 ---
 
 ## Technical Details
 
-### DashboardHeader Changes
+### DashboardHeader.tsx
 ```typescript
-// Remove sticky positioning
-className="border-b border-border bg-card/50 backdrop-blur-sm z-40"
+// Add imports for dropdown components and icons
+import { ChevronDown, Book, Users, Shield, Stethoscope, Building2, UserPlus, Search } from 'lucide-react';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 
-// Remove profile icon section - only keep:
-<LanguageSelector />
-<MessageNotificationBell />
-```
-
-### DashboardNav New Structure
-```typescript
-// Top-level links
-<Link to="/circles">Circles</Link>
-<Link to="/skill-library">Skills</Link>
-<Link to="/get-help">Get Help</Link>
-
-// Resources Dropdown
-<DropdownMenu>
-  <DropdownMenuItem>Find a Therapist → /therapists</DropdownMenuItem>
-  <DropdownMenuItem>Circles → /circles</DropdownMenuItem>
-  <DropdownMenuItem>Apply to be a Therapist → /become-therapist</DropdownMenuItem>
-  <DropdownMenuItem>Tracks → /tracks</DropdownMenuItem>
-  {!hasOrganization && <DropdownMenuItem>Enterprise → /enterprise</DropdownMenuItem>}
-</DropdownMenu>
-
-// Enterprise link (only for org members)
-{hasOrganization && <Link to="/enterprise">Enterprise</Link>}
-
-// Console dropdown (role-gated - unchanged)
-```
-
-### CheckIn Back Button
-```typescript
-// Add at top of check-in form area
-<div className="flex items-center justify-between mb-4">
-  <Button variant="ghost" onClick={() => navigate('/dashboard')}>
-    <ArrowLeft className="h-4 w-4 mr-2" />
-    Back
-  </Button>
+// In the header's right section:
+<div className="flex items-center gap-2">
+  {/* Resources Dropdown */}
+  <DropdownMenu>
+    <DropdownMenuTrigger>Resources ▼</DropdownMenuTrigger>
+    <DropdownMenuContent>
+      {/* Find Therapist, Circles, Apply, Tracks, Enterprise */}
+    </DropdownMenuContent>
+  </DropdownMenu>
+  
+  {/* Console Dropdown (role-gated) */}
+  {hasConsoleAccess && (
+    <DropdownMenu>
+      <DropdownMenuTrigger>Console ▼</DropdownMenuTrigger>
+      <DropdownMenuContent>
+        {/* Therapist Portal, Moderation, Admin */}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )}
+  
+  <LanguageSelector />
+  <MessageNotificationBell />
 </div>
 ```
 
----
+### DashboardNav.tsx (Simplified)
+```typescript
+// Only keep direct navigation links
+<nav className="hidden md:flex items-center gap-6">
+  <Link to="/circles">Circles</Link>
+  <Link to="/skill-library">Skills</Link>
+  <Link to="/get-help">Get Help</Link>
+  {hasOrganization && <Link to="/enterprise">Enterprise</Link>}
+</nav>
+```
 
-## Translation Keys to Add
-
-```json
-{
-  "nav": {
-    "applyTherapist": "Apply to be a Therapist"
-  }
-}
+### MobileBottomNav.tsx
+```typescript
+// Remove fixed positioning
+<nav className="bg-card/95 backdrop-blur-sm border-t border-border mt-auto">
+  {/* ... nav items ... */}
+</nav>
 ```
 
 ---
 
 ## Result After Implementation
 
-**Header:** Non-sticky, shows Logo + Nav + Globe + Bell (no profile icon)
+**Header:** Logo + Nav Links + Resources ▼ + Console ▼ + 🌐 + 🔔
 
-**Navigation:** Clean top-level items with comprehensive Resources dropdown
+**Mobile Footer:** Scrolls with page content (not sticky at bottom)
 
-**Check-in:** Back button always visible for easy navigation
-
-**Role-based:** Menus adapt based on user's role and organization status
+**Navigation:** Clean separation - direct links in nav bar, dropdowns in header utilities area
