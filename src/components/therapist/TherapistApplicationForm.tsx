@@ -1,0 +1,529 @@
+import { useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { z } from 'zod';
+import { 
+  ArrowLeft, 
+  ArrowRight, 
+  Loader2,
+  User,
+  FileText,
+  GraduationCap,
+  Sparkles
+} from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { Label } from '@/components/ui/label';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import { Checkbox } from '@/components/ui/checkbox';
+import { supabase } from '@/integrations/supabase/client';
+import { useToast } from '@/hooks/use-toast';
+
+const LICENSE_TYPES = [
+  'LMFT - Licensed Marriage and Family Therapist',
+  'LCSW - Licensed Clinical Social Worker',
+  'LPC - Licensed Professional Counselor',
+  'LPCC - Licensed Professional Clinical Counselor',
+  'PhD - Doctor of Philosophy in Psychology',
+  'PsyD - Doctor of Psychology',
+  'MD - Medical Doctor (Psychiatrist)',
+  'LMHC - Licensed Mental Health Counselor',
+  'Other',
+];
+
+const SPECIALTIES = [
+  'Anxiety',
+  'Depression',
+  'Trauma & PTSD',
+  'Relationship Issues',
+  'Family Therapy',
+  'Grief & Loss',
+  'Addiction & Recovery',
+  'Eating Disorders',
+  'OCD',
+  'Stress Management',
+  'Self-Esteem',
+  'Life Transitions',
+  'LGBTQ+ Issues',
+  'Anger Management',
+  'Career Counseling',
+  'Couples Therapy',
+  'Child & Adolescent',
+  'Burnout',
+];
+
+const applicationSchema = z.object({
+  // Step 1: Personal Information
+  fullName: z.string().min(2, 'Full name is required').max(100),
+  phone: z.string().optional(),
+  professionalTitle: z.string().min(2, 'Professional title is required').max(100),
+  website: z.string().url('Please enter a valid URL').optional().or(z.literal('')),
+  
+  // Step 2: Professional License
+  licenseType: z.string().min(1, 'License type is required'),
+  licenseNumber: z.string().min(1, 'License number is required'),
+  licenseState: z.string().min(1, 'State/Region is required'),
+  licenseExpiry: z.string().optional(),
+  yearsExperience: z.coerce.number().min(0, 'Invalid years').max(60, 'Invalid years'),
+  
+  // Step 3: Education & Specialties
+  degree: z.string().optional(),
+  institution: z.string().optional(),
+  graduationYear: z.coerce.number().min(1950).max(new Date().getFullYear()).optional().or(z.literal('')),
+  specialties: z.array(z.string()).min(1, 'Select at least one specialty'),
+  
+  // Step 4: Profile Details
+  bio: z.string().min(50, 'Bio must be at least 50 characters').max(500, 'Bio must be under 500 characters'),
+  hourlyRate: z.coerce.number().min(0).optional().or(z.literal('')),
+});
+
+type ApplicationFormData = z.infer<typeof applicationSchema>;
+
+interface TherapistApplicationFormProps {
+  userId: string;
+  userEmail: string;
+  onSuccess: () => void;
+}
+
+const STEPS = [
+  { id: 1, title: 'Personal Info', icon: User },
+  { id: 2, title: 'License', icon: FileText },
+  { id: 3, title: 'Education', icon: GraduationCap },
+  { id: 4, title: 'Profile', icon: Sparkles },
+];
+
+export function TherapistApplicationForm({ userId, userEmail, onSuccess }: TherapistApplicationFormProps) {
+  const [currentStep, setCurrentStep] = useState(1);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const { toast } = useToast();
+  
+  const {
+    register,
+    handleSubmit,
+    watch,
+    setValue,
+    trigger,
+    formState: { errors },
+  } = useForm<ApplicationFormData>({
+    resolver: zodResolver(applicationSchema),
+    defaultValues: {
+      specialties: [],
+      yearsExperience: 0,
+    },
+  });
+
+  const selectedSpecialties = watch('specialties') || [];
+
+  const toggleSpecialty = (specialty: string) => {
+    const current = selectedSpecialties;
+    if (current.includes(specialty)) {
+      setValue('specialties', current.filter(s => s !== specialty));
+    } else {
+      setValue('specialties', [...current, specialty]);
+    }
+  };
+
+  const validateStep = async (step: number): Promise<boolean> => {
+    const fieldsPerStep: Record<number, (keyof ApplicationFormData)[]> = {
+      1: ['fullName', 'professionalTitle'],
+      2: ['licenseType', 'licenseNumber', 'licenseState', 'yearsExperience'],
+      3: ['specialties'],
+      4: ['bio'],
+    };
+    
+    return await trigger(fieldsPerStep[step]);
+  };
+
+  const nextStep = async () => {
+    const isValid = await validateStep(currentStep);
+    if (isValid && currentStep < 4) {
+      setCurrentStep(currentStep + 1);
+    }
+  };
+
+  const prevStep = () => {
+    if (currentStep > 1) {
+      setCurrentStep(currentStep - 1);
+    }
+  };
+
+  const onSubmit = async (data: ApplicationFormData) => {
+    setIsSubmitting(true);
+    try {
+      const { error } = await supabase
+        .from('therapist_applications')
+        .insert({
+          user_id: userId,
+          full_name: data.fullName,
+          professional_title: data.professionalTitle,
+          phone: data.phone || null,
+          website: data.website || null,
+          license_type: data.licenseType,
+          license_number: data.licenseNumber,
+          license_state: data.licenseState,
+          license_expiry: data.licenseExpiry || null,
+          years_experience: data.yearsExperience,
+          degree: data.degree || null,
+          institution: data.institution || null,
+          graduation_year: data.graduationYear ? Number(data.graduationYear) : null,
+          specialties: data.specialties,
+          bio: data.bio,
+          hourly_rate: data.hourlyRate ? Number(data.hourlyRate) : null,
+        });
+
+      if (error) throw error;
+
+      toast({
+        title: 'Application Submitted!',
+        description: 'We\'ll review your application and get back to you soon.',
+      });
+      
+      onSuccess();
+    } catch (error: any) {
+      toast({
+        title: 'Error',
+        description: error.message || 'Failed to submit application.',
+        variant: 'destructive',
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  return (
+    <div className="max-w-2xl mx-auto">
+      {/* Progress Steps */}
+      <div className="flex items-center justify-center mb-8">
+        {STEPS.map((step, index) => (
+          <div key={step.id} className="flex items-center">
+            <div 
+              className={`flex items-center gap-2 px-3 py-2 rounded-lg transition-colors ${
+                currentStep === step.id 
+                  ? 'bg-primary text-primary-foreground' 
+                  : currentStep > step.id 
+                    ? 'bg-primary/20 text-primary'
+                    : 'bg-muted text-muted-foreground'
+              }`}
+            >
+              <step.icon className="h-4 w-4" />
+              <span className="text-sm font-medium hidden sm:inline">{step.title}</span>
+            </div>
+            {index < STEPS.length - 1 && (
+              <div className={`w-8 sm:w-12 h-0.5 mx-1 ${
+                currentStep > step.id ? 'bg-primary' : 'bg-muted'
+              }`} />
+            )}
+          </div>
+        ))}
+      </div>
+
+      <form onSubmit={handleSubmit(onSubmit)}>
+        <Card>
+          <CardHeader>
+            <CardTitle>
+              {currentStep === 1 && 'Personal Information'}
+              {currentStep === 2 && 'Professional License'}
+              {currentStep === 3 && 'Education & Specialties'}
+              {currentStep === 4 && 'Profile Details'}
+            </CardTitle>
+            <CardDescription>
+              {currentStep === 1 && 'Tell us about yourself'}
+              {currentStep === 2 && 'Your professional credentials'}
+              {currentStep === 3 && 'Your background and areas of expertise'}
+              {currentStep === 4 && 'How clients will see you'}
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            {/* Step 1: Personal Information */}
+            {currentStep === 1 && (
+              <>
+                <div className="space-y-2">
+                  <Label htmlFor="fullName">Full Name *</Label>
+                  <Input
+                    id="fullName"
+                    placeholder="Dr. Jane Smith"
+                    {...register('fullName')}
+                  />
+                  {errors.fullName && (
+                    <p className="text-sm text-destructive">{errors.fullName.message}</p>
+                  )}
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="email">Email</Label>
+                  <Input
+                    id="email"
+                    value={userEmail}
+                    disabled
+                    className="bg-muted"
+                  />
+                  <p className="text-xs text-muted-foreground">From your account</p>
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="phone">Phone Number</Label>
+                  <Input
+                    id="phone"
+                    placeholder="+1 (555) 123-4567"
+                    {...register('phone')}
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="professionalTitle">Professional Title *</Label>
+                  <Input
+                    id="professionalTitle"
+                    placeholder="Licensed Clinical Psychologist"
+                    {...register('professionalTitle')}
+                  />
+                  {errors.professionalTitle && (
+                    <p className="text-sm text-destructive">{errors.professionalTitle.message}</p>
+                  )}
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="website">Website / LinkedIn (optional)</Label>
+                  <Input
+                    id="website"
+                    placeholder="https://linkedin.com/in/yourprofile"
+                    {...register('website')}
+                  />
+                  {errors.website && (
+                    <p className="text-sm text-destructive">{errors.website.message}</p>
+                  )}
+                </div>
+              </>
+            )}
+
+            {/* Step 2: Professional License */}
+            {currentStep === 2 && (
+              <>
+                <div className="space-y-2">
+                  <Label htmlFor="licenseType">License Type *</Label>
+                  <Select onValueChange={(value) => setValue('licenseType', value)}>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select your license type" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {LICENSE_TYPES.map((type) => (
+                        <SelectItem key={type} value={type}>
+                          {type}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                  {errors.licenseType && (
+                    <p className="text-sm text-destructive">{errors.licenseType.message}</p>
+                  )}
+                </div>
+
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="licenseNumber">License Number *</Label>
+                    <Input
+                      id="licenseNumber"
+                      placeholder="e.g., MFT-12345"
+                      {...register('licenseNumber')}
+                    />
+                    {errors.licenseNumber && (
+                      <p className="text-sm text-destructive">{errors.licenseNumber.message}</p>
+                    )}
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label htmlFor="licenseState">State/Region *</Label>
+                    <Input
+                      id="licenseState"
+                      placeholder="e.g., California"
+                      {...register('licenseState')}
+                    />
+                    {errors.licenseState && (
+                      <p className="text-sm text-destructive">{errors.licenseState.message}</p>
+                    )}
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="licenseExpiry">License Expiry Date</Label>
+                    <Input
+                      id="licenseExpiry"
+                      type="date"
+                      {...register('licenseExpiry')}
+                    />
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label htmlFor="yearsExperience">Years of Experience *</Label>
+                    <Input
+                      id="yearsExperience"
+                      type="number"
+                      min="0"
+                      max="60"
+                      placeholder="5"
+                      {...register('yearsExperience')}
+                    />
+                    {errors.yearsExperience && (
+                      <p className="text-sm text-destructive">{errors.yearsExperience.message}</p>
+                    )}
+                  </div>
+                </div>
+              </>
+            )}
+
+            {/* Step 3: Education & Specialties */}
+            {currentStep === 3 && (
+              <>
+                <div className="space-y-2">
+                  <Label htmlFor="degree">Degree</Label>
+                  <Input
+                    id="degree"
+                    placeholder="e.g., Master of Arts in Clinical Psychology"
+                    {...register('degree')}
+                  />
+                </div>
+
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="institution">Institution</Label>
+                    <Input
+                      id="institution"
+                      placeholder="University name"
+                      {...register('institution')}
+                    />
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label htmlFor="graduationYear">Graduation Year</Label>
+                    <Input
+                      id="graduationYear"
+                      type="number"
+                      min="1950"
+                      max={new Date().getFullYear()}
+                      placeholder="2015"
+                      {...register('graduationYear')}
+                    />
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  <Label>Specialties * (Select all that apply)</Label>
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mt-2">
+                    {SPECIALTIES.map((specialty) => (
+                      <div
+                        key={specialty}
+                        className={`flex items-center space-x-2 p-2 rounded-md border cursor-pointer transition-colors ${
+                          selectedSpecialties.includes(specialty)
+                            ? 'border-primary bg-primary/10'
+                            : 'border-border hover:border-primary/50'
+                        }`}
+                        onClick={() => toggleSpecialty(specialty)}
+                      >
+                        <Checkbox
+                          checked={selectedSpecialties.includes(specialty)}
+                          onCheckedChange={() => toggleSpecialty(specialty)}
+                        />
+                        <span className="text-sm">{specialty}</span>
+                      </div>
+                    ))}
+                  </div>
+                  {errors.specialties && (
+                    <p className="text-sm text-destructive">{errors.specialties.message}</p>
+                  )}
+                </div>
+              </>
+            )}
+
+            {/* Step 4: Profile Details */}
+            {currentStep === 4 && (
+              <>
+                <div className="space-y-2">
+                  <Label htmlFor="bio">Professional Bio * (50-500 characters)</Label>
+                  <Textarea
+                    id="bio"
+                    placeholder="Tell potential clients about your approach, philosophy, and what makes you unique as a therapist..."
+                    rows={5}
+                    {...register('bio')}
+                  />
+                  <div className="flex justify-between text-xs text-muted-foreground">
+                    <span>{errors.bio?.message}</span>
+                    <span>{(watch('bio') || '').length}/500</span>
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="hourlyRate">Hourly Rate (optional)</Label>
+                  <div className="relative">
+                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">$</span>
+                    <Input
+                      id="hourlyRate"
+                      type="number"
+                      min="0"
+                      placeholder="150"
+                      className="pl-7"
+                      {...register('hourlyRate')}
+                    />
+                  </div>
+                  <p className="text-xs text-muted-foreground">
+                    You can update this anytime in your therapist profile
+                  </p>
+                </div>
+
+                <div className="bg-muted/50 rounded-lg p-4 mt-4">
+                  <h4 className="font-medium text-foreground mb-2">Before you submit:</h4>
+                  <ul className="text-sm text-muted-foreground space-y-1">
+                    <li>• Your application will be reviewed by our team</li>
+                    <li>• We may contact you for additional verification</li>
+                    <li>• Approval typically takes 2-5 business days</li>
+                  </ul>
+                </div>
+              </>
+            )}
+          </CardContent>
+        </Card>
+
+        {/* Navigation Buttons */}
+        <div className="flex justify-between mt-6">
+          <Button
+            type="button"
+            variant="outline"
+            onClick={prevStep}
+            disabled={currentStep === 1}
+          >
+            <ArrowLeft className="h-4 w-4 mr-2" />
+            Back
+          </Button>
+
+          {currentStep < 4 ? (
+            <Button type="button" onClick={nextStep}>
+              Next
+              <ArrowRight className="h-4 w-4 ml-2" />
+            </Button>
+          ) : (
+            <Button type="submit" disabled={isSubmitting}>
+              {isSubmitting ? (
+                <>
+                  <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                  Submitting...
+                </>
+              ) : (
+                <>
+                  Submit Application
+                  <ArrowRight className="h-4 w-4 ml-2" />
+                </>
+              )}
+            </Button>
+          )}
+        </div>
+      </form>
+    </div>
+  );
+}

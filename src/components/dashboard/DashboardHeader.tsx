@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ChevronDown, Book, Users, Shield, Stethoscope, Building2, UserPlus, Search } from 'lucide-react';
+import { ChevronDown, Book, Users, Shield, Stethoscope, Building2, UserPlus, Search, Menu } from 'lucide-react';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { LanguageSelector } from '@/components/LanguageSelector';
 import { MessageNotificationBell } from '@/components/notifications';
@@ -34,17 +34,18 @@ export function DashboardHeader({ userRole, hasOrganization, onSignOut }: Dashbo
           aria-label="Theralink home"
         >
           <TheralinkLogo size="lg" />
-          <span className="text-lg md:text-xl font-bold text-foreground" aria-hidden="true">THERALINK</span>
+          <span className="text-lg md:text-xl font-bold text-foreground hidden sm:inline" aria-hidden="true">THERALINK</span>
         </Link>
         
         <DashboardNav hasOrganization={hasOrganization} />
         
-        <div className="flex items-center gap-2" role="group" aria-label="User actions">
+        <div className="flex items-center gap-1 sm:gap-2" role="group" aria-label="User actions">
           {/* Resources Dropdown */}
           <DropdownMenu>
-            <DropdownMenuTrigger className="flex items-center gap-1 text-sm font-medium text-foreground hover:text-primary transition-colors focus:outline-none px-3 py-2 rounded-md hover:bg-accent">
-              {t('nav.resources')}
-              <ChevronDown className="h-3.5 w-3.5" />
+            <DropdownMenuTrigger className="flex items-center gap-1 text-sm font-medium text-foreground hover:text-primary transition-colors focus:outline-none px-2 py-1.5 sm:px-3 sm:py-2 rounded-md hover:bg-accent">
+              <Book className="h-4 w-4 sm:hidden" />
+              <span className="hidden sm:inline">{t('nav.resources')}</span>
+              <ChevronDown className="h-3.5 w-3.5 hidden sm:inline" />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="min-w-[200px] bg-popover border border-border shadow-lg">
               <DropdownMenuItem asChild>
@@ -85,9 +86,10 @@ export function DashboardHeader({ userRole, hasOrganization, onSignOut }: Dashbo
           {/* Console Dropdown (role-gated) */}
           {hasConsoleAccess && (
             <DropdownMenu>
-              <DropdownMenuTrigger className="flex items-center gap-1 text-sm font-medium text-foreground hover:text-primary transition-colors focus:outline-none px-3 py-2 rounded-md hover:bg-accent">
-                {t('nav.console')}
-                <ChevronDown className="h-3.5 w-3.5" />
+              <DropdownMenuTrigger className="flex items-center gap-1 text-sm font-medium text-foreground hover:text-primary transition-colors focus:outline-none px-2 py-1.5 sm:px-3 sm:py-2 rounded-md hover:bg-accent">
+                <Menu className="h-4 w-4 sm:hidden" />
+                <span className="hidden sm:inline">{t('nav.console')}</span>
+                <ChevronDown className="h-3.5 w-3.5 hidden sm:inline" />
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="min-w-[180px] bg-popover border border-border shadow-lg">
                 {(userRole === 'therapist' || userRole === 'admin') && (

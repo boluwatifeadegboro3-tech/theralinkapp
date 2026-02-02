@@ -7,7 +7,14 @@ import {
   User,
   Mail,
   Loader2,
-  RefreshCw
+  RefreshCw,
+  ChevronDown,
+  ChevronUp,
+  Phone,
+  Globe,
+  Award,
+  GraduationCap,
+  FileText
 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -21,6 +28,11 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from '@/components/ui/collapsible';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/lib/auth';
@@ -33,10 +45,207 @@ interface Application {
   reviewed_at: string | null;
   reviewed_by: string | null;
   rejection_reason: string | null;
+  // New fields
+  full_name: string | null;
+  professional_title: string | null;
+  phone: string | null;
+  website: string | null;
+  license_type: string | null;
+  license_number: string | null;
+  license_state: string | null;
+  license_expiry: string | null;
+  years_experience: number | null;
+  degree: string | null;
+  institution: string | null;
+  graduation_year: number | null;
+  specialties: string[] | null;
+  bio: string | null;
+  hourly_rate: number | null;
   profile?: {
     email: string;
     nickname: string | null;
   };
+}
+
+function ApplicationDetails({ application }: { application: Application }) {
+  const [isOpen, setIsOpen] = useState(false);
+
+  const hasDetails = application.full_name || application.license_type || application.bio;
+
+  if (!hasDetails) {
+    return (
+      <p className="text-xs text-muted-foreground italic">
+        No detailed information submitted (legacy application)
+      </p>
+    );
+  }
+
+  return (
+    <Collapsible open={isOpen} onOpenChange={setIsOpen}>
+      <CollapsibleTrigger asChild>
+        <Button variant="ghost" size="sm" className="p-0 h-auto text-primary hover:text-primary/80">
+          {isOpen ? (
+            <>
+              Hide Details <ChevronUp className="ml-1 h-3 w-3" />
+            </>
+          ) : (
+            <>
+              View Details <ChevronDown className="ml-1 h-3 w-3" />
+            </>
+          )}
+        </Button>
+      </CollapsibleTrigger>
+      <CollapsibleContent className="mt-4 space-y-4">
+        {/* Personal Info */}
+        <div className="bg-muted/50 rounded-lg p-4">
+          <h4 className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2">
+            <User className="h-4 w-4" />
+            Personal Information
+          </h4>
+          <div className="grid sm:grid-cols-2 gap-3 text-sm">
+            {application.full_name && (
+              <div>
+                <span className="text-muted-foreground">Full Name:</span>
+                <span className="ml-2 text-foreground font-medium">{application.full_name}</span>
+              </div>
+            )}
+            {application.professional_title && (
+              <div>
+                <span className="text-muted-foreground">Title:</span>
+                <span className="ml-2 text-foreground">{application.professional_title}</span>
+              </div>
+            )}
+            {application.phone && (
+              <div className="flex items-center gap-1">
+                <Phone className="h-3 w-3 text-muted-foreground" />
+                <span className="text-foreground">{application.phone}</span>
+              </div>
+            )}
+            {application.website && (
+              <div className="flex items-center gap-1">
+                <Globe className="h-3 w-3 text-muted-foreground" />
+                <a 
+                  href={application.website} 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="text-primary hover:underline truncate"
+                >
+                  {application.website}
+                </a>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* License Info */}
+        {(application.license_type || application.license_number) && (
+          <div className="bg-muted/50 rounded-lg p-4">
+            <h4 className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2">
+              <FileText className="h-4 w-4" />
+              Professional License
+            </h4>
+            <div className="grid sm:grid-cols-2 gap-3 text-sm">
+              {application.license_type && (
+                <div className="sm:col-span-2">
+                  <span className="text-muted-foreground">License Type:</span>
+                  <span className="ml-2 text-foreground">{application.license_type}</span>
+                </div>
+              )}
+              {application.license_number && (
+                <div>
+                  <span className="text-muted-foreground">License #:</span>
+                  <span className="ml-2 text-foreground font-mono">{application.license_number}</span>
+                </div>
+              )}
+              {application.license_state && (
+                <div>
+                  <span className="text-muted-foreground">State:</span>
+                  <span className="ml-2 text-foreground">{application.license_state}</span>
+                </div>
+              )}
+              {application.license_expiry && (
+                <div>
+                  <span className="text-muted-foreground">Expires:</span>
+                  <span className="ml-2 text-foreground">
+                    {format(new Date(application.license_expiry), 'MMM d, yyyy')}
+                  </span>
+                </div>
+              )}
+              {application.years_experience !== null && (
+                <div>
+                  <span className="text-muted-foreground">Experience:</span>
+                  <span className="ml-2 text-foreground">{application.years_experience} years</span>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* Education */}
+        {(application.degree || application.institution) && (
+          <div className="bg-muted/50 rounded-lg p-4">
+            <h4 className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2">
+              <GraduationCap className="h-4 w-4" />
+              Education
+            </h4>
+            <div className="grid sm:grid-cols-2 gap-3 text-sm">
+              {application.degree && (
+                <div className="sm:col-span-2">
+                  <span className="text-muted-foreground">Degree:</span>
+                  <span className="ml-2 text-foreground">{application.degree}</span>
+                </div>
+              )}
+              {application.institution && (
+                <div>
+                  <span className="text-muted-foreground">Institution:</span>
+                  <span className="ml-2 text-foreground">{application.institution}</span>
+                </div>
+              )}
+              {application.graduation_year && (
+                <div>
+                  <span className="text-muted-foreground">Year:</span>
+                  <span className="ml-2 text-foreground">{application.graduation_year}</span>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* Specialties */}
+        {application.specialties && application.specialties.length > 0 && (
+          <div className="bg-muted/50 rounded-lg p-4">
+            <h4 className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2">
+              <Award className="h-4 w-4" />
+              Specialties
+            </h4>
+            <div className="flex flex-wrap gap-2">
+              {application.specialties.map((specialty) => (
+                <Badge key={specialty} variant="secondary" className="text-xs">
+                  {specialty}
+                </Badge>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Bio & Rate */}
+        {(application.bio || application.hourly_rate) && (
+          <div className="bg-muted/50 rounded-lg p-4">
+            <h4 className="text-sm font-semibold text-foreground mb-3">Profile</h4>
+            {application.bio && (
+              <p className="text-sm text-foreground mb-3">{application.bio}</p>
+            )}
+            {application.hourly_rate && (
+              <div className="text-sm">
+                <span className="text-muted-foreground">Hourly Rate:</span>
+                <span className="ml-2 text-foreground font-medium">${application.hourly_rate}</span>
+              </div>
+            )}
+          </div>
+        )}
+      </CollapsibleContent>
+    </Collapsible>
+  );
 }
 
 export function TherapistApplicationsTab() {
@@ -117,6 +326,18 @@ export function TherapistApplicationsTab() {
         });
 
       if (roleError) throw roleError;
+
+      // Update profile with application data if available
+      if (application.bio || application.specialties || application.hourly_rate) {
+        await supabase
+          .from('profiles')
+          .update({
+            therapist_bio: application.bio,
+            therapist_specialties: application.specialties,
+            therapist_hourly_rate: application.hourly_rate,
+          })
+          .eq('id', application.user_id);
+      }
 
       toast({
         title: 'Application Approved',
@@ -234,67 +455,72 @@ export function TherapistApplicationsTab() {
               {applications.map((application) => (
                 <div
                   key={application.id}
-                  className="flex items-center justify-between p-4 border border-border rounded-lg"
+                  className="p-4 border border-border rounded-lg"
                 >
-                  <div className="flex items-center gap-4">
-                    <div className="w-10 h-10 rounded-full bg-muted flex items-center justify-center">
-                      <User className="h-5 w-5 text-muted-foreground" />
+                  <div className="flex items-start justify-between gap-4 mb-3">
+                    <div className="flex items-center gap-4">
+                      <div className="w-10 h-10 rounded-full bg-muted flex items-center justify-center shrink-0">
+                        <User className="h-5 w-5 text-muted-foreground" />
+                      </div>
+                      <div>
+                        <div className="font-medium text-foreground">
+                          {application.full_name || application.profile?.nickname || 'No name'}
+                        </div>
+                        <div className="flex items-center gap-1 text-sm text-muted-foreground">
+                          <Mail className="h-3 w-3" />
+                          {application.profile?.email || 'Unknown email'}
+                        </div>
+                        <div className="text-xs text-muted-foreground mt-1">
+                          Applied: {format(new Date(application.submitted_at), 'MMM d, yyyy HH:mm')}
+                        </div>
+                      </div>
                     </div>
-                    <div>
-                      <div className="font-medium text-foreground">
-                        {application.profile?.nickname || 'No nickname'}
-                      </div>
-                      <div className="flex items-center gap-1 text-sm text-muted-foreground">
-                        <Mail className="h-3 w-3" />
-                        {application.profile?.email || 'Unknown email'}
-                      </div>
-                      <div className="text-xs text-muted-foreground mt-1">
-                        Applied: {format(new Date(application.submitted_at), 'MMM d, yyyy HH:mm')}
-                      </div>
+
+                    <div className="flex items-center gap-3 shrink-0">
+                      <Badge
+                        variant={
+                          application.status === 'pending' ? 'secondary' :
+                          application.status === 'approved' ? 'default' : 'destructive'
+                        }
+                      >
+                        {application.status}
+                      </Badge>
+
+                      {application.status === 'pending' && (
+                        <div className="flex gap-2">
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            className="text-green-600 border-green-600 hover:bg-green-50"
+                            onClick={() => handleApprove(application)}
+                            disabled={processingId === application.id}
+                          >
+                            {processingId === application.id ? (
+                              <Loader2 className="h-4 w-4 animate-spin" />
+                            ) : (
+                              <>
+                                <CheckCircle2 className="h-4 w-4 mr-1" />
+                                Approve
+                              </>
+                            )}
+                          </Button>
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            className="text-red-600 border-red-600 hover:bg-red-50"
+                            onClick={() => openRejectDialog(application)}
+                            disabled={processingId === application.id}
+                          >
+                            <XCircle className="h-4 w-4 mr-1" />
+                            Reject
+                          </Button>
+                        </div>
+                      )}
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-3">
-                    <Badge
-                      variant={
-                        application.status === 'pending' ? 'secondary' :
-                        application.status === 'approved' ? 'default' : 'destructive'
-                      }
-                    >
-                      {application.status}
-                    </Badge>
-
-                    {application.status === 'pending' && (
-                      <div className="flex gap-2">
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          className="text-green-600 border-green-600 hover:bg-green-50"
-                          onClick={() => handleApprove(application)}
-                          disabled={processingId === application.id}
-                        >
-                          {processingId === application.id ? (
-                            <Loader2 className="h-4 w-4 animate-spin" />
-                          ) : (
-                            <>
-                              <CheckCircle2 className="h-4 w-4 mr-1" />
-                              Approve
-                            </>
-                          )}
-                        </Button>
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          className="text-red-600 border-red-600 hover:bg-red-50"
-                          onClick={() => openRejectDialog(application)}
-                          disabled={processingId === application.id}
-                        >
-                          <XCircle className="h-4 w-4 mr-1" />
-                          Reject
-                        </Button>
-                      </div>
-                    )}
-                  </div>
+                  {/* Application Details */}
+                  <ApplicationDetails application={application} />
                 </div>
               ))}
             </div>
