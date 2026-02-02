@@ -32,6 +32,10 @@ export function Footer() {
 
           {/* Links */}
           <div className="flex items-center gap-4 text-sm text-muted-foreground">
+            <Link to="/become-therapist" className="hover:text-primary transition-colors">
+              For Therapists
+            </Link>
+            <span className="text-border">|</span>
             <Link to="/get-help" className="hover:text-primary transition-colors">
               Get Help
             </Link>

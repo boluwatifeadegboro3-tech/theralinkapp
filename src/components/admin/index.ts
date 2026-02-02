@@ -3,6 +3,7 @@ export { FunnelAnalyticsDashboard } from './FunnelAnalyticsDashboard';
 export { ModeratorAssignmentsTab } from './ModeratorAssignmentsTab';
 export { VerificationRequestsTab } from './VerificationRequestsTab';
 export { CredentialReviewModal } from './CredentialReviewModal';
+export { TherapistApplicationsTab } from './TherapistApplicationsTab';
 export * from './charts';
 
 // Refactored components

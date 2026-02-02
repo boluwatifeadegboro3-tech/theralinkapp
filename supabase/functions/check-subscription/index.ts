@@ -12,10 +12,13 @@ const logStep = (step: string, details?: Record<string, unknown>) => {
   console.log(`[CHECK-SUBSCRIPTION] ${step}${detailsStr}`);
 };
 
-// Product IDs for tier identification
+// Product IDs for tier identification - Updated to new products
 const PRODUCT_TIERS: Record<string, string> = {
-  "prod_Tk4xQHETSPqlpj": "premium",           // Monthly premium
-  "prod_TqGUbq8Kv5wvGB": "premium_annual",    // Annual premium
+  "prod_TtcxySl6vSRZFZ": "premium",           // Monthly premium (£7.99)
+  "prod_Ttcxk0q7AoA76O": "premium_annual",    // Annual premium (£63.99)
+  // Legacy product IDs (keep for existing subscribers)
+  "prod_Tk4xQHETSPqlpj": "premium",
+  "prod_TqGUbq8Kv5wvGB": "premium_annual",
 };
 
 serve(async (req) => {

@@ -62,14 +62,13 @@ export interface SubscriptionStatus {
 
 export const PRICING = {
   monthly: {
-    priceId: 'price_1SmanRRHrxzpkxJHpkJEAyt7',
+    priceId: 'price_1SvphbRHrxzpkxJHatqLby77',
     amount: 7.99,
-    standardAmount: 9.99,
     currency: 'GBP',
     interval: 'month' as const,
   },
   annual: {
-    priceId: 'price_1SsZxjRHrxzpkxJHUswlvBHP',
+    priceId: 'price_1SvphcRHrxzpkxJHd4zQeFRG',
     amount: 63.99,
     currency: 'GBP',
     interval: 'year' as const,

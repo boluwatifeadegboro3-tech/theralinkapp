@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { BarChart3 } from 'lucide-react';
+import { BarChart3, UserCheck } from 'lucide-react';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useAuth } from '@/lib/auth';
@@ -11,6 +11,7 @@ import {
   FunnelAnalyticsDashboard, 
   ModeratorAssignmentsTab, 
   VerificationRequestsTab,
+  TherapistApplicationsTab,
   AdminHeader,
   AdminStatsGrid,
   UsersTab,
@@ -288,6 +289,11 @@ export default function Admin() {
                 <TabsTrigger value="agendas" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">Agendas</TabsTrigger>
                 <TabsTrigger value="circles" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">Circles</TabsTrigger>
                 <TabsTrigger value="tracks" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">Tracks</TabsTrigger>
+                <TabsTrigger value="applications" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
+                  <UserCheck className="h-3 w-3 sm:h-4 sm:w-4 mr-1" />
+                  <span className="hidden sm:inline">Applications</span>
+                  <span className="sm:hidden">Apps</span>
+                </TabsTrigger>
               </TabsList>
             </div>
 
@@ -333,6 +339,9 @@ export default function Admin() {
                 onAssignTrackModerator={handleAssignTrackModerator}
                 onRemoveTrackAssignment={handleRemoveTrackAssignment}
               />
+            </TabsContent>
+            <TabsContent value="applications" className="space-y-4">
+              <TherapistApplicationsTab />
             </TabsContent>
           </Tabs>
         </div>

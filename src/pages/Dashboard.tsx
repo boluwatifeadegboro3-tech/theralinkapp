@@ -32,7 +32,7 @@ import { EmergencyRegulationButton } from '@/components/emergency';
 import { ReferralBanner } from '@/components/referral/ReferralBanner';
 import { TherapistConnectionBanner, TherapistAssignmentsCard } from '@/components/therapist';
 import { TherapistChatWidget } from '@/components/client';
-import { TrialBanner, TrialExpiredModal } from '@/components/subscription';
+import { TrialBanner, TrialExpiredModal, SubscriptionSuccessModal } from '@/components/subscription';
 
 export default function Dashboard() {
   usePageMeta(PAGE_META.dashboard);
@@ -151,6 +151,7 @@ export default function Dashboard() {
   return (
     <div className="min-h-screen flex flex-col bg-background pb-28 md:pb-0">
       <TrialExpiredModal />
+      <SubscriptionSuccessModal />
       
       <DashboardHeader 
         userRole={userRole} 
