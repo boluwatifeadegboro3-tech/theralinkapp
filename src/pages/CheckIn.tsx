@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { ArrowRight, AlertTriangle, CheckCircle2, Sparkles, Clock } from 'lucide-react';
+import { ArrowRight, AlertTriangle, CheckCircle2, Sparkles, Clock, ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
@@ -288,9 +288,18 @@ export default function CheckIn() {
   // Show "already checked in" screen
   if (alreadyCheckedIn && !completed) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center p-4">
-        <Card className="max-w-md w-full text-center animate-scale-in">
-          <CardContent className="pt-8 pb-6">
+      <div className="min-h-screen bg-background p-4 pb-24 md:pb-8">
+        <div className="max-w-md mx-auto">
+          <Button
+            variant="ghost"
+            onClick={() => navigate('/dashboard')}
+            className="mb-4"
+          >
+            <ArrowLeft className="h-4 w-4 mr-2" />
+            {t('common:nav.back')}
+          </Button>
+          <Card className="w-full text-center animate-scale-in">
+            <CardContent className="pt-8 pb-6">
             <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
               <Clock className="h-8 w-8 text-primary" />
             </div>
@@ -322,8 +331,9 @@ export default function CheckIn() {
                 </Button>
               </Link>
             </div>
-          </CardContent>
-        </Card>
+            </CardContent>
+          </Card>
+        </div>
       </div>
     );
   }
@@ -332,9 +342,18 @@ export default function CheckIn() {
     const needsSuggestions = mood <= 5 || stress >= 6;
     
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center p-4">
-        <Card className="max-w-md w-full text-center animate-scale-in">
-          <CardContent className="pt-8 pb-6">
+      <div className="min-h-screen bg-background p-4 pb-24 md:pb-8">
+        <div className="max-w-md mx-auto">
+          <Button
+            variant="ghost"
+            onClick={() => navigate('/dashboard')}
+            className="mb-4"
+          >
+            <ArrowLeft className="h-4 w-4 mr-2" />
+            {t('common:nav.back')}
+          </Button>
+          <Card className="w-full text-center animate-scale-in">
+            <CardContent className="pt-8 pb-6">
             <div className="w-16 h-16 rounded-full bg-success/10 flex items-center justify-center mx-auto mb-4">
               <CheckCircle2 className="h-8 w-8 text-success" />
             </div>
@@ -377,8 +396,9 @@ export default function CheckIn() {
                 </Link>
               </div>
             )}
-          </CardContent>
-        </Card>
+            </CardContent>
+          </Card>
+        </div>
       </div>
     );
   }
@@ -386,6 +406,16 @@ export default function CheckIn() {
   return (
     <div className="min-h-screen bg-background py-8 px-4 pb-24 md:pb-8">
       <div className="max-w-lg mx-auto">
+        <div className="flex items-center justify-between mb-4">
+          <Button
+            variant="ghost"
+            onClick={() => navigate('/dashboard')}
+          >
+            <ArrowLeft className="h-4 w-4 mr-2" />
+            {t('common:nav.back')}
+          </Button>
+        </div>
+        
         <Link to="/dashboard" className="flex items-center justify-center gap-2 mb-8">
           <TheralinkLogo size="lg" />
           <span className="text-2xl font-bold text-foreground">THERALINK</span>

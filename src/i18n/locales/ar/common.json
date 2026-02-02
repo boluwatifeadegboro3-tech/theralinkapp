@@ -22,7 +22,8 @@
     "back": "رجوع",
     "crisis": "أزمة",
     "resources": "الموارد",
-    "console": "لوحة التحكم"
+    "console": "لوحة التحكم",
+    "applyTherapist": "التقدم لتصبح معالجًا"
   },
   "actions": {
     "save": "حفظ",
