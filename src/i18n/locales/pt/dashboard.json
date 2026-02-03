@@ -63,5 +63,16 @@
     },
     "exploreTracks": "Explorar Trilhas Guiadas",
     "continueDashboard": "Continuar para o Painel"
+  },
+  "supportModal": {
+    "title": "Notamos que você está passando por um momento difícil",
+    "description": "Alto estresse e humor baixo são sinais que merecem atenção. Aqui estão algumas maneiras de ajudar:",
+    "talkToThera": "Falar com Thera",
+    "talkToTheraDesc": "Compartilhe o que está sentindo com alguém que ouve sem julgamento",
+    "exploreTracks": "Explorar Trilhas Guiadas",
+    "exploreTracksDesc": "Aprenda habilidades práticas para gerenciar estresse e humor",
+    "talkToSomeone": "Falar com Alguém – Obter Ajuda",
+    "talkToSomeoneDesc": "Conecte-se com suporte de crise se precisar",
+    "continueDashboard": "Continuar para o Painel"
   }
 }

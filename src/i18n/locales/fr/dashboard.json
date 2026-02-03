@@ -2,7 +2,8 @@
   "greeting": {
     "morning": "Bonjour",
     "afternoon": "Bon après-midi",
-    "evening": "Bonsoir"
+    "evening": "Bonsoir",
+    "hello": "Bonjour"
   },
   "status": {
     "checkedIn": "Vous avez fait votre bilan aujourd'hui. Voici vos progrès.",
@@ -53,5 +54,16 @@
   "achievements": {
     "title": "Vos Réussites",
     "viewAll": "Voir Tout"
+  },
+  "supportModal": {
+    "title": "Nous avons remarqué que vous traversez une période difficile",
+    "description": "Le stress élevé et l'humeur basse sont des signaux qui méritent attention. Voici quelques façons dont nous pouvons vous aider:",
+    "talkToThera": "Parler à Thera",
+    "talkToTheraDesc": "Partagez ce que vous ressentez avec quelqu'un qui écoute sans jugement",
+    "exploreTracks": "Explorer les Parcours",
+    "exploreTracksDesc": "Apprenez des compétences pratiques pour gérer le stress et l'humeur",
+    "talkToSomeone": "Parler à Quelqu'un – Obtenir de l'Aide",
+    "talkToSomeoneDesc": "Connectez-vous avec un soutien de crise si vous en avez besoin",
+    "continueDashboard": "Continuer vers le Tableau de Bord"
   }
 }

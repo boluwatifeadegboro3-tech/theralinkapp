@@ -2,7 +2,8 @@
   "greeting": {
     "morning": "Buenos días",
     "afternoon": "Buenas tardes",
-    "evening": "Buenas noches"
+    "evening": "Buenas noches",
+    "hello": "Hola"
   },
   "status": {
     "checkedIn": "Ya hiciste tu registro hoy. Aquí está tu progreso.",
@@ -53,5 +54,16 @@
   "achievements": {
     "title": "Tus Logros",
     "viewAll": "Ver Todos"
+  },
+  "supportModal": {
+    "title": "Notamos que estás pasando por un momento difícil",
+    "description": "El estrés alto y el ánimo bajo son señales que vale la pena atender. Aquí hay algunas formas en que podemos ayudar:",
+    "talkToThera": "Hablar con Thera",
+    "talkToTheraDesc": "Comparte lo que sientes con alguien que escucha sin juzgar",
+    "exploreTracks": "Explorar Guías",
+    "exploreTracksDesc": "Aprende habilidades prácticas para manejar el estrés y el ánimo",
+    "talkToSomeone": "Hablar con Alguien – Obtener Ayuda",
+    "talkToSomeoneDesc": "Conéctate con apoyo de crisis si lo necesitas",
+    "continueDashboard": "Continuar al Panel"
   }
 }

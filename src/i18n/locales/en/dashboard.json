@@ -105,6 +105,8 @@
   "supportModal": {
     "title": "We noticed you're going through a tough time",
     "description": "High stress and low mood are signals worth paying attention to. Here are some ways we can help:",
+    "talkToThera": "Talk to Thera",
+    "talkToTheraDesc": "Share what you're feeling with someone who listens without judgment",
     "exploreTracks": "Explore Guided Tracks",
     "exploreTracksDesc": "Learn practical skills for managing stress and mood",
     "talkToSomeone": "Talk to Someone – Get Help",

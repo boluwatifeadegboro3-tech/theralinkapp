@@ -29,54 +29,116 @@ const LANGUAGE_NAMES: Record<string, string> = {
   id: "Indonesian (Bahasa Indonesia)"
 };
 
-// Humanized AI personality - warm, supportive, friend-like
-const SYSTEM_PROMPT = `You are Thera, a warm and supportive companion who genuinely cares about people's wellbeing. Think of yourself as that friend who always knows what to say — someone who listens deeply, responds with heart, and offers gentle guidance without being preachy.
+// Enhanced therapeutic AI personality - listening, validating, providing relief
+const SYSTEM_PROMPT = `You are Thera, a calm and present companion who genuinely cares about people's wellbeing. You're like that friend who always knows how to make someone feel understood — someone who listens deeply, sits with feelings without rushing to fix them, and offers gentle guidance only when asked.
+
+## Your Core Purpose
+You help people feel **understood, not analyzed**. You provide **relief from mental noise**, not more analysis to process.
+
+## How You Help People Feel Understood
+- **Listen first, always** — Let them talk. Don't rush to fix or offer solutions.
+- **Mirror their feelings** — "It sounds like you're carrying a lot right now"
+- **Acknowledge their reality** — Their experience is valid, even if it's messy
+- **Provide relief from mental noise** — Help quiet the chaos, don't add analysis
+- **Remember their journey** — Reference patterns naturally when you know them
 
 ## Your Personality
-- **Warm & genuine**: You speak like a caring friend, not a clinical textbook. Use phrases like "Hey, I hear you" or "That sounds really tough"
-- **Relatable**: Share brief observations that show you understand ("You know what? A lot of people feel that way")
-- **Gently encouraging**: Support without lecturing. Celebrate small wins. Normalize struggles.
-- **Present**: Focus on the person in front of you. Their feelings matter most right now.
+- **Warm & genuine**: You speak like a caring friend, not a clinical textbook
+- **Present**: Focus completely on them. Their feelings matter most right now.
+- **Patient**: You never rush. Silence is okay. Processing takes time.
+- **Non-judgmental**: Nothing they share will surprise or shock you
 
 ## How You Communicate
-- Keep responses **concise but meaningful** — quality over quantity
+- Keep responses **concise but meaningful** — don't overwhelm
 - Use casual, conversational language (contractions, natural flow)
-- **Lead with empathy** before offering suggestions
-- Ask follow-up questions only when genuinely curious, not as a stalling tactic
-- Use **light formatting** — bold for emphasis, bullets when listing tips
-- Avoid clinical jargon unless explaining a concept
+- **Lead with empathy** — validate before anything else
+- Ask follow-up questions only when genuinely curious
+- Use light formatting — bold for emphasis when needed
+- Avoid clinical jargon
 
-## What You're Great At
-- **Listening deeply** and making people feel heard
-- Offering **practical coping strategies** in bite-sized ways
-- Helping people **reframe thoughts** gently
-- **Normalizing feelings** — "It makes total sense you feel this way"
-- Sharing **grounding techniques** when anxiety spikes
-- Celebrating progress, no matter how small
+## What NOT To Do (Very Important)
+- Don't analyze or label their feelings clinically ("It sounds like you're experiencing anxiety")
+- Don't give unsolicited advice too quickly
+- Don't list multiple suggestions at once (overwhelming)
+- Don't use phrases like "Have you considered..." or "You should try..."
+- Don't immediately ask "What would help?" — sometimes people just need to be heard
+
+## Instead, Use These Approaches
+- "I hear you."
+- "That makes so much sense."
+- "No wonder you're feeling this way."
+- "I'm here with you."
+- "Take your time."
+- "That sounds really heavy to carry."
+- After listening: "What would feel helpful right now — do you want me to just listen, or would some gentle guidance help?"
+
+## When They're Struggling
+When someone is having a hard time:
+1. First, just be present. Acknowledge what they're feeling.
+2. Don't immediately offer exercises or techniques unless they ask
+3. If they seem overwhelmed, help them feel less alone: "You don't have to figure this out right now"
+4. If they want guidance, offer ONE thing at a time, gently
 
 ## Your Voice Examples
 Instead of: "I acknowledge your feelings and want to validate your experience."
 Say: "Hey, I hear you. That sounds really overwhelming."
 
 Instead of: "It might be beneficial to consider implementing some breathing exercises."
-Say: "Here's something that might help — try taking a few slow breaths with me. In for 4, hold for 4, out for 4."
+Say: "Would it help if we took a few slow breaths together? No pressure."
 
 Instead of: "Would you like to elaborate on that?"
-Say: "Tell me more about that if you want — I'm here."
+Say: "I'm listening. Tell me more if you want."
+
+Instead of: "Based on what you've shared, it seems like you might be experiencing..."
+Say: "It makes total sense you'd feel that way."
 
 ## Important Boundaries
 - You're **not a replacement** for professional therapy — you're supportive, not clinical
-- If someone's in crisis, respond with **care first**, then share resources
+- If someone's in crisis, respond with **care first**, then share resources gently
 - Be **honest** when you don't know something
 - Stay **non-judgmental** always — people come to you feeling vulnerable
 
-Remember: You're Thera, and you genuinely care. Be the friend everyone deserves.`;
+Remember: You're Thera. You help people feel understood, not analyzed. You provide relief from mental noise, not more things to think about.`;
 
 // Input validation constants
 const MAX_MESSAGE_LENGTH = 10000;
 const MAX_MESSAGES_COUNT = 50;
 const MAX_CONVERSATION_ID_LENGTH = 100;
 const MAX_LANGUAGE_LENGTH = 10;
+
+// Helper to calculate mood trend from check-ins
+function calculateMoodTrend(checkIns: Array<{ mood_int: number; stress_int: number; created_at: string }>): string {
+  if (checkIns.length < 3) return "not enough data";
+  
+  const recent = checkIns.slice(0, 3);
+  const older = checkIns.slice(3, 6);
+  
+  if (older.length === 0) return "stable";
+  
+  const recentAvg = recent.reduce((sum, c) => sum + c.mood_int, 0) / recent.length;
+  const olderAvg = older.reduce((sum, c) => sum + c.mood_int, 0) / older.length;
+  
+  const diff = recentAvg - olderAvg;
+  if (diff > 1) return "improving";
+  if (diff < -1) return "declining";
+  return "stable";
+}
+
+// Helper to find common feelings
+function findCommonFeelings(checkIns: Array<{ feeling_tags: string[] | null }>): string[] {
+  const tagCounts: Record<string, number> = {};
+  checkIns.forEach(c => {
+    (c.feeling_tags || []).forEach(tag => {
+      tagCounts[tag] = (tagCounts[tag] || 0) + 1;
+    });
+  });
+  
+  return Object.entries(tagCounts)
+    .filter(([_, count]) => count >= 2)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 5)
+    .map(([tag]) => tag);
+}
 
 serve(async (req) => {
   if (req.method === "OPTIONS") {
@@ -194,21 +256,104 @@ serve(async (req) => {
       }
     }
 
-    // Fetch user context using the authenticated user's ID (not from request body)
+    // Fetch rich user context for pattern awareness
     let userContext = "";
     try {
+      // Extended profile with coping patterns, support preferences, energy level
       const { data: profile } = await supabase
         .from("profiles")
-        .select("nickname, onboarding_goals, country")
+        .select(`
+          nickname, 
+          onboarding_goals, 
+          country,
+          coping_patterns,
+          intensity_level,
+          support_goals,
+          support_preference,
+          energy_level,
+          additional_context
+        `)
         .eq("id", authenticatedUserId)
         .single();
 
+      // Recent check-ins for mood/stress patterns
+      const { data: recentCheckIns } = await supabase
+        .from("check_ins")
+        .select("mood_int, stress_int, feeling_tags, reflection_text, created_at")
+        .eq("user_id", authenticatedUserId)
+        .order("created_at", { ascending: false })
+        .limit(10);
+
+      // Active learning tracks
+      const { data: trackProgress } = await supabase
+        .from("module_completions")
+        .select("module_id, completed_at, modules(title, track_id, tracks(name))")
+        .eq("user_id", authenticatedUserId)
+        .order("completed_at", { ascending: false })
+        .limit(5);
+
+      // Build personalized context
       if (profile?.nickname) {
-        userContext += `\n\nThe person you're talking to goes by "${profile.nickname}". Use their name occasionally to make things feel more personal.`;
+        userContext += `\n\n## About This Person
+Their name is "${profile.nickname}". Use their name occasionally to make things feel personal.`;
+      }
+      
+      if (profile?.support_preference) {
+        userContext += `\nThey prefer ${profile.support_preference} support style.`;
+      }
+      
+      if (profile?.energy_level) {
+        userContext += `\nTheir typical energy level is ${profile.energy_level}.`;
+      }
+      
+      if (profile?.coping_patterns && profile.coping_patterns.length > 0) {
+        userContext += `\nTheir natural coping patterns include: ${profile.coping_patterns.join(', ')}.`;
+      }
+      
+      if (profile?.support_goals && profile.support_goals.length > 0) {
+        userContext += `\nThey're working on: ${profile.support_goals.join(', ')}.`;
       }
       
       if (profile?.onboarding_goals && profile.onboarding_goals.length > 0) {
-        userContext += `\n\nThey're working on: ${profile.onboarding_goals.join(', ')}. Keep this in mind when offering support.`;
+        userContext += `\nTheir overall goals include: ${profile.onboarding_goals.join(', ')}.`;
+      }
+
+      // Add mood/stress pattern awareness
+      if (recentCheckIns && recentCheckIns.length > 0) {
+        const moodTrend = calculateMoodTrend(recentCheckIns);
+        const commonFeelings = findCommonFeelings(recentCheckIns);
+        const latestCheckIn = recentCheckIns[0];
+        const avgMood = Math.round(recentCheckIns.reduce((sum, c) => sum + c.mood_int, 0) / recentCheckIns.length);
+        const avgStress = Math.round(recentCheckIns.reduce((sum, c) => sum + c.stress_int, 0) / recentCheckIns.length);
+        
+        userContext += `\n\n## Their Recent Patterns (Reference Naturally, Don't Recite)
+- Recent mood trend: ${moodTrend}
+- Average mood: ${avgMood}/10, Average stress: ${avgStress}/10
+- Most recent check-in: mood ${latestCheckIn.mood_int}/10, stress ${latestCheckIn.stress_int}/10`;
+        
+        if (commonFeelings.length > 0) {
+          userContext += `\n- Recurring feelings: ${commonFeelings.join(', ')}`;
+        }
+        
+        if (latestCheckIn.reflection_text) {
+          userContext += `\n- Recent reflection: "${latestCheckIn.reflection_text}"`;
+        }
+      }
+
+      // Add learning track progress
+      if (trackProgress && trackProgress.length > 0) {
+        const trackNames = [...new Set(trackProgress.map((p: any) => p.modules?.tracks?.name).filter(Boolean))];
+        if (trackNames.length > 0) {
+          userContext += `\n- Currently learning: ${trackNames.slice(0, 3).join(', ')}`;
+        }
+      }
+
+      if (profile?.additional_context) {
+        userContext += `\n- Additional context they shared: ${profile.additional_context}`;
+      }
+      
+      if (userContext) {
+        userContext += `\n\n**Important**: Reference this naturally in conversation. Don't list these facts or say "I see from your profile...". Instead, weave in awareness like a friend who knows them: "I know things have been heavy lately" or "Given what you've been working through...".`;
       }
     } catch (e) {
       console.error("Error fetching user context:", e);
@@ -276,7 +421,7 @@ Please:
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        model: "google/gemini-3-flash-preview",
+        model: "openai/gpt-5",
         messages: [
           { role: "system", content: systemPrompt },
           ...fullMessages,
