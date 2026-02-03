@@ -1,41 +1,55 @@
 
-# Plan: Brand Spiral Chat as "Thera"
+# Plan: Redirect "I'm Spiraling" to Thera AI Chat
 
-## Current Issue
+## Overview
 
-The spiral chat is fully functional but the header shows "Support Chat" instead of "Thera" - making it unclear that users are talking to the AI companion.
+Change the "I'm Spiraling" button to navigate directly to the `/support-chat` page where users can immediately talk to Thera, providing a seamless therapy-like chat experience.
 
-## Simple Fix
+## Changes
 
-**File:** `src/components/emergency/spiral/InlineSpiralChat.tsx`
+### File: `src/components/emergency/EmergencyRegulationButton.tsx`
 
-### Change
+**Current behavior:** Opens a multi-step spiral interruption modal
 
-Update line 92 from:
+**New behavior:** Navigate to `/support-chat` page
+
 ```tsx
-<span className="font-medium">Support Chat</span>
+// Before
+import { useState } from 'react';
+import { Heart } from 'lucide-react';
+import { SpiralInterruptionModal } from './SpiralInterruptionModal';
+
+export function EmergencyRegulationButton() {
+  const [modalOpen, setModalOpen] = useState(false);
+
+  return (
+    <>
+      <button onClick={() => setModalOpen(true)} ...>
+        I'm Spiraling
+      </button>
+      <SpiralInterruptionModal ... />
+    </>
+  );
+}
+
+// After
+import { useNavigate } from 'react-router-dom';
+import { Heart } from 'lucide-react';
+
+export function EmergencyRegulationButton() {
+  const navigate = useNavigate();
+
+  return (
+    <button onClick={() => navigate('/support-chat')} ...>
+      I'm Spiraling
+    </button>
+  );
+}
 ```
-
-To:
-```tsx
-<span className="font-medium">Thera</span>
-```
-
-Also optionally update the initial greeting to feel more personal:
-```tsx
-// Line 18 - current:
-{ role: 'assistant', content: "I'm here. Take your time. What's on your mind?" }
-
-// Updated:
-{ role: 'assistant', content: "Hey, I'm Thera. I'm here with you. Take your time - what's on your mind?" }
-```
-
----
 
 ## Result
 
-- Header will clearly show "Thera" so users know they're talking to the AI
-- Initial greeting introduces Thera by name
-- The rest of the AI chat (using the enhanced spiral-chat edge function) remains unchanged
-
-This is a quick branding update - the AI functionality is already working with all the intelligent context we just added.
+- Clicking "I'm Spiraling" takes users directly to the full Thera AI chat experience
+- Users get the therapy-style interface with conversation history, suggestions, and intelligent AI responses
+- Removes the modal in favor of a full-page immersive chat experience
+- The enhanced spiral-chat intelligence we already implemented will power the conversations
