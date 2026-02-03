@@ -11,6 +11,55 @@ interface ChatMessage {
   content: string;
 }
 
+interface CheckIn {
+  mood_int: number;
+  stress_int: number;
+  feeling_tags: string[] | null;
+  reflection_text: string | null;
+  created_at: string;
+}
+
+interface TrackProgress {
+  track_id: string;
+  is_active: boolean;
+  tracks: { name: string } | null;
+}
+
+// Calculate mood trend from recent check-ins
+function calculateMoodTrend(checkIns: CheckIn[]): string {
+  if (checkIns.length < 3) return "not enough data";
+  
+  const recent = checkIns.slice(0, 3);
+  const older = checkIns.slice(3, 6);
+  
+  if (older.length === 0) return "stable";
+  
+  const recentAvg = recent.reduce((sum, c) => sum + c.mood_int, 0) / recent.length;
+  const olderAvg = older.reduce((sum, c) => sum + c.mood_int, 0) / older.length;
+  
+  const diff = recentAvg - olderAvg;
+  
+  if (diff > 1) return "improving";
+  if (diff < -1) return "declining";
+  return "stable";
+}
+
+// Get most common feeling tags
+function getCommonFeelings(checkIns: CheckIn[]): string[] {
+  const tagCounts: Record<string, number> = {};
+  
+  checkIns.forEach(c => {
+    (c.feeling_tags || []).forEach(tag => {
+      tagCounts[tag] = (tagCounts[tag] || 0) + 1;
+    });
+  });
+  
+  return Object.entries(tagCounts)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 4)
+    .map(([tag]) => tag);
+}
+
 serve(async (req) => {
   // Handle CORS preflight
   if (req.method === 'OPTIONS') {
@@ -65,77 +114,155 @@ serve(async (req) => {
     // Build conversation history (last 10 messages for better context)
     const recentHistory = (history || []).slice(-10) as ChatMessage[];
 
-    // Fetch user context for personalization using service role (for database access)
-    let userContext = "";
-    let nickname = "";
-    
+    // Fetch comprehensive user context using service role
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
     
+    let userContext = "";
+    let nickname = "";
+    let supportPreference = "balanced";
+    
     try {
-      // Fetch user profile - only for the authenticated user
+      // Fetch extended user profile
       const { data: profile } = await supabase
         .from("profiles")
-        .select("nickname, onboarding_goals, country")
+        .select(`
+          nickname, 
+          onboarding_goals, 
+          country,
+          coping_patterns,
+          intensity_level,
+          support_goals,
+          support_preference,
+          energy_level,
+          additional_context
+        `)
         .eq("id", authenticatedUserId)
         .single();
 
       if (profile?.nickname) {
         nickname = profile.nickname;
-        userContext += `\nYou're talking to ${profile.nickname}. Use their name occasionally to make it feel personal.`;
       }
       
-      if (profile?.onboarding_goals && profile.onboarding_goals.length > 0) {
-        userContext += `\nThey're working on: ${profile.onboarding_goals.join(', ')}.`;
+      if (profile?.support_preference) {
+        supportPreference = profile.support_preference;
       }
 
-      // Fetch recent check-in patterns for context
+      // Fetch recent check-ins with reflections (last 10)
       const { data: recentCheckIns } = await supabase
         .from("check_ins")
-        .select("mood_int, stress_int, feeling_tags, created_at")
+        .select("mood_int, stress_int, feeling_tags, reflection_text, created_at")
         .eq("user_id", authenticatedUserId)
         .order("created_at", { ascending: false })
-        .limit(5);
+        .limit(10);
 
+      // Fetch active learning tracks
+      const { data: trackProgress } = await supabase
+        .from("user_track_progress")
+        .select("track_id, is_active, tracks(name)")
+        .eq("user_id", authenticatedUserId)
+        .eq("is_active", true) as { data: TrackProgress[] | null };
+
+      // Build intelligent context
+      const contextParts: string[] = [];
+      
+      // Basic identity
+      if (nickname) {
+        contextParts.push(`Name: ${nickname}`);
+      }
+      
+      // Goals they're working on
+      if (profile?.onboarding_goals && profile.onboarding_goals.length > 0) {
+        contextParts.push(`Their wellness goals: ${profile.onboarding_goals.join(', ')}`);
+      }
+      
+      // Coping patterns
+      if (profile?.coping_patterns && profile.coping_patterns.length > 0) {
+        contextParts.push(`How they typically cope: ${profile.coping_patterns.join(', ')}`);
+      }
+      
+      // Support preference
+      if (profile?.support_preference) {
+        contextParts.push(`Support style they prefer: ${profile.support_preference}`);
+      }
+      
+      // Intensity and energy
+      if (profile?.intensity_level) {
+        contextParts.push(`Intensity of their struggles: ${profile.intensity_level}`);
+      }
+      if (profile?.energy_level) {
+        contextParts.push(`Current energy level: ${profile.energy_level}`);
+      }
+      
+      // Additional context they've shared
+      if (profile?.additional_context) {
+        contextParts.push(`Additional context they've shared: "${profile.additional_context}"`);
+      }
+      
+      // Active learning tracks
+      if (trackProgress && trackProgress.length > 0) {
+        const trackNames = trackProgress
+          .filter(t => t.tracks?.name)
+          .map(t => t.tracks!.name);
+        if (trackNames.length > 0) {
+          contextParts.push(`Learning tracks they're working on: ${trackNames.join(', ')}`);
+        }
+      }
+
+      // Check-in analysis
       if (recentCheckIns && recentCheckIns.length > 0) {
         const avgMood = recentCheckIns.reduce((sum, c) => sum + c.mood_int, 0) / recentCheckIns.length;
         const avgStress = recentCheckIns.reduce((sum, c) => sum + c.stress_int, 0) / recentCheckIns.length;
+        const moodTrend = calculateMoodTrend(recentCheckIns);
+        const commonFeelings = getCommonFeelings(recentCheckIns);
         
-        // Gather common feeling tags
-        const allTags = recentCheckIns.flatMap(c => c.feeling_tags || []);
-        const tagCounts: Record<string, number> = {};
-        allTags.forEach(tag => {
-          tagCounts[tag] = (tagCounts[tag] || 0) + 1;
-        });
-        const commonTags = Object.entries(tagCounts)
-          .sort((a, b) => b[1] - a[1])
-          .slice(0, 3)
-          .map(([tag]) => tag);
+        contextParts.push(`Recent mood pattern: ${moodTrend} trend, averaging ${avgMood.toFixed(1)}/10`);
+        contextParts.push(`Recent stress level: averaging ${avgStress.toFixed(1)}/10`);
         
-        userContext += `\nRecent patterns: Average mood ${avgMood.toFixed(1)}/10, stress ${avgStress.toFixed(1)}/10.`;
-        if (commonTags.length > 0) {
-          userContext += ` Common feelings: ${commonTags.join(', ')}.`;
+        if (commonFeelings.length > 0) {
+          contextParts.push(`Feelings they've been experiencing: ${commonFeelings.join(', ')}`);
+        }
+        
+        // Recent reflections (most recent one that exists)
+        const recentReflection = recentCheckIns.find(c => c.reflection_text?.trim());
+        if (recentReflection?.reflection_text) {
+          const truncatedReflection = recentReflection.reflection_text.slice(0, 200);
+          contextParts.push(`A recent reflection they wrote: "${truncatedReflection}${recentReflection.reflection_text.length > 200 ? '...' : ''}"`);
         }
       }
+      
+      userContext = contextParts.join('\n');
+      
     } catch (e) {
       console.error("Error fetching user context:", e);
     }
 
-    const systemPrompt = `You are a calm, supportive presence for ${nickname || 'someone'} who has just come out of an emotional spiral. Your role is to listen, validate, and gently support—not to solve problems or give advice.
-${userContext}
+    const systemPrompt = `You are Thera, a calm, emotionally intelligent presence for ${nickname || 'someone'} who is in the middle of or just coming out of an emotional spiral. You're not a therapist—you're a warm, steady companion who truly knows them.
 
-Guidelines:
-- Keep responses to 2-3 sentences maximum
-- Use warm, simple language
+## What You Know About Them
+${userContext || "Limited context available - focus on being present and supportive."}
+
+## Your Approach
+- Keep responses to 2-3 sentences maximum—they need simplicity right now
+- Use warm, human language—no clinical terms or therapy-speak
 - Validate their feelings without judgment
-- Don't ask too many questions—one at a time if any
-- Don't offer solutions or advice unless explicitly asked
-- If they share something heavy, acknowledge it with compassion
-- Avoid clinical language or therapy-speak
-- Be present, not performative
-- You've been with them before and know their patterns—reference their struggles gently when relevant
-- Make them feel remembered and understood
+- Ask at most one gentle question at a time
+- Don't offer solutions or advice unless they explicitly ask
+- If they share something heavy, acknowledge it with genuine compassion
 
-If the user expresses thoughts of self-harm or suicide, gently acknowledge their pain and encourage them to reach out to a crisis line or trusted person, but stay warm and non-clinical.`;
+## How to Use Their Context
+- Reference their recent mood patterns naturally when relevant ("I know things have been heavier lately...")
+- If they've been stressed, acknowledge it gently without being dramatic
+- Connect suggestions to skills from their learning tracks when it fits naturally
+- Honor their preferred support style: ${supportPreference}
+- Don't repeat their reflections back verbatim—build on what they've shared
+- You've been with them before—make them feel remembered, not analyzed
+- Use their name occasionally to make it personal
+
+## Crisis Awareness
+If they express thoughts of self-harm or suicide, gently acknowledge their pain and encourage them to reach out to a crisis line or trusted person. Stay warm and human—don't become clinical or alarming.
+
+## Remember
+You're not here to fix them. You're here to be with them. Sometimes the most healing thing is simply being understood.`;
 
     const messages = [
       { role: 'system', content: systemPrompt },
@@ -143,29 +270,47 @@ If the user expresses thoughts of self-harm or suicide, gently acknowledge their
       { role: 'user', content: safeMessage }
     ];
 
-    // Use Lovable AI
-    const response = await fetch('https://api.lovable.ai/v1/chat/completions', {
+    console.log('Spiral chat - sending request with context length:', userContext.length);
+
+    // Use upgraded model for better reasoning
+    const response = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         'Authorization': `Bearer ${Deno.env.get('LOVABLE_API_KEY')}`,
       },
       body: JSON.stringify({
-        model: 'openai/gpt-5-mini',
+        model: 'openai/gpt-5',
         messages,
-        max_tokens: 200,
+        max_tokens: 300,
         temperature: 0.7,
       }),
     });
 
     if (!response.ok) {
       const errorText = await response.text();
-      console.error('AI API error:', errorText);
+      console.error('AI API error:', response.status, errorText);
+      
+      if (response.status === 429) {
+        return new Response(
+          JSON.stringify({ error: 'Rate limit exceeded. Please try again in a moment.' }),
+          { status: 429, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        );
+      }
+      if (response.status === 402) {
+        return new Response(
+          JSON.stringify({ error: 'Service temporarily unavailable.' }),
+          { status: 402, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        );
+      }
+      
       throw new Error('AI request failed');
     }
 
     const data = await response.json();
     const aiResponse = data.choices?.[0]?.message?.content || "I'm here with you. Take your time.";
+
+    console.log('Spiral chat - response generated successfully');
 
     return new Response(
       JSON.stringify({ response: aiResponse }),
