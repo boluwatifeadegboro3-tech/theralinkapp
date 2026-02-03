@@ -15,7 +15,7 @@ interface InlineSpiralChatProps {
 export function InlineSpiralChat({ onBack, onComplete }: InlineSpiralChatProps) {
   const { user } = useAuth();
   const [messages, setMessages] = useState<ChatMessage[]>([
-    { role: 'assistant', content: "I'm here. Take your time. What's on your mind?" }
+    { role: 'assistant', content: "Hey, I'm Thera. I'm here with you. Take your time - what's on your mind?" }
   ]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -89,7 +89,7 @@ export function InlineSpiralChat({ onBack, onComplete }: InlineSpiralChatProps) 
         <Button variant="ghost" size="icon" onClick={onBack}>
           <ArrowLeft className="w-5 h-5" />
         </Button>
-        <span className="font-medium">Support Chat</span>
+        <span className="font-medium">Thera</span>
       </div>
 
       {/* Messages */}
