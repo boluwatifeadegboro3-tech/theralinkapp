@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { ArrowRight, AlertTriangle, CheckCircle2, Sparkles, Clock, ArrowLeft } from 'lucide-react';
+import { ArrowRight, AlertTriangle, CheckCircle2, Sparkles, Clock, ArrowLeft, MessageCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
@@ -492,11 +492,21 @@ export default function CheckIn() {
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-3">
+            {/* Talk to Thera - Primary option */}
+            <Link to="/support-chat" className="block">
+              <Button variant="hero" className="w-full justify-start h-auto py-3 px-4 gap-3">
+                <MessageCircle className="h-5 w-5 shrink-0" />
+                <div className="text-left">
+                  <div className="font-semibold">{t('dashboard:supportModal.talkToThera')}</div>
+                  <div className="text-xs opacity-80 font-normal">{t('dashboard:supportModal.talkToTheraDesc')}</div>
+                </div>
+              </Button>
+            </Link>
             <Link to="/tracks" className="block">
-              <Button variant="hero" className="w-full justify-start h-auto py-3 px-4">
+              <Button variant="outline" className="w-full justify-start h-auto py-3 px-4">
                 <div className="text-left">
                   <div className="font-semibold">{t('dashboard:supportModal.exploreTracks')}</div>
-                  <div className="text-xs opacity-80 font-normal">{t('dashboard:supportModal.exploreTracksDesc')}</div>
+                  <div className="text-xs text-muted-foreground font-normal">{t('dashboard:supportModal.exploreTracksDesc')}</div>
                 </div>
               </Button>
             </Link>
