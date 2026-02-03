@@ -1,184 +1,195 @@
 
-# Plan: Comprehensive Therapist Application Form & Fix Header Spacing
+# Plan: Make Spiral Chat Highly Intelligent
 
 ## Overview
 
-Two issues to address:
-1. **Therapist Application**: Currently only collects `user_id` - need a full form to collect all credentials/details upfront
-2. **Header Spacing**: Menu items are cramped on mobile - need better responsive layout
+Enhance the "I'm Spiraling" support chat to be deeply personalized and contextually aware, transforming it from a basic chatbot into an intelligent companion that truly understands the user's wellness journey.
 
 ---
 
-## 1. Enhanced Therapist Application Form
+## Current State
 
-### Current Flow (Problem)
-```
-Apply Page → Submit (user_id only) → Admin Approval → Fill Credentials in Portal
-```
-
-### New Flow (Solution)
-```
-Apply Page → Fill Complete Form → Submit → Admin Reviews Full Application
-```
-
-### Database Changes
-
-**Extend `therapist_applications` table** to store application details:
-
-```sql
-ALTER TABLE public.therapist_applications 
-ADD COLUMN IF NOT EXISTS full_name TEXT,
-ADD COLUMN IF NOT EXISTS professional_title TEXT,
-ADD COLUMN IF NOT EXISTS license_type TEXT,
-ADD COLUMN IF NOT EXISTS license_number TEXT,
-ADD COLUMN IF NOT EXISTS license_state TEXT,
-ADD COLUMN IF NOT EXISTS license_expiry DATE,
-ADD COLUMN IF NOT EXISTS years_experience INTEGER,
-ADD COLUMN IF NOT EXISTS specialties TEXT[],
-ADD COLUMN IF NOT EXISTS bio TEXT,
-ADD COLUMN IF NOT EXISTS degree TEXT,
-ADD COLUMN IF NOT EXISTS institution TEXT,
-ADD COLUMN IF NOT EXISTS graduation_year INTEGER,
-ADD COLUMN IF NOT EXISTS hourly_rate DECIMAL(10,2),
-ADD COLUMN IF NOT EXISTS phone TEXT,
-ADD COLUMN IF NOT EXISTS website TEXT;
-```
-
-### Components to Create/Modify
-
-| File | Action | Description |
-|------|--------|-------------|
-| `src/pages/BecomeTherapist.tsx` | Modify | Replace simple button with multi-step form |
-| `src/components/therapist/TherapistApplicationForm.tsx` | Create | New comprehensive form component |
-| `src/components/admin/TherapistApplicationsTab.tsx` | Modify | Show submitted details in review |
-
-### Application Form Fields
-
-**Step 1: Personal Information**
-- Full Name *
-- Email (pre-filled from auth)
-- Phone Number
-- Professional Title (e.g., "Licensed Therapist", "Clinical Psychologist")
-- Website/LinkedIn (optional)
-
-**Step 2: Professional License**
-- License Type * (LMFT, LCSW, LPC, PhD, PsyD, etc.)
-- License Number *
-- State/Region *
-- Expiration Date
-- Years of Experience *
-
-**Step 3: Education & Specialties**
-- Degree
-- Institution
-- Graduation Year
-- Specialties (multi-select from predefined list)
-
-**Step 4: Profile Details**
-- Professional Bio (textarea, 500 char max)
-- Hourly Rate (optional)
-
-### Form Validation
-- Required fields: Full Name, License Type, License Number, State, Years Experience
-- Email validation
-- Phone number format validation
-- Bio length limit
+The spiral-chat currently knows:
+- User's nickname
+- Onboarding goals
+- Country
+- Last 5 check-ins (mood/stress only)
 
 ---
 
-## 2. Fix Header Spacing on Mobile
+## Enhanced Intelligence - What Thera Will Know
 
-### Current Issue
-All menu items (`Resources`, `Console`, Language, Bell) are cramped in a single row with `gap-2`.
+### 1. Full Wellbeing Profile
+- Coping patterns (how they typically cope)
+- Intensity level of struggles
+- Support goals and preferences
+- Energy level patterns
+- Additional context they've shared
 
-### Solution
-Make the header responsive with better spacing:
+### 2. Deeper Check-in Analysis
+- Last 7-10 days of mood/stress patterns
+- Mood trend (improving/declining/stable)
+- Recent reflections they've written
+- Common feeling tags
 
-**File:** `src/components/dashboard/DashboardHeader.tsx`
+### 3. Learning Progress
+- Active learning tracks (e.g., "Managing Anxiety")
+- What skills they're currently practicing
 
-### Changes:
+---
 
-1. **Reduce trigger padding on mobile**
-   - Change `px-3 py-2` to `px-2 py-1.5 md:px-3 md:py-2`
+## Technical Changes
 
-2. **Hide text labels on small screens, show icons only**
-   - Add responsive classes to show dropdown text only on larger screens
-   - Use icons with tooltips on mobile
+### File: `supabase/functions/spiral-chat/index.ts`
 
-3. **Adjust gap based on screen size**
-   - Change `gap-2` to `gap-1 sm:gap-2`
-
-4. **Shrink chevron on mobile**
-   - Add `hidden sm:inline` to chevron icons
-
-### Implementation:
+**1. Expand Profile Query**
 
 ```typescript
-// Dropdown trigger - more compact on mobile
-<DropdownMenuTrigger className="flex items-center gap-1 text-sm font-medium text-foreground hover:text-primary transition-colors focus:outline-none px-2 py-1.5 sm:px-3 sm:py-2 rounded-md hover:bg-accent">
-  <span className="hidden sm:inline">{t('nav.resources')}</span>
-  <Book className="h-4 w-4 sm:hidden" /> {/* Icon only on mobile */}
-  <ChevronDown className="h-3.5 w-3.5 hidden sm:inline" />
-</DropdownMenuTrigger>
+// Current
+.select("nickname, onboarding_goals, country")
+
+// Enhanced
+.select(`
+  nickname, 
+  onboarding_goals, 
+  country,
+  coping_patterns,
+  intensity_level,
+  support_goals,
+  support_preference,
+  energy_level,
+  additional_context
+`)
+```
+
+**2. Enhance Check-in Context**
+
+```typescript
+// Add reflection_text and expand limit
+const { data: recentCheckIns } = await supabase
+  .from("check_ins")
+  .select("mood_int, stress_int, feeling_tags, reflection_text, created_at")
+  .eq("user_id", authenticatedUserId)
+  .order("created_at", { ascending: false })
+  .limit(10);
+```
+
+**3. Fetch Active Learning Tracks**
+
+```typescript
+// Fetch active tracks with names
+const { data: trackProgress } = await supabase
+  .from("user_track_progress")
+  .select("track_id, is_active, tracks(name)")
+  .eq("user_id", authenticatedUserId)
+  .eq("is_active", true);
+```
+
+**4. Build Intelligent Context**
+
+Calculate mood trend and build rich context string:
+```typescript
+// Calculate mood trend
+const moodTrend = calculateTrend(recentCheckIns);
+
+// Build context
+userContext += `
+Their coping style: ${profile.coping_patterns?.join(', ')}
+Support preference: ${profile.support_preference}
+What they're working on: ${activeTrackNames.join(', ')}
+Recent mood trend: ${moodTrend} (avg ${avgMood}/10)
+Recent feelings: ${commonTags.join(', ')}
+`;
+
+if (recentReflections.length > 0) {
+  userContext += `Recent thoughts: "${recentReflections[0]}"`;
+}
+```
+
+**5. Upgrade AI Model**
+
+```typescript
+// Change from gpt-5-mini to gpt-5 for better reasoning
+model: 'openai/gpt-5',
+max_tokens: 300, // Slightly more for richer responses
+```
+
+**6. Enhanced System Prompt**
+
+```typescript
+const systemPrompt = `You are a calm, emotionally intelligent presence for ${nickname}...
+
+## What You Know About Them
+${userContext}
+
+## How to Use This Context
+- Reference their recent mood patterns naturally when relevant
+- If they've been stressed lately, acknowledge it gently
+- Connect suggestions to skills from their learning tracks
+- Honor their preferred support style (${profile.support_preference})
+- Don't repeat their reflections back—build on them
+- You've been with them before—make them feel remembered
+...`;
 ```
 
 ---
 
-## Files Summary
+## Example Intelligent Interaction
+
+**Before (Basic)**
+> User: "I can't stop thinking about everything"
+> Thera: "That sounds overwhelming. Take a breath with me."
+
+**After (Intelligent)**
+> User: "I can't stop thinking about everything"
+> Thera: "Hey, I know your stress has been higher than usual this week. Your mind's working overtime. Remember the thought-catching exercise from your anxiety track? Sometimes just naming the loudest thought can quiet the rest. What's the thought that keeps coming back?"
+
+---
+
+## Data Flow
+
+```
+User enters spiral chat
+        ↓
+┌─────────────────────────────────────────────┐
+│          spiral-chat Edge Function           │
+├─────────────────────────────────────────────┤
+│  1. Authenticate user (JWT)                  │
+│  2. Fetch extended profile                   │
+│     • coping_patterns                        │
+│     • intensity_level, energy_level          │
+│     • support_goals, support_preference      │
+│     • additional_context                     │
+│  3. Fetch last 10 check-ins                  │
+│     • mood/stress scores                     │
+│     • feeling tags                           │
+│     • reflection_text                        │
+│  4. Fetch active learning tracks             │
+│  5. Calculate mood trend                     │
+│  6. Build intelligent context                │
+│  7. Call GPT-5 (upgraded from mini)          │
+└─────────────────────────────────────────────┘
+        ↓
+Thera responds with personalized,
+context-aware crisis support
+```
+
+---
+
+## Files to Modify
 
 | File | Changes |
 |------|---------|
-| `src/pages/BecomeTherapist.tsx` | Add multi-step application form |
-| `src/components/therapist/TherapistApplicationForm.tsx` | Create new comprehensive form |
-| `src/components/admin/TherapistApplicationsTab.tsx` | Show all application details |
-| `src/components/dashboard/DashboardHeader.tsx` | Responsive header spacing |
-| Database Migration | Add columns to `therapist_applications` |
+| `supabase/functions/spiral-chat/index.ts` | Expand profile query, enhance check-in fetching, add learning track context, upgrade model, improve system prompt |
 
 ---
 
 ## Result After Implementation
 
-**Therapist Application:**
-- Comprehensive 4-step form collecting all professional details
-- Admin can review complete applications with credentials
-- Upon approval, data auto-populates therapist profile
-
-**Header:**
-- Properly spaced on all screen sizes
-- Icons-only on small mobile screens
-- Full labels on tablets and up
-- No more cramped layout
-
----
-
-## Technical Notes
-
-### Form State Management
-Use React Hook Form with Zod validation for the multi-step form:
-```typescript
-const applicationSchema = z.object({
-  fullName: z.string().min(2, "Name is required"),
-  licenseType: z.string().min(1, "License type is required"),
-  licenseNumber: z.string().min(1, "License number is required"),
-  licenseState: z.string().min(1, "State is required"),
-  yearsExperience: z.number().min(0).max(50),
-  specialties: z.array(z.string()),
-  bio: z.string().max(500).optional(),
-  // ... other fields
-});
-```
-
-### Admin Review Enhancement
-When reviewing applications, admins will see:
-- Applicant's full submitted information
-- License details
-- Education background
-- Specialties and bio
-- One-click approve (creates profile with submitted data) or reject
-
-### Data Flow on Approval
-When admin approves:
-1. Grant therapist role via `user_roles`
-2. Update `profiles` table with therapist fields (bio, specialties, rate)
-3. Create `therapist_credentials` record from application data
-4. Mark application as approved
+Thera will:
+1. Know the user's coping patterns and preferred support style
+2. Reference recent mood trends naturally
+3. Connect suggestions to skills they're learning
+4. Build on reflections they've already written
+5. Provide genuinely personalized crisis support
+6. Feel like a companion who truly knows their journey
