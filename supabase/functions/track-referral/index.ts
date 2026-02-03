@@ -19,17 +19,51 @@ serve(async (req) => {
   try {
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
     const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
+    const supabaseAnonKey = Deno.env.get('SUPABASE_ANON_KEY')!;
+    
+    // Authenticate the caller
+    const authHeader = req.headers.get('Authorization');
+    if (!authHeader?.startsWith('Bearer ')) {
+      logStep('Missing or invalid authorization header');
+      return new Response(
+        JSON.stringify({ error: 'Unauthorized' }),
+        { status: 401, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+
+    const supabaseAuth = createClient(supabaseUrl, supabaseAnonKey, {
+      global: { headers: { Authorization: authHeader } }
+    });
+
+    const token = authHeader.replace('Bearer ', '');
+    const { data: claims, error: claimsError } = await supabaseAuth.auth.getClaims(token);
+    
+    if (claimsError || !claims?.claims?.sub) {
+      logStep('Invalid JWT token', { error: claimsError?.message });
+      return new Response(
+        JSON.stringify({ error: 'Unauthorized' }),
+        { status: 401, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+
+    const authenticatedUserId = claims.claims.sub as string;
+    logStep('User authenticated', { userId: authenticatedUserId });
+
+    // Service role client for database operations
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
-    const { referralCode, referredUserId } = await req.json();
-    logStep('Processing referral', { referralCode, referredUserId });
+    const { referralCode } = await req.json();
+    logStep('Processing referral', { referralCode, referredUserId: authenticatedUserId });
 
-    if (!referralCode || !referredUserId) {
+    if (!referralCode) {
       return new Response(
-        JSON.stringify({ error: 'Missing referral code or user ID' }),
+        JSON.stringify({ error: 'Missing referral code' }),
         { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
     }
+
+    // Use authenticated user ID instead of accepting it from the request body
+    const referredUserId = authenticatedUserId;
 
     // Find the referral code in profiles
     const { data: referrerProfile, error: referrerError } = await supabase
