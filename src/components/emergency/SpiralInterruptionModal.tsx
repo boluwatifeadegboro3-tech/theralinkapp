@@ -1,6 +1,9 @@
 import { useState, useCallback, useEffect } from 'react';
 import { Dialog, DialogContent } from '@/components/ui/dialog';
 import { haptics } from '@/utils/haptics';
+import { useFeatureUsage } from '@/hooks/useFeatureUsage';
+import { useSubscription } from '@/hooks/useSubscription';
+import { FeatureLimitOverlay } from '@/components/subscription/FeatureLimitOverlay';
 import {
   ContainmentScreen,
   DecelerationScreen,
@@ -18,17 +21,34 @@ interface SpiralInterruptionModalProps {
 }
 
 export function SpiralInterruptionModal({ open, onOpenChange }: SpiralInterruptionModalProps) {
-  const [phase, setPhase] = useState<SpiralPhase>('containment');
+  const [phase, setPhase] = useState<SpiralPhase | 'limit'>('containment');
   const [selectedFeeling, setSelectedFeeling] = useState<SpiralFeeling | null>(null);
+  const { isPremium } = useSubscription();
+  const { checkCanUse, incrementUsage, getRemaining } = useFeatureUsage();
+  const [usageIncremented, setUsageIncremented] = useState(false);
 
   // Reset state when modal opens
   useEffect(() => {
     if (open) {
-      setPhase('containment');
+      // Check usage limit on open
+      const canUse = checkCanUse('spiral');
+      if (!canUse) {
+        setPhase('limit');
+      } else {
+        setPhase('containment');
+        haptics.interrupt();
+        
+        // Increment usage when starting (only once per session)
+        if (!usageIncremented && !isPremium) {
+          incrementUsage('spiral');
+          setUsageIncremented(true);
+        }
+      }
       setSelectedFeeling(null);
-      haptics.interrupt();
+    } else {
+      setUsageIncremented(false);
     }
-  }, [open]);
+  }, [open, checkCanUse, incrementUsage, isPremium, usageIncremented]);
 
   const handleContainmentContinue = useCallback(() => {
     setPhase('deceleration');
@@ -65,6 +85,8 @@ export function SpiralInterruptionModal({ open, onOpenChange }: SpiralInterrupti
   // Render current phase
   const renderPhase = () => {
     switch (phase) {
+      case 'limit':
+        return <FeatureLimitOverlay feature="spiral" onDismiss={handleComplete} />;
       case 'containment':
         return <ContainmentScreen onContinue={handleContainmentContinue} />;
       case 'deceleration':
@@ -82,8 +104,8 @@ export function SpiralInterruptionModal({ open, onOpenChange }: SpiralInterrupti
     }
   };
 
-  // Prevent closing during early phases
-  const canClose = phase !== 'containment' && phase !== 'deceleration';
+  // Prevent closing during early phases (except limit screen)
+  const canClose = phase === 'limit' || (phase !== 'containment' && phase !== 'deceleration');
 
   return (
     <Dialog open={open} onOpenChange={canClose ? onOpenChange : undefined}>
@@ -91,12 +113,12 @@ export function SpiralInterruptionModal({ open, onOpenChange }: SpiralInterrupti
         className="max-w-md w-[calc(100%-2rem)] sm:w-full h-[85vh] max-h-[700px] p-0 gap-0 overflow-hidden bg-background [&>button]:hidden"
       >
         <div className="flex flex-col h-full">
-          {/* Phase indicator - subtle dots, only show after containment */}
-          {phase !== 'containment' && phase !== 'ai-chat' && (
+          {/* Phase indicator - subtle dots, only show after containment and not for limit */}
+          {phase !== 'containment' && phase !== 'ai-chat' && phase !== 'limit' && (
             <div className="flex justify-center gap-2 py-4 px-6">
               {(['containment', 'deceleration', 'orientation', 'matched-support', 'stabilization'] as const).map((p) => {
                 const phases: SpiralPhase[] = ['containment', 'deceleration', 'orientation', 'matched-support', 'stabilization'];
-                const currentIndex = phases.indexOf(phase);
+                const currentIndex = phases.indexOf(phase as SpiralPhase);
                 const stepIndex = phases.indexOf(p);
                 
                 return (

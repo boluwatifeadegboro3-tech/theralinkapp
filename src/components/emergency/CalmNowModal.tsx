@@ -8,6 +8,9 @@ import { Textarea } from '@/components/ui/textarea';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { cn } from '@/lib/utils';
+import { useFeatureUsage } from '@/hooks/useFeatureUsage';
+import { useSubscription } from '@/hooks/useSubscription';
+import { FeatureLimitOverlay } from '@/components/subscription/FeatureLimitOverlay';
 
 interface CalmingStep {
   step: number;
@@ -49,23 +52,33 @@ export function CalmNowModal({ open, onOpenChange }: CalmNowModalProps) {
   const navigate = useNavigate();
   const { user } = useAuth();
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const { isPremium } = useSubscription();
+  const { checkCanUse, incrementUsage, getRemaining } = useFeatureUsage();
   
-  const [step, setStep] = useState<'input' | 'loading' | 'result'>('input');
+  const [step, setStep] = useState<'input' | 'loading' | 'result' | 'limit'>('input');
   const [userProblem, setUserProblem] = useState('');
   const [aiResponse, setAiResponse] = useState<AIResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [selectedEmotion, setSelectedEmotion] = useState<string | null>(null);
+  const [usageIncremented, setUsageIncremented] = useState(false);
 
   useEffect(() => {
     if (open) {
-      setStep('input');
+      // Check usage limit on open
+      const canUse = checkCanUse('calm_now');
+      if (!canUse) {
+        setStep('limit');
+      } else {
+        setStep('input');
+      }
       setUserProblem('');
       setAiResponse(null);
       setError(null);
       setSelectedEmotion(null);
+      setUsageIncremented(false);
       setTimeout(() => textareaRef.current?.focus(), 100);
     }
-  }, [open]);
+  }, [open, checkCanUse]);
 
   const handleSubmit = async (problemText?: string) => {
     const problem = problemText || userProblem;
@@ -84,6 +97,12 @@ export function CalmNowModal({ open, onOpenChange }: CalmNowModalProps) {
       if (data && data.steps) {
         setAiResponse(data);
         setStep('result');
+        
+        // Increment usage after successful response (only once per session)
+        if (!usageIncremented && !isPremium) {
+          await incrementUsage('calm_now');
+          setUsageIncremented(true);
+        }
       } else {
         throw new Error('Invalid response format');
       }
@@ -128,6 +147,8 @@ export function CalmNowModal({ open, onOpenChange }: CalmNowModalProps) {
     onOpenChange(false);
   };
 
+  const remaining = getRemaining('calm_now');
+
   return (
     <Dialog open={open} onOpenChange={handleClose}>
       <DialogContent className="max-w-md w-[calc(100%-2rem)] sm:w-full p-0 gap-0 overflow-hidden max-h-[85vh] flex flex-col">
@@ -145,7 +166,7 @@ export function CalmNowModal({ open, onOpenChange }: CalmNowModalProps) {
                 </Button>
               )}
               <Sparkles className="h-5 w-5 text-primary" />
-              {step === 'input' ? 'How are you feeling?' : 'Your Personalized Guide'}
+              {step === 'limit' ? 'Daily Limit Reached' : step === 'input' ? 'How are you feeling?' : 'Your Personalized Guide'}
             </DialogTitle>
             <Button
               variant="ghost"
@@ -160,6 +181,17 @@ export function CalmNowModal({ open, onOpenChange }: CalmNowModalProps) {
 
         <div className="p-4 overflow-y-auto flex-1">
           <AnimatePresence mode="wait">
+            {step === 'limit' && (
+              <motion.div
+                key="limit"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+              >
+                <FeatureLimitOverlay feature="calm_now" onDismiss={handleClose} />
+              </motion.div>
+            )}
+
             {step === 'input' && (
               <motion.div
                 key="input"
@@ -168,6 +200,13 @@ export function CalmNowModal({ open, onOpenChange }: CalmNowModalProps) {
                 exit={{ opacity: 0 }}
                 className="space-y-4"
               >
+                {/* Remaining uses indicator for free users */}
+                {!isPremium && remaining !== 'unlimited' && (
+                  <div className="text-xs text-muted-foreground text-center bg-muted/50 py-1.5 px-3 rounded-full">
+                    {remaining} use{remaining !== 1 ? 's' : ''} remaining today
+                  </div>
+                )}
+
                 {/* Quick emotion buttons */}
                 <div className="space-y-2">
                   <p className="text-sm text-muted-foreground">
