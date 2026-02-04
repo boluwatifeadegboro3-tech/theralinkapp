@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Users, Lock, Crown } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { FeatureInfo } from '@/components/ui/feature-info';
 
 interface PeerCirclesCardProps {
   isPremium: boolean;
@@ -19,6 +20,7 @@ export const PeerCirclesCard = memo(function PeerCirclesCard({ isPremium, hasRis
         <CardTitle className="flex items-center gap-2">
           <Users className="h-5 w-5 text-primary" />
           {t('circles.title')}
+          <FeatureInfo info={t('featureInfo.circles')} />
           {!isPremium && <Lock className="h-4 w-4 text-muted-foreground" />}
         </CardTitle>
         <CardDescription>{t('circles.description')}</CardDescription>

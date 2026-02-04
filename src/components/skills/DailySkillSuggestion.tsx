@@ -1,13 +1,16 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { Sparkles, ChevronRight, Flame } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
+import { FeatureInfo } from '@/components/ui/feature-info';
 import { SkillPracticeModal } from './SkillPracticeModal';
 import { useSkillPractice, Skill } from '@/hooks/useSkillPractice';
 import { Link } from 'react-router-dom';
 
 export function DailySkillSuggestion() {
+  const { t } = useTranslation('dashboard');
   const { 
     getSuggestedSkill, 
     streak, 
@@ -47,6 +50,7 @@ export function DailySkillSuggestion() {
               <div className="flex items-center gap-2 mb-2">
                 <Sparkles className="w-4 h-4 text-primary" />
                 <span className="text-xs font-medium text-primary">Today's Practice</span>
+                <FeatureInfo info={t('featureInfo.skillPractice')} />
                 {streak && streak.current_streak > 0 && (
                   <span className="flex items-center gap-1 text-xs text-orange-500 font-medium">
                     <Flame className="w-3 h-3" />

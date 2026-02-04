@@ -1,7 +1,9 @@
 import { useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { Quote, Sparkles } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
+import { FeatureInfo } from '@/components/ui/feature-info';
 import { getPersonalizedQuote, QuoteCategory } from '@/data/quotes';
 import { useAuth } from '@/lib/auth';
 
@@ -26,6 +28,7 @@ const CATEGORY_ICONS: Record<QuoteCategory, string> = {
 };
 
 export function DailyQuote() {
+  const { t } = useTranslation('dashboard');
   const { profile } = useAuth();
   
   const { quote, category } = useMemo(() => {
@@ -55,6 +58,7 @@ export function DailyQuote() {
                 <span className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
                   Daily Inspiration
                 </span>
+                <FeatureInfo info={t('featureInfo.dailyQuote')} />
               </div>
               <blockquote className="relative">
                 <Quote className="absolute -left-1 -top-1 w-4 h-4 text-muted-foreground/30" />

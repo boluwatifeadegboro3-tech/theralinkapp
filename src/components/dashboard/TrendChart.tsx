@@ -1,4 +1,5 @@
 import { memo, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { format, parseISO } from 'date-fns';
 import { TrendingUp, TrendingDown, Minus, Info } from 'lucide-react';
 import {
@@ -12,6 +13,7 @@ import {
 } from 'recharts';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { FeatureInfo } from '@/components/ui/feature-info';
 
 interface CheckIn {
   id: string;
@@ -35,6 +37,7 @@ interface DayData {
 }
 
 export const TrendChart = memo(function TrendChart({ checkIns, previousWeekCheckIns = [] }: TrendChartProps) {
+  const { t } = useTranslation('dashboard');
   const [selectedDay, setSelectedDay] = useState<DayData | null>(null);
 
   // Process check-ins into chart data
@@ -169,6 +172,7 @@ export const TrendChart = memo(function TrendChart({ checkIns, previousWeekCheck
             <CardTitle className="flex items-center gap-2">
               <TrendingUp className="h-5 w-5 text-primary" />
               7-Day Trend
+              <FeatureInfo info={t('featureInfo.trends')} />
             </CardTitle>
             <CardDescription>Your mood and stress over time</CardDescription>
           </div>

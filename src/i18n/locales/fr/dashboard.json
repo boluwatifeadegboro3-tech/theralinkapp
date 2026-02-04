@@ -1,4 +1,17 @@
 {
+  "featureInfo": {
+    "checkIn": "Prenez 30 secondes pour noter comment vous vous sentez. Cela aide à suivre les tendances et personnaliser votre expérience.",
+    "thera": "Parlez à votre compagnon IA à tout moment. Thera écoute sans jugement et offre des conseils doux.",
+    "tracks": "Parcours d'apprentissage structurés par des experts en santé mentale. Travaillez sur l'anxiété, l'épuisement ou les relations à votre rythme.",
+    "circles": "Rejoignez des sessions de groupe avec d'autres personnes. Partagez vos expériences dans un espace sécurisé.",
+    "assessments": "Questionnaires validés pour mesurer la dépression, l'anxiété et le bien-être.",
+    "skillPractice": "Exercices courts comme les techniques de respiration. La pratique construit votre boîte à outils.",
+    "trends": "Voyez comment votre humeur et stress évoluent. Les tendances vous aident à comprendre ce qui vous affecte.",
+    "focusAreas": "Insights IA sur vos progrès et priorités basés sur vos objectifs.",
+    "dailyQuote": "Contenu motivationnel personnalisé selon ce que vous traversez.",
+    "favorites": "Accès rapide aux compétences et modules favoris.",
+    "upcomingSession": "Votre prochaine session de cercle de pairs. Rejoignez pour du soutien en groupe."
+  },
   "greeting": {
     "morning": "Bonjour",
     "afternoon": "Bon après-midi",

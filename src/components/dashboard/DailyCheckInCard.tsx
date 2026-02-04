@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { CheckCircle2 } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { FeatureInfo } from '@/components/ui/feature-info';
 
 interface DailyCheckInCardProps {
   todayCheckedIn: boolean;
@@ -21,6 +22,7 @@ export const DailyCheckInCard = memo(function DailyCheckInCard({ todayCheckedIn,
         <CardTitle className="flex items-center gap-2">
           <CheckCircle2 className={`h-5 w-5 ${todayCheckedIn ? 'text-success' : 'text-primary'}`} />
           {t('checkIn.title')}
+          <FeatureInfo info={t('featureInfo.checkIn')} />
         </CardTitle>
         <CardDescription>
           {todayCheckedIn 
