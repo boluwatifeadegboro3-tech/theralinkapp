@@ -8,7 +8,7 @@ import { LanguageSelector } from '@/components/LanguageSelector';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '@/lib/auth';
 import { useEffect, useState, useCallback, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { LazyMotion, domAnimation, m, AnimatePresence } from 'framer-motion';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { useAnalytics } from '@/hooks/useAnalytics';
@@ -266,7 +266,7 @@ export default function Landing() {
 
             <div className="grid sm:grid-cols-2 gap-3 mb-8">
               {painPoints.map((point, i) => (
-                <motion.div 
+                <m.div 
                   key={point.text}
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -277,7 +277,7 @@ export default function Landing() {
                     <point.icon className="h-5 w-5 text-primary" />
                   </div>
                   <span className="text-foreground text-sm">{point.text}</span>
-                </motion.div>
+                </m.div>
               ))}
             </div>
 
@@ -307,7 +307,7 @@ export default function Landing() {
 
             <div className="space-y-3 mb-8">
               {benefits.map((benefit, i) => (
-                <motion.div 
+                <m.div 
                   key={benefit}
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
@@ -316,7 +316,7 @@ export default function Landing() {
                 >
                   <CheckCircle2 className="h-5 w-5 text-success shrink-0" />
                   <span className="text-foreground">{benefit}</span>
-                </motion.div>
+                </m.div>
               ))}
             </div>
 
@@ -339,7 +339,7 @@ export default function Landing() {
 
               <div className="space-y-4 mb-8">
                 {notList.map((item, i) => (
-                  <motion.div 
+                  <m.div 
                     key={item.text}
                     initial={{ opacity: 0, x: 20 }}
                     animate={{ opacity: 1, x: 0 }}
@@ -351,7 +351,7 @@ export default function Landing() {
                       <span className="font-medium text-foreground">{item.text}</span>
                       <p className="text-sm text-muted-foreground">{item.description}</p>
                     </div>
-                  </motion.div>
+                  </m.div>
                 ))}
               </div>
 
@@ -372,7 +372,7 @@ export default function Landing() {
             </h2>
             <div className="grid sm:grid-cols-2 gap-4">
               {howItWorks.map((item, i) => (
-                <motion.div
+                <m.div
                   key={item.title}
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
@@ -387,7 +387,7 @@ export default function Landing() {
                       <p className="text-sm text-muted-foreground">{item.description}</p>
                     </CardContent>
                   </Card>
-                </motion.div>
+                </m.div>
               ))}
             </div>
           </div>
@@ -404,7 +404,7 @@ export default function Landing() {
             </p>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
               {tracks.map((track, i) => (
-                <motion.div
+                <m.div
                   key={track.name}
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -415,7 +415,7 @@ export default function Landing() {
                     <track.icon className="h-4 w-4 text-primary" />
                   </div>
                   <h3 className="font-medium text-foreground text-xs">{track.name}</h3>
-                </motion.div>
+                </m.div>
               ))}
             </div>
           </div>
@@ -433,7 +433,7 @@ export default function Landing() {
 
             <div className="grid sm:grid-cols-2 gap-3 mb-8">
               {whoItsFor.map((item, i) => (
-                <motion.div 
+                <m.div 
                   key={item}
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
@@ -442,7 +442,7 @@ export default function Landing() {
                 >
                   <CheckCircle2 className="h-5 w-5 text-primary shrink-0" />
                   <span className="text-foreground text-sm">{item}</span>
-                </motion.div>
+                </m.div>
               ))}
             </div>
 
@@ -519,12 +519,13 @@ export default function Landing() {
   };
 
   return (
-    <div 
-      className="h-screen flex flex-col bg-background overflow-hidden"
-      onTouchStart={handleTouchStart}
-      onTouchMove={handleTouchMove}
-      onTouchEnd={handleTouchEnd}
-    >
+    <LazyMotion features={domAnimation}>
+      <div 
+        className="h-screen flex flex-col bg-background overflow-hidden"
+        onTouchStart={handleTouchStart}
+        onTouchMove={handleTouchMove}
+        onTouchEnd={handleTouchEnd}
+      >
       {/* Minimal Header */}
       <header className="border-b border-border bg-card/50 backdrop-blur-sm shrink-0 z-40">
         <div className="container mx-auto px-4 py-3 flex items-center justify-between">
@@ -539,7 +540,7 @@ export default function Landing() {
       {/* Slide Container */}
       <div className="flex-1 relative overflow-hidden">
         <AnimatePresence mode="wait" initial={false}>
-          <motion.div
+          <m.div
             key={currentSlide}
             custom={currentSlide}
             variants={slideVariants}
@@ -552,7 +553,7 @@ export default function Landing() {
             <div className="min-h-full flex items-center justify-center py-8">
               {renderSlide(currentSlide)}
             </div>
-          </motion.div>
+          </m.div>
         </AnimatePresence>
       </div>
 
@@ -618,5 +619,6 @@ export default function Landing() {
         </div>
       </div>
     </div>
+    </LazyMotion>
   );
 }
