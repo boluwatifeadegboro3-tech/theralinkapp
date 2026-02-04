@@ -1,223 +1,153 @@
 
-# Plan: Enhance Thera AI to Feel Like Therapy
+# Plan: Make THERALINK More Understanding + Add Feature Info
 
-## Overview
-
-Transform the Thera AI chat experience to feel more therapeutic - listening deeply, remembering patterns, and providing relief from mental noise. Also add navigation improvements and better integration with check-ins.
+This plan combines two goals:
+1. Make the app feel more personally understanding through smarter AI and personalized greetings
+2. Add helpful info tooltips to every feature explaining what it does
 
 ---
 
-## Changes Required
+## Part 1: More Understanding Experience
 
-### 1. Upgrade support-chat to Remember User Patterns
+### 1.1 Personalized Opening Messages for Thera
 
-**File:** `supabase/functions/support-chat/index.ts`
+**Current behavior**: Thera always shows "How can I help you today?" regardless of context.
 
-Currently, support-chat only knows:
-- Nickname
-- Onboarding goals
-- Country
+**New behavior**: Dynamic greetings based on user state.
 
-**Enhance to include (like spiral-chat):**
-- Extended profile (coping_patterns, intensity_level, support_preference, energy_level)
-- Last 10 check-ins with mood/stress trends, feeling tags, reflections
-- Active learning tracks
-- Calculated mood trend (improving/declining/stable)
-- Common recurring feelings
+**File**: `src/components/support/SupportChatContainer.tsx`
 
-**Code changes:**
-```typescript
-// Expand profile query
-const { data: profile } = await supabase
-  .from("profiles")
-  .select(`
-    nickname, 
-    onboarding_goals, 
-    country,
-    coping_patterns,
-    intensity_level,
-    support_goals,
-    support_preference,
-    energy_level,
-    additional_context
-  `)
-  .eq("id", authenticatedUserId)
-  .single();
+| User State | Opening Message |
+|------------|-----------------|
+| Low mood trend (recent check-ins avg < 4) | "Hey [name]. I know things have felt heavy lately. I'm here for you." |
+| Haven't chatted in 3+ days | "It's been a little while. How have you been holding up?" |
+| Just did low mood check-in | "I saw today's been tough. Want to talk about it?" |
+| Evening (after 6pm) + high stress | "Evening, [name]. How are you winding down tonight?" |
+| Morning (before 10am) | "Good morning, [name]. How are you starting your day?" |
+| Default | "Hey [name]. How can I help you today?" |
 
-// Add check-in history
-const { data: recentCheckIns } = await supabase
-  .from("check_ins")
-  .select("mood_int, stress_int, feeling_tags, reflection_text, created_at")
-  .eq("user_id", authenticatedUserId)
-  .order("created_at", { ascending: false })
-  .limit(10);
+**Implementation**:
+- Create `usePersonalizedGreeting` hook that fetches recent check-in and user context
+- Replace static welcome title with dynamic greeting
 
-// Add learning tracks
-const { data: trackProgress } = await supabase
-  .from("user_track_progress")
-  .select("track_id, is_active, tracks(name)")
-  .eq("user_id", authenticatedUserId)
-  .eq("is_active", true);
+### 1.2 Support Style Adaptation
+
+**Current behavior**: Same response style for everyone.
+
+**New behavior**: Thera adapts based on `support_preference` field.
+
+**File**: `supabase/functions/support-chat/index.ts`
+
+Enhance the system prompt to explicitly vary approach:
+
+| Preference | Thera's Style |
+|------------|---------------|
+| `quick` | "Be direct and concise. Lead with actionable suggestions. Skip lengthy exploration." |
+| `gentle` | "Take your time. Ask questions. Help them process. Don't rush to solutions." |
+| `practical` | "Focus on techniques and exercises. Offer specific tools they can try." |
+| `mix` (default) | Current balanced approach |
+
+### 1.3 Time-of-Day Pattern Awareness
+
+**Database change**: Add pattern fields to profiles table.
+
+```sql
+ALTER TABLE profiles ADD COLUMN IF NOT EXISTS hard_days text[];
+ALTER TABLE profiles ADD COLUMN IF NOT EXISTS hard_time_of_day text;
+ALTER TABLE profiles ADD COLUMN IF NOT EXISTS best_days text[];
 ```
 
+**Background analysis**: Create a scheduled function or run analysis on check-in submission to detect:
+- Which days of week tend to have lower mood
+- What time of day stress is typically highest
+
+**Usage in Thera**: "I know Mondays can be rough for you" or "Evenings are usually when things get heavy."
+
 ---
 
-### 2. Update AI Personality to Listen & Provide Relief
+## Part 2: Feature Info Tooltips
 
-**File:** `supabase/functions/support-chat/index.ts`
+### 2.1 Create Reusable FeatureInfo Component
 
-Update system prompt to emphasize:
-- **Listening over analyzing** - Reflect feelings back, don't dissect them
-- **Relief from mental noise** - Help quiet racing thoughts, not add to them
-- **Feeling understood** - Validate before suggesting anything
-- **Pattern awareness** - Reference their history naturally
+**New file**: `src/components/ui/feature-info.tsx`
 
-**Enhanced prompt additions:**
-```typescript
-const SYSTEM_PROMPT = `You are Thera, a calm and present companion...
+A small info icon with tooltip that explains what each feature does:
 
-## How You Help People Feel Understood
-- **Listen first, always** — Let them talk. Don't rush to fix.
-- **Mirror their feelings** — "It sounds like you're carrying a lot right now"
-- **Acknowledge their reality** — Their experience is valid, even if it's messy
-- **Provide relief from mental noise** — Help quiet the chaos, don't add analysis
-- **Remember their journey** — Reference patterns naturally: "I know mornings are harder for you"
-
-## What NOT To Do
-- Don't analyze or label their feelings clinically
-- Don't give unsolicited advice too quickly
-- Don't list multiple suggestions at once (overwhelming)
-- Don't use phrases like "Have you considered..." or "You should try..."
-
-## Instead, Use
-- "I hear you."
-- "That makes so much sense."
-- "No wonder you're feeling this way."
-- "What would feel helpful right now?"
-- "Want me to guide you through something, or just listen?"
-`;
+```text
+[?] ← Hover/tap to see explanation
 ```
 
----
+Design:
+- Small `HelpCircle` icon (muted color)
+- On hover: shows tooltip with explanation
+- On mobile: tappable to reveal info
+- Consistent placement: next to feature titles
 
-### 3. Add "Talk to Thera" in Low Mood Support Modal
+### 2.2 Add Info to All Dashboard Features
 
-**File:** `src/pages/CheckIn.tsx`
+Each feature gets a brief, friendly explanation:
 
-When a user has low mood (≤3) or high stress (≥8) after check-in, the support modal appears. Currently it only offers:
-- Explore Tracks
-- Talk to Someone (human resources)
+| Feature | Info Text |
+|---------|-----------|
+| **Daily Check-In** | "Take 30 seconds to log how you're feeling. This helps track patterns over time and personalizes your experience." |
+| **Chat with Thera** | "Talk to your AI companion anytime. Thera listens without judgment and offers gentle guidance when you need it." |
+| **Guided Tracks** | "Structured learning paths designed by mental health experts. Work through topics like anxiety, burnout, or relationships at your own pace." |
+| **Peer Circles** | "Join moderated group sessions with others facing similar challenges. Share experiences and learn from each other in a safe space." |
+| **Clinical Assessments** | "Evidence-based questionnaires (PHQ-9, GAD-7, WHO-5) to measure depression, anxiety, and well-being over time." |
+| **Daily Skill Practice** | "Short exercises like breathing techniques and grounding. Practice builds your mental health toolkit." |
+| **Mood Trends** | "See how your mood and stress change over time. Patterns help you understand what affects your well-being." |
+| **Focus Areas** | "AI-generated insights about your progress and areas to prioritize based on your goals and check-ins." |
+| **Daily Quote** | "Personalized motivational content based on what you're working through." |
+| **Favorites** | "Quick access to skills, modules, or tools you've marked as favorites." |
+| **Upcoming Session** | "Your next scheduled peer circle session. Join live for group support." |
 
-**Add a primary "Talk to Thera" option:**
-```tsx
-<Dialog open={showSupportModal} onOpenChange={setShowSupportModal}>
-  <DialogContent>
-    {/* ... existing header ... */}
-    <div className="space-y-3">
-      {/* NEW: Talk to Thera as primary option */}
-      <Link to="/support-chat" className="block">
-        <Button variant="hero" className="w-full justify-start h-auto py-3 px-4">
-          <div className="text-left">
-            <div className="font-semibold">Talk to Thera</div>
-            <div className="text-xs opacity-80">
-              Share what you're feeling with someone who listens
-            </div>
-          </div>
-        </Button>
-      </Link>
-      
-      {/* Existing options... */}
-    </div>
-  </DialogContent>
-</Dialog>
-```
+### 2.3 Files to Update
 
----
+Add `<FeatureInfo>` component to card titles in:
 
-### 4. Add Skip/Cancel Buttons to Key Screens
-
-**Files to update:**
-- `src/pages/CheckIn.tsx` - Already has back button (good)
-- `src/components/support/SupportChatContainer.tsx` - Already has history/new chat buttons
-- Support modal in CheckIn - Already has "Continue to Dashboard" (acts as skip)
-
-**Add skip to any remaining screens without clear exits:**
-- Most screens already have proper navigation
-- Ensure all modals have clear dismiss options
+- `src/components/dashboard/DailyCheckInCard.tsx`
+- `src/components/dashboard/AISupportBanner.tsx`
+- `src/components/dashboard/GuidedTracksCard.tsx`
+- `src/components/dashboard/PeerCirclesCard.tsx`
+- `src/components/dashboard/TrendChart.tsx`
+- `src/components/dashboard/FocusAreas.tsx`
+- `src/components/dashboard/DailyQuote.tsx`
+- `src/components/dashboard/FavoritesSection.tsx`
+- `src/components/dashboard/UpcomingCircleSession.tsx`
+- `src/components/assessments/AssessmentCard.tsx`
+- `src/components/skills/DailySkillSuggestion.tsx`
 
 ---
 
-### 5. Add i18n Translations for New Thera Option
+## Implementation Order
 
-**File:** `src/i18n/locales/en/dashboard.json`
-
-```json
-{
-  "supportModal": {
-    "talkToThera": "Talk to Thera",
-    "talkToTheraDesc": "Share what you're feeling with someone who listens"
-  }
-}
-```
-
----
-
-## Data Flow After Changes
-
-```
-User completes check-in with low mood
-        ↓
-Support modal appears with:
-├── 🟣 Talk to Thera (NEW - primary)
-├── 📚 Explore Tracks
-├── 🆘 Talk to Someone (crisis)
-└── ← Continue to Dashboard (skip)
-        ↓
-If user clicks "Talk to Thera"
-        ↓
-┌─────────────────────────────────────────────┐
-│          support-chat Edge Function          │
-├─────────────────────────────────────────────┤
-│  Now includes:                               │
-│  • Full profile with coping styles           │
-│  • Last 10 check-ins with trends             │
-│  • Active learning tracks                    │
-│  • Mood trend calculation                    │
-│  • Common feelings                           │
-│  • Pattern-aware context                     │
-└─────────────────────────────────────────────┘
-        ↓
-Thera responds with:
-• Deep listening before advice
-• Pattern references ("I know Mondays are hard")
-• Relief-focused responses
-• User feels understood, not analyzed
-```
+| Step | Task | Files |
+|------|------|-------|
+| 1 | Create `FeatureInfo` component | `src/components/ui/feature-info.tsx` |
+| 2 | Add i18n keys for all feature descriptions | `src/i18n/locales/en/dashboard.json`, `ar/dashboard.json` |
+| 3 | Add `<FeatureInfo>` to all dashboard cards | 11 component files |
+| 4 | Create `usePersonalizedGreeting` hook | `src/hooks/usePersonalizedGreeting.ts` |
+| 5 | Update SupportChatContainer with dynamic greeting | `src/components/support/SupportChatContainer.tsx` |
+| 6 | Enhance support-chat system prompt with style adaptation | `supabase/functions/support-chat/index.ts` |
+| 7 | Database migration for pattern fields | SQL migration |
+| 8 | Add pattern detection logic | Edge function or hook |
 
 ---
 
-## Files to Modify
+## Expected User Experience
 
-| File | Changes |
-|------|---------|
-| `supabase/functions/support-chat/index.ts` | Add pattern memory, expand profile query, update AI personality |
-| `src/pages/CheckIn.tsx` | Add "Talk to Thera" button to support modal |
-| `src/i18n/locales/en/dashboard.json` | Add translations for Thera option |
-| `src/i18n/locales/*/dashboard.json` | Add translations for other languages |
+After implementation:
+- Every feature will have a `[?]` icon users can hover/tap to understand what it does
+- New users immediately understand the purpose of each tool
+- Thera greets users personally based on their recent state
+- Conversations feel more personalized to the user's preferred support style
+- The app acknowledges patterns like "rough Mondays" naturally
 
 ---
 
-## Result After Implementation
+## Technical Notes
 
-**Thera will:**
-1. Remember user's mood patterns, coping styles, and learning progress
-2. Reference their history naturally ("I notice your stress has been higher this week")
-3. Listen first, validate feelings, then offer gentle guidance
-4. Provide relief from mental noise rather than adding to it
-5. Be accessible immediately when check-in is low
-
-**Users will feel:**
-- Understood, not analyzed
-- Heard before being given advice
-- Relief from racing thoughts
-- Like talking to a companion who knows their journey
+- Feature info uses existing `Tooltip` component from Radix UI
+- Personalized greeting fetches user context once on chat open (minimal DB queries)
+- Support style adaptation requires no new API calls, just enhanced prompting
+- All new strings will be added to i18n for translation support
