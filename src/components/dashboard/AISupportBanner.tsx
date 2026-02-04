@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { MessageCircle } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { FeatureInfo } from '@/components/ui/feature-info';
 
 interface AISupportBannerProps {
   hasRiskFlag: boolean;
@@ -23,7 +24,10 @@ export function AISupportBanner({ hasRiskFlag }: AISupportBannerProps) {
                 <MessageCircle className="w-6 h-6 text-primary" />
               </div>
               <div>
-                <h3 className="font-semibold text-foreground mb-1">{t('aiSupport.title')}</h3>
+                <h3 className="font-semibold text-foreground mb-1 flex items-center gap-2">
+                  {t('aiSupport.title')}
+                  <FeatureInfo info={t('featureInfo.thera')} />
+                </h3>
                 <p className="text-sm text-muted-foreground">
                   {t('aiSupport.description')}
                 </p>

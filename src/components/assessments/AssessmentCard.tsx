@@ -1,10 +1,12 @@
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { format, formatDistanceToNow } from 'date-fns';
 import { Brain, Heart, Smile, TrendingDown, TrendingUp, Minus, Clock, ChevronRight } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
+import { FeatureInfo } from '@/components/ui/feature-info';
 import {
   useClinicalAssessments,
   getAssessmentInfo,
@@ -13,6 +15,7 @@ import {
 } from '@/hooks/useClinicalAssessments';
 
 export function AssessmentCard() {
+  const { t } = useTranslation('dashboard');
   const { stats, loading } = useClinicalAssessments();
 
   if (loading) {
@@ -65,6 +68,7 @@ export function AssessmentCard() {
         <CardTitle className="flex items-center gap-2">
           <Brain className="h-5 w-5 text-primary" />
           Clinical Assessments
+          <FeatureInfo info={t('featureInfo.assessments')} />
         </CardTitle>
         <CardDescription>
           Track your mental health with validated screening tools

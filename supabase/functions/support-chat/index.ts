@@ -299,7 +299,13 @@ Their name is "${profile.nickname}". Use their name occasionally to make things 
       }
       
       if (profile?.support_preference) {
-        userContext += `\nThey prefer ${profile.support_preference} support style.`;
+        const styleGuides: Record<string, string> = {
+          quick: `\n\n**Support Style Preference**: This person prefers QUICK, direct support. Be concise and action-oriented. Lead with suggestions, skip lengthy exploration. Don't over-explain.`,
+          gentle: `\n\n**Support Style Preference**: This person prefers GENTLE support. Take your time. Ask questions. Help them process feelings. Don't rush to solutions. Sit with emotions.`,
+          practical: `\n\n**Support Style Preference**: This person prefers PRACTICAL support. Focus on techniques and exercises. Offer specific tools they can try. Lead with actionable suggestions.`,
+          mix: `\n\n**Support Style Preference**: This person prefers a MIX of support styles. Balance listening with occasional suggestions. Adapt based on what they seem to need in the moment.`
+        };
+        userContext += styleGuides[profile.support_preference] || styleGuides.mix;
       }
       
       if (profile?.energy_level) {

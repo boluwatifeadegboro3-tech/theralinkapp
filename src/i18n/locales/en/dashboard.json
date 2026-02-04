@@ -1,4 +1,17 @@
 {
+  "featureInfo": {
+    "checkIn": "Take 30 seconds to log how you're feeling. This helps track patterns over time and personalizes your experience.",
+    "thera": "Talk to your AI companion anytime. Thera listens without judgment and offers gentle guidance when you need it.",
+    "tracks": "Structured learning paths designed by mental health experts. Work through topics like anxiety, burnout, or relationships at your own pace.",
+    "circles": "Join moderated group sessions with others facing similar challenges. Share experiences and learn from each other in a safe space.",
+    "assessments": "Evidence-based questionnaires (PHQ-9, GAD-7, WHO-5) to measure depression, anxiety, and well-being over time.",
+    "skillPractice": "Short exercises like breathing techniques and grounding. Practice builds your mental health toolkit.",
+    "trends": "See how your mood and stress change over time. Patterns help you understand what affects your well-being.",
+    "focusAreas": "AI-generated insights about your progress and areas to prioritize based on your goals and check-ins.",
+    "dailyQuote": "Personalized motivational content based on what you're working through.",
+    "favorites": "Quick access to skills, modules, or tools you've marked as favorites.",
+    "upcomingSession": "Your next scheduled peer circle session. Join live for group support."
+  },
   "greeting": {
     "morning": "Good morning",
     "afternoon": "Good afternoon",

@@ -1,10 +1,12 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { Target, Settings, ArrowRight, TrendingUp, TrendingDown, Minus, Sparkles, ChevronDown, ChevronUp, Loader2, Lightbulb, Calendar, Zap } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
+import { FeatureInfo } from '@/components/ui/feature-info';
 import { UserContext, getGoalLabel } from '@/hooks/useUserContext';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
@@ -28,6 +30,7 @@ interface AIInsight {
 }
 
 export function FocusAreas({ userContext }: FocusAreasProps) {
+  const { t } = useTranslation('dashboard');
   const { primaryGoals, primaryStruggles, moodTrend, recommendedFocus, strengthAreas } = userContext;
   const { user } = useAuth();
   const [showInsights, setShowInsights] = useState(false);
@@ -222,6 +225,7 @@ export function FocusAreas({ userContext }: FocusAreasProps) {
           <CardTitle className="text-lg flex items-center gap-2">
             <Target className="h-5 w-5 text-primary" />
             Your Focus Areas
+            <FeatureInfo info={t('featureInfo.focusAreas')} />
           </CardTitle>
           <Link to="/profile" className="text-xs text-muted-foreground hover:text-foreground transition-colors">
             Edit

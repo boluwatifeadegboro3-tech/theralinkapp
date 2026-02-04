@@ -5,6 +5,7 @@ import { BookOpen, Lock, Crown } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { TrackRecommendations, type TrackRecommendation } from './TrackRecommendations';
+import { FeatureInfo } from '@/components/ui/feature-info';
 
 interface Track {
   id: string;
@@ -27,6 +28,7 @@ export const GuidedTracksCard = memo(function GuidedTracksCard({ isPremium, reco
         <CardTitle className="flex items-center gap-2">
           <BookOpen className="h-5 w-5 text-primary" />
           {t('tracks.title')}
+          <FeatureInfo info={t('featureInfo.tracks')} />
           {!isPremium && <Lock className="h-4 w-4 text-muted-foreground" />}
         </CardTitle>
         <CardDescription>{t('tracks.recommended')}</CardDescription>

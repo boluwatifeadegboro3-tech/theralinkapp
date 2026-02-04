@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Users, Clock, Calendar, ExternalLink } from 'lucide-react';
+import { FeatureInfo } from '@/components/ui/feature-info';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 
@@ -17,6 +19,7 @@ interface Circle {
 }
 
 export function UpcomingCircleSession() {
+  const { t } = useTranslation('dashboard');
   const { user, profile } = useAuth();
   const [circle, setCircle] = useState<Circle | null>(null);
   const [meetingLink, setMeetingLink] = useState<string | null>(null);
@@ -128,6 +131,7 @@ export function UpcomingCircleSession() {
               <h4 className="font-medium text-sm text-foreground truncate">
                 {circle.title}
               </h4>
+              <FeatureInfo info={t('featureInfo.upcomingSession')} />
               {circle.circle_label && (
                 <span className="text-xs px-1.5 py-0.5 rounded bg-muted text-muted-foreground">
                   {circle.circle_label}

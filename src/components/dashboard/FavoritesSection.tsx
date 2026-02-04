@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { Bookmark, BookOpen, ArrowRight } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { FeatureInfo } from '@/components/ui/feature-info';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 
@@ -15,6 +17,7 @@ interface BookmarkedModule {
 }
 
 export function FavoritesSection() {
+  const { t } = useTranslation('dashboard');
   const [bookmarks, setBookmarks] = useState<BookmarkedModule[]>([]);
   const [loading, setLoading] = useState(true);
   const { user } = useAuth();
@@ -107,6 +110,7 @@ export function FavoritesSection() {
         <CardTitle className="flex items-center gap-2 text-base">
           <Bookmark className="h-4 w-4 text-primary" />
           Saved Modules
+          <FeatureInfo info={t('featureInfo.favorites')} />
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-2">

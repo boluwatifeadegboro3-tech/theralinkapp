@@ -12,6 +12,7 @@ import { TypingIndicator } from './TypingIndicator';
 import { useSupportChat } from '@/hooks/useSupportChat';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { useAIChatUsage } from '@/hooks/useAIChatUsage';
+import { usePersonalizedGreeting } from '@/hooks/usePersonalizedGreeting';
 import { UsageLimitBanner } from '@/components/subscription/UsageLimitBanner';
 import { useToast } from '@/hooks/use-toast';
 
@@ -37,6 +38,7 @@ export function SupportChatContainer() {
   } = useSupportChat();
   
   const { canSend, incrementUsage } = useAIChatUsage();
+  const { greeting } = usePersonalizedGreeting();
   const { toast } = useToast();
   const scrollRef = useRef<HTMLDivElement>(null);
   const isMobile = useIsMobile();
@@ -154,7 +156,7 @@ export function SupportChatContainer() {
                 </div>
                 
                 <h2 className="text-2xl font-medium mb-8 text-foreground">
-                  {t('support:chat.welcomeTitle', 'How can I help you today?')}
+                  {greeting}
                 </h2>
                 {/* Suggestion grid */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl w-full">
