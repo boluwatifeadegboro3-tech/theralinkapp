@@ -14,6 +14,9 @@ export { InlinePractice } from './InlinePractice';
 export { AIInsightsPanel } from './AIInsightsPanel';
 export { DailyQuote } from './DailyQuote';
 
+// Hooks
+export { useTodaysPractice } from '@/hooks/useTodaysPractice';
+
 // New extracted components
 export { DashboardHeader } from './DashboardHeader';
 export { DashboardNav } from './DashboardNav';

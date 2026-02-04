@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Target, Settings, ArrowRight, TrendingUp, TrendingDown, Minus, Sparkles, ChevronDown, ChevronUp, Loader2, Lightbulb, Calendar, Zap } from 'lucide-react';
+import { Target, Settings, ArrowRight, TrendingUp, TrendingDown, Minus, Sparkles, ChevronDown, ChevronUp, Loader2, Lightbulb, Calendar, Zap, CheckCircle2, Activity } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -22,11 +22,19 @@ interface WeeklyStats {
   prevWeekCount: number;
   skillPracticeCount: number;
   completedModules: number;
+  streakDays: number;
 }
 
 interface AIInsight {
   observation: string;
   suggestion: string;
+  skillConnection?: string;
+}
+
+interface SkillEffectiveness {
+  skillName: string;
+  avgMoodAfter: number;
+  practiceCount: number;
 }
 
 export function FocusAreas({ userContext }: FocusAreasProps) {
@@ -37,10 +45,12 @@ export function FocusAreas({ userContext }: FocusAreasProps) {
   const [weeklyStats, setWeeklyStats] = useState<WeeklyStats | null>(null);
   const [aiInsight, setAIInsight] = useState<AIInsight | null>(null);
   const [loadingInsight, setLoadingInsight] = useState(false);
+  const [topSkill, setTopSkill] = useState<SkillEffectiveness | null>(null);
 
   useEffect(() => {
     if (user) {
       fetchWeeklyStats();
+      fetchSkillEffectiveness();
     }
   }, [user]);
 
@@ -85,18 +95,99 @@ export function FocusAreas({ userContext }: FocusAreasProps) {
       const uniqueDays = new Set(
         (checkIns || []).map(c => new Date(c.created_at).toDateString())
       );
-      const prevUniqueDays = new Set(
-        (prevCheckIns || []).map(() => 1)
-      );
+
+      // Calculate streak
+      let streak = 0;
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      
+      for (let i = 0; i < 30; i++) {
+        const checkDate = new Date(today);
+        checkDate.setDate(checkDate.getDate() - i);
+        const dateStr = checkDate.toDateString();
+        
+        const hasCheckIn = (checkIns || []).some(c => 
+          new Date(c.created_at).toDateString() === dateStr
+        );
+        
+        if (hasCheckIn) {
+          streak++;
+        } else if (i > 0) {
+          break;
+        }
+      }
 
       setWeeklyStats({
         checkInCount: uniqueDays.size,
         prevWeekCount: prevCheckIns?.length || 0,
         skillPracticeCount: practices?.length || 0,
         completedModules: completions?.length || 0,
+        streakDays: streak,
       });
     } catch (error) {
       console.error('Error fetching weekly stats:', error);
+    }
+  };
+
+  const fetchSkillEffectiveness = async () => {
+    if (!user) return;
+
+    try {
+      // Get skill practice logs with mood data
+      const { data: practices } = await supabase
+        .from('skill_practice_log')
+        .select('skill_id, practiced_at, confidence_rating')
+        .eq('user_id', user.id)
+        .order('practiced_at', { ascending: false })
+        .limit(50);
+
+      if (!practices || practices.length === 0) return;
+
+      // Group by skill and calculate average confidence (as proxy for effectiveness)
+      const skillStats: Record<string, { total: number; count: number }> = {};
+      
+      for (const practice of practices) {
+        if (practice.confidence_rating) {
+          if (!skillStats[practice.skill_id]) {
+            skillStats[practice.skill_id] = { total: 0, count: 0 };
+          }
+          skillStats[practice.skill_id].total += practice.confidence_rating;
+          skillStats[practice.skill_id].count++;
+        }
+      }
+
+      // Find the most effective skill
+      let bestSkillId: string | null = null;
+      let bestAvg = 0;
+
+      for (const [skillId, stats] of Object.entries(skillStats)) {
+        if (stats.count >= 2) {
+          const avg = stats.total / stats.count;
+          if (avg > bestAvg) {
+            bestAvg = avg;
+            bestSkillId = skillId;
+          }
+        }
+      }
+
+      if (bestSkillId) {
+        // Get skill name
+        const { data: skill } = await supabase
+          .from('skill_library')
+          .select('name')
+          .eq('id', bestSkillId)
+          .single();
+
+        if (skill) {
+          setTopSkill({
+            skillName: skill.name,
+            avgMoodAfter: bestAvg,
+            practiceCount: skillStats[bestSkillId].count,
+          });
+        }
+      }
+    } catch (error) {
+      console.error('Error fetching skill effectiveness:', error);
     }
   };
 
@@ -111,6 +202,7 @@ export function FocusAreas({ userContext }: FocusAreasProps) {
           struggles: primaryStruggles,
           moodTrend,
           weeklyStats,
+          topSkill: topSkill?.skillName,
         }
       });
 
@@ -132,10 +224,19 @@ export function FocusAreas({ userContext }: FocusAreasProps) {
 
   const generateLocalInsight = (): AIInsight => {
     // Generate insight based on available data
+    if (weeklyStats && weeklyStats.streakDays >= 3) {
+      return {
+        observation: `${weeklyStats.streakDays}-day check-in streak! You're building momentum.`,
+        suggestion: "Consistency is your superpower. Keep showing up for yourself.",
+        skillConnection: topSkill ? `${topSkill.skillName} seems to work well for you.` : undefined,
+      };
+    }
+
     if (weeklyStats && weeklyStats.checkInCount > weeklyStats.prevWeekCount) {
       return {
-        observation: `You've checked in ${weeklyStats.checkInCount} times this week—that's more than last week!`,
-        suggestion: "Consistency is building. Try adding a skill practice to your routine.",
+        observation: `You've checked in ${weeklyStats.checkInCount} times this week—more than last week!`,
+        suggestion: "Your engagement is growing. Try adding a skill practice to your routine.",
+        skillConnection: topSkill ? `Consider practicing ${topSkill.skillName} more.` : undefined,
       };
     }
     
@@ -143,6 +244,7 @@ export function FocusAreas({ userContext }: FocusAreasProps) {
       return {
         observation: "Your mood has been trending upward recently.",
         suggestion: "Keep doing what's working. Consider journaling what's helping.",
+        skillConnection: topSkill ? `${topSkill.skillName} might be contributing to this.` : undefined,
       };
     }
     
@@ -150,6 +252,15 @@ export function FocusAreas({ userContext }: FocusAreasProps) {
       return {
         observation: "Your mood has dipped recently—this is a good time for extra self-care.",
         suggestion: "Try a quick regulation exercise or reach out for support.",
+        skillConnection: topSkill ? `${topSkill.skillName} has helped you before.` : undefined,
+      };
+    }
+
+    if (weeklyStats && weeklyStats.skillPracticeCount >= 3) {
+      return {
+        observation: `You've practiced skills ${weeklyStats.skillPracticeCount} times this week.`,
+        suggestion: "Great commitment! Skills get stronger with repetition.",
+        skillConnection: topSkill ? `${topSkill.skillName} shows the most improvement.` : undefined,
       };
     }
 
@@ -242,19 +353,44 @@ export function FocusAreas({ userContext }: FocusAreasProps) {
           ))}
         </div>
 
-        {/* Weekly Progress */}
+        {/* Weekly Progress with enhanced stats */}
         {weeklyStats && (
-          <div className="space-y-2">
-            <div className="flex items-center justify-between text-sm">
-              <span className="flex items-center gap-1.5 text-muted-foreground">
-                <Calendar className="h-3.5 w-3.5" />
-                Weekly check-ins
-              </span>
-              <span className="font-medium text-foreground">
-                {weeklyStats.checkInCount}/7 days
-              </span>
+          <div className="space-y-3">
+            <div className="space-y-2">
+              <div className="flex items-center justify-between text-sm">
+                <span className="flex items-center gap-1.5 text-muted-foreground">
+                  <Calendar className="h-3.5 w-3.5" />
+                  Weekly check-ins
+                </span>
+                <span className="font-medium text-foreground">
+                  {weeklyStats.checkInCount}/7 days
+                </span>
+              </div>
+              <Progress value={weeklyProgress} className="h-2" />
             </div>
-            <Progress value={weeklyProgress} className="h-2" />
+
+            {/* Mini stats row */}
+            <div className="flex items-center justify-between text-xs text-muted-foreground">
+              {weeklyStats.streakDays > 0 && (
+                <span className="flex items-center gap-1 text-primary">
+                  <Zap className="h-3 w-3" />
+                  {weeklyStats.streakDays}-day streak
+                </span>
+              )}
+              {weeklyStats.skillPracticeCount > 0 && (
+                <span className="flex items-center gap-1">
+                  <Activity className="h-3 w-3" />
+                  {weeklyStats.skillPracticeCount} practices
+                </span>
+              )}
+              {weeklyStats.completedModules > 0 && (
+                <span className="flex items-center gap-1">
+                  <CheckCircle2 className="h-3 w-3" />
+                  {weeklyStats.completedModules} modules
+                </span>
+              )}
+            </div>
+
             {weeklyStats.checkInCount > weeklyStats.prevWeekCount && (
               <p className="text-xs text-green-600 dark:text-green-400 flex items-center gap-1">
                 <TrendingUp className="h-3 w-3" />
@@ -277,6 +413,16 @@ export function FocusAreas({ userContext }: FocusAreasProps) {
             </span>
           )}
         </div>
+
+        {/* Top skill effectiveness */}
+        {topSkill && (
+          <div className="p-2.5 bg-success/5 rounded-lg border border-success/20">
+            <p className="text-xs text-foreground flex items-center gap-1.5">
+              <Sparkles className="h-3.5 w-3.5 text-success" />
+              <span><strong>{topSkill.skillName}</strong> is working well for you ({topSkill.practiceCount} practices)</span>
+            </p>
+          </div>
+        )}
 
         {/* Expandable Insights Section */}
         <div className="pt-2 border-t border-border">
@@ -318,6 +464,11 @@ export function FocusAreas({ userContext }: FocusAreasProps) {
                         <Lightbulb className="h-4 w-4 text-primary shrink-0 mt-0.5" />
                         <p className="text-muted-foreground">{aiInsight.suggestion}</p>
                       </div>
+                      {aiInsight.skillConnection && (
+                        <p className="text-xs text-muted-foreground italic pl-6">
+                          💡 {aiInsight.skillConnection}
+                        </p>
+                      )}
                     </div>
                   ) : null}
                 </div>

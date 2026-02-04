@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useCallback, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/lib/auth';
 import { toast } from '@/hooks/use-toast';
@@ -19,15 +19,18 @@ export type Conversation = {
 };
 
 const CHAT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/support-chat`;
+const MAX_RETRIES = 2;
+const RETRY_DELAY = 1000;
 
 export function useSupportChat() {
   const { user } = useAuth();
-  const { i18n } = useTranslation();
+  const { i18n, t } = useTranslation('support');
   const [messages, setMessages] = useState<Message[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [conversations, setConversations] = useState<Conversation[]>([]);
   const [currentConversationId, setCurrentConversationId] = useState<string | null>(null);
   const [isLoadingConversations, setIsLoadingConversations] = useState(false);
+  const abortControllerRef = useRef<AbortController | null>(null);
 
   // Fetch all conversations for the user
   const fetchConversations = useCallback(async () => {
@@ -76,13 +79,13 @@ export function useSupportChat() {
       console.error('Error loading conversation:', error);
       toast({
         variant: "destructive",
-        title: "Error loading conversation",
-        description: "Please try again"
+        title: t('messages.loadError', 'Error loading conversation'),
+        description: t('messages.tryAgain', 'Please try again')
       });
     } finally {
       setIsLoading(false);
     }
-  }, [user]);
+  }, [user, t]);
 
   // Create a new conversation
   const createConversation = useCallback(async (firstMessage: string): Promise<string | null> => {
@@ -131,6 +134,40 @@ export function useSupportChat() {
       console.error('Error saving message:', error);
     }
   }, []);
+
+  // Stream chat with retry logic
+  const streamChatWithRetry = async (
+    chatMessages: { role: string; content: string }[],
+    convId: string | null,
+    retryCount = 0
+  ): Promise<Response> => {
+    const { data: { session } } = await supabase.auth.getSession();
+    
+    abortControllerRef.current = new AbortController();
+    
+    const resp = await fetch(CHAT_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${session?.access_token || import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
+      },
+      body: JSON.stringify({ 
+        messages: chatMessages,
+        userId: user?.id,
+        conversationId: convId,
+        language: i18n.language
+      }),
+      signal: abortControllerRef.current.signal,
+    });
+
+    // Handle rate limiting with retry
+    if (resp.status === 429 && retryCount < MAX_RETRIES) {
+      await new Promise(resolve => setTimeout(resolve, RETRY_DELAY * (retryCount + 1)));
+      return streamChatWithRetry(chatMessages, convId, retryCount + 1);
+    }
+
+    return resp;
+  };
 
   const sendMessage = useCallback(async (input: string) => {
     if (!input.trim()) return;
@@ -182,26 +219,23 @@ export function useSupportChat() {
         content: m.content
       }));
 
-      // Get user's session token for authentication
-      const { data: { session } } = await supabase.auth.getSession();
-      
-      const resp = await fetch(CHAT_URL, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${session?.access_token || import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
-        },
-        body: JSON.stringify({ 
-          messages: chatMessages,
-          userId: user?.id,
-          conversationId: convId,
-          language: i18n.language
-        }),
-      });
+      const resp = await streamChatWithRetry(chatMessages, convId);
 
       if (!resp.ok) {
         const errorData = await resp.json().catch(() => ({}));
-        throw new Error(errorData.error || "Failed to connect");
+        
+        // Handle specific error codes
+        if (resp.status === 429) {
+          throw new Error(t('messages.rateLimited', 'Too many requests. Please wait a moment and try again.'));
+        }
+        if (resp.status === 402) {
+          throw new Error(t('messages.paymentRequired', 'Service temporarily unavailable. Please try again later.'));
+        }
+        if (resp.status === 503) {
+          throw new Error(t('messages.serviceUnavailable', 'Thera is temporarily unavailable. Please try again in a moment.'));
+        }
+        
+        throw new Error(errorData.error || t('messages.connectionFailed', 'Failed to connect'));
       }
 
       if (!resp.body) throw new Error("No response stream");
@@ -265,25 +299,44 @@ export function useSupportChat() {
       }
 
     } catch (error) {
+      // Don't show error for aborted requests
+      if (error instanceof Error && error.name === 'AbortError') {
+        return;
+      }
+
       console.error("Chat error:", error);
+      
+      const errorMessage = error instanceof Error ? error.message : t('messages.unknownError', 'Something went wrong');
+      
       toast({
         variant: "destructive",
-        title: "Connection issue",
-        description: error instanceof Error ? error.message : "Please try again"
+        title: t('messages.connectionIssue', 'Connection issue'),
+        description: errorMessage
       });
+      
       // Remove the user message if we failed completely
       if (!assistantContent) {
         setMessages(prev => prev.slice(0, -1));
       }
     } finally {
       setIsLoading(false);
+      abortControllerRef.current = null;
     }
-  }, [messages, user?.id, currentConversationId, createConversation, saveMessage, i18n.language]);
+  }, [messages, user?.id, currentConversationId, createConversation, saveMessage, i18n.language, t]);
+
+  const cancelStream = useCallback(() => {
+    if (abortControllerRef.current) {
+      abortControllerRef.current.abort();
+      abortControllerRef.current = null;
+      setIsLoading(false);
+    }
+  }, []);
 
   const startNewChat = useCallback(() => {
+    cancelStream();
     setMessages([]);
     setCurrentConversationId(null);
-  }, []);
+  }, [cancelStream]);
 
   const deleteConversation = useCallback(async (conversationId: string) => {
     try {
@@ -303,11 +356,11 @@ export function useSupportChat() {
       console.error('Error deleting conversation:', error);
       toast({
         variant: "destructive",
-        title: "Error deleting conversation",
-        description: "Please try again"
+        title: t('messages.deleteError', 'Error deleting conversation'),
+        description: t('messages.tryAgain', 'Please try again')
       });
     }
-  }, [currentConversationId, startNewChat]);
+  }, [currentConversationId, startNewChat, t]);
 
   // Load conversations on mount
   useEffect(() => {
@@ -316,11 +369,19 @@ export function useSupportChat() {
     }
   }, [user, fetchConversations]);
 
+  // Cleanup on unmount
+  useEffect(() => {
+    return () => {
+      cancelStream();
+    };
+  }, [cancelStream]);
+
   return {
     messages,
     isLoading,
     sendMessage,
     startNewChat,
+    cancelStream,
     conversations,
     currentConversationId,
     isLoadingConversations,

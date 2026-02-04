@@ -38,11 +38,14 @@ export function SupportChatContainer() {
   } = useSupportChat();
   
   const { canSend, incrementUsage } = useAIChatUsage();
-  const { greeting } = usePersonalizedGreeting();
+  const { greeting, isLoading: greetingLoading } = usePersonalizedGreeting();
   const { toast } = useToast();
   const scrollRef = useRef<HTMLDivElement>(null);
   const isMobile = useIsMobile();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  
+  // Display greeting with loading state handled
+  const displayGreeting = greetingLoading ? "Hey. How can I help you today?" : greeting;
 
   // Auto-scroll to bottom on new messages
   useEffect(() => {
@@ -156,7 +159,7 @@ export function SupportChatContainer() {
                 </div>
                 
                 <h2 className="text-2xl font-medium mb-8 text-foreground">
-                  {greeting}
+                  {displayGreeting}
                 </h2>
                 {/* Suggestion grid */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl w-full">
