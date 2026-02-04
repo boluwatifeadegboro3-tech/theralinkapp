@@ -1,153 +1,232 @@
 
-# Plan: Make THERALINK More Understanding + Add Feature Info
+# Plan: Enhance Today's Practice, Trend Chart, AI Chat & Insights
 
-This plan combines two goals:
-1. Make the app feel more personally understanding through smarter AI and personalized greetings
-2. Add helpful info tooltips to every feature explaining what it does
+This plan addresses four key areas to make the app smarter and more personalized.
 
 ---
 
-## Part 1: More Understanding Experience
+## 1. Today's Practice Improvements
 
-### 1.1 Personalized Opening Messages for Thera
+### Current Issues
+- Practices are selected randomly based on day-of-year
+- No consideration of user's current emotional state
+- No time-of-day relevance
+- Limited engagement feedback
 
-**Current behavior**: Thera always shows "How can I help you today?" regardless of context.
+### Proposed Improvements
 
-**New behavior**: Dynamic greetings based on user state.
+**A. Mood-Aware Suggestions**
+Recommend practices based on current mood/stress from latest check-in:
 
-**File**: `src/components/support/SupportChatContainer.tsx`
-
-| User State | Opening Message |
-|------------|-----------------|
-| Low mood trend (recent check-ins avg < 4) | "Hey [name]. I know things have felt heavy lately. I'm here for you." |
-| Haven't chatted in 3+ days | "It's been a little while. How have you been holding up?" |
-| Just did low mood check-in | "I saw today's been tough. Want to talk about it?" |
-| Evening (after 6pm) + high stress | "Evening, [name]. How are you winding down tonight?" |
-| Morning (before 10am) | "Good morning, [name]. How are you starting your day?" |
-| Default | "Hey [name]. How can I help you today?" |
-
-**Implementation**:
-- Create `usePersonalizedGreeting` hook that fetches recent check-in and user context
-- Replace static welcome title with dynamic greeting
-
-### 1.2 Support Style Adaptation
-
-**Current behavior**: Same response style for everyone.
-
-**New behavior**: Thera adapts based on `support_preference` field.
-
-**File**: `supabase/functions/support-chat/index.ts`
-
-Enhance the system prompt to explicitly vary approach:
-
-| Preference | Thera's Style |
+| User State | Practice Type |
 |------------|---------------|
-| `quick` | "Be direct and concise. Lead with actionable suggestions. Skip lengthy exploration." |
-| `gentle` | "Take your time. Ask questions. Help them process. Don't rush to solutions." |
-| `practical` | "Focus on techniques and exercises. Offer specific tools they can try." |
-| `mix` (default) | Current balanced approach |
+| High stress (7+) | Grounding, breathing exercises |
+| Low mood (<4) | Energizing, self-compassion practices |
+| Anxious feeling tags | Calming techniques |
+| Evening + high stress | Wind-down exercises |
+| Morning | Energizing start-of-day practices |
 
-### 1.3 Time-of-Day Pattern Awareness
+**B. Better Selection Logic**
+- Fetch latest check-in data when selecting practice
+- Prioritize skills the user has practiced before (familiarity)
+- Consider skill confidence ratings (suggest lower confidence skills)
+- Add variety (don't repeat same practice within 3 days)
 
-**Database change**: Add pattern fields to profiles table.
+**C. Visual Enhancements**
+- Add "Why this practice?" micro-explanation
+- Show estimated benefit (e.g., "Good for high stress days")
+- Add completion celebration with confetti
+- Track and display practice streak
 
-```sql
-ALTER TABLE profiles ADD COLUMN IF NOT EXISTS hard_days text[];
-ALTER TABLE profiles ADD COLUMN IF NOT EXISTS hard_time_of_day text;
-ALTER TABLE profiles ADD COLUMN IF NOT EXISTS best_days text[];
-```
-
-**Background analysis**: Create a scheduled function or run analysis on check-in submission to detect:
-- Which days of week tend to have lower mood
-- What time of day stress is typically highest
-
-**Usage in Thera**: "I know Mondays can be rough for you" or "Evenings are usually when things get heavy."
+**Files to modify**:
+- `src/components/dashboard/TodaysPractice.tsx` - Mood-aware logic
+- `src/components/dashboard/InlinePractice.tsx` - Enhanced completion state
 
 ---
 
-## Part 2: Feature Info Tooltips
+## 2. 7-Day Trend Chart Improvements
 
-### 2.1 Create Reusable FeatureInfo Component
+### Current Issues
+- Basic pattern detection (only finds lowest day)
+- Limited insights from the data
+- No correlation analysis
+- Week-over-week comparison not visualized
 
-**New file**: `src/components/ui/feature-info.tsx`
+### Proposed Improvements
 
-A small info icon with tooltip that explains what each feature does:
+**A. Enhanced Pattern Detection**
+- Detect morning vs evening patterns
+- Find stress-mood correlation (when stress goes up, does mood go down?)
+- Identify feeling tag clusters (what emotions appear together?)
+- Track check-in consistency patterns
 
-```text
-[?] ← Hover/tap to see explanation
-```
+**B. Richer Visualizations**
+- Add feeling tag frequency mini-visualization
+- Show week-over-week comparison line (ghost previous week)
+- Highlight significant events/outliers
+- Add daily emoji indicators for mood ranges
 
-Design:
-- Small `HelpCircle` icon (muted color)
-- On hover: shows tooltip with explanation
-- On mobile: tappable to reveal info
-- Consistent placement: next to feature titles
+**C. Actionable Insights**
+Multiple pattern insights instead of just one:
 
-### 2.2 Add Info to All Dashboard Features
+| Pattern | Insight Example |
+|---------|-----------------|
+| Day-of-week | "Mondays tend to be harder for you" |
+| Time correlation | "Your mood improves when stress decreases" |
+| Trend change | "Things have been getting better since Tuesday" |
+| Consistency | "You've checked in 5 days in a row!" |
 
-Each feature gets a brief, friendly explanation:
+**D. Interactive Features**
+- Tap on a day to see full details (mood, stress, feelings, reflection)
+- Toggle between mood-only and mood+stress view
+- Show recommended actions based on patterns
 
-| Feature | Info Text |
-|---------|-----------|
-| **Daily Check-In** | "Take 30 seconds to log how you're feeling. This helps track patterns over time and personalizes your experience." |
-| **Chat with Thera** | "Talk to your AI companion anytime. Thera listens without judgment and offers gentle guidance when you need it." |
-| **Guided Tracks** | "Structured learning paths designed by mental health experts. Work through topics like anxiety, burnout, or relationships at your own pace." |
-| **Peer Circles** | "Join moderated group sessions with others facing similar challenges. Share experiences and learn from each other in a safe space." |
-| **Clinical Assessments** | "Evidence-based questionnaires (PHQ-9, GAD-7, WHO-5) to measure depression, anxiety, and well-being over time." |
-| **Daily Skill Practice** | "Short exercises like breathing techniques and grounding. Practice builds your mental health toolkit." |
-| **Mood Trends** | "See how your mood and stress change over time. Patterns help you understand what affects your well-being." |
-| **Focus Areas** | "AI-generated insights about your progress and areas to prioritize based on your goals and check-ins." |
-| **Daily Quote** | "Personalized motivational content based on what you're working through." |
-| **Favorites** | "Quick access to skills, modules, or tools you've marked as favorites." |
-| **Upcoming Session** | "Your next scheduled peer circle session. Join live for group support." |
+**Files to modify**:
+- `src/components/dashboard/TrendChart.tsx` - Enhanced patterns and visualizations
 
-### 2.3 Files to Update
+---
 
-Add `<FeatureInfo>` component to card titles in:
+## 3. AI Chat Issue Investigation & Fixes
 
-- `src/components/dashboard/DailyCheckInCard.tsx`
-- `src/components/dashboard/AISupportBanner.tsx`
-- `src/components/dashboard/GuidedTracksCard.tsx`
-- `src/components/dashboard/PeerCirclesCard.tsx`
-- `src/components/dashboard/TrendChart.tsx`
-- `src/components/dashboard/FocusAreas.tsx`
-- `src/components/dashboard/DailyQuote.tsx`
-- `src/components/dashboard/FavoritesSection.tsx`
-- `src/components/dashboard/UpcomingCircleSession.tsx`
-- `src/components/assessments/AssessmentCard.tsx`
-- `src/components/skills/DailySkillSuggestion.tsx`
+### Potential Issues to Address
+
+**A. Greeting Reliability**
+- Ensure personalized greeting always loads
+- Add fallback if greeting hook fails
+- Cache greeting to prevent flicker
+
+**B. Response Context**
+- Verify user context is being passed correctly
+- Ensure support_preference is being applied
+- Fix any streaming issues causing incomplete responses
+
+**C. Error Handling**
+- Better handling of rate limit (429) errors
+- Show friendly message if AI is temporarily unavailable
+- Retry logic for transient failures
+
+**D. Performance**
+- Add typing indicator sooner
+- Show "Thera is thinking..." while loading context
+- Optimize context fetching
+make AI reply faster
+
+**Files to modify**:
+- `src/components/support/SupportChatContainer.tsx` - Greeting reliability
+- `src/hooks/usePersonalizedGreeting.ts` - Add fallback and caching
+- `src/hooks/useSupportChat.ts` - Better error handling
+
+---
+
+## 4. AI Insights & Personalized Insights Improvements
+
+### Current Issues
+- Insights generated once per day (may miss real-time patterns)
+- Limited personalization
+- Fallback insights are generic
+- Focus Areas insights are basic
+
+### Proposed Improvements
+
+**A. Real-Time Pattern Detection**
+- Detect patterns immediately after check-in
+- Generate "just noticed" insights
+- Alert for concerning patterns (3-day decline)
+
+**B. More Personalized Content**
+- Reference specific skills user has practiced
+- Connect insights to active learning tracks
+- Use feeling tags in recommendations
+- Personalize based on time-of-day patterns
+
+**C. Better Insight Categories**
+
+| Category | Example |
+|----------|---------|
+| **Prediction** | "Based on your patterns, tomorrow might be challenging" |
+| **Milestone** | "You've maintained 5+ mood for a week!" |
+| **Connection** | "Your mood improves when you practice grounding" |
+| **Suggestion** | "Users like you found the anxiety track helpful" |
+| **Pattern** | "You tend to feel anxious on Sunday evenings" |
+
+**D. Focus Areas Enhancement**
+- More detailed weekly progress breakdown
+- Goal-specific progress indicators
+- Skill effectiveness tracking (which skills improve mood?)
+- Visual progress toward goals
+
+**Files to modify**:
+- `supabase/functions/generate-ai-insights/index.ts` - Better insight generation
+- `src/components/dashboard/AIInsightsPanel.tsx` - Display improvements
+- `src/components/dashboard/FocusAreas.tsx` - Enhanced progress tracking
 
 ---
 
 ## Implementation Order
 
-| Step | Task | Files |
-|------|------|-------|
-| 1 | Create `FeatureInfo` component | `src/components/ui/feature-info.tsx` |
-| 2 | Add i18n keys for all feature descriptions | `src/i18n/locales/en/dashboard.json`, `ar/dashboard.json` |
-| 3 | Add `<FeatureInfo>` to all dashboard cards | 11 component files |
-| 4 | Create `usePersonalizedGreeting` hook | `src/hooks/usePersonalizedGreeting.ts` |
-| 5 | Update SupportChatContainer with dynamic greeting | `src/components/support/SupportChatContainer.tsx` |
-| 6 | Enhance support-chat system prompt with style adaptation | `supabase/functions/support-chat/index.ts` |
-| 7 | Database migration for pattern fields | SQL migration |
-| 8 | Add pattern detection logic | Edge function or hook |
+| Step | Task | Priority | Impact |
+|------|------|----------|--------|
+| 1 | Fix AI chat greeting reliability | High | Quick fix |
+| 2 | Mood-aware Today's Practice | High | High |
+| 3 | Enhanced Trend Chart patterns | Medium | High |
+| 4 | AI Insights personalization | Medium | Medium |
+| 5 | Focus Areas progress tracking | Low | Medium |
 
 ---
 
-## Expected User Experience
+## Technical Details
+
+### Today's Practice - New Selection Logic
+```
+1. Fetch latest check-in (mood, stress, feeling_tags)
+2. Fetch recent practice log (avoid repeats)
+3. Score each available practice:
+   - +3 if matches current stress level
+   - +2 if matches time-of-day
+   - +1 if practiced before (familiarity)
+   - -2 if practiced in last 3 days
+4. Select highest scoring practice
+```
+
+### Trend Chart - New Patterns
+```
+1. Day-of-week analysis (current)
+2. Morning vs evening mood comparison
+3. Stress-mood correlation (r-value)
+4. Consecutive day trends
+5. Feeling tag frequency analysis
+```
+
+### AI Chat - Greeting Fallbacks
+```
+1. Try personalized greeting from hook
+2. If fails, use time-of-day greeting
+3. If no user data, use default welcome
+4. Cache successful greeting for session
+```
+
+---
+
+## Expected Outcomes
 
 After implementation:
-- Every feature will have a `[?]` icon users can hover/tap to understand what it does
-- New users immediately understand the purpose of each tool
-- Thera greets users personally based on their recent state
-- Conversations feel more personalized to the user's preferred support style
-- The app acknowledges patterns like "rough Mondays" naturally
+- **Today's Practice**: Feels personally relevant to current emotional state
+- **Trend Chart**: Provides actionable insights, not just data display
+- **AI Chat**: Reliable, personalized opening that remembers you
+- **AI Insights**: More frequent, more personalized, more actionable
 
 ---
 
-## Technical Notes
+## Files Summary
 
-- Feature info uses existing `Tooltip` component from Radix UI
-- Personalized greeting fetches user context once on chat open (minimal DB queries)
-- Support style adaptation requires no new API calls, just enhanced prompting
-- All new strings will be added to i18n for translation support
+| File | Changes |
+|------|---------|
+| `src/components/dashboard/TodaysPractice.tsx` | Mood-aware selection logic |
+| `src/components/dashboard/InlinePractice.tsx` | Enhanced completion state |
+| `src/components/dashboard/TrendChart.tsx` | Multiple patterns, better visualization |
+| `src/components/support/SupportChatContainer.tsx` | Greeting reliability |
+| `src/hooks/usePersonalizedGreeting.ts` | Caching and fallbacks |
+| `src/hooks/useSupportChat.ts` | Better error handling |
+| `supabase/functions/generate-ai-insights/index.ts` | Better insight generation |
+| `src/components/dashboard/AIInsightsPanel.tsx` | Display improvements |
+| `src/components/dashboard/FocusAreas.tsx` | Enhanced progress tracking |
