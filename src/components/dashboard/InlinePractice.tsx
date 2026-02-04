@@ -1,10 +1,11 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
-import { Play, CheckCircle2, Clock, ArrowRight, Pause, RotateCcw, Brain, Sparkles, ChevronDown, ChevronUp } from 'lucide-react';
+import { Play, CheckCircle2, ArrowRight, Pause, RotateCcw, Brain, Sparkles, ChevronDown, ChevronUp, Trophy } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '@/lib/utils';
+import confetti from 'canvas-confetti';
 
 interface PracticeStep {
   instruction: string;
@@ -18,7 +19,6 @@ interface InlinePracticeProps {
   trackId?: string;
   moduleId?: string;
   onComplete?: () => void;
-  // Enhanced content
   whyItWorks?: string;
   scienceNote?: string;
 }
@@ -64,6 +64,15 @@ function getScienceNote(description: string): { why: string; science: string } {
   return SCIENCE_NOTES.default;
 }
 
+// Celebration messages
+const CELEBRATION_MESSAGES = [
+  "You did it! 🎉",
+  "Amazing work! ✨",
+  "Well done! 🌟",
+  "Great job! 💪",
+  "You showed up for yourself! 💜",
+];
+
 export function InlinePractice({ 
   title, 
   description, 
@@ -79,6 +88,7 @@ export function InlinePractice({
   const [timeRemaining, setTimeRemaining] = useState(0);
   const [isComplete, setIsComplete] = useState(false);
   const [showDetails, setShowDetails] = useState(false);
+  const [celebrationMessage, setCelebrationMessage] = useState('');
 
   const totalDuration = steps.reduce((acc, step) => acc + step.duration, 0);
   const currentStep = steps[currentStepIndex];
@@ -87,6 +97,50 @@ export function InlinePractice({
   const scienceContent = getScienceNote(description);
   const displayWhy = whyItWorks || scienceContent.why;
   const displayScience = scienceNote || scienceContent.science;
+
+  // Trigger confetti celebration
+  const triggerCelebration = useCallback(() => {
+    const randomMessage = CELEBRATION_MESSAGES[Math.floor(Math.random() * CELEBRATION_MESSAGES.length)];
+    setCelebrationMessage(randomMessage);
+
+    // Fire confetti
+    const count = 200;
+    const defaults = {
+      origin: { y: 0.7 },
+      zIndex: 9999,
+    };
+
+    function fire(particleRatio: number, opts: confetti.Options) {
+      confetti({
+        ...defaults,
+        ...opts,
+        particleCount: Math.floor(count * particleRatio),
+      });
+    }
+
+    fire(0.25, {
+      spread: 26,
+      startVelocity: 55,
+    });
+    fire(0.2, {
+      spread: 60,
+    });
+    fire(0.35, {
+      spread: 100,
+      decay: 0.91,
+      scalar: 0.8,
+    });
+    fire(0.1, {
+      spread: 120,
+      startVelocity: 25,
+      decay: 0.92,
+      scalar: 1.2,
+    });
+    fire(0.1, {
+      spread: 120,
+      startVelocity: 45,
+    });
+  }, []);
 
   useEffect(() => {
     if (!isActive || !currentStep) return;
@@ -100,6 +154,7 @@ export function InlinePractice({
         // Practice complete
         setIsActive(false);
         setIsComplete(true);
+        triggerCelebration();
         onComplete?.();
       }
       return;
@@ -110,7 +165,7 @@ export function InlinePractice({
     }, 1000);
 
     return () => clearInterval(timer);
-  }, [isActive, timeRemaining, currentStepIndex, steps, onComplete]);
+  }, [isActive, timeRemaining, currentStepIndex, steps, onComplete, triggerCelebration]);
 
   const handleStart = () => {
     setIsActive(true);
@@ -132,40 +187,46 @@ export function InlinePractice({
 
   if (isComplete) {
     return (
-      <Card className="border-success/30 bg-success/5">
+      <Card className="border-success/30 bg-gradient-to-br from-success/10 to-success/5 overflow-hidden">
         <CardContent className="p-4">
-          <div className="flex items-center gap-3 mb-4">
-            <div className="w-12 h-12 rounded-full bg-success/20 flex items-center justify-center">
-              <CheckCircle2 className="h-6 w-6 text-success" />
+          <motion.div
+            initial={{ scale: 0.9, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ type: 'spring', bounce: 0.5 }}
+          >
+            <div className="flex items-center gap-3 mb-4">
+              <div className="w-12 h-12 rounded-full bg-success/20 flex items-center justify-center">
+                <Trophy className="h-6 w-6 text-success" />
+              </div>
+              <div>
+                <h3 className="font-semibold text-foreground">{celebrationMessage || 'Practice Complete!'}</h3>
+                <p className="text-sm text-muted-foreground">Great job taking time for yourself today.</p>
+              </div>
             </div>
-            <div>
-              <h3 className="font-semibold text-foreground">Practice Complete!</h3>
-              <p className="text-sm text-muted-foreground">Great job taking time for yourself today.</p>
+            
+            {/* Reflection prompt */}
+            <div className="p-3 bg-background/50 rounded-lg mb-4 border border-border">
+              <p className="text-sm text-foreground flex items-start gap-2">
+                <Sparkles className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                <span>Notice how your body feels now compared to before. This awareness builds over time.</span>
+              </p>
             </div>
-          </div>
-          
-          {/* Reflection prompt */}
-          <div className="p-3 bg-background/50 rounded-lg mb-4 border border-border">
-            <p className="text-sm text-foreground flex items-start gap-2">
-              <Sparkles className="h-4 w-4 text-primary shrink-0 mt-0.5" />
-              <span>Notice how your body feels now compared to before. This awareness builds over time.</span>
-            </p>
-          </div>
 
-          <div className="flex gap-2">
-            <Button variant="outline" size="sm" onClick={handleReset} className="flex-1">
-              <RotateCcw className="h-4 w-4 mr-1" />
-              Practice Again
-            </Button>
-            {trackId && moduleId && (
-              <Link to={`/tracks?trackId=${trackId}&moduleId=${moduleId}`} className="flex-1">
-                <Button variant="soft" size="sm" className="w-full">
-                  Go Deeper
-                  <ArrowRight className="h-4 w-4 ml-1" />
-                </Button>
-              </Link>
-            )}
-          </div>
+            <div className="flex gap-2">
+              <Button variant="outline" size="sm" onClick={handleReset} className="flex-1">
+                <RotateCcw className="h-4 w-4 mr-1" />
+                Practice Again
+              </Button>
+              {trackId && moduleId && (
+                <Link to={`/tracks?trackId=${trackId}&moduleId=${moduleId}`} className="flex-1">
+                  <Button variant="soft" size="sm" className="w-full">
+                    Go Deeper
+                    <ArrowRight className="h-4 w-4 ml-1" />
+                  </Button>
+                </Link>
+              )}
+            </div>
+          </motion.div>
         </CardContent>
       </Card>
     );

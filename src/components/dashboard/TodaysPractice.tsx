@@ -1,177 +1,29 @@
-import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Sparkles, Sun, Moon, Clock, ArrowRight } from 'lucide-react';
+import { Sparkles, Sun, Moon, Clock, ArrowRight, Heart, Wind, Anchor, Zap } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { supabase } from '@/integrations/supabase/client';
-import { useAuth } from '@/lib/auth';
 import { InlinePractice } from './InlinePractice';
+import { useTodaysPractice } from '@/hooks/useTodaysPractice';
 
-interface Practice {
-  moduleId: string;
-  trackId: string;
-  moduleTitle: string;
-  trackName: string;
-  exercise: string;
-  timeAnchor?: string;
-  exerciseSteps?: { instruction: string; duration: number }[];
-}
+const reasonIcons: Record<string, React.ComponentType<{ className?: string }>> = {
+  stress: Wind,
+  mood: Heart,
+  time: Clock,
+  familiarity: Zap,
+  variety: Sparkles,
+};
+
+const reasonLabels: Record<string, string> = {
+  stress: 'For stress relief',
+  mood: 'For your mood',
+  time: 'Perfect timing',
+  familiarity: 'Building on practice',
+  variety: 'Try something new',
+};
 
 export function TodaysPractice() {
-  const [practice, setPractice] = useState<Practice | null>(null);
-  const [loading, setLoading] = useState(true);
-  const { user } = useAuth();
-
-  useEffect(() => {
-    if (user) {
-      fetchTodaysPractice();
-    }
-  }, [user]);
-
-  const fetchTodaysPractice = async () => {
-    if (!user) return;
-
-    try {
-      // Get recent completions to find relevant modules
-      const { data: completions } = await supabase
-        .from('module_completions')
-        .select('module_id')
-        .eq('user_id', user.id)
-        .order('completed_at', { ascending: false })
-        .limit(10);
-
-      if (!completions || completions.length === 0) {
-        // Fallback: Get first module from any track
-        const { data: modules } = await supabase
-          .from('modules')
-          .select('id, title, track_id, exercise_text, time_anchor')
-          .eq('status', 'published')
-          .not('exercise_text', 'is', null)
-          .order('order_index')
-          .limit(5);
-
-        if (modules && modules.length > 0) {
-          // Use date to pick a consistent daily module
-          const dayOfYear = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0).getTime()) / 86400000);
-          const selectedModule = modules[dayOfYear % modules.length];
-          
-          const { data: track } = await supabase
-            .from('tracks')
-            .select('name')
-            .eq('id', selectedModule.track_id)
-            .single();
-
-          setPractice({
-            moduleId: selectedModule.id,
-            trackId: selectedModule.track_id,
-            moduleTitle: selectedModule.title,
-            trackName: track?.name || '',
-            exercise: extractExerciseSummary(selectedModule.exercise_text),
-            timeAnchor: selectedModule.time_anchor || undefined,
-            exerciseSteps: parseExerciseSteps(selectedModule.exercise_text),
-          });
-        }
-      } else {
-        // Get modules from recent completions
-        const moduleIds = completions.map(c => c.module_id);
-        const { data: modules } = await supabase
-          .from('modules')
-          .select('id, title, track_id, exercise_text, time_anchor')
-          .in('id', moduleIds)
-          .not('exercise_text', 'is', null);
-
-        if (modules && modules.length > 0) {
-          // Use date to pick a consistent daily module
-          const dayOfYear = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0).getTime()) / 86400000);
-          const selectedModule = modules[dayOfYear % modules.length];
-
-          const { data: track } = await supabase
-            .from('tracks')
-            .select('name')
-            .eq('id', selectedModule.track_id)
-            .single();
-
-          setPractice({
-            moduleId: selectedModule.id,
-            trackId: selectedModule.track_id,
-            moduleTitle: selectedModule.title,
-            trackName: track?.name || '',
-            exercise: extractExerciseSummary(selectedModule.exercise_text),
-            timeAnchor: selectedModule.time_anchor || undefined,
-            exerciseSteps: parseExerciseSteps(selectedModule.exercise_text),
-          });
-        }
-      }
-    } catch (error) {
-      console.error('Error fetching today\'s practice:', error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  // Extract first meaningful sentence from exercise text
-  const extractExerciseSummary = (text: string | null): string => {
-    if (!text) return 'Practice a quick mindfulness exercise';
-    
-    // Try to get first paragraph or sentence
-    const lines = text.split('\n').filter(l => l.trim());
-    const firstLine = lines[0] || '';
-    
-    // If it's too long, truncate
-    if (firstLine.length > 100) {
-      return firstLine.substring(0, 97) + '...';
-    }
-    
-    return firstLine || 'Practice a quick mindfulness exercise';
-  };
-
-  // Parse exercise text into structured steps for InlinePractice
-  const parseExerciseSteps = (text: string | null): { instruction: string; duration: number }[] | undefined => {
-    if (!text) return undefined;
-
-    const lines = text.split(/\n|\\n/).filter(l => l.trim());
-    
-    // Look for numbered steps or bullet points
-    const stepPatterns = [
-      /^\d+[\.\)]\s*(.+)/, // "1. Step" or "1) Step"
-      /^[-•]\s*(.+)/,      // "- Step" or "• Step"
-      /^Step\s*\d+:?\s*(.+)/i, // "Step 1: ..."
-    ];
-
-    const steps: { instruction: string; duration: number }[] = [];
-    
-    for (const line of lines) {
-      for (const pattern of stepPatterns) {
-        const match = line.match(pattern);
-        if (match) {
-          const instruction = match[1]?.trim() || line.trim();
-          if (instruction.length > 10 && instruction.length < 200) {
-            // Estimate duration based on content (seconds)
-            const hasBreathe = /breath|inhale|exhale/i.test(instruction);
-            const hasHold = /hold|pause|wait/i.test(instruction);
-            const duration = hasBreathe ? 10 : hasHold ? 5 : 8;
-            
-            steps.push({ instruction, duration });
-          }
-          break;
-        }
-      }
-    }
-
-    // If no structured steps found, create simple steps from paragraphs
-    if (steps.length === 0 && lines.length >= 2) {
-      const meaningfulLines = lines.filter(l => l.length > 20 && l.length < 200).slice(0, 4);
-      meaningfulLines.forEach((line, i) => {
-        steps.push({
-          instruction: line.trim(),
-          duration: i === 0 ? 5 : 10, // First step shorter
-        });
-      });
-    }
-
-    return steps.length >= 2 ? steps : undefined;
-  };
+  const { practice, loading } = useTodaysPractice();
 
   const getTimeIcon = () => {
     if (!practice?.timeAnchor) return <Clock className="h-3 w-3" />;
@@ -194,8 +46,11 @@ export function TodaysPractice() {
   }
 
   if (!practice) {
-    return null; // Don't show if no practice available
+    return null;
   }
+
+  const ReasonIcon = practice.matchReason ? reasonIcons[practice.matchReason] : Sparkles;
+  const reasonLabel = practice.matchReason ? reasonLabels[practice.matchReason] : 'Suggested practice';
 
   // If we have structured steps, show inline practice
   if (practice.exerciseSteps && practice.exerciseSteps.length >= 2) {
@@ -206,6 +61,7 @@ export function TodaysPractice() {
         steps={practice.exerciseSteps}
         trackId={practice.trackId}
         moduleId={practice.moduleId}
+        whyItWorks={practice.whyThisPractice}
       />
     );
   }
@@ -221,20 +77,31 @@ export function TodaysPractice() {
       </CardHeader>
       <CardContent>
         <div className="space-y-3">
-          {/* Time anchor badge */}
-          {practice.timeAnchor && (
+          {/* Why this practice badge */}
+          <div className="flex flex-wrap gap-2">
             <Badge variant="secondary" className="gap-1 text-xs">
-              {getTimeIcon()}
-              {practice.timeAnchor}
+              <ReasonIcon className="h-3 w-3" />
+              {reasonLabel}
             </Badge>
-          )}
+            {practice.timeAnchor && (
+              <Badge variant="outline" className="gap-1 text-xs">
+                {getTimeIcon()}
+                {practice.timeAnchor}
+              </Badge>
+            )}
+          </div>
 
           {/* Practice content */}
           <div>
             <p className="text-sm text-foreground leading-relaxed mb-1">
               {practice.exercise}
             </p>
-            <p className="text-xs text-muted-foreground">
+            {practice.whyThisPractice && (
+              <p className="text-xs text-muted-foreground italic">
+                {practice.whyThisPractice}
+              </p>
+            )}
+            <p className="text-xs text-muted-foreground mt-2">
               From: {practice.moduleTitle}
             </p>
           </div>

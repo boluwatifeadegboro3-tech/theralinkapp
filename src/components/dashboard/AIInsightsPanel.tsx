@@ -14,7 +14,9 @@ import {
   ChevronRight,
   TrendingUp,
   Calendar,
-  RefreshCw
+  RefreshCw,
+  Target,
+  Zap
 } from 'lucide-react';
 import { useAIInsights, AIInsight } from '@/hooks/useAIInsights';
 import { cn } from '@/lib/utils';
@@ -27,6 +29,8 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   Sparkles,
   TrendingUp,
   Calendar,
+  Target,
+  Zap,
 };
 
 const typeStyles: Record<string, { bg: string; border: string; iconBg: string; badge: string }> = {
@@ -60,12 +64,34 @@ const typeStyles: Record<string, { bg: string; border: string; iconBg: string; b
     iconBg: 'bg-success/10 text-success',
     badge: 'bg-success text-success-foreground',
   },
+  milestone: {
+    bg: 'bg-amber-500/5',
+    border: 'border-amber-500/20',
+    iconBg: 'bg-amber-500/10 text-amber-600',
+    badge: 'bg-amber-500 text-white',
+  },
+  connection: {
+    bg: 'bg-violet-500/5',
+    border: 'border-violet-500/20',
+    iconBg: 'bg-violet-500/10 text-violet-600',
+    badge: 'bg-violet-500 text-white',
+  },
 };
 
 const priorityLabels: Record<string, string> = {
   high: 'Important',
   medium: 'Suggested',
   low: 'Note',
+};
+
+const typeLabels: Record<string, string> = {
+  warning: 'Needs attention',
+  prediction: 'Pattern detected',
+  intervention: 'Try this',
+  cohort: 'Community insight',
+  celebration: 'Achievement',
+  milestone: 'Milestone',
+  connection: 'Connection',
 };
 
 interface InsightCardProps {
@@ -93,15 +119,13 @@ function InsightCard({ insight, onDismiss, onAction }: InsightCardProps) {
           </div>
           
           <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-2 mb-1">
-              <h4 className="font-medium text-sm text-foreground truncate">
+            <div className="flex items-center gap-2 mb-1 flex-wrap">
+              <h4 className="font-medium text-sm text-foreground">
                 {insight_data.title}
               </h4>
-              {insight_data.priority === 'high' && (
-                <Badge variant="outline" className={cn('text-xs px-1.5 py-0', styles.badge)}>
-                  {priorityLabels[insight_data.priority]}
-                </Badge>
-              )}
+              <Badge variant="outline" className={cn('text-xs px-1.5 py-0', styles.badge)}>
+                {typeLabels[insight_type] || insight_type}
+              </Badge>
             </div>
             
             <p className="text-xs text-muted-foreground leading-relaxed mb-3">
@@ -156,9 +180,10 @@ function InsightSkeleton() {
 interface AIInsightsPanelProps {
   maxInsights?: number;
   showHeader?: boolean;
+  compact?: boolean;
 }
 
-export function AIInsightsPanel({ maxInsights = 3, showHeader = true }: AIInsightsPanelProps) {
+export function AIInsightsPanel({ maxInsights = 3, showHeader = true, compact = false }: AIInsightsPanelProps) {
   const { insights, isLoading, dismiss, markActedOn, refreshInsights } = useAIInsights();
   const [isRefreshing, setIsRefreshing] = useState(false);
 
@@ -176,7 +201,23 @@ export function AIInsightsPanel({ maxInsights = 3, showHeader = true }: AIInsigh
     setIsRefreshing(false);
   };
 
-  const visibleInsights = insights.slice(0, maxInsights);
+  // Sort insights by priority and type
+  const sortedInsights = [...insights].sort((a, b) => {
+    const priorityOrder = { high: 0, medium: 1, low: 2 };
+    const typeOrder = { warning: 0, intervention: 1, prediction: 2, milestone: 3, celebration: 4, cohort: 5 };
+    
+    const aPriority = priorityOrder[a.insight_data.priority as keyof typeof priorityOrder] ?? 2;
+    const bPriority = priorityOrder[b.insight_data.priority as keyof typeof priorityOrder] ?? 2;
+    
+    if (aPriority !== bPriority) return aPriority - bPriority;
+    
+    const aType = typeOrder[a.insight_type as keyof typeof typeOrder] ?? 5;
+    const bType = typeOrder[b.insight_type as keyof typeof typeOrder] ?? 5;
+    
+    return aType - bType;
+  });
+
+  const visibleInsights = sortedInsights.slice(0, maxInsights);
 
   // Loading state
   if (isLoading && insights.length === 0) {
@@ -189,7 +230,7 @@ export function AIInsightsPanel({ maxInsights = 3, showHeader = true }: AIInsigh
           </div>
         )}
         <InsightSkeleton />
-        <InsightSkeleton />
+        {!compact && <InsightSkeleton />}
       </div>
     );
   }
