@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { CheckCircle2, XCircle, FileText, ExternalLink, Loader2 } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { CheckCircle2, XCircle, FileText, ExternalLink, Loader2, Lock } from 'lucide-react';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
@@ -8,7 +8,6 @@ import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { TherapistCredential } from '@/hooks/useTherapistCredentials';
 import { useAuth } from '@/lib/auth';
-import { supabase } from '@/integrations/supabase/client';
 import { format } from 'date-fns';
 
 interface CredentialReviewModalProps {
@@ -17,6 +16,7 @@ interface CredentialReviewModalProps {
   onApprove: (credentialId: string, reviewerId: string) => Promise<{ success: boolean }>;
   onReject: (credentialId: string, reviewerId: string, reason: string) => Promise<{ success: boolean }>;
   onRefresh: () => void;
+  getSignedDocumentUrl: (filePath: string) => Promise<string | null>;
 }
 
 export function CredentialReviewModal({
@@ -25,11 +25,36 @@ export function CredentialReviewModal({
   onApprove,
   onReject,
   onRefresh,
+  getSignedDocumentUrl,
 }: CredentialReviewModalProps) {
   const { user } = useAuth();
   const [rejectionReason, setRejectionReason] = useState('');
   const [showRejectForm, setShowRejectForm] = useState(false);
   const [processing, setProcessing] = useState(false);
+  const [signedUrls, setSignedUrls] = useState<Record<string, string>>({});
+  const [loadingUrls, setLoadingUrls] = useState(false);
+
+  // Generate signed URLs for documents on mount
+  useEffect(() => {
+    const generateSignedUrls = async () => {
+      if (!credential.document_urls?.length) return;
+      
+      setLoadingUrls(true);
+      const urls: Record<string, string> = {};
+      
+      for (const filePath of credential.document_urls) {
+        const signedUrl = await getSignedDocumentUrl(filePath);
+        if (signedUrl) {
+          urls[filePath] = signedUrl;
+        }
+      }
+      
+      setSignedUrls(urls);
+      setLoadingUrls(false);
+    };
+    
+    generateSignedUrls();
+  }, [credential.document_urls, getSignedDocumentUrl]);
 
   const handleApprove = async () => {
     if (!user) return;
@@ -51,13 +76,6 @@ export function CredentialReviewModal({
       onRefresh();
       onClose();
     }
-  };
-
-  const getDocumentUrl = (filePath: string) => {
-    const { data } = supabase.storage
-      .from('therapist-credentials')
-      .getPublicUrl(filePath);
-    return data?.publicUrl;
   };
 
   const isPending = credential.status === 'pending';
@@ -165,22 +183,47 @@ export function CredentialReviewModal({
             <>
               <Separator />
               <div>
-                <h4 className="font-medium mb-3">Uploaded Documents</h4>
-                <div className="space-y-2">
-                  {credential.document_urls.map((url, idx) => (
-                    <a
-                      key={idx}
-                      href={getDocumentUrl(url)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-2 p-3 bg-secondary/50 rounded-lg hover:bg-secondary transition-colors"
-                    >
-                      <FileText className="h-4 w-4 text-muted-foreground" />
-                      <span className="text-sm flex-1 truncate">{url.split('/').pop()}</span>
-                      <ExternalLink className="h-4 w-4 text-muted-foreground" />
-                    </a>
-                  ))}
-                </div>
+                <h4 className="font-medium mb-3 flex items-center gap-2">
+                  Uploaded Documents
+                  <span className="text-xs text-muted-foreground flex items-center gap-1">
+                    <Lock className="h-3 w-3" />
+                    Secured with time-limited access
+                  </span>
+                </h4>
+                {loadingUrls ? (
+                  <div className="flex items-center gap-2 p-3 text-muted-foreground">
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                    <span className="text-sm">Loading secure document links...</span>
+                  </div>
+                ) : (
+                  <div className="space-y-2">
+                    {credential.document_urls.map((filePath, idx) => {
+                      const signedUrl = signedUrls[filePath];
+                      return signedUrl ? (
+                        <a
+                          key={idx}
+                          href={signedUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center gap-2 p-3 bg-secondary/50 rounded-lg hover:bg-secondary transition-colors"
+                        >
+                          <FileText className="h-4 w-4 text-muted-foreground" />
+                          <span className="text-sm flex-1 truncate">{filePath.split('/').pop()}</span>
+                          <ExternalLink className="h-4 w-4 text-muted-foreground" />
+                        </a>
+                      ) : (
+                        <div
+                          key={idx}
+                          className="flex items-center gap-2 p-3 bg-secondary/50 rounded-lg text-muted-foreground"
+                        >
+                          <FileText className="h-4 w-4" />
+                          <span className="text-sm flex-1 truncate">{filePath.split('/').pop()}</span>
+                          <span className="text-xs">Access unavailable</span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
             </>
           )}
