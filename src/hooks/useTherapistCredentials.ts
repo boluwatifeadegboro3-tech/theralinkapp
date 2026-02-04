@@ -185,11 +185,7 @@ export function useTherapistCredentials() {
 
       if (uploadError) throw uploadError;
 
-      const { data: urlData } = supabase.storage
-        .from('therapist-credentials')
-        .getPublicUrl(fileName);
-
-      // Update document_urls in credential
+      // Update document_urls in credential (store path only, not URL)
       if (credential) {
         const newUrls = [...(credential.document_urls || []), fileName];
         await supabase
@@ -247,6 +243,21 @@ export function useTherapistCredentials() {
     }
   };
 
+  // Generate signed URL for secure document access (1 hour expiry)
+  const getSignedDocumentUrl = async (filePath: string): Promise<string | null> => {
+    try {
+      const { data, error } = await supabase.storage
+        .from('therapist-credentials')
+        .createSignedUrl(filePath, 3600); // 1 hour expiry
+
+      if (error) throw error;
+      return data.signedUrl;
+    } catch (err: any) {
+      console.error('Error generating signed URL:', err);
+      return null;
+    }
+  };
+
   return {
     credential,
     loading,
@@ -257,6 +268,7 @@ export function useTherapistCredentials() {
     uploadDocument,
     removeDocument,
     refreshCredential: fetchCredential,
+    getSignedDocumentUrl,
   };
 }
 
@@ -409,11 +421,27 @@ export function useAdminCredentials() {
     }
   };
 
+  // Generate signed URL for secure document access (1 hour expiry)
+  const getSignedDocumentUrl = async (filePath: string): Promise<string | null> => {
+    try {
+      const { data, error } = await supabase.storage
+        .from('therapist-credentials')
+        .createSignedUrl(filePath, 3600); // 1 hour expiry
+
+      if (error) throw error;
+      return data.signedUrl;
+    } catch (err: any) {
+      console.error('Error generating signed URL:', err);
+      return null;
+    }
+  };
+
   return {
     credentials,
     loading,
     approveCredential,
     rejectCredential,
     refreshCredentials: fetchAllCredentials,
+    getSignedDocumentUrl,
   };
 }

@@ -11,7 +11,7 @@ import { format } from 'date-fns';
 type StatusFilter = 'all' | 'pending' | 'approved' | 'rejected';
 
 export function VerificationRequestsTab() {
-  const { credentials, loading, approveCredential, rejectCredential, refreshCredentials } = useAdminCredentials();
+  const { credentials, loading, approveCredential, rejectCredential, refreshCredentials, getSignedDocumentUrl } = useAdminCredentials();
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('pending');
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCredential, setSelectedCredential] = useState<(TherapistCredential & { therapist?: { nickname: string | null; email: string } }) | null>(null);
@@ -176,6 +176,7 @@ export function VerificationRequestsTab() {
           onApprove={approveCredential}
           onReject={rejectCredential}
           onRefresh={refreshCredentials}
+          getSignedDocumentUrl={getSignedDocumentUrl}
         />
       )}
     </div>
