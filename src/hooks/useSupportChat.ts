@@ -31,6 +31,7 @@ export function useSupportChat() {
   const [currentConversationId, setCurrentConversationId] = useState<string | null>(null);
   const [isLoadingConversations, setIsLoadingConversations] = useState(false);
   const abortControllerRef = useRef<AbortController | null>(null);
+  const pendingConversationRef = useRef<Promise<string | null> | null>(null);
 
   // Fetch all conversations for the user
   const fetchConversations = useCallback(async () => {
@@ -181,17 +182,6 @@ export function useSupportChat() {
     setMessages(prev => [...prev, userMsg]);
     setIsLoading(true);
 
-    // Create conversation if this is the first message
-    let convId = currentConversationId;
-    if (!convId) {
-      convId = await createConversation(input.trim());
-    }
-
-    // Save user message
-    if (convId) {
-      await saveMessage(convId, 'user', input.trim());
-    }
-
     let assistantContent = "";
     
     const upsertAssistant = (nextChunk: string) => {
@@ -214,12 +204,35 @@ export function useSupportChat() {
     };
 
     try {
+      // Build chat messages for API
       const chatMessages = [...messages, userMsg].map(m => ({
         role: m.role,
         content: m.content
       }));
 
-      const resp = await streamChatWithRetry(chatMessages, convId);
+      // Start streaming immediately - don't wait for conversation/message saves
+      const streamPromise = streamChatWithRetry(chatMessages, currentConversationId);
+      
+      // Handle conversation creation and message saving in background
+      let convId = currentConversationId;
+      if (!convId) {
+        // Create conversation in background, track with ref for cleanup
+        pendingConversationRef.current = createConversation(input.trim());
+        pendingConversationRef.current.then(newConvId => {
+          if (newConvId) {
+            convId = newConvId;
+            setCurrentConversationId(newConvId);
+            // Save user message after conversation is created
+            saveMessage(newConvId, 'user', input.trim());
+          }
+          pendingConversationRef.current = null;
+        });
+      } else {
+        // Fire and forget - save user message in background
+        saveMessage(convId, 'user', input.trim());
+      }
+
+      const resp = await streamPromise;
 
       if (!resp.ok) {
         const errorData = await resp.json().catch(() => ({}));
@@ -294,8 +307,11 @@ export function useSupportChat() {
       }
 
       // Save assistant message after streaming completes
-      if (convId && assistantContent) {
-        await saveMessage(convId, 'assistant', assistantContent);
+      // Use currentConversationId or wait for pending conversation
+      const finalConvId = currentConversationId || await pendingConversationRef.current;
+      if (finalConvId && assistantContent) {
+        // Fire and forget - don't block on save
+        saveMessage(finalConvId, 'assistant', assistantContent);
       }
 
     } catch (error) {

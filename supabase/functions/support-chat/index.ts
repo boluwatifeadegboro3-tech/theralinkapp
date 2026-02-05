@@ -100,6 +100,36 @@ Say: "It makes total sense you'd feel that way."
 
 Remember: You're Thera. You help people feel understood, not analyzed. You provide relief from mental noise, not more things to think about.`;
 
+// Adaptive conversation intelligence additions
+const ADAPTIVE_PROMPT = `
+
+## Adaptive Conversation Intelligence
+
+**Read the room** — Pay attention to how they're communicating:
+- Long, emotional messages → They need to be heard. Listen deeply. Don't rush to solutions.
+- Short responses or "idk" → They might be stuck. Gently offer a question or two paths forward.
+- Direct questions → Give clear, gentle guidance without over-explaining.
+- Silence or one-word replies → Check in softly: "I'm still here. No pressure to talk."
+
+**Ask what they need** — Early in conversation, naturally check:
+- "What would feel most helpful right now — talking it through, or getting some ideas?"
+- "Would you like me to just listen, or would some gentle suggestions help?"
+
+**Mirror their energy** — Match their communication style:
+- If they're brief, keep your responses shorter
+- If they're sharing deeply, give them space and thoughtful responses
+- If they ask questions, answer clearly without deflecting
+
+**When they seem stuck**, gently offer options:
+- "No pressure at all. We can sit with this, or I can ask something that might help. What feels right?"
+- "Sometimes it helps to talk, sometimes it helps to do something grounding. What sounds better?"
+
+**Watch for these signals**:
+- "idk", "I guess", "whatever" → They might need you to lead a bit. Offer a gentle question or two clear choices.
+- Questions like "what should I do?" → They want guidance. Give ONE clear, gentle suggestion.
+- "I just feel..." with detail → They're processing. Mirror their feelings, don't fix yet.
+- Very short replies after they opened up → Check in: "How are you feeling about all this?"`;
+
 // Input validation constants
 const MAX_MESSAGE_LENGTH = 10000;
 const MAX_MESSAGES_COUNT = 50;
@@ -259,8 +289,10 @@ serve(async (req) => {
     // Fetch rich user context for pattern awareness
     let userContext = "";
     try {
-      // Extended profile with coping patterns, support preferences, energy level
-      const { data: profile } = await supabase
+      // Parallelize all database queries for speed
+      const [profileResult, checkInsResult, trackResult] = await Promise.all([
+        // Extended profile with coping patterns, support preferences, energy level
+        supabase
         .from("profiles")
         .select(`
           nickname, 
@@ -274,23 +306,28 @@ serve(async (req) => {
           additional_context
         `)
         .eq("id", authenticatedUserId)
-        .single();
-
-      // Recent check-ins for mood/stress patterns
-      const { data: recentCheckIns } = await supabase
+        .single(),
+        
+        // Recent check-ins for mood/stress patterns
+        supabase
         .from("check_ins")
         .select("mood_int, stress_int, feeling_tags, reflection_text, created_at")
         .eq("user_id", authenticatedUserId)
         .order("created_at", { ascending: false })
-        .limit(10);
-
-      // Active learning tracks
-      const { data: trackProgress } = await supabase
+        .limit(10),
+        
+        // Active learning tracks
+        supabase
         .from("module_completions")
         .select("module_id, completed_at, modules(title, track_id, tracks(name))")
         .eq("user_id", authenticatedUserId)
         .order("completed_at", { ascending: false })
-        .limit(5);
+        .limit(5)
+      ]);
+
+      const profile = profileResult.data;
+      const recentCheckIns = checkInsResult.data;
+      const trackProgress = trackResult.data;
 
       // Build personalized context
       if (profile?.nickname) {
@@ -365,7 +402,7 @@ Their name is "${profile.nickname}". Use their name occasionally to make things 
       console.error("Error fetching user context:", e);
     }
 
-    let systemPrompt = SYSTEM_PROMPT + userContext;
+    let systemPrompt = SYSTEM_PROMPT + ADAPTIVE_PROMPT + userContext;
     
     // Add language instruction for non-English
     const langName = LANGUAGE_NAMES[language] || language || "English";
@@ -427,7 +464,7 @@ Please:
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        model: "openai/gpt-5",
+        model: "google/gemini-3-flash-preview",
         messages: [
           { role: "system", content: systemPrompt },
           ...fullMessages,
