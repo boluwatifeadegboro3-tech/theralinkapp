@@ -25,6 +25,15 @@ export function useTherapistMarketplace(options: UseTherapistMarketplaceOptions 
   const [therapists, setTherapists] = useState<TherapistData[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [debouncedSearch, setDebouncedSearch] = useState(options.searchQuery || '');
+
+  // Debounce search query to prevent API calls on every keystroke
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearch(options.searchQuery || '');
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [options.searchQuery]);
 
   const fetchTherapists = useCallback(async () => {
     setLoading(true);
@@ -52,8 +61,8 @@ export function useTherapistMarketplace(options: UseTherapistMarketplaceOptions 
         // Filter by search query and specialties in memory
         let filteredData = data;
 
-        if (options.searchQuery) {
-          const search = options.searchQuery.toLowerCase();
+        if (debouncedSearch) {
+          const search = debouncedSearch.toLowerCase();
           filteredData = filteredData.filter(t => 
             (t.nickname?.toLowerCase().includes(search)) ||
             (t.therapist_bio?.toLowerCase().includes(search)) ||
@@ -108,7 +117,7 @@ export function useTherapistMarketplace(options: UseTherapistMarketplaceOptions 
     } finally {
       setLoading(false);
     }
-  }, [options.searchQuery, options.specialties, options.minPrice, options.maxPrice]);
+  }, [debouncedSearch, options.specialties, options.minPrice, options.maxPrice]);
 
   useEffect(() => {
     fetchTherapists();

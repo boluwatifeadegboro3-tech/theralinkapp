@@ -203,8 +203,32 @@ export default function Therapist() {
     const { data: profileData, error: lookupError } = await supabase
       .rpc('lookup_profile_by_email', { _email: email.toLowerCase().trim() });
 
-    if (lookupError || !profileData || profileData.length === 0) {
-      toast({ title: "User not found", description: "No user found with this email. They must sign up first.", variant: "destructive" });
+    if (lookupError) {
+      console.error('Lookup error:', lookupError);
+      // Check if it's an authorization error
+      if (lookupError.message?.includes('Unauthorized') || lookupError.code === '42501') {
+        toast({ 
+          title: "Authorization Error", 
+          description: "Your account doesn't have permission to invite clients. Please ensure you're registered as a therapist.", 
+          variant: "destructive" 
+        });
+      } else {
+        toast({ 
+          title: "Lookup Failed", 
+          description: lookupError.message || "Failed to search for user. Please try again.", 
+          variant: "destructive" 
+        });
+      }
+      setInviting(false);
+      return;
+    }
+
+    if (!profileData || profileData.length === 0) {
+      toast({ 
+        title: "User not found", 
+        description: "No user found with this email. They must sign up for THERALINK first.", 
+        variant: "destructive" 
+      });
       setInviting(false);
       return;
     }
