@@ -198,15 +198,20 @@ export default function Therapist() {
     }
     
     setInviting(true);
-    const { data: profileData } = await supabase.from('profiles').select('id').eq('email', email.toLowerCase().trim()).single();
+    
+    // Use secure RPC function for email lookup (therapist/admin only)
+    const { data: profileData, error: lookupError } = await supabase
+      .rpc('lookup_profile_by_email', { _email: email.toLowerCase().trim() });
 
-    if (!profileData) {
+    if (lookupError || !profileData || profileData.length === 0) {
       toast({ title: "User not found", description: "No user found with this email. They must sign up first.", variant: "destructive" });
       setInviting(false);
       return;
     }
 
-    const { data: existing } = await supabase.from('therapist_clients').select('id').eq('therapist_user_id', user!.id).eq('client_user_id', profileData.id).single();
+    const foundUser = profileData[0];
+
+    const { data: existing } = await supabase.from('therapist_clients').select('id').eq('therapist_user_id', user!.id).eq('client_user_id', foundUser.id).single();
 
     if (existing) {
       toast({ title: "Already connected", description: "This user is already in your client list.", variant: "destructive" });
@@ -214,7 +219,7 @@ export default function Therapist() {
       return;
     }
 
-    const { error } = await supabase.from('therapist_clients').insert({ therapist_user_id: user!.id, client_user_id: profileData.id, status: 'pending' });
+    const { error } = await supabase.from('therapist_clients').insert({ therapist_user_id: user!.id, client_user_id: foundUser.id, status: 'pending' });
 
     if (error) {
       toast({ title: "Error", description: "Failed to send invitation.", variant: "destructive" });
