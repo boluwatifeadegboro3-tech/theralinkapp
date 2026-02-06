@@ -1,103 +1,173 @@
 
-# Plan: Fix Therapist Discovery & Client Invite
+# Plan: Fix Therapist Discovery, Client Invite, and SEO Issues
 
-## Problems Identified
+## Issues Identified
 
-| Issue | Root Cause | Location |
-|-------|------------|----------|
-| Can't see therapists | View uses `security_invoker=on`, RLS blocks access | `therapist_profiles_public` view + `profiles` RLS |
-| Email lookup fails | Direct query to `profiles` table blocked by RLS | `src/pages/Therapist.tsx` line 201 |
+| Issue | Root Cause | Impact |
+|-------|------------|--------|
+| Logo not appearing in online search | OG/meta URLs use `theralinkapp.lovable.app` instead of `theralinkapp.me` | Social shares and search results show broken image |
+| Search glitching in Find a Therapist | No debounce - API called on every keystroke | Poor UX, unnecessary API load |
+| No therapists visible | ALL 13 profiles have `therapist_available = false` | Marketplace shows empty results |
+| Invite client fails | Function works, but requires therapist role - need to verify user has role | Therapists can't add clients |
 
 ---
 
-## Solution Overview
+## Solution 1: Fix SEO/Meta Tags for Custom Domain
 
-### Fix 1: Add RLS Policy for Therapist Discovery
+**File**: `index.html`
 
-Add a new SELECT policy on the `profiles` table that allows authenticated users to view profiles where `therapist_available = true`. This enables the marketplace view to work.
+Update all URLs from `theralinkapp.lovable.app` to `theralinkapp.me`:
 
-```sql
-CREATE POLICY "Authenticated users can view available therapists"
-ON public.profiles FOR SELECT
-TO authenticated
-USING (therapist_available = true);
+```html
+<!-- Current (broken) -->
+<meta property="og:url" content="https://theralinkapp.lovable.app" />
+<meta property="og:image" content="https://theralinkapp.lovable.app/og-image.png" />
+
+<!-- Fixed -->
+<meta property="og:url" content="https://theralinkapp.me" />
+<meta property="og:image" content="https://theralinkapp.me/og-image.png" />
 ```
 
-### Fix 2: Use Existing RPC Function for Email Lookup
+Also update:
+- `twitter:image` URL
+- Structured data `url` and `logo` fields
+- `rel="canonical"` is already correct
 
-A secure `lookup_profile_by_email` function already exists in the database! It:
-- Only works for therapists/admins
-- Returns only `id`, `email`, `nickname`
-- Prevents email harvesting with exact match only
+---
 
-Change the invite code to use this RPC instead of direct query.
+## Solution 2: Add Search Debounce
+
+**File**: `src/hooks/useTherapistMarketplace.ts`
+
+Add a debounce to prevent API calls on every keystroke:
+
+```typescript
+// Add debounced search state
+const [debouncedSearch, setDebouncedSearch] = useState('');
+
+useEffect(() => {
+  const timer = setTimeout(() => {
+    setDebouncedSearch(options.searchQuery || '');
+  }, 300); // 300ms debounce
+
+  return () => clearTimeout(timer);
+}, [options.searchQuery]);
+
+// Use debouncedSearch in the filtering logic
+```
+
+This prevents the API from being called on every keystroke and only triggers after the user stops typing for 300ms.
+
+---
+
+## Solution 3: Fix Therapist Visibility
+
+**Root Cause**: The database query shows ALL profiles have `therapist_available = false`. The RLS policy is working correctly, but there's no data to display.
+
+**Two-Part Fix**:
+
+### Part A: Add better error handling in the hook
+Show a more helpful message when no therapists are available vs. when the query fails.
+
+### Part B: Database - Set test therapist as available (optional)
+For testing, update an existing therapist profile:
+```sql
+UPDATE profiles 
+SET therapist_available = true 
+WHERE id = '1700a3e1-e63b-42fe-8874-1f002bb96097';
+```
+
+This is optional - the real fix is ensuring the UI handles the empty state gracefully and therapists can enable their availability through profile settings.
+
+---
+
+## Solution 4: Fix Invite Client Function
+
+**Investigation Results**:
+- The `lookup_profile_by_email` function is correctly implemented
+- It requires the caller to have `therapist` or `admin` role
+- The function is being called correctly in the code
+
+**Potential Issue**: The logged-in user may not be recognized as a therapist by the database function.
+
+**Fix**: Add better error handling and logging to identify the exact failure:
+
+```typescript
+const { data: profileData, error: lookupError } = await supabase
+  .rpc('lookup_profile_by_email', { _email: email.toLowerCase().trim() });
+
+if (lookupError) {
+  console.error('Lookup error:', lookupError);
+  // Check if it's an authorization error
+  if (lookupError.message?.includes('Unauthorized')) {
+    toast({ 
+      title: "Authorization Error", 
+      description: "Your account doesn't have permission to invite clients.", 
+      variant: "destructive" 
+    });
+  } else {
+    toast({ 
+      title: "User not found", 
+      description: "No user found with this email. They must sign up first.", 
+      variant: "destructive" 
+    });
+  }
+  setInviting(false);
+  return;
+}
+```
 
 ---
 
 ## Files to Modify
 
-| File | Change |
-|------|--------|
-| Database migration | Add RLS policy for therapist discovery |
-| `src/pages/Therapist.tsx` | Use `lookup_profile_by_email` RPC for invite |
+| File | Changes |
+|------|---------|
+| `index.html` | Update OG/meta URLs to custom domain |
+| `src/hooks/useTherapistMarketplace.ts` | Add 300ms debounce to search |
+| `src/pages/Therapist.tsx` | Better error handling for invite failures |
+| Database (optional) | Set test therapist as available |
 
 ---
 
-## Technical Details
+## Technical Implementation Details
 
-### Database Migration
+### index.html Updates
+- Change 5 URLs from `theralinkapp.lovable.app` to `theralinkapp.me`
+- Affects: og:url, og:image, twitter:image, and 2 structured data URLs
 
-```sql
--- Allow authenticated users to view available therapist profiles
-CREATE POLICY "Authenticated users can view available therapists"
-ON public.profiles FOR SELECT
-TO authenticated
-USING (therapist_available = true);
-```
-
-### Therapist.tsx Update
-
-Current code (line 201):
+### useTherapistMarketplace Debounce Pattern
 ```typescript
-const { data: profileData } = await supabase
-  .from('profiles')
-  .select('id')
-  .eq('email', email.toLowerCase().trim())
-  .single();
+const [debouncedSearch, setDebouncedSearch] = useState('');
+
+useEffect(() => {
+  const timer = setTimeout(() => {
+    setDebouncedSearch(options.searchQuery || '');
+  }, 300);
+  return () => clearTimeout(timer);
+}, [options.searchQuery]);
+
+const fetchTherapists = useCallback(async () => {
+  // Use debouncedSearch instead of options.searchQuery in filter
+  if (debouncedSearch) {
+    const search = debouncedSearch.toLowerCase();
+    // ... filtering logic
+  }
+}, [debouncedSearch, options.specialties, options.minPrice, options.maxPrice]);
 ```
 
-Updated code:
-```typescript
-const { data: profileData, error: lookupError } = await supabase
-  .rpc('lookup_profile_by_email', { _email: email.toLowerCase().trim() });
-
-if (lookupError || !profileData || profileData.length === 0) {
-  toast({ 
-    title: "User not found", 
-    description: "No user found with this email. They must sign up first.", 
-    variant: "destructive" 
-  });
-  setInviting(false);
-  return;
-}
-
-const foundUser = profileData[0];
-// Then use foundUser.id instead of profileData.id
-```
+### Error Handling for Invite
+The current code shows "User not found" for ALL errors. We need to distinguish between:
+1. Authorization errors (user isn't a therapist)
+2. Actual "user not found" errors (email doesn't exist)
 
 ---
 
-## Security Considerations
+## Expected Outcomes
 
-1. **Therapist Discovery Policy**: Only exposes profiles where `therapist_available = true` - therapists opt-in to being discoverable
-2. **Email Lookup RPC**: Already secured - only therapists/admins can use it, returns minimal data
-3. **No email exposure**: The RLS policy for therapist discovery doesn't include the email column (view already excludes it)
-
----
-
-## Expected Outcome
-
-| Feature | Before | After |
-|---------|--------|-------|
-| Find a Therapist | Empty results | Shows available therapists |
-| Invite Client | "User not found" error | Successfully finds signed-up users |
+| Issue | Before | After |
+|-------|--------|-------|
+| SEO/Logo | Broken image in shares | Logo displays correctly |
+| Search | Glitches on every keystroke | Smooth 300ms debounced search |
+| Therapist list | Empty (no available therapists) | Shows available therapists when they opt-in |
+| Invite client | Generic "User not found" | Specific error messages for different failures |
