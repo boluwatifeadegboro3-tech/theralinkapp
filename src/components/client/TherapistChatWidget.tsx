@@ -123,7 +123,7 @@ function TherapistChatCard({
     setDisconnecting(true);
     const { error } = await supabase
       .from('therapist_clients')
-      .update({ status: 'disconnected' })
+      .update({ status: 'ended' })
       .eq('id', connection.id);
 
     if (error) {
