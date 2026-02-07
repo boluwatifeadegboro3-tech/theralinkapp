@@ -297,7 +297,7 @@ export default function Therapist() {
   const handleRemoveClient = async (clientUserId: string) => {
     const { error } = await supabase
       .from('therapist_clients')
-      .update({ status: 'removed' })
+      .update({ status: 'ended' })
       .eq('therapist_user_id', user!.id)
       .eq('client_user_id', clientUserId);
 
