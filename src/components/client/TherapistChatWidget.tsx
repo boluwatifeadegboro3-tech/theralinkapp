@@ -1,13 +1,30 @@
 import { useState, useEffect } from 'react';
-import { MessageCircle, Video, Calendar } from 'lucide-react';
+import { MessageCircle, Video, MoreVertical, UserX } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { ChatDrawer, VideoSessionCard } from '@/components/communication';
-import { useVideoSessions, VideoSession } from '@/hooks/useVideoSessions';
+import { useVideoSessions } from '@/hooks/useVideoSessions';
 import { useTherapistClientChat } from '@/hooks/useTherapistClientChat';
+import { useToast } from '@/hooks/use-toast';
 
 interface TherapistConnection {
   id: string;
@@ -52,13 +69,21 @@ export function TherapistChatWidget() {
     fetchConnection();
   }, [user]);
 
+  const handleDisconnect = () => {
+    setConnection(null);
+  };
+
   if (loading || !connection) {
     return null;
   }
 
   return (
     <>
-      <TherapistChatCard connection={connection} onOpenChat={() => setChatOpen(true)} />
+      <TherapistChatCard 
+        connection={connection} 
+        onOpenChat={() => setChatOpen(true)} 
+        onDisconnect={handleDisconnect}
+      />
       <ChatDrawer
         open={chatOpen}
         onOpenChange={setChatOpen}
@@ -72,10 +97,16 @@ export function TherapistChatWidget() {
 function TherapistChatCard({
   connection,
   onOpenChat,
+  onDisconnect,
 }: {
   connection: TherapistConnection;
   onOpenChat: () => void;
+  onDisconnect: () => void;
 }) {
+  const { toast } = useToast();
+  const [disconnectDialogOpen, setDisconnectDialogOpen] = useState(false);
+  const [disconnecting, setDisconnecting] = useState(false);
+
   const { unreadCount } = useTherapistClientChat({
     therapistClientId: connection.id,
   });
@@ -88,47 +119,113 @@ function TherapistChatCard({
     window.open(getJitsiUrl(roomName), '_blank');
   };
 
+  const handleDisconnect = async () => {
+    setDisconnecting(true);
+    const { error } = await supabase
+      .from('therapist_clients')
+      .update({ status: 'disconnected' })
+      .eq('id', connection.id);
+
+    if (error) {
+      toast({
+        title: 'Error',
+        description: 'Failed to disconnect from therapist.',
+        variant: 'destructive',
+      });
+    } else {
+      toast({
+        title: 'Disconnected',
+        description: 'You have been disconnected from your therapist.',
+      });
+      onDisconnect();
+    }
+    setDisconnecting(false);
+    setDisconnectDialogOpen(false);
+  };
+
   const nextSession = upcomingSessions[0];
 
   return (
-    <Card>
-      <CardHeader className="pb-3">
-        <CardTitle className="flex items-center gap-2 text-base">
-          <MessageCircle className="h-5 w-5" />
-          Therapist Connection
-        </CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-4">
-        <div className="flex items-center justify-between">
-          <div>
-            <p className="font-medium">{connection.therapistName}</p>
-            <p className="text-sm text-muted-foreground">Your therapist</p>
+    <>
+      <Card>
+        <CardHeader className="pb-3">
+          <CardTitle className="flex items-center justify-between text-base">
+            <span className="flex items-center gap-2">
+              <MessageCircle className="h-5 w-5" />
+              Therapist Connection
+            </span>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="icon" className="h-8 w-8">
+                  <MoreVertical className="h-4 w-4" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuItem
+                  className="text-destructive focus:text-destructive"
+                  onClick={() => setDisconnectDialogOpen(true)}
+                >
+                  <UserX className="h-4 w-4 mr-2" />
+                  Disconnect from Therapist
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="font-medium">{connection.therapistName}</p>
+              <p className="text-sm text-muted-foreground">Your therapist</p>
+            </div>
+            <Button onClick={onOpenChat} className="gap-2">
+              <MessageCircle className="h-4 w-4" />
+              Chat
+              {unreadCount > 0 && (
+                <Badge variant="destructive" className="ml-1 h-5 w-5 p-0 justify-center">
+                  {unreadCount}
+                </Badge>
+              )}
+            </Button>
           </div>
-          <Button onClick={onOpenChat} className="gap-2">
-            <MessageCircle className="h-4 w-4" />
-            Chat
-            {unreadCount > 0 && (
-              <Badge variant="destructive" className="ml-1 h-5 w-5 p-0 justify-center">
-                {unreadCount}
-              </Badge>
-            )}
-          </Button>
-        </div>
 
-        {nextSession && (
-          <div className="pt-2 border-t">
-            <p className="text-sm font-medium flex items-center gap-2 mb-2">
-              <Video className="h-4 w-4" />
-              Upcoming Session
-            </p>
-            <VideoSessionCard
-              session={nextSession}
-              onJoin={handleJoinVideo}
-              showCancelButton={false}
-            />
-          </div>
-        )}
-      </CardContent>
-    </Card>
+          {nextSession && (
+            <div className="pt-2 border-t">
+              <p className="text-sm font-medium flex items-center gap-2 mb-2">
+                <Video className="h-4 w-4" />
+                Upcoming Session
+              </p>
+              <VideoSessionCard
+                session={nextSession}
+                onJoin={handleJoinVideo}
+                showCancelButton={false}
+              />
+            </div>
+          )}
+        </CardContent>
+      </Card>
+
+      <AlertDialog open={disconnectDialogOpen} onOpenChange={setDisconnectDialogOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Disconnect from Therapist?</AlertDialogTitle>
+            <AlertDialogDescription>
+              Are you sure you want to disconnect from {connection.therapistName}? 
+              You will no longer be able to chat or schedule sessions with them.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={handleDisconnect}
+              disabled={disconnecting}
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+            >
+              {disconnecting ? 'Disconnecting...' : 'Disconnect'}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </>
   );
 }

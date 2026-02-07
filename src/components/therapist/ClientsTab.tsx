@@ -13,6 +13,7 @@ interface ClientsTabProps {
   onChat: (client: { therapistClientId: string; name: string }) => void;
   onVideo: (client: { therapistClientId: string; name: string }) => void;
   onGeneratePrep: (clientId: string) => void;
+  onRemoveClient?: (clientUserId: string) => void;
 }
 
 export function ClientsTab({
@@ -22,6 +23,7 @@ export function ClientsTab({
   onChat,
   onVideo,
   onGeneratePrep,
+  onRemoveClient,
 }: ClientsTabProps) {
   const riskFlagClients = activeClients.filter(c => c.hasRiskFlag);
   const normalClients = activeClients.filter(c => !c.hasRiskFlag);
@@ -74,6 +76,7 @@ export function ClientsTab({
               onChat={onChat}
               onVideo={onVideo}
               onGeneratePrep={onGeneratePrep}
+              onRemoveClient={onRemoveClient}
             />
           ))}
         </div>
