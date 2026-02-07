@@ -84,11 +84,21 @@ serve(async (req) => {
 
     if (hasActiveSub) {
       const subscription = subscriptions.data[0];
-      subscriptionEnd = new Date(subscription.current_period_end * 1000).toISOString();
+      
+      // Safely handle current_period_end - it might be undefined in some API responses
+      if (subscription.current_period_end && typeof subscription.current_period_end === 'number') {
+        subscriptionEnd = new Date(subscription.current_period_end * 1000).toISOString();
+      }
       logStep("Active subscription found", { subscriptionId: subscription.id, endDate: subscriptionEnd });
       
-      productId = subscription.items.data[0].price.product as string;
-      tier = PRODUCT_TIERS[productId] || "premium";
+      // Safely get product ID
+      const priceItem = subscription.items?.data?.[0]?.price;
+      if (priceItem?.product) {
+        productId = priceItem.product as string;
+        tier = PRODUCT_TIERS[productId] || "premium";
+      } else {
+        tier = "premium"; // Default to premium if we can't determine tier
+      }
       logStep("Determined subscription tier", { productId, tier });
     } else {
       logStep("No active subscription found");
