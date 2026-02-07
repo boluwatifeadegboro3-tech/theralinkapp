@@ -204,7 +204,7 @@ export default function Profile() {
               className="h-8 px-2 sm:px-3 text-destructive hover:text-destructive hover:bg-destructive/10"
               onClick={async () => {
                 await supabase.auth.signOut();
-                navigate('/');
+                navigate('/auth');
               }}
             >
               <LogOut className="h-4 w-4" />
@@ -372,7 +372,7 @@ export default function Profile() {
                 className="w-full justify-start text-destructive hover:text-destructive hover:bg-destructive/10"
                 onClick={async () => {
                   await supabase.auth.signOut();
-                  navigate('/');
+                  navigate('/auth');
                 }}
               >
                 <LogOut className="h-4 w-4 mr-2" />

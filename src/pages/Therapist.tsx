@@ -294,6 +294,21 @@ export default function Therapist() {
     }
   };
 
+  const handleRemoveClient = async (clientUserId: string) => {
+    const { error } = await supabase
+      .from('therapist_clients')
+      .update({ status: 'removed' })
+      .eq('therapist_user_id', user!.id)
+      .eq('client_user_id', clientUserId);
+
+    if (error) {
+      toast({ title: "Error", description: "Failed to remove client.", variant: "destructive" });
+    } else {
+      toast({ title: "Client removed", description: "The client has been removed from your list." });
+      fetchData();
+    }
+  };
+
   const activeClients = clients.filter(c => c.status === 'active');
   const pendingClients = clients.filter(c => c.status === 'pending');
 
@@ -355,6 +370,7 @@ export default function Therapist() {
               onChat={(c) => { setChatClient(c); setChatOpen(true); }}
               onVideo={(c) => { setVideoClient(c); setVideoModalOpen(true); }}
               onGeneratePrep={handleGenerateSessionPrep}
+              onRemoveClient={handleRemoveClient}
             />
           </TabsContent>
 

@@ -41,7 +41,7 @@ export function DangerZone({ userId }: DangerZoneProps) {
         description: 'Your account data has been anonymized.',
       });
       
-      navigate('/');
+      navigate('/auth');
     } catch (error: any) {
       toast({
         title: 'Error',
