@@ -24,19 +24,25 @@ interface UseTherapistMarketplaceOptions {
 export function useTherapistMarketplace(options: UseTherapistMarketplaceOptions = {}) {
   const [therapists, setTherapists] = useState<TherapistData[]>([]);
   const [loading, setLoading] = useState(true);
+  const [isSearching, setIsSearching] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [debouncedSearch, setDebouncedSearch] = useState(options.searchQuery || '');
 
   // Debounce search query to prevent API calls on every keystroke
   useEffect(() => {
+    setIsSearching(true);
     const timer = setTimeout(() => {
       setDebouncedSearch(options.searchQuery || '');
+      setIsSearching(false);
     }, 300);
     return () => clearTimeout(timer);
   }, [options.searchQuery]);
 
   const fetchTherapists = useCallback(async () => {
-    setLoading(true);
+    // Only show full loading on initial load, not during search
+    if (therapists.length === 0) {
+      setLoading(true);
+    }
     setError(null);
 
     try {
