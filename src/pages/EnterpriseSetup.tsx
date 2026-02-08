@@ -550,7 +550,7 @@ export default function EnterpriseSetup() {
                       Need a customized enterprise solution or have special requirements?
                     </p>
                     <a 
-                      href="mailto:enterprise@theralink.app?subject=Custom Enterprise Inquiry"
+                      href="mailto:theralinkappp@gmail.com?subject=Custom Enterprise Inquiry"
                       className="block"
                     >
                       <Button variant="hero" className="w-full">

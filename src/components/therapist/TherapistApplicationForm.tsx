@@ -427,9 +427,9 @@ export function TherapistApplicationForm({ userId, userEmail, onSuccess }: Thera
                         }`}
                         onClick={() => toggleSpecialty(specialty)}
                       >
-                        <Checkbox
+                      <Checkbox
                           checked={selectedSpecialties.includes(specialty)}
-                          onCheckedChange={() => toggleSpecialty(specialty)}
+                          onClick={(e) => e.stopPropagation()}
                         />
                         <span className="text-sm">{specialty}</span>
                       </div>
