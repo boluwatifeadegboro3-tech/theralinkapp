@@ -9,7 +9,6 @@ interface PendingInvite {
   id: string;
   therapist_user_id: string;
   invited_at: string;
-  therapistEmail?: string;
   therapistNickname?: string;
 }
 
@@ -37,19 +36,19 @@ export const TherapistConnectionBanner = ({ userId, onConnectionChange }: Therap
 
       if (error) throw error;
 
-      // Fetch therapist profiles
+      // Fetch therapist profiles using secure view (no email exposure)
       if (data && data.length > 0) {
         const therapistIds = data.map(invite => invite.therapist_user_id);
         const { data: profiles } = await supabase
-          .from('profiles')
-          .select('id, email, nickname')
+          .from('therapist_profiles_public')
+          .select('id, nickname')
           .in('id', therapistIds);
 
         const enrichedInvites = data.map(invite => {
           const profile = profiles?.find(p => p.id === invite.therapist_user_id);
           return {
             ...invite,
-            therapistEmail: profile?.email,
+            // Email removed for privacy - therapist nicknames are sufficient for connection display
             therapistNickname: profile?.nickname,
           };
         });
@@ -104,7 +103,7 @@ export const TherapistConnectionBanner = ({ userId, onConnectionChange }: Therap
                 <div>
                   <p className="font-medium">Therapist Connection Request</p>
                   <p className="text-sm text-muted-foreground">
-                    {invite.therapistNickname || invite.therapistEmail?.split('@')[0]} wants to connect with you
+                    {invite.therapistNickname || 'A therapist'} wants to connect with you
                   </p>
                 </div>
               </div>

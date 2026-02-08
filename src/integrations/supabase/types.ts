@@ -3061,6 +3061,81 @@ export type Database = {
         }
         Relationships: []
       }
+      therapist_applications_safe: {
+        Row: {
+          bio: string | null
+          degree: string | null
+          full_name_masked: string | null
+          graduation_year: number | null
+          hourly_rate: number | null
+          id: string | null
+          institution: string | null
+          license_expiry: string | null
+          license_number_masked: string | null
+          license_state: string | null
+          license_type: string | null
+          phone_masked: string | null
+          professional_title: string | null
+          rejection_reason: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+          specialties: string[] | null
+          status: string | null
+          submitted_at: string | null
+          user_id: string | null
+          website: string | null
+          years_experience: number | null
+        }
+        Insert: {
+          bio?: string | null
+          degree?: string | null
+          full_name_masked?: never
+          graduation_year?: number | null
+          hourly_rate?: number | null
+          id?: string | null
+          institution?: string | null
+          license_expiry?: string | null
+          license_number_masked?: never
+          license_state?: string | null
+          license_type?: string | null
+          phone_masked?: never
+          professional_title?: string | null
+          rejection_reason?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          specialties?: string[] | null
+          status?: string | null
+          submitted_at?: string | null
+          user_id?: string | null
+          website?: string | null
+          years_experience?: number | null
+        }
+        Update: {
+          bio?: string | null
+          degree?: string | null
+          full_name_masked?: never
+          graduation_year?: number | null
+          hourly_rate?: number | null
+          id?: string | null
+          institution?: string | null
+          license_expiry?: string | null
+          license_number_masked?: never
+          license_state?: string | null
+          license_type?: string | null
+          phone_masked?: never
+          professional_title?: string | null
+          rejection_reason?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          specialties?: string[] | null
+          status?: string | null
+          submitted_at?: string | null
+          user_id?: string | null
+          website?: string | null
+          years_experience?: number | null
+        }
+        Relationships: []
+      }
       therapist_profiles_public: {
         Row: {
           id: string | null
@@ -3113,6 +3188,10 @@ export type Database = {
           isOneToOne: false
           isSetofReturn: true
         }
+      }
+      can_view_profile_email: {
+        Args: { _profile_id: string; _viewer_id: string }
+        Returns: boolean
       }
       generate_video_room_name: { Args: never; Returns: string }
       get_circle_meeting_link: { Args: { _circle_id: string }; Returns: string }

@@ -167,12 +167,13 @@ export default function Therapist() {
     if (assignmentsData) {
       const enrichedAssignments: Assignment[] = [];
       for (const assignment of assignmentsData) {
+        // Use secure view that excludes email addresses for privacy
         const { data: profileData } = await supabase
-          .from('profiles')
-          .select('nickname, email')
+          .from('client_profiles_safe')
+          .select('nickname')
           .eq('id', assignment.client_id)
           .single();
-        enrichedAssignments.push({ ...assignment, client: profileData || undefined });
+        enrichedAssignments.push({ ...assignment, client: profileData ? { nickname: profileData.nickname } : undefined });
       }
       setAssignments(enrichedAssignments);
     }
