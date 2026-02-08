@@ -23,10 +23,14 @@ import { ChatWindow, ScheduleVideoModal, VideoSessionCard } from '@/components/c
 import { useVideoSessions } from '@/hooks/useVideoSessions';
 
 interface ClientProfile {
+  id?: string;
   nickname: string | null;
-  onboarding_goals: string[] | null;
-  country?: string | null;
+  energy_level?: string | null;
+  intensity_level?: string | null;
   timezone?: string | null;
+  support_goals?: string[] | null;
+  coping_patterns?: string[] | null;
+  country?: string | null;
 }
 
 interface CheckIn {
@@ -735,8 +739,8 @@ export default function TherapistClient() {
               </Card>
             )}
 
-            {/* Goals */}
-            {client.onboarding_goals && client.onboarding_goals.length > 0 && (
+            {/* Support Goals */}
+            {client.support_goals && client.support_goals.length > 0 && (
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
@@ -746,7 +750,7 @@ export default function TherapistClient() {
                 </CardHeader>
                 <CardContent>
                   <div className="flex flex-wrap gap-2">
-                    {client.onboarding_goals.map((goal, i) => (
+                    {client.support_goals.map((goal, i) => (
                       <Badge key={i} variant="secondary">{goal}</Badge>
                     ))}
                   </div>

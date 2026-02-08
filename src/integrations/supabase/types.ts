@@ -3036,27 +3036,42 @@ export type Database = {
       }
       client_profiles_safe: {
         Row: {
+          baseline_assessment_completed: boolean | null
+          coping_patterns: string[] | null
           country: string | null
           created_at: string | null
+          energy_level: string | null
           id: string | null
+          intensity_level: string | null
           nickname: string | null
-          onboarding_goals: string[] | null
+          onboarding_completed: boolean | null
+          support_goals: string[] | null
           timezone: string | null
         }
         Insert: {
+          baseline_assessment_completed?: boolean | null
+          coping_patterns?: string[] | null
           country?: string | null
           created_at?: string | null
+          energy_level?: string | null
           id?: string | null
+          intensity_level?: string | null
           nickname?: string | null
-          onboarding_goals?: string[] | null
+          onboarding_completed?: boolean | null
+          support_goals?: string[] | null
           timezone?: string | null
         }
         Update: {
+          baseline_assessment_completed?: boolean | null
+          coping_patterns?: string[] | null
           country?: string | null
           created_at?: string | null
+          energy_level?: string | null
           id?: string | null
+          intensity_level?: string | null
           nickname?: string | null
-          onboarding_goals?: string[] | null
+          onboarding_completed?: boolean | null
+          support_goals?: string[] | null
           timezone?: string | null
         }
         Relationships: []
@@ -3227,11 +3242,13 @@ export type Database = {
       get_client_profile_for_therapist: {
         Args: { p_client_id: string; p_therapist_id: string }
         Returns: {
+          coping_patterns: string[]
           country: string
-          created_at: string
+          energy_level: string
           id: string
+          intensity_level: string
           nickname: string
-          onboarding_goals: string[]
+          support_goals: string[]
           timezone: string
         }[]
       }
