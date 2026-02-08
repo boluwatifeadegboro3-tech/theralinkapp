@@ -138,6 +138,32 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const signOut = async () => {
     await supabase.auth.signOut();
+    
+    // Clear sensitive data from localStorage to prevent data persistence on shared devices
+    // These keys may contain mental health goals, personal preferences, and tracking data
+    const sensitiveKeys = [
+      'theralink_presignup_responses',
+      'theralink_referral_code', 
+      'theralink_anonymous_id',
+      'theralink_language',
+    ];
+    
+    sensitiveKeys.forEach(key => {
+      try {
+        localStorage.removeItem(key);
+      } catch (e) {
+        // localStorage may not be available in some contexts
+        console.warn(`Failed to clear ${key} from localStorage`);
+      }
+    });
+    
+    // Also clear sessionStorage sensitive data
+    try {
+      sessionStorage.removeItem('theralink_session_only');
+    } catch (e) {
+      console.warn('Failed to clear sessionStorage');
+    }
+    
     setUser(null);
     setSession(null);
     setProfile(null);
