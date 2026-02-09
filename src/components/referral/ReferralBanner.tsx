@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { FeatureInfo } from '@/components/ui/feature-info';
 import { Gift, X, Share2 } from 'lucide-react';
 import { useReferral } from '@/hooks/useReferral';
 import { useToast } from '@/hooks/use-toast';
@@ -62,7 +63,10 @@ export function ReferralBanner() {
             <Gift className="h-5 w-5 text-primary" />
           </div>
           <div className="flex-1 min-w-0">
-            <p className="font-medium text-sm">Invite friends, get 7 days free</p>
+            <div className="flex items-center gap-1">
+              <p className="font-medium text-sm">Invite friends, get 7 days free</p>
+              <FeatureInfo info="Share your referral code with friends. Both of you get free premium days." />
+            </div>
             <p className="text-xs text-muted-foreground">Share your link and both of you get premium access</p>
           </div>
           <div className="flex items-center gap-2 shrink-0">

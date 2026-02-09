@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { Lock } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { FeatureInfo } from '@/components/ui/feature-info';
 import { 
   WeeklyProgressSummary, 
   FocusAreas, 
@@ -50,7 +51,7 @@ export function DashboardInsightsRow({
   }
 
   return (
-    <div className="grid md:grid-cols-3 gap-4 mb-6">
+    <div className="grid md:grid-cols-3 gap-4 mb-6" aria-label="Dashboard insights">
       <WeeklyProgressSummary 
         checkIns={checkIns}
         previousWeekCheckIns={previousWeekCheckIns}

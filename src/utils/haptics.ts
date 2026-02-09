@@ -34,6 +34,16 @@ export const haptics = {
   },
 
   /**
+   * Strong burst pattern for spiral interrupt phase
+   * Pattern: heavy-pause-heavy-pause-heavy
+   */
+  strongBurst: () => {
+    if ('vibrate' in navigator) {
+      navigator.vibrate([300, 100, 300, 100, 300]);
+    }
+  },
+
+  /**
    * Success/completion pattern
    * Pattern: celebration rhythm
    */

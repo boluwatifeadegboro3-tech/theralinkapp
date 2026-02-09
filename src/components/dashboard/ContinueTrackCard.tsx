@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
+import { FeatureInfo } from '@/components/ui/feature-info';
 import { TrackProgressBar } from '@/components/tracks/TrackProgressBar';
 
 interface ContinueTrackCardProps {
@@ -31,6 +32,7 @@ export function ContinueTrackCard({
             <div className="flex items-center gap-2 mb-2">
               <BookOpen className="h-4 w-4 text-primary" />
               <span className="text-sm font-medium text-primary">Continue Your Journey</span>
+              <FeatureInfo info="Pick up where you left off in your current learning track." />
             </div>
             <h3 className="font-semibold text-foreground mb-1 truncate">{trackName}</h3>
             <p className="text-sm text-muted-foreground mb-3">

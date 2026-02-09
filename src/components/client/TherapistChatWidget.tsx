@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { MessageCircle, Video, MoreVertical, UserX } from 'lucide-react';
+import { FeatureInfo } from '@/components/ui/feature-info';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -153,6 +154,7 @@ function TherapistChatCard({
             <span className="flex items-center gap-2">
               <MessageCircle className="h-5 w-5" />
               Therapist Connection
+              <FeatureInfo info="Send secure messages to your connected therapist." />
             </span>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>

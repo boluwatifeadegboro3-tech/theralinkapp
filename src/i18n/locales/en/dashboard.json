@@ -10,7 +10,15 @@
     "focusAreas": "AI-generated insights about your progress and areas to prioritize based on your goals and check-ins.",
     "dailyQuote": "Personalized motivational content based on what you're working through.",
     "favorites": "Quick access to skills, modules, or tools you've marked as favorites.",
-    "upcomingSession": "Your next scheduled peer circle session. Join live for group support."
+    "upcomingSession": "Your next scheduled peer circle session. Join live for group support.",
+    "weeklyProgress": "A snapshot of your week: mood averages, stress levels, and modules completed compared to last week.",
+    "continueTrack": "Pick up where you left off in your current learning track.",
+    "referral": "Share your referral code with friends. Both of you get free premium days.",
+    "therapistConnection": "Connect with a licensed therapist for professional guidance alongside your self-help journey.",
+    "therapistAssignments": "Tasks and exercises assigned by your therapist for between-session practice.",
+    "therapistChat": "Send secure messages to your connected therapist.",
+    "spiral": "Immediate crisis support tool. Guides you through breathing, thought containment, and grounding in under 7 minutes.",
+    "insights": "AI-generated patterns from your check-ins, identifying trends and suggesting focus areas."
   },
   "greeting": {
     "morning": "Good morning",
