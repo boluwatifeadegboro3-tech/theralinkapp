@@ -1,0 +1,124 @@
+import { useState, useEffect, useCallback, useRef } from 'react';
+import { motion } from 'framer-motion';
+import { haptics } from '@/utils/haptics';
+
+interface RegulatePhaseProps {
+  onComplete: () => void;
+}
+
+const INHALE_DURATION = 4;
+const HOLD_DURATION = 4;
+const EXHALE_DURATION = 6;
+const CYCLE_DURATION = INHALE_DURATION + HOLD_DURATION + EXHALE_DURATION;
+const TOTAL_CYCLES = 5;
+
+type BreathState = 'inhale' | 'hold' | 'exhale';
+
+export function RegulatePhase({ onComplete }: RegulatePhaseProps) {
+  const [cycle, setCycle] = useState(0);
+  const [breathState, setBreathState] = useState<BreathState>('inhale');
+  const [elapsed, setElapsed] = useState(0);
+  const intervalRef = useRef<ReturnType<typeof setInterval>>();
+
+  useEffect(() => {
+    intervalRef.current = setInterval(() => {
+      setElapsed(e => e + 1);
+    }, 1000);
+
+    return () => clearInterval(intervalRef.current);
+  }, []);
+
+  useEffect(() => {
+    const cycleElapsed = elapsed % CYCLE_DURATION;
+
+    if (cycleElapsed === 0 && elapsed > 0) {
+      const newCycle = Math.floor(elapsed / CYCLE_DURATION);
+      setCycle(newCycle);
+      if (newCycle >= TOTAL_CYCLES) {
+        clearInterval(intervalRef.current);
+        haptics.complete();
+        onComplete();
+        return;
+      }
+    }
+
+    if (cycleElapsed < INHALE_DURATION) {
+      if (breathState !== 'inhale') {
+        setBreathState('inhale');
+        haptics.breatheIn();
+      }
+    } else if (cycleElapsed < INHALE_DURATION + HOLD_DURATION) {
+      if (breathState !== 'hold') {
+        setBreathState('hold');
+      }
+    } else {
+      if (breathState !== 'exhale') {
+        setBreathState('exhale');
+        haptics.breatheOut();
+      }
+    }
+  }, [elapsed, breathState, onComplete]);
+
+  const getInstruction = () => {
+    switch (breathState) {
+      case 'inhale': return 'Breathe in';
+      case 'hold': return 'Hold';
+      case 'exhale': return 'Breathe out';
+    }
+  };
+
+  const getScale = () => {
+    switch (breathState) {
+      case 'inhale': return 1.4;
+      case 'hold': return 1.4;
+      case 'exhale': return 0.8;
+    }
+  };
+
+  const getDuration = () => {
+    switch (breathState) {
+      case 'inhale': return INHALE_DURATION;
+      case 'hold': return HOLD_DURATION;
+      case 'exhale': return EXHALE_DURATION;
+    }
+  };
+
+  return (
+    <div className="flex flex-col items-center justify-center h-full px-6">
+      {/* Breathing circle */}
+      <motion.div
+        animate={{ scale: getScale() }}
+        transition={{ duration: getDuration(), ease: 'easeInOut' }}
+        className="w-32 h-32 rounded-full bg-primary/20 border-2 border-primary/40 flex items-center justify-center mb-12"
+      >
+        <motion.div
+          animate={{ scale: getScale() * 0.7 }}
+          transition={{ duration: getDuration(), ease: 'easeInOut' }}
+          className="w-16 h-16 rounded-full bg-primary/30"
+        />
+      </motion.div>
+
+      {/* Instruction */}
+      <motion.p
+        key={breathState}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        className="text-lg text-foreground font-light tracking-wide"
+      >
+        {getInstruction()}
+      </motion.p>
+
+      {/* Cycle indicator */}
+      <div className="flex gap-2 mt-8">
+        {Array.from({ length: TOTAL_CYCLES }).map((_, i) => (
+          <div
+            key={i}
+            className={`w-2 h-2 rounded-full transition-colors ${
+              i <= cycle ? 'bg-primary' : 'bg-muted'
+            }`}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}

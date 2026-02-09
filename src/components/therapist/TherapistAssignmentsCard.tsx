@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { ClipboardList, CheckCircle2, Clock, BookOpen, Sparkles, Target } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { FeatureInfo } from '@/components/ui/feature-info';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Textarea } from '@/components/ui/textarea';
@@ -125,6 +126,7 @@ export const TherapistAssignmentsCard = ({ userId }: TherapistAssignmentsCardPro
           <CardTitle className="flex items-center gap-2 text-lg">
             <ClipboardList className="h-5 w-5 text-primary" />
             Therapist Assignments
+            <FeatureInfo info="Tasks and exercises assigned by your therapist for between-session practice." />
             <Badge variant="secondary" className="ml-auto">
               {assignments.length} pending
             </Badge>

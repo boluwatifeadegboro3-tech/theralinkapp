@@ -1,5 +1,7 @@
 import { useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { FeatureInfo } from '@/components/ui/feature-info';
 import { TrendingUp, TrendingDown, Minus, Calendar, CheckCircle2, BookOpen } from 'lucide-react';
 
 interface CheckIn {
@@ -114,6 +116,7 @@ export function WeeklyProgressSummary({
         <CardTitle className="flex items-center gap-2 text-base">
           <Calendar className="h-4 w-4 text-primary" />
           Your Week at a Glance
+          <FeatureInfo info="A snapshot of your week: mood averages, stress levels, and modules completed compared to last week." />
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">

@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { UserPlus, Check, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { FeatureInfo } from '@/components/ui/feature-info';
 import { Card, CardContent } from '@/components/ui/card';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
@@ -101,7 +102,10 @@ export const TherapistConnectionBanner = ({ userId, onConnectionChange }: Therap
                   <UserPlus className="h-5 w-5 text-primary" />
                 </div>
                 <div>
-                  <p className="font-medium">Therapist Connection Request</p>
+                  <div className="flex items-center gap-1">
+                    <p className="font-medium">Therapist Connection Request</p>
+                    <FeatureInfo info="Connect with a licensed therapist for professional guidance alongside your self-help journey." />
+                  </div>
                   <p className="text-sm text-muted-foreground">
                     {invite.therapistNickname || 'A therapist'} wants to connect with you
                   </p>

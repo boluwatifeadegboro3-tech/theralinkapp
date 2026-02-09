@@ -1995,6 +1995,70 @@ export type Database = {
         }
         Relationships: []
       }
+      spiral_sessions: {
+        Row: {
+          completed_at: string | null
+          created_at: string
+          duration_seconds: number | null
+          id: string
+          looped_back: boolean | null
+          selected_action: string | null
+          started_at: string
+          state_stabilised: boolean | null
+          thought_dump: string | null
+          trigger_tags: string[] | null
+          user_id: string
+        }
+        Insert: {
+          completed_at?: string | null
+          created_at?: string
+          duration_seconds?: number | null
+          id?: string
+          looped_back?: boolean | null
+          selected_action?: string | null
+          started_at?: string
+          state_stabilised?: boolean | null
+          thought_dump?: string | null
+          trigger_tags?: string[] | null
+          user_id: string
+        }
+        Update: {
+          completed_at?: string | null
+          created_at?: string
+          duration_seconds?: number | null
+          id?: string
+          looped_back?: boolean | null
+          selected_action?: string | null
+          started_at?: string
+          state_stabilised?: boolean | null
+          thought_dump?: string | null
+          trigger_tags?: string[] | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "spiral_sessions_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "client_profiles_safe"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "spiral_sessions_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "spiral_sessions_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "therapist_profiles_public"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       subscription_status: {
         Row: {
           created_at: string | null
