@@ -1,128 +1,166 @@
 
-# Plan: Fix Three Issues - Specialties, Connection RLS, and Contact Email and make the search button in the find your therapist section search without glitching because when i type a letter i'll have to wait before i type another
 
-## Issues Identified
+# Plan: Spiral Interruption Redesign + Subscription Limit Removal + FeatureInfo Coverage
 
-| Issue | Root Cause | Solution |
-|-------|------------|----------|
-| Specialties clicking causes "React error #185" | Double event firing - both `div.onClick` and `Checkbox.onCheckedChange` call `toggleSpecialty` | Remove `onCheckedChange` from Checkbox (keep parent click handler) |
-| "new row violates row-level security" on connection request | RLS INSERT policy only allows therapists to create records, not clients | Add new RLS policy allowing clients to request connections |
-| Enterprise contact email wrong | Currently `enterprise@theralink.app` | Change to `theralinkappp@gmail.com` |
+This plan covers three main areas: (1) ensuring subscribed users have zero feature limitations, (2) completely redesigning the "I'm Spiraling" button flow with evidence-based crisis intervention features, and (3) adding FeatureInfo tooltips to every section in the app.
 
 ---
 
-## Fix 1: Specialties Double-Click Bug
+## Part 1: Remove All Feature Limitations for Subscribed Users
 
-**File**: `src/components/therapist/TherapistApplicationForm.tsx`
+**Current state**: The `useFeatureUsage` hook already checks `isPremium` and returns `true` for `checkCanUse` when subscribed. However, some components still show usage counters and limit UI to premium users.
 
-**Problem**: When clicking a specialty, both the parent `div` click handler AND the `Checkbox onCheckedChange` fire, causing double-toggle (select then immediately deselect).
-
-**Current Code** (lines 428-432):
-```tsx
-onClick={() => toggleSpecialty(specialty)}
->
-  <Checkbox
-    checked={selectedSpecialties.includes(specialty)}
-    onCheckedChange={() => toggleSpecialty(specialty)}  // <-- CAUSES DOUBLE FIRE
-  />
-```
-
-**Fixed Code**:
-```tsx
-onClick={() => toggleSpecialty(specialty)}
->
-  <Checkbox
-    checked={selectedSpecialties.includes(specialty)}
-    // Remove onCheckedChange - parent div handles click
-  />
-```
-
-Also need to stop event propagation if clicking directly on checkbox:
-```tsx
-<Checkbox
-  checked={selectedSpecialties.includes(specialty)}
-  onCheckedChange={(e) => e.stopPropagation()}
-/>
-```
+**Changes**:
+- **src/components/emergency/CalmNowModal.tsx**: Remove the "remaining uses" indicator display for premium users (already conditional but verify no leakage)
+- **src/components/emergency/SpiralInterruptionModal.tsx**: Ensure the `limit` phase is never reached for premium users (already handled but verify)
+- **src/lib/subscription.ts**: Confirm all three feature types return `Infinity` for premium/premium_annual tiers (already correct)
+- No database changes needed -- enforcement is already correct at the hook level
 
 ---
 
-## Fix 2: RLS Policy for Client Connection Requests
+## Part 2: Redesign "I'm Spiraling" Flow
 
-**Problem**: The current INSERT policy only allows therapists to create `therapist_clients` records:
-```sql
--- Current policy (therapist-only)
-with_check: (auth.uid() = therapist_user_id) AND has_role(auth.uid(), 'therapist')
+Replace the current `EmergencyRegulationButton` redirect to `/support-chat` with a new self-contained modal flow. The new flow is designed around clinical spiral interruption principles with neutral language and no affirmations.
+
+### New Phase Flow (3-7 minutes total)
+
+```text
+[Tap "I'm Spiraling"]
+     |
+     v
+Phase 1: INTERRUPT (10s)
+  - Full-screen dark overlay, countdown 5-4-3-2-1
+  - Haptic burst on entry
+  - Visual lock (no close, no choices)
+  - Neutral label: "This is a spiral. You are here."
+     |
+     v
+Phase 2: REGULATE (60-90s)
+  - Paced breathing with expanding/contracting circle
+  - Haptic sync on inhale/exhale
+  - Optional audio tone (low hum)
+  - No text except breath instruction
+  - Auto-advances when complete
+     |
+     v
+Phase 3: DUMP (60s max)
+  - "Get it out of your head." prompt
+  - Large textarea, no character limit guidance
+  - Submit button locks the text (auto-containment)
+  - Optional: skip button ("Nothing to say")
+  - Locked text shown dimmed with lock icon after submit
+     |
+     v
+Phase 4: TIME HORIZON (15s)
+  - "The next 10 minutes." header
+  - "What is one thing you can do right now?"
+  - Predefined action buttons: Walk, Water, Pause, Message Someone
+  - Tap selects one, auto-advances
+     |
+     v
+Phase 5: TAG & EXIT
+  - "What triggered this?" 
+  - Quick-tap tags: Failure, Rejection, Control, Uncertainty, Shame, Other
+  - Exit confirmation: "Has your state stabilised?" [Yes / Not yet]
+  - "Not yet" loops back to Phase 2 (breathing)
+  - "Yes" closes and saves session
 ```
+If user re-enters within 30 minutes skip phase 3 
+### New Files to Create
 
-**Solution**: Add a new RLS policy that allows clients to insert connection requests.
+1. **src/components/emergency/spiral-v2/types.ts** -- New phase types, session data interface
+2. **src/components/emergency/spiral-v2/InterruptPhase.tsx** -- Countdown with visual lock, haptics, neutral label
+3. **src/components/emergency/spiral-v2/RegulatePhase.tsx** -- Paced breathing reusing `InterruptionBreathing` logic with haptics/audio
+4. **src/components/emergency/spiral-v2/DumpPhase.tsx** -- Thought dump textarea with auto-lock after submit
+5. **src/components/emergency/spiral-v2/TimeHorizonPhase.tsx** -- "Next 10 minutes" with predefined action buttons
+6. **src/components/emergency/spiral-v2/TagExitPhase.tsx** -- Post-spiral tagging + exit confirmation
+7. **src/components/emergency/spiral-v2/SpiralSessionModal.tsx** -- Main orchestrator modal managing all phases
+8. **src/components/emergency/spiral-v2/index.ts** -- Exports
 
-**New Policy**:
+### Files to Modify
+
+- **src/components/emergency/EmergencyRegulationButton.tsx** -- Replace navigate to `/support-chat` with opening the new `SpiralSessionModal`
+- **src/utils/haptics.ts** -- Add a `strongBurst()` pattern for the interrupt phase
+
+### Data Persistence (Pattern Tracking)
+
+Create a new database table for spiral session tracking:
+
 ```sql
-CREATE POLICY "Clients can request connection to therapists"
-ON public.therapist_clients
-FOR INSERT
-WITH CHECK (
-  auth.uid() = client_user_id 
-  AND status = 'pending'
+CREATE TABLE public.spiral_sessions (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID NOT NULL REFERENCES public.profiles(id),
+  started_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  completed_at TIMESTAMPTZ,
+  thought_dump TEXT,
+  selected_action TEXT,
+  trigger_tags TEXT[],
+  state_stabilised BOOLEAN,
+  looped_back BOOLEAN DEFAULT false,
+  duration_seconds INTEGER,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+
+ALTER TABLE public.spiral_sessions ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "Users can insert own spiral sessions"
+  ON public.spiral_sessions FOR INSERT
+  WITH CHECK (auth.uid() = user_id);
+
+CREATE POLICY "Users can read own spiral sessions"
+  ON public.spiral_sessions FOR SELECT
+  USING (auth.uid() = user_id);
+
+CREATE POLICY "Users can update own spiral sessions"
+  ON public.spiral_sessions FOR UPDATE
+  USING (auth.uid() = user_id);
 ```
 
-This allows authenticated users to:
-- Create a connection request where they are the client
-- Only with status 'pending' (prevents self-approving)
+### Design Principles Applied
+- **No affirmations/reassurance**: All text is neutral and factual ("This is a spiral", "You are here", "Get it out of your head")
+- **Low-friction re-entry**: No onboarding, no reading walls -- tap button, immediately enter flow
+- **Offline-safe core flow**: Phases 1-4 work entirely client-side. Data saves at the end (graceful failure if offline, cached in localStorage via IDB)
+- **Short sessions**: Total flow is 3-7 minutes depending on breathing duration and dump time
+- **Closable after Phase 1**: Exit button appears after the interrupt countdown completes
 
 ---
 
-## Fix 3: Enterprise Contact Email
+## Part 3: Add FeatureInfo to Every Section
 
-**File**: `src/pages/EnterpriseSetup.tsx`
+### Sections Already Covered (11 total)
+- Daily Check-In, Chat with Thera, Guided Tracks, Peer Circles, Assessments, Skill Practice, Mood Trends, Focus Areas, Daily Quote, Favorites, Upcoming Sessions
 
-**Current** (line 553):
-```tsx
-href="mailto:enterprise@theralink.app?subject=Custom Enterprise Inquiry"
-```
+### Sections Missing FeatureInfo (to add)
+- **WeeklyProgressSummary** -- "A snapshot of your week: mood averages, stress levels, and modules completed compared to last week."
+- **ContinueTrackCard** -- "Pick up where you left off in your current learning track."
+- **ReferralBanner** -- "Share your referral code with friends. Both of you get free premium days."
+- **TherapistConnectionBanner** -- "Connect with a licensed therapist for professional guidance alongside your self-help journey."
+- **TherapistAssignmentsCard** -- "Tasks and exercises assigned by your therapist for between-session practice."
+- **TherapistChatWidget** -- "Send secure messages to your connected therapist."
+- **EmergencyRegulationButton** (spiral button) -- "Immediate crisis support tool. Guides you through breathing, thought containment, and grounding in under 7 minutes."
+- **DashboardInsightsRow / PatternInsights / AIInsightsPanel** -- "AI-generated patterns from your check-ins, identifying trends and suggesting focus areas."
+- **ConsistencyNudgeBanner** -- Not applicable (contextual nudge, not a feature section)
+- **PremiumUpgradeBanner** -- Not applicable (marketing, not a feature)
 
-**Fixed**:
-```tsx
-href="mailto:theralinkappp@gmail.com?subject=Custom Enterprise Inquiry"
-```
+### Files to Modify for FeatureInfo
+- `src/components/dashboard/WeeklyProgressSummary.tsx`
+- `src/components/dashboard/ContinueTrackCard.tsx`
+- `src/components/referral/ReferralBanner.tsx`
+- `src/components/therapist/TherapistConnectionBanner.tsx`
+- `src/components/therapist/TherapistAssignmentsCard.tsx`
+- `src/components/client/TherapistChatWidget.tsx`
+- `src/components/dashboard/DashboardInsightsRow.tsx` or `AIInsightsPanel.tsx`
 
----
-
-## Files to Modify
-
-| File | Changes |
-|------|---------|
-| `src/components/therapist/TherapistApplicationForm.tsx` | Fix double-click on Checkbox component |
-| `src/pages/EnterpriseSetup.tsx` | Update contact email to `theralinkappp@gmail.com` |
-| Database | Add RLS policy for client connection requests |
-
----
-
-## Technical Details
-
-### Checkbox Fix Explanation
-
-The Radix UI Checkbox component fires `onCheckedChange` when clicked. Since the parent `div` also has an `onClick` handler, clicking anywhere in the specialty box causes:
-1. Parent div onClick → toggleSpecialty() → specialty selected
-2. Checkbox onCheckedChange → toggleSpecialty() → specialty deselected
-
-The fix removes the `onCheckedChange` handler and relies solely on the parent div's click handler. Alternatively, stop propagation to prevent bubbling.
-
-### RLS Policy Rationale
-
-The new policy ensures:
-- Only the user themselves can create a request (they must be the `client_user_id`)
-- Requests can only be created with `pending` status
-- The therapist must then accept/approve (handled by existing update policies)
+### i18n Update
+- Add new `featureInfo` keys to `src/i18n/locales/en/dashboard.json` for the missing sections
 
 ---
 
-## Expected Results
+## Technical Summary
 
-| Issue | Before | After |
-|-------|--------|-------|
-| Specialty selection | Immediately deselects on click | Toggles correctly |
-| Connection request | RLS error when client tries to connect | Request created successfully |
-| Enterprise contact | Wrong email | Correct email `theralinkappp@gmail.com` |
+| Area | New Files | Modified Files | DB Migration |
+|------|-----------|----------------|--------------|
+| Subscription limits | 0 | 0-1 (verify only) | None |
+| Spiral V2 flow | 8 | 2 | 1 (spiral_sessions table) |
+| FeatureInfo coverage | 0 | ~8 + 1 i18n file | None |
+
