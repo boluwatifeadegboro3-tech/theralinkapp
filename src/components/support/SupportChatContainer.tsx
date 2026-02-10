@@ -191,8 +191,8 @@ export function SupportChatContainer() {
         {/* Input area */}
         <ChatInput 
           onSend={handleSendMessage} 
-          isLoading={isLoading || !canSend}
-          placeholder={canSend ? t('support:chat.placeholder', 'Message TheraLink...') : t('support:chat.limitReachedPlaceholder', 'Daily limit reached - upgrade to continue')}
+          isLoading={isLoading}
+          placeholder={t('support:chat.placeholder', 'Message TheraLink...')}
         />
       </div>
     </div>
