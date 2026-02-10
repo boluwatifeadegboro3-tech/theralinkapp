@@ -53,3 +53,9 @@ verify_jwt = false
 
 [functions.spiral-chat]
 verify_jwt = false
+
+[functions.generate-vapid-keys]
+verify_jwt = false
+
+[functions.send-daily-quote]
+verify_jwt = false
