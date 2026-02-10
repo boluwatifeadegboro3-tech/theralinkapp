@@ -1,47 +1,90 @@
 
-# Fix: Assessment Completion Failure + Chat Messaging Block
 
-## Issue 1: WHO-5 Assessment Cannot Be Submitted
+# Plan: Enable Real Daily Push Notifications
 
-**Root cause**: The `clinical_assessments` table has a CHECK constraint that only allows `'phq9'` and `'gad7'` as valid `assessment_type` values. `'who5'` is rejected by the database, causing the insert to fail silently.
+Currently, the push notification system is scaffolded but non-functional. The VAPID key is a placeholder, the service worker doesn't handle push events, and the `send-daily-quote` edge function only creates in-app notifications without sending actual browser push notifications. This plan wires everything together.
 
-**Fix**: Database migration to update the CHECK constraint to include `'who5'`.
+---
+
+## Step 1: Generate and Store VAPID Keys
+
+VAPID (Voluntary Application Server Identification) keys are required for browser push notifications. A key pair needs to be generated and stored:
+
+- **VAPID_PUBLIC_KEY**: Stored as a secret AND hardcoded in the frontend `usePushNotifications.ts` hook (public keys are safe to expose)
+- **VAPID_PRIVATE_KEY**: Stored as a secret, used only in edge functions
+- **VAPID_SUBJECT**: A `mailto:` contact address, stored as a secret
+
+I will generate the key pair using a one-time edge function, then store both keys as secrets and update the frontend.
+
+### New secret needed:
+- `VAPID_PUBLIC_KEY`
+- `VAPID_PRIVATE_KEY`  
+- `VAPID_SUBJECT` (e.g. `mailto:support@theralinkapp.lovable.app`)
+
+---
+
+## Step 2: Add Push Event Handler to Service Worker
+
+The VitePWA-generated service worker doesn't handle `push` events. We need a custom service worker snippet that:
+- Listens for `push` events
+- Extracts the notification title, body, and icon from the payload
+- Displays the notification via `self.registration.showNotification()`
+- Handles `notificationclick` to open the app
+
+This is done by adding a `sw.js` file in `public/` and configuring VitePWA to import it.
+
+### Files to modify:
+- **vite.config.ts**: Add `importScripts` to VitePWA workbox config to include the custom SW
+- **public/sw-push.js** (new): Custom push event handler
+
+---
+
+## Step 3: Fix `usePushNotifications` Hook
+
+Replace the placeholder VAPID public key with the real one:
+
+### File: `src/hooks/usePushNotifications.ts`
+- Replace `'BLBx-hf5h...'` with the actual VAPID public key
+- Add `urlBase64ToUint8Array` helper for proper key encoding
+
+---
+
+## Step 4: Update `send-daily-quote` to Send Real Push Notifications
+
+Add actual Web Push API calls to the existing edge function. After creating the in-app notification, it will:
+1. Fetch the user's `push_subscriptions`
+2. For each subscription, construct and send a Web Push request using VAPID authentication
+3. Handle expired/invalid subscriptions (remove from DB on 404/410 responses)
+
+### File: `supabase/functions/send-daily-quote/index.ts`
+- Add Web Push sending logic using the `web-push` pattern (JWT signing with VAPID keys)
+- Send the quote text as the notification body
+- Clean up stale subscriptions
+
+---
+
+## Step 5: Set Up Cron Schedule
+
+The `send-daily-quote` function needs to run on a daily schedule. This will be configured via a cron job that calls the function once per day (e.g., 8:00 AM UTC).
 
 ```sql
-ALTER TABLE public.clinical_assessments 
-  DROP CONSTRAINT clinical_assessments_assessment_type_check;
-
-ALTER TABLE public.clinical_assessments 
-  ADD CONSTRAINT clinical_assessments_assessment_type_check 
-  CHECK (assessment_type = ANY (ARRAY['phq9', 'gad7', 'who5']));
+SELECT cron.schedule(
+  'send-daily-quotes',
+  '0 8 * * *',
+  $$ SELECT net.http_post(...) $$
+);
 ```
 
 ---
 
-## Issue 2: Chat Input Disabled After First Message (Free Users)
+## Summary of Changes
 
-**Root cause**: In `SupportChatContainer.tsx`, the `ChatInput` receives `isLoading={isLoading || !canSend}`. After the first message is sent, `canSend` becomes `false` (free tier limit: 1/day), which disables the entire input with no clear feedback -- the user just sees a greyed-out input.
+| Area | File | Action |
+|------|------|--------|
+| Service Worker | `public/sw-push.js` | Create - push event handler |
+| Vite Config | `vite.config.ts` | Modify - import custom SW |
+| Frontend Hook | `src/hooks/usePushNotifications.ts` | Modify - real VAPID key |
+| Edge Function | `supabase/functions/send-daily-quote/index.ts` | Modify - add Web Push sending |
+| Secrets | VAPID keys | Add 3 new secrets |
+| Database | Cron job | Schedule daily execution |
 
-**Fix**: Separate the loading state from the usage limit state. The input should remain visually interactive but show a clear upgrade prompt when the limit is reached, rather than silently disabling the input.
-
-Changes to `SupportChatContainer.tsx`:
-- Pass `isLoading` only (not `!canSend`) as the loading prop to `ChatInput`
-- Instead, when `!canSend`, intercept the send action and show a toast/modal explaining the limit, rather than disabling the input entirely
-- The `UsageLimitBanner` already renders above the chat -- ensure it's visible when the limit is reached
-
-Changes to `ChatInput.tsx`:
-- Add an optional `disabled` prop separate from `isLoading` for usage limits
-- When disabled (not loading), show the placeholder text clearly indicating the limit
-
----
-
-## Files to Modify
-
-| File | Change |
-|------|--------|
-| Database migration | Add `'who5'` to assessment_type CHECK constraint |
-| `src/components/support/SupportChatContainer.tsx` | Fix `isLoading` prop to only reflect actual loading, not usage limits |
-
-## No Other Files Needed
-
-The `UsageLimitBanner` already handles the upgrade prompt UI. The chat input just needs to stop conflating "loading" with "limit reached".
