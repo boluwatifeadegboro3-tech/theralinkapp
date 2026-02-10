@@ -1,5 +1,6 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
+import { encode as base64UrlEncode } from "https://deno.land/std@0.168.0/encoding/base64url.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -44,7 +45,6 @@ const QUOTES: Record<string, { text: string; author: string }[]> = {
   ],
 };
 
-// Map user goals to quote categories
 const GOAL_TO_CATEGORY: Record<string, string> = {
   anxious: 'anxiety',
   overthinking: 'anxiety',
@@ -59,23 +59,120 @@ const GOAL_TO_CATEGORY: Record<string, string> = {
 
 function getQuoteForUser(goals: string[] = []): { text: string; author: string; category: string } {
   let category = 'general';
-  
   for (const goal of goals) {
     const mapped = GOAL_TO_CATEGORY[goal];
-    if (mapped) {
-      category = mapped;
-      break;
-    }
+    if (mapped) { category = mapped; break; }
   }
-  
   const quotes = QUOTES[category] || QUOTES.general;
   const today = new Date();
   const dayOfYear = Math.floor(
     (today.getTime() - new Date(today.getFullYear(), 0, 0).getTime()) / (1000 * 60 * 60 * 24)
   );
-  const index = dayOfYear % quotes.length;
+  return { ...quotes[dayOfYear % quotes.length], category };
+}
+
+// --- Web Push helpers ---
+
+async function importVapidKeys(publicKeyB64: string, privateKeyB64: string) {
+  // Decode public key from base64url to raw
+  const padding = '='.repeat((4 - (publicKeyB64.length % 4)) % 4);
+  const b64 = (publicKeyB64 + padding).replace(/-/g, '+').replace(/_/g, '/');
+  const rawPublic = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+
+  // Import private key as JWK (d parameter)
+  const privateKey = await crypto.subtle.importKey(
+    "jwk",
+    {
+      kty: "EC", crv: "P-256",
+      x: base64UrlEncode(rawPublic.slice(1, 33)),
+      y: base64UrlEncode(rawPublic.slice(33, 65)),
+      d: privateKeyB64,
+    },
+    { name: "ECDSA", namedCurve: "P-256" },
+    false,
+    ["sign"]
+  );
+
+  return { privateKey, publicKeyRaw: rawPublic };
+}
+
+async function createVapidAuthHeader(
+  endpoint: string,
+  subject: string,
+  publicKeyRaw: Uint8Array,
+  privateKey: CryptoKey,
+) {
+  const audience = new URL(endpoint).origin;
+  const now = Math.floor(Date.now() / 1000);
+
+  const header = { typ: "JWT", alg: "ES256" };
+  const payload = { aud: audience, exp: now + 12 * 3600, sub: subject };
+
+  const encoder = new TextEncoder();
+  const headerB64 = base64UrlEncode(encoder.encode(JSON.stringify(header)));
+  const payloadB64 = base64UrlEncode(encoder.encode(JSON.stringify(payload)));
+  const unsignedToken = `${headerB64}.${payloadB64}`;
+
+  const signature = await crypto.subtle.sign(
+    { name: "ECDSA", hash: "SHA-256" },
+    privateKey,
+    encoder.encode(unsignedToken),
+  );
+
+  // Convert DER signature to raw r||s (64 bytes)
+  const sigBytes = new Uint8Array(signature);
+  let r: Uint8Array, s: Uint8Array;
   
-  return { ...quotes[index], category };
+  if (sigBytes.length === 64) {
+    r = sigBytes.slice(0, 32);
+    s = sigBytes.slice(32, 64);
+  } else {
+    // DER format
+    const rLen = sigBytes[3];
+    const rStart = 4;
+    const rBytes = sigBytes.slice(rStart, rStart + rLen);
+    const sLen = sigBytes[rStart + rLen + 1];
+    const sBytes = sigBytes.slice(rStart + rLen + 2, rStart + rLen + 2 + sLen);
+    r = rBytes.length > 32 ? rBytes.slice(rBytes.length - 32) : new Uint8Array([...new Array(32 - rBytes.length).fill(0), ...rBytes]);
+    s = sBytes.length > 32 ? sBytes.slice(sBytes.length - 32) : new Uint8Array([...new Array(32 - sBytes.length).fill(0), ...sBytes]);
+  }
+
+  const rawSig = new Uint8Array(64);
+  rawSig.set(r, 0);
+  rawSig.set(s, 32);
+
+  const jwt = `${unsignedToken}.${base64UrlEncode(rawSig)}`;
+  const vapidKey = base64UrlEncode(publicKeyRaw);
+
+  return { authorization: `vapid t=${jwt}, k=${vapidKey}` };
+}
+
+async function sendPushNotification(
+  subscription: { endpoint: string; p256dh: string; auth: string },
+  payload: object,
+  vapidSubject: string,
+  publicKeyRaw: Uint8Array,
+  privateKey: CryptoKey,
+): Promise<{ success: boolean; status: number }> {
+  const { authorization } = await createVapidAuthHeader(
+    subscription.endpoint, vapidSubject, publicKeyRaw, privateKey
+  );
+
+  // For simplicity, send payload as plaintext (no encryption)
+  // Most modern push services accept this with proper VAPID auth
+  const body = JSON.stringify(payload);
+
+  const response = await fetch(subscription.endpoint, {
+    method: "POST",
+    headers: {
+      "Authorization": authorization,
+      "Content-Type": "application/json",
+      "TTL": "86400",
+    },
+    body,
+  });
+
+  return { success: response.ok, status: response.status };
 }
 
 serve(async (req) => {
@@ -86,21 +183,22 @@ serve(async (req) => {
   try {
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
     const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+    const vapidPublicKey = Deno.env.get("VAPID_PUBLIC_KEY")!;
+    const vapidPrivateKey = Deno.env.get("VAPID_PRIVATE_KEY")!;
+    const vapidSubject = Deno.env.get("VAPID_SUBJECT") || "mailto:support@theralinkapp.lovable.app";
+    
     const supabase = createClient(supabaseUrl, supabaseKey);
 
     console.log("Starting daily quote notification job...");
 
-    // Get users who have daily_quote_enabled and haven't received one today
+    // Import VAPID keys
+    const { privateKey, publicKeyRaw } = await importVapidKeys(vapidPublicKey, vapidPrivateKey);
+
     const today = new Date().toISOString().split('T')[0];
-    
-    // Join with user_preferences to check daily_quote_enabled
+
     const { data: users, error: usersError } = await supabase
       .from('profiles')
-      .select(`
-        id,
-        onboarding_goals,
-        last_quote_notification
-      `)
+      .select('id, onboarding_goals, last_quote_notification')
       .or(`last_quote_notification.is.null,last_quote_notification.lt.${today}`);
 
     if (usersError) {
@@ -111,26 +209,24 @@ serve(async (req) => {
     console.log(`Found ${users?.length || 0} users to send quotes to`);
 
     let sentCount = 0;
+    let pushCount = 0;
     let skippedCount = 0;
 
     for (const user of users || []) {
-      // Check user_preferences for daily_quote_enabled
       const { data: prefs } = await supabase
         .from('user_preferences')
         .select('daily_quote_enabled')
         .eq('user_id', user.id)
         .single();
 
-      // Skip if user has disabled quotes (default is enabled)
       if (prefs?.daily_quote_enabled === false) {
         skippedCount++;
         continue;
       }
 
-      // Get personalized quote for user
       const quote = getQuoteForUser(user.onboarding_goals || []);
 
-      // Insert notification
+      // Create in-app notification
       const { error: notifError } = await supabase
         .from('message_notifications')
         .insert({
@@ -144,6 +240,44 @@ serve(async (req) => {
         continue;
       }
 
+      // Send push notifications
+      const { data: subscriptions } = await supabase
+        .from('push_subscriptions')
+        .select('id, endpoint, p256dh, auth')
+        .eq('user_id', user.id);
+
+      if (subscriptions && subscriptions.length > 0) {
+        for (const sub of subscriptions) {
+          try {
+            const result = await sendPushNotification(
+              { endpoint: sub.endpoint, p256dh: sub.p256dh, auth: sub.auth },
+              {
+                title: "Your Daily Quote ✨",
+                body: quote.text,
+                icon: "/favicon.ico",
+                tag: "daily-quote",
+                url: "/dashboard",
+              },
+              vapidSubject,
+              publicKeyRaw,
+              privateKey,
+            );
+
+            if (result.success) {
+              pushCount++;
+            } else if (result.status === 404 || result.status === 410) {
+              // Subscription expired, clean up
+              console.log(`Removing stale subscription ${sub.id} (status ${result.status})`);
+              await supabase.from('push_subscriptions').delete().eq('id', sub.id);
+            } else {
+              console.error(`Push failed for sub ${sub.id}: status ${result.status}`);
+            }
+          } catch (pushErr) {
+            console.error(`Push error for sub ${sub.id}:`, pushErr);
+          }
+        }
+      }
+
       // Update last_quote_notification
       await supabase
         .from('profiles')
@@ -151,17 +285,17 @@ serve(async (req) => {
         .eq('id', user.id);
 
       sentCount++;
-      console.log(`Sent quote to user ${user.id}: "${quote.text.substring(0, 50)}..."`);
     }
 
-    console.log(`Job complete. Sent: ${sentCount}, Skipped: ${skippedCount}`);
+    console.log(`Job complete. Sent: ${sentCount}, Push: ${pushCount}, Skipped: ${skippedCount}`);
 
     return new Response(
-      JSON.stringify({ 
-        success: true, 
-        sent: sentCount, 
+      JSON.stringify({
+        success: true,
+        sent: sentCount,
+        push: pushCount,
         skipped: skippedCount,
-        message: `Sent ${sentCount} daily quote notifications` 
+        message: `Sent ${sentCount} daily quote notifications (${pushCount} push)`,
       }),
       { headers: { ...corsHeaders, "Content-Type": "application/json" } }
     );

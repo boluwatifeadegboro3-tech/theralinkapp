@@ -2,6 +2,19 @@ import { useState, useEffect, useCallback } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 
+const VAPID_PUBLIC_KEY = 'BFgw7jD-ep0SRWJdaiYwTGV5BskWXbjK5Kd0m8wyofTCxWvFCz13Q6NRbBc82mD1MSWm-0K9A5HFwfbWqoO5SfY';
+
+function urlBase64ToUint8Array(base64String: string): Uint8Array {
+  const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
+  const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+  const rawData = window.atob(base64);
+  const outputArray = new Uint8Array(rawData.length);
+  for (let i = 0; i < rawData.length; ++i) {
+    outputArray[i] = rawData.charCodeAt(i);
+  }
+  return outputArray;
+}
+
 export function usePushNotifications() {
   const { user } = useAuth();
   const [permission, setPermission] = useState<NotificationPermission>('default');
@@ -13,6 +26,15 @@ export function usePushNotifications() {
       setPermission(Notification.permission);
     }
   }, []);
+
+  // Check existing subscription on mount
+  useEffect(() => {
+    if (!user || !('serviceWorker' in navigator)) return;
+    navigator.serviceWorker.ready.then(async (registration) => {
+      const subscription = await registration.pushManager.getSubscription();
+      setIsSubscribed(!!subscription);
+    });
+  }, [user]);
 
   const subscribe = useCallback(async () => {
     if (!user || !('Notification' in window) || !('serviceWorker' in navigator)) {
@@ -28,33 +50,19 @@ export function usePushNotifications() {
         return false;
       }
 
-      // Get service worker registration
       const registration = await navigator.serviceWorker.ready;
-      
-      // Check for existing subscription
       let subscription = await registration.pushManager.getSubscription();
-      
+
       if (!subscription) {
-        // Create new subscription
-        // Note: In production, you'd use a real VAPID key
-        const vapidPublicKey = 'BLBx-hf5h...'; // Placeholder - would need real VAPID key
-        
-        try {
-          subscription = await registration.pushManager.subscribe({
-            userVisibleOnly: true,
-            applicationServerKey: vapidPublicKey,
-          });
-        } catch {
-          // Push subscription failed - may not have VAPID key configured
-          console.log('Push subscription not available');
-          return false;
-        }
+        subscription = await registration.pushManager.subscribe({
+          userVisibleOnly: true,
+          applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY).buffer as ArrayBuffer,
+        });
       }
 
       if (subscription) {
         const subscriptionJSON = subscription.toJSON();
-        
-        // Store subscription in database
+
         await supabase.from('push_subscriptions').upsert({
           user_id: user.id,
           endpoint: subscription.endpoint,
@@ -85,8 +93,7 @@ export function usePushNotifications() {
 
       if (subscription) {
         await subscription.unsubscribe();
-        
-        // Remove from database
+
         await supabase
           .from('push_subscriptions')
           .delete()
