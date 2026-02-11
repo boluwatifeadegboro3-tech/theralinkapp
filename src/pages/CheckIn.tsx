@@ -21,31 +21,7 @@ import { useTranslation } from 'react-i18next';
 
 const CRISIS_KEYWORDS = ['self-harm', 'suicide', 'kill myself', 'end it', "can't go on", 'want to die', 'hurt myself'];
 
-// Calculate consecutive check-in streak
-const calculateStreak = (checkIns: { created_at: string }[]): number => {
-  if (checkIns.length === 0) return 0;
-  
-  const dates = checkIns.map(c => new Date(c.created_at).toDateString());
-  const uniqueDates = [...new Set(dates)].sort((a, b) => 
-    new Date(b).getTime() - new Date(a).getTime()
-  );
-  
-  if (uniqueDates.length === 0) return 0;
-  
-  let streak = 1;
-  for (let i = 1; i < uniqueDates.length; i++) {
-    const current = new Date(uniqueDates[i - 1]);
-    const previous = new Date(uniqueDates[i]);
-    const diffDays = Math.floor((current.getTime() - previous.getTime()) / (1000 * 60 * 60 * 24));
-    
-    if (diffDays === 1) {
-      streak++;
-    } else {
-      break;
-    }
-  }
-  return streak;
-};
+import { calculateStreak } from '@/lib/streakUtils';
 
 // Calculate time until next check-in (midnight local time)
 const getTimeUntilNextCheckIn = (): string => {

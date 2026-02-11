@@ -9,6 +9,7 @@ import { ThemeProvider } from "next-themes";
 import { OfflineIndicator } from "@/components/OfflineIndicator";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { SkipLink } from "@/components/SkipLink";
+import { FeedbackButton } from "@/components/FeedbackButton";
 
 // Lazy load pages for code splitting - reduces initial bundle size
 const Landing = lazy(() => import("./pages/Landing"));
@@ -24,6 +25,7 @@ const Profile = lazy(() => import("./pages/Profile"));
 const Moderator = lazy(() => import("./pages/Moderator"));
 const Admin = lazy(() => import("./pages/Admin"));
 const NotFound = lazy(() => import("./pages/NotFound"));
+const Journal = lazy(() => import("./pages/Journal"));
 const EmergencyCalm = lazy(() => import("./pages/EmergencyCalm"));
 const SupportChat = lazy(() => import("./pages/SupportChat"));
 const SkillLibrary = lazy(() => import("./pages/SkillLibrary"));
@@ -54,6 +56,7 @@ const RootLayout = () => (
       <Toaster />
       <Sonner />
       <OfflineIndicator />
+      <FeedbackButton />
       <Suspense fallback={<PageLoader />}>
         <Outlet />
       </Suspense>
@@ -92,6 +95,7 @@ const router = createBrowserRouter(
         { path: "/assessment/:type", element: <Assessment /> },
         { path: "/assessment", element: <Assessment /> },
         { path: "/guide", element: <AppGuide /> },
+        { path: "/journal", element: <Journal /> },
         { path: "*", element: <NotFound /> },
       ],
     },

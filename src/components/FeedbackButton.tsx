@@ -1,0 +1,103 @@
+import { useState } from 'react';
+import { MessageSquarePlus } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
+import { Textarea } from '@/components/ui/textarea';
+import { Label } from '@/components/ui/label';
+import { useAuth } from '@/lib/auth';
+import { supabase } from '@/integrations/supabase/client';
+import { useToast } from '@/hooks/use-toast';
+
+const TYPES = [
+  { value: 'bug', label: '🐛 Bug Report' },
+  { value: 'suggestion', label: '💡 Feature Suggestion' },
+  { value: 'other', label: '💬 Other' },
+] as const;
+
+export function FeedbackButton() {
+  const { user } = useAuth();
+  const { toast } = useToast();
+  const [open, setOpen] = useState(false);
+  const [type, setType] = useState<string>('suggestion');
+  const [message, setMessage] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+
+  if (!user) return null;
+
+  const handleSubmit = async () => {
+    if (!message.trim()) return;
+    setSubmitting(true);
+    try {
+      const { error } = await supabase.from('user_feedback').insert({
+        user_id: user.id,
+        feedback_type: type,
+        message: message.trim(),
+        page_url: window.location.pathname,
+      });
+      if (error) throw error;
+      toast({ title: 'Thank you!', description: 'Your feedback has been submitted.' });
+      setMessage('');
+      setOpen(false);
+    } catch {
+      toast({ title: 'Error', description: 'Could not submit feedback.', variant: 'destructive' });
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  return (
+    <>
+      <button
+        onClick={() => setOpen(true)}
+        className="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-40 h-10 w-10 rounded-full bg-primary text-primary-foreground shadow-lg flex items-center justify-center hover:opacity-90 transition-opacity"
+        aria-label="Send feedback"
+      >
+        <MessageSquarePlus className="h-5 w-5" />
+      </button>
+
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>Send Feedback</DialogTitle>
+            <DialogDescription>Help us improve TheraLink</DialogDescription>
+          </DialogHeader>
+
+          <div className="space-y-4">
+            <div className="flex gap-2">
+              {TYPES.map(t => (
+                <button
+                  key={t.value}
+                  onClick={() => setType(t.value)}
+                  className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors ${
+                    type === t.value
+                      ? 'bg-primary text-primary-foreground border-primary'
+                      : 'bg-background text-foreground border-border hover:bg-muted'
+                  }`}
+                >
+                  {t.label}
+                </button>
+              ))}
+            </div>
+
+            <div>
+              <Label htmlFor="feedback-message">Your message</Label>
+              <Textarea
+                id="feedback-message"
+                value={message}
+                onChange={e => setMessage(e.target.value)}
+                placeholder="Tell us what's on your mind..."
+                rows={4}
+                maxLength={1000}
+              />
+              <p className="text-xs text-muted-foreground mt-1">{message.length}/1000</p>
+            </div>
+
+            <Button onClick={handleSubmit} disabled={!message.trim() || submitting} className="w-full">
+              {submitting ? 'Submitting...' : 'Submit Feedback'}
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+    </>
+  );
+}
