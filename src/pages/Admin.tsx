@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { BarChart3, UserCheck } from 'lucide-react';
+import { BarChart3, UserCheck, MessageSquare } from 'lucide-react';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useAuth } from '@/lib/auth';
@@ -19,6 +19,7 @@ import {
   AgendasTab,
   CirclesTab,
   TracksTab,
+  FeedbackTab,
 } from '@/components/admin';
 import type { 
   Profile, 
@@ -313,6 +314,11 @@ export default function Admin() {
                   <span className="hidden sm:inline">Applications</span>
                   <span className="sm:hidden">Apps</span>
                 </TabsTrigger>
+                <TabsTrigger value="feedback" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
+                  <MessageSquare className="h-3 w-3 sm:h-4 sm:w-4 mr-1" />
+                  <span className="hidden sm:inline">Feedback</span>
+                  <span className="sm:hidden">FB</span>
+                </TabsTrigger>
               </TabsList>
             </div>
 
@@ -362,6 +368,9 @@ export default function Admin() {
             </TabsContent>
             <TabsContent value="applications" className="space-y-4">
               <TherapistApplicationsTab />
+            </TabsContent>
+            <TabsContent value="feedback" className="space-y-4">
+              <FeedbackTab profiles={profiles} />
             </TabsContent>
           </Tabs>
         </div>

@@ -16,6 +16,7 @@ export { RiskFlagsTab } from './RiskFlagsTab';
 export { AgendasTab } from './AgendasTab';
 export { CirclesTab } from './CirclesTab';
 export { TracksTab } from './TracksTab';
+export { FeedbackTab } from './FeedbackTab';
 
 // Types
 export type {
