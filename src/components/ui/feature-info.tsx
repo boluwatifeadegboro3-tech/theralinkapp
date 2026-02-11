@@ -1,10 +1,9 @@
 import { HelpCircle } from 'lucide-react';
 import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from '@/components/ui/tooltip';
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from '@/components/ui/popover';
 
 interface FeatureInfoProps {
   info: string;
@@ -13,24 +12,22 @@ interface FeatureInfoProps {
 
 export function FeatureInfo({ info, className = '' }: FeatureInfoProps) {
   return (
-    <TooltipProvider>
-      <Tooltip delayDuration={300}>
-        <TooltipTrigger asChild>
-          <button
-            type="button"
-            className={`inline-flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors ${className}`}
-            aria-label="Feature information"
-          >
-            <HelpCircle className="h-3.5 w-3.5" />
-          </button>
-        </TooltipTrigger>
-        <TooltipContent 
-          side="top" 
-          className="max-w-[250px] text-xs leading-relaxed"
+    <Popover>
+      <PopoverTrigger asChild>
+        <button
+          type="button"
+          className={`inline-flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors ${className}`}
+          aria-label="Feature information"
         >
-          {info}
-        </TooltipContent>
-      </Tooltip>
-    </TooltipProvider>
+          <HelpCircle className="h-3.5 w-3.5" />
+        </button>
+      </PopoverTrigger>
+      <PopoverContent 
+        side="top" 
+        className="max-w-[250px] text-xs leading-relaxed p-3"
+      >
+        {info}
+      </PopoverContent>
+    </Popover>
   );
 }

@@ -3215,6 +3215,58 @@ export type Database = {
         }
         Relationships: []
       }
+      therapist_credentials_public: {
+        Row: {
+          additional_certifications: string[] | null
+          degree: string | null
+          institution: string | null
+          license_state: string | null
+          license_type: string | null
+          status: string | null
+          therapist_user_id: string | null
+        }
+        Insert: {
+          additional_certifications?: string[] | null
+          degree?: string | null
+          institution?: string | null
+          license_state?: string | null
+          license_type?: string | null
+          status?: string | null
+          therapist_user_id?: string | null
+        }
+        Update: {
+          additional_certifications?: string[] | null
+          degree?: string | null
+          institution?: string | null
+          license_state?: string | null
+          license_type?: string | null
+          status?: string | null
+          therapist_user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "therapist_credentials_therapist_user_id_fkey"
+            columns: ["therapist_user_id"]
+            isOneToOne: true
+            referencedRelation: "client_profiles_safe"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "therapist_credentials_therapist_user_id_fkey"
+            columns: ["therapist_user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "therapist_credentials_therapist_user_id_fkey"
+            columns: ["therapist_user_id"]
+            isOneToOne: true
+            referencedRelation: "therapist_profiles_public"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       therapist_profiles_public: {
         Row: {
           id: string | null
