@@ -1,5 +1,5 @@
 import { useEffect, useMemo } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/lib/auth';
 import { useSubscription } from '@/hooks/useSubscription';
@@ -195,6 +195,18 @@ export default function Dashboard() {
         <div className="mb-6">
           <ReferralBanner />
         </div>
+
+        <Link to="/guide" className="block mb-6">
+          <div className="rounded-lg border bg-primary/5 border-primary/20 p-4 flex items-center gap-3 hover:bg-primary/10 transition-colors">
+            <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
+              <span className="text-lg">📖</span>
+            </div>
+            <div>
+              <h3 className="font-medium text-sm text-foreground">Your Guide</h3>
+              <p className="text-xs text-muted-foreground">Discover features, set goals, and learn what to work on</p>
+            </div>
+          </div>
+        </Link>
 
         {user && (
           <div className="mb-6">

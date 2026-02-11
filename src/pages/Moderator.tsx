@@ -81,7 +81,7 @@ export default function Moderator() {
 
     const { data: circleData } = await supabase
       .from('circles_public')
-      .select('id, title, topic');
+      .select('id, title, topic, circle_label');
 
     if (circleData) {
       const { data: memberData } = await supabase

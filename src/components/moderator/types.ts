@@ -19,6 +19,7 @@ export interface CircleWithMembers {
   id: string;
   title: string;
   topic: string;
+  circle_label?: string;
   member_count: number;
   is_observing?: boolean;
 }

@@ -27,7 +27,14 @@ export function ObservableCircleCard({
         <div className="flex items-start justify-between gap-4">
           <div className="flex-1">
             <div className="flex items-center gap-2 mb-1">
-              <h3 className="font-medium text-foreground">{circle.title}</h3>
+              <h3 className="font-medium text-foreground">
+                {circle.title}
+                {circle.circle_label && (
+                  <Badge variant="secondary" className="ml-2 text-xs font-bold">
+                    {circle.circle_label}
+                  </Badge>
+                )}
+              </h3>
               {circle.is_observing && (
                 <Badge variant="outline" className="text-xs">
                   <Eye className="h-3 w-3 mr-1" />
