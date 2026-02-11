@@ -1,44 +1,83 @@
 
+# Logo, Header Branding, Feedback Visibility, and Data Export Fixes
 
-# Update Google SEO Title and Meta Description
+## Overview
+Four changes: update the favicon/logo image, restore "TheraLink" text in all headers, clarify feedback storage, and fix the data export format in Privacy Settings.
 
-## What Changes
+---
 
-### 1. Landing Page SEO Title and Description
-Update the text Google shows in search results. This requires changes in 3 places:
+## 1. Update Favicon and Logo to the 518x518 Image
 
-**`src/config/pageMeta.ts`** (line 2-5) -- controls the dynamic `<title>` tag when users visit the landing page:
-- Title: "Calm Your Mind & Regulate Emotions" --> "Stop Overthinking & Regain Emotional Control"
-- Description: update to new copy about overthinking, heartbreak, and mental overwhelm
+The uploaded double-hearts logo will replace the current logo file used across the entire app.
 
-**`index.html`** (lines 26-27, 38-39, 45-46, 56, 68) -- controls the default/fallback title and description that Google crawlers see on first load (before JavaScript runs). This is the most important for SEO:
-- `<title>` tag (line 26)
-- `<meta name="description">` (line 27)
-- Open Graph title + description (lines 38-39)
-- Twitter title + description (lines 45-46)
-- Structured Data descriptions in both JSON-LD blocks (lines 56, 68)
+**Changes:**
+- Copy `user-uploads://WhatsApp_Image_2026-02-11_at_23.44.31.jpeg` to `src/assets/theralink-logo.png` (used by the `TheralinkLogo` component everywhere)
+- Also copy to `public/theralink-logo.png` (used by `index.html` for favicon, apple-touch-icon, and structured data)
+- This single change automatically updates: all header logos, the favicon in browser tabs, the icon in Google search results, the PWA manifest icon, and Open Graph images
 
-**`usePageMeta.ts`** (line 12) -- the brand suffix uses "THERALINK" (all caps). Update to "TheraLink" (camelCase) to match the new branding style shown in search results.
+---
 
-### 2. Updated Copy
+## 2. Restore "TheraLink" Brand Text in All Headers
 
-**Title (for Google):**
-```
-Stop Overthinking & Regain Emotional Control | TheraLink
-```
+The brand text "THERALINK" currently shows in headers but is hidden on mobile in some places. Update the casing to "TheraLink" everywhere and ensure it always shows (not hidden).
 
-**Meta Description (for Google snippet):**
-```
-TheraLink is a guided emotional regulation system designed for overthinking, heartbreak, and mental overwhelm. Step-by-step stabilization in minutes — not therapy, but structured control.
-```
+**Files to update (brand text casing THERALINK --> TheraLink):**
+- `src/components/dashboard/DashboardHeader.tsx` -- line 37: change "THERALINK" to "TheraLink", keep `hidden sm:inline`
+- `src/components/circles/CirclesHeader.tsx` -- line 15
+- `src/components/moderator/ModeratorHeader.tsx` -- line 13
+- `src/components/therapist/TherapistHeader.tsx` -- the brand text
+- `src/components/admin/AdminHeader.tsx` -- the brand text
+- `src/components/tracks/TracksHeader.tsx` -- line with "THERALINK"
+- `src/pages/TherapistProfilePage.tsx` -- line 146
+- `src/components/reports/ReportPreview.tsx` -- lines 36 and 281
+
+The text styling will be `text-base font-bold` (smaller than current `text-xl` but still bold).
+
+---
+
+## 3. Feedback Submissions
+
+User feedback is stored securely in the `user_feedback` database table. Currently there is 1 submission in the system. Feedback is accessible to admin users. No code changes needed here -- just confirming the data is stored and accessible via the admin role's RLS policy.
+
+---
+
+## 4. Fix "Export My Data" in Privacy Settings -- Remove JSON, Use CSV
+
+The "Export My Data" button in Privacy Settings (`src/components/settings/PrivacySettings.tsx`) currently exports a JSON file. Change it to export a human-readable CSV file instead.
+
+**Changes to `src/components/settings/PrivacySettings.tsx`:**
+- Convert the export data (profile, check-ins, module completions, feedback, circle memberships, bookmarks) into a multi-section CSV format
+- Change the file extension from `.json` to `.csv`
+- Change the MIME type from `application/json` to `text/csv`
+
+---
+
+## 5. Remove the "Export CSV" Button from Profile Page
+
+The separate `DataExportButton` (CSV export of just check-ins) on the Profile page will be removed since the Privacy Settings export now covers all data in CSV format.
+
+**Changes:**
+- `src/pages/Profile.tsx` -- remove the `DataExportButton` import and usage
+- `src/components/reports/DataExportButton.tsx` -- delete this file
+- `src/components/reports/index.ts` -- remove the export if referenced
+
+---
+
+## Technical Details
 
 ### Files Modified
-- `index.html` -- default title, meta description, OG tags, Twitter tags, JSON-LD structured data
-- `src/config/pageMeta.ts` -- landing page meta config
-- `src/hooks/usePageMeta.ts` -- brand suffix casing (THERALINK --> TheraLink)
+- `src/assets/theralink-logo.png` -- replaced with new 518x518 logo
+- `public/theralink-logo.png` -- replaced with new 518x518 logo
+- `src/components/dashboard/DashboardHeader.tsx` -- brand text casing
+- `src/components/circles/CirclesHeader.tsx` -- brand text casing
+- `src/components/moderator/ModeratorHeader.tsx` -- brand text casing
+- `src/components/therapist/TherapistHeader.tsx` -- brand text casing
+- `src/components/admin/AdminHeader.tsx` -- brand text casing
+- `src/components/tracks/TracksHeader.tsx` -- brand text casing
+- `src/pages/TherapistProfilePage.tsx` -- brand text casing
+- `src/components/reports/ReportPreview.tsx` -- brand text casing
+- `src/components/settings/PrivacySettings.tsx` -- JSON to CSV export
+- `src/pages/Profile.tsx` -- remove DataExportButton
 
-### About the Logo in Google Search
-The logo IS showing in your Google results -- it is the small circular icon next to "theralinkapp.me" in your screenshot. Google uses the favicon for this. To make it more prominent, consider adding a larger dedicated favicon (512x512) but Google controls display size. The current setup is correct.
-
-### About Visual Appeal
-The site's visual design uses a calming sage-green palette, the Outfit/DM Sans font family, and a clean minimal layout -- all appropriate for a mental health platform. No visual changes are proposed here since you specifically asked about SEO copy changes, but if you'd like a visual refresh of any specific page, let me know.
+### Files Deleted
+- `src/components/reports/DataExportButton.tsx`
