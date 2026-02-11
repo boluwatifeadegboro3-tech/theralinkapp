@@ -15,7 +15,7 @@ export function TracksHeader({ showDashboardLink = true }: TracksHeaderProps) {
       <div className="container mx-auto px-4 py-4 flex items-center justify-between">
         <Link to="/dashboard" className="flex items-center gap-2">
           <Heart className="h-7 w-7 text-primary" />
-          <span className="text-xl font-bold text-foreground">THERALINK</span>
+          <span className="text-base font-bold text-foreground">TheraLink</span>
         </Link>
         {showDashboardLink && (
           <Link to="/dashboard">

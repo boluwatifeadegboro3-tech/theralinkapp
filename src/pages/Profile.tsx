@@ -27,7 +27,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { ProgressReportGenerator } from '@/components/reports/ProgressReportGenerator';
-import { DataExportButton } from '@/components/reports/DataExportButton';
+
 import { SubscriptionCard } from '@/components/subscription/SubscriptionCard';
 import { ReferralCard } from '@/components/referral/ReferralCard';
 
@@ -190,7 +190,7 @@ export default function Profile() {
         <div className="container mx-auto px-3 sm:px-4 py-3 flex items-center justify-between gap-2">
           <Link to="/dashboard" className="flex items-center gap-2 shrink-0">
             <TheralinkLogo size="lg" />
-            <span className="text-xl font-bold text-foreground hidden sm:inline">THERALINK</span>
+            <span className="text-base font-bold text-foreground hidden sm:inline">TheraLink</span>
           </Link>
           <div className="flex items-center gap-2">
             <Link to="/dashboard" className="shrink-0">
@@ -355,9 +355,6 @@ export default function Profile() {
 
           {/* Progress Report & Data Export */}
           <ProgressReportGenerator userName={nickname || 'User'} />
-          <div className="flex justify-end mt-2">
-            <DataExportButton />
-          </div>
 
           {/* Account Actions - Sign Out */}
           <Card>

@@ -17,10 +17,17 @@ export function PrivacySettings({ userId, userEmail }: PrivacySettingsProps) {
   const [clearing, setClearing] = useState(false);
   const { toast } = useToast();
 
+  const escapeCsvField = (value: unknown): string => {
+    const str = value == null ? '' : String(value);
+    if (str.includes(',') || str.includes('"') || str.includes('\n')) {
+      return `"${str.replace(/"/g, '""')}"`;
+    }
+    return str;
+  };
+
   const handleExportData = async () => {
     setExporting(true);
     try {
-      // Fetch all user data
       const [profile, checkIns, moduleCompletions, feedback, circleMemberships, bookmarks] = await Promise.all([
         supabase.from('profiles').select('*').eq('id', userId).single(),
         supabase.from('check_ins').select('*').eq('user_id', userId),
@@ -30,22 +37,68 @@ export function PrivacySettings({ userId, userEmail }: PrivacySettingsProps) {
         supabase.from('user_module_bookmarks').select('*, modules(title)').eq('user_id', userId),
       ]);
 
-      const exportData = {
-        exportedAt: new Date().toISOString(),
-        profile: profile.data,
-        checkIns: checkIns.data,
-        moduleCompletions: moduleCompletions.data,
-        feedback: feedback.data,
-        circleMemberships: circleMemberships.data,
-        bookmarks: bookmarks.data,
-      };
+      const sections: string[] = [];
 
-      // Create and download file
-      const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json' });
+      // Profile section
+      if (profile.data) {
+        const p = profile.data;
+        sections.push('--- PROFILE ---');
+        sections.push('Email,Nickname,Country,Timezone,Created At');
+        sections.push([p.email, p.nickname, p.country, p.timezone, p.created_at].map(escapeCsvField).join(','));
+      }
+
+      // Check-ins section
+      sections.push('');
+      sections.push('--- CHECK-INS ---');
+      sections.push('Date,Mood (1-10),Stress (1-10),Reflection,Feeling Tags');
+      (checkIns.data || []).forEach(row => {
+        sections.push([
+          row.created_at ? new Date(row.created_at).toLocaleDateString() : '',
+          row.mood_int,
+          row.stress_int,
+          row.reflection_text,
+          (row.feeling_tags || []).join('; ')
+        ].map(escapeCsvField).join(','));
+      });
+
+      // Module completions
+      sections.push('');
+      sections.push('--- MODULE COMPLETIONS ---');
+      sections.push('Module ID,Completed At');
+      (moduleCompletions.data || []).forEach(row => {
+        sections.push([row.module_id, row.completed_at].map(escapeCsvField).join(','));
+      });
+
+      // Feedback
+      sections.push('');
+      sections.push('--- MODULE FEEDBACK ---');
+      sections.push('Module ID,Response,Capacity Level,Created At');
+      (feedback.data || []).forEach(row => {
+        sections.push([row.module_id, row.response, row.capacity_level, row.created_at].map(escapeCsvField).join(','));
+      });
+
+      // Circle memberships
+      sections.push('');
+      sections.push('--- CIRCLE MEMBERSHIPS ---');
+      sections.push('Circle Title,Topic,Joined At,Status');
+      (circleMemberships.data || []).forEach((row: any) => {
+        sections.push([row.circles?.title, row.circles?.topic, row.joined_at, row.status].map(escapeCsvField).join(','));
+      });
+
+      // Bookmarks
+      sections.push('');
+      sections.push('--- BOOKMARKS ---');
+      sections.push('Module Title,Created At');
+      (bookmarks.data || []).forEach((row: any) => {
+        sections.push([row.modules?.title, row.created_at].map(escapeCsvField).join(','));
+      });
+
+      const csv = sections.join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `theralink-data-${new Date().toISOString().split('T')[0]}.json`;
+      a.download = `theralink-data-${new Date().toISOString().split('T')[0]}.csv`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -53,7 +106,7 @@ export function PrivacySettings({ userId, userEmail }: PrivacySettingsProps) {
 
       toast({
         title: 'Data exported',
-        description: 'Your data has been downloaded.',
+        description: 'Your data has been downloaded as CSV.',
       });
     } catch (error) {
       toast({
