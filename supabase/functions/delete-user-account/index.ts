@@ -2,7 +2,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
 
 Deno.serve(async (req) => {
@@ -60,14 +60,18 @@ Deno.serve(async (req) => {
       });
     }
 
-    // Log the deletion
-    await adminClient.from("audit_logs").insert({
-      table_name: "auth.users",
-      operation: "ADMIN_DELETE",
-      record_id: userId,
-      user_id: caller.id,
-      details: { action: "account_deletion", target_user_id: userId, timestamp: new Date().toISOString() },
-    });
+    // Log the deletion (non-blocking)
+    try {
+      await adminClient.from("audit_logs").insert({
+        table_name: "auth.users",
+        operation: "ADMIN_DELETE",
+        record_id: userId,
+        user_id: caller.id,
+        details: { action: "account_deletion", target_user_id: userId, timestamp: new Date().toISOString() },
+      });
+    } catch (_auditErr) {
+      // Don't block deletion if audit logging fails
+    }
 
     // Delete the user
     const { error } = await adminClient.auth.admin.deleteUser(userId);
