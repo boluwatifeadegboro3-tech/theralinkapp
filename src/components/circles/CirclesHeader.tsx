@@ -12,7 +12,7 @@ export function CirclesHeader() {
       <div className="container mx-auto px-4 py-4 flex items-center justify-between">
         <Link to="/dashboard" className="flex items-center gap-2">
           <TheralinkLogo size="lg" />
-          <span className="text-xl font-bold text-foreground">THERALINK</span>
+          <span className="text-base font-bold text-foreground">TheraLink</span>
         </Link>
         <Link to="/dashboard">
           <Button variant="ghost" size="sm">
