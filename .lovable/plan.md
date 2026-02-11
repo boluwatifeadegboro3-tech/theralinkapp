@@ -1,88 +1,64 @@
 
+# Plan: Fix Meeting Links, Moderator Access, Circle Labels, and Add In-App Guide
 
-# Plan: Therapist Reapply, Qualifications Display, Search UX, FeatureInfo Fix, and Circle Join Meeting
+## Issue 1: Meeting Links Missing for Most Circles (Data Issue)
 
-This plan covers five user-facing issues.
+**Root cause**: Only 3 out of 23 circles have `meeting_link` values in the database. The other 20 have `NULL`. The code works correctly -- it calls `get_circle_meeting_link` RPC for active members, but returns `NULL` because the data is empty.
 
----
+**Fix**: Database migration to populate Jitsi meeting links for all circles using the pattern `https://meet.jit.si/theralink-{topic}-{label}`.
 
-## 1. Therapist Reapply After Rejection
-
-**Current state**: When a therapist application is rejected, the BecomeTherapist page shows "Application Not Approved" with no way to reapply. The RLS policies allow INSERT but not DELETE/UPDATE for users on `therapist_applications`.
-
-**Fix**:
-- **Database migration**: Add a DELETE policy so users can remove their own rejected applications:
-  ```sql
-  CREATE POLICY "Users can delete own rejected applications"
-    ON public.therapist_applications FOR DELETE
-    USING (auth.uid() = user_id AND status = 'rejected');
-  ```
-- **src/pages/BecomeTherapist.tsx**: Add a "Reapply" button inside the rejected status card. On click, delete the old application row, clear `existingApplication` state, and show the form.
+```sql
+UPDATE circles SET meeting_link = 'https://meet.jit.si/theralink-' || topic || '-' || lower(circle_label)
+WHERE meeting_link IS NULL;
+```
 
 ---
 
-## 2. Therapist Qualifications in Marketplace (No Overlay)
+## Issue 2: Moderators Blocked by Premium Gate
 
-**Current state**: Clicking a therapist card opens a Dialog (overlay modal) showing bio, specialties, rate, and reviews. No credentials/qualifications are shown. The user wants no overlay -- a clean inline UX instead.
+**Root cause**: In `useSubscription.ts`, the `isPremium` flag checks for `isAdmin` but NOT for moderator role. Moderators without a paid subscription get blocked by the `PremiumGateView` on the Circles page.
 
-**Fix**:
-- **Remove TherapistProfile dialog**: Replace the modal approach with inline navigation. Clicking a therapist card navigates to `/therapists/:id` (a new dedicated page).
-- **Create src/pages/TherapistProfilePage.tsx**: A full-page therapist profile showing:
-  - Avatar, name, verified badge, rate, availability
-  - Specialties
-  - Bio
-  - **Qualifications section**: Fetch from `therapist_credentials` (public fields only -- license type, license state, degree, institution, additional certifications). Create a public view or use existing data from `therapist_applications_safe`.
-  - Reviews (reuse `TherapistReviews` component)
-  - Connection action (request/pending/active status)
-- **Database**: Create a `therapist_credentials_public` view exposing only non-sensitive fields (license_type, license_state, degree, institution, additional_certifications, status) for verified therapists:
-  ```sql
-  CREATE VIEW therapist_credentials_public WITH (security_barrier = true, security_invoker = on) AS
-  SELECT therapist_user_id, license_type, license_state, degree, institution,
-         additional_certifications, status
-  FROM therapist_credentials
-  WHERE status = 'approved';
-  ```
-- **Update routing**: Add the `/therapists/:id` route in `App.tsx`.
-- **src/pages/TherapistMarketplace.tsx**: Change `onClick` to navigate to `/therapists/${therapist.id}` instead of opening a modal. Remove the `TherapistProfile` dialog import.
+**Fix**: Add a moderator check in `useSubscription.ts`:
+- Add `isModerator` state, similar to `isAdmin`
+- Include it in the `isPremium` return: `isAdmin || isModerator || isOrgMember || ...`
 
 ---
 
-## 3. Lazy-Load Search Results (Only After Click)
+## Issue 3: Moderator Console Missing Circle Labels (A/B/C)
 
-**Current state**: The marketplace auto-fetches all therapists on page load and shows a loading spinner. The user wants results to appear only after the user actively initiates a search.
+**Root cause**: The `CircleWithMembers` type only has `id`, `title`, `topic`. The `circles_public` view includes `circle_label` but the moderator page queries `circles_public` and doesn't select `circle_label`. The `ObservableCircleCard` only shows `circle.title` without the label.
 
 **Fix**:
-- **src/pages/TherapistMarketplace.tsx**: Add a `hasSearched` state (default `false`). Show a landing/prompt view ("Search for a therapist to get started") until the user clicks a Search button or presses Enter.
-- **src/hooks/useTherapistMarketplace.ts**: Add an `enabled` option. When `false`, skip the fetch entirely. The marketplace page passes `enabled: hasSearched`.
-- Add a visible "Search" button next to the input. Clicking it or pressing Enter sets `hasSearched = true` and triggers the fetch.
+- Update `CircleWithMembers` type to include `circle_label`
+- Update `Moderator.tsx` fetch to select `circle_label` from `circles_public`
+- Update `ObservableCircleCard` to display the label (e.g., "Anxiety Reset Circle **A**")
 
 ---
 
-## 4. FeatureInfo Tooltips Working Properly
+## Issue 4: In-App Guide for Users
 
-**Current state**: `FeatureInfo` uses Radix Tooltip which requires hover -- on mobile (62% of users), hover tooltips don't work reliably.
+**Current state**: There's an onboarding flow with goal selection and assessment, but no ongoing guide to help users understand features, set goals, or discover what to work on.
 
-**Fix**:
-- **src/components/ui/feature-info.tsx**: Replace the Tooltip-only approach with a Popover fallback for touch devices. Use Radix Popover (already installed) which responds to tap/click. Wrap the component to use Tooltip on desktop and Popover on mobile, or simply switch to Popover everywhere (click-to-show works on both desktop and mobile).
+**Fix**: Create an `AppGuide` component accessible from the Dashboard. It will be a card-based walkthrough covering:
+- **Your Goals**: Shows selected onboarding goals with links to relevant tracks/circles
+- **Features Overview**: Quick cards explaining Tracks, Circles, Check-ins, Tools
+- **What to Work On**: Personalized suggestions based on their goals and assessment results
+- Add a "Getting Started" or "Your Guide" card on the Dashboard that links to a `/guide` page
 
----
+### Files to create:
+- `src/pages/AppGuide.tsx` -- main guide page with sections
 
-## 5. Join Meeting Button After Joining Circle
-
-**Current state**: The `CircleCard` already shows a "Join Meeting" button when `memberStatus === 'active'` and `meetingLink` exists. The meeting link is fetched via `get_circle_meeting_link` RPC. The issue is likely that meeting links are not being fetched immediately after joining -- the `meetingLinks` state isn't refreshed.
-
-**Fix**:
-- **src/pages/Circles.tsx**: After a successful join (when status becomes `active`), immediately fetch the meeting link for that circle via `get_circle_meeting_link` and update the `meetingLinks` state, so the button appears without requiring a page refresh.
+### Files to modify:
+- `src/App.tsx` -- add `/guide` route
+- Dashboard page -- add a guide entry point card
 
 ---
 
 ## Technical Summary
 
-| Area | New Files | Modified Files | DB Migration |
-|------|-----------|----------------|--------------|
-| Reapply | 0 | 1 (BecomeTherapist.tsx) | 1 (DELETE policy) |
-| Qualifications / no overlay | 1 (TherapistProfilePage.tsx) | 3 (Marketplace, App.tsx routing, remove modal usage) | 1 (credentials view) |
-| Lazy search | 0 | 2 (Marketplace, hook) | None |
-| FeatureInfo fix | 0 | 1 (feature-info.tsx) | None |
-| Join Meeting refresh | 0 | 1 (Circles.tsx) | None |
-
+| Area | Change | Files |
+|------|--------|-------|
+| Meeting links data | Populate all circles with Jitsi links | DB migration |
+| Moderator premium bypass | Add `isModerator` to `useSubscription` | `useSubscription.ts` |
+| Circle labels in mod console | Add `circle_label` to type + query + display | `types.ts`, `Moderator.tsx`, `ObservableCircleCard.tsx` |
+| In-app guide | New guide page + dashboard entry point | `AppGuide.tsx`, `App.tsx`, Dashboard |
