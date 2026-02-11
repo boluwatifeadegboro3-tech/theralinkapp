@@ -1,4 +1,5 @@
 import { useEffect, useMemo } from 'react';
+import { PageErrorBoundary } from '@/components/PageErrorBoundary';
 import { useNavigate, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/lib/auth';
@@ -167,9 +168,11 @@ export default function Dashboard() {
         <RiskFlagWarning hasRiskFlag={hasRiskFlag} />
 
         {user && (
-          <div className="mb-6">
-            <TherapistConnectionBanner userId={user.id} />
-          </div>
+          <PageErrorBoundary>
+            <div className="mb-6">
+              <TherapistConnectionBanner userId={user.id} />
+            </div>
+          </PageErrorBoundary>
         )}
 
         <DashboardGreeting nickname={profile.nickname} todayCheckedIn={todayCheckedIn} />
@@ -198,12 +201,14 @@ export default function Dashboard() {
           <ReferralBanner />
         </div>
 
-        {!todayCheckedIn && <QuickActionHub />}
+        {!todayCheckedIn && <PageErrorBoundary><QuickActionHub /></PageErrorBoundary>}
 
         {user && (
-          <div className="mb-6">
-            <TherapistAssignmentsCard userId={user.id} />
-          </div>
+          <PageErrorBoundary>
+            <div className="mb-6">
+              <TherapistAssignmentsCard userId={user.id} />
+            </div>
+          </PageErrorBoundary>
         )}
 
         <div className="mb-6">
@@ -223,26 +228,30 @@ export default function Dashboard() {
 
         <WeeklyCheckinPrompt />
 
-        <DashboardInsightsRow
-          showSkeletons={showSkeletons}
-          checkIns={checkIns}
-          previousWeekCheckIns={previousWeekCheckIns}
-          modulesCompletedThisWeek={modulesCompletedThisWeek}
-          modulesCompletedLastWeek={modulesCompletedLastWeek}
-          userContext={userContext}
-          isPremium={isPremium}
-        />
+        <PageErrorBoundary>
+          <DashboardInsightsRow
+            showSkeletons={showSkeletons}
+            checkIns={checkIns}
+            previousWeekCheckIns={previousWeekCheckIns}
+            modulesCompletedThisWeek={modulesCompletedThisWeek}
+            modulesCompletedLastWeek={modulesCompletedLastWeek}
+            userContext={userContext}
+            isPremium={isPremium}
+          />
+        </PageErrorBoundary>
 
-        <DashboardMainGrid
-          showSkeletons={showSkeletons}
-          todayCheckedIn={todayCheckedIn}
-          hasRiskFlag={hasRiskFlag}
-          checkIns={checkIns}
-          previousWeekCheckIns={previousWeekCheckIns}
-          isPremium={isPremium}
-          recommendations={recommendations}
-          tracks={tracks}
-        />
+        <PageErrorBoundary>
+          <DashboardMainGrid
+            showSkeletons={showSkeletons}
+            todayCheckedIn={todayCheckedIn}
+            hasRiskFlag={hasRiskFlag}
+            checkIns={checkIns}
+            previousWeekCheckIns={previousWeekCheckIns}
+            isPremium={isPremium}
+            recommendations={recommendations}
+            tracks={tracks}
+          />
+        </PageErrorBoundary>
       </main>
 
       <FirstVisitWalkthrough />
