@@ -27,6 +27,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { ProgressReportGenerator } from '@/components/reports/ProgressReportGenerator';
+import { DataExportButton } from '@/components/reports/DataExportButton';
 import { SubscriptionCard } from '@/components/subscription/SubscriptionCard';
 import { ReferralCard } from '@/components/referral/ReferralCard';
 
@@ -352,8 +353,11 @@ export default function Profile() {
             </Card>
           )}
 
-          {/* Progress Report Generator */}
+          {/* Progress Report & Data Export */}
           <ProgressReportGenerator userName={nickname || 'User'} />
+          <div className="flex justify-end mt-2">
+            <DataExportButton />
+          </div>
 
           {/* Account Actions - Sign Out */}
           <Card>

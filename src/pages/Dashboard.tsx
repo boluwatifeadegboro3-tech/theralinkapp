@@ -175,7 +175,7 @@ export default function Dashboard() {
           </PageErrorBoundary>
         )}
 
-        <DashboardGreeting nickname={profile.nickname} todayCheckedIn={todayCheckedIn} />
+        <DashboardGreeting nickname={profile.nickname} todayCheckedIn={todayCheckedIn} checkIns={checkIns} />
 
         {/* Daily personalized quote */}
         <div className="mb-6">
