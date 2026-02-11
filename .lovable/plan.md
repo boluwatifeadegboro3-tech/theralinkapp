@@ -1,90 +1,88 @@
 
 
-# Plan: Enable Real Daily Push Notifications
+# Plan: Therapist Reapply, Qualifications Display, Search UX, FeatureInfo Fix, and Circle Join Meeting
 
-Currently, the push notification system is scaffolded but non-functional. The VAPID key is a placeholder, the service worker doesn't handle push events, and the `send-daily-quote` edge function only creates in-app notifications without sending actual browser push notifications. This plan wires everything together.
-
----
-
-## Step 1: Generate and Store VAPID Keys
-
-VAPID (Voluntary Application Server Identification) keys are required for browser push notifications. A key pair needs to be generated and stored:
-
-- **VAPID_PUBLIC_KEY**: Stored as a secret AND hardcoded in the frontend `usePushNotifications.ts` hook (public keys are safe to expose)
-- **VAPID_PRIVATE_KEY**: Stored as a secret, used only in edge functions
-- **VAPID_SUBJECT**: A `mailto:` contact address, stored as a secret
-
-I will generate the key pair using a one-time edge function, then store both keys as secrets and update the frontend.
-
-### New secret needed:
-- `VAPID_PUBLIC_KEY`
-- `VAPID_PRIVATE_KEY`  
-- `VAPID_SUBJECT` (e.g. `mailto:support@theralinkapp.lovable.app`)
+This plan covers five user-facing issues.
 
 ---
 
-## Step 2: Add Push Event Handler to Service Worker
+## 1. Therapist Reapply After Rejection
 
-The VitePWA-generated service worker doesn't handle `push` events. We need a custom service worker snippet that:
-- Listens for `push` events
-- Extracts the notification title, body, and icon from the payload
-- Displays the notification via `self.registration.showNotification()`
-- Handles `notificationclick` to open the app
+**Current state**: When a therapist application is rejected, the BecomeTherapist page shows "Application Not Approved" with no way to reapply. The RLS policies allow INSERT but not DELETE/UPDATE for users on `therapist_applications`.
 
-This is done by adding a `sw.js` file in `public/` and configuring VitePWA to import it.
-
-### Files to modify:
-- **vite.config.ts**: Add `importScripts` to VitePWA workbox config to include the custom SW
-- **public/sw-push.js** (new): Custom push event handler
-
----
-
-## Step 3: Fix `usePushNotifications` Hook
-
-Replace the placeholder VAPID public key with the real one:
-
-### File: `src/hooks/usePushNotifications.ts`
-- Replace `'BLBx-hf5h...'` with the actual VAPID public key
-- Add `urlBase64ToUint8Array` helper for proper key encoding
+**Fix**:
+- **Database migration**: Add a DELETE policy so users can remove their own rejected applications:
+  ```sql
+  CREATE POLICY "Users can delete own rejected applications"
+    ON public.therapist_applications FOR DELETE
+    USING (auth.uid() = user_id AND status = 'rejected');
+  ```
+- **src/pages/BecomeTherapist.tsx**: Add a "Reapply" button inside the rejected status card. On click, delete the old application row, clear `existingApplication` state, and show the form.
 
 ---
 
-## Step 4: Update `send-daily-quote` to Send Real Push Notifications
+## 2. Therapist Qualifications in Marketplace (No Overlay)
 
-Add actual Web Push API calls to the existing edge function. After creating the in-app notification, it will:
-1. Fetch the user's `push_subscriptions`
-2. For each subscription, construct and send a Web Push request using VAPID authentication
-3. Handle expired/invalid subscriptions (remove from DB on 404/410 responses)
+**Current state**: Clicking a therapist card opens a Dialog (overlay modal) showing bio, specialties, rate, and reviews. No credentials/qualifications are shown. The user wants no overlay -- a clean inline UX instead.
 
-### File: `supabase/functions/send-daily-quote/index.ts`
-- Add Web Push sending logic using the `web-push` pattern (JWT signing with VAPID keys)
-- Send the quote text as the notification body
-- Clean up stale subscriptions
-
----
-
-## Step 5: Set Up Cron Schedule
-
-The `send-daily-quote` function needs to run on a daily schedule. This will be configured via a cron job that calls the function once per day (e.g., 8:00 AM UTC).
-
-```sql
-SELECT cron.schedule(
-  'send-daily-quotes',
-  '0 8 * * *',
-  $$ SELECT net.http_post(...) $$
-);
-```
+**Fix**:
+- **Remove TherapistProfile dialog**: Replace the modal approach with inline navigation. Clicking a therapist card navigates to `/therapists/:id` (a new dedicated page).
+- **Create src/pages/TherapistProfilePage.tsx**: A full-page therapist profile showing:
+  - Avatar, name, verified badge, rate, availability
+  - Specialties
+  - Bio
+  - **Qualifications section**: Fetch from `therapist_credentials` (public fields only -- license type, license state, degree, institution, additional certifications). Create a public view or use existing data from `therapist_applications_safe`.
+  - Reviews (reuse `TherapistReviews` component)
+  - Connection action (request/pending/active status)
+- **Database**: Create a `therapist_credentials_public` view exposing only non-sensitive fields (license_type, license_state, degree, institution, additional_certifications, status) for verified therapists:
+  ```sql
+  CREATE VIEW therapist_credentials_public WITH (security_barrier = true, security_invoker = on) AS
+  SELECT therapist_user_id, license_type, license_state, degree, institution,
+         additional_certifications, status
+  FROM therapist_credentials
+  WHERE status = 'approved';
+  ```
+- **Update routing**: Add the `/therapists/:id` route in `App.tsx`.
+- **src/pages/TherapistMarketplace.tsx**: Change `onClick` to navigate to `/therapists/${therapist.id}` instead of opening a modal. Remove the `TherapistProfile` dialog import.
 
 ---
 
-## Summary of Changes
+## 3. Lazy-Load Search Results (Only After Click)
 
-| Area | File | Action |
-|------|------|--------|
-| Service Worker | `public/sw-push.js` | Create - push event handler |
-| Vite Config | `vite.config.ts` | Modify - import custom SW |
-| Frontend Hook | `src/hooks/usePushNotifications.ts` | Modify - real VAPID key |
-| Edge Function | `supabase/functions/send-daily-quote/index.ts` | Modify - add Web Push sending |
-| Secrets | VAPID keys | Add 3 new secrets |
-| Database | Cron job | Schedule daily execution |
+**Current state**: The marketplace auto-fetches all therapists on page load and shows a loading spinner. The user wants results to appear only after the user actively initiates a search.
+
+**Fix**:
+- **src/pages/TherapistMarketplace.tsx**: Add a `hasSearched` state (default `false`). Show a landing/prompt view ("Search for a therapist to get started") until the user clicks a Search button or presses Enter.
+- **src/hooks/useTherapistMarketplace.ts**: Add an `enabled` option. When `false`, skip the fetch entirely. The marketplace page passes `enabled: hasSearched`.
+- Add a visible "Search" button next to the input. Clicking it or pressing Enter sets `hasSearched = true` and triggers the fetch.
+
+---
+
+## 4. FeatureInfo Tooltips Working Properly
+
+**Current state**: `FeatureInfo` uses Radix Tooltip which requires hover -- on mobile (62% of users), hover tooltips don't work reliably.
+
+**Fix**:
+- **src/components/ui/feature-info.tsx**: Replace the Tooltip-only approach with a Popover fallback for touch devices. Use Radix Popover (already installed) which responds to tap/click. Wrap the component to use Tooltip on desktop and Popover on mobile, or simply switch to Popover everywhere (click-to-show works on both desktop and mobile).
+
+---
+
+## 5. Join Meeting Button After Joining Circle
+
+**Current state**: The `CircleCard` already shows a "Join Meeting" button when `memberStatus === 'active'` and `meetingLink` exists. The meeting link is fetched via `get_circle_meeting_link` RPC. The issue is likely that meeting links are not being fetched immediately after joining -- the `meetingLinks` state isn't refreshed.
+
+**Fix**:
+- **src/pages/Circles.tsx**: After a successful join (when status becomes `active`), immediately fetch the meeting link for that circle via `get_circle_meeting_link` and update the `meetingLinks` state, so the button appears without requiring a page refresh.
+
+---
+
+## Technical Summary
+
+| Area | New Files | Modified Files | DB Migration |
+|------|-----------|----------------|--------------|
+| Reapply | 0 | 1 (BecomeTherapist.tsx) | 1 (DELETE policy) |
+| Qualifications / no overlay | 1 (TherapistProfilePage.tsx) | 3 (Marketplace, App.tsx routing, remove modal usage) | 1 (credentials view) |
+| Lazy search | 0 | 2 (Marketplace, hook) | None |
+| FeatureInfo fix | 0 | 1 (feature-info.tsx) | None |
+| Join Meeting refresh | 0 | 1 (Circles.tsx) | None |
 
