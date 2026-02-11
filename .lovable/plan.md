@@ -1,91 +1,73 @@
 
 
-# Make TheraLink More Directional for Users
+# Fix: Glitchy Features and Race Conditions
 
-## What This Solves
+## Problem
+Users intermittently see broken features because:
+1. The auth system tells the app "loading is done" before profile and role data have actually loaded
+2. If any single component crashes, the entire app shows an error screen
+3. Data fetches on pages like Circles silently fail, leaving empty/stale data
 
-Right now, TheraLink has many great features but users can feel lost about what to do next, especially when they're in a specific emotional state. The guidance is scattered across different components. This plan creates a clear, unified "Here's what to do right now" system.
+## Changes
 
----
+### 1. Fix Auth Loading Race Condition
+**File: `src/lib/auth.tsx`**
 
-## Changes Overview
+The current code sets `loading = false` immediately, then fetches profile/role data in the background via `setTimeout`. This means the Dashboard and other pages start rendering before they know the user's role or profile.
 
-### 1. "How Are You Feeling?" Quick Action Hub (New Component on Dashboard)
+Fix: Only set `loading = false` after `fetchProfile` completes (both in the initial `getSession` call and the `onAuthStateChange` handler). Remove the `setTimeout` wrapper.
 
-Replace the static "Your Guide" banner with a more dynamic, emotion-aware action hub. When a user hasn't checked in yet, show a simple prompt: "What do you need right now?" with quick-access buttons:
+### 2. Add Page-Level Error Boundaries
+**New file: `src/components/PageErrorBoundary.tsx`**
 
-- **I'm anxious** -- links to Grounding exercise (Emergency Calm) + Anxiety Reset track
-- **I'm stressed** -- links to Breathing exercise + Burnout Recovery track
-- **I'm sad** -- links to Chat with Thera + Mood & Depression track
-- **I'm spiraling** -- links directly to the Spiral intervention modal
-- **I'm okay, just exploring** -- dismisses and shows standard dashboard
+Create a lightweight error boundary component that can wrap individual page sections (dashboard cards, circle cards, etc.) so one broken component doesn't crash the whole page. It shows a small "Something went wrong - Retry" message instead of a full-page error.
 
-This gives users instant direction based on how they feel, without needing to complete a full check-in first.
+**Modified files: `src/pages/Dashboard.tsx`, `src/pages/Circles.tsx`**
 
-### 2. Enhanced Post-Check-In Suggestions
+Wrap key sections (the insights row, circle cards, quick action hub) in `PageErrorBoundary` so failures are isolated.
 
-The current `PostCheckinSuggestion` component already maps mood/stress to suggestions, but it's limited to 5 scenarios and only 2 suggestions max. Expand it to:
+### 3. Add Error Handling to Circles Data Fetch
+**File: `src/pages/Circles.tsx`**
 
-- Cover more feeling tag combinations (lonely, sad, angry, tired, restless)
-- Add Peer Circle suggestions when loneliness tags appear
-- Add Track suggestions that match the specific feeling (not just emergency tools)
-- Include a "Why this helps" micro-explanation for each suggestion
-- Show up to 3 suggestions instead of 2
+Wrap the `fetchData` function in a try-catch block so network failures are caught and shown to the user via a toast, instead of silently leaving data empty.
 
-### 3. Contextual "What's Next" Nudges Throughout the App
+### 4. Add Loading States for Profile-Dependent Components
+**File: `src/pages/Dashboard.tsx`**
 
-Add small directional banners on key pages to guide users to the logical next step:
-
-- **After completing a skill practice**: "Nice work! Track how you feel with a check-in" (link to check-in)
-- **On the Tracks page**: Show a "Not sure where to start?" card at the top that links to the Guide page with goal-based recommendations
-- **On the Circles page**: Add a short explainer card: "Circles are moderated group sessions. A moderator will start the meeting when it's time."
-
-### 4. Improved App Guide with "I'm Feeling..." Pathways
-
-Enhance the existing `/guide` page to include a new "I'm Feeling..." section at the top that maps emotions to specific features:
-
-| If you feel... | Try this first | Then explore |
-|---|---|---|
-| Anxious or worried | Grounding exercise | Anxiety Reset track |
-| Overwhelmed or stressed | Breathing exercise | Burnout Recovery track |
-| Sad or low | Chat with Thera | Mood & Depression track |
-| Lonely or disconnected | Join a Peer Circle | Loneliness track |
-| Stuck or overthinking | Thought Reset exercise | Overthinking track |
-| In crisis | Emergency Calm tools | Get Help resources |
-
-Each row is a clickable card that takes users directly to the right feature.
-
-### 5. First-Visit Dashboard Walkthrough
-
-For users who completed onboarding but haven't used any features yet (no check-ins, no skill practices, no modules completed), show a brief 3-step overlay:
-
-- Step 1: "Start here -- do a 30-second check-in to track how you feel"
-- Step 2: "Get support -- chat with Thera or try a skill when you need it"
-- Step 3: "Go deeper -- start a guided track to build lasting skills"
-
-This only shows once and is dismissed permanently after viewing.
+Add a guard so profile-dependent sections (like `QuickActionHub`, premium gates, therapist banners) don't render until `profile` is fully loaded, preventing flickers and broken conditional rendering.
 
 ---
 
 ## Technical Details
 
-### New Files
-- `src/components/dashboard/QuickActionHub.tsx` -- The "What do you need right now?" emotion buttons for the dashboard
-- `src/components/dashboard/FirstVisitWalkthrough.tsx` -- One-time 3-step overlay for new users
-- `src/components/guide/FeelingPathways.tsx` -- "I'm Feeling..." card grid for the Guide page
+### Auth fix (`src/lib/auth.tsx`)
+```
+// BEFORE (broken):
+onAuthStateChange -> setUser -> setTimeout(fetchProfile) -> setLoading(false)
+// Profile loads AFTER loading=false
 
-### Modified Files
-- `src/pages/Dashboard.tsx` -- Replace the static Guide banner with `QuickActionHub` (shown when not checked in) and add `FirstVisitWalkthrough`
-- `src/components/checkin/PostCheckinSuggestion.tsx` -- Expand feeling tag coverage, add "Why this helps" text, increase to 3 suggestions, add circle/track suggestions
-- `src/pages/AppGuide.tsx` -- Add `FeelingPathways` section at the top of the page
-- `src/pages/Tracks.tsx` -- Add a "Not sure where to start?" helper card
-- `src/pages/Circles.tsx` -- Add a brief explainer card about how circles work
-- `src/i18n/locales/en/dashboard.json` (and other locales) -- Add translation keys for new suggestion types and action hub labels
+// AFTER (fixed):
+getSession -> setUser -> await fetchProfile -> setLoading(false)
+onAuthStateChange -> setUser -> fetchProfile (no setTimeout, non-blocking for ongoing changes)
+```
 
-### State Management
-- First-visit walkthrough state stored in `localStorage` (`theralink_walkthrough_seen`)
-- Quick action hub dismissal stored in `sessionStorage` (resets each session so users always have the option)
+Key changes:
+- In the initial `getSession` block: `await fetchProfile()` before `setLoading(false)`
+- In `onAuthStateChange`: remove `setTimeout`, call `fetchProfile` directly (loading is already false at this point, so it's a background refresh)
+- Add `isMounted` guard to prevent state updates after unmount
 
-### No Database Changes Required
-All directional features use existing data (check-in history, onboarding goals, feeling tags) that's already available through existing hooks.
+### PageErrorBoundary (`src/components/PageErrorBoundary.tsx`)
+- Small React class component with a compact inline fallback
+- Shows "This section couldn't load" with a Retry button
+- Accepts an optional `fallback` prop for custom error UI
+- Resets error state on retry
+
+### Circles error handling (`src/pages/Circles.tsx`)
+- Wrap `fetchData` body in try-catch
+- On error, show a toast: "Couldn't load circles. Pull to refresh or try again."
+- Add a `dataLoading` state so a spinner shows during initial fetch
+
+### Dashboard guards (`src/pages/Dashboard.tsx`)
+- Add `if (!profile)` checks before rendering profile-dependent sections
+- Already partially done but some components like `QuickActionHub` and `TherapistConnectionBanner` render before profile is ready
 
