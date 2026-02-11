@@ -1,7 +1,7 @@
 export const PAGE_META = {
   landing: {
-    title: 'Calm Your Mind & Regulate Emotions',
-    description: 'THERALINK helps you calm your mind, regulate emotions, and rebuild stability with structured mental health support. Not therapy, but structured support for people who are functional but not okay.'
+    title: 'Stop Overthinking & Regain Emotional Control',
+    description: 'TheraLink is a guided emotional regulation system designed for overthinking, heartbreak, and mental overwhelm. Step-by-step stabilization in minutes — not therapy, but structured control.'
   },
   auth: {
     title: 'Sign In or Create Account',
