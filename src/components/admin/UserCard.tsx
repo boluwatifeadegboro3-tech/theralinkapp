@@ -1,8 +1,9 @@
-import { memo } from 'react';
-import { Calendar, AlertTriangle } from 'lucide-react';
+import { memo, useState } from 'react';
+import { Calendar, AlertTriangle, Trash2 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
 import type { Profile } from './types';
 import { ROLE_BADGE_STYLES } from './types';
 
@@ -11,10 +12,18 @@ interface UserCardProps {
   role: string;
   onRoleChange: (userId: string, newRole: string) => void;
   onAddStrike: (userId: string, currentStrikes: number) => void;
+  onDeleteAccount?: (userId: string) => void;
 }
 
-export const UserCard = memo(function UserCard({ profile, role, onRoleChange, onAddStrike }: UserCardProps) {
+export const UserCard = memo(function UserCard({ profile, role, onRoleChange, onAddStrike, onDeleteAccount }: UserCardProps) {
   const getBadgeStyle = () => ROLE_BADGE_STYLES[role] || '';
+  const [deleting, setDeleting] = useState(false);
+
+  const handleDelete = async () => {
+    setDeleting(true);
+    await onDeleteAccount?.(profile.id);
+    setDeleting(false);
+  };
 
   return (
     <div className="p-4 border border-border rounded-lg space-y-3">
@@ -73,6 +82,30 @@ export const UserCard = memo(function UserCard({ profile, role, onRoleChange, on
         >
           +Strike
         </Button>
+        {onDeleteAccount && (
+          <AlertDialog>
+            <AlertDialogTrigger asChild>
+              <Button variant="destructive" size="sm" disabled={deleting}>
+                <Trash2 className="h-4 w-4 mr-1" />
+                Delete
+              </Button>
+            </AlertDialogTrigger>
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle>Delete User Account</AlertDialogTitle>
+                <AlertDialogDescription>
+                  This will permanently delete {profile.nickname || profile.email}'s account and all their data. This action cannot be undone.
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                <AlertDialogAction onClick={handleDelete} disabled={deleting} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">
+                  {deleting ? 'Deleting...' : 'Delete Account'}
+                </AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
+        )}
       </div>
     </div>
   );

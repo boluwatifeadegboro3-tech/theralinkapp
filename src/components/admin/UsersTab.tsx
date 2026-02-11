@@ -16,6 +16,7 @@ interface UsersTabProps {
   onFilterChange: (filter: RoleFilter) => void;
   onRoleChange: (userId: string, newRole: string) => void;
   onAddStrike: (userId: string, currentStrikes: number) => void;
+  onDeleteAccount?: (userId: string) => void;
 }
 
 export function UsersTab({
@@ -29,6 +30,7 @@ export function UsersTab({
   onFilterChange,
   onRoleChange,
   onAddStrike,
+  onDeleteAccount,
 }: UsersTabProps) {
   return (
     <Card>
@@ -71,6 +73,7 @@ export function UsersTab({
               role={getUserRole(profile.id)}
               onRoleChange={onRoleChange}
               onAddStrike={onAddStrike}
+              onDeleteAccount={onDeleteAccount}
             />
           ))}
           {filteredProfiles.length === 0 && (
