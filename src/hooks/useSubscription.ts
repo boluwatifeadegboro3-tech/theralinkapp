@@ -25,37 +25,44 @@ export function useSubscription() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [isAdmin, setIsAdmin] = useState(false);
+  const [isModerator, setIsModerator] = useState(false);
   const [isOrgMember, setIsOrgMember] = useState(false);
 
-  // Check if user has admin role - prioritize auth context to avoid redundant queries
+  // Check if user has admin or moderator role
   useEffect(() => {
     if (!user) {
       setIsAdmin(false);
+      setIsModerator(false);
       return;
     }
 
-    // Trust userRole from auth context if it's populated
     if (userRole === 'admin') {
       setIsAdmin(true);
+      setIsModerator(false);
       return;
     }
 
-    // Only fallback to database check if userRole is null/undefined
-    // (handles edge case during initial auth load)
+    if (userRole === 'moderator') {
+      setIsAdmin(false);
+      setIsModerator(true);
+      return;
+    }
+
     if (userRole === null || userRole === undefined) {
-      const checkAdminRole = async () => {
+      const checkRoles = async () => {
         const { data } = await supabase
           .from('user_roles')
           .select('role')
           .eq('user_id', user.id)
-          .eq('role', 'admin')
-          .maybeSingle();
+          .in('role', ['admin', 'moderator']);
 
-        setIsAdmin(!!data);
+        setIsAdmin(data?.some(r => r.role === 'admin') || false);
+        setIsModerator(data?.some(r => r.role === 'moderator') || false);
       };
-      checkAdminRole();
+      checkRoles();
     } else {
       setIsAdmin(false);
+      setIsModerator(false);
     }
   }, [user, userRole]);
 
@@ -259,9 +266,10 @@ export function useSubscription() {
     checkSubscription,
     createCheckout,
     openCustomerPortal,
-    // Premium access: admins, org members with valid license, or paid subscribers
-    isPremium: isAdmin || isOrgMember || status.tier === 'premium' || status.tier === 'premium_annual' || status.bonusDaysRemaining > 0,
+    // Premium access: admins, moderators, org members with valid license, or paid subscribers
+    isPremium: isAdmin || isModerator || isOrgMember || status.tier === 'premium' || status.tier === 'premium_annual' || status.bonusDaysRemaining > 0,
     isAdmin,
+    isModerator,
     isOrgMember,
   };
 }
