@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Sparkles, Wind, Brain, Heart, ArrowRight, Zap, MessageCircle } from 'lucide-react';
+import { Sparkles, Wind, Brain, Heart, ArrowRight, Zap, MessageCircle, Users, BookOpen } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 
@@ -15,6 +15,7 @@ interface Suggestion {
   icon: React.ElementType;
   titleKey: string;
   descriptionKey: string;
+  whyHelpsKey: string;
   actionKey: string;
   link: string;
   color: string;
@@ -30,6 +31,7 @@ const getSuggestions = (mood: number, stress: number, feelingTags: string[]): Su
       icon: MessageCircle,
       titleKey: 'suggestions.talkToThera.title',
       descriptionKey: 'suggestions.talkToThera.description',
+      whyHelpsKey: 'suggestions.talkToThera.whyHelps',
       actionKey: 'suggestions.talkToThera.action',
       link: '/support-chat',
       color: 'text-purple-500',
@@ -42,6 +44,7 @@ const getSuggestions = (mood: number, stress: number, feelingTags: string[]): Su
       icon: Wind,
       titleKey: 'suggestions.breathing.title',
       descriptionKey: 'suggestions.breathing.description',
+      whyHelpsKey: 'suggestions.breathing.whyHelps',
       actionKey: 'suggestions.breathing.action',
       link: '/emergency-calm?start=breathing',
       color: 'text-primary',
@@ -54,6 +57,7 @@ const getSuggestions = (mood: number, stress: number, feelingTags: string[]): Su
       icon: Heart,
       titleKey: 'suggestions.bodyScan.title',
       descriptionKey: 'suggestions.bodyScan.description',
+      whyHelpsKey: 'suggestions.bodyScan.whyHelps',
       actionKey: 'suggestions.bodyScan.action',
       link: '/emergency-calm?start=body-scan',
       color: 'text-rose-500',
@@ -66,6 +70,7 @@ const getSuggestions = (mood: number, stress: number, feelingTags: string[]): Su
       icon: Brain,
       titleKey: 'suggestions.grounding.title',
       descriptionKey: 'suggestions.grounding.description',
+      whyHelpsKey: 'suggestions.grounding.whyHelps',
       actionKey: 'suggestions.grounding.action',
       link: '/emergency-calm?start=grounding',
       color: 'text-blue-500',
@@ -78,14 +83,63 @@ const getSuggestions = (mood: number, stress: number, feelingTags: string[]): Su
       icon: Zap,
       titleKey: 'suggestions.thoughtReset.title',
       descriptionKey: 'suggestions.thoughtReset.description',
+      whyHelpsKey: 'suggestions.thoughtReset.whyHelps',
       actionKey: 'suggestions.thoughtReset.action',
       link: '/emergency-calm?start=breathing',
       color: 'text-amber-500',
     });
   }
 
-  // Return top 2 most relevant suggestions
-  return suggestions.slice(0, 2);
+  // Loneliness-related tags
+  if (tagsLower.some(t => ['lonely', 'isolated', 'disconnected'].includes(t))) {
+    suggestions.push({
+      icon: Users,
+      titleKey: 'suggestions.peerCircle.title',
+      descriptionKey: 'suggestions.peerCircle.description',
+      whyHelpsKey: 'suggestions.peerCircle.whyHelps',
+      actionKey: 'suggestions.peerCircle.action',
+      link: '/circles',
+      color: 'text-pink-500',
+    });
+  }
+
+  // Sadness-related tags (when mood isn't already very low)
+  if (mood > 3 && tagsLower.some(t => ['sad', 'hopeless', 'empty'].includes(t))) {
+    suggestions.push({
+      icon: MessageCircle,
+      titleKey: 'suggestions.talkToThera.title',
+      descriptionKey: 'suggestions.talkToThera.description',
+      whyHelpsKey: 'suggestions.talkToThera.whyHelps',
+      actionKey: 'suggestions.talkToThera.action',
+      link: '/support-chat',
+      color: 'text-purple-500',
+    });
+  }
+
+  // Moderate mood with no specific tags - suggest a track
+  if (mood >= 4 && mood <= 6 && suggestions.length === 0) {
+    suggestions.push({
+      icon: BookOpen,
+      titleKey: 'suggestions.guidedTrack.title',
+      descriptionKey: 'suggestions.guidedTrack.description',
+      whyHelpsKey: 'suggestions.guidedTrack.whyHelps',
+      actionKey: 'suggestions.guidedTrack.action',
+      link: '/tracks',
+      color: 'text-emerald-500',
+    });
+  }
+
+  // Return top 3 most relevant suggestions (deduplicated by link)
+  const seen = new Set<string>();
+  const unique: Suggestion[] = [];
+  for (const s of suggestions) {
+    if (!seen.has(s.link)) {
+      seen.add(s.link);
+      unique.push(s);
+    }
+    if (unique.length >= 3) break;
+  }
+  return unique;
 };
 
 export function PostCheckinSuggestion({ mood, stress, feelingTags, onDismiss }: PostCheckinSuggestionProps) {
@@ -115,7 +169,8 @@ export function PostCheckinSuggestion({ mood, stress, feelingTags, onDismiss }: 
                   </div>
                   <div className="flex-1 min-w-0">
                     <h4 className="font-medium text-foreground mb-1">{t(suggestion.titleKey)}</h4>
-                    <p className="text-sm text-muted-foreground mb-3">{t(suggestion.descriptionKey)}</p>
+                    <p className="text-sm text-muted-foreground mb-1">{t(suggestion.descriptionKey)}</p>
+                    <p className="text-xs text-primary/70 italic mb-3">{t(suggestion.whyHelpsKey)}</p>
                     <Link to={suggestion.link}>
                       <Button variant="hero" size="sm" className="w-full sm:w-auto">
                         {t(suggestion.actionKey)}

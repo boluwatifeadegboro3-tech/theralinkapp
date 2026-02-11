@@ -93,32 +93,72 @@
     "sad": "Sad",
     "focused": "Focused"
   },
+  "quickActions": {
+    "title": "What do you need right now?",
+    "anxious": "I'm anxious",
+    "anxiousDesc": "Grounding & calming",
+    "stressed": "I'm stressed",
+    "stressedDesc": "Breathing reset",
+    "sad": "I'm sad",
+    "sadDesc": "Talk to Thera",
+    "spiraling": "I'm spiraling",
+    "spiralingDesc": "Immediate support",
+    "exploreAll": "Explore all features",
+    "dismiss": "I'm okay"
+  },
+  "walkthrough": {
+    "step1Title": "Start with a Check-In",
+    "step1Desc": "Take 30 seconds to log how you're feeling. This helps track patterns and personalizes your experience.",
+    "step2Title": "Get Support Anytime",
+    "step2Desc": "Chat with Thera for immediate guidance, or try a skill from the library when you need a quick reset.",
+    "step3Title": "Go Deeper with Tracks",
+    "step3Desc": "Start a guided track to build lasting skills. Each track has short, expert-designed modules you can do at your own pace.",
+    "next": "Next",
+    "getStarted": "Get Started"
+  },
   "suggestions": {
     "title": "Based on how you're feeling",
     "talkToThera": {
       "title": "Talk to Thera",
       "description": "Sometimes it helps to share what you're feeling with someone who listens without judgment.",
+      "whyHelps": "Expressing emotions reduces their intensity.",
       "action": "Start a conversation"
     },
     "breathing": {
       "title": "Quick Breathing Exercise",
       "description": "Your stress is elevated. A 60-second breathing reset can help activate your calm response.",
+      "whyHelps": "Slow breathing activates your parasympathetic nervous system.",
       "action": "Try Now"
     },
     "bodyScan": {
       "title": "Gentle Body Scan",
       "description": "When mood is low, reconnecting with your body can help. This takes less than 2 minutes.",
+      "whyHelps": "Body awareness interrupts rumination loops.",
       "action": "Start Scan"
     },
     "grounding": {
       "title": "5-4-3-2-1 Grounding",
       "description": "Your mind seems busy. This sensory exercise interrupts anxious thought patterns.",
+      "whyHelps": "Engaging your senses pulls focus away from worry.",
       "action": "Ground Yourself"
     },
     "thoughtReset": {
       "title": "Thought Reset",
       "description": "When thoughts spiral, a structured breathing exercise can help create mental space.",
+      "whyHelps": "Creating space between thoughts reduces overwhelm.",
       "action": "Reset"
+    },
+    "peerCircle": {
+      "title": "Connect with Others",
+      "description": "You don't have to go through this alone. Join a moderated group with others who understand.",
+      "whyHelps": "Social connection is a powerful buffer against loneliness.",
+      "action": "View Circles"
+    },
+    "guidedTrack": {
+      "title": "Start a Guided Track",
+      "description": "Build lasting skills with structured, expert-designed modules at your own pace.",
+      "whyHelps": "Consistent practice builds emotional resilience over time.",
+      "action": "Browse Tracks"
     },
     "exploreTracks": "Explore Guided Tracks",
     "continueDashboard": "Continue to Dashboard"

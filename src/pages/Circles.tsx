@@ -523,6 +523,18 @@ export default function Circles() {
             </p>
           </div>
 
+          {/* Explainer card */}
+          <Card className="mb-6 border-border/50 bg-accent/30">
+            <CardContent className="py-3 flex items-center gap-3">
+              <div className="w-9 h-9 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+                <span className="text-base">🛡</span>
+              </div>
+              <p className="text-xs text-muted-foreground">
+                Circles are live, moderator-led group sessions. A trained moderator starts and guides each meeting. You'll see the join link once you're a member.
+              </p>
+            </CardContent>
+          </Card>
+
           {hasRiskFlag && (
             <div className="mb-6 p-4 bg-destructive/10 border border-destructive/30 rounded-lg">
               <p className="text-sm text-destructive">

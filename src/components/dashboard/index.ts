@@ -30,3 +30,5 @@ export { GuidedTracksCard } from './GuidedTracksCard';
 export { PeerCirclesCard } from './PeerCirclesCard';
 export { DashboardInsightsRow } from './DashboardInsightsRow';
 export { DashboardMainGrid } from './DashboardMainGrid';
+export { QuickActionHub } from './QuickActionHub';
+export { FirstVisitWalkthrough } from './FirstVisitWalkthrough';

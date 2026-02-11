@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
+import { FeelingPathways } from '@/components/guide/FeelingPathways';
 
 const featureCards = [
   {
@@ -107,6 +108,9 @@ export default function AppGuide() {
       </header>
 
       <main className="flex-1 container mx-auto px-4 py-6 space-y-8">
+        {/* Feeling-based Pathways */}
+        <FeelingPathways />
+
         {/* Getting Started Steps */}
         <section>
           <div className="flex items-center gap-2 mb-4">
