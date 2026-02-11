@@ -243,6 +243,24 @@ export default function Admin() {
     }
   };
 
+  const handleDeleteAccount = async (userId: string) => {
+    try {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session) throw new Error('Not authenticated');
+      
+      const response = await supabase.functions.invoke('delete-user-account', {
+        body: { userId },
+      });
+      
+      if (response.error) throw new Error(response.error.message);
+      
+      await fetchData();
+      toast({ title: 'Account deleted', description: 'User account has been permanently deleted.' });
+    } catch (error: any) {
+      toast({ title: 'Error', description: error.message || 'Failed to delete account.', variant: 'destructive' });
+    }
+  };
+
   if (authLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
@@ -312,6 +330,7 @@ export default function Admin() {
                 onFilterChange={setRoleFilter}
                 onRoleChange={handleRoleChange}
                 onAddStrike={handleAddStrike}
+                onDeleteAccount={handleDeleteAccount}
               />
             </TabsContent>
             <TabsContent value="flags" className="space-y-4">

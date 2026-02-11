@@ -1,5 +1,5 @@
 import { memo } from 'react';
-import { Users, UserPlus, UserMinus, ExternalLink, AlertTriangle } from 'lucide-react';
+import { Users, UserPlus, UserMinus, ExternalLink, AlertTriangle, Shield } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -85,6 +85,10 @@ export const CircleCard = memo(function CircleCard({
                     {spotsLeft} {spotsLeft === 1 ? 'spot' : 'spots'} left
                   </Badge>
                 )}
+                <span className="flex items-center gap-1 text-xs">
+                  <Shield className="h-3 w-3 text-primary" aria-hidden="true" />
+                  Moderator-led
+                </span>
               </div>
             </div>
           </div>
