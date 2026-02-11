@@ -1,5 +1,7 @@
 import { useEffect, useState, useCallback } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
+import { Compass } from 'lucide-react';
+import { Card, CardContent } from '@/components/ui/card';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useSubscription } from '@/hooks/useSubscription';
@@ -604,6 +606,19 @@ export default function Tracks() {
               Structured self-help programs with expert-designed modules.
             </p>
           </div>
+
+          {/* Directional helper */}
+          <Card className="mb-6 border-primary/20 bg-primary/5 cursor-pointer hover:bg-primary/10 transition-colors" onClick={() => navigate('/guide')}>
+            <CardContent className="py-3 flex items-center gap-3">
+              <div className="w-9 h-9 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+                <Compass className="h-4 w-4 text-primary" />
+              </div>
+              <div className="flex-1">
+                <p className="text-sm font-medium text-foreground">Not sure where to start?</p>
+                <p className="text-xs text-muted-foreground">Take our guide to find the right track for your goals</p>
+              </div>
+            </CardContent>
+          </Card>
 
           {hasRiskFlag && (
             <div className="mb-6 p-4 bg-destructive/10 border border-destructive/30 rounded-lg">

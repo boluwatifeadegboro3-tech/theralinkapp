@@ -22,6 +22,8 @@ import {
   DashboardInsightsRow,
   DashboardMainGrid,
   DailyQuote,
+  QuickActionHub,
+  FirstVisitWalkthrough,
 } from '@/components/dashboard';
 
 import { DailySkillSuggestion } from '@/components/skills';
@@ -196,17 +198,7 @@ export default function Dashboard() {
           <ReferralBanner />
         </div>
 
-        <Link to="/guide" className="block mb-6">
-          <div className="rounded-lg border bg-primary/5 border-primary/20 p-4 flex items-center gap-3 hover:bg-primary/10 transition-colors">
-            <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
-              <span className="text-lg">📖</span>
-            </div>
-            <div>
-              <h3 className="font-medium text-sm text-foreground">Your Guide</h3>
-              <p className="text-xs text-muted-foreground">Discover features, set goals, and learn what to work on</p>
-            </div>
-          </div>
-        </Link>
+        {!todayCheckedIn && <QuickActionHub />}
 
         {user && (
           <div className="mb-6">
@@ -253,6 +245,7 @@ export default function Dashboard() {
         />
       </main>
 
+      <FirstVisitWalkthrough />
       <MobileBottomNav />
       <EmergencyRegulationButton />
     </div>
