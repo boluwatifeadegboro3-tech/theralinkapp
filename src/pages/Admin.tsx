@@ -253,6 +253,7 @@ export default function Admin() {
       });
       
       if (response.error) throw new Error(response.error.message);
+      if (response.data?.error) throw new Error(response.data.error);
       
       await fetchData();
       toast({ title: 'Account deleted', description: 'User account has been permanently deleted.' });
