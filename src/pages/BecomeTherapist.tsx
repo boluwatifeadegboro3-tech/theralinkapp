@@ -206,10 +206,29 @@ export default function BecomeTherapist() {
                           <Heart className="h-6 w-6 text-red-500" />
                         </div>
                         <h3 className="text-lg font-semibold text-foreground mb-2">Application Not Approved</h3>
-                        <p className="text-muted-foreground">
+                        <p className="text-muted-foreground mb-4">
                           {existingApplication.rejection_reason || 
                             'Unfortunately, we cannot approve your application at this time. Please contact support for more information.'}
                         </p>
+                        <Button
+                          onClick={async () => {
+                            try {
+                              const { error } = await supabase
+                                .from('therapist_applications')
+                                .delete()
+                                .eq('user_id', user!.id);
+                              if (error) throw error;
+                              setExistingApplication(null);
+                              setShowForm(true);
+                              toast({ title: 'Ready to reapply', description: 'You can now submit a new application.' });
+                            } catch (err: any) {
+                              toast({ title: 'Error', description: err.message || 'Could not delete previous application.', variant: 'destructive' });
+                            }
+                          }}
+                        >
+                          Reapply
+                          <ArrowRight className="ml-2 h-4 w-4" />
+                        </Button>
                       </div>
                     )}
                   </CardContent>

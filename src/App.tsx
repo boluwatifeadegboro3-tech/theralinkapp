@@ -33,6 +33,7 @@ const TherapistClient = lazy(() => import("./pages/TherapistClient"));
 const Enterprise = lazy(() => import("./pages/Enterprise"));
 const EnterpriseSetup = lazy(() => import("./pages/EnterpriseSetup"));
 const TherapistMarketplace = lazy(() => import("./pages/TherapistMarketplace"));
+const TherapistProfilePage = lazy(() => import("./pages/TherapistProfilePage"));
 const BecomeTherapist = lazy(() => import("./pages/BecomeTherapist"));
 
 const queryClient = new QueryClient();
@@ -83,6 +84,7 @@ const router = createBrowserRouter(
         { path: "/therapist", element: <Therapist /> },
         { path: "/therapist/client/:clientId", element: <TherapistClient /> },
         { path: "/therapists", element: <TherapistMarketplace /> },
+        { path: "/therapists/:id", element: <TherapistProfilePage /> },
         { path: "/become-therapist", element: <BecomeTherapist /> },
         { path: "/enterprise", element: <Enterprise /> },
         { path: "/enterprise/setup", element: <EnterpriseSetup /> },

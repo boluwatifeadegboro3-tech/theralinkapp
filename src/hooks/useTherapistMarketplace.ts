@@ -19,6 +19,7 @@ interface UseTherapistMarketplaceOptions {
   specialties?: string[];
   minPrice?: number;
   maxPrice?: number;
+  enabled?: boolean;
 }
 
 export function useTherapistMarketplace(options: UseTherapistMarketplaceOptions = {}) {
@@ -39,6 +40,10 @@ export function useTherapistMarketplace(options: UseTherapistMarketplaceOptions 
   }, [options.searchQuery]);
 
   const fetchTherapists = useCallback(async () => {
+    if (options.enabled === false) {
+      setLoading(false);
+      return;
+    }
     // Only show full loading on initial load, not during search
     if (therapists.length === 0) {
       setLoading(true);
@@ -123,7 +128,7 @@ export function useTherapistMarketplace(options: UseTherapistMarketplaceOptions 
     } finally {
       setLoading(false);
     }
-  }, [debouncedSearch, options.specialties, options.minPrice, options.maxPrice]);
+  }, [debouncedSearch, options.specialties, options.minPrice, options.maxPrice, options.enabled]);
 
   useEffect(() => {
     fetchTherapists();
