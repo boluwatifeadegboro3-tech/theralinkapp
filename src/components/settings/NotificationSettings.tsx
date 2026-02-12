@@ -9,6 +9,9 @@ interface UserPreferences {
   email_progress_milestones: boolean;
   checkin_reminder_enabled: boolean;
   daily_quote_enabled: boolean;
+  morning_stabilization_enabled: boolean;
+  midday_reset_enabled: boolean;
+  night_intercept_enabled: boolean;
 }
 
 interface NotificationSettingsProps {
@@ -29,6 +32,58 @@ export function NotificationSettings({ preferences, onPreferenceChange }: Notifi
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">
+        {/* Wellness Nudges Section */}
+        <div className="space-y-1">
+          <h4 className="text-sm font-medium">Wellness Nudges</h4>
+          <p className="text-xs text-muted-foreground">Scheduled push notifications to help you stabilize throughout the day</p>
+        </div>
+
+        <div className="flex items-center justify-between">
+          <div className="space-y-0.5">
+            <Label htmlFor="morning-stabilization">🌅 Morning Stabilization</Label>
+            <p className="text-sm text-muted-foreground">
+              8:00 AM — 60 seconds to stabilize before the day begins
+            </p>
+          </div>
+          <Switch
+            id="morning-stabilization"
+            checked={preferences.morning_stabilization_enabled}
+            onCheckedChange={(checked) => onPreferenceChange('morning_stabilization_enabled', checked)}
+          />
+        </div>
+
+        <div className="flex items-center justify-between">
+          <div className="space-y-0.5">
+            <Label htmlFor="midday-reset">☀️ Midday Reset <span className="text-xs text-muted-foreground font-normal">(optional)</span></Label>
+            <p className="text-sm text-muted-foreground">
+              1:00 PM — Quick breathing reset before the afternoon
+            </p>
+          </div>
+          <Switch
+            id="midday-reset"
+            checked={preferences.midday_reset_enabled}
+            onCheckedChange={(checked) => onPreferenceChange('midday_reset_enabled', checked)}
+          />
+        </div>
+
+        <div className="flex items-center justify-between">
+          <div className="space-y-0.5">
+            <Label htmlFor="night-intercept">🌙 Night Spiral Intercept <span className="text-xs font-medium text-primary">(most important)</span></Label>
+            <p className="text-sm text-muted-foreground">
+              9:30 PM — Interrupt thought loops before they start
+            </p>
+          </div>
+          <Switch
+            id="night-intercept"
+            checked={preferences.night_intercept_enabled}
+            onCheckedChange={(checked) => onPreferenceChange('night_intercept_enabled', checked)}
+          />
+        </div>
+
+        <div className="border-t pt-4 space-y-1">
+          <h4 className="text-sm font-medium">Other Notifications</h4>
+        </div>
+
         <div className="flex items-center justify-between">
           <div className="space-y-0.5">
             <Label htmlFor="daily-quote">Daily Inspirational Quote</Label>

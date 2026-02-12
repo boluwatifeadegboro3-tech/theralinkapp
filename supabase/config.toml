@@ -67,3 +67,6 @@ verify_jwt = false
 
 [functions.send-reengagement-email]
 verify_jwt = false
+
+[functions.send-wellness-nudge]
+verify_jwt = false

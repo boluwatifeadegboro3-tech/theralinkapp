@@ -39,6 +39,9 @@ interface UserPreferences {
   email_progress_milestones: boolean;
   daily_quote_enabled: boolean;
   default_capacity_level: string;
+  morning_stabilization_enabled: boolean;
+  midday_reset_enabled: boolean;
+  night_intercept_enabled: boolean;
 }
 
 const defaultPreferences: UserPreferences = {
@@ -49,6 +52,9 @@ const defaultPreferences: UserPreferences = {
   email_progress_milestones: true,
   daily_quote_enabled: true,
   default_capacity_level: 'moderate',
+  morning_stabilization_enabled: true,
+  midday_reset_enabled: false,
+  night_intercept_enabled: true,
 };
 
 export default function Profile() {
@@ -101,6 +107,9 @@ export default function Profile() {
           email_progress_milestones: data.email_progress_milestones ?? true,
           daily_quote_enabled: data.daily_quote_enabled ?? true,
           default_capacity_level: data.default_capacity_level || 'moderate',
+          morning_stabilization_enabled: (data as any).morning_stabilization_enabled ?? true,
+          midday_reset_enabled: (data as any).midday_reset_enabled ?? false,
+          night_intercept_enabled: (data as any).night_intercept_enabled ?? true,
         });
       }
     };
