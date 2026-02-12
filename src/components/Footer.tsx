@@ -40,6 +40,10 @@ export function Footer() {
               Get Help
             </Link>
             <span className="text-border">|</span>
+            <Link to="/privacy-policy" className="hover:text-primary transition-colors">
+              Privacy Policy
+            </Link>
+            <span className="text-border">|</span>
             <span>© {new Date().getFullYear()}</span>
           </div>
         </div>
