@@ -57,13 +57,13 @@ serve(async (req) => {
             Authorization: `Bearer ${resendApiKey}`,
           },
           body: JSON.stringify({
-            from: "Thera <hello@theralinkapp.me>",
+            from: "Theralink <info@theralinkapp.me>",
             to: [user.email],
-            subject: `Hey ${name} — Thera is here when you're ready 💛`,
+            subject: `Hey ${name} — Theralink is here when you're ready`,
             html: `
               <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 520px; margin: 0 auto; padding: 32px 20px; color: #2d2d2d;">
                 <div style="text-align: center; margin-bottom: 24px;">
-                  <span style="font-size: 32px;">💛</span>
+                  <img src="https://theralinkapp.lovable.app/theralink-logo.png" alt="Theralink" style="height: 48px; width: auto;" />
                 </div>
                 
                 <h2 style="font-size: 22px; font-weight: 600; margin-bottom: 16px; color: #1a1a1a;">
@@ -75,7 +75,7 @@ serve(async (req) => {
                 </p>
                 
                 <p style="font-size: 16px; line-height: 1.6; color: #444; margin-bottom: 16px;">
-                  Whenever you're ready, Thera is here. Whether you need a quick mood check-in, someone to talk to, or just a moment of calm — we're not going anywhere.
+                  Whenever you're ready, Theralink is here. Whether you need a quick mood check-in, someone to talk to, or just a moment of calm — we're not going anywhere.
                 </p>
                 
                 <div style="text-align: center; margin: 32px 0;">
@@ -86,7 +86,7 @@ serve(async (req) => {
                 </div>
                 
                 <p style="font-size: 14px; line-height: 1.6; color: #888; margin-top: 32px; text-align: center;">
-                  Take care of yourself. You deserve it. 💛
+                  Take care of yourself. You deserve it.
                 </p>
                 
                 <hr style="border: none; border-top: 1px solid #eee; margin: 32px 0;" />
