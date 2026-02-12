@@ -1999,6 +1999,7 @@ export type Database = {
         Row: {
           completed_at: string | null
           created_at: string
+          custom_trigger: string | null
           duration_seconds: number | null
           id: string
           looped_back: boolean | null
@@ -2012,6 +2013,7 @@ export type Database = {
         Insert: {
           completed_at?: string | null
           created_at?: string
+          custom_trigger?: string | null
           duration_seconds?: number | null
           id?: string
           looped_back?: boolean | null
@@ -2025,6 +2027,7 @@ export type Database = {
         Update: {
           completed_at?: string | null
           created_at?: string
+          custom_trigger?: string | null
           duration_seconds?: number | null
           id?: string
           looped_back?: boolean | null

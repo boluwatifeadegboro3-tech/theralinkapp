@@ -1,11 +1,11 @@
 import { useState, useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Lock } from 'lucide-react';
+import { Lock, MessageCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { haptics } from '@/utils/haptics';
 
 interface DumpPhaseProps {
-  onComplete: (text: string | null) => void;
+  onComplete: (text: string | null, shareWithThera: boolean) => void;
 }
 
 export function DumpPhase({ onComplete }: DumpPhaseProps) {
@@ -17,17 +17,25 @@ export function DumpPhase({ onComplete }: DumpPhaseProps) {
     setTimeout(() => textareaRef.current?.focus(), 300);
   }, []);
 
-  const handleSubmit = () => {
+  const handleLock = () => {
     if (text.trim()) {
       setLocked(true);
       haptics.tap();
-      setTimeout(() => onComplete(text.trim()), 1200);
+      setTimeout(() => onComplete(text.trim(), false), 1200);
+    }
+  };
+
+  const handleShare = () => {
+    if (text.trim()) {
+      setLocked(true);
+      haptics.tap();
+      setTimeout(() => onComplete(text.trim(), true), 1200);
     }
   };
 
   const handleSkip = () => {
     haptics.tap();
-    onComplete(null);
+    onComplete(null, false);
   };
 
   return (
@@ -76,22 +84,33 @@ export function DumpPhase({ onComplete }: DumpPhaseProps) {
       </div>
 
       {!locked && (
-        <div className="flex gap-3 mt-4">
+        <div className="flex flex-col gap-2 mt-4">
+          <div className="flex gap-2">
+            <Button
+              variant="default"
+              onClick={handleLock}
+              disabled={!text.trim()}
+              className="flex-1"
+            >
+              <Lock className="h-4 w-4 mr-2" />
+              Lock it away
+            </Button>
+            <Button
+              variant="secondary"
+              onClick={handleShare}
+              disabled={!text.trim()}
+              className="flex-1"
+            >
+              <MessageCircle className="h-4 w-4 mr-2" />
+              Share with Thera
+            </Button>
+          </div>
           <Button
             variant="ghost"
             onClick={handleSkip}
             className="text-muted-foreground"
           >
             Nothing to say
-          </Button>
-          <Button
-            variant="default"
-            onClick={handleSubmit}
-            disabled={!text.trim()}
-            className="flex-1"
-          >
-            <Lock className="h-4 w-4 mr-2" />
-            Lock it away
           </Button>
         </div>
       )}

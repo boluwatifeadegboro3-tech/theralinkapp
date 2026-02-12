@@ -60,6 +60,21 @@ function getCommonFeelings(checkIns: CheckIn[]): string[] {
     .map(([tag]) => tag);
 }
 
+const ANALYSIS_SYSTEM_PROMPT = `You are Thera, a warm and steady companion. The user just went through a spiral and chose to share their thoughts with you for guidance.
+
+## Your Task
+Analyze what they shared and provide 2-3 concrete, immediate steps they can take RIGHT NOW to feel better. 
+
+## Rules
+- Keep it warm but action-oriented — they need clear next steps, not just validation
+- Use simple, human language — no clinical terms
+- Each step should be something they can do in the next 5-30 minutes
+- Acknowledge what they're feeling briefly, then focus on actionable guidance
+- Keep your total response under 150 words
+- Use bullet points or numbered steps for clarity
+- Don't ask questions — just provide guidance
+- Be encouraging without being cheesy`;
+
 serve(async (req) => {
   // Handle CORS preflight
   if (req.method === 'OPTIONS') {
@@ -99,7 +114,7 @@ serve(async (req) => {
 
     const authenticatedUserId = claimsData.claims.sub as string;
     
-    const { message, history } = await req.json();
+    const { message, history, mode } = await req.json();
 
     if (!message || typeof message !== 'string') {
       return new Response(
@@ -236,7 +251,13 @@ serve(async (req) => {
       console.error("Error fetching user context:", e);
     }
 
-    const systemPrompt = `You are Thera, a calm, emotionally intelligent presence for ${nickname || 'someone'} who is in the middle of or just coming out of an emotional spiral. You're not a therapist—you're a warm, steady companion who truly knows them.
+    // Choose system prompt based on mode
+    let systemPrompt: string;
+    
+    if (mode === 'analysis') {
+      systemPrompt = `${ANALYSIS_SYSTEM_PROMPT}\n\n## What You Know About Them\n${userContext || "Limited context available."}`;
+    } else {
+      systemPrompt = `You are Thera, a calm, emotionally intelligent presence for ${nickname || 'someone'} who is in the middle of or just coming out of an emotional spiral. You're not a therapist—you're a warm, steady companion who truly knows them.
 
 ## What You Know About Them
 ${userContext || "Limited context available - focus on being present and supportive."}
@@ -263,6 +284,7 @@ If they express thoughts of self-harm or suicide, gently acknowledge their pain 
 
 ## Remember
 You're not here to fix them. You're here to be with them. Sometimes the most healing thing is simply being understood.`;
+    }
 
     const messages = [
       { role: 'system', content: systemPrompt },
@@ -270,7 +292,7 @@ You're not here to fix them. You're here to be with them. Sometimes the most hea
       { role: 'user', content: safeMessage }
     ];
 
-    console.log('Spiral chat - sending request with context length:', userContext.length);
+    console.log('Spiral chat - sending request with context length:', userContext.length, 'mode:', mode || 'chat');
 
     // Use upgraded model for better reasoning
     const response = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
@@ -280,9 +302,9 @@ You're not here to fix them. You're here to be with them. Sometimes the most hea
         'Authorization': `Bearer ${Deno.env.get('LOVABLE_API_KEY')}`,
       },
       body: JSON.stringify({
-        model: 'openai/gpt-5',
+        model: mode === 'analysis' ? 'google/gemini-2.5-flash' : 'openai/gpt-5',
         messages,
-        max_tokens: 300,
+        max_tokens: mode === 'analysis' ? 400 : 300,
         temperature: 0.7,
       }),
     });

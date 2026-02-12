@@ -12,6 +12,8 @@ import { RegulatePhase } from './RegulatePhase';
 import { DumpPhase } from './DumpPhase';
 import { TimeHorizonPhase } from './TimeHorizonPhase';
 import { TagExitPhase } from './TagExitPhase';
+import { AIAnalysisPhase } from './AIAnalysisPhase';
+import { ExitScreen } from './ExitScreen';
 import type { SpiralV2Phase, SpiralSessionData } from './types';
 
 const REENTRY_SKIP_DUMP_MS = 30 * 60 * 1000; // 30 minutes
@@ -30,8 +32,10 @@ export function SpiralSessionModal({ open, onOpenChange }: SpiralSessionModalPro
   const sessionRef = useRef<SpiralSessionData>({
     startedAt: Date.now(),
     thoughtDump: null,
+    sharedWithThera: false,
     selectedAction: null,
     triggerTags: [],
+    customTrigger: null,
     stateStabilised: null,
     loopedBack: false,
     durationSeconds: 0,
@@ -59,8 +63,10 @@ export function SpiralSessionModal({ open, onOpenChange }: SpiralSessionModalPro
       sessionRef.current = {
         startedAt: Date.now(),
         thoughtDump: null,
+        sharedWithThera: false,
         selectedAction: null,
         triggerTags: [],
+        customTrigger: null,
         stateStabilised: null,
         loopedBack: false,
         durationSeconds: 0,
@@ -83,8 +89,9 @@ export function SpiralSessionModal({ open, onOpenChange }: SpiralSessionModalPro
     }
   }, []);
 
-  const handleDumpComplete = useCallback((text: string | null) => {
+  const handleDumpComplete = useCallback((text: string | null, shareWithThera: boolean) => {
     sessionRef.current.thoughtDump = text;
+    sessionRef.current.sharedWithThera = shareWithThera;
     setPhase('time-horizon');
   }, []);
 
@@ -93,15 +100,29 @@ export function SpiralSessionModal({ open, onOpenChange }: SpiralSessionModalPro
     setPhase('tag-exit');
   }, []);
 
+  const handleTagExitComplete = useCallback((tags: string[], customTrigger: string | null) => {
+    sessionRef.current.triggerTags = tags;
+    sessionRef.current.customTrigger = customTrigger;
+
+    if (sessionRef.current.sharedWithThera && sessionRef.current.thoughtDump) {
+      setPhase('ai-analysis');
+    } else {
+      setPhase('exit');
+    }
+  }, []);
+
   const handleLoopBack = useCallback(() => {
     sessionRef.current.loopedBack = true;
     setPhase('regulate');
   }, []);
 
-  const handleComplete = useCallback(async (tags: string[], stabilised: boolean) => {
+  const handleAIAnalysisContinue = useCallback(() => {
+    setPhase('exit');
+  }, []);
+
+  const handleExitClose = useCallback(async () => {
     const session = sessionRef.current;
-    session.triggerTags = tags;
-    session.stateStabilised = stabilised;
+    session.stateStabilised = true;
     session.durationSeconds = Math.round((Date.now() - session.startedAt) / 1000);
 
     lastSessionRef.current = Date.now();
@@ -116,10 +137,11 @@ export function SpiralSessionModal({ open, onOpenChange }: SpiralSessionModalPro
           thought_dump: session.thoughtDump,
           selected_action: session.selectedAction,
           trigger_tags: session.triggerTags,
+          custom_trigger: session.customTrigger,
           state_stabilised: session.stateStabilised,
           looped_back: session.loopedBack,
           duration_seconds: session.durationSeconds,
-        });
+        } as any);
       } catch (err) {
         console.error('Failed to save spiral session:', err);
       }
@@ -147,9 +169,22 @@ export function SpiralSessionModal({ open, onOpenChange }: SpiralSessionModalPro
       case 'time-horizon':
         return <TimeHorizonPhase onSelect={handleActionSelect} />;
       case 'tag-exit':
-        return <TagExitPhase onComplete={handleComplete} onLoopBack={handleLoopBack} />;
+        return <TagExitPhase onComplete={handleTagExitComplete} />;
+      case 'ai-analysis':
+        return (
+          <AIAnalysisPhase
+            thoughtDump={sessionRef.current.thoughtDump!}
+            triggerTags={sessionRef.current.triggerTags}
+            customTrigger={sessionRef.current.customTrigger}
+            onContinue={handleAIAnalysisContinue}
+          />
+        );
+      case 'exit':
+        return <ExitScreen onClose={handleExitClose} />;
     }
   };
+
+  const allPhases: SpiralV2Phase[] = ['interrupt', 'regulate', 'dump', 'time-horizon', 'tag-exit', 'ai-analysis', 'exit'];
 
   return (
     <Dialog open={open} onOpenChange={canClose ? onOpenChange : undefined}>
@@ -158,7 +193,7 @@ export function SpiralSessionModal({ open, onOpenChange }: SpiralSessionModalPro
       >
         <div className="flex flex-col h-full relative">
           {/* Close button - only after interrupt phase */}
-          {canClose && phase !== 'limit' && (
+          {canClose && phase !== 'limit' && phase !== 'exit' && (
             <Button
               variant="ghost"
               size="icon"
@@ -169,13 +204,13 @@ export function SpiralSessionModal({ open, onOpenChange }: SpiralSessionModalPro
             </Button>
           )}
 
-          {/* Phase dots - shown after interrupt */}
-          {canClose && phase !== 'limit' && (
+          {/* Phase dots - shown after interrupt, hidden on exit */}
+          {canClose && phase !== 'limit' && phase !== 'exit' && (
             <div className="flex justify-center gap-2 py-4 px-6">
               {(['interrupt', 'regulate', 'dump', 'time-horizon', 'tag-exit'] as const).map((p) => {
-                const phases: SpiralV2Phase[] = ['interrupt', 'regulate', 'dump', 'time-horizon', 'tag-exit'];
-                const currentIndex = phases.indexOf(phase as SpiralV2Phase);
-                const stepIndex = phases.indexOf(p);
+                const corePhases: SpiralV2Phase[] = ['interrupt', 'regulate', 'dump', 'time-horizon', 'tag-exit'];
+                const currentIndex = corePhases.indexOf(phase as SpiralV2Phase);
+                const stepIndex = corePhases.indexOf(p);
 
                 return (
                   <div
