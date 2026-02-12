@@ -1,47 +1,39 @@
 
 
-# Privacy Policy Page for THERALINK
+# Update Privacy Policy to UK GDPR Version
 
 ## Overview
 
-Create a dedicated `/privacy-policy` page covering all data practices relevant to THERALINK, and add a link to it in the footer.
+Replace the current privacy policy content with the UK GDPR-compliant version you provided, restructured into 13 sections. Also fix the email to **info@theralinkapp.me** throughout.
 
-## Content Sections
+## Key Content Changes
 
-The privacy policy will cover:
+The policy will be rewritten to include:
 
-1. **Introduction** -- What THERALINK is (self-help and peer support, not therapy/medical)
-2. **Information We Collect** -- Account data (email, nickname, country, timezone), check-in data (mood, stress, reflections), module progress, circle memberships, push notification subscriptions
-3. **How We Use Your Information** -- Personalization, notifications, analytics, safety moderation
-4. **Data Storage and Security** -- Encryption at rest (AES-256) and in transit (TLS), Row Level Security, hardened PII views
-5. **Data Sharing** -- No selling of data, limited sharing only for safety/legal compliance
-6. **Your Rights** -- Export data (existing CSV export feature), delete check-in history, delete account
-7. **Push Notifications** -- What we send (wellness nudges, daily quotes), how to control them in settings
-8. **Cookies and Local Storage** -- Service worker, PWA data, preferences
-9. **Children's Privacy** -- Platform is for adults only
-10. **Changes to This Policy** -- How users will be notified
-11. **Contact** -- How to reach support
+1. **Introduction** -- Welcome text, disclaimer that TheraLink is not a medical service, UK GDPR and Data Protection Act 2018 reference
+2. **Who We Are** -- Data controller statement, email (info@theralinkapp.me), location: United Kingdom
+3. **What Data We Collect** -- Organized into sub-categories: Account Info, User-Generated Content, Usage Data, Communication Data
+4. **How We Use Your Data** -- Platform delivery, emotional regulation tools, UX improvement, security, support, abuse prevention
+5. **Legal Basis for Processing (UK GDPR)** -- Consent, Legitimate Interest, Legal Obligation + withdrawal note
+6. **Data Storage and Security** -- HTTPS, secure infrastructure, access restrictions, no-guarantee disclaimer
+7. **Data Retention** -- Active account retention, deletion on request, legal obligation retention, inactive account policy
+8. **Your Rights (UK GDPR)** -- Access, correction, erasure, restrict, portability, object + one-month response commitment
+9. **Data Sharing** -- No selling/renting, limited sharing with infrastructure providers, analytics, legal authorities
+10. **International Transfers** -- Standard Contractual Clauses safeguard
+11. **Children's Privacy** -- Not intended for under 18
+12. **Medical Disclaimer** -- Not therapy/diagnosis/treatment, crisis referral
+13. **Changes to This Policy** -- Updates posted with new effective date
+14. **Contact** -- info@theralinkapp.me, United Kingdom
 
 ## Technical Changes
 
-### 1. New Page: `src/pages/PrivacyPolicy.tsx`
+### File: `src/pages/PrivacyPolicy.tsx`
 
-- A clean, readable page using existing Card components
-- Organized with clear headings and sections
-- Includes a "Last updated" date
-- Scroll-to-top on mount
+- Update `LAST_UPDATED` constant to current date
+- Add an `EFFECTIVE_DATE` constant (February 12, 2026)
+- Replace all 11 existing sections with the 14 new sections
+- Change all email references from `privacy@theralinkapp.me` to `info@theralinkapp.me`
+- Update meta description to reference UK GDPR
 
-### 2. Add Route in `src/App.tsx`
-
-- Add `{ path: "/privacy-policy", element: <PrivacyPolicy /> }` to the router
-
-### 3. Update Footer (`src/components/Footer.tsx`)
-
-- Add a "Privacy Policy" link between the existing links
-
-### Files Affected
-
-- **New**: `src/pages/PrivacyPolicy.tsx`
-- **Modified**: `src/App.tsx` (add route + lazy import)
-- **Modified**: `src/components/Footer.tsx` (add link)
+No other files need to change -- the route and footer link are already in place.
 
