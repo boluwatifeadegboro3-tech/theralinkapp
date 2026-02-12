@@ -1,71 +1,76 @@
 
 
-# Fix Spiral Chat: Proper Conversations, Auth Fix, and Post-Action Support
+# Fix AI Chat Intelligence and Add Re-engagement Emails
 
-## Problems
+## Problem 1: AI Chatbot Not Intelligent
 
-1. **AI chat is broken/repetitive**: The edge function crashes on `getClaims()` (not a valid method in supabase-js v2), so every message returns the same fallback: "I'm still here with you. Take a breath, and share when you're ready." -- this is why every reply looks identical.
+The main Thera support chat (`support-chat` edge function) has a **critical authentication bug** on line 199 -- it uses `getClaims()` which does not exist in supabase-js v2. This causes the function to crash on every single message, meaning users never get actual AI responses. Instead, they get generic error fallbacks, making the chatbot appear unintelligent and repetitive.
 
-2. **System prompt is too passive**: Even when AI works, the prompt says "keep to 2-3 sentences" and "don't offer advice unless asked." For a spiral chat, Thera should actively engage, analyze what the user says, and respond to their tone/content.
+This is the same bug that was fixed in `spiral-chat` but was never fixed in the main `support-chat` function.
 
-3. **Nothing helpful after the "next 10 minutes" question**: After the user picks an action, it jumps straight to the motivational exit with no acknowledgment of their choice.
+### Fix
+**File: `supabase/functions/support-chat/index.ts`**
+
+Replace the broken authentication:
+```
+// Line 199 - BROKEN:
+const { data: claimsData, error: claimsError } = await supabaseAuth.auth.getClaims(token);
+
+// FIXED:
+const { data: { user: authUser }, error: userError } = await supabaseAuth.auth.getUser();
+const authenticatedUserId = authUser.id;
+```
+
+This single fix will unlock the full AI system -- the rich system prompt, user context fetching, mood trend analysis, adaptive conversation intelligence, and crisis detection will all start working properly.
 
 ---
 
-## Fixes
+## Problem 2: Re-engagement Email for Inactive Users
 
-### 1. Fix authentication in edge function
-**File: `supabase/functions/spiral-chat/index.ts`**
+Send a warm, personalized email to users who haven't opened Theralink in 2+ days, encouraging them to come back.
 
-Replace the broken `getClaims()` call with `getUser()` which is the correct supabase-js v2 method:
+### Database Changes
+- Add `last_active_at` column to `profiles` table (timestamptz, defaults to `now()`)
+- Add `last_reengagement_email` column to `profiles` table (timestamptz, nullable) to prevent sending duplicates
 
-```typescript
-// BEFORE (broken):
-const { data: claimsData, error: claimsError } = await supabaseAuth.auth.getClaims(token);
-const authenticatedUserId = claimsData.claims.sub;
+### Track User Activity
+**New file: `supabase/functions/track-activity/index.ts`**
+- A lightweight endpoint the frontend calls on app load to update `last_active_at`
+- Updates `profiles.last_active_at = now()` for the authenticated user
 
-// AFTER (working):
-const { data: { user }, error: userError } = await supabaseAuth.auth.getUser();
-const authenticatedUserId = user.id;
-```
+**Frontend change: `src/App.tsx` or `src/lib/auth.tsx`**
+- Call the `track-activity` function once when the user loads the app (on auth state change)
 
-### 2. Rewrite the chat system prompt to be conversational
-**File: `supabase/functions/spiral-chat/index.ts`**
+### Re-engagement Email Edge Function
+**New file: `supabase/functions/send-reengagement-email/index.ts`**
+- Queries profiles where `last_active_at < now() - interval '2 days'` AND `last_reengagement_email` is null or older than 7 days (to avoid spamming)
+- Sends a warm, personalized email via Resend (API key already configured)
+- Email content:
+  - Subject: "We miss you, [name] -- Thera is here when you're ready"
+  - Body: Warm message acknowledging they may be busy, a gentle reminder that Thera is available, and a link back to the app
+  - Personalized with their name and last mood trend if available
+- Updates `last_reengagement_email` after sending
 
-Replace the overly restrictive prompt with one that:
-- Actively engages with what the user says (not just "I'm here")
-- Matches the user's tone and energy (tired = gentle, angry = validating)
-- Offers concrete observations and gentle suggestions naturally
-- Asks meaningful follow-up questions that show understanding
-- References their triggers and thought dump context throughout
-- Keeps responses concise (3-5 sentences) but substantive
-
-### 3. Add a supportive transition after time-horizon action selection
-**File: `src/components/emergency/spiral-v2/TimeHorizonPhase.tsx`**
-
-After the user picks an action (e.g., "Drink water", "Step outside"), show a brief supportive acknowledgment of their choice before moving to exit. For example:
-- User picks "Step outside" -> "Fresh air is a great reset. Even 2 minutes can shift your perspective."
-- User picks "Drink water" -> "Hydrating is a small act of caring for yourself."
-
-Add a 3-second display of the acknowledgment, then auto-advance to exit.
-
-### 4. Improve fallback messages in the frontend
-**File: `src/components/emergency/spiral-v2/AIAnalysisPhase.tsx`**
-
-Instead of one static fallback ("I'm still here with you. Take your time."), use varied contextual fallbacks that reference what the user said, so even failures feel responsive:
-- "That sounds really heavy. When you're ready, I'd like to hear more about that."
-- "I hear you. What part of that feels the hardest right now?"
-- "Thank you for sharing that. What would feel most helpful right now -- just being heard, or some ideas?"
+### Schedule with Cron
+- Set up a daily cron job (via `pg_cron` + `pg_net`) to invoke `send-reengagement-email` once per day
 
 ---
 
 ## Technical Details
 
 ### Files Modified
-- `supabase/functions/spiral-chat/index.ts` -- Fix auth (getClaims -> getUser), rewrite chat system prompt to be actively conversational and tone-aware
-- `src/components/emergency/spiral-v2/AIAnalysisPhase.tsx` -- Varied contextual fallback messages instead of one repeated string
-- `src/components/emergency/spiral-v2/TimeHorizonPhase.tsx` -- Add supportive acknowledgment after action selection with brief delay before exit
+- `supabase/functions/support-chat/index.ts` -- Fix `getClaims()` to `getUser()` (auth bug causing all AI failures)
 
-### No database changes needed
-### No new files needed
+### Files Created
+- `supabase/functions/track-activity/index.ts` -- Lightweight endpoint to record user activity
+- `supabase/functions/send-reengagement-email/index.ts` -- Daily re-engagement email sender using Resend
 
+### Frontend Changes
+- `src/lib/auth.tsx` -- Add a single call to `track-activity` when user session is detected
+
+### Database Changes
+- Add `last_active_at` (timestamptz, default now()) to `profiles`
+- Add `last_reengagement_email` (timestamptz, nullable) to `profiles`
+
+### Cron Job (SQL insert, not migration)
+- Schedule `send-reengagement-email` to run daily at 10:00 AM UTC via `pg_cron`
