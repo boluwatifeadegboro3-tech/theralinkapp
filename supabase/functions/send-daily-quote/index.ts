@@ -226,20 +226,6 @@ serve(async (req) => {
 
       const quote = getQuoteForUser(user.onboarding_goals || []);
 
-      // Create in-app notification
-      const { error: notifError } = await supabase
-        .from('message_notifications')
-        .insert({
-          user_id: user.id,
-          message_type: 'daily_quote',
-          reference_id: null,
-        });
-
-      if (notifError) {
-        console.error(`Error creating notification for user ${user.id}:`, notifError);
-        continue;
-      }
-
       // Send push notifications
       const { data: subscriptions } = await supabase
         .from('push_subscriptions')
