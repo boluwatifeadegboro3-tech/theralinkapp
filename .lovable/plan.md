@@ -1,84 +1,71 @@
-# Fix Spiral Flow: Reorder Phases, Conversational AI, and Motivational Exit
 
-## Problems Identified
 
-1. The "What triggered this?" step comes too late -- it should come before the thought dump so the user identifies their trigger first, then talks about it
-2. When sharing with Thera, the AI just gives a one-shot analysis instead of having a real conversation with the user
-3. The motivational exit screen is not appearing properly
+# Fix Spiral Chat: Proper Conversations, Auth Fix, and Post-Action Support
 
-## New Flow Order
+## Problems
 
-```text
-interrupt --> regulate --> tag-exit --> dump
-                                         |
-                              [if shared with Thera]
-                                         |
-                                    ai-chat (conversational)
-                                         |
-                                   "I'm okay now" button
-                                         |
-                                    exit (motivational)
-                                         |
-                              [if NOT shared with Thera]
-                                         |
-                                  time-horizon --> exit (motivational)
-```
+1. **AI chat is broken/repetitive**: The edge function crashes on `getClaims()` (not a valid method in supabase-js v2), so every message returns the same fallback: "I'm still here with you. Take a breath, and share when you're ready." -- this is why every reply looks identical.
+
+2. **System prompt is too passive**: Even when AI works, the prompt says "keep to 2-3 sentences" and "don't offer advice unless asked." For a spiral chat, Thera should actively engage, analyze what the user says, and respond to their tone/content.
+
+3. **Nothing helpful after the "next 10 minutes" question**: After the user picks an action, it jumps straight to the motivational exit with no acknowledgment of their choice.
 
 ---
 
-## Changes
+## Fixes
 
-### 1. Reorder phases in SpiralSessionModal
+### 1. Fix authentication in edge function
+**File: `supabase/functions/spiral-chat/index.ts`**
 
-**File: `src/components/emergency/spiral-v2/SpiralSessionModal.tsx**`
+Replace the broken `getClaims()` call with `getUser()` which is the correct supabase-js v2 method:
 
-- After regulate, go to `tag-exit` (triggers) instead of `dump`
-- After tag-exit, go to `dump` (thought dump)
-- After dump:
-  - If shared with Thera: go to `ai-analysis` (now a chat)
-  - If not shared: go to `time-horizon` then `exit`
-- Update phase dots to reflect the new order
+```typescript
+// BEFORE (broken):
+const { data: claimsData, error: claimsError } = await supabaseAuth.auth.getClaims(token);
+const authenticatedUserId = claimsData.claims.sub;
 
-### 2. Convert AI Analysis into a conversational chat
+// AFTER (working):
+const { data: { user }, error: userError } = await supabaseAuth.auth.getUser();
+const authenticatedUserId = user.id;
+```
 
-**File: `src/components/emergency/spiral-v2/AIAnalysisPhase.tsx**`
+### 2. Rewrite the chat system prompt to be conversational
+**File: `supabase/functions/spiral-chat/index.ts`**
 
-Replace the one-shot analysis with an interactive chat:
+Replace the overly restrictive prompt with one that:
+- Actively engages with what the user says (not just "I'm here")
+- Matches the user's tone and energy (tired = gentle, angry = validating)
+- Offers concrete observations and gentle suggestions naturally
+- Asks meaningful follow-up questions that show understanding
+- References their triggers and thought dump context throughout
+- Keeps responses concise (3-5 sentences) but substantive
 
-- Thera opens with a personalized message based on the triggers and thought dump (e.g., "I can see you're dealing with [trigger]. Let's work through this together...")
-- User can type responses and have a back-and-forth conversation
-- Chat uses the existing `spiral-chat` edge function (normal chat mode, not analysis mode)
-- Includes the thought dump and triggers as context in the initial message
-- Add an "I'm feeling better" / "I'm okay now" button to exit the chat
-- Keep the fallback for when AI is unreachable
+### 3. Add a supportive transition after time-horizon action selection
+**File: `src/components/emergency/spiral-v2/TimeHorizonPhase.tsx`**
 
-### 3. Ensure motivational exit screen always shows
+After the user picks an action (e.g., "Drink water", "Step outside"), show a brief supportive acknowledgment of their choice before moving to exit. For example:
+- User picks "Step outside" -> "Fresh air is a great reset. Even 2 minutes can shift your perspective."
+- User picks "Drink water" -> "Hydrating is a small act of caring for yourself."
 
-**File: `src/components/emergency/spiral-v2/SpiralSessionModal.tsx**`
+Add a 3-second display of the acknowledgment, then auto-advance to exit.
 
-- All paths end at the `exit` phase (motivational screen)
-- The ExitScreen component already exists and works -- just ensure all routes lead to it
-- Remove the direct `onOpenChange(false)` calls that skip the exit screen
+### 4. Improve fallback messages in the frontend
+**File: `src/components/emergency/spiral-v2/AIAnalysisPhase.tsx`**
 
-### 4. Update edge function for chat context
-
-**File: `supabase/functions/spiral-chat/index.ts**`
-
-- No major changes needed -- the existing chat mode already supports conversation
-- The initial message from the frontend will include trigger context
+Instead of one static fallback ("I'm still here with you. Take your time."), use varied contextual fallbacks that reference what the user said, so even failures feel responsive:
+- "That sounds really heavy. When you're ready, I'd like to hear more about that."
+- "I hear you. What part of that feels the hardest right now?"
+- "Thank you for sharing that. What would feel most helpful right now -- just being heard, or some ideas?"
 
 ---
 
 ## Technical Details
 
 ### Files Modified
-
-- `src/components/emergency/spiral-v2/SpiralSessionModal.tsx` -- Reorder phase flow, update phase dots, ensure exit screen is always reached
-- `src/components/emergency/spiral-v2/AIAnalysisPhase.tsx` -- Full rewrite into a conversational chat interface with message history, text input, send button, and "I'm okay now" exit
-- `src/components/emergency/spiral-v2/types.ts` -- No changes needed (phases already defined)
+- `supabase/functions/spiral-chat/index.ts` -- Fix auth (getClaims -> getUser), rewrite chat system prompt to be actively conversational and tone-aware
+- `src/components/emergency/spiral-v2/AIAnalysisPhase.tsx` -- Varied contextual fallback messages instead of one repeated string
+- `src/components/emergency/spiral-v2/TimeHorizonPhase.tsx` -- Add supportive acknowledgment after action selection with brief delay before exit
 
 ### No database changes needed
-
 ### No new files needed
 
-Users should choose if they want to have a conversation with Thera and the Thera should analyse whatever the users says and respond based on the tone of the user
