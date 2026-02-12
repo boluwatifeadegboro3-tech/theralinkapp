@@ -104,7 +104,14 @@ export function AIAnalysisPhase({ thoughtDump, triggerTags, customTrigger, onCon
       historyRef.current = withResponse;
     } catch (err) {
       console.error('Chat send failed:', err);
-      const fallbackMsg: ChatMessage = { role: 'assistant', content: "I'm still here with you. Take your time." };
+      const fallbacks = [
+        "That sounds really heavy. When you're ready, I'd like to hear more about that.",
+        "I hear you. What part of that feels the hardest right now?",
+        "Thank you for sharing that. What would feel most helpful — just being heard, or some ideas?",
+        "That takes courage to say out loud. What's sitting with you the most right now?",
+      ];
+      const fallbackText = fallbacks[Math.floor(Math.random() * fallbacks.length)];
+      const fallbackMsg: ChatMessage = { role: 'assistant', content: fallbackText };
       const withFallback = [...historyRef.current, fallbackMsg];
       setMessages(withFallback);
       historyRef.current = withFallback;

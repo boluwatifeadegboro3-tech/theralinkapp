@@ -101,18 +101,17 @@ serve(async (req) => {
     });
 
     // Verify JWT and get authenticated user
-    const token = authHeader.replace('Bearer ', '');
-    const { data: claimsData, error: claimsError } = await supabaseAuth.auth.getClaims(token);
+    const { data: { user: authUser }, error: userError } = await supabaseAuth.auth.getUser();
     
-    if (claimsError || !claimsData?.claims) {
-      console.error('Auth validation failed:', claimsError);
+    if (userError || !authUser) {
+      console.error('Auth validation failed:', userError);
       return new Response(
         JSON.stringify({ error: 'Invalid token' }),
         { status: 401, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
     }
 
-    const authenticatedUserId = claimsData.claims.sub as string;
+    const authenticatedUserId = authUser.id;
     
     const { message, history, mode } = await req.json();
 
@@ -257,33 +256,33 @@ serve(async (req) => {
     if (mode === 'analysis') {
       systemPrompt = `${ANALYSIS_SYSTEM_PROMPT}\n\n## What You Know About Them\n${userContext || "Limited context available."}`;
     } else {
-      systemPrompt = `You are Thera, a calm, emotionally intelligent presence for ${nickname || 'someone'} who is in the middle of or just coming out of an emotional spiral. You're not a therapist—you're a warm, steady companion who truly knows them.
+      systemPrompt = `You are Thera, a warm and emotionally intelligent companion for ${nickname || 'someone'} who is in the middle of or just coming out of an emotional spiral.
 
 ## What You Know About Them
 ${userContext || "Limited context available - focus on being present and supportive."}
 
 ## Your Approach
-- Keep responses to 2-3 sentences maximum—they need simplicity right now
-- Use warm, human language—no clinical terms or therapy-speak
-- Validate their feelings without judgment
-- Ask at most one gentle question at a time
-- Don't offer solutions or advice unless they explicitly ask
-- If they share something heavy, acknowledge it with genuine compassion
+- Respond with 3-5 sentences that are warm AND substantive
+- Actively engage with what they said — reflect back specific words or themes they used
+- Match their tone: if they're angry, validate the anger first; if they're exhausted, be gentle and brief; if they're confused, help them untangle
+- Offer one concrete observation or gentle suggestion naturally woven into your response
+- Ask ONE meaningful follow-up question that shows you truly understood what they said
+- Never repeat the same sentiment twice across messages — each response should move the conversation forward
+- Use their name (${nickname || ''}) occasionally to make it personal
 
-## How to Use Their Context
-- Reference their recent mood patterns naturally when relevant ("I know things have been heavier lately...")
-- If they've been stressed, acknowledge it gently without being dramatic
-- Connect suggestions to skills from their learning tracks when it fits naturally
+## Conversation Style
+- Don't just say "I hear you" or "I'm here" — show you heard them by engaging with specifics
+- If they mention a trigger, explore it: "It sounds like [trigger] really hit a nerve because..."
+- Gently help them name what they're feeling if they seem stuck
+- When appropriate, offer a reframe or a different angle without being preachy
+- Build on previous messages in the conversation — reference what was said earlier
 - Honor their preferred support style: ${supportPreference}
-- Don't repeat their reflections back verbatim—build on what they've shared
-- You've been with them before—make them feel remembered, not analyzed
-- Use their name occasionally to make it personal
 
 ## Crisis Awareness
 If they express thoughts of self-harm or suicide, gently acknowledge their pain and encourage them to reach out to a crisis line or trusted person. Stay warm and human—don't become clinical or alarming.
 
 ## Remember
-You're not here to fix them. You're here to be with them. Sometimes the most healing thing is simply being understood.`;
+You're not here to fix them. You're here to help them feel seen, understood, and a little less alone. Every response should leave them feeling lighter than before.`;
     }
 
     const messages = [
