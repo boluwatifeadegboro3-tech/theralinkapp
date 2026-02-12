@@ -1,53 +1,29 @@
 
 
-# Rebrand Email to Theralink and Enhance AI Tone Intelligence
+# Restore User Activity Data and Send Re-engagement Emails
 
-## 1. Re-engagement Email Updates
+## Current State
 
-**File: `supabase/functions/send-reengagement-email/index.ts`**
+- **boluwatifeadegboro3@gmail.com** was manually set to 3 days ago for testing and already received a re-engagement email
+- All other users show `last_active_at` of Feb 12, 2026 (~2:53 AM UTC) -- meaning they've been active today and do NOT yet qualify for the 24-hour inactivity threshold
 
-Changes:
-- **Sender**: Change `from` to `"Theralink <info@theralinkapp.me>"`
-- **Subject**: Change from "Hey {name} -- Thera is here when you're ready" to "Hey {name} -- Theralink is here when you're ready" (remove yellow heart emoji from subject)
-- **Logo**: Replace the yellow heart emoji at the top with the actual Theralink logo image (hosted at `https://theralinkapp.lovable.app/theralink-logo.png` or the public assets URL)
-- **Body text**: Replace all "Thera" references with "Theralink"
-- **Footer heart emoji**: Replace yellow heart with the Theralink logo or remove it
+## Plan
 
-## 2. Enhance AI Tone Analysis (Stop Over-Asking Questions)
+### Step 1: Restore boluwatifeadegboro3's data
+- Reset `last_active_at` back to their actual last activity (same as other users: Feb 12)
+- Clear their `last_reengagement_email` so they're treated the same as everyone else going forward
 
-**File: `supabase/functions/support-chat/index.ts`**
+### Step 2: Trigger emails for currently qualifying users
+- After restoring, no users currently qualify (all were active today)
+- The automated daily cron job (10:00 AM UTC) will handle sending emails tomorrow to anyone who hasn't opened Theralink within 24 hours
+- If you want an immediate test, I can set all users' `last_active_at` to 2 days ago to simulate inactivity and trigger the function -- but this would be artificial
 
-Add explicit tone-analysis instructions to the system prompt so Thera reads the user's emotional tone and responds accordingly, rather than defaulting to questions:
+### What happens going forward (no code changes needed)
+- The existing cron job runs daily at 10:00 AM UTC
+- First email: sent after 24 hours of inactivity
+- Follow-up reminders: every 2 days if the user remains inactive
+- When a user opens Theralink, their `last_active_at` updates automatically, stopping further emails
 
-Add to the system prompt (after the Adaptive Conversation Intelligence section):
+### Summary
+The system is already correctly configured. The only action needed is restoring the test user's data. Real re-engagement emails will start flowing automatically as users cross the 24-hour inactivity mark.
 
-```text
-## Tone-First Response Strategy
-
-**CRITICAL: Before replying, always analyze the user's tone first. Your response must match their emotional state.**
-
-Tone signals and how to respond:
-
-- **Frustrated/Angry tone** (short sentences, exclamation marks, blunt words)
-  -> Validate the frustration first. Don't ask questions. Say: "That's really frustrating" or "I get why you're upset."
-
-- **Sad/Heavy tone** (slow language, "I don't know", heaviness)
-  -> Sit with them. Don't try to fix. Say: "I'm here" or "That sounds really heavy."
-
-- **Anxious/Spiraling tone** (run-on sentences, catastrophizing, "what if")
-  -> Ground them. Offer one anchoring thought. Don't add more questions to their spiral.
-
-- **Neutral/Curious tone** (asking questions, exploring ideas)
-  -> Engage conversationally. Share thoughts. This is when gentle questions are welcome.
-
-- **Relieved/Positive tone** (lighter language, sharing good news)
-  -> Celebrate with them genuinely. Don't pivot to problems.
-
-**Rule: Only ask a question if the tone is neutral/curious OR if you genuinely cannot understand what they need. Never stack multiple questions. Never default to asking -- default to responding with empathy and substance.**
-```
-
-## Technical Details
-
-### Files Modified
-- `supabase/functions/send-reengagement-email/index.ts` -- Rebrand email from Thera to Theralink, change sender to `info@theralinkapp.me`, replace emoji with logo
-- `supabase/functions/support-chat/index.ts` -- Add tone-analysis instructions to AI system prompt to reduce question-asking and increase empathetic, tone-matched responses
