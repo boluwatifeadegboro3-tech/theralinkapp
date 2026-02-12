@@ -22,15 +22,14 @@ serve(async (req) => {
 
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
-    // Find users inactive for 2+ days who haven't been emailed in 7+ days (or never)
-    const twoDaysAgo = new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString();
-    const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+    // Find users inactive for 1+ day who haven't been emailed in 1+ day (or never)
+    const oneDayAgo = new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString();
 
     const { data: inactiveUsers, error: queryError } = await supabase
       .from("profiles")
       .select("id, email, nickname")
-      .lt("last_active_at", twoDaysAgo)
-      .or(`last_reengagement_email.is.null,last_reengagement_email.lt.${sevenDaysAgo}`)
+      .lt("last_active_at", oneDayAgo)
+      .or(`last_reengagement_email.is.null,last_reengagement_email.lt.${oneDayAgo}`)
       .limit(50);
 
     if (queryError) {
