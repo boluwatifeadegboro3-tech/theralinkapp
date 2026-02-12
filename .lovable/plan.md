@@ -1,72 +1,47 @@
 
 
-# Scheduled Wellness Push Notifications
+# Privacy Policy Page for THERALINK
 
 ## Overview
 
-Add three daily push notification touchpoints that nudge users toward stabilization exercises at key moments of the day. Each notification taps through to a specific in-app flow.
+Create a dedicated `/privacy-policy` page covering all data practices relevant to THERALINK, and add a link to it in the footer.
 
-## The Three Notifications
+## Content Sections
 
-| Time | Name | Message | Tap Action | Default |
-|------|------|---------|------------|---------|
-| 8:00 AM | Morning Stabilization | "Before today gets loud -- take 60 seconds to stabilize." | Opens `/emergency-calm?start=breathing` | ON |
-| 1:00 PM | Midday Reset | "Quick reset before the afternoon takes over." | Opens `/emergency-calm?start=breathing` | OFF |
-| 9:30 PM | Night Spiral Intercept | "Before your thoughts start looping -- stabilize." | Opens `/emergency-calm?start=grounding` | ON |
+The privacy policy will cover:
 
-## Changes Required
+1. **Introduction** -- What THERALINK is (self-help and peer support, not therapy/medical)
+2. **Information We Collect** -- Account data (email, nickname, country, timezone), check-in data (mood, stress, reflections), module progress, circle memberships, push notification subscriptions
+3. **How We Use Your Information** -- Personalization, notifications, analytics, safety moderation
+4. **Data Storage and Security** -- Encryption at rest (AES-256) and in transit (TLS), Row Level Security, hardened PII views
+5. **Data Sharing** -- No selling of data, limited sharing only for safety/legal compliance
+6. **Your Rights** -- Export data (existing CSV export feature), delete check-in history, delete account
+7. **Push Notifications** -- What we send (wellness nudges, daily quotes), how to control them in settings
+8. **Cookies and Local Storage** -- Service worker, PWA data, preferences
+9. **Children's Privacy** -- Platform is for adults only
+10. **Changes to This Policy** -- How users will be notified
+11. **Contact** -- How to reach support
 
-### 1. Database Migration
+## Technical Changes
 
-Add three new preference columns to `user_preferences`:
+### 1. New Page: `src/pages/PrivacyPolicy.tsx`
 
-```text
-morning_stabilization_enabled  (boolean, default TRUE)
-midday_reset_enabled           (boolean, default FALSE)
-night_intercept_enabled        (boolean, default TRUE)
-```
+- A clean, readable page using existing Card components
+- Organized with clear headings and sections
+- Includes a "Last updated" date
+- Scroll-to-top on mount
 
-### 2. New Edge Function: `send-wellness-nudge`
+### 2. Add Route in `src/App.tsx`
 
-A single edge function that accepts a `type` parameter (`morning`, `midday`, or `night`) and:
+- Add `{ path: "/privacy-policy", element: <PrivacyPolicy /> }` to the router
 
-- Queries users who have the corresponding preference enabled
-- Looks up their `push_subscriptions`
-- Sends a push notification with the correct title, body, emoji, and `url` payload (so tapping opens the right flow)
-- Cleans up stale subscriptions (404/410)
+### 3. Update Footer (`src/components/Footer.tsx`)
 
-No in-app notification records -- push only.
+- Add a "Privacy Policy" link between the existing links
 
-### 3. Three Cron Jobs (pg_cron)
+### Files Affected
 
-```text
-0 8 * * *   -> send-wellness-nudge with type=morning
-0 13 * * *  -> send-wellness-nudge with type=midday
-30 21 * * * -> send-wellness-nudge with type=night
-```
-
-### 4. Update Notification Settings UI
-
-Replace the single "Daily Inspirational Quote" toggle with three new toggles in the settings page:
-
-- "Morning Stabilization" -- with sunrise emoji and description
-- "Midday Reset" -- marked as optional
-- "Night Spiral Intercept" -- marked as most important
-
-Keep the existing daily quote toggle as-is (it's a separate feature).
-
-### 5. Service Worker
-
-No changes needed -- `sw-push.js` already handles the `url` field from push payloads and navigates on click.
-
-### 6. Config
-
-Add `send-wellness-nudge` to `supabase/config.toml` with `verify_jwt = false`.
-
-## Files Affected
-
-- **New**: `supabase/functions/send-wellness-nudge/index.ts`
-- **Modified**: `src/components/settings/NotificationSettings.tsx` (add 3 toggles)
-- **Modified**: `supabase/config.toml` (add function config)
-- **Database**: 1 migration (3 columns + 3 cron jobs)
+- **New**: `src/pages/PrivacyPolicy.tsx`
+- **Modified**: `src/App.tsx` (add route + lazy import)
+- **Modified**: `src/components/Footer.tsx` (add link)
 
