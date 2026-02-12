@@ -3,13 +3,17 @@ export type SpiralV2Phase =
   | 'regulate'
   | 'dump'
   | 'time-horizon'
-  | 'tag-exit';
+  | 'tag-exit'
+  | 'ai-analysis'
+  | 'exit';
 
 export interface SpiralSessionData {
   startedAt: number;
   thoughtDump: string | null;
+  sharedWithThera: boolean;
   selectedAction: string | null;
   triggerTags: string[];
+  customTrigger: string | null;
   stateStabilised: boolean | null;
   loopedBack: boolean;
   durationSeconds: number;

@@ -1,0 +1,1 @@
+ALTER TABLE public.spiral_sessions ADD COLUMN custom_trigger text;
