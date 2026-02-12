@@ -57,7 +57,7 @@ serve(async (req) => {
             Authorization: `Bearer ${resendApiKey}`,
           },
           body: JSON.stringify({
-            from: "Thera <hello@theralinkapp.com>",
+            from: "Thera <hello@theralinkapp.me>",
             to: [user.email],
             subject: `Hey ${name} — Thera is here when you're ready 💛`,
             html: `
