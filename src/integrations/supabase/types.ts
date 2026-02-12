@@ -2879,6 +2879,9 @@ export type Database = {
           email_weekly_summary: boolean | null
           id: string
           language: string | null
+          midday_reset_enabled: boolean | null
+          morning_stabilization_enabled: boolean | null
+          night_intercept_enabled: boolean | null
           theme: string | null
           updated_at: string | null
           user_id: string
@@ -2894,6 +2897,9 @@ export type Database = {
           email_weekly_summary?: boolean | null
           id?: string
           language?: string | null
+          midday_reset_enabled?: boolean | null
+          morning_stabilization_enabled?: boolean | null
+          night_intercept_enabled?: boolean | null
           theme?: string | null
           updated_at?: string | null
           user_id: string
@@ -2909,6 +2915,9 @@ export type Database = {
           email_weekly_summary?: boolean | null
           id?: string
           language?: string | null
+          midday_reset_enabled?: boolean | null
+          morning_stabilization_enabled?: boolean | null
+          night_intercept_enabled?: boolean | null
           theme?: string | null
           updated_at?: string | null
           user_id?: string
