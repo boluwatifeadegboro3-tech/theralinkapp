@@ -1552,8 +1552,10 @@ export type Database = {
           id: string
           intensity_level: string | null
           intent_reasons: string[] | null
+          last_active_at: string | null
           last_assessment_reminder: string | null
           last_quote_notification: string | null
+          last_reengagement_email: string | null
           nickname: string | null
           onboarding_completed: boolean | null
           onboarding_goals: string[] | null
@@ -1584,8 +1586,10 @@ export type Database = {
           id: string
           intensity_level?: string | null
           intent_reasons?: string[] | null
+          last_active_at?: string | null
           last_assessment_reminder?: string | null
           last_quote_notification?: string | null
+          last_reengagement_email?: string | null
           nickname?: string | null
           onboarding_completed?: boolean | null
           onboarding_goals?: string[] | null
@@ -1616,8 +1620,10 @@ export type Database = {
           id?: string
           intensity_level?: string | null
           intent_reasons?: string[] | null
+          last_active_at?: string | null
           last_assessment_reminder?: string | null
           last_quote_notification?: string | null
+          last_reengagement_email?: string | null
           nickname?: string | null
           onboarding_completed?: boolean | null
           onboarding_goals?: string[] | null
