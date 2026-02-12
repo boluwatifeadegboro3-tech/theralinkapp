@@ -195,18 +195,17 @@ serve(async (req) => {
     });
 
     // Verify JWT and get authenticated user
-    const token = authHeader.replace("Bearer ", "");
-    const { data: claimsData, error: claimsError } = await supabaseAuth.auth.getClaims(token);
+    const { data: { user: authUser }, error: userError } = await supabaseAuth.auth.getUser();
     
-    if (claimsError || !claimsData?.claims) {
-      console.error("Auth validation failed:", claimsError);
+    if (userError || !authUser) {
+      console.error("Auth validation failed:", userError);
       return new Response(JSON.stringify({ error: "Invalid token" }), {
         status: 401,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
 
-    const authenticatedUserId = claimsData.claims.sub as string;
+    const authenticatedUserId = authUser.id;
 
     const { messages, conversationId, language } = await req.json();
     

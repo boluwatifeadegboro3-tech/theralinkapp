@@ -104,6 +104,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       
       if (session?.user) {
         await fetchProfile(session.user.id);
+        // Track user activity for re-engagement emails (fire and forget)
+        supabase.functions.invoke('track-activity').catch(() => {});
       }
       
       if (isMounted) {
