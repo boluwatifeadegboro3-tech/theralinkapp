@@ -1,56 +1,26 @@
 
 
-# Fix TheraLink Logo Consistency and Branding
+# Update Logo to Two-Hearts Design with Transparent Background
 
-## Problems Identified
+## Overview
 
-1. **White square background on logo**: The current `theralink-logo.png` (both in `src/assets/` and `public/`) has a white square background visible on dark backgrounds -- needs a transparent PNG version
-2. **Favicon still shows Lovable's logo**: `public/favicon.ico` is Lovable's default favicon, not TheraLink's
-3. **TracksHeader uses wrong icon**: `TracksHeader.tsx` uses a `Heart` Lucide icon instead of the `TheralinkLogo` component
-4. **Inconsistent brand text**: Some headers say "TheraLink", others say "THERALINK"
+Replace the current logo asset with the uploaded two-hearts image (transparent background) and use it as both the app logo and favicon.
 
-## What You Need to Provide
-
-**A transparent PNG version of the two-hearts logo** (no white square background). Ideally:
-- At least 512x512px for quality
-- PNG format with transparent background
-- Just the two hearts, no border or box
-
-If you can upload this image, I can then proceed with all the changes below.
-
-## Technical Changes
+## Changes
 
 ### 1. Replace logo assets
-- Copy the new transparent logo to `src/assets/theralink-logo.png` and `public/theralink-logo.png`
-- Delete `public/favicon.ico` (the old Lovable favicon)
-- The favicon references in `index.html` already point to `/theralink-logo.png`, so once the file is replaced the favicon will update
+- Copy `user-uploads://WhatsApp_Image_2026-02-13_at_16.18.18.jpeg` to `src/assets/theralink-logo.png` and `public/theralink-logo.png`
+- Since the uploaded image is a JPEG (white background), it will need the white background — but the image itself is clean line art on white, which will look good on the app's light surfaces. For dark mode, the `TheralinkLogo` component can be updated to invert or we can note this limitation.
 
-### 2. Fix `TracksHeader.tsx`
-- Replace the `Heart` Lucide icon with the `TheralinkLogo` component (matching all other headers)
+### 2. Update favicon in `index.html`
+- The favicon references already point to `/theralink-logo.png`, so replacing `public/theralink-logo.png` will automatically update the favicon
+- No HTML changes needed since `public/favicon.ico` was already deleted in the previous edit
 
-### 3. Standardize brand text to "THERALINK" everywhere
-- `TracksHeader.tsx`: "TheraLink" to "THERALINK"
-- `CirclesHeader.tsx`: "TheraLink" to "THERALINK"
-- `TherapistHeader.tsx`: "TheraLink" to "THERALINK"
-- `ModeratorHeader.tsx`: "TheraLink" to "THERALINK"
-- `AdminHeader.tsx`: "TheraLink" to "THERALINK"
-
-### 4. Update `TheralinkLogo` component
-- Increase default sizes slightly for bolder appearance
-- Remove `imageRendering: crisp-edges` which can cause jagged edges on modern displays
-
-### 5. Update test
-- `TracksHeader.test.tsx`: Update assertion from looking for "Dashboard" text to match current implementation
+### 3. No component changes needed
+- `TheralinkLogo.tsx` already imports from `@/assets/theralink-logo.png`
+- All headers already use the `TheralinkLogo` component consistently
 
 ### Files affected
-- `src/assets/theralink-logo.png` (replaced with transparent version)
-- `public/theralink-logo.png` (replaced with transparent version)
-- `public/favicon.ico` (deleted)
-- `src/components/TheralinkLogo.tsx` (size adjustments)
-- `src/components/tracks/TracksHeader.tsx` (use TheralinkLogo, fix brand text)
-- `src/components/circles/CirclesHeader.tsx` (fix brand text)
-- `src/components/therapist/TherapistHeader.tsx` (fix brand text)
-- `src/components/moderator/ModeratorHeader.tsx` (fix brand text)
-- `src/components/admin/AdminHeader.tsx` (fix brand text)
-- `src/components/tracks/__tests__/TracksHeader.test.tsx` (update assertions)
+- `src/assets/theralink-logo.png` (replaced with new two-hearts image)
+- `public/theralink-logo.png` (replaced with new two-hearts image for favicon)
 
