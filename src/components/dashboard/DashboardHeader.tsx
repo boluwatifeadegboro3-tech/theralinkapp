@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ChevronDown, Book, Users, Shield, Stethoscope, Building2, UserPlus, Search, Share2 } from 'lucide-react';
+import { ChevronDown, Book, Users, Shield, Stethoscope, Building2, UserPlus, Search, Menu } from 'lucide-react';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { LanguageSelector } from '@/components/LanguageSelector';
 import { MessageNotificationBell } from '@/components/notifications';
@@ -87,7 +87,7 @@ export function DashboardHeader({ userRole, hasOrganization, onSignOut }: Dashbo
           {hasConsoleAccess && (
             <DropdownMenu>
               <DropdownMenuTrigger className="flex items-center gap-1 text-sm font-medium text-foreground hover:text-primary transition-colors focus:outline-none px-2 py-1.5 sm:px-3 sm:py-2 rounded-md hover:bg-accent">
-                <Share2 className="h-4 w-4 sm:hidden" />
+                <Menu className="h-4 w-4 sm:hidden" />
                 <span className="hidden sm:inline">{t('nav.console')}</span>
                 <ChevronDown className="h-3.5 w-3.5 hidden sm:inline" />
               </DropdownMenuTrigger>
