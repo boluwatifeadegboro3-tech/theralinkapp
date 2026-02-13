@@ -1,39 +1,56 @@
 
 
-# Update Privacy Policy to UK GDPR Version
+# Fix TheraLink Logo Consistency and Branding
 
-## Overview
+## Problems Identified
 
-Replace the current privacy policy content with the UK GDPR-compliant version you provided, restructured into 13 sections. Also fix the email to **info@theralinkapp.me** throughout.
+1. **White square background on logo**: The current `theralink-logo.png` (both in `src/assets/` and `public/`) has a white square background visible on dark backgrounds -- needs a transparent PNG version
+2. **Favicon still shows Lovable's logo**: `public/favicon.ico` is Lovable's default favicon, not TheraLink's
+3. **TracksHeader uses wrong icon**: `TracksHeader.tsx` uses a `Heart` Lucide icon instead of the `TheralinkLogo` component
+4. **Inconsistent brand text**: Some headers say "TheraLink", others say "THERALINK"
 
-## Key Content Changes
+## What You Need to Provide
 
-The policy will be rewritten to include:
+**A transparent PNG version of the two-hearts logo** (no white square background). Ideally:
+- At least 512x512px for quality
+- PNG format with transparent background
+- Just the two hearts, no border or box
 
-1. **Introduction** -- Welcome text, disclaimer that TheraLink is not a medical service, UK GDPR and Data Protection Act 2018 reference
-2. **Who We Are** -- Data controller statement, email (info@theralinkapp.me), location: United Kingdom
-3. **What Data We Collect** -- Organized into sub-categories: Account Info, User-Generated Content, Usage Data, Communication Data
-4. **How We Use Your Data** -- Platform delivery, emotional regulation tools, UX improvement, security, support, abuse prevention
-5. **Legal Basis for Processing (UK GDPR)** -- Consent, Legitimate Interest, Legal Obligation + withdrawal note
-6. **Data Storage and Security** -- HTTPS, secure infrastructure, access restrictions, no-guarantee disclaimer
-7. **Data Retention** -- Active account retention, deletion on request, legal obligation retention, inactive account policy
-8. **Your Rights (UK GDPR)** -- Access, correction, erasure, restrict, portability, object + one-month response commitment
-9. **Data Sharing** -- No selling/renting, limited sharing with infrastructure providers, analytics, legal authorities
-10. **International Transfers** -- Standard Contractual Clauses safeguard
-11. **Children's Privacy** -- Not intended for under 18
-12. **Medical Disclaimer** -- Not therapy/diagnosis/treatment, crisis referral
-13. **Changes to This Policy** -- Updates posted with new effective date
-14. **Contact** -- info@theralinkapp.me, United Kingdom
+If you can upload this image, I can then proceed with all the changes below.
 
 ## Technical Changes
 
-### File: `src/pages/PrivacyPolicy.tsx`
+### 1. Replace logo assets
+- Copy the new transparent logo to `src/assets/theralink-logo.png` and `public/theralink-logo.png`
+- Delete `public/favicon.ico` (the old Lovable favicon)
+- The favicon references in `index.html` already point to `/theralink-logo.png`, so once the file is replaced the favicon will update
 
-- Update `LAST_UPDATED` constant to current date
-- Add an `EFFECTIVE_DATE` constant (February 12, 2026)
-- Replace all 11 existing sections with the 14 new sections
-- Change all email references from `privacy@theralinkapp.me` to `info@theralinkapp.me`
-- Update meta description to reference UK GDPR
+### 2. Fix `TracksHeader.tsx`
+- Replace the `Heart` Lucide icon with the `TheralinkLogo` component (matching all other headers)
 
-No other files need to change -- the route and footer link are already in place.
+### 3. Standardize brand text to "THERALINK" everywhere
+- `TracksHeader.tsx`: "TheraLink" to "THERALINK"
+- `CirclesHeader.tsx`: "TheraLink" to "THERALINK"
+- `TherapistHeader.tsx`: "TheraLink" to "THERALINK"
+- `ModeratorHeader.tsx`: "TheraLink" to "THERALINK"
+- `AdminHeader.tsx`: "TheraLink" to "THERALINK"
+
+### 4. Update `TheralinkLogo` component
+- Increase default sizes slightly for bolder appearance
+- Remove `imageRendering: crisp-edges` which can cause jagged edges on modern displays
+
+### 5. Update test
+- `TracksHeader.test.tsx`: Update assertion from looking for "Dashboard" text to match current implementation
+
+### Files affected
+- `src/assets/theralink-logo.png` (replaced with transparent version)
+- `public/theralink-logo.png` (replaced with transparent version)
+- `public/favicon.ico` (deleted)
+- `src/components/TheralinkLogo.tsx` (size adjustments)
+- `src/components/tracks/TracksHeader.tsx` (use TheralinkLogo, fix brand text)
+- `src/components/circles/CirclesHeader.tsx` (fix brand text)
+- `src/components/therapist/TherapistHeader.tsx` (fix brand text)
+- `src/components/moderator/ModeratorHeader.tsx` (fix brand text)
+- `src/components/admin/AdminHeader.tsx` (fix brand text)
+- `src/components/tracks/__tests__/TracksHeader.test.tsx` (update assertions)
 
