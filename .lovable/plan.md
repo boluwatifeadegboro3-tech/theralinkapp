@@ -1,23 +1,21 @@
 
 
-# Update Logo Asset and Reduce Landing Page Logo Size
+# Refactor Logo Component for Transparent Background
 
-## 1. Replace Logo Asset
+## What Changed
+The logo PNG now has a transparent background, so the CSS blend modes (`mix-blend-multiply` / `mix-blend-screen`) that were previously used to hide the white background are no longer needed and may cause visual artifacts (e.g., making the logo semi-transparent or blending oddly with colored backgrounds).
 
-Replace the current logo file with the new clean two-hearts image (no square background):
+## Changes
 
-- Copy `user-uploads://WhatsApp_Image_2026-02-13_at_16.43.11.jpeg` to `src/assets/theralink-logo.png` (app logo)
-- Copy the same file to `public/theralink-logo.png` (favicon)
+### 1. Update `TheralinkLogo` component (`src/components/TheralinkLogo.tsx`)
+- Remove `mix-blend-multiply` and `dark:mix-blend-screen` from the `<img>` className
+- The logo will render cleanly on any background with its native transparency
 
-The `mix-blend-multiply` CSS already on `TheralinkLogo.tsx` will handle hiding the white JPEG background.
+### 2. Confirm default theme is light (already done)
+- `src/App.tsx` already has `defaultTheme="light"` on the ThemeProvider -- no change needed
 
-## 2. Reduce Logo Size on Landing Page Hero
-
-In `src/pages/Landing.tsx` (line 241), the hero section uses `size="xl"` which maps to `h-18`. Change it to `size="lg"` (which maps to `h-14`) so the logo is appropriately sized in the hero area rather than dominating the screen.
-
-## Files Affected
-
-- `src/assets/theralink-logo.png` -- replaced with new image
-- `public/theralink-logo.png` -- replaced with new image
-- `src/pages/Landing.tsx` -- change hero logo from `size="xl"` to `size="lg"`
+## Scope
+- Only one file needs modification: `src/components/TheralinkLogo.tsx`
+- All 24+ files that use `TheralinkLogo` will automatically benefit since they import the same component
+- No wrapper elements with `bg-white`, shadows, or borders were found around logo usages anywhere in the app
 
