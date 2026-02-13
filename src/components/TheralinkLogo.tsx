@@ -7,11 +7,11 @@ interface TheralinkLogoProps {
 
 export function TheralinkLogo({ size = "md", className = "" }: TheralinkLogoProps) {
   const sizeClasses = {
-    sm: "h-8 w-auto",      // 32px
-    md: "h-10 w-auto",     // 40px
-    lg: "h-14 w-auto",     // 56px
-    xl: "h-16 w-auto",     // 64px
-    "2xl": "h-20 w-auto"   // 80px
+    sm: "h-8 w-auto",
+    md: "h-12 w-auto",
+    lg: "h-14 w-auto",
+    xl: "h-18 w-auto",
+    "2xl": "h-24 w-auto"
   };
 
   return (
@@ -19,7 +19,6 @@ export function TheralinkLogo({ size = "md", className = "" }: TheralinkLogoProp
       src={theralinkLogo}
       alt="Theralink"
       className={`${sizeClasses[size]} object-contain ${className}`}
-      style={{ imageRendering: 'crisp-edges' }}
     />
   );
 }

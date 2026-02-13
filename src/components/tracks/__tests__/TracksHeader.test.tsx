@@ -10,8 +10,8 @@ describe('TracksHeader', () => {
         <TracksHeader />
       </BrowserRouter>
     );
-    expect(screen.getByText('THERALINK')).toBeInTheDocument();
-    expect(screen.getByText('Dashboard')).toBeInTheDocument();
+    expect(screen.getByAltText('Theralink')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /dashboard/i })).toBeInTheDocument();
   });
 
   it('hides dashboard link when showDashboardLink is false', () => {
