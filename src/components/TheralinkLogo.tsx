@@ -18,7 +18,7 @@ export function TheralinkLogo({ size = "md", className = "" }: TheralinkLogoProp
     <img
       src={theralinkLogo}
       alt="Theralink"
-      className={`${sizeClasses[size]} object-contain ${className}`}
+      className={`${sizeClasses[size]} object-contain mix-blend-multiply dark:mix-blend-screen ${className}`}
     />
   );
 }

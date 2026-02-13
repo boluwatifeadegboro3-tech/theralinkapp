@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
@@ -14,7 +15,7 @@ const TYPES = [
   { value: 'other', label: '💬 Other' },
 ] as const;
 
-export function FeedbackButton() {
+function useFeedback() {
   const { user } = useAuth();
   const { toast } = useToast();
   const [open, setOpen] = useState(false);
@@ -22,10 +23,8 @@ export function FeedbackButton() {
   const [message, setMessage] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
-  if (!user) return null;
-
   const handleSubmit = async () => {
-    if (!message.trim()) return;
+    if (!message.trim() || !user) return;
     setSubmitting(true);
     try {
       const { error } = await supabase.from('user_feedback').insert({
@@ -45,6 +44,67 @@ export function FeedbackButton() {
     }
   };
 
+  return { user, open, setOpen, type, setType, message, setMessage, submitting, handleSubmit };
+}
+
+function FeedbackDialog({ open, onOpenChange, type, setType, message, setMessage, submitting, onSubmit }: {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  type: string;
+  setType: (type: string) => void;
+  message: string;
+  setMessage: (message: string) => void;
+  submitting: boolean;
+  onSubmit: () => void;
+}) {
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent className="sm:max-w-md">
+        <DialogHeader>
+          <DialogTitle>Send Feedback</DialogTitle>
+          <DialogDescription>Help us improve TheraLink</DialogDescription>
+        </DialogHeader>
+        <div className="space-y-4">
+          <div className="flex gap-2">
+            {TYPES.map(t => (
+              <button
+                key={t.value}
+                onClick={() => setType(t.value)}
+                className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors ${
+                  type === t.value
+                    ? 'bg-primary text-primary-foreground border-primary'
+                    : 'bg-background text-foreground border-border hover:bg-muted'
+                }`}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
+          <div>
+            <Label htmlFor="feedback-message">Your message</Label>
+            <Textarea
+              id="feedback-message"
+              value={message}
+              onChange={e => setMessage(e.target.value)}
+              placeholder="Tell us what's on your mind..."
+              rows={4}
+              maxLength={1000}
+            />
+            <p className="text-xs text-muted-foreground mt-1">{message.length}/1000</p>
+          </div>
+          <Button onClick={onSubmit} disabled={!message.trim() || submitting} className="w-full">
+            {submitting ? 'Submitting...' : 'Submit Feedback'}
+          </Button>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+export function FeedbackButton() {
+  const { user, open, setOpen, type, setType, message, setMessage, submitting, handleSubmit } = useFeedback();
+  if (!user) return null;
+
   return (
     <>
       <button
@@ -54,50 +114,33 @@ export function FeedbackButton() {
       >
         <MessageSquarePlus className="h-5 w-5" />
       </button>
+      <FeedbackDialog open={open} onOpenChange={setOpen} type={type} setType={setType} message={message} setMessage={setMessage} submitting={submitting} onSubmit={handleSubmit} />
+    </>
+  );
+}
 
-      <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="sm:max-w-md">
-          <DialogHeader>
-            <DialogTitle>Send Feedback</DialogTitle>
-            <DialogDescription>Help us improve TheraLink</DialogDescription>
-          </DialogHeader>
+export function FeedbackCard() {
+  const { user, open, setOpen, type, setType, message, setMessage, submitting, handleSubmit } = useFeedback();
+  if (!user) return null;
 
-          <div className="space-y-4">
-            <div className="flex gap-2">
-              {TYPES.map(t => (
-                <button
-                  key={t.value}
-                  onClick={() => setType(t.value)}
-                  className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors ${
-                    type === t.value
-                      ? 'bg-primary text-primary-foreground border-primary'
-                      : 'bg-background text-foreground border-border hover:bg-muted'
-                  }`}
-                >
-                  {t.label}
-                </button>
-              ))}
-            </div>
-
-            <div>
-              <Label htmlFor="feedback-message">Your message</Label>
-              <Textarea
-                id="feedback-message"
-                value={message}
-                onChange={e => setMessage(e.target.value)}
-                placeholder="Tell us what's on your mind..."
-                rows={4}
-                maxLength={1000}
-              />
-              <p className="text-xs text-muted-foreground mt-1">{message.length}/1000</p>
-            </div>
-
-            <Button onClick={handleSubmit} disabled={!message.trim() || submitting} className="w-full">
-              {submitting ? 'Submitting...' : 'Submit Feedback'}
-            </Button>
-          </div>
-        </DialogContent>
-      </Dialog>
+  return (
+    <>
+      <Card>
+        <CardHeader className="pb-3">
+          <CardTitle className="text-lg flex items-center gap-2">
+            <MessageSquarePlus className="h-5 w-5 text-primary" />
+            Send Feedback
+          </CardTitle>
+          <CardDescription>Help us improve TheraLink</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <Button variant="outline" className="w-full justify-start" onClick={() => setOpen(true)}>
+            <MessageSquarePlus className="h-4 w-4 mr-2" />
+            Share your feedback
+          </Button>
+        </CardContent>
+      </Card>
+      <FeedbackDialog open={open} onOpenChange={setOpen} type={type} setType={setType} message={message} setMessage={setMessage} submitting={submitting} onSubmit={handleSubmit} />
     </>
   );
 }
