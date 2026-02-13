@@ -1,26 +1,33 @@
 
 
-# Update Logo to Two-Hearts Design with Transparent Background
+# Remove Logo Background + Move Feedback to Profile
 
-## Overview
+## 1. Fix Logo Background
 
-Replace the current logo asset with the uploaded two-hearts image (transparent background) and use it as both the app logo and favicon.
+The current logo image (`src/assets/theralink-logo.png`) has a white/square background. To show just the two hearts without any background:
 
-## Changes
+- Add CSS to the `TheralinkLogo` component to make the white background transparent using `mix-blend-mode: multiply` (works on light backgrounds) or by adding a CSS filter approach
+- Alternatively, since this is a JPEG-origin image with a white background baked in, the cleanest fix is to apply `mix-blend-mode: multiply` which hides white pixels on light backgrounds, and for dark mode use `mix-blend-mode: screen` to hide dark surroundings
+- Also update the Profile page header brand text from "TheraLink" to "THERALINK" for consistency
 
-### 1. Replace logo assets
-- Copy `user-uploads://WhatsApp_Image_2026-02-13_at_16.18.18.jpeg` to `src/assets/theralink-logo.png` and `public/theralink-logo.png`
-- Since the uploaded image is a JPEG (white background), it will need the white background — but the image itself is clean line art on white, which will look good on the app's light surfaces. For dark mode, the `TheralinkLogo` component can be updated to invert or we can note this limitation.
+### File: `src/components/TheralinkLogo.tsx`
+- Add `mix-blend-mode: multiply` and `dark:mix-blend-mode: screen` styles to the `<img>` tag so the white background becomes invisible against any surface
 
-### 2. Update favicon in `index.html`
-- The favicon references already point to `/theralink-logo.png`, so replacing `public/theralink-logo.png` will automatically update the favicon
-- No HTML changes needed since `public/favicon.ico` was already deleted in the previous edit
+## 2. Move Feedback Button into Profile Page
 
-### 3. No component changes needed
-- `TheralinkLogo.tsx` already imports from `@/assets/theralink-logo.png`
-- All headers already use the `TheralinkLogo` component consistently
+Currently the `FeedbackButton` is rendered globally in `App.tsx` as a floating button on every page. We will:
 
-### Files affected
-- `src/assets/theralink-logo.png` (replaced with new two-hearts image)
-- `public/theralink-logo.png` (replaced with new two-hearts image for favicon)
+### File: `src/App.tsx`
+- Remove `<FeedbackButton />` from the layout and its import
+
+### File: `src/pages/Profile.tsx`
+- Add a new "Send Feedback" card section (alongside the existing "More Features" and "Account" cards)
+- Import the feedback dialog logic (reuse the existing `FeedbackButton` component but render it as a card button instead of a floating button)
+- Create a `FeedbackSection` inline or import a new component that shows a card with a "Send Feedback" button that opens the same dialog
+
+### File: `src/components/FeedbackButton.tsx`
+- Refactor to export two things:
+  - `FeedbackDialog` -- just the dialog part (type selector, textarea, submit)
+  - `FeedbackButton` -- the original floating button (kept for backward compatibility but no longer used in App.tsx)
+- Add a new exported `FeedbackCard` component that renders a Card with a button to open the dialog, suitable for embedding in the Profile page
 
