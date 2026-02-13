@@ -106,10 +106,22 @@ export function useSubscription() {
     try {
       setError(null);
       
+      // Refresh session to ensure we have a valid token
+      const { data: sessionData } = await supabase.auth.getSession();
+      const freshToken = sessionData?.session?.access_token;
+      if (!freshToken) {
+        setStatus({
+          subscribed: false, tier: 'free', subscriptionEnd: null, productId: null,
+          bonusDaysRemaining: 0, isOnTrial: false, trialDaysRemaining: 0, trialExpiresAt: null,
+        });
+        setLoading(false);
+        return;
+      }
+      
       // Check Stripe subscription
       const { data, error: fnError } = await supabase.functions.invoke('check-subscription', {
         headers: {
-          Authorization: `Bearer ${session.access_token}`,
+          Authorization: `Bearer ${freshToken}`,
         },
       });
 
