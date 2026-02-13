@@ -9,7 +9,7 @@ import { ThemeProvider } from "next-themes";
 import { OfflineIndicator } from "@/components/OfflineIndicator";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { SkipLink } from "@/components/SkipLink";
-import { FeedbackButton } from "@/components/FeedbackButton";
+
 
 // Lazy load pages for code splitting - reduces initial bundle size
 const Landing = lazy(() => import("./pages/Landing"));
@@ -57,7 +57,6 @@ const RootLayout = () => (
       <Toaster />
       <Sonner />
       <OfflineIndicator />
-      <FeedbackButton />
       <Suspense fallback={<PageLoader />}>
         <Outlet />
       </Suspense>
