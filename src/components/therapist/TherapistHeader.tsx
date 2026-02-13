@@ -11,7 +11,7 @@ export function TherapistHeader() {
         <div className="flex items-center gap-2 sm:gap-4 min-w-0">
           <Link to="/dashboard" className="flex items-center gap-2 shrink-0">
             <TheralinkLogo size="lg" />
-            <span className="text-base font-bold text-foreground hidden sm:inline">TheraLink</span>
+            <span className="text-base font-bold text-foreground hidden sm:inline">THERALINK</span>
           </Link>
           <Badge variant="secondary" className="bg-primary/10 text-primary text-xs sm:text-sm shrink-0">
             <span className="hidden sm:inline">Therapist Portal</span>
