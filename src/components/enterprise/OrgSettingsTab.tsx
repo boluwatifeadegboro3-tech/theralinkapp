@@ -79,18 +79,23 @@ export function OrgSettingsTab({ organization, isAdmin, onUpdate }: OrgSettingsT
 
       if (uploadError) throw uploadError;
 
-      // Get public URL
-      const { data: { publicUrl } } = supabase.storage
-        .from('organization-logos')
-        .getPublicUrl(filePath);
+      // Store the file path (not public URL since bucket is private)
+      const storedPath = filePath;
 
-      setLogoUrl(publicUrl);
-
-      // Update organization
+      // Update organization with the storage path
       const { error: updateError } = await supabase
         .from('organizations')
-        .update({ logo_url: publicUrl })
+        .update({ logo_url: storedPath })
         .eq('id', organization.id);
+
+      if (updateError) throw updateError;
+
+      // Generate a signed URL for display
+      const { data: signedData } = await supabase.storage
+        .from('organization-logos')
+        .createSignedUrl(storedPath, 3600);
+
+      setLogoUrl(signedData?.signedUrl || null);
 
       if (updateError) throw updateError;
 

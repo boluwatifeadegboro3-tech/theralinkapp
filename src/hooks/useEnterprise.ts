@@ -130,8 +130,19 @@ export function useEnterprise() {
       if (orgData) {
         // Parse settings from JSON
         const settings = typeof orgData.settings === 'object' ? orgData.settings : {};
+        
+        // Resolve logo_url to a signed URL if it's a storage path (not a full URL)
+        let resolvedLogoUrl = orgData.logo_url;
+        if (orgData.logo_url && !orgData.logo_url.startsWith('http')) {
+          const { data: signedData } = await supabase.storage
+            .from('organization-logos')
+            .createSignedUrl(orgData.logo_url, 3600);
+          resolvedLogoUrl = signedData?.signedUrl || null;
+        }
+        
         setOrganization({
           ...orgData,
+          logo_url: resolvedLogoUrl,
           settings: settings as Organization['settings'],
         });
       }
