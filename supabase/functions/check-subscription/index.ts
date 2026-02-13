@@ -46,6 +46,10 @@ serve(async (req) => {
       { global: { headers: { Authorization: authHeader } } }
     );
     
+    const { data: claimsData, error: claimsError } = await supabaseClient.auth.getClaims(token);
+    if (claimsError || !claimsData?.claims) throw new Error(`Authentication error: ${claimsError?.message || 'Invalid token'}`);
+    
+    const userId = claimsData.claims.sub;
     const { data: userData, error: userError } = await supabaseClient.auth.getUser(token);
     if (userError) throw new Error(`Authentication error: ${userError.message}`);
     const user = userData.user;
