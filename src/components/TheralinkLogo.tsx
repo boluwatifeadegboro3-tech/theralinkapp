@@ -7,11 +7,11 @@ interface TheralinkLogoProps {
 
 export function TheralinkLogo({ size = "md", className = "" }: TheralinkLogoProps) {
   const sizeClasses = {
-    sm: "h-8 w-auto",
-    md: "h-12 w-auto",
-    lg: "h-14 w-auto",
-    xl: "h-18 w-auto",
-    "2xl": "h-24 w-auto"
+    sm: "h-10 w-auto",
+    md: "h-14 w-auto",
+    lg: "h-18 w-auto",
+    xl: "h-24 w-auto",
+    "2xl": "h-32 w-auto"
   };
 
   return (
