@@ -434,6 +434,7 @@ export type Database = {
           circle_id: string
           id: string
           joined_at: string | null
+          last_session_reminder: string | null
           status: Database["public"]["Enums"]["circle_member_status"] | null
           user_id: string
         }
@@ -441,6 +442,7 @@ export type Database = {
           circle_id: string
           id?: string
           joined_at?: string | null
+          last_session_reminder?: string | null
           status?: Database["public"]["Enums"]["circle_member_status"] | null
           user_id: string
         }
@@ -448,6 +450,7 @@ export type Database = {
           circle_id?: string
           id?: string
           joined_at?: string | null
+          last_session_reminder?: string | null
           status?: Database["public"]["Enums"]["circle_member_status"] | null
           user_id?: string
         }
@@ -1556,6 +1559,7 @@ export type Database = {
           last_assessment_reminder: string | null
           last_quote_notification: string | null
           last_reengagement_email: string | null
+          last_streak_reminder: string | null
           nickname: string | null
           onboarding_completed: boolean | null
           onboarding_goals: string[] | null
@@ -1590,6 +1594,7 @@ export type Database = {
           last_assessment_reminder?: string | null
           last_quote_notification?: string | null
           last_reengagement_email?: string | null
+          last_streak_reminder?: string | null
           nickname?: string | null
           onboarding_completed?: boolean | null
           onboarding_goals?: string[] | null
@@ -1624,6 +1629,7 @@ export type Database = {
           last_assessment_reminder?: string | null
           last_quote_notification?: string | null
           last_reengagement_email?: string | null
+          last_streak_reminder?: string | null
           nickname?: string | null
           onboarding_completed?: boolean | null
           onboarding_goals?: string[] | null
