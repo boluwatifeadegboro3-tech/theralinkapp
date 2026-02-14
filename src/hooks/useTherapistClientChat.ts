@@ -95,7 +95,7 @@ export function useTherapistClientChat({ therapistClientId }: UseTherapistClient
     };
   }, [therapistClientId, fetchMessages]);
 
-  // Send a message
+  // Send a message and trigger push notification to the other party
   const sendMessage = useCallback(
     async (content: string) => {
       if (!user || !therapistClientId || !content.trim()) return;
@@ -111,6 +111,38 @@ export function useTherapistClientChat({ therapistClientId }: UseTherapistClient
           });
 
         if (error) throw error;
+
+        // Send push notification to the other party (fire-and-forget)
+        try {
+          // Look up the therapist_clients record to find the recipient
+          const { data: tc } = await supabase
+            .from('therapist_clients')
+            .select('therapist_user_id, client_user_id')
+            .eq('id', therapistClientId)
+            .single();
+
+          if (tc) {
+            const recipientId = tc.therapist_user_id === user.id
+              ? tc.client_user_id
+              : tc.therapist_user_id;
+
+            const { data: sessionData } = await supabase.auth.getSession();
+            const token = sessionData?.session?.access_token;
+
+            if (token && recipientId) {
+              supabase.functions.invoke('send-therapist-reply-push', {
+                body: {
+                  user_id: recipientId,
+                  title: '💬 New Message',
+                  body: 'You have a new message. Tap to read.',
+                  url: '/dashboard',
+                },
+              }).catch(() => { /* ignore push errors */ });
+            }
+          }
+        } catch {
+          // Push notification is best-effort, don't fail the message send
+        }
       } catch (err) {
         console.error('Error sending message:', err);
         toast({

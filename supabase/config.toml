@@ -55,8 +55,6 @@ verify_jwt = false
 verify_jwt = false
 
 [functions.send-daily-quote]
-
-[functions.send-daily-quote]
 verify_jwt = false
 
 [functions.delete-user-account]
@@ -69,4 +67,13 @@ verify_jwt = false
 verify_jwt = false
 
 [functions.send-wellness-nudge]
+verify_jwt = false
+
+[functions.send-therapist-reply-push]
+verify_jwt = false
+
+[functions.send-streak-reminder]
+verify_jwt = false
+
+[functions.send-circle-session-reminder]
 verify_jwt = false

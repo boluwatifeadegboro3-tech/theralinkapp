@@ -1,36 +1,124 @@
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
+import { encode as base64UrlEncode } from "https://deno.land/std@0.168.0/encoding/base64url.ts";
 
 const corsHeaders = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
 
-interface PushSubscription {
-  user_id: string;
-  endpoint: string;
-  p256dh: string;
-  auth: string;
+// --- Web Push helpers ---
+
+async function importVapidKeys(publicKeyB64: string, privateKeyB64: string) {
+  const padding = '='.repeat((4 - (publicKeyB64.length % 4)) % 4);
+  const b64 = (publicKeyB64 + padding).replace(/-/g, '+').replace(/_/g, '/');
+  const rawPublic = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+
+  const privateKey = await crypto.subtle.importKey(
+    "jwk",
+    {
+      kty: "EC", crv: "P-256",
+      x: base64UrlEncode(rawPublic.slice(1, 33)),
+      y: base64UrlEncode(rawPublic.slice(33, 65)),
+      d: privateKeyB64,
+    },
+    { name: "ECDSA", namedCurve: "P-256" },
+    false,
+    ["sign"]
+  );
+
+  return { privateKey, publicKeyRaw: rawPublic };
 }
 
-Deno.serve(async (req) => {
-  // Handle CORS
-  if (req.method === 'OPTIONS') {
+async function createVapidAuthHeader(
+  endpoint: string,
+  subject: string,
+  publicKeyRaw: Uint8Array,
+  privateKey: CryptoKey,
+) {
+  const audience = new URL(endpoint).origin;
+  const now = Math.floor(Date.now() / 1000);
+
+  const header = { typ: "JWT", alg: "ES256" };
+  const payload = { aud: audience, exp: now + 12 * 3600, sub: subject };
+
+  const encoder = new TextEncoder();
+  const headerB64 = base64UrlEncode(encoder.encode(JSON.stringify(header)));
+  const payloadB64 = base64UrlEncode(encoder.encode(JSON.stringify(payload)));
+  const unsignedToken = `${headerB64}.${payloadB64}`;
+
+  const signature = await crypto.subtle.sign(
+    { name: "ECDSA", hash: "SHA-256" },
+    privateKey,
+    encoder.encode(unsignedToken),
+  );
+
+  const sigBytes = new Uint8Array(signature);
+  let r: Uint8Array, s: Uint8Array;
+
+  if (sigBytes.length === 64) {
+    r = sigBytes.slice(0, 32);
+    s = sigBytes.slice(32, 64);
+  } else {
+    const rLen = sigBytes[3];
+    const rStart = 4;
+    const rBytes = sigBytes.slice(rStart, rStart + rLen);
+    const sLen = sigBytes[rStart + rLen + 1];
+    const sBytes = sigBytes.slice(rStart + rLen + 2, rStart + rLen + 2 + sLen);
+    r = rBytes.length > 32 ? rBytes.slice(rBytes.length - 32) : new Uint8Array([...new Array(32 - rBytes.length).fill(0), ...rBytes]);
+    s = sBytes.length > 32 ? sBytes.slice(sBytes.length - 32) : new Uint8Array([...new Array(32 - sBytes.length).fill(0), ...sBytes]);
+  }
+
+  const rawSig = new Uint8Array(64);
+  rawSig.set(r, 0);
+  rawSig.set(s, 32);
+
+  const jwt = `${unsignedToken}.${base64UrlEncode(rawSig)}`;
+  const vapidKey = base64UrlEncode(publicKeyRaw);
+
+  return { authorization: `vapid t=${jwt}, k=${vapidKey}` };
+}
+
+async function sendPushNotification(
+  subscription: { endpoint: string; p256dh: string; auth: string },
+  payload: object,
+  vapidSubject: string,
+  publicKeyRaw: Uint8Array,
+  privateKey: CryptoKey,
+): Promise<{ success: boolean; status: number }> {
+  const { authorization } = await createVapidAuthHeader(
+    subscription.endpoint, vapidSubject, publicKeyRaw, privateKey
+  );
+
+  const response = await fetch(subscription.endpoint, {
+    method: "POST",
+    headers: {
+      "Authorization": authorization,
+      "Content-Type": "application/json",
+      "TTL": "86400",
+    },
+    body: JSON.stringify(payload),
+  });
+
+  return { success: response.ok, status: response.status };
+}
+
+serve(async (req) => {
+  if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
 
   try {
-    const supabase = createClient(
-      Deno.env.get('SUPABASE_URL') ?? '',
-      Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? ''
-    );
+    const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
+    const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+    const vapidPublicKey = Deno.env.get("VAPID_PUBLIC_KEY")!;
+    const vapidPrivateKey = Deno.env.get("VAPID_PRIVATE_KEY")!;
+    const vapidSubject = Deno.env.get("VAPID_SUBJECT") || "mailto:support@theralinkapp.lovable.app";
 
-    console.log('Starting assessment reminder check...');
+    const supabase = createClient(supabaseUrl, supabaseKey);
+    const { privateKey, publicKeyRaw } = await importVapidKeys(vapidPublicKey, vapidPrivateKey);
 
-    // Find users who:
-    // 1. Have assessment_reminder_enabled = true
-    // 2. Have completed at least one assessment
-    // 3. Haven't had a reminder in the last 7 days
-    // 4. Haven't completed an assessment in the last 14 days
+    console.log("Starting assessment reminder check...");
 
     const twoWeeksAgo = new Date();
     twoWeeksAgo.setDate(twoWeeksAgo.getDate() - 14);
@@ -38,28 +126,26 @@ Deno.serve(async (req) => {
     const oneWeekAgo = new Date();
     oneWeekAgo.setDate(oneWeekAgo.getDate() - 7);
 
-    // Get users with reminders enabled
+    // Get users with assessment reminders enabled
     const { data: profiles, error: profilesError } = await supabase
       .from('profiles')
       .select('id, nickname, assessment_reminder_enabled, last_assessment_reminder')
       .eq('assessment_reminder_enabled', true);
 
-    if (profilesError) {
-      throw profilesError;
-    }
+    if (profilesError) throw profilesError;
 
     console.log(`Found ${profiles?.length || 0} profiles with reminders enabled`);
 
     const usersToRemind: string[] = [];
 
     for (const profile of profiles || []) {
-      // Skip if reminded recently
-      if (profile.last_assessment_reminder && 
+      // Skip if reminded recently (within 7 days)
+      if (profile.last_assessment_reminder &&
           new Date(profile.last_assessment_reminder) > oneWeekAgo) {
         continue;
       }
 
-      // Check for recent assessments
+      // Check for recent assessments (within 14 days)
       const { data: recentAssessments } = await supabase
         .from('clinical_assessments')
         .select('id')
@@ -67,7 +153,6 @@ Deno.serve(async (req) => {
         .gte('created_at', twoWeeksAgo.toISOString())
         .limit(1);
 
-      // If no recent assessment, they need a reminder
       if (!recentAssessments || recentAssessments.length === 0) {
         // Verify they have at least one historical assessment
         const { data: anyAssessment } = await supabase
@@ -84,45 +169,70 @@ Deno.serve(async (req) => {
 
     console.log(`${usersToRemind.length} users need assessment reminders`);
 
-    // Get push subscriptions for these users
-    const { data: subscriptions } = await supabase
-      .from('push_subscriptions')
-      .select('user_id, endpoint, p256dh, auth')
-      .in('user_id', usersToRemind);
+    let pushCount = 0;
+    let staleCount = 0;
 
-    // Update last_assessment_reminder for all reminded users
     if (usersToRemind.length > 0) {
+      // Get push subscriptions for these users
+      const { data: subscriptions } = await supabase
+        .from('push_subscriptions')
+        .select('id, user_id, endpoint, p256dh, auth')
+        .in('user_id', usersToRemind);
+
+      for (const sub of subscriptions || []) {
+        try {
+          const result = await sendPushNotification(
+            { endpoint: sub.endpoint, p256dh: sub.p256dh, auth: sub.auth },
+            {
+              title: "📋 Time for Your Check-In",
+              body: "Time for your bi-weekly check-in. Track your progress.",
+              icon: "/favicon.ico",
+              tag: "assessment-reminder",
+              url: "/assessments",
+            },
+            vapidSubject,
+            publicKeyRaw,
+            privateKey,
+          );
+
+          if (result.success) {
+            pushCount++;
+          } else if (result.status === 404 || result.status === 410) {
+            console.log(`Removing stale subscription ${sub.id}`);
+            await supabase.from('push_subscriptions').delete().eq('id', sub.id);
+            staleCount++;
+          } else {
+            console.error(`Push failed for sub ${sub.id}: status ${result.status}`);
+          }
+        } catch (pushErr) {
+          console.error(`Push error for sub ${sub.id}:`, pushErr);
+        }
+      }
+
+      // Update last_assessment_reminder for all reminded users
       await supabase
         .from('profiles')
         .update({ last_assessment_reminder: new Date().toISOString() })
         .in('id', usersToRemind);
     }
 
-    // Note: Actual push notification sending would require web-push library
-    // and proper VAPID keys configuration. For now, we just log and update the database.
-    console.log(`Would send push notifications to ${subscriptions?.length || 0} subscriptions`);
+    console.log(`Assessment reminder complete. Users: ${usersToRemind.length}, Push: ${pushCount}, Stale: ${staleCount}`);
 
     return new Response(
       JSON.stringify({
         success: true,
         usersReminded: usersToRemind.length,
-        subscriptionsFound: subscriptions?.length || 0,
+        pushSent: pushCount,
+        staleRemoved: staleCount,
       }),
-      { 
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        status: 200 
-      }
+      { headers: { ...corsHeaders, "Content-Type": "application/json" } }
     );
-
   } catch (error: unknown) {
-    const errorMessage = error instanceof Error ? error.message : 'Unknown error';
-    console.error('Error in assessment reminder:', error);
+    const errorMessage = error instanceof Error ? error.message : "Unknown error";
+    console.error("Error in assessment reminder:", error);
     return new Response(
       JSON.stringify({ error: errorMessage }),
-      {
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        status: 500 
-      }
+      { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
     );
   }
 });
