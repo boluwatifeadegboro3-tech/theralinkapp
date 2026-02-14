@@ -69,7 +69,7 @@ export default function Profile() {
   const [loading, setLoading] = useState(false);
   const [hasChanges, setHasChanges] = useState(false);
 
-  const { user, profile, userRole, refreshProfile, loading: authLoading } = useAuth();
+  const { user, profile, userRole, refreshProfile, loading: authLoading, signOut } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
 
@@ -214,7 +214,7 @@ export default function Profile() {
               size="sm" 
               className="h-8 px-2 sm:px-3 text-destructive hover:text-destructive hover:bg-destructive/10"
               onClick={async () => {
-                await supabase.auth.signOut();
+                await signOut();
                 navigate('/auth');
               }}
             >
@@ -385,7 +385,7 @@ export default function Profile() {
                 variant="outline" 
                 className="w-full justify-start text-destructive hover:text-destructive hover:bg-destructive/10"
                 onClick={async () => {
-                  await supabase.auth.signOut();
+                  await signOut();
                   navigate('/auth');
                 }}
               >

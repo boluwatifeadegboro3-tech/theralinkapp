@@ -59,8 +59,8 @@ export function SubscriptionCard({ compact = false }: SubscriptionCardProps) {
     );
   }
 
-  // If user is premium, show status card
-  if (isPremium) {
+  // If user has an active Stripe subscription, show manage option
+  if (isPremium && tier !== 'free' && subscriptionEnd) {
     return (
       <Card className="border-primary/50 bg-gradient-to-br from-primary/5 to-accent/5">
         <CardHeader className="pb-3">

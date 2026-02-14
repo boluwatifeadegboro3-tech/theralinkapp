@@ -279,7 +279,7 @@ export function useSubscription() {
     createCheckout,
     openCustomerPortal,
     // Premium access: admins, moderators, org members with valid license, or paid subscribers
-    isPremium: isAdmin || isModerator || isOrgMember || status.tier === 'premium' || status.tier === 'premium_annual' || status.bonusDaysRemaining > 0,
+    isPremium: isAdmin || isModerator || isOrgMember || status.subscribed || status.tier === 'premium' || status.tier === 'premium_annual' || status.bonusDaysRemaining > 0,
     isAdmin,
     isModerator,
     isOrgMember,
