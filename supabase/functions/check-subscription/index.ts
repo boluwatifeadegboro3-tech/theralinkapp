@@ -51,9 +51,16 @@ serve(async (req) => {
     
     const { data: { user }, error: userError } = await supabaseClient.auth.getUser(token);
     if (userError || !user) {
-      logStep("Auth failed", { error: userError?.message });
-      return new Response(JSON.stringify({ error: "Unauthorized" }), {
-        status: 401,
+      logStep("Auth failed - returning free tier", { error: userError?.message });
+      // Return unsubscribed state instead of 401 to prevent blank screens
+      // when cached client tokens reference invalidated sessions
+      return new Response(JSON.stringify({ 
+        subscribed: false,
+        tier: "free",
+        subscription_end: null,
+        product_id: null
+      }), {
+        status: 200,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
