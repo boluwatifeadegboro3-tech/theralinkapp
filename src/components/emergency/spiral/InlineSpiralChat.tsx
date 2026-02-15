@@ -14,8 +14,15 @@ interface InlineSpiralChatProps {
 
 export function InlineSpiralChat({ onBack, onComplete }: InlineSpiralChatProps) {
   const { user } = useAuth();
+  const greetings = [
+    "What's going on? Talk to me.",
+    "Hey — I'm listening. What's happening right now?",
+    "I'm here. No rush. What's weighing on you?",
+    "Okay, let's figure this out together. What's up?",
+    "Take a second. Then tell me what's on your mind.",
+  ];
   const [messages, setMessages] = useState<ChatMessage[]>([
-    { role: 'assistant', content: "Hey, I'm Thera. I'm here with you. Take your time - what's on your mind?" }
+    { role: 'assistant', content: greetings[Math.floor(Math.random() * greetings.length)] }
   ]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
