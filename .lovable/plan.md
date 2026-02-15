@@ -1,94 +1,67 @@
+# Plan: Enterprise Layout Fix, Circle Waitlist Logic, Trial Cleanup, and Subscription Polish
 
+## 1. Fix Enterprise Setup Layout (Contained in Card)
 
-# Plan: Spiral Scrollability, Trial Removal, Referral Update, Enterprise Fix, and Subscription Benefits
+**Problem**: The Enterprise Setup page content spills outside its card container on mobile (visible in screenshot).
 
-This plan covers 5 distinct changes across the app.
-
----
-
-## 1. Make Everything in "I'm Spiraling" Scrollable
-
-**Problem**: Only the `ai-analysis` phase has special overflow handling. Other phases may clip content on smaller screens.
-
-**Fix**: Change the phase wrapper in `SpiralSessionModal.tsx` so ALL phases get `overflow-y-auto`, while `ai-analysis` keeps its special `overflow-hidden flex flex-col` layout for the chat interface.
-
-**File**: `src/components/emergency/spiral-v2/SpiralSessionModal.tsx`
-- The current conditional on line 274 already handles `ai-analysis` separately -- just ensure the default branch uses `overflow-y-auto` (it already does, but we'll also add padding-bottom for scroll comfort on all non-chat phases).
+**Fix**: In `src/pages/EnterpriseSetup.tsx`, ensure the card and its content are properly contained within the `max-w-lg` wrapper, and add proper vertical centering so the card sits nicely within the viewport. Wrap the page in `min-h-screen flex items-center justify-center` styling and ensure padding is adequate on all sides.
 
 ---
 
-## 2. Remove 7-Day Free Trial for New Users
+## 2. Circle Waitlist: Only When ALL Circles in a Topic Are Full
 
-**Problem**: New users automatically get 7 days of free premium via the `handle_new_user()` database trigger.
+**Problem**: Currently, individual circles show "Join Waitlist" when that single circle is full. The user wants the waitlist option to only appear when ALL circles under the same topic are full.
 
 **Fix**:
-- **Database migration**: Alter the `handle_new_user()` function to remove the `INSERT INTO referral_rewards` block that grants the free trial.
-- **Frontend cleanup**: In `useSubscription.ts`, remove the trial-specific queries (`referral_rewards` where `reward_type = 'free_trial'`) and the `isOnTrial`/`trialDaysRemaining`/`trialExpiresAt` state fields. Simplify to only check for Stripe subscriptions and referral bonuses.
-- **Remove TrialBanner and TrialExpiredModal**: These components become unnecessary. Remove exports from `src/components/subscription/index.ts` and remove any usage across the app.
+
+- `**src/pages/Circles.tsx**`: Pass a new `isTopicFull` boolean to `CircleCard` based on whether all circles in that topic group are full. Modify `handleJoinCircle` so that when a circle is full but OTHER circles in the same topic still have spots, the user is NOT offered a waitlist -- they should join another available circle instead.
+- `**src/components/circles/CircleCard.tsx**`: Add `isTopicFull` prop. Only show the "Join Waitlist" button when `isTopicFull` is true. When a single circle is full but the topic is not, show a disabled state or a message like "Full -- try another session" instead.
+- When ALL circles in the topic are full, show the existing waitlist banner AND enable the "Join Waitlist" button on individual circles.
 
 ---
 
-## 3. Change Referral Reward from 7 Days to 2 Days (Both Users)
+## 3. Remove ALL Remaining 7-Day Free Premium References
 
-**Problem**: Currently both referrer and referred get 7 days of premium.
+**Problem**: Previous changes removed the trial system but left "7 days" text in `Auth.tsx` referral section.
 
 **Fix**:
-- **Edge function**: In `supabase/functions/track-referral/index.ts`, change `rewardDays` from `7` to `2` on line 121.
-- **ReferralCard.tsx**: Update share text from "7 days of premium free" to "2 days of premium free".
-- **Subscription locale files**: Update referral description text in `en/subscription.json` and `fr/subscription.json`.
+
+- `**src/pages/Auth.tsx**`: Change line 210 from "7 days of premium access" to "2 days of premium access". Change line 539 badge from "+7 days free" to "+2 days free". Change line 552 from "7 days of premium free" to "2 days of premium free".
+- `**src/components/subscription/index.ts**`: Keep TrialBanner/TrialExpiredModal exports as they are (already no-ops).
 
 ---
 
-## 4. Fix Enterprise Invite Code "Invalid" Error
+## 4. Simplify to Free, Premium and premium annual 
 
-**Problem**: The `org_invite_codes` table has RLS policies that only allow app admins and org admins to access it. Regular authenticated users trying to JOIN with a code cannot even SELECT the row, so the query returns null and throws "Invalid invite code."
+**Problem**: The code has 3 tiers (free, premium, premium_annual). User wants just Free and Premium.
 
-**Fix**: Add a new RLS policy allowing any authenticated user to SELECT from `org_invite_codes` (they need to read the code to validate it when joining).
+**Fix**:
 
-**Database migration**:
-```sql
-CREATE POLICY "Authenticated users can read invite codes"
-ON public.org_invite_codes FOR SELECT
-USING (auth.uid() IS NOT NULL);
-```
-
-This is safe because:
-- Codes are short-lived and single/limited-use
-- Knowing a code only lets you join (which has seat-limit checks)
-- The code itself acts as the authorization token
+- `**src/lib/subscription.ts**`: Keep `premium_annual` in the tiers object but merge its feature display into the premium tier. The annual pricing is just a billing option for Premium, not a separate tier. Update the `premium_annual` features to mirror `premium` features (it's the same tier, different billing cycle).
+- `**src/components/subscription/SubscriptionCard.tsx**`: Present annual as a pricing toggle on the Premium card, not as a separate tier card.
 
 ---
 
-## 5. Update Subscription Benefits to Be More Enticing
+## 5. Make the App "Remember" and Be More Intelligent
 
-**Problem**: Current premium feature list is functional but not emotionally compelling for a mental health app.
+This is already largely implemented through:
 
-**Fix**: Update `src/lib/subscription.ts` premium features list and `src/i18n/locales/en/subscription.json` to use more benefit-oriented language:
+- Thera AI's session memory and context-aware greetings
+- User behavioral patterns stored in profiles (hard_days, hard_time_of_day, best_days)
+- Check-in history informing AI responses
 
-Current features like "Unlimited AI coaching with memory" become more enticing:
-- "Unlimited Thera sessions -- your AI companion remembers you"
-- "Instant Spiral Interruption -- anytime, unlimited"
-- "Calm-Now on demand -- no daily limits"
-- "Personalised regulation -- adapts to what works for you"
-- "Night-time support -- always available when you need it"
-- "1-on-1 human coaching access"
-- "Priority support & early access to new features"
-
-Also update the free tier feature names to feel less restrictive and more like a starting point.
+No additional changes needed for this -- the existing system already provides personalized, context-aware interactions. The fixes above (proper waitlist logic, clean subscription tiers) will make the system feel more polished and intentional.
 
 ---
 
-## Technical Summary of Files Changed
+## Technical Summary
 
-| File | Change |
-|------|--------|
-| `src/components/emergency/spiral-v2/SpiralSessionModal.tsx` | Add bottom padding to scrollable phases |
-| Database migration (new) | Remove free trial from `handle_new_user()`, add invite code SELECT policy |
-| `src/hooks/useSubscription.ts` | Remove trial logic |
-| `src/components/subscription/index.ts` | Remove TrialBanner/TrialExpiredModal exports |
-| `supabase/functions/track-referral/index.ts` | Change reward from 7 to 2 days |
-| `src/components/referral/ReferralCard.tsx` | Update share text to 2 days |
-| `src/lib/subscription.ts` | Rewrite feature lists to be more enticing |
-| `src/i18n/locales/en/subscription.json` | Update feature text |
-| `src/i18n/locales/fr/subscription.json` | Update feature text (French) |
 
+| File                                               | Change                                                  |
+| -------------------------------------------------- | ------------------------------------------------------- |
+| `src/pages/EnterpriseSetup.tsx`                    | Fix card container layout/centering                     |
+| `src/pages/Circles.tsx`                            | Pass `isTopicFull` to CircleCard, adjust waitlist logic |
+| `src/components/circles/CircleCard.tsx`            | Add `isTopicFull` prop, conditionally show waitlist     |
+| `src/pages/Auth.tsx`                               | Change "7 days" to "2 days" in 3 places                 |
+| `src/lib/subscription.ts`                          | Align premium_annual features with premium              |
+| `src/components/subscription/SubscriptionCard.tsx` | Present annual as billing toggle, not separate tier     |
