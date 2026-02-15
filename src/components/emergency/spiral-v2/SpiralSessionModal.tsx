@@ -271,7 +271,7 @@ export function SpiralSessionModal({ open, onOpenChange }: SpiralSessionModalPro
             </div>
           )}
 
-          <div className="flex-1 overflow-y-auto">
+          <div className={`flex-1 ${phase === 'ai-analysis' ? 'overflow-hidden flex flex-col' : 'overflow-y-auto'}`}>
             {renderPhase()}
           </div>
         </div>
