@@ -36,6 +36,7 @@ export function SpiralSessionModal({ open, onOpenChange }: SpiralSessionModalPro
   const sessionRef = useRef<SpiralSessionData>({
     startedAt: Date.now(),
     situationType: null,
+    customSituation: null,
     thoughtDump: null,
     sharedWithThera: false,
     selectedAction: null,
@@ -64,6 +65,7 @@ export function SpiralSessionModal({ open, onOpenChange }: SpiralSessionModalPro
       sessionRef.current = {
         startedAt: Date.now(),
         situationType: null,
+        customSituation: null,
         thoughtDump: null,
         sharedWithThera: false,
         selectedAction: null,
@@ -81,8 +83,9 @@ export function SpiralSessionModal({ open, onOpenChange }: SpiralSessionModalPro
     setCanClose(true);
   }, []);
 
-  const handleSituationSelect = useCallback((situation: SituationType) => {
+  const handleSituationSelect = useCallback((situation: SituationType, customDescription?: string) => {
     sessionRef.current.situationType = situation;
+    sessionRef.current.customSituation = customDescription || null;
     if (situation === 'suicidal') {
       setPhase('crisis');
     } else {
