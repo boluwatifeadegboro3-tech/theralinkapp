@@ -53,7 +53,7 @@ export function DumpPhase({ onComplete }: DumpPhaseProps) {
         animate={{ opacity: 1 }}
         className="text-xl text-foreground font-light mb-2"
       >
-        Get it out of your head.
+        Write down what happened.
       </motion.p>
 
       <motion.p
@@ -62,7 +62,7 @@ export function DumpPhase({ onComplete }: DumpPhaseProps) {
         transition={{ delay: 0.3 }}
         className="text-sm text-muted-foreground mb-6"
       >
-        Write whatever is in your mind. No one reads this but you.
+        Get it out of your head. Keep it private, or share it with Thera to talk through.
       </motion.p>
 
       <div className="flex-1 relative">
