@@ -147,7 +147,7 @@ export function OrgBillingTab({ license, isAdmin, organizationId }: OrgBillingTa
                 Seat Usage
               </span>
               <span className="font-medium">
-                {license.used_seats} / {license.seat_count}
+                {license.used_seats} / {license.seat_count} (admin excluded)
               </span>
             </div>
             <Progress value={seatUsagePercent} className="h-2" />

@@ -108,7 +108,7 @@ serve(async (req) => {
       .insert({
         organization_id: orgData.id,
         seat_count: seatCountNum,
-        used_seats: 1,
+        used_seats: 0,
         license_type: 'admin_free',
         billing_period: 'free',
         expires_at: expiresAt.toISOString(),
