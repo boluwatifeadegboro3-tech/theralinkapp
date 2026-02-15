@@ -119,6 +119,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
+  // Periodic role refresh to catch admin demotions within ~60 seconds
+  useEffect(() => {
+    if (!user) return;
+    const interval = setInterval(() => {
+      fetchProfile(user.id);
+    }, 60000);
+    return () => clearInterval(interval);
+  }, [user]);
+
   const signUp = async (email: string, password: string) => {
     const redirectUrl = `${window.location.origin}/`;
     

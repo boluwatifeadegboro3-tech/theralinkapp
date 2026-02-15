@@ -2,20 +2,22 @@
 export const SUBSCRIPTION_TIERS = {
   free: {
     name: 'Free',
-    dailyAIChatLimit: 1,
-    dailySpiralLimit: 2,
+    dailyAIChatLimit: 3,
+    dailySpiralLimit: 1,
     dailyCalmNowLimit: 2,
     features: [
-      '1 AI check-in/day',
+      '3 AI check-ins/day',
       'Basic grounding exercises',
       'Breath pacing',
       'Read-only support content',
-      'Limited Spiral Interruption (2/day)',
+      'Limited Spiral Interruption (1/day)',
       'Limited Calm-Now (2/day)',
     ],
     lockedFeatures: [
       'Unlimited AI with memory',
       'Full Spiral Interruption',
+      'Guided Tracks',
+      'Peer Circles',
       'Personalized regulation',
       'Context-aware responses',
       'Night-time mode',

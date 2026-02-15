@@ -20,6 +20,7 @@ interface Circle {
   topic: string;
   day_of_week: number | null;
   start_time: string | null;
+  circle_label: string | null;
 }
 
 interface Therapist {
@@ -97,7 +98,7 @@ export function ModeratorAssignmentsTab() {
     // Fetch circles
     const { data: circlesData } = await supabase
       .from('circles')
-      .select('id, title, topic, day_of_week, start_time')
+      .select('id, title, topic, day_of_week, start_time, circle_label')
       .order('title');
     if (circlesData) setCircles(circlesData);
     
@@ -461,7 +462,7 @@ export function ModeratorAssignmentsTab() {
                     <SelectContent>
                       {availableCircles.map(circle => (
                         <SelectItem key={circle.id} value={circle.id}>
-                          {circle.title} - {getDayName(circle.day_of_week)}
+                          {circle.circle_label ? `[${circle.circle_label}] ` : ''}{circle.title} - {getDayName(circle.day_of_week)}
                         </SelectItem>
                       ))}
                     </SelectContent>
@@ -568,7 +569,7 @@ export function ModeratorAssignmentsTab() {
                       <TableRow key={assignment.id}>
                         <TableCell>
                           <div>
-                            <p className="font-medium">{assignment.circle?.title || 'Unknown'}</p>
+                            <p className="font-medium">{assignment.circle?.circle_label ? `[${assignment.circle.circle_label}] ` : ''}{assignment.circle?.title || 'Unknown'}</p>
                             <p className="text-sm text-muted-foreground">
                               {getDayName(assignment.circle?.day_of_week ?? null)}
                             </p>
@@ -655,7 +656,7 @@ export function ModeratorAssignmentsTab() {
                         <TableCell>
                           {format(new Date(session.session_date), 'MMM d, yyyy')}
                         </TableCell>
-                        <TableCell>{session.circle?.title || 'Unknown'}</TableCell>
+                        <TableCell>{session.circle?.circle_label ? `[${session.circle.circle_label}] ` : ''}{session.circle?.title || 'Unknown'}</TableCell>
                         <TableCell>
                           {session.therapist?.nickname || session.therapist?.email || 'Unknown'}
                         </TableCell>
