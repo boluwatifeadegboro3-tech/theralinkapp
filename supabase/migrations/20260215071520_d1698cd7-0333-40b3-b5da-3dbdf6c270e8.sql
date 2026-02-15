@@ -1,0 +1,1 @@
+ALTER TABLE spiral_sessions ADD COLUMN situation_type text;

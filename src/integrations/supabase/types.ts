@@ -2016,6 +2016,7 @@ export type Database = {
           id: string
           looped_back: boolean | null
           selected_action: string | null
+          situation_type: string | null
           started_at: string
           state_stabilised: boolean | null
           thought_dump: string | null
@@ -2030,6 +2031,7 @@ export type Database = {
           id?: string
           looped_back?: boolean | null
           selected_action?: string | null
+          situation_type?: string | null
           started_at?: string
           state_stabilised?: boolean | null
           thought_dump?: string | null
@@ -2044,6 +2046,7 @@ export type Database = {
           id?: string
           looped_back?: boolean | null
           selected_action?: string | null
+          situation_type?: string | null
           started_at?: string
           state_stabilised?: boolean | null
           thought_dump?: string | null
