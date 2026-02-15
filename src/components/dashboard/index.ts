@@ -33,3 +33,4 @@ export { DashboardMainGrid } from './DashboardMainGrid';
 export { QuickActionHub } from './QuickActionHub';
 export { FirstVisitWalkthrough } from './FirstVisitWalkthrough';
 export { CheckInStreak } from './CheckInStreak';
+export { SpiralHistoryCard } from './SpiralHistoryCard';

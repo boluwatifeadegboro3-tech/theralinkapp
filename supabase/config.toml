@@ -77,3 +77,6 @@ verify_jwt = false
 
 [functions.send-circle-session-reminder]
 verify_jwt = false
+
+[functions.schedule-spiral-followup]
+verify_jwt = false

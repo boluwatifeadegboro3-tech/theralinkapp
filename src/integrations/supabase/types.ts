@@ -2007,6 +2007,47 @@ export type Database = {
         }
         Relationships: []
       }
+      spiral_followups: {
+        Row: {
+          created_at: string | null
+          id: string
+          notify_at: string
+          responded_at: string | null
+          response: string | null
+          spiral_session_id: string | null
+          status: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          id?: string
+          notify_at: string
+          responded_at?: string | null
+          response?: string | null
+          spiral_session_id?: string | null
+          status?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          notify_at?: string
+          responded_at?: string | null
+          response?: string | null
+          spiral_session_id?: string | null
+          status?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "spiral_followups_spiral_session_id_fkey"
+            columns: ["spiral_session_id"]
+            isOneToOne: false
+            referencedRelation: "spiral_sessions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       spiral_sessions: {
         Row: {
           completed_at: string | null
@@ -2015,6 +2056,8 @@ export type Database = {
           duration_seconds: number | null
           id: string
           looped_back: boolean | null
+          reflection_learning: string | null
+          reflection_most_helpful: string | null
           selected_action: string | null
           situation_type: string | null
           started_at: string
@@ -2030,6 +2073,8 @@ export type Database = {
           duration_seconds?: number | null
           id?: string
           looped_back?: boolean | null
+          reflection_learning?: string | null
+          reflection_most_helpful?: string | null
           selected_action?: string | null
           situation_type?: string | null
           started_at?: string
@@ -2045,6 +2090,8 @@ export type Database = {
           duration_seconds?: number | null
           id?: string
           looped_back?: boolean | null
+          reflection_learning?: string | null
+          reflection_most_helpful?: string | null
           selected_action?: string | null
           situation_type?: string | null
           started_at?: string

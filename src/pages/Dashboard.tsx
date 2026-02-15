@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { PageErrorBoundary } from '@/components/PageErrorBoundary';
 import { useNavigate, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -25,6 +25,7 @@ import {
   DailyQuote,
   QuickActionHub,
   FirstVisitWalkthrough,
+  SpiralHistoryCard,
 } from '@/components/dashboard';
 
 import { DailySkillSuggestion } from '@/components/skills';
@@ -32,6 +33,8 @@ import { WeeklyCheckinPrompt } from '@/components/outcomes';
 import { AssessmentCard } from '@/components/assessments';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { EmergencyRegulationButton } from '@/components/emergency';
+import { SpiralFollowUpHandler } from '@/components/emergency/spiral-v2/SpiralFollowUpHandler';
+import { SpiralSessionModal } from '@/components/emergency/spiral-v2/SpiralSessionModal';
 import { ReferralBanner } from '@/components/referral/ReferralBanner';
 import { TherapistConnectionBanner, TherapistAssignmentsCard } from '@/components/therapist';
 import { TherapistChatWidget } from '@/components/client';
@@ -44,6 +47,7 @@ export default function Dashboard() {
   const { isPremium } = useSubscription();
   const userContext = useUserContext();
   const navigate = useNavigate();
+  const [spiralOpen, setSpiralOpen] = useState(false);
   
   // Use batched dashboard data with React Query caching
   const { data: dashboardData, isLoading: dataLoading } = useDashboardData();
@@ -177,6 +181,14 @@ export default function Dashboard() {
 
         <DashboardGreeting nickname={profile.nickname} todayCheckedIn={todayCheckedIn} checkIns={checkIns} />
 
+        {/* Spiral follow-up check */}
+        <SpiralFollowUpHandler onReopenSpiral={() => setSpiralOpen(true)} />
+
+        {/* Spiral history identity card */}
+        <div className="mb-6">
+          <SpiralHistoryCard />
+        </div>
+
         {/* Daily personalized quote */}
         <div className="mb-6">
           <DailyQuote />
@@ -257,6 +269,7 @@ export default function Dashboard() {
       <FirstVisitWalkthrough />
       <MobileBottomNav />
       <EmergencyRegulationButton />
+      <SpiralSessionModal open={spiralOpen} onOpenChange={setSpiralOpen} />
     </div>
   );
 }
