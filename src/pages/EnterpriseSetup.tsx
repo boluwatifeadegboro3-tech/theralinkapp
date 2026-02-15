@@ -367,8 +367,8 @@ export default function EnterpriseSetup() {
   }
 
   return (
-    <div className="min-h-screen bg-background py-8 px-4">
-      <div className="max-w-lg mx-auto">
+    <div className="min-h-screen bg-background flex items-center justify-center py-8 px-4">
+      <div className="max-w-lg w-full">
         <div className="flex items-center justify-center gap-2 mb-8">
           <TheralinkLogo size="lg" />
           <span className="text-2xl font-bold text-foreground">THERALINK</span>

@@ -603,6 +603,7 @@ export default function Circles() {
                         meetingLink={meetingLinks[circle.id] || null}
                         hasRiskFlag={hasRiskFlag}
                         hasActiveCircle={hasActiveCircle()}
+                        isTopicFull={allFull}
                         loading={loading}
                         reportDialogOpen={reportDialogOpen}
                         reportingCircle={reportingCircle}

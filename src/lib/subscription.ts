@@ -41,14 +41,19 @@ export const SUBSCRIPTION_TIERS = {
     ],
   },
   premium_annual: {
-    name: 'Premium Annual',
+    name: 'Premium',
     dailyAIChatLimit: Infinity,
     dailySpiralLimit: Infinity,
     dailyCalmNowLimit: Infinity,
     features: [
-      'Everything in Premium',
-      '4 months free — best value',
-      'Priority support & early access to new features',
+      'Unlimited Thera sessions — your AI companion remembers you',
+      'Instant Spiral Interruption — anytime, unlimited',
+      'Calm-Now on demand — no daily limits',
+      'Dynamic pacing that adapts to your state',
+      'Context-aware responses that learn from you',
+      'Personalised regulation — tailored to what works for you',
+      'Night-time support — always there when it\'s hardest',
+      '1-on-1 human coaching access',
     ],
   },
 } as const;

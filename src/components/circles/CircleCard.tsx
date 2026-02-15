@@ -17,6 +17,7 @@ interface CircleCardProps {
   meetingLink: string | null;
   hasRiskFlag: boolean;
   hasActiveCircle: boolean;
+  isTopicFull: boolean;
   loading: boolean;
   reportDialogOpen: boolean;
   reportingCircle: string | null;
@@ -45,6 +46,7 @@ export const CircleCard = memo(function CircleCard({
   meetingLink,
   hasRiskFlag,
   hasActiveCircle,
+  isTopicFull,
   loading,
   reportDialogOpen,
   reportingCircle,
@@ -170,16 +172,18 @@ export const CircleCard = memo(function CircleCard({
               </>
             ) : memberStatus === 'waitlist' ? (
               <Badge variant="secondary">On Waitlist</Badge>
+            ) : isFull && !isTopicFull ? (
+              <Badge variant="secondary" className="text-xs">Full — try another session</Badge>
             ) : (
               <Button 
                 size="sm"
                 onClick={onJoin}
                 disabled={loading || hasRiskFlag || (hasActiveCircle && !isFull)}
                 variant={isFull ? 'outline' : 'default'}
-                aria-label={isFull ? `Join waitlist for ${circle.title}` : `Join ${circle.title} circle`}
+                aria-label={isFull && isTopicFull ? `Join waitlist for ${circle.title}` : `Join ${circle.title} circle`}
               >
                 <UserPlus className="h-4 w-4" aria-hidden="true" />
-                {isFull ? 'Join Waitlist' : 'Join'}
+                {isFull && isTopicFull ? 'Join Waitlist' : 'Join'}
               </Button>
             )}
           </div>
