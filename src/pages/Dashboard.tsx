@@ -38,7 +38,7 @@ import { SpiralSessionModal } from '@/components/emergency/spiral-v2/SpiralSessi
 import { ReferralBanner } from '@/components/referral/ReferralBanner';
 import { TherapistConnectionBanner, TherapistAssignmentsCard } from '@/components/therapist';
 import { TherapistChatWidget } from '@/components/client';
-import { TrialBanner, TrialExpiredModal, SubscriptionSuccessModal } from '@/components/subscription';
+import { SubscriptionSuccessModal } from '@/components/subscription';
 
 export default function Dashboard() {
   usePageMeta(PAGE_META.dashboard);
@@ -157,7 +157,6 @@ export default function Dashboard() {
 
   return (
     <div className="min-h-screen flex flex-col bg-background pb-28 md:pb-0">
-      <TrialExpiredModal />
       <SubscriptionSuccessModal />
       
       <DashboardHeader 
@@ -165,8 +164,6 @@ export default function Dashboard() {
         hasOrganization={!!profile?.organization_id} 
         onSignOut={handleSignOut} 
       />
-
-      <TrialBanner />
 
       <main id="main-content" className="flex-1 container mx-auto px-4 py-8" role="main" aria-label="Dashboard content">
         <RiskFlagWarning hasRiskFlag={hasRiskFlag} />

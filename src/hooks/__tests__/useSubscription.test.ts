@@ -148,8 +148,8 @@ describe("useSubscription", () => {
     expect(result.current.isPremium).toBe(true);
   });
 
-  it("detects trial status", async () => {
-    const futureDate = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString();
+  it("detects referral bonus days", async () => {
+    const futureDate = new Date(Date.now() + 2 * 24 * 60 * 60 * 1000).toISOString();
     
     mockSupabaseClient.from.mockReturnValue({
       select: vi.fn().mockReturnThis(),
@@ -157,7 +157,7 @@ describe("useSubscription", () => {
       neq: vi.fn().mockReturnThis(),
       gt: vi.fn().mockReturnThis(),
       maybeSingle: vi.fn().mockResolvedValue({
-        data: { premium_days: 7, expires_at: futureDate, reward_type: "free_trial" },
+        data: { premium_days: 2, expires_at: futureDate, reward_type: "referral_bonus" },
         error: null,
       }),
     });
@@ -168,7 +168,6 @@ describe("useSubscription", () => {
       expect(result.current.loading).toBe(false);
     });
 
-    expect(result.current.isOnTrial).toBe(true);
-    expect(result.current.trialDaysRemaining).toBeGreaterThan(0);
+    expect(result.current.bonusDaysRemaining).toBeGreaterThan(0);
   });
 });

@@ -5,9 +5,6 @@ import { SubscriptionStatus, SubscriptionTier } from '@/lib/subscription';
 
 interface ExtendedSubscriptionStatus extends SubscriptionStatus {
   bonusDaysRemaining: number;
-  isOnTrial: boolean;
-  trialDaysRemaining: number;
-  trialExpiresAt: Date | null;
 }
 
 export function useSubscription() {
@@ -18,9 +15,6 @@ export function useSubscription() {
     subscriptionEnd: null,
     productId: null,
     bonusDaysRemaining: 0,
-    isOnTrial: false,
-    trialDaysRemaining: 0,
-    trialExpiresAt: null,
   });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -95,9 +89,6 @@ export function useSubscription() {
         subscriptionEnd: null,
         productId: null,
         bonusDaysRemaining: 0,
-        isOnTrial: false,
-        trialDaysRemaining: 0,
-        trialExpiresAt: null,
       });
       setLoading(false);
       return;
@@ -112,7 +103,7 @@ export function useSubscription() {
       if (!freshToken) {
         setStatus({
           subscribed: false, tier: 'free', subscriptionEnd: null, productId: null,
-          bonusDaysRemaining: 0, isOnTrial: false, trialDaysRemaining: 0, trialExpiresAt: null,
+          bonusDaysRemaining: 0,
         });
         setLoading(false);
         return;
@@ -129,40 +120,20 @@ export function useSubscription() {
 
       const now = new Date();
 
-      // Check for active free trial specifically
-      const { data: trialData } = await supabase
+      // Check for referral bonus days
+      const { data: rewards } = await supabase
         .from('referral_rewards')
         .select('premium_days, expires_at')
         .eq('user_id', user.id)
-        .eq('reward_type', 'free_trial')
-        .gt('expires_at', now.toISOString())
-        .maybeSingle();
-
-      const isOnTrial = !!trialData;
-      const trialExpiresAt = trialData ? new Date(trialData.expires_at) : null;
-      const trialDaysRemaining = trialExpiresAt 
-        ? Math.max(0, Math.ceil((trialExpiresAt.getTime() - now.getTime()) / (1000 * 60 * 60 * 24)))
-        : 0;
-
-      // Check for other referral bonus days (excluding trial)
-      const { data: otherRewards } = await supabase
-        .from('referral_rewards')
-        .select('premium_days, expires_at')
-        .eq('user_id', user.id)
-        .neq('reward_type', 'free_trial')
         .gt('expires_at', now.toISOString());
 
-      const otherBonusDays = (otherRewards || []).reduce((sum, r) => {
+      const bonusDaysRemaining = (rewards || []).reduce((sum, r) => {
         const expiresAt = new Date(r.expires_at);
         const daysLeft = Math.max(0, Math.ceil((expiresAt.getTime() - now.getTime()) / (1000 * 60 * 60 * 24)));
         return sum + Math.min(daysLeft, r.premium_days);
       }, 0);
 
-      // Total bonus days includes trial + other referrals
-      const bonusDaysRemaining = trialDaysRemaining + otherBonusDays;
-
-      // User has premium if they have active subscription OR active bonus days (including trial)
-      const hasActiveBonus = otherBonusDays > 0;
+      const hasActiveBonus = bonusDaysRemaining > 0;
       const hasSubscription = data.subscribed;
 
       setStatus({
@@ -171,9 +142,6 @@ export function useSubscription() {
         subscriptionEnd: data.subscription_end,
         productId: data.product_id,
         bonusDaysRemaining,
-        isOnTrial,
-        trialDaysRemaining,
-        trialExpiresAt,
       });
     } catch (err) {
       console.error('Error checking subscription:', err);
@@ -184,9 +152,6 @@ export function useSubscription() {
         subscriptionEnd: null,
         productId: null,
         bonusDaysRemaining: 0,
-        isOnTrial: false,
-        trialDaysRemaining: 0,
-        trialExpiresAt: null,
       });
     } finally {
       setLoading(false);
@@ -215,7 +180,6 @@ export function useSubscription() {
       if (data?.url && newWindow) {
         newWindow.location.href = data.url;
       } else if (data?.url) {
-        // Fallback to same-tab redirect if popup was blocked
         window.location.href = data.url;
       }
       
@@ -229,7 +193,6 @@ export function useSubscription() {
   const openCustomerPortal = useCallback(async () => {
     if (!session) throw new Error('Not authenticated');
 
-    // Pre-open window synchronously to avoid popup blocker
     const newWindow = window.open('about:blank', '_blank');
     
     try {
@@ -247,7 +210,6 @@ export function useSubscription() {
       if (data?.url && newWindow) {
         newWindow.location.href = data.url;
       } else if (data?.url) {
-        // Fallback to same-tab redirect if popup was blocked
         window.location.href = data.url;
       }
       

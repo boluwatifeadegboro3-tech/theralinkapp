@@ -2,27 +2,28 @@
   "plans": {
     "free": "Gratuit",
     "premium": "Premium",
-    "professional": "Professionnel"
+    "premiumAnnual": "Premium Annuel"
   },
   "features": {
-    "basicCheckins": "Check-ins de Base",
-    "limitedTracks": "Parcours Limités",
-    "unlimitedTracks": "Parcours Illimités",
-    "allCircles": "Tous les Cercles",
-    "prioritySupport": "Support Prioritaire",
-    "advancedInsights": "Insights IA Avancés",
-    "noAds": "Sans Publicités"
-  },
-  "trial": {
-    "title": "Essai Premium",
-    "daysLeft": "{{days}} jours restants",
-    "expired": "Essai Expiré",
-    "upgrade": "Passer au Niveau Supérieur",
-    "features": "Ce que vous obtenez avec Premium"
+    "basicCheckins": "3 consultations Thera par jour",
+    "basicGrounding": "Outils d'ancrage et de respiration",
+    "breathPacing": "Exercices de respiration",
+    "readOnlyContent": "Bibliothèque de ressources",
+    "limitedSpiral": "1 Interruption de Spirale par jour",
+    "limitedCalmNow": "2 sessions Calm-Now par jour",
+    "unlimitedAI": "Thera illimité — votre compagnon IA se souvient de vous",
+    "fullSpiral": "Interruption de Spirale instantanée — illimitée",
+    "unlimitedCalmNow": "Calm-Now à la demande — sans limites",
+    "personalizedRegulation": "Régulation personnalisée — adaptée à ce qui fonctionne pour vous",
+    "contextAware": "Réponses contextuelles qui apprennent de vous",
+    "nightMode": "Support nocturne — toujours là quand c'est le plus difficile",
+    "humanCoaching": "Accès coaching humain 1-à-1",
+    "prioritySupport": "Support prioritaire et accès anticipé aux nouvelles fonctionnalités",
+    "fourMonthsFree": "4 mois gratuits — meilleur rapport qualité-prix"
   },
   "upgrade": {
     "title": "Passer à Premium",
-    "subtitle": "Débloquez toutes les fonctionnalités",
+    "subtitle": "Débloquez votre boîte à outils complète de bien-être mental",
     "monthly": "Mensuel",
     "yearly": "Annuel",
     "save": "Économisez {{percent}}%",
@@ -39,9 +40,10 @@
   },
   "limit": {
     "title": "Limite d'Utilisation Atteinte",
-    "aiMessages": "Vous avez utilisé tous vos messages IA aujourd'hui",
-    "tracks": "Débloquez plus de parcours avec Premium",
-    "circles": "Rejoignez plus de cercles avec Premium"
+    "aiMessages": "Vous avez utilisé vos consultations Thera pour aujourd'hui",
+    "spiral": "Vous avez atteint votre limite quotidienne d'Interruption de Spirale",
+    "calmNow": "Vous avez atteint votre limite quotidienne de Calm-Now",
+    "upgradePrompt": "Passez à Premium pour un accès illimité"
   },
   "manage": {
     "title": "Gérer l'Abonnement",

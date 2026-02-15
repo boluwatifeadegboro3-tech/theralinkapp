@@ -50,7 +50,7 @@ export function ReferralCard() {
 
     const shareData = {
       title: 'Join me on Theralink',
-      text: `Join Theralink for your mental wellness journey! Use my code ${referralCode} when you sign up at theralinkapp.me and we both get 7 days of premium free!`,
+      text: `Join Theralink for your mental wellness journey! Use my code ${referralCode} when you sign up at theralinkapp.me and we both get 2 days of premium free!`,
     };
 
     if (navigator.share) {
@@ -85,7 +85,7 @@ export function ReferralCard() {
           Invite Friends, Get Rewards
         </CardTitle>
         <CardDescription>
-          Share Theralink and earn 7 days of premium for each friend who joins
+          Share Theralink and earn 2 days of premium for each friend who joins
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">

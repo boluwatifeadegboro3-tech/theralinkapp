@@ -118,7 +118,7 @@ serve(async (req) => {
       // Still process for referred user, just don't give referrer more days
     }
 
-    const rewardDays = 7;
+    const rewardDays = 2;
     const expiresAt = new Date();
     expiresAt.setDate(expiresAt.getDate() + rewardDays);
 
