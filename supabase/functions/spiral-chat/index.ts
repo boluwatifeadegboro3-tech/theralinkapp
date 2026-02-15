@@ -180,7 +180,7 @@ serve(async (req) => {
       // Fetch last 5 spiral sessions for memory/personalization
       const { data: spiralHistory } = await supabase
         .from("spiral_sessions")
-        .select("trigger_tags, selected_action, situation_type, duration_seconds, created_at")
+        .select("trigger_tags, selected_action, situation_type, duration_seconds, created_at, reflection_learning, reflection_most_helpful")
         .eq("user_id", authenticatedUserId)
         .order("created_at", { ascending: false })
         .limit(5);
@@ -215,6 +215,16 @@ serve(async (req) => {
         const lastAction = spiralHistory.find((s: any) => s.selected_action);
         if (lastAction) {
           historyParts.push(`Last time, "${(lastAction as any).selected_action}" helped them.`);
+        }
+
+        // Reflection insights from past sessions
+        const lastReflection = spiralHistory.find((s: any) => s.reflection_most_helpful);
+        if (lastReflection) {
+          historyParts.push(`In their last reflection, they said "${(lastReflection as any).reflection_most_helpful}" helped them most.`);
+        }
+        const lastLearning = spiralHistory.find((s: any) => s.reflection_learning);
+        if (lastLearning) {
+          historyParts.push(`What they learned last time: "${(lastLearning as any).reflection_learning}".`);
         }
 
         spiralHistoryContext = historyParts.join(' ');
@@ -321,6 +331,7 @@ You sound like a wise, calm friend — not a therapist reading from a script. Yo
 - If they're stuck, try a different entry point: ask about their body, or shift to something concrete
 - Reference earlier things they said to show you're actually tracking the conversation
 - Honor their support style preference: ${supportPreference}
+- IMPORTANT: If you know what helped them in past spiral sessions (from their history below), proactively reference it early. For example: "Last time you said breathing helped most — want to start there?" or "You mentioned you learned you can handle it — let's build on that." Make it feel like you remember them.
 
 ## Crisis Awareness
 If they express thoughts of self-harm or suicide, drop the casual tone. Be direct, warm, and encourage them to reach out to a crisis line or someone they trust.
