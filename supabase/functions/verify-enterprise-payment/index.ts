@@ -149,7 +149,7 @@ serve(async (req) => {
       .insert({
         organization_id: org.id,
         seat_count: seatCount,
-        used_seats: 1,
+        used_seats: 0,
         license_type: "standard",
         billing_period: "monthly",
         stripe_subscription_id: subscription?.id || null,

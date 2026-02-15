@@ -134,7 +134,7 @@ export default function Enterprise() {
                       {license.license_type.charAt(0).toUpperCase() + license.license_type.slice(1)} License
                     </p>
                     <p className="text-sm text-muted-foreground">
-                      {license.used_seats} / {license.seat_count} seats used
+                      {license.used_seats} / {license.seat_count} seats used (admin excluded)
                     </p>
                   </div>
                 </div>
