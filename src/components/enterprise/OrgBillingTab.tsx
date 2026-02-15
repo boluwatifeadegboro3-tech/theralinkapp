@@ -319,7 +319,7 @@ export function OrgBillingTab({ license, isAdmin, organizationId }: OrgBillingTa
                   Contact our enterprise team for custom pricing and solutions
                 </p>
               </div>
-              <a href="mailto:enterprise@theralink.app?subject=Enterprise Seat Upgrade Request">
+              <a href="mailto:info@theralinkapp.me?subject=Enterprise Seat Upgrade Request">
                 <Button variant="outline">
                   <Mail className="w-4 h-4 mr-2" />
                   Contact Us
