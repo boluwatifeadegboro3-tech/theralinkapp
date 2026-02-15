@@ -134,6 +134,7 @@ serve(async (req) => {
     let userContext = "";
     let nickname = "";
     let supportPreference = "balanced";
+    let spiralHistoryContext = "";
     
     try {
       // Fetch extended user profile
@@ -176,43 +177,72 @@ serve(async (req) => {
         .eq("user_id", authenticatedUserId)
         .eq("is_active", true) as { data: TrackProgress[] | null };
 
+      // Fetch last 5 spiral sessions for memory/personalization
+      const { data: spiralHistory } = await supabase
+        .from("spiral_sessions")
+        .select("trigger_tags, selected_action, situation_type, duration_seconds, created_at")
+        .eq("user_id", authenticatedUserId)
+        .order("created_at", { ascending: false })
+        .limit(5);
+
+      if (spiralHistory && spiralHistory.length > 0) {
+        const historyParts: string[] = [];
+        historyParts.push(`They've had ${spiralHistory.length} recent spiral sessions.`);
+
+        // Most common triggers
+        const triggerCounts: Record<string, number> = {};
+        spiralHistory.forEach((s: any) => {
+          (s.trigger_tags || []).forEach((t: string) => {
+            triggerCounts[t] = (triggerCounts[t] || 0) + 1;
+          });
+        });
+        const topTriggers = Object.entries(triggerCounts).sort((a, b) => b[1] - a[1]).slice(0, 3);
+        if (topTriggers.length > 0) {
+          historyParts.push(`Common triggers: ${topTriggers.map(([t]) => t).join(', ')}.`);
+        }
+
+        // Most common situations
+        const situationCounts: Record<string, number> = {};
+        spiralHistory.forEach((s: any) => {
+          if (s.situation_type) situationCounts[s.situation_type] = (situationCounts[s.situation_type] || 0) + 1;
+        });
+        const topSituations = Object.entries(situationCounts).sort((a, b) => b[1] - a[1]).slice(0, 2);
+        if (topSituations.length > 0) {
+          historyParts.push(`They tend to spiral during: ${topSituations.map(([s]) => s).join(', ')}.`);
+        }
+
+        // Last action that helped
+        const lastAction = spiralHistory.find((s: any) => s.selected_action);
+        if (lastAction) {
+          historyParts.push(`Last time, "${(lastAction as any).selected_action}" helped them.`);
+        }
+
+        spiralHistoryContext = historyParts.join(' ');
+      }
+
       // Build intelligent context
       const contextParts: string[] = [];
       
-      // Basic identity
-      if (nickname) {
-        contextParts.push(`Name: ${nickname}`);
-      }
-      
-      // Goals they're working on
+      if (nickname) contextParts.push(`Name: ${nickname}`);
       if (profile?.onboarding_goals && profile.onboarding_goals.length > 0) {
         contextParts.push(`Their wellness goals: ${profile.onboarding_goals.join(', ')}`);
       }
-      
-      // Coping patterns
       if (profile?.coping_patterns && profile.coping_patterns.length > 0) {
         contextParts.push(`How they typically cope: ${profile.coping_patterns.join(', ')}`);
       }
-      
-      // Support preference
       if (profile?.support_preference) {
         contextParts.push(`Support style they prefer: ${profile.support_preference}`);
       }
-      
-      // Intensity and energy
       if (profile?.intensity_level) {
         contextParts.push(`Intensity of their struggles: ${profile.intensity_level}`);
       }
       if (profile?.energy_level) {
         contextParts.push(`Current energy level: ${profile.energy_level}`);
       }
-      
-      // Additional context they've shared
       if (profile?.additional_context) {
         contextParts.push(`Additional context they've shared: "${profile.additional_context}"`);
       }
       
-      // Active learning tracks
       if (trackProgress && trackProgress.length > 0) {
         const trackNames = trackProgress
           .filter(t => t.tracks?.name)
@@ -222,7 +252,6 @@ serve(async (req) => {
         }
       }
 
-      // Check-in analysis
       if (recentCheckIns && recentCheckIns.length > 0) {
         const avgMood = recentCheckIns.reduce((sum, c) => sum + c.mood_int, 0) / recentCheckIns.length;
         const avgStress = recentCheckIns.reduce((sum, c) => sum + c.stress_int, 0) / recentCheckIns.length;
@@ -236,12 +265,15 @@ serve(async (req) => {
           contextParts.push(`Feelings they've been experiencing: ${commonFeelings.join(', ')}`);
         }
         
-        // Recent reflections (most recent one that exists)
         const recentReflection = recentCheckIns.find(c => c.reflection_text?.trim());
         if (recentReflection?.reflection_text) {
           const truncatedReflection = recentReflection.reflection_text.slice(0, 200);
           contextParts.push(`A recent reflection they wrote: "${truncatedReflection}${recentReflection.reflection_text.length > 200 ? '...' : ''}"`);
         }
+      }
+
+      if (spiralHistoryContext) {
+        contextParts.push(`\n## Spiral History\n${spiralHistoryContext}`);
       }
       
       userContext = contextParts.join('\n');

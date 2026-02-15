@@ -3,9 +3,15 @@ import { motion } from 'framer-motion';
 import { Lock, MessageCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { haptics } from '@/utils/haptics';
+import { CRISIS_KEYWORDS } from './types';
 
 interface DumpPhaseProps {
-  onComplete: (text: string | null, shareWithThera: boolean) => void;
+  onComplete: (text: string | null, shareWithThera: boolean, hasCrisisContent?: boolean) => void;
+}
+
+function detectCrisisContent(text: string): boolean {
+  const lower = text.toLowerCase();
+  return CRISIS_KEYWORDS.some(keyword => lower.includes(keyword));
 }
 
 export function DumpPhase({ onComplete }: DumpPhaseProps) {
@@ -21,7 +27,8 @@ export function DumpPhase({ onComplete }: DumpPhaseProps) {
     if (text.trim()) {
       setLocked(true);
       haptics.tap();
-      setTimeout(() => onComplete(text.trim(), false), 1200);
+      const hasCrisis = detectCrisisContent(text);
+      setTimeout(() => onComplete(text.trim(), false, hasCrisis), 1200);
     }
   };
 
@@ -29,13 +36,14 @@ export function DumpPhase({ onComplete }: DumpPhaseProps) {
     if (text.trim()) {
       setLocked(true);
       haptics.tap();
-      setTimeout(() => onComplete(text.trim(), true), 1200);
+      const hasCrisis = detectCrisisContent(text);
+      setTimeout(() => onComplete(text.trim(), true, hasCrisis), 1200);
     }
   };
 
   const handleSkip = () => {
     haptics.tap();
-    onComplete(null, false);
+    onComplete(null, false, false);
   };
 
   return (

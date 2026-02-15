@@ -162,7 +162,7 @@ export function useSubscription() {
       const bonusDaysRemaining = trialDaysRemaining + otherBonusDays;
 
       // User has premium if they have active subscription OR active bonus days (including trial)
-      const hasActiveBonus = bonusDaysRemaining > 0;
+      const hasActiveBonus = otherBonusDays > 0;
       const hasSubscription = data.subscribed;
 
       setStatus({
@@ -279,7 +279,7 @@ export function useSubscription() {
     createCheckout,
     openCustomerPortal,
     // Premium access: admins, moderators, org members with valid license, or paid subscribers
-    isPremium: isAdmin || isModerator || isOrgMember || status.subscribed || status.tier === 'premium' || status.tier === 'premium_annual' || status.bonusDaysRemaining > 0,
+    isPremium: isAdmin || isModerator || isOrgMember || status.subscribed || status.tier === 'premium' || status.tier === 'premium_annual',
     isAdmin,
     isModerator,
     isOrgMember,
