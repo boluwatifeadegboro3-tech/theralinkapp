@@ -24,6 +24,7 @@ describe("CircleCard", () => {
     meetingLink: null,
     hasRiskFlag: false,
     hasActiveCircle: false,
+    isTopicFull: false,
     loading: false,
     reportDialogOpen: false,
     reportingCircle: null,

@@ -207,7 +207,7 @@ export default function Auth() {
       if (!error) {
         toast({
           title: '🎉 Welcome bonus applied!',
-          description: 'You\'ve received 7 days of premium access.',
+          description: 'You\'ve received 2 days of premium access.',
         });
       }
       
@@ -536,7 +536,7 @@ export default function Auth() {
                     <div className="flex items-center gap-2 text-primary">
                       <Gift className="h-5 w-5" />
                       <span className="font-semibold text-sm">Have a referral code?</span>
-                      <span className="text-xs bg-primary/20 text-primary px-2 py-0.5 rounded-full">+7 days free</span>
+                      <span className="text-xs bg-primary/20 text-primary px-2 py-0.5 rounded-full">+2 days free</span>
                     </div>
                     <div className="flex gap-2">
                       <Input
@@ -549,7 +549,7 @@ export default function Auth() {
                       />
                     </div>
                     <p className="text-xs text-muted-foreground">
-                      Enter a friend's code to get 7 days of premium free!
+                      Enter a friend's code to get 2 days of premium free!
                     </p>
                   </div>
                 )}

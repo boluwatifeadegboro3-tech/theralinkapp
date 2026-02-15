@@ -16,6 +16,7 @@ interface SubscriptionCardProps {
 export function SubscriptionCard({ compact = false }: SubscriptionCardProps) {
   const { tier, isPremium, subscriptionEnd, loading, createCheckout, openCustomerPortal } = useSubscription();
   const [checkoutLoading, setCheckoutLoading] = useState<'monthly' | 'annual' | null>(null);
+  const [billingCycle, setBillingCycle] = useState<'monthly' | 'annual'>('monthly');
   const { toast } = useToast();
 
   const handleSubscribe = async (priceType: 'monthly' | 'annual') => {
@@ -127,94 +128,78 @@ export function SubscriptionCard({ compact = false }: SubscriptionCardProps) {
   }
 
   return (
-    <div className="grid gap-4 md:grid-cols-2">
-      {/* Monthly Plan */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.1 }}
-      >
-        <Card className="h-full">
-          <CardHeader>
-            <div className="flex items-center gap-2">
-              <Zap className="w-5 h-5 text-primary" />
-              <CardTitle>Monthly</CardTitle>
-            </div>
-            <CardDescription>
-              <span className="text-2xl font-bold text-foreground">£{PRICING.monthly.amount}</span>
-              <span className="text-muted-foreground">/month</span>
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-2">
-            {SUBSCRIPTION_TIERS.premium.features.slice(0, 5).map((feature) => (
-              <div key={feature} className="flex items-center gap-2 text-sm">
-                <Check className="w-4 h-4 text-primary flex-shrink-0" />
-                <span>{feature}</span>
-              </div>
-            ))}
-          </CardContent>
-          <CardFooter>
-            <Button 
-              className="w-full" 
-              onClick={() => handleSubscribe('monthly')}
-              disabled={checkoutLoading !== null}
-            >
-              {checkoutLoading === 'monthly' ? (
-                <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-              ) : null}
-              Subscribe Monthly
-            </Button>
-          </CardFooter>
-        </Card>
-      </motion.div>
-
-      {/* Annual Plan */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.2 }}
-      >
-        <Card className="h-full border-primary/50 bg-gradient-to-br from-primary/5 to-accent/5 relative overflow-hidden">
-          <div className="absolute top-3 right-3">
-            <Badge className="bg-primary text-primary-foreground">
-              Best Value
-            </Badge>
-          </div>
-          <CardHeader>
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: 0.1 }}
+    >
+      <Card className="border-primary/50 bg-gradient-to-br from-primary/5 to-accent/5 relative overflow-hidden">
+        <CardHeader>
+          <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Crown className="w-5 h-5 text-primary" />
-              <CardTitle>Annual</CardTitle>
+              <CardTitle>Premium</CardTitle>
             </div>
-            <div className="mt-1">
-              <span className="text-2xl font-bold text-foreground">£{PRICING.annual.amount}</span>
-              <span className="text-muted-foreground">/year</span>
-              <Badge variant="outline" className="ml-2 text-xs bg-primary/10 text-primary border-primary/30">
-                {PRICING.annual.savings}
-              </Badge>
-            </div>
-          </CardHeader>
-          <CardContent className="space-y-2">
-            {SUBSCRIPTION_TIERS.premium_annual.features.map((feature) => (
-              <div key={feature} className="flex items-center gap-2 text-sm">
-                <Check className="w-4 h-4 text-primary flex-shrink-0" />
-                <span>{feature}</span>
-              </div>
-            ))}
-          </CardContent>
-          <CardFooter>
-            <Button 
-              className="w-full" 
-              onClick={() => handleSubscribe('annual')}
-              disabled={checkoutLoading !== null}
+            <Badge className="bg-primary text-primary-foreground">Upgrade</Badge>
+          </div>
+
+          {/* Billing toggle */}
+          <div className="flex items-center gap-2 mt-3 p-1 bg-muted rounded-lg w-fit">
+            <button
+              onClick={() => setBillingCycle('monthly')}
+              className={cn(
+                'px-3 py-1.5 rounded-md text-sm font-medium transition-all',
+                billingCycle === 'monthly'
+                  ? 'bg-background text-foreground shadow-sm'
+                  : 'text-muted-foreground hover:text-foreground'
+              )}
             >
-              {checkoutLoading === 'annual' ? (
-                <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-              ) : null}
-              Subscribe Annually
-            </Button>
-          </CardFooter>
-        </Card>
-      </motion.div>
-    </div>
+              Monthly
+            </button>
+            <button
+              onClick={() => setBillingCycle('annual')}
+              className={cn(
+                'px-3 py-1.5 rounded-md text-sm font-medium transition-all',
+                billingCycle === 'annual'
+                  ? 'bg-background text-foreground shadow-sm'
+                  : 'text-muted-foreground hover:text-foreground'
+              )}
+            >
+              Annual
+              <span className="ml-1 text-xs text-primary font-semibold">{PRICING.annual.savings}</span>
+            </button>
+          </div>
+
+          <div className="mt-2">
+            <span className="text-2xl font-bold text-foreground">
+              £{billingCycle === 'monthly' ? PRICING.monthly.amount : PRICING.annual.amount}
+            </span>
+            <span className="text-muted-foreground">
+              /{billingCycle === 'monthly' ? 'month' : 'year'}
+            </span>
+          </div>
+        </CardHeader>
+        <CardContent className="space-y-2">
+          {SUBSCRIPTION_TIERS.premium.features.map((feature) => (
+            <div key={feature} className="flex items-center gap-2 text-sm">
+              <Check className="w-4 h-4 text-primary flex-shrink-0" />
+              <span>{feature}</span>
+            </div>
+          ))}
+        </CardContent>
+        <CardFooter>
+          <Button 
+            className="w-full" 
+            onClick={() => handleSubscribe(billingCycle)}
+            disabled={checkoutLoading !== null}
+          >
+            {checkoutLoading ? (
+              <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+            ) : null}
+            {billingCycle === 'monthly' ? 'Subscribe Monthly' : 'Subscribe Annually'}
+          </Button>
+        </CardFooter>
+      </Card>
+    </motion.div>
   );
 }
