@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { Sparkles, Send, Loader2, AlertCircle, Heart } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
-import { ScrollArea } from '@/components/ui/scroll-area';
+
 import { supabase } from '@/integrations/supabase/client';
 
 interface ChatMessage {
@@ -26,15 +26,13 @@ export function AIAnalysisPhase({ thoughtDump, triggerTags, customTrigger, onCon
   const [loading, setLoading] = useState(true);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState(false);
-  const scrollRef = useRef<HTMLDivElement>(null);
+  const scrollEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const historyRef = useRef<ChatMessage[]>([]);
 
   // Auto-scroll to bottom
   useEffect(() => {
-    if (scrollRef.current) {
-      scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
-    }
+    scrollEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages]);
 
   // Generate initial opening message
@@ -172,7 +170,7 @@ export function AIAnalysisPhase({ thoughtDump, triggerTags, customTrigger, onCon
         </div>
       ) : (
         <>
-          <ScrollArea ref={scrollRef} className="flex-1 px-6">
+          <div className="flex-1 overflow-y-auto px-6">
             <div className="space-y-3 pb-2">
               {messages.map((msg, i) => (
                 <motion.div
@@ -211,8 +209,9 @@ export function AIAnalysisPhase({ thoughtDump, triggerTags, customTrigger, onCon
                   </div>
                 </motion.div>
               )}
+              <div ref={scrollEndRef} />
             </div>
-          </ScrollArea>
+          </div>
 
           {/* "I'm okay now" button */}
           <div className="px-6 pt-2">
