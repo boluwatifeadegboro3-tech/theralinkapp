@@ -17,11 +17,17 @@ export type SituationType =
   | 'suicidal'
   | 'overthinking'
   | 'shame'
-  | 'anger';
+  | 'anger'
+  | 'loneliness'
+  | 'grief'
+  | 'health'
+  | 'financial'
+  | 'custom';
 
 export interface SpiralSessionData {
   startedAt: number;
   situationType: SituationType | null;
+  customSituation: string | null;
   thoughtDump: string | null;
   sharedWithThera: boolean;
   selectedAction: string | null;
@@ -54,10 +60,15 @@ export const SITUATIONS: { id: SituationType; label: string; emoji: string }[] =
   { id: 'panic', label: 'Panic attack', emoji: '😰' },
   { id: 'relationship', label: 'Relationship anxiety', emoji: '💔' },
   { id: 'work', label: 'Work stress', emoji: '💼' },
-  { id: 'suicidal', label: 'Suicidal thoughts', emoji: '🆘' },
   { id: 'overthinking', label: 'Overthinking', emoji: '🌀' },
   { id: 'shame', label: 'Shame', emoji: '😞' },
   { id: 'anger', label: 'Anger', emoji: '😡' },
+  { id: 'loneliness', label: 'Loneliness / Isolation', emoji: '😔' },
+  { id: 'grief', label: 'Grief / Loss', emoji: '🕊️' },
+  { id: 'health', label: 'Health anxiety', emoji: '🏥' },
+  { id: 'financial', label: 'Financial stress', emoji: '💰' },
+  { id: 'suicidal', label: 'Suicidal thoughts', emoji: '🆘' },
+  { id: 'custom', label: 'Something else...', emoji: '✏️' },
 ];
 
 export const CRISIS_KEYWORDS = [
@@ -140,6 +151,56 @@ export const SITUATION_PROTOCOLS: Record<SituationType, { name: string; stages: 
       { title: 'Cognitive Reframe', instruction: 'Count backwards from 10. With each number, imagine the intensity dropping by 10%.', durationSeconds: 25 },
       { title: 'Immediate Action', instruction: 'Move your body — walk, stretch, or shake your hands out. Release the energy physically.', durationSeconds: 25 },
       { title: 'Follow-Up', instruction: 'You chose to pause instead of react. That\'s real strength. Check in later.', durationSeconds: 15 },
+    ],
+  },
+  loneliness: {
+    name: 'Connection Protocol',
+    stages: [
+      { title: 'Slow Body', instruction: 'Place a hand on your heart. Feel its warmth. You are here, and you matter.', durationSeconds: 25 },
+      { title: 'Name Emotion', instruction: 'Say it: "I feel lonely right now." Naming it takes away some of its power.', durationSeconds: 20 },
+      { title: 'Cognitive Reframe', instruction: 'Loneliness is a feeling, not a fact. Think of one person who would be glad to hear from you.', durationSeconds: 30 },
+      { title: 'Immediate Action', instruction: 'Send a simple message to someone — even just "Hey, thinking of you." Connection starts small.', durationSeconds: 25 },
+      { title: 'Follow-Up', instruction: 'You reached out. That takes courage. Check in with yourself later.', durationSeconds: 15 },
+    ],
+  },
+  grief: {
+    name: 'Grief Holding',
+    stages: [
+      { title: 'Slow Body', instruction: 'Let your body be still. Place both hands on your lap. There is no rush here.', durationSeconds: 25 },
+      { title: 'Name Emotion', instruction: 'What are you grieving right now? Name it gently — a person, a time, a version of yourself.', durationSeconds: 25 },
+      { title: 'Cognitive Reframe', instruction: 'Grief is love with nowhere to go. It means something mattered deeply to you.', durationSeconds: 30 },
+      { title: 'Immediate Action', instruction: 'Do one gentle thing for yourself right now — a warm drink, a blanket, a moment of stillness.', durationSeconds: 20 },
+      { title: 'Follow-Up', instruction: 'You honoured what you feel. That is enough for now. Be gentle with yourself today.', durationSeconds: 15 },
+    ],
+  },
+  health: {
+    name: 'Body Trust',
+    stages: [
+      { title: 'Slow Body', instruction: 'Place your feet flat on the ground. Feel the solidity beneath you. Your body is here, right now.', durationSeconds: 25 },
+      { title: 'Name Emotion', instruction: 'What symptom or fear is your mind fixating on? Name the worry, not the diagnosis.', durationSeconds: 25 },
+      { title: 'Cognitive Reframe', instruction: 'Anxiety amplifies sensation. Ask: "What do I actually know right now vs. what am I imagining?"', durationSeconds: 30 },
+      { title: 'Immediate Action', instruction: 'Write down one fact about your health that is true right now. Ground yourself in what is real.', durationSeconds: 20 },
+      { title: 'Follow-Up', instruction: 'You separated fear from fact. That clarity is powerful. Check in later.', durationSeconds: 15 },
+    ],
+  },
+  financial: {
+    name: 'Control Audit',
+    stages: [
+      { title: 'Slow Body', instruction: 'Unclench your hands. Drop your shoulders. Take three slow breaths. Money stress lives in the body too.', durationSeconds: 25 },
+      { title: 'Name Emotion', instruction: 'What exactly is the fear? Name the specific worry — not "everything," just one thing.', durationSeconds: 25 },
+      { title: 'Cognitive Reframe', instruction: 'What is in your control today? What is not? Focus only on what you can influence right now.', durationSeconds: 30 },
+      { title: 'Immediate Action', instruction: 'Identify the smallest next step — check a balance, make one call, write one number down.', durationSeconds: 20 },
+      { title: 'Follow-Up', instruction: 'You faced it instead of avoiding it. That\'s real progress. One step at a time.', durationSeconds: 15 },
+    ],
+  },
+  custom: {
+    name: 'General Support',
+    stages: [
+      { title: 'Slow Body', instruction: 'Pause. Place both feet on the floor. Take three deep breaths — in through the nose, out through the mouth.', durationSeconds: 25 },
+      { title: 'Name Emotion', instruction: 'What are you feeling right now? Try to name it in one word. There\'s no wrong answer.', durationSeconds: 25 },
+      { title: 'Cognitive Reframe', instruction: 'This feeling is temporary. What would you tell a close friend going through the same thing?', durationSeconds: 30 },
+      { title: 'Immediate Action', instruction: 'Choose one small thing you can do right now to care for yourself — move, drink water, step outside.', durationSeconds: 20 },
+      { title: 'Follow-Up', instruction: 'You paused and chose yourself. That matters. Check in with yourself in a couple of hours.', durationSeconds: 15 },
     ],
   },
 };

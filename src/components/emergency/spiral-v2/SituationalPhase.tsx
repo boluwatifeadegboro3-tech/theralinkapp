@@ -1,16 +1,30 @@
-import { motion } from 'framer-motion';
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
+import { Textarea } from '@/components/ui/textarea';
 import { haptics } from '@/utils/haptics';
 import { SITUATIONS, type SituationType } from './types';
 
 interface SituationalPhaseProps {
-  onSelect: (situation: SituationType) => void;
+  onSelect: (situation: SituationType, customDescription?: string) => void;
 }
 
 export function SituationalPhase({ onSelect }: SituationalPhaseProps) {
+  const [showCustomInput, setShowCustomInput] = useState(false);
+  const [customText, setCustomText] = useState('');
+
   const handleSelect = (situation: SituationType) => {
     haptics.tap();
-    onSelect(situation);
+    if (situation === 'custom') {
+      setShowCustomInput(true);
+    } else {
+      onSelect(situation);
+    }
+  };
+
+  const handleCustomSubmit = () => {
+    haptics.tap();
+    onSelect('custom', customText.trim() || undefined);
   };
 
   return (
@@ -32,29 +46,64 @@ export function SituationalPhase({ onSelect }: SituationalPhaseProps) {
         This helps us guide you through the right steps.
       </motion.p>
 
-      <div className="flex flex-col gap-2 overflow-y-auto flex-1">
-        {SITUATIONS.map((situation, index) => (
+      <AnimatePresence mode="wait">
+        {showCustomInput ? (
           <motion.div
-            key={situation.id}
-            initial={{ opacity: 0, x: -10 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.3 + index * 0.06 }}
+            key="custom-input"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            className="flex flex-col gap-4 flex-1"
           >
-            <Button
-              variant="outline"
-              onClick={() => handleSelect(situation.id)}
-              className={`w-full justify-start text-left h-auto py-3 px-4 ${
-                situation.id === 'suicidal'
-                  ? 'border-destructive/40 hover:bg-destructive/10 hover:border-destructive/60'
-                  : ''
-              }`}
-            >
-              <span className="mr-3 text-lg">{situation.emoji}</span>
-              <span className="text-sm">{situation.label}</span>
-            </Button>
+            <Textarea
+              value={customText}
+              onChange={(e) => setCustomText(e.target.value)}
+              placeholder="Describe what's happening..."
+              className="flex-1 min-h-[120px] resize-none text-sm"
+              autoFocus
+            />
+            <div className="flex gap-2">
+              <Button
+                variant="outline"
+                onClick={() => setShowCustomInput(false)}
+                className="flex-1"
+              >
+                Back
+              </Button>
+              <Button
+                onClick={handleCustomSubmit}
+                className="flex-1"
+              >
+                Continue
+              </Button>
+            </div>
           </motion.div>
-        ))}
-      </div>
+        ) : (
+          <div className="flex flex-col gap-2 overflow-y-auto flex-1">
+            {SITUATIONS.map((situation, index) => (
+              <motion.div
+                key={situation.id}
+                initial={{ opacity: 0, x: -10 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.3 + index * 0.05 }}
+              >
+                <Button
+                  variant="outline"
+                  onClick={() => handleSelect(situation.id)}
+                  className={`w-full justify-start text-left h-auto py-3 px-4 ${
+                    situation.id === 'suicidal'
+                      ? 'border-destructive/40 hover:bg-destructive/10 hover:border-destructive/60'
+                      : ''
+                  }`}
+                >
+                  <span className="mr-3 text-lg">{situation.emoji}</span>
+                  <span className="text-sm">{situation.label}</span>
+                </Button>
+              </motion.div>
+            ))}
+          </div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
