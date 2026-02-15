@@ -1,127 +1,94 @@
 
-# Spiral History Dashboard, Reflection Capture, and Follow-Up Trigger
 
-## Overview
+# Plan: Spiral Scrollability, Trial Removal, Referral Update, Enterprise Fix, and Subscription Benefits
 
-Three interconnected features that build progress identity, capture learning moments, and create a smart follow-up loop after each spiral session.
-
----
-
-## 1. Spiral History Dashboard Card (Home Screen)
-
-A new dashboard component that shows the user's spiral history as a progress identity builder.
-
-**New file: `src/components/dashboard/SpiralHistoryCard.tsx`**
-
-- Queries `spiral_sessions` for the current user (last 7 days)
-- Displays: "You've handled X spirals this week." with a subtle strength-building message
-- Shows most common trigger tag and most used action as quick insights
-- If zero spirals this week, shows nothing (card hidden)
-- Uses React Query with the dashboard stale time pattern (30s)
-
-**Modify: `src/pages/Dashboard.tsx`**
-- Import and add `SpiralHistoryCard` in the secondary engagement row (alongside AssessmentCard, DailySkillSuggestion)
-
-**Modify: `src/components/dashboard/index.ts`**
-- Export the new component
+This plan covers 5 distinct changes across the app.
 
 ---
 
-## 2. Immediate Reflection Capture (30 seconds, post-session)
+## 1. Make Everything in "I'm Spiraling" Scrollable
 
-A new phase inserted between the current "Time Horizon" (action selection) and "Follow-Up Scheduler" phases. Three quick-tap questions that take ~30 seconds.
+**Problem**: Only the `ai-analysis` phase has special overflow handling. Other phases may clip content on smaller screens.
 
-**New file: `src/components/emergency/spiral-v2/ReflectionCapture.tsx`**
+**Fix**: Change the phase wrapper in `SpiralSessionModal.tsx` so ALL phases get `overflow-y-auto`, while `ai-analysis` keeps its special `overflow-hidden flex flex-col` layout for the chat interface.
 
-Three sequential mini-screens:
+**File**: `src/components/emergency/spiral-v2/SpiralSessionModal.tsx`
+- The current conditional on line 274 already handles `ai-analysis` separately -- just ensure the default branch uses `overflow-y-auto` (it already does, but we'll also add padding-bottom for scroll comfort on all non-chat phases).
 
-| Question | Options (quick tap) |
-|---|---|
-| "What triggered this?" | Already captured in Tag-Exit phase -- skip this, use existing data |
-| "What did you learn?" | Pre-set chips: "I can handle it", "I need support", "I need rest", "It will pass", + optional free text |
-| "What helped most?" | Chips from stages completed: "Breathing", "Naming it", "Reframing", "The action step", "Talking to Thera" |
+---
 
-Each question is a single tap. The data is stored in the spiral session record.
+## 2. Remove 7-Day Free Trial for New Users
 
-**Database migration**: Add two columns to `spiral_sessions`:
+**Problem**: New users automatically get 7 days of free premium via the `handle_new_user()` database trigger.
+
+**Fix**:
+- **Database migration**: Alter the `handle_new_user()` function to remove the `INSERT INTO referral_rewards` block that grants the free trial.
+- **Frontend cleanup**: In `useSubscription.ts`, remove the trial-specific queries (`referral_rewards` where `reward_type = 'free_trial'`) and the `isOnTrial`/`trialDaysRemaining`/`trialExpiresAt` state fields. Simplify to only check for Stripe subscriptions and referral bonuses.
+- **Remove TrialBanner and TrialExpiredModal**: These components become unnecessary. Remove exports from `src/components/subscription/index.ts` and remove any usage across the app.
+
+---
+
+## 3. Change Referral Reward from 7 Days to 2 Days (Both Users)
+
+**Problem**: Currently both referrer and referred get 7 days of premium.
+
+**Fix**:
+- **Edge function**: In `supabase/functions/track-referral/index.ts`, change `rewardDays` from `7` to `2` on line 121.
+- **ReferralCard.tsx**: Update share text from "7 days of premium free" to "2 days of premium free".
+- **Subscription locale files**: Update referral description text in `en/subscription.json` and `fr/subscription.json`.
+
+---
+
+## 4. Fix Enterprise Invite Code "Invalid" Error
+
+**Problem**: The `org_invite_codes` table has RLS policies that only allow app admins and org admins to access it. Regular authenticated users trying to JOIN with a code cannot even SELECT the row, so the query returns null and throws "Invalid invite code."
+
+**Fix**: Add a new RLS policy allowing any authenticated user to SELECT from `org_invite_codes` (they need to read the code to validate it when joining).
+
+**Database migration**:
 ```sql
-ALTER TABLE spiral_sessions ADD COLUMN reflection_learning text;
-ALTER TABLE spiral_sessions ADD COLUMN reflection_most_helpful text;
+CREATE POLICY "Authenticated users can read invite codes"
+ON public.org_invite_codes FOR SELECT
+USING (auth.uid() IS NOT NULL);
 ```
 
-**Modify: `src/components/emergency/spiral-v2/types.ts`**
-- Add `'reflection'` to `SpiralV2Phase`
-- Add `reflectionLearning` and `reflectionMostHelpful` to `SpiralSessionData`
-
-**Modify: `src/components/emergency/spiral-v2/SpiralSessionModal.tsx`**
-- Insert reflection phase after time-horizon, before followup
-- Wire the new handler and pass data to session save
+This is safe because:
+- Codes are short-lived and single/limited-use
+- Knowing a code only lets you join (which has seat-limit checks)
+- The code itself acts as the authorization token
 
 ---
 
-## 3. Follow-Up Trigger Push Notification
+## 5. Update Subscription Benefits to Be More Enticing
 
-Create the missing `schedule-spiral-followup` Edge Function that the `FollowUpScheduler` component already calls.
+**Problem**: Current premium feature list is functional but not emotionally compelling for a mental health app.
 
-**New file: `supabase/functions/schedule-spiral-followup/index.ts`**
+**Fix**: Update `src/lib/subscription.ts` premium features list and `src/i18n/locales/en/subscription.json` to use more benefit-oriented language:
 
-- Receives `{ userId, delayMinutes }` in the body
-- Stores a follow-up record in a new `spiral_followups` table with `notify_at` timestamp
-- A second Edge Function (or the same one, called by pg_cron) sends the push notification at the right time
+Current features like "Unlimited AI coaching with memory" become more enticing:
+- "Unlimited Thera sessions -- your AI companion remembers you"
+- "Instant Spiral Interruption -- anytime, unlimited"
+- "Calm-Now on demand -- no daily limits"
+- "Personalised regulation -- adapts to what works for you"
+- "Night-time support -- always available when you need it"
+- "1-on-1 human coaching access"
+- "Priority support & early access to new features"
 
-**New file: `src/components/emergency/spiral-v2/SpiralFollowUpHandler.tsx`**
-
-A component rendered on the Dashboard that:
-- Checks for pending follow-ups (spiral sessions from ~2 hours ago where the user scheduled a follow-up)
-- Shows an inline prompt: "How did that go?"
-- Three tap options: "Better", "Same", "Worse"
-- If "Worse" -- auto-opens the spiral modal (back to regulation protocol)
-- If "Better" or "Same" -- records the response and dismisses
-
-**Database migration**: Create `spiral_followups` table:
-```sql
-CREATE TABLE spiral_followups (
-  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  user_id uuid NOT NULL,
-  spiral_session_id uuid REFERENCES spiral_sessions(id),
-  notify_at timestamptz NOT NULL,
-  status text NOT NULL DEFAULT 'pending',
-  response text,
-  responded_at timestamptz,
-  created_at timestamptz DEFAULT now()
-);
-
-ALTER TABLE spiral_followups ENABLE ROW LEVEL SECURITY;
-
-CREATE POLICY "Users can manage own followups"
-  ON spiral_followups FOR ALL
-  USING (auth.uid() = user_id)
-  WITH CHECK (auth.uid() = user_id);
-```
-
-**Modify: `src/components/emergency/spiral-v2/FollowUpScheduler.tsx`**
-- After scheduling, also insert a record into `spiral_followups` with `notify_at = now() + 2 hours`
-
-**Modify: `src/pages/Dashboard.tsx`**
-- Add `SpiralFollowUpHandler` that checks for pending follow-ups and shows the prompt
+Also update the free tier feature names to feel less restrictive and more like a starting point.
 
 ---
 
-## Summary of File Changes
+## Technical Summary of Files Changed
 
 | File | Change |
-|---|---|
-| **New**: `src/components/dashboard/SpiralHistoryCard.tsx` | Dashboard card showing weekly spiral count and insights |
-| **New**: `src/components/emergency/spiral-v2/ReflectionCapture.tsx` | 30-second post-session reflection (2 quick-tap questions) |
-| **New**: `supabase/functions/schedule-spiral-followup/index.ts` | Edge function to schedule 2-hour follow-up push notification |
-| **New**: `src/components/emergency/spiral-v2/SpiralFollowUpHandler.tsx` | Dashboard handler for "How did that go?" prompt |
-| **Modify**: `src/components/emergency/spiral-v2/types.ts` | Add `reflection` phase, new session data fields |
-| **Modify**: `src/components/emergency/spiral-v2/SpiralSessionModal.tsx` | Wire reflection phase, save new fields, link follow-up record |
-| **Modify**: `src/components/emergency/spiral-v2/FollowUpScheduler.tsx` | Insert `spiral_followups` record when scheduling |
-| **Modify**: `src/pages/Dashboard.tsx` | Add SpiralHistoryCard and SpiralFollowUpHandler |
-| **Modify**: `src/components/dashboard/index.ts` | Export new components |
+|------|--------|
+| `src/components/emergency/spiral-v2/SpiralSessionModal.tsx` | Add bottom padding to scrollable phases |
+| Database migration (new) | Remove free trial from `handle_new_user()`, add invite code SELECT policy |
+| `src/hooks/useSubscription.ts` | Remove trial logic |
+| `src/components/subscription/index.ts` | Remove TrialBanner/TrialExpiredModal exports |
+| `supabase/functions/track-referral/index.ts` | Change reward from 7 to 2 days |
+| `src/components/referral/ReferralCard.tsx` | Update share text to 2 days |
+| `src/lib/subscription.ts` | Rewrite feature lists to be more enticing |
+| `src/i18n/locales/en/subscription.json` | Update feature text |
+| `src/i18n/locales/fr/subscription.json` | Update feature text (French) |
 
-## Database Migrations
-
-1. Add reflection columns to `spiral_sessions`
-2. Create `spiral_followups` table with RLS
