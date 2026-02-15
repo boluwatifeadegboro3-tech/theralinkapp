@@ -17,6 +17,7 @@ import { TagExitPhase } from './TagExitPhase';
 import { CrisisEscalation } from './CrisisEscalation';
 import { AIAnalysisPhase } from './AIAnalysisPhase';
 import { FollowUpScheduler } from './FollowUpScheduler';
+import { ReflectionCapture } from './ReflectionCapture';
 import { ExitScreen } from './ExitScreen';
 import type { SpiralV2Phase, SpiralSessionData, SituationType } from './types';
 
@@ -45,6 +46,8 @@ export function SpiralSessionModal({ open, onOpenChange }: SpiralSessionModalPro
     stateStabilised: null,
     loopedBack: false,
     durationSeconds: 0,
+    reflectionLearning: null,
+    reflectionMostHelpful: null,
   });
 
   const lastSessionRef = useRef<number>(0);
@@ -74,6 +77,8 @@ export function SpiralSessionModal({ open, onOpenChange }: SpiralSessionModalPro
         stateStabilised: null,
         loopedBack: false,
         durationSeconds: 0,
+        reflectionLearning: null,
+        reflectionMostHelpful: null,
       };
     }
   }, [open, checkCanUse, incrementUsage, isPremium]);
@@ -130,6 +135,12 @@ export function SpiralSessionModal({ open, onOpenChange }: SpiralSessionModalPro
 
   const handleActionSelect = useCallback((action: string) => {
     sessionRef.current.selectedAction = action;
+    setPhase('reflection');
+  }, []);
+
+  const handleReflectionComplete = useCallback((learning: string, mostHelpful: string) => {
+    sessionRef.current.reflectionLearning = learning;
+    sessionRef.current.reflectionMostHelpful = mostHelpful;
     setPhase('followup');
   }, []);
 
@@ -139,7 +150,7 @@ export function SpiralSessionModal({ open, onOpenChange }: SpiralSessionModalPro
   }, []);
 
   const handleAIAnalysisContinue = useCallback(() => {
-    setPhase('followup');
+    setPhase('reflection');
   }, []);
 
   const handleFollowUpDone = useCallback(() => {
@@ -166,6 +177,8 @@ export function SpiralSessionModal({ open, onOpenChange }: SpiralSessionModalPro
           looped_back: session.loopedBack,
           duration_seconds: session.durationSeconds,
           situation_type: session.situationType,
+          reflection_learning: session.reflectionLearning,
+          reflection_most_helpful: session.reflectionMostHelpful,
         } as any);
       } catch (err) {
         console.error('Failed to save spiral session:', err);
@@ -214,6 +227,8 @@ export function SpiralSessionModal({ open, onOpenChange }: SpiralSessionModalPro
         );
       case 'time-horizon':
         return <TimeHorizonPhase onSelect={handleActionSelect} />;
+      case 'reflection':
+        return <ReflectionCapture onComplete={handleReflectionComplete} />;
       case 'followup':
         return <FollowUpScheduler onDone={handleFollowUpDone} />;
       case 'exit':

@@ -8,6 +8,7 @@ export type SpiralV2Phase =
   | 'time-horizon'
   | 'tag-exit'
   | 'ai-analysis'
+  | 'reflection'
   | 'exit';
 
 export type SituationType =
@@ -36,6 +37,8 @@ export interface SpiralSessionData {
   stateStabilised: boolean | null;
   loopedBack: boolean;
   durationSeconds: number;
+  reflectionLearning: string | null;
+  reflectionMostHelpful: string | null;
 }
 
 export const TRIGGER_TAGS = [
