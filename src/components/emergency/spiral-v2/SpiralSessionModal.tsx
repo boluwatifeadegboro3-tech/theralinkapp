@@ -103,19 +103,10 @@ export function SpiralSessionModal({ open, onOpenChange }: SpiralSessionModalPro
   }, []);
 
   const handleProtocolComplete = useCallback(() => {
-    setPhase('regulate');
-  }, []);
-
-  const handleRegulateComplete = useCallback(() => {
-    setPhase('tag-exit');
-  }, []);
-
-  const handleTagExitComplete = useCallback((tags: string[], customTrigger: string | null) => {
-    sessionRef.current.triggerTags = tags;
-    sessionRef.current.customTrigger = customTrigger;
+    // After protocol, let user write down what happened
     const timeSinceLast = Date.now() - lastSessionRef.current;
     if (lastSessionRef.current > 0 && timeSinceLast < REENTRY_SKIP_DUMP_MS) {
-      setPhase('time-horizon');
+      setPhase('regulate');
     } else {
       setPhase('dump');
     }
@@ -129,8 +120,18 @@ export function SpiralSessionModal({ open, onOpenChange }: SpiralSessionModalPro
     } else if (shareWithThera && text) {
       setPhase('ai-analysis');
     } else {
-      setPhase('time-horizon');
+      setPhase('regulate');
     }
+  }, []);
+
+  const handleRegulateComplete = useCallback(() => {
+    setPhase('tag-exit');
+  }, []);
+
+  const handleTagExitComplete = useCallback((tags: string[], customTrigger: string | null) => {
+    sessionRef.current.triggerTags = tags;
+    sessionRef.current.customTrigger = customTrigger;
+    setPhase('time-horizon');
   }, []);
 
   const handleActionSelect = useCallback((action: string) => {
@@ -191,7 +192,7 @@ export function SpiralSessionModal({ open, onOpenChange }: SpiralSessionModalPro
     if (canClose) onOpenChange(false);
   }, [canClose, onOpenChange]);
 
-  const CORE_PHASES: SpiralV2Phase[] = ['situational', 'protocol', 'regulate', 'tag-exit', 'dump'];
+  const CORE_PHASES: SpiralV2Phase[] = ['situational', 'protocol', 'dump', 'regulate', 'tag-exit'];
 
   const renderPhase = () => {
     switch (phase) {
