@@ -93,11 +93,18 @@ export function SituationalPhase({ onSelect }: SituationalPhaseProps) {
                   className={`w-full justify-start text-left h-auto py-3 px-4 ${
                     situation.id === 'suicidal'
                       ? 'border-destructive/40 hover:bg-destructive/10 hover:border-destructive/60'
+                      : situation.id === 'custom'
+                      ? 'border-dashed border-primary/40 hover:bg-primary/5 hover:border-primary/60'
                       : ''
                   }`}
                 >
                   <span className="mr-3 text-lg">{situation.emoji}</span>
-                  <span className="text-sm">{situation.label}</span>
+                  <div className="flex flex-col items-start">
+                    <span className="text-sm">{situation.label}</span>
+                    {situation.id === 'custom' && (
+                      <span className="text-xs text-muted-foreground">Describe your situation in your own words</span>
+                    )}
+                  </div>
                 </Button>
               </motion.div>
             ))}
