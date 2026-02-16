@@ -1,63 +1,41 @@
 
-# Plan: Fix Scrollability + Premium Gate for Situation Picker
 
-## Problem 1: Scrolling Not Working
+# Fix: Make All Spiral Phases Actually Scrollable
 
-The scrollability changes were added (`overflow-y-auto pb-8`) but aren't working because multiple phase components use `h-full` on their root container. Since the parent in `SpiralSessionModal.tsx` also uses `overflow-y-auto`, having `h-full` on child containers means they match the parent's height exactly -- there's never any overflow to scroll.
+## Root Cause
 
-**Fix**: Change `h-full` to `min-h-full` on all phase root containers. This lets content expand beyond the parent's height, triggering the scroll behavior.
+The phase containers use `min-h-full` (min-height: 100%), which forces them to be at least as tall as their parent. Since the content never "overflows" the parent, `overflow-y-auto` on the parent container (line 297 of `SpiralSessionModal.tsx`) never activates scrolling.
 
-Files to update (replace `h-full` with `min-h-full`):
-- `InterruptPhase.tsx` (line 31)
-- `RegulatePhase.tsx` (line 87)
-- `TimeHorizonPhase.tsx` (line 27)
-- `ExitScreen.tsx` (root container)
-- `FollowUpScheduler.tsx` (lines 45, 54)
-- `ReflectionCapture.tsx` (root container)
-- `SituationProtocol.tsx` (line 50)
-- `TagExitPhase.tsx` (line 28)
-- `DumpPhase.tsx` (line 50)
-- `CrisisEscalation.tsx` (line 37)
-- `SituationalPhase.tsx` (line 31)
+## Fix
 
-Also remove `overflow-y-auto` from the individual phase containers since the parent modal container already handles scrolling. Having nested scroll containers causes conflicts.
+Remove `min-h-full` from ALL phase root containers. Replace with just `flex flex-col` (no height constraint). The parent's `overflow-y-auto pb-8` will handle scrolling when content exceeds the modal height.
 
-## Problem 2: Make "What's happening right now?" a Premium Feature
+## Files to Change
 
-The `SituationalPhase` (situation picker showing panic, relationship anxiety, etc.) needs to be gated for premium users only.
+All 11 phase components -- one-line change each:
 
-**Approach**: In `SpiralSessionModal.tsx`, when the flow reaches the `situational` phase, check `isPremium`. If the user is not premium, show the `FeatureLimitOverlay` instead of the situation picker. The initial interrupt phase (countdown) remains free for everyone -- only the guided situation selection is gated.
+| File | Change |
+|------|--------|
+| `SituationalPhase.tsx` (line 31) | `min-h-full` -> remove |
+| `InterruptPhase.tsx` | `min-h-full` -> remove |
+| `RegulatePhase.tsx` | `min-h-full` -> remove |
+| `TimeHorizonPhase.tsx` | `min-h-full` -> remove |
+| `ExitScreen.tsx` | `min-h-full` -> remove |
+| `FollowUpScheduler.tsx` | `min-h-full` -> remove |
+| `ReflectionCapture.tsx` | `min-h-full` -> remove |
+| `SituationProtocol.tsx` | `min-h-full` -> remove |
+| `TagExitPhase.tsx` | `min-h-full` -> remove |
+| `DumpPhase.tsx` | `min-h-full` -> remove |
+| `CrisisEscalation.tsx` | `min-h-full` -> remove |
 
-### Changes in `SpiralSessionModal.tsx`:
-- In `handleInterruptComplete`, check `isPremium`
-- If not premium, set phase to `'limit'` instead of `'situational'`
-- The existing `FeatureLimitOverlay` rendering for the `'limit'` phase already handles the upgrade prompt
-
-This means:
-- **Free users**: Get the interrupt countdown (grounding) + limit overlay prompting upgrade
-- **Premium users**: Get the full flow including situation picker, protocols, AI analysis, etc.
-
-### Technical Details
-
+For example, `SituationalPhase.tsx` line 31 changes from:
 ```
-SpiralSessionModal.tsx changes:
-
-// Update handleInterruptComplete (line 87-89)
-const handleInterruptComplete = useCallback(() => {
-  if (!isPremium) {
-    setPhase('limit');
-    setCanClose(true);
-  } else {
-    setPhase('situational');
-    setCanClose(true);
-  }
-}, [isPremium]);
+<div className="flex flex-col min-h-full px-6 py-8">
+```
+to:
+```
+<div className="flex flex-col px-6 py-8">
 ```
 
-## Summary
+Same pattern for all other files. No other changes needed -- the parent modal container already has `overflow-y-auto pb-8` which will now work correctly once children can be shorter or taller than the viewport.
 
-| Change | Files | Purpose |
-|--------|-------|---------|
-| Replace `h-full` with `min-h-full` on phase containers | 11 phase components | Enable actual scrolling |
-| Remove nested `overflow-y-auto` from phases | 11 phase components | Prevent scroll conflicts with parent |
-| Gate situational phase behind premium | `SpiralSessionModal.tsx` | Make situation picker premium-only |
