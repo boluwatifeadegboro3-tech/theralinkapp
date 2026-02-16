@@ -34,3 +34,6 @@ export { QuickActionHub } from './QuickActionHub';
 export { FirstVisitWalkthrough } from './FirstVisitWalkthrough';
 export { CheckInStreak } from './CheckInStreak';
 export { SpiralHistoryCard } from './SpiralHistoryCard';
+export { DailyWellnessGoals } from './DailyWellnessGoals';
+export { WelcomeBackModal } from './WelcomeBackModal';
+export { MoodGoalTracker } from './MoodGoalTracker';
