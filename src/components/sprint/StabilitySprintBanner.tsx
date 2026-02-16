@@ -1,18 +1,21 @@
 import { useNavigate } from 'react-router-dom';
-import { Zap, ArrowRight } from 'lucide-react';
+import { Zap, ArrowRight, Lock } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { SprintProgress } from './SprintProgress';
 import { useStabilitySprint, SPRINT_DAYS } from '@/hooks/useStabilitySprint';
+import { useSubscription } from '@/hooks/useSubscription';
 import { motion } from 'framer-motion';
 
 export function StabilitySprintBanner() {
   const navigate = useNavigate();
   const { sprintStarted, sprintCompleted, completedDayNumbers, currentDay, isLoading, startSprint } = useStabilitySprint();
+  const { isPremium } = useSubscription();
 
   if (isLoading || sprintCompleted) return null;
 
   const todayInfo = SPRINT_DAYS[Math.min(currentDay - 1, SPRINT_DAYS.length - 1)];
+  const needsPremium = sprintStarted && currentDay > 1 && !isPremium;
 
   const handleStart = async () => {
     if (!sprintStarted) {
@@ -35,10 +38,10 @@ export function StabilitySprintBanner() {
             </div>
             <div className="flex-1 min-w-0">
               <h3 className="font-bold text-foreground text-lg leading-tight">
-                {sprintStarted ? `Day ${currentDay} of 7` : 'Start your 7-Day Reset'}
+                {needsPremium ? `Upgrade to unlock Day ${currentDay}` : sprintStarted ? `Day ${currentDay} of 7` : 'Start your 7-Day Reset'}
               </h3>
               <p className="text-sm text-muted-foreground mt-0.5">
-                {sprintStarted ? todayInfo.title : 'Build your foundation — 3–5 minutes each day'}
+                {needsPremium ? 'Continue your reset with Premium' : sprintStarted ? todayInfo.title : 'Build your foundation — 3–5 minutes each day'}
               </p>
             </div>
           </div>
@@ -49,9 +52,12 @@ export function StabilitySprintBanner() {
             </div>
           )}
 
-          <Button onClick={handleStart} className="w-full gap-2" size="lg">
-            {sprintStarted ? 'Continue Today' : 'Begin Day 1'}
-            <ArrowRight className="h-4 w-4" />
+          <Button onClick={handleStart} className="w-full gap-2" size="lg" variant={needsPremium ? 'hero' : 'default'}>
+            {needsPremium ? (
+              <><Lock className="h-4 w-4" /> Upgrade to Continue</>
+            ) : (
+              <>{sprintStarted ? 'Continue Today' : 'Begin Day 1'} <ArrowRight className="h-4 w-4" /></>
+            )}
           </Button>
         </CardContent>
       </Card>
