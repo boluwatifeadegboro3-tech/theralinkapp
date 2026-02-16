@@ -27,6 +27,8 @@ import {
   FirstVisitWalkthrough,
   SpiralHistoryCard,
 } from '@/components/dashboard';
+import { StabilitySprintBanner } from '@/components/sprint/StabilitySprintBanner';
+import { WeeklyEmotionalReport } from '@/components/dashboard/WeeklyEmotionalReport';
 
 import { DailySkillSuggestion } from '@/components/skills';
 import { WeeklyCheckinPrompt } from '@/components/outcomes';
@@ -177,6 +179,12 @@ export default function Dashboard() {
         )}
 
         <DashboardGreeting nickname={profile.nickname} todayCheckedIn={todayCheckedIn} checkIns={checkIns} />
+
+        {/* Stability Sprint - top priority banner */}
+        <StabilitySprintBanner />
+
+        {/* Weekly emotional report */}
+        <WeeklyEmotionalReport />
 
         {/* Spiral follow-up check */}
         <SpiralFollowUpHandler onReopenSpiral={() => setSpiralOpen(true)} />

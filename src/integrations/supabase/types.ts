@@ -1565,6 +1565,8 @@ export type Database = {
           onboarding_goals: string[] | null
           organization_id: string | null
           referral_code: string | null
+          stability_sprint_completed: boolean | null
+          stability_sprint_started_at: string | null
           strikes_count: number | null
           support_goals: string[] | null
           support_preference: string | null
@@ -1600,6 +1602,8 @@ export type Database = {
           onboarding_goals?: string[] | null
           organization_id?: string | null
           referral_code?: string | null
+          stability_sprint_completed?: boolean | null
+          stability_sprint_started_at?: string | null
           strikes_count?: number | null
           support_goals?: string[] | null
           support_preference?: string | null
@@ -1635,6 +1639,8 @@ export type Database = {
           onboarding_goals?: string[] | null
           organization_id?: string | null
           referral_code?: string | null
+          stability_sprint_completed?: boolean | null
+          stability_sprint_started_at?: string | null
           strikes_count?: number | null
           support_goals?: string[] | null
           support_preference?: string | null
@@ -2117,6 +2123,55 @@ export type Database = {
           },
           {
             foreignKeyName: "spiral_sessions_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "therapist_profiles_public"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      stability_sprint_progress: {
+        Row: {
+          completed_at: string | null
+          created_at: string | null
+          day_number: number
+          id: string
+          reflection_notes: string | null
+          user_id: string
+        }
+        Insert: {
+          completed_at?: string | null
+          created_at?: string | null
+          day_number: number
+          id?: string
+          reflection_notes?: string | null
+          user_id: string
+        }
+        Update: {
+          completed_at?: string | null
+          created_at?: string | null
+          day_number?: number
+          id?: string
+          reflection_notes?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "stability_sprint_progress_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "client_profiles_safe"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "stability_sprint_progress_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "stability_sprint_progress_user_id_fkey"
             columns: ["user_id"]
             isOneToOne: false
             referencedRelation: "therapist_profiles_public"
