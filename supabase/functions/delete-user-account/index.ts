@@ -73,7 +73,10 @@ Deno.serve(async (req) => {
       // Don't block deletion if audit logging fails
     }
 
-    // Delete the user
+    // Clean up all user data from tables without FK cascade
+    await adminClient.rpc('cleanup_user_data', { target_user_id: userId });
+
+    // Delete the user (cascades profiles + FK-linked tables)
     const { error } = await adminClient.auth.admin.deleteUser(userId);
     if (error) {
       return new Response(JSON.stringify({ error: error.message }), {
