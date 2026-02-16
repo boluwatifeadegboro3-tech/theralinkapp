@@ -28,7 +28,7 @@ export function SituationalPhase({ onSelect }: SituationalPhaseProps) {
   };
 
   return (
-    <div className="flex flex-col min-h-full px-6 py-8">
+    <div className="flex flex-col px-6 py-8">
       <motion.p
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}

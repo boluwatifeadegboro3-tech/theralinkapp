@@ -24,7 +24,7 @@ export function TimeHorizonPhase({ onSelect }: TimeHorizonPhaseProps) {
   };
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-full px-6 pb-8">
+    <div className="flex flex-col items-center justify-center px-6 pb-8">
       <AnimatePresence mode="wait">
         {!selected ? (
           <motion.div
