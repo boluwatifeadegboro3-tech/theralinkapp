@@ -23,7 +23,8 @@
     "crisis": "Crisis",
     "resources": "Recursos",
     "console": "Consola",
-    "applyTherapist": "Solicitar ser Terapeuta"
+    "applyTherapist": "Solicitar ser Terapeuta",
+    "growth": "Mi Progreso"
   },
   "actions": {
     "save": "Guardar",

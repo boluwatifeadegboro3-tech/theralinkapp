@@ -43,7 +43,7 @@ import { SpiralSessionModal } from '@/components/emergency/spiral-v2/SpiralSessi
 import { ReferralBanner } from '@/components/referral/ReferralBanner';
 import { TherapistConnectionBanner, TherapistAssignmentsCard } from '@/components/therapist';
 import { TherapistChatWidget } from '@/components/client';
-import { SubscriptionSuccessModal } from '@/components/subscription';
+import { SubscriptionSuccessModal, PremiumGate } from '@/components/subscription';
 
 export default function Dashboard() {
   usePageMeta(PAGE_META.dashboard);
@@ -204,8 +204,12 @@ export default function Dashboard() {
 
         {/* Daily Wellness Goals + Mood Goal side by side on desktop */}
         <div className="grid md:grid-cols-2 gap-6 mb-6">
-          <DailyWellnessGoals />
-          <MoodGoalTracker checkIns={checkIns} />
+          <PremiumGate feature="daily_goals" compact>
+            <DailyWellnessGoals />
+          </PremiumGate>
+          <PremiumGate feature="mood_goals" compact>
+            <MoodGoalTracker checkIns={checkIns} />
+          </PremiumGate>
         </div>
 
         {/* Welcome Back Modal */}
