@@ -1,61 +1,130 @@
-# Premium Gating + Navigation Rename + Additional Features
+# Next High-Impact Improvements for TheraLink
 
-## 1. Rename "nav.growth" to "My Progress"
+After auditing the full codebase, here are the remaining gaps and improvements grouped by category.
 
-The mobile bottom nav references `nav.growth` but this key is missing from all locale files, so it currently shows the raw key. We will:
+---
 
-- Add `"growth": "My Progress"` to all 7 locale files (en, zh, de, pt, ja, hi + any others)
-- Also update the Growth page header title from "Growth" to "My Progress"
-- This better communicates value to users than the generic "Growth"
+## A. Weekly Wellness Challenges (from approved plan -- not yet built)
 
-## 2. Premium-Gate the New Dashboard Features
+This was item #5 in the original retention plan. After the Stability Sprint ends, users have no structured program. Rotating weekly micro-challenges fill that gap.
 
-Wrap the three new retention features behind premium checks using the existing `PremiumGate` component pattern:
+**Challenges rotate automatically each week:**
 
-**Daily Wellness Goals** -- Free users see a teaser card with a lock icon and upgrade prompt instead of the full progress ring and checklist.
+- "Gratitude Week" -- Log 3 things you're grateful for
+- "Breathing Week" -- Complete 5 calming sessions
+- "Pattern Week" -- Check in every day to see patterns
+- "Kindness Week" -- Practice one self-compassion skill daily
+- "Reflection Week" -- Write a journal reflection each day
 
-**Mood Goal Tracker** -- Free users see a locked card explaining the mood goal feature with an upgrade CTA.
+**What we build:**
 
-**Welcome Back Modal** -- This stays free. It is a re-engagement tool that benefits retention for all users, and gating it would be counterproductive (you want lapsed free users to come back too).
+- Two new database tables: `weekly_challenges` (definitions) and `user_challenge_progress` (per-user state)
+- `WeeklyChallengeCard.tsx` on the Dashboard showing the active challenge, progress bar, and days remaining
+- `useWeeklyChallenge.ts` hook to auto-select the current week's challenge and track progress
+- Achievement badge unlock when a challenge is completed
+- Premium-gated via `PremiumGate`
 
-To support this, we will add two new feature keys to `PremiumGate`:
+---
 
-- `daily_goals` -- for the Daily Wellness Goals card
-- `mood_goals` -- for the Mood Goal Tracker card
+## B. Mood Journal Prompts (AI-powered)
 
-Each with appropriate icon, title, description, and benefits list.
+Currently, the check-in reflection field is blank -- users often skip it because they don't know what to write.
 
-## 3. Additional High-Value Features to Consider
+**Solution:** Show an AI-generated prompt based on recent mood patterns before the reflection field. Examples:
 
-Beyond the existing plan, here are features that would further improve TheraLink:
+- After 3 days of high stress: "What's one thing you could let go of today?"
+- After a mood dip: "When did you last feel at peace? What were you doing?"
+- After a streak: "You've been consistent -- what's motivating you right now?"
+
+**What we build:**
+
+- `MoodJournalPrompt.tsx` component shown in the check-in flow
+- A backend function using Lovable AI (Gemini Flash) that takes the last 5 check-ins and returns a one-sentence prompt
+- Cache the daily prompt in localStorage so the AI call only happens once per day
+- Premium-gated -- free users see a static default prompt
+
+---
 
 
-| Feature                       | Description                                                                                               | Impact                          |
-| ----------------------------- | --------------------------------------------------------------------------------------------------------- | ------------------------------- |
-| **Therapist-Shared Progress** | Let users opt-in to share their Growth dashboard with their connected therapist                           | High -- bridges app and therapy |
-| &nbsp;                        | &nbsp;                                                                                                    | &nbsp;                          |
-| **Smart Nudge Timing**        | Use check-in history to learn each user's optimal notification time                                       | High -- personalized engagement |
-| **Mood Journal Prompts**      | AI-generated daily prompts based on recent mood patterns ("You've been stressed -- try writing about...") | High -- makes journaling easier |
-| &nbsp;                        | &nbsp;                                                                                                    | &nbsp;                          |
 
+---
+
+## D. Quick Wins (polish and UX)
+
+1. **Hardcoded English strings** -- Several components still have hardcoded English ("View Journal", "Your Week in Review", "Got it", etc.) instead of using i18n. We should move these to translation files.
+2. **Empty state improvements** -- The Growth page shows a plain text empty state. We could add an illustration and a CTA button linking to the first check-in.
+3. **Animate dashboard cards** -- Add `framer-motion` entrance animations to the Daily Wellness Goals, Mood Goal, and Weekly Challenge cards for a more polished feel.
+
+---
+
+## Recommended Priority
+
+
+| #      | Feature                       | Impact                         | Effort                             |
+| ------ | ----------------------------- | ------------------------------ | ---------------------------------- |
+| 1      | Weekly Wellness Challenges    | High (ongoing structure)       | Medium (2 tables + component)      |
+| 2      | Mood Journal Prompts          | High (makes journaling easier) | Medium (edge function + component) |
+| &nbsp; | &nbsp;                        | &nbsp;                         | &nbsp;                             |
+| 3      | Quick Wins (i18n, animations) | Medium (polish)                | Low                                |
+
+
+---
 
 ## Technical Details
 
-### PremiumGate Changes (src/components/subscription/PremiumGate.tsx)
+### Weekly Challenges -- Database Schema
 
-- Add `daily_goals` and `mood_goals` to the `feature` union type
-- Add corresponding config entries with icon (Target), title, description, and benefits
+```text
+weekly_challenges
+  id            uuid PK
+  title         text         -- "Gratitude Week"
+  description   text         -- explanation
+  goal_type     text         -- "check_in_count", "skill_practice", "reflection_count", "calm_session"
+  goal_count    integer      -- e.g. 5
+  week_number   integer      -- 1-52 rotation
+  badge_name    text         -- achievement to unlock
+  created_at    timestamptz
 
-### Dashboard Changes (src/pages/Dashboard.tsx)
+user_challenge_progress
+  id            uuid PK
+  user_id       uuid FK profiles
+  challenge_id  uuid FK weekly_challenges
+  week_start    date         -- ISO week start
+  current_count integer DEFAULT 0
+  completed     boolean DEFAULT false
+  created_at    timestamptz
+  UNIQUE(user_id, challenge_id, week_start)
+```
 
-- Wrap `DailyWellnessGoals` in `<PremiumGate feature="daily_goals" compact>`
-- Wrap `MoodGoalTracker` in `<PremiumGate feature="mood_goals" compact>`
-- `WelcomeBackModal` remains ungated
+Both tables will have RLS: users can only read/write their own progress rows.
 
-### Locale File Updates (all 7 languages)
+### Mood Journal Prompts -- Edge Function
 
-- Add `"growth": "My Progress"` to `nav` section in en, zh, de, pt, ja, hi common.json files
+- New edge function `generate-journal-prompt` that accepts recent check-in data
+- Uses Lovable AI (Gemini 2.5 Flash Lite) for fast, low-cost prompt generation
+- Returns a single sentence prompt
+- Called once per day, cached in localStorage
 
-### Growth Page (src/pages/Growth.tsx)
+### Shareable Cards -- Component
 
-- Update header title from hardcoded "Growth" to use `t('nav.growth')` for consistency
+- Renders a hidden div with the card design
+- Uses `html2canvas` (already installed) to capture
+- Exposes a share/download button
+- Integrates into existing `MilestoneCelebration.tsx`
+
+### Files to Create/Modify
+
+**New files:**
+
+- `src/components/dashboard/WeeklyChallengeCard.tsx`
+- `src/hooks/useWeeklyChallenge.ts`
+- `src/components/checkin/MoodJournalPrompt.tsx`
+- `src/components/growth/ShareableProgressCard.tsx`
+- `supabase/functions/generate-journal-prompt/index.ts`
+
+**Modified files:**
+
+- `src/pages/Dashboard.tsx` -- add WeeklyChallengeCard
+- `src/components/subscription/PremiumGate.tsx` -- add `weekly_challenges` and `journal_prompts` features
+- `src/components/growth/MilestoneCelebration.tsx` -- add share button
+- Various locale files -- fix hardcoded English strings
