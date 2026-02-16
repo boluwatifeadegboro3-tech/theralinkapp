@@ -48,7 +48,7 @@ export function TherapistChatWidget() {
         .select('id, therapist_user_id')
         .eq('client_user_id', user.id)
         .eq('status', 'active')
-        .single();
+        .maybeSingle();
 
       if (data) {
         // Get therapist profile
