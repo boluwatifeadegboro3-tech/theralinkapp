@@ -52,18 +52,13 @@ export function OrgMemberList({ members, isAdmin, organizationId, onRefresh }: O
     setLoading(true);
     try {
       // Remove from organization_members
+      // (DB trigger automatically clears profiles.organization_id)
       const { error } = await supabase
         .from('organization_members')
         .delete()
         .eq('id', confirmRemove.id);
 
       if (error) throw error;
-
-      // Clear organization_id from profile
-      await supabase
-        .from('profiles')
-        .update({ organization_id: null })
-        .eq('id', confirmRemove.user_id);
 
       // Decrement used_seats on the license
       const { data: currentLicense } = await supabase
