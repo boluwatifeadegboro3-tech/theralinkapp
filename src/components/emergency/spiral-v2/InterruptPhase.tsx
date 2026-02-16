@@ -28,7 +28,7 @@ export function InterruptPhase({ onComplete }: InterruptPhaseProps) {
   }, [count, onComplete]);
 
   return (
-    <div className="flex flex-col items-center justify-center h-full bg-background px-6 select-none">
+    <div className="flex flex-col items-center justify-center h-full overflow-y-auto bg-background px-6 pb-8 select-none">
       {/* Countdown */}
       <motion.div
         key={count}

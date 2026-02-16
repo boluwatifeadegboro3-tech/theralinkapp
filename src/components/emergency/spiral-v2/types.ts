@@ -8,6 +8,7 @@ export type SpiralV2Phase =
   | 'time-horizon'
   | 'tag-exit'
   | 'ai-analysis'
+  | 'custom-ai'
   | 'reflection'
   | 'exit';
 

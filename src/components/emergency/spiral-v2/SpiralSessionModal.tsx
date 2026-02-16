@@ -12,6 +12,7 @@ import { SituationalPhase } from './SituationalPhase';
 import { SituationProtocol } from './SituationProtocol';
 import { RegulatePhase } from './RegulatePhase';
 import { DumpPhase } from './DumpPhase';
+import { CustomSituationAI } from './CustomSituationAI';
 import { TimeHorizonPhase } from './TimeHorizonPhase';
 import { TagExitPhase } from './TagExitPhase';
 import { CrisisEscalation } from './CrisisEscalation';
@@ -93,6 +94,8 @@ export function SpiralSessionModal({ open, onOpenChange }: SpiralSessionModalPro
     sessionRef.current.customSituation = customDescription || null;
     if (situation === 'suicidal') {
       setPhase('crisis');
+    } else if (situation === 'custom' && customDescription?.trim()) {
+      setPhase('custom-ai');
     } else {
       setPhase('protocol');
     }
@@ -152,6 +155,14 @@ export function SpiralSessionModal({ open, onOpenChange }: SpiralSessionModalPro
 
   const handleAIAnalysisContinue = useCallback(() => {
     setPhase('reflection');
+  }, []);
+
+  const handleCustomAIContinue = useCallback(() => {
+    setPhase('regulate');
+  }, []);
+
+  const handleCustomAITalkToThera = useCallback(() => {
+    setPhase('ai-analysis');
   }, []);
 
   const handleFollowUpDone = useCallback(() => {
@@ -228,6 +239,14 @@ export function SpiralSessionModal({ open, onOpenChange }: SpiralSessionModalPro
         );
       case 'time-horizon':
         return <TimeHorizonPhase onSelect={handleActionSelect} />;
+      case 'custom-ai':
+        return (
+          <CustomSituationAI
+            customSituation={sessionRef.current.customSituation || ''}
+            onContinue={handleCustomAIContinue}
+            onTalkToThera={handleCustomAITalkToThera}
+          />
+        );
       case 'reflection':
         return <ReflectionCapture onComplete={handleReflectionComplete} />;
       case 'followup':
