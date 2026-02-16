@@ -68,6 +68,20 @@ export function useSubscription() {
     }
 
     const checkOrgLicense = async () => {
+      // Verify user actually has an organization_members row (defense-in-depth)
+      const { data: membership } = await supabase
+        .from('organization_members')
+        .select('id')
+        .eq('user_id', user.id)
+        .eq('organization_id', profile.organization_id)
+        .maybeSingle();
+
+      if (!membership) {
+        setIsOrgMember(false);
+        return;
+      }
+
+      // Then check for valid license
       const { data } = await supabase
         .from('organization_licenses')
         .select('expires_at')
