@@ -162,7 +162,7 @@ export function SpiralSessionModal({ open, onOpenChange }: SpiralSessionModalPro
   }, []);
 
   const handleCustomAIContinue = useCallback(() => {
-    setPhase('regulate');
+    setPhase('protocol');
   }, []);
 
   const handleCustomAITalkToThera = useCallback(() => {
