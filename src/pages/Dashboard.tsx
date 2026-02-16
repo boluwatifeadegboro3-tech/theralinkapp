@@ -28,6 +28,7 @@ import {
   SpiralHistoryCard,
   DailyWellnessGoals,
   WelcomeBackModal,
+  WeeklyChallengeCard,
   MoodGoalTracker,
 } from '@/components/dashboard';
 import { StabilitySprintBanner } from '@/components/sprint/StabilitySprintBanner';
@@ -209,6 +210,13 @@ export default function Dashboard() {
           </PremiumGate>
           <PremiumGate feature="mood_goals" compact>
             <MoodGoalTracker checkIns={checkIns} />
+          </PremiumGate>
+        </div>
+
+        {/* Weekly Challenge */}
+        <div className="mb-6">
+          <PremiumGate feature="weekly_challenges" compact>
+            <WeeklyChallengeCard />
           </PremiumGate>
         </div>
 

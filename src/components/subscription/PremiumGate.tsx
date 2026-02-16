@@ -1,11 +1,11 @@
 import { ReactNode } from 'react';
-import { Lock, BookOpen, Users, Brain, FileText, Target, TrendingUp } from 'lucide-react';
+import { Lock, BookOpen, Users, Brain, FileText, Target, TrendingUp, Trophy } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useSubscription } from '@/hooks/useSubscription';
 import { SubscriptionCard } from './SubscriptionCard';
 
 interface PremiumGateProps {
-  feature: 'tracks' | 'circles' | 'ai_insights' | 'reports' | 'daily_goals' | 'mood_goals';
+  feature: 'tracks' | 'circles' | 'ai_insights' | 'reports' | 'daily_goals' | 'mood_goals' | 'weekly_challenges';
   children: ReactNode;
   compact?: boolean;
 }
@@ -75,6 +75,17 @@ const featureConfig = {
       'Track your average mood progress',
       'Celebrate when you hit your goal',
       'Stay motivated with visual tracking',
+    ],
+  },
+  weekly_challenges: {
+    icon: Trophy,
+    title: 'Weekly Challenges are a Premium Feature',
+    description: 'Stay motivated with rotating weekly micro-challenges that build lasting wellness habits.',
+    benefits: [
+      'New challenge every week',
+      'Track progress with visual goals',
+      'Earn achievement badges',
+      'Build consistent wellness habits',
     ],
   },
 };

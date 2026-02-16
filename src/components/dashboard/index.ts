@@ -37,3 +37,4 @@ export { SpiralHistoryCard } from './SpiralHistoryCard';
 export { DailyWellnessGoals } from './DailyWellnessGoals';
 export { WelcomeBackModal } from './WelcomeBackModal';
 export { MoodGoalTracker } from './MoodGoalTracker';
+export { WeeklyChallengeCard } from './WeeklyChallengeCard';
