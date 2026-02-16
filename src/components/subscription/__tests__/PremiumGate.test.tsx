@@ -12,7 +12,6 @@ import { PremiumGate } from "../PremiumGate";
 describe("PremiumGate", () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    localStorage.clear();
   });
 
   describe("Premium User", () => {
@@ -20,7 +19,6 @@ describe("PremiumGate", () => {
       mockUseSubscription.mockReturnValue({
         isPremium: true,
         loading: false,
-        isOnTrial: false,
       });
     });
 
@@ -50,32 +48,11 @@ describe("PremiumGate", () => {
     });
   });
 
-  describe("Trial User", () => {
-    beforeEach(() => {
-      mockUseSubscription.mockReturnValue({
-        isPremium: true, // On trial counts as premium
-        loading: false,
-        isOnTrial: true,
-      });
-    });
-
-    it("renders children when user is on trial", () => {
-      render(
-        <PremiumGate feature="tracks">
-          <div>Trial Content</div>
-        </PremiumGate>
-      );
-
-      expect(screen.getByText("Trial Content")).toBeInTheDocument();
-    });
-  });
-
   describe("Free User", () => {
     beforeEach(() => {
       mockUseSubscription.mockReturnValue({
         isPremium: false,
         loading: false,
-        isOnTrial: false,
       });
     });
 
@@ -139,7 +116,6 @@ describe("PremiumGate", () => {
       );
 
       expect(screen.getByText("Guided Tracks are a Premium Feature")).toBeInTheDocument();
-      // Compact version should not show benefit list
       expect(screen.queryByText("6+ structured learning tracks")).not.toBeInTheDocument();
     });
   });
@@ -149,7 +125,6 @@ describe("PremiumGate", () => {
       mockUseSubscription.mockReturnValue({
         isPremium: false,
         loading: true,
-        isOnTrial: false,
       });
     });
 
@@ -160,41 +135,7 @@ describe("PremiumGate", () => {
         </PremiumGate>
       );
 
-      // Should show children while loading to prevent flash
       expect(screen.getByText("Loading Content")).toBeInTheDocument();
-    });
-  });
-
-  describe("Expired Trial", () => {
-    beforeEach(() => {
-      localStorage.setItem("theralink_had_trial", "true");
-      mockUseSubscription.mockReturnValue({
-        isPremium: false,
-        loading: false,
-        isOnTrial: false,
-      });
-    });
-
-    it("shows expired trial message when user had trial", () => {
-      render(
-        <PremiumGate feature="tracks">
-          <div>Premium Content</div>
-        </PremiumGate>
-      );
-
-      expect(screen.getByText("Your Free Trial Has Ended")).toBeInTheDocument();
-    });
-
-    it("shows different description for expired trial", () => {
-      render(
-        <PremiumGate feature="tracks">
-          <div>Premium Content</div>
-        </PremiumGate>
-      );
-
-      expect(
-        screen.getByText(/Subscribe to continue using this feature/)
-      ).toBeInTheDocument();
     });
   });
 });

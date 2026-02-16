@@ -60,7 +60,7 @@ const featureConfig = {
 export function PremiumGate({ feature, children, compact = false }: PremiumGateProps) {
   const { isPremium, loading } = useSubscription();
 
-  // Show children if premium (includes active trial) or still loading (to avoid flash)
+  // Show children if premium (admin, moderator, org member, or paid subscriber) or still loading (to avoid flash)
   if (loading || isPremium) {
     return <>{children}</>;
   }
