@@ -277,7 +277,7 @@ export function SpiralSessionModal({ open, onOpenChange }: SpiralSessionModalPro
             </Button>
           )}
 
-          {canClose && phase !== 'limit' && phase !== 'exit' && phase !== 'followup' && phase !== 'crisis' && (
+          {canClose && phase !== 'limit' && phase !== 'exit' && phase !== 'followup' && phase !== 'crisis' && phase !== 'ai-analysis' && (
             <div className="flex justify-center gap-2 py-4 px-6">
               {CORE_PHASES.map((p) => {
                 const currentIndex = CORE_PHASES.indexOf(phase as SpiralV2Phase);
@@ -294,7 +294,7 @@ export function SpiralSessionModal({ open, onOpenChange }: SpiralSessionModalPro
             </div>
           )}
 
-          <div className={`flex-1 ${phase === 'ai-analysis' ? 'overflow-hidden flex flex-col' : 'overflow-y-auto pb-8'}`}>
+          <div className={`flex-1 min-h-0 ${phase === 'ai-analysis' ? 'overflow-hidden flex flex-col' : 'overflow-y-auto pb-8'}`}>
             {renderPhase()}
           </div>
         </div>
