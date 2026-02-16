@@ -1,98 +1,61 @@
-# Theralink Retention Upgrades
+# Premium Gating + Navigation Rename + Additional Features
 
-After auditing the full codebase, here are the biggest gaps and highest-impact additions to drive daily engagement, habit formation, and long-term retention.
+## 1. Rename "nav.growth" to "My Progress"
 
----
+The mobile bottom nav references `nav.growth` but this key is missing from all locale files, so it currently shows the raw key. We will:
 
-## What Already Exists (No Need to Rebuild)
+- Add `"growth": "My Progress"` to all 7 locale files (en, zh, de, pt, ja, hi + any others)
+- Also update the Growth page header title from "Growth" to "My Progress"
+- This better communicates value to users than the generic "Growth"
 
-- Check-in streaks and consistency nudges
-- Achievement/badge system with confetti
-- Re-engagement emails (24h + every 2 days)
-- Push notifications (quotes, nudges, streak-at-risk)
-- Stability Sprint (7-day onboarding program)
-- Growth analytics with milestones
-- Referral system
+## 2. Premium-Gate the New Dashboard Features
 
----
+Wrap the three new retention features behind premium checks using the existing `PremiumGate` component pattern:
 
-## What's Missing (5 High-Impact Features)
+**Daily Wellness Goals** -- Free users see a teaser card with a lock icon and upgrade prompt instead of the full progress ring and checklist.
 
-### 1. ✅ Daily Wellness Goals with Progress Ring — DONE
+**Mood Goal Tracker** -- Free users see a locked card explaining the mood goal feature with an upgrade CTA.
 
-- `src/hooks/useDailyGoals.ts` — queries check-ins, skill practice, quote read (localStorage), and reflections
-- `src/components/dashboard/DailyWellnessGoals.tsx` — SVG progress ring + goal checklist
-- Integrated on Dashboard below DailyQuote
-- DailyQuote now marks `quote_read_${today}` in localStorage
+**Welcome Back Modal** -- This stays free. It is a re-engagement tool that benefits retention for all users, and gating it would be counterproductive (you want lapsed free users to come back too).
 
-### 2. Mood Goal Setting and Tracking
+To support this, we will add two new feature keys to `PremiumGate`:
 
-**Problem**: Users check in daily but have no target to work toward. There's no "I want to feel better" translated into a measurable goal.
+- `daily_goals` -- for the Daily Wellness Goals card
+- `mood_goals` -- for the Mood Goal Tracker card
 
-**Solution**: Let users set a personal mood goal (e.g., "I want my average mood to be 7+ this week") from the Growth page or Profile. Show progress toward that goal with a simple tracker on Dashboard.
+Each with appropriate icon, title, description, and benefits list.
 
-**Why it works**: Goal-setting creates commitment and gives meaning to daily check-ins. Hitting the goal triggers celebration (confetti + achievement unlock).
+## 3. Additional High-Value Features to Consider
 
-**Technical scope**:
-
-- New DB column: `profiles.mood_goal_target` (integer, nullable)
-- New component: `MoodGoalTracker.tsx` on Dashboard
-- Integration with existing `useGrowthData` for weekly average calculation
-- Achievement trigger when goal is hit for a full week
-
----
-
-### 3. ✅ Personalized "Welcome Back" Experience — DONE
-
-- `src/components/dashboard/WelcomeBackModal.tsx` — adaptive modal with 3 tone levels
-- Triggers on 2+ day absence, dismisses via sessionStorage
-- Offers quick check-in, breathing exercise, or continue track
-
----
-
-### 4. Weekly Wellness Challenge
-
-**Problem**: After the 7-day Stability Sprint ends, there's no structured program keeping users engaged. The app becomes "open-ended" which leads to drop-off.
-
-**Solution**: Rotating weekly micro-challenges that give users a specific focus:
-
-- "Gratitude Week": Log 3 things you're grateful for in each check-in
-- "Breathing Week": Complete 5 calming sessions
-- "Pattern Week": Check in every day to unlock your pattern insights
-- "Kindness Week": Practice one self-compassion skill daily
-
-Show progress on Dashboard with a themed card. Completing a challenge unlocks a unique badge.
-
-**Why it works**: Provides ongoing structure after Sprint ends. Creates a reason to return daily with variety. Taps into the existing achievement system.
-
-**Technical scope**:
-
-- New DB table: `weekly_challenges` (challenge definitions) and `user_challenge_progress` (user state)
-- New component: `WeeklyChallengeCard.tsx` on Dashboard
-- New hook: `useWeeklyChallenge.ts`
-- Challenges rotate automatically based on week number
-- Integration with existing achievement system for completion badges
-
----
-
-## Priority Order
+Beyond the existing plan, here are features that would further improve TheraLink:
 
 
-| #      | Feature              | Impact                   | Effort               | Status    |
-| ------ | -------------------- | ------------------------ | -------------------- | --------- |
-| 1      | Daily Wellness Goals | Very High (daily loop)   | Low (no DB changes)  | ✅ Done   |
-| 2      | Welcome Back Modal   | High (re-engagement)     | Low (no DB changes)  | ✅ Done   |
-| 3      | Mood Goal Setting    | High (commitment)        | Medium (1 DB column) | Up Next   |
-| 4      | Weekly Challenges    | High (ongoing structure) | Higher (new tables)  | Planned   |
+| Feature                       | Description                                                                                               | Impact                          |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------- | ------------------------------- |
+| **Therapist-Shared Progress** | Let users opt-in to share their Growth dashboard with their connected therapist                           | High -- bridges app and therapy |
+| &nbsp;                        | &nbsp;                                                                                                    | &nbsp;                          |
+| **Smart Nudge Timing**        | Use check-in history to learn each user's optimal notification time                                       | High -- personalized engagement |
+| **Mood Journal Prompts**      | AI-generated daily prompts based on recent mood patterns ("You've been stressed -- try writing about...") | High -- makes journaling easier |
+| &nbsp;                        | &nbsp;                                                                                                    | &nbsp;                          |
 
 
----
+## Technical Details
 
-## Technical Notes
+### PremiumGate Changes (src/components/subscription/PremiumGate.tsx)
 
-- Features 1 and 2 require zero database changes -- they can be built entirely with existing data and localStorage/sessionStorage
-- Feature 3 needs one nullable column added to `profiles`
-- Feature 4 needs two new tables with RLS policies
-- All components follow existing patterns: Card-based UI, Tailwind styling, framer-motion animations, mobile-first with 64x48px touch targets
-- Confetti integration via existing `canvas-confetti` package
-- Share functionality uses existing `html2canvas` + Web Share API
+- Add `daily_goals` and `mood_goals` to the `feature` union type
+- Add corresponding config entries with icon (Target), title, description, and benefits
+
+### Dashboard Changes (src/pages/Dashboard.tsx)
+
+- Wrap `DailyWellnessGoals` in `<PremiumGate feature="daily_goals" compact>`
+- Wrap `MoodGoalTracker` in `<PremiumGate feature="mood_goals" compact>`
+- `WelcomeBackModal` remains ungated
+
+### Locale File Updates (all 7 languages)
+
+- Add `"growth": "My Progress"` to `nav` section in en, zh, de, pt, ja, hi common.json files
+
+### Growth Page (src/pages/Growth.tsx)
+
+- Update header title from hardcoded "Growth" to use `t('nav.growth')` for consistency
