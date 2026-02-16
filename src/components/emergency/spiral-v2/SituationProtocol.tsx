@@ -47,7 +47,7 @@ export function SituationProtocol({ situationType, onComplete }: SituationProtoc
   const progress = ((stageIndex + 1) / protocol.stages.length) * 100;
 
   return (
-    <div className="flex flex-col h-full overflow-y-auto px-6 py-8">
+    <div className="flex flex-col min-h-full px-6 py-8">
       {/* Progress bar */}
       <div className="w-full h-1 bg-muted rounded-full mb-6 overflow-hidden">
         <motion.div

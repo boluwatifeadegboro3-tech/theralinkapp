@@ -34,7 +34,7 @@ const CRISIS_RESOURCES = [
 
 export function CrisisEscalation({ onContinue }: CrisisEscalationProps) {
   return (
-    <div className="flex flex-col h-full px-6 py-8 overflow-y-auto">
+    <div className="flex flex-col min-h-full px-6 py-8">
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
