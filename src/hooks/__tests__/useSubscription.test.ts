@@ -23,6 +23,7 @@ describe("useSubscription", () => {
       user: { id: "test-user-id", email: "test@example.com" },
       session: { access_token: "test-token" },
       userRole: "user",
+      profile: null,
     });
 
     // Mock check-subscription function
@@ -33,12 +34,22 @@ describe("useSubscription", () => {
       }),
     };
 
-    // Mock referral_rewards query
+    // Mock auth.getSession
+    mockSupabaseClient.auth = {
+      ...mockSupabaseClient.auth,
+      getSession: vi.fn().mockResolvedValue({
+        data: { session: { access_token: "test-token" } },
+        error: null,
+      }),
+    };
+
+    // Mock referral_rewards and user_roles queries
     mockSupabaseClient.from.mockReturnValue({
       select: vi.fn().mockReturnThis(),
       eq: vi.fn().mockReturnThis(),
       neq: vi.fn().mockReturnThis(),
       gt: vi.fn().mockReturnThis(),
+      in: vi.fn().mockReturnThis(),
       maybeSingle: vi.fn().mockResolvedValue({ data: null, error: null }),
     });
   });
@@ -75,6 +86,7 @@ describe("useSubscription", () => {
       user: { id: "admin-id", email: "admin@example.com" },
       session: { access_token: "admin-token" },
       userRole: "admin",
+      profile: null,
     });
 
     const { result } = renderHook(() => useSubscription());
@@ -91,6 +103,7 @@ describe("useSubscription", () => {
       user: null,
       session: null,
       userRole: null,
+      profile: null,
     });
 
     const { result } = renderHook(() => useSubscription());
@@ -119,7 +132,7 @@ describe("useSubscription", () => {
     expect(result.current.tier).toBe("free");
   });
 
-  it("includes bonus days in premium check", async () => {
+  it("bonus days do NOT grant premium access", async () => {
     // User has no subscription but has referral bonus
     mockSupabaseClient.functions.invoke.mockResolvedValue({
       data: { subscribed: false, tier: "free", subscription_end: null, product_id: null },
@@ -132,6 +145,7 @@ describe("useSubscription", () => {
       eq: vi.fn().mockReturnThis(),
       neq: vi.fn().mockReturnThis(),
       gt: vi.fn().mockReturnThis(),
+      in: vi.fn().mockReturnThis(),
       maybeSingle: vi.fn().mockResolvedValue({
         data: { premium_days: 7, expires_at: futureDate },
         error: null,
@@ -144,30 +158,8 @@ describe("useSubscription", () => {
       expect(result.current.loading).toBe(false);
     });
 
-    expect(result.current.bonusDaysRemaining).toBeGreaterThan(0);
-    expect(result.current.isPremium).toBe(true);
-  });
-
-  it("detects referral bonus days", async () => {
-    const futureDate = new Date(Date.now() + 2 * 24 * 60 * 60 * 1000).toISOString();
-    
-    mockSupabaseClient.from.mockReturnValue({
-      select: vi.fn().mockReturnThis(),
-      eq: vi.fn().mockReturnThis(),
-      neq: vi.fn().mockReturnThis(),
-      gt: vi.fn().mockReturnThis(),
-      maybeSingle: vi.fn().mockResolvedValue({
-        data: { premium_days: 2, expires_at: futureDate, reward_type: "referral_bonus" },
-        error: null,
-      }),
-    });
-
-    const { result } = renderHook(() => useSubscription());
-
-    await waitFor(() => {
-      expect(result.current.loading).toBe(false);
-    });
-
-    expect(result.current.bonusDaysRemaining).toBeGreaterThan(0);
+    // Bonus days should NOT grant premium
+    expect(result.current.isPremium).toBe(false);
+    expect(result.current.tier).toBe("free");
   });
 });
