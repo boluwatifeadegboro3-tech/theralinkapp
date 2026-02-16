@@ -261,6 +261,14 @@ export function TherapistApplicationsTab() {
   const fetchApplications = async () => {
     setLoading(true);
     try {
+      // Log admin access to sensitive therapist PII for audit compliance
+      await supabase.from('audit_logs').insert({
+        table_name: 'therapist_applications',
+        operation: 'ADMIN_LIST_VIEW',
+        user_id: user?.id,
+        details: { access_type: 'admin_applications_review', timestamp: new Date().toISOString() },
+      });
+
       const { data: apps, error } = await supabase
         .from('therapist_applications')
         .select('*')
