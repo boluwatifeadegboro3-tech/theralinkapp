@@ -2872,6 +2872,44 @@ export type Database = {
           },
         ]
       }
+      user_challenge_progress: {
+        Row: {
+          challenge_id: string
+          completed: boolean
+          created_at: string
+          current_count: number
+          id: string
+          user_id: string
+          week_start: string
+        }
+        Insert: {
+          challenge_id: string
+          completed?: boolean
+          created_at?: string
+          current_count?: number
+          id?: string
+          user_id: string
+          week_start: string
+        }
+        Update: {
+          challenge_id?: string
+          completed?: boolean
+          created_at?: string
+          current_count?: number
+          id?: string
+          user_id?: string
+          week_start?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_challenge_progress_challenge_id_fkey"
+            columns: ["challenge_id"]
+            isOneToOne: false
+            referencedRelation: "weekly_challenges"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user_feedback: {
         Row: {
           created_at: string | null
@@ -3108,6 +3146,39 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      weekly_challenges: {
+        Row: {
+          badge_name: string | null
+          created_at: string
+          description: string
+          goal_count: number
+          goal_type: string
+          id: string
+          title: string
+          week_number: number
+        }
+        Insert: {
+          badge_name?: string | null
+          created_at?: string
+          description: string
+          goal_count?: number
+          goal_type: string
+          id?: string
+          title: string
+          week_number: number
+        }
+        Update: {
+          badge_name?: string | null
+          created_at?: string
+          description?: string
+          goal_count?: number
+          goal_type?: string
+          id?: string
+          title?: string
+          week_number?: number
+        }
+        Relationships: []
       }
       weekly_feedback: {
         Row: {
