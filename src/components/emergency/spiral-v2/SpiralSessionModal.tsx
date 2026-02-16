@@ -263,7 +263,7 @@ export function SpiralSessionModal({ open, onOpenChange }: SpiralSessionModalPro
   return (
     <Dialog open={open} onOpenChange={canClose ? onOpenChange : undefined}>
       <DialogContent
-        className="max-w-md w-[calc(100%-2rem)] sm:w-full h-[85vh] max-h-[700px] p-0 gap-0 overflow-hidden bg-background [&>button]:hidden"
+        className="max-w-md w-[calc(100%-2rem)] sm:w-full h-[85vh] max-h-[700px] p-0 gap-0 overflow-hidden bg-background [&>button]:hidden flex flex-col"
       >
         <div className="flex flex-col h-full relative">
           {canClose && phase !== 'limit' && phase !== 'exit' && phase !== 'followup' && (
@@ -294,7 +294,7 @@ export function SpiralSessionModal({ open, onOpenChange }: SpiralSessionModalPro
             </div>
           )}
 
-          <div className={`flex-1 min-h-0 ${phase === 'ai-analysis' ? 'overflow-hidden flex flex-col' : 'overflow-y-auto pb-8'}`}>
+          <div className={`flex-1 min-h-0 ${phase === 'ai-analysis' ? 'overflow-hidden flex flex-col' : 'overflow-y-auto pb-8 overscroll-contain'}`} style={phase !== 'ai-analysis' ? { WebkitOverflowScrolling: 'touch' } : undefined}>
             {renderPhase()}
           </div>
         </div>
