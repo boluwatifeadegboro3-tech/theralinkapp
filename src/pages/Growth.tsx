@@ -5,6 +5,7 @@ import { ArrowLeft, TrendingUp } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { GrowthStats } from '@/components/growth/GrowthStats';
+import { MoodSummaryCard } from '@/components/growth/MoodSummaryCard';
 import { EmotionalTimeline } from '@/components/growth/EmotionalTimeline';
 import { PatternInsights } from '@/components/growth/PatternInsights';
 import { FeelingTagBreakdown } from '@/components/growth/FeelingTagBreakdown';
@@ -49,6 +50,12 @@ export default function Growth() {
           </div>
         ) : data ? (
           <>
+            <MoodSummaryCard
+              averageMood={data.recentAvgMood}
+              totalCheckIns={data.totalJournalEntries}
+              moodTrend={data.moodTrend}
+              days={days}
+            />
             <GrowthStats
               totalCalmingSessions={data.totalCalmingSessions}
               totalJournalEntries={data.totalJournalEntries}
