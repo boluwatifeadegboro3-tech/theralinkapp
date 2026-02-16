@@ -10,9 +10,10 @@ interface EmotionalTimelineProps {
   totalSpiralsInterrupted: number;
   longestCalmStreak: number;
   topTrigger: string | null;
+  days?: number;
 }
 
-export function EmotionalTimeline({ moodChartData, totalSpiralsInterrupted, longestCalmStreak, topTrigger }: EmotionalTimelineProps) {
+export function EmotionalTimeline({ moodChartData, totalSpiralsInterrupted, longestCalmStreak, topTrigger, days = 30 }: EmotionalTimelineProps) {
   return (
     <div className="space-y-4">
       <h2 className="text-lg font-bold text-foreground">Your Journey</h2>
@@ -23,7 +24,7 @@ export function EmotionalTimeline({ moodChartData, totalSpiralsInterrupted, long
           <CardHeader className="pb-2">
             <CardTitle className="text-sm flex items-center gap-2">
               <Activity className="h-4 w-4 text-primary" />
-              30-Day Mood Trend
+              {days}-Day Mood Trend
             </CardTitle>
           </CardHeader>
           <CardContent>
