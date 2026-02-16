@@ -22,23 +22,23 @@ export function DangerZone({ userId }: DangerZoneProps) {
   const handleDeleteAccount = async () => {
     setLoading(true);
     try {
-      // Anonymize profile data
-      await supabase
-        .from('profiles')
-        .update({
-          email: `deleted-${userId}@theralink.local`,
-          nickname: null,
-          country: null,
-          timezone: null
-        })
-        .eq('id', userId);
+      const { data: sessionData } = await supabase.auth.getSession();
+      const token = sessionData?.session?.access_token;
+      if (!token) throw new Error('Not authenticated');
 
-      // Sign out
+      const { data, error } = await supabase.functions.invoke('self-delete-account', {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+
+      if (error) throw error;
+      if (data?.error) throw new Error(data.error);
+
+      // Sign out locally and redirect
       await signOut();
       
       toast({
         title: 'Account deleted',
-        description: 'Your account data has been anonymized.',
+        description: 'Your account has been permanently deleted.',
       });
       
       navigate('/auth');
