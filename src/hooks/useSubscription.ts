@@ -138,7 +138,7 @@ export function useSubscription() {
 
       setStatus({
         subscribed: hasSubscription,
-        tier: hasSubscription ? ((data.tier as SubscriptionTier) || 'free') : (hasActiveBonus ? 'premium' : 'free'),
+        tier: hasSubscription ? ((data.tier as SubscriptionTier) || 'free') : 'free',
         subscriptionEnd: data.subscription_end,
         productId: data.product_id,
         bonusDaysRemaining,

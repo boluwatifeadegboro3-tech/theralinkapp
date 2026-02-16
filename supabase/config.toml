@@ -80,3 +80,6 @@ verify_jwt = false
 
 [functions.schedule-spiral-followup]
 verify_jwt = false
+
+[functions.self-delete-account]
+verify_jwt = false

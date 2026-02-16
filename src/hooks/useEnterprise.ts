@@ -113,6 +113,11 @@ export function useEnterprise() {
     }
 
     if (!userOrgId) {
+      setOrganization(null);
+      setMembers([]);
+      setLicense(null);
+      setAnalytics(null);
+      setIsOrgAdmin(false);
       setLoading(false);
       return;
     }
