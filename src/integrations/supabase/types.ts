@@ -2541,27 +2541,6 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: "therapist_credentials_reviewed_by_fkey"
-            columns: ["reviewed_by"]
-            isOneToOne: false
-            referencedRelation: "client_profiles_safe"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "therapist_credentials_reviewed_by_fkey"
-            columns: ["reviewed_by"]
-            isOneToOne: false
-            referencedRelation: "profiles"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "therapist_credentials_reviewed_by_fkey"
-            columns: ["reviewed_by"]
-            isOneToOne: false
-            referencedRelation: "therapist_profiles_public"
-            referencedColumns: ["id"]
-          },
-          {
             foreignKeyName: "therapist_credentials_therapist_user_id_fkey"
             columns: ["therapist_user_id"]
             isOneToOne: true
@@ -3424,6 +3403,10 @@ export type Database = {
       can_view_profile_email: {
         Args: { _profile_id: string; _viewer_id: string }
         Returns: boolean
+      }
+      cleanup_user_data: {
+        Args: { target_user_id: string }
+        Returns: undefined
       }
       generate_video_room_name: { Args: never; Returns: string }
       get_circle_meeting_link: { Args: { _circle_id: string }; Returns: string }
