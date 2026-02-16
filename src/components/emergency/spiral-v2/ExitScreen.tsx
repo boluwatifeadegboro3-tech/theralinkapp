@@ -35,7 +35,7 @@ export function ExitScreen({ onClose }: ExitScreenProps) {
   };
 
   return (
-    <div className="flex flex-col items-center justify-center h-full overflow-y-auto px-6 py-8 text-center">
+    <div className="flex flex-col items-center justify-center min-h-full px-6 py-8 text-center">
       <motion.div
         initial={{ scale: 0, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}

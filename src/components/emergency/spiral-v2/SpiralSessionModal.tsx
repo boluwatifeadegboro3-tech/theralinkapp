@@ -85,9 +85,13 @@ export function SpiralSessionModal({ open, onOpenChange }: SpiralSessionModalPro
   }, [open, checkCanUse, incrementUsage, isPremium]);
 
   const handleInterruptComplete = useCallback(() => {
-    setPhase('situational');
+    if (!isPremium) {
+      setPhase('limit');
+    } else {
+      setPhase('situational');
+    }
     setCanClose(true);
-  }, []);
+  }, [isPremium]);
 
   const handleSituationSelect = useCallback((situation: SituationType, customDescription?: string) => {
     sessionRef.current.situationType = situation;

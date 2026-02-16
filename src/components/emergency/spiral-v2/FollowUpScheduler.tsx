@@ -42,7 +42,7 @@ export function FollowUpScheduler({ onDone }: FollowUpSchedulerProps) {
       <motion.div
         initial={{ opacity: 0, scale: 0.9 }}
         animate={{ opacity: 1, scale: 1 }}
-        className="flex flex-col items-center justify-center h-full overflow-y-auto px-6 pb-8"
+        className="flex flex-col items-center justify-center min-h-full px-6 pb-8"
       >
         <Check className="h-10 w-10 text-primary mb-4" />
         <p className="text-sm text-muted-foreground">We'll check in with you in 2 hours</p>
@@ -51,7 +51,7 @@ export function FollowUpScheduler({ onDone }: FollowUpSchedulerProps) {
   }
 
   return (
-    <div className="flex flex-col items-center justify-center h-full overflow-y-auto px-6 pb-8 text-center">
+    <div className="flex flex-col items-center justify-center min-h-full px-6 pb-8 text-center">
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
         <Bell className="h-8 w-8 text-primary mb-4 mx-auto" />
         <p className="text-lg text-foreground font-light mb-2">Check in later?</p>
