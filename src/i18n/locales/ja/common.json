@@ -10,7 +10,8 @@
     "logout": "ログアウト",
     "login": "ログイン",
     "signup": "サインアップ",
-    "back": "戻る"
+    "back": "戻る",
+    "growth": "マイ進捗"
   },
   "actions": {
     "save": "保存",

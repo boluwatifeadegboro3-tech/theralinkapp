@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { ArrowLeft, TrendingUp } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
@@ -15,7 +16,8 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 
 export default function Growth() {
-  usePageMeta({ title: 'Growth', description: 'Track your mental health progress' });
+  usePageMeta({ title: 'My Progress', description: 'Track your mental health progress' });
+  const { t } = useTranslation('common');
   const navigate = useNavigate();
   const [dateRange, setDateRange] = useState('30');
   const days = parseInt(dateRange);
@@ -29,7 +31,7 @@ export default function Growth() {
         </Button>
         <div className="flex items-center gap-2 flex-1">
           <TrendingUp className="h-5 w-5 text-primary" />
-          <h1 className="font-bold text-lg text-foreground">Growth</h1>
+          <h1 className="font-bold text-lg text-foreground">{t('nav.growth')}</h1>
         </div>
         <ToggleGroup type="single" value={dateRange} onValueChange={(v) => v && setDateRange(v)} size="sm">
           <ToggleGroupItem value="7" className="text-xs px-2">7d</ToggleGroupItem>

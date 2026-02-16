@@ -1,11 +1,11 @@
 import { ReactNode } from 'react';
-import { Lock, BookOpen, Users, Brain, FileText } from 'lucide-react';
+import { Lock, BookOpen, Users, Brain, FileText, Target, TrendingUp } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useSubscription } from '@/hooks/useSubscription';
 import { SubscriptionCard } from './SubscriptionCard';
 
 interface PremiumGateProps {
-  feature: 'tracks' | 'circles' | 'ai_insights' | 'reports';
+  feature: 'tracks' | 'circles' | 'ai_insights' | 'reports' | 'daily_goals' | 'mood_goals';
   children: ReactNode;
   compact?: boolean;
 }
@@ -53,6 +53,28 @@ const featureConfig = {
       'Shareable with therapists',
       'Mood & stress trends',
       'Goal progress summaries',
+    ],
+  },
+  daily_goals: {
+    icon: Target,
+    title: 'Daily Wellness Goals are a Premium Feature',
+    description: 'Stay on track with personalized daily goals and a visual progress ring.',
+    benefits: [
+      'Daily micro-action checklist',
+      'Visual completion progress ring',
+      'Build consistent wellness habits',
+      'Track check-ins, skills & journaling',
+    ],
+  },
+  mood_goals: {
+    icon: TrendingUp,
+    title: 'Mood Goal Tracking is a Premium Feature',
+    description: 'Set a personal mood target and track your weekly progress toward feeling better.',
+    benefits: [
+      'Set weekly mood targets',
+      'Track your average mood progress',
+      'Celebrate when you hit your goal',
+      'Stay motivated with visual tracking',
     ],
   },
 };
