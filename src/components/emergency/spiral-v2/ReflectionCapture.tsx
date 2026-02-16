@@ -38,7 +38,7 @@ export function ReflectionCapture({ onComplete }: ReflectionCaptureProps) {
   };
 
   return (
-    <div className="flex flex-col h-full px-6 py-8">
+    <div className="flex flex-col h-full overflow-y-auto px-6 py-8">
       <AnimatePresence mode="wait">
         {step === 'learning' ? (
           <motion.div

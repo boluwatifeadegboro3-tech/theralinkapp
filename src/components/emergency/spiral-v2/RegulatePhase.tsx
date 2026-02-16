@@ -84,7 +84,7 @@ export function RegulatePhase({ onComplete }: RegulatePhaseProps) {
   };
 
   return (
-    <div className="flex flex-col items-center justify-center h-full px-6">
+    <div className="flex flex-col items-center justify-center h-full overflow-y-auto px-6 pb-8">
       {/* Breathing circle */}
       <motion.div
         animate={{ scale: getScale() }}

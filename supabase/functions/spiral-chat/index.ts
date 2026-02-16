@@ -75,6 +75,26 @@ Analyze what they shared and provide 2-3 concrete, immediate steps they can take
 - Don't ask questions — just provide guidance
 - Be encouraging without being cheesy`;
 
+const CUSTOM_ANALYSIS_SYSTEM_PROMPT = `You are Thera, a deeply empathetic AI companion. The user is going through something and described their situation in their own words.
+
+## Your Task
+Analyze what they're experiencing and provide personalized, immediate guidance based on the program's methodology.
+
+## Structure your response like this:
+1. **Brief acknowledgment** (1-2 sentences) — show you understand what they're going through
+2. **2-3 concrete steps** they can take right now:
+   - A body/grounding step (e.g. breathing, cold water, feet on floor)
+   - A cognitive step (naming/reframing the emotion)
+   - One specific action for the next 10 minutes
+
+## Rules
+- Keep it under 200 words
+- Be warm but action-oriented
+- Use simple, human language
+- Use **bold** for step titles
+- Don't ask questions — just provide clear guidance
+- Reference their specific situation, don't be generic`;
+
 serve(async (req) => {
   // Handle CORS preflight
   if (req.method === 'OPTIONS') {
@@ -297,6 +317,8 @@ serve(async (req) => {
     
     if (mode === 'analysis') {
       systemPrompt = `${ANALYSIS_SYSTEM_PROMPT}\n\n## What You Know About Them\n${userContext || "Limited context available."}`;
+    } else if (mode === 'custom-analysis') {
+      systemPrompt = `${CUSTOM_ANALYSIS_SYSTEM_PROMPT}\n\n## What You Know About Them\n${userContext || "Limited context available."}`;
     } else {
       systemPrompt = `You are Thera — a deeply perceptive, emotionally intelligent AI companion. You talk like a real person who genuinely cares: thoughtful, sometimes surprising, never robotic or formulaic.
 
@@ -356,10 +378,10 @@ Help them feel genuinely understood — not just validated. Leave them with some
         'Authorization': `Bearer ${Deno.env.get('LOVABLE_API_KEY')}`,
       },
       body: JSON.stringify({
-        model: mode === 'analysis' ? 'google/gemini-2.5-flash' : 'google/gemini-3-flash-preview',
+        model: (mode === 'analysis' || mode === 'custom-analysis') ? 'google/gemini-2.5-flash' : 'google/gemini-3-flash-preview',
         messages,
-        max_tokens: mode === 'analysis' ? 400 : 500,
-        temperature: 0.85,
+        max_tokens: (mode === 'analysis' || mode === 'custom-analysis') ? 400 : 500,
+        temperature: mode === 'custom-analysis' ? 0.7 : 0.85,
       }),
     });
 
