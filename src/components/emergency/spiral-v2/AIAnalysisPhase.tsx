@@ -170,7 +170,7 @@ export function AIAnalysisPhase({ thoughtDump, triggerTags, customTrigger, onCon
         </div>
       ) : (
         <>
-          <div className="flex-1 overflow-y-auto px-6 min-h-0">
+          <div className="flex-1 overflow-y-auto px-6 min-h-0 overscroll-contain" style={{ WebkitOverflowScrolling: 'touch' }}>
             <div className="space-y-3 pb-2">
               {messages.map((msg, i) => (
                 <motion.div
