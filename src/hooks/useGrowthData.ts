@@ -1,34 +1,48 @@
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
-import { subDays, format, differenceInDays, startOfDay } from 'date-fns';
+import { subDays, format, differenceInDays, startOfDay, addDays } from 'date-fns';
+import { analyzePatterns, generateInsightsFromPatterns } from '@/lib/patternAnalysis';
+import { calculateStreak } from '@/lib/streakUtils';
 
-export function useGrowthData() {
+export function useGrowthData(days: number = 30) {
   const { user } = useAuth();
 
   return useQuery({
-    queryKey: ['growth-data', user?.id],
+    queryKey: ['growth-data', user?.id, days],
     queryFn: async () => {
       if (!user) throw new Error('Not authenticated');
 
-      const thirtyDaysAgo = subDays(new Date(), 30).toISOString();
+      const rangeStart = subDays(new Date(), days).toISOString();
 
-      const [checkInsRes, spiralsRes] = await Promise.all([
+      const [checkInsRes, spiralsRes, profileRes, sprintProgressRes] = await Promise.all([
         supabase
           .from('check_ins')
           .select('id, mood_int, stress_int, created_at, feeling_tags')
           .eq('user_id', user.id)
-          .gte('created_at', thirtyDaysAgo)
+          .gte('created_at', rangeStart)
           .order('created_at', { ascending: true }),
         supabase
           .from('spiral_sessions')
           .select('id, started_at, completed_at, state_stabilised, created_at')
           .eq('user_id', user.id)
           .order('created_at', { ascending: true }),
+        supabase
+          .from('profiles')
+          .select('stability_sprint_started_at, stability_sprint_completed')
+          .eq('id', user.id)
+          .single(),
+        supabase
+          .from('stability_sprint_progress')
+          .select('day_number, completed_at')
+          .eq('user_id', user.id)
+          .order('day_number', { ascending: true }),
       ]);
 
       const checkIns = checkInsRes.data || [];
       const spirals = spiralsRes.data || [];
+      const profile = profileRes.data;
+      const sprintProgress = sprintProgressRes.data || [];
 
       // Total counts
       const totalJournalEntries = checkIns.length;
@@ -38,18 +52,21 @@ export function useGrowthData() {
       // Longest check-in streak
       const checkInDates = [...new Set(checkIns.map(c => format(new Date(c.created_at), 'yyyy-MM-dd')))].sort();
       let longestStreak = 0;
-      let currentStreak = 1;
+      let currentStreakCalc = 1;
       for (let i = 1; i < checkInDates.length; i++) {
         const diff = differenceInDays(new Date(checkInDates[i]), new Date(checkInDates[i - 1]));
         if (diff === 1) {
-          currentStreak++;
-          longestStreak = Math.max(longestStreak, currentStreak);
+          currentStreakCalc++;
+          longestStreak = Math.max(longestStreak, currentStreakCalc);
         } else {
-          currentStreak = 1;
+          currentStreakCalc = 1;
         }
       }
-      longestStreak = Math.max(longestStreak, currentStreak);
+      longestStreak = Math.max(longestStreak, currentStreakCalc);
       if (checkInDates.length === 0) longestStreak = 0;
+
+      // Current streak (active)
+      const currentStreak = calculateStreak(checkIns);
 
       // Mood trend (last 14 days vs prior 14 days)
       const fourteenDaysAgo = subDays(new Date(), 14);
@@ -85,7 +102,7 @@ export function useGrowthData() {
         longestCalmStreak = differenceInDays(new Date(), startOfDay(new Date(spirals[0].created_at)));
       }
 
-      // Most common emotional trigger
+      // Tag counts & breakdown
       const allTags: string[] = [];
       checkIns.forEach(c => {
         if (c.feeling_tags) allTags.push(...c.feeling_tags);
@@ -94,24 +111,81 @@ export function useGrowthData() {
       allTags.forEach(tag => { tagCounts[tag] = (tagCounts[tag] || 0) + 1; });
       const topTrigger = Object.entries(tagCounts).sort(([, a], [, b]) => b - a)[0]?.[0] || null;
 
-      // Mood chart data (30 days)
+      const tagBreakdown = Object.entries(tagCounts)
+        .sort(([, a], [, b]) => b - a)
+        .slice(0, 8)
+        .map(([tag, count]) => ({ tag, count }));
+
+      // Mood chart data
       const moodChartData = checkIns.map(c => ({
         date: format(new Date(c.created_at), 'MMM d'),
         mood: c.mood_int,
         stress: c.stress_int,
       }));
 
+      // Pattern analysis
+      const patterns = analyzePatterns(checkIns.map(c => ({
+        mood_int: c.mood_int,
+        stress_int: c.stress_int,
+        feeling_tags: c.feeling_tags,
+        created_at: c.created_at,
+      })));
+      const insights = generateInsightsFromPatterns(patterns);
+
+      // Sprint impact
+      const sprintCompleted = profile?.stability_sprint_completed ?? false;
+      const sprintStartedAt = profile?.stability_sprint_started_at;
+      let sprintMoodDelta: number | null = null;
+
+      if (sprintStartedAt) {
+        const sprintStart = new Date(sprintStartedAt);
+        const sprintEnd = addDays(sprintStart, 7);
+        const weekBefore = subDays(sprintStart, 7);
+
+        // Fetch all check-ins for sprint comparison (may be outside current range)
+        const { data: allCheckIns } = await supabase
+          .from('check_ins')
+          .select('mood_int, created_at')
+          .eq('user_id', user.id)
+          .gte('created_at', weekBefore.toISOString())
+          .lte('created_at', sprintEnd.toISOString());
+
+        if (allCheckIns && allCheckIns.length > 0) {
+          const duringSprintMoods = allCheckIns.filter(c => {
+            const d = new Date(c.created_at);
+            return d >= sprintStart && d <= sprintEnd;
+          });
+          const beforeSprintMoods = allCheckIns.filter(c => {
+            const d = new Date(c.created_at);
+            return d >= weekBefore && d < sprintStart;
+          });
+
+          if (duringSprintMoods.length > 0 && beforeSprintMoods.length > 0) {
+            const avgDuring = duringSprintMoods.reduce((s, c) => s + c.mood_int, 0) / duringSprintMoods.length;
+            const avgBefore = beforeSprintMoods.reduce((s, c) => s + c.mood_int, 0) / beforeSprintMoods.length;
+            sprintMoodDelta = Math.round((avgDuring - avgBefore) * 10) / 10;
+          }
+        }
+      }
+
       return {
         totalCalmingSessions,
         totalJournalEntries,
         longestStreak,
+        currentStreak,
         moodTrend,
         totalSpiralsInterrupted,
         longestCalmStreak,
         topTrigger,
+        tagBreakdown,
         moodChartData,
         recentAvgMood,
         recentAvgStress,
+        patterns,
+        insights,
+        sprintCompleted,
+        sprintStartedAt: sprintStartedAt ?? null,
+        sprintMoodDelta,
       };
     },
     enabled: !!user,
