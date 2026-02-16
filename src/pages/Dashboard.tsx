@@ -26,6 +26,9 @@ import {
   QuickActionHub,
   FirstVisitWalkthrough,
   SpiralHistoryCard,
+  DailyWellnessGoals,
+  WelcomeBackModal,
+  MoodGoalTracker,
 } from '@/components/dashboard';
 import { StabilitySprintBanner } from '@/components/sprint/StabilitySprintBanner';
 import { WeeklyEmotionalReport } from '@/components/dashboard/WeeklyEmotionalReport';
@@ -198,6 +201,15 @@ export default function Dashboard() {
         <div className="mb-6">
           <DailyQuote />
         </div>
+
+        {/* Daily Wellness Goals + Mood Goal side by side on desktop */}
+        <div className="grid md:grid-cols-2 gap-6 mb-6">
+          <DailyWellnessGoals />
+          <MoodGoalTracker checkIns={checkIns} />
+        </div>
+
+        {/* Welcome Back Modal */}
+        <WelcomeBackModal lastCheckInDaysAgo={lastCheckInDaysAgo} todayCheckedIn={todayCheckedIn} />
 
         <ConsistencyNudgeBanner
           lastCheckInDaysAgo={lastCheckInDaysAgo} 

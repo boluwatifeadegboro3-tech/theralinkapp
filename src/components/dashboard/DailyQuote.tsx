@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { Quote, Sparkles } from 'lucide-react';
@@ -39,6 +39,12 @@ export function DailyQuote() {
   
   const gradientClass = CATEGORY_COLORS[category];
   const emoji = CATEGORY_ICONS[category];
+
+  // Mark quote as read for Daily Wellness Goals tracking
+  useEffect(() => {
+    const today = new Date().toISOString().split('T')[0];
+    localStorage.setItem(`quote_read_${today}`, 'true');
+  }, []);
 
   return (
     <motion.div
