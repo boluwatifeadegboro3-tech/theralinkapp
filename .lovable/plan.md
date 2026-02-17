@@ -1,60 +1,71 @@
+## Improve Daily Wellness Goals and 7-Day Reset
+
+### Problem
+
+1. **Wellness Goals** show a static checklist but don't tell users **where to go** to complete each goal -- there's no way to tap a goal and be taken to the relevant feature.
+2. **7-Day Reset banner** is minimal -- it shows the day title but lacks a preview of what the exercise involves or why it matters, making it easy to skip.
+
+---
+
+### Changes
+
+#### 1. Daily Wellness Goals -- Add Actionable Links
+
+Each goal item becomes tappable, linking to the relevant page:
 
 
-## Problem
+| Goal               | Links to                                             |
+| ------------------ | ---------------------------------------------------- |
+| Daily check-in     | `/check-in`                                          |
+| Practice a skill   | `/skills`                                            |
+| Read daily quote   | Scrolls to quote on dashboard (or opens quote modal) |
+| Write a reflection | `/check-in` (with reflection focus)                  |
 
-The app uses a PWA service worker (via `vite-plugin-pwa`) that **precaches all JS, CSS, and HTML files**. On iPhone browsers (Safari), service worker updates are checked infrequently and the old cached version continues to be served even after publishing new code.
 
-The current Workbox config in `vite.config.ts`:
-- `registerType: "autoUpdate"` -- this is correct but not sufficient for iOS
-- `globPatterns: ["**/*.{js,css,html,ico,png,svg,woff,woff2}"]` -- precaches everything, so old versions persist until the SW updates
+- Incomplete goals get a "Go" arrow icon and are wrapped in a `Link` or `onClick` handler
+- Completed goals stay as-is (struck through, no link)
+- A subtle helper text appears below the list: "Tap any goal to get started"
 
-## Root Cause
+#### 2. Daily Wellness Goals -- Visual Polish
 
-iOS Safari has specific limitations:
-1. Service workers are only updated when the page is loaded (not in the background)
-2. Even with `autoUpdate`, the **first visit** after a deploy still serves the old cached shell
-3. Users must close all tabs and reopen to get the new SW to activate
+- Add the goal emoji/icon from the hook data (`icon` field) next to each label
+- Add a gentle pulse animation on the first incomplete goal to draw attention
+- When all goals are at 0%, show an encouraging "Start with a check-in" CTA button
 
-## Solution
+#### 3. 7-Day Reset Banner -- Richer Content
 
-Add a **`skipWaiting`** directive and **navigation fallback** to the Workbox config, plus reduce aggressive precaching of HTML to ensure fresh content loads faster.
+Enhance the `StabilitySprintBanner` with:
 
-### Changes to `vite.config.ts`
+- **Today's exercise preview**: Show the `subtitle` from `SPRINT_DAYS` (e.g., "List your top 3 stressors and tag their intensity")
+- **Time estimate badge**: "3-5 min" pill to lower commitment anxiety
+- **Day progress dots** inline (reuse `SprintProgress` component) even before starting -- shown grayed out to preview the 7-day journey
+- **Motivational micro-copy** that changes based on progress:
+  - Not started: "Most people feel a difference by Day 3"
+  - Day 1-3: "You're building momentum"
+  - Day 4-6: "Over halfway there!"
+  - Day 7: "Final day -- let's celebrate"
 
-Update the `workbox` configuration:
+---
 
-1. Add `skipWaiting: true` -- forces the new service worker to activate immediately instead of waiting for all tabs to close
-2. Add `clientsClaim: true` -- makes the new SW take control of all open pages immediately
-3. Add `navigateFallback: '/index.html'` with `navigateFallbackAllowlist` -- ensures SPA navigation works correctly
-4. Switch API/Supabase calls to `NetworkFirst` strategy so data is always fresh
+### Technical Details
 
-```text
-workbox: {
-  globPatterns: ["**/*.{js,css,html,ico,png,svg,woff,woff2}"],
-  importScripts: ["/sw-push.js"],
-  skipWaiting: true,
-  clientsClaim: true,
-  navigateFallback: "/index.html",
-  navigateFallbackAllowlist: [/^\/(?!\api\/).*/],
-  runtimeCaching: [
-    // ... existing font caching entries stay the same ...
-  ]
-}
-```
+**Files modified:**
 
-### Immediate User Workaround
-
-Even after this fix is deployed, existing iPhone users with the old SW cached will need to do **one** of these to get the update:
-- Close all Safari tabs for the site and reopen
-- Or clear website data: Settings > Safari > Advanced > Website Data > find theralinkapp.lovable.app > Delete
-
-After this fix is live, **future** deployments will propagate to iPhones immediately on reload.
-
-## Technical Details
-
-| File | Change |
-|------|--------|
-| `vite.config.ts` | Add `skipWaiting: true`, `clientsClaim: true`, `navigateFallback`, and `navigateFallbackAllowlist` to the workbox config |
+1. `**src/components/dashboard/DailyWellnessGoals.tsx**`
+  - Import `Link` from `react-router-dom` and `ArrowRight` from lucide
+  - Add a `route` field mapping for each goal ID
+  - Wrap incomplete goal rows in `Link` components pointing to the correct route
+  - Add helper text "Tap any goal to get started" when percentage is 0
+  - Show goal icons from the hook data
+2. `**src/hooks/useDailyGoals.ts**`
+  - Add a `route` property to the `DailyGoal` interface
+  - Map each goal to its destination: `checkin -> /check-in`, `skill -> /skills`, `quote -> #quote` (anchor), `journal -> /check-in`
+3. `**src/components/sprint/StabilitySprintBanner.tsx**`
+  - Show `todayInfo.subtitle` below the title
+  - Add a "3-5 min" `Badge` component
+  - Show `SprintProgress` dots even when sprint hasn't started (all grayed out) to preview the journey
+  - Add dynamic motivational text based on `currentDay`
 
 No database or backend changes required.
 
+Change the email logo to just the logo without the white background, And the 7 day rest should start from day 1 and shouldn't proceed to the next day till a user completes the first day and 24 hours after completing, the next day should open it
