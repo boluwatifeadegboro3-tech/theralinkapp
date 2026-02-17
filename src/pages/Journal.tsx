@@ -147,11 +147,11 @@ export default function Journal() {
               All entries
             </Button>
             <Button
-              variant={viewMode === 'reflections' ? 'secondary' : 'ghost'}
+              variant="ghost"
               size="sm"
-              onClick={() => setViewMode('reflections')}
+              asChild
             >
-              📝 Reflections only
+              <Link to="/reflections">📝 View Reflections</Link>
             </Button>
           </div>
         </div>

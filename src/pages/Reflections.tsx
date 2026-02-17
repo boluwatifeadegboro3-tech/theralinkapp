@@ -1,0 +1,225 @@
+import { useState, useEffect, useMemo } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { ArrowLeft, Search, Pencil, BookOpen } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Card, CardContent } from '@/components/ui/card';
+import { Skeleton } from '@/components/ui/skeleton';
+import { useAuth } from '@/lib/auth';
+import { supabase } from '@/integrations/supabase/client';
+import { MobileBottomNav } from '@/components/MobileBottomNav';
+import { ReflectionWriter } from '@/components/dashboard/ReflectionWriter';
+import { usePageMeta } from '@/hooks/usePageMeta';
+import { PAGE_META } from '@/config/pageMeta';
+import { format } from 'date-fns';
+
+interface ReflectionEntry {
+  id: string;
+  mood_int: number;
+  created_at: string;
+  reflection_text: string;
+  feeling_tags?: string[] | null;
+}
+
+type DateRange = '7' | '30' | '90' | 'all';
+
+const moodEmoji = (mood: number) => {
+  if (mood >= 8) return '😊';
+  if (mood >= 6) return '🙂';
+  if (mood >= 4) return '😐';
+  if (mood >= 2) return '😟';
+  return '😢';
+};
+
+export default function Reflections() {
+  usePageMeta(PAGE_META.reflections);
+  const { user, loading: authLoading } = useAuth();
+  const navigate = useNavigate();
+  const [entries, setEntries] = useState<ReflectionEntry[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [search, setSearch] = useState('');
+  const [dateRange, setDateRange] = useState<DateRange>('all');
+  const [writerOpen, setWriterOpen] = useState(false);
+
+  useEffect(() => {
+    if (!authLoading && !user) navigate('/auth');
+  }, [user, authLoading, navigate]);
+
+  useEffect(() => {
+    if (user) fetchReflections();
+  }, [user, dateRange]);
+
+  const fetchReflections = async () => {
+    if (!user) return;
+    setLoading(true);
+
+    let query = supabase
+      .from('check_ins')
+      .select('id, mood_int, created_at, reflection_text, feeling_tags')
+      .eq('user_id', user.id)
+      .not('reflection_text', 'is', null)
+      .order('created_at', { ascending: false });
+
+    if (dateRange !== 'all') {
+      const daysAgo = new Date();
+      daysAgo.setDate(daysAgo.getDate() - parseInt(dateRange));
+      query = query.gte('created_at', daysAgo.toISOString());
+    }
+
+    const { data } = await query;
+    if (data) setEntries(data as ReflectionEntry[]);
+    setLoading(false);
+  };
+
+  const filtered = useMemo(() => {
+    if (!search) return entries;
+    const q = search.toLowerCase();
+    return entries.filter(
+      (e) =>
+        e.reflection_text.toLowerCase().includes(q) ||
+        e.feeling_tags?.some((t) => t.toLowerCase().includes(q))
+    );
+  }, [entries, search]);
+
+  if (authLoading) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="animate-pulse text-muted-foreground">Loading...</div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-background pb-28 md:pb-0">
+      <header className="sticky top-0 z-10 bg-background/95 backdrop-blur border-b border-border">
+        <div className="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between">
+          <Button variant="ghost" size="sm" asChild>
+            <Link to="/dashboard">
+              <ArrowLeft className="w-4 h-4 mr-2" />
+              Dashboard
+            </Link>
+          </Button>
+          <Button size="sm" onClick={() => setWriterOpen(true)} className="gap-1.5">
+            <Pencil className="h-3.5 w-3.5" />
+            Write reflection
+          </Button>
+        </div>
+      </header>
+
+      <main className="max-w-3xl mx-auto px-4 py-6 pb-24 md:pb-8">
+        <div className="mb-6">
+          <h1 className="text-2xl font-semibold mb-1">My Reflections</h1>
+          <p className="text-muted-foreground text-sm">
+            {entries.length} reflection{entries.length !== 1 ? 's' : ''} written
+          </p>
+        </div>
+
+        {/* Filters */}
+        <div className="flex flex-col sm:flex-row gap-3 mb-6">
+          <div className="relative flex-1">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+            <Input
+              placeholder="Search reflections..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="pl-9"
+            />
+          </div>
+          <Select value={dateRange} onValueChange={(v) => setDateRange(v as DateRange)}>
+            <SelectTrigger className="w-[140px]">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="7">Last 7 days</SelectItem>
+              <SelectItem value="30">Last 30 days</SelectItem>
+              <SelectItem value="90">Last 90 days</SelectItem>
+              <SelectItem value="all">All time</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+
+        {/* Content */}
+        {loading ? (
+          <div className="space-y-4">
+            {[1, 2, 3].map((i) => (
+              <Card key={i}>
+                <CardContent className="p-4 space-y-2">
+                  <Skeleton className="h-4 w-32" />
+                  <Skeleton className="h-16 w-full" />
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        ) : filtered.length === 0 ? (
+          <div className="text-center py-16 space-y-4">
+            <BookOpen className="h-12 w-12 text-muted-foreground/40 mx-auto" />
+            <div>
+              <p className="text-muted-foreground font-medium">
+                {search ? 'No reflections match your search' : 'No reflections yet'}
+              </p>
+              <p className="text-muted-foreground text-sm mt-1">
+                {search
+                  ? 'Try a different search term'
+                  : 'Start by writing your first reflection after a check-in.'}
+              </p>
+            </div>
+            {!search && (
+              <Button size="sm" onClick={() => setWriterOpen(true)} className="gap-1.5">
+                <Pencil className="h-3.5 w-3.5" />
+                Write your first reflection
+              </Button>
+            )}
+            {search && (
+              <Button variant="ghost" size="sm" onClick={() => setSearch('')}>
+                Clear search
+              </Button>
+            )}
+          </div>
+        ) : (
+          <div className="space-y-4">
+            {filtered.map((entry) => (
+              <Card key={entry.id} className="overflow-hidden">
+                <CardContent className="p-4">
+                  <div className="flex items-center gap-2 mb-2">
+                    <span className="text-lg">{moodEmoji(entry.mood_int)}</span>
+                    <span className="text-sm font-medium text-foreground">
+                      {format(new Date(entry.created_at), 'EEEE, MMMM d, yyyy')}
+                    </span>
+                    <span className="text-xs text-muted-foreground ml-auto">
+                      {format(new Date(entry.created_at), 'h:mm a')}
+                    </span>
+                  </div>
+                  <p className="text-sm text-foreground/90 whitespace-pre-wrap leading-relaxed">
+                    {entry.reflection_text}
+                  </p>
+                  {entry.feeling_tags && entry.feeling_tags.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5 mt-3">
+                      {entry.feeling_tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="text-xs px-2 py-0.5 rounded-full bg-primary/10 text-primary"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        )}
+      </main>
+
+      <ReflectionWriter
+        open={writerOpen}
+        onOpenChange={(open) => {
+          setWriterOpen(open);
+          if (!open) fetchReflections();
+        }}
+      />
+      <MobileBottomNav />
+    </div>
+  );
+}

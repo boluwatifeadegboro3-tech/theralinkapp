@@ -69,7 +69,12 @@ export const ReflectionWriter = memo(function ReflectionWriter({ open, onOpenCha
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['daily-goals'] });
       queryClient.invalidateQueries({ queryKey: ['today-checkin-reflection'] });
-      toast.success('Reflection saved');
+      toast.success('Reflection saved', {
+        action: {
+          label: 'View all',
+          onClick: () => navigate('/reflections'),
+        },
+      });
       onOpenChange(false);
     },
     onError: () => {

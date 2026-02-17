@@ -19,6 +19,9 @@ export function DashboardNav({ hasOrganization }: DashboardNavProps) {
       <Link to="/get-help" className="text-sm text-muted-foreground hover:text-primary transition-colors">
         {t('nav.getHelp')}
       </Link>
+      <Link to="/reflections" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+        Reflections
+      </Link>
       {hasOrganization && (
         <Link to="/enterprise" className="text-sm text-muted-foreground hover:text-primary transition-colors">
           {t('nav.enterprise')}
