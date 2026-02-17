@@ -78,9 +78,9 @@ export function useDailyGoals(): DailyGoalsData {
     const d = data ?? { checkedIn: false, practicedSkill: false, readQuote: false, journaled: false };
     return [
       { id: 'checkin', label: 'Daily check-in', completed: d.checkedIn, weight: 40, icon: '✓', route: '/check-in' },
-      { id: 'skill', label: 'Practice a skill', completed: d.practicedSkill, weight: 30, icon: '🧘', route: '/skills' },
+      { id: 'skill', label: 'Practice a skill', completed: d.practicedSkill, weight: 30, icon: '🧘', route: '/skill-library' },
       { id: 'quote', label: 'Read daily quote', completed: d.readQuote, weight: 15, icon: '💬', route: '#quote' },
-      { id: 'journal', label: 'Write a reflection', completed: d.journaled, weight: 15, icon: '📝', route: '/check-in?focus=reflection' },
+      { id: 'journal', label: 'Write a reflection', completed: d.journaled, weight: 15, icon: '📝', route: '#reflection-writer' },
     ];
   }, [data]);
 

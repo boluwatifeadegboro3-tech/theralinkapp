@@ -1,4 +1,4 @@
-import { memo } from 'react';
+import { memo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { useDailyGoals } from '@/hooks/useDailyGoals';
 import { cn } from '@/lib/utils';
 import { Target, CheckCircle2, ArrowRight } from 'lucide-react';
+import { ReflectionWriter } from './ReflectionWriter';
 
 const RING_SIZE = 96;
 const STROKE_WIDTH = 8;
@@ -54,9 +55,12 @@ export const DailyWellnessGoals = memo(function DailyWellnessGoals() {
   const { goals, percentage, completedCount, totalCount } = useDailyGoals();
   const navigate = useNavigate();
   const firstIncompleteIndex = goals.findIndex(g => !g.completed);
+  const [reflectionOpen, setReflectionOpen] = useState(false);
 
   const handleGoalClick = (route: string) => {
-    if (route.startsWith('#')) {
+    if (route === '#reflection-writer') {
+      setReflectionOpen(true);
+    } else if (route.startsWith('#')) {
       const el = document.getElementById(route.slice(1));
       if (el) {
         el.scrollIntoView({ behavior: 'smooth' });
@@ -134,6 +138,8 @@ export const DailyWellnessGoals = memo(function DailyWellnessGoals() {
           </p>
         )}
       </CardContent>
+
+      <ReflectionWriter open={reflectionOpen} onOpenChange={setReflectionOpen} />
     </Card>
   );
 });

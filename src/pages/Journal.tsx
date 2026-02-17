@@ -23,6 +23,7 @@ interface CheckIn {
 
 type DateRange = '7' | '30' | '90' | 'all';
 type MoodFilter = 'all' | 'happy' | 'neutral' | 'struggling';
+type ViewMode = 'all' | 'reflections';
 
 export default function Journal() {
   usePageMeta(PAGE_META.journal);
@@ -34,6 +35,7 @@ export default function Journal() {
   const [search, setSearch] = useState('');
   const [dateRange, setDateRange] = useState<DateRange>('30');
   const [moodFilter, setMoodFilter] = useState<MoodFilter>('all');
+  const [viewMode, setViewMode] = useState<ViewMode>('all');
 
   useEffect(() => {
     if (!authLoading && !user) {
@@ -68,6 +70,9 @@ export default function Journal() {
 
   const filteredCheckIns = useMemo(() => {
     return checkIns.filter((c) => {
+      // Reflections-only filter
+      if (viewMode === 'reflections' && !c.reflection_text) return false;
+
       // Search filter
       if (search) {
         const searchLower = search.toLowerCase();
@@ -85,7 +90,7 @@ export default function Journal() {
 
       return true;
     });
-  }, [checkIns, search, moodFilter]);
+  }, [checkIns, search, moodFilter, viewMode]);
 
   if (authLoading || loading) {
     return (
@@ -133,6 +138,22 @@ export default function Journal() {
           <p className="text-muted-foreground text-sm">
             {checkIns.length} check-ins recorded
           </p>
+          <div className="flex gap-2 mt-3">
+            <Button
+              variant={viewMode === 'all' ? 'secondary' : 'ghost'}
+              size="sm"
+              onClick={() => setViewMode('all')}
+            >
+              All entries
+            </Button>
+            <Button
+              variant={viewMode === 'reflections' ? 'secondary' : 'ghost'}
+              size="sm"
+              onClick={() => setViewMode('reflections')}
+            >
+              📝 Reflections only
+            </Button>
+          </div>
         </div>
 
         {/* Filters */}
