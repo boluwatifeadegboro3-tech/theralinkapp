@@ -5,6 +5,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createBrowserRouter, RouterProvider, Outlet } from "react-router-dom";
 import { AuthProvider } from "@/lib/auth";
+import { SubscriptionProvider } from "@/lib/subscription-context";
 import { ThemeProvider } from "next-themes";
 import { OfflineIndicator } from "@/components/OfflineIndicator";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
@@ -55,15 +56,17 @@ const PageLoader = () => (
 // Root layout component with providers
 const RootLayout = () => (
   <AuthProvider>
-    <TooltipProvider>
-      <SkipLink />
-      <Toaster />
-      <Sonner />
-      <OfflineIndicator />
-      <Suspense fallback={<PageLoader />}>
-        <Outlet />
-      </Suspense>
-    </TooltipProvider>
+    <SubscriptionProvider>
+      <TooltipProvider>
+        <SkipLink />
+        <Toaster />
+        <Sonner />
+        <OfflineIndicator />
+        <Suspense fallback={<PageLoader />}>
+          <Outlet />
+        </Suspense>
+      </TooltipProvider>
+    </SubscriptionProvider>
   </AuthProvider>
 );
 
