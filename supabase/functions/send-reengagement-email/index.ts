@@ -64,7 +64,7 @@ serve(async (req) => {
             html: `
               <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 520px; margin: 0 auto; padding: 32px 20px; color: #2d2d2d;">
                 <div style="text-align: center; margin-bottom: 24px;">
-                  <img src="https://theralinkapp.lovable.app/theralink-logo.png" alt="Theralink" style="height: 48px; width: auto;" />
+                  <img src="https://theralinkapp.lovable.app/theralink-logo.webp" alt="Theralink" style="height: 48px; width: auto;" />
                 </div>
                 
                 <h2 style="font-size: 22px; font-weight: 600; margin-bottom: 16px; color: #1a1a1a;">

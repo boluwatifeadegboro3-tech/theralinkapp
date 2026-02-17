@@ -9,6 +9,7 @@ export interface DailyGoal {
   completed: boolean;
   weight: number;
   icon: string;
+  route: string;
 }
 
 interface DailyGoalsData {
@@ -76,10 +77,10 @@ export function useDailyGoals(): DailyGoalsData {
   const goals = useMemo<DailyGoal[]>(() => {
     const d = data ?? { checkedIn: false, practicedSkill: false, readQuote: false, journaled: false };
     return [
-      { id: 'checkin', label: 'Daily check-in', completed: d.checkedIn, weight: 40, icon: '✓' },
-      { id: 'skill', label: 'Practice a skill', completed: d.practicedSkill, weight: 30, icon: '🧘' },
-      { id: 'quote', label: 'Read daily quote', completed: d.readQuote, weight: 15, icon: '💬' },
-      { id: 'journal', label: 'Write a reflection', completed: d.journaled, weight: 15, icon: '📝' },
+      { id: 'checkin', label: 'Daily check-in', completed: d.checkedIn, weight: 40, icon: '✓', route: '/check-in' },
+      { id: 'skill', label: 'Practice a skill', completed: d.practicedSkill, weight: 30, icon: '🧘', route: '/skills' },
+      { id: 'quote', label: 'Read daily quote', completed: d.readQuote, weight: 15, icon: '💬', route: '#quote' },
+      { id: 'journal', label: 'Write a reflection', completed: d.journaled, weight: 15, icon: '📝', route: '/check-in?focus=reflection' },
     ];
   }, [data]);
 

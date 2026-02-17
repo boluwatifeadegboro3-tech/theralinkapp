@@ -21,6 +21,8 @@ export const SPRINT_DAYS = [
   { day: 7, title: 'Progress reflection', subtitle: 'Review your week and celebrate' },
 ] as const;
 
+const COOLDOWN_HOURS = 24;
+
 export function useStabilitySprint() {
   const { user, profile } = useAuth();
   const queryClient = useQueryClient();
@@ -44,12 +46,30 @@ export function useStabilitySprint() {
   const sprintStarted = !!(profile as any)?.stability_sprint_started_at;
   const sprintCompleted = !!(profile as any)?.stability_sprint_completed;
   const completedDayNumbers = new Set(completedDays.map(d => d.day_number));
+
+  // Current day is the next uncompleted day (sequential)
   const currentDay = sprintStarted
     ? Math.min(
         SPRINT_DAYS.length,
-        Math.max(1, ...Array.from(completedDayNumbers)) + 1
+        Math.max(1, ...Array.from(completedDayNumbers)) + (completedDayNumbers.size > 0 ? 1 : 0)
       )
     : 1;
+
+  // Check if 24 hours have passed since the last completed day
+  const lastCompletedDay = completedDays.length > 0
+    ? completedDays.reduce((latest, d) =>
+        new Date(d.completed_at) > new Date(latest.completed_at) ? d : latest
+      )
+    : null;
+
+  const canUnlockNextDay = (() => {
+    if (!sprintStarted) return true; // Can start day 1
+    if (completedDayNumbers.size === 0) return true; // No days done yet, can do day 1
+    if (!lastCompletedDay) return true;
+    const hoursSinceLastCompletion =
+      (Date.now() - new Date(lastCompletedDay.completed_at).getTime()) / (1000 * 60 * 60);
+    return hoursSinceLastCompletion >= COOLDOWN_HOURS;
+  })();
 
   const startSprint = useMutation({
     mutationFn: async () => {
@@ -100,5 +120,6 @@ export function useStabilitySprint() {
     isLoading,
     startSprint,
     completeDay,
+    canUnlockNextDay,
   };
 }
