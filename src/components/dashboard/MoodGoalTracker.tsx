@@ -281,7 +281,7 @@ export const MoodGoalTracker = memo(function MoodGoalTracker({ checkIns, onRefle
                         You're at <span className="font-semibold">{avgMood}</span> so far — remember, small steps count
                       </p>
                       <Link
-                        to="/skills"
+                        to="/skill-library"
                         className="text-xs text-primary hover:underline mt-1 inline-block"
                       >
                         Try a calming skill →

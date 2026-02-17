@@ -35,6 +35,7 @@ export { FirstVisitWalkthrough } from './FirstVisitWalkthrough';
 export { CheckInStreak } from './CheckInStreak';
 export { SpiralHistoryCard } from './SpiralHistoryCard';
 export { DailyWellnessGoals } from './DailyWellnessGoals';
+export { ReflectionWriter } from './ReflectionWriter';
 export { WelcomeBackModal } from './WelcomeBackModal';
 export { MoodGoalTracker } from './MoodGoalTracker';
 export { MoodGoalReflection } from './MoodGoalReflection';
