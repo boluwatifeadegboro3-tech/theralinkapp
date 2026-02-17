@@ -55,6 +55,10 @@ export const PAGE_META = {
     title: 'Your Journal',
     description: 'Reflect on your journey with personal notes, mood tracking history, and insights over time.'
   },
+  reflections: {
+    title: 'My Reflections',
+    description: 'View and write personal reflections from your daily check-ins. A space for self-awareness and growth.'
+  },
   notFound: {
     title: 'Page Not Found',
     description: 'The page you are looking for does not exist. Return to the homepage to continue.'
