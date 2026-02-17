@@ -1,0 +1,1 @@
+ALTER TABLE public.profiles ADD COLUMN mood_goal_set_at timestamptz;
