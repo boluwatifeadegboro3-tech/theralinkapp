@@ -1,43 +1,47 @@
 
-## Add a Dedicated Reflections Page
 
-### What Changes
+## Fix Subscription Blank Page: Move to Shared Context
 
-Currently, reflections are saved as part of check-ins (`check_ins.reflection_text`) and can only be viewed by going to the Journal page and toggling "Reflections only." This isn't discoverable. This plan adds:
+### Root Cause
 
-1. **A dedicated `/reflections` route** -- a standalone page showing all past reflections in a clean, readable format with the ability to write new ones
-2. **Easy access from the Journal page header** -- a "View Reflections" link/button on the Journal page
-3. **A link in the Dashboard navigation** -- adding "Reflections" to the desktop `DashboardNav` and as a quick-access link on the `ReflectionWriter` dialog after saving
-4. **A link on the Profile page** under "More Features" so users can always find it
+`useSubscription()` is used in 15+ components across the app. Each creates its own state and fires its own `check-subscription` edge function call. On a page like Dashboard, this results in 7+ simultaneous API calls that race against each other and the auth session refresh. The blank page happens because some components show loading skeletons or nothing while their individual subscription check resolves.
 
-### Technical Details
+### Solution
 
-#### 1. New Page: `src/pages/Reflections.tsx`
+Wrap subscription state in a **SubscriptionContext** (similar to how auth works with `AuthProvider`), so the subscription is checked **once** and the result is shared across all components.
 
-A dedicated page that:
-- Fetches all check-ins that have a non-null `reflection_text`
-- Displays them in a clean, card-based list sorted by date (newest first)
-- Each card shows: date, mood emoji, the reflection text, and feeling tags
-- Includes a search bar to filter reflections by text
-- Has a "Write today's reflection" button at the top that opens the existing `ReflectionWriter` dialog
-- Date range filter (last 7/30/90 days, all time)
-- Empty state with a CTA to write the first reflection
+### Changes
 
-#### 2. Add Route in `src/App.tsx`
+#### 1. New file: `src/lib/subscription-context.tsx`
 
-Register `/reflections` pointing to the new `Reflections` page.
+Create a `SubscriptionProvider` and update `useSubscription` to read from context:
+- Move all the state and logic from the current `useSubscription` hook into the provider
+- The provider calls `check-subscription` once on mount and refreshes every 60 seconds
+- All child components get the same shared state instantly -- no duplicate API calls
+- Export a new `useSubscription()` that reads from context (same API, drop-in replacement)
 
-#### 3. Update Navigation
+#### 2. Update `src/App.tsx`
 
-| File | Change |
+Wrap the app with `<SubscriptionProvider>` inside `<AuthProvider>` so it has access to auth state.
+
+#### 3. Delete logic from `src/hooks/useSubscription.ts`
+
+Replace the hook body with a simple context consumer that calls the new context. The hook name and return type stay the same, so **no other files need to change** -- all 15+ consumers keep working as-is.
+
+### What This Fixes
+
+- Subscription checked **once** instead of 7+ times per page load
+- No more blank page from racing API calls
+- Faster page loads (1 API call instead of many)
+- Loading state resolves once for the whole app
+
+### Files
+
+| File | Action |
 |------|--------|
-| `src/components/dashboard/DashboardNav.tsx` | Add "Reflections" link to desktop nav |
-| `src/components/dashboard/ReflectionWriter.tsx` | After saving, show a "View all reflections" link |
-| `src/pages/Journal.tsx` | Change "Reflections only" button to link to `/reflections` page instead of toggling a filter |
-| `src/pages/Profile.tsx` | Add a "My Reflections" button under the "More Features" card |
+| `src/lib/subscription-context.tsx` | **New** -- SubscriptionProvider with shared state |
+| `src/hooks/useSubscription.ts` | Simplify to read from context (same exported API) |
+| `src/App.tsx` | Add `SubscriptionProvider` wrapper |
 
-#### 4. Update Daily Goals Route
+No database or edge function changes needed. All existing component imports remain unchanged.
 
-In `src/hooks/useDailyGoals.ts`, keep the reflection goal opening the writer dialog (no change needed there).
-
-No database changes required -- reflections are already stored in `check_ins.reflection_text`.
