@@ -199,7 +199,7 @@ export default function Dashboard() {
         </div>
 
         {/* Daily personalized quote */}
-        <div className="mb-6">
+        <div className="mb-6" id="quote">
           <DailyQuote />
         </div>
 

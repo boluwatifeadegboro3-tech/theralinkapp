@@ -24,6 +24,7 @@ export default function StabilitySprint() {
     isLoading,
     startSprint,
     completeDay,
+    canUnlockNextDay,
   } = useStabilitySprint();
   const { isPremium, loading: subLoading } = useSubscription();
 
@@ -126,6 +127,7 @@ export default function StabilitySprint() {
 
   // In progress — show current day
   const alreadyCompletedToday = completedDayNumbers.has(currentDay);
+  const waitingForCooldown = alreadyCompletedToday || (!canUnlockNextDay && completedDayNumbers.has(currentDay - 1));
 
   return (
     <div className="min-h-screen bg-background">
@@ -153,11 +155,13 @@ export default function StabilitySprint() {
               <SubscriptionCard compact />
             </CardContent>
           </Card>
-        ) : alreadyCompletedToday ? (
+        ) : waitingForCooldown ? (
           <Card className="text-center">
             <CardContent className="p-8 space-y-3">
-              <p className="text-lg font-semibold text-foreground">Day {currentDay} complete ✓</p>
-              <p className="text-sm text-muted-foreground">Come back tomorrow for Day {currentDay + 1}.</p>
+              <p className="text-lg font-semibold text-foreground">Day {completedDayNumbers.has(currentDay) ? currentDay : currentDay - 1} complete ✓</p>
+              <p className="text-sm text-muted-foreground">
+                Come back tomorrow for Day {completedDayNumbers.has(currentDay) ? currentDay + 1 : currentDay}. Each day unlocks 24 hours after completing the previous one.
+              </p>
               <Button variant="outline" onClick={() => navigate('/dashboard')}>Back to Dashboard</Button>
             </CardContent>
           </Card>

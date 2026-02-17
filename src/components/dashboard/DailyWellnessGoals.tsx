@@ -1,9 +1,11 @@
 import { memo } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
 import { useDailyGoals } from '@/hooks/useDailyGoals';
 import { cn } from '@/lib/utils';
-import { Target, CheckCircle2, Circle } from 'lucide-react';
+import { Target, CheckCircle2, ArrowRight } from 'lucide-react';
 
 const RING_SIZE = 96;
 const STROKE_WIDTH = 8;
@@ -50,6 +52,19 @@ function ProgressRing({ percentage }: { percentage: number }) {
 
 export const DailyWellnessGoals = memo(function DailyWellnessGoals() {
   const { goals, percentage, completedCount, totalCount } = useDailyGoals();
+  const navigate = useNavigate();
+  const firstIncompleteIndex = goals.findIndex(g => !g.completed);
+
+  const handleGoalClick = (route: string) => {
+    if (route.startsWith('#')) {
+      const el = document.getElementById(route.slice(1));
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+      }
+    } else {
+      navigate(route);
+    }
+  };
 
   return (
     <Card className="overflow-hidden">
@@ -62,30 +77,40 @@ export const DailyWellnessGoals = memo(function DailyWellnessGoals() {
       <CardContent>
         <div className="flex items-center gap-5">
           <ProgressRing percentage={percentage} />
-          <div className="flex-1 space-y-2">
-            {goals.map((goal) => (
+          <div className="flex-1 space-y-1.5">
+            {goals.map((goal, index) => (
               <motion.div
                 key={goal.id}
                 initial={{ opacity: 0, x: -8 }}
                 animate={{ opacity: 1, x: 0 }}
-                className="flex items-center gap-2.5"
+                transition={{ delay: index * 0.05 }}
               >
                 {goal.completed ? (
-                  <CheckCircle2 className="h-4 w-4 text-success shrink-0" />
+                  <div className="flex items-center gap-2.5 py-1">
+                    <CheckCircle2 className="h-4 w-4 text-success shrink-0" />
+                    <span className="text-sm text-muted-foreground line-through flex-1">
+                      {goal.icon} {goal.label}
+                    </span>
+                    <span className="text-xs text-muted-foreground">{goal.weight}%</span>
+                  </div>
                 ) : (
-                  <Circle className="h-4 w-4 text-muted-foreground shrink-0" />
+                  <button
+                    onClick={() => handleGoalClick(goal.route)}
+                    className={cn(
+                      "flex items-center gap-2.5 py-1 w-full text-left rounded-md transition-colors hover:bg-accent/50 -mx-1 px-1 group",
+                      index === firstIncompleteIndex && "animate-pulse"
+                    )}
+                  >
+                    <span className="text-sm shrink-0">{goal.icon}</span>
+                    <span className="text-sm text-foreground flex-1">{goal.label}</span>
+                    <ArrowRight className="h-3.5 w-3.5 text-muted-foreground group-hover:text-primary transition-colors shrink-0" />
+                  </button>
                 )}
-                <span className={cn(
-                  "text-sm",
-                  goal.completed ? "text-muted-foreground line-through" : "text-foreground"
-                )}>
-                  {goal.label}
-                </span>
-                <span className="text-xs text-muted-foreground ml-auto">{goal.weight}%</span>
               </motion.div>
             ))}
           </div>
         </div>
+
         {percentage >= 100 && (
           <motion.p
             initial={{ opacity: 0, y: 4 }}
@@ -95,9 +120,17 @@ export const DailyWellnessGoals = memo(function DailyWellnessGoals() {
             🎉 All goals completed today!
           </motion.p>
         )}
+        {percentage === 0 && (
+          <div className="mt-3 text-center space-y-2">
+            <p className="text-xs text-muted-foreground">Tap any goal to get started</p>
+            <Button size="sm" variant="outline" className="gap-1.5" onClick={() => navigate('/check-in')}>
+              Start with a check-in <ArrowRight className="h-3.5 w-3.5" />
+            </Button>
+          </div>
+        )}
         {percentage > 0 && percentage < 100 && (
           <p className="text-xs text-muted-foreground mt-3 text-center">
-            {completedCount}/{totalCount} completed — keep going!
+            {completedCount}/{totalCount} completed — tap a goal to continue
           </p>
         )}
       </CardContent>
