@@ -30,6 +30,7 @@ import {
   WelcomeBackModal,
   WeeklyChallengeCard,
   MoodGoalTracker,
+  MoodGoalReflection,
 } from '@/components/dashboard';
 import { StabilitySprintBanner } from '@/components/sprint/StabilitySprintBanner';
 import { WeeklyEmotionalReport } from '@/components/dashboard/WeeklyEmotionalReport';
@@ -54,6 +55,13 @@ export default function Dashboard() {
   const userContext = useUserContext();
   const navigate = useNavigate();
   const [spiralOpen, setSpiralOpen] = useState(false);
+  const [reflectionOpen, setReflectionOpen] = useState(false);
+  const [reflectionData, setReflectionData] = useState<{
+    goalTarget: number;
+    avgMood: number | null;
+    goalMet: boolean;
+    weeklyCheckIns: number;
+  } | null>(null);
   
   // Use batched dashboard data with React Query caching
   const { data: dashboardData, isLoading: dataLoading } = useDashboardData();
@@ -209,7 +217,13 @@ export default function Dashboard() {
             <DailyWellnessGoals />
           </PremiumGate>
           <PremiumGate feature="mood_goals" compact>
-            <MoodGoalTracker checkIns={checkIns} />
+            <MoodGoalTracker
+              checkIns={checkIns}
+              onReflectionNeeded={(data) => {
+                setReflectionData(data);
+                setReflectionOpen(true);
+              }}
+            />
           </PremiumGate>
         </div>
 
@@ -296,6 +310,16 @@ export default function Dashboard() {
       </main>
 
       <FirstVisitWalkthrough />
+      {reflectionData && (
+        <MoodGoalReflection
+          open={reflectionOpen}
+          onOpenChange={setReflectionOpen}
+          goalTarget={reflectionData.goalTarget}
+          avgMood={reflectionData.avgMood}
+          goalMet={reflectionData.goalMet}
+          weeklyCheckIns={reflectionData.weeklyCheckIns}
+        />
+      )}
       <MobileBottomNav />
       <EmergencyRegulationButton />
       <SpiralSessionModal open={spiralOpen} onOpenChange={setSpiralOpen} />

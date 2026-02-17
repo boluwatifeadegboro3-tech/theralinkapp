@@ -1560,6 +1560,7 @@ export type Database = {
           last_quote_notification: string | null
           last_reengagement_email: string | null
           last_streak_reminder: string | null
+          mood_goal_set_at: string | null
           mood_goal_target: number | null
           nickname: string | null
           onboarding_completed: boolean | null
@@ -1598,6 +1599,7 @@ export type Database = {
           last_quote_notification?: string | null
           last_reengagement_email?: string | null
           last_streak_reminder?: string | null
+          mood_goal_set_at?: string | null
           mood_goal_target?: number | null
           nickname?: string | null
           onboarding_completed?: boolean | null
@@ -1636,6 +1638,7 @@ export type Database = {
           last_quote_notification?: string | null
           last_reengagement_email?: string | null
           last_streak_reminder?: string | null
+          mood_goal_set_at?: string | null
           mood_goal_target?: number | null
           nickname?: string | null
           onboarding_completed?: boolean | null
