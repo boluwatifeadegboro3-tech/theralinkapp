@@ -1,47 +1,31 @@
 
 
-## Fix Subscription Blank Page: Move to Shared Context
+## Fix Voice Recording in Thera (Support Chat)
 
 ### Root Cause
 
-`useSubscription()` is used in 15+ components across the app. Each creates its own state and fires its own `check-subscription` edge function call. On a page like Dashboard, this results in 7+ simultaneous API calls that race against each other and the auth session refresh. The blank page happens because some components show loading skeletons or nothing while their individual subscription check resolves.
+The voice input fails with "No speech detected" because of a **broken user gesture chain**. Here's what happens:
 
-### Solution
+1. User taps the mic button
+2. Code calls `await navigator.mediaDevices.getUserMedia({ audio: true })` to check permissions
+3. After that async call resolves, it then calls `recognition.start()`
 
-Wrap subscription state in a **SubscriptionContext** (similar to how auth works with `AuthProvider`), so the subscription is checked **once** and the result is shared across all components.
+The problem: by the time `getUserMedia` resolves, the browser no longer considers `recognition.start()` as being triggered by the original tap. Mobile browsers (and some desktop browsers) require `SpeechRecognition.start()` to be called directly within a user gesture -- not after an intermediate async operation.
 
-### Changes
+### Fix
 
-#### 1. New file: `src/lib/subscription-context.tsx`
+Restructure `toggleVoice()` in `src/components/support/ChatInput.tsx` to start the speech recognition **directly** in the click handler, without awaiting `getUserMedia` first. The `SpeechRecognition` API handles its own microphone permissions internally -- the separate `getUserMedia` call is unnecessary and actually causes the failure.
 
-Create a `SubscriptionProvider` and update `useSubscription` to read from context:
-- Move all the state and logic from the current `useSubscription` hook into the provider
-- The provider calls `check-subscription` once on mount and refreshes every 60 seconds
-- All child components get the same shared state instantly -- no duplicate API calls
-- Export a new `useSubscription()` that reads from context (same API, drop-in replacement)
+### Technical Details
 
-#### 2. Update `src/App.tsx`
+**File: `src/components/support/ChatInput.tsx`**
 
-Wrap the app with `<SubscriptionProvider>` inside `<AuthProvider>` so it has access to auth state.
+Change the `toggleVoice` function to:
 
-#### 3. Delete logic from `src/hooks/useSubscription.ts`
+1. Remove the `await requestMicPermission()` call before `recognition.start()`
+2. Start recognition immediately in the click handler (synchronous gesture context)
+3. Handle the `not-allowed` error from `recognition.onerror` instead -- if the user hasn't granted mic permission, the SpeechRecognition API will fire an error with `error: 'not-allowed'`, which is already handled by the existing `getErrorMessage` function
 
-Replace the hook body with a simple context consumer that calls the new context. The hook name and return type stay the same, so **no other files need to change** -- all 15+ consumers keep working as-is.
+The `requestMicPermission` helper can be removed entirely since the error handler already covers the denied-permission case.
 
-### What This Fixes
-
-- Subscription checked **once** instead of 7+ times per page load
-- No more blank page from racing API calls
-- Faster page loads (1 API call instead of many)
-- Loading state resolves once for the whole app
-
-### Files
-
-| File | Action |
-|------|--------|
-| `src/lib/subscription-context.tsx` | **New** -- SubscriptionProvider with shared state |
-| `src/hooks/useSubscription.ts` | Simplify to read from context (same exported API) |
-| `src/App.tsx` | Add `SubscriptionProvider` wrapper |
-
-No database or edge function changes needed. All existing component imports remain unchanged.
-
+This is a small, focused change to one function in one file.
