@@ -55,21 +55,7 @@ export function ChatInput({ onSend, isLoading, placeholder }: ChatInputProps) {
     }
   };
 
-  const requestMicPermission = async (): Promise<boolean> => {
-    try {
-      await navigator.mediaDevices.getUserMedia({ audio: true });
-      return true;
-    } catch {
-      toast({
-        variant: 'destructive',
-        title: 'Microphone access needed',
-        description: 'Please allow microphone access to use voice input.',
-      });
-      return false;
-    }
-  };
-
-  const toggleVoice = async () => {
+  const toggleVoice = () => {
     if (!supportsVoice) return;
 
     if (isListening) {
@@ -78,10 +64,6 @@ export function ChatInput({ onSend, isLoading, placeholder }: ChatInputProps) {
       setIsTranscribing(false);
       return;
     }
-
-    // Request permission first
-    const hasPermission = await requestMicPermission();
-    if (!hasPermission) return;
 
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     const recognition = new SpeechRecognition();
