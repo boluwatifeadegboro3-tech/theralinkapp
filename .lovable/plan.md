@@ -1,77 +1,84 @@
 
 
-## Add More Skills to the Skill Library
+## Add a General Activity Streak Page with Sectioned Activity History
 
-### Current State
+### Overview
 
-The library has **20 skills** across 6 categories. Notable gaps:
+Create a new `/activity` page that serves as a unified "Activity & Streak" hub. It shows a general app-wide streak (counting any day the user did *something* -- check-in, skill practice, reflection, spiral session, module completion, or thought challenge) and groups all logged activities into readable, filterable sections.
 
-| Category | Beginner | Intermediate | Advanced | Total |
-|----------|----------|-------------|----------|-------|
-| Breathing | 4 | 0 | 0 | 4 |
-| Grounding | 2 | 2 | 0 | 4 |
-| Cognitive | 0 | 4 | 0 | 4 |
-| Behavioral | 2 | 1 | 0 | 3 |
-| Emotional | 2 | 1 | 0 | 3 |
-| Social | 0 | 2 | 0 | 2 |
+### What the User Will See
 
-**Key gaps:** Zero advanced skills anywhere. Social and emotional categories are thin. Breathing and cognitive have no difficulty spread.
+1. **General App Streak** -- a large, prominent streak counter at the top showing consecutive days of any activity. Includes milestone badges (7, 14, 30, 60 days).
 
-### New Skills to Add (15 skills)
+2. **Activity Timeline** -- a date-grouped feed of everything the user has logged, with each entry type styled distinctly:
+   - Check-ins (mood emoji, mood/stress scores, feeling tags)
+   - Reflections (reflection text, linked mood)
+   - Skill practices (skill name, duration, confidence rating)
+   - Spiral sessions (triggers, selected action, whether stabilised)
+   - Module completions (module title, track name)
+   - Thought challenges (situation, emotion, balanced thought)
 
-**Breathing (2 new)**
-- **Alternate Nostril Breathing** (intermediate, 5 min) -- A yogic technique that balances the nervous system by breathing through one nostril at a time.
-- **Breath Counting Meditation** (advanced, 10 min) -- Combine breath awareness with counting to build deep focus and calm racing thoughts.
+3. **Section Filter Tabs** -- tabs to filter by activity type: All | Check-ins | Reflections | Skills | Spirals | Modules | Thought Challenges
 
-**Grounding (2 new)**
-- **Mindful Walking** (beginner, 10 min) -- Slow, intentional walking while paying attention to each step and physical sensation.
-- **Safe Place Visualization** (advanced, 10 min) -- Build a detailed mental sanctuary you can return to whenever you feel overwhelmed.
+4. **Date range filter** -- same pattern as Journal page (7/30/90/all days)
 
-**Cognitive (2 new)**
-- **Cognitive Defusion** (beginner, 5 min) -- Observe your thoughts as passing events rather than facts, creating distance from unhelpful thinking.
-- **Values Clarification** (advanced, 15 min) -- Identify what truly matters to you so decisions and actions align with your deeper priorities.
+### Technical Plan
 
-**Behavioral (2 new)**
-- **Paced Breathing with Activity** (intermediate, 8 min) -- Combine controlled breathing with gentle movement to regulate energy levels.
-- **Routine Anchoring** (advanced, 10 min) -- Attach new healthy habits to existing routines to build lasting behavioral change.
+**1. New hook: `src/hooks/useActivityFeed.ts`**
 
-**Emotional (3 new)**
-- **Emotional Scaling** (beginner, 3 min) -- Rate the intensity of your emotion on a 1-10 scale to create perspective and reduce overwhelm.
-- **Loving-Kindness Meditation** (intermediate, 10 min) -- Direct warm wishes toward yourself and others to cultivate compassion and ease emotional pain.
-- **Distress Tolerance: ACCEPTS** (advanced, 10 min) -- Seven strategies to tolerate painful emotions without making things worse.
+Fetches from multiple tables in parallel:
+- `check_ins` -- id, mood_int, stress_int, reflection_text, feeling_tags, created_at
+- `skill_practice_log` joined with `skill_library` -- practiced_at, duration_seconds, confidence_rating, skill name
+- `spiral_sessions` -- started_at, trigger_tags, selected_action, state_stabilised
+- `module_completions` joined with `modules` -- completed_at, module title
+- `thought_challenges` -- created_at, situation, emotion, balanced_thought
 
-**Social (4 new)**
-- **Active Listening** (beginner, 5 min) -- Practice fully focusing on what someone is saying without planning your response.
-- **Boundary Setting** (beginner, 5 min) -- Learn to say no respectfully and protect your energy in relationships.
-- **GIVE Skills** (intermediate, 5 min) -- Maintain relationships by being Gentle, showing Interest, Validating, and using an Easy manner.
-- **Assertive "I" Statements** (advanced, 8 min) -- Express your feelings and needs without blame, even in difficult conversations.
+Merges all into a unified `ActivityItem[]` array sorted by date descending. Also computes the general streak by extracting unique dates from all activities and running the same consecutive-day logic from `streakUtils.ts`.
 
-### After Addition
+**2. Updated streak utility: `src/lib/streakUtils.ts`**
 
-| Category | Beginner | Intermediate | Advanced | Total |
-|----------|----------|-------------|----------|-------|
-| Breathing | 4 | 1 | 1 | 6 |
-| Grounding | 3 | 2 | 1 | 6 |
-| Cognitive | 1 | 4 | 1 | 6 |
-| Behavioral | 2 | 2 | 1 | 5 |
-| Emotional | 3 | 2 | 1 | 6 |
-| Social | 2 | 3 | 1 | 6 |
-| **Total** | **15** | **14** | **6** | **35** |
+Add a new function `calculateGeneralStreak(activities: { date: string }[])` that accepts pre-deduplicated date strings. The existing `calculateStreak` stays unchanged for backward compatibility.
 
-### Technical Details
+**3. New page: `src/pages/Activity.tsx`**
 
-**Single database migration** -- Insert 15 rows into the `skill_library` table. Each row includes:
-- `name`, `description`, `category`, `difficulty`, `duration_minutes`
-- `instructions` -- Detailed, multi-step instructions (using `\n` separated steps) written in a warm, therapeutic tone consistent with existing skills
-- `is_active` set to `true`
-- `icon` set to `null` (icons are optional)
-- `track_id` set to `null`
+Layout mirrors Journal page patterns:
+- Header with back-to-dashboard button
+- General streak display (large flame icon + count + milestone badge)
+- Filter tabs (All, Check-ins, Reflections, Skills, Spirals, Modules, Challenges)
+- Date range selector
+- Activity timeline with date-group headers ("Today", "Yesterday", "February 18", etc.)
 
-No code changes needed -- the existing `useSkillPractice` hook fetches all active skills dynamically, so the new skills will appear automatically.
+Each activity type gets a small card renderer:
+- **Check-in card**: mood emoji, mood/stress numbers, feeling tags
+- **Reflection card**: book icon, reflection text preview, linked mood
+- **Skill card**: skill name, duration (formatted), confidence stars
+- **Spiral card**: trigger tags, action taken, stabilisation status
+- **Module card**: track name, module title, completion checkmark
+- **Thought challenge card**: situation snippet, emotion, balanced thought
+
+**4. Route registration: `src/App.tsx`**
+
+Add `{ path: "/activity", element: <Activity /> }` with lazy import.
+
+**5. Navigation links**
+
+- Add link from Dashboard greeting area (next to "View Journal" link)
+- Add link from Profile page in the activity section
+- The page is accessible via `/activity` route
+
+**6. Page meta: `src/config/pageMeta.ts`**
+
+Add `activity` entry with title "Activity & Streak" and description.
 
 ### Files Changed
 
-| File | Change |
+| File | Action |
 |------|--------|
-| Database migration | INSERT 15 new rows into `skill_library` |
+| `src/hooks/useActivityFeed.ts` | **New** -- fetches all activity types, merges, computes general streak |
+| `src/lib/streakUtils.ts` | **Edit** -- add `calculateGeneralStreak` helper |
+| `src/pages/Activity.tsx` | **New** -- full activity feed page with streak display and sectioned timeline |
+| `src/App.tsx` | **Edit** -- add route for `/activity` |
+| `src/config/pageMeta.ts` | **Edit** -- add page meta entry |
+| `src/components/dashboard/DashboardGreeting.tsx` | **Edit** -- add "View Activity" link next to "View Journal" |
 
+No database changes needed -- all data already exists in existing tables.
