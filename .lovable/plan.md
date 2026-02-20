@@ -1,31 +1,80 @@
 
 
-## Fix Voice Recording in Thera (Support Chat)
+## Fix Skill Library Missing Translations
 
-### Root Cause
+### Problem
 
-The voice input fails with "No speech detected" because of a **broken user gesture chain**. Here's what happens:
+The Skill Library page shows raw translation keys with dots (like `categories.behavioral`, `difficulty.beginner`, `practice.beginPractice`, `streak.day`, `search.placeholder`, `description`) instead of proper English text. This happens because the translation file `src/i18n/locales/en/skills.json` is missing many keys that the components reference.
 
-1. User taps the mic button
-2. Code calls `await navigator.mediaDevices.getUserMedia({ audio: true })` to check permissions
-3. After that async call resolves, it then calls `recognition.start()`
+### What's Missing
 
-The problem: by the time `getUserMedia` resolves, the browser no longer considers `recognition.start()` as being triggered by the original tap. Mobile browsers (and some desktop browsers) require `SpeechRecognition.start()` to be called directly within a user gesture -- not after an intermediate async operation.
+Here are all the translation keys used in code but not present in the JSON file:
+
+**SkillLibrary.tsx:**
+- `description` (page subtitle)
+- `search.placeholder`
+- `search.noResults`
+- `search.clearSearch`
+
+**SkillCard.tsx:**
+- `categories.behavioral`
+- `categories.social`
+- `difficulty.beginner`
+- `difficulty.intermediate`
+- `difficulty.advanced`
+- `card.confidence`
+
+**SkillStreakBadge.tsx:**
+- `streak.day` (singular)
+- `streak.days` (plural -- exists as `streak.days` with `{{count}}` format but component uses it differently)
+- `streak.startStreak`
+
+**SkillPracticeModal.tsx:**
+- `practice.beginPractice`
+- `practice.quickReference`
+- `practice.donePracticing`
+- `practice.niceWork`
+- `practice.practicedFor`
+- `practice.confidenceQuestion`
+- `practice.reflectionsQuestion`
+- `practice.reflectionsPlaceholder`
+- `practice.logPractice`
 
 ### Fix
 
-Restructure `toggleVoice()` in `src/components/support/ChatInput.tsx` to start the speech recognition **directly** in the click handler, without awaiting `getUserMedia` first. The `SpeechRecognition` API handles its own microphone permissions internally -- the separate `getUserMedia` call is unnecessary and actually causes the failure.
+Update `src/i18n/locales/en/skills.json` to add all missing keys with clear, user-friendly English text. The descriptions will be warm and explanatory (not terse), matching the therapeutic tone of the app.
 
-### Technical Details
+### Updated Translation Keys
 
-**File: `src/components/support/ChatInput.tsx`**
+| Key | Text |
+|-----|------|
+| `description` | "Explore {{count}} skills to help you manage stress, emotions, and build resilience" |
+| `search.placeholder` | "Search skills by name or description..." |
+| `search.noResults` | "No skills found matching your search" |
+| `search.clearSearch` | "Clear search" |
+| `categories.behavioral` | "Behavioral" |
+| `categories.social` | "Social" |
+| `difficulty.beginner` | "Beginner" |
+| `difficulty.intermediate` | "Intermediate" |
+| `difficulty.advanced` | "Advanced" |
+| `card.confidence` | "Confidence: {{level}}/5" |
+| `streak.day` | "day streak" |
+| `streak.days` | "day streak" |
+| `streak.startStreak` | "Start a streak!" |
+| `practice.beginPractice` | "Begin Practice" |
+| `practice.quickReference` | "Quick Reference" |
+| `practice.donePracticing` | "Done Practicing" |
+| `practice.niceWork` | "Nice work!" |
+| `practice.practicedFor` | "You practiced for {{time}}" |
+| `practice.confidenceQuestion` | "How confident do you feel using this skill?" |
+| `practice.reflectionsQuestion` | "Any reflections or notes?" |
+| `practice.reflectionsPlaceholder` | "How did it go? What did you notice?" |
+| `practice.logPractice` | "Log Practice" |
 
-Change the `toggleVoice` function to:
+### File Changed
 
-1. Remove the `await requestMicPermission()` call before `recognition.start()`
-2. Start recognition immediately in the click handler (synchronous gesture context)
-3. Handle the `not-allowed` error from `recognition.onerror` instead -- if the user hasn't granted mic permission, the SpeechRecognition API will fire an error with `error: 'not-allowed'`, which is already handled by the existing `getErrorMessage` function
+| File | Action |
+|------|--------|
+| `src/i18n/locales/en/skills.json` | Add all missing translation keys |
 
-The `requestMicPermission` helper can be removed entirely since the error handler already covers the denied-permission case.
-
-This is a small, focused change to one function in one file.
+Single file change -- no code logic changes needed.
