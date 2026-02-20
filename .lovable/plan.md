@@ -1,66 +1,77 @@
 
 
-## Make Skill Library and Instructions More Explanatory
+## Add More Skills to the Skill Library
 
-### Overview
+### Current State
 
-Enhance the Skill Library page and the practice modal with richer, more descriptive text so users clearly understand what each section does, how to use skills, and what to expect during practice.
+The library has **20 skills** across 6 categories. Notable gaps:
 
-### Changes
+| Category | Beginner | Intermediate | Advanced | Total |
+|----------|----------|-------------|----------|-------|
+| Breathing | 4 | 0 | 0 | 4 |
+| Grounding | 2 | 2 | 0 | 4 |
+| Cognitive | 0 | 4 | 0 | 4 |
+| Behavioral | 2 | 1 | 0 | 3 |
+| Emotional | 2 | 1 | 0 | 3 |
+| Social | 0 | 2 | 0 | 2 |
 
-**1. Richer English Translations (`src/i18n/locales/en/skills.json`)**
+**Key gaps:** Zero advanced skills anywhere. Social and emotional categories are thin. Breathing and cognitive have no difficulty spread.
 
-Update labels and add new keys to be warm, descriptive, and guiding:
+### New Skills to Add (15 skills)
 
-| Key | Current | New |
-|-----|---------|-----|
-| `header.title` | "Skill Library" | "Your Skill Library" |
-| `description` | "Explore {{count}} skills..." | "Your personal toolkit of {{count}} therapeutic skills. Each skill is a practical exercise you can use anytime to manage stress, regulate emotions, and build resilience. Tap any skill to learn more and start practicing." |
-| `search.placeholder` | "Search skills by name or description..." | "Search by skill name, category, or what you need help with..." |
-| `search.noResults` | "No skills found matching your search" | "We couldn't find any skills matching your search. Try a different keyword or browse by category above." |
-| `card.practice` | "Practice" | "Start Practicing" |
-| `card.practiced` | "Practiced {{count}} times" | "You've practiced this {{count}} times" |
-| `practice.instructions` | "Instructions" | "Step-by-Step Instructions" |
-| `practice.beginPractice` | "Begin Practice" | "I'm Ready -- Begin Practice" |
-| `practice.quickReference` | "Quick Reference" | "Step-by-Step Guide (follow along)" |
-| `practice.donePracticing` | "Done Practicing" | "I'm Done -- Finish Practice" |
-| `practice.niceWork` | "Nice work!" | "Great job completing your practice!" |
-| `practice.practicedFor` | "You practiced for {{time}}" | "You spent {{time}} on this skill -- every moment counts toward building resilience." |
-| `practice.confidenceQuestion` | "How confident do you feel using this skill?" | "On a scale of 1 to 5, how confident do you feel about using this skill on your own next time?" |
-| `practice.reflectionsQuestion` | "Any reflections or notes?" | "Take a moment to reflect -- what did you notice during this practice?" |
-| `practice.reflectionsPlaceholder` | "How did it go? What did you notice?" | "For example: How did your body feel? Did any thoughts come up? Was anything surprising or challenging?" |
-| `practice.logPractice` | "Log Practice" | "Save and Log This Practice" |
-| `streak.startStreak` | "Start a streak!" | "Practice a skill today to start your streak!" |
-| `streak.keepGoing` | "Keep it going!" | "You're on a roll -- keep your streak going!" |
+**Breathing (2 new)**
+- **Alternate Nostril Breathing** (intermediate, 5 min) -- A yogic technique that balances the nervous system by breathing through one nostril at a time.
+- **Breath Counting Meditation** (advanced, 10 min) -- Combine breath awareness with counting to build deep focus and calm racing thoughts.
 
-Add new keys:
-- `categories.description` -- "Filter skills by category to find what works best for your current needs"
-- `practice.introHint` -- "Read through the instructions below, then tap begin when you're ready. There's no rush -- go at your own pace."
-- `practice.timerHint` -- "The timer is just for tracking -- take as long as you need. Pause anytime."
+**Grounding (2 new)**
+- **Mindful Walking** (beginner, 10 min) -- Slow, intentional walking while paying attention to each step and physical sensation.
+- **Safe Place Visualization** (advanced, 10 min) -- Build a detailed mental sanctuary you can return to whenever you feel overwhelmed.
 
-**2. Skill Library Page Layout (`src/pages/SkillLibrary.tsx`)**
+**Cognitive (2 new)**
+- **Cognitive Defusion** (beginner, 5 min) -- Observe your thoughts as passing events rather than facts, creating distance from unhelpful thinking.
+- **Values Clarification** (advanced, 15 min) -- Identify what truly matters to you so decisions and actions align with your deeper priorities.
 
-- Add the new `practice.introHint` text below the category tabs as a small helper line
-- Show the `categories.description` hint text under the category filter tabs
-- Make the page subtitle (`description`) more prominent (change from `text-sm` to `text-base`)
+**Behavioral (2 new)**
+- **Paced Breathing with Activity** (intermediate, 8 min) -- Combine controlled breathing with gentle movement to regulate energy levels.
+- **Routine Anchoring** (advanced, 10 min) -- Attach new healthy habits to existing routines to build lasting behavioral change.
 
-**3. Practice Modal (`src/components/skills/SkillPracticeModal.tsx`)**
+**Emotional (3 new)**
+- **Emotional Scaling** (beginner, 3 min) -- Rate the intensity of your emotion on a 1-10 scale to create perspective and reduce overwhelm.
+- **Loving-Kindness Meditation** (intermediate, 10 min) -- Direct warm wishes toward yourself and others to cultivate compassion and ease emotional pain.
+- **Distress Tolerance: ACCEPTS** (advanced, 10 min) -- Seven strategies to tolerate painful emotions without making things worse.
 
-- Add `practice.introHint` as a guiding note between the instructions box and the "Begin Practice" button on the intro step
-- Add `practice.timerHint` as a small helper text under the timer on the practice step
-- Show numbered steps more clearly in instructions (prefix each instruction with its step number if not already numbered)
+**Social (4 new)**
+- **Active Listening** (beginner, 5 min) -- Practice fully focusing on what someone is saying without planning your response.
+- **Boundary Setting** (beginner, 5 min) -- Learn to say no respectfully and protect your energy in relationships.
+- **GIVE Skills** (intermediate, 5 min) -- Maintain relationships by being Gentle, showing Interest, Validating, and using an Easy manner.
+- **Assertive "I" Statements** (advanced, 8 min) -- Express your feelings and needs without blame, even in difficult conversations.
 
-**4. Skill Card (`src/components/skills/SkillCard.tsx`)**
+### After Addition
 
-- Remove `line-clamp-2` on the description so users can see the full description text
-- Change to `line-clamp-3` as a compromise to show more text while keeping the grid tidy
+| Category | Beginner | Intermediate | Advanced | Total |
+|----------|----------|-------------|----------|-------|
+| Breathing | 4 | 1 | 1 | 6 |
+| Grounding | 3 | 2 | 1 | 6 |
+| Cognitive | 1 | 4 | 1 | 6 |
+| Behavioral | 2 | 2 | 1 | 5 |
+| Emotional | 3 | 2 | 1 | 6 |
+| Social | 2 | 3 | 1 | 6 |
+| **Total** | **15** | **14** | **6** | **35** |
+
+### Technical Details
+
+**Single database migration** -- Insert 15 rows into the `skill_library` table. Each row includes:
+- `name`, `description`, `category`, `difficulty`, `duration_minutes`
+- `instructions` -- Detailed, multi-step instructions (using `\n` separated steps) written in a warm, therapeutic tone consistent with existing skills
+- `is_active` set to `true`
+- `icon` set to `null` (icons are optional)
+- `track_id` set to `null`
+
+No code changes needed -- the existing `useSkillPractice` hook fetches all active skills dynamically, so the new skills will appear automatically.
 
 ### Files Changed
 
 | File | Change |
 |------|--------|
-| `src/i18n/locales/en/skills.json` | Update existing keys with explanatory text, add 3 new keys |
-| `src/pages/SkillLibrary.tsx` | Add helper text under subtitle and category tabs |
-| `src/components/skills/SkillPracticeModal.tsx` | Add intro hint and timer hint text |
-| `src/components/skills/SkillCard.tsx` | Change `line-clamp-2` to `line-clamp-3` for descriptions |
+| Database migration | INSERT 15 new rows into `skill_library` |
 
