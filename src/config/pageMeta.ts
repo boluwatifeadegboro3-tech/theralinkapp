@@ -59,6 +59,10 @@ export const PAGE_META = {
     title: 'My Reflections',
     description: 'View and write personal reflections from your daily check-ins. A space for self-awareness and growth.'
   },
+  activity: {
+    title: 'Activity & Streak',
+    description: 'View your complete activity history and track your daily streak across check-ins, skills, reflections, and more.'
+  },
   notFound: {
     title: 'Page Not Found',
     description: 'The page you are looking for does not exist. Return to the homepage to continue.'

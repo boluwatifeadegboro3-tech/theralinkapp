@@ -43,6 +43,7 @@ const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const StabilitySprint = lazy(() => import("./pages/StabilitySprint"));
 const Growth = lazy(() => import("./pages/Growth"));
 const Reflections = lazy(() => import("./pages/Reflections"));
+const Activity = lazy(() => import("./pages/Activity"));
 
 const queryClient = new QueryClient();
 
@@ -106,6 +107,7 @@ const router = createBrowserRouter(
         { path: "/sprint", element: <StabilitySprint /> },
         { path: "/growth", element: <Growth /> },
         { path: "/reflections", element: <Reflections /> },
+        { path: "/activity", element: <Activity /> },
         { path: "*", element: <NotFound /> },
       ],
     },
