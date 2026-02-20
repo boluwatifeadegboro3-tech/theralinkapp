@@ -1,12 +1,12 @@
 {
-  "description": "Explore {{count}} skills to help you manage stress, emotions, and build resilience",
+  "description": "Your personal toolkit of {{count}} therapeutic skills. Each skill is a practical exercise you can use anytime to manage stress, regulate emotions, and build resilience. Tap any skill to learn more and start practicing.",
   "header": {
-    "title": "Skill Library",
+    "title": "Your Skill Library",
     "backToDashboard": "Dashboard"
   },
   "search": {
-    "placeholder": "Search skills by name or description...",
-    "noResults": "No skills found matching your search",
+    "placeholder": "Search by skill name, category, or what you need help with...",
+    "noResults": "We couldn't find any skills matching your search. Try a different keyword or browse by category above.",
     "clearSearch": "Clear search"
   },
   "list": {
@@ -16,9 +16,9 @@
     "recommended": "Recommended"
   },
   "card": {
-    "practice": "Practice",
+    "practice": "Start Practicing",
     "duration": "{{minutes}} min",
-    "practiced": "Practiced {{count}} times",
+    "practiced": "You've practiced this {{count}} times",
     "lastPracticed": "Last practiced {{date}}",
     "confidence": "Confidence: {{level}}/5"
   },
@@ -28,18 +28,20 @@
     "resume": "Resume",
     "complete": "Complete",
     "skip": "Skip",
-    "instructions": "Instructions",
+    "instructions": "Step-by-Step Instructions",
     "listenAloud": "Listen Aloud",
     "stopAudio": "Stop Audio",
-    "beginPractice": "Begin Practice",
-    "quickReference": "Quick Reference",
-    "donePracticing": "Done Practicing",
-    "niceWork": "Nice work!",
-    "practicedFor": "You practiced for {{time}}",
-    "confidenceQuestion": "How confident do you feel using this skill?",
-    "reflectionsQuestion": "Any reflections or notes?",
-    "reflectionsPlaceholder": "How did it go? What did you notice?",
-    "logPractice": "Log Practice"
+    "beginPractice": "I'm Ready — Begin Practice",
+    "quickReference": "Step-by-Step Guide (follow along)",
+    "donePracticing": "I'm Done — Finish Practice",
+    "niceWork": "Great job completing your practice!",
+    "practicedFor": "You spent {{time}} on this skill — every moment counts toward building resilience.",
+    "confidenceQuestion": "On a scale of 1 to 5, how confident do you feel about using this skill on your own next time?",
+    "reflectionsQuestion": "Take a moment to reflect — what did you notice during this practice?",
+    "reflectionsPlaceholder": "For example: How did your body feel? Did any thoughts come up? Was anything surprising or challenging?",
+    "logPractice": "Save and Log This Practice",
+    "introHint": "Read through the instructions below, then tap begin when you're ready. There's no rush — go at your own pace.",
+    "timerHint": "The timer is just for tracking — take as long as you need. Pause anytime."
   },
   "confidence": {
     "title": "How confident do you feel?",
@@ -52,8 +54,8 @@
     "title": "Practice Streak",
     "days": "{{count}} days",
     "day": "day streak",
-    "keepGoing": "Keep it going!",
-    "startStreak": "Start a streak!"
+    "keepGoing": "You're on a roll — keep your streak going!",
+    "startStreak": "Practice a skill today to start your streak!"
   },
   "categories": {
     "breathing": "Breathing",
@@ -64,7 +66,8 @@
     "emotional": "Emotional Regulation",
     "behavioral": "Behavioral",
     "social": "Social",
-    "all": "All Categories"
+    "all": "All Categories",
+    "description": "Filter skills by category to find what works best for your current needs"
   },
   "difficulty": {
     "beginner": "Beginner",

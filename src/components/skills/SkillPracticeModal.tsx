@@ -160,10 +160,15 @@ export function SkillPracticeModal({
                 </div>
                 {instructionSteps.map((instruction, index) => (
                   <p key={index} className="text-sm text-muted-foreground">
+                    <span className="font-medium text-foreground mr-1">{index + 1}.</span>
                     {instruction}
                   </p>
                 ))}
               </div>
+
+              <p className="text-xs text-muted-foreground italic">
+                {t('practice.introHint')}
+              </p>
 
               <Button 
                 onClick={handleStartPractice} 
@@ -209,6 +214,9 @@ export function SkillPracticeModal({
                     <RotateCcw className="w-4 h-4" />
                   </Button>
                 </div>
+                <p className="text-xs text-muted-foreground mt-2 italic">
+                  {t('practice.timerHint')}
+                </p>
               </div>
 
               {/* Instructions reference */}

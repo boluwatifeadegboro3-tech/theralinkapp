@@ -111,7 +111,7 @@ export default function SkillLibrary() {
         {/* Title */}
         <div className="mb-6">
           <h1 className="text-2xl font-semibold mb-1">{t('skills:header.title')}</h1>
-          <p className="text-muted-foreground text-sm">
+          <p className="text-muted-foreground text-base">
             {t('skills:description', { count: skills.length })}
           </p>
         </div>
@@ -136,6 +136,9 @@ export default function SkillLibrary() {
               </TabsTrigger>
             ))}
           </TabsList>
+          <p className="text-xs text-muted-foreground mt-2">
+            {t('skills:categories.description')}
+          </p>
         </Tabs>
 
         {/* Skills grid */}

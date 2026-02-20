@@ -110,7 +110,7 @@ export const SkillCard = memo(function SkillCard({
         </div>
       </div>
 
-      <p className="text-xs text-muted-foreground mb-4 line-clamp-2">
+      <p className="text-xs text-muted-foreground mb-4 line-clamp-3">
         {skill.description}
       </p>
 
