@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
-import { BookOpen } from 'lucide-react';
+import { BookOpen, Flame } from 'lucide-react';
 import { CheckInStreak } from './CheckInStreak';
 
 interface DashboardGreetingProps {
@@ -33,10 +33,16 @@ export function DashboardGreeting({ nickname, todayCheckedIn, checkIns = [] }: D
         </p>
         <CheckInStreak checkIns={checkIns} />
       </div>
-      <Link to="/journal" className="inline-flex items-center gap-1 text-xs text-primary hover:underline mt-2">
-        <BookOpen className="h-3.5 w-3.5" />
-        View Journal
-      </Link>
+      <div className="flex items-center gap-3 mt-2">
+        <Link to="/journal" className="inline-flex items-center gap-1 text-xs text-primary hover:underline">
+          <BookOpen className="h-3.5 w-3.5" />
+          View Journal
+        </Link>
+        <Link to="/activity" className="inline-flex items-center gap-1 text-xs text-primary hover:underline">
+          <Flame className="h-3.5 w-3.5" />
+          View Activity
+        </Link>
+      </div>
     </div>
   );
 }

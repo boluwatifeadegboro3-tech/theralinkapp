@@ -45,3 +45,39 @@ export function getStreakMilestone(streak: number): string | null {
   if (streak >= 7) return '7-day';
   return null;
 }
+
+/**
+ * Calculate general streak from an array of date strings (already deduplicated).
+ * Accepts toDateString() formatted strings.
+ */
+export function calculateGeneralStreak(dateStrings: string[]): number {
+  if (dateStrings.length === 0) return 0;
+
+  const sorted = [...dateStrings].sort(
+    (a, b) => new Date(b).getTime() - new Date(a).getTime()
+  );
+
+  const mostRecent = new Date(sorted[0]);
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  mostRecent.setHours(0, 0, 0, 0);
+  const daysSinceLast = Math.floor(
+    (today.getTime() - mostRecent.getTime()) / (1000 * 60 * 60 * 24)
+  );
+  if (daysSinceLast > 1) return 0;
+
+  let streak = 1;
+  for (let i = 1; i < sorted.length; i++) {
+    const current = new Date(sorted[i - 1]);
+    const previous = new Date(sorted[i]);
+    const diffDays = Math.floor(
+      (current.getTime() - previous.getTime()) / (1000 * 60 * 60 * 24)
+    );
+    if (diffDays === 1) {
+      streak++;
+    } else {
+      break;
+    }
+  }
+  return streak;
+}
