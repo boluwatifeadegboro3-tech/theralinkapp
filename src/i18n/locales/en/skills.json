@@ -1,7 +1,13 @@
 {
+  "description": "Explore {{count}} skills to help you manage stress, emotions, and build resilience",
   "header": {
     "title": "Skill Library",
     "backToDashboard": "Dashboard"
+  },
+  "search": {
+    "placeholder": "Search skills by name or description...",
+    "noResults": "No skills found matching your search",
+    "clearSearch": "Clear search"
   },
   "list": {
     "allSkills": "All Skills",
@@ -13,7 +19,8 @@
     "practice": "Practice",
     "duration": "{{minutes}} min",
     "practiced": "Practiced {{count}} times",
-    "lastPracticed": "Last practiced {{date}}"
+    "lastPracticed": "Last practiced {{date}}",
+    "confidence": "Confidence: {{level}}/5"
   },
   "practice": {
     "start": "Start Practice",
@@ -23,7 +30,16 @@
     "skip": "Skip",
     "instructions": "Instructions",
     "listenAloud": "Listen Aloud",
-    "stopAudio": "Stop Audio"
+    "stopAudio": "Stop Audio",
+    "beginPractice": "Begin Practice",
+    "quickReference": "Quick Reference",
+    "donePracticing": "Done Practicing",
+    "niceWork": "Nice work!",
+    "practicedFor": "You practiced for {{time}}",
+    "confidenceQuestion": "How confident do you feel using this skill?",
+    "reflectionsQuestion": "Any reflections or notes?",
+    "reflectionsPlaceholder": "How did it go? What did you notice?",
+    "logPractice": "Log Practice"
   },
   "confidence": {
     "title": "How confident do you feel?",
@@ -35,7 +51,9 @@
   "streak": {
     "title": "Practice Streak",
     "days": "{{count}} days",
-    "keepGoing": "Keep it going!"
+    "day": "day streak",
+    "keepGoing": "Keep it going!",
+    "startStreak": "Start a streak!"
   },
   "categories": {
     "breathing": "Breathing",
@@ -44,7 +62,14 @@
     "relaxation": "Relaxation",
     "cognitive": "Cognitive",
     "emotional": "Emotional Regulation",
+    "behavioral": "Behavioral",
+    "social": "Social",
     "all": "All Categories"
+  },
+  "difficulty": {
+    "beginner": "Beginner",
+    "intermediate": "Intermediate",
+    "advanced": "Advanced"
   },
   "daily": {
     "title": "Today's Suggested Skill",
