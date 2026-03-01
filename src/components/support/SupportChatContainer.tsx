@@ -28,6 +28,7 @@ export function SupportChatContainer() {
   const { 
     messages, 
     isLoading, 
+    lastAnalysis,
     sendMessage, 
     startNewChat,
     conversations,
@@ -176,9 +177,16 @@ export function SupportChatContainer() {
               </motion.div>
             ) : (
               <div className="py-4">
-                {messages.map((message, index) => (
-                  <ChatMessage key={message.id || index} message={message} />
-                ))}
+                {messages.map((message, index) => {
+                  const isLastAssistant = message.role === 'assistant' && index === messages.length - 1;
+                  return (
+                    <ChatMessage 
+                      key={message.id || index} 
+                      message={message} 
+                      analysis={isLastAssistant && !isLoading ? lastAnalysis : null}
+                    />
+                  );
+                })}
                 
                 {isLoading && lastMessage?.role === 'user' && (
                   <TypingIndicator />

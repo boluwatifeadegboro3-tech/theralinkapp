@@ -1,28 +1,54 @@
 import { memo, useState } from 'react';
-import { Calendar, AlertTriangle, Trash2 } from 'lucide-react';
+import { Calendar, AlertTriangle, Trash2, Gift, X } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import type { Profile } from './types';
 import { ROLE_BADGE_STYLES } from './types';
+
+interface FeatureGrant {
+  id: string;
+  user_id: string;
+  grant_type: string;
+  note: string | null;
+  expires_at: string | null;
+}
 
 interface UserCardProps {
   profile: Profile;
   role: string;
+  hasGrant: boolean;
   onRoleChange: (userId: string, newRole: string) => void;
   onAddStrike: (userId: string, currentStrikes: number) => void;
   onDeleteAccount?: (userId: string) => void;
+  onGrantPremium: (userId: string, note: string, expiresAt: string | null) => void;
+  onRevokePremium: (userId: string) => void;
 }
 
-export const UserCard = memo(function UserCard({ profile, role, onRoleChange, onAddStrike, onDeleteAccount }: UserCardProps) {
+export const UserCard = memo(function UserCard({
+  profile, role, hasGrant, onRoleChange, onAddStrike, onDeleteAccount, onGrantPremium, onRevokePremium
+}: UserCardProps) {
   const getBadgeStyle = () => ROLE_BADGE_STYLES[role] || '';
   const [deleting, setDeleting] = useState(false);
+  const [grantNote, setGrantNote] = useState('');
+  const [grantExpiry, setGrantExpiry] = useState('');
+  const [grantOpen, setGrantOpen] = useState(false);
 
   const handleDelete = async () => {
     setDeleting(true);
     await onDeleteAccount?.(profile.id);
     setDeleting(false);
+  };
+
+  const handleGrant = () => {
+    onGrantPremium(profile.id, grantNote, grantExpiry || null);
+    setGrantOpen(false);
+    setGrantNote('');
+    setGrantExpiry('');
   };
 
   return (
@@ -40,6 +66,12 @@ export const UserCard = memo(function UserCard({ profile, role, onRoleChange, on
             >
               {role === 'enterprise_admin' ? 'enterprise' : role}
             </Badge>
+            {hasGrant && (
+              <Badge variant="secondary" className="text-xs">
+                <Gift className="h-3 w-3 mr-1" />
+                Free Premium
+              </Badge>
+            )}
             {profile.strikes_count > 0 && (
               <Badge variant={profile.strikes_count >= 3 ? 'destructive' : 'secondary'}>
                 <AlertTriangle className="h-3 w-3 mr-1" />
@@ -58,7 +90,7 @@ export const UserCard = memo(function UserCard({ profile, role, onRoleChange, on
       </div>
       
       {/* Bottom row: Actions */}
-      <div className="flex items-center gap-3 pt-2 border-t border-border">
+      <div className="flex items-center gap-2 pt-2 border-t border-border flex-wrap">
         <Select
           value={role}
           onValueChange={(value) => onRoleChange(profile.id, value)}
@@ -82,6 +114,63 @@ export const UserCard = memo(function UserCard({ profile, role, onRoleChange, on
         >
           +Strike
         </Button>
+
+        {/* Grant/Revoke Premium */}
+        {hasGrant ? (
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => onRevokePremium(profile.id)}
+            className="text-muted-foreground"
+          >
+            <X className="h-3 w-3 mr-1" />
+            Revoke Premium
+          </Button>
+        ) : (
+          <Popover open={grantOpen} onOpenChange={setGrantOpen}>
+            <PopoverTrigger asChild>
+              <Button variant="outline" size="sm">
+                <Gift className="h-3 w-3 mr-1" />
+                Grant Premium
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent className="w-72" align="start">
+              <div className="space-y-3">
+                <div>
+                  <h4 className="font-medium text-sm">Grant Free Premium</h4>
+                  <p className="text-xs text-muted-foreground mt-0.5">Give this user premium features without a subscription.</p>
+                </div>
+                <div className="space-y-1">
+                  <Label className="text-xs">Note (optional)</Label>
+                  <Input
+                    placeholder="e.g. Beta tester, Support case"
+                    value={grantNote}
+                    onChange={e => setGrantNote(e.target.value)}
+                    className="h-8 text-sm"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <Label className="text-xs">Expires on (optional)</Label>
+                  <Input
+                    type="date"
+                    value={grantExpiry}
+                    onChange={e => setGrantExpiry(e.target.value)}
+                    className="h-8 text-sm"
+                  />
+                </div>
+                <div className="flex gap-2">
+                  <Button size="sm" className="flex-1" onClick={handleGrant}>
+                    Confirm
+                  </Button>
+                  <Button size="sm" variant="outline" className="flex-1" onClick={() => setGrantOpen(false)}>
+                    Cancel
+                  </Button>
+                </div>
+              </div>
+            </PopoverContent>
+          </Popover>
+        )}
+
         {onDeleteAccount && (
           <AlertDialog>
             <AlertDialogTrigger asChild>

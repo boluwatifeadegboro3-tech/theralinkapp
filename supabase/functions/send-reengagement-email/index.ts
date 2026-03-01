@@ -6,6 +6,22 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
+const UNSUBSCRIBE_SECRET = "theralink-unsub-2024";
+
+async function generateUnsubscribeToken(userId: string): Promise<string> {
+  const timestamp = Date.now().toString();
+  const key = await crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(UNSUBSCRIBE_SECRET),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"]
+  );
+  const sig = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(`${userId}|${timestamp}`));
+  const hmacHex = Array.from(new Uint8Array(sig)).map(b => b.toString(16).padStart(2, "0")).join("");
+  return btoa(`${userId}|${timestamp}|${hmacHex}`);
+}
+
 serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
@@ -22,8 +38,6 @@ serve(async (req) => {
 
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
-    // Find users inactive for 1+ day who haven't been emailed (first email after 24h)
-    // OR haven't been emailed in 2+ days (follow-up reminders every 2 days)
     const oneDayAgo = new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString();
     const twoDaysAgo = new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString();
 
@@ -32,6 +46,7 @@ serve(async (req) => {
       .select("id, email, nickname")
       .lt("last_active_at", oneDayAgo)
       .or(`last_reengagement_email.is.null,last_reengagement_email.lt.${twoDaysAgo}`)
+      .eq("reengagement_email_unsubscribed", false)
       .limit(50);
 
     if (queryError) {
@@ -49,6 +64,8 @@ serve(async (req) => {
 
     for (const user of inactiveUsers) {
       const name = user.nickname || "there";
+      const unsubscribeToken = await generateUnsubscribeToken(user.id);
+      const unsubscribeUrl = `https://theralinkapp.lovable.app/unsubscribe?token=${encodeURIComponent(unsubscribeToken)}`;
       
       try {
         const emailResponse = await fetch("https://api.resend.com/emails", {
@@ -93,8 +110,8 @@ serve(async (req) => {
                 <hr style="border: none; border-top: 1px solid #eee; margin: 32px 0;" />
                 
                 <p style="font-size: 12px; color: #aaa; text-align: center;">
-                  You're receiving this because you signed up for Theralink. 
-                  If you'd prefer not to receive these, just let us know.
+                  You're receiving this because you signed up for Theralink.<br/>
+                  <a href="${unsubscribeUrl}" style="color: #aaa; text-decoration: underline;">Unsubscribe from reminder emails</a>
                 </p>
               </div>
             `,
@@ -102,7 +119,6 @@ serve(async (req) => {
         });
 
         if (emailResponse.ok) {
-          // Update last_reengagement_email timestamp
           await supabase
             .from("profiles")
             .update({ last_reengagement_email: new Date().toISOString() })

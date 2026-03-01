@@ -1566,6 +1566,7 @@ export type Database = {
           onboarding_completed: boolean | null
           onboarding_goals: string[] | null
           organization_id: string | null
+          reengagement_email_unsubscribed: boolean | null
           referral_code: string | null
           stability_sprint_completed: boolean | null
           stability_sprint_started_at: string | null
@@ -1605,6 +1606,7 @@ export type Database = {
           onboarding_completed?: boolean | null
           onboarding_goals?: string[] | null
           organization_id?: string | null
+          reengagement_email_unsubscribed?: boolean | null
           referral_code?: string | null
           stability_sprint_completed?: boolean | null
           stability_sprint_started_at?: string | null
@@ -1644,6 +1646,7 @@ export type Database = {
           onboarding_completed?: boolean | null
           onboarding_goals?: string[] | null
           organization_id?: string | null
+          reengagement_email_unsubscribed?: boolean | null
           referral_code?: string | null
           stability_sprint_completed?: boolean | null
           stability_sprint_started_at?: string | null
@@ -2912,6 +2915,36 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      user_feature_grants: {
+        Row: {
+          created_at: string | null
+          expires_at: string | null
+          grant_type: string
+          granted_by: string
+          id: string
+          note: string | null
+          user_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          expires_at?: string | null
+          grant_type?: string
+          granted_by: string
+          id?: string
+          note?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          expires_at?: string | null
+          grant_type?: string
+          granted_by?: string
+          id?: string
+          note?: string | null
+          user_id?: string
+        }
+        Relationships: []
       }
       user_feedback: {
         Row: {

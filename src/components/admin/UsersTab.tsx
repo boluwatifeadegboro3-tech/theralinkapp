@@ -12,11 +12,14 @@ interface UsersTabProps {
   roleFilter: RoleFilter;
   roleCounts: RoleCounts;
   getUserRole: (userId: string) => string;
+  getUserHasGrant: (userId: string) => boolean;
   onSearchChange: (term: string) => void;
   onFilterChange: (filter: RoleFilter) => void;
   onRoleChange: (userId: string, newRole: string) => void;
   onAddStrike: (userId: string, currentStrikes: number) => void;
   onDeleteAccount?: (userId: string) => void;
+  onGrantPremium: (userId: string, note: string, expiresAt: string | null) => void;
+  onRevokePremium: (userId: string) => void;
 }
 
 export function UsersTab({
@@ -26,11 +29,14 @@ export function UsersTab({
   roleFilter,
   roleCounts,
   getUserRole,
+  getUserHasGrant,
   onSearchChange,
   onFilterChange,
   onRoleChange,
   onAddStrike,
   onDeleteAccount,
+  onGrantPremium,
+  onRevokePremium,
 }: UsersTabProps) {
   return (
     <Card>
@@ -71,9 +77,12 @@ export function UsersTab({
               key={profile.id}
               profile={profile}
               role={getUserRole(profile.id)}
+              hasGrant={getUserHasGrant(profile.id)}
               onRoleChange={onRoleChange}
               onAddStrike={onAddStrike}
               onDeleteAccount={onDeleteAccount}
+              onGrantPremium={onGrantPremium}
+              onRevokePremium={onRevokePremium}
             />
           ))}
           {filteredProfiles.length === 0 && (
