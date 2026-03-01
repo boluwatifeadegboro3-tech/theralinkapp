@@ -11,6 +11,14 @@ export type Message = {
   timestamp: Date;
 };
 
+export type ConversationAnalysis = {
+  primaryEmotion: string;
+  intensity: number;
+  suggestions: string[];
+  shouldEscalate: boolean;
+  escalationReason: string | null;
+};
+
 export type Conversation = {
   id: string;
   title: string | null;
@@ -22,11 +30,14 @@ const CHAT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/support-chat
 const MAX_RETRIES = 2;
 const RETRY_DELAY = 1000;
 
+const ANALYZE_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/analyze-conversation`;
+
 export function useSupportChat() {
   const { user } = useAuth();
   const { i18n, t } = useTranslation('support');
   const [messages, setMessages] = useState<Message[]>([]);
   const [isLoading, setIsLoading] = useState(false);
+  const [lastAnalysis, setLastAnalysis] = useState<ConversationAnalysis | null>(null);
   const [conversations, setConversations] = useState<Conversation[]>([]);
   const [currentConversationId, setCurrentConversationId] = useState<string | null>(null);
   const [isLoadingConversations, setIsLoadingConversations] = useState(false);
@@ -307,11 +318,25 @@ export function useSupportChat() {
       }
 
       // Save assistant message after streaming completes
-      // Use currentConversationId or wait for pending conversation
       const finalConvId = currentConversationId || await pendingConversationRef.current;
       if (finalConvId && assistantContent) {
-        // Fire and forget - don't block on save
         saveMessage(finalConvId, 'assistant', assistantContent);
+      }
+
+      // Non-blocking emotional analysis after stream completes
+      if (assistantContent) {
+        const { data: { session: sess } } = await supabase.auth.getSession();
+        const allMsgs = [...messages, userMsg, { role: 'assistant', content: assistantContent, timestamp: new Date() }];
+        fetch(ANALYZE_URL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${sess?.access_token || import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
+          },
+          body: JSON.stringify({ messages: allMsgs.slice(-6).map(m => ({ role: m.role, content: m.content })) }),
+        }).then(r => r.json()).then(data => {
+          if (data && !data.error) setLastAnalysis(data as ConversationAnalysis);
+        }).catch(() => {/* silent */});
       }
 
     } catch (error) {
@@ -352,6 +377,7 @@ export function useSupportChat() {
     cancelStream();
     setMessages([]);
     setCurrentConversationId(null);
+    setLastAnalysis(null);
   }, [cancelStream]);
 
   const deleteConversation = useCallback(async (conversationId: string) => {
@@ -395,6 +421,7 @@ export function useSupportChat() {
   return {
     messages,
     isLoading,
+    lastAnalysis,
     sendMessage,
     startNewChat,
     cancelStream,

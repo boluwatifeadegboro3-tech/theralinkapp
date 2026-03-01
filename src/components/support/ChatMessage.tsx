@@ -5,12 +5,15 @@ import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import ReactMarkdown from 'react-markdown';
 import type { Message } from '@/hooks/useSupportChat';
+import { ConversationInsightCard } from './ConversationInsightCard';
+import type { ConversationAnalysis } from '@/hooks/useSupportChat';
 
 interface ChatMessageProps {
   message: Message;
+  analysis?: ConversationAnalysis | null;
 }
 
-export function ChatMessage({ message }: ChatMessageProps) {
+export function ChatMessage({ message, analysis }: ChatMessageProps) {
   const isUser = message.role === 'user';
   const [copied, setCopied] = useState(false);
 
@@ -121,6 +124,11 @@ export function ChatMessage({ message }: ChatMessageProps) {
                 )}
               </Button>
             </div>
+          )}
+
+          {/* Conversation analysis card — only on last AI message */}
+          {!isUser && analysis && (
+            <ConversationInsightCard analysis={analysis} />
           )}
         </div>
       </div>

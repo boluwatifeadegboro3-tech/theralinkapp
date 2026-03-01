@@ -37,6 +37,7 @@ import type {
 export default function Admin() {
   const [profiles, setProfiles] = useState<Profile[]>([]);
   const [userRoles, setUserRoles] = useState<UserRole[]>([]);
+  const [featureGrants, setFeatureGrants] = useState<{ user_id: string; expires_at: string | null }[]>([]);
   const [riskFlags, setRiskFlags] = useState<RiskFlag[]>([]);
   const [agendaTemplates, setAgendaTemplates] = useState<AgendaTemplate[]>([]);
   const [circles, setCircles] = useState<Circle[]>([]);
@@ -84,6 +85,7 @@ export default function Admin() {
       { data: circleData },
       { data: trackData },
       { data: assignmentData },
+      { data: grantsData },
     ] = await Promise.all([
       supabase.from('profiles').select('*').order('created_at', { ascending: false }).limit(100),
       supabase.from('user_roles').select('*'),
@@ -92,6 +94,7 @@ export default function Admin() {
       supabase.from('circles').select('id, title, topic, agenda_template_id, moderator_user_id').order('title'),
       supabase.from('tracks').select('id, name, description').order('name'),
       supabase.from('moderator_track_assignments').select('id, track_id, moderator_user_id'),
+      supabase.from('user_feature_grants').select('user_id, expires_at').eq('grant_type', 'premium'),
     ]);
 
     if (profileData) setProfiles(profileData);
@@ -101,6 +104,7 @@ export default function Admin() {
     if (circleData) setCircles(circleData);
     if (trackData) setTracks(trackData);
     if (assignmentData) setTrackAssignments(assignmentData);
+    if (grantsData) setFeatureGrants(grantsData);
 
     // Fetch stats
     const today = new Date();
@@ -129,6 +133,39 @@ export default function Admin() {
   };
 
   const getUserRole = (userId: string) => userRoles.find((r) => r.user_id === userId)?.role || 'user';
+
+  const getUserHasGrant = (userId: string) => {
+    const grant = featureGrants.find(g => g.user_id === userId);
+    if (!grant) return false;
+    if (grant.expires_at && new Date(grant.expires_at) < new Date()) return false;
+    return true;
+  };
+
+  const handleGrantPremium = async (userId: string, note: string, expiresAt: string | null) => {
+    try {
+      await supabase.from('user_feature_grants').upsert({
+        user_id: userId,
+        granted_by: user!.id,
+        grant_type: 'premium',
+        note: note || null,
+        expires_at: expiresAt ? new Date(expiresAt).toISOString() : null,
+      }, { onConflict: 'user_id,grant_type' });
+      await fetchData();
+      toast({ title: 'Premium granted', description: 'User now has complimentary premium access.' });
+    } catch (error: any) {
+      toast({ title: 'Error', description: error.message || 'Something went wrong.', variant: 'destructive' });
+    }
+  };
+
+  const handleRevokePremium = async (userId: string) => {
+    try {
+      await supabase.from('user_feature_grants').delete().eq('user_id', userId).eq('grant_type', 'premium');
+      await fetchData();
+      toast({ title: 'Premium revoked', description: 'User premium access has been removed.' });
+    } catch (error: any) {
+      toast({ title: 'Error', description: error.message || 'Something went wrong.', variant: 'destructive' });
+    }
+  };
 
   const filteredProfiles = profiles.filter(profile => {
     const matchesSearch = 
@@ -333,11 +370,14 @@ export default function Admin() {
                 roleFilter={roleFilter}
                 roleCounts={roleCounts}
                 getUserRole={getUserRole}
+                getUserHasGrant={getUserHasGrant}
                 onSearchChange={setSearchTerm}
                 onFilterChange={setRoleFilter}
                 onRoleChange={handleRoleChange}
                 onAddStrike={handleAddStrike}
                 onDeleteAccount={handleDeleteAccount}
+                onGrantPremium={handleGrantPremium}
+                onRevokePremium={handleRevokePremium}
               />
             </TabsContent>
             <TabsContent value="flags" className="space-y-4">
