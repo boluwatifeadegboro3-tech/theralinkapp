@@ -71,12 +71,26 @@ export const TherapistConnectionBanner = ({ userId, onConnectionChange }: Therap
       const { error } = await supabase
         .from('therapist_clients')
         .update({
-          status: accept ? 'active' : 'declined',
+          status: accept ? 'active' : 'ended',
           connected_at: accept ? new Date().toISOString() : null,
         })
         .eq('id', inviteId);
 
       if (error) throw error;
+
+      // Notify therapist about the response
+      try {
+        const invite = pendingInvites.find(i => i.id === inviteId);
+        await supabase.functions.invoke('send-connection-notification', {
+          body: {
+            therapistId: invite?.therapist_user_id,
+            clientNickname: null,
+            type: accept ? 'accepted' : 'declined',
+          },
+        });
+      } catch (notifyErr) {
+        console.warn('Failed to send connection notification:', notifyErr);
+      }
 
       toast.success(accept ? 'Therapist connection accepted!' : 'Invitation declined');
       setPendingInvites(prev => prev.filter(invite => invite.id !== inviteId));

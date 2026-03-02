@@ -9,7 +9,8 @@ import {
   User,
   FileText,
   GraduationCap,
-  Sparkles
+  Sparkles,
+  Check
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -23,7 +24,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { Checkbox } from '@/components/ui/checkbox';
+
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 
@@ -416,24 +417,28 @@ export function TherapistApplicationForm({ userId, userEmail, onSuccess }: Thera
 
                 <div className="space-y-2">
                   <Label>Specialties * (Select all that apply)</Label>
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mt-2">
-                    {SPECIALTIES.map((specialty) => (
-                      <div
-                        key={specialty}
-                        className={`flex items-center space-x-2 p-2 rounded-md border cursor-pointer transition-colors ${
-                          selectedSpecialties.includes(specialty)
-                            ? 'border-primary bg-primary/10'
-                            : 'border-border hover:border-primary/50'
-                        }`}
-                        onClick={() => toggleSpecialty(specialty)}
-                      >
-                      <Checkbox
-                          checked={selectedSpecialties.includes(specialty)}
-                          onClick={(e) => e.stopPropagation()}
-                        />
-                        <span className="text-sm">{specialty}</span>
-                      </div>
-                    ))}
+                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 mt-2">
+                    {SPECIALTIES.map((specialty) => {
+                      const isSelected = selectedSpecialties.includes(specialty);
+                      return (
+                        <div
+                          key={specialty}
+                          className={`flex items-center gap-2 p-3 rounded-md border cursor-pointer transition-colors ${
+                            isSelected
+                              ? 'border-primary bg-primary/10'
+                              : 'border-border hover:border-primary/50'
+                          }`}
+                          onClick={() => toggleSpecialty(specialty)}
+                        >
+                          <div className={`w-4 h-4 shrink-0 rounded-sm border flex items-center justify-center transition-colors ${
+                            isSelected ? 'bg-primary border-primary' : 'border-muted-foreground'
+                          }`}>
+                            {isSelected && <Check className="w-3 h-3 text-primary-foreground" />}
+                          </div>
+                          <span className="text-sm leading-tight">{specialty}</span>
+                        </div>
+                      );
+                    })}
                   </div>
                   {errors.specialties && (
                     <p className="text-sm text-destructive">{errors.specialties.message}</p>
