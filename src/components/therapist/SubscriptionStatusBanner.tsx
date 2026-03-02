@@ -37,7 +37,7 @@ export function SubscriptionStatusBanner({
             <div>
               <p className="font-medium">{tierLabels[tier]}</p>
               <p className="text-sm text-muted-foreground">
-                {currentClientCount}/{clientLimit} clients
+                {currentClientCount}/{clientLimit === Infinity ? 'Unlimited' : clientLimit} clients
                 {isNearLimit && ' • Approaching limit'}
               </p>
             </div>

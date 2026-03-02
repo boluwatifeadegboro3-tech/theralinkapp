@@ -48,13 +48,12 @@ export function TherapistUpgradeModal({
     return 'Unlock more client slots and advanced features for your practice.';
   };
 
-  // Determine which plans to show based on current tier
   const showStarterPlan = status.tier === 'free';
   const showProPlan = status.tier === 'free' || status.tier === 'starter';
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-2xl">
+      <DialogContent className="max-w-3xl">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             {isLimitReached ? (
@@ -77,7 +76,7 @@ export function TherapistUpgradeModal({
                   <span className="text-sm">Current Usage</span>
                 </div>
                 <span className="font-medium">
-                  {status.currentClientCount} / {status.clientLimit} clients
+                  {status.currentClientCount} / {status.clientLimit === Infinity ? 'Unlimited' : status.clientLimit} clients
                 </span>
               </div>
             </CardContent>
@@ -102,8 +101,34 @@ export function TherapistUpgradeModal({
             </Button>
           </div>
 
-          {/* Plan cards */}
-          <div className={`grid gap-4 ${showStarterPlan && showProPlan ? 'md:grid-cols-2' : ''}`}>
+          {/* 3-column plan comparison */}
+          <div className="grid gap-4 md:grid-cols-3">
+            {/* Free Plan — always shown as reference */}
+            <Card className="border-2 border-border opacity-75">
+              <CardContent className="pt-6 space-y-4">
+                <div>
+                  <h3 className="font-semibold text-lg">Free</h3>
+                  <p className="text-sm text-muted-foreground">Current plan</p>
+                  <div className="mt-2">
+                    <span className="text-2xl font-bold">£0</span>
+                    <span className="text-muted-foreground">/mo</span>
+                  </div>
+                </div>
+                <ul className="space-y-2">
+                  {THERAPIST_TIERS.free.features.map((feature) => (
+                    <li key={feature} className="flex items-center gap-2 text-sm">
+                      <Check className="h-4 w-4 text-muted-foreground" />
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+                <Button className="w-full" variant="outline" disabled>
+                  Current Plan
+                </Button>
+              </CardContent>
+            </Card>
+
+            {/* Starter Plan */}
             {showStarterPlan && (
               <Card className="border-2 hover:border-primary/50 transition-colors">
                 <CardContent className="pt-6 space-y-4">
@@ -119,7 +144,6 @@ export function TherapistUpgradeModal({
                       <span className="text-muted-foreground">/{billingInterval === 'monthly' ? 'mo' : 'yr'}</span>
                     </div>
                   </div>
-                  
                   <ul className="space-y-2">
                     {THERAPIST_TIERS.starter.features.map((feature) => (
                       <li key={feature} className="flex items-center gap-2 text-sm">
@@ -128,7 +152,6 @@ export function TherapistUpgradeModal({
                       </li>
                     ))}
                   </ul>
-
                   <Button 
                     className="w-full" 
                     variant="outline"
@@ -141,6 +164,7 @@ export function TherapistUpgradeModal({
               </Card>
             )}
 
+            {/* Pro Plan */}
             {showProPlan && (
               <Card className="border-2 border-primary bg-primary/5 relative">
                 <div className="absolute top-0 right-0 bg-primary text-primary-foreground px-2 py-1 text-xs font-medium rounded-bl-lg">
@@ -167,7 +191,6 @@ export function TherapistUpgradeModal({
                       )}
                     </div>
                   </div>
-                  
                   <ul className="space-y-2">
                     {THERAPIST_TIERS.pro.features.map((feature) => (
                       <li key={feature} className="flex items-center gap-2 text-sm">
@@ -176,7 +199,6 @@ export function TherapistUpgradeModal({
                       </li>
                     ))}
                   </ul>
-
                   <Button 
                     className="w-full"
                     onClick={() => createCheckout('pro', billingInterval)}
