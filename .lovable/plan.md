@@ -1,59 +1,35 @@
+## Update Therapist Plan Features & Descriptions
 
-## Fix Three Issues: Specialty Crash, Decline Email & Layout
+### What Changes
 
-### Issue 1 — React Error #185 When Clicking a Specialty
+Three files need updating to match the new plan structure:
 
-**Root cause**: The `Checkbox` from Radix UI inside the specialty `div` is being rendered without a proper `onCheckedChange` handler. When the user clicks the `div`, the `toggleSpecialty` call fires `setValue` to update the react-hook-form field, but Radix's internal `Checkbox` component also attempts to fire its own state change synchronously — resulting in React error #185 ("Maximum update depth exceeded" or a render-during-render invariant).
+**1. `src/lib/therapistSubscription.ts**` — Update `THERAPIST_TIERS` with new feature lists and bump Pro client limit to `Infinity`:
 
-The current code uses `onClick={(e) => e.stopPropagation()}` on the Checkbox, but the Checkbox still has no `onCheckedChange` handler pointing to `toggleSpecialty`, so there's a conflict between the div's `onClick` and the uncontrolled internal Radix checkbox state.
 
-**Fix**: Replace the Radix `Checkbox` component with a plain `div`-based checkmark indicator so the entire cell is controlled by the parent `div`'s `onClick`. This removes the conflicting state update entirely. No Radix checkbox is needed here since the whole cell is the clickable target.
+| Tier             | Client Limit | Features                                                                                                                                                     |
+| ---------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Free             | 3            | 3 clients, Basic mood tracking, secure messaging                                                                                                             |
+| Starter (£29/mo) | 10           | 10 clients, Session notes, AI session prep, Basic analytics, secure messaging                                                                                |
+| Pro (£79/mo)     | Unlimited    | Unlimited clients, Built-In Appointment Scheduling, Secure messaging, AI session summaries, Progress reports, Featured therapist profile, Advanced analytics |
 
-**File**: `src/components/therapist/TherapistApplicationForm.tsx` — Replace `<Checkbox>` inside the specialty grid with a simple styled checkmark `div`.
 
----
+**2. `src/components/therapist/TherapistSubscriptionCard.tsx**` — Add a **Free plan column** so the pricing display shows all 3 plans side by side (Free | Starter | Pro) with the correct feature lists. Currently shows only Starter + Pro. Adjust grid to `md:grid-cols-3`.
 
-### Issue 2 — Decline Therapist Connection Email Not Working
+**3. `src/components/therapist/TherapistUpgradeModal.tsx**` — Add the **Free plan** as a visible reference column in the modal so users can compare what they currently get vs what they'd gain. Same 3-column layout inside the dialog (widen dialog to `max-w-3xl`).
 
-There are **two sub-issues**:
+### Technical Notes
 
-**2a — DB constraint violation**: The `handleResponse` function in `TherapistConnectionBanner.tsx` sets `status: 'declined'` but the `therapist_clients` table only allows values: `pending`, `active`, `paused`, `ended`. This causes the DB update to silently fail or throw an error that prevents the decline from completing at all.
-
-**Fix**: Change `'declined'` to `'ended'` in `TherapistConnectionBanner.tsx`.
-
-**2b — No email is sent to the therapist**: When a client declines an invitation, the therapist receives no notification. There is no edge function or call that emails the therapist about the declined connection.
-
-**Fix**: After the `status` update succeeds, invoke the existing `send-credential-notification` function with a new type, OR create a lean `send-connection-notification` edge function that emails the therapist saying their connection invite was declined. The simplest approach is to extend the existing `send-credential-notification` edge function to also handle `connection_declined` type, or add a new one. A new dedicated edge function `send-connection-notification` is cleaner.
-
-The email will:
-- Be sent to the therapist's email
-- Use `from: "Theralink <onboarding@resend.dev>"` (same as existing functions)
-- Subject: "Connection Request Update"
-- Body: inform the therapist that the client chose not to connect
-
-The `TherapistConnectionBanner` will call this function after a successful decline.
-
----
-
-### Issue 3 — Layout Adjustments
-
-The "apply to be a therapist" form layout has issues:
-- The specialty grid on mobile is cramped (2 columns on small screens with long text like "Trauma & PTSD")
-- The step progress indicator icons are small and hard to read on mobile
-- The card form doesn't use enough vertical breathing room
-
-**Fixes**:
-- Make specialty grid single column on mobile (`grid-cols-1 sm:grid-cols-2 lg:grid-cols-3`)
-- Add more padding to the specialty checkboxes
-- Improve the progress step indicator spacing on small screens
-- Add a `max-h` + `overflow-y-auto` scroll wrapper to the CardContent so the form doesn't get clipped on short screens
-
----
+- `clientLimit` for Pro tier changes from `50` to `Infinity` in `THERAPIST_TIERS`. The `check-therapist-subscription` edge function already has `enterprise: 999999` as a fallback; the `pro` tier will now use `Infinity` in the frontend config and the display will show "Unlimited" rather than a number.
+- No database or Stripe changes needed — prices and product IDs stay the same.
+- The `SubscriptionStatusBanner` shows client count as `x / Infinity` for Pro — this will be handled by adding a display helper: if `clientLimit === Infinity` show "Unlimited".
 
 ### Files Changed
 
-| File | Change |
-|------|--------|
-| `src/components/therapist/TherapistApplicationForm.tsx` | Fix specialty Checkbox crash + layout improvements |
-| `src/components/therapist/TherapistConnectionBanner.tsx` | Change `'declined'` → `'ended'`, call notify function after decline |
-| `supabase/functions/send-connection-notification/index.ts` | **New** — edge function that emails therapist when invite is declined or accepted |
+
+| File                                                     | Change                                                              |
+| -------------------------------------------------------- | ------------------------------------------------------------------- |
+| `src/lib/therapistSubscription.ts`                       | Update feature lists for all tiers, set Pro clientLimit to Infinity |
+| `src/components/therapist/TherapistSubscriptionCard.tsx` | Add Free plan column, 3-column grid, show "Unlimited" for pro limit |
+| `src/components/therapist/TherapistUpgradeModal.tsx`     | Add Free plan column for comparison, widen dialog                   |
+| `src/components/therapist/SubscriptionStatusBanner.tsx`  | Handle Infinity clientLimit display                                 |
