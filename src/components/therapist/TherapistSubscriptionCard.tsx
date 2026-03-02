@@ -43,6 +43,7 @@ export function TherapistSubscriptionCard({ compact = false }: TherapistSubscrip
   if (!status) return null;
 
   const isPaid = status.tier !== 'free';
+  const clientLimitDisplay = status.clientLimit === Infinity ? 'Unlimited' : status.clientLimit;
 
   // Compact status display
   if (compact) {
@@ -55,7 +56,7 @@ export function TherapistSubscriptionCard({ compact = false }: TherapistSubscrip
               <div>
                 <p className="font-medium">{tierConfig.name}</p>
                 <p className="text-sm text-muted-foreground">
-                  {status.currentClientCount}/{status.clientLimit} clients
+                  {status.currentClientCount}/{clientLimitDisplay} clients
                 </p>
               </div>
             </div>
@@ -77,7 +78,7 @@ export function TherapistSubscriptionCard({ compact = false }: TherapistSubscrip
     );
   }
 
-  // Current subscription status card
+  // Current subscription status card for paid tiers
   if (isPaid) {
     return (
       <Card className="border-primary/30 bg-gradient-to-br from-primary/5 to-primary/10">
@@ -104,13 +105,15 @@ export function TherapistSubscriptionCard({ compact = false }: TherapistSubscrip
                 Client Usage
               </span>
               <span className={isNearLimit ? 'text-amber-600 font-medium' : ''}>
-                {status.currentClientCount} / {status.clientLimit}
+                {status.currentClientCount} / {clientLimitDisplay}
               </span>
             </div>
-            <Progress 
-              value={usagePercentage} 
-              className={isNearLimit ? '[&>div]:bg-amber-500' : ''}
-            />
+            {status.clientLimit !== Infinity && (
+              <Progress 
+                value={usagePercentage} 
+                className={isNearLimit ? '[&>div]:bg-amber-500' : ''}
+              />
+            )}
             {isNearLimit && (
               <p className="text-sm text-amber-600 mt-2">
                 You're approaching your client limit. Consider upgrading for more capacity.
@@ -138,7 +141,7 @@ export function TherapistSubscriptionCard({ compact = false }: TherapistSubscrip
     );
   }
 
-  // Upgrade cards for free tier
+  // Upgrade cards for free tier — 3-column layout
   return (
     <div className="space-y-4">
       <Card className="border-amber-200 bg-amber-50/50 dark:bg-amber-950/20 dark:border-amber-800">
@@ -176,13 +179,36 @@ export function TherapistSubscriptionCard({ compact = false }: TherapistSubscrip
         </Button>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid gap-4 md:grid-cols-3">
+        {/* Free Plan */}
+        <Card className="border-2 border-border">
+          <CardHeader>
+            <CardTitle>Free</CardTitle>
+            <CardDescription>Get started</CardDescription>
+            <div className="pt-2">
+              <span className="text-3xl font-bold">£0</span>
+              <span className="text-muted-foreground">/mo</span>
+            </div>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <ul className="space-y-2">
+              {THERAPIST_TIERS.free.features.map((feature) => (
+                <li key={feature} className="flex items-center gap-2 text-sm">
+                  <Check className="h-4 w-4 text-muted-foreground" />
+                  {feature}
+                </li>
+              ))}
+            </ul>
+            <Button className="w-full" variant="outline" disabled>
+              Current Plan
+            </Button>
+          </CardContent>
+        </Card>
+
         {/* Starter Plan */}
         <Card className="relative overflow-hidden border-2 hover:border-primary/50 transition-colors">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              Starter
-            </CardTitle>
+            <CardTitle>Starter</CardTitle>
             <CardDescription>For growing practices</CardDescription>
             <div className="pt-2">
               <span className="text-3xl font-bold">
