@@ -12,10 +12,17 @@ interface NavItem {
   labelKey: string;
 }
 
+interface NavItem {
+  to: string;
+  icon: LucideIcon;
+  labelKey: string;
+  navId?: string;
+}
+
 const baseNavItems: NavItem[] = [
   { to: '/dashboard', icon: Home, labelKey: 'nav.home' },
   { to: '/check-in', icon: CheckCircle2, labelKey: 'nav.checkIn' },
-  { to: '/growth', icon: TrendingUp, labelKey: 'nav.growth' },
+  { to: '/growth', icon: TrendingUp, labelKey: 'nav.growth', navId: 'nav-skills' },
   { to: '/get-help', icon: AlertTriangle, labelKey: 'nav.getHelp' },
   { to: '/profile', icon: User, labelKey: 'nav.profile' },
 ];
@@ -87,10 +94,11 @@ export function MobileBottomNav() {
       role="navigation"
     >
       <div className="flex items-center justify-around py-3" role="menubar">
-        {navItems.map(({ to, icon: Icon, labelKey }) => (
+        {navItems.map(({ to, icon: Icon, labelKey, navId }) => (
           <NavLink
             key={to}
             to={to}
+            id={navId}
             aria-label={`Navigate to ${t(labelKey)}`}
             role="menuitem"
             className={({ isActive }) =>

@@ -33,6 +33,8 @@ import {
   MoodGoalReflection,
 } from '@/components/dashboard';
 import { StabilitySprintBanner } from '@/components/sprint/StabilitySprintBanner';
+import { AppTour } from '@/components/onboarding/AppTour';
+import { GettingStartedChecklist } from '@/components/onboarding/GettingStartedChecklist';
 import { WeeklyEmotionalReport } from '@/components/dashboard/WeeklyEmotionalReport';
 
 import { DailySkillSuggestion } from '@/components/skills';
@@ -256,7 +258,7 @@ export default function Dashboard() {
           <ReferralBanner />
         </div>
 
-        {!todayCheckedIn && <PageErrorBoundary><QuickActionHub /></PageErrorBoundary>}
+        {!todayCheckedIn && <PageErrorBoundary><div id="quick-action-hub"><QuickActionHub /></div></PageErrorBoundary>}
 
         {user && (
           <PageErrorBoundary>
@@ -310,6 +312,8 @@ export default function Dashboard() {
       </main>
 
       <FirstVisitWalkthrough />
+      <AppTour />
+      <GettingStartedChecklist />
       {reflectionData && (
         <MoodGoalReflection
           open={reflectionOpen}
