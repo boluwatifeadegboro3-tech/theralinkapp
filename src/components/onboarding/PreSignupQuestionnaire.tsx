@@ -187,6 +187,8 @@ export function PreSignupQuestionnaire({ onComplete, onGetHelp }: PreSignupQuest
 
   const canProceed = () => {
     if (currentQuestion.isOpenText) return true;
+    // Custom "Something else" text counts as a valid response
+    if (showCustomInput[currentQuestion.id] && (responses.customResponses[currentQuestion.id] || '').trim().length > 0) return true;
     const current = getCurrentValue();
     if (Array.isArray(current)) {
       return current.length > 0;
