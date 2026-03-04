@@ -122,6 +122,32 @@ export function OrgSettingsTab({ organization, isAdmin, onUpdate }: OrgSettingsT
     }
   };
 
+  const handleDeleteOrg = async () => {
+    if (deleteConfirmName !== organization.name) return;
+    setDeleting(true);
+    try {
+      const { data: sessionData } = await supabase.auth.getSession();
+      const token = sessionData?.session?.access_token;
+      if (!token) throw new Error('Not authenticated');
+
+      const { data, error } = await supabase.functions.invoke('delete-organization', {
+        body: { organizationId: organization.id },
+        headers: { Authorization: `Bearer ${token}` },
+      });
+
+      if (error) throw error;
+      if (data?.error) throw new Error(data.error);
+
+      toast({ title: 'Organization deleted', description: 'Your organization has been permanently deleted.' });
+      navigate('/dashboard');
+    } catch (error: any) {
+      toast({ title: 'Delete failed', description: error.message || 'Failed to delete organization.', variant: 'destructive' });
+    } finally {
+      setDeleting(false);
+      setDeleteDialogOpen(false);
+    }
+  };
+
   const handleSaveSettings = async () => {
     if (!isAdmin) return;
 
@@ -358,23 +384,3 @@ export function OrgSettingsTab({ organization, isAdmin, onUpdate }: OrgSettingsT
   );
 }
 
-      {/* Save Button */}
-
-      <div className="flex justify-end">
-        <Button onClick={handleSaveSettings} disabled={saving}>
-          {saving ? (
-            <>
-              <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-              Saving...
-            </>
-          ) : (
-            <>
-              <Save className="w-4 h-4 mr-2" />
-              Save Changes
-            </>
-          )}
-        </Button>
-      </div>
-    </div>
-  );
-}
