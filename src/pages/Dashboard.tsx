@@ -46,7 +46,7 @@ import { SpiralFollowUpHandler } from '@/components/emergency/spiral-v2/SpiralFo
 import { SpiralSessionModal } from '@/components/emergency/spiral-v2/SpiralSessionModal';
 import { ReferralBanner } from '@/components/referral/ReferralBanner';
 import { TherapistConnectionBanner, TherapistAssignmentsCard } from '@/components/therapist';
-import { TherapistChatWidget } from '@/components/client';
+import { TherapistChatWidget, MyTherapistCard } from '@/components/client';
 import { SubscriptionSuccessModal, PremiumGate } from '@/components/subscription';
 
 export default function Dashboard() {
@@ -260,6 +260,11 @@ export default function Dashboard() {
 
         {!todayCheckedIn && <PageErrorBoundary><div id="quick-action-hub"><QuickActionHub /></div></PageErrorBoundary>}
 
+        {/* My Therapist: shows pending invites + active connection with chat */}
+        <div className="mb-6">
+          <MyTherapistCard />
+        </div>
+
         {user && (
           <PageErrorBoundary>
             <div className="mb-6">
@@ -267,10 +272,6 @@ export default function Dashboard() {
             </div>
           </PageErrorBoundary>
         )}
-
-        <div className="mb-6">
-          <TherapistChatWidget />
-        </div>
 
         {/* Secondary engagement row */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
