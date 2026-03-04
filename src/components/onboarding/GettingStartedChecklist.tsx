@@ -16,10 +16,13 @@ interface ChecklistItem {
 
 const ITEMS: ChecklistItem[] = [
   { id: 'checkin', label: 'Do your first check-in', route: '/check-in' },
-  { id: 'ai_chat', label: 'Try talking to Thera', route: '/thera' },
-  { id: 'skills', label: 'Explore a grounding skill', route: '/skills' },
-  { id: 'profile', label: 'Complete your profile', route: '/settings' },
+  { id: 'ai_chat', label: 'Try talking to Thera', route: '/support-chat' },
+  { id: 'skills', label: 'Explore a grounding skill', route: '/skill-library' },
+  { id: 'profile', label: 'Complete your profile', route: '/profile' },
   { id: 'circle', label: 'Browse circles', route: '/circles' },
+  { id: 'therapist', label: 'Find a therapist', route: '/therapists' },
+  { id: 'tracks', label: 'Explore tracks', route: '/tracks' },
+  { id: 'journal', label: 'Write in journal', route: '/journal' },
 ];
 
 export function GettingStartedChecklist() {
@@ -115,7 +118,7 @@ export function GettingStartedChecklist() {
       initial={{ opacity: 0, y: 20, scale: 0.95 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: 20, scale: 0.95 }}
-      className="fixed bottom-20 md:bottom-6 right-4 z-50 w-72 bg-card border border-border rounded-xl shadow-xl overflow-hidden"
+      className="fixed bottom-20 md:bottom-6 left-4 z-50 w-72 bg-card border border-border rounded-xl shadow-xl overflow-hidden"
     >
       {/* Header */}
       <button
