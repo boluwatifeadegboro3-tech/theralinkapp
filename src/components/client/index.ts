@@ -1,1 +1,2 @@
 export { TherapistChatWidget } from './TherapistChatWidget';
+export { MyTherapistCard } from './MyTherapistCard';
