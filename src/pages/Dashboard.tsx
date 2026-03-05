@@ -195,6 +195,21 @@ export default function Dashboard() {
 
         <DashboardGreeting nickname={profile.nickname} todayCheckedIn={todayCheckedIn} checkIns={checkIns} />
 
+        {/* Streak Counter */}
+        {(() => {
+          const streak = calculateStreak(checkIns);
+          const milestone = getStreakMilestone(streak);
+          return streak > 0 ? (
+            <div className="mb-4 flex items-center gap-2 px-1">
+              <span className="inline-flex items-center gap-1.5 bg-orange-500/10 text-orange-600 dark:text-orange-400 border border-orange-500/20 rounded-full px-3 py-1 text-sm font-semibold">
+                🔥 {streak}-day streak
+                {milestone && <span className="text-yellow-500">✨</span>}
+              </span>
+              {streak === 1 && <span className="text-xs text-muted-foreground">Keep it up!</span>}
+            </div>
+          ) : null;
+        })()}
+
         {/* Stability Sprint - top priority banner */}
         <StabilitySprintBanner />
 
