@@ -170,10 +170,19 @@ export default function Onboarding() {
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
-              <div className="p-4 bg-accent/50 rounded-lg text-sm text-accent-foreground">
-                THERALINK is designed for adults seeking structured self-help and peer support. 
-                It is not suitable for children. By continuing, you confirm you are legally 
-                able to use this service in your country.
+              <div className="p-4 bg-accent/50 rounded-lg space-y-2.5">
+                {[
+                  'I understand that Theralink is a support tool designed to help with reflection and emotional regulation between therapy sessions.',
+                  'I understand that Theralink is not a crisis service or emergency support.',
+                  'I understand that Theralink does not replace professional therapy, medical care, or clinical treatment.',
+                  'If I am experiencing a mental health emergency or feel at risk of harming myself or others, I will seek immediate help from a qualified professional or emergency services.',
+                  'I am using Theralink voluntarily and understand that the platform is intended to complement therapeutic work, not replace it.',
+                ].map((point, i) => (
+                  <div key={i} className="flex items-start gap-2 text-sm text-accent-foreground">
+                    <span className="mt-0.5 shrink-0 w-1.5 h-1.5 rounded-full bg-primary/60 mt-2" />
+                    <span>{point}</span>
+                  </div>
+                ))}
               </div>
 
               <div className="flex items-start gap-3">
@@ -183,8 +192,7 @@ export default function Onboarding() {
                   onCheckedChange={(checked) => setEligibilityConfirmed(checked as boolean)}
                 />
                 <Label htmlFor="eligibility" className="text-sm leading-relaxed cursor-pointer">
-                  I confirm I am legally able to use this service in my country and understand 
-                  that THERALINK is designed for adults.
+                  I have read and agree to all of the above statements.
                 </Label>
               </div>
 
