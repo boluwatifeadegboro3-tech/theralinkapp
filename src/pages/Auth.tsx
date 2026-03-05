@@ -332,7 +332,7 @@ export default function Auth() {
   };
 
   // Early return for loading or authenticated users - prevents flash of auth form
-  if (authLoading || (user && profile?.onboarding_completed && mode !== 'update-password')) {
+  if (authLoading && !user) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="animate-pulse text-muted-foreground">{t('loading', { ns: 'common' })}</div>
@@ -597,7 +597,7 @@ export default function Auth() {
               </form>
 
               {mode !== 'update-password' && (
-                <div className="mt-6 text-center">
+                <div className="mt-6 text-center space-y-3">
                   {mode === 'reset' ? (
                     <button
                       type="button"
@@ -608,16 +608,29 @@ export default function Auth() {
                       {t('reset.backToLogin')}
                     </button>
                   ) : (
-                    <button
-                      type="button"
-                      onClick={() => handleModeChange(mode === 'signup' ? 'login' : 'signup')}
-                      className="text-sm text-muted-foreground hover:text-primary transition-colors"
-                    >
-                      {mode === 'signup' 
-                        ? t('signup.hasAccount') + ' ' + t('signup.loginLink')
-                        : t('login.noAccount') + ' ' + t('login.signupLink')
-                      }
-                    </button>
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => handleModeChange(mode === 'signup' ? 'login' : 'signup')}
+                        className="text-sm text-muted-foreground hover:text-primary transition-colors block w-full"
+                      >
+                        {mode === 'signup' 
+                          ? t('signup.hasAccount') + ' ' + t('signup.loginLink')
+                          : t('login.noAccount') + ' ' + t('login.signupLink')
+                        }
+                      </button>
+                      {mode === 'signup' && (
+                        <div className="pt-2 border-t border-border">
+                          <button
+                            type="button"
+                            onClick={() => navigate('/become-therapist')}
+                            className="text-sm text-primary hover:text-primary/80 transition-colors font-medium"
+                          >
+                            🩺 Are you a therapist? Apply to join →
+                          </button>
+                        </div>
+                      )}
+                    </>
                   )}
                 </div>
               )}
