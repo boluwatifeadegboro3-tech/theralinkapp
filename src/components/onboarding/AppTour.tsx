@@ -103,6 +103,14 @@ export function AppTour() {
     setActive(false);
   }, []);
 
+  // Allow ESC key to cancel tour
+  useEffect(() => {
+    if (!active) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') dismiss(); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [active, dismiss]);
+
   const next = useCallback(() => {
     if (step < TOUR_STEPS.length - 1) {
       setStep(s => s + 1);
@@ -240,7 +248,12 @@ export function AppTour() {
             <p className="text-sm text-muted-foreground mb-4">{currentStep.description}</p>
 
             <div className="flex items-center justify-between">
-              <span className="text-xs text-muted-foreground">{step + 1}/{TOUR_STEPS.length}</span>
+              <div className="flex items-center gap-2">
+                <span className="text-xs text-muted-foreground">{step + 1}/{TOUR_STEPS.length}</span>
+                <button onClick={dismiss} className="text-xs text-muted-foreground hover:text-foreground underline underline-offset-2">
+                  Skip tour
+                </button>
+              </div>
               <div className="flex gap-2">
                 {step > 0 && (
                   <Button variant="ghost" size="sm" onClick={prev} className="h-7 px-2">
