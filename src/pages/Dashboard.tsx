@@ -9,6 +9,7 @@ import { useUserContext } from '@/hooks/useUserContext';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 
+import { calculateStreak, getStreakMilestone } from '@/lib/streakUtils';
 import { 
   DashboardHeader,
   DashboardGreeting,
