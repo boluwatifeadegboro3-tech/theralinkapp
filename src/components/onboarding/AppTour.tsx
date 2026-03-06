@@ -185,7 +185,7 @@ export function AppTour() {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           className="fixed inset-0 z-[9999]"
-          style={{ pointerEvents: 'auto' }}
+          style={{ pointerEvents: 'none' }}
         >
           {/* Overlay background */}
           <div
