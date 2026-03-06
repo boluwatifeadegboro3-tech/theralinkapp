@@ -19,10 +19,13 @@ import {
   ModerationTab,
   CredentialSubmissionForm,
   VerificationStatus,
+  TherapistInsightDashboard,
+  TherapistWorkspace,
 } from '@/components/therapist';
 import type { Client, Assignment, Track, Skill } from '@/components/therapist';
 import { useTherapistSubscription } from '@/hooks/useTherapistSubscription';
 import { ChatDrawer, ScheduleVideoModal } from '@/components/communication';
+
 
 export default function Therapist() {
   const { user, userRole, loading: authLoading } = useAuth();
@@ -348,9 +351,11 @@ export default function Therapist() {
             <div className="overflow-x-auto scrollbar-hide -mx-4 px-4 pb-2">
               <TabsList className="inline-flex h-10 items-center gap-1 bg-muted p-1 w-max">
                 <TabsTrigger value="clients" className="whitespace-nowrap text-xs sm:text-sm px-3">Clients</TabsTrigger>
-                <TabsTrigger value="assignments" className="whitespace-nowrap text-xs sm:text-sm px-3">Assignments</TabsTrigger>
-                <TabsTrigger value="moderation" className="whitespace-nowrap text-xs sm:text-sm px-3">Moderation</TabsTrigger>
+                <TabsTrigger value="assignments" className="whitespace-nowrap text-xs sm:text-sm px-3">Exercises</TabsTrigger>
+                <TabsTrigger value="insights" className="whitespace-nowrap text-xs sm:text-sm px-3">Insight Dashboard</TabsTrigger>
                 <TabsTrigger value="session-prep" className="whitespace-nowrap text-xs sm:text-sm px-3">Session Prep</TabsTrigger>
+                <TabsTrigger value="workspace" className="whitespace-nowrap text-xs sm:text-sm px-3">Workspace</TabsTrigger>
+                <TabsTrigger value="moderation" className="whitespace-nowrap text-xs sm:text-sm px-3">Moderation</TabsTrigger>
                 <TabsTrigger value="verification" className="whitespace-nowrap text-xs sm:text-sm px-3">Verification</TabsTrigger>
                 <TabsTrigger value="subscription" className="whitespace-nowrap text-xs sm:text-sm px-3">Subscription</TabsTrigger>
               </TabsList>
@@ -379,6 +384,10 @@ export default function Therapist() {
             <AssignmentsTab assignments={assignments} onCreateClick={() => setAssignOpen(true)} />
           </TabsContent>
 
+          <TabsContent value="insights" className="space-y-4">
+            <TherapistInsightDashboard activeClients={activeClients} />
+          </TabsContent>
+
           <TabsContent value="session-prep" className="space-y-4">
             <SessionPrepTab
               activeClients={activeClients}
@@ -388,6 +397,10 @@ export default function Therapist() {
               sessionPrep={sessionPrep}
               isLoading={prepLoading}
             />
+          </TabsContent>
+
+          <TabsContent value="workspace" className="space-y-4">
+            <TherapistWorkspace activeClients={activeClients} />
           </TabsContent>
 
           <TabsContent value="moderation" className="space-y-4">
