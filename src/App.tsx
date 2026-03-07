@@ -45,6 +45,7 @@ const Growth = lazy(() => import("./pages/Growth"));
 const Reflections = lazy(() => import("./pages/Reflections"));
 const Activity = lazy(() => import("./pages/Activity"));
 const Unsubscribe = lazy(() => import("./pages/Unsubscribe"));
+const Terms = lazy(() => import("./pages/Terms"));
 
 const queryClient = new QueryClient();
 
@@ -110,6 +111,7 @@ const router = createBrowserRouter(
         { path: "/reflections", element: <Reflections /> },
         { path: "/activity", element: <Activity /> },
         { path: "/unsubscribe", element: <Unsubscribe /> },
+        { path: "/terms", element: <Terms /> },
         { path: "*", element: <NotFound /> },
       ],
     },

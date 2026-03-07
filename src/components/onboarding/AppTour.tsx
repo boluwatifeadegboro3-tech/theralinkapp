@@ -187,12 +187,12 @@ export function AppTour() {
           className="fixed inset-0 z-[9999]"
           style={{ pointerEvents: 'none' }}
         >
-          {/* Overlay background */}
+          {/* Overlay background — gradient leaves header (top 65px) fully clear */}
           <div
             className="absolute inset-0"
-            onClick={dismiss}
             style={{
-              background: 'rgba(0,0,0,0.6)',
+              pointerEvents: 'none',
+              background: 'linear-gradient(transparent 65px, rgba(0,0,0,0.55) 65px)',
               // Cut out hole for target element
               ...(rect
                 ? {

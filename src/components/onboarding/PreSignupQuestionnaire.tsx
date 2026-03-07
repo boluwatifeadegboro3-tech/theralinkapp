@@ -1,10 +1,11 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, ArrowLeft, SkipForward, Shield } from 'lucide-react';
+import { ArrowRight, ArrowLeft, SkipForward, Shield, AlertTriangle, PhoneCall } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { useAnalytics } from '@/hooks/useAnalytics';
+import { QUESTIONNAIRE_QUESTIONS, SIGNUP_CRISIS_KEYWORDS } from '@/config/questionnaireConfig';
 
 interface QuestionnaireResponses {
   intentReasons: string[];
@@ -19,57 +20,16 @@ interface PreSignupQuestionnaireProps {
   onGetHelp: () => void;
 }
 
-// Streamlined to 4 essential questions for faster onboarding
-const QUESTIONS = [
-  {
-    id: 'intent',
-    question: 'What brought you here today?',
-    multiSelect: true,
-    options: [
-      { value: 'anxious', label: 'Feeling anxious or tense' },
-      { value: 'overthinking', label: 'Overthinking / mental loops' },
-      { value: 'low_mood', label: 'Feeling low or emotionally heavy' },
-      { value: 'burnout', label: 'Burnout or exhaustion' },
-      { value: 'relationships', label: 'Relationship stress' },
-      { value: 'control', label: 'Feeling out of control' },
-      { value: 'not_sure', label: "Not sure — I just need support" },
-    ],
-  },
-  {
-    id: 'goals',
-    question: 'What are you hoping Thera helps you with?',
-    multiSelect: true,
-    options: [
-      { value: 'calmer', label: 'Feeling calmer' },
-      { value: 'clarity', label: 'Thinking more clearly' },
-      { value: 'emotions', label: 'Regulating emotions' },
-      { value: 'stable', label: 'Feeling more stable' },
-      { value: 'understand', label: 'Understanding myself better' },
-      { value: 'daily', label: 'Getting through the day more easily' },
-    ],
-  },
-  {
-    id: 'preference',
-    question: 'How do you usually prefer support?',
-    multiSelect: false,
-    options: [
-      { value: 'quick', label: 'Short guidance I can use quickly' },
-      { value: 'gentle', label: 'Gentle explanations that help me understand' },
-      { value: 'practical', label: 'Practical exercises' },
-      { value: 'mix', label: 'A mix of everything' },
-    ],
-  },
-  {
-    id: 'context',
-    question: 'Anything else you want to share?',
-    isOpenText: true,
-    placeholder: 'Optional — keep it brief or skip this.',
-  },
-];
+/** Returns true if the text matches any crisis keyword */
+function hasCrisisContent(text: string): boolean {
+  const lower = text.toLowerCase();
+  return SIGNUP_CRISIS_KEYWORDS.some((kw) => lower.includes(kw));
+}
 
 export function PreSignupQuestionnaire({ onComplete, onGetHelp }: PreSignupQuestionnaireProps) {
   const [currentStep, setCurrentStep] = useState(0);
   const [showCustomInput, setShowCustomInput] = useState<Record<string, boolean>>({});
+  const [showCrisisBanner, setShowCrisisBanner] = useState(false);
   const [responses, setResponses] = useState<QuestionnaireResponses>({
     intentReasons: [],
     supportGoals: [],
@@ -79,17 +39,27 @@ export function PreSignupQuestionnaire({ onComplete, onGetHelp }: PreSignupQuest
   });
   const { track } = useAnalytics();
 
+  const QUESTIONS = QUESTIONNAIRE_QUESTIONS;
   const currentQuestion = QUESTIONS[currentStep];
   const isLastQuestion = currentStep === QUESTIONS.length - 1;
   const progress = ((currentStep + 1) / QUESTIONS.length) * 100;
 
   // Track questionnaire started on mount
   useEffect(() => {
-    track({
-      eventName: 'questionnaire_started',
-      eventData: { total_questions: QUESTIONS.length },
-    });
+    track({ eventName: 'questionnaire_started', eventData: { total_questions: QUESTIONS.length } });
   }, []);
+
+  // Re-evaluate crisis banner whenever intent selections change
+  useEffect(() => {
+    if (currentStep === 0) {
+      const hasCrisisOption = (responses.intentReasons || []).some((val) => {
+        const opt = QUESTIONS[0].options?.find((o) => o.value === val);
+        return opt?.isCrisisSignal === true;
+      });
+      const hasCrisisText = hasCrisisContent(responses.customResponses['intent'] || '');
+      setShowCrisisBanner(hasCrisisOption || hasCrisisText);
+    }
+  }, [responses.intentReasons, responses.customResponses, currentStep]);
 
   const getResponseKey = (id: string): keyof QuestionnaireResponses => {
     const map: Record<string, keyof QuestionnaireResponses> = {
@@ -103,11 +73,10 @@ export function PreSignupQuestionnaire({ onComplete, onGetHelp }: PreSignupQuest
 
   const handleOptionToggle = (value: string) => {
     const key = getResponseKey(currentQuestion.id);
-    
     if (currentQuestion.multiSelect) {
       const current = responses[key] as string[];
       const updated = current.includes(value)
-        ? current.filter(v => v !== value)
+        ? current.filter((v) => v !== value)
         : [...current, value];
       setResponses({ ...responses, [key]: updated });
     } else {
@@ -123,35 +92,21 @@ export function PreSignupQuestionnaire({ onComplete, onGetHelp }: PreSignupQuest
     const sanitized = value.trim().slice(0, 150);
     setResponses({
       ...responses,
-      customResponses: {
-        ...responses.customResponses,
-        [questionId]: sanitized,
-      },
+      customResponses: { ...responses.customResponses, [questionId]: sanitized },
     });
   };
 
   const toggleCustomInput = (questionId: string) => {
-    setShowCustomInput({
-      ...showCustomInput,
-      [questionId]: !showCustomInput[questionId],
-    });
+    setShowCustomInput({ ...showCustomInput, [questionId]: !showCustomInput[questionId] });
   };
 
   const handleNext = () => {
-    // Track question answered
     track({
       eventName: 'questionnaire_question_answered',
-      eventData: { 
-        question_index: currentStep, 
-        question_id: currentQuestion.id,
-      },
+      eventData: { question_index: currentStep, question_id: currentQuestion.id },
     });
-
     if (isLastQuestion) {
-      track({
-        eventName: 'questionnaire_completed',
-        eventData: { total_questions: QUESTIONS.length },
-      });
+      track({ eventName: 'questionnaire_completed', eventData: { total_questions: QUESTIONS.length } });
       onComplete(responses);
     } else {
       setCurrentStep(currentStep + 1);
@@ -159,16 +114,11 @@ export function PreSignupQuestionnaire({ onComplete, onGetHelp }: PreSignupQuest
   };
 
   const handleBack = () => {
-    if (currentStep > 0) {
-      setCurrentStep(currentStep - 1);
-    }
+    if (currentStep > 0) setCurrentStep(currentStep - 1);
   };
 
   const handleSkip = () => {
-    track({
-      eventName: 'questionnaire_question_skipped',
-      eventData: { question_index: currentStep, question_id: currentQuestion.id },
-    });
+    track({ eventName: 'questionnaire_question_skipped', eventData: { question_index: currentStep, question_id: currentQuestion.id } });
     handleNext();
   };
 
@@ -179,20 +129,15 @@ export function PreSignupQuestionnaire({ onComplete, onGetHelp }: PreSignupQuest
 
   const isOptionSelected = (value: string) => {
     const current = getCurrentValue();
-    if (Array.isArray(current)) {
-      return current.includes(value);
-    }
+    if (Array.isArray(current)) return current.includes(value);
     return current === value;
   };
 
   const canProceed = () => {
     if (currentQuestion.isOpenText) return true;
-    // Custom "Something else" text counts as a valid response
     if (showCustomInput[currentQuestion.id] && (responses.customResponses[currentQuestion.id] || '').trim().length > 0) return true;
     const current = getCurrentValue();
-    if (Array.isArray(current)) {
-      return current.length > 0;
-    }
+    if (Array.isArray(current)) return current.length > 0;
     return current !== '';
   };
 
@@ -204,12 +149,7 @@ export function PreSignupQuestionnaire({ onComplete, onGetHelp }: PreSignupQuest
           <TheralinkLogo size="sm" />
           <span className="text-lg font-semibold text-foreground">THERALINK</span>
         </div>
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={handleSkip}
-          className="text-muted-foreground"
-        >
+        <Button variant="ghost" size="sm" onClick={handleSkip} className="text-muted-foreground">
           <SkipForward className="h-4 w-4 mr-1" />
           Skip
         </Button>
@@ -272,7 +212,7 @@ export function PreSignupQuestionnaire({ onComplete, onGetHelp }: PreSignupQuest
                     <span className="text-sm md:text-base">{option.label}</span>
                   </button>
                 ))}
-                
+
                 {/* Something else option */}
                 <button
                   onClick={() => toggleCustomInput(currentQuestion.id)}
@@ -284,7 +224,7 @@ export function PreSignupQuestionnaire({ onComplete, onGetHelp }: PreSignupQuest
                 >
                   <span className="text-sm md:text-base">Something else...</span>
                 </button>
-                
+
                 {showCustomInput[currentQuestion.id] && (
                   <div className="space-y-2 pt-1">
                     <Textarea
@@ -302,23 +242,50 @@ export function PreSignupQuestionnaire({ onComplete, onGetHelp }: PreSignupQuest
             )}
 
             {currentQuestion.multiSelect && (
-              <p className="text-xs text-muted-foreground text-center">
-                Select all that apply
-              </p>
+              <p className="text-xs text-muted-foreground text-center">Select all that apply</p>
             )}
           </motion.div>
         </AnimatePresence>
       </div>
 
       {/* Navigation */}
-      <div className="p-6 border-t border-border bg-card/50 backdrop-blur-sm">
+      <div className="p-6 border-t border-border bg-card/50 backdrop-blur-sm space-y-4">
+        {/* Crisis banner — shown when high-risk signal detected on Q1 */}
+        <AnimatePresence>
+          {currentStep === 0 && showCrisisBanner && (
+            <motion.div
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 8 }}
+              className="max-w-md mx-auto p-4 bg-destructive/10 border border-destructive/50 rounded-xl"
+            >
+              <div className="flex items-start gap-3">
+                <AlertTriangle className="h-5 w-5 text-destructive shrink-0 mt-0.5" />
+                <div className="flex-1">
+                  <p className="text-sm font-semibold text-destructive mb-1">
+                    It sounds like you may need immediate support
+                  </p>
+                  <p className="text-xs text-destructive/80 mb-3">
+                    TheraLink is not designed for crisis situations. If you're feeling unsafe or out of control, please reach out for professional help right now.
+                  </p>
+                  <Button
+                    size="sm"
+                    variant="destructive"
+                    onClick={onGetHelp}
+                    className="gap-2"
+                  >
+                    <PhoneCall className="h-3.5 w-3.5" />
+                    Get Help Now
+                  </Button>
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
         <div className="max-w-md mx-auto flex gap-6">
           {currentStep > 0 && (
-            <Button
-              variant="outline"
-              onClick={handleBack}
-              className="flex-shrink-0 px-5"
-            >
+            <Button variant="outline" onClick={handleBack} className="flex-shrink-0 px-5">
               <ArrowLeft className="h-4 w-4" />
             </Button>
           )}
@@ -333,23 +300,18 @@ export function PreSignupQuestionnaire({ onComplete, onGetHelp }: PreSignupQuest
           </Button>
         </div>
 
-        {/* Safety check - only show on first question */}
-        {currentStep === 0 && (
-          <div className="max-w-md mx-auto mt-4 p-3 bg-muted/50 rounded-lg">
+        {/* Persistent safety note — only on first question when crisis banner NOT shown */}
+        {currentStep === 0 && !showCrisisBanner && (
+          <div className="max-w-md mx-auto p-3 bg-muted/50 rounded-lg">
             <div className="flex items-start gap-2">
               <Shield className="h-4 w-4 text-muted-foreground shrink-0 mt-0.5" />
-              <div className="text-xs text-muted-foreground">
-                <p>
-                  TheraLink isn't designed for crisis support. If you're feeling unsafe right now,{' '}
-                  <button
-                    onClick={onGetHelp}
-                    className="text-primary underline hover:no-underline"
-                  >
-                    get immediate help
-                  </button>
-                  .
-                </p>
-              </div>
+              <p className="text-xs text-muted-foreground">
+                TheraLink isn't designed for crisis support. If you're feeling unsafe right now,{' '}
+                <button onClick={onGetHelp} className="text-primary underline hover:no-underline">
+                  get immediate help
+                </button>
+                .
+              </p>
             </div>
           </div>
         )}

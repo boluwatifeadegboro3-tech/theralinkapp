@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Brain, Zap, Heart, AlertTriangle, ChevronRight } from 'lucide-react';
+import { Brain, Zap, Heart, AlertTriangle, ChevronRight, PhoneCall } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
@@ -32,6 +32,19 @@ const EMOTION_COLORS: Record<string, string> = {
   calm: "bg-primary/10 text-primary",
 };
 
+/** Crisis keywords that indicate the user needs immediate help (not just a therapist) */
+const CRISIS_KEYWORDS = [
+  'suicid', 'kill myself', 'end my life', 'self-harm', 'self harm',
+  'hurt myself', 'cutting', 'overdose', 'not want to live', "don't want to live",
+  'want to die', 'harm myself', 'no reason to live',
+];
+
+function isCrisisLevel(reason: string | null): boolean {
+  if (!reason) return false;
+  const lower = reason.toLowerCase();
+  return CRISIS_KEYWORDS.some((kw) => lower.includes(kw));
+}
+
 interface Props {
   analysis: ConversationAnalysis;
 }
@@ -39,6 +52,7 @@ interface Props {
 export function ConversationInsightCard({ analysis }: Props) {
   const navigate = useNavigate();
   const emotionColor = EMOTION_COLORS[analysis.primaryEmotion.toLowerCase()] || EMOTION_COLORS.neutral;
+  const crisisLevel = analysis.shouldEscalate && isCrisisLevel(analysis.escalationReason);
 
   return (
     <motion.div
@@ -61,7 +75,7 @@ export function ConversationInsightCard({ analysis }: Props) {
         </Badge>
         {/* Intensity bar */}
         <div className="flex items-center gap-1">
-        {Array.from({ length: 10 }).map((_, i) => (
+          {Array.from({ length: 10 }).map((_, i) => (
             <div
               key={i}
               className={cn(
@@ -103,8 +117,38 @@ export function ConversationInsightCard({ analysis }: Props) {
         </div>
       )}
 
-      {/* Escalation banner */}
-      {analysis.shouldEscalate && (
+      {/* Crisis-level escalation banner (suicidal/self-harm language) */}
+      {crisisLevel && (
+        <motion.div
+          initial={{ opacity: 0, scale: 0.97 }}
+          animate={{ opacity: 1, scale: 1 }}
+          className="flex items-start gap-2 bg-destructive/10 border border-destructive/40 rounded-lg p-3"
+        >
+          <AlertTriangle className="w-4 h-4 text-destructive flex-shrink-0 mt-0.5" />
+          <div className="flex-1 min-w-0">
+            <p className="text-xs font-semibold text-destructive">
+              You may need immediate support
+            </p>
+            <p className="text-xs text-destructive/80 mt-0.5">
+              If you're in crisis or feeling unsafe, please reach out to a crisis line or emergency services right now.
+            </p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              <Button
+                variant="destructive"
+                size="sm"
+                onClick={() => navigate("/get-help")}
+                className="text-xs h-7 px-3 gap-1.5"
+              >
+                <PhoneCall className="w-3 h-3" />
+                Get Help Now
+              </Button>
+            </div>
+          </div>
+        </motion.div>
+      )}
+
+      {/* Standard escalation banner (high distress, non-crisis) */}
+      {analysis.shouldEscalate && !crisisLevel && (
         <motion.div
           initial={{ opacity: 0, scale: 0.97 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -119,15 +163,26 @@ export function ConversationInsightCard({ analysis }: Props) {
               It sounds like you're going through something difficult. A real therapist can provide personalised support.
             </p>
           </div>
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => navigate("/therapists")}
-            className="text-xs text-muted-foreground hover:text-foreground h-7 px-2 flex-shrink-0"
-          >
-            View therapists
-            <ChevronRight className="w-3 h-3 ml-1" />
-          </Button>
+          <div className="flex flex-col gap-1.5 shrink-0">
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => navigate("/therapists")}
+              className="text-xs text-muted-foreground hover:text-foreground h-7 px-2"
+            >
+              Therapists
+              <ChevronRight className="w-3 h-3 ml-1" />
+            </Button>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => navigate("/get-help")}
+              className="text-xs text-muted-foreground hover:text-foreground h-7 px-2"
+            >
+              Get Help
+              <ChevronRight className="w-3 h-3 ml-1" />
+            </Button>
+          </div>
         </motion.div>
       )}
     </motion.div>
