@@ -371,7 +371,7 @@ export default function Onboarding() {
                   </Label>
                 </div>
 
-                <div className="flex items-start gap-3">
+              <div className="flex items-start gap-3">
                   <Checkbox
                     id="consent3"
                     checked={consent3}
@@ -381,6 +381,14 @@ export default function Onboarding() {
                     I understand crisis situations require external emergency support.
                   </Label>
                 </div>
+
+                <p className="text-xs text-muted-foreground pt-2">
+                  By completing setup you agree to our{' '}
+                  <a href="/terms" className="text-primary hover:underline">Terms of Service</a>
+                  {' '}and{' '}
+                  <a href="/privacy-policy" className="text-primary hover:underline">Privacy Policy</a>
+                  .
+                </p>
               </div>
 
               <div className="flex gap-3">
