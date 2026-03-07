@@ -45,6 +45,7 @@ const Growth = lazy(() => import("./pages/Growth"));
 const Reflections = lazy(() => import("./pages/Reflections"));
 const Activity = lazy(() => import("./pages/Activity"));
 const Unsubscribe = lazy(() => import("./pages/Unsubscribe"));
+const Terms = lazy(() => import("./pages/Terms"));
 
 const queryClient = new QueryClient();
 
