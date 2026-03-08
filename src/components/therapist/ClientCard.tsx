@@ -339,7 +339,7 @@ export const ClientCard = memo(function ClientCard({
               <Button
                 variant="ghost"
                 size="icon"
-                className="h-8 w-8 text-muted-foreground"
+                className="h-8 w-8 text-muted-foreground hidden sm:flex"
                 onClick={startEditing}
                 title={t('clients.editName')}
               >
@@ -364,14 +364,23 @@ export const ClientCard = memo(function ClientCard({
                   </Link>
                 )}
               </Button>
-              {onRemoveClient && (
-                <DropdownMenu>
-                  <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" size="icon" className="h-8 w-8">
-                      <MoreVertical className="h-4 w-4" />
-                    </Button>
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end">
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="ghost" size="icon" className="h-8 w-8">
+                    <MoreVertical className="h-4 w-4" />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end">
+                  {/* Mobile-only items */}
+                  <DropdownMenuItem className="sm:hidden" onClick={() => setQuickNoteOpen(true)}>
+                    <StickyNote className="h-4 w-4 mr-2" />
+                    {t('clients.quickNote')}
+                  </DropdownMenuItem>
+                  <DropdownMenuItem className="sm:hidden" onClick={startEditing}>
+                    <Pencil className="h-4 w-4 mr-2" />
+                    {t('clients.editName')}
+                  </DropdownMenuItem>
+                  {onRemoveClient && (
                     <DropdownMenuItem
                       className="text-destructive focus:text-destructive"
                       onClick={() => setRemoveDialogOpen(true)}
@@ -379,9 +388,9 @@ export const ClientCard = memo(function ClientCard({
                       <UserX className="h-4 w-4 mr-2" />
                       {t('clients.removeClient')}
                     </DropdownMenuItem>
-                  </DropdownMenuContent>
-                </DropdownMenu>
-              )}
+                  )}
+                </DropdownMenuContent>
+              </DropdownMenu>
             </div>
           </div>
         </CardContent>
