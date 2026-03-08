@@ -1,4 +1,4 @@
-import { memo } from 'react';
+import { memo, forwardRef } from 'react';
 import { 
   Footprints, Flame, Trophy, BookOpen, Compass, Award, 
   Users, Sparkles, Star, Sunrise, Moon, CalendarCheck 
