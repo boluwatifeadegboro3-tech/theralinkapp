@@ -74,11 +74,18 @@
     "title": "Client Assignments",
     "create": "Create Assignment",
     "noAssignments": "No assignments",
+    "createHint": "Create homework assignments for your clients to work on between sessions.",
     "dueDate": "Due Date",
     "status": "Status",
     "completed": "Completed",
     "pending": "Pending",
-    "overdue": "Overdue"
+    "overdue": "Overdue",
+    "started": "Started",
+    "filterAll": "All",
+    "filterActive": "Active",
+    "markComplete": "Complete",
+    "for": "For",
+    "noFilterResults": "No {{filter}} assignments."
   },
   "sessionNotes": {
     "title": "Session Notes",

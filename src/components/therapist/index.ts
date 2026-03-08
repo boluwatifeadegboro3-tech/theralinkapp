@@ -24,7 +24,9 @@ export { ClientsTab } from './ClientsTab';
 export { AssignmentsTab } from './AssignmentsTab';
 export { SessionPrepTab } from './SessionPrepTab';
 export { TherapistInsightDashboard } from './TherapistInsightDashboard';
+export { ClientDetailSheet } from './ClientDetailSheet';
 export { TherapistWorkspace } from './TherapistWorkspace';
+
 
 // Types
 export type { Client, Assignment, Track, Module, Skill } from './types';
