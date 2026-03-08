@@ -62,7 +62,11 @@ export function SessionSlotPicker({ therapistClientId, therapistName }: SessionS
         .eq('id', proposal.id);
 
       // Create the video session
-      await createSession(slotTime, proposal.duration_minutes);
+      await createSession({
+        therapistClientId,
+        scheduledFor: new Date(slotTime),
+        durationMinutes: proposal.duration_minutes,
+      });
 
       toast.success(t('scheduling.slotAccepted'));
       await fetchProposals();
