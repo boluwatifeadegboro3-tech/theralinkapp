@@ -29,6 +29,7 @@ interface ClientsTabProps {
 export function ClientsTab({
   activeClients,
   pendingClients,
+  therapistId,
   onInviteClick,
   onChat,
   onVideo,
