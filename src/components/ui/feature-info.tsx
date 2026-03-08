@@ -1,3 +1,4 @@
+import * as React from 'react';
 import { HelpCircle } from 'lucide-react';
 import {
   Popover,
@@ -10,7 +11,8 @@ interface FeatureInfoProps {
   className?: string;
 }
 
-export function FeatureInfo({ info, className = '' }: FeatureInfoProps) {
+export const FeatureInfo = React.forwardRef<HTMLButtonElement, FeatureInfoProps>(
+  function FeatureInfo({ info, className = '' }, ref) {
   return (
     <Popover>
       <PopoverTrigger asChild>
