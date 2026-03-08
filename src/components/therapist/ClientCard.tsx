@@ -38,7 +38,7 @@ interface ClientCardProps {
 }
 
 export const ClientCard = memo(function ClientCard({
-  client, onChat, onVideo, onGeneratePrep, onRemoveClient, onNameChange
+  client, onChat, onVideo, onGeneratePrep, onRemoveClient, onNameChange, onViewDetail
 }: ClientCardProps) {
   const { t } = useTranslation('therapist');
   const { toast } = useToast();
