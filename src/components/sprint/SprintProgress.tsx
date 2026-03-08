@@ -11,7 +11,7 @@ interface SprintProgressProps {
 export const SprintProgress = React.forwardRef<HTMLDivElement, SprintProgressProps>(
   function SprintProgress({ completedDays, currentDay, total = 7 }, ref) {
   return (
-    <div className="flex items-center gap-2">
+    <div ref={ref} className="flex items-center gap-2">
       {Array.from({ length: total }, (_, i) => {
         const day = i + 1;
         const isCompleted = completedDays.has(day);
