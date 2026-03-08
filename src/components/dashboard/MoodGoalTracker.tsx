@@ -13,7 +13,6 @@ import confetti from 'canvas-confetti';
 import {
   Tooltip,
   TooltipContent,
-  TooltipProvider,
   TooltipTrigger,
 } from '@/components/ui/tooltip';
 
