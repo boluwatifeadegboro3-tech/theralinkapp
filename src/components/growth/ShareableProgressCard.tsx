@@ -88,28 +88,28 @@ export function ShareableProgressCard({
 
         <div className="grid grid-cols-2 gap-3">
           <Stat
-            icon={<Heart className="w-4 h-4 text-pink-500" />}
+            icon={<Heart className="w-4 h-4 text-primary" />}
             label="Avg Mood"
             value={averageMood ? `${averageMood.toFixed(1)}/10` : 'N/A'}
-            bg="bg-pink-500/10"
+            bg="bg-primary/10"
           />
           <Stat
-            icon={<BookOpen className="w-4 h-4 text-blue-500" />}
+            icon={<BookOpen className="w-4 h-4 text-secondary-foreground" />}
             label="Check-ins"
             value={String(totalCheckIns)}
-            bg="bg-blue-500/10"
+            bg="bg-secondary/50"
           />
           <Stat
-            icon={<Flame className="w-4 h-4 text-orange-500" />}
+            icon={<Flame className="w-4 h-4 text-destructive" />}
             label="Day Streak"
             value={`${streak}🔥`}
-            bg="bg-orange-500/10"
+            bg="bg-destructive/10"
           />
           <Stat
-            icon={<TrendingUp className="w-4 h-4 text-emerald-500" />}
+            icon={<TrendingUp className="w-4 h-4 text-accent-foreground" />}
             label="Top Feeling"
             value={topTag ? `#${topTag}` : 'Growing 🌱'}
-            bg="bg-emerald-500/10"
+            bg="bg-accent/50"
           />
         </div>
 

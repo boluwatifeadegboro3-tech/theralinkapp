@@ -83,3 +83,6 @@ verify_jwt = false
 
 [functions.self-delete-account]
 verify_jwt = false
+
+[functions.send-checkin-reminder]
+verify_jwt = false

@@ -12,7 +12,10 @@ import { FeelingTagBreakdown } from '@/components/growth/FeelingTagBreakdown';
 import { SprintImpact } from '@/components/growth/SprintImpact';
 import { MilestoneCelebration } from '@/components/growth/MilestoneCelebration';
 import { ProgressReportGenerator } from '@/components/reports/ProgressReportGenerator';
+import { ShareableProgressCard } from '@/components/growth/ShareableProgressCard';
+import { SkillCompletionSummary } from '@/components/growth/SkillCompletionSummary';
 import { useGrowthData } from '@/hooks/useGrowthData';
+import { useSkillPractice } from '@/hooks/useSkillPractice';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 
