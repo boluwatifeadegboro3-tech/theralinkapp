@@ -97,7 +97,17 @@
     "filterActive": "Actifs",
     "markComplete": "Terminer",
     "for": "Pour",
-    "noFilterResults": "Aucun devoir {{filter}}."
+    "noFilterResults": "Aucun devoir {{filter}}.",
+    "selectAll": "Tout sélectionner",
+    "selected": "{{count}} sélectionné(s)",
+    "bulkComplete": "Marquer terminés",
+    "bulkCompleteSuccess": "{{count}} devoir(s) marqués comme terminés",
+    "bulkCompleteError": "Erreur lors du marquage des devoirs",
+    "bulkDelete": "Supprimer la sélection",
+    "bulkDeleteSuccess": "{{count}} devoir(s) supprimés",
+    "bulkDeleteError": "Erreur lors de la suppression des devoirs",
+    "bulkDeleteConfirm": "Supprimer les devoirs ?",
+    "bulkDeleteConfirmDesc": "Cela supprimera définitivement {{count}} devoir(s). Cette action est irréversible."
   },
   "sessionNotes": {
     "title": "Notes de Séance",
