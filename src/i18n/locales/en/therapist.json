@@ -99,7 +99,17 @@
     "filterActive": "Active",
     "markComplete": "Complete",
     "for": "For",
-    "noFilterResults": "No {{filter}} assignments."
+    "noFilterResults": "No {{filter}} assignments.",
+    "selectAll": "Select all",
+    "selected": "{{count}} selected",
+    "bulkComplete": "Mark complete",
+    "bulkCompleteSuccess": "{{count}} assignment(s) marked complete",
+    "bulkCompleteError": "Failed to mark assignments complete",
+    "bulkDelete": "Delete selected",
+    "bulkDeleteSuccess": "{{count}} assignment(s) deleted",
+    "bulkDeleteError": "Failed to delete assignments",
+    "bulkDeleteConfirm": "Delete Assignments?",
+    "bulkDeleteConfirmDesc": "This will permanently delete {{count}} assignment(s). This cannot be undone."
   },
   "sessionNotes": {
     "title": "Session Notes",
