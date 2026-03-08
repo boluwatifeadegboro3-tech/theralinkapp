@@ -223,4 +223,4 @@ export const TherapistUpgradeModal = forwardRef<HTMLDivElement, TherapistUpgrade
       </DialogContent>
     </Dialog>
   );
-}
+});

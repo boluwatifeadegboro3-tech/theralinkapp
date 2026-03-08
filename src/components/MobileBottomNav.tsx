@@ -122,4 +122,4 @@ export const MobileBottomNav = forwardRef<HTMLElement>(function MobileBottomNav(
       </div>
     </nav>
   );
-}
+});
