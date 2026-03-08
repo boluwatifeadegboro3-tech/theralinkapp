@@ -34,6 +34,7 @@ interface ClientCardProps {
   onGeneratePrep: (clientId: string) => void;
   onRemoveClient?: (clientUserId: string) => void;
   onNameChange?: (clientUserId: string, newName: string) => void;
+  onViewDetail?: (client: Client) => void;
 }
 
 export const ClientCard = memo(function ClientCard({
