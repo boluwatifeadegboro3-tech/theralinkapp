@@ -1,4 +1,4 @@
-import { useState, forwardRef } from 'react';
+import { useState } from 'react';
 import { Crown, Users, Check, Zap, AlertTriangle } from 'lucide-react';
 import {
   Dialog,
@@ -19,11 +19,11 @@ interface TherapistUpgradeModalProps {
   reason?: 'limit_reached' | 'approaching_limit' | 'upgrade';
 }
 
-export const TherapistUpgradeModal = forwardRef<HTMLDivElement, TherapistUpgradeModalProps>(function TherapistUpgradeModal({ 
+export function TherapistUpgradeModal({ 
   open, 
   onOpenChange, 
   reason = 'upgrade' 
-}, _ref) {
+}: TherapistUpgradeModalProps) {
   const { status, checkoutLoading, createCheckout } = useTherapistSubscription();
   const [billingInterval, setBillingInterval] = useState<'monthly' | 'annual'>('annual');
 
@@ -223,4 +223,4 @@ export const TherapistUpgradeModal = forwardRef<HTMLDivElement, TherapistUpgrade
       </DialogContent>
     </Dialog>
   );
-});
+}
