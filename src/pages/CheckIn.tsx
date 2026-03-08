@@ -423,6 +423,10 @@ export default function CheckIn() {
             {/* Reflection */}
             <div className="space-y-3">
               <Label className="text-base">{dailyPrompt}</Label>
+              <JournalPrompts
+                mood={mood}
+                onSelect={(prompt) => setReflection(prev => prev ? prev : prompt)}
+              />
               <Textarea
                 placeholder={t('dashboard:checkIn.reflectionPlaceholder')}
                 value={reflection}
