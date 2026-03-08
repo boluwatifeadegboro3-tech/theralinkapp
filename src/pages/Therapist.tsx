@@ -57,6 +57,7 @@ export default function Therapist() {
   const [prepClientId, setPrepClientId] = useState<string | null>(null);
   const [sessionPrep, setSessionPrep] = useState<string | null>(null);
   const [prepLoading, setPrepLoading] = useState(false);
+  const [prepGeneratedAt, setPrepGeneratedAt] = useState<Date | null>(null);
   
   // Upgrade modal state
   const [upgradeModalOpen, setUpgradeModalOpen] = useState(false);
