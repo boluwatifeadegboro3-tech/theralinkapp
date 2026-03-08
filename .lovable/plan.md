@@ -1,115 +1,111 @@
 
-## Summary of All Changes
+## Full audit: therapist console improvement list
 
-There are 4 distinct areas to address:
-
----
-
-### 1 — Get Started: Replace with Welcome Popup → Feature Explorer
-
-**Current behaviour**: `GettingStartedChecklist` auto-slides in after 3s as a drawer. When items are clicked, users go directly to individual routes.
-
-**Requested behaviour**:
-- On first visit, show a **welcome popup/modal** (not the bottom drawer).
-- The popup has a CTA "Explore Features" that navigates to `/guide` (AppGuide page).
-- The floating "Get Started" pill (collapsed state) also navigates to `/guide` when clicked — not opens the drawer.
-- The checklist drawer is removed (the `/guide` page IS the checklist/explorer).
-
-**Changes**:
-- **`GettingStartedChecklist.tsx`**: Replace drawer with a centred welcome modal that auto-shows after 2s. It says "Welcome to Theralink 👋" with a short blurb and a single "Explore Features →" button that goes to `/guide`. Dismissable with X. Stored in localStorage so it shows once.
-- The floating pill (if dismissed the modal but not "explored") still shows and navigates to `/guide` on click.
+After reading every component, here's everything worth improving, ordered by impact.
 
 ---
 
-### 2 — AppGuide `/guide` page: Rename + Add All Features
+### 1. Hardcoded strings in `SessionNotesEditor.tsx` — not using i18n at all
 
-**Current**: Title is "I'm Feeling..." and content is feeling-based pathways + basic feature cards.
+Every label in the notes editor is raw English: "New Session Notes", "Session Type", "Session Date", "Session Notes", "Key Themes", "Action Items for Client", "Next Session Focus", "Save Session Notes", "Saving…". None use `useTranslation`. Also, `SESSION_TYPE_LABELS` in `SessionNotesHistory.tsx` is a hardcoded English map rather than i18n keys.
 
-**Requested**: 
-- Rename the section from "What do you need right now?" / "I'm Feeling..." to something like **"Explore Theralink"** or **"Everything Available to You"** — making it clear this is a feature discovery page.
-- Add ALL app features as clickable cards:
-  - Daily Check-In → `/check-in`
-  - AI Support Chat (Thera) → `/support-chat`
-  - Skill Library → `/skill-library`
-  - Guided Tracks → `/tracks`
-  - Peer Circles → `/circles`
-  - Emergency Calm → `/emergency-calm`
-  - Journal → `/journal`
-  - My Progress → `/activity`
-  - Reflections → `/reflections`
-  - Find a Therapist → `/therapists`
-  - Stability Sprint → `/stability-sprint`
-  - Get Help Resources → `/get-help`
-  - Feeling Pathways (keep but rename section to "Not sure where to start? Go by how you feel")
-- Each card shows: icon, title, 1-line description, and navigates on click — all working.
+**Fix:** Wire `useTranslation('therapist')` in both files, add keys to the locale JSON files.
 
 ---
 
-### 3 — Fix AppTour freeze (third image)
+### 2. Hardcoded strings in `SessionNotesHistory.tsx`
 
-**Issue**: The tour tooltip appears but the page freezes/becomes unresponsive. Looking at `AppTour.tsx`, the overlay uses `pointerEvents: 'auto'` on the whole fixed overlay, which **blocks all scroll and interaction on the page** — including the dashboard's own scroll container. The clipPath cutout only visually shows the element but the pointer event blocking covers everything.
+Labels: "Session Notes History", "No session notes yet. Add your first notes above.", "notes", "Session Notes", "Key Themes", "Action Items", "Next Session Focus", "Delete note", "Delete Session Note?", "This cannot be undone…", "Cancel", "Delete", "Deleting…". All raw English.
 
-**Fix**:
-- Change the overlay backdrop `div` to `pointer-events: none` on the outer wrapper.
-- Keep `pointer-events: auto` only on the backdrop click target (which closes the tour) and the tooltip itself.
-- Or simpler: convert the tour from a page-blocking spotlight overlay to a **lightweight modal-style popup** that appears at the bottom/centre without freezing the page. Since the tour is already cancellable with X/Skip, simplifying it to a non-blocking card overlay resolves the freeze.
-
-The safest fix: set `pointer-events: none` on the outer `motion.div` wrapper, and only apply `pointer-events: auto` to the tooltip card itself. The semi-transparent backdrop stays visual-only. Clicking anywhere (including outside the tooltip) should NOT be blocked.
+**Fix:** Same as above — i18n all of these.
 
 ---
 
-### 4 — Therapist Console: Major Feature Upgrade
+### 3. `PendingClientCard.tsx` — toast strings hardcoded
 
-The 10 requested features map to the existing console structure plus several new tabs. Here's the mapping plan:
+"Invitation cancelled" and "Failed to cancel invitation" are hardcoded English `toast` strings (uses `sonner`, not the `useTranslation` hook). The "Pending" badge and "Invited …" text are also not translated.
 
-**Existing tabs to keep/enhance**:
-- `Clients` → already exists, keep
-- `Assignments` → maps to Feature 7 (Therapist-Assigned Exercises), keep + improve label
-- `Session Prep` → maps to Feature 6, keep + enhance with the snapshot layout (key triggers, emotional spikes, suggested discussion points)
-- `Moderation`, `Verification`, `Subscription` → keep as-is
+**Fix:** Add `useTranslation('therapist')` and use existing or new keys.
 
-**New tabs to add**:
-- **Insight Dashboard** (Feature 5) → New tab `insights` — shows emotional trend graphs (using recharts), trigger frequency, regulation tool usage per client. Uses existing `get_client_checkins_for_therapist` RPC.
-- **Workspace** (Feature 10) → New tab `workspace` — private session notes, treatment goals, therapy milestones, client progress observations. Uses existing `SessionNotesEditor`/`SessionNotesHistory`.
-- **Crisis Alerts** (Feature 9) → Already partially exists via `risk_flags`. Add a dedicated `crisis` section within the Clients tab (high-risk clients at the top) and surface it in the stats grid. The `RiskFlagClientCard` already exists for this.
+---
 
-**Features 1–4 and 8 (client-side features)**: These are features the CLIENT uses (emotional check-in, spiral tracking, regulation toolkit, journal, pattern engine). They already exist in the app as:
-- Feature 1 → `/check-in` (existing)
-- Feature 2 → Spiral sessions (existing)
-- Feature 3 → `/emergency-calm` + `/skill-library` (existing)
-- Feature 4 → `/journal` + `/reflections` (existing)
-- Feature 8 → `My Progress` / Activity page (existing)
+### 4. `ModerationTab.tsx` — entirely hardcoded English, no i18n
 
-The therapist console already SHOWS the output of these (check-in data, mood trends, risk flags). So for the therapist side, what's new is:
+This is the largest offender. Every label, heading, badge, toast, dialog, and description in the 526-line component uses raw English. It uses `useToast` from radix but could switch to translated strings.
 
-**Therapist Console Tab Changes**:
+**Fix:** Add `useTranslation` and migrate all visible strings.
 
-| New Tab | Content |
+---
+
+### 5. `TherapistStatsGrid.tsx` — two "Unread Messages" strings still hardcoded
+
+Line 53: `'Unread Messages'` and line 54: `'Awaiting your reply'` / `'All caught up'` are raw strings not using `t()`. The rest of the card uses `t()`.
+
+**Fix:** Add 3 new keys to the locale JSON and call `t()`.
+
+---
+
+### 6. `ClientCard.tsx` — inline mood/check-in labels hardcoded
+
+Line 183: `"Mood {val}/10"` — uses hardcoded "Mood" string, not `t('insights.mood')`. Line 186–187: `"pending"` label is hardcoded. Line 190: `"Checked in {time}"` is hardcoded and not translated.
+
+**Fix:** Replace with `t('insights.mood')`, `t('assignments.pending')`, and a new `t('clients.checkedIn', { time })` key.
+
+---
+
+### 7. Milestones in Workspace have no delete option
+
+In `TherapistWorkspace.tsx`, goals have a delete button (`deleteGoal`) but milestones are append-only — once added there is no way to remove a milestone. This is inconsistent UX.
+
+**Fix:** Add a delete button (with `group-hover` visibility, matching goal cards) to each milestone row, wired to a `deleteMilestone` function.
+
+---
+
+### 8. `SessionNotesHistory.tsx` delete button invisible due to missing `group` class
+
+Line 170: The `CollapsibleTrigger` div has class `bg-muted/50 hover:bg-muted/80` but **no `group` class**. The delete `Button` on line 201 has `opacity-0 group-hover:opacity-100` — it can never become visible because there's no parent `group`. Only the duplicate delete button inside the expanded content (line 219) works.
+
+**Fix:** Add `group` to the `CollapsibleTrigger` div's className.
+
+---
+
+### 9. `ClientDetailSheet.tsx` — no quick-action buttons
+
+The slide-over shows a summary but has no actionable shortcuts. A therapist who spots a risk flag or wants to send a message has to close the sheet, find the client card, and click there. The sheet has no "Chat", "Generate Prep" or "View in Workspace" buttons.
+
+**Fix:** Add a compact action bar at the bottom of the `SheetHeader` with Chat, Session Prep, and "Open in Workspace" icon buttons.
+
+---
+
+### 10. `TherapistInsightDashboard.tsx` — hardcoded "Report exported" and "Export failed" toasts
+
+Lines 128–129 and 131: Both toast messages are hardcoded English despite the rest of the component using `t()`.
+
+**Fix:** Add `t('insights.reportExported')` and `t('insights.exportFailed')` keys and replace.
+
+---
+
+### 11. `TherapistWorkspace.tsx` — hardcoded "PDF exported" and "Export failed" toasts (lines 194–196)
+
+Same issue as insight dashboard. Lines 194 and 196 use raw English toast descriptions.
+
+**Fix:** Add `t('workspace.pdfExported')` / `t('workspace.exportFailed')` and replace.
+
+---
+
+## Summary of files to change
+
+| File | What changes |
 |---|---|
-| **Insight Dashboard** | Per-client mood trend charts + trigger frequency (recharts), weekly summaries |
-| **Workspace** | Private session notes (SessionNotesEditor) + treatment goals + therapy milestones per client |
+| `SessionNotesEditor.tsx` | Full i18n: all labels, session types, quick themes, save button |
+| `SessionNotesHistory.tsx` | Full i18n + fix `group` class on collapsible trigger so delete btn shows on hover |
+| `PendingClientCard.tsx` | i18n for badge, date label, toast strings |
+| `ModerationTab.tsx` | i18n for all visible strings |
+| `TherapistStatsGrid.tsx` | i18n for 3 remaining hardcoded strings |
+| `ClientCard.tsx` | i18n for mood label, "pending" count, "Checked in" time |
+| `TherapistWorkspace.tsx` | Add milestone delete + i18n 2 toast strings |
+| `TherapistInsightDashboard.tsx` | i18n 2 toast strings |
+| `ClientDetailSheet.tsx` | Add action bar (Chat, Prep, Workspace) to sheet header |
+| `en/therapist.json` + `es/therapist.json` | Add all new keys |
 
-**Improved existing tabs**:
-- **Session Prep** — Add "Session Snapshot" cards: weekly emotional overview, key triggers, major spikes, regulation attempts, reflection highlights, suggested discussion points (the AI can generate these)
-- **Assignments** — Relabel to "Exercises & Assignments", add exercise scheduling, client response review
-
-**Updated tab list**:
-```
-Clients | Exercises | Insight Dashboard | Session Prep | Workspace | Moderation | Verification | Subscription
-```
-
-**New components to create**:
-- `TherapistInsightDashboard.tsx` — recharts mood trend per client, trigger frequency bar chart, regulation tool usage
-- `TherapistWorkspace.tsx` — wraps SessionNotesEditor + SessionNotesHistory + a simple treatment goals tracker (goals stored in `therapist_clients.settings` JSONB, no new table needed)
-
-### Files Changed
-
-| File | Change |
-|---|---|
-| `src/components/onboarding/GettingStartedChecklist.tsx` | Replace drawer with welcome modal → navigate to /guide |
-| `src/pages/AppGuide.tsx` | Rename sections, add all feature cards |
-| `src/components/onboarding/AppTour.tsx` | Fix pointer-events freeze |
-| `src/pages/Therapist.tsx` | Add new tabs: Insight Dashboard + Workspace |
-| `src/components/therapist/TherapistInsightDashboard.tsx` | New: per-client charts + summaries |
-| `src/components/therapist/TherapistWorkspace.tsx` | New: session notes + treatment goals |
-| `src/components/therapist/index.ts` | Export new components |
+No DB migrations required. All changes are front-end only.
