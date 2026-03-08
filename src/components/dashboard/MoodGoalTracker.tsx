@@ -87,7 +87,7 @@ export const MoodGoalTracker = memo(function MoodGoalTracker({ checkIns, onRefle
   }, [goalSetAt, goalTarget]);
 
   // Trigger reflection modal when week cycle completes
-  useMemo(() => {
+  useEffect(() => {
     if (weekCycleComplete && goalTarget !== null && onReflectionNeeded) {
       const sessionKey = `mood_reflection_${goalSetAt}`;
       if (!sessionStorage.getItem(sessionKey)) {
@@ -101,6 +101,16 @@ export const MoodGoalTracker = memo(function MoodGoalTracker({ checkIns, onRefle
       }
     }
   }, [weekCycleComplete, goalTarget, avgMood, goalMet, weeklyCheckIns.length, goalSetAt, onReflectionNeeded]);
+
+  // Fire confetti once per day when goal is first met
+  useEffect(() => {
+    if (!goalMet) return;
+    const confettiKey = `mood_goal_confetti_${new Date().toISOString().split('T')[0]}`;
+    if (!sessionStorage.getItem(confettiKey)) {
+      sessionStorage.setItem(confettiKey, 'true');
+      setTimeout(() => confetti({ particleCount: 80, spread: 60, origin: { y: 0.7 } }), 300);
+    }
+  }, [goalMet]);
 
   const updateGoal = useMutation({
     mutationFn: async (target: number | null) => {
