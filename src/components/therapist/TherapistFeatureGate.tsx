@@ -67,12 +67,17 @@ export function TherapistFeatureGate({
       });
   }, [user]);
 
-  if (loading) {
+  if (loading || !grantChecked) {
     return (
       <div className="flex items-center justify-center py-16">
         <div className="animate-pulse text-muted-foreground text-sm">Loading...</div>
       </div>
     );
+  }
+
+  // Admins, moderators, and users with active complimentary access bypass all tier gates
+  if (isAdmin || isModerator || hasComplimentaryAccess) {
+    return <>{children}</>;
   }
 
   if (meetsRequirement(status?.tier, requiredTier)) {
