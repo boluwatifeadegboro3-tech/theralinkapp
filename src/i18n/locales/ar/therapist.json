@@ -71,7 +71,17 @@
     "status": "الحالة",
     "completed": "مكتمل",
     "pending": "معلق",
-    "overdue": "متأخر"
+    "overdue": "متأخر",
+    "selectAll": "تحديد الكل",
+    "selected": "{{count}} محدد",
+    "bulkComplete": "تعيين كمكتمل",
+    "bulkCompleteSuccess": "تم تعيين {{count}} مهمة كمكتملة",
+    "bulkCompleteError": "خطأ في تعيين المهام",
+    "bulkDelete": "حذف المحدد",
+    "bulkDeleteSuccess": "تم حذف {{count}} مهمة",
+    "bulkDeleteError": "خطأ في حذف المهام",
+    "bulkDeleteConfirm": "حذف المهام؟",
+    "bulkDeleteConfirmDesc": "سيتم حذف {{count}} مهمة بشكل دائم. لا يمكن التراجع عن هذا الإجراء."
   },
   "sessionNotes": {
     "title": "ملاحظات الجلسة",
