@@ -195,6 +195,7 @@
     "savedToNotes": "Guardado en notas de sesión.",
     "refreshBtn": "Actualizar",
     "generatedJustNow": "Generado ahora mismo",
+    "cached": "En caché",
     "generatedAgo": "Generado hace {{time}}",
     "noClientSelected": "Seleccione un cliente para generar la preparación.",
     "cachedLabel": "En caché — generado hace {{time}}",

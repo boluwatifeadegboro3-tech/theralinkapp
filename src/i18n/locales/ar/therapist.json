@@ -128,6 +128,7 @@
     "savedToNotes": "تم الحفظ في ملاحظات الجلسة.",
     "refreshBtn": "تحديث",
     "generatedJustNow": "تم إنشاؤه للتو",
+    "cached": "محفوظ",
     "generatedAgo": "تم إنشاؤه منذ {{time}}",
     "noClientSelected": "اختر عميلاً لإنشاء التحضير.",
     "cachedLabel": "مخزّن مؤقتاً — تم إنشاؤه منذ {{time}}",
