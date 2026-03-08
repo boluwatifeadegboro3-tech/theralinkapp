@@ -260,7 +260,7 @@ export default function Auth() {
         }
       } else if (mode === 'signup') {
         track({ eventName: 'signup_started' });
-        const { error } = await signUp(email, password);
+        const { error, data } = await signUp(email, password);
         if (error) {
           if (error.message.includes('already registered')) {
             toast({
@@ -277,6 +277,9 @@ export default function Auth() {
           }
         } else {
           track({ eventName: 'signup_completed' });
+          if (data?.user?.id) {
+            await syncQuestionnaireToProfile(data.user.id);
+          }
           toast({
             title: t('signup.title'),
             description: t('signup.subtitle'),
