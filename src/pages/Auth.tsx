@@ -312,16 +312,6 @@ export default function Auth() {
     setErrors({});
     setResetSent(false);
     setPasswordUpdated(false);
-    // Reset questionnaire visibility when switching to signup
-    if (newMode === 'signup' && !questionnaireResponses) {
-      setShowQuestionnaire(true);
-    }
-  };
-
-  const handleQuestionnaireComplete = (responses: QuestionnaireResponses) => {
-    setQuestionnaireResponses(responses);
-    localStorage.setItem(QUESTIONNAIRE_KEY, JSON.stringify(responses));
-    setShowQuestionnaire(false);
   };
 
   const handleGetHelp = () => {
