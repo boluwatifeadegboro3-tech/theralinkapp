@@ -155,7 +155,8 @@ export default function Therapist() {
             therapistClientId: client.id,
           });
         } else {
-          const clientProfile = profileData?.length ? { nickname: profileData[0].nickname } : { nickname: null };
+          const fallbackName = `Client ${enrichedClients.length + 1}`;
+          const clientProfile = profileData?.length ? { nickname: profileData[0].nickname || fallbackName } : { nickname: fallbackName };
           enrichedClients.push({ ...client, profile: clientProfile, therapistClientId: client.id });
         }
       }
