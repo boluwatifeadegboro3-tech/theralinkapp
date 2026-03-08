@@ -139,13 +139,6 @@ export const MoodGoalTracker = memo(function MoodGoalTracker({ checkIns, onRefle
     updateGoal.mutate(null);
   }, [updateGoal]);
 
-  // Fire confetti when goal met for first time this session
-  const confettiKey = `mood_goal_confetti_${new Date().toISOString().split('T')[0]}`;
-  if (goalMet && !sessionStorage.getItem(confettiKey)) {
-    sessionStorage.setItem(confettiKey, 'true');
-    setTimeout(() => confetti({ particleCount: 80, spread: 60, origin: { y: 0.7 } }), 300);
-  }
-
   // Mid-week nudge: 3+ check-ins and below target
   const showMidWeekNudge = !weekCycleComplete
     && goalTarget !== null
