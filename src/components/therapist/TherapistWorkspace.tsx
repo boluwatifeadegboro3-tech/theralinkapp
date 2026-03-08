@@ -188,7 +188,7 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
         goals: workspace.goals,
         milestones: workspace.milestones,
         observations: workspace.observations,
-        sessionNotes: (notesData as SessionNote[]) || [],
+        sessionNotes: ((notesData as unknown) as SessionNote[]) || [],
       });
 
       toast({ title: 'PDF exported', description: `Summary for ${clientName} downloaded.` });
