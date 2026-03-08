@@ -36,7 +36,7 @@ function CheckInCard({ data }: { data: Record<string, any> }) {
       <div className="flex-1 min-w-0">
         <div className="flex items-center gap-2 text-sm">
           <span className="font-medium text-foreground">Mood {data.mood_int}/10</span>
-          <span className="text-muted-foreground">• Stress {data.stress_int}/5</span>
+          <span className="text-muted-foreground">• Stress {data.stress_int}/10</span>
         </div>
         {data.feeling_tags?.length > 0 && (
           <div className="flex flex-wrap gap-1 mt-1">
