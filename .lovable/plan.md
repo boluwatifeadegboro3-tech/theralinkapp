@@ -1,115 +1,72 @@
 
-## Summary of All Changes
+## What's already built (comprehensive review)
 
-There are 4 distinct areas to address:
-
----
-
-### 1 — Get Started: Replace with Welcome Popup → Feature Explorer
-
-**Current behaviour**: `GettingStartedChecklist` auto-slides in after 3s as a drawer. When items are clicked, users go directly to individual routes.
-
-**Requested behaviour**:
-- On first visit, show a **welcome popup/modal** (not the bottom drawer).
-- The popup has a CTA "Explore Features" that navigates to `/guide` (AppGuide page).
-- The floating "Get Started" pill (collapsed state) also navigates to `/guide` when clicked — not opens the drawer.
-- The checklist drawer is removed (the `/guide` page IS the checklist/explorer).
-
-**Changes**:
-- **`GettingStartedChecklist.tsx`**: Replace drawer with a centred welcome modal that auto-shows after 2s. It says "Welcome to Theralink 👋" with a short blurb and a single "Explore Features →" button that goes to `/guide`. Dismissable with X. Stored in localStorage so it shows once.
-- The floating pill (if dismissed the modal but not "explored") still shows and navigates to `/guide` on click.
+**Clients tab**: roster, mood filters, search, risk flags, chat, video scheduling, name aliases, session detail sheet
+**Assignments tab**: full CRUD, bulk complete/delete, bulk assignment creator with multi-client checklist
+**Session Prep tab**: AI-generated clinical snapshots (Gemini 2.5 Flash) with copy/save-to-notes
+**Workspace**: session notes (backdating, types, themes, action items), treatment goals, milestones, observations, sessions, availability
+**Insights**: mood/stress trend charts, feeling tag bar chart, monthly progress PDF export
+**Scheduling**: ProposeSessionDialog (3-slot proposal), SessionSlotPicker (client-side acceptance)
+**Moderation tab**, Verification tab, Subscription tab — all present
 
 ---
 
-### 2 — AppGuide `/guide` page: Rename + Add All Features
+## Gaps and genuine improvements a therapist would value
 
-**Current**: Title is "I'm Feeling..." and content is feeling-based pathways + basic feature cards.
+Looking at what's missing from the clinical workflow:
 
-**Requested**: 
-- Rename the section from "What do you need right now?" / "I'm Feeling..." to something like **"Explore Theralink"** or **"Everything Available to You"** — making it clear this is a feature discovery page.
-- Add ALL app features as clickable cards:
-  - Daily Check-In → `/check-in`
-  - AI Support Chat (Thera) → `/support-chat`
-  - Skill Library → `/skill-library`
-  - Guided Tracks → `/tracks`
-  - Peer Circles → `/circles`
-  - Emergency Calm → `/emergency-calm`
-  - Journal → `/journal`
-  - My Progress → `/activity`
-  - Reflections → `/reflections`
-  - Find a Therapist → `/therapists`
-  - Stability Sprint → `/stability-sprint`
-  - Get Help Resources → `/get-help`
-  - Feeling Pathways (keep but rename section to "Not sure where to start? Go by how you feel")
-- Each card shows: icon, title, 1-line description, and navigates on click — all working.
+### 1. Client Risk Alert Centre (high value)
+When a client has a risk flag, therapists currently see a red badge but have no dedicated feed of what happened. A **Risk Alert panel** that shows exactly which check-in triggered the flag, what the client wrote, and a "Mark as reviewed" action, with optionally a "Contact client" shortcut — would be very high clinical value. Currently there's no way to drill into the flag from the portal without knowing what table to look at.
 
----
+### 2. Session Prep auto-caching (persist last prep per client)
+Currently every time a therapist switches tabs or re-opens Session Prep, the previously generated content is gone. Persisting the most recent prep summary (in `therapist_clients.settings`) so it auto-loads on next visit would save significant time.
 
-### 3 — Fix AppTour freeze (third image)
+### 3. Quick Note from ClientCard (inline micro-note)
+Currently to add a session note, the therapist must go to Workspace → select client → Notes. Adding a "Quick note" button on each ClientCard that opens a small popover to jot a brief observation right from the Clients tab would dramatically reduce friction.
 
-**Issue**: The tour tooltip appears but the page freezes/becomes unresponsive. Looking at `AppTour.tsx`, the overlay uses `pointerEvents: 'auto'` on the whole fixed overlay, which **blocks all scroll and interaction on the page** — including the dashboard's own scroll container. The clipPath cutout only visually shows the element but the pointer event blocking covers everything.
+### 4. Unread message badge on ClientCard (already in types but not wired)
+The `Client` type already has `unreadMessages?: number` — it's never populated or shown. Wiring it to show an unread count badge on each ClientCard would allow therapists to quickly see which clients need a reply without opening each chat.
 
-**Fix**:
-- Change the overlay backdrop `div` to `pointer-events: none` on the outer wrapper.
-- Keep `pointer-events: auto` only on the backdrop click target (which closes the tour) and the tooltip itself.
-- Or simpler: convert the tour from a page-blocking spotlight overlay to a **lightweight modal-style popup** that appears at the bottom/centre without freezing the page. Since the tour is already cancellable with X/Skip, simplifying it to a non-blocking card overlay resolves the freeze.
+### 5. Assignment completion rate per client (in ClientDetailSheet and Insights)
+Currently the ClientDetailSheet shows a count of active assignments but not how many have been completed. Showing a completion rate bar (e.g. "4/7 completed — 57%") gives therapists an instant gauge of client engagement.
 
-The safest fix: set `pointer-events: none` on the outer `motion.div` wrapper, and only apply `pointer-events: auto` to the tooltip card itself. The semi-transparent backdrop stays visual-only. Clicking anywhere (including outside the tooltip) should NOT be blocked.
+### 6. Session counter / frequency tracker in StatsGrid  
+The StatsGrid currently shows Active Clients / Pending Invites / Risk Flags / Assignments. There is no "Sessions this week" count that's actually computed from `therapist_client_video_sessions`. This would take 1 query and surface a key metric.
 
 ---
 
-### 4 — Therapist Console: Major Feature Upgrade
+## What I'll propose (prioritised by impact vs. effort)
 
-The 10 requested features map to the existing console structure plus several new tabs. Here's the mapping plan:
+After careful review, the 3 highest-impact additions are:
 
-**Existing tabs to keep/enhance**:
-- `Clients` → already exists, keep
-- `Assignments` → maps to Feature 7 (Therapist-Assigned Exercises), keep + improve label
-- `Session Prep` → maps to Feature 6, keep + enhance with the snapshot layout (key triggers, emotional spikes, suggested discussion points)
-- `Moderation`, `Verification`, `Subscription` → keep as-is
+### A. Risk Alert Centre tab/panel in ClientDetailSheet
+Show the specific check-in data that triggered each unresolved risk flag (mood ≤ 2 OR stress ≥ 8), with a timestamp, mood/stress values, feeling tags, and a "Mark reviewed" action. Accessible from the existing red badge on the ClientCard.
 
-**New tabs to add**:
-- **Insight Dashboard** (Feature 5) → New tab `insights` — shows emotional trend graphs (using recharts), trigger frequency, regulation tool usage per client. Uses existing `get_client_checkins_for_therapist` RPC.
-- **Workspace** (Feature 10) → New tab `workspace` — private session notes, treatment goals, therapy milestones, client progress observations. Uses existing `SessionNotesEditor`/`SessionNotesHistory`.
-- **Crisis Alerts** (Feature 9) → Already partially exists via `risk_flags`. Add a dedicated `crisis` section within the Clients tab (high-risk clients at the top) and surface it in the stats grid. The `RiskFlagClientCard` already exists for this.
+### B. Session Prep caching (persist per client in `therapist_clients.settings`)
+After generation, write `settings.lastPrepSummary = { content, generatedAt }` back to the row. On load, if a cached summary exists, show it immediately with a "Regenerate" button. No DB migration needed — uses the existing `settings` jsonb column.
 
-**Features 1–4 and 8 (client-side features)**: These are features the CLIENT uses (emotional check-in, spiral tracking, regulation toolkit, journal, pattern engine). They already exist in the app as:
-- Feature 1 → `/check-in` (existing)
-- Feature 2 → Spiral sessions (existing)
-- Feature 3 → `/emergency-calm` + `/skill-library` (existing)
-- Feature 4 → `/journal` + `/reflections` (existing)
-- Feature 8 → `My Progress` / Activity page (existing)
+### C. Unread message badge wired on ClientCards + StatsGrid unread counter
+The `unreadMessages` field in the `Client` type is already there. Populate it in `Therapist.tsx` `fetchData` by counting `therapist_client_messages` where `read_at IS NULL AND sender_id != user.id`. Display a badge on ClientCard and a total in the StatsGrid "Unread Messages" stat (the locale key `stats.unreadMessages` already exists too).
 
-The therapist console already SHOWS the output of these (check-in data, mood trends, risk flags). So for the therapist side, what's new is:
+---
 
-**Therapist Console Tab Changes**:
-
-| New Tab | Content |
-|---|---|
-| **Insight Dashboard** | Per-client mood trend charts + trigger frequency (recharts), weekly summaries |
-| **Workspace** | Private session notes (SessionNotesEditor) + treatment goals + therapy milestones per client |
-
-**Improved existing tabs**:
-- **Session Prep** — Add "Session Snapshot" cards: weekly emotional overview, key triggers, major spikes, regulation attempts, reflection highlights, suggested discussion points (the AI can generate these)
-- **Assignments** — Relabel to "Exercises & Assignments", add exercise scheduling, client response review
-
-**Updated tab list**:
-```
-Clients | Exercises | Insight Dashboard | Session Prep | Workspace | Moderation | Verification | Subscription
-```
-
-**New components to create**:
-- `TherapistInsightDashboard.tsx` — recharts mood trend per client, trigger frequency bar chart, regulation tool usage
-- `TherapistWorkspace.tsx` — wraps SessionNotesEditor + SessionNotesHistory + a simple treatment goals tracker (goals stored in `therapist_clients.settings` JSONB, no new table needed)
-
-### Files Changed
+## Files to change
 
 | File | Change |
 |---|---|
-| `src/components/onboarding/GettingStartedChecklist.tsx` | Replace drawer with welcome modal → navigate to /guide |
-| `src/pages/AppGuide.tsx` | Rename sections, add all feature cards |
-| `src/components/onboarding/AppTour.tsx` | Fix pointer-events freeze |
-| `src/pages/Therapist.tsx` | Add new tabs: Insight Dashboard + Workspace |
-| `src/components/therapist/TherapistInsightDashboard.tsx` | New: per-client charts + summaries |
-| `src/components/therapist/TherapistWorkspace.tsx` | New: session notes + treatment goals |
-| `src/components/therapist/index.ts` | Export new components |
+| `Therapist.tsx` | In `fetchData`, add a query to count unread messages per client; also persist/load session prep cache in `handleGenerateSessionPrep` |
+| `SessionPrepTab.tsx` | Accept `cachedPrep: { content: string; generatedAt: Date } | null` prop; show it on mount |
+| `ClientCard.tsx` | Show `unreadMessages` badge in the card's action area if > 0 |
+| `TherapistStatsGrid.tsx` | Wire actual unread message total from active clients into the existing "Unread Messages" stat card |
+| `ClientDetailSheet.tsx` | Add a "Risk Details" section that queries + shows the specific triggering check-in(s) for flagged clients, with "Mark reviewed" |
+| `en/therapist.json` + mirrors | Add: `clients.unreadMessages`, `insights.riskDetails`, `insights.markReviewed`, `insights.triggerCheckIn`, `sessionPrep.cachedLabel` |
+
+---
+
+## Execution order
+1. Wire unread message counts in `fetchData` + ClientCard + StatsGrid (pure data query, no migrations)
+2. Session prep caching (write to + read from `settings` jsonb)
+3. Risk alert details in ClientDetailSheet (new section, uses existing `get_client_risk_flags_for_therapist` RPC + joins the check-in)
+4. Locale keys across all 4 locales
+
+No DB migrations required for any of these — all use existing tables and columns.
