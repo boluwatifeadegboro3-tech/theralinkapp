@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { createPortal } from 'react-dom';
 
 const TOUR_KEY = 'theralink_tour_completed';
+const TOUR_PENDING_KEY = 'theralink_tour_pending';
 
 interface TourStep {
   targetId: string;
