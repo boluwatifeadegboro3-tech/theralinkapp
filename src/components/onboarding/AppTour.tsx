@@ -67,9 +67,13 @@ export function AppTour() {
 
   useEffect(() => {
     const done = localStorage.getItem(TOUR_KEY);
-    if (!done) {
-      // Small delay to let dashboard render
-      const t = setTimeout(() => setActive(true), 1500);
+    if (done) return;
+
+    const pending = localStorage.getItem(TOUR_PENDING_KEY);
+    if (pending === 'true') {
+      // User clicked "Explore Features" — start tour immediately and clear flag
+      localStorage.removeItem(TOUR_PENDING_KEY);
+      const t = setTimeout(() => setActive(true), 800);
       return () => clearTimeout(t);
     }
   }, []);
