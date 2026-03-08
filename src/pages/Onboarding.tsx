@@ -95,7 +95,13 @@ export default function Onboarding() {
       navigate('/auth');
     }
     if (!authLoading && profile?.onboarding_completed) {
-      navigate('/dashboard');
+      const postRedirect = sessionStorage.getItem('theralink_post_onboarding_redirect');
+      if (postRedirect && postRedirect.startsWith('/') && !postRedirect.startsWith('//')) {
+        sessionStorage.removeItem('theralink_post_onboarding_redirect');
+        navigate(postRedirect);
+      } else {
+        navigate('/dashboard');
+      }
     }
   }, [user, profile, authLoading, navigate]);
 
@@ -169,7 +175,15 @@ export default function Onboarding() {
         description: 'Welcome to THERALINK — your journey starts now.',
       });
 
-      completionTimerRef.current = setTimeout(() => navigate('/dashboard'), 2400);
+      completionTimerRef.current = setTimeout(() => {
+        const postRedirect = sessionStorage.getItem('theralink_post_onboarding_redirect');
+        if (postRedirect && postRedirect.startsWith('/') && !postRedirect.startsWith('//')) {
+          sessionStorage.removeItem('theralink_post_onboarding_redirect');
+          navigate(postRedirect);
+        } else {
+          navigate('/dashboard');
+        }
+      }, 2400);
     } catch (error: any) {
       toast({
         title: 'Error',
