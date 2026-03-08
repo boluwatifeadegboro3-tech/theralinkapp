@@ -491,7 +491,7 @@ export default function Therapist() {
               <SessionPrepTab
                 activeClients={activeClients}
                 selectedClientId={prepClientId}
-                onClientSelect={(id) => { setPrepClientId(id); handleGenerateSessionPrep(id); }}
+                onClientSelect={handleSessionPrepClientSelect}
                 onGenerate={() => prepClientId && handleGenerateSessionPrep(prepClientId)}
                 sessionPrep={sessionPrep}
                 isLoading={prepLoading}
