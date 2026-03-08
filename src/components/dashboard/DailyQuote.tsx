@@ -40,10 +40,13 @@ export function DailyQuote() {
   const gradientClass = CATEGORY_COLORS[category];
   const emoji = CATEGORY_ICONS[category];
 
-  // Mark quote as read for Daily Wellness Goals tracking
+  // Mark quote as read after 3 seconds (prevents accidental mount from counting)
   useEffect(() => {
-    const today = new Date().toISOString().split('T')[0];
-    localStorage.setItem(`quote_read_${today}`, 'true');
+    const timer = setTimeout(() => {
+      const today = new Date().toISOString().split('T')[0];
+      localStorage.setItem(`quote_read_${today}`, 'true');
+    }, 3000);
+    return () => clearTimeout(timer);
   }, []);
 
   return (

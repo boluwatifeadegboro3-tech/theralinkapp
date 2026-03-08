@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import confetti from 'canvas-confetti';
@@ -75,6 +75,14 @@ export default function Onboarding() {
   const { user, profile, refreshProfile, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
+  const completionTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // Clean up redirect timer on unmount
+  useEffect(() => {
+    return () => {
+      if (completionTimerRef.current) clearTimeout(completionTimerRef.current);
+    };
+  }, []);
 
   // Auto-detect timezone on mount
   useEffect(() => {
@@ -161,7 +169,7 @@ export default function Onboarding() {
         description: 'Welcome to THERALINK — your journey starts now.',
       });
 
-      setTimeout(() => navigate('/dashboard'), 2400);
+      completionTimerRef.current = setTimeout(() => navigate('/dashboard'), 2400);
     } catch (error: any) {
       toast({
         title: 'Error',

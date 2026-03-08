@@ -158,20 +158,27 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     // These keys may contain mental health goals, personal preferences, and tracking data
     const sensitiveKeys = [
       'theralink_presignup_responses',
-      'theralink_referral_code', 
+      'theralink_referral_code',
       'theralink_anonymous_id',
       'theralink_language',
+      'theralink_welcome_shown',
+      'theralink_welcome_dismissed',
+      'theralink_tour_pending',
+      'theralink_tour_completed',
+      'install-prompt-dismissed',
     ];
-    
-    sensitiveKeys.forEach(key => {
-      try {
-        localStorage.removeItem(key);
-      } catch (e) {
-        // localStorage may not be available in some contexts
-        console.warn(`Failed to clear ${key} from localStorage`);
-      }
-    });
-    
+
+    try {
+      sensitiveKeys.forEach(key => localStorage.removeItem(key));
+
+      // Clear all daily quote-read markers (quote_read_YYYY-MM-DD)
+      Object.keys(localStorage)
+        .filter(key => key.startsWith('quote_read_'))
+        .forEach(key => localStorage.removeItem(key));
+    } catch (e) {
+      console.warn('Failed to clear localStorage keys on signOut');
+    }
+
     // Also clear sessionStorage sensitive data
     try {
       sessionStorage.removeItem('theralink_session_only');
