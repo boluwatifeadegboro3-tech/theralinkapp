@@ -37,14 +37,14 @@ export const ClientCard = memo(function ClientCard({ client, onChat, onVideo, on
   const clientName = client.profile.nickname || 'Client';
   const therapistClientId = client.therapistClientId || client.id;
 
-  // Mood colour dot
+  // Mood colour dot — uses semantic tokens where possible
   const moodDotClass = !client.lastCheckIn
     ? 'bg-muted'
     : client.lastCheckIn.mood_int >= 7
-    ? 'bg-green-500'
+    ? 'bg-[hsl(var(--success,142_70%_45%))]'
     : client.lastCheckIn.mood_int >= 4
-    ? 'bg-amber-400'
-    : 'bg-red-500';
+    ? 'bg-[hsl(var(--warning,38_92%_50%))]'
+    : 'bg-destructive';
 
   // Relative last check-in
   const lastCheckInRelative = client.lastCheckIn
