@@ -98,7 +98,7 @@ export const ClientCard = memo(function ClientCard({
       onNameChange?.(client.client_user_id, trimmed);
       toast({ title: t('clients.saveName'), description: trimmed });
     } catch {
-      toast({ title: 'Error', description: 'Could not save name.', variant: 'destructive' });
+      toast({ title: t('clients.saveNameError'), description: t('clients.saveNameErrorDesc'), variant: 'destructive' });
     } finally {
       setSavingName(false);
       setEditingName(false);

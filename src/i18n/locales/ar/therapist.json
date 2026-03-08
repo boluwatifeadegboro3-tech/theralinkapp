@@ -49,7 +49,9 @@
     "editName": "تعديل الاسم",
     "saveName": "حفظ الاسم",
     "customNamePlaceholder": "أدخل تسمية...",
-    "selectClient": "اختر عميلاً"
+    "selectClient": "اختر عميلاً",
+    "saveNameError": "خطأ",
+    "saveNameErrorDesc": "تعذّر حفظ الاسم."
   },
   "invite": {
     "title": "دعوة عميل",
@@ -217,7 +219,11 @@
     "currentPlan": "الخطة الحالية",
     "clientLimit": "حد العملاء",
     "upgrade": "ترقية الخطة",
-    "manage": "إدارة الاشتراك"
+    "manage": "إدارة الاشتراك",
+    "activatedTitle": "تم تفعيل الاشتراك!",
+    "activatedDesc": "اشتراكك كمعالج نشط الآن.",
+    "cancelledTitle": "تم إلغاء الاشتراك",
+    "cancelledDesc": "يمكنك الاشتراك في أي وقت من تبويب الاشتراك."
   },
   "verification": {
     "title": "حالة التحقق",

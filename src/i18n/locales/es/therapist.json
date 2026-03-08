@@ -54,6 +54,8 @@
     "customNamePlaceholder": "Ingrese etiqueta...",
     "selectClient": "Seleccionar cliente",
     "searchPlaceholder": "Buscar clientes…",
+    "saveNameError": "Error",
+    "saveNameErrorDesc": "No se pudo guardar el nombre.",
     "filterAll": "Todos",
     "filterRisk": "Riesgo",
     "filterUp": "Tendencia al alza",
@@ -338,7 +340,11 @@
     "currentPlan": "Plan Actual",
     "clientLimit": "Límite de Clientes",
     "upgrade": "Mejorar Plan",
-    "manage": "Gestionar Suscripción"
+    "manage": "Gestionar Suscripción",
+    "activatedTitle": "¡Suscripción activada!",
+    "activatedDesc": "Tu suscripción de terapeuta ya está activa.",
+    "cancelledTitle": "Suscripción cancelada",
+    "cancelledDesc": "Puedes suscribirte en cualquier momento desde la pestaña de Suscripción."
   },
   "verification": {
     "title": "Estado de Verificación",

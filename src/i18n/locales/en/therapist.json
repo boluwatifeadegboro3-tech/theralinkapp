@@ -54,6 +54,8 @@
     "customNamePlaceholder": "Enter client label...",
     "selectClient": "Select client",
     "searchPlaceholder": "Search clients…",
+    "saveNameError": "Error",
+    "saveNameErrorDesc": "Could not save name.",
     "filterAll": "All",
     "filterRisk": "Risk",
     "filterUp": "Trending up",
@@ -338,7 +340,11 @@
     "currentPlan": "Current Plan",
     "clientLimit": "Client Limit",
     "upgrade": "Upgrade Plan",
-    "manage": "Manage Subscription"
+    "manage": "Manage Subscription",
+    "activatedTitle": "Subscription activated!",
+    "activatedDesc": "Your therapist subscription is now active.",
+    "cancelledTitle": "Subscription cancelled",
+    "cancelledDesc": "You can subscribe anytime from the Subscription tab."
   },
   "verification": {
     "title": "Verification Status",
