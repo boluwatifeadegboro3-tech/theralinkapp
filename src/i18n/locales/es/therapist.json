@@ -54,6 +54,8 @@
     "customNamePlaceholder": "Ingrese etiqueta...",
     "selectClient": "Seleccionar cliente",
     "searchPlaceholder": "Buscar clientes…",
+    "saveNameError": "Error",
+    "saveNameErrorDesc": "No se pudo guardar el nombre.",
     "filterAll": "Todos",
     "filterRisk": "Riesgo",
     "filterUp": "Tendencia al alza",

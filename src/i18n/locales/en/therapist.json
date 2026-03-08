@@ -54,6 +54,8 @@
     "customNamePlaceholder": "Enter client label...",
     "selectClient": "Select client",
     "searchPlaceholder": "Search clients…",
+    "saveNameError": "Error",
+    "saveNameErrorDesc": "Could not save name.",
     "filterAll": "All",
     "filterRisk": "Risk",
     "filterUp": "Trending up",
