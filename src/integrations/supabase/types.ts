@@ -1925,6 +1925,59 @@ export type Database = {
           },
         ]
       }
+      session_slot_proposals: {
+        Row: {
+          accepted_slot_index: number | null
+          created_at: string | null
+          duration_minutes: number
+          expires_at: string | null
+          id: string
+          message: string | null
+          proposed_by: string
+          slot_1: string
+          slot_2: string | null
+          slot_3: string | null
+          status: string
+          therapist_client_id: string
+        }
+        Insert: {
+          accepted_slot_index?: number | null
+          created_at?: string | null
+          duration_minutes?: number
+          expires_at?: string | null
+          id?: string
+          message?: string | null
+          proposed_by: string
+          slot_1: string
+          slot_2?: string | null
+          slot_3?: string | null
+          status?: string
+          therapist_client_id: string
+        }
+        Update: {
+          accepted_slot_index?: number | null
+          created_at?: string | null
+          duration_minutes?: number
+          expires_at?: string | null
+          id?: string
+          message?: string | null
+          proposed_by?: string
+          slot_1?: string
+          slot_2?: string | null
+          slot_3?: string | null
+          status?: string
+          therapist_client_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "session_slot_proposals_therapist_client_id_fkey"
+            columns: ["therapist_client_id"]
+            isOneToOne: false
+            referencedRelation: "therapist_clients"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       skill_confidence_ratings: {
         Row: {
           confidence_level: number

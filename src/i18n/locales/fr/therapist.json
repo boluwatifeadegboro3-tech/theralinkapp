@@ -97,7 +97,17 @@
     "filterActive": "Actifs",
     "markComplete": "Terminer",
     "for": "Pour",
-    "noFilterResults": "Aucun devoir {{filter}}."
+    "noFilterResults": "Aucun devoir {{filter}}.",
+    "selectAll": "Tout sélectionner",
+    "selected": "{{count}} sélectionné(s)",
+    "bulkComplete": "Marquer terminés",
+    "bulkCompleteSuccess": "{{count}} devoir(s) marqués comme terminés",
+    "bulkCompleteError": "Erreur lors du marquage des devoirs",
+    "bulkDelete": "Supprimer la sélection",
+    "bulkDeleteSuccess": "{{count}} devoir(s) supprimés",
+    "bulkDeleteError": "Erreur lors de la suppression des devoirs",
+    "bulkDeleteConfirm": "Supprimer les devoirs ?",
+    "bulkDeleteConfirmDesc": "Cela supprimera définitivement {{count}} devoir(s). Cette action est irréversible."
   },
   "sessionNotes": {
     "title": "Notes de Séance",
@@ -339,6 +349,29 @@
     "clientLimit": "Limite de Clients",
     "upgrade": "Passer au Niveau Supérieur",
     "manage": "Gérer l'Abonnement"
+  },
+  "scheduling": {
+    "proposeTitle": "Proposer des Créneaux de Séance",
+    "scheduleBtn": "Planifier",
+    "slot1": "Créneau 1",
+    "slot2": "Créneau 2 (optionnel)",
+    "slot3": "Créneau 3 (optionnel)",
+    "duration": "Durée",
+    "message": "Message pour le client (optionnel)",
+    "messagePlaceholder": "Ajouter une note pour le client…",
+    "proposalSend": "Envoyer la Proposition",
+    "proposalSending": "Envoi…",
+    "proposalSent": "Proposition de séance envoyée !",
+    "proposalError": "Erreur lors de l'envoi de la proposition",
+    "pendingProposalsTitle": "Créneaux Proposés",
+    "pendingProposalsDesc": "{{name}} a proposé les créneaux suivants. Sélectionnez-en un pour confirmer.",
+    "acceptSlot": "Accepter",
+    "declineAll": "Refuser tout",
+    "slotAccepted": "Séance confirmée !",
+    "acceptError": "Erreur lors de la confirmation",
+    "proposalDeclined": "Proposition refusée",
+    "declineError": "Erreur lors du refus",
+    "proposedOn": "Proposé le"
   },
   "verification": {
     "title": "Statut de Vérification",

@@ -1,0 +1,169 @@
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { format } from 'date-fns';
+import { CalendarCheck, CalendarX, Clock } from 'lucide-react';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { supabase } from '@/integrations/supabase/client';
+import { useAuth } from '@/lib/auth';
+import { useVideoSessions } from '@/hooks/useVideoSessions';
+import { toast } from 'sonner';
+
+interface SlotProposal {
+  id: string;
+  slot_1: string;
+  slot_2: string | null;
+  slot_3: string | null;
+  duration_minutes: number;
+  message: string | null;
+  status: string;
+  created_at: string;
+  therapist_client_id: string;
+}
+
+interface SessionSlotPickerProps {
+  therapistClientId: string;
+  therapistName: string;
+}
+
+export function SessionSlotPicker({ therapistClientId, therapistName }: SessionSlotPickerProps) {
+  const { user } = useAuth();
+  const { t } = useTranslation('therapist');
+  const { createSession } = useVideoSessions({ therapistClientId });
+  const [proposals, setProposals] = useState<SlotProposal[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [actioning, setActioning] = useState<string | null>(null);
+
+  const fetchProposals = async () => {
+    if (!user) return;
+    const { data } = await (supabase as any)
+      .from('session_slot_proposals')
+      .select('*')
+      .eq('therapist_client_id', therapistClientId)
+      .eq('status', 'pending')
+      .gt('expires_at', new Date().toISOString())
+      .order('created_at', { ascending: false });
+    setProposals((data as SlotProposal[]) || []);
+    setLoading(false);
+  };
+
+  useEffect(() => {
+    fetchProposals();
+  }, [therapistClientId, user]);
+
+  const handleAccept = async (proposal: SlotProposal, slotIndex: 1 | 2 | 3, slotTime: string) => {
+    setActioning(proposal.id);
+    try {
+      // Mark proposal as accepted
+      await (supabase as any)
+        .from('session_slot_proposals')
+        .update({ status: 'accepted', accepted_slot_index: slotIndex })
+        .eq('id', proposal.id);
+
+      // Create the video session
+      await createSession({
+        therapistClientId,
+        scheduledFor: new Date(slotTime),
+        durationMinutes: proposal.duration_minutes,
+      });
+
+      toast.success(t('scheduling.slotAccepted'));
+      await fetchProposals();
+    } catch {
+      toast.error(t('scheduling.acceptError'));
+    } finally {
+      setActioning(null);
+    }
+  };
+
+  const handleDecline = async (proposalId: string) => {
+    setActioning(proposalId);
+    try {
+      await (supabase as any)
+        .from('session_slot_proposals')
+        .update({ status: 'declined' })
+        .eq('id', proposalId);
+      toast.success(t('scheduling.proposalDeclined'));
+      await fetchProposals();
+    } catch {
+      toast.error(t('scheduling.declineError'));
+    } finally {
+      setActioning(null);
+    }
+  };
+
+  if (loading || proposals.length === 0) return null;
+
+  return (
+    <Card className="border-primary/30 bg-primary/5">
+      <CardHeader className="pb-3 pt-4 px-4">
+        <CardTitle className="text-sm flex items-center gap-2 text-primary">
+          <CalendarCheck className="h-4 w-4" />
+          {t('scheduling.pendingProposalsTitle')}
+        </CardTitle>
+        <p className="text-xs text-muted-foreground">
+          {t('scheduling.pendingProposalsDesc', { name: therapistName })}
+        </p>
+      </CardHeader>
+      <CardContent className="px-4 pb-4 space-y-4">
+        {proposals.map(proposal => {
+          const slots: { index: 1 | 2 | 3; time: string }[] = [];
+          if (proposal.slot_1) slots.push({ index: 1, time: proposal.slot_1 });
+          if (proposal.slot_2) slots.push({ index: 2, time: proposal.slot_2 });
+          if (proposal.slot_3) slots.push({ index: 3, time: proposal.slot_3 });
+
+          return (
+            <div key={proposal.id} className="space-y-2">
+              {proposal.message && (
+                <p className="text-xs text-muted-foreground italic border-l-2 border-primary/30 pl-2">
+                  {proposal.message}
+                </p>
+              )}
+              <div className="flex items-center gap-1.5 text-xs text-muted-foreground mb-1">
+                <Clock className="h-3 w-3" />
+                {proposal.duration_minutes} min
+              </div>
+              <div className="grid gap-2">
+                {slots.map(({ index, time }) => (
+                  <div key={index} className="flex items-center gap-2 p-2.5 rounded-lg bg-background border border-border/60">
+                    <div className="flex-1 min-w-0">
+                      <p className="text-sm font-medium">
+                        {format(new Date(time), 'EEEE, MMM d, yyyy')}
+                      </p>
+                      <p className="text-xs text-muted-foreground">
+                        {format(new Date(time), 'h:mm a')}
+                      </p>
+                    </div>
+                    <Button
+                      size="sm"
+                      className="h-7 text-xs gap-1"
+                      disabled={actioning === proposal.id}
+                      onClick={() => handleAccept(proposal, index, time)}
+                    >
+                      <CalendarCheck className="h-3 w-3" />
+                      {t('scheduling.acceptSlot')}
+                    </Button>
+                  </div>
+                ))}
+              </div>
+              <Button
+                size="sm"
+                variant="ghost"
+                className="h-7 text-xs gap-1 text-muted-foreground hover:text-destructive w-full"
+                disabled={actioning === proposal.id}
+                onClick={() => handleDecline(proposal.id)}
+              >
+                <CalendarX className="h-3 w-3" />
+                {t('scheduling.declineAll')}
+              </Button>
+              <p className="text-[10px] text-muted-foreground text-center">
+                {t('scheduling.proposedOn')} {format(new Date(proposal.created_at), 'MMM d')}
+              </p>
+            </div>
+          );
+        })}
+      </CardContent>
+    </Card>
+  );
+}

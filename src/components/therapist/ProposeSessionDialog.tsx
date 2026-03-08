@@ -1,0 +1,248 @@
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { format } from 'date-fns';
+import { Calendar as CalendarIcon, Clock, MessageSquare } from 'lucide-react';
+import { cn } from '@/lib/utils';
+import { Button } from '@/components/ui/button';
+import { Calendar } from '@/components/ui/calendar';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { supabase } from '@/integrations/supabase/client';
+import { useAuth } from '@/lib/auth';
+import { toast } from 'sonner';
+
+interface ProposeSessionDialogProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  therapistClientId: string;
+  clientName: string;
+}
+
+interface SlotState {
+  date: Date | undefined;
+  hour: string;
+  minute: string;
+}
+
+const defaultSlot = (): SlotState => ({ date: undefined, hour: '10', minute: '00' });
+
+function buildTimestamp(slot: SlotState): Date | null {
+  if (!slot.date) return null;
+  const d = new Date(slot.date);
+  d.setHours(parseInt(slot.hour), parseInt(slot.minute), 0, 0);
+  return d;
+}
+
+const HOURS = Array.from({ length: 24 }, (_, i) => String(i).padStart(2, '0'));
+const MINUTES = ['00', '15', '30', '45'];
+
+function SlotPicker({ slot, onChange, label, required }: {
+  slot: SlotState;
+  onChange: (s: SlotState) => void;
+  label: string;
+  required?: boolean;
+}) {
+  return (
+    <div className="space-y-1.5">
+      <Label className="text-sm font-medium">
+        {label} {required && <span className="text-destructive">*</span>}
+      </Label>
+      <div className="flex gap-2 flex-wrap">
+        <Popover>
+          <PopoverTrigger asChild>
+            <Button
+              variant="outline"
+              className={cn(
+                'justify-start text-left font-normal h-9 flex-1 min-w-[140px]',
+                !slot.date && 'text-muted-foreground'
+              )}
+            >
+              <CalendarIcon className="mr-2 h-3.5 w-3.5" />
+              {slot.date ? format(slot.date, 'MMM d, yyyy') : 'Pick date'}
+            </Button>
+          </PopoverTrigger>
+          <PopoverContent className="w-auto p-0" align="start">
+            <Calendar
+              mode="single"
+              selected={slot.date}
+              onSelect={(d) => onChange({ ...slot, date: d })}
+              disabled={(d) => d < new Date()}
+              initialFocus
+              className={cn('p-3 pointer-events-auto')}
+            />
+          </PopoverContent>
+        </Popover>
+        <Select value={slot.hour} onValueChange={(v) => onChange({ ...slot, hour: v })}>
+          <SelectTrigger className="h-9 w-20">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            {HOURS.map(h => (
+              <SelectItem key={h} value={h}>{h}h</SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+        <Select value={slot.minute} onValueChange={(v) => onChange({ ...slot, minute: v })}>
+          <SelectTrigger className="h-9 w-20">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            {MINUTES.map(m => (
+              <SelectItem key={m} value={m}>{m}</SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </div>
+    </div>
+  );
+}
+
+export function ProposeSessionDialog({ open, onOpenChange, therapistClientId, clientName }: ProposeSessionDialogProps) {
+  const { user } = useAuth();
+  const { t } = useTranslation('therapist');
+  const [slot1, setSlot1] = useState<SlotState>(defaultSlot());
+  const [slot2, setSlot2] = useState<SlotState>(defaultSlot());
+  const [slot3, setSlot3] = useState<SlotState>(defaultSlot());
+  const [duration, setDuration] = useState('50');
+  const [message, setMessage] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+
+  const reset = () => {
+    setSlot1(defaultSlot());
+    setSlot2(defaultSlot());
+    setSlot3(defaultSlot());
+    setDuration('50');
+    setMessage('');
+  };
+
+  const handleClose = () => {
+    onOpenChange(false);
+    reset();
+  };
+
+  const handleSubmit = async () => {
+    if (!user || !slot1.date) return;
+    const ts1 = buildTimestamp(slot1);
+    if (!ts1) return;
+    const ts2 = slot2.date ? buildTimestamp(slot2) : null;
+    const ts3 = slot3.date ? buildTimestamp(slot3) : null;
+
+    setSubmitting(true);
+    try {
+      const { error } = await (supabase as any)
+        .from('session_slot_proposals')
+        .insert({
+          therapist_client_id: therapistClientId,
+          proposed_by: user.id,
+          slot_1: ts1.toISOString(),
+          slot_2: ts2?.toISOString() ?? null,
+          slot_3: ts3?.toISOString() ?? null,
+          duration_minutes: parseInt(duration),
+          message: message.trim() || null,
+          status: 'pending',
+        });
+      if (error) throw error;
+
+      // Notify client
+      await (supabase as any)
+        .from('message_notifications')
+        .insert({
+          user_id: (await (supabase as any)
+            .from('therapist_clients')
+            .select('client_user_id')
+            .eq('id', therapistClientId)
+            .single()
+          ).data?.client_user_id,
+          message_type: 'session_proposal',
+          reference_id: therapistClientId,
+        });
+
+      toast.success(t('scheduling.proposalSent'));
+      handleClose();
+    } catch {
+      toast.error(t('scheduling.proposalError'));
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  return (
+    <Dialog open={open} onOpenChange={handleClose}>
+      <DialogContent className="max-w-md">
+        <DialogHeader>
+          <DialogTitle className="flex items-center gap-2">
+            <CalendarIcon className="h-4 w-4 text-primary" />
+            {t('scheduling.proposeTitle')} — {clientName}
+          </DialogTitle>
+        </DialogHeader>
+
+        <div className="space-y-4 py-1">
+          <SlotPicker
+            slot={slot1}
+            onChange={setSlot1}
+            label={t('scheduling.slot1')}
+            required
+          />
+          <SlotPicker
+            slot={slot2}
+            onChange={setSlot2}
+            label={t('scheduling.slot2')}
+          />
+          <SlotPicker
+            slot={slot3}
+            onChange={setSlot3}
+            label={t('scheduling.slot3')}
+          />
+
+          <div className="space-y-1.5">
+            <Label className="text-sm font-medium flex items-center gap-1.5">
+              <Clock className="h-3.5 w-3.5" />
+              {t('scheduling.duration')}
+            </Label>
+            <Select value={duration} onValueChange={setDuration}>
+              <SelectTrigger className="h-9 w-40">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="30">30 min</SelectItem>
+                <SelectItem value="45">45 min</SelectItem>
+                <SelectItem value="50">50 min</SelectItem>
+                <SelectItem value="60">60 min</SelectItem>
+                <SelectItem value="90">90 min</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+
+          <div className="space-y-1.5">
+            <Label className="text-sm font-medium flex items-center gap-1.5">
+              <MessageSquare className="h-3.5 w-3.5" />
+              {t('scheduling.message')}
+            </Label>
+            <Textarea
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
+              placeholder={t('scheduling.messagePlaceholder')}
+              rows={2}
+              className="resize-none text-sm"
+            />
+          </div>
+        </div>
+
+        <DialogFooter>
+          <Button variant="outline" onClick={handleClose} disabled={submitting}>
+            {t('clients.cancel')}
+          </Button>
+          <Button
+            onClick={handleSubmit}
+            disabled={submitting || !slot1.date}
+          >
+            {submitting ? t('scheduling.proposalSending') : t('scheduling.proposalSend')}
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}

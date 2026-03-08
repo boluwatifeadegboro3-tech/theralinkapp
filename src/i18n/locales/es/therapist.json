@@ -99,7 +99,17 @@
     "filterActive": "Activas",
     "markComplete": "Completar",
     "for": "Para",
-    "noFilterResults": "Sin tareas {{filter}}."
+    "noFilterResults": "Sin tareas {{filter}}.",
+    "selectAll": "Seleccionar todo",
+    "selected": "{{count}} seleccionada(s)",
+    "bulkComplete": "Marcar completas",
+    "bulkCompleteSuccess": "{{count}} tarea(s) marcadas como completadas",
+    "bulkCompleteError": "Error al marcar tareas como completadas",
+    "bulkDelete": "Eliminar seleccionadas",
+    "bulkDeleteSuccess": "{{count}} tarea(s) eliminadas",
+    "bulkDeleteError": "Error al eliminar tareas",
+    "bulkDeleteConfirm": "¿Eliminar Tareas?",
+    "bulkDeleteConfirmDesc": "Esto eliminará permanentemente {{count}} tarea(s). Esta acción no se puede deshacer."
   },
   "sessionNotes": {
     "title": "Notas de Sesión",
@@ -345,6 +355,29 @@
     "activatedDesc": "Tu suscripción de terapeuta ya está activa.",
     "cancelledTitle": "Suscripción cancelada",
     "cancelledDesc": "Puedes suscribirte en cualquier momento desde la pestaña de Suscripción."
+  },
+  "scheduling": {
+    "proposeTitle": "Proponer Horarios de Sesión",
+    "scheduleBtn": "Programar",
+    "slot1": "Opción 1",
+    "slot2": "Opción 2 (opcional)",
+    "slot3": "Opción 3 (opcional)",
+    "duration": "Duración",
+    "message": "Mensaje para el cliente (opcional)",
+    "messagePlaceholder": "Añadir una nota para el cliente…",
+    "proposalSend": "Enviar Propuesta",
+    "proposalSending": "Enviando…",
+    "proposalSent": "¡Propuesta de sesión enviada!",
+    "proposalError": "Error al enviar la propuesta",
+    "pendingProposalsTitle": "Horarios Propuestos",
+    "pendingProposalsDesc": "{{name}} ha propuesto los siguientes horarios. Seleccione uno para confirmar.",
+    "acceptSlot": "Aceptar",
+    "declineAll": "Rechazar todos",
+    "slotAccepted": "¡Sesión confirmada!",
+    "acceptError": "Error al confirmar sesión",
+    "proposalDeclined": "Propuesta rechazada",
+    "declineError": "Error al rechazar propuesta",
+    "proposedOn": "Propuesto el"
   },
   "verification": {
     "title": "Estado de Verificación",

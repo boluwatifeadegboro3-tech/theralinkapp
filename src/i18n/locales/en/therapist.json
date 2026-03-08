@@ -99,7 +99,17 @@
     "filterActive": "Active",
     "markComplete": "Complete",
     "for": "For",
-    "noFilterResults": "No {{filter}} assignments."
+    "noFilterResults": "No {{filter}} assignments.",
+    "selectAll": "Select all",
+    "selected": "{{count}} selected",
+    "bulkComplete": "Mark complete",
+    "bulkCompleteSuccess": "{{count}} assignment(s) marked complete",
+    "bulkCompleteError": "Failed to mark assignments complete",
+    "bulkDelete": "Delete selected",
+    "bulkDeleteSuccess": "{{count}} assignment(s) deleted",
+    "bulkDeleteError": "Failed to delete assignments",
+    "bulkDeleteConfirm": "Delete Assignments?",
+    "bulkDeleteConfirmDesc": "This will permanently delete {{count}} assignment(s). This cannot be undone."
   },
   "sessionNotes": {
     "title": "Session Notes",
@@ -345,6 +355,29 @@
     "activatedDesc": "Your therapist subscription is now active.",
     "cancelledTitle": "Subscription cancelled",
     "cancelledDesc": "You can subscribe anytime from the Subscription tab."
+  },
+  "scheduling": {
+    "proposeTitle": "Propose Session Times",
+    "scheduleBtn": "Schedule",
+    "slot1": "Slot 1",
+    "slot2": "Slot 2 (optional)",
+    "slot3": "Slot 3 (optional)",
+    "duration": "Duration",
+    "message": "Message to client (optional)",
+    "messagePlaceholder": "Add a note for the client…",
+    "proposalSend": "Send Proposal",
+    "proposalSending": "Sending…",
+    "proposalSent": "Session proposal sent!",
+    "proposalError": "Failed to send proposal",
+    "pendingProposalsTitle": "Proposed Session Times",
+    "pendingProposalsDesc": "{{name}} has proposed the following time slots. Select one to confirm.",
+    "acceptSlot": "Accept",
+    "declineAll": "Decline all",
+    "slotAccepted": "Session confirmed!",
+    "acceptError": "Failed to confirm session",
+    "proposalDeclined": "Proposal declined",
+    "declineError": "Failed to decline proposal",
+    "proposedOn": "Proposed on"
   },
   "verification": {
     "title": "Verification Status",
