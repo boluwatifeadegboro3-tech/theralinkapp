@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 
 const WELCOME_SHOWN_KEY = 'theralink_welcome_shown';
 const WELCOME_DISMISSED_KEY = 'theralink_welcome_dismissed';
+const TOUR_PENDING_KEY = 'theralink_tour_pending';
 
 export function GettingStartedChecklist() {
   const { user, profile } = useAuth();
@@ -45,6 +46,8 @@ export function GettingStartedChecklist() {
     setShowModal(false);
     setShowPill(false);
     localStorage.setItem(WELCOME_DISMISSED_KEY, 'true');
+    // Signal AppTour to start on the next dashboard visit
+    localStorage.setItem(TOUR_PENDING_KEY, 'true');
     setDismissed(true);
     navigate('/guide');
   };
