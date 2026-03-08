@@ -3,6 +3,7 @@ import { ArrowLeft } from 'lucide-react';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import { MessageNotificationBell } from '@/components/notifications/MessageNotificationBell';
 
 export function TherapistHeader() {
   return (
@@ -18,12 +19,15 @@ export function TherapistHeader() {
             <span className="sm:hidden">Therapist</span>
           </Badge>
         </div>
-        <Link to="/dashboard" className="shrink-0">
-          <Button variant="ghost" size="sm" className="h-8 px-2 sm:px-3">
-            <ArrowLeft className="h-4 w-4" />
-            <span className="hidden sm:inline ml-2">Dashboard</span>
-          </Button>
-        </Link>
+        <div className="flex items-center gap-1 shrink-0">
+          <MessageNotificationBell />
+          <Link to="/dashboard">
+            <Button variant="ghost" size="sm" className="h-8 px-2 sm:px-3">
+              <ArrowLeft className="h-4 w-4" />
+              <span className="hidden sm:inline ml-2">Dashboard</span>
+            </Button>
+          </Link>
+        </div>
       </div>
     </header>
   );

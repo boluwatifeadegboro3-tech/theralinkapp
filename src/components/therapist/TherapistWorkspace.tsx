@@ -9,11 +9,14 @@ import { Textarea } from '@/components/ui/textarea';
 import { Badge } from '@/components/ui/badge';
 import { SessionNotesEditor } from './SessionNotesEditor';
 import { SessionNotesHistory } from './SessionNotesHistory';
+import { VideoSessionCard, ScheduleVideoModal } from '@/components/communication';
+import { useVideoSessions } from '@/hooks/useVideoSessions';
 import {
   ClipboardList, Plus, CheckCircle2, Circle, Trash2,
-  Target, BookOpen, Notebook
+  Target, BookOpen, Notebook, Video, Download, CalendarPlus, Loader2, Pencil
 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { exportWorkspacePDF } from '@/lib/exportPDF';
 import type { Client } from './types';
 
 interface Goal {
@@ -29,6 +32,14 @@ interface WorkspaceData {
   observations: string;
 }
 
+interface SessionNote {
+  id: string;
+  session_date?: string;
+  created_at?: string;
+  note_type?: string;
+  content: string;
+}
+
 interface TherapistWorkspaceProps {
   activeClients: Client[];
 }
@@ -42,7 +53,15 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
   const [newGoal, setNewGoal] = useState('');
   const [newMilestone, setNewMilestone] = useState('');
   const [saving, setSaving] = useState(false);
-  const [activeTab, setActiveTab] = useState<'notes' | 'goals' | 'observations'>('notes');
+  const [exporting, setExporting] = useState(false);
+  const [activeTab, setActiveTab] = useState<'notes' | 'goals' | 'observations' | 'sessions'>('notes');
+  const [scheduleOpen, setScheduleOpen] = useState(false);
+  const [postSessionClientId, setPostSessionClientId] = useState<string | null>(null);
+
+  // Video sessions for the selected client
+  const { sessions, loading: sessionsLoading, cancelSession, updateSessionStatus, getJitsiUrl, refetch: refetchSessions } = useVideoSessions({
+    therapistClientId: selectedTCId || undefined,
+  });
 
   useEffect(() => {
     const validIds = activeClients.map(c => c.client_user_id);
@@ -140,6 +159,52 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
     toast({ title: 'Saved', description: 'Observations saved.' });
   };
 
+  const handleExportPDF = async () => {
+    if (!selectedClientId || !user) return;
+    setExporting(true);
+    try {
+      // Fetch session notes (cast to any — table not yet in generated types)
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const { data: notesData } = await (supabase as any)
+        .from('therapist_session_notes')
+        .select('id, session_date, created_at, note_type, content')
+        .eq('therapist_id', user.id)
+        .eq('client_id', selectedClientId)
+        .order('session_date', { ascending: false });
+
+      const selectedClient = activeClients.find(c => c.client_user_id === selectedClientId);
+      const clientName = selectedClient?.profile.nickname || 'Client';
+
+      // Find connection date
+      const { data: connData } = await supabase
+        .from('therapist_clients')
+        .select('connected_at')
+        .eq('id', selectedTCId)
+        .single();
+
+      exportWorkspacePDF({
+        clientName,
+        connectionDate: connData?.connected_at || null,
+        goals: workspace.goals,
+        milestones: workspace.milestones,
+        observations: workspace.observations,
+        sessionNotes: ((notesData as unknown) as SessionNote[]) || [],
+      });
+
+      toast({ title: 'PDF exported', description: `Summary for ${clientName} downloaded.` });
+    } catch {
+      toast({ title: 'Export failed', description: 'Could not generate PDF.', variant: 'destructive' });
+    } finally {
+      setExporting(false);
+    }
+  };
+
+  const handleMarkComplete = async (sessionId: string) => {
+    await updateSessionStatus(sessionId, 'completed');
+    toast({ title: 'Session completed', description: 'Marked as complete. Add session notes below.' });
+    setActiveTab('notes');
+  };
+
   const selectedClient = activeClients.find(c => c.client_user_id === selectedClientId);
 
   if (activeClients.length === 0) {
@@ -154,40 +219,63 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
     );
   }
 
+  const now = new Date();
+  const pastSessions = sessions.filter(s =>
+    s.status !== 'cancelled' &&
+    new Date(s.scheduled_for) < now
+  );
+  const upcomingSessions = sessions.filter(s =>
+    s.status === 'scheduled' &&
+    new Date(s.scheduled_for) >= now
+  );
+
   return (
     <div className="space-y-6">
-      {/* Header + Client Select */}
-      <div className="flex items-center gap-4 flex-wrap">
-        <div className="flex items-center gap-2">
-          <ClipboardList className="h-5 w-5 text-primary" />
-          <h3 className="font-semibold text-foreground">Private Workspace</h3>
+      {/* Header + Client Select + Export */}
+      <div className="flex items-center gap-3 flex-wrap justify-between">
+        <div className="flex items-center gap-3 flex-wrap">
+          <div className="flex items-center gap-2">
+            <ClipboardList className="h-5 w-5 text-primary" />
+            <h3 className="font-semibold text-foreground">Private Workspace</h3>
+          </div>
+          <Select value={selectedClientId} onValueChange={handleClientChange}>
+            <SelectTrigger className="w-52">
+              <SelectValue placeholder="Select client" />
+            </SelectTrigger>
+            <SelectContent>
+              {activeClients.map((c) => (
+                <SelectItem key={c.client_user_id} value={c.client_user_id}>
+                  {c.profile.nickname || 'Client'}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          {saving && <span className="text-xs text-muted-foreground">Saving…</span>}
         </div>
-        <Select value={selectedClientId} onValueChange={handleClientChange}>
-          <SelectTrigger className="w-52">
-            <SelectValue placeholder="Select client" />
-          </SelectTrigger>
-          <SelectContent>
-            {activeClients.map((c) => (
-              <SelectItem key={c.client_user_id} value={c.client_user_id}>
-                {c.profile.nickname || 'Client'}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-        {saving && <span className="text-xs text-muted-foreground">Saving…</span>}
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={handleExportPDF}
+          disabled={exporting}
+          className="gap-2 shrink-0"
+        >
+          {exporting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />}
+          Export PDF
+        </Button>
       </div>
 
       {/* Sub-nav */}
-      <div className="flex gap-2 border-b border-border pb-0">
+      <div className="flex gap-2 border-b border-border overflow-x-auto scrollbar-hide">
         {[
           { id: 'notes', label: 'Session Notes', icon: Notebook },
           { id: 'goals', label: 'Treatment Goals', icon: Target },
           { id: 'observations', label: 'Observations', icon: BookOpen },
+          { id: 'sessions', label: 'Video Sessions', icon: Video },
         ].map((tab) => (
           <button
             key={tab.id}
             onClick={() => setActiveTab(tab.id as typeof activeTab)}
-            className={`flex items-center gap-1.5 px-3 py-2 text-sm font-medium border-b-2 transition-colors -mb-px ${
+            className={`flex items-center gap-1.5 px-3 py-2 text-sm font-medium border-b-2 transition-colors -mb-px whitespace-nowrap ${
               activeTab === tab.id
                 ? 'border-primary text-primary'
                 : 'border-transparent text-muted-foreground hover:text-foreground'
@@ -221,7 +309,6 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-3">
-              {/* Add goal */}
               <div className="flex gap-2">
                 <Input
                   value={newGoal}
@@ -234,8 +321,6 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
                   <Plus className="h-4 w-4" />
                 </Button>
               </div>
-
-              {/* Goals list */}
               {workspace.goals.length === 0 ? (
                 <p className="text-sm text-muted-foreground py-4 text-center">No goals added yet.</p>
               ) : (
@@ -264,7 +349,6 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
             </CardContent>
           </Card>
 
-          {/* Milestones */}
           <Card>
             <CardHeader className="pb-3">
               <CardTitle className="text-sm flex items-center gap-2">
@@ -327,6 +411,111 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
             </Button>
           </CardContent>
         </Card>
+      )}
+
+      {/* Video Sessions */}
+      {activeTab === 'sessions' && (
+        <div className="space-y-4">
+          <div className="flex items-center justify-between">
+            <h4 className="font-medium text-foreground text-sm">
+              Sessions for {selectedClient?.profile.nickname || 'this client'}
+            </h4>
+            <Button
+              size="sm"
+              variant="outline"
+              className="gap-2"
+              onClick={() => setScheduleOpen(true)}
+              disabled={!selectedTCId}
+            >
+              <CalendarPlus className="h-4 w-4" />
+              Schedule Session
+            </Button>
+          </div>
+
+          {sessionsLoading ? (
+            <div className="flex items-center justify-center py-8">
+              <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+            </div>
+          ) : sessions.length === 0 ? (
+            <Card className="border-dashed">
+              <CardContent className="p-8 text-center">
+                <Video className="h-8 w-8 text-muted-foreground mx-auto mb-3" />
+                <p className="text-sm text-muted-foreground">No sessions scheduled with this client yet.</p>
+                <Button size="sm" className="mt-4 gap-2" onClick={() => setScheduleOpen(true)}>
+                  <CalendarPlus className="h-4 w-4" />
+                  Schedule First Session
+                </Button>
+              </CardContent>
+            </Card>
+          ) : (
+            <div className="space-y-4">
+              {upcomingSessions.length > 0 && (
+                <div>
+                  <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-2">Upcoming</p>
+                  <div className="space-y-2">
+                    {upcomingSessions.map(session => (
+                      <VideoSessionCard
+                        key={session.id}
+                        session={session}
+                        onJoin={(roomName) => window.open(getJitsiUrl(roomName), '_blank')}
+                        onCancel={cancelSession}
+                      />
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {pastSessions.length > 0 && (
+                <div>
+                  <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-2">Past Sessions</p>
+                  <div className="space-y-2">
+                    {pastSessions.map(session => (
+                      <div key={session.id} className="space-y-2">
+                        <VideoSessionCard
+                          key={session.id}
+                          session={session}
+                          onJoin={(roomName) => window.open(getJitsiUrl(roomName), '_blank')}
+                          showCancelButton={false}
+                        />
+                        {session.status === 'scheduled' && (
+                          <div className="flex gap-2 ml-1">
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              className="gap-2 text-xs"
+                              onClick={() => handleMarkComplete(session.id)}
+                            >
+                              <CheckCircle2 className="h-3.5 w-3.5" />
+                              Mark Complete
+                            </Button>
+                            <Button
+                              size="sm"
+                              className="gap-2 text-xs"
+                              onClick={() => { handleMarkComplete(session.id); setActiveTab('notes'); }}
+                            >
+                              <Pencil className="h-3.5 w-3.5" />
+                              Complete & Add Notes
+                            </Button>
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Schedule modal */}
+      {selectedTCId && selectedClient && (
+        <ScheduleVideoModal
+          open={scheduleOpen}
+          onOpenChange={(open) => { setScheduleOpen(open); if (!open) refetchSessions(); }}
+          therapistClientId={selectedTCId}
+          clientName={selectedClient.profile.nickname || 'Client'}
+        />
       )}
     </div>
   );

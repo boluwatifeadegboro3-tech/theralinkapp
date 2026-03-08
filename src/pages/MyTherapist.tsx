@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeft, MessageCircle, BookOpen, Video, CheckCircle2, Clock, AlertCircle, UserCheck } from 'lucide-react';
+import { ArrowLeft, MessageCircle, BookOpen, Video, CheckCircle2, Clock, AlertCircle, UserCheck, ExternalLink, Calendar } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -9,7 +9,8 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
-import { ChatDrawer } from '@/components/communication';
+import { ChatDrawer, VideoSessionCard } from '@/components/communication';
+import { useVideoSessions } from '@/hooks/useVideoSessions';
 
 interface TherapistConnection {
   connectionId: string;
@@ -41,10 +42,17 @@ export default function MyTherapist() {
   const [loading, setLoading] = useState(true);
   const [chatOpen, setChatOpen] = useState(false);
 
+  // Always called at top-level — uses connectionId once resolved
+  const { sessions, loading: sessionsLoading, getJitsiUrl } = useVideoSessions({
+    therapistClientId: connection?.connectionId,
+  });
+
   useEffect(() => {
     if (!user) return;
     fetchConnection();
   }, [user]);
+
+
 
   const fetchConnection = async () => {
     if (!user) return;
@@ -94,7 +102,7 @@ export default function MyTherapist() {
       case 'completed':
         return <Badge className="bg-primary/15 text-primary border-primary/30"><CheckCircle2 className="h-3 w-3 mr-1" />{t('myTherapist.statusCompleted')}</Badge>;
       case 'in_progress':
-        return <Badge variant="outline" className="border-amber-500/50 text-amber-600"><Clock className="h-3 w-3 mr-1" />{t('myTherapist.statusInProgress')}</Badge>;
+        return <Badge variant="outline" className="border-amber-500/50 text-amber-600 dark:text-amber-400"><Clock className="h-3 w-3 mr-1" />{t('myTherapist.statusInProgress')}</Badge>;
       default:
         return <Badge variant="outline" className="border-border text-muted-foreground"><AlertCircle className="h-3 w-3 mr-1" />{t('myTherapist.statusPending')}</Badge>;
     }
@@ -234,14 +242,58 @@ export default function MyTherapist() {
             )}
           </TabsContent>
 
-          <TabsContent value="sessions" className="mt-4">
-            <Card className="border-dashed">
-              <CardContent className="p-8 text-center">
-                <Video className="h-8 w-8 text-muted-foreground mx-auto mb-3" />
-                <p className="text-muted-foreground">{t('myTherapist.noSessions')}</p>
-              </CardContent>
-            </Card>
+          <TabsContent value="sessions" className="mt-4 space-y-3">
+            {sessionsLoading ? (
+              <div className="flex items-center justify-center py-8">
+                <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-primary" />
+              </div>
+            ) : sessions.length === 0 ? (
+              <Card className="border-dashed">
+                <CardContent className="p-8 text-center">
+                  <Video className="h-8 w-8 text-muted-foreground mx-auto mb-3" />
+                  <p className="text-muted-foreground">{t('myTherapist.noSessions')}</p>
+                </CardContent>
+              </Card>
+            ) : (
+              <>
+                {sessions.filter(s => s.status === 'scheduled' && new Date(s.scheduled_for) > new Date()).length > 0 && (
+                  <div>
+                    <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-2">Upcoming</p>
+                    <div className="space-y-2">
+                      {sessions
+                        .filter(s => s.status === 'scheduled' && new Date(s.scheduled_for) > new Date())
+                        .map(session => (
+                          <VideoSessionCard
+                            key={session.id}
+                            session={session}
+                            onJoin={(roomName) => window.open(getJitsiUrl(roomName), '_blank')}
+                            showCancelButton={false}
+                          />
+                        ))}
+                    </div>
+                  </div>
+                )}
+                {sessions.filter(s => s.status !== 'scheduled' || new Date(s.scheduled_for) <= new Date()).length > 0 && (
+                  <div>
+                    <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-2">Past</p>
+                    <div className="space-y-2">
+                      {sessions
+                        .filter(s => s.status !== 'scheduled' || new Date(s.scheduled_for) <= new Date())
+                        .map(session => (
+                          <VideoSessionCard
+                            key={session.id}
+                            session={session}
+                            onJoin={(roomName) => window.open(getJitsiUrl(roomName), '_blank')}
+                            showCancelButton={false}
+                          />
+                        ))}
+                    </div>
+                  </div>
+                )}
+              </>
+            )}
           </TabsContent>
+
         </Tabs>
       </main>
 
