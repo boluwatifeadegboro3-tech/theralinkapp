@@ -5,15 +5,29 @@
   },
   "tabs": {
     "clients": "Clients",
-    "assignments": "Devoirs",
+    "assignments": "Exercices",
+    "insights": "Tableau des Insights",
     "sessionPrep": "Prép. Séance",
-    "moderation": "Modération"
+    "workspace": "Espace de Travail",
+    "moderation": "Modération",
+    "verification": "Vérification",
+    "subscription": "Abonnement"
   },
   "stats": {
     "activeClients": "Clients Actifs",
     "pendingInvites": "Invitations en Attente",
     "riskFlags": "Alertes de Risque",
-    "sessionsThisWeek": "Séances Cette Semaine"
+    "sessionsThisWeek": "Séances Cette Semaine",
+    "assignments": "Devoirs",
+    "needsAttention": "Attention Requise",
+    "activeThisWeek": "{{count}} actifs cette semaine",
+    "noRecentActivity": "Aucune activité récente",
+    "awaitingAcceptance": "En attente d'acceptation",
+    "noPendingInvites": "Aucune invitation en attente",
+    "completedCount": "{{count}} terminés",
+    "activeTasksAssigned": "Tâches actives assignées",
+    "riskFlagsDetected": "Alertes de risque détectées",
+    "allClientsStable": "Tous les clients stables"
   },
   "clients": {
     "title": "Mes Clients",
@@ -24,7 +38,18 @@
     "scheduleSession": "Planifier une Séance",
     "removeClient": "Supprimer le Client",
     "lastActive": "Dernière activité {{date}}",
-    "riskFlag": "Alerte de Risque Active"
+    "riskFlag": "Alerte de Risque Active",
+    "prep": "Prép",
+    "view": "Voir",
+    "chat": "Chat",
+    "scheduleVideo": "Planifier Vidéo",
+    "removeConfirmTitle": "Supprimer le Client ?",
+    "removeConfirmDesc": "Êtes-vous sûr de vouloir supprimer {{name}} de votre liste de clients ?",
+    "cancel": "Annuler",
+    "editName": "Modifier le nom",
+    "saveName": "Enregistrer le nom",
+    "customNamePlaceholder": "Saisir un libellé...",
+    "selectClient": "Sélectionner un client"
   },
   "invite": {
     "title": "Inviter un Client",
@@ -58,12 +83,125 @@
     "history": "Historique des Notes"
   },
   "sessionPrep": {
-    "title": "Préparation de Séance",
-    "clientOverview": "Aperçu du Client",
-    "recentActivity": "Activité Récente",
-    "moodTrends": "Tendances d'Humeur",
-    "suggestedTopics": "Sujets Suggérés",
-    "generateInsights": "Générer des Insights IA"
+    "title": "Prép. de Séance IA",
+    "description": "Générez un résumé alimenté par IA de l'activité récente de votre client.",
+    "selectClient": "Sélectionner un client",
+    "generateBtn": "Générer",
+    "generating": "Génération…",
+    "analysingData": "Analyse des données client…",
+    "summaryTitle": "Résumé de Préparation",
+    "aiGenerated": "Généré par IA",
+    "clickToGenerate": "Cliquez sur {{btn}} pour créer un résumé IA.",
+    "generateBtnLabel": "Générer",
+    "copyBtn": "Copier",
+    "copied": "Copié !",
+    "saveToNotes": "Enregistrer dans les Notes",
+    "savedToNotes": "Enregistré dans les notes de séance.",
+    "refreshBtn": "Actualiser",
+    "generatedJustNow": "Généré à l'instant",
+    "generatedAgo": "Généré il y a {{time}}",
+    "noClientSelected": "Sélectionnez un client pour générer la préparation."
+  },
+  "insights": {
+    "title": "Insights Client",
+    "noActiveClients": "Aucun client actif",
+    "noActiveClientsDesc": "Connectez-vous avec des clients pour voir leurs insights émotionnels.",
+    "avgMood": "Humeur Moy.",
+    "avgStress": "Stress Moy.",
+    "checkInsThisWeek": "Check-ins (7j)",
+    "distressEvents": "Événements de Détresse",
+    "outOf10": "sur 10",
+    "thisWeek": "cette semaine",
+    "last30Days": "30 derniers jours",
+    "moodStressTrend": "Tendance Humeur & Stress (14 derniers)",
+    "commonTags": "Étiquettes Émotionnelles les Plus Communes",
+    "recurringFeelings": "Sentiments récurrents enregistrés",
+    "recentCheckIns": "Check-ins Récents",
+    "noCheckInData": "Aucune donnée de check-in disponible.",
+    "mood": "Humeur",
+    "stress": "Stress",
+    "generateReport": "Rapport Mensuel",
+    "generatingReport": "Génération…"
+  },
+  "workspace": {
+    "title": "Espace de Travail Privé",
+    "noActiveClients": "Aucun client actif",
+    "noActiveClientsDesc": "Votre espace de travail apparaîtra ici une fois que vous aurez des clients actifs.",
+    "saving": "Enregistrement…",
+    "exportPDF": "Exporter PDF",
+    "exporting": "Exportation…",
+    "tabs": {
+      "notes": "Notes de Séance",
+      "goals": "Objectifs Thérapeutiques",
+      "observations": "Observations",
+      "sessions": "Séances Vidéo",
+      "availability": "Disponibilité"
+    },
+    "goals": {
+      "title": "Objectifs Thérapeutiques",
+      "description": "Suivez les objectifs thérapeutiques pour {{name}}.",
+      "placeholder": "Ajouter un objectif...",
+      "noGoals": "Aucun objectif ajouté.",
+      "done": "Terminé"
+    },
+    "milestones": {
+      "title": "Jalons Thérapeutiques",
+      "placeholder": "Enregistrer un jalon...",
+      "noMilestones": "Aucun jalon enregistré."
+    },
+    "observations": {
+      "title": "Observations Cliniques",
+      "description": "Notes privées sur les comportements et progrès. Non partagées avec le client.",
+      "placeholder": "Enregistrez vos observations cliniques privées ici...",
+      "save": "Enregistrer les Observations",
+      "saved": "Observations enregistrées."
+    },
+    "sessions": {
+      "title": "Séances de {{name}}",
+      "scheduleBtn": "Planifier une Séance",
+      "scheduleFirst": "Planifier la Première Séance",
+      "noSessions": "Aucune séance planifiée avec ce client.",
+      "upcoming": "À Venir",
+      "past": "Séances Passées",
+      "markComplete": "Marquer Terminé",
+      "completeAndNotes": "Terminer et Ajouter Notes"
+    }
+  },
+  "availability": {
+    "title": "Disponibilité Hebdomadaire",
+    "description": "Définissez les jours et heures disponibles pour les séances.",
+    "addSlot": "Ajouter un Créneau",
+    "noSlots": "Aucun créneau défini.",
+    "noSlotsDesc": "Ajoutez vos créneaux disponibles pour que les clients puissent demander des séances.",
+    "day": "Jour",
+    "startTime": "Heure de Début",
+    "endTime": "Heure de Fin",
+    "active": "Actif",
+    "inactive": "Inactif",
+    "remove": "Supprimer",
+    "days": {
+      "0": "Dimanche",
+      "1": "Lundi",
+      "2": "Mardi",
+      "3": "Mercredi",
+      "4": "Jeudi",
+      "5": "Vendredi",
+      "6": "Samedi"
+    },
+    "saving": "Enregistrement…",
+    "saved": "Disponibilité mise à jour.",
+    "requests": {
+      "title": "Demandes de Séance",
+      "noRequests": "Aucune demande en attente.",
+      "from": "De {{name}}",
+      "proposed": "Proposé : {{time}}",
+      "note": "Note : {{note}}",
+      "confirm": "Confirmer",
+      "decline": "Refuser",
+      "confirmed": "Confirmé",
+      "declined": "Refusé",
+      "pending": "En Attente"
+    }
   },
   "engagement": {
     "title": "Score d'Engagement",

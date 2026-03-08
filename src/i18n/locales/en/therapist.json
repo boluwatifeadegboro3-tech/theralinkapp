@@ -5,15 +5,29 @@
   },
   "tabs": {
     "clients": "Clients",
-    "assignments": "Assignments",
+    "assignments": "Exercises",
+    "insights": "Insight Dashboard",
     "sessionPrep": "Session Prep",
-    "moderation": "Moderation"
+    "workspace": "Workspace",
+    "moderation": "Moderation",
+    "verification": "Verification",
+    "subscription": "Subscription"
   },
   "stats": {
     "activeClients": "Active Clients",
     "pendingInvites": "Pending Invites",
     "riskFlags": "Risk Flags",
-    "sessionsThisWeek": "Sessions This Week"
+    "sessionsThisWeek": "Sessions This Week",
+    "assignments": "Assignments",
+    "needsAttention": "Needs Attention",
+    "activeThisWeek": "{{count}} active this week",
+    "noRecentActivity": "No recent activity",
+    "awaitingAcceptance": "Awaiting client acceptance",
+    "noPendingInvites": "No pending invites",
+    "completedCount": "{{count}} completed",
+    "activeTasksAssigned": "Active tasks assigned",
+    "riskFlagsDetected": "Risk flags detected",
+    "allClientsStable": "All clients stable"
   },
   "clients": {
     "title": "My Clients",
@@ -24,7 +38,18 @@
     "scheduleSession": "Schedule Session",
     "removeClient": "Remove Client",
     "lastActive": "Last active {{date}}",
-    "riskFlag": "Risk Flag Active"
+    "riskFlag": "Risk Flag Active",
+    "prep": "Prep",
+    "view": "View",
+    "chat": "Chat",
+    "scheduleVideo": "Schedule Video",
+    "removeConfirmTitle": "Remove Client?",
+    "removeConfirmDesc": "Are you sure you want to remove {{name}} from your client list? They will no longer be able to communicate with you through the platform.",
+    "cancel": "Cancel",
+    "editName": "Edit name",
+    "saveName": "Save name",
+    "customNamePlaceholder": "Enter client label...",
+    "selectClient": "Select client"
   },
   "invite": {
     "title": "Invite Client",
@@ -58,12 +83,125 @@
     "history": "Note History"
   },
   "sessionPrep": {
-    "title": "Session Preparation",
-    "clientOverview": "Client Overview",
-    "recentActivity": "Recent Activity",
-    "moodTrends": "Mood Trends",
-    "suggestedTopics": "Suggested Topics",
-    "generateInsights": "Generate AI Insights"
+    "title": "AI Session Prep",
+    "description": "Generate an AI-powered summary of your client's recent activity to prepare for your session.",
+    "selectClient": "Select a client",
+    "generateBtn": "Generate Prep",
+    "generating": "Generating…",
+    "analysingData": "Analysing client data…",
+    "summaryTitle": "Session Prep Summary",
+    "aiGenerated": "AI Generated",
+    "clickToGenerate": "Click {{btn}} to create an AI summary for this client.",
+    "generateBtnLabel": "Generate Prep",
+    "copyBtn": "Copy",
+    "copied": "Copied!",
+    "saveToNotes": "Save to Notes",
+    "savedToNotes": "Saved to session notes.",
+    "refreshBtn": "Refresh",
+    "generatedJustNow": "Generated just now",
+    "generatedAgo": "Generated {{time}} ago",
+    "noClientSelected": "Select a client above to generate session prep."
+  },
+  "insights": {
+    "title": "Client Insights",
+    "noActiveClients": "No active clients",
+    "noActiveClientsDesc": "Connect with clients to view their emotional insights.",
+    "avgMood": "Avg. Mood",
+    "avgStress": "Avg. Stress",
+    "checkInsThisWeek": "Check-ins (7d)",
+    "distressEvents": "Distress Events",
+    "outOf10": "out of 10",
+    "thisWeek": "this week",
+    "last30Days": "last 30 days",
+    "moodStressTrend": "Mood & Stress Trend (Last 14 Check-ins)",
+    "commonTags": "Most Common Emotional Tags",
+    "recurringFeelings": "Recurring feelings logged by this client",
+    "recentCheckIns": "Recent Check-ins",
+    "noCheckInData": "No check-in data available yet.",
+    "mood": "Mood",
+    "stress": "Stress",
+    "generateReport": "Monthly Report",
+    "generatingReport": "Generating…"
+  },
+  "workspace": {
+    "title": "Private Workspace",
+    "noActiveClients": "No active clients",
+    "noActiveClientsDesc": "Your private workspace will appear here once you have active clients.",
+    "saving": "Saving…",
+    "exportPDF": "Export PDF",
+    "exporting": "Exporting…",
+    "tabs": {
+      "notes": "Session Notes",
+      "goals": "Treatment Goals",
+      "observations": "Observations",
+      "sessions": "Video Sessions",
+      "availability": "Availability"
+    },
+    "goals": {
+      "title": "Treatment Goals",
+      "description": "Track therapeutic goals for {{name}}.",
+      "placeholder": "Add a treatment goal...",
+      "noGoals": "No goals added yet.",
+      "done": "Done"
+    },
+    "milestones": {
+      "title": "Therapy Milestones",
+      "placeholder": "Record a milestone achieved...",
+      "noMilestones": "No milestones recorded yet."
+    },
+    "observations": {
+      "title": "Clinical Observations",
+      "description": "Private notes on patterns, behaviours, and progress observations. Not shared with the client.",
+      "placeholder": "Record your private clinical observations here...",
+      "save": "Save Observations",
+      "saved": "Observations saved."
+    },
+    "sessions": {
+      "title": "Sessions for {{name}}",
+      "scheduleBtn": "Schedule Session",
+      "scheduleFirst": "Schedule First Session",
+      "noSessions": "No sessions scheduled with this client yet.",
+      "upcoming": "Upcoming",
+      "past": "Past Sessions",
+      "markComplete": "Mark Complete",
+      "completeAndNotes": "Complete & Add Notes"
+    }
+  },
+  "availability": {
+    "title": "Weekly Availability",
+    "description": "Set the days and times you are available for sessions. Clients will see these slots when requesting a session.",
+    "addSlot": "Add Time Slot",
+    "noSlots": "No availability slots set.",
+    "noSlotsDesc": "Add your available times so clients can request sessions.",
+    "day": "Day",
+    "startTime": "Start Time",
+    "endTime": "End Time",
+    "active": "Active",
+    "inactive": "Inactive",
+    "remove": "Remove",
+    "days": {
+      "0": "Sunday",
+      "1": "Monday",
+      "2": "Tuesday",
+      "3": "Wednesday",
+      "4": "Thursday",
+      "5": "Friday",
+      "6": "Saturday"
+    },
+    "saving": "Saving…",
+    "saved": "Availability updated.",
+    "requests": {
+      "title": "Session Requests",
+      "noRequests": "No pending session requests.",
+      "from": "From {{name}}",
+      "proposed": "Proposed: {{time}}",
+      "note": "Note: {{note}}",
+      "confirm": "Confirm",
+      "decline": "Decline",
+      "confirmed": "Confirmed",
+      "declined": "Declined",
+      "pending": "Pending"
+    }
   },
   "engagement": {
     "title": "Engagement Score",
