@@ -51,11 +51,9 @@ export const GuidedTracksCard = memo(function GuidedTracksCard({ isPremium, reco
               </div>
             )}
 
-            <Link to="/tracks">
-              <Button variant="soft" className="w-full" disabled={hasRiskFlag}>
-                {t('tracks.viewAll')}
-              </Button>
-            </Link>
+            <Button variant="soft" className="w-full" disabled={hasRiskFlag} asChild>
+              <Link to="/tracks">{t('tracks.viewAll')}</Link>
+            </Button>
           </>
         ) : (
           <div className="text-center py-2">
