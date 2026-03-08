@@ -26,6 +26,8 @@ export { SessionPrepTab } from './SessionPrepTab';
 export { TherapistInsightDashboard } from './TherapistInsightDashboard';
 export { ClientDetailSheet } from './ClientDetailSheet';
 export { TherapistWorkspace } from './TherapistWorkspace';
+export { ProposeSessionDialog } from './ProposeSessionDialog';
+export { SessionSlotPicker } from './SessionSlotPicker';
 
 
 // Types

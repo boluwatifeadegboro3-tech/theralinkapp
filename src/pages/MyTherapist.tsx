@@ -284,6 +284,12 @@ export default function MyTherapist() {
           </CardContent>
         </Card>
 
+        {/* Pending session slot proposals from therapist */}
+        <SessionSlotPicker
+          therapistClientId={connection.connectionId}
+          therapistName={connection.therapistName}
+        />
+
         {/* Tabs: exercises + sessions + book */}
         <Tabs defaultValue="exercises">
           <TabsList className="w-full">
