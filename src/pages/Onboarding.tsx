@@ -185,7 +185,12 @@ export default function Onboarding() {
                 ))}
               </div>
 
-              <div className="flex items-start gap-3">
+              <div className="p-4 bg-primary/5 rounded-lg border border-primary/20 flex items-start gap-3 mb-4">
+                <Lock className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                <p className="text-sm text-muted-foreground">
+                  <span className="font-medium text-foreground">Your journal is completely private.</span> Only you can see your reflections and check-ins — unless you choose to share access with a therapist.
+                </p>
+              </div>
                 <Checkbox
                   id="eligibility"
                   checked={eligibilityConfirmed}
