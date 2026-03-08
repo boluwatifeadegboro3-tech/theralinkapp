@@ -164,11 +164,9 @@ export function UpcomingCircleSession() {
                   </Button>
                 </a>
               ) : (
-                <Link to="/circles">
-                  <Button size="sm" variant="soft" className="h-7 text-xs">
-                    View Circle
-                  </Button>
-                </Link>
+                <Button size="sm" variant="soft" className="h-7 text-xs" asChild>
+                  <Link to="/circles">View Circle</Link>
+                </Button>
               )}
             </div>
           </div>

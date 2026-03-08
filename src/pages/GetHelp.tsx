@@ -252,14 +252,14 @@ export default function GetHelp() {
                     {resource.description && (
                       <p className="text-sm text-muted-foreground mt-1">{resource.description}</p>
                     )}
-                    {resource.url && (
-                      <a href={resource.url} target="_blank" rel="noopener noreferrer" className="inline-block mt-3">
-                        <Button variant="soft" size="sm">
-                          <ExternalLink className="h-4 w-4" />
-                          {t('help:resources.visitWebsite', 'Visit Website')}
+                      {resource.url && (
+                        <Button variant="soft" size="sm" className="mt-3" asChild>
+                          <a href={resource.url} target="_blank" rel="noopener noreferrer">
+                            <ExternalLink className="h-4 w-4" />
+                            {t('help:resources.visitWebsite', 'Visit Website')}
+                          </a>
                         </Button>
-                      </a>
-                    )}
+                      )}
                   </CardContent>
                 </Card>
               ))}

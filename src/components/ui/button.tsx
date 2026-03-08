@@ -18,7 +18,7 @@ const buttonVariants = cva(
         hero: "bg-primary text-primary-foreground hover:bg-primary/90 shadow-md hover:shadow-lg",
         safety: "bg-destructive text-destructive-foreground hover:bg-destructive/90 shadow-md",
         success: "bg-success text-success-foreground hover:bg-success/90",
-        soft: "bg-accent text-accent-foreground hover:bg-accent/80",
+        soft: "bg-primary/10 text-primary hover:bg-primary/20 border-0",
       },
       size: {
         default: "h-10 px-4 py-2",

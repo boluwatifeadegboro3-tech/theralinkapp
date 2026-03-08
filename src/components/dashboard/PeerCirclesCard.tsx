@@ -40,12 +40,12 @@ export const PeerCirclesCard = memo(function PeerCirclesCard({ isPremium, hasRis
             <p className="text-sm text-muted-foreground mb-3">
               Join moderated peer support groups on topics like anxiety, burnout, and relationships.
             </p>
-            <Link to="/profile">
-              <Button variant="hero" size="sm">
+            <Button variant="hero" size="sm" asChild>
+              <Link to="/profile">
                 <Crown className="w-4 h-4 mr-2" />
                 Upgrade to Access
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           </div>
         )}
       </CardContent>

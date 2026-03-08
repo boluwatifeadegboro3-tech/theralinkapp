@@ -218,12 +218,12 @@ export function InlinePractice({
                 Practice Again
               </Button>
               {trackId && moduleId && (
-                <Link to={`/tracks?trackId=${trackId}&moduleId=${moduleId}`} className="flex-1">
-                  <Button variant="soft" size="sm" className="w-full">
+                <Button variant="soft" size="sm" className="flex-1" asChild>
+                  <Link to={`/tracks?trackId=${trackId}&moduleId=${moduleId}`}>
                     Go Deeper
                     <ArrowRight className="h-4 w-4 ml-1" />
-                  </Button>
-                </Link>
+                  </Link>
+                </Button>
               )}
             </div>
           </motion.div>

@@ -107,12 +107,12 @@ export function TodaysPractice() {
           </div>
 
           {/* Action button */}
-          <Link to={`/tracks?trackId=${practice.trackId}&moduleId=${practice.moduleId}`}>
-            <Button variant="soft" size="sm" className="w-full gap-2">
+          <Button variant="soft" size="sm" className="w-full gap-2" asChild>
+            <Link to={`/tracks?trackId=${practice.trackId}&moduleId=${practice.moduleId}`}>
               Try Now
               <ArrowRight className="h-4 w-4" />
-            </Button>
-          </Link>
+            </Link>
+          </Button>
         </div>
       </CardContent>
     </Card>
