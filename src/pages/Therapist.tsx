@@ -220,6 +220,17 @@ export default function Therapist() {
     const { data: skillsData } = await supabase.from('skill_library').select('id, name, category').eq('is_active', true).order('name');
     if (skillsData) setSkills(skillsData);
 
+    // Sessions this week
+    const weekStart = startOfWeek(new Date());
+    const weekEnd = endOfWeek(new Date());
+    const { count: sessionCount } = await supabase
+      .from('therapist_client_video_sessions' as any)
+      .select('id', { count: 'exact', head: true })
+      .eq('status', 'scheduled')
+      .gte('scheduled_for', weekStart.toISOString())
+      .lte('scheduled_for', weekEnd.toISOString());
+    setSessionsThisWeek(sessionCount ?? 0);
+
     setLoading(false);
   }, [user]);
 
