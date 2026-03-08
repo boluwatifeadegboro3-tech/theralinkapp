@@ -140,7 +140,9 @@ export default function Therapist() {
             .eq('client_id', client.client_user_id)
             .eq('therapist_id', user.id);
 
-          const clientProfile = profileData?.length ? { nickname: profileData[0].nickname } : { nickname: null };
+          const idx = enrichedClients.length; // position in roster (0-based)
+          const fallbackName = `Client ${idx + 1}`;
+          const clientProfile = profileData?.length ? { nickname: profileData[0].nickname || fallbackName } : { nickname: fallbackName };
           
           enrichedClients.push({
             ...client,
