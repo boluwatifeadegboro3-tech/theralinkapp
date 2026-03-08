@@ -69,8 +69,6 @@ export default function Auth() {
   const [errors, setErrors] = useState<{ email?: string; password?: string; confirmPassword?: string }>({});
   const [rememberMe, setRememberMe] = useState(true);
   
-  // Questionnaire responses (pre-filled from localStorage via /questionnaire flow)
-  const [questionnaireResponses, setQuestionnaireResponses] = useState<QuestionnaireResponses | null>(null);
   
   // Referral state
   const [referralCode, setReferralCode] = useState('');
