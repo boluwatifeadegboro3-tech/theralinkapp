@@ -56,7 +56,14 @@
     "customNamePlaceholder": "أدخل تسمية...",
     "selectClient": "اختر عميلاً",
     "saveNameError": "خطأ",
-    "saveNameErrorDesc": "تعذّر حفظ الاسم."
+    "saveNameErrorDesc": "تعذّر حفظ الاسم.",
+    "quickNote": "ملاحظة سريعة",
+    "quickNoteSave": "حفظ الملاحظة",
+    "quickNoteSaved": "تم حفظ الملاحظة",
+    "quickNotePlaceholder": "سجّل ملاحظة سريعة…",
+    "quickNoteTypeFollowUp": "متابعة",
+    "quickNoteTypeObservation": "ملاحظة",
+    "quickNoteTypeCheckIn": "فحص"
   },
   "invite": {
     "title": "دعوة عميل",
