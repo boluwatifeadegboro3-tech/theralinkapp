@@ -2,6 +2,7 @@ import { useEffect, useState, useCallback } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { startOfWeek, endOfWeek } from 'date-fns';
+import { computeEngagement } from '@/components/therapist/engagementUtils';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
@@ -175,16 +176,36 @@ export default function Therapist() {
             }
           }
 
+          // Engagement score inputs
+          const now = new Date();
+          const fourteenDaysAgo = new Date(now.getTime() - 14 * 24 * 60 * 60 * 1000);
+          const checkInCount14Days = checkInData
+            ? checkInData.filter(c => new Date(c.created_at) >= fourteenDaysAgo).length
+            : 0;
+          const daysSinceLastCheckIn = lastCheckIn
+            ? Math.floor((now.getTime() - new Date(lastCheckIn.created_at).getTime()) / (1000 * 60 * 60 * 24))
+            : null;
+          const totalAssignments = assignmentData?.length || 0;
+          const completedAssignments = assignmentData?.filter(a => a.status === 'completed').length || 0;
+          const { level: engagementLevel } = computeEngagement({
+            checkInCount14Days,
+            completedAssignments,
+            totalAssignments,
+            daysSinceLastCheckIn,
+          });
+
           return {
             ...client,
             profile: clientProfile,
             lastCheckIn,
             moodTrend,
             hasRiskFlag: flagData && flagData.some(f => !f.resolved),
-            assignmentCount: assignmentData?.length || 0,
+            assignmentCount: totalAssignments,
             pendingAssignments: assignmentData?.filter(a => a.status !== 'completed').length || 0,
             therapistClientId: client.id,
             unreadMessages: unreadByClientId[client.id] || 0,
+            checkInCount14Days,
+            engagementLevel,
           };
         })
       )).filter(Boolean) as Client[];

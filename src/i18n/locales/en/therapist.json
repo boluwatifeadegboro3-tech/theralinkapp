@@ -73,7 +73,11 @@
     "quickNotePlaceholder": "Jot a quick observation…",
     "quickNoteTypeFollowUp": "Follow-up",
     "quickNoteTypeObservation": "Observation",
-    "quickNoteTypeCheckIn": "Check-in"
+    "quickNoteTypeCheckIn": "Check-in",
+    "engagementTitle": "Engagement score",
+    "engagementHigh": "High",
+    "engagementMedium": "Medium",
+    "engagementLow": "Low"
   },
   "clientDetail": {
     "openWorkspace": "Workspace"

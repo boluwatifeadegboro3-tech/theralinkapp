@@ -28,6 +28,7 @@ import { formatDistanceToNow, format } from 'date-fns';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import type { Client } from './types';
+import type { EngagementLevel } from './engagementUtils';
 
 type QuickNoteType = 'follow-up' | 'check-in' | 'observation';
 
@@ -75,6 +76,13 @@ export const ClientCard = memo(function ClientCard({
     : null;
 
   const hasHighRisk = client.hasRiskFlag;
+
+  const engagementLevel = client.engagementLevel as EngagementLevel | undefined;
+  const engagementConfig: Record<EngagementLevel, { label: string; className: string }> = {
+    high:   { label: t('clients.engagementHigh'),   className: 'bg-[hsl(142_70%_45%/0.12)] text-[hsl(142_70%_30%)] border-[hsl(142_70%_45%/0.3)] dark:text-[hsl(142_60%_55%)]' },
+    medium: { label: t('clients.engagementMedium'), className: 'bg-[hsl(38_92%_50%/0.12)] text-[hsl(38_70%_35%)] border-[hsl(38_92%_50%/0.3)] dark:text-[hsl(38_80%_60%)]' },
+    low:    { label: t('clients.engagementLow'),    className: 'bg-[hsl(var(--destructive)/0.08)] text-[hsl(var(--destructive))] border-[hsl(var(--destructive)/0.25)]' },
+  };
 
   const startEditing = () => {
     setNameInput(clientName);
@@ -212,6 +220,14 @@ export const ClientCard = memo(function ClientCard({
                   )}
                   {hasHighRisk && (
                     <Badge variant="destructive" className="text-[10px] px-1.5 py-0 shrink-0">{t('clients.riskFlag')}</Badge>
+                  )}
+                  {engagementLevel && client.status === 'active' && (
+                    <span
+                      className={`inline-flex items-center text-[10px] font-semibold px-1.5 py-0 rounded-full border shrink-0 ${engagementConfig[engagementLevel].className}`}
+                      title={t('clients.engagementTitle')}
+                    >
+                      {engagementConfig[engagementLevel].label}
+                    </span>
                   )}
                 </div>
                 <div className="flex items-center flex-wrap gap-x-3 gap-y-0.5 text-xs text-muted-foreground mt-0.5">

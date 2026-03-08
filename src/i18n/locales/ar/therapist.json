@@ -63,7 +63,11 @@
     "quickNotePlaceholder": "سجّل ملاحظة سريعة…",
     "quickNoteTypeFollowUp": "متابعة",
     "quickNoteTypeObservation": "ملاحظة",
-    "quickNoteTypeCheckIn": "فحص"
+    "quickNoteTypeCheckIn": "فحص",
+    "engagementTitle": "درجة التفاعل",
+    "engagementHigh": "مرتفع",
+    "engagementMedium": "متوسط",
+    "engagementLow": "منخفض"
   },
   "invite": {
     "title": "دعوة عميل",
