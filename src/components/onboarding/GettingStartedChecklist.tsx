@@ -57,7 +57,8 @@ export function GettingStartedChecklist() {
 
   const handleDismissModal = () => {
     setShowModal(false);
-    setShowPill(true);
+    // Delay pill appearance so modal exit animation completes cleanly
+    setTimeout(() => setShowPill(true), 300);
   };
 
   const handleDismissPill = () => {
