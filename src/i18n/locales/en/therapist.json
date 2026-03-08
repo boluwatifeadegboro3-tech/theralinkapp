@@ -27,7 +27,10 @@
     "completedCount": "{{count}} completed",
     "activeTasksAssigned": "Active tasks assigned",
     "riskFlagsDetected": "Risk flags detected",
-    "allClientsStable": "All clients stable"
+    "allClientsStable": "All clients stable",
+    "unreadMessages": "Unread Messages",
+    "awaitingReply": "Awaiting your reply",
+    "allCaughtUp": "All caught up"
   },
   "clients": {
     "title": "My Clients",
@@ -58,7 +61,11 @@
     "filterStable": "Stable",
     "filtered": "Filtered",
     "noSearchResults": "No clients match your search or filter.",
-    "noClientsHint": "Invite your first client to get started with the therapist portal."
+    "noClientsHint": "Invite your first client to get started with the therapist portal.",
+    "checkedIn": "Checked in {{time}}"
+  },
+  "clientDetail": {
+    "openWorkspace": "Workspace"
   },
   "invite": {
     "title": "Invite Client",
@@ -68,7 +75,12 @@
     "sent": "Invitation Sent",
     "pending": "Pending",
     "accepted": "Accepted",
-    "expired": "Expired"
+    "expired": "Expired",
+    "cancelled": "Invitation cancelled",
+    "cancelFailed": "Failed to cancel invitation",
+    "cancelInvitation": "Cancel invitation",
+    "invitedOn": "Invited {{date}}",
+    "pendingClient": "Pending Client"
   },
   "assignments": {
     "title": "Client Assignments",
@@ -90,13 +102,55 @@
   "sessionNotes": {
     "title": "Session Notes",
     "new": "New Note",
-    "type": "Note Type",
+    "newTitle": "New Session Notes",
+    "type": "Session Type",
     "initial": "Initial Session",
     "followUp": "Follow-up",
-    "crisis": "Crisis Intervention",
-    "content": "Notes",
-    "save": "Save Notes",
-    "history": "Note History"
+    "crisis": "Crisis Session",
+    "checkIn": "Brief Check-in",
+    "review": "Progress Review",
+    "sessionDate": "Session Date",
+    "pickDate": "Pick a date",
+    "content": "Session Notes",
+    "notesPlaceholder": "Document key observations, client's state, topics discussed, interventions used…",
+    "keyThemes": "Key Themes",
+    "actionItems": "Action Items for Client",
+    "actionItemPlaceholder": "Add action item…",
+    "nextFocus": "Next Session Focus",
+    "nextFocusPlaceholder": "What to prioritize in the next session…",
+    "save": "Save Session Notes",
+    "saving": "Saving…",
+    "saved": "Session notes saved!",
+    "saveFailed": "Failed to save session notes",
+    "errorEmpty": "Please add session notes",
+    "historyTitle": "Session Notes History",
+    "noNotes": "No session notes yet. Add your first notes above.",
+    "notesCount": "notes",
+    "more": "more",
+    "deleteNote": "Delete note",
+    "noteDeleted": "Note deleted",
+    "deleteNoteFailed": "Failed to delete note",
+    "deleteConfirmTitle": "Delete Session Note?",
+    "deleteConfirmDesc": "This cannot be undone. The session note will be permanently removed.",
+    "deleteConfirmBtn": "Delete",
+    "deleting": "Deleting…",
+    "history": "Note History",
+    "themes": {
+      "anxiety": "Anxiety",
+      "depression": "Depression",
+      "stress": "Stress",
+      "relationships": "Relationships",
+      "selfWorth": "Self-worth",
+      "copingSkills": "Coping skills",
+      "progress": "Progress",
+      "setback": "Setback",
+      "insight": "Insight",
+      "goalSetting": "Goal-setting",
+      "boundaryWork": "Boundary work",
+      "mindfulness": "Mindfulness",
+      "sleepIssues": "Sleep issues",
+      "workStress": "Work stress"
+    }
   },
   "sessionPrep": {
     "title": "AI Session Prep",
@@ -137,7 +191,11 @@
     "mood": "Mood",
     "stress": "Stress",
     "generateReport": "Monthly Report",
-    "generatingReport": "Generating…"
+    "generatingReport": "Generating…",
+    "reportExported": "Report exported",
+    "reportExportedDesc": "Monthly progress report downloaded.",
+    "exportFailed": "Export failed",
+    "exportFailedDesc": "Could not generate report."
   },
   "workspace": {
     "title": "Private Workspace",
@@ -146,6 +204,10 @@
     "saving": "Saving…",
     "exportPDF": "Export PDF",
     "exporting": "Exporting…",
+    "pdfExported": "PDF exported",
+    "pdfExportedDesc": "Summary for {{name}} downloaded.",
+    "exportFailed": "Export failed",
+    "exportFailedDesc": "Could not generate PDF.",
     "tabs": {
       "notes": "Session Notes",
       "goals": "Treatment Goals",
@@ -163,7 +225,8 @@
     "milestones": {
       "title": "Therapy Milestones",
       "placeholder": "Record a milestone achieved...",
-      "noMilestones": "No milestones recorded yet."
+      "noMilestones": "No milestones recorded yet.",
+      "delete": "Delete milestone"
     },
     "observations": {
       "title": "Clinical Observations",
@@ -218,6 +281,48 @@
       "declined": "Declined",
       "pending": "Pending"
     }
+  },
+  "moderation": {
+    "loading": "Loading moderation assignments…",
+    "noAssignmentsTitle": "No Circle Assignments",
+    "noAssignmentsDesc": "You haven't been assigned to moderate any peer support circles yet. Contact the admin if you're interested in becoming a paid moderator.",
+    "myCircles": "My Circles",
+    "myCirclesDesc": "Peer support circles you're assigned to moderate.",
+    "unknownCircle": "Unknown Circle",
+    "perSession": "session",
+    "joinMeeting": "Join Meeting",
+    "logSession": "Log Session",
+    "sessionHistory": "Session History",
+    "sessionHistoryDesc": "Sessions you've logged and their payment status.",
+    "noSessionsLogged": "No sessions logged yet. Log your first session after moderating a circle.",
+    "circleSession": "Circle Session",
+    "min": "min",
+    "attendees": "attendees",
+    "statusPending": "Pending Review",
+    "statusApproved": "Approved",
+    "statusPaid": "Paid",
+    "statusRejected": "Rejected",
+    "earningsPending": "pending",
+    "earningsApproved": "approved",
+    "earningsPaid": "paid",
+    "totalEarned": "Total Earned",
+    "logDialogTitle": "Log Moderation Session",
+    "logDialogDesc": "Record details of your completed session for {{circle}}.",
+    "sessionDate": "Session Date",
+    "duration": "Duration (minutes)",
+    "minutes": "minutes",
+    "attendeesLabel": "Number of Attendees (optional)",
+    "attendeesPlaceholder": "How many participants?",
+    "sessionNotesLabel": "Session Notes (optional)",
+    "sessionNotesPlaceholder": "Any notes about the session…",
+    "rateForSession": "Rate for this session:",
+    "submitting": "Submitting…",
+    "submitApproval": "Submit for Approval",
+    "sessionLogged": "Session logged",
+    "scheduleNotSet": "Schedule not set",
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "at": "at"
   },
   "engagement": {
     "title": "Engagement Score",

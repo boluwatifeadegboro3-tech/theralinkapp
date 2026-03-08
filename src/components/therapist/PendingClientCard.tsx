@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Mail, X } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -14,6 +15,7 @@ interface PendingClientCardProps {
 }
 
 export function PendingClientCard({ client, onCancelled }: PendingClientCardProps) {
+  const { t } = useTranslation('therapist');
   const [cancelling, setCancelling] = useState(false);
 
   const handleCancel = async () => {
@@ -24,16 +26,16 @@ export function PendingClientCard({ client, onCancelled }: PendingClientCardProp
         .update({ status: 'ended' })
         .eq('id', client.id);
       if (error) throw error;
-      toast.success('Invitation cancelled');
+      toast.success(t('invite.cancelled'));
       onCancelled?.();
     } catch {
-      toast.error('Failed to cancel invitation');
+      toast.error(t('invite.cancelFailed'));
     } finally {
       setCancelling(false);
     }
   };
 
-  const displayName = client.profile?.nickname || 'Pending Client';
+  const displayName = client.profile?.nickname || t('invite.pendingClient');
 
   return (
     <Card className="bg-muted/30">
@@ -46,19 +48,19 @@ export function PendingClientCard({ client, onCancelled }: PendingClientCardProp
             <div className="min-w-0">
               <p className="font-medium truncate">{displayName}</p>
               <p className="text-sm text-muted-foreground">
-                Invited {format(new Date(client.invited_at), 'MMM d, yyyy')}
+                {t('invite.invitedOn', { date: format(new Date(client.invited_at), 'MMM d, yyyy') })}
               </p>
             </div>
           </div>
           <div className="flex items-center gap-2 shrink-0">
-            <Badge variant="secondary">Pending</Badge>
+            <Badge variant="secondary">{t('invite.pending')}</Badge>
             <Button
               size="sm"
               variant="ghost"
               className="h-7 w-7 p-0 text-muted-foreground hover:text-destructive"
               disabled={cancelling}
               onClick={handleCancel}
-              title="Cancel invitation"
+              title={t('invite.cancelInvitation')}
             >
               <X className="h-4 w-4" />
             </Button>

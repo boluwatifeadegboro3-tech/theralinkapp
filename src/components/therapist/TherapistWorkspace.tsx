@@ -156,6 +156,15 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
     setNewMilestone('');
   };
 
+  const deleteMilestone = (index: number) => {
+    const updated: WorkspaceData = {
+      ...workspace,
+      milestones: workspace.milestones.filter((_, i) => i !== index),
+    };
+    setWorkspace(updated);
+    saveWorkspace(updated);
+  };
+
   const saveObservations = async () => {
     await saveWorkspace(workspace);
     toast({ title: t('workspace.observations.saved') });
@@ -191,9 +200,9 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
         sessionNotes: ((notesData as unknown) as SessionNote[]) || [],
       });
 
-      toast({ title: 'PDF exported', description: `Summary for ${clientName} downloaded.` });
+      toast({ title: t('workspace.pdfExported'), description: t('workspace.pdfExportedDesc', { name: clientName }) });
     } catch {
-      toast({ title: 'Export failed', description: 'Could not generate PDF.', variant: 'destructive' });
+      toast({ title: t('workspace.exportFailed'), description: t('workspace.exportFailedDesc'), variant: 'destructive' });
     } finally {
       setExporting(false);
     }
@@ -377,9 +386,16 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
               ) : (
                 <div className="space-y-1.5">
                   {workspace.milestones.map((m, i) => (
-                    <div key={i} className="flex items-start gap-2 text-sm text-foreground">
+                    <div key={i} className="group flex items-start gap-2 text-sm text-foreground p-2 rounded-lg hover:bg-muted/50 transition-colors">
                       <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
-                      {m}
+                      <span className="flex-1">{m}</span>
+                      <button
+                        onClick={() => deleteMilestone(i)}
+                        className="opacity-0 group-hover:opacity-100 text-muted-foreground hover:text-destructive transition-all shrink-0"
+                        title={t('workspace.milestones.delete')}
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </button>
                     </div>
                   ))}
                 </div>

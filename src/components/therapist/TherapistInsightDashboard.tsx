@@ -125,9 +125,9 @@ export function TherapistInsightDashboard({ activeClients }: InsightDashboardPro
         sessionCount: sessionCount || 0,
       });
 
-      toast({ title: 'Report exported', description: `Monthly progress report downloaded.` });
+      toast({ title: t('insights.reportExported'), description: t('insights.reportExportedDesc') });
     } catch {
-      toast({ title: 'Export failed', description: 'Could not generate report.', variant: 'destructive' });
+      toast({ title: t('insights.exportFailed'), description: t('insights.exportFailedDesc'), variant: 'destructive' });
     } finally {
       setExporting(false);
     }

@@ -27,7 +27,10 @@
     "completedCount": "{{count}} completadas",
     "activeTasksAssigned": "Tareas activas asignadas",
     "riskFlagsDetected": "Alertas de riesgo detectadas",
-    "allClientsStable": "Todos los clientes estables"
+    "allClientsStable": "Todos los clientes estables",
+    "unreadMessages": "Mensajes No Leídos",
+    "awaitingReply": "Esperando su respuesta",
+    "allCaughtUp": "Todo al día"
   },
   "clients": {
     "title": "Mis Clientes",
@@ -58,7 +61,11 @@
     "filterStable": "Estable",
     "filtered": "Filtrado",
     "noSearchResults": "Ningún cliente coincide con su búsqueda o filtro.",
-    "noClientsHint": "Invite a su primer cliente para comenzar con el portal."
+    "noClientsHint": "Invite a su primer cliente para comenzar con el portal.",
+    "checkedIn": "Check-in {{time}}"
+  },
+  "clientDetail": {
+    "openWorkspace": "Espacio de Trabajo"
   },
   "invite": {
     "title": "Invitar Cliente",
@@ -68,7 +75,12 @@
     "sent": "Invitación Enviada",
     "pending": "Pendiente",
     "accepted": "Aceptada",
-    "expired": "Expirada"
+    "expired": "Expirada",
+    "cancelled": "Invitación cancelada",
+    "cancelFailed": "Error al cancelar la invitación",
+    "cancelInvitation": "Cancelar invitación",
+    "invitedOn": "Invitado el {{date}}",
+    "pendingClient": "Cliente Pendiente"
   },
   "assignments": {
     "title": "Tareas del Cliente",
@@ -90,13 +102,55 @@
   "sessionNotes": {
     "title": "Notas de Sesión",
     "new": "Nueva Nota",
-    "type": "Tipo de Nota",
+    "newTitle": "Nuevas Notas de Sesión",
+    "type": "Tipo de Sesión",
     "initial": "Sesión Inicial",
     "followUp": "Seguimiento",
-    "crisis": "Intervención de Crisis",
-    "content": "Notas",
-    "save": "Guardar Notas",
-    "history": "Historial de Notas"
+    "crisis": "Sesión de Crisis",
+    "checkIn": "Check-in Breve",
+    "review": "Revisión de Progreso",
+    "sessionDate": "Fecha de Sesión",
+    "pickDate": "Seleccionar fecha",
+    "content": "Notas de Sesión",
+    "notesPlaceholder": "Documente observaciones clave, estado del cliente, temas tratados, intervenciones usadas…",
+    "keyThemes": "Temas Clave",
+    "actionItems": "Elementos de Acción para el Cliente",
+    "actionItemPlaceholder": "Agregar elemento de acción…",
+    "nextFocus": "Enfoque para la Próxima Sesión",
+    "nextFocusPlaceholder": "Qué priorizar en la próxima sesión…",
+    "save": "Guardar Notas de Sesión",
+    "saving": "Guardando…",
+    "saved": "¡Notas de sesión guardadas!",
+    "saveFailed": "Error al guardar las notas",
+    "errorEmpty": "Por favor añada notas de sesión",
+    "historyTitle": "Historial de Notas de Sesión",
+    "noNotes": "Sin notas de sesión aún. Añada las primeras notas arriba.",
+    "notesCount": "notas",
+    "more": "más",
+    "deleteNote": "Eliminar nota",
+    "noteDeleted": "Nota eliminada",
+    "deleteNoteFailed": "Error al eliminar la nota",
+    "deleteConfirmTitle": "¿Eliminar Nota de Sesión?",
+    "deleteConfirmDesc": "Esta acción no se puede deshacer. La nota de sesión se eliminará permanentemente.",
+    "deleteConfirmBtn": "Eliminar",
+    "deleting": "Eliminando…",
+    "history": "Historial de Notas",
+    "themes": {
+      "anxiety": "Ansiedad",
+      "depression": "Depresión",
+      "stress": "Estrés",
+      "relationships": "Relaciones",
+      "selfWorth": "Autoestima",
+      "copingSkills": "Habilidades de afrontamiento",
+      "progress": "Progreso",
+      "setback": "Retroceso",
+      "insight": "Percepción",
+      "goalSetting": "Establecimiento de metas",
+      "boundaryWork": "Trabajo de límites",
+      "mindfulness": "Atención plena",
+      "sleepIssues": "Problemas de sueño",
+      "workStress": "Estrés laboral"
+    }
   },
   "sessionPrep": {
     "title": "Prep. de Sesión con IA",
@@ -137,7 +191,11 @@
     "mood": "Ánimo",
     "stress": "Estrés",
     "generateReport": "Informe Mensual",
-    "generatingReport": "Generando…"
+    "generatingReport": "Generando…",
+    "reportExported": "Informe exportado",
+    "reportExportedDesc": "Informe de progreso mensual descargado.",
+    "exportFailed": "Error de exportación",
+    "exportFailedDesc": "No se pudo generar el informe."
   },
   "workspace": {
     "title": "Espacio de Trabajo Privado",
@@ -146,6 +204,10 @@
     "saving": "Guardando…",
     "exportPDF": "Exportar PDF",
     "exporting": "Exportando…",
+    "pdfExported": "PDF exportado",
+    "pdfExportedDesc": "Resumen para {{name}} descargado.",
+    "exportFailed": "Error de exportación",
+    "exportFailedDesc": "No se pudo generar el PDF.",
     "tabs": {
       "notes": "Notas de Sesión",
       "goals": "Objetivos de Tratamiento",
@@ -163,7 +225,8 @@
     "milestones": {
       "title": "Hitos de Terapia",
       "placeholder": "Registrar un hito...",
-      "noMilestones": "Sin hitos registrados."
+      "noMilestones": "Sin hitos registrados.",
+      "delete": "Eliminar hito"
     },
     "observations": {
       "title": "Observaciones Clínicas",
@@ -218,6 +281,48 @@
       "declined": "Rechazado",
       "pending": "Pendiente"
     }
+  },
+  "moderation": {
+    "loading": "Cargando asignaciones de moderación…",
+    "noAssignmentsTitle": "Sin Asignaciones de Círculo",
+    "noAssignmentsDesc": "Aún no ha sido asignado para moderar ningún círculo de apoyo entre pares. Contacte al administrador si le interesa convertirse en moderador remunerado.",
+    "myCircles": "Mis Círculos",
+    "myCirclesDesc": "Círculos de apoyo entre pares que usted modera.",
+    "unknownCircle": "Círculo Desconocido",
+    "perSession": "sesión",
+    "joinMeeting": "Unirse a la Reunión",
+    "logSession": "Registrar Sesión",
+    "sessionHistory": "Historial de Sesiones",
+    "sessionHistoryDesc": "Sesiones registradas y su estado de pago.",
+    "noSessionsLogged": "Sin sesiones registradas. Registre su primera sesión después de moderar un círculo.",
+    "circleSession": "Sesión de Círculo",
+    "min": "min",
+    "attendees": "asistentes",
+    "statusPending": "En Revisión",
+    "statusApproved": "Aprobada",
+    "statusPaid": "Pagada",
+    "statusRejected": "Rechazada",
+    "earningsPending": "pendiente",
+    "earningsApproved": "aprobada",
+    "earningsPaid": "pagada",
+    "totalEarned": "Total Ganado",
+    "logDialogTitle": "Registrar Sesión de Moderación",
+    "logDialogDesc": "Registre los detalles de su sesión completada para {{circle}}.",
+    "sessionDate": "Fecha de Sesión",
+    "duration": "Duración (minutos)",
+    "minutes": "minutos",
+    "attendeesLabel": "Número de Asistentes (opcional)",
+    "attendeesPlaceholder": "¿Cuántos participantes?",
+    "sessionNotesLabel": "Notas de Sesión (opcional)",
+    "sessionNotesPlaceholder": "Cualquier nota sobre la sesión…",
+    "rateForSession": "Tarifa para esta sesión:",
+    "submitting": "Enviando…",
+    "submitApproval": "Enviar para Aprobación",
+    "sessionLogged": "Sesión registrada",
+    "scheduleNotSet": "Horario no definido",
+    "today": "Hoy",
+    "tomorrow": "Mañana",
+    "at": "a las"
   },
   "engagement": {
     "title": "Puntuación de Compromiso",

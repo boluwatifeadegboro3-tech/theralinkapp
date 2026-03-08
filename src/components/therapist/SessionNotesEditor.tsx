@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { FileText, Plus, Tag, ListTodo, Target, Save, CalendarIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -19,21 +20,34 @@ interface SessionNotesEditorProps {
   onSave?: () => void;
 }
 
-const SESSION_TYPES = [
-  { value: 'initial', label: 'Initial Session' },
-  { value: 'follow-up', label: 'Follow-up' },
-  { value: 'crisis', label: 'Crisis Session' },
-  { value: 'check-in', label: 'Brief Check-in' },
-  { value: 'review', label: 'Progress Review' },
-];
-
-const QUICK_THEMES = [
-  'Anxiety', 'Depression', 'Stress', 'Relationships', 'Self-worth',
-  'Coping skills', 'Progress', 'Setback', 'Insight', 'Goal-setting',
-  'Boundary work', 'Mindfulness', 'Sleep issues', 'Work stress',
-];
-
 export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNotesEditorProps) => {
+  const { t } = useTranslation('therapist');
+
+  const SESSION_TYPES = [
+    { value: 'initial', label: t('sessionNotes.initial') },
+    { value: 'follow-up', label: t('sessionNotes.followUp') },
+    { value: 'crisis', label: t('sessionNotes.crisis') },
+    { value: 'check-in', label: t('sessionNotes.checkIn') },
+    { value: 'review', label: t('sessionNotes.review') },
+  ];
+
+  const QUICK_THEMES = [
+    t('sessionNotes.themes.anxiety'),
+    t('sessionNotes.themes.depression'),
+    t('sessionNotes.themes.stress'),
+    t('sessionNotes.themes.relationships'),
+    t('sessionNotes.themes.selfWorth'),
+    t('sessionNotes.themes.copingSkills'),
+    t('sessionNotes.themes.progress'),
+    t('sessionNotes.themes.setback'),
+    t('sessionNotes.themes.insight'),
+    t('sessionNotes.themes.goalSetting'),
+    t('sessionNotes.themes.boundaryWork'),
+    t('sessionNotes.themes.mindfulness'),
+    t('sessionNotes.themes.sleepIssues'),
+    t('sessionNotes.themes.workStress'),
+  ];
+
   const [sessionType, setSessionType] = useState('follow-up');
   const [sessionDate, setSessionDate] = useState<Date>(new Date());
   const [datePickerOpen, setDatePickerOpen] = useState(false);
@@ -65,7 +79,7 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
 
   const handleSave = async () => {
     if (!noteContent.trim()) {
-      toast.error('Please add session notes');
+      toast.error(t('sessionNotes.errorEmpty'));
       return;
     }
 
@@ -86,7 +100,7 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
 
       if (error) throw error;
 
-      toast.success('Session notes saved!');
+      toast.success(t('sessionNotes.saved'));
       setNoteContent('');
       setThemes([]);
       setActionItems([]);
@@ -96,7 +110,7 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
       onSave?.();
     } catch (error) {
       console.error('Error saving session notes:', error);
-      toast.error('Failed to save session notes');
+      toast.error(t('sessionNotes.saveFailed'));
     } finally {
       setSaving(false);
     }
@@ -107,14 +121,14 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
       <CardHeader className="pb-4">
         <CardTitle className="flex items-center gap-2 text-lg">
           <FileText className="h-5 w-5 text-primary" />
-          New Session Notes
+          {t('sessionNotes.newTitle')}
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-6">
         {/* Session Type + Date row */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="space-y-2">
-            <label className="text-sm font-medium">Session Type</label>
+            <label className="text-sm font-medium">{t('sessionNotes.type')}</label>
             <Select value={sessionType} onValueChange={setSessionType}>
               <SelectTrigger>
                 <SelectValue />
@@ -132,7 +146,7 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
           <div className="space-y-2">
             <label className="text-sm font-medium flex items-center gap-2">
               <CalendarIcon className="h-4 w-4" />
-              Session Date
+              {t('sessionNotes.sessionDate')}
             </label>
             <Popover open={datePickerOpen} onOpenChange={setDatePickerOpen}>
               <PopoverTrigger asChild>
@@ -144,7 +158,7 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
                   )}
                 >
                   <CalendarIcon className="mr-2 h-4 w-4 opacity-50" />
-                  {sessionDate ? format(sessionDate, 'PPP') : 'Pick a date'}
+                  {sessionDate ? format(sessionDate, 'PPP') : t('sessionNotes.pickDate')}
                 </Button>
               </PopoverTrigger>
               <PopoverContent className="w-auto p-0" align="start">
@@ -168,9 +182,9 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
 
         {/* Notes */}
         <div className="space-y-2">
-          <label className="text-sm font-medium">Session Notes</label>
+          <label className="text-sm font-medium">{t('sessionNotes.content')}</label>
           <Textarea
-            placeholder="Document key observations, client's state, topics discussed, interventions used..."
+            placeholder={t('sessionNotes.notesPlaceholder')}
             value={noteContent}
             onChange={(e) => setNoteContent(e.target.value)}
             rows={6}
@@ -182,7 +196,7 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
         <div className="space-y-2">
           <label className="text-sm font-medium flex items-center gap-2">
             <Tag className="h-4 w-4" />
-            Key Themes
+            {t('sessionNotes.keyThemes')}
           </label>
           <div className="flex flex-wrap gap-2">
             {QUICK_THEMES.map(theme => (
@@ -202,11 +216,11 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
         <div className="space-y-2">
           <label className="text-sm font-medium flex items-center gap-2">
             <ListTodo className="h-4 w-4" />
-            Action Items for Client
+            {t('sessionNotes.actionItems')}
           </label>
           <div className="flex gap-2">
             <Input
-              placeholder="Add action item..."
+              placeholder={t('sessionNotes.actionItemPlaceholder')}
               value={newActionItem}
               onChange={(e) => setNewActionItem(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && addActionItem()}
@@ -241,10 +255,10 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
         <div className="space-y-2">
           <label className="text-sm font-medium flex items-center gap-2">
             <Target className="h-4 w-4" />
-            Next Session Focus
+            {t('sessionNotes.nextFocus')}
           </label>
           <Input
-            placeholder="What to prioritize in the next session..."
+            placeholder={t('sessionNotes.nextFocusPlaceholder')}
             value={nextFocus}
             onChange={(e) => setNextFocus(e.target.value)}
           />
@@ -253,7 +267,7 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
         {/* Save Button */}
         <Button onClick={handleSave} disabled={saving} className="w-full">
           <Save className="h-4 w-4 mr-2" />
-          {saving ? 'Saving...' : 'Save Session Notes'}
+          {saving ? t('sessionNotes.saving') : t('sessionNotes.save')}
         </Button>
       </CardContent>
     </Card>

@@ -180,14 +180,14 @@ export const ClientCard = memo(function ClientCard({
                       {client.moodTrend === 'up' && <TrendingUp className="h-3 w-3 text-[hsl(var(--success,142_70%_45%))]" />}
                       {client.moodTrend === 'down' && <TrendingDown className="h-3 w-3 text-destructive" />}
                       {client.moodTrend === 'stable' && <Minus className="h-3 w-3" />}
-                      Mood {client.lastCheckIn.mood_int}/10
+                      {t('insights.mood')} {client.lastCheckIn.mood_int}/10
                     </span>
                   )}
                   {client.pendingAssignments !== undefined && client.pendingAssignments > 0 && (
-                    <span>{client.pendingAssignments} pending</span>
+                    <span>{client.pendingAssignments} {t('assignments.pending')}</span>
                   )}
                   {lastCheckInRelative && (
-                    <span className="hidden sm:inline">Checked in {lastCheckInRelative}</span>
+                    <span className="hidden sm:inline">{t('clients.checkedIn', { time: lastCheckInRelative })}</span>
                   )}
                 </div>
               </div>

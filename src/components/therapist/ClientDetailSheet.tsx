@@ -1,14 +1,16 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { format, formatDistanceToNow } from 'date-fns';
+import { useNavigate } from 'react-router-dom';
 import {
   Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription,
 } from '@/components/ui/sheet';
 import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { TrendingUp, TrendingDown, Minus, AlertTriangle, Activity, ClipboardList, FileText, Calendar } from 'lucide-react';
+import { TrendingUp, TrendingDown, Minus, AlertTriangle, Activity, ClipboardList, FileText, Calendar, MessageCircle, Brain, ClipboardEdit } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import type { Client } from './types';
@@ -52,6 +54,7 @@ interface ClientDetailSheetProps {
 export function ClientDetailSheet({ client, open, onOpenChange }: ClientDetailSheetProps) {
   const { user } = useAuth();
   const { t } = useTranslation('therapist');
+  const navigate = useNavigate();
   const [checkIns, setCheckIns] = useState<CheckIn[]>([]);
   const [assignments, setAssignments] = useState<Assignment[]>([]);
   const [notes, setNotes] = useState<SessionNote[]>([]);
@@ -139,6 +142,45 @@ export function ClientDetailSheet({ client, open, onOpenChange }: ClientDetailSh
               {t('clients.riskFlag')}
             </Badge>
           )}
+          {/* Quick action bar */}
+          <div className="flex items-center gap-2 mt-3 pt-3 border-t border-border">
+            <Button
+              size="sm"
+              variant="outline"
+              className="flex-1 gap-1.5 text-xs h-8"
+              onClick={() => {
+                onOpenChange(false);
+                navigate(`/therapist?tab=clients&chat=${client.therapistClientId}`);
+              }}
+            >
+              <MessageCircle className="h-3.5 w-3.5" />
+              {t('clients.chat')}
+            </Button>
+            <Button
+              size="sm"
+              variant="outline"
+              className="flex-1 gap-1.5 text-xs h-8"
+              onClick={() => {
+                onOpenChange(false);
+                navigate(`/therapist?tab=sessionPrep&client=${client.client_user_id}`);
+              }}
+            >
+              <Brain className="h-3.5 w-3.5" />
+              {t('clients.prep')}
+            </Button>
+            <Button
+              size="sm"
+              variant="outline"
+              className="flex-1 gap-1.5 text-xs h-8"
+              onClick={() => {
+                onOpenChange(false);
+                navigate(`/therapist?tab=workspace&client=${client.client_user_id}`);
+              }}
+            >
+              <ClipboardEdit className="h-3.5 w-3.5" />
+              {t('clientDetail.openWorkspace')}
+            </Button>
+          </div>
         </SheetHeader>
 
         <ScrollArea className="flex-1 px-6 py-4">
