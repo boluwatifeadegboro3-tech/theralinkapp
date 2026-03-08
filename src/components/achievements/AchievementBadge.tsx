@@ -61,7 +61,7 @@ export const AchievementBadge = memo(forwardRef<HTMLDivElement, AchievementBadge
   };
 
   return (
-    <div className="flex flex-col items-center text-center gap-2">
+    <div ref={ref} className="flex flex-col items-center text-center gap-2">
       <div
         className={cn(
           'rounded-full flex items-center justify-center transition-all',
@@ -93,4 +93,4 @@ export const AchievementBadge = memo(forwardRef<HTMLDivElement, AchievementBadge
       </div>
     </div>
   );
-});
+}));
