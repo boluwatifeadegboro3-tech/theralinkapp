@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -11,9 +12,10 @@ import { SessionNotesEditor } from './SessionNotesEditor';
 import { SessionNotesHistory } from './SessionNotesHistory';
 import { VideoSessionCard, ScheduleVideoModal } from '@/components/communication';
 import { useVideoSessions } from '@/hooks/useVideoSessions';
+import { TherapistAvailabilityManager } from './TherapistAvailabilityManager';
 import {
   ClipboardList, Plus, CheckCircle2, Circle, Trash2,
-  Target, BookOpen, Notebook, Video, Download, CalendarPlus, Loader2, Pencil
+  Target, BookOpen, Notebook, Video, Download, CalendarPlus, Loader2, Pencil, CalendarClock
 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { exportWorkspacePDF } from '@/lib/exportPDF';
@@ -47,6 +49,7 @@ interface TherapistWorkspaceProps {
 export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
   const { user } = useAuth();
   const { toast } = useToast();
+  const { t } = useTranslation('therapist');
   const [selectedClientId, setSelectedClientId] = useState<string>(activeClients[0]?.client_user_id || '');
   const [selectedTCId, setSelectedTCId] = useState<string>(activeClients[0]?.therapistClientId || '');
   const [workspace, setWorkspace] = useState<WorkspaceData>({ goals: [], milestones: [], observations: '' });
@@ -54,11 +57,9 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
   const [newMilestone, setNewMilestone] = useState('');
   const [saving, setSaving] = useState(false);
   const [exporting, setExporting] = useState(false);
-  const [activeTab, setActiveTab] = useState<'notes' | 'goals' | 'observations' | 'sessions'>('notes');
+  const [activeTab, setActiveTab] = useState<'notes' | 'goals' | 'observations' | 'sessions' | 'availability'>('notes');
   const [scheduleOpen, setScheduleOpen] = useState(false);
-  const [postSessionClientId, setPostSessionClientId] = useState<string | null>(null);
 
-  // Video sessions for the selected client
   const { sessions, loading: sessionsLoading, cancelSession, updateSessionStatus, getJitsiUrl, refetch: refetchSessions } = useVideoSessions({
     therapistClientId: selectedTCId || undefined,
   });
@@ -156,14 +157,13 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
 
   const saveObservations = async () => {
     await saveWorkspace(workspace);
-    toast({ title: 'Saved', description: 'Observations saved.' });
+    toast({ title: t('workspace.observations.saved') });
   };
 
   const handleExportPDF = async () => {
     if (!selectedClientId || !user) return;
     setExporting(true);
     try {
-      // Fetch session notes (cast to any — table not yet in generated types)
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const { data: notesData } = await (supabase as any)
         .from('therapist_session_notes')
@@ -175,7 +175,6 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
       const selectedClient = activeClients.find(c => c.client_user_id === selectedClientId);
       const clientName = selectedClient?.profile.nickname || 'Client';
 
-      // Find connection date
       const { data: connData } = await supabase
         .from('therapist_clients')
         .select('connected_at')
@@ -201,7 +200,7 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
 
   const handleMarkComplete = async (sessionId: string) => {
     await updateSessionStatus(sessionId, 'completed');
-    toast({ title: 'Session completed', description: 'Marked as complete. Add session notes below.' });
+    toast({ title: t('workspace.sessions.markComplete'), description: 'Add session notes below.' });
     setActiveTab('notes');
   };
 
@@ -212,8 +211,8 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
       <Card>
         <CardContent className="p-12 text-center">
           <ClipboardList className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-          <h3 className="text-lg font-semibold mb-2">No active clients</h3>
-          <p className="text-muted-foreground">Your private workspace will appear here once you have active clients.</p>
+          <h3 className="text-lg font-semibold mb-2">{t('workspace.noActiveClients')}</h3>
+          <p className="text-muted-foreground">{t('workspace.noActiveClientsDesc')}</p>
         </CardContent>
       </Card>
     );
@@ -229,6 +228,14 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
     new Date(s.scheduled_for) >= now
   );
 
+  const tabs = [
+    { id: 'notes', label: t('workspace.tabs.notes'), icon: Notebook },
+    { id: 'goals', label: t('workspace.tabs.goals'), icon: Target },
+    { id: 'observations', label: t('workspace.tabs.observations'), icon: BookOpen },
+    { id: 'sessions', label: t('workspace.tabs.sessions'), icon: Video },
+    { id: 'availability', label: t('workspace.tabs.availability'), icon: CalendarClock },
+  ];
+
   return (
     <div className="space-y-6">
       {/* Header + Client Select + Export */}
@@ -236,11 +243,11 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
         <div className="flex items-center gap-3 flex-wrap">
           <div className="flex items-center gap-2">
             <ClipboardList className="h-5 w-5 text-primary" />
-            <h3 className="font-semibold text-foreground">Private Workspace</h3>
+            <h3 className="font-semibold text-foreground">{t('workspace.title')}</h3>
           </div>
           <Select value={selectedClientId} onValueChange={handleClientChange}>
             <SelectTrigger className="w-52">
-              <SelectValue placeholder="Select client" />
+              <SelectValue placeholder={t('clients.selectClient')} />
             </SelectTrigger>
             <SelectContent>
               {activeClients.map((c) => (
@@ -250,7 +257,7 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
               ))}
             </SelectContent>
           </Select>
-          {saving && <span className="text-xs text-muted-foreground">Saving…</span>}
+          {saving && <span className="text-xs text-muted-foreground">{t('workspace.saving')}</span>}
         </div>
         <Button
           variant="outline"
@@ -260,18 +267,13 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
           className="gap-2 shrink-0"
         >
           {exporting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />}
-          Export PDF
+          {exporting ? t('workspace.exporting') : t('workspace.exportPDF')}
         </Button>
       </div>
 
       {/* Sub-nav */}
       <div className="flex gap-2 border-b border-border overflow-x-auto scrollbar-hide">
-        {[
-          { id: 'notes', label: 'Session Notes', icon: Notebook },
-          { id: 'goals', label: 'Treatment Goals', icon: Target },
-          { id: 'observations', label: 'Observations', icon: BookOpen },
-          { id: 'sessions', label: 'Video Sessions', icon: Video },
-        ].map((tab) => (
+        {tabs.map((tab) => (
           <button
             key={tab.id}
             onClick={() => setActiveTab(tab.id as typeof activeTab)}
@@ -302,10 +304,10 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
             <CardHeader className="pb-3">
               <CardTitle className="text-sm flex items-center gap-2">
                 <Target className="h-4 w-4 text-primary" />
-                Treatment Goals
+                {t('workspace.goals.title')}
               </CardTitle>
               <CardDescription className="text-xs">
-                Track therapeutic goals for {selectedClient?.profile.nickname || 'this client'}.
+                {t('workspace.goals.description', { name: selectedClient?.profile.nickname || 'this client' })}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-3">
@@ -313,7 +315,7 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
                 <Input
                   value={newGoal}
                   onChange={(e) => setNewGoal(e.target.value)}
-                  placeholder="Add a treatment goal..."
+                  placeholder={t('workspace.goals.placeholder')}
                   onKeyDown={(e) => e.key === 'Enter' && addGoal()}
                   className="text-sm"
                 />
@@ -322,7 +324,7 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
                 </Button>
               </div>
               {workspace.goals.length === 0 ? (
-                <p className="text-sm text-muted-foreground py-4 text-center">No goals added yet.</p>
+                <p className="text-sm text-muted-foreground py-4 text-center">{t('workspace.goals.noGoals')}</p>
               ) : (
                 <div className="space-y-2">
                   {workspace.goals.map((goal) => (
@@ -335,7 +337,7 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
                       <span className={`text-sm flex-1 ${goal.done ? 'line-through text-muted-foreground' : 'text-foreground'}`}>
                         {goal.text}
                       </span>
-                      {goal.done && <Badge variant="secondary" className="text-[10px]">Done</Badge>}
+                      {goal.done && <Badge variant="secondary" className="text-[10px]">{t('workspace.goals.done')}</Badge>}
                       <button
                         onClick={() => deleteGoal(goal.id)}
                         className="opacity-0 group-hover:opacity-100 text-muted-foreground hover:text-destructive transition-all"
@@ -353,7 +355,7 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
             <CardHeader className="pb-3">
               <CardTitle className="text-sm flex items-center gap-2">
                 <CheckCircle2 className="h-4 w-4 text-primary" />
-                Therapy Milestones
+                {t('workspace.milestones.title')}
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
@@ -361,7 +363,7 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
                 <Input
                   value={newMilestone}
                   onChange={(e) => setNewMilestone(e.target.value)}
-                  placeholder="Record a milestone achieved..."
+                  placeholder={t('workspace.milestones.placeholder')}
                   onKeyDown={(e) => e.key === 'Enter' && addMilestone()}
                   className="text-sm"
                 />
@@ -370,7 +372,7 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
                 </Button>
               </div>
               {workspace.milestones.length === 0 ? (
-                <p className="text-sm text-muted-foreground py-2 text-center">No milestones recorded yet.</p>
+                <p className="text-sm text-muted-foreground py-2 text-center">{t('workspace.milestones.noMilestones')}</p>
               ) : (
                 <div className="space-y-1.5">
                   {workspace.milestones.map((m, i) => (
@@ -392,22 +394,22 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
           <CardHeader className="pb-3">
             <CardTitle className="text-sm flex items-center gap-2">
               <BookOpen className="h-4 w-4 text-primary" />
-              Clinical Observations
+              {t('workspace.observations.title')}
             </CardTitle>
             <CardDescription className="text-xs">
-              Private notes on patterns, behaviours, and progress observations. Not shared with the client.
+              {t('workspace.observations.description')}
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-3">
             <Textarea
               value={workspace.observations}
               onChange={(e) => setWorkspace({ ...workspace, observations: e.target.value })}
-              placeholder="Record your private clinical observations here..."
+              placeholder={t('workspace.observations.placeholder')}
               rows={8}
               className="text-sm resize-none"
             />
             <Button onClick={saveObservations} disabled={saving} size="sm">
-              {saving ? 'Saving…' : 'Save Observations'}
+              {saving ? t('workspace.saving') : t('workspace.observations.save')}
             </Button>
           </CardContent>
         </Card>
@@ -418,7 +420,7 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <h4 className="font-medium text-foreground text-sm">
-              Sessions for {selectedClient?.profile.nickname || 'this client'}
+              {t('workspace.sessions.title', { name: selectedClient?.profile.nickname || 'this client' })}
             </h4>
             <Button
               size="sm"
@@ -428,7 +430,7 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
               disabled={!selectedTCId}
             >
               <CalendarPlus className="h-4 w-4" />
-              Schedule Session
+              {t('workspace.sessions.scheduleBtn')}
             </Button>
           </div>
 
@@ -440,10 +442,10 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
             <Card className="border-dashed">
               <CardContent className="p-8 text-center">
                 <Video className="h-8 w-8 text-muted-foreground mx-auto mb-3" />
-                <p className="text-sm text-muted-foreground">No sessions scheduled with this client yet.</p>
+                <p className="text-sm text-muted-foreground">{t('workspace.sessions.noSessions')}</p>
                 <Button size="sm" className="mt-4 gap-2" onClick={() => setScheduleOpen(true)}>
                   <CalendarPlus className="h-4 w-4" />
-                  Schedule First Session
+                  {t('workspace.sessions.scheduleFirst')}
                 </Button>
               </CardContent>
             </Card>
@@ -451,7 +453,7 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
             <div className="space-y-4">
               {upcomingSessions.length > 0 && (
                 <div>
-                  <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-2">Upcoming</p>
+                  <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-2">{t('workspace.sessions.upcoming')}</p>
                   <div className="space-y-2">
                     {upcomingSessions.map(session => (
                       <VideoSessionCard
@@ -467,12 +469,11 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
 
               {pastSessions.length > 0 && (
                 <div>
-                  <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-2">Past Sessions</p>
+                  <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-2">{t('workspace.sessions.past')}</p>
                   <div className="space-y-2">
                     {pastSessions.map(session => (
                       <div key={session.id} className="space-y-2">
                         <VideoSessionCard
-                          key={session.id}
                           session={session}
                           onJoin={(roomName) => window.open(getJitsiUrl(roomName), '_blank')}
                           showCancelButton={false}
@@ -486,7 +487,7 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
                               onClick={() => handleMarkComplete(session.id)}
                             >
                               <CheckCircle2 className="h-3.5 w-3.5" />
-                              Mark Complete
+                              {t('workspace.sessions.markComplete')}
                             </Button>
                             <Button
                               size="sm"
@@ -494,7 +495,7 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
                               onClick={() => { handleMarkComplete(session.id); setActiveTab('notes'); }}
                             >
                               <Pencil className="h-3.5 w-3.5" />
-                              Complete & Add Notes
+                              {t('workspace.sessions.completeAndNotes')}
                             </Button>
                           </div>
                         )}
@@ -506,6 +507,11 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
             </div>
           )}
         </div>
+      )}
+
+      {/* Availability */}
+      {activeTab === 'availability' && (
+        <TherapistAvailabilityManager activeClients={activeClients} />
       )}
 
       {/* Schedule modal */}
