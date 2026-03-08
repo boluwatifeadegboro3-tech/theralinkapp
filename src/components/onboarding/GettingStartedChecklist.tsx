@@ -146,7 +146,7 @@ export function GettingStartedChecklist() {
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 20, opacity: 0 }}
-            className="fixed bottom-24 md:bottom-8 left-1/2 -translate-x-1/2 z-40 flex items-center gap-1 bg-card border border-border rounded-full shadow-lg overflow-hidden"
+            className="fixed bottom-48 md:bottom-8 left-1/2 -translate-x-1/2 z-40 flex items-center gap-1 bg-card border border-border rounded-full shadow-lg overflow-hidden"
           >
             <button
               onClick={handleExplore}

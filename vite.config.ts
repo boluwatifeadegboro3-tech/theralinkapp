@@ -41,6 +41,7 @@ export default defineConfig(({ mode }) => ({
         clientsClaim: true,
         navigateFallback: "/index.html",
         navigateFallbackAllowlist: [/^\/(?!api\/).*/],
+        navigateFallbackDenylist: [/^\/~oauth/],
         runtimeCaching: [
           {
             urlPattern: ({ request }) => request.mode === 'navigate',
