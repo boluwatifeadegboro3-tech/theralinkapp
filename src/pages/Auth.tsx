@@ -96,18 +96,18 @@ export default function Auth() {
     return () => subscription.unsubscribe();
   }, []);
 
-  // Check if questionnaire was already completed (stored in localStorage)
+  // Check for stored referral code from localStorage
   useEffect(() => {
+    // Silently clean up malformed questionnaire data if present
     const stored = localStorage.getItem(QUESTIONNAIRE_KEY);
     if (stored) {
       try {
-        setQuestionnaireResponses(JSON.parse(stored));
+        JSON.parse(stored);
       } catch {
         localStorage.removeItem(QUESTIONNAIRE_KEY);
       }
     }
-    
-    // Check for stored referral code
+
     const storedRef = localStorage.getItem(REFERRAL_CODE_KEY);
     if (storedRef) {
       setReferralCode(storedRef);
