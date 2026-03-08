@@ -19,11 +19,11 @@ interface TherapistUpgradeModalProps {
   reason?: 'limit_reached' | 'approaching_limit' | 'upgrade';
 }
 
-export function TherapistUpgradeModal({ 
+export const TherapistUpgradeModal = forwardRef<HTMLDivElement, TherapistUpgradeModalProps>(function TherapistUpgradeModal({ 
   open, 
   onOpenChange, 
   reason = 'upgrade' 
-}: TherapistUpgradeModalProps) {
+}, _ref) {
   const { status, checkoutLoading, createCheckout } = useTherapistSubscription();
   const [billingInterval, setBillingInterval] = useState<'monthly' | 'annual'>('annual');
 

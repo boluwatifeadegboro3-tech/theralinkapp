@@ -27,7 +27,7 @@ const baseNavItems: NavItem[] = [
   { to: '/profile', icon: User, labelKey: 'nav.profile' },
 ];
 
-export function MobileBottomNav() {
+export const MobileBottomNav = forwardRef<HTMLElement>(function MobileBottomNav(_, ref) {
   const isMobile = useIsMobile();
   const { userRole, profile, loading } = useAuth();
   const { t } = useTranslation('common');
