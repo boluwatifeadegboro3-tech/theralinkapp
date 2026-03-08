@@ -16,10 +16,8 @@ import { useAnalytics } from '@/hooks/useAnalytics';
 import { LanguageSelector } from '@/components/LanguageSelector';
 import { supabase } from '@/integrations/supabase/client';
 import { z } from 'zod';
-import { PreSignupQuestionnaire } from '@/components/onboarding/PreSignupQuestionnaire';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
-import { ReferralInput } from '@/components/referral/ReferralInput';
 
 interface QuestionnaireResponses {
   intentReasons: string[];

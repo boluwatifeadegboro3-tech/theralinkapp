@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Sparkles, ArrowRight, Compass } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '@/lib/auth';
 import { Button } from '@/components/ui/button';
 
@@ -12,6 +12,7 @@ const TOUR_PENDING_KEY = 'theralink_tour_pending';
 export function GettingStartedChecklist() {
   const { user, profile } = useAuth();
   const navigate = useNavigate();
+  const { pathname } = useLocation();
   const [showModal, setShowModal] = useState(false);
   const [showPill, setShowPill] = useState(false);
   const [dismissed, setDismissed] = useState(false);
@@ -34,13 +35,15 @@ export function GettingStartedChecklist() {
       return;
     }
     if (!user || !isNewUser) return;
+    // Don't fire on the onboarding page itself (confetti/nav timing window)
+    if (pathname === '/onboarding') return;
     // Show welcome modal after 2s
     const t = setTimeout(() => {
       setShowModal(true);
       localStorage.setItem(WELCOME_SHOWN_KEY, 'true');
     }, 2000);
     return () => clearTimeout(t);
-  }, [user, isNewUser]);
+  }, [user, isNewUser, pathname]);
 
   const handleExplore = () => {
     setShowModal(false);

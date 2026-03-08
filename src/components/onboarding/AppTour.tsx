@@ -140,21 +140,30 @@ export function AppTour() {
   const currentStep = TOUR_STEPS[step];
   const padding = 8;
 
-  // Tooltip position
+  // Tooltip position — clamp left so it never overflows viewport on narrow screens
+  const TOOLTIP_WIDTH = 288; // w-72
+  const TOOLTIP_MARGIN = 16;
+  const clampLeft = (rawLeft: number) =>
+    Math.min(
+      Math.max(rawLeft, TOOLTIP_WIDTH / 2 + TOOLTIP_MARGIN),
+      window.innerWidth - TOOLTIP_WIDTH / 2 - TOOLTIP_MARGIN
+    );
+
   const getTooltipStyle = (): React.CSSProperties => {
     if (!rect) return { top: '50%', left: '50%', transform: 'translate(-50%, -50%)' };
     const pos = currentStep.position;
+    const centerX = rect.left + rect.width / 2;
     if (pos === 'bottom') {
       return {
         top: rect.bottom + padding + 12,
-        left: rect.left + rect.width / 2,
+        left: clampLeft(centerX),
         transform: 'translateX(-50%)',
       };
     }
     if (pos === 'top') {
       return {
         top: rect.top - padding - 12,
-        left: rect.left + rect.width / 2,
+        left: clampLeft(centerX),
         transform: 'translate(-50%, -100%)',
       };
     }
