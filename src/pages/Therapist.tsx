@@ -409,6 +409,7 @@ export default function Therapist() {
               onGenerate={() => prepClientId && handleGenerateSessionPrep(prepClientId)}
               sessionPrep={sessionPrep}
               isLoading={prepLoading}
+              generatedAt={prepGeneratedAt}
             />
           </TabsContent>
 
