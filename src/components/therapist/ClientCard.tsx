@@ -120,7 +120,7 @@ export const ClientCard = memo(function ClientCard({
                 <span className={`absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full border-2 border-card ${moodDotClass}`} />
               </div>
 
-              <div className="min-w-0">
+              <div className="min-w-0 group">
                 <div className="flex items-center gap-1.5 flex-wrap">
                   {editingName ? (
                     <div className="flex items-center gap-1">
