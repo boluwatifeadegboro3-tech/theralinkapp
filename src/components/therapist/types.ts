@@ -20,6 +20,8 @@ export interface Client {
   pendingAssignments?: number;
   therapistClientId?: string;
   unreadMessages?: number;
+  checkInCount14Days?: number;
+  engagementLevel?: 'high' | 'medium' | 'low';
 }
 
 export interface Assignment {
