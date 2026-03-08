@@ -228,17 +228,12 @@ export default function GetHelp() {
                   </li>
                 </ul>
                 
-                <a 
-                  href="https://findahelpline.com" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="inline-block mt-2"
-                >
-                  <Button variant="soft" size="sm">
+                <Button variant="soft" size="sm" className="mt-2" asChild>
+                  <a href="https://findahelpline.com" target="_blank" rel="noopener noreferrer">
                     <Search className="h-4 w-4" />
                     {t('help:resources.findHelpline', 'Find a Helpline (findahelpline.com)')}
-                  </Button>
-                </a>
+                  </a>
+                </Button>
               </div>
             </div>
           )}
