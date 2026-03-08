@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, forwardRef } from 'react';
 import { NavLink } from 'react-router-dom';
 import { Home, CheckCircle2, TrendingUp, AlertTriangle, User, Stethoscope, Shield, Building2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
