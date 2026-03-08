@@ -99,7 +99,17 @@
     "filterActive": "Activas",
     "markComplete": "Completar",
     "for": "Para",
-    "noFilterResults": "Sin tareas {{filter}}."
+    "noFilterResults": "Sin tareas {{filter}}.",
+    "selectAll": "Seleccionar todo",
+    "selected": "{{count}} seleccionada(s)",
+    "bulkComplete": "Marcar completas",
+    "bulkCompleteSuccess": "{{count}} tarea(s) marcadas como completadas",
+    "bulkCompleteError": "Error al marcar tareas como completadas",
+    "bulkDelete": "Eliminar seleccionadas",
+    "bulkDeleteSuccess": "{{count}} tarea(s) eliminadas",
+    "bulkDeleteError": "Error al eliminar tareas",
+    "bulkDeleteConfirm": "¿Eliminar Tareas?",
+    "bulkDeleteConfirmDesc": "Esto eliminará permanentemente {{count}} tarea(s). Esta acción no se puede deshacer."
   },
   "sessionNotes": {
     "title": "Notas de Sesión",
