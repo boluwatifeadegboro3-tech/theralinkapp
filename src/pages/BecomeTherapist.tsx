@@ -162,7 +162,7 @@ export default function BecomeTherapist() {
                         </p>
                         <div className="p-3 bg-primary/5 rounded-lg flex items-start gap-2 text-left">
                           <Mail className="h-4 w-4 text-primary shrink-0 mt-0.5" />
-                          <p className="text-xs text-amber-800 dark:text-amber-300">
+                          <p className="text-xs text-muted-foreground">
                             Keep an eye on your inbox — we'll notify you as soon as a decision is made.
                           </p>
                         </div>
