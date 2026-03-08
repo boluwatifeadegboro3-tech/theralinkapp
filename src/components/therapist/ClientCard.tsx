@@ -92,6 +92,7 @@ export const ClientCard = memo(function ClientCard({
         .from('therapist_clients')
         .update({ settings: { ...existingSettings, custom_label: trimmed } as any })
         .eq('id', therapistClientId);
+      setDisplayName(trimmed);
       onNameChange?.(client.client_user_id, trimmed);
       toast({ title: t('clients.saveName'), description: trimmed });
     } catch {

@@ -14,6 +14,7 @@ interface ClientsTabProps {
   onVideo: (client: { therapistClientId: string; name: string }) => void;
   onGeneratePrep: (clientId: string) => void;
   onRemoveClient?: (clientUserId: string) => void;
+  onNameChange?: (clientUserId: string, newName: string) => void;
 }
 
 export function ClientsTab({
@@ -24,6 +25,7 @@ export function ClientsTab({
   onVideo,
   onGeneratePrep,
   onRemoveClient,
+  onNameChange,
 }: ClientsTabProps) {
   const riskFlagClients = activeClients.filter(c => c.hasRiskFlag);
   const normalClients = activeClients.filter(c => !c.hasRiskFlag);
