@@ -79,6 +79,7 @@ export function ClientsTab({
               onVideo={onVideo}
               onGeneratePrep={onGeneratePrep}
               onRemoveClient={onRemoveClient}
+              onNameChange={onNameChange}
             />
           ))}
         </div>

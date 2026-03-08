@@ -99,7 +99,7 @@ export function VideoSessionCard({
                 className="gap-1"
               >
                 <ExternalLink className="h-4 w-4" />
-                Join
+                Join in Browser
               </Button>
             )}
             {showCancelButton &&
