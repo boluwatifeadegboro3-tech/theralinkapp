@@ -1,4 +1,6 @@
-import { Brain, Lightbulb, TrendingDown, MessageSquare, AlertTriangle } from 'lucide-react';
+import { useState, useCallback } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Brain, Lightbulb, TrendingDown, MessageSquare, AlertTriangle, Copy, Save, RefreshCw, Check, Clock } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -9,6 +11,10 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import { useToast } from '@/hooks/use-toast';
+import { supabase } from '@/integrations/supabase/client';
+import { useAuth } from '@/lib/auth';
+import { formatDistanceToNow } from 'date-fns';
 import type { Client } from './types';
 
 interface SessionPrepTabProps {
@@ -18,6 +24,7 @@ interface SessionPrepTabProps {
   onGenerate: () => void;
   sessionPrep: string | null;
   isLoading: boolean;
+  generatedAt?: Date | null;
 }
 
 interface PrepSection {
@@ -31,24 +38,30 @@ function parseSessionPrep(raw: string): PrepSection[] {
   const sections: PrepSection[] = [];
 
   const patterns = [
-    { keywords: ['mood', 'emotional state', 'feeling', 'affect'], title: 'Mood Overview', icon: TrendingDown, color: 'text-blue-500' },
+    { keywords: ['overview', 'mood', 'emotional state', 'feeling', 'affect', 'state'], title: 'Quick Overview', icon: TrendingDown, color: 'text-blue-500' },
+    { keywords: ['pattern', 'trend', 'behavior', 'behaviour', 'key pattern'], title: 'Key Patterns', icon: Brain, color: 'text-purple-500' },
     { keywords: ['trigger', 'stressor', 'stress', 'anxiety', 'concern'], title: 'Key Triggers & Stressors', icon: AlertTriangle, color: 'text-amber-500' },
-    { keywords: ['suggest', 'topic', 'discuss', 'explore', 'session', 'focus', 'agenda'], title: 'Suggested Session Topics', icon: MessageSquare, color: 'text-primary' },
-    { keywords: ['progress', 'strength', 'positive', 'improve', 'achieve', 'milestone'], title: 'Progress & Strengths', icon: Lightbulb, color: 'text-green-500' },
+    { keywords: ['suggest', 'topic', 'discuss', 'explore', 'session', 'focus', 'agenda', 'discussion point'], title: 'Suggested Session Topics', icon: MessageSquare, color: 'text-primary' },
+    { keywords: ['progress', 'strength', 'win', 'positive', 'improve', 'achieve', 'milestone', 'accomplish'], title: 'Progress & Strengths', icon: Lightbulb, color: 'text-green-500' },
+    { keywords: ['concern', 'risk', 'flag', 'area', 'attention', 'monitor'], title: 'Areas of Concern', icon: AlertTriangle, color: 'text-red-500' },
   ];
 
-  // Split by numbered list items, bullet points, or double newlines
   const lines = raw.split(/\n/).map(l => l.trim()).filter(Boolean);
 
-  // Try to detect structured sections
   const structuredSections: { heading: string; lines: string[] }[] = [];
   let current: { heading: string; lines: string[] } | null = null;
 
   for (const line of lines) {
-    const headingMatch = line.match(/^(?:\d+[\.\)]\s*|#{1,3}\s*|\*{1,2}|[-–]\s{0,2})([A-Z][^:]{3,40}):?\s*$/);
-    if (headingMatch || /^[A-Z][^a-z]{2,}/.test(line) && line.length < 50) {
+    const headingMatch =
+      line.match(/^(?:\d+[\.\)]\s*)(.+):?\s*$/) ||
+      line.match(/^#{1,3}\s*\*{0,2}(.+?)\*{0,2}:?\s*$/) ||
+      line.match(/^\*{1,2}([A-Z][^*]{3,50})\*{1,2}:?\s*$/);
+    if (headingMatch) {
       if (current) structuredSections.push(current);
-      current = { heading: line.replace(/^[#\d\.\)\*\-–\s]+/, '').replace(/:$/, ''), lines: [] };
+      current = {
+        heading: headingMatch[1].replace(/^[#\d\.\)\*\-–\s]+/, '').replace(/:$/, '').trim(),
+        lines: []
+      };
     } else if (current) {
       current.lines.push(line);
     } else {
@@ -73,7 +86,7 @@ function parseSessionPrep(raw: string): PrepSection[] {
     return sections.filter(s => s.content.trim());
   }
 
-  // Fallback: semantic chunking by sentence
+  // Fallback: semantic chunking
   const sentences = raw.match(/[^.!?]+[.!?]+/g) || [raw];
   const buckets: Record<string, string[]> = {};
   sentences.forEach(s => {
@@ -84,13 +97,13 @@ function parseSessionPrep(raw: string): PrepSection[] {
     buckets[key].push(s.trim());
   });
 
-  Object.entries(buckets).forEach(([key, sentences]) => {
+  Object.entries(buckets).forEach(([key, sents]) => {
     const pat = patterns.find(p => p.title === key);
     sections.push({
       title: key,
       icon: pat?.icon ?? Brain,
       color: pat?.color ?? 'text-muted-foreground',
-      content: sentences.join(' '),
+      content: sents.join(' '),
     });
   });
 
@@ -104,18 +117,55 @@ export function SessionPrepTab({
   onGenerate,
   sessionPrep,
   isLoading,
+  generatedAt,
 }: SessionPrepTabProps) {
+  const { t } = useTranslation('therapist');
+  const { toast } = useToast();
+  const { user } = useAuth();
+  const [copied, setCopied] = useState(false);
+  const [savingToNotes, setSavingToNotes] = useState(false);
+
   const parsedSections = sessionPrep ? parseSessionPrep(sessionPrep) : [];
+
+  const selectedClient = activeClients.find(c => c.client_user_id === selectedClientId);
+  const clientName = selectedClient?.profile.nickname || 'Client';
+
+  const handleCopy = useCallback(async () => {
+    if (!sessionPrep) return;
+    await navigator.clipboard.writeText(sessionPrep);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+    toast({ title: t('sessionPrep.copied') });
+  }, [sessionPrep, t, toast]);
+
+  const handleSaveToNotes = useCallback(async () => {
+    if (!sessionPrep || !user || !selectedClientId) return;
+    setSavingToNotes(true);
+    try {
+      await (supabase as any).from('therapist_session_notes').insert({
+        therapist_id: user.id,
+        client_id: selectedClientId,
+        note_type: 'session_prep',
+        content: sessionPrep,
+        session_date: new Date().toISOString().slice(0, 10),
+      });
+      toast({ title: t('sessionPrep.saveToNotes'), description: t('sessionPrep.savedToNotes') });
+    } catch {
+      toast({ title: 'Error', description: 'Could not save to notes.', variant: 'destructive' });
+    } finally {
+      setSavingToNotes(false);
+    }
+  }, [sessionPrep, user, selectedClientId, t, toast]);
 
   return (
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Brain className="h-5 w-5 text-primary" />
-          AI Session Prep
+          {t('sessionPrep.title')}
         </CardTitle>
         <CardDescription>
-          Generate an AI-powered summary of your client's recent activity to prepare for your session.
+          {t('sessionPrep.description')}
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -123,7 +173,7 @@ export function SessionPrepTab({
           <div className="flex flex-col sm:flex-row gap-3">
             <Select value={selectedClientId || ''} onValueChange={onClientSelect}>
               <SelectTrigger className="w-full sm:w-64">
-                <SelectValue placeholder="Select a client" />
+                <SelectValue placeholder={t('sessionPrep.selectClient')} />
               </SelectTrigger>
               <SelectContent>
                 {activeClients.map((client) => (
@@ -136,24 +186,65 @@ export function SessionPrepTab({
             <Button
               onClick={onGenerate}
               disabled={!selectedClientId || isLoading}
-              className="sm:w-auto"
+              className="sm:w-auto gap-2"
             >
-              {isLoading ? 'Generating…' : 'Generate Prep'}
+              {isLoading ? (
+                <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-primary-foreground" />
+              ) : sessionPrep ? (
+                <RefreshCw className="h-4 w-4" />
+              ) : (
+                <Brain className="h-4 w-4" />
+              )}
+              {isLoading
+                ? t('sessionPrep.generating')
+                : sessionPrep
+                ? t('sessionPrep.refreshBtn')
+                : t('sessionPrep.generateBtn')}
             </Button>
           </div>
 
           {isLoading && (
             <div className="p-8 text-center">
               <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto mb-4" />
-              <p className="text-muted-foreground text-sm">Analysing client data…</p>
+              <p className="text-muted-foreground text-sm">{t('sessionPrep.analysingData')}</p>
             </div>
           )}
 
           {!isLoading && sessionPrep && (
             <div className="space-y-3">
-              <div className="flex items-center gap-2 mb-1">
-                <h4 className="font-semibold text-sm">Session Prep Summary</h4>
-                <Badge variant="secondary" className="text-[10px]">AI Generated</Badge>
+              {/* Header row with client name + timestamp + action buttons */}
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <h4 className="font-semibold text-sm">{t('sessionPrep.summaryTitle')} — {clientName}</h4>
+                  <Badge variant="secondary" className="text-[10px]">AI</Badge>
+                </div>
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  {generatedAt && (
+                    <span className="flex items-center gap-1 text-[11px] text-muted-foreground">
+                      <Clock className="h-3 w-3" />
+                      {formatDistanceToNow(generatedAt, { addSuffix: true })}
+                    </span>
+                  )}
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="h-7 gap-1.5 text-xs"
+                    onClick={handleCopy}
+                  >
+                    {copied ? <Check className="h-3.5 w-3.5 text-green-500" /> : <Copy className="h-3.5 w-3.5" />}
+                    {copied ? t('sessionPrep.copied') : t('sessionPrep.copyBtn')}
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="h-7 gap-1.5 text-xs"
+                    onClick={handleSaveToNotes}
+                    disabled={savingToNotes}
+                  >
+                    <Save className="h-3.5 w-3.5" />
+                    {t('sessionPrep.saveToNotes')}
+                  </Button>
+                </div>
               </div>
 
               {parsedSections.length > 0 ? (
@@ -181,7 +272,14 @@ export function SessionPrepTab({
           {!isLoading && !sessionPrep && selectedClientId && (
             <div className="p-6 text-center text-muted-foreground text-sm border border-dashed rounded-lg">
               <Brain className="h-8 w-8 mx-auto mb-2 opacity-40" />
-              Click <span className="font-medium text-foreground">Generate Prep</span> to create an AI summary for this client.
+              {t('sessionPrep.noClientSelected')}
+            </div>
+          )}
+
+          {!isLoading && !sessionPrep && !selectedClientId && (
+            <div className="p-6 text-center text-muted-foreground text-sm border border-dashed rounded-lg">
+              <Brain className="h-8 w-8 mx-auto mb-2 opacity-40" />
+              {t('sessionPrep.selectClient')}
             </div>
           )}
         </div>
