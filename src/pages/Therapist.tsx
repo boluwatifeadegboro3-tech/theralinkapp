@@ -386,7 +386,7 @@ export default function Therapist() {
       // Auto-generate if no cache
       handleGenerateSessionPrep(clientId);
     }
-  }, [clients]);
+  }, [clients, handleGenerateSessionPrep]);
 
   const handleRemoveClient = async (clientUserId: string) => {
     const { error } = await supabase
