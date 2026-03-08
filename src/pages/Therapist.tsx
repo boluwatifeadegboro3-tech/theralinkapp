@@ -331,7 +331,25 @@ export default function Therapist() {
       const { data, error } = await supabase.functions.invoke('generate-session-prep', { body: { clientId } });
       if (error) throw error;
       setSessionPrep(data.summary);
-      setPrepGeneratedAt(new Date());
+      const now = new Date();
+      setPrepGeneratedAt(now);
+
+      // Persist the generated prep into therapist_clients.settings for caching
+      const client = clients.find(c => c.client_user_id === clientId);
+      if (client) {
+        const existingSettings = (client as any).settings && typeof (client as any).settings === 'object'
+          ? (client as any).settings as Record<string, unknown>
+          : {};
+        await supabase
+          .from('therapist_clients')
+          .update({
+            settings: {
+              ...existingSettings,
+              lastPrepSummary: { content: data.summary, generatedAt: now.toISOString() },
+            } as any,
+          })
+          .eq('id', client.therapistClientId || client.id);
+      }
     } catch (err) {
       console.error('Error generating session prep:', err);
       toast({ title: "Error", description: "Failed to generate session prep.", variant: "destructive" });
@@ -339,6 +357,23 @@ export default function Therapist() {
       setPrepLoading(false);
     }
   };
+
+  // Load cached session prep when a client is selected from Session Prep tab
+  const handleSessionPrepClientSelect = useCallback((clientId: string) => {
+    setPrepClientId(clientId);
+    // Try loading cached prep first
+    const client = clients.find(c => c.client_user_id === clientId);
+    const cached = (client as any)?.settings?.lastPrepSummary as { content: string; generatedAt: string } | undefined;
+    if (cached?.content) {
+      setSessionPrep(cached.content);
+      setPrepGeneratedAt(new Date(cached.generatedAt));
+    } else {
+      setSessionPrep(null);
+      setPrepGeneratedAt(null);
+      // Auto-generate if no cache
+      handleGenerateSessionPrep(clientId);
+    }
+  }, [clients]);
 
   const handleRemoveClient = async (clientUserId: string) => {
     const { error } = await supabase
