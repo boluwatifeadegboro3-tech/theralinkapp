@@ -35,6 +35,7 @@ export default function Therapist() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const { toast } = useToast();
+  const { t } = useTranslation('therapist');
   
   const { 
     status: subscriptionStatus, 
