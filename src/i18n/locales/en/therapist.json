@@ -195,6 +195,7 @@
     "savedToNotes": "Saved to session notes.",
     "refreshBtn": "Refresh",
     "generatedJustNow": "Generated just now",
+    "cached": "Cached",
     "generatedAgo": "Generated {{time}} ago",
     "noClientSelected": "Select a client above to generate session prep.",
     "cachedLabel": "Cached — generated {{time}} ago",

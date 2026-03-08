@@ -193,6 +193,7 @@
     "savedToNotes": "Enregistré dans les notes de séance.",
     "refreshBtn": "Actualiser",
     "generatedJustNow": "Généré à l'instant",
+    "cached": "En cache",
     "generatedAgo": "Généré il y a {{time}}",
     "noClientSelected": "Sélectionnez un client pour générer la préparation.",
     "cachedLabel": "En cache — généré il y a {{time}}",

@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
@@ -60,6 +60,7 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
   const [exporting, setExporting] = useState(false);
   const [activeTab, setActiveTab] = useState<'notes' | 'goals' | 'observations' | 'sessions' | 'availability'>('notes');
   const [scheduleOpen, setScheduleOpen] = useState(false);
+  const saveDebounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const { sessions, loading: sessionsLoading, cancelSession, updateSessionStatus, getJitsiUrl, refetch: refetchSessions } = useVideoSessions({
     therapistClientId: selectedTCId || undefined,
@@ -116,6 +117,11 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
     setSaving(false);
   };
 
+  const debouncedSaveWorkspace = (updated: WorkspaceData) => {
+    if (saveDebounceRef.current) clearTimeout(saveDebounceRef.current);
+    saveDebounceRef.current = setTimeout(() => saveWorkspace(updated), 500);
+  };
+
   const addGoal = () => {
     if (!newGoal.trim()) return;
     const updated: WorkspaceData = {
@@ -123,7 +129,7 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
       goals: [...workspace.goals, { id: Date.now().toString(), text: newGoal.trim(), done: false, addedAt: new Date().toISOString() }],
     };
     setWorkspace(updated);
-    saveWorkspace(updated);
+    debouncedSaveWorkspace(updated);
     setNewGoal('');
   };
 
@@ -133,7 +139,7 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
       goals: workspace.goals.map(g => g.id === id ? { ...g, done: !g.done } : g),
     };
     setWorkspace(updated);
-    saveWorkspace(updated);
+    debouncedSaveWorkspace(updated);
   };
 
   const deleteGoal = (id: string) => {
@@ -142,7 +148,7 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
       goals: workspace.goals.filter(g => g.id !== id),
     };
     setWorkspace(updated);
-    saveWorkspace(updated);
+    debouncedSaveWorkspace(updated);
   };
 
   const addMilestone = () => {
@@ -152,7 +158,7 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
       milestones: [...workspace.milestones, newMilestone.trim()],
     };
     setWorkspace(updated);
-    saveWorkspace(updated);
+    debouncedSaveWorkspace(updated);
     setNewMilestone('');
   };
 
@@ -162,7 +168,7 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
       milestones: workspace.milestones.filter((_, i) => i !== index),
     };
     setWorkspace(updated);
-    saveWorkspace(updated);
+    debouncedSaveWorkspace(updated);
   };
 
   const saveObservations = async () => {

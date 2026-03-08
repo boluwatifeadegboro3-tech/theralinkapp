@@ -133,16 +133,18 @@ function InsightCard({ insight, onDismiss, onAction }: InsightCardProps) {
             </p>
             
             {insight_data.actionUrl && insight_data.actionLabel && (
-              <Link to={insight_data.actionUrl} onClick={onAction}>
-                <Button 
-                  variant="soft" 
-                  size="sm" 
-                  className="h-7 text-xs"
-                >
+              <Button
+                variant="soft"
+                size="sm"
+                className="h-7 text-xs"
+                asChild
+                onClick={onAction}
+              >
+                <Link to={insight_data.actionUrl}>
                   {insight_data.actionLabel}
                   <ChevronRight className="h-3 w-3 ml-1" />
-                </Button>
-              </Link>
+                </Link>
+              </Button>
             )}
           </div>
           

@@ -77,12 +77,12 @@ export default function GetHelp() {
             <TheralinkLogo size="lg" />
             <span className="text-xl font-bold text-foreground">THERALINK</span>
           </Link>
-          <Link to={user ? '/dashboard' : '/'}>
-            <Button variant="ghost" size="sm">
+          <Button variant="ghost" size="sm" asChild>
+            <Link to={user ? '/dashboard' : '/'}>
               <ArrowLeft className="h-4 w-4 mr-2" />
               {user ? t('common:nav.dashboard') : t('common:nav.home')}
-            </Button>
-          </Link>
+            </Link>
+          </Button>
         </div>
       </header>
 
@@ -228,17 +228,12 @@ export default function GetHelp() {
                   </li>
                 </ul>
                 
-                <a 
-                  href="https://findahelpline.com" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="inline-block mt-2"
-                >
-                  <Button variant="soft" size="sm">
+                <Button variant="soft" size="sm" className="mt-2" asChild>
+                  <a href="https://findahelpline.com" target="_blank" rel="noopener noreferrer">
                     <Search className="h-4 w-4" />
                     {t('help:resources.findHelpline', 'Find a Helpline (findahelpline.com)')}
-                  </Button>
-                </a>
+                  </a>
+                </Button>
               </div>
             </div>
           )}
@@ -257,14 +252,14 @@ export default function GetHelp() {
                     {resource.description && (
                       <p className="text-sm text-muted-foreground mt-1">{resource.description}</p>
                     )}
-                    {resource.url && (
-                      <a href={resource.url} target="_blank" rel="noopener noreferrer" className="inline-block mt-3">
-                        <Button variant="soft" size="sm">
-                          <ExternalLink className="h-4 w-4" />
-                          {t('help:resources.visitWebsite', 'Visit Website')}
+                      {resource.url && (
+                        <Button variant="soft" size="sm" className="mt-3" asChild>
+                          <a href={resource.url} target="_blank" rel="noopener noreferrer">
+                            <ExternalLink className="h-4 w-4" />
+                            {t('help:resources.visitWebsite', 'Visit Website')}
+                          </a>
                         </Button>
-                      </a>
-                    )}
+                      )}
                   </CardContent>
                 </Card>
               ))}

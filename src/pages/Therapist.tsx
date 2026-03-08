@@ -107,8 +107,6 @@ export default function Therapist() {
       .order('connected_at', { ascending: false, nullsFirst: false });
 
     if (clientsData && clientsData.length > 0) {
-      const enrichedClients: Client[] = [];
-
       // Fetch unread message counts for all active clients in one query
       const activeClientIds = clientsData.filter(c => c.status === 'active').map(c => c.id);
       let unreadByClientId: Record<string, number> = {};
@@ -125,23 +123,47 @@ export default function Therapist() {
           });
         }
       }
-      
-      for (const client of clientsData) {
-        const { data: profileData } = await supabase.rpc('get_client_profile_for_therapist', {
-          p_therapist_id: user.id,
-          p_client_id: client.client_user_id
-        });
 
-        let lastCheckIn = null;
-        let moodTrend: 'up' | 'down' | 'stable' = 'stable';
-        
-        if (client.status === 'active') {
-          // Use secure function with audit logging for HIPAA compliance
-          const { data: checkInData } = await supabase.rpc('get_client_checkins_for_therapist', {
+      // Parallel fetch per-client data (replaces N+1 serial loop)
+      const enrichedClients: Client[] = (await Promise.all(
+        clientsData.map(async (client, idx) => {
+          const { data: profileData } = await supabase.rpc('get_client_profile_for_therapist', {
             p_therapist_id: user.id,
-            p_client_id: client.client_user_id,
-            p_limit: 7
+            p_client_id: client.client_user_id
           });
+
+          const fallbackName = `Client ${idx + 1}`;
+          const customLabel = (client.settings as any)?.custom_label as string | null;
+          const resolvedNickname = customLabel || profileData?.[0]?.nickname || fallbackName;
+          const clientProfile = { nickname: resolvedNickname };
+
+          if (client.status !== 'active') {
+            return { ...client, profile: clientProfile, therapistClientId: client.id };
+          }
+
+          const [checkInsResult, flagsResult, assignmentsResult] = await Promise.all([
+            supabase.rpc('get_client_checkins_for_therapist', {
+              p_therapist_id: user.id,
+              p_client_id: client.client_user_id,
+              p_limit: 7
+            }),
+            supabase.rpc('get_client_risk_flags_for_therapist', {
+              p_therapist_id: user.id,
+              p_client_id: client.client_user_id
+            }),
+            supabase
+              .from('therapist_assignments')
+              .select('id, status')
+              .eq('client_id', client.client_user_id)
+              .eq('therapist_id', user.id),
+          ]);
+
+          const checkInData = checkInsResult.data;
+          const flagData = flagsResult.data;
+          const assignmentData = assignmentsResult.data;
+
+          let lastCheckIn = null;
+          let moodTrend: 'up' | 'down' | 'stable' = 'stable';
 
           if (checkInData && checkInData.length > 0) {
             lastCheckIn = checkInData[0];
@@ -153,25 +175,7 @@ export default function Therapist() {
             }
           }
 
-          // Use secure function with audit logging for risk flag access
-          const { data: flagData } = await supabase.rpc('get_client_risk_flags_for_therapist', {
-            p_therapist_id: user.id,
-            p_client_id: client.client_user_id
-          });
-
-          const { data: assignmentData } = await supabase
-            .from('therapist_assignments')
-            .select('id, status')
-            .eq('client_id', client.client_user_id)
-            .eq('therapist_id', user.id);
-
-          const idx = enrichedClients.length; // position in roster (0-based)
-          const fallbackName = `Client ${idx + 1}`;
-          const customLabel = (client.settings as any)?.custom_label as string | null;
-          const resolvedNickname = customLabel || profileData?.[0]?.nickname || fallbackName;
-          const clientProfile = { nickname: resolvedNickname };
-          
-          enrichedClients.push({
+          return {
             ...client,
             profile: clientProfile,
             lastCheckIn,
@@ -181,15 +185,10 @@ export default function Therapist() {
             pendingAssignments: assignmentData?.filter(a => a.status !== 'completed').length || 0,
             therapistClientId: client.id,
             unreadMessages: unreadByClientId[client.id] || 0,
-          });
-        } else {
-          const fallbackName = `Client ${enrichedClients.length + 1}`;
-          const customLabel = (client.settings as any)?.custom_label as string | null;
-          const resolvedNickname = customLabel || profileData?.[0]?.nickname || fallbackName;
-          const clientProfile = { nickname: resolvedNickname };
-          enrichedClients.push({ ...client, profile: clientProfile, therapistClientId: client.id });
-        }
-      }
+          };
+        })
+      )).filter(Boolean) as Client[];
+
       setClients(enrichedClients);
     }
 
@@ -386,7 +385,7 @@ export default function Therapist() {
       // Auto-generate if no cache
       handleGenerateSessionPrep(clientId);
     }
-  }, [clients]);
+  }, [clients, handleGenerateSessionPrep]);
 
   const handleRemoveClient = async (clientUserId: string) => {
     const { error } = await supabase

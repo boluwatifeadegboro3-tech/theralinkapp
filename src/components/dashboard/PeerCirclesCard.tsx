@@ -31,23 +31,21 @@ export const PeerCirclesCard = memo(function PeerCirclesCard({ isPremium, hasRis
             <p className="text-sm text-muted-foreground mb-4">
               {t('circles.description')}
             </p>
-            <Link to="/circles">
-              <Button variant="soft" className="w-full sm:w-auto" disabled={hasRiskFlag}>
-                {t('circles.viewAll')}
-              </Button>
-            </Link>
+            <Button variant="soft" className="w-full sm:w-auto" disabled={hasRiskFlag} asChild>
+              <Link to="/circles">{t('circles.viewAll')}</Link>
+            </Button>
           </>
         ) : (
           <div className="text-center py-2">
             <p className="text-sm text-muted-foreground mb-3">
               Join moderated peer support groups on topics like anxiety, burnout, and relationships.
             </p>
-            <Link to="/profile">
-              <Button variant="hero" size="sm">
+            <Button variant="hero" size="sm" asChild>
+              <Link to="/profile">
                 <Crown className="w-4 h-4 mr-2" />
                 Upgrade to Access
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           </div>
         )}
       </CardContent>

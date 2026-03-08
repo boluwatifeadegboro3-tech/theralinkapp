@@ -217,6 +217,12 @@ export function SessionPrepTab({
                 <div className="flex items-center gap-2">
                   <h4 className="font-semibold text-sm">{t('sessionPrep.summaryTitle')} — {clientName}</h4>
                   <Badge variant="secondary" className="text-[10px]">AI</Badge>
+                  {generatedAt && (
+                    <Badge variant="outline" className="text-[10px] gap-1 text-muted-foreground">
+                      <Clock className="h-2.5 w-2.5" />
+                      {t('sessionPrep.cached')}
+                    </Badge>
+                  )}
                 </div>
                 <div className="flex items-center gap-1.5 flex-wrap">
                   {generatedAt && (
@@ -231,7 +237,7 @@ export function SessionPrepTab({
                     className="h-7 gap-1.5 text-xs"
                     onClick={handleCopy}
                   >
-                    {copied ? <Check className="h-3.5 w-3.5 text-green-500" /> : <Copy className="h-3.5 w-3.5" />}
+                    {copied ? <Check className="h-3.5 w-3.5 text-success" /> : <Copy className="h-3.5 w-3.5" />}
                     {copied ? t('sessionPrep.copied') : t('sessionPrep.copyBtn')}
                   </Button>
                   <Button
