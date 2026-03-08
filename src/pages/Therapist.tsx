@@ -78,11 +78,11 @@ export default function Therapist() {
   useEffect(() => {
     const subscriptionParam = searchParams.get('subscription');
     if (subscriptionParam === 'success') {
-      toast({ title: 'Subscription activated!', description: 'Your therapist subscription is now active.' });
+      toast({ title: t('subscription.activatedTitle'), description: t('subscription.activatedDesc') });
       checkSubscription();
       navigate('/therapist', { replace: true });
     } else if (subscriptionParam === 'cancelled') {
-      toast({ title: 'Subscription cancelled', description: 'You can subscribe anytime from the Subscription tab.', variant: 'destructive' });
+      toast({ title: t('subscription.cancelledTitle'), description: t('subscription.cancelledDesc'), variant: 'destructive' });
       navigate('/therapist', { replace: true });
     }
   }, [searchParams, toast, navigate, checkSubscription]);

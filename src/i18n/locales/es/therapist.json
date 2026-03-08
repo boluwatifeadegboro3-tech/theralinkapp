@@ -338,7 +338,11 @@
     "currentPlan": "Plan Actual",
     "clientLimit": "Límite de Clientes",
     "upgrade": "Mejorar Plan",
-    "manage": "Gestionar Suscripción"
+    "manage": "Gestionar Suscripción",
+    "activatedTitle": "¡Suscripción activada!",
+    "activatedDesc": "Tu suscripción de terapeuta ya está activa.",
+    "cancelledTitle": "Suscripción cancelada",
+    "cancelledDesc": "Puedes suscribirte en cualquier momento desde la pestaña de Suscripción."
   },
   "verification": {
     "title": "Estado de Verificación",
