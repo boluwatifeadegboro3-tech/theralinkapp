@@ -221,16 +221,24 @@ export default function Therapist() {
       .limit(50);
 
     if (assignmentsData) {
-      const enrichedAssignments: Assignment[] = [];
-      for (const assignment of assignmentsData) {
-        // Use secure view that excludes email addresses for privacy
-        const { data: profileData } = await supabase
+      // Batch-fetch all client profiles in a single query instead of N serial queries
+      const uniqueClientIds = [...new Set(assignmentsData.map(a => a.client_id).filter(Boolean))];
+      const profileMap: Record<string, string | null> = {};
+      if (uniqueClientIds.length > 0) {
+        const { data: profilesData } = await supabase
           .from('client_profiles_safe')
-          .select('nickname')
-          .eq('id', assignment.client_id)
-          .single();
-        enrichedAssignments.push({ ...assignment, client: profileData ? { nickname: profileData.nickname } : undefined });
+          .select('id, nickname')
+          .in('id', uniqueClientIds);
+        if (profilesData) {
+          for (const p of profilesData) profileMap[p.id] = p.nickname;
+        }
       }
+      const enrichedAssignments: Assignment[] = assignmentsData.map(assignment => ({
+        ...assignment,
+        client: assignment.client_id && profileMap[assignment.client_id] !== undefined
+          ? { nickname: profileMap[assignment.client_id] }
+          : undefined,
+      }));
       setAssignments(enrichedAssignments);
     }
 

@@ -27,9 +27,9 @@ export function ConsistencyNudgeBanner({ lastCheckInDaysAgo, todayCheckedIn }: C
           {t('checkIn.description')}
         </p>
       </div>
-      <Link to="/check-in">
-        <Button variant="hero" size="sm">{t('checkIn.button')}</Button>
-      </Link>
+      <Button variant="hero" size="sm" asChild>
+        <Link to="/check-in">{t('checkIn.button')}</Link>
+      </Button>
     </div>
   );
 }
