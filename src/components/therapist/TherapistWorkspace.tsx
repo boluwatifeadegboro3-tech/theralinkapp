@@ -13,6 +13,7 @@ import { SessionNotesHistory } from './SessionNotesHistory';
 import { VideoSessionCard, ScheduleVideoModal } from '@/components/communication';
 import { useVideoSessions } from '@/hooks/useVideoSessions';
 import { TherapistAvailabilityManager } from './TherapistAvailabilityManager';
+import { TherapistFeatureGate } from './TherapistFeatureGate';
 import {
   ClipboardList, Plus, CheckCircle2, Circle, Trash2,
   Target, BookOpen, Notebook, Video, Download, CalendarPlus, Loader2, Pencil, CalendarClock
