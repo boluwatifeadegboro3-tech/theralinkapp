@@ -180,8 +180,7 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
     if (!selectedClientId || !user) return;
     setExporting(true);
     try {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      const { data: notesData } = await (supabase as any)
+      const { data: notesData } = await supabase
         .from('therapist_session_notes')
         .select('id, session_date, created_at, note_type, content')
         .eq('therapist_id', user.id)

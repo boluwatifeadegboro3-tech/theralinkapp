@@ -128,7 +128,7 @@ export const ClientCard = memo(function ClientCard({
     if (!trimmed) return;
     setSavingNote(true);
     try {
-      const { error } = await supabase.from('therapist_session_notes' as any).insert({
+      const { error } = await supabase.from('therapist_session_notes').insert({
         therapist_id: therapistId,
         client_id: client.client_user_id,
         note_type: quickNoteType,

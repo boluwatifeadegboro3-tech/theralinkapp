@@ -422,10 +422,6 @@ export default function CheckIn() {
             {/* Reflection */}
             <div className="space-y-3">
               <Label className="text-base">{dailyPrompt}</Label>
-              <div className="p-3 bg-accent/50 rounded-lg text-xs text-accent-foreground flex items-start gap-2">
-                <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
-                {t('dashboard:checkIn.privacyNotice')}
-              </div>
               <Textarea
                 placeholder={t('dashboard:checkIn.reflectionPlaceholder')}
                 value={reflection}

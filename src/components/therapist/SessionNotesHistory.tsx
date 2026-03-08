@@ -52,7 +52,7 @@ export const SessionNotesHistory = ({ therapistId, clientId, refreshTrigger }: S
   const fetchNotes = async () => {
     try {
       const { data, error } = await supabase
-        .from('therapist_session_notes' as any)
+        .from('therapist_session_notes')
         .select('*')
         .eq('therapist_id', therapistId)
         .eq('client_id', clientId)
