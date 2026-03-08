@@ -185,7 +185,9 @@
     "refreshBtn": "Actualiser",
     "generatedJustNow": "Généré à l'instant",
     "generatedAgo": "Généré il y a {{time}}",
-    "noClientSelected": "Sélectionnez un client pour générer la préparation."
+    "noClientSelected": "Sélectionnez un client pour générer la préparation.",
+    "cachedLabel": "En cache — généré il y a {{time}}",
+    "loadedFromCache": "Chargé depuis le cache"
   },
   "insights": {
     "title": "Insights Client",
@@ -210,7 +212,13 @@
     "reportExported": "Rapport exporté",
     "reportExportedDesc": "Rapport de progrès mensuel téléchargé.",
     "exportFailed": "Échec de l'export",
-    "exportFailedDesc": "Impossible de générer le rapport."
+    "exportFailedDesc": "Impossible de générer le rapport.",
+    "riskDetails": "Détails de l'Alerte de Risque",
+    "noActiveRiskFlags": "Aucune alerte de risque active.",
+    "markReviewed": "Marquer comme Examiné",
+    "markReviewedError": "Impossible de marquer comme examiné.",
+    "triggerCheckIn": "Check-in Déclencheur",
+    "completionRate": "Taux de Complétion"
   },
   "workspace": {
     "title": "Espace de Travail Privé",

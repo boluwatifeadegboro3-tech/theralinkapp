@@ -187,7 +187,9 @@
     "refreshBtn": "Refresh",
     "generatedJustNow": "Generated just now",
     "generatedAgo": "Generated {{time}} ago",
-    "noClientSelected": "Select a client above to generate session prep."
+    "noClientSelected": "Select a client above to generate session prep.",
+    "cachedLabel": "Cached — generated {{time}} ago",
+    "loadedFromCache": "Loaded from cache"
   },
   "insights": {
     "title": "Client Insights",
@@ -212,7 +214,13 @@
     "reportExported": "Report exported",
     "reportExportedDesc": "Monthly progress report downloaded.",
     "exportFailed": "Export failed",
-    "exportFailedDesc": "Could not generate report."
+    "exportFailedDesc": "Could not generate report.",
+    "riskDetails": "Risk Alert Details",
+    "noActiveRiskFlags": "No active risk flags.",
+    "markReviewed": "Mark Reviewed",
+    "markReviewedError": "Could not mark as reviewed.",
+    "triggerCheckIn": "Triggering Check-in",
+    "completionRate": "Completion Rate"
   },
   "workspace": {
     "title": "Private Workspace",

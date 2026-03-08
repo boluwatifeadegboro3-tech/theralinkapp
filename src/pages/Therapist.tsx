@@ -106,6 +106,23 @@ export default function Therapist() {
 
     if (clientsData && clientsData.length > 0) {
       const enrichedClients: Client[] = [];
+
+      // Fetch unread message counts for all active clients in one query
+      const activeClientIds = clientsData.filter(c => c.status === 'active').map(c => c.id);
+      let unreadByClientId: Record<string, number> = {};
+      if (activeClientIds.length > 0) {
+        const { data: msgData } = await supabase
+          .from('therapist_client_messages')
+          .select('therapist_client_id, sender_id')
+          .in('therapist_client_id', activeClientIds)
+          .is('read_at', null)
+          .neq('sender_id', user.id);
+        if (msgData) {
+          msgData.forEach(m => {
+            unreadByClientId[m.therapist_client_id] = (unreadByClientId[m.therapist_client_id] || 0) + 1;
+          });
+        }
+      }
       
       for (const client of clientsData) {
         const { data: profileData } = await supabase.rpc('get_client_profile_for_therapist', {
@@ -161,6 +178,7 @@ export default function Therapist() {
             assignmentCount: assignmentData?.length || 0,
             pendingAssignments: assignmentData?.filter(a => a.status !== 'completed').length || 0,
             therapistClientId: client.id,
+            unreadMessages: unreadByClientId[client.id] || 0,
           });
         } else {
           const fallbackName = `Client ${enrichedClients.length + 1}`;
@@ -313,7 +331,25 @@ export default function Therapist() {
       const { data, error } = await supabase.functions.invoke('generate-session-prep', { body: { clientId } });
       if (error) throw error;
       setSessionPrep(data.summary);
-      setPrepGeneratedAt(new Date());
+      const now = new Date();
+      setPrepGeneratedAt(now);
+
+      // Persist the generated prep into therapist_clients.settings for caching
+      const client = clients.find(c => c.client_user_id === clientId);
+      if (client) {
+        const existingSettings = (client as any).settings && typeof (client as any).settings === 'object'
+          ? (client as any).settings as Record<string, unknown>
+          : {};
+        await supabase
+          .from('therapist_clients')
+          .update({
+            settings: {
+              ...existingSettings,
+              lastPrepSummary: { content: data.summary, generatedAt: now.toISOString() },
+            } as any,
+          })
+          .eq('id', client.therapistClientId || client.id);
+      }
     } catch (err) {
       console.error('Error generating session prep:', err);
       toast({ title: "Error", description: "Failed to generate session prep.", variant: "destructive" });
@@ -321,6 +357,23 @@ export default function Therapist() {
       setPrepLoading(false);
     }
   };
+
+  // Load cached session prep when a client is selected from Session Prep tab
+  const handleSessionPrepClientSelect = useCallback((clientId: string) => {
+    setPrepClientId(clientId);
+    // Try loading cached prep first
+    const client = clients.find(c => c.client_user_id === clientId);
+    const cached = (client as any)?.settings?.lastPrepSummary as { content: string; generatedAt: string } | undefined;
+    if (cached?.content) {
+      setSessionPrep(cached.content);
+      setPrepGeneratedAt(new Date(cached.generatedAt));
+    } else {
+      setSessionPrep(null);
+      setPrepGeneratedAt(null);
+      // Auto-generate if no cache
+      handleGenerateSessionPrep(clientId);
+    }
+  }, [clients]);
 
   const handleRemoveClient = async (clientUserId: string) => {
     const { error } = await supabase
@@ -438,7 +491,7 @@ export default function Therapist() {
               <SessionPrepTab
                 activeClients={activeClients}
                 selectedClientId={prepClientId}
-                onClientSelect={(id) => { setPrepClientId(id); handleGenerateSessionPrep(id); }}
+                onClientSelect={handleSessionPrepClientSelect}
                 onGenerate={() => prepClientId && handleGenerateSessionPrep(prepClientId)}
                 sessionPrep={sessionPrep}
                 isLoading={prepLoading}

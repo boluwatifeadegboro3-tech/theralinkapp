@@ -1,10 +1,8 @@
-import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Users, Clock, Clipboard, AlertTriangle, TrendingUp, MessageSquare } from 'lucide-react';
+import { Users, Clipboard, AlertTriangle, TrendingUp, MessageSquare } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { subDays } from 'date-fns';
-import { supabase } from '@/integrations/supabase/client';
 import type { Client, Assignment } from './types';
 
 interface TherapistStatsGridProps {
@@ -15,18 +13,9 @@ interface TherapistStatsGridProps {
 
 export function TherapistStatsGrid({ activeClients, pendingClients, assignments }: TherapistStatsGridProps) {
   const { t } = useTranslation('therapist');
-  const [unreadCount, setUnreadCount] = useState(0);
 
-  useEffect(() => {
-    const fetchUnread = async () => {
-      const { count } = await supabase
-        .from('message_notifications')
-        .select('id', { count: 'exact', head: true })
-        .is('read_at', null);
-      setUnreadCount(count ?? 0);
-    };
-    fetchUnread();
-  }, []);
+  // Derive unread count directly from client roster (already fetched in Therapist.tsx)
+  const unreadCount = activeClients.reduce((sum, c) => sum + (c.unreadMessages ?? 0), 0);
 
   const activeAssignments = assignments.filter(a => a.status !== 'completed').length;
   const completedAssignments = assignments.filter(a => a.status === 'completed').length;

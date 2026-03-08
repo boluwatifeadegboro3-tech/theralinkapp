@@ -197,11 +197,16 @@ export const ClientCard = memo(function ClientCard({
               <Button
                 variant="ghost"
                 size="icon"
-                className="h-8 w-8"
+                className="h-8 w-8 relative"
                 onClick={() => onChat({ therapistClientId, name: clientName })}
                 title={t('clients.chat')}
               >
                 <MessageCircle className="h-4 w-4" />
+                {(client.unreadMessages ?? 0) > 0 && (
+                  <span className="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-0.5 rounded-full bg-destructive text-destructive-foreground text-[10px] font-bold flex items-center justify-center leading-none">
+                    {client.unreadMessages! > 9 ? '9+' : client.unreadMessages}
+                  </span>
+                )}
               </Button>
               <Button
                 variant="ghost"

@@ -27,7 +27,10 @@
     "completedCount": "{{count}} مكتملة",
     "activeTasksAssigned": "مهام نشطة مُسندة",
     "riskFlagsDetected": "تم اكتشاف تنبيهات خطر",
-    "allClientsStable": "جميع العملاء مستقرون"
+    "allClientsStable": "جميع العملاء مستقرون",
+    "unreadMessages": "رسائل غير مقروءة",
+    "awaitingReply": "في انتظار ردك",
+    "allCaughtUp": "لا توجد رسائل معلقة"
   },
   "clients": {
     "title": "عملائي",
@@ -117,7 +120,9 @@
     "refreshBtn": "تحديث",
     "generatedJustNow": "تم إنشاؤه للتو",
     "generatedAgo": "تم إنشاؤه منذ {{time}}",
-    "noClientSelected": "اختر عميلاً لإنشاء التحضير."
+    "noClientSelected": "اختر عميلاً لإنشاء التحضير.",
+    "cachedLabel": "مخزّن مؤقتاً — تم إنشاؤه منذ {{time}}",
+    "loadedFromCache": "تم التحميل من الذاكرة المؤقتة"
   },
   "insights": {
     "title": "رؤى العميل",
@@ -138,7 +143,13 @@
     "mood": "المزاج",
     "stress": "التوتر",
     "generateReport": "تقرير شهري",
-    "generatingReport": "جارٍ الإنشاء…"
+    "generatingReport": "جارٍ الإنشاء…",
+    "riskDetails": "تفاصيل تنبيه الخطر",
+    "noActiveRiskFlags": "لا توجد تنبيهات خطر نشطة.",
+    "markReviewed": "تعيين كمراجَع",
+    "markReviewedError": "تعذّر التعيين كمراجَع.",
+    "triggerCheckIn": "التسجيل المُشغِّل",
+    "completionRate": "معدل الإنجاز"
   },
   "workspace": {
     "title": "مساحة العمل الخاصة",

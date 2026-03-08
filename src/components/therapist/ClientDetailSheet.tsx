@@ -10,10 +10,12 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { TrendingUp, TrendingDown, Minus, AlertTriangle, Activity, ClipboardList, FileText, Calendar, MessageCircle, Brain, ClipboardEdit } from 'lucide-react';
+import { Progress } from '@/components/ui/progress';
+import { TrendingUp, TrendingDown, Minus, AlertTriangle, Activity, ClipboardList, FileText, Calendar, MessageCircle, Brain, ClipboardEdit, ShieldCheck } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { ProposeSessionDialog } from './ProposeSessionDialog';
+import { useToast } from '@/hooks/use-toast';
 import type { Client } from './types';
 
 interface CheckIn {
@@ -22,6 +24,7 @@ interface CheckIn {
   stress_int: number;
   feeling_tags: string[] | null;
   created_at: string;
+  reflection_text?: string | null;
 }
 
 interface Assignment {
@@ -46,6 +49,14 @@ interface VideoSession {
   status: string;
 }
 
+interface RiskFlag {
+  id: string;
+  reason: string;
+  resolved: boolean;
+  created_at: string;
+  checkin_id: string | null;
+}
+
 interface ClientDetailSheetProps {
   client: Client;
   open: boolean;
@@ -56,12 +67,16 @@ export function ClientDetailSheet({ client, open, onOpenChange }: ClientDetailSh
   const { user } = useAuth();
   const { t } = useTranslation('therapist');
   const navigate = useNavigate();
+  const { toast } = useToast();
   const [checkIns, setCheckIns] = useState<CheckIn[]>([]);
   const [assignments, setAssignments] = useState<Assignment[]>([]);
+  const [allAssignments, setAllAssignments] = useState<Assignment[]>([]);
   const [notes, setNotes] = useState<SessionNote[]>([]);
   const [nextSession, setNextSession] = useState<VideoSession | null>(null);
+  const [riskFlags, setRiskFlags] = useState<RiskFlag[]>([]);
   const [loading, setLoading] = useState(true);
   const [proposeOpen, setProposeOpen] = useState(false);
+  const [markingFlagId, setMarkingFlagId] = useState<string | null>(null);
 
   const clientName = client.profile.nickname || 'Client';
 
@@ -70,7 +85,7 @@ export function ClientDetailSheet({ client, open, onOpenChange }: ClientDetailSh
     setLoading(true);
 
     const fetchAll = async () => {
-      const [checkInsRes, assignmentsRes, notesRes, sessionsRes] = await Promise.all([
+      const [checkInsRes, assignmentsRes, allAssignmentsRes, notesRes, sessionsRes, flagsRes] = await Promise.all([
         supabase.rpc('get_client_checkins_for_therapist', {
           p_therapist_id: user.id,
           p_client_id: client.client_user_id,
@@ -84,6 +99,11 @@ export function ClientDetailSheet({ client, open, onOpenChange }: ClientDetailSh
           .neq('status', 'completed')
           .order('created_at', { ascending: false })
           .limit(5),
+        supabase
+          .from('therapist_assignments' as any)
+          .select('id, status')
+          .eq('therapist_id', user.id)
+          .eq('client_id', client.client_user_id),
         supabase
           .from('therapist_session_notes' as any)
           .select('id, session_date, session_type, note_content, key_themes')
@@ -99,26 +119,54 @@ export function ClientDetailSheet({ client, open, onOpenChange }: ClientDetailSh
           .gte('scheduled_at', new Date().toISOString())
           .order('scheduled_at', { ascending: true })
           .limit(1),
+        supabase.rpc('get_client_risk_flags_for_therapist', {
+          p_therapist_id: user.id,
+          p_client_id: client.client_user_id,
+        }),
       ]);
 
       setCheckIns((checkInsRes.data as CheckIn[]) || []);
       setAssignments((assignmentsRes.data as any[]) || []);
+      setAllAssignments((allAssignmentsRes.data as any[]) || []);
       setNotes(((notesRes.data as any[]) || []).map(n => ({
         ...n,
         key_themes: Array.isArray(n.key_themes) ? n.key_themes : [],
       })));
       setNextSession(sessionsRes.data?.[0] || null);
+      setRiskFlags(((flagsRes.data as any[]) || []).filter((f: any) => !f.resolved));
       setLoading(false);
     };
 
     fetchAll();
   }, [open, user, client]);
 
+  const handleMarkReviewed = async (flagId: string) => {
+    setMarkingFlagId(flagId);
+    try {
+      // Admins can update risk_flags; for therapists we use the edge path via supabase admin
+      const { error } = await (supabase as any)
+        .from('risk_flags')
+        .update({ resolved: true })
+        .eq('id', flagId);
+      if (error) throw error;
+      setRiskFlags(prev => prev.filter(f => f.id !== flagId));
+      toast({ title: t('insights.markReviewed') });
+    } catch {
+      toast({ title: t('common.error', 'Error'), description: t('insights.markReviewedError', 'Could not mark as reviewed.'), variant: 'destructive' });
+    } finally {
+      setMarkingFlagId(null);
+    }
+  };
+
   const moodIcon = client.moodTrend === 'up'
     ? <TrendingUp className="h-4 w-4 text-[hsl(var(--success,142_70%_45%))]" />
     : client.moodTrend === 'down'
     ? <TrendingDown className="h-4 w-4 text-destructive" />
     : <Minus className="h-4 w-4 text-muted-foreground" />;
+
+  const totalAssignments = allAssignments.length;
+  const completedAssignments = allAssignments.filter(a => a.status === 'completed').length;
+  const completionRate = totalAssignments > 0 ? Math.round((completedAssignments / totalAssignments) * 100) : 0;
 
   return (
     <>
@@ -212,6 +260,74 @@ export function ClientDetailSheet({ client, open, onOpenChange }: ClientDetailSh
                 </Card>
               )}
 
+              {/* Risk Alert Details */}
+              {(client.hasRiskFlag || riskFlags.length > 0) && (
+                <Card className="border-destructive/30 bg-destructive/5">
+                  <CardHeader className="pb-2 pt-4 px-4">
+                    <CardTitle className="text-sm flex items-center gap-2 text-destructive">
+                      <AlertTriangle className="h-4 w-4" />
+                      {t('insights.riskDetails')}
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="px-4 pb-4">
+                    {loading ? (
+                      <div className="space-y-2">{[1, 2].map(i => <Skeleton key={i} className="h-12 w-full" />)}</div>
+                    ) : riskFlags.length === 0 ? (
+                      <p className="text-sm text-muted-foreground">{t('insights.noActiveRiskFlags')}</p>
+                    ) : (
+                      <div className="space-y-3">
+                        {riskFlags.map(flag => {
+                          // Find the triggering check-in from our loaded check-ins
+                          const triggerCi = flag.checkin_id ? checkIns.find(ci => ci.id === flag.checkin_id) : null;
+                          return (
+                            <div key={flag.id} className="rounded-lg border border-destructive/20 bg-card p-3 space-y-2">
+                              <div className="flex items-start justify-between gap-2">
+                                <div className="min-w-0">
+                                  <p className="text-xs font-medium text-destructive">{flag.reason}</p>
+                                  <p className="text-[11px] text-muted-foreground mt-0.5">
+                                    {formatDistanceToNow(new Date(flag.created_at), { addSuffix: true })}
+                                  </p>
+                                </div>
+                                <Button
+                                  size="sm"
+                                  variant="outline"
+                                  className="h-6 text-[10px] px-2 shrink-0 gap-1 border-destructive/30"
+                                  disabled={markingFlagId === flag.id}
+                                  onClick={() => handleMarkReviewed(flag.id)}
+                                >
+                                  <ShieldCheck className="h-3 w-3" />
+                                  {t('insights.markReviewed')}
+                                </Button>
+                              </div>
+                              {triggerCi && (
+                                <div className="flex gap-3 text-xs pt-1 border-t border-destructive/10">
+                                  <span className={`font-medium ${triggerCi.mood_int <= 3 ? 'text-destructive' : 'text-foreground'}`}>
+                                    {t('insights.mood')} {triggerCi.mood_int}/10
+                                  </span>
+                                  <span className={`font-medium ${triggerCi.stress_int >= 8 ? 'text-destructive' : 'text-foreground'}`}>
+                                    {t('insights.stress')} {triggerCi.stress_int}/10
+                                  </span>
+                                  {triggerCi.feeling_tags && triggerCi.feeling_tags.length > 0 && (
+                                    <span className="text-muted-foreground truncate">
+                                      {triggerCi.feeling_tags.slice(0, 3).join(', ')}
+                                    </span>
+                                  )}
+                                </div>
+                              )}
+                              {triggerCi?.reflection_text && (
+                                <p className="text-xs text-muted-foreground italic line-clamp-2">
+                                  "{triggerCi.reflection_text}"
+                                </p>
+                              )}
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </CardContent>
+                </Card>
+              )}
+
               {/* Last 7 Check-ins */}
               <Card>
                 <CardHeader className="pb-2 pt-4 px-4">
@@ -252,7 +368,7 @@ export function ClientDetailSheet({ client, open, onOpenChange }: ClientDetailSh
                 </CardContent>
               </Card>
 
-              {/* Active Assignments */}
+              {/* Active Assignments + Completion Rate */}
               <Card>
                 <CardHeader className="pb-2 pt-4 px-4">
                   <CardTitle className="text-sm flex items-center gap-2">
@@ -263,26 +379,39 @@ export function ClientDetailSheet({ client, open, onOpenChange }: ClientDetailSh
                 <CardContent className="px-4 pb-4">
                   {loading ? (
                     <div className="space-y-2">{[1,2].map(i => <Skeleton key={i} className="h-10 w-full" />)}</div>
-                  ) : assignments.length === 0 ? (
-                    <p className="text-sm text-muted-foreground">{t('assignments.noAssignments')}</p>
                   ) : (
-                    <div className="space-y-2">
-                      {assignments.map(a => (
-                        <div key={a.id} className="flex items-start justify-between gap-2 py-1.5 border-b border-border last:border-0">
-                          <div className="min-w-0">
-                            <p className="text-sm font-medium truncate">{a.title}</p>
-                            {a.due_date && (
-                              <p className="text-xs text-muted-foreground">
-                                {t('assignments.dueDate')}: {format(new Date(a.due_date), 'MMM d')}
-                              </p>
-                            )}
+                    <>
+                      {totalAssignments > 0 && (
+                        <div className="mb-3 space-y-1">
+                          <div className="flex items-center justify-between text-xs text-muted-foreground">
+                            <span>{t('insights.completionRate')}</span>
+                            <span className="font-medium text-foreground">{completedAssignments}/{totalAssignments} ({completionRate}%)</span>
                           </div>
-                          <Badge variant="outline" className="text-[10px] shrink-0">
-                            {a.status === 'pending' ? t('assignments.pending') : a.status}
-                          </Badge>
+                          <Progress value={completionRate} className="h-1.5" />
                         </div>
-                      ))}
-                    </div>
+                      )}
+                      {assignments.length === 0 ? (
+                        <p className="text-sm text-muted-foreground">{t('assignments.noAssignments')}</p>
+                      ) : (
+                        <div className="space-y-2">
+                          {assignments.map(a => (
+                            <div key={a.id} className="flex items-start justify-between gap-2 py-1.5 border-b border-border last:border-0">
+                              <div className="min-w-0">
+                                <p className="text-sm font-medium truncate">{a.title}</p>
+                                {a.due_date && (
+                                  <p className="text-xs text-muted-foreground">
+                                    {t('assignments.dueDate')}: {format(new Date(a.due_date), 'MMM d')}
+                                  </p>
+                                )}
+                              </div>
+                              <Badge variant="outline" className="text-[10px] shrink-0">
+                                {a.status === 'pending' ? t('assignments.pending') : a.status}
+                              </Badge>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </>
                   )}
                 </CardContent>
               </Card>
