@@ -296,11 +296,13 @@ export default function Therapist() {
     setPrepClientId(clientId);
     setPrepLoading(true);
     setSessionPrep(null);
+    setPrepGeneratedAt(null);
 
     try {
       const { data, error } = await supabase.functions.invoke('generate-session-prep', { body: { clientId } });
       if (error) throw error;
       setSessionPrep(data.summary);
+      setPrepGeneratedAt(new Date());
     } catch (err) {
       console.error('Error generating session prep:', err);
       toast({ title: "Error", description: "Failed to generate session prep.", variant: "destructive" });
