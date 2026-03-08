@@ -60,6 +60,7 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
   const [exporting, setExporting] = useState(false);
   const [activeTab, setActiveTab] = useState<'notes' | 'goals' | 'observations' | 'sessions' | 'availability'>('notes');
   const [scheduleOpen, setScheduleOpen] = useState(false);
+  const saveDebounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const { sessions, loading: sessionsLoading, cancelSession, updateSessionStatus, getJitsiUrl, refetch: refetchSessions } = useVideoSessions({
     therapistClientId: selectedTCId || undefined,
