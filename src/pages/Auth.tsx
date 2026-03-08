@@ -126,15 +126,23 @@ export default function Auth() {
           // Process referral for new signups
           processReferralCode(user.id);
         }
+
+        // Honor redirect param for safe internal paths (therapist flow etc.)
+        const redirectParam = searchParams.get('redirect');
+        const safeRedirect = redirectParam && redirectParam.startsWith('/') && !redirectParam.startsWith('//') ? redirectParam : null;
         
         if (profile.onboarding_completed) {
-          navigate('/dashboard');
+          navigate(safeRedirect || '/dashboard');
         } else {
+          // Store redirect so onboarding can forward after completion
+          if (safeRedirect) {
+            sessionStorage.setItem('theralink_post_onboarding_redirect', safeRedirect);
+          }
           navigate('/onboarding');
         }
       }
     }
-  }, [user, profile, authLoading, navigate, mode]);
+  }, [user, profile, authLoading, navigate, mode, searchParams]);
 
   const validateForm = () => {
     try {
