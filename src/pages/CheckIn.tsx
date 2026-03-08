@@ -295,17 +295,15 @@ export default function CheckIn() {
             )}
 
             <div className="flex flex-col gap-3">
-              <Link to="/tracks">
-                <Button variant="hero" className="w-full">
+              <Button variant="hero" className="w-full" asChild>
+                <Link to="/tracks">
                   {t('dashboard:suggestions.exploreTracks')}
                   <ArrowRight className="h-4 w-4" />
-                </Button>
-              </Link>
-              <Link to="/dashboard">
-                <Button variant="outline" className="w-full">
-                  {t('common:nav.dashboard')}
-                </Button>
-              </Link>
+                </Link>
+              </Button>
+              <Button variant="outline" className="w-full" asChild>
+                <Link to="/dashboard">{t('common:nav.dashboard')}</Link>
+              </Button>
             </div>
             </CardContent>
           </Card>
