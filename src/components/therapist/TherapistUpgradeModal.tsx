@@ -223,4 +223,4 @@ export function TherapistUpgradeModal({
       </DialogContent>
     </Dialog>
   );
-});
+}
