@@ -54,6 +54,7 @@ interface ClientDetailSheetProps {
 export function ClientDetailSheet({ client, open, onOpenChange }: ClientDetailSheetProps) {
   const { user } = useAuth();
   const { t } = useTranslation('therapist');
+  const navigate = useNavigate();
   const [checkIns, setCheckIns] = useState<CheckIn[]>([]);
   const [assignments, setAssignments] = useState<Assignment[]>([]);
   const [notes, setNotes] = useState<SessionNote[]>([]);
