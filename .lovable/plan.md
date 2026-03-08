@@ -1,68 +1,115 @@
 
-## Bug Fixes + Clinical Q&A
+## Summary of All Changes
 
-### What I found
-
-**Name save bug — 3 issues:**
-
-1. `saveName()` never checks the Supabase update error response. It uses `await supabase...update()` but discards the returned `{ error }`, so silent DB failures show a success toast anyway.
-
-2. `fetchData` in `Therapist.tsx` reads `profile.nickname` from the RPC but **ignores `settings.custom_label`** entirely — so after a page reload, the custom name disappears even if it saved correctly to the DB.
-
-3. The inline pencil icon near the client name has `opacity-0 group-hover:opacity-100` but its parent container lacks the `group` CSS class, making it permanently invisible (only the outer toolbar pencil works).
+There are 4 distinct areas to address:
 
 ---
 
-### Fix plan
+### 1 — Get Started: Replace with Welcome Popup → Feature Explorer
 
-**`ClientCard.tsx`** — Fix 3 things:
-- Check the `{ error }` from the `supabase.update()` call and show an error toast if it fails
-- Add `group` class to the parent `div` so the inline pencil becomes visible on hover
-- Keep the local `displayName` optimistic update (already correct)
+**Current behaviour**: `GettingStartedChecklist` auto-slides in after 3s as a drawer. When items are clicked, users go directly to individual routes.
 
-**`Therapist.tsx` → `fetchData`** — After fetching the client row (which already selects `settings`), extract `custom_label` from it and use it as the display name override:
-```ts
-const customLabel = (client.settings as any)?.custom_label as string | null;
-const resolvedNickname = customLabel || profileData?.[0]?.nickname || fallbackName;
-const clientProfile = { nickname: resolvedNickname };
+**Requested behaviour**:
+- On first visit, show a **welcome popup/modal** (not the bottom drawer).
+- The popup has a CTA "Explore Features" that navigates to `/guide` (AppGuide page).
+- The floating "Get Started" pill (collapsed state) also navigates to `/guide` when clicked — not opens the drawer.
+- The checklist drawer is removed (the `/guide` page IS the checklist/explorer).
+
+**Changes**:
+- **`GettingStartedChecklist.tsx`**: Replace drawer with a centred welcome modal that auto-shows after 2s. It says "Welcome to Theralink 👋" with a short blurb and a single "Explore Features →" button that goes to `/guide`. Dismissable with X. Stored in localStorage so it shows once.
+- The floating pill (if dismissed the modal but not "explored") still shows and navigates to `/guide` on click.
+
+---
+
+### 2 — AppGuide `/guide` page: Rename + Add All Features
+
+**Current**: Title is "I'm Feeling..." and content is feeling-based pathways + basic feature cards.
+
+**Requested**: 
+- Rename the section from "What do you need right now?" / "I'm Feeling..." to something like **"Explore Theralink"** or **"Everything Available to You"** — making it clear this is a feature discovery page.
+- Add ALL app features as clickable cards:
+  - Daily Check-In → `/check-in`
+  - AI Support Chat (Thera) → `/support-chat`
+  - Skill Library → `/skill-library`
+  - Guided Tracks → `/tracks`
+  - Peer Circles → `/circles`
+  - Emergency Calm → `/emergency-calm`
+  - Journal → `/journal`
+  - My Progress → `/activity`
+  - Reflections → `/reflections`
+  - Find a Therapist → `/therapists`
+  - Stability Sprint → `/stability-sprint`
+  - Get Help Resources → `/get-help`
+  - Feeling Pathways (keep but rename section to "Not sure where to start? Go by how you feel")
+- Each card shows: icon, title, 1-line description, and navigates on click — all working.
+
+---
+
+### 3 — Fix AppTour freeze (third image)
+
+**Issue**: The tour tooltip appears but the page freezes/becomes unresponsive. Looking at `AppTour.tsx`, the overlay uses `pointerEvents: 'auto'` on the whole fixed overlay, which **blocks all scroll and interaction on the page** — including the dashboard's own scroll container. The clipPath cutout only visually shows the element but the pointer event blocking covers everything.
+
+**Fix**:
+- Change the overlay backdrop `div` to `pointer-events: none` on the outer wrapper.
+- Keep `pointer-events: auto` only on the backdrop click target (which closes the tour) and the tooltip itself.
+- Or simpler: convert the tour from a page-blocking spotlight overlay to a **lightweight modal-style popup** that appears at the bottom/centre without freezing the page. Since the tour is already cancellable with X/Skip, simplifying it to a non-blocking card overlay resolves the freeze.
+
+The safest fix: set `pointer-events: none` on the outer `motion.div` wrapper, and only apply `pointer-events: auto` to the tooltip card itself. The semi-transparent backdrop stays visual-only. Clicking anywhere (including outside the tooltip) should NOT be blocked.
+
+---
+
+### 4 — Therapist Console: Major Feature Upgrade
+
+The 10 requested features map to the existing console structure plus several new tabs. Here's the mapping plan:
+
+**Existing tabs to keep/enhance**:
+- `Clients` → already exists, keep
+- `Assignments` → maps to Feature 7 (Therapist-Assigned Exercises), keep + improve label
+- `Session Prep` → maps to Feature 6, keep + enhance with the snapshot layout (key triggers, emotional spikes, suggested discussion points)
+- `Moderation`, `Verification`, `Subscription` → keep as-is
+
+**New tabs to add**:
+- **Insight Dashboard** (Feature 5) → New tab `insights` — shows emotional trend graphs (using recharts), trigger frequency, regulation tool usage per client. Uses existing `get_client_checkins_for_therapist` RPC.
+- **Workspace** (Feature 10) → New tab `workspace` — private session notes, treatment goals, therapy milestones, client progress observations. Uses existing `SessionNotesEditor`/`SessionNotesHistory`.
+- **Crisis Alerts** (Feature 9) → Already partially exists via `risk_flags`. Add a dedicated `crisis` section within the Clients tab (high-risk clients at the top) and surface it in the stats grid. The `RiskFlagClientCard` already exists for this.
+
+**Features 1–4 and 8 (client-side features)**: These are features the CLIENT uses (emotional check-in, spiral tracking, regulation toolkit, journal, pattern engine). They already exist in the app as:
+- Feature 1 → `/check-in` (existing)
+- Feature 2 → Spiral sessions (existing)
+- Feature 3 → `/emergency-calm` + `/skill-library` (existing)
+- Feature 4 → `/journal` + `/reflections` (existing)
+- Feature 8 → `My Progress` / Activity page (existing)
+
+The therapist console already SHOWS the output of these (check-in data, mood trends, risk flags). So for the therapist side, what's new is:
+
+**Therapist Console Tab Changes**:
+
+| New Tab | Content |
+|---|---|
+| **Insight Dashboard** | Per-client mood trend charts + trigger frequency (recharts), weekly summaries |
+| **Workspace** | Private session notes (SessionNotesEditor) + treatment goals + therapy milestones per client |
+
+**Improved existing tabs**:
+- **Session Prep** — Add "Session Snapshot" cards: weekly emotional overview, key triggers, major spikes, regulation attempts, reflection highlights, suggested discussion points (the AI can generate these)
+- **Assignments** — Relabel to "Exercises & Assignments", add exercise scheduling, client response review
+
+**Updated tab list**:
+```
+Clients | Exercises | Insight Dashboard | Session Prep | Workspace | Moderation | Verification | Subscription
 ```
 
-This means on reload, the custom label persists correctly.
+**New components to create**:
+- `TherapistInsightDashboard.tsx` — recharts mood trend per client, trigger frequency bar chart, regulation tool usage
+- `TherapistWorkspace.tsx` — wraps SessionNotesEditor + SessionNotesHistory + a simple treatment goals tracker (goals stored in `therapist_clients.settings` JSONB, no new table needed)
 
-**`onNameChange` in `Therapist.tsx`** — Currently updates `profile.nickname` in local state. This is fine for immediate UI but should set the custom label properly so the local state matches what's in the DB. No change needed — the optimistic local state in `ClientCard` already handles the in-session display; the `fetchData` fix handles reloads.
-
----
-
-### Files to change
+### Files Changed
 
 | File | Change |
 |---|---|
-| `src/components/therapist/ClientCard.tsx` | Check `error` from update; add `group` class to name container div |
-| `src/pages/Therapist.tsx` | Read `settings.custom_label` in `fetchData` and use it as the resolved display name |
-
----
-
-### On your clinical questions
-
-These are genuinely good observations. Here's where TheraLink stands:
-
-**1. Who is it for?**
-The current build leans toward individual therapists with their own caseloads, but the architecture supports both. There's an enterprise/organisation layer (EAP-style bulk licensing, org member management) already in the schema. University and wellbeing programme contexts are very much in scope — the modular content, group Circles, and between-session support model fits that population well.
-
-**2. Therapist-assigned exercises**
-Already built — the **Assignments tab** in the therapist console lets therapists assign tracks, skills, or custom exercises directly to a specific client. Clients see these in their dashboard under "Therapist Assignments." The workflow you described (psychoeducation in session → send a skill to practise) is exactly what it supports.
-
-**3. DBT/ACT/CBT mix**
-Deliberate. These three modalities share structured, teachable skills that translate into digital formats. You're right that psychodynamic or psychoanalytic work is less compatible with a skills-library model — that's a known scope boundary.
-
-**4. Flexibility over Thera (the AI)**
-Yes, significant control over Thera's behaviour via system prompts, persona, and response guardrails. The AI can be steered toward specific modalities, restricted from giving advice outside a defined scope, and tuned to always escalate to human support when risk is detected.
-
-**5. Risk handling**
-This is already multilayered: check-in mood/stress thresholds trigger risk flags, crisis keywords in chat interrupt the flow with a modal directing users to Samaritans/Shout/emergency contacts, therapists receive real-time red-badge notifications, and high-risk clients are auto-sorted to the top of the roster. Clinical responsibility is clearly framed: the platform is not a clinical service, it is a between-session support tool. Therapists remain responsible for their clients.
-
-**6. Group moderation**
-Every Circle has a designated human moderator (typically a therapist or trained facilitator). Moderation logs, red-flag reporting, and a live moderation tab in the therapist console are all in place.
-
-**7. Data & confidentiality**
-The platform is built to UK GDPR and HIPAA standards — RLS on all tables, encrypted at rest (AES-256) and in transit (TLS), PII masked in views, audit logs for sensitive data access, and no PII exposure through public queries.
+| `src/components/onboarding/GettingStartedChecklist.tsx` | Replace drawer with welcome modal → navigate to /guide |
+| `src/pages/AppGuide.tsx` | Rename sections, add all feature cards |
+| `src/components/onboarding/AppTour.tsx` | Fix pointer-events freeze |
+| `src/pages/Therapist.tsx` | Add new tabs: Insight Dashboard + Workspace |
+| `src/components/therapist/TherapistInsightDashboard.tsx` | New: per-client charts + summaries |
+| `src/components/therapist/TherapistWorkspace.tsx` | New: session notes + treatment goals |
+| `src/components/therapist/index.ts` | Export new components |
