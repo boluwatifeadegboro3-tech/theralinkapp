@@ -28,6 +28,7 @@ import { formatDistanceToNow, format } from 'date-fns';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import type { Client } from './types';
+import type { EngagementLevel } from './engagementUtils';
 
 type QuickNoteType = 'follow-up' | 'check-in' | 'observation';
 
