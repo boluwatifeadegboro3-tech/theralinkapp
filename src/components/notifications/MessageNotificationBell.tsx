@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Bell, MessageCircle, Sparkles, Check, Loader2, AlertTriangle, BookOpen } from 'lucide-react';
+import { Bell, MessageCircle, Sparkles, Check, Loader2, AlertTriangle, BookOpen, Calendar, UserCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import {
@@ -8,9 +8,38 @@ import {
   PopoverTrigger,
 } from '@/components/ui/popover';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { Separator } from '@/components/ui/separator';
 import { useMessageNotifications } from '@/hooks/useMessageNotifications';
 import { formatDistanceToNow } from 'date-fns';
 import { useNavigate } from 'react-router-dom';
+
+type NotificationType = 'therapist_client' | 'daily_quote' | 'risk_flag' | 'new_assignment' | 'session_request' | 'session_response' | string;
+
+const NOTIFICATION_META: Record<string, { label: string; icon: React.ElementType; colorClass: string; group: string }> = {
+  risk_flag:        { label: 'Client risk alert',     icon: AlertTriangle,   colorClass: 'bg-destructive/10 text-destructive',    group: 'Clinical' },
+  therapist_client: { label: 'New message',            icon: MessageCircle,   colorClass: 'bg-primary/10 text-primary',            group: 'Messages' },
+  session_request:  { label: 'Session request',        icon: Calendar,        colorClass: 'bg-primary/10 text-primary',            group: 'Sessions' },
+  session_response: { label: 'Session response',       icon: Calendar,        colorClass: 'bg-primary/10 text-primary',            group: 'Sessions' },
+  new_assignment:   { label: 'New exercise assigned',  icon: BookOpen,        colorClass: 'bg-accent/10 text-accent-foreground',   group: 'Activity' },
+  accepted_invite:  { label: 'Client accepted invite', icon: UserCheck,       colorClass: 'bg-[hsl(var(--success,142_70%_45%))]/10 text-[hsl(var(--success,142_70%_45%))]', group: 'Connections' },
+  daily_quote:      { label: 'Daily inspiration',      icon: Sparkles,        colorClass: 'bg-amber-500/10 text-amber-600',        group: 'Updates' },
+};
+
+function getMeta(type: string) {
+  return NOTIFICATION_META[type] ?? { label: 'Notification', icon: Bell, colorClass: 'bg-muted text-muted-foreground', group: 'Other' };
+}
+
+function getRoute(type: NotificationType): string {
+  switch (type) {
+    case 'therapist_client': return '/therapist-client';
+    case 'risk_flag':        return '/therapist';
+    case 'session_request':  return '/therapist';
+    case 'session_response': return '/my-therapist';
+    case 'new_assignment':   return '/my-therapist';
+    case 'daily_quote':      return '/dashboard';
+    default:                 return '/dashboard';
+  }
+}
 
 export function MessageNotificationBell() {
   const navigate = useNavigate();
@@ -21,53 +50,20 @@ export function MessageNotificationBell() {
     if (!notification.read_at) {
       await markAsRead(notification.id);
     }
-
-    switch (notification.message_type) {
-      case 'therapist_client':
-        navigate('/therapist-client');
-        break;
-      case 'daily_quote':
-        navigate('/dashboard');
-        break;
-      case 'risk_flag':
-        navigate('/therapist');
-        break;
-      case 'new_assignment':
-        navigate('/my-therapist');
-        break;
-      default:
-        navigate('/dashboard');
-    }
-
+    navigate(getRoute(notification.message_type));
     setOpen(false);
   };
 
-  const getNotificationIcon = (type: string) => {
-    switch (type) {
-      case 'daily_quote': return <Sparkles className="w-4 h-4" />;
-      case 'risk_flag': return <AlertTriangle className="w-4 h-4" />;
-      case 'new_assignment': return <BookOpen className="w-4 h-4" />;
-      default: return <MessageCircle className="w-4 h-4" />;
-    }
-  };
+  // Group notifications
+  const groups: Record<string, typeof notifications> = {};
+  notifications.forEach(n => {
+    const group = getMeta(n.message_type).group;
+    if (!groups[group]) groups[group] = [];
+    groups[group].push(n);
+  });
 
-  const getNotificationLabel = (type: string) => {
-    switch (type) {
-      case 'daily_quote': return 'Daily inspiration';
-      case 'risk_flag': return '⚠ Client risk alert';
-      case 'new_assignment': return 'New exercise assigned';
-      default: return 'New message';
-    }
-  };
-
-  const getNotificationColor = (type: string) => {
-    switch (type) {
-      case 'daily_quote': return 'bg-amber-500/10 text-amber-600';
-      case 'risk_flag': return 'bg-destructive/10 text-destructive';
-      case 'new_assignment': return 'bg-primary/10 text-primary';
-      default: return 'bg-primary/10 text-primary';
-    }
-  };
+  const unreadNotifications = notifications.filter(n => !n.read_at);
+  const hasUnread = unreadNotifications.length > 0;
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -95,14 +91,23 @@ export function MessageNotificationBell() {
           </span>
         </Button>
       </PopoverTrigger>
+
       <PopoverContent className="w-80 p-0" align="end">
-        <div className="flex items-center justify-between p-3 border-b">
-          <h4 className="font-semibold text-sm">Notifications</h4>
-          {unreadCount > 0 && (
+        {/* Header */}
+        <div className="flex items-center justify-between px-4 py-3 border-b">
+          <div className="flex items-center gap-2">
+            <h4 className="font-semibold text-sm">Notifications</h4>
+            {hasUnread && (
+              <Badge variant="secondary" className="text-[10px] px-1.5 py-0 h-4">
+                {unreadCount} new
+              </Badge>
+            )}
+          </div>
+          {hasUnread && (
             <Button
               variant="ghost"
               size="sm"
-              className="h-7 text-xs"
+              className="h-7 text-xs text-muted-foreground"
               onClick={markAllAsRead}
             >
               <Check className="w-3 h-3 mr-1" />
@@ -111,46 +116,60 @@ export function MessageNotificationBell() {
           )}
         </div>
 
-        <ScrollArea className="h-[300px]" aria-label="Notification list">
+        <ScrollArea className="max-h-[360px]" aria-label="Notification list">
           {loading ? (
-            <div className="flex items-center justify-center p-6" role="status" aria-live="polite">
-              <Loader2 className="w-5 h-5 animate-spin text-muted-foreground" aria-hidden="true" />
-              <span className="sr-only">Loading notifications</span>
+            <div className="flex items-center justify-center p-8" role="status">
+              <Loader2 className="w-5 h-5 animate-spin text-muted-foreground" />
             </div>
           ) : notifications.length === 0 ? (
-            <div className="flex flex-col items-center justify-center p-6 text-center" role="status">
-              <Bell className="w-8 h-8 text-muted-foreground mb-2" aria-hidden="true" />
-              <p className="text-sm text-muted-foreground">No notifications yet</p>
+            <div className="flex flex-col items-center justify-center p-8 text-center">
+              <Bell className="w-8 h-8 text-muted-foreground mb-2" />
+              <p className="text-sm text-muted-foreground">All caught up!</p>
+              <p className="text-xs text-muted-foreground mt-1">No notifications yet.</p>
             </div>
           ) : (
-            <ul className="divide-y" role="list" aria-label="Notifications">
-              {notifications.map((notification) => (
-                <li key={notification.id}>
-                  <button
-                    onClick={() => handleNotificationClick(notification)}
-                    className={`w-full p-3 text-left hover:bg-muted/50 transition-colors flex items-start gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring ${
-                      !notification.read_at ? 'bg-primary/5' : ''
-                    }`}
-                    aria-label={`${getNotificationLabel(notification.message_type)}, ${formatDistanceToNow(new Date(notification.created_at), { addSuffix: true })}${!notification.read_at ? ', unread' : ''}`}
-                  >
-                    <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${getNotificationColor(notification.message_type)}`} aria-hidden="true">
-                      {getNotificationIcon(notification.message_type)}
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <p className="text-sm font-medium truncate">
-                        {getNotificationLabel(notification.message_type)}
-                      </p>
-                      <p className="text-xs text-muted-foreground">
-                        {formatDistanceToNow(new Date(notification.created_at), { addSuffix: true })}
-                      </p>
-                    </div>
-                    {!notification.read_at && (
-                      <div className="w-2 h-2 rounded-full bg-primary shrink-0 mt-2" aria-hidden="true" />
-                    )}
-                  </button>
-                </li>
+            <div>
+              {Object.entries(groups).map(([group, items], gi) => (
+                <div key={group}>
+                  {gi > 0 && <Separator />}
+                  <div className="px-4 py-1.5">
+                    <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">{group}</p>
+                  </div>
+                  <ul role="list">
+                    {items.map((notification) => {
+                      const meta = getMeta(notification.message_type);
+                      const Icon = meta.icon;
+                      return (
+                        <li key={notification.id}>
+                          <button
+                            onClick={() => handleNotificationClick(notification)}
+                            className={`w-full px-4 py-3 text-left hover:bg-muted/50 transition-colors flex items-start gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring ${
+                              !notification.read_at ? 'bg-primary/5' : ''
+                            }`}
+                            aria-label={`${meta.label}, ${formatDistanceToNow(new Date(notification.created_at), { addSuffix: true })}${!notification.read_at ? ', unread' : ''}`}
+                          >
+                            <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${meta.colorClass}`} aria-hidden="true">
+                              <Icon className="w-3.5 h-3.5" />
+                            </div>
+                            <div className="flex-1 min-w-0">
+                              <p className={`text-sm truncate ${!notification.read_at ? 'font-semibold' : 'font-medium'}`}>
+                                {meta.label}
+                              </p>
+                              <p className="text-xs text-muted-foreground">
+                                {formatDistanceToNow(new Date(notification.created_at), { addSuffix: true })}
+                              </p>
+                            </div>
+                            {!notification.read_at && (
+                              <div className="w-2 h-2 rounded-full bg-primary shrink-0 mt-2" aria-hidden="true" />
+                            )}
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
               ))}
-            </ul>
+            </div>
           )}
         </ScrollArea>
       </PopoverContent>
