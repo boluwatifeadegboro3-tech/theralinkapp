@@ -2,7 +2,11 @@ import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import confetti from 'canvas-confetti';
-import { CheckCircle2, Globe, Shield, ArrowRight, ArrowLeft, ChevronsUpDown, Check, Lock, Mail, X, Heart, ShieldCheck, Users } from 'lucide-react';
+import {
+  CheckCircle2, Globe, Shield, ArrowRight, ArrowLeft,
+  ChevronsUpDown, Check, Lock, Mail, X, Heart, ShieldCheck,
+  Users, Sparkles
+} from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -20,7 +24,6 @@ import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 
-// Complete list of all countries
 const countries = [
   "Afghanistan", "Albania", "Algeria", "Andorra", "Angola", "Antigua and Barbuda", "Argentina", "Armenia", "Australia", "Austria",
   "Azerbaijan", "Bahamas", "Bahrain", "Bangladesh", "Barbados", "Belarus", "Belgium", "Belize", "Benin", "Bhutan",
@@ -44,15 +47,8 @@ const countries = [
   "Venezuela", "Vietnam", "Yemen", "Zambia", "Zimbabwe"
 ];
 
-const communityRules = [
-  'No self-harm instructions or graphic descriptions.',
-  'No diagnosis or medical advice.',
-  'Be respectful: no harassment, threats, hate, or coercion.',
-  'No solicitation, spam, or off-platform recruiting.',
-  'Follow session agendas and time limits.',
-  'Respect privacy — do not share personal details.'
-];
-
+// Steps: 0 Welcome → 1 Safety & Consent → 2 About You → 3 Goals → 4 Assessment → 5 Done (combines community rules)
+const STEP_LABELS = ['Welcome', 'Safety', 'About You', 'Goals', 'Baseline', 'Agreement'];
 const TOTAL_STEPS = 6;
 
 export default function Onboarding() {
@@ -77,23 +73,17 @@ export default function Onboarding() {
   const { toast } = useToast();
   const completionTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Clean up redirect timer on unmount
   useEffect(() => {
-    return () => {
-      if (completionTimerRef.current) clearTimeout(completionTimerRef.current);
-    };
+    return () => { if (completionTimerRef.current) clearTimeout(completionTimerRef.current); };
   }, []);
 
-  // Auto-detect timezone on mount
   useEffect(() => {
     const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
     setDetectedTimezone(tz);
   }, []);
 
   useEffect(() => {
-    if (!authLoading && !user) {
-      navigate('/auth');
-    }
+    if (!authLoading && !user) navigate('/auth');
     if (!authLoading && profile?.onboarding_completed) {
       const postRedirect = sessionStorage.getItem('theralink_post_onboarding_redirect');
       if (postRedirect && postRedirect.startsWith('/') && !postRedirect.startsWith('//')) {
@@ -106,7 +96,7 @@ export default function Onboarding() {
   }, [user, profile, authLoading, navigate]);
 
   const canProceedStep1 = eligibilityConfirmed;
-  const canProceedStep2 = country;
+  const canProceedStep2 = !!country;
   const canProceedStep3 = selectedGoals.length > 0;
   const canProceedStep5 = consent1 && consent2 && consent3;
 
@@ -127,20 +117,8 @@ export default function Onboarding() {
     const end = Date.now() + 2200;
     const colors = ['#6d28d9', '#a78bfa', '#34d399', '#fbbf24', '#f472b6'];
     const frame = () => {
-      confetti({
-        particleCount: 3,
-        angle: 60,
-        spread: 55,
-        origin: { x: 0 },
-        colors,
-      });
-      confetti({
-        particleCount: 3,
-        angle: 120,
-        spread: 55,
-        origin: { x: 1 },
-        colors,
-      });
+      confetti({ particleCount: 3, angle: 60, spread: 55, origin: { x: 0 }, colors });
+      confetti({ particleCount: 3, angle: 120, spread: 55, origin: { x: 1 }, colors });
       if (Date.now() < end) requestAnimationFrame(frame);
     };
     frame();
@@ -148,7 +126,6 @@ export default function Onboarding() {
 
   const handleComplete = async () => {
     if (!user) return;
-    
     setLoading(true);
     try {
       const { error } = await supabase
@@ -160,20 +137,15 @@ export default function Onboarding() {
           timezone: detectedTimezone,
           nickname: nickname.trim() || null,
           onboarding_goals: selectedGoals.length > 0 ? selectedGoals : null,
-          baseline_assessment_completed: baselineCompleted
+          baseline_assessment_completed: baselineCompleted,
         })
         .eq('id', user.id);
 
       if (error) throw error;
-
       await refreshProfile();
 
-      // 🎉 Celebration before navigating
       fireConfetti();
-      toast({
-        title: '🎉 You\'re all set!',
-        description: 'Welcome to THERALINK — your journey starts now.',
-      });
+      toast({ title: '🎉 You\'re all set!', description: 'Welcome to THERALINK — your journey starts now.' });
 
       completionTimerRef.current = setTimeout(() => {
         const postRedirect = sessionStorage.getItem('theralink_post_onboarding_redirect');
@@ -185,11 +157,7 @@ export default function Onboarding() {
         }
       }, 2400);
     } catch (error: any) {
-      toast({
-        title: 'Error',
-        description: error.message || 'Something went wrong. Please try again.',
-        variant: 'destructive',
-      });
+      toast({ title: 'Error', description: error.message || 'Something went wrong. Please try again.', variant: 'destructive' });
     } finally {
       setLoading(false);
     }
@@ -203,10 +171,8 @@ export default function Onboarding() {
     );
   }
 
-  // Progress dots: step 0 is welcome (no progress dots), steps 1–5 show progress
   const showProgress = step > 0;
-  // Map display steps: step 1 = dot 1 of 5, …, step 5 = dot 5 of 5
-  const progressStep = step;
+  const progressStep = step; // 1–5
 
   return (
     <div className="min-h-screen bg-background py-8 px-4">
@@ -216,21 +182,35 @@ export default function Onboarding() {
           <span className="text-2xl font-bold text-foreground">THERALINK</span>
         </div>
 
-        {/* Progress dots — hidden on welcome slide */}
+        {/* Progress bar with step labels */}
         {showProgress && (
-          <div className="flex items-center justify-center gap-2 mb-8">
-            {[1, 2, 3, 4, 5].map((s) => (
-              <div
-                key={s}
-                className={`h-2 w-10 rounded-full transition-colors ${
-                  s <= progressStep ? 'bg-primary' : 'bg-muted'
-                }`}
-              />
-            ))}
+          <div className="mb-8 space-y-2">
+            <div className="flex gap-1">
+              {[1, 2, 3, 4, 5].map((s) => (
+                <div
+                  key={s}
+                  className={`flex-1 h-1.5 rounded-full transition-all duration-500 ${
+                    s < progressStep ? 'bg-primary' : s === progressStep ? 'bg-primary' : 'bg-muted'
+                  }`}
+                />
+              ))}
+            </div>
+            <div className="flex justify-between px-0.5">
+              {STEP_LABELS.slice(1).map((label, i) => (
+                <span
+                  key={label}
+                  className={`text-[10px] transition-colors ${
+                    i + 1 <= progressStep ? 'text-primary font-medium' : 'text-muted-foreground'
+                  }`}
+                >
+                  {label}
+                </span>
+              ))}
+            </div>
           </div>
         )}
 
-        {/* Email verification banner (steps 1–5) */}
+        {/* Email verification banner */}
         {showProgress && !emailBannerDismissed && (
           <div className="flex items-center gap-3 bg-primary/5 border border-primary/20 rounded-xl px-4 py-3 mb-6 text-sm">
             <Mail className="h-4 w-4 text-primary shrink-0" />
@@ -251,36 +231,30 @@ export default function Onboarding() {
         )}
 
         <AnimatePresence mode="wait">
-          {/* ─── Step 0: Welcome Slide ─── */}
+          {/* ─── Step 0: Welcome ─── */}
           {step === 0 && (
-            <motion.div
-              key="step-0"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.3 }}
-            >
+            <motion.div key="step-0" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.3 }}>
               <Card>
                 <CardContent className="pt-8 pb-8 text-center space-y-6">
-                  {/* Icon arch */}
                   <div className="flex justify-center">
                     <div className="w-24 h-24 rounded-t-full rounded-b-3xl bg-primary/10 flex items-center justify-center">
                       <Heart className="h-10 w-10 text-primary" />
                     </div>
                   </div>
-
                   <div className="space-y-2">
+                    <div className="inline-flex items-center gap-1.5 text-xs font-medium text-primary bg-primary/10 px-3 py-1 rounded-full">
+                      <Sparkles className="h-3 w-3" />
+                      Welcome to Theralink
+                    </div>
                     <h1 className="text-2xl font-bold text-foreground">You've taken the first step 🌱</h1>
                     <p className="text-muted-foreground text-sm leading-relaxed max-w-xs mx-auto">
-                      Theralink is your private space for emotional wellbeing — between sessions, on tough days, and whenever you need support.
+                      This is your private space to regulate emotions, reflect freely, and get support — on your terms.
                     </p>
                   </div>
-
-                  {/* 3-point value summary */}
                   <div className="space-y-3 text-left">
                     {[
                       { icon: Lock, label: 'Completely private', desc: 'Your journal and reflections are only yours.' },
-                      { icon: ShieldCheck, label: 'Safe & structured', desc: 'Evidence-based tools for emotional regulation.' },
+                      { icon: ShieldCheck, label: 'Safe & evidence-based', desc: 'Built on CBT and DBT techniques that work.' },
                       { icon: Users, label: 'Community & therapist support', desc: 'Connect when you\'re ready.' },
                     ].map(({ icon: Icon, label, desc }) => (
                       <div key={label} className="flex items-start gap-3 p-3 rounded-xl bg-accent/40">
@@ -294,75 +268,69 @@ export default function Onboarding() {
                       </div>
                     ))}
                   </div>
-
                   <Button variant="hero" className="w-full" onClick={() => setStep(1)}>
                     Let's get set up
                     <ArrowRight className="h-4 w-4" />
                   </Button>
+                  <p className="text-xs text-muted-foreground">Takes about 2 minutes</p>
                 </CardContent>
               </Card>
             </motion.div>
           )}
 
-          {/* ─── Step 1: Eligibility ─── */}
+          {/* ─── Step 1: Safety & Eligibility ─── */}
           {step === 1 && (
-            <motion.div
-              key="step-1"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.3 }}
-            >
+            <motion.div key="step-1" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.3 }}>
               <Card>
                 <CardHeader>
-                  <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-4">
-                    <CheckCircle2 className="h-6 w-6 text-primary" />
+                  <div className="flex items-center gap-3 mb-2">
+                    <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
+                      <Shield className="h-5 w-5 text-primary" />
+                    </div>
+                    <div>
+                      <p className="text-xs text-muted-foreground font-medium uppercase tracking-wide">Step 1 of 5</p>
+                      <CardTitle className="text-xl">Safety First</CardTitle>
+                    </div>
                   </div>
-                  <CardTitle>Eligibility Confirmation</CardTitle>
                   <CardDescription>
-                    Please confirm you meet the requirements to use THERALINK.
+                    Before we begin, please confirm you understand how Theralink works.
                   </CardDescription>
                 </CardHeader>
-                <CardContent className="space-y-6">
-                  <div className="p-4 bg-accent/50 rounded-lg space-y-2.5">
+                <CardContent className="space-y-5">
+                  <div className="p-4 bg-accent/50 rounded-xl space-y-2.5">
                     {[
-                      'I understand that Theralink is a support tool designed to help with reflection and emotional regulation between therapy sessions.',
-                      'I understand that Theralink is not a crisis service or emergency support.',
-                      'I understand that Theralink does not replace professional therapy, medical care, or clinical treatment.',
-                      'If I am experiencing a mental health emergency or feel at risk of harming myself or others, I will seek immediate help from a qualified professional or emergency services.',
-                      'I am using Theralink voluntarily and understand that the platform is intended to complement therapeutic work, not replace it.',
+                      'Theralink is a support tool for reflection and emotional regulation — not a crisis service.',
+                      'It does not replace professional therapy, medical care, or clinical treatment.',
+                      'In a mental health emergency, seek help from a qualified professional or emergency services immediately.',
+                      'You are using this voluntarily to complement therapeutic work.',
                     ].map((point, i) => (
-                      <div key={i} className="flex items-start gap-2 text-sm text-accent-foreground">
-                        <span className="mt-0.5 shrink-0 w-1.5 h-1.5 rounded-full bg-primary/60 mt-2" />
+                      <div key={i} className="flex items-start gap-2.5 text-sm text-accent-foreground">
+                        <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
                         <span>{point}</span>
                       </div>
                     ))}
                   </div>
 
-                  <div className="p-4 bg-primary/5 rounded-lg border border-primary/20 flex items-start gap-3">
-                    <Lock className="h-4 w-4 text-primary shrink-0 mt-1" />
+                  <div className="p-3 bg-primary/5 rounded-xl border border-primary/20 flex items-start gap-3">
+                    <Lock className="h-4 w-4 text-primary shrink-0 mt-0.5" />
                     <p className="text-sm text-muted-foreground">
-                      <span className="font-medium text-foreground">Your journal is completely private.</span> Only you can see your reflections and check-ins — unless you choose to share access with a therapist.
+                      <span className="font-medium text-foreground">Completely private.</span> Only you can see your reflections — unless you choose to share with a therapist.
                     </p>
                   </div>
 
-                  <div className="flex items-start gap-3">
+                  <div className="flex items-start gap-3 p-4 rounded-xl border-2 border-border hover:border-primary/50 transition-colors cursor-pointer"
+                    onClick={() => setEligibilityConfirmed(!eligibilityConfirmed)}>
                     <Checkbox
                       id="eligibility"
                       checked={eligibilityConfirmed}
                       onCheckedChange={(checked) => setEligibilityConfirmed(checked as boolean)}
                     />
-                    <Label htmlFor="eligibility" className="text-sm leading-relaxed cursor-pointer">
-                      I have read and agree to all of the above statements.
+                    <Label htmlFor="eligibility" className="text-sm leading-relaxed cursor-pointer font-medium">
+                      I have read and agree to all of the above.
                     </Label>
                   </div>
 
-                  <Button
-                    variant="hero"
-                    className="w-full"
-                    disabled={!canProceedStep1}
-                    onClick={() => setStep(2)}
-                  >
+                  <Button variant="hero" className="w-full" disabled={!canProceedStep1} onClick={() => setStep(2)}>
                     Continue
                     <ArrowRight className="h-4 w-4" />
                   </Button>
@@ -371,51 +339,39 @@ export default function Onboarding() {
             </motion.div>
           )}
 
-          {/* ─── Step 2: Tell us about you ─── */}
+          {/* ─── Step 2: About You ─── */}
           {step === 2 && (
-            <motion.div
-              key="step-2"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.3 }}
-            >
+            <motion.div key="step-2" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.3 }}>
               <Card>
                 <CardHeader>
-                  <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-4">
-                    <Globe className="h-6 w-6 text-primary" />
+                  <div className="flex items-center gap-3 mb-2">
+                    <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
+                      <Globe className="h-5 w-5 text-primary" />
+                    </div>
+                    <div>
+                      <p className="text-xs text-muted-foreground font-medium uppercase tracking-wide">Step 2 of 5</p>
+                      <CardTitle className="text-xl">About You</CardTitle>
+                    </div>
                   </div>
-                  <CardTitle>Tell us about you</CardTitle>
-                  <CardDescription>
-                    Just a couple of things to personalise your experience.
-                  </CardDescription>
+                  <CardDescription>Just a couple of things to personalise your experience.</CardDescription>
                 </CardHeader>
-                <CardContent className="space-y-6">
-                  {/* Nickname first */}
+                <CardContent className="space-y-5">
                   <div className="space-y-2">
-                    <Label>What should we call you?</Label>
+                    <Label>What should we call you? <span className="text-muted-foreground font-normal">(optional)</span></Label>
                     <Input
                       placeholder="Enter a nickname"
                       value={nickname}
                       onChange={(e) => setNickname(e.target.value)}
                       maxLength={50}
                     />
-                    <p className="text-xs text-muted-foreground">
-                      This is how you'll be greeted in the app.
-                    </p>
+                    <p className="text-xs text-muted-foreground">This is how you'll be greeted in the app.</p>
                   </div>
 
-                  {/* Country second */}
                   <div className="space-y-2">
-                    <Label>Your country</Label>
+                    <Label>Your country <span className="text-destructive">*</span></Label>
                     <Popover open={countryOpen} onOpenChange={setCountryOpen}>
                       <PopoverTrigger asChild>
-                        <Button
-                          variant="outline"
-                          role="combobox"
-                          aria-expanded={countryOpen}
-                          className="w-full justify-between font-normal"
-                        >
+                        <Button variant="outline" role="combobox" aria-expanded={countryOpen} className="w-full justify-between font-normal">
                           {country || "Select your country"}
                           <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
                         </Button>
@@ -427,14 +383,7 @@ export default function Onboarding() {
                             <CommandEmpty>No country found.</CommandEmpty>
                             <CommandGroup>
                               {countries.map((c) => (
-                                <CommandItem
-                                  key={c}
-                                  value={c}
-                                  onSelect={(val) => {
-                                    setCountry(val);
-                                    setCountryOpen(false);
-                                  }}
-                                >
+                                <CommandItem key={c} value={c} onSelect={(val) => { setCountry(val); setCountryOpen(false); }}>
                                   <Check className={cn("mr-2 h-4 w-4", country === c ? "opacity-100" : "opacity-0")} />
                                   {c}
                                 </CommandItem>
@@ -444,14 +393,12 @@ export default function Onboarding() {
                         </Command>
                       </PopoverContent>
                     </Popover>
-                    <p className="text-xs text-muted-foreground">
-                      Helps us show relevant crisis resources for your location.
-                    </p>
+                    <p className="text-xs text-muted-foreground">Helps us show relevant crisis resources for your location.</p>
                   </div>
 
                   {detectedTimezone && (
                     <div className="p-3 bg-muted/50 rounded-lg text-sm text-muted-foreground">
-                      <span className="font-medium">Detected timezone:</span> {detectedTimezone}
+                      <span className="font-medium text-foreground">Detected timezone:</span> {detectedTimezone}
                       <p className="text-xs mt-1">You can change this later in Profile settings.</p>
                     </div>
                   )}
@@ -461,12 +408,7 @@ export default function Onboarding() {
                       <ArrowLeft className="h-4 w-4" />
                       Back
                     </Button>
-                    <Button
-                      variant="hero"
-                      className="flex-1"
-                      disabled={!canProceedStep2}
-                      onClick={() => setStep(3)}
-                    >
+                    <Button variant="hero" className="flex-1" disabled={!canProceedStep2} onClick={() => setStep(3)}>
                       Continue
                       <ArrowRight className="h-4 w-4" />
                     </Button>
@@ -478,13 +420,7 @@ export default function Onboarding() {
 
           {/* ─── Step 3: Goals ─── */}
           {step === 3 && (
-            <motion.div
-              key="step-3"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.3 }}
-            >
+            <motion.div key="step-3" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.3 }}>
               <GoalSelector
                 selectedGoals={selectedGoals}
                 onChange={setSelectedGoals}
@@ -496,102 +432,71 @@ export default function Onboarding() {
 
           {/* ─── Step 4: Baseline Assessment ─── */}
           {step === 4 && (
-            <motion.div
-              key="step-4"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.3 }}
-            >
+            <motion.div key="step-4" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.3 }}>
               <OnboardingAssessment
-                onComplete={() => {
-                  setBaselineCompleted(true);
-                  setStep(5);
-                }}
+                onComplete={() => { setBaselineCompleted(true); setStep(5); }}
                 onBack={() => setStep(3)}
                 onSkip={() => {
-                  toast({
-                    title: 'No problem!',
-                    description: 'You can take the baseline check anytime from your dashboard.',
-                  });
+                  toast({ title: 'No problem!', description: 'You can take the baseline check anytime from your dashboard.' });
                   setStep(5);
                 }}
               />
             </motion.div>
           )}
 
-          {/* ─── Step 5: Community Consent ─── */}
+          {/* ─── Step 5: Community Agreement ─── */}
           {step === 5 && (
-            <motion.div
-              key="step-5"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.3 }}
-            >
+            <motion.div key="step-5" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.3 }}>
               <Card>
                 <CardHeader>
-                  <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-4">
-                    <Shield className="h-6 w-6 text-primary" />
+                  <div className="flex items-center gap-3 mb-2">
+                    <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
+                      <Users className="h-5 w-5 text-primary" />
+                    </div>
+                    <div>
+                      <p className="text-xs text-muted-foreground font-medium uppercase tracking-wide">Step 5 of 5</p>
+                      <CardTitle className="text-xl">Community Agreement</CardTitle>
+                    </div>
                   </div>
-                  <CardTitle>Community Agreement</CardTitle>
-                  <CardDescription>
-                    Please review and agree to our community guidelines.
-                  </CardDescription>
+                  <CardDescription>Almost there! Agree to our community guidelines to complete setup.</CardDescription>
                 </CardHeader>
-                <CardContent className="space-y-6">
-                  <div className="space-y-3">
-                    <p className="text-sm font-medium text-foreground">Community Rules:</p>
-                    <ul className="space-y-2">
-                      {communityRules.map((rule, i) => (
+                <CardContent className="space-y-5">
+                  <div className="space-y-2.5">
+                    <p className="text-sm font-medium text-foreground">Community rules:</p>
+                    <ul className="space-y-1.5">
+                      {[
+                        'No self-harm instructions or graphic descriptions.',
+                        'No diagnosis or medical advice.',
+                        'Be respectful — no harassment, threats, or hate.',
+                        'No solicitation, spam, or off-platform recruiting.',
+                        'Respect privacy — do not share others\' personal details.',
+                      ].map((rule, i) => (
                         <li key={i} className="text-sm text-muted-foreground flex items-start gap-2">
-                          <span className="text-primary mt-1">•</span>
+                          <span className="text-primary mt-0.5">•</span>
                           {rule}
                         </li>
                       ))}
                     </ul>
                   </div>
 
-                  <div className="space-y-4 pt-4 border-t border-border">
-                    <div className="flex items-start gap-3">
-                      <Checkbox
-                        id="consent1"
-                        checked={consent1}
-                        onCheckedChange={(checked) => setConsent1(checked as boolean)}
-                      />
-                      <Label htmlFor="consent1" className="text-sm leading-relaxed cursor-pointer">
-                        I understand THERALINK is not therapy or medical advice.
-                      </Label>
-                    </div>
-
-                    <div className="flex items-start gap-3">
-                      <Checkbox
-                        id="consent2"
-                        checked={consent2}
-                        onCheckedChange={(checked) => setConsent2(checked as boolean)}
-                      />
-                      <Label htmlFor="consent2" className="text-sm leading-relaxed cursor-pointer">
-                        I agree to community rules and moderation.
-                      </Label>
-                    </div>
-
-                    <div className="flex items-start gap-3">
-                      <Checkbox
-                        id="consent3"
-                        checked={consent3}
-                        onCheckedChange={(checked) => setConsent3(checked as boolean)}
-                      />
-                      <Label htmlFor="consent3" className="text-sm leading-relaxed cursor-pointer">
-                        I understand crisis situations require external emergency support.
-                      </Label>
-                    </div>
-
-                    <p className="text-xs text-muted-foreground pt-2">
+                  <div className="space-y-3 pt-4 border-t border-border">
+                    {[
+                      { id: 'consent1', state: consent1, setState: setConsent1, label: 'I understand THERALINK is not therapy or medical advice.' },
+                      { id: 'consent2', state: consent2, setState: setConsent2, label: 'I agree to the community rules and moderation.' },
+                      { id: 'consent3', state: consent3, setState: setConsent3, label: 'I understand that crisis situations require external emergency support.' },
+                    ].map(({ id, state, setState, label }) => (
+                      <div key={id}
+                        className="flex items-start gap-3 p-3 rounded-xl border-2 border-border hover:border-primary/50 transition-colors cursor-pointer"
+                        onClick={() => setState(!state)}
+                      >
+                        <Checkbox id={id} checked={state} onCheckedChange={(checked) => setState(checked as boolean)} />
+                        <Label htmlFor={id} className="text-sm leading-relaxed cursor-pointer">{label}</Label>
+                      </div>
+                    ))}
+                    <p className="text-xs text-muted-foreground pt-1">
                       By completing setup you agree to our{' '}
-                      <a href="/terms" className="text-primary hover:underline">Terms of Service</a>
-                      {' '}and{' '}
-                      <a href="/privacy-policy" className="text-primary hover:underline">Privacy Policy</a>
-                      .
+                      <a href="/terms" className="text-primary hover:underline">Terms of Service</a> and{' '}
+                      <a href="/privacy-policy" className="text-primary hover:underline">Privacy Policy</a>.
                     </p>
                   </div>
 
@@ -600,14 +505,9 @@ export default function Onboarding() {
                       <ArrowLeft className="h-4 w-4" />
                       Back
                     </Button>
-                    <Button
-                      variant="hero"
-                      className="flex-1"
-                      disabled={!canProceedStep5 || loading}
-                      onClick={handleComplete}
-                    >
-                      {loading ? 'Setting up...' : 'Complete Setup'}
-                      <ArrowRight className="h-4 w-4" />
+                    <Button variant="hero" className="flex-1" disabled={!canProceedStep5 || loading} onClick={handleComplete}>
+                      {loading ? 'Setting up…' : '🎉 Complete Setup'}
+                      {!loading && <ArrowRight className="h-4 w-4" />}
                     </Button>
                   </div>
                 </CardContent>
