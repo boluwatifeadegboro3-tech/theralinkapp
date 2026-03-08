@@ -569,6 +569,7 @@ export default function Therapist() {
         </Tabs>
       </main>
 
+      <TherapistOnboardingTour />
       <TherapistUpgradeModal open={upgradeModalOpen} onOpenChange={setUpgradeModalOpen} reason={upgradeReason} />
 
       {chatClient && (
