@@ -37,7 +37,7 @@ const categoryColors: Record<string, string> = {
   exploration: 'from-warning to-warning/60',
 };
 
-export const AchievementBadge = memo(function AchievementBadge({
+export const AchievementBadge = memo(forwardRef<HTMLDivElement, AchievementBadgeProps>(function AchievementBadge({
   name,
   description,
   icon,
@@ -45,7 +45,7 @@ export const AchievementBadge = memo(function AchievementBadge({
   unlocked,
   unlockedAt,
   size = 'md',
-}: AchievementBadgeProps) {
+}, ref) {
   const Icon = iconMap[icon] || Star;
 
   const sizeClasses = {
