@@ -74,6 +74,13 @@ export function useDailyGoals(): DailyGoalsData {
     refetchOnWindowFocus: true,
   });
 
+  // Reactively refetch when DailyQuote marks the quote as read
+  useEffect(() => {
+    const handler = () => refetch();
+    window.addEventListener('daily-goals-refresh', handler);
+    return () => window.removeEventListener('daily-goals-refresh', handler);
+  }, [refetch]);
+
   const goals = useMemo<DailyGoal[]>(() => {
     const d = data ?? { checkedIn: false, practicedSkill: false, readQuote: false, journaled: false };
     return [
