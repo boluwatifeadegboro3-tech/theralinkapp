@@ -2824,6 +2824,51 @@ export type Database = {
           },
         ]
       }
+      therapist_session_notes: {
+        Row: {
+          action_items: string[] | null
+          client_id: string
+          content: string | null
+          created_at: string | null
+          id: string
+          key_themes: string[] | null
+          next_session_focus: string | null
+          note_content: string | null
+          note_type: string | null
+          session_date: string
+          session_type: string
+          therapist_id: string
+        }
+        Insert: {
+          action_items?: string[] | null
+          client_id: string
+          content?: string | null
+          created_at?: string | null
+          id?: string
+          key_themes?: string[] | null
+          next_session_focus?: string | null
+          note_content?: string | null
+          note_type?: string | null
+          session_date?: string
+          session_type?: string
+          therapist_id: string
+        }
+        Update: {
+          action_items?: string[] | null
+          client_id?: string
+          content?: string | null
+          created_at?: string | null
+          id?: string
+          key_themes?: string[] | null
+          next_session_focus?: string | null
+          note_content?: string | null
+          note_type?: string | null
+          session_date?: string
+          session_type?: string
+          therapist_id?: string
+        }
+        Relationships: []
+      }
       therapist_subscriptions: {
         Row: {
           client_limit: number
