@@ -102,7 +102,7 @@ export default function MyTherapist() {
       case 'completed':
         return <Badge className="bg-primary/15 text-primary border-primary/30"><CheckCircle2 className="h-3 w-3 mr-1" />{t('myTherapist.statusCompleted')}</Badge>;
       case 'in_progress':
-        return <Badge variant="outline" className="border-amber-500/50 text-amber-600"><Clock className="h-3 w-3 mr-1" />{t('myTherapist.statusInProgress')}</Badge>;
+        return <Badge variant="outline" className="border-amber-500/50 text-amber-600 dark:text-amber-400"><Clock className="h-3 w-3 mr-1" />{t('myTherapist.statusInProgress')}</Badge>;
       default:
         return <Badge variant="outline" className="border-border text-muted-foreground"><AlertCircle className="h-3 w-3 mr-1" />{t('myTherapist.statusPending')}</Badge>;
     }
