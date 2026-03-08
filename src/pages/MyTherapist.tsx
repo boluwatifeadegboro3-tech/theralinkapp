@@ -1,16 +1,20 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeft, MessageCircle, BookOpen, Video, CheckCircle2, Clock, AlertCircle, UserCheck, ExternalLink, Calendar } from 'lucide-react';
+import { ArrowLeft, MessageCircle, BookOpen, Video, CheckCircle2, Clock, AlertCircle, UserCheck, Calendar, Plus, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Textarea } from '@/components/ui/textarea';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { ChatDrawer, VideoSessionCard } from '@/components/communication';
 import { useVideoSessions } from '@/hooks/useVideoSessions';
+import { useToast } from '@/hooks/use-toast';
+import { format, addDays, startOfWeek } from 'date-fns';
 
 interface TherapistConnection {
   connectionId: string;
@@ -32,17 +36,34 @@ interface Assignment {
   created_at: string;
 }
 
+interface AvailabilitySlot {
+  id: string;
+  day_of_week: number;
+  start_time: string;
+  end_time: string;
+  is_active: boolean;
+}
+
 export default function MyTherapist() {
   const { user } = useAuth();
   const navigate = useNavigate();
   const { t } = useTranslation('common');
+  const { t: tT } = useTranslation('therapist');
+  const { toast } = useToast();
 
   const [connection, setConnection] = useState<TherapistConnection | null>(null);
   const [assignments, setAssignments] = useState<Assignment[]>([]);
   const [loading, setLoading] = useState(true);
   const [chatOpen, setChatOpen] = useState(false);
 
-  // Always called at top-level — uses connectionId once resolved
+  // Availability / request session state
+  const [availabilitySlots, setAvailabilitySlots] = useState<AvailabilitySlot[]>([]);
+  const [loadingAvailability, setLoadingAvailability] = useState(false);
+  const [requestDialogOpen, setRequestDialogOpen] = useState(false);
+  const [selectedSlotTime, setSelectedSlotTime] = useState<string | null>(null);
+  const [requestNote, setRequestNote] = useState('');
+  const [submittingRequest, setSubmittingRequest] = useState(false);
+
   const { sessions, loading: sessionsLoading, getJitsiUrl } = useVideoSessions({
     therapistClientId: connection?.connectionId,
   });
@@ -51,8 +72,6 @@ export default function MyTherapist() {
     if (!user) return;
     fetchConnection();
   }, [user]);
-
-
 
   const fetchConnection = async () => {
     if (!user) return;
@@ -94,6 +113,17 @@ export default function MyTherapist() {
 
     if (assignmentsData) setAssignments(assignmentsData);
 
+    // Fetch therapist availability
+    setLoadingAvailability(true);
+    const { data: slotsData } = await (supabase as any)
+      .from('therapist_availability_slots')
+      .select('*')
+      .eq('therapist_id', connData.therapist_user_id)
+      .eq('is_active', true)
+      .order('day_of_week', { ascending: true });
+    setAvailabilitySlots((slotsData as AvailabilitySlot[]) || []);
+    setLoadingAvailability(false);
+
     setLoading(false);
   };
 
@@ -105,6 +135,60 @@ export default function MyTherapist() {
         return <Badge variant="outline" className="border-amber-500/50 text-amber-600 dark:text-amber-400"><Clock className="h-3 w-3 mr-1" />{t('myTherapist.statusInProgress')}</Badge>;
       default:
         return <Badge variant="outline" className="border-border text-muted-foreground"><AlertCircle className="h-3 w-3 mr-1" />{t('myTherapist.statusPending')}</Badge>;
+    }
+  };
+
+  // Build next-occurrence dates for available slots (next 2 weeks)
+  const getNextOccurrences = (): { slot: AvailabilitySlot; date: Date }[] => {
+    const results: { slot: AvailabilitySlot; date: Date }[] = [];
+    const today = new Date();
+    const weekStart = startOfWeek(today, { weekStartsOn: 0 });
+
+    for (let week = 0; week < 2; week++) {
+      for (const slot of availabilitySlots) {
+        const date = addDays(weekStart, slot.day_of_week + week * 7);
+        if (date >= today) {
+          results.push({ slot, date });
+        }
+      }
+    }
+    return results.sort((a, b) => a.date.getTime() - b.date.getTime()).slice(0, 8);
+  };
+
+  const handleRequestSession = (slotDate: Date, slot: AvailabilitySlot) => {
+    // Combine date + start_time into ISO string
+    const [hh, mm] = slot.start_time.split(':');
+    const proposed = new Date(slotDate);
+    proposed.setHours(parseInt(hh), parseInt(mm), 0, 0);
+    setSelectedSlotTime(proposed.toISOString());
+    setRequestDialogOpen(true);
+  };
+
+  const submitSessionRequest = async () => {
+    if (!connection || !user || !selectedSlotTime) return;
+    setSubmittingRequest(true);
+    try {
+      const { error } = await (supabase as any)
+        .from('session_requests')
+        .insert({
+          therapist_client_id: connection.connectionId,
+          requested_by: user.id,
+          proposed_time: selectedSlotTime,
+          status: 'pending',
+          client_note: requestNote.trim() || null,
+        });
+      if (error) throw error;
+      toast({
+        title: tT('availability.requests.pending'),
+        description: 'Your therapist will confirm soon.',
+      });
+      setRequestDialogOpen(false);
+      setRequestNote('');
+      setSelectedSlotTime(null);
+    } catch {
+      toast({ title: 'Error', description: 'Could not submit request.', variant: 'destructive' });
+    } finally {
+      setSubmittingRequest(false);
     }
   };
 
@@ -131,6 +215,9 @@ export default function MyTherapist() {
   }
 
   const initials = connection.therapistName.slice(0, 2).toUpperCase();
+  const upcomingSessions = sessions.filter(s => s.status === 'scheduled' && new Date(s.scheduled_for) > new Date());
+  const pastSessions = sessions.filter(s => s.status !== 'scheduled' || new Date(s.scheduled_for) <= new Date());
+  const nextOccurrences = getNextOccurrences();
 
   return (
     <div className="min-h-screen bg-background">
@@ -156,7 +243,6 @@ export default function MyTherapist() {
           <CardContent className="p-6">
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
               <Avatar className="h-16 w-16 shrink-0">
-                {connection.therapistAvatar && <AvatarFallback className="bg-primary/10 text-primary text-xl font-bold">{initials}</AvatarFallback>}
                 <AvatarImage src={connection.therapistAvatar || ''} />
                 <AvatarFallback className="bg-primary/10 text-primary text-xl font-bold">{initials}</AvatarFallback>
               </Avatar>
@@ -197,7 +283,7 @@ export default function MyTherapist() {
           </CardContent>
         </Card>
 
-        {/* Tabs: exercises + sessions */}
+        {/* Tabs: exercises + sessions + book */}
         <Tabs defaultValue="exercises">
           <TabsList className="w-full">
             <TabsTrigger value="exercises" className="flex-1 gap-2">
@@ -208,8 +294,13 @@ export default function MyTherapist() {
               <Video className="h-4 w-4" />
               {t('myTherapist.sessions')}
             </TabsTrigger>
+            <TabsTrigger value="book" className="flex-1 gap-2">
+              <Calendar className="h-4 w-4" />
+              {tT('availability.title')}
+            </TabsTrigger>
           </TabsList>
 
+          {/* Exercises */}
           <TabsContent value="exercises" className="space-y-3 mt-4">
             {assignments.length === 0 ? (
               <Card className="border-dashed">
@@ -242,6 +333,7 @@ export default function MyTherapist() {
             )}
           </TabsContent>
 
+          {/* Sessions */}
           <TabsContent value="sessions" className="mt-4 space-y-3">
             {sessionsLoading ? (
               <div className="flex items-center justify-center py-8">
@@ -252,41 +344,38 @@ export default function MyTherapist() {
                 <CardContent className="p-8 text-center">
                   <Video className="h-8 w-8 text-muted-foreground mx-auto mb-3" />
                   <p className="text-muted-foreground">{t('myTherapist.noSessions')}</p>
+                  <p className="text-xs text-muted-foreground mt-1">Use the Availability tab to request a session.</p>
                 </CardContent>
               </Card>
             ) : (
               <>
-                {sessions.filter(s => s.status === 'scheduled' && new Date(s.scheduled_for) > new Date()).length > 0 && (
+                {upcomingSessions.length > 0 && (
                   <div>
-                    <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-2">Upcoming</p>
+                    <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-2">{tT('workspace.sessions.upcoming')}</p>
                     <div className="space-y-2">
-                      {sessions
-                        .filter(s => s.status === 'scheduled' && new Date(s.scheduled_for) > new Date())
-                        .map(session => (
-                          <VideoSessionCard
-                            key={session.id}
-                            session={session}
-                            onJoin={(roomName) => window.open(getJitsiUrl(roomName), '_blank')}
-                            showCancelButton={false}
-                          />
-                        ))}
+                      {upcomingSessions.map(session => (
+                        <VideoSessionCard
+                          key={session.id}
+                          session={session}
+                          onJoin={(roomName) => window.open(getJitsiUrl(roomName), '_blank')}
+                          showCancelButton={false}
+                        />
+                      ))}
                     </div>
                   </div>
                 )}
-                {sessions.filter(s => s.status !== 'scheduled' || new Date(s.scheduled_for) <= new Date()).length > 0 && (
+                {pastSessions.length > 0 && (
                   <div>
-                    <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-2">Past</p>
+                    <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-2">{tT('workspace.sessions.past')}</p>
                     <div className="space-y-2">
-                      {sessions
-                        .filter(s => s.status !== 'scheduled' || new Date(s.scheduled_for) <= new Date())
-                        .map(session => (
-                          <VideoSessionCard
-                            key={session.id}
-                            session={session}
-                            onJoin={(roomName) => window.open(getJitsiUrl(roomName), '_blank')}
-                            showCancelButton={false}
-                          />
-                        ))}
+                      {pastSessions.map(session => (
+                        <VideoSessionCard
+                          key={session.id}
+                          session={session}
+                          onJoin={(roomName) => window.open(getJitsiUrl(roomName), '_blank')}
+                          showCancelButton={false}
+                        />
+                      ))}
                     </div>
                   </div>
                 )}
@@ -294,8 +383,86 @@ export default function MyTherapist() {
             )}
           </TabsContent>
 
+          {/* Book a session */}
+          <TabsContent value="book" className="mt-4 space-y-3">
+            <Card className="border-primary/20">
+              <CardHeader className="pb-3">
+                <CardTitle className="text-sm flex items-center gap-2">
+                  <Calendar className="h-4 w-4 text-primary" />
+                  {tT('availability.title')}
+                </CardTitle>
+                <p className="text-xs text-muted-foreground">
+                  Select an available slot below to request a session with {connection.therapistName}.
+                </p>
+              </CardHeader>
+              <CardContent>
+                {loadingAvailability ? (
+                  <div className="flex items-center justify-center py-6">
+                    <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
+                  </div>
+                ) : nextOccurrences.length === 0 ? (
+                  <div className="text-center py-6 text-sm text-muted-foreground">
+                    <Clock className="h-8 w-8 mx-auto mb-2 opacity-40" />
+                    <p>No availability set yet. Ask your therapist to update their schedule.</p>
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    {nextOccurrences.map(({ slot, date }, idx) => (
+                      <button
+                        key={`${slot.id}-${idx}`}
+                        onClick={() => handleRequestSession(date, slot)}
+                        className="flex items-center justify-between p-3 rounded-lg border border-border hover:border-primary/50 hover:bg-primary/5 transition-colors text-left group"
+                      >
+                        <div>
+                          <p className="text-sm font-medium text-foreground">{format(date, 'EEE, MMM d')}</p>
+                          <p className="text-xs text-muted-foreground">{slot.start_time.slice(0,5)} – {slot.end_time.slice(0,5)}</p>
+                        </div>
+                        <div className="flex items-center gap-1.5 text-xs text-primary opacity-0 group-hover:opacity-100 transition-opacity">
+                          <Plus className="h-3.5 w-3.5" />
+                          Request
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+          </TabsContent>
         </Tabs>
       </main>
+
+      {/* Request session dialog */}
+      <Dialog open={requestDialogOpen} onOpenChange={setRequestDialogOpen}>
+        <DialogContent className="max-w-sm">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <Calendar className="h-4 w-4 text-primary" />
+              Request Session
+            </DialogTitle>
+          </DialogHeader>
+          {selectedSlotTime && (
+            <p className="text-sm text-muted-foreground">
+              Proposed time: <span className="font-medium text-foreground">
+                {format(new Date(selectedSlotTime), 'EEEE, MMM d @ HH:mm')}
+              </span>
+            </p>
+          )}
+          <Textarea
+            value={requestNote}
+            onChange={(e) => setRequestNote(e.target.value)}
+            placeholder="Add a note for your therapist (optional)…"
+            rows={3}
+            className="text-sm resize-none"
+          />
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setRequestDialogOpen(false)}>Cancel</Button>
+            <Button onClick={submitSessionRequest} disabled={submittingRequest} className="gap-2">
+              {submittingRequest && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
+              Send Request
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
 
       <ChatDrawer
         open={chatOpen}

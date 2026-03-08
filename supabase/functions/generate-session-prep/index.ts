@@ -6,7 +6,6 @@ const corsHeaders = {
 };
 
 Deno.serve(async (req) => {
-  // Handle CORS preflight
   if (req.method === 'OPTIONS') {
     return new Response(null, { headers: corsHeaders });
   }
@@ -18,7 +17,6 @@ Deno.serve(async (req) => {
 
     const supabase = createClient(supabaseUrl, supabaseKey);
 
-    // Get therapist from auth header
     const authHeader = req.headers.get('Authorization')?.replace('Bearer ', '');
     if (!authHeader) {
       return new Response(JSON.stringify({ error: 'Unauthorized' }), {
@@ -47,7 +45,7 @@ Deno.serve(async (req) => {
     // Verify therapist-client relationship
     const { data: relationship, error: relError } = await supabase
       .from('therapist_clients')
-      .select('*')
+      .select('id, settings')
       .eq('therapist_user_id', user.id)
       .eq('client_user_id', clientId)
       .eq('status', 'active')
@@ -60,7 +58,7 @@ Deno.serve(async (req) => {
       });
     }
 
-    // Fetch client data
+    // Fetch client data in parallel
     const [
       profileResult,
       checkInsResult,
@@ -68,13 +66,15 @@ Deno.serve(async (req) => {
       progressResult,
       completionsResult,
       riskFlagsResult,
+      sessionNotesResult,
     ] = await Promise.all([
-      supabase.from('profiles').select('nickname, onboarding_goals').eq('id', clientId).single(),
-      supabase.from('check_ins').select('*').eq('user_id', clientId).order('created_at', { ascending: false }).limit(14),
-      supabase.from('therapist_assignments').select('*').eq('therapist_id', user.id).eq('client_id', clientId).order('created_at', { ascending: false }).limit(10),
+      supabase.from('profiles').select('nickname, onboarding_goals, support_goals, coping_patterns').eq('id', clientId).single(),
+      supabase.from('check_ins').select('mood_int, stress_int, feeling_tags, reflection_text, created_at').eq('user_id', clientId).order('created_at', { ascending: false }).limit(14),
+      supabase.from('therapist_assignments').select('title, status, assignment_type, created_at').eq('therapist_id', user.id).eq('client_id', clientId).order('created_at', { ascending: false }).limit(10),
       supabase.from('user_track_progress').select('track_id, is_active, pacing_mode').eq('user_id', clientId),
       supabase.from('module_completions').select('module_id, completed_at').eq('user_id', clientId).order('completed_at', { ascending: false }).limit(10),
-      supabase.from('risk_flags').select('*').eq('user_id', clientId).eq('resolved', false),
+      supabase.from('risk_flags').select('reason, created_at').eq('user_id', clientId).eq('resolved', false),
+      supabase.from('therapist_session_notes' as any).select('note_type, content, session_date').eq('therapist_id', user.id).eq('client_id', clientId).order('session_date', { ascending: false }).limit(3),
     ]);
 
     const profile = profileResult.data;
@@ -83,6 +83,10 @@ Deno.serve(async (req) => {
     const progress = progressResult.data || [];
     const completions = completionsResult.data || [];
     const riskFlags = riskFlagsResult.data || [];
+    const sessionNotes = sessionNotesResult.data || [];
+
+    // Get custom label from therapist's settings
+    const customLabel = (relationship.settings as any)?.custom_label;
 
     // Calculate mood stats
     const moodValues = checkIns.map(c => c.mood_int);
@@ -90,15 +94,14 @@ Deno.serve(async (req) => {
     const avgMood = moodValues.length > 0 ? (moodValues.reduce((a, b) => a + b, 0) / moodValues.length).toFixed(1) : 'N/A';
     const avgStress = stressValues.length > 0 ? (stressValues.reduce((a, b) => a + b, 0) / stressValues.length).toFixed(1) : 'N/A';
 
-    // Calculate mood trend
     let moodTrend = 'stable';
     if (moodValues.length >= 6) {
       const recent = moodValues.slice(0, 3);
       const older = moodValues.slice(3, 6);
       const recentAvg = recent.reduce((a, b) => a + b, 0) / recent.length;
       const olderAvg = older.reduce((a, b) => a + b, 0) / older.length;
-      if (recentAvg - olderAvg > 0.5) moodTrend = 'improving';
-      else if (olderAvg - recentAvg > 0.5) moodTrend = 'declining';
+      if (recentAvg - olderAvg > 0.5) moodTrend = 'improving ↑';
+      else if (olderAvg - recentAvg > 0.5) moodTrend = 'declining ↓';
     }
 
     // Collect feeling tags
@@ -110,73 +113,56 @@ Deno.serve(async (req) => {
     const topTags = Object.entries(tagCounts)
       .sort((a, b) => (b[1] as number) - (a[1] as number))
       .slice(0, 5)
-      .map(([tag]) => tag);
+      .map(([tag, count]) => `${tag} (${count}x)`);
 
-    // Get reflections
     const reflections = checkIns
       .filter(c => c.reflection_text)
       .slice(0, 3)
-      .map(c => c.reflection_text);
+      .map(c => `"${c.reflection_text}"`);
 
-    // Assignment status
     const pendingAssignments = assignments.filter(a => a.status !== 'completed');
     const completedAssignments = assignments.filter(a => a.status === 'completed');
 
-    // Build context for AI
-    const context = {
-      clientName: profile?.nickname || 'Client',
-      goals: profile?.onboarding_goals || [],
-      checkInCount: checkIns.length,
-      avgMood,
-      avgStress,
-      moodTrend,
-      topFeelings: topTags,
-      recentReflections: reflections,
-      hasRiskFlag: riskFlags.length > 0,
-      riskReasons: riskFlags.map(f => f.reason),
-      pendingAssignmentsCount: pendingAssignments.length,
-      completedAssignmentsCount: completedAssignments.length,
-      recentCompletions: completions.length,
-      activeTracks: progress.filter(p => p.is_active).length,
-    };
+    const recentNotesSummary = (sessionNotes as any[]).slice(0, 2).map(n =>
+      `[${n.note_type || 'note'} on ${n.session_date || 'unknown date'}]: ${(n.content || '').slice(0, 150)}...`
+    );
 
-    // Generate session prep with AI
-    const systemPrompt = `You are an AI assistant helping therapists prepare for sessions with their clients.
-Generate a concise, professional session prep summary based on the provided client data.
+    const clientLabel = customLabel || profile?.nickname || 'Client';
 
-Structure your response as:
-1. **Quick Overview** - 2-3 sentences summarizing the client's current state
-2. **Key Patterns** - Notable trends in mood, stress, or behavior
-3. **Discussion Points** - 3-4 specific topics to explore based on their data
-4. **Wins to Acknowledge** - Progress or accomplishments to celebrate
-5. **Areas of Concern** - Any red flags or areas needing attention
+    const systemPrompt = `You are a clinical AI assistant helping therapists prepare for sessions. 
+Produce a concise, structured session prep note. Be warm, clinically precise, and actionable.
+Output EXACTLY this structure with these numbered headings:
 
-Be warm but professional. Focus on actionable insights. Keep the total response under 400 words.`;
+1. **Quick Overview**
+2. **Key Patterns & Trends**  
+3. **Suggested Discussion Points**
+4. **Progress & Strengths**
+5. **Areas Needing Attention**
 
-    const userPrompt = `Generate a session prep summary for this client:
+Keep each section to 2-4 bullet points. Total under 500 words. Use bullet points (- ) for each item.`;
 
-Client: ${context.clientName}
-Goals: ${context.goals.join(', ') || 'Not specified'}
+    const userPrompt = `Generate session prep for: ${clientLabel}
 
-**Recent Activity (last 2 weeks):**
-- Check-ins: ${context.checkInCount}
-- Average mood: ${context.avgMood}/10
-- Average stress: ${context.avgStress}/10
-- Mood trend: ${context.moodTrend}
-- Common feelings: ${context.topFeelings.join(', ') || 'None recorded'}
+**Therapeutic Context:**
+- Goals: ${(profile?.onboarding_goals || profile?.support_goals || []).join(', ') || 'Not specified'}
+- Coping patterns: ${(profile?.coping_patterns || []).join(', ') || 'None recorded'}
 
-**Reflections shared:**
-${context.recentReflections.length > 0 ? context.recentReflections.map(r => `- "${r}"`).join('\n') : 'No reflections shared recently'}
+**Recent Check-ins (last 2 weeks, ${checkIns.length} total):**
+- Average mood: ${avgMood}/10 | Average stress: ${avgStress}/10
+- Mood trend: ${moodTrend}
+- Dominant feelings: ${topTags.join(', ') || 'None recorded'}
+- Recent reflections:
+${reflections.length > 0 ? reflections.join('\n') : '  None shared recently'}
 
 **Assignments:**
-- Pending: ${context.pendingAssignmentsCount}
-- Recently completed: ${context.completedAssignmentsCount}
+- Pending: ${pendingAssignments.length} | Completed: ${completedAssignments.length}
+- Active learning tracks: ${progress.filter(p => p.is_active).length}
+- Module completions (recent): ${completions.length}
 
-**Progress:**
-- Active tracks: ${context.activeTracks}
-- Modules completed recently: ${context.recentCompletions}
+**Previous Session Notes:**
+${recentNotesSummary.length > 0 ? recentNotesSummary.join('\n') : 'No notes on record'}
 
-${context.hasRiskFlag ? `**⚠️ RISK FLAG ACTIVE:** ${context.riskReasons.join(', ')}` : ''}`;
+${riskFlags.length > 0 ? `**⚠️ ACTIVE RISK FLAGS (${riskFlags.length}):**\n${riskFlags.map(f => `- ${f.reason}`).join('\n')}` : '**Safety:** No active risk flags'}`;
 
     const aiResponse = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
       method: 'POST',
@@ -190,8 +176,8 @@ ${context.hasRiskFlag ? `**⚠️ RISK FLAG ACTIVE:** ${context.riskReasons.join
           { role: 'system', content: systemPrompt },
           { role: 'user', content: userPrompt },
         ],
-        max_tokens: 800,
-        temperature: 0.7,
+        max_tokens: 1000,
+        temperature: 0.6,
       }),
     });
 
@@ -203,7 +189,7 @@ ${context.hasRiskFlag ? `**⚠️ RISK FLAG ACTIVE:** ${context.riskReasons.join
     const aiData = await aiResponse.json();
     const summary = aiData.choices?.[0]?.message?.content || 'Unable to generate summary';
 
-    // Log the access for audit
+    // Audit log
     await supabase.from('audit_logs').insert({
       table_name: 'therapist_session_prep',
       operation: 'GENERATE',
