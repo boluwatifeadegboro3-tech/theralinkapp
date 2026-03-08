@@ -142,7 +142,45 @@ export function ClientDetailSheet({ client, open, onOpenChange }: ClientDetailSh
               {t('clients.riskFlag')}
             </Badge>
           )}
-        </SheetHeader>
+          {/* Quick action bar */}
+          <div className="flex items-center gap-2 mt-3 pt-3 border-t border-border">
+            <Button
+              size="sm"
+              variant="outline"
+              className="flex-1 gap-1.5 text-xs h-8"
+              onClick={() => {
+                onOpenChange(false);
+                navigate(`/therapist?tab=clients&chat=${client.therapistClientId}`);
+              }}
+            >
+              <MessageCircle className="h-3.5 w-3.5" />
+              {t('clients.chat')}
+            </Button>
+            <Button
+              size="sm"
+              variant="outline"
+              className="flex-1 gap-1.5 text-xs h-8"
+              onClick={() => {
+                onOpenChange(false);
+                navigate(`/therapist?tab=sessionPrep&client=${client.client_user_id}`);
+              }}
+            >
+              <Brain className="h-3.5 w-3.5" />
+              {t('clients.prep')}
+            </Button>
+            <Button
+              size="sm"
+              variant="outline"
+              className="flex-1 gap-1.5 text-xs h-8"
+              onClick={() => {
+                onOpenChange(false);
+                navigate(`/therapist?tab=workspace&client=${client.client_user_id}`);
+              }}
+            >
+              <ClipboardEdit className="h-3.5 w-3.5" />
+              {t('clientDetail.openWorkspace')}
+            </Button>
+          </div>
 
         <ScrollArea className="flex-1 px-6 py-4">
           <div className="space-y-5">
