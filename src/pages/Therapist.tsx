@@ -363,14 +363,14 @@ export default function Therapist() {
           <div className="relative">
             <div className="overflow-x-auto scrollbar-hide -mx-4 px-4 pb-2">
               <TabsList className="inline-flex h-10 items-center gap-1 bg-muted p-1 w-max">
-                <TabsTrigger value="clients" className="whitespace-nowrap text-xs sm:text-sm px-3">Clients</TabsTrigger>
-                <TabsTrigger value="assignments" className="whitespace-nowrap text-xs sm:text-sm px-3">Exercises</TabsTrigger>
-                <TabsTrigger value="insights" className="whitespace-nowrap text-xs sm:text-sm px-3">Insight Dashboard</TabsTrigger>
-                <TabsTrigger value="session-prep" className="whitespace-nowrap text-xs sm:text-sm px-3">Session Prep</TabsTrigger>
-                <TabsTrigger value="workspace" className="whitespace-nowrap text-xs sm:text-sm px-3">Workspace</TabsTrigger>
-                <TabsTrigger value="moderation" className="whitespace-nowrap text-xs sm:text-sm px-3">Moderation</TabsTrigger>
-                <TabsTrigger value="verification" className="whitespace-nowrap text-xs sm:text-sm px-3">Verification</TabsTrigger>
-                <TabsTrigger value="subscription" className="whitespace-nowrap text-xs sm:text-sm px-3">Subscription</TabsTrigger>
+                <TabsTrigger value="clients" className="whitespace-nowrap text-xs sm:text-sm px-3">{t('tabs.clients')}</TabsTrigger>
+                <TabsTrigger value="assignments" className="whitespace-nowrap text-xs sm:text-sm px-3">{t('tabs.assignments')}</TabsTrigger>
+                <TabsTrigger value="insights" className="whitespace-nowrap text-xs sm:text-sm px-3">{t('tabs.insights')}</TabsTrigger>
+                <TabsTrigger value="session-prep" className="whitespace-nowrap text-xs sm:text-sm px-3">{t('tabs.sessionPrep')}</TabsTrigger>
+                <TabsTrigger value="workspace" className="whitespace-nowrap text-xs sm:text-sm px-3">{t('tabs.workspace')}</TabsTrigger>
+                <TabsTrigger value="moderation" className="whitespace-nowrap text-xs sm:text-sm px-3">{t('tabs.moderation')}</TabsTrigger>
+                <TabsTrigger value="verification" className="whitespace-nowrap text-xs sm:text-sm px-3">{t('tabs.verification')}</TabsTrigger>
+                <TabsTrigger value="subscription" className="whitespace-nowrap text-xs sm:text-sm px-3">{t('tabs.subscription')}</TabsTrigger>
               </TabsList>
             </div>
             <div className="absolute right-0 top-0 bottom-2 w-8 bg-gradient-to-l from-background to-transparent pointer-events-none sm:hidden" />
