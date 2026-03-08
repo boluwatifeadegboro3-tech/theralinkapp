@@ -106,7 +106,7 @@ const InsightCard = forwardRef<HTMLDivElement, InsightCardProps>(function Insigh
   const styles = typeStyles[insight_type] || typeStyles.intervention;
 
   return (
-    <Card className={cn(
+    <Card ref={ref} className={cn(
       'transition-all duration-200 hover:shadow-md',
       styles.bg,
       styles.border,
