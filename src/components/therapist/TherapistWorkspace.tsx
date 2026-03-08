@@ -156,6 +156,15 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
     setNewMilestone('');
   };
 
+  const deleteMilestone = (index: number) => {
+    const updated: WorkspaceData = {
+      ...workspace,
+      milestones: workspace.milestones.filter((_, i) => i !== index),
+    };
+    setWorkspace(updated);
+    saveWorkspace(updated);
+  };
+
   const saveObservations = async () => {
     await saveWorkspace(workspace);
     toast({ title: t('workspace.observations.saved') });
