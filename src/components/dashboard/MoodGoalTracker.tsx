@@ -156,19 +156,6 @@ export const MoodGoalTracker = memo(function MoodGoalTracker({ checkIns, onRefle
             <p className="font-medium text-sm">Set a mood goal</p>
             <p className="text-xs text-muted-foreground">Pick a weekly average mood target to work toward</p>
           </div>
-          <TooltipProvider>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <button className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors">
-                  <HelpCircle className="h-3.5 w-3.5" />
-                  Why set a mood goal?
-                </button>
-              </TooltipTrigger>
-              <TooltipContent className="max-w-[220px] text-center">
-                <p className="text-xs">Setting a gentle mood target helps you notice patterns, celebrate progress, and stay motivated on your wellness journey.</p>
-              </TooltipContent>
-            </Tooltip>
-          </TooltipProvider>
           <Button size="sm" variant="outline" onClick={() => { setSliderValue(suggestedTarget); setEditing(true); }}>
             Set goal
           </Button>
