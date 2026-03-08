@@ -1,115 +1,78 @@
 
-## Summary of All Changes
+## Therapist Console — Improvement Areas Identified
 
-There are 4 distinct areas to address:
-
----
-
-### 1 — Get Started: Replace with Welcome Popup → Feature Explorer
-
-**Current behaviour**: `GettingStartedChecklist` auto-slides in after 3s as a drawer. When items are clicked, users go directly to individual routes.
-
-**Requested behaviour**:
-- On first visit, show a **welcome popup/modal** (not the bottom drawer).
-- The popup has a CTA "Explore Features" that navigates to `/guide` (AppGuide page).
-- The floating "Get Started" pill (collapsed state) also navigates to `/guide` when clicked — not opens the drawer.
-- The checklist drawer is removed (the `/guide` page IS the checklist/explorer).
-
-**Changes**:
-- **`GettingStartedChecklist.tsx`**: Replace drawer with a centred welcome modal that auto-shows after 2s. It says "Welcome to Theralink 👋" with a short blurb and a single "Explore Features →" button that goes to `/guide`. Dismissable with X. Stored in localStorage so it shows once.
-- The floating pill (if dismissed the modal but not "explored") still shows and navigates to `/guide` on click.
+After reading all the relevant files, here's what I found and the improvements worth making:
 
 ---
 
-### 2 — AppGuide `/guide` page: Rename + Add All Features
+### 1. Assignments Tab — poor density & no quick actions
+`AssignmentsTab.tsx` is a flat card list with no filtering, no completion controls, and no way to sort by client or status. The "Create Assignment" button is buried in a toolbar above, requiring the user to scroll up.
 
-**Current**: Title is "I'm Feeling..." and content is feeling-based pathways + basic feature cards.
-
-**Requested**: 
-- Rename the section from "What do you need right now?" / "I'm Feeling..." to something like **"Explore Theralink"** or **"Everything Available to You"** — making it clear this is a feature discovery page.
-- Add ALL app features as clickable cards:
-  - Daily Check-In → `/check-in`
-  - AI Support Chat (Thera) → `/support-chat`
-  - Skill Library → `/skill-library`
-  - Guided Tracks → `/tracks`
-  - Peer Circles → `/circles`
-  - Emergency Calm → `/emergency-calm`
-  - Journal → `/journal`
-  - My Progress → `/activity`
-  - Reflections → `/reflections`
-  - Find a Therapist → `/therapists`
-  - Stability Sprint → `/stability-sprint`
-  - Get Help Resources → `/get-help`
-  - Feeling Pathways (keep but rename section to "Not sure where to start? Go by how you feel")
-- Each card shows: icon, title, 1-line description, and navigates on click — all working.
+**Fix**: Add inline status filters (All / Active / Completed), group by client, show a "Mark Complete" button on active assignments, and add a "New Assignment" button within the tab itself.
 
 ---
 
-### 3 — Fix AppTour freeze (third image)
+### 2. Pending client cards show no useful information
+`PendingClientCard.tsx` just says "Pending Client" with the invite date — no name, no way to resend or cancel. The therapist has no action they can take.
 
-**Issue**: The tour tooltip appears but the page freezes/becomes unresponsive. Looking at `AppTour.tsx`, the overlay uses `pointerEvents: 'auto'` on the whole fixed overlay, which **blocks all scroll and interaction on the page** — including the dashboard's own scroll container. The clipPath cutout only visually shows the element but the pointer event blocking covers everything.
-
-**Fix**:
-- Change the overlay backdrop `div` to `pointer-events: none` on the outer wrapper.
-- Keep `pointer-events: auto` only on the backdrop click target (which closes the tour) and the tooltip itself.
-- Or simpler: convert the tour from a page-blocking spotlight overlay to a **lightweight modal-style popup** that appears at the bottom/centre without freezing the page. Since the tour is already cancellable with X/Skip, simplifying it to a non-blocking card overlay resolves the freeze.
-
-The safest fix: set `pointer-events: none` on the outer `motion.div` wrapper, and only apply `pointer-events: auto` to the tooltip card itself. The semi-transparent backdrop stays visual-only. Clicking anywhere (including outside the tooltip) should NOT be blocked.
+**Fix**: Show the client's resolved nickname/custom label (it's already available in the `client` prop). Add a "Cancel Invitation" button (sets status to `ended`).
 
 ---
 
-### 4 — Therapist Console: Major Feature Upgrade
+### 3. Stats grid misses "unread messages" signal
+The 4 stats cards cover active clients, pending invites, assignments, and risk flags — but there's no indicator of unread messages across the caseload, which is arguably the most urgent real-time signal.
 
-The 10 requested features map to the existing console structure plus several new tabs. Here's the mapping plan:
+**Fix**: Replace the less-useful "Pending Invites" card (already duplicated in the Clients tab header) with an "Unread Messages" stat that counts notifications from `message_notifications`. Or add it as a 5th stat.
 
-**Existing tabs to keep/enhance**:
-- `Clients` → already exists, keep
-- `Assignments` → maps to Feature 7 (Therapist-Assigned Exercises), keep + improve label
-- `Session Prep` → maps to Feature 6, keep + enhance with the snapshot layout (key triggers, emotional spikes, suggested discussion points)
-- `Moderation`, `Verification`, `Subscription` → keep as-is
+Actually: keep all 4 but add an unread messages count to the header badge or a 5th metric card.
 
-**New tabs to add**:
-- **Insight Dashboard** (Feature 5) → New tab `insights` — shows emotional trend graphs (using recharts), trigger frequency, regulation tool usage per client. Uses existing `get_client_checkins_for_therapist` RPC.
-- **Workspace** (Feature 10) → New tab `workspace` — private session notes, treatment goals, therapy milestones, client progress observations. Uses existing `SessionNotesEditor`/`SessionNotesHistory`.
-- **Crisis Alerts** (Feature 9) → Already partially exists via `risk_flags`. Add a dedicated `crisis` section within the Clients tab (high-risk clients at the top) and surface it in the stats grid. The `RiskFlagClientCard` already exists for this.
+---
 
-**Features 1–4 and 8 (client-side features)**: These are features the CLIENT uses (emotional check-in, spiral tracking, regulation toolkit, journal, pattern engine). They already exist in the app as:
-- Feature 1 → `/check-in` (existing)
-- Feature 2 → Spiral sessions (existing)
-- Feature 3 → `/emergency-calm` + `/skill-library` (existing)
-- Feature 4 → `/journal` + `/reflections` (existing)
-- Feature 8 → `My Progress` / Activity page (existing)
+### 4. Session notes editor has no session date picker
+`SessionNotesEditor.tsx` always inserts with today's date (`new Date().toISOString().slice(0, 10)`) but therapists often write notes after the session, sometimes days later. No field exists to set the actual session date.
 
-The therapist console already SHOWS the output of these (check-in data, mood trends, risk flags). So for the therapist side, what's new is:
+**Fix**: Add a `session_date` date input field, defaulted to today, so notes can be backdated accurately.
 
-**Therapist Console Tab Changes**:
+---
 
-| New Tab | Content |
-|---|---|
-| **Insight Dashboard** | Per-client mood trend charts + trigger frequency (recharts), weekly summaries |
-| **Workspace** | Private session notes (SessionNotesEditor) + treatment goals + therapy milestones per client |
+### 5. Clients tab has hardcoded English text
+`ClientsTab.tsx` has hardcoded strings: "No clients yet", "Invite Client", "Active Clients", "Pending Invitations", "Needs Attention". These bypass the i18n system entirely.
 
-**Improved existing tabs**:
-- **Session Prep** — Add "Session Snapshot" cards: weekly emotional overview, key triggers, major spikes, regulation attempts, reflection highlights, suggested discussion points (the AI can generate these)
-- **Assignments** — Relabel to "Exercises & Assignments", add exercise scheduling, client response review
+**Fix**: Replace with `t()` calls using existing translation keys.
 
-**Updated tab list**:
-```
-Clients | Exercises | Insight Dashboard | Session Prep | Workspace | Moderation | Verification | Subscription
-```
+---
 
-**New components to create**:
-- `TherapistInsightDashboard.tsx` — recharts mood trend per client, trigger frequency bar chart, regulation tool usage
-- `TherapistWorkspace.tsx` — wraps SessionNotesEditor + SessionNotesHistory + a simple treatment goals tracker (goals stored in `therapist_clients.settings` JSONB, no new table needed)
+### 6. Assignments tab also has hardcoded strings
+`AssignmentsTab.tsx` has "No assignments yet", "Create homework assignments...", "Create Assignment" — all hardcoded.
 
-### Files Changed
+**Fix**: Replace with `useTranslation('therapist')` calls.
+
+---
+
+### 7. Header missing a "quick actions" shortcut
+The `TherapistHeader` has only a notification bell and a back button. Therapists often want to quickly jump to "Invite Client" or "New Assignment" from any tab.
+
+**Fix**: Add a small "+" dropdown in the header (visible on desktop) with "Invite Client" and "New Assignment" quick actions.
+
+---
+
+### 8. Session notes history has no delete option
+Once a note is saved there's no way to delete it. Therapists occasionally create notes in error.
+
+**Fix**: Add a delete button (with confirm dialog) to each note in `SessionNotesHistory.tsx`.
+
+---
+
+## Files to change
 
 | File | Change |
 |---|---|
-| `src/components/onboarding/GettingStartedChecklist.tsx` | Replace drawer with welcome modal → navigate to /guide |
-| `src/pages/AppGuide.tsx` | Rename sections, add all feature cards |
-| `src/components/onboarding/AppTour.tsx` | Fix pointer-events freeze |
-| `src/pages/Therapist.tsx` | Add new tabs: Insight Dashboard + Workspace |
-| `src/components/therapist/TherapistInsightDashboard.tsx` | New: per-client charts + summaries |
-| `src/components/therapist/TherapistWorkspace.tsx` | New: session notes + treatment goals |
-| `src/components/therapist/index.ts` | Export new components |
+| `src/components/therapist/SessionNotesEditor.tsx` | Add session date picker field, default today |
+| `src/components/therapist/SessionNotesHistory.tsx` | Add delete note with confirm dialog |
+| `src/components/therapist/PendingClientCard.tsx` | Show resolved name, add cancel invitation button |
+| `src/components/therapist/ClientsTab.tsx` | Wire i18n; add "New Assignment" shortcut CTA |
+| `src/components/therapist/AssignmentsTab.tsx` | Add status filter tabs, inline mark-complete, i18n, add new assignment button in-tab |
+| `src/components/therapist/TherapistHeader.tsx` | Add quick actions "+" dropdown |
+| `src/components/therapist/TherapistStatsGrid.tsx` | Add unread messages count stat (query `message_notifications`) |
+
+These are all front-end-only changes — no DB migrations required. All data is already available via existing queries or RLS-accessible tables.
