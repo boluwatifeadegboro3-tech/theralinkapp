@@ -31,10 +31,11 @@ export function TherapistInsightDashboard({ activeClients }: InsightDashboardPro
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    if (activeClients.length > 0 && !selectedClientId) {
+    const validIds = activeClients.map(c => c.client_user_id);
+    if (activeClients.length > 0 && !validIds.includes(selectedClientId)) {
       setSelectedClientId(activeClients[0].client_user_id);
     }
-  }, [activeClients]);
+  }, [activeClients, selectedClientId]);
 
   useEffect(() => {
     if (!selectedClientId || !user) return;
