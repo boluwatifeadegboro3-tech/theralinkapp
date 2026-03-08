@@ -20,7 +20,7 @@ export function DashboardNav({ hasOrganization }: DashboardNavProps) {
         {t('nav.getHelp')}
       </Link>
       <Link to="/reflections" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-        Reflections
+        {t('nav.reflections')}
       </Link>
       {hasOrganization && (
         <Link to="/enterprise" className="text-sm text-muted-foreground hover:text-primary transition-colors">

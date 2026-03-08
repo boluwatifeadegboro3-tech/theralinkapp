@@ -1,179 +1,115 @@
 
-## Analysis of All Issues
+## Summary of All Changes
 
-### Issue 1: TherapistConnectionBanner layout overflow (first image)
-The `TherapistConnectionBanner` renders a horizontal `flex items-center justify-between` layout with a text block and two buttons. On mobile, the therapist name, the long text "Therapist Connection Request", and the two buttons (Decline/Accept) all try to fit in one row → content overflows the card and text gets clipped.
-
-**Fix**: In `TherapistConnectionBanner.tsx`, change the buttons section from `flex items-center gap-2` to a responsive layout — stack the full card vertically on small screens. The inner content should be `flex-col` with `sm:flex-row` so buttons wrap below the text on mobile.
-
-### Issue 2: Green/teal line under DashboardHeader dropdown (second image)
-The `DashboardHeader` contains `<nav>` items in `DashboardNav` and the header's `border-b border-border`. But in the second image, a visible teal/green line shows between the header and the dropdown menu. This is the `border-b border-border` on `<header>` combined with `backdrop-blur-sm`. When a dropdown opens, the border shows through/around the menu.
-
-The actual line visible in the image appears to be the `border-b` on the `<header>` element itself (visible because the Tabs bar in `DashboardNav` also has styling). Looking more carefully at the image: the line is below the header, above the dropdown. This is the `border-b` of the `<header>` element.
-
-**Fix**: In `DashboardHeader.tsx`, ensure the DropdownMenuContent has a high enough z-index (already has `z-50` via Radix defaults) and that the border doesn't bleed through the menu. The real fix is removing the green tint on the border — check if `border-border` has a primary color tint. The `border-b border-border` on the header needs to use `border-muted` or `border-border/50` to be less prominent.
-
-More specifically: looking at the image, the line appears to be a distinct colored separator between the header and whatever is below it on that page. This is the `border-b` styling. We change it to `border-b border-border/50` or remove the colored tint entirely.
-
-### Issue 3: Client-therapist relationship dashboard (accepted invite → where to go)
-Currently when a user accepts a therapist invitation:
-- `MyTherapistCard` updates `status` to `active` and shows "Message Therapist" button
-- `TherapistConnectionBanner` updates status and shows `toast.success('Therapist connection accepted!')`
-- Neither redirects to a dedicated "Therapist Connection Dashboard"
-
-**Needed**: After acceptance, the client should see a dedicated space showing their therapist connection. Looking at `TherapistClient.tsx` — this page exists at `/therapist/client/:clientId` but that's the **therapist's** view of a client. There is no equivalent **client's** view of their therapist dashboard.
-
-**Create `TherapistConnectionDashboard.tsx`** — a new page at `/my-therapist` (or inline section) that shows:
-- Therapist profile info
-- Messaging (reuse ChatDrawer/ChatWindow)
-- Active assignments from `therapist_assignments` table
-- Video sessions
-- Connection status
-
-**After acceptance**: Both `MyTherapistCard.handleAccept()` and `TherapistConnectionBanner.handleResponse(true)` should navigate to `/my-therapist` after accepting.
-
-Register `/my-therapist` in `App.tsx`.
-
-The `/my-therapist` page will:
-1. Query `therapist_clients` for the user's active connection
-2. Fetch therapist profile
-3. Show assignments
-4. Show messaging via ChatDrawer
-5. Show navigation back to dashboard
-
-### Issue 4: High mental risk → Get Help redirect
-Already partially implemented (per codebase memory). The `ConversationInsightCard` and `SupportChatContainer` were updated in the previous implementation. Verify these are working. No additional changes needed unless the user confirms it's still broken — based on the message context, this is a reminder being carried over, but the code changes were made. **Skip — already implemented**.
-
-### Issue 5: Language switching should translate everything
-The i18n system is set up with translations for 9 languages across 17 namespaces. The `LanguageSelector` correctly calls `saveLanguage()` which calls `i18n.changeLanguage()`. The issue is that many hardcoded strings in components don't use `useTranslation` — they have static English text.
-
-The most impactful untranslated areas:
-- `TherapistConnectionBanner.tsx` — hardcoded "Therapist Connection Request", "Decline", "Accept"
-- `MyTherapistCard.tsx` — hardcoded "My Therapist", "Invite Pending", "Connected", "Accept Invite", "Decline", "Message Therapist"
-- `DashboardGreeting.tsx` — "View Journal", "View Activity" links are hardcoded
-- `DashboardNav.tsx` — "Reflections" is hardcoded (not using t())
-- Various dashboard cards with hardcoded English
-
-**The real systemic fix**: The i18n translations for `es`, `fr`, `ar` already have most keys covered for the major sections. The issue is components using hardcoded strings instead of `t()`. 
-
-**Approach**: Rather than translating 100+ strings in one shot, focus on the most visible areas:
-1. Add missing translation keys to the existing translation files (common, dashboard)  
-2. Update the specific components that have obvious hardcoded strings visible in the UI
-
-Key components to update:
-- `TherapistConnectionBanner.tsx` → add `t('common:...')` calls
-- `MyTherapistCard.tsx` → add `t('common:...')` calls  
-- `DashboardNav.tsx` → `Reflections` link needs `t()` call
-- Add `reflections` key to `common.json` nav section for all 4 main languages
-
-### Issue 6: All clients visible in therapist console
-In `Therapist.tsx`, `fetchData()` queries `therapist_clients` without filtering by status — it fetches ALL statuses. However, it then splits into `activeClients` (status='active') and `pendingClients` (status='pending').
-
-The problem: `CreateAssignmentDialog`, `SessionPrepTab`, `TherapistInsightDashboard`, `TherapistWorkspace` all receive **only `activeClients`** — they don't show pending clients. This is correct for assignments (only assign to active clients), but for insights/workspace, having to wait for active status may hide clients.
-
-Actually checking the fetch: the query does NOT filter by status — it fetches all. But `ended` clients are also loaded but not shown anywhere. Looking at `fetchData`:
-```js
-// No status filter on this query — fetches ALL statuses
-.from('therapist_clients')
-.select(...)
-.eq('therapist_user_id', user.id)
-```
-
-Then it only processes check-ins/risk-flags for `status === 'active'` clients (correct). But `ended` clients appear in `clients` array and neither `activeClients` nor `pendingClients` — they're filtered out by the split.
-
-The real fix: ensure `Therapist.tsx` renders ALL statuses including `ended` clients or at least shows that they were previously connected. More importantly, pending clients who haven't accepted yet should not appear in insights/assignments selectors — that's already correct.
-
-**The actual bug report**: "let all clients connected to therapists be viewable". This means the `activeClients` list should show ALL clients where `status = 'active'`. The query doesn't filter by status so ALL should be loaded. **If clients aren't showing**, it's likely an RLS issue where therapists can't see pending/ended clients.
-
-**Fix**: Keep existing query logic but ensure the `ClientsTab` also shows `ended` clients in a "Former Clients" section if requested. More importantly, verify the fetch includes all statuses and renders them all.
-
-### Issue 7: Removed clients should actually be removed
-In `handleRemoveClient` — already implemented as a `.delete()` operation in the last code change. This should be working. But let's verify that the `fetchData` after deletion actually removes them from the state.
-
-### Issue 8: All client selectors show all connected clients
-`CreateAssignmentDialog` only receives `activeClients`. `SessionPrepTab` also only gets `activeClients`. `TherapistInsightDashboard` gets `activeClients`. `TherapistWorkspace` gets `activeClients`.
-
-The `Therapist.tsx` passes `activeClients` (status='active') to all these — which is correct behavior (you only assign work to active clients). However, if clients aren't appearing, there may be an RLS issue with the `therapist_clients` table.
-
-To make this more robust: pass `clients` (all statuses) to `Therapist.tsx` and let each component filter appropriately.
+There are 4 distinct areas to address:
 
 ---
 
-## Plan Summary
+### 1 — Get Started: Replace with Welcome Popup → Feature Explorer
 
-### Files to Change
+**Current behaviour**: `GettingStartedChecklist` auto-slides in after 3s as a drawer. When items are clicked, users go directly to individual routes.
 
-| File | What Changes |
+**Requested behaviour**:
+- On first visit, show a **welcome popup/modal** (not the bottom drawer).
+- The popup has a CTA "Explore Features" that navigates to `/guide` (AppGuide page).
+- The floating "Get Started" pill (collapsed state) also navigates to `/guide` when clicked — not opens the drawer.
+- The checklist drawer is removed (the `/guide` page IS the checklist/explorer).
+
+**Changes**:
+- **`GettingStartedChecklist.tsx`**: Replace drawer with a centred welcome modal that auto-shows after 2s. It says "Welcome to Theralink 👋" with a short blurb and a single "Explore Features →" button that goes to `/guide`. Dismissable with X. Stored in localStorage so it shows once.
+- The floating pill (if dismissed the modal but not "explored") still shows and navigates to `/guide` on click.
+
+---
+
+### 2 — AppGuide `/guide` page: Rename + Add All Features
+
+**Current**: Title is "I'm Feeling..." and content is feeling-based pathways + basic feature cards.
+
+**Requested**: 
+- Rename the section from "What do you need right now?" / "I'm Feeling..." to something like **"Explore Theralink"** or **"Everything Available to You"** — making it clear this is a feature discovery page.
+- Add ALL app features as clickable cards:
+  - Daily Check-In → `/check-in`
+  - AI Support Chat (Thera) → `/support-chat`
+  - Skill Library → `/skill-library`
+  - Guided Tracks → `/tracks`
+  - Peer Circles → `/circles`
+  - Emergency Calm → `/emergency-calm`
+  - Journal → `/journal`
+  - My Progress → `/activity`
+  - Reflections → `/reflections`
+  - Find a Therapist → `/therapists`
+  - Stability Sprint → `/stability-sprint`
+  - Get Help Resources → `/get-help`
+  - Feeling Pathways (keep but rename section to "Not sure where to start? Go by how you feel")
+- Each card shows: icon, title, 1-line description, and navigates on click — all working.
+
+---
+
+### 3 — Fix AppTour freeze (third image)
+
+**Issue**: The tour tooltip appears but the page freezes/becomes unresponsive. Looking at `AppTour.tsx`, the overlay uses `pointerEvents: 'auto'` on the whole fixed overlay, which **blocks all scroll and interaction on the page** — including the dashboard's own scroll container. The clipPath cutout only visually shows the element but the pointer event blocking covers everything.
+
+**Fix**:
+- Change the overlay backdrop `div` to `pointer-events: none` on the outer wrapper.
+- Keep `pointer-events: auto` only on the backdrop click target (which closes the tour) and the tooltip itself.
+- Or simpler: convert the tour from a page-blocking spotlight overlay to a **lightweight modal-style popup** that appears at the bottom/centre without freezing the page. Since the tour is already cancellable with X/Skip, simplifying it to a non-blocking card overlay resolves the freeze.
+
+The safest fix: set `pointer-events: none` on the outer `motion.div` wrapper, and only apply `pointer-events: auto` to the tooltip card itself. The semi-transparent backdrop stays visual-only. Clicking anywhere (including outside the tooltip) should NOT be blocked.
+
+---
+
+### 4 — Therapist Console: Major Feature Upgrade
+
+The 10 requested features map to the existing console structure plus several new tabs. Here's the mapping plan:
+
+**Existing tabs to keep/enhance**:
+- `Clients` → already exists, keep
+- `Assignments` → maps to Feature 7 (Therapist-Assigned Exercises), keep + improve label
+- `Session Prep` → maps to Feature 6, keep + enhance with the snapshot layout (key triggers, emotional spikes, suggested discussion points)
+- `Moderation`, `Verification`, `Subscription` → keep as-is
+
+**New tabs to add**:
+- **Insight Dashboard** (Feature 5) → New tab `insights` — shows emotional trend graphs (using recharts), trigger frequency, regulation tool usage per client. Uses existing `get_client_checkins_for_therapist` RPC.
+- **Workspace** (Feature 10) → New tab `workspace` — private session notes, treatment goals, therapy milestones, client progress observations. Uses existing `SessionNotesEditor`/`SessionNotesHistory`.
+- **Crisis Alerts** (Feature 9) → Already partially exists via `risk_flags`. Add a dedicated `crisis` section within the Clients tab (high-risk clients at the top) and surface it in the stats grid. The `RiskFlagClientCard` already exists for this.
+
+**Features 1–4 and 8 (client-side features)**: These are features the CLIENT uses (emotional check-in, spiral tracking, regulation toolkit, journal, pattern engine). They already exist in the app as:
+- Feature 1 → `/check-in` (existing)
+- Feature 2 → Spiral sessions (existing)
+- Feature 3 → `/emergency-calm` + `/skill-library` (existing)
+- Feature 4 → `/journal` + `/reflections` (existing)
+- Feature 8 → `My Progress` / Activity page (existing)
+
+The therapist console already SHOWS the output of these (check-in data, mood trends, risk flags). So for the therapist side, what's new is:
+
+**Therapist Console Tab Changes**:
+
+| New Tab | Content |
 |---|---|
-| `src/components/therapist/TherapistConnectionBanner.tsx` | Fix mobile layout (stack on small screens), add i18n |
-| `src/components/client/MyTherapistCard.tsx` | After accept → navigate to `/my-therapist`; add i18n |
-| `src/pages/MyTherapist.tsx` (NEW) | New page: client-side therapist connection dashboard |
-| `src/App.tsx` | Register `/my-therapist` route |
-| `src/components/dashboard/DashboardHeader.tsx` | Fix border line (change `border-b border-border` to `border-b border-border/50`) |
-| `src/components/dashboard/DashboardNav.tsx` | Fix hardcoded "Reflections" string |
-| `src/i18n/locales/en/common.json` | Add `nav.reflections`, `myTherapist.*` keys |
-| `src/i18n/locales/es/common.json` | Add same keys in Spanish |
-| `src/i18n/locales/fr/common.json` | Add same keys in French |
-| `src/i18n/locales/ar/common.json` | Add same keys in Arabic |
-| `src/pages/Therapist.tsx` | Ensure all clients (active + pending) visible; pass `clients` array to relevant tabs |
+| **Insight Dashboard** | Per-client mood trend charts + trigger frequency (recharts), weekly summaries |
+| **Workspace** | Private session notes (SessionNotesEditor) + treatment goals + therapy milestones per client |
 
-### Key Implementation Details
+**Improved existing tabs**:
+- **Session Prep** — Add "Session Snapshot" cards: weekly emotional overview, key triggers, major spikes, regulation attempts, reflection highlights, suggested discussion points (the AI can generate these)
+- **Assignments** — Relabel to "Exercises & Assignments", add exercise scheduling, client response review
 
-**New `/my-therapist` page**:
-- Fetches active `therapist_clients` record for logged-in user
-- Shows therapist avatar, name, bio, connection date
-- Tab 1: "Messages" — `ChatWindow` component
-- Tab 2: "My Exercises" — lists `therapist_assignments` where `client_id = user.id` with status badges
-- Tab 3: "Sessions" — video session list
-- Back button → `/dashboard`
-
-**TherapistConnectionBanner mobile fix**:
-```tsx
-// Change inner flex layout from:
-<div className="flex items-center justify-between gap-4">
-// to:
-<div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-  <div className="...text content...">
-  <div className="flex items-center gap-2 self-start sm:self-auto">
-    // buttons
+**Updated tab list**:
+```
+Clients | Exercises | Insight Dashboard | Session Prep | Workspace | Moderation | Verification | Subscription
 ```
 
-**Header border fix** in `DashboardHeader.tsx`:
-```tsx
-// Change:
-className="border-b border-border bg-card/50 backdrop-blur-sm z-40"
-// To:
-className="border-b border-border/30 bg-card/50 backdrop-blur-sm z-40"
-```
+**New components to create**:
+- `TherapistInsightDashboard.tsx` — recharts mood trend per client, trigger frequency bar chart, regulation tool usage
+- `TherapistWorkspace.tsx` — wraps SessionNotesEditor + SessionNotesHistory + a simple treatment goals tracker (goals stored in `therapist_clients.settings` JSONB, no new table needed)
 
-**After accept redirect** in `MyTherapistCard.tsx`:
-```tsx
-// Add useNavigate
-// In handleAccept after success:
-navigate('/my-therapist');
-```
+### Files Changed
 
-Same in `TherapistConnectionBanner.tsx` when `accept === true`.
-
-**Translation keys to add** to `common.json` (all 4 languages):
-```json
-"nav": {
-  ...existing...,
-  "reflections": "Reflections"  // + translations
-},
-"myTherapist": {
-  "title": "My Therapist",
-  "connected": "Connected",
-  "messages": "Messages",
-  "exercises": "My Exercises",
-  "sessions": "Sessions",
-  "noExercises": "No exercises assigned yet",
-  "messageBtn": "Message Therapist",
-  "backToDashboard": "Back to Dashboard",
-  "connectionRequest": "Therapist Connection Request",
-  "wantsToConnect": "{{name}} wants to connect with you",
-  "accept": "Accept",
-  "decline": "Decline",
-  "invitePending": "Invite Pending"
-}
-```
+| File | Change |
+|---|---|
+| `src/components/onboarding/GettingStartedChecklist.tsx` | Replace drawer with welcome modal → navigate to /guide |
+| `src/pages/AppGuide.tsx` | Rename sections, add all feature cards |
+| `src/components/onboarding/AppTour.tsx` | Fix pointer-events freeze |
+| `src/pages/Therapist.tsx` | Add new tabs: Insight Dashboard + Workspace |
+| `src/components/therapist/TherapistInsightDashboard.tsx` | New: per-client charts + summaries |
+| `src/components/therapist/TherapistWorkspace.tsx` | New: session notes + treatment goals |
+| `src/components/therapist/index.ts` | Export new components |

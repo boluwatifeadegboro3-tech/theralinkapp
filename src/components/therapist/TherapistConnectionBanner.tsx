@@ -1,4 +1,6 @@
 import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { UserPlus, Check, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { FeatureInfo } from '@/components/ui/feature-info';
@@ -22,6 +24,8 @@ export const TherapistConnectionBanner = ({ userId, onConnectionChange }: Therap
   const [pendingInvites, setPendingInvites] = useState<PendingInvite[]>([]);
   const [loading, setLoading] = useState(true);
   const [processingId, setProcessingId] = useState<string | null>(null);
+  const { t } = useTranslation('common');
+  const navigate = useNavigate();
 
   useEffect(() => {
     fetchPendingInvites();
@@ -37,7 +41,6 @@ export const TherapistConnectionBanner = ({ userId, onConnectionChange }: Therap
 
       if (error) throw error;
 
-      // Fetch therapist profiles using secure view (no email exposure)
       if (data && data.length > 0) {
         const therapistIds = data.map(invite => invite.therapist_user_id);
         const { data: profiles } = await supabase
@@ -49,7 +52,6 @@ export const TherapistConnectionBanner = ({ userId, onConnectionChange }: Therap
           const profile = profiles?.find(p => p.id === invite.therapist_user_id);
           return {
             ...invite,
-            // Email removed for privacy - therapist nicknames are sufficient for connection display
             therapistNickname: profile?.nickname,
           };
         });
@@ -78,7 +80,6 @@ export const TherapistConnectionBanner = ({ userId, onConnectionChange }: Therap
 
       if (error) throw error;
 
-      // Notify therapist about the response
       try {
         const invite = pendingInvites.find(i => i.id === inviteId);
         await supabase.functions.invoke('send-connection-notification', {
@@ -92,12 +93,17 @@ export const TherapistConnectionBanner = ({ userId, onConnectionChange }: Therap
         console.warn('Failed to send connection notification:', notifyErr);
       }
 
-      toast.success(accept ? 'Therapist connection accepted!' : 'Invitation declined');
-      setPendingInvites(prev => prev.filter(invite => invite.id !== inviteId));
-      onConnectionChange?.();
+      if (accept) {
+        toast.success(t('myTherapist.connectionAccepted'));
+        navigate('/my-therapist');
+      } else {
+        toast.success(t('myTherapist.inviteDeclined'));
+        setPendingInvites(prev => prev.filter(invite => invite.id !== inviteId));
+        onConnectionChange?.();
+      }
     } catch (error) {
       console.error('Error responding to invite:', error);
-      toast.error('Failed to respond to invitation');
+      toast.error(t('errors.generic'));
     } finally {
       setProcessingId(null);
     }
@@ -110,22 +116,24 @@ export const TherapistConnectionBanner = ({ userId, onConnectionChange }: Therap
       {pendingInvites.map(invite => (
         <Card key={invite.id} className="border-primary/30 bg-primary/5">
           <CardContent className="p-4">
-            <div className="flex items-center justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <div className="p-2 rounded-full bg-primary/10">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="p-2 rounded-full bg-primary/10 shrink-0">
                   <UserPlus className="h-5 w-5 text-primary" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <div className="flex items-center gap-1">
-                    <p className="font-medium">Therapist Connection Request</p>
+                    <p className="font-medium">{t('myTherapist.connectionRequest')}</p>
                     <FeatureInfo info="Connect with a licensed therapist for professional guidance alongside your self-help journey." />
                   </div>
-                  <p className="text-sm text-muted-foreground">
-                    {invite.therapistNickname || 'A therapist'} wants to connect with you
+                  <p className="text-sm text-muted-foreground truncate">
+                    {t('myTherapist.wantsToConnect', {
+                      name: invite.therapistNickname || t('myTherapist.aTherapist'),
+                    })}
                   </p>
                 </div>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 self-start sm:self-auto shrink-0">
                 <Button
                   size="sm"
                   variant="outline"
@@ -133,7 +141,7 @@ export const TherapistConnectionBanner = ({ userId, onConnectionChange }: Therap
                   disabled={processingId === invite.id}
                 >
                   <X className="h-4 w-4 mr-1" />
-                  Decline
+                  {t('myTherapist.decline')}
                 </Button>
                 <Button
                   size="sm"
@@ -141,7 +149,7 @@ export const TherapistConnectionBanner = ({ userId, onConnectionChange }: Therap
                   disabled={processingId === invite.id}
                 >
                   <Check className="h-4 w-4 mr-1" />
-                  Accept
+                  {t('myTherapist.accept')}
                 </Button>
               </div>
             </div>
