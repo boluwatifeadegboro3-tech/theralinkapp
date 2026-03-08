@@ -33,7 +33,7 @@ export function PendingClientCard({ client, onCancelled }: PendingClientCardProp
     }
   };
 
-  const displayName = client.profile?.nickname || client.nickname || 'Pending Client';
+  const displayName = client.profile?.nickname || 'Pending Client';
 
   return (
     <Card className="bg-muted/30">

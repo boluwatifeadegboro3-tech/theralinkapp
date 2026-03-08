@@ -77,6 +77,7 @@ export function AssignmentsTab({ assignments, onCreateClick, onRefresh }: Assign
                   ? 'bg-background text-foreground shadow-sm'
                   : 'text-muted-foreground hover:text-foreground'
               }`}
+
             >
               {f === 'all' ? 'All' : f === 'active' ? 'Active' : t('assignments.completed')}
               <span className="ml-1.5 text-xs opacity-70">
