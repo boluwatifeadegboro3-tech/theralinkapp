@@ -36,6 +36,7 @@ describe("ClientsTab", () => {
       <ClientsTab
         activeClients={[]}
         pendingClients={[]}
+        therapistId="t1"
         onInviteClick={mockOnInviteClick}
         onChat={mockOnChat}
         onVideo={mockOnVideo}
@@ -51,6 +52,7 @@ describe("ClientsTab", () => {
       <ClientsTab
         activeClients={activeClients}
         pendingClients={[]}
+        therapistId="t1"
         onInviteClick={mockOnInviteClick}
         onChat={mockOnChat}
         onVideo={mockOnVideo}
@@ -65,6 +67,7 @@ describe("ClientsTab", () => {
       <ClientsTab
         activeClients={[]}
         pendingClients={pendingClients}
+        therapistId="t1"
         onInviteClick={mockOnInviteClick}
         onChat={mockOnChat}
         onVideo={mockOnVideo}
@@ -79,6 +82,7 @@ describe("ClientsTab", () => {
       <ClientsTab
         activeClients={[]}
         pendingClients={[]}
+        therapistId="t1"
         onInviteClick={mockOnInviteClick}
         onChat={mockOnChat}
         onVideo={mockOnVideo}
@@ -102,6 +106,7 @@ describe("ClientsTab", () => {
       <ClientsTab
         activeClients={riskFlagClients}
         pendingClients={[]}
+        therapistId="t1"
         onInviteClick={mockOnInviteClick}
         onChat={mockOnChat}
         onVideo={mockOnVideo}

@@ -175,6 +175,7 @@ export function ClientsTab({
                 <ClientCard
                   key={client.id}
                   client={client}
+                  therapistId={therapistId}
                   onChat={onChat}
                   onVideo={onVideo}
                   onGeneratePrep={onGeneratePrep}
