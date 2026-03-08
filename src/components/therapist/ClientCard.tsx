@@ -88,10 +88,11 @@ export const ClientCard = memo(function ClientCard({
       const existingSettings = (current?.settings && typeof current.settings === 'object' && !Array.isArray(current.settings))
         ? (current.settings as Record<string, unknown>)
         : {};
-      await supabase
+      const { error } = await supabase
         .from('therapist_clients')
         .update({ settings: { ...existingSettings, custom_label: trimmed } as any })
         .eq('id', therapistClientId);
+      if (error) throw error;
       setDisplayName(trimmed);
       onNameChange?.(client.client_user_id, trimmed);
       toast({ title: t('clients.saveName'), description: trimmed });

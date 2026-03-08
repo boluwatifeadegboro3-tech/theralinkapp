@@ -148,7 +148,9 @@ export default function Therapist() {
 
           const idx = enrichedClients.length; // position in roster (0-based)
           const fallbackName = `Client ${idx + 1}`;
-          const clientProfile = profileData?.length ? { nickname: profileData[0].nickname || fallbackName } : { nickname: fallbackName };
+          const customLabel = (client.settings as any)?.custom_label as string | null;
+          const resolvedNickname = customLabel || profileData?.[0]?.nickname || fallbackName;
+          const clientProfile = { nickname: resolvedNickname };
           
           enrichedClients.push({
             ...client,
@@ -162,7 +164,9 @@ export default function Therapist() {
           });
         } else {
           const fallbackName = `Client ${enrichedClients.length + 1}`;
-          const clientProfile = profileData?.length ? { nickname: profileData[0].nickname || fallbackName } : { nickname: fallbackName };
+          const customLabel = (client.settings as any)?.custom_label as string | null;
+          const resolvedNickname = customLabel || profileData?.[0]?.nickname || fallbackName;
+          const clientProfile = { nickname: resolvedNickname };
           enrichedClients.push({ ...client, profile: clientProfile, therapistClientId: client.id });
         }
       }
