@@ -69,8 +69,6 @@ export default function Auth() {
   const [errors, setErrors] = useState<{ email?: string; password?: string; confirmPassword?: string }>({});
   const [rememberMe, setRememberMe] = useState(true);
   
-  // Questionnaire responses (pre-filled from localStorage via /questionnaire flow)
-  const [questionnaireResponses, setQuestionnaireResponses] = useState<QuestionnaireResponses | null>(null);
   
   // Referral state
   const [referralCode, setReferralCode] = useState('');
@@ -98,18 +96,18 @@ export default function Auth() {
     return () => subscription.unsubscribe();
   }, []);
 
-  // Check if questionnaire was already completed (stored in localStorage)
+  // Check for stored referral code from localStorage
   useEffect(() => {
+    // Silently clean up malformed questionnaire data if present
     const stored = localStorage.getItem(QUESTIONNAIRE_KEY);
     if (stored) {
       try {
-        setQuestionnaireResponses(JSON.parse(stored));
+        JSON.parse(stored);
       } catch {
         localStorage.removeItem(QUESTIONNAIRE_KEY);
       }
     }
-    
-    // Check for stored referral code
+
     const storedRef = localStorage.getItem(REFERRAL_CODE_KEY);
     if (storedRef) {
       setReferralCode(storedRef);
@@ -262,7 +260,7 @@ export default function Auth() {
         }
       } else if (mode === 'signup') {
         track({ eventName: 'signup_started' });
-        const { error } = await signUp(email, password);
+        const { error, data } = await signUp(email, password);
         if (error) {
           if (error.message.includes('already registered')) {
             toast({
@@ -279,6 +277,9 @@ export default function Auth() {
           }
         } else {
           track({ eventName: 'signup_completed' });
+          if (data?.user?.id) {
+            await syncQuestionnaireToProfile(data.user.id);
+          }
           toast({
             title: t('signup.title'),
             description: t('signup.subtitle'),
