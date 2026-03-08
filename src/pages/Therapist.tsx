@@ -51,6 +51,7 @@ export default function Therapist() {
   const [tracks, setTracks] = useState<Track[]>([]);
   const [skills, setSkills] = useState<Skill[]>([]);
   const [loading, setLoading] = useState(true);
+  const [sessionsThisWeek, setSessionsThisWeek] = useState(0);
   
   // Dialog states
   const [inviteOpen, setInviteOpen] = useState(false);
