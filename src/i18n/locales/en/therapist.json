@@ -187,7 +187,9 @@
     "refreshBtn": "Refresh",
     "generatedJustNow": "Generated just now",
     "generatedAgo": "Generated {{time}} ago",
-    "noClientSelected": "Select a client above to generate session prep."
+    "noClientSelected": "Select a client above to generate session prep.",
+    "cachedLabel": "Cached — generated {{time}} ago",
+    "loadedFromCache": "Loaded from cache"
   },
   "insights": {
     "title": "Client Insights",
