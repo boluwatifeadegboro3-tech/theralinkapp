@@ -74,11 +74,18 @@
     "title": "Tareas del Cliente",
     "create": "Crear Tarea",
     "noAssignments": "Sin tareas",
+    "createHint": "Cree tareas para que sus clientes trabajen entre sesiones.",
     "dueDate": "Fecha Límite",
     "status": "Estado",
     "completed": "Completada",
     "pending": "Pendiente",
-    "overdue": "Atrasada"
+    "overdue": "Atrasada",
+    "started": "Iniciada",
+    "filterAll": "Todas",
+    "filterActive": "Activas",
+    "markComplete": "Completar",
+    "for": "Para",
+    "noFilterResults": "Sin tareas {{filter}}."
   },
   "sessionNotes": {
     "title": "Notas de Sesión",
