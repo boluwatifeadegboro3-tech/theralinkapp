@@ -104,7 +104,6 @@ export default function Auth() {
     if (stored) {
       try {
         setQuestionnaireResponses(JSON.parse(stored));
-        setShowQuestionnaire(false);
       } catch {
         localStorage.removeItem(QUESTIONNAIRE_KEY);
       }
