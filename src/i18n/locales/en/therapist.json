@@ -49,7 +49,16 @@
     "editName": "Edit name",
     "saveName": "Save name",
     "customNamePlaceholder": "Enter client label...",
-    "selectClient": "Select client"
+    "selectClient": "Select client",
+    "searchPlaceholder": "Search clients…",
+    "filterAll": "All",
+    "filterRisk": "Risk",
+    "filterUp": "Trending up",
+    "filterDown": "Trending down",
+    "filterStable": "Stable",
+    "filtered": "Filtered",
+    "noSearchResults": "No clients match your search or filter.",
+    "noClientsHint": "Invite your first client to get started with the therapist portal."
   },
   "invite": {
     "title": "Invite Client",

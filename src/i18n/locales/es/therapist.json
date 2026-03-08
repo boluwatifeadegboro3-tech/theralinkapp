@@ -49,7 +49,16 @@
     "editName": "Editar nombre",
     "saveName": "Guardar nombre",
     "customNamePlaceholder": "Ingrese etiqueta...",
-    "selectClient": "Seleccionar cliente"
+    "selectClient": "Seleccionar cliente",
+    "searchPlaceholder": "Buscar clientes…",
+    "filterAll": "Todos",
+    "filterRisk": "Riesgo",
+    "filterUp": "Tendencia al alza",
+    "filterDown": "Tendencia a la baja",
+    "filterStable": "Estable",
+    "filtered": "Filtrado",
+    "noSearchResults": "Ningún cliente coincide con su búsqueda o filtro.",
+    "noClientsHint": "Invite a su primer cliente para comenzar con el portal."
   },
   "invite": {
     "title": "Invitar Cliente",
