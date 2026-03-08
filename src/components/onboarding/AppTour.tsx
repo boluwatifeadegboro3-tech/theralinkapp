@@ -23,8 +23,8 @@ const TOUR_STEPS: TourStep[] = [
   },
   {
     targetId: 'quick-action-hub',
-    title: 'Daily Check-in',
-    description: 'Log how you\'re feeling each day. It only takes a moment.',
+    title: 'Quick Actions',
+    description: 'Tap how you feel right now and we\'ll guide you to the right tool instantly.',
     position: 'bottom',
   },
   {
@@ -32,12 +32,6 @@ const TOUR_STEPS: TourStep[] = [
     title: 'Your Daily Quote',
     description: 'A personalised thought to start your day, based on your journey.',
     position: 'bottom',
-  },
-  {
-    targetId: 'nav-thera',
-    title: 'Talk to Thera',
-    description: 'Your AI companion — available 24/7 for support and guidance.',
-    position: 'top',
   },
   {
     targetId: 'nav-skills',

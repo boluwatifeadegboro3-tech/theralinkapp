@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useEffect } from 'react';
 import { useAuth } from '@/lib/auth';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
@@ -23,7 +23,7 @@ export function useDailyGoals(): DailyGoalsData {
   const { user } = useAuth();
   const today = new Date().toISOString().split('T')[0];
 
-  const { data } = useQuery({
+  const { data, refetch } = useQuery({
     queryKey: ['daily-goals', user?.id, today],
     queryFn: async () => {
       if (!user) return { checkedIn: false, practicedSkill: false, readQuote: false, journaled: false };
@@ -73,6 +73,13 @@ export function useDailyGoals(): DailyGoalsData {
     staleTime: 30 * 1000,
     refetchOnWindowFocus: true,
   });
+
+  // Reactively refetch when DailyQuote marks the quote as read
+  useEffect(() => {
+    const handler = () => refetch();
+    window.addEventListener('daily-goals-refresh', handler);
+    return () => window.removeEventListener('daily-goals-refresh', handler);
+  }, [refetch]);
 
   const goals = useMemo<DailyGoal[]>(() => {
     const d = data ?? { checkedIn: false, practicedSkill: false, readQuote: false, journaled: false };
