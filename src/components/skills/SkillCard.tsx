@@ -96,7 +96,10 @@ export const SkillCard = memo(function SkillCard({
           <IconComponent className="w-6 h-6" />
         </div>
         <div className="flex-1 min-w-0">
-          <h3 id={`skill-${skill.id}-name`} className="font-medium text-sm mb-1">{skill.name}</h3>
+          <div className="flex items-center gap-2 mb-1">
+            <h3 id={`skill-${skill.id}-name`} className="font-medium text-sm">{skill.name}</h3>
+            <SkillMasteryBadge practiceCount={practiceCount} />
+          </div>
           <div className="flex flex-wrap gap-1.5" aria-label={`${t(`categories.${skill.category}`)}, ${t(`difficulty.${skill.difficulty}`)}, ${t('card.duration', { minutes: skill.duration_minutes })}`}>
             <Badge variant="outline" className={cn("text-[10px] px-1.5 py-0", categoryColors[skill.category])}>
               {t(`categories.${skill.category}`)}
