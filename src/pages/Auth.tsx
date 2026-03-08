@@ -16,10 +16,8 @@ import { useAnalytics } from '@/hooks/useAnalytics';
 import { LanguageSelector } from '@/components/LanguageSelector';
 import { supabase } from '@/integrations/supabase/client';
 import { z } from 'zod';
-import { PreSignupQuestionnaire } from '@/components/onboarding/PreSignupQuestionnaire';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
-import { ReferralInput } from '@/components/referral/ReferralInput';
 
 interface QuestionnaireResponses {
   intentReasons: string[];
@@ -71,8 +69,7 @@ export default function Auth() {
   const [errors, setErrors] = useState<{ email?: string; password?: string; confirmPassword?: string }>({});
   const [rememberMe, setRememberMe] = useState(true);
   
-  // Questionnaire state
-  const [showQuestionnaire, setShowQuestionnaire] = useState(false);
+  // Questionnaire responses (pre-filled from localStorage via /questionnaire flow)
   const [questionnaireResponses, setQuestionnaireResponses] = useState<QuestionnaireResponses | null>(null);
   
   // Referral state
@@ -107,7 +104,6 @@ export default function Auth() {
     if (stored) {
       try {
         setQuestionnaireResponses(JSON.parse(stored));
-        setShowQuestionnaire(false);
       } catch {
         localStorage.removeItem(QUESTIONNAIRE_KEY);
       }
@@ -316,16 +312,6 @@ export default function Auth() {
     setErrors({});
     setResetSent(false);
     setPasswordUpdated(false);
-    // Reset questionnaire visibility when switching to signup
-    if (newMode === 'signup' && !questionnaireResponses) {
-      setShowQuestionnaire(true);
-    }
-  };
-
-  const handleQuestionnaireComplete = (responses: QuestionnaireResponses) => {
-    setQuestionnaireResponses(responses);
-    localStorage.setItem(QUESTIONNAIRE_KEY, JSON.stringify(responses));
-    setShowQuestionnaire(false);
   };
 
   const handleGetHelp = () => {
