@@ -13,9 +13,8 @@ import { VideoSessionCard, ScheduleVideoModal } from '@/components/communication
 import { useVideoSessions } from '@/hooks/useVideoSessions';
 import {
   ClipboardList, Plus, CheckCircle2, Circle, Trash2,
-  Target, BookOpen, Notebook, Video, Download, CalendarPlus, Loader2, WriteIcon
+  Target, BookOpen, Notebook, Video, Download, CalendarPlus, Loader2, Pencil
 } from 'lucide-react';
-import { Pencil } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { exportWorkspacePDF } from '@/lib/exportPDF';
 import type { Client } from './types';
