@@ -52,14 +52,16 @@ export function AchievementUnlockModal({ achievement, onClose }: AchievementUnlo
                   animate={{ rotate: 0, scale: 1 }}
                   transition={{ type: 'spring', stiffness: 200, damping: 15, delay: 0.2 }}
                 >
-                  <AchievementBadge
-                    name={achievement.name}
-                    description={achievement.description}
-                    icon={achievement.icon}
-                    category={achievement.category}
-                    unlocked={true}
-                    size="lg"
-                  />
+                  <div>
+                    <AchievementBadge
+                      name={achievement.name}
+                      description={achievement.description}
+                      icon={achievement.icon}
+                      category={achievement.category}
+                      unlocked={true}
+                      size="lg"
+                    />
+                  </div>
                 </motion.div>
               </div>
 

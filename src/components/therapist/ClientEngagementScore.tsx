@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { TrendingUp, Activity, Calendar, Target } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
+import { useTranslation } from 'react-i18next';
 
 interface ClientEngagementScoreProps {
   checkInCount: number;
@@ -20,25 +21,17 @@ export const ClientEngagementScore = ({
   modulesCompleted,
   daysActive,
 }: ClientEngagementScoreProps) => {
+  const { t } = useTranslation('therapist');
+
   const metrics = useMemo(() => {
-    // Check-in consistency (30%)
     const checkInScore = Math.min(100, (checkInCount / targetCheckIns) * 100);
-    
-    // Assignment completion (30%)
-    const assignmentScore = totalAssignments > 0 
-      ? (completedAssignments / totalAssignments) * 100 
-      : 100; // No assignments = full score
-    
-    // Module engagement (20%)
-    const moduleScore = Math.min(100, modulesCompleted * 10); // 10 points per module
-    
-    // Activity consistency (20%)
+    const assignmentScore = totalAssignments > 0
+      ? (completedAssignments / totalAssignments) * 100
+      : 100;
+    const moduleScore = Math.min(100, modulesCompleted * 10);
     const activityScore = Math.min(100, (daysActive / 30) * 100);
-    
-    // Weighted total
-    const total = (checkInScore * 0.3) + (assignmentScore * 0.3) + 
+    const total = (checkInScore * 0.3) + (assignmentScore * 0.3) +
                   (moduleScore * 0.2) + (activityScore * 0.2);
-    
     return {
       total: Math.round(total),
       checkIn: Math.round(checkInScore),
@@ -55,20 +48,13 @@ export const ClientEngagementScore = ({
     return 'text-destructive';
   };
 
-  const getProgressColor = (score: number) => {
-    if (score >= 80) return 'bg-success';
-    if (score >= 60) return 'bg-primary';
-    if (score >= 40) return 'bg-warning';
-    return 'bg-destructive';
-  };
-
   return (
     <Card>
       <CardHeader className="pb-2">
         <CardTitle className="flex items-center justify-between text-lg">
           <span className="flex items-center gap-2">
             <Activity className="h-5 w-5 text-primary" />
-            Engagement Score
+            {t('engagement.scoreTitle', 'Engagement Score')}
           </span>
           <span className={`text-3xl font-bold ${getScoreColor(metrics.total)}`}>
             {metrics.total}%
@@ -76,21 +62,16 @@ export const ClientEngagementScore = ({
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
-        {/* Overall Progress */}
         <div className="relative pt-1">
-          <Progress 
-            value={metrics.total} 
-            className="h-3"
-          />
+          <Progress value={metrics.total} className="h-3" />
         </div>
 
-        {/* Breakdown */}
         <div className="grid grid-cols-2 gap-4 pt-2">
           <div className="space-y-1">
             <div className="flex items-center justify-between text-sm">
               <span className="flex items-center gap-1.5 text-muted-foreground">
                 <Calendar className="h-3.5 w-3.5" />
-                Check-ins
+                {t('engagement.checkIns', 'Check-ins')}
               </span>
               <span className={getScoreColor(metrics.checkIn)}>{metrics.checkIn}%</span>
             </div>
@@ -101,7 +82,7 @@ export const ClientEngagementScore = ({
             <div className="flex items-center justify-between text-sm">
               <span className="flex items-center gap-1.5 text-muted-foreground">
                 <Target className="h-3.5 w-3.5" />
-                Assignments
+                {t('engagement.assignments', 'Assignments')}
               </span>
               <span className={getScoreColor(metrics.assignment)}>{metrics.assignment}%</span>
             </div>
@@ -112,7 +93,7 @@ export const ClientEngagementScore = ({
             <div className="flex items-center justify-between text-sm">
               <span className="flex items-center gap-1.5 text-muted-foreground">
                 <TrendingUp className="h-3.5 w-3.5" />
-                Modules
+                {t('engagement.modules', 'Modules')}
               </span>
               <span className={getScoreColor(metrics.module)}>{metrics.module}%</span>
             </div>
@@ -123,7 +104,7 @@ export const ClientEngagementScore = ({
             <div className="flex items-center justify-between text-sm">
               <span className="flex items-center gap-1.5 text-muted-foreground">
                 <Activity className="h-3.5 w-3.5" />
-                Activity
+                {t('engagement.activity', 'Activity')}
               </span>
               <span className={getScoreColor(metrics.activity)}>{metrics.activity}%</span>
             </div>
