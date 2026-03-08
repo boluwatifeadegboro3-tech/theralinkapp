@@ -1,16 +1,17 @@
 import { useState, useEffect } from 'react';
-import { Users, PoundSterling, Calendar, Clock, Video, FileText, CheckCircle2, AlertCircle } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import { Users, Calendar, Clock, Video, FileText, CheckCircle2, AlertCircle } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
-import { useToast } from '@/hooks/use-toast';
+import { toast } from 'sonner';
 import { format, isToday, isTomorrow, addDays } from 'date-fns';
 
 interface Assignment {
@@ -53,13 +54,12 @@ interface Earnings {
 
 export function ModerationTab() {
   const { user } = useAuth();
-  const { toast } = useToast();
+  const { t } = useTranslation('therapist');
   const [assignments, setAssignments] = useState<Assignment[]>([]);
   const [sessions, setSessions] = useState<ModeratorSession[]>([]);
   const [earnings, setEarnings] = useState<Earnings | null>(null);
   const [loading, setLoading] = useState(true);
   
-  // Log session dialog
   const [logDialogOpen, setLogDialogOpen] = useState(false);
   const [selectedAssignment, setSelectedAssignment] = useState<Assignment | null>(null);
   const [sessionDate, setSessionDate] = useState(format(new Date(), 'yyyy-MM-dd'));
@@ -78,7 +78,6 @@ export function ModerationTab() {
     if (!user) return;
     setLoading(true);
     
-    // Fetch assignments with circle details
     const { data: assignmentsData } = await supabase
       .from('circle_moderator_assignments')
       .select('id, circle_id, rate_per_session, currency, status')
@@ -88,7 +87,6 @@ export function ModerationTab() {
     if (assignmentsData && assignmentsData.length > 0) {
       const enrichedAssignments: Assignment[] = [];
       for (const assignment of assignmentsData) {
-        // Use RPC to get meeting link securely
         const { data: meetingLink } = await supabase
           .rpc('get_circle_meeting_link', { _circle_id: assignment.circle_id });
         
@@ -106,7 +104,6 @@ export function ModerationTab() {
       setAssignments(enrichedAssignments);
     }
     
-    // Fetch recent sessions
     const { data: sessionsData } = await supabase
       .from('moderator_sessions')
       .select('id, session_date, duration_minutes, attendee_count, rate_applied, status, notes, circle_id')
@@ -131,7 +128,6 @@ export function ModerationTab() {
       setSessions(enrichedSessions);
     }
     
-    // Fetch earnings summary
     const { data: earningsData } = await supabase
       .rpc('get_therapist_earnings', { p_therapist_id: user.id });
     
@@ -161,16 +157,9 @@ export function ModerationTab() {
       });
     
     if (error) {
-      toast({
-        title: 'Error',
-        description: error.message,
-        variant: 'destructive',
-      });
+      toast.error(error.message);
     } else {
-      toast({
-        title: 'Session logged',
-        description: 'Your session has been submitted for approval.',
-      });
+      toast.success(t('moderation.sessionLogged'));
       setLogDialogOpen(false);
       resetSessionForm();
       fetchData();
@@ -200,7 +189,15 @@ export function ModerationTab() {
 
   const getDayName = (day: number | null) => {
     if (day === null) return '';
-    const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    const days = [
+      t('availability.days.0'),
+      t('availability.days.1'),
+      t('availability.days.2'),
+      t('availability.days.3'),
+      t('availability.days.4'),
+      t('availability.days.5'),
+      t('availability.days.6'),
+    ];
     return days[day] || '';
   };
 
@@ -216,13 +213,13 @@ export function ModerationTab() {
 
   const formatNextSession = (dayOfWeek: number | null, startTime: string | null) => {
     const nextDate = getNextSessionDate(dayOfWeek);
-    if (!nextDate) return 'Schedule not set';
+    if (!nextDate) return t('moderation.scheduleNotSet');
     
     let result = '';
     if (isToday(nextDate)) {
-      result = 'Today';
+      result = t('moderation.today');
     } else if (isTomorrow(nextDate)) {
-      result = 'Tomorrow';
+      result = t('moderation.tomorrow');
     } else {
       result = format(nextDate, 'EEEE, MMM d');
     }
@@ -232,7 +229,7 @@ export function ModerationTab() {
       const hour = parseInt(hours);
       const ampm = hour >= 12 ? 'PM' : 'AM';
       const hour12 = hour % 12 || 12;
-      result += ` at ${hour12}:${minutes} ${ampm}`;
+      result += ` ${t('moderation.at')} ${hour12}:${minutes} ${ampm}`;
     }
     
     return result;
@@ -241,13 +238,13 @@ export function ModerationTab() {
   const getStatusBadge = (status: string) => {
     switch (status) {
       case 'pending':
-        return <Badge variant="outline" className="border-amber-500 text-amber-600">Pending Review</Badge>;
+        return <Badge variant="outline" className="border-amber-500 text-amber-600">{t('moderation.statusPending')}</Badge>;
       case 'approved':
-        return <Badge className="bg-blue-500">Approved</Badge>;
+        return <Badge className="bg-blue-500">{t('moderation.statusApproved')}</Badge>;
       case 'paid':
-        return <Badge className="bg-emerald-500">Paid</Badge>;
+        return <Badge className="bg-emerald-500">{t('moderation.statusPaid')}</Badge>;
       case 'rejected':
-        return <Badge variant="destructive">Rejected</Badge>;
+        return <Badge variant="destructive">{t('moderation.statusRejected')}</Badge>;
       default:
         return <Badge variant="outline">{status}</Badge>;
     }
@@ -257,7 +254,7 @@ export function ModerationTab() {
     return (
       <Card>
         <CardContent className="py-8 text-center text-muted-foreground">
-          Loading moderation assignments...
+          {t('moderation.loading')}
         </CardContent>
       </Card>
     );
@@ -268,10 +265,9 @@ export function ModerationTab() {
       <Card>
         <CardContent className="py-12 text-center">
           <Users className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-          <h3 className="text-lg font-semibold mb-2">No Circle Assignments</h3>
+          <h3 className="text-lg font-semibold mb-2">{t('moderation.noAssignmentsTitle')}</h3>
           <p className="text-muted-foreground max-w-md mx-auto">
-            You haven't been assigned to moderate any peer support circles yet. 
-            Contact the admin if you're interested in becoming a paid moderator.
+            {t('moderation.noAssignmentsDesc')}
           </p>
         </CardContent>
       </Card>
@@ -289,7 +285,7 @@ export function ModerationTab() {
                 £{Number(earnings.pending_amount || 0).toFixed(0)}
               </div>
               <div className="text-sm text-muted-foreground">
-                {earnings.pending_sessions || 0} pending
+                {earnings.pending_sessions || 0} {t('moderation.earningsPending')}
               </div>
             </CardContent>
           </Card>
@@ -299,7 +295,7 @@ export function ModerationTab() {
                 £{Number(earnings.approved_amount || 0).toFixed(0)}
               </div>
               <div className="text-sm text-muted-foreground">
-                {earnings.approved_sessions || 0} approved
+                {earnings.approved_sessions || 0} {t('moderation.earningsApproved')}
               </div>
             </CardContent>
           </Card>
@@ -309,7 +305,7 @@ export function ModerationTab() {
                 £{Number(earnings.paid_amount || 0).toFixed(0)}
               </div>
               <div className="text-sm text-muted-foreground">
-                {earnings.paid_sessions || 0} paid
+                {earnings.paid_sessions || 0} {t('moderation.earningsPaid')}
               </div>
             </CardContent>
           </Card>
@@ -318,7 +314,7 @@ export function ModerationTab() {
               <div className="text-2xl font-bold text-primary">
                 £{(Number(earnings.pending_amount || 0) + Number(earnings.approved_amount || 0) + Number(earnings.paid_amount || 0)).toFixed(0)}
               </div>
-              <div className="text-sm text-muted-foreground">Total Earned</div>
+              <div className="text-sm text-muted-foreground">{t('moderation.totalEarned')}</div>
             </CardContent>
           </Card>
         </div>
@@ -329,10 +325,10 @@ export function ModerationTab() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Users className="h-5 w-5 text-primary" />
-            My Circles
+            {t('moderation.myCircles')}
           </CardTitle>
           <CardDescription>
-            Peer support circles you're assigned to moderate.
+            {t('moderation.myCirclesDesc')}
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -344,14 +340,14 @@ export function ModerationTab() {
               <div className="flex items-start justify-between">
                 <div>
                   <h3 className="font-semibold text-foreground">
-                    {assignment.circle?.title || 'Unknown Circle'}
+                    {assignment.circle?.title || t('moderation.unknownCircle')}
                   </h3>
                   <p className="text-sm text-muted-foreground">
                     {assignment.circle?.topic}
                   </p>
                 </div>
                 <Badge variant="secondary">
-                  £{Number(assignment.rate_per_session).toFixed(2)}/session
+                  £{Number(assignment.rate_per_session).toFixed(2)}/{t('moderation.perSession')}
                 </Badge>
               </div>
               
@@ -374,7 +370,7 @@ export function ModerationTab() {
                     onClick={() => handleJoinMeeting(assignment.circle?.meeting_link)}
                   >
                     <Video className="h-4 w-4 mr-2" />
-                    Join Meeting
+                    {t('moderation.joinMeeting')}
                   </Button>
                 )}
                 <Button 
@@ -382,7 +378,7 @@ export function ModerationTab() {
                   onClick={() => openLogDialog(assignment)}
                 >
                   <FileText className="h-4 w-4 mr-2" />
-                  Log Session
+                  {t('moderation.logSession')}
                 </Button>
               </div>
             </div>
@@ -395,16 +391,16 @@ export function ModerationTab() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Clock className="h-5 w-5 text-muted-foreground" />
-            Session History
+            {t('moderation.sessionHistory')}
           </CardTitle>
           <CardDescription>
-            Sessions you've logged and their payment status.
+            {t('moderation.sessionHistoryDesc')}
           </CardDescription>
         </CardHeader>
         <CardContent>
           {sessions.length === 0 ? (
             <p className="text-center text-muted-foreground py-6">
-              No sessions logged yet. Log your first session after moderating a circle.
+              {t('moderation.noSessionsLogged')}
             </p>
           ) : (
             <div className="space-y-3">
@@ -426,11 +422,11 @@ export function ModerationTab() {
                       )}
                     </div>
                     <div>
-                      <p className="font-medium">{session.circle?.title || 'Circle Session'}</p>
+                      <p className="font-medium">{session.circle?.title || t('moderation.circleSession')}</p>
                       <p className="text-sm text-muted-foreground">
                         {format(new Date(session.session_date), 'MMM d, yyyy')}
-                        {session.duration_minutes && ` • ${session.duration_minutes} min`}
-                        {session.attendee_count && ` • ${session.attendee_count} attendees`}
+                        {session.duration_minutes && ` • ${session.duration_minutes} ${t('moderation.min')}`}
+                        {session.attendee_count && ` • ${session.attendee_count} ${t('moderation.attendees')}`}
                       </p>
                     </div>
                   </div>
@@ -449,14 +445,14 @@ export function ModerationTab() {
       <Dialog open={logDialogOpen} onOpenChange={setLogDialogOpen}>
         <DialogContent className="max-w-md">
           <DialogHeader>
-            <DialogTitle>Log Moderation Session</DialogTitle>
+            <DialogTitle>{t('moderation.logDialogTitle')}</DialogTitle>
             <DialogDescription>
-              Record details of your completed session for {selectedAssignment?.circle?.title}.
+              {t('moderation.logDialogDesc', { circle: selectedAssignment?.circle?.title })}
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-4 py-4">
             <div className="space-y-2">
-              <Label>Session Date</Label>
+              <Label>{t('moderation.sessionDate')}</Label>
               <Input
                 type="date"
                 value={sessionDate}
@@ -466,36 +462,36 @@ export function ModerationTab() {
             </div>
             
             <div className="space-y-2">
-              <Label>Duration (minutes)</Label>
+              <Label>{t('moderation.duration')}</Label>
               <Select value={sessionDuration} onValueChange={setSessionDuration}>
                 <SelectTrigger>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="30">30 minutes</SelectItem>
-                  <SelectItem value="45">45 minutes</SelectItem>
-                  <SelectItem value="60">60 minutes</SelectItem>
-                  <SelectItem value="75">75 minutes</SelectItem>
-                  <SelectItem value="90">90 minutes</SelectItem>
+                  <SelectItem value="30">30 {t('moderation.minutes')}</SelectItem>
+                  <SelectItem value="45">45 {t('moderation.minutes')}</SelectItem>
+                  <SelectItem value="60">60 {t('moderation.minutes')}</SelectItem>
+                  <SelectItem value="75">75 {t('moderation.minutes')}</SelectItem>
+                  <SelectItem value="90">90 {t('moderation.minutes')}</SelectItem>
                 </SelectContent>
               </Select>
             </div>
             
             <div className="space-y-2">
-              <Label>Number of Attendees (optional)</Label>
+              <Label>{t('moderation.attendeesLabel')}</Label>
               <Input
                 type="number"
                 min="0"
                 value={sessionAttendees}
                 onChange={(e) => setSessionAttendees(e.target.value)}
-                placeholder="How many participants?"
+                placeholder={t('moderation.attendeesPlaceholder')}
               />
             </div>
             
             <div className="space-y-2">
-              <Label>Session Notes (optional)</Label>
+              <Label>{t('moderation.sessionNotesLabel')}</Label>
               <Textarea
-                placeholder="Any notes about the session..."
+                placeholder={t('moderation.sessionNotesPlaceholder')}
                 value={sessionNotes}
                 onChange={(e) => setSessionNotes(e.target.value)}
                 rows={3}
@@ -504,7 +500,7 @@ export function ModerationTab() {
             
             <div className="p-3 bg-muted rounded-lg text-sm">
               <div className="flex items-center justify-between">
-                <span className="text-muted-foreground">Rate for this session:</span>
+                <span className="text-muted-foreground">{t('moderation.rateForSession')}</span>
                 <span className="font-semibold">
                   £{Number(selectedAssignment?.rate_per_session || 0).toFixed(2)}
                 </span>
@@ -513,10 +509,10 @@ export function ModerationTab() {
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setLogDialogOpen(false)}>
-              Cancel
+              {t('clients.cancel')}
             </Button>
             <Button onClick={handleLogSession} disabled={logging || !sessionDate}>
-              {logging ? 'Submitting...' : 'Submit for Approval'}
+              {logging ? t('moderation.submitting') : t('moderation.submitApproval')}
             </Button>
           </DialogFooter>
         </DialogContent>

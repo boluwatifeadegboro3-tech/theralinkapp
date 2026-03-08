@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { FileText, ChevronDown, ChevronRight, Tag, ListTodo, Target, Calendar, Trash2 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -36,15 +37,8 @@ interface SessionNotesHistoryProps {
   refreshTrigger?: number;
 }
 
-const SESSION_TYPE_LABELS: Record<string, string> = {
-  'initial': 'Initial Session',
-  'follow-up': 'Follow-up',
-  'crisis': 'Crisis Session',
-  'check-in': 'Brief Check-in',
-  'review': 'Progress Review',
-};
-
 export const SessionNotesHistory = ({ therapistId, clientId, refreshTrigger }: SessionNotesHistoryProps) => {
+  const { t } = useTranslation('therapist');
   const [notes, setNotes] = useState<SessionNote[]>([]);
   const [loading, setLoading] = useState(true);
   const [expandedNotes, setExpandedNotes] = useState<Set<string>>(new Set());
@@ -95,14 +89,25 @@ export const SessionNotesHistory = ({ therapistId, clientId, refreshTrigger }: S
         .delete()
         .eq('id', deleteTarget);
       if (error) throw error;
-      toast.success('Note deleted');
+      toast.success(t('sessionNotes.noteDeleted'));
       setNotes(prev => prev.filter(n => n.id !== deleteTarget));
     } catch {
-      toast.error('Failed to delete note');
+      toast.error(t('sessionNotes.deleteNoteFailed'));
     } finally {
       setDeleting(false);
       setDeleteTarget(null);
     }
+  };
+
+  const getSessionTypeLabel = (type: string) => {
+    const map: Record<string, string> = {
+      'initial': t('sessionNotes.initial'),
+      'follow-up': t('sessionNotes.followUp'),
+      'crisis': t('sessionNotes.crisis'),
+      'check-in': t('sessionNotes.checkIn'),
+      'review': t('sessionNotes.review'),
+    };
+    return map[type] || type;
   };
 
   const toggleExpanded = (noteId: string) => {
@@ -120,7 +125,7 @@ export const SessionNotesHistory = ({ therapistId, clientId, refreshTrigger }: S
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-lg">
             <FileText className="h-5 w-5 text-primary" />
-            Session Notes History
+            {t('sessionNotes.historyTitle')}
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-3">
@@ -138,12 +143,12 @@ export const SessionNotesHistory = ({ therapistId, clientId, refreshTrigger }: S
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-lg">
             <FileText className="h-5 w-5 text-primary" />
-            Session Notes History
+            {t('sessionNotes.historyTitle')}
           </CardTitle>
         </CardHeader>
         <CardContent>
           <p className="text-muted-foreground text-center py-8">
-            No session notes yet. Add your first notes above.
+            {t('sessionNotes.noNotes')}
           </p>
         </CardContent>
       </Card>
@@ -156,8 +161,8 @@ export const SessionNotesHistory = ({ therapistId, clientId, refreshTrigger }: S
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-lg">
             <FileText className="h-5 w-5 text-primary" />
-            Session Notes History
-            <Badge variant="secondary" className="ml-auto">{notes.length} notes</Badge>
+            {t('sessionNotes.historyTitle')}
+            <Badge variant="secondary" className="ml-auto">{notes.length} {t('sessionNotes.notesCount')}</Badge>
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-3">
@@ -167,7 +172,8 @@ export const SessionNotesHistory = ({ therapistId, clientId, refreshTrigger }: S
             return (
               <Collapsible key={note.id} open={isExpanded} onOpenChange={() => toggleExpanded(note.id)}>
                 <CollapsibleTrigger asChild>
-                  <div className="flex items-center gap-2 p-3 rounded-lg bg-muted/50 hover:bg-muted/80 transition-colors cursor-pointer">
+                  {/* Fix: added "group" class so delete button hover works */}
+                  <div className="group flex items-center gap-2 p-3 rounded-lg bg-muted/50 hover:bg-muted/80 transition-colors cursor-pointer">
                     {isExpanded ? (
                       <ChevronDown className="h-4 w-4 text-muted-foreground shrink-0" />
                     ) : (
@@ -180,7 +186,7 @@ export const SessionNotesHistory = ({ therapistId, clientId, refreshTrigger }: S
                           {format(new Date(note.session_date), 'MMM d, yyyy')}
                         </span>
                         <Badge variant="outline" className="text-xs">
-                          {SESSION_TYPE_LABELS[note.session_type] || note.session_type}
+                          {getSessionTypeLabel(note.session_type)}
                         </Badge>
                       </div>
                       {note.key_themes.length > 0 && (
@@ -192,7 +198,7 @@ export const SessionNotesHistory = ({ therapistId, clientId, refreshTrigger }: S
                           ))}
                           {note.key_themes.length > 3 && (
                             <span className="text-xs text-muted-foreground">
-                              +{note.key_themes.length - 3} more
+                              +{note.key_themes.length - 3} {t('sessionNotes.more')}
                             </span>
                           )}
                         </div>
@@ -206,7 +212,7 @@ export const SessionNotesHistory = ({ therapistId, clientId, refreshTrigger }: S
                         e.stopPropagation();
                         setDeleteTarget(note.id);
                       }}
-                      title="Delete note"
+                      title={t('sessionNotes.deleteNote')}
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </Button>
@@ -223,12 +229,12 @@ export const SessionNotesHistory = ({ therapistId, clientId, refreshTrigger }: S
                         onClick={() => setDeleteTarget(note.id)}
                       >
                         <Trash2 className="h-3.5 w-3.5 mr-1" />
-                        Delete note
+                        {t('sessionNotes.deleteNote')}
                       </Button>
                     </div>
 
                     <div>
-                      <h4 className="text-sm font-medium mb-2">Session Notes</h4>
+                      <h4 className="text-sm font-medium mb-2">{t('sessionNotes.content')}</h4>
                       <p className="text-sm text-muted-foreground whitespace-pre-wrap">
                         {note.note_content}
                       </p>
@@ -238,7 +244,7 @@ export const SessionNotesHistory = ({ therapistId, clientId, refreshTrigger }: S
                       <div>
                         <h4 className="text-sm font-medium mb-2 flex items-center gap-2">
                           <Tag className="h-3.5 w-3.5" />
-                          Key Themes
+                          {t('sessionNotes.keyThemes')}
                         </h4>
                         <div className="flex flex-wrap gap-1">
                           {note.key_themes.map(theme => (
@@ -254,7 +260,7 @@ export const SessionNotesHistory = ({ therapistId, clientId, refreshTrigger }: S
                       <div>
                         <h4 className="text-sm font-medium mb-2 flex items-center gap-2">
                           <ListTodo className="h-3.5 w-3.5" />
-                          Action Items
+                          {t('sessionNotes.actionItems')}
                         </h4>
                         <ul className="space-y-1">
                           {note.action_items.map((item, idx) => (
@@ -271,7 +277,7 @@ export const SessionNotesHistory = ({ therapistId, clientId, refreshTrigger }: S
                       <div>
                         <h4 className="text-sm font-medium mb-2 flex items-center gap-2">
                           <Target className="h-3.5 w-3.5" />
-                          Next Session Focus
+                          {t('sessionNotes.nextFocus')}
                         </h4>
                         <p className="text-sm text-muted-foreground">
                           {note.next_session_focus}
@@ -289,19 +295,19 @@ export const SessionNotesHistory = ({ therapistId, clientId, refreshTrigger }: S
       <AlertDialog open={!!deleteTarget} onOpenChange={(open) => !open && setDeleteTarget(null)}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete Session Note?</AlertDialogTitle>
+            <AlertDialogTitle>{t('sessionNotes.deleteConfirmTitle')}</AlertDialogTitle>
             <AlertDialogDescription>
-              This cannot be undone. The session note will be permanently removed.
+              {t('sessionNotes.deleteConfirmDesc')}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel disabled={deleting}>Cancel</AlertDialogCancel>
+            <AlertDialogCancel disabled={deleting}>{t('clients.cancel')}</AlertDialogCancel>
             <AlertDialogAction
               onClick={handleDelete}
               disabled={deleting}
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
             >
-              {deleting ? 'Deleting…' : 'Delete'}
+              {deleting ? t('sessionNotes.deleting') : t('sessionNotes.deleteConfirmBtn')}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
