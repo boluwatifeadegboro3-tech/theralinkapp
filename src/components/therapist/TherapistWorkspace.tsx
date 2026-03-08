@@ -129,7 +129,7 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
       goals: [...workspace.goals, { id: Date.now().toString(), text: newGoal.trim(), done: false, addedAt: new Date().toISOString() }],
     };
     setWorkspace(updated);
-    saveWorkspace(updated);
+    debouncedSaveWorkspace(updated);
     setNewGoal('');
   };
 
@@ -139,7 +139,7 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
       goals: workspace.goals.map(g => g.id === id ? { ...g, done: !g.done } : g),
     };
     setWorkspace(updated);
-    saveWorkspace(updated);
+    debouncedSaveWorkspace(updated);
   };
 
   const deleteGoal = (id: string) => {
@@ -148,7 +148,7 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
       goals: workspace.goals.filter(g => g.id !== id),
     };
     setWorkspace(updated);
-    saveWorkspace(updated);
+    debouncedSaveWorkspace(updated);
   };
 
   const addMilestone = () => {
@@ -158,7 +158,7 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
       milestones: [...workspace.milestones, newMilestone.trim()],
     };
     setWorkspace(updated);
-    saveWorkspace(updated);
+    debouncedSaveWorkspace(updated);
     setNewMilestone('');
   };
 
@@ -168,7 +168,7 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
       milestones: workspace.milestones.filter((_, i) => i !== index),
     };
     setWorkspace(updated);
-    saveWorkspace(updated);
+    debouncedSaveWorkspace(updated);
   };
 
   const saveObservations = async () => {
