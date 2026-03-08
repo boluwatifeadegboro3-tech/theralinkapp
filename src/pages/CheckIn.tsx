@@ -465,36 +465,36 @@ export default function CheckIn() {
           </DialogHeader>
           <div className="space-y-3">
             {/* Talk to Thera - Primary option */}
-            <Link to="/support-chat" className="block">
-              <Button variant="hero" className="w-full justify-start h-auto py-3 px-4 gap-3">
+            <Button variant="hero" className="w-full justify-start h-auto py-3 px-4 gap-3" asChild>
+              <Link to="/support-chat">
                 <MessageCircle className="h-5 w-5 shrink-0" />
                 <div className="text-left">
                   <div className="font-semibold">{t('dashboard:supportModal.talkToThera')}</div>
                   <div className="text-xs opacity-80 font-normal">{t('dashboard:supportModal.talkToTheraDesc')}</div>
                 </div>
-              </Button>
-            </Link>
-            <Link to="/tracks" className="block">
-              <Button variant="outline" className="w-full justify-start h-auto py-3 px-4">
+              </Link>
+            </Button>
+            <Button variant="outline" className="w-full justify-start h-auto py-3 px-4" asChild>
+              <Link to="/tracks">
                 <div className="text-left">
                   <div className="font-semibold">{t('dashboard:supportModal.exploreTracks')}</div>
                   <div className="text-xs text-muted-foreground font-normal">{t('dashboard:supportModal.exploreTracksDesc')}</div>
                 </div>
-              </Button>
-            </Link>
-            <Link to="/get-help" className="block">
-              <Button variant="outline" className="w-full justify-start h-auto py-3 px-4">
+              </Link>
+            </Button>
+            <Button variant="outline" className="w-full justify-start h-auto py-3 px-4" asChild>
+              <Link to="/get-help">
                 <div className="text-left">
                   <div className="font-semibold">{t('dashboard:supportModal.talkToSomeone')}</div>
                   <div className="text-xs text-muted-foreground font-normal">{t('dashboard:supportModal.talkToSomeoneDesc')}</div>
                 </div>
-              </Button>
-            </Link>
-            <Link to="/dashboard" className="block">
-              <Button variant="ghost" className="w-full">
+              </Link>
+            </Button>
+            <Button variant="ghost" className="w-full" asChild>
+              <Link to="/dashboard">
                 {t('dashboard:supportModal.continueDashboard')}
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           </div>
         </DialogContent>
       </Dialog>
