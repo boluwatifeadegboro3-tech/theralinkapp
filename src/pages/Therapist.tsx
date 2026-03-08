@@ -23,6 +23,7 @@ import {
   TherapistInsightDashboard,
   TherapistWorkspace,
 } from '@/components/therapist';
+import { TherapistFeatureGate } from '@/components/therapist/TherapistFeatureGate';
 import type { Client, Assignment, Track, Skill } from '@/components/therapist';
 import { useTherapistSubscription } from '@/hooks/useTherapistSubscription';
 import { ChatDrawer, ScheduleVideoModal } from '@/components/communication';
@@ -387,6 +388,13 @@ export default function Therapist() {
               onVideo={(c) => { setVideoClient(c); setVideoModalOpen(true); }}
               onGeneratePrep={handleGenerateSessionPrep}
               onRemoveClient={handleRemoveClient}
+              onNameChange={(clientUserId, newName) => {
+                setClients(prev => prev.map(c =>
+                  c.client_user_id === clientUserId
+                    ? { ...c, profile: { ...c.profile, nickname: newName } }
+                    : c
+                ));
+              }}
             />
           </TabsContent>
 
@@ -395,23 +403,41 @@ export default function Therapist() {
           </TabsContent>
 
           <TabsContent value="insights" className="space-y-4">
-            <TherapistInsightDashboard activeClients={activeClients} />
+            <TherapistFeatureGate
+              requiredTier="starter"
+              featureName="Insight Dashboard"
+              featureDescription="View mood trends, emotional patterns, and generate monthly progress reports for your clients."
+            >
+              <TherapistInsightDashboard activeClients={activeClients} />
+            </TherapistFeatureGate>
           </TabsContent>
 
           <TabsContent value="session-prep" className="space-y-4">
-            <SessionPrepTab
-              activeClients={activeClients}
-              selectedClientId={prepClientId}
-              onClientSelect={(id) => { setPrepClientId(id); handleGenerateSessionPrep(id); }}
-              onGenerate={() => prepClientId && handleGenerateSessionPrep(prepClientId)}
-              sessionPrep={sessionPrep}
-              isLoading={prepLoading}
-              generatedAt={prepGeneratedAt}
-            />
+            <TherapistFeatureGate
+              requiredTier="starter"
+              featureName="AI Session Prep"
+              featureDescription="Get AI-generated clinical snapshots with mood trends, top feeling tags, and session themes before each session."
+            >
+              <SessionPrepTab
+                activeClients={activeClients}
+                selectedClientId={prepClientId}
+                onClientSelect={(id) => { setPrepClientId(id); handleGenerateSessionPrep(id); }}
+                onGenerate={() => prepClientId && handleGenerateSessionPrep(prepClientId)}
+                sessionPrep={sessionPrep}
+                isLoading={prepLoading}
+                generatedAt={prepGeneratedAt}
+              />
+            </TherapistFeatureGate>
           </TabsContent>
 
           <TabsContent value="workspace" className="space-y-4">
-            <TherapistWorkspace activeClients={activeClients} />
+            <TherapistFeatureGate
+              requiredTier="starter"
+              featureName="Client Workspace"
+              featureDescription="Manage session notes, treatment goals, observations, and schedule video sessions with your clients."
+            >
+              <TherapistWorkspace activeClients={activeClients} />
+            </TherapistFeatureGate>
           </TabsContent>
 
           <TabsContent value="moderation" className="space-y-4">

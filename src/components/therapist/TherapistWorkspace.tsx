@@ -13,6 +13,7 @@ import { SessionNotesHistory } from './SessionNotesHistory';
 import { VideoSessionCard, ScheduleVideoModal } from '@/components/communication';
 import { useVideoSessions } from '@/hooks/useVideoSessions';
 import { TherapistAvailabilityManager } from './TherapistAvailabilityManager';
+import { TherapistFeatureGate } from './TherapistFeatureGate';
 import {
   ClipboardList, Plus, CheckCircle2, Circle, Trash2,
   Target, BookOpen, Notebook, Video, Download, CalendarPlus, Loader2, Pencil, CalendarClock
@@ -511,7 +512,13 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
 
       {/* Availability */}
       {activeTab === 'availability' && (
-        <TherapistAvailabilityManager activeClients={activeClients} />
+        <TherapistFeatureGate
+          requiredTier="pro"
+          featureName="Scheduling & Availability"
+          featureDescription="Set your weekly availability slots and let clients request sessions directly from your calendar."
+        >
+          <TherapistAvailabilityManager activeClients={activeClients} />
+        </TherapistFeatureGate>
       )}
 
       {/* Schedule modal */}

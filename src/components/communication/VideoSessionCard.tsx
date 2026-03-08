@@ -79,6 +79,10 @@ export function VideoSessionCard({
                   Starts {formatDistanceToNow(sessionDate, { addSuffix: true })}
                 </p>
               )}
+              <p className="text-xs text-muted-foreground flex items-center gap-1">
+                <ExternalLink className="h-3 w-3 shrink-0" />
+                Session takes place in your browser via Jitsi Meet — no app required
+              </p>
               {session.notes && (
                 <p className="text-sm text-muted-foreground mt-2">
                   {session.notes}
@@ -95,7 +99,7 @@ export function VideoSessionCard({
                 className="gap-1"
               >
                 <ExternalLink className="h-4 w-4" />
-                Join
+                Join in Browser
               </Button>
             )}
             {showCancelButton &&

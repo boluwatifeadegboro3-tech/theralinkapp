@@ -45,8 +45,9 @@ export const ClientCard = memo(function ClientCard({
   const [editingName, setEditingName] = useState(false);
   const [nameInput, setNameInput] = useState('');
   const [savingName, setSavingName] = useState(false);
+  const [displayName, setDisplayName] = useState<string | null>(null);
 
-  const clientName = client.profile.nickname || 'Client';
+  const clientName = displayName ?? client.profile.nickname ?? 'Client';
   const therapistClientId = client.therapistClientId || client.id;
 
   const moodDotClass = !client.lastCheckIn
@@ -91,6 +92,7 @@ export const ClientCard = memo(function ClientCard({
         .from('therapist_clients')
         .update({ settings: { ...existingSettings, custom_label: trimmed } as any })
         .eq('id', therapistClientId);
+      setDisplayName(trimmed);
       onNameChange?.(client.client_user_id, trimmed);
       toast({ title: t('clients.saveName'), description: trimmed });
     } catch {
