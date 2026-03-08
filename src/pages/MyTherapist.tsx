@@ -47,10 +47,12 @@ export default function MyTherapist() {
     therapistClientId: connection?.connectionId,
   });
 
-
+  useEffect(() => {
     if (!user) return;
     fetchConnection();
   }, [user]);
+
+
 
   const fetchConnection = async () => {
     if (!user) return;
