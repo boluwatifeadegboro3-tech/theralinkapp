@@ -49,7 +49,9 @@
     "editName": "تعديل الاسم",
     "saveName": "حفظ الاسم",
     "customNamePlaceholder": "أدخل تسمية...",
-    "selectClient": "اختر عميلاً"
+    "selectClient": "اختر عميلاً",
+    "saveNameError": "خطأ",
+    "saveNameErrorDesc": "تعذّر حفظ الاسم."
   },
   "invite": {
     "title": "دعوة عميل",
