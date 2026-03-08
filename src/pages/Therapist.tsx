@@ -27,12 +27,8 @@ import type { Client, Assignment, Track, Skill } from '@/components/therapist';
 import { useTherapistSubscription } from '@/hooks/useTherapistSubscription';
 import { ChatDrawer, ScheduleVideoModal } from '@/components/communication';
 
-export default function Therapist() {
-  const { user, userRole, loading: authLoading } = useAuth();
-  const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
-  const { toast } = useToast();
-  const { t } = useTranslation('therapist');
+
+
 
 export default function Therapist() {
   const { user, userRole, loading: authLoading } = useAuth();
