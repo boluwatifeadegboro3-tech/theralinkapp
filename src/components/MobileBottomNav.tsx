@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, forwardRef } from 'react';
 import { NavLink } from 'react-router-dom';
 import { Home, CheckCircle2, TrendingUp, AlertTriangle, User, Stethoscope, Shield, Building2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -27,7 +27,7 @@ const baseNavItems: NavItem[] = [
   { to: '/profile', icon: User, labelKey: 'nav.profile' },
 ];
 
-export function MobileBottomNav() {
+export const MobileBottomNav = forwardRef<HTMLElement>(function MobileBottomNav(_, ref) {
   const isMobile = useIsMobile();
   const { userRole, profile, loading } = useAuth();
   const { t } = useTranslation('common');
@@ -122,4 +122,4 @@ export function MobileBottomNav() {
       </div>
     </nav>
   );
-}
+});

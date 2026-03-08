@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, forwardRef } from 'react';
 import { Crown, Users, Check, Zap, AlertTriangle } from 'lucide-react';
 import {
   Dialog,
@@ -19,11 +19,11 @@ interface TherapistUpgradeModalProps {
   reason?: 'limit_reached' | 'approaching_limit' | 'upgrade';
 }
 
-export function TherapistUpgradeModal({ 
+export const TherapistUpgradeModal = forwardRef<HTMLDivElement, TherapistUpgradeModalProps>(function TherapistUpgradeModal({ 
   open, 
   onOpenChange, 
   reason = 'upgrade' 
-}: TherapistUpgradeModalProps) {
+}, _ref) {
   const { status, checkoutLoading, createCheckout } = useTherapistSubscription();
   const [billingInterval, setBillingInterval] = useState<'monthly' | 'annual'>('annual');
 
@@ -57,7 +57,7 @@ export function TherapistUpgradeModal({
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             {isLimitReached ? (
-              <AlertTriangle className="h-5 w-5 text-amber-500" />
+              <AlertTriangle className="h-5 w-5 text-warning" />
             ) : (
               <Crown className="h-5 w-5 text-primary" />
             )}
@@ -223,4 +223,4 @@ export function TherapistUpgradeModal({
       </DialogContent>
     </Dialog>
   );
-}
+});
