@@ -106,6 +106,23 @@ export default function Therapist() {
 
     if (clientsData && clientsData.length > 0) {
       const enrichedClients: Client[] = [];
+
+      // Fetch unread message counts for all active clients in one query
+      const activeClientIds = clientsData.filter(c => c.status === 'active').map(c => c.id);
+      let unreadByClientId: Record<string, number> = {};
+      if (activeClientIds.length > 0) {
+        const { data: msgData } = await supabase
+          .from('therapist_client_messages')
+          .select('therapist_client_id, sender_id')
+          .in('therapist_client_id', activeClientIds)
+          .is('read_at', null)
+          .neq('sender_id', user.id);
+        if (msgData) {
+          msgData.forEach(m => {
+            unreadByClientId[m.therapist_client_id] = (unreadByClientId[m.therapist_client_id] || 0) + 1;
+          });
+        }
+      }
       
       for (const client of clientsData) {
         const { data: profileData } = await supabase.rpc('get_client_profile_for_therapist', {
@@ -161,6 +178,7 @@ export default function Therapist() {
             assignmentCount: assignmentData?.length || 0,
             pendingAssignments: assignmentData?.filter(a => a.status !== 'completed').length || 0,
             therapistClientId: client.id,
+            unreadMessages: unreadByClientId[client.id] || 0,
           });
         } else {
           const fallbackName = `Client ${enrichedClients.length + 1}`;
