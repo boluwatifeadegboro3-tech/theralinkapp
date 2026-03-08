@@ -9,7 +9,8 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 
-const MOOD_EMOJI = ['', '😢', '😟', '😐', '🙂', '😊'];
+// Index 0 unused; indices 1–10 map to mood_int values
+const MOOD_EMOJI = ['', '😢', '😢', '😟', '😟', '😐', '😐', '🙂', '🙂', '😊', '😊'];
 
 const FILTER_TABS: { value: ActivityType | 'all'; label: string }[] = [
   { value: 'all', label: 'All' },

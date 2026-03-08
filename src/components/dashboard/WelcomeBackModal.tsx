@@ -47,7 +47,7 @@ export function WelcomeBackModal({ lastCheckInDaysAgo, todayCheckedIn }: Welcome
 
   const actions = [
     { label: 'Quick check-in', icon: Heart, onClick: () => { dismiss(); navigate('/check-in'); } },
-    { label: 'Breathing exercise', icon: Wind, onClick: () => { dismiss(); navigate('/calm'); } },
+    { label: 'Breathing exercise', icon: Wind, onClick: () => { dismiss(); navigate('/emergency-calm'); } },
     { label: 'Continue a track', icon: BookOpen, onClick: () => { dismiss(); navigate('/tracks'); } },
   ];
 

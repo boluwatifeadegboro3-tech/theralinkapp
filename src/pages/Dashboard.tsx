@@ -274,7 +274,7 @@ export default function Dashboard() {
           <ReferralBanner />
         </div>
 
-        {!todayCheckedIn && <PageErrorBoundary><div id="quick-action-hub"><QuickActionHub /></div></PageErrorBoundary>}
+        <PageErrorBoundary><div id="quick-action-hub"><QuickActionHub /></div></PageErrorBoundary>
 
         {/* My Therapist: shows pending invites + active connection with chat */}
         <div className="mb-6">
