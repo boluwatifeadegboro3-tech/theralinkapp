@@ -181,6 +181,7 @@ export function ClientDetailSheet({ client, open, onOpenChange }: ClientDetailSh
               {t('clientDetail.openWorkspace')}
             </Button>
           </div>
+        </SheetHeader>
 
         <ScrollArea className="flex-1 px-6 py-4">
           <div className="space-y-5">
