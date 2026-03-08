@@ -27,7 +27,10 @@
     "completedCount": "{{count}} مكتملة",
     "activeTasksAssigned": "مهام نشطة مُسندة",
     "riskFlagsDetected": "تم اكتشاف تنبيهات خطر",
-    "allClientsStable": "جميع العملاء مستقرون"
+    "allClientsStable": "جميع العملاء مستقرون",
+    "unreadMessages": "رسائل غير مقروءة",
+    "awaitingReply": "في انتظار ردك",
+    "allCaughtUp": "لا توجد رسائل معلقة"
   },
   "clients": {
     "title": "عملائي",
