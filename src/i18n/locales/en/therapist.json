@@ -109,7 +109,12 @@
     "bulkDeleteSuccess": "{{count}} assignment(s) deleted",
     "bulkDeleteError": "Failed to delete assignments",
     "bulkDeleteConfirm": "Delete Assignments?",
-    "bulkDeleteConfirmDesc": "This will permanently delete {{count}} assignment(s). This cannot be undone."
+    "bulkDeleteConfirmDesc": "This will permanently delete {{count}} assignment(s). This cannot be undone.",
+    "selectClients": "Select Clients",
+    "clientsSelected": "{{count}} client(s) selected",
+    "assignToCount": "Assign to {{count}} client(s)",
+    "bulkAssignSuccess": "Assignment sent to {{count}} client(s)",
+    "bulkAssignError": "Failed to send some assignments"
   },
   "sessionNotes": {
     "title": "Session Notes",

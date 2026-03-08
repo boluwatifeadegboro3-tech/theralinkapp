@@ -109,7 +109,12 @@
     "bulkDeleteSuccess": "{{count}} tarea(s) eliminadas",
     "bulkDeleteError": "Error al eliminar tareas",
     "bulkDeleteConfirm": "¿Eliminar Tareas?",
-    "bulkDeleteConfirmDesc": "Esto eliminará permanentemente {{count}} tarea(s). Esta acción no se puede deshacer."
+    "bulkDeleteConfirmDesc": "Esto eliminará permanentemente {{count}} tarea(s). Esta acción no se puede deshacer.",
+    "selectClients": "Seleccionar Clientes",
+    "clientsSelected": "{{count}} cliente(s) seleccionado(s)",
+    "assignToCount": "Asignar a {{count}} cliente(s)",
+    "bulkAssignSuccess": "Tarea enviada a {{count}} cliente(s)",
+    "bulkAssignError": "Error al enviar algunas tareas"
   },
   "sessionNotes": {
     "title": "Notas de Sesión",

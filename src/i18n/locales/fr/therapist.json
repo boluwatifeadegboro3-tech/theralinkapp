@@ -107,7 +107,12 @@
     "bulkDeleteSuccess": "{{count}} devoir(s) supprimés",
     "bulkDeleteError": "Erreur lors de la suppression des devoirs",
     "bulkDeleteConfirm": "Supprimer les devoirs ?",
-    "bulkDeleteConfirmDesc": "Cela supprimera définitivement {{count}} devoir(s). Cette action est irréversible."
+    "bulkDeleteConfirmDesc": "Cela supprimera définitivement {{count}} devoir(s). Cette action est irréversible.",
+    "selectClients": "Sélectionner des clients",
+    "clientsSelected": "{{count}} client(s) sélectionné(s)",
+    "assignToCount": "Assigner à {{count}} client(s)",
+    "bulkAssignSuccess": "Devoir envoyé à {{count}} client(s)",
+    "bulkAssignError": "Erreur lors de l'envoi de certains devoirs"
   },
   "sessionNotes": {
     "title": "Notes de Séance",

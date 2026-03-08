@@ -81,7 +81,12 @@
     "bulkDeleteSuccess": "تم حذف {{count}} مهمة",
     "bulkDeleteError": "خطأ في حذف المهام",
     "bulkDeleteConfirm": "حذف المهام؟",
-    "bulkDeleteConfirmDesc": "سيتم حذف {{count}} مهمة بشكل دائم. لا يمكن التراجع عن هذا الإجراء."
+    "bulkDeleteConfirmDesc": "سيتم حذف {{count}} مهمة بشكل دائم. لا يمكن التراجع عن هذا الإجراء.",
+    "selectClients": "اختر العملاء",
+    "clientsSelected": "{{count}} عميل محدد",
+    "assignToCount": "تعيين لـ {{count}} عميل",
+    "bulkAssignSuccess": "تم إرسال المهمة إلى {{count}} عميل",
+    "bulkAssignError": "فشل في إرسال بعض المهام"
   },
   "sessionNotes": {
     "title": "ملاحظات الجلسة",
