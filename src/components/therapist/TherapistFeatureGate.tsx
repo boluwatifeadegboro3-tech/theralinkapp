@@ -1,9 +1,12 @@
-import { ReactNode } from 'react';
+import { ReactNode, useEffect, useState } from 'react';
 import { Lock, Zap } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { useTherapistSubscription } from '@/hooks/useTherapistSubscription';
+import { useSubscriptionContext } from '@/lib/subscription-context';
+import { supabase } from '@/integrations/supabase/client';
+import { useAuth } from '@/lib/auth';
 import type { TherapistTier } from '@/lib/therapistSubscription';
 
 const TIER_ORDER: TherapistTier[] = ['free', 'starter', 'pro', 'enterprise'];
@@ -41,6 +44,28 @@ export function TherapistFeatureGate({
   children,
 }: TherapistFeatureGateProps) {
   const { status, loading, createCheckout, checkoutLoading } = useTherapistSubscription();
+  const { isAdmin, isModerator } = useSubscriptionContext();
+  const { user } = useAuth();
+  const [hasComplimentaryAccess, setHasComplimentaryAccess] = useState(false);
+  const [grantChecked, setGrantChecked] = useState(false);
+
+  useEffect(() => {
+    if (!user) { setGrantChecked(true); return; }
+    supabase
+      .from('user_feature_grants')
+      .select('expires_at')
+      .eq('user_id', user.id)
+      .eq('grant_type', 'premium')
+      .maybeSingle()
+      .then(({ data }) => {
+        if (!data) { setHasComplimentaryAccess(false); }
+        else {
+          const expired = data.expires_at && new Date(data.expires_at) < new Date();
+          setHasComplimentaryAccess(!expired);
+        }
+        setGrantChecked(true);
+      });
+  }, [user]);
 
   if (loading) {
     return (
