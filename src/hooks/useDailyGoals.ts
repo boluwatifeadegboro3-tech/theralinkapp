@@ -20,6 +20,9 @@ interface DailyGoalsData {
 }
 
 export function useDailyGoals(): DailyGoalsData {
+  // Listen for quote-read events dispatched by DailyQuote after 3s
+  const { refetch } = useQuery({ queryKey: ['_noop'], queryFn: () => null, enabled: false });
+
   const { user } = useAuth();
   const today = new Date().toISOString().split('T')[0];
 
