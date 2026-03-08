@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
+import confetti from 'canvas-confetti';
 import { CheckCircle2, Globe, Shield, ArrowRight, ArrowLeft, ChevronsUpDown, Check, Lock, Mail, X, Heart, ShieldCheck, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -108,6 +109,29 @@ export default function Onboarding() {
     }
   };
 
+  const fireConfetti = () => {
+    const end = Date.now() + 2200;
+    const colors = ['#6d28d9', '#a78bfa', '#34d399', '#fbbf24', '#f472b6'];
+    const frame = () => {
+      confetti({
+        particleCount: 3,
+        angle: 60,
+        spread: 55,
+        origin: { x: 0 },
+        colors,
+      });
+      confetti({
+        particleCount: 3,
+        angle: 120,
+        spread: 55,
+        origin: { x: 1 },
+        colors,
+      });
+      if (Date.now() < end) requestAnimationFrame(frame);
+    };
+    frame();
+  };
+
   const handleComplete = async () => {
     if (!user) return;
     
@@ -129,13 +153,15 @@ export default function Onboarding() {
       if (error) throw error;
 
       await refreshProfile();
-      
+
+      // 🎉 Celebration before navigating
+      fireConfetti();
       toast({
-        title: 'Welcome to THERALINK!',
-        description: 'Your account is all set up. Let\'s start your journey.',
+        title: '🎉 You\'re all set!',
+        description: 'Welcome to THERALINK — your journey starts now.',
       });
-      
-      navigate('/dashboard');
+
+      setTimeout(() => navigate('/dashboard'), 2400);
     } catch (error: any) {
       toast({
         title: 'Error',
