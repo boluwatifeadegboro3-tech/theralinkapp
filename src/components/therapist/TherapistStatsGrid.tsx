@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { Users, Clipboard, AlertTriangle, TrendingUp, MessageSquare } from 'lucide-react';
+import { Users, Clipboard, AlertTriangle, TrendingUp, MessageSquare, CalendarCheck } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { subDays } from 'date-fns';
@@ -9,12 +9,12 @@ interface TherapistStatsGridProps {
   activeClients: Client[];
   pendingClients: Client[];
   assignments: Assignment[];
+  sessionsThisWeek: number;
 }
 
-export function TherapistStatsGrid({ activeClients, pendingClients, assignments }: TherapistStatsGridProps) {
+export function TherapistStatsGrid({ activeClients, pendingClients, assignments, sessionsThisWeek }: TherapistStatsGridProps) {
   const { t } = useTranslation('therapist');
 
-  // Derive unread count directly from client roster (already fetched in Therapist.tsx)
   const unreadCount = activeClients.reduce((sum, c) => sum + (c.unreadMessages ?? 0), 0);
 
   const activeAssignments = assignments.filter(a => a.status !== 'completed').length;
@@ -58,6 +58,17 @@ export function TherapistStatsGrid({ activeClients, pendingClients, assignments 
       badge: null,
     },
     {
+      label: t('stats.sessionsThisWeek'),
+      value: sessionsThisWeek,
+      sub: sessionsThisWeek > 0
+        ? t('stats.scheduledSessions', { count: sessionsThisWeek })
+        : t('stats.noSessionsThisWeek'),
+      icon: CalendarCheck,
+      iconBg: sessionsThisWeek > 0 ? 'bg-primary/10' : 'bg-muted',
+      iconColor: sessionsThisWeek > 0 ? 'text-primary' : 'text-muted-foreground',
+      badge: null,
+    },
+    {
       label: t('stats.needsAttention'),
       value: clientsNeedingAttention,
       sub: clientsNeedingAttention > 0
@@ -71,7 +82,7 @@ export function TherapistStatsGrid({ activeClients, pendingClients, assignments 
   ];
 
   return (
-    <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+    <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-8">
       {stats.map((stat) => (
         <Card key={stat.label} className="relative overflow-hidden">
           <CardContent className="p-4">
