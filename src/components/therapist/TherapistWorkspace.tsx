@@ -45,11 +45,12 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
   const [activeTab, setActiveTab] = useState<'notes' | 'goals' | 'observations'>('notes');
 
   useEffect(() => {
-    if (activeClients.length > 0 && !selectedClientId) {
+    const validIds = activeClients.map(c => c.client_user_id);
+    if (activeClients.length > 0 && !validIds.includes(selectedClientId)) {
       setSelectedClientId(activeClients[0].client_user_id);
       setSelectedTCId(activeClients[0].therapistClientId || '');
     }
-  }, [activeClients]);
+  }, [activeClients, selectedClientId]);
 
   const handleClientChange = (clientUserId: string) => {
     setSelectedClientId(clientUserId);

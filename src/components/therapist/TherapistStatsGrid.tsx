@@ -1,5 +1,7 @@
-import { Users, Clock, Clipboard, AlertTriangle } from 'lucide-react';
+import { Users, Clock, Clipboard, AlertTriangle, TrendingUp } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { subDays } from 'date-fns';
 import type { Client, Assignment } from './types';
 
 interface TherapistStatsGridProps {
@@ -10,65 +12,76 @@ interface TherapistStatsGridProps {
 
 export function TherapistStatsGrid({ activeClients, pendingClients, assignments }: TherapistStatsGridProps) {
   const activeAssignments = assignments.filter(a => a.status !== 'completed').length;
+  const completedAssignments = assignments.filter(a => a.status === 'completed').length;
   const clientsNeedingAttention = activeClients.filter(c => c.hasRiskFlag).length;
+
+  // Clients who checked in within the last 7 days
+  const recentlyActive = activeClients.filter(c =>
+    c.lastCheckIn && new Date(c.lastCheckIn.created_at) >= subDays(new Date(), 7)
+  ).length;
+
+  const stats = [
+    {
+      label: 'Active Clients',
+      value: activeClients.length,
+      sub: recentlyActive > 0 ? `${recentlyActive} active this week` : 'No recent activity',
+      icon: Users,
+      iconBg: 'bg-primary/10',
+      iconColor: 'text-primary',
+      badge: null,
+    },
+    {
+      label: 'Pending Invites',
+      value: pendingClients.length,
+      sub: pendingClients.length > 0 ? 'Awaiting client acceptance' : 'No pending invites',
+      icon: Clock,
+      iconBg: 'bg-warning/10',
+      iconColor: 'text-warning',
+      badge: pendingClients.length > 0 ? pendingClients.length : null,
+    },
+    {
+      label: 'Assignments',
+      value: activeAssignments,
+      sub: completedAssignments > 0 ? `${completedAssignments} completed` : 'Active tasks assigned',
+      icon: Clipboard,
+      iconBg: 'bg-accent/10',
+      iconColor: 'text-accent-foreground',
+      badge: null,
+    },
+    {
+      label: 'Needs Attention',
+      value: clientsNeedingAttention,
+      sub: clientsNeedingAttention > 0 ? 'Risk flags detected' : 'All clients stable',
+      icon: clientsNeedingAttention > 0 ? AlertTriangle : TrendingUp,
+      iconBg: clientsNeedingAttention > 0 ? 'bg-destructive/10' : 'bg-green-500/10',
+      iconColor: clientsNeedingAttention > 0 ? 'text-destructive' : 'text-green-600',
+      badge: null,
+    },
+  ];
 
   return (
     <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-      <Card>
-        <CardContent className="p-4">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
-              <Users className="h-5 w-5 text-primary" />
+      {stats.map((stat) => (
+        <Card key={stat.label} className="relative overflow-hidden">
+          <CardContent className="p-4">
+            <div className="flex items-start gap-3">
+              <div className={`w-10 h-10 rounded-full ${stat.iconBg} flex items-center justify-center shrink-0`}>
+                <stat.icon className={`h-5 w-5 ${stat.iconColor}`} />
+              </div>
+              <div className="min-w-0">
+                <div className="flex items-center gap-1.5">
+                  <p className="text-2xl font-bold leading-none">{stat.value}</p>
+                  {stat.badge && (
+                    <Badge variant="secondary" className="text-[10px] px-1 py-0 h-4">{stat.badge}</Badge>
+                  )}
+                </div>
+                <p className="text-xs font-medium text-foreground mt-0.5">{stat.label}</p>
+                <p className="text-[11px] text-muted-foreground mt-0.5 truncate">{stat.sub}</p>
+              </div>
             </div>
-            <div>
-              <p className="text-2xl font-bold">{activeClients.length}</p>
-              <p className="text-xs text-muted-foreground">Active Clients</p>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
-      
-      <Card>
-        <CardContent className="p-4">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-warning/10 flex items-center justify-center">
-              <Clock className="h-5 w-5 text-warning" />
-            </div>
-            <div>
-              <p className="text-2xl font-bold">{pendingClients.length}</p>
-              <p className="text-xs text-muted-foreground">Pending Invites</p>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
-      
-      <Card>
-        <CardContent className="p-4">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center">
-              <Clipboard className="h-5 w-5 text-accent-foreground" />
-            </div>
-            <div>
-              <p className="text-2xl font-bold">{activeAssignments}</p>
-              <p className="text-xs text-muted-foreground">Active Assignments</p>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
-      
-      <Card>
-        <CardContent className="p-4">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-destructive/10 flex items-center justify-center">
-              <AlertTriangle className="h-5 w-5 text-destructive" />
-            </div>
-            <div>
-              <p className="text-2xl font-bold">{clientsNeedingAttention}</p>
-              <p className="text-xs text-muted-foreground">Needs Attention</p>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
+          </CardContent>
+        </Card>
+      ))}
     </div>
   );
 }
