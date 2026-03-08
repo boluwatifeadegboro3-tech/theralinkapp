@@ -23,6 +23,7 @@ import {
   TherapistInsightDashboard,
   TherapistWorkspace,
 } from '@/components/therapist';
+import { TherapistFeatureGate } from '@/components/therapist/TherapistFeatureGate';
 import type { Client, Assignment, Track, Skill } from '@/components/therapist';
 import { useTherapistSubscription } from '@/hooks/useTherapistSubscription';
 import { ChatDrawer, ScheduleVideoModal } from '@/components/communication';
