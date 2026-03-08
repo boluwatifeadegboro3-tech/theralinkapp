@@ -18,6 +18,7 @@ import { useAnalytics } from '@/hooks/useAnalytics';
 import { useAchievements } from '@/hooks/useAchievements';
 import { AchievementUnlockModal } from '@/components/achievements';
 import { useTranslation } from 'react-i18next';
+import { JournalPrompts } from '@/components/journal/JournalPrompts';
 
 const CRISIS_KEYWORDS = ['self-harm', 'suicide', 'kill myself', 'end it', "can't go on", 'want to die', 'hurt myself'];
 
@@ -422,6 +423,10 @@ export default function CheckIn() {
             {/* Reflection */}
             <div className="space-y-3">
               <Label className="text-base">{dailyPrompt}</Label>
+              <JournalPrompts
+                mood={mood}
+                onSelect={(prompt) => setReflection(prev => prev ? prev : prompt)}
+              />
               <Textarea
                 placeholder={t('dashboard:checkIn.reflectionPlaceholder')}
                 value={reflection}

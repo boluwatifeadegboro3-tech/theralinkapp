@@ -12,7 +12,10 @@ import { FeelingTagBreakdown } from '@/components/growth/FeelingTagBreakdown';
 import { SprintImpact } from '@/components/growth/SprintImpact';
 import { MilestoneCelebration } from '@/components/growth/MilestoneCelebration';
 import { ProgressReportGenerator } from '@/components/reports/ProgressReportGenerator';
+import { ShareableProgressCard } from '@/components/growth/ShareableProgressCard';
+import { SkillCompletionSummary } from '@/components/growth/SkillCompletionSummary';
 import { useGrowthData } from '@/hooks/useGrowthData';
+import { useSkillPractice } from '@/hooks/useSkillPractice';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 
@@ -23,6 +26,7 @@ export default function Growth() {
   const [dateRange, setDateRange] = useState('30');
   const days = parseInt(dateRange);
   const { data, isLoading } = useGrowthData(days);
+  const { practiceLogs } = useSkillPractice();
 
   return (
     <div className="min-h-screen bg-background pb-28 md:pb-0">
@@ -56,12 +60,20 @@ export default function Growth() {
               moodTrend={data.moodTrend}
               days={days}
             />
+            <ShareableProgressCard
+              averageMood={data.recentAvgMood}
+              totalCheckIns={data.totalJournalEntries}
+              streak={data.currentStreak}
+              topTag={data.topTrigger}
+              days={days}
+            />
             <GrowthStats
               totalCalmingSessions={data.totalCalmingSessions}
               totalJournalEntries={data.totalJournalEntries}
               longestStreak={data.longestStreak}
               moodTrend={data.moodTrend}
             />
+            <SkillCompletionSummary practiceLogs={practiceLogs} />
             <MilestoneCelebration
               currentStreak={data.currentStreak}
               totalJournalEntries={data.totalJournalEntries}

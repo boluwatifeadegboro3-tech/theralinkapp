@@ -24,6 +24,7 @@ import {
   VerificationStatus,
   TherapistInsightDashboard,
   TherapistWorkspace,
+  TherapistOnboardingTour,
 } from '@/components/therapist';
 import { TherapistFeatureGate } from '@/components/therapist/TherapistFeatureGate';
 import type { Client, Assignment, Track, Skill } from '@/components/therapist';
@@ -568,6 +569,7 @@ export default function Therapist() {
         </Tabs>
       </main>
 
+      <TherapistOnboardingTour />
       <TherapistUpgradeModal open={upgradeModalOpen} onOpenChange={setUpgradeModalOpen} reason={upgradeReason} />
 
       {chatClient && (
