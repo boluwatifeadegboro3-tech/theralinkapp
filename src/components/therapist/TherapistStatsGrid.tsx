@@ -49,9 +49,9 @@ export function TherapistStatsGrid({ activeClients, pendingClients, assignments 
       badge: null,
     },
     {
-      label: 'Unread Messages',
+      label: t('stats.unreadMessages'),
       value: unreadCount,
-      sub: unreadCount > 0 ? 'Awaiting your reply' : 'All caught up',
+      sub: unreadCount > 0 ? t('stats.awaitingReply') : t('stats.allCaughtUp'),
       icon: MessageSquare,
       iconBg: unreadCount > 0 ? 'bg-blue-500/10' : 'bg-muted',
       iconColor: unreadCount > 0 ? 'text-blue-500' : 'text-muted-foreground',

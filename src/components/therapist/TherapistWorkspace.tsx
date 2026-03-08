@@ -191,9 +191,9 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
         sessionNotes: ((notesData as unknown) as SessionNote[]) || [],
       });
 
-      toast({ title: 'PDF exported', description: `Summary for ${clientName} downloaded.` });
+      toast({ title: t('workspace.pdfExported'), description: t('workspace.pdfExportedDesc', { name: clientName }) });
     } catch {
-      toast({ title: 'Export failed', description: 'Could not generate PDF.', variant: 'destructive' });
+      toast({ title: t('workspace.exportFailed'), description: t('workspace.exportFailedDesc'), variant: 'destructive' });
     } finally {
       setExporting(false);
     }
