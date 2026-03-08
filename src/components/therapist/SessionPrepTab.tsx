@@ -237,7 +237,7 @@ export function SessionPrepTab({
                     className="h-7 gap-1.5 text-xs"
                     onClick={handleCopy}
                   >
-                    {copied ? <Check className="h-3.5 w-3.5 text-green-500" /> : <Copy className="h-3.5 w-3.5" />}
+                    {copied ? <Check className="h-3.5 w-3.5 text-success" /> : <Copy className="h-3.5 w-3.5" />}
                     {copied ? t('sessionPrep.copied') : t('sessionPrep.copyBtn')}
                   </Button>
                   <Button
