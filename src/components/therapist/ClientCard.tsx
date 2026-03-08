@@ -80,8 +80,8 @@ export const ClientCard = memo(function ClientCard({ client, onChat, onVideo, on
                 <div className="flex items-center flex-wrap gap-x-3 gap-y-0.5 text-xs text-muted-foreground mt-0.5">
                   {client.lastCheckIn && (
                     <span className="flex items-center gap-1">
-                      {client.moodTrend === 'up' && <TrendingUp className="h-3 w-3 text-green-500" />}
-                      {client.moodTrend === 'down' && <TrendingDown className="h-3 w-3 text-destructive" />}
+                  {client.moodTrend === 'up' && <TrendingUp className="h-3 w-3 text-[hsl(var(--success,142_70%_45%))]" />}
+                  {client.moodTrend === 'down' && <TrendingDown className="h-3 w-3 text-destructive" />}
                       {client.moodTrend === 'stable' && <Minus className="h-3 w-3" />}
                       Mood {client.lastCheckIn.mood_int}/10
                     </span>
