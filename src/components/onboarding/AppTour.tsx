@@ -238,14 +238,14 @@ export function AppTour() {
             />
           )}
 
-          {/* Tooltip */}
+          {/* Tooltip — must re-enable pointer events so buttons work */}
           <motion.div
             key={step}
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 8 }}
             className="absolute z-[10000] w-72 bg-card border border-border rounded-xl shadow-xl p-4"
-            style={getTooltipStyle()}
+            style={{ ...getTooltipStyle(), pointerEvents: 'auto' }}
           >
             {/* Arrow */}
             <div
