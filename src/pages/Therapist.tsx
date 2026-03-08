@@ -407,7 +407,7 @@ export default function Therapist() {
           </TabsContent>
 
           <TabsContent value="assignments" className="space-y-4">
-            <AssignmentsTab assignments={assignments} onCreateClick={() => setAssignOpen(true)} />
+            <AssignmentsTab assignments={assignments} onCreateClick={() => setAssignOpen(true)} onRefresh={fetchData} />
           </TabsContent>
 
           <TabsContent value="insights" className="space-y-4">
