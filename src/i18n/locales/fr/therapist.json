@@ -30,7 +30,9 @@
     "allClientsStable": "Tous les clients stables",
     "unreadMessages": "Messages Non Lus",
     "awaitingReply": "En attente de votre réponse",
-    "allCaughtUp": "Tout à jour"
+    "allCaughtUp": "Tout à jour",
+    "scheduledSessions": "{{count}} planifiées",
+    "noSessionsThisWeek": "Aucune séance planifiée"
   },
   "clients": {
     "title": "Mes Clients",

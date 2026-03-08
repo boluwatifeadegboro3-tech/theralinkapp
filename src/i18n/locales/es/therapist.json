@@ -30,7 +30,9 @@
     "allClientsStable": "Todos los clientes estables",
     "unreadMessages": "Mensajes No Leídos",
     "awaitingReply": "Esperando su respuesta",
-    "allCaughtUp": "Todo al día"
+    "allCaughtUp": "Todo al día",
+    "scheduledSessions": "{{count}} programadas",
+    "noSessionsThisWeek": "Sin sesiones programadas"
   },
   "clients": {
     "title": "Mis Clientes",
