@@ -169,7 +169,7 @@ export default function Onboarding() {
         description: 'Welcome to THERALINK — your journey starts now.',
       });
 
-      setTimeout(() => navigate('/dashboard'), 2400);
+      completionTimerRef.current = setTimeout(() => navigate('/dashboard'), 2400);
     } catch (error: any) {
       toast({
         title: 'Error',
