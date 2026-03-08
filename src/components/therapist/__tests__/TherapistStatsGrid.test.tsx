@@ -24,6 +24,7 @@ describe("TherapistStatsGrid", () => {
         activeClients={mockActiveClients}
         pendingClients={mockPendingClients}
         assignments={mockAssignments}
+        sessionsThisWeek={0}
       />
     );
     expect(screen.getByText("2")).toBeInTheDocument();
@@ -35,6 +36,7 @@ describe("TherapistStatsGrid", () => {
         activeClients={mockActiveClients}
         pendingClients={mockPendingClients}
         assignments={mockAssignments}
+        sessionsThisWeek={0}
       />
     );
     expect(screen.getByText("Pending Invites")).toBeInTheDocument();
@@ -49,6 +51,7 @@ describe("TherapistStatsGrid", () => {
         activeClients={mockActiveClients}
         pendingClients={mockPendingClients}
         assignments={mockAssignments}
+        sessionsThisWeek={3}
       />
     );
     // Should show 1 active (non-completed) assignment
@@ -63,6 +66,7 @@ describe("TherapistStatsGrid", () => {
         activeClients={[]}
         pendingClients={[]}
         assignments={[]}
+        sessionsThisWeek={0}
       />
     );
     const zeros = screen.getAllByText("0");
