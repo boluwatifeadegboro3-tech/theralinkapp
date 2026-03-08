@@ -33,4 +33,5 @@ export const SprintProgress = React.forwardRef<HTMLDivElement, SprintProgressPro
       })}
     </div>
   );
-}
+  }
+);

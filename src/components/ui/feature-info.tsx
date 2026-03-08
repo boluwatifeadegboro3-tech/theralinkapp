@@ -32,4 +32,5 @@ export const FeatureInfo = React.forwardRef<HTMLButtonElement, FeatureInfoProps>
       </PopoverContent>
     </Popover>
   );
-}
+  }
+);
