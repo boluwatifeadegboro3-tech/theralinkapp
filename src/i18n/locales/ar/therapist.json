@@ -30,7 +30,9 @@
     "allClientsStable": "جميع العملاء مستقرون",
     "unreadMessages": "رسائل غير مقروءة",
     "awaitingReply": "في انتظار ردك",
-    "allCaughtUp": "لا توجد رسائل معلقة"
+    "allCaughtUp": "لا توجد رسائل معلقة",
+    "scheduledSessions": "{{count}} مجدولة",
+    "noSessionsThisWeek": "لا جلسات مجدولة"
   },
   "clients": {
     "title": "عملائي",
@@ -54,7 +56,14 @@
     "customNamePlaceholder": "أدخل تسمية...",
     "selectClient": "اختر عميلاً",
     "saveNameError": "خطأ",
-    "saveNameErrorDesc": "تعذّر حفظ الاسم."
+    "saveNameErrorDesc": "تعذّر حفظ الاسم.",
+    "quickNote": "ملاحظة سريعة",
+    "quickNoteSave": "حفظ الملاحظة",
+    "quickNoteSaved": "تم حفظ الملاحظة",
+    "quickNotePlaceholder": "سجّل ملاحظة سريعة…",
+    "quickNoteTypeFollowUp": "متابعة",
+    "quickNoteTypeObservation": "ملاحظة",
+    "quickNoteTypeCheckIn": "فحص"
   },
   "invite": {
     "title": "دعوة عميل",

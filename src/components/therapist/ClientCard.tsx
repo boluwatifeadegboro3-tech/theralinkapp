@@ -1,11 +1,13 @@
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
-import { TrendingUp, TrendingDown, Minus, Brain, MessageCircle, Video, ChevronRight, MoreVertical, UserX, Pencil, Check, X } from 'lucide-react';
+import { TrendingUp, TrendingDown, Minus, Brain, MessageCircle, Video, ChevronRight, MoreVertical, UserX, Pencil, Check, X, StickyNote, Loader2 } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -22,13 +24,16 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
-import { formatDistanceToNow } from 'date-fns';
+import { formatDistanceToNow, format } from 'date-fns';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import type { Client } from './types';
 
+type QuickNoteType = 'follow-up' | 'check-in' | 'observation';
+
 interface ClientCardProps {
   client: Client;
+  therapistId: string;
   onChat: (client: { therapistClientId: string; name: string }) => void;
   onVideo: (client: { therapistClientId: string; name: string }) => void;
   onGeneratePrep: (clientId: string) => void;
@@ -38,7 +43,7 @@ interface ClientCardProps {
 }
 
 export const ClientCard = memo(function ClientCard({
-  client, onChat, onVideo, onGeneratePrep, onRemoveClient, onNameChange, onViewDetail
+  client, therapistId, onChat, onVideo, onGeneratePrep, onRemoveClient, onNameChange, onViewDetail
 }: ClientCardProps) {
   const { t } = useTranslation('therapist');
   const { toast } = useToast();
@@ -47,6 +52,12 @@ export const ClientCard = memo(function ClientCard({
   const [nameInput, setNameInput] = useState('');
   const [savingName, setSavingName] = useState(false);
   const [displayName, setDisplayName] = useState<string | null>(null);
+
+  // Quick note state
+  const [quickNoteOpen, setQuickNoteOpen] = useState(false);
+  const [quickNoteText, setQuickNoteText] = useState('');
+  const [quickNoteType, setQuickNoteType] = useState<QuickNoteType>('follow-up');
+  const [savingNote, setSavingNote] = useState(false);
 
   const clientName = displayName ?? client.profile.nickname ?? 'Client';
   const therapistClientId = client.therapistClientId || client.id;
@@ -80,7 +91,6 @@ export const ClientCard = memo(function ClientCard({
     if (!trimmed) return;
     setSavingName(true);
     try {
-      // Read current settings first to merge
       const { data: current } = await supabase
         .from('therapist_clients')
         .select('settings')
@@ -104,6 +114,36 @@ export const ClientCard = memo(function ClientCard({
       setEditingName(false);
     }
   };
+
+  const saveQuickNote = async () => {
+    const trimmed = quickNoteText.trim().slice(0, 500);
+    if (!trimmed) return;
+    setSavingNote(true);
+    try {
+      const { error } = await supabase.from('therapist_session_notes' as any).insert({
+        therapist_id: therapistId,
+        client_id: client.client_user_id,
+        note_type: quickNoteType,
+        session_date: format(new Date(), 'yyyy-MM-dd'),
+        note_content: trimmed,
+      });
+      if (error) throw error;
+      toast({ title: t('clients.quickNoteSaved'), description: clientName });
+      setQuickNoteText('');
+      setQuickNoteType('follow-up');
+      setQuickNoteOpen(false);
+    } catch {
+      toast({ title: t('clients.saveNameError'), description: t('clients.saveNameErrorDesc'), variant: 'destructive' });
+    } finally {
+      setSavingNote(false);
+    }
+  };
+
+  const noteTypeOptions: { key: QuickNoteType; label: string }[] = [
+    { key: 'follow-up', label: t('clients.quickNoteTypeFollowUp') },
+    { key: 'observation', label: t('clients.quickNoteTypeObservation') },
+    { key: 'check-in', label: t('clients.quickNoteTypeCheckIn') },
+  ];
 
   return (
     <>
@@ -226,6 +266,76 @@ export const ClientCard = memo(function ClientCard({
                 <Brain className="h-3.5 w-3.5 mr-1" />
                 {t('clients.prep')}
               </Button>
+
+              {/* Quick Note button */}
+              <Popover open={quickNoteOpen} onOpenChange={setQuickNoteOpen}>
+                <PopoverTrigger asChild>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="h-8 w-8 text-muted-foreground hover:text-foreground"
+                    title={t('clients.quickNote')}
+                  >
+                    <StickyNote className="h-3.5 w-3.5" />
+                  </Button>
+                </PopoverTrigger>
+                <PopoverContent className="w-80 p-3" align="end">
+                  <div className="space-y-3">
+                    <div>
+                      <p className="text-sm font-semibold">{t('clients.quickNote')}</p>
+                      <p className="text-xs text-muted-foreground mt-0.5">{clientName} · {format(new Date(), 'MMM d')}</p>
+                    </div>
+
+                    {/* Note type selector */}
+                    <div className="flex gap-1">
+                      {noteTypeOptions.map(opt => (
+                        <button
+                          key={opt.key}
+                          onClick={() => setQuickNoteType(opt.key)}
+                          className={`flex-1 text-[11px] py-1 px-1.5 rounded border transition-colors ${
+                            quickNoteType === opt.key
+                              ? 'bg-primary text-primary-foreground border-primary'
+                              : 'bg-background text-muted-foreground border-border hover:border-primary/40'
+                          }`}
+                        >
+                          {opt.label}
+                        </button>
+                      ))}
+                    </div>
+
+                    <Textarea
+                      placeholder={t('clients.quickNotePlaceholder')}
+                      value={quickNoteText}
+                      onChange={(e) => setQuickNoteText(e.target.value.slice(0, 500))}
+                      className="min-h-[90px] text-sm resize-none"
+                      autoFocus
+                    />
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[11px] text-muted-foreground">{quickNoteText.length}/500</span>
+                      <div className="flex gap-2">
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          className="h-7 text-xs"
+                          onClick={() => { setQuickNoteOpen(false); setQuickNoteText(''); }}
+                        >
+                          {t('clients.cancel')}
+                        </Button>
+                        <Button
+                          size="sm"
+                          className="h-7 text-xs"
+                          onClick={saveQuickNote}
+                          disabled={savingNote || !quickNoteText.trim()}
+                        >
+                          {savingNote && <Loader2 className="h-3 w-3 mr-1 animate-spin" />}
+                          {t('clients.quickNoteSave')}
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+                </PopoverContent>
+              </Popover>
+
               <Button
                 variant="ghost"
                 size="icon"

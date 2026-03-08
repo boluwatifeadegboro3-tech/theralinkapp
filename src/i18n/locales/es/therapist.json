@@ -30,7 +30,9 @@
     "allClientsStable": "Todos los clientes estables",
     "unreadMessages": "Mensajes No Leídos",
     "awaitingReply": "Esperando su respuesta",
-    "allCaughtUp": "Todo al día"
+    "allCaughtUp": "Todo al día",
+    "scheduledSessions": "{{count}} programadas",
+    "noSessionsThisWeek": "Sin sesiones programadas"
   },
   "clients": {
     "title": "Mis Clientes",
@@ -64,7 +66,14 @@
     "filtered": "Filtrado",
     "noSearchResults": "Ningún cliente coincide con su búsqueda o filtro.",
     "noClientsHint": "Invite a su primer cliente para comenzar con el portal.",
-    "checkedIn": "Check-in {{time}}"
+    "checkedIn": "Check-in {{time}}",
+    "quickNote": "Nota Rápida",
+    "quickNoteSave": "Guardar Nota",
+    "quickNoteSaved": "Nota guardada",
+    "quickNotePlaceholder": "Escribe una observación rápida…",
+    "quickNoteTypeFollowUp": "Seguimiento",
+    "quickNoteTypeObservation": "Observación",
+    "quickNoteTypeCheckIn": "Check-in"
   },
   "clientDetail": {
     "openWorkspace": "Espacio de Trabajo"

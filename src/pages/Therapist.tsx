@@ -1,6 +1,7 @@
 import { useEffect, useState, useCallback } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { startOfWeek, endOfWeek } from 'date-fns';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
@@ -51,6 +52,7 @@ export default function Therapist() {
   const [tracks, setTracks] = useState<Track[]>([]);
   const [skills, setSkills] = useState<Skill[]>([]);
   const [loading, setLoading] = useState(true);
+  const [sessionsThisWeek, setSessionsThisWeek] = useState(0);
   
   // Dialog states
   const [inviteOpen, setInviteOpen] = useState(false);
@@ -217,6 +219,17 @@ export default function Therapist() {
 
     const { data: skillsData } = await supabase.from('skill_library').select('id, name, category').eq('is_active', true).order('name');
     if (skillsData) setSkills(skillsData);
+
+    // Sessions this week
+    const weekStart = startOfWeek(new Date());
+    const weekEnd = endOfWeek(new Date());
+    const { count: sessionCount } = await supabase
+      .from('therapist_client_video_sessions' as any)
+      .select('id', { count: 'exact', head: true })
+      .eq('status', 'scheduled')
+      .gte('scheduled_for', weekStart.toISOString())
+      .lte('scheduled_for', weekEnd.toISOString());
+    setSessionsThisWeek(sessionCount ?? 0);
 
     setLoading(false);
   }, [user]);
@@ -412,7 +425,8 @@ export default function Therapist() {
         <TherapistStatsGrid 
           activeClients={activeClients} 
           pendingClients={pendingClients} 
-          assignments={assignments} 
+          assignments={assignments}
+          sessionsThisWeek={sessionsThisWeek}
         />
 
         {subscriptionStatus && (
@@ -449,10 +463,11 @@ export default function Therapist() {
           </div>
 
           <TabsContent value="clients" className="space-y-4">
-            <ClientsTab
+          <ClientsTab
               onRefresh={fetchData}
               activeClients={activeClients}
               pendingClients={pendingClients}
+              therapistId={user!.id}
               onInviteClick={() => setInviteOpen(true)}
               onChat={(c) => { setChatClient(c); setChatOpen(true); }}
               onVideo={(c) => { setVideoClient(c); setVideoModalOpen(true); }}

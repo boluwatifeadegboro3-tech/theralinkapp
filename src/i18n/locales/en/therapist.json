@@ -30,7 +30,9 @@
     "allClientsStable": "All clients stable",
     "unreadMessages": "Unread Messages",
     "awaitingReply": "Awaiting your reply",
-    "allCaughtUp": "All caught up"
+    "allCaughtUp": "All caught up",
+    "scheduledSessions": "{{count}} scheduled",
+    "noSessionsThisWeek": "No sessions scheduled"
   },
   "clients": {
     "title": "My Clients",
@@ -64,7 +66,14 @@
     "filtered": "Filtered",
     "noSearchResults": "No clients match your search or filter.",
     "noClientsHint": "Invite your first client to get started with the therapist portal.",
-    "checkedIn": "Checked in {{time}}"
+    "checkedIn": "Checked in {{time}}",
+    "quickNote": "Quick Note",
+    "quickNoteSave": "Save Note",
+    "quickNoteSaved": "Note saved",
+    "quickNotePlaceholder": "Jot a quick observation…",
+    "quickNoteTypeFollowUp": "Follow-up",
+    "quickNoteTypeObservation": "Observation",
+    "quickNoteTypeCheckIn": "Check-in"
   },
   "clientDetail": {
     "openWorkspace": "Workspace"

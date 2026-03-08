@@ -16,6 +16,7 @@ type MoodFilter = 'all' | 'risk' | 'up' | 'down' | 'stable';
 interface ClientsTabProps {
   activeClients: Client[];
   pendingClients: Client[];
+  therapistId: string;
   onInviteClick: () => void;
   onChat: (client: { therapistClientId: string; name: string }) => void;
   onVideo: (client: { therapistClientId: string; name: string }) => void;
@@ -28,6 +29,7 @@ interface ClientsTabProps {
 export function ClientsTab({
   activeClients,
   pendingClients,
+  therapistId,
   onInviteClick,
   onChat,
   onVideo,
@@ -173,6 +175,7 @@ export function ClientsTab({
                 <ClientCard
                   key={client.id}
                   client={client}
+                  therapistId={therapistId}
                   onChat={onChat}
                   onVideo={onVideo}
                   onGeneratePrep={onGeneratePrep}
