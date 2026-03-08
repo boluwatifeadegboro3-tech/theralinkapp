@@ -100,7 +100,7 @@ interface InsightCardProps {
   onAction: () => void;
 }
 
-function InsightCard({ insight, onDismiss, onAction }: InsightCardProps) {
+const InsightCard = forwardRef<HTMLDivElement, InsightCardProps>(function InsightCard({ insight, onDismiss, onAction }, ref) {
   const { insight_data, insight_type, acted_on } = insight;
   const IconComponent = iconMap[insight_data.icon || 'Lightbulb'] || Lightbulb;
   const styles = typeStyles[insight_type] || typeStyles.intervention;
