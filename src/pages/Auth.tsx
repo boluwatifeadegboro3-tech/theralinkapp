@@ -622,17 +622,6 @@ export default function Auth() {
                         }
                       </button>
                       {mode === 'signup' && (
-                        <div className="pt-2 border-t border-border">
-                          <button
-                            type="button"
-                            onClick={() => navigate('/become-therapist')}
-                            className="text-sm text-primary hover:text-primary/80 transition-colors font-medium"
-                          >
-                            🩺 Are you a therapist? Apply to join →
-                          </button>
-                        </div>
-                      )}
-                      {mode === 'signup' && (
                         <p className="text-xs text-muted-foreground text-center pt-1">
                           By signing up you agree to our{' '}
                           <Link to="/terms" className="text-primary hover:underline">Terms of Service</Link>
