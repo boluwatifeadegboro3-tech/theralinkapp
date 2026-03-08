@@ -221,6 +221,14 @@ export const ClientCard = memo(function ClientCard({
                   {hasHighRisk && (
                     <Badge variant="destructive" className="text-[10px] px-1.5 py-0 shrink-0">{t('clients.riskFlag')}</Badge>
                   )}
+                  {engagementLevel && client.status === 'active' && (
+                    <span
+                      className={`inline-flex items-center text-[10px] font-semibold px-1.5 py-0 rounded-full border shrink-0 ${engagementConfig[engagementLevel].className}`}
+                      title={t('clients.engagementTitle')}
+                    >
+                      {engagementConfig[engagementLevel].label}
+                    </span>
+                  )}
                 </div>
                 <div className="flex items-center flex-wrap gap-x-3 gap-y-0.5 text-xs text-muted-foreground mt-0.5">
                   {client.lastCheckIn && (
