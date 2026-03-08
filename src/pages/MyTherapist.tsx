@@ -42,7 +42,12 @@ export default function MyTherapist() {
   const [loading, setLoading] = useState(true);
   const [chatOpen, setChatOpen] = useState(false);
 
-  useEffect(() => {
+  // Always called at top-level — uses connectionId once resolved
+  const { sessions, loading: sessionsLoading, getJitsiUrl } = useVideoSessions({
+    therapistClientId: connection?.connectionId,
+  });
+
+
     if (!user) return;
     fetchConnection();
   }, [user]);
