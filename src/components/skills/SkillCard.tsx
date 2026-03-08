@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 import type { Skill } from '@/hooks/useSkillPractice';
+import { SkillMasteryBadge } from './SkillMasteryBadge';
 
 const iconMap: Record<string, React.ElementType> = {
   Wind, Eye, Brain, ArrowLeftRight, Heart, MessageSquare,
