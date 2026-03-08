@@ -34,10 +34,11 @@ interface ClientCardProps {
   onGeneratePrep: (clientId: string) => void;
   onRemoveClient?: (clientUserId: string) => void;
   onNameChange?: (clientUserId: string, newName: string) => void;
+  onViewDetail?: (client: Client) => void;
 }
 
 export const ClientCard = memo(function ClientCard({
-  client, onChat, onVideo, onGeneratePrep, onRemoveClient, onNameChange
+  client, onChat, onVideo, onGeneratePrep, onRemoveClient, onNameChange, onViewDetail
 }: ClientCardProps) {
   const { t } = useTranslation('therapist');
   const { toast } = useToast();
@@ -229,12 +230,25 @@ export const ClientCard = memo(function ClientCard({
               >
                 <Pencil className="h-3.5 w-3.5" />
               </Button>
-              <Link to={`/therapist/client/${client.client_user_id}`}>
-                <Button variant="outline" size="sm" className="h-8">
-                  {t('clients.view')}
-                  <ChevronRight className="h-3.5 w-3.5 ml-1" />
-                </Button>
-              </Link>
+              <Button
+                variant="outline"
+                size="sm"
+                className="h-8"
+                onClick={() => onViewDetail ? onViewDetail(client) : undefined}
+                asChild={!onViewDetail}
+              >
+                {onViewDetail ? (
+                  <>
+                    {t('clients.view')}
+                    <ChevronRight className="h-3.5 w-3.5 ml-1" />
+                  </>
+                ) : (
+                  <Link to={`/therapist/client/${client.client_user_id}`}>
+                    {t('clients.view')}
+                    <ChevronRight className="h-3.5 w-3.5 ml-1" />
+                  </Link>
+                )}
+              </Button>
               {onRemoveClient && (
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>

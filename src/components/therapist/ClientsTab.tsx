@@ -1,11 +1,17 @@
+import { useState, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Users, UserPlus, AlertTriangle } from 'lucide-react';
+import { Users, UserPlus, AlertTriangle, Search, X, TrendingUp, TrendingDown, Minus } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Badge } from '@/components/ui/badge';
 import { ClientCard } from './ClientCard';
 import { RiskFlagClientCard } from './RiskFlagClientCard';
 import { PendingClientCard } from './PendingClientCard';
+import { ClientDetailSheet } from './ClientDetailSheet';
 import type { Client } from './types';
+
+type MoodFilter = 'all' | 'risk' | 'up' | 'down' | 'stable';
 
 interface ClientsTabProps {
   activeClients: Client[];
@@ -31,8 +37,34 @@ export function ClientsTab({
   onRefresh,
 }: ClientsTabProps) {
   const { t } = useTranslation('therapist');
-  const riskFlagClients = activeClients.filter(c => c.hasRiskFlag);
-  const normalClients = activeClients.filter(c => !c.hasRiskFlag);
+  const [search, setSearch] = useState('');
+  const [moodFilter, setMoodFilter] = useState<MoodFilter>('all');
+  const [detailClient, setDetailClient] = useState<Client | null>(null);
+
+  const filteredActive = useMemo(() => {
+    return activeClients.filter(c => {
+      const name = c.profile.nickname || '';
+      const matchesSearch = !search || name.toLowerCase().includes(search.toLowerCase());
+      const matchesMood =
+        moodFilter === 'all' ? true :
+        moodFilter === 'risk' ? !!c.hasRiskFlag :
+        moodFilter === 'up' ? c.moodTrend === 'up' :
+        moodFilter === 'down' ? c.moodTrend === 'down' :
+        c.moodTrend === 'stable';
+      return matchesSearch && matchesMood;
+    });
+  }, [activeClients, search, moodFilter]);
+
+  const riskFlagClients = filteredActive.filter(c => c.hasRiskFlag);
+  const normalClients = filteredActive.filter(c => !c.hasRiskFlag);
+
+  const moodFilters: { key: MoodFilter; label: string; icon?: React.ReactNode }[] = [
+    { key: 'all', label: t('clients.filterAll') },
+    { key: 'risk', label: t('clients.filterRisk'), icon: <AlertTriangle className="h-3 w-3" /> },
+    { key: 'up', label: t('clients.filterUp'), icon: <TrendingUp className="h-3 w-3" /> },
+    { key: 'down', label: t('clients.filterDown'), icon: <TrendingDown className="h-3 w-3" /> },
+    { key: 'stable', label: t('clients.filterStable'), icon: <Minus className="h-3 w-3" /> },
+  ];
 
   if (activeClients.length === 0 && pendingClients.length === 0) {
     return (
@@ -40,9 +72,7 @@ export function ClientsTab({
         <CardContent className="p-8 text-center">
           <Users className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
           <h3 className="text-lg font-semibold mb-2">{t('clients.noClients')}</h3>
-          <p className="text-muted-foreground mb-4">
-            Invite your first client to get started with the therapist portal.
-          </p>
+          <p className="text-muted-foreground mb-4">{t('clients.noClientsHint')}</p>
           <Button onClick={onInviteClick}>
             <UserPlus className="h-4 w-4 mr-2" />
             {t('clients.inviteClient')}
@@ -53,55 +83,131 @@ export function ClientsTab({
   }
 
   return (
-    <div className="space-y-4">
-      {/* Clients needing attention */}
-      {riskFlagClients.length > 0 && (
-        <div className="mb-4">
-          <h3 className="text-sm font-medium text-destructive mb-2 flex items-center gap-2">
-            <AlertTriangle className="h-4 w-4" />
-            {t('clients.riskFlag')}
-          </h3>
+    <>
+      <div className="space-y-4">
+        {/* Search + filters */}
+        {activeClients.length > 0 && (
           <div className="space-y-2">
-            {riskFlagClients.map((client) => (
-              <RiskFlagClientCard key={client.id} client={client} />
-            ))}
+            <div className="relative">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+              <Input
+                className="pl-9 pr-8"
+                placeholder={t('clients.searchPlaceholder')}
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+              />
+              {search && (
+                <button
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                  onClick={() => setSearch('')}
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              )}
+            </div>
+            <div className="flex gap-1.5 flex-wrap">
+              {moodFilters.map(f => (
+                <button
+                  key={f.key}
+                  onClick={() => setMoodFilter(f.key)}
+                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium border transition-colors ${
+                    moodFilter === f.key
+                      ? 'bg-primary text-primary-foreground border-primary'
+                      : 'bg-background text-muted-foreground border-border hover:border-primary/40 hover:text-foreground'
+                  }`}
+                >
+                  {f.icon}
+                  {f.label}
+                  {f.key !== 'all' && (
+                    <span className="opacity-70">
+                      ({f.key === 'risk' ? activeClients.filter(c => c.hasRiskFlag).length
+                        : f.key === 'up' ? activeClients.filter(c => c.moodTrend === 'up').length
+                        : f.key === 'down' ? activeClients.filter(c => c.moodTrend === 'down').length
+                        : activeClients.filter(c => c.moodTrend === 'stable').length})
+                    </span>
+                  )}
+                </button>
+              ))}
+            </div>
           </div>
-        </div>
-      )}
+        )}
 
-      {/* Active clients */}
-      <div>
-        <h3 className="text-sm font-medium text-muted-foreground mb-2">
-          {t('stats.activeClients')} ({activeClients.length})
-        </h3>
-        <div className="grid gap-3">
-          {normalClients.map((client) => (
-            <ClientCard
-              key={client.id}
-              client={client}
-              onChat={onChat}
-              onVideo={onVideo}
-              onGeneratePrep={onGeneratePrep}
-              onRemoveClient={onRemoveClient}
-              onNameChange={onNameChange}
-            />
-          ))}
-        </div>
+        {/* No results */}
+        {activeClients.length > 0 && filteredActive.length === 0 && (
+          <Card>
+            <CardContent className="p-6 text-center text-muted-foreground text-sm">
+              {t('clients.noSearchResults')}
+            </CardContent>
+          </Card>
+        )}
+
+        {/* Clients needing attention */}
+        {riskFlagClients.length > 0 && (
+          <div className="mb-4">
+            <h3 className="text-sm font-medium text-destructive mb-2 flex items-center gap-2">
+              <AlertTriangle className="h-4 w-4" />
+              {t('stats.needsAttention')}
+            </h3>
+            <div className="space-y-2">
+              {riskFlagClients.map((client) => (
+                <div key={client.id} className="cursor-pointer" onClick={() => setDetailClient(client)}>
+                  <RiskFlagClientCard client={client} />
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Active clients */}
+        {normalClients.length > 0 && (
+          <div>
+            <h3 className="text-sm font-medium text-muted-foreground mb-2 flex items-center gap-2">
+              {t('stats.activeClients')} ({filteredActive.length}
+              {search || moodFilter !== 'all' ? ` / ${activeClients.length}` : ''})
+              {(search || moodFilter !== 'all') && (
+                <Badge variant="secondary" className="text-[10px]">{t('clients.filtered')}</Badge>
+              )}
+            </h3>
+            <div className="grid gap-3">
+              {normalClients.map((client) => (
+                <ClientCard
+                  key={client.id}
+                  client={client}
+                  onChat={onChat}
+                  onVideo={onVideo}
+                  onGeneratePrep={onGeneratePrep}
+                  onRemoveClient={onRemoveClient}
+                  onNameChange={onNameChange}
+                  onViewDetail={() => setDetailClient(client)}
+                />
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Pending invitations */}
+        {pendingClients.length > 0 && (
+          <div>
+            <h3 className="text-sm font-medium text-muted-foreground mb-2">
+              {t('invite.pending')} ({pendingClients.length})
+            </h3>
+            <div className="grid gap-2">
+              {pendingClients.map((client) => (
+                <PendingClientCard key={client.id} client={client} onCancelled={onRefresh} />
+              ))}
+            </div>
+          </div>
+        )}
       </div>
 
-      {/* Pending invitations */}
-      {pendingClients.length > 0 && (
-        <div>
-          <h3 className="text-sm font-medium text-muted-foreground mb-2">
-            {t('invite.pending')} ({pendingClients.length})
-          </h3>
-          <div className="grid gap-2">
-            {pendingClients.map((client) => (
-              <PendingClientCard key={client.id} client={client} onCancelled={onRefresh} />
-            ))}
-          </div>
-        </div>
+      {/* Client detail slide-over */}
+      {detailClient && (
+        <ClientDetailSheet
+          client={detailClient}
+          open={!!detailClient}
+          onOpenChange={(open) => !open && setDetailClient(null)}
+        />
       )}
-    </div>
+    </>
   );
 }

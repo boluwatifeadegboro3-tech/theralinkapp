@@ -49,7 +49,16 @@
     "editName": "Editar nombre",
     "saveName": "Guardar nombre",
     "customNamePlaceholder": "Ingrese etiqueta...",
-    "selectClient": "Seleccionar cliente"
+    "selectClient": "Seleccionar cliente",
+    "searchPlaceholder": "Buscar clientes…",
+    "filterAll": "Todos",
+    "filterRisk": "Riesgo",
+    "filterUp": "Tendencia al alza",
+    "filterDown": "Tendencia a la baja",
+    "filterStable": "Estable",
+    "filtered": "Filtrado",
+    "noSearchResults": "Ningún cliente coincide con su búsqueda o filtro.",
+    "noClientsHint": "Invite a su primer cliente para comenzar con el portal."
   },
   "invite": {
     "title": "Invitar Cliente",
@@ -65,11 +74,18 @@
     "title": "Tareas del Cliente",
     "create": "Crear Tarea",
     "noAssignments": "Sin tareas",
+    "createHint": "Cree tareas para que sus clientes trabajen entre sesiones.",
     "dueDate": "Fecha Límite",
     "status": "Estado",
     "completed": "Completada",
     "pending": "Pendiente",
-    "overdue": "Atrasada"
+    "overdue": "Atrasada",
+    "started": "Iniciada",
+    "filterAll": "Todas",
+    "filterActive": "Activas",
+    "markComplete": "Completar",
+    "for": "Para",
+    "noFilterResults": "Sin tareas {{filter}}."
   },
   "sessionNotes": {
     "title": "Notas de Sesión",

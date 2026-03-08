@@ -36,10 +36,10 @@ export function AssignmentsTab({ assignments, onCreateClick, onRefresh }: Assign
         .update({ status: 'completed' })
         .eq('id', assignment.id);
       if (error) throw error;
-      toast.success('Assignment marked complete');
+      toast.success(t('assignments.completed'));
       onRefresh?.();
     } catch {
-      toast.error('Failed to update assignment');
+      toast.error(t('assignments.status'));
     } finally {
       setMarkingComplete(null);
     }
@@ -51,9 +51,7 @@ export function AssignmentsTab({ assignments, onCreateClick, onRefresh }: Assign
         <CardContent className="p-8 text-center">
           <FileText className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
           <h3 className="text-lg font-semibold mb-2">{t('assignments.noAssignments')}</h3>
-          <p className="text-muted-foreground mb-4">
-            Create homework assignments for your clients to work on between sessions.
-          </p>
+          <p className="text-muted-foreground mb-4">{t('assignments.createHint')}</p>
           <Button onClick={onCreateClick}>
             <FileText className="h-4 w-4 mr-2" />
             {t('assignments.create')}
@@ -72,14 +70,13 @@ export function AssignmentsTab({ assignments, onCreateClick, onRefresh }: Assign
             <button
               key={f}
               onClick={() => setFilter(f)}
-              className={`px-3 py-1 rounded-md text-sm font-medium transition-colors capitalize ${
+              className={`px-3 py-1 rounded-md text-sm font-medium transition-colors ${
                 filter === f
                   ? 'bg-background text-foreground shadow-sm'
                   : 'text-muted-foreground hover:text-foreground'
               }`}
-
             >
-              {f === 'all' ? 'All' : f === 'active' ? 'Active' : t('assignments.completed')}
+              {f === 'all' ? t('assignments.filterAll') : f === 'active' ? t('assignments.filterActive') : t('assignments.completed')}
               <span className="ml-1.5 text-xs opacity-70">
                 {f === 'all' ? assignments.length
                   : f === 'active' ? assignments.filter(a => a.status !== 'completed').length
@@ -97,7 +94,7 @@ export function AssignmentsTab({ assignments, onCreateClick, onRefresh }: Assign
       {filtered.length === 0 && (
         <Card>
           <CardContent className="p-6 text-center text-muted-foreground text-sm">
-            No {filter} assignments.
+            {t('assignments.noFilterResults', { filter: filter === 'active' ? t('assignments.filterActive') : t('assignments.completed') })}
           </CardContent>
         </Card>
       )}
@@ -112,7 +109,9 @@ export function AssignmentsTab({ assignments, onCreateClick, onRefresh }: Assign
                     assignment.status === 'completed' ? 'default' :
                     assignment.status === 'started' ? 'secondary' : 'outline'
                   }>
-                    {assignment.status}
+                    {assignment.status === 'completed' ? t('assignments.completed')
+                      : assignment.status === 'started' ? t('assignments.started')
+                      : t('assignments.pending')}
                   </Badge>
                   <Badge variant="outline" className="capitalize">
                     {assignment.assignment_type.replace('_', ' ')}
@@ -120,17 +119,17 @@ export function AssignmentsTab({ assignments, onCreateClick, onRefresh }: Assign
                 </div>
                 <h4 className="font-medium truncate">{assignment.title}</h4>
                 <p className="text-sm text-muted-foreground">
-                  For: {assignment.client?.nickname || 'Unknown'}
+                  {t('assignments.for')}: {assignment.client?.nickname || 'Unknown'}
                 </p>
                 {assignment.due_date && (
                   <p className="text-sm text-muted-foreground">
-                    Due: {format(new Date(assignment.due_date), 'MMM d, yyyy')}
+                    {t('assignments.dueDate')}: {format(new Date(assignment.due_date), 'MMM d, yyyy')}
                   </p>
                 )}
               </div>
               <div className="flex items-center gap-2 shrink-0">
                 {assignment.status === 'completed' ? (
-                  <CheckCircle2 className="h-5 w-5 text-green-500" />
+                  <CheckCircle2 className="h-5 w-5 text-[hsl(var(--success,142_70%_45%))]" />
                 ) : (
                   <Button
                     size="sm"
@@ -140,7 +139,7 @@ export function AssignmentsTab({ assignments, onCreateClick, onRefresh }: Assign
                     onClick={() => handleMarkComplete(assignment)}
                   >
                     <Circle className="h-4 w-4 mr-1" />
-                    {markingComplete === assignment.id ? '…' : 'Complete'}
+                    {markingComplete === assignment.id ? '…' : t('assignments.markComplete')}
                   </Button>
                 )}
               </div>
