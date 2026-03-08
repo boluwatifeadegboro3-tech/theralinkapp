@@ -17,32 +17,43 @@ export interface Question {
   options?: QuestionOption[];
 }
 
+// ─── CUSTOMISE "What brought you here?" below ────────────────────────────────
+// Add, remove or reorder options freely.
+// Set isCrisisSignal: true on any option that should trigger the safety banner.
+export const INTENT_QUESTION_TEXT = 'What brought you here today?';
+
+export const INTENT_OPTIONS: QuestionOption[] = [
+  { value: 'anxious',       label: 'Feeling anxious or tense' },
+  { value: 'overthinking',  label: 'Overthinking / mental loops' },
+  { value: 'low_mood',      label: 'Feeling low or emotionally heavy' },
+  { value: 'burnout',       label: 'Burnout or exhaustion' },
+  { value: 'relationships', label: 'Relationship stress' },
+  { value: 'work_stress',   label: 'Work or academic pressure' },
+  { value: 'grief',         label: 'Grief or loss' },
+  { value: 'identity',      label: 'Identity or self-worth struggles' },
+  { value: 'control',       label: 'Feeling out of control', isCrisisSignal: true },
+  { value: 'not_sure',      label: "Not sure — I just need support" },
+];
+// ─────────────────────────────────────────────────────────────────────────────
+
 export const QUESTIONNAIRE_QUESTIONS: Question[] = [
   {
     id: 'intent',
-    question: 'What brought you here today?',
+    question: INTENT_QUESTION_TEXT,
     multiSelect: true,
-    options: [
-      { value: 'anxious', label: 'Feeling anxious or tense' },
-      { value: 'overthinking', label: 'Overthinking / mental loops' },
-      { value: 'low_mood', label: 'Feeling low or emotionally heavy' },
-      { value: 'burnout', label: 'Burnout or exhaustion' },
-      { value: 'relationships', label: 'Relationship stress' },
-      { value: 'control', label: 'Feeling out of control', isCrisisSignal: true },
-      { value: 'not_sure', label: "Not sure — I just need support" },
-    ],
+    options: INTENT_OPTIONS,
   },
   {
     id: 'goals',
     question: 'What are you hoping Theralink helps you with?',
     multiSelect: true,
     options: [
-      { value: 'calmer', label: 'Feeling calmer' },
-      { value: 'clarity', label: 'Thinking more clearly' },
-      { value: 'emotions', label: 'Regulating emotions' },
-      { value: 'stable', label: 'Feeling more stable' },
+      { value: 'calmer',     label: 'Feeling calmer' },
+      { value: 'clarity',    label: 'Thinking more clearly' },
+      { value: 'emotions',   label: 'Regulating emotions' },
+      { value: 'stable',     label: 'Feeling more stable' },
       { value: 'understand', label: 'Understanding myself better' },
-      { value: 'daily', label: 'Getting through the day more easily' },
+      { value: 'daily',      label: 'Getting through the day more easily' },
     ],
   },
   {
@@ -50,10 +61,10 @@ export const QUESTIONNAIRE_QUESTIONS: Question[] = [
     question: 'How do you usually prefer support?',
     multiSelect: false,
     options: [
-      { value: 'quick', label: 'Short guidance I can use quickly' },
-      { value: 'gentle', label: 'Gentle explanations that help me understand' },
-      { value: 'practical', label: 'Practical exercises' },
-      { value: 'mix', label: 'A mix of everything' },
+      { value: 'quick',      label: 'Short guidance I can use quickly' },
+      { value: 'gentle',     label: 'Gentle explanations that help me understand' },
+      { value: 'practical',  label: 'Practical exercises' },
+      { value: 'mix',        label: 'A mix of everything' },
     ],
   },
   {
