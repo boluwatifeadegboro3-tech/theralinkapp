@@ -31,11 +31,9 @@ export const PeerCirclesCard = memo(function PeerCirclesCard({ isPremium, hasRis
             <p className="text-sm text-muted-foreground mb-4">
               {t('circles.description')}
             </p>
-            <Link to="/circles">
-              <Button variant="soft" className="w-full sm:w-auto" disabled={hasRiskFlag}>
-                {t('circles.viewAll')}
-              </Button>
-            </Link>
+            <Button variant="soft" className="w-full sm:w-auto" disabled={hasRiskFlag} asChild>
+              <Link to="/circles">{t('circles.viewAll')}</Link>
+            </Button>
           </>
         ) : (
           <div className="text-center py-2">
