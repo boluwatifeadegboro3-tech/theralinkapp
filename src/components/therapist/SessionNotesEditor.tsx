@@ -86,7 +86,7 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
     setSaving(true);
     try {
       const { error } = await supabase
-        .from('therapist_session_notes' as any)
+        .from('therapist_session_notes')
         .insert({
           therapist_id: therapistId,
           client_id: clientId,

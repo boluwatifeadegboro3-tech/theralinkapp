@@ -105,7 +105,7 @@ export function ClientDetailSheet({ client, open, onOpenChange }: ClientDetailSh
           .eq('therapist_id', user.id)
           .eq('client_id', client.client_user_id),
         supabase
-          .from('therapist_session_notes' as any)
+          .from('therapist_session_notes')
           .select('id, session_date, session_type, note_content, key_themes')
           .eq('therapist_id', user.id)
           .eq('client_id', client.client_user_id)

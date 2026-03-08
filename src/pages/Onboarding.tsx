@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { CheckCircle2, Globe, Shield, ArrowRight, ArrowLeft, ChevronsUpDown, Check } from 'lucide-react';
+import { CheckCircle2, Globe, Shield, ArrowRight, ArrowLeft, ChevronsUpDown, Check, Lock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -183,6 +183,13 @@ export default function Onboarding() {
                     <span>{point}</span>
                   </div>
                 ))}
+              </div>
+
+              <div className="p-4 bg-primary/5 rounded-lg border border-primary/20 flex items-start gap-3">
+                <Lock className="h-4 w-4 text-primary shrink-0 mt-1" />
+                <p className="text-sm text-muted-foreground">
+                  <span className="font-medium text-foreground">Your journal is completely private.</span> Only you can see your reflections and check-ins — unless you choose to share access with a therapist.
+                </p>
               </div>
 
               <div className="flex items-start gap-3">

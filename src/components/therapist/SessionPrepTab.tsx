@@ -142,7 +142,7 @@ export function SessionPrepTab({
     if (!sessionPrep || !user || !selectedClientId) return;
     setSavingToNotes(true);
     try {
-      await (supabase as any).from('therapist_session_notes').insert({
+      await supabase.from('therapist_session_notes').insert({
         therapist_id: user.id,
         client_id: selectedClientId,
         note_type: 'session_prep',
