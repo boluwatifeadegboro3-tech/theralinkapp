@@ -1,9 +1,11 @@
 import { useState } from 'react';
-import { FileText } from 'lucide-react';
+import { FileText, Users } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
+import { ScrollArea } from '@/components/ui/scroll-area';
 import {
   Dialog,
   DialogContent,
@@ -29,7 +31,7 @@ interface CreateAssignmentDialogProps {
   tracks: Track[];
   skills: Skill[];
   onCreateAssignment: (data: {
-    clientId: string;
+    clientIds: string[];
     type: string;
     itemId: string;
     title: string;
@@ -48,15 +50,35 @@ export function CreateAssignmentDialog({
   onCreateAssignment,
   isCreating,
 }: CreateAssignmentDialogProps) {
-  const [clientId, setClientId] = useState('');
+  const { t } = useTranslation('therapist');
+  const [selectedClientIds, setSelectedClientIds] = useState<Set<string>>(new Set());
   const [type, setType] = useState('');
   const [itemId, setItemId] = useState('');
   const [title, setTitle] = useState('');
   const [instructions, setInstructions] = useState('');
   const [dueDate, setDueDate] = useState('');
 
+  const allSelected = activeClients.length > 0 && activeClients.every(c => selectedClientIds.has(c.client_user_id));
+
+  const toggleClient = (id: string) => {
+    setSelectedClientIds(prev => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  };
+
+  const toggleAll = () => {
+    if (allSelected) {
+      setSelectedClientIds(new Set());
+    } else {
+      setSelectedClientIds(new Set(activeClients.map(c => c.client_user_id)));
+    }
+  };
+
   const resetForm = () => {
-    setClientId('');
+    setSelectedClientIds(new Set());
     setType('');
     setItemId('');
     setTitle('');
@@ -66,7 +88,7 @@ export function CreateAssignmentDialog({
 
   const handleSubmit = async () => {
     await onCreateAssignment({
-      clientId,
+      clientIds: Array.from(selectedClientIds),
       type: type || 'custom',
       itemId,
       title,
@@ -76,12 +98,14 @@ export function CreateAssignmentDialog({
     resetForm();
   };
 
+  const count = selectedClientIds.size;
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogTrigger asChild>
         <Button size="sm">
           <FileText className="h-4 w-4 mr-2" />
-          <span className="hidden sm:inline">New Assignment</span>
+          <span className="hidden sm:inline">{t('assignments.create')}</span>
           <span className="sm:hidden">Assign</span>
         </Button>
       </DialogTrigger>
@@ -89,24 +113,72 @@ export function CreateAssignmentDialog({
         <DialogHeader>
           <DialogTitle>Create Assignment</DialogTitle>
           <DialogDescription>
-            Assign homework to your client. They'll see it in their dashboard.
+            Assign homework to one or more clients. They'll see it in their dashboard.
           </DialogDescription>
         </DialogHeader>
         <div className="space-y-4 py-4">
+
+          {/* Multi-client selector */}
           <div className="space-y-2">
-            <Label>Client</Label>
-            <Select value={clientId} onValueChange={setClientId}>
-              <SelectTrigger>
-                <SelectValue placeholder="Select a client" />
-              </SelectTrigger>
-              <SelectContent>
-                {activeClients.map((client) => (
-                  <SelectItem key={client.client_user_id} value={client.client_user_id}>
-                    {client.profile.nickname || 'Client'}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+            <div className="flex items-center justify-between">
+              <Label>{t('assignments.selectClients')}</Label>
+              <div className="flex items-center gap-3">
+                {count > 0 && (
+                  <span className="text-xs text-muted-foreground font-medium">
+                    {t('assignments.clientsSelected', { count })}
+                  </span>
+                )}
+                <button
+                  type="button"
+                  onClick={toggleAll}
+                  className="text-xs text-primary hover:underline"
+                >
+                  {allSelected ? 'Deselect all' : t('assignments.selectAll')}
+                </button>
+              </div>
+            </div>
+
+            {activeClients.length === 0 ? (
+              <p className="text-sm text-muted-foreground py-3 text-center">No active clients.</p>
+            ) : (
+              <ScrollArea className="h-40 border rounded-md">
+                <div className="p-1">
+                  {activeClients.map((client) => {
+                    const selected = selectedClientIds.has(client.client_user_id);
+                    const initials = (client.profile.nickname || 'C').slice(0, 2).toUpperCase();
+                    return (
+                      <div
+                        key={client.client_user_id}
+                        onClick={() => toggleClient(client.client_user_id)}
+                        className={`flex items-center gap-3 px-3 py-2 rounded-md cursor-pointer transition-colors select-none ${
+                          selected
+                            ? 'bg-primary/10 text-primary'
+                            : 'hover:bg-muted'
+                        }`}
+                      >
+                        {/* Custom SVG indicator — avoids React #185 depth error */}
+                        <div className={`h-4 w-4 shrink-0 rounded-sm border flex items-center justify-center transition-colors ${
+                          selected ? 'bg-primary border-primary' : 'border-input'
+                        }`}>
+                          {selected && (
+                            <svg viewBox="0 0 10 8" className="h-2.5 w-2.5 fill-primary-foreground">
+                              <path d="M1 4l2.5 2.5L9 1" stroke="currentColor" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                            </svg>
+                          )}
+                        </div>
+                        {/* Avatar */}
+                        <div className="h-6 w-6 rounded-full bg-primary/20 text-primary flex items-center justify-center text-xs font-semibold shrink-0">
+                          {initials}
+                        </div>
+                        <span className="text-sm font-medium truncate">
+                          {client.profile.nickname || 'Client'}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </ScrollArea>
+            )}
           </div>
 
           <div className="space-y-2">
@@ -128,8 +200,8 @@ export function CreateAssignmentDialog({
           {type === 'track' && (
             <div className="space-y-2">
               <Label>Select Track</Label>
-              <Select 
-                value={itemId} 
+              <Select
+                value={itemId}
                 onValueChange={(val) => {
                   setItemId(val);
                   const track = tracks.find(t => t.id === val);
@@ -153,8 +225,8 @@ export function CreateAssignmentDialog({
           {type === 'skill' && (
             <div className="space-y-2">
               <Label>Select Skill</Label>
-              <Select 
-                value={itemId} 
+              <Select
+                value={itemId}
                 onValueChange={(val) => {
                   setItemId(val);
                   const skill = skills.find(s => s.id === val);
@@ -204,8 +276,8 @@ export function CreateAssignmentDialog({
           </div>
         </div>
         <DialogFooter>
-          <Button 
-            variant="outline" 
+          <Button
+            variant="outline"
             onClick={() => {
               resetForm();
               onOpenChange(false);
@@ -213,11 +285,13 @@ export function CreateAssignmentDialog({
           >
             Cancel
           </Button>
-          <Button 
-            onClick={handleSubmit} 
-            disabled={isCreating || !clientId || !title.trim()}
+          <Button
+            onClick={handleSubmit}
+            disabled={isCreating || count === 0 || !title.trim()}
           >
-            {isCreating ? 'Creating...' : 'Create Assignment'}
+            {isCreating ? 'Creating…' : count > 1
+              ? t('assignments.assignToCount', { count })
+              : t('assignments.create')}
           </Button>
         </DialogFooter>
       </DialogContent>

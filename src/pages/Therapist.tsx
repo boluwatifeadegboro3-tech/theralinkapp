@@ -272,24 +272,33 @@ export default function Therapist() {
     setInviting(false);
   };
 
-  const handleCreateAssignment = async (data: { clientId: string; type: string; itemId: string; title: string; instructions: string; dueDate: string }) => {
+  const handleCreateAssignment = async (data: { clientIds: string[]; type: string; itemId: string; title: string; instructions: string; dueDate: string }) => {
     setAssigning(true);
-    const { error } = await supabase.from('therapist_assignments').insert({
-      therapist_id: user!.id,
-      client_id: data.clientId,
-      assignment_type: data.type || 'custom',
-      assignment_id: data.itemId || null,
-      title: data.title.trim(),
-      instructions: data.instructions.trim() || null,
-      due_date: data.dueDate || null,
-    });
-
-    if (error) {
+    try {
+      const results = await Promise.all(
+        data.clientIds.map(clientId =>
+          supabase.from('therapist_assignments').insert({
+            therapist_id: user!.id,
+            client_id: clientId,
+            assignment_type: data.type || 'custom',
+            assignment_id: data.itemId || null,
+            title: data.title.trim(),
+            instructions: data.instructions.trim() || null,
+            due_date: data.dueDate || null,
+          })
+        )
+      );
+      const failed = results.filter(r => r.error).length;
+      if (failed > 0) {
+        toast({ title: t('assignments.bulkAssignError'), variant: "destructive" });
+      } else {
+        const count = data.clientIds.length;
+        toast({ title: t('assignments.bulkAssignSuccess', { count }) });
+        setAssignOpen(false);
+        fetchData();
+      }
+    } catch {
       toast({ title: "Error", description: "Failed to create assignment.", variant: "destructive" });
-    } else {
-      toast({ title: "Assignment created", description: "Your client will see this in their dashboard." });
-      setAssignOpen(false);
-      fetchData();
     }
     setAssigning(false);
   };
