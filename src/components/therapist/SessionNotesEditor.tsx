@@ -1,11 +1,15 @@
 import { useState } from 'react';
-import { FileText, Plus, Tag, ListTodo, Target, Save } from 'lucide-react';
+import { FileText, Plus, Tag, ListTodo, Target, Save, CalendarIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { Calendar } from '@/components/ui/calendar';
+import { cn } from '@/lib/utils';
+import { format } from 'date-fns';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 
@@ -31,6 +35,8 @@ const QUICK_THEMES = [
 
 export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNotesEditorProps) => {
   const [sessionType, setSessionType] = useState('follow-up');
+  const [sessionDate, setSessionDate] = useState<Date>(new Date());
+  const [datePickerOpen, setDatePickerOpen] = useState(false);
   const [noteContent, setNoteContent] = useState('');
   const [themes, setThemes] = useState<string[]>([]);
   const [actionItems, setActionItems] = useState<string[]>([]);
@@ -71,6 +77,7 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
           therapist_id: therapistId,
           client_id: clientId,
           session_type: sessionType,
+          session_date: format(sessionDate, 'yyyy-MM-dd'),
           note_content: noteContent,
           key_themes: themes,
           action_items: actionItems,
@@ -80,14 +87,12 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
       if (error) throw error;
 
       toast.success('Session notes saved!');
-      
-      // Reset form
       setNoteContent('');
       setThemes([]);
       setActionItems([]);
       setNextFocus('');
       setSessionType('follow-up');
-      
+      setSessionDate(new Date());
       onSave?.();
     } catch (error) {
       console.error('Error saving session notes:', error);
@@ -106,21 +111,59 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-6">
-        {/* Session Type */}
-        <div className="space-y-2">
-          <label className="text-sm font-medium">Session Type</label>
-          <Select value={sessionType} onValueChange={setSessionType}>
-            <SelectTrigger>
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {SESSION_TYPES.map(type => (
-                <SelectItem key={type.value} value={type.value}>
-                  {type.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+        {/* Session Type + Date row */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="space-y-2">
+            <label className="text-sm font-medium">Session Type</label>
+            <Select value={sessionType} onValueChange={setSessionType}>
+              <SelectTrigger>
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {SESSION_TYPES.map(type => (
+                  <SelectItem key={type.value} value={type.value}>
+                    {type.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+
+          <div className="space-y-2">
+            <label className="text-sm font-medium flex items-center gap-2">
+              <CalendarIcon className="h-4 w-4" />
+              Session Date
+            </label>
+            <Popover open={datePickerOpen} onOpenChange={setDatePickerOpen}>
+              <PopoverTrigger asChild>
+                <Button
+                  variant="outline"
+                  className={cn(
+                    'w-full justify-start text-left font-normal',
+                    !sessionDate && 'text-muted-foreground'
+                  )}
+                >
+                  <CalendarIcon className="mr-2 h-4 w-4 opacity-50" />
+                  {sessionDate ? format(sessionDate, 'PPP') : 'Pick a date'}
+                </Button>
+              </PopoverTrigger>
+              <PopoverContent className="w-auto p-0" align="start">
+                <Calendar
+                  mode="single"
+                  selected={sessionDate}
+                  onSelect={(date) => {
+                    if (date) {
+                      setSessionDate(date);
+                      setDatePickerOpen(false);
+                    }
+                  }}
+                  disabled={(date) => date > new Date()}
+                  initialFocus
+                  className={cn('p-3 pointer-events-auto')}
+                />
+              </PopoverContent>
+            </Popover>
+          </div>
         </div>
 
         {/* Notes */}

@@ -1,30 +1,68 @@
-import { Mail } from 'lucide-react';
+import { useState } from 'react';
+import { Mail, X } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import { format } from 'date-fns';
+import { supabase } from '@/integrations/supabase/client';
+import { toast } from 'sonner';
 import type { Client } from './types';
 
 interface PendingClientCardProps {
   client: Client;
+  onCancelled?: () => void;
 }
 
-export function PendingClientCard({ client }: PendingClientCardProps) {
+export function PendingClientCard({ client, onCancelled }: PendingClientCardProps) {
+  const [cancelling, setCancelling] = useState(false);
+
+  const handleCancel = async () => {
+    setCancelling(true);
+    try {
+      const { error } = await supabase
+        .from('therapist_clients')
+        .update({ status: 'ended' })
+        .eq('id', client.id);
+      if (error) throw error;
+      toast.success('Invitation cancelled');
+      onCancelled?.();
+    } catch {
+      toast.error('Failed to cancel invitation');
+    } finally {
+      setCancelling(false);
+    }
+  };
+
+  const displayName = client.profile?.nickname || 'Pending Client';
+
   return (
     <Card className="bg-muted/30">
       <CardContent className="p-4">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-muted flex items-center justify-center">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-10 h-10 rounded-full bg-muted flex items-center justify-center shrink-0">
               <Mail className="h-5 w-5 text-muted-foreground" />
             </div>
-            <div>
-              <p className="font-medium">Pending Client</p>
+            <div className="min-w-0">
+              <p className="font-medium truncate">{displayName}</p>
               <p className="text-sm text-muted-foreground">
                 Invited {format(new Date(client.invited_at), 'MMM d, yyyy')}
               </p>
             </div>
           </div>
-          <Badge variant="secondary">Pending</Badge>
+          <div className="flex items-center gap-2 shrink-0">
+            <Badge variant="secondary">Pending</Badge>
+            <Button
+              size="sm"
+              variant="ghost"
+              className="h-7 w-7 p-0 text-muted-foreground hover:text-destructive"
+              disabled={cancelling}
+              onClick={handleCancel}
+              title="Cancel invitation"
+            >
+              <X className="h-4 w-4" />
+            </Button>
+          </div>
         </div>
       </CardContent>
     </Card>

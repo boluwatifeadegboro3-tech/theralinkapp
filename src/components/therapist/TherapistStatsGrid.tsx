@@ -1,8 +1,10 @@
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Users, Clock, Clipboard, AlertTriangle, TrendingUp } from 'lucide-react';
+import { Users, Clock, Clipboard, AlertTriangle, TrendingUp, MessageSquare } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { subDays } from 'date-fns';
+import { supabase } from '@/integrations/supabase/client';
 import type { Client, Assignment } from './types';
 
 interface TherapistStatsGridProps {
@@ -13,6 +15,18 @@ interface TherapistStatsGridProps {
 
 export function TherapistStatsGrid({ activeClients, pendingClients, assignments }: TherapistStatsGridProps) {
   const { t } = useTranslation('therapist');
+  const [unreadCount, setUnreadCount] = useState(0);
+
+  useEffect(() => {
+    const fetchUnread = async () => {
+      const { count } = await supabase
+        .from('message_notifications')
+        .select('id', { count: 'exact', head: true })
+        .is('read_at', null);
+      setUnreadCount(count ?? 0);
+    };
+    fetchUnread();
+  }, []);
 
   const activeAssignments = assignments.filter(a => a.status !== 'completed').length;
   const completedAssignments = assignments.filter(a => a.status === 'completed').length;
@@ -35,15 +49,13 @@ export function TherapistStatsGrid({ activeClients, pendingClients, assignments 
       badge: null,
     },
     {
-      label: t('stats.pendingInvites'),
-      value: pendingClients.length,
-      sub: pendingClients.length > 0
-        ? t('stats.awaitingAcceptance')
-        : t('stats.noPendingInvites'),
-      icon: Clock,
-      iconBg: 'bg-warning/10',
-      iconColor: 'text-warning',
-      badge: pendingClients.length > 0 ? pendingClients.length : null,
+      label: 'Unread Messages',
+      value: unreadCount,
+      sub: unreadCount > 0 ? 'Awaiting your reply' : 'All caught up',
+      icon: MessageSquare,
+      iconBg: unreadCount > 0 ? 'bg-blue-500/10' : 'bg-muted',
+      iconColor: unreadCount > 0 ? 'text-blue-500' : 'text-muted-foreground',
+      badge: unreadCount > 0 ? unreadCount : null,
     },
     {
       label: t('stats.assignments'),

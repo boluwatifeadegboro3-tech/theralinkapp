@@ -1,28 +1,62 @@
-import { FileText, CheckCircle2 } from 'lucide-react';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { FileText, CheckCircle2, Circle, Plus } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { format } from 'date-fns';
+import { supabase } from '@/integrations/supabase/client';
+import { toast } from 'sonner';
 import type { Assignment } from './types';
 
 interface AssignmentsTabProps {
   assignments: Assignment[];
   onCreateClick: () => void;
+  onRefresh?: () => void;
 }
 
-export function AssignmentsTab({ assignments, onCreateClick }: AssignmentsTabProps) {
+type FilterType = 'all' | 'active' | 'completed';
+
+export function AssignmentsTab({ assignments, onCreateClick, onRefresh }: AssignmentsTabProps) {
+  const { t } = useTranslation('therapist');
+  const [filter, setFilter] = useState<FilterType>('all');
+  const [markingComplete, setMarkingComplete] = useState<string | null>(null);
+
+  const filtered = assignments.filter(a => {
+    if (filter === 'active') return a.status !== 'completed';
+    if (filter === 'completed') return a.status === 'completed';
+    return true;
+  });
+
+  const handleMarkComplete = async (assignment: Assignment) => {
+    setMarkingComplete(assignment.id);
+    try {
+      const { error } = await supabase
+        .from('therapist_assignments' as any)
+        .update({ status: 'completed' })
+        .eq('id', assignment.id);
+      if (error) throw error;
+      toast.success('Assignment marked complete');
+      onRefresh?.();
+    } catch {
+      toast.error('Failed to update assignment');
+    } finally {
+      setMarkingComplete(null);
+    }
+  };
+
   if (assignments.length === 0) {
     return (
       <Card>
         <CardContent className="p-8 text-center">
           <FileText className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-          <h3 className="text-lg font-semibold mb-2">No assignments yet</h3>
+          <h3 className="text-lg font-semibold mb-2">{t('assignments.noAssignments')}</h3>
           <p className="text-muted-foreground mb-4">
             Create homework assignments for your clients to work on between sessions.
           </p>
           <Button onClick={onCreateClick}>
             <FileText className="h-4 w-4 mr-2" />
-            Create Assignment
+            {t('assignments.create')}
           </Button>
         </CardContent>
       </Card>
@@ -31,12 +65,49 @@ export function AssignmentsTab({ assignments, onCreateClick }: AssignmentsTabPro
 
   return (
     <div className="space-y-3">
-      {assignments.map((assignment) => (
+      {/* Header with filter + create button */}
+      <div className="flex items-center justify-between gap-2 flex-wrap">
+        <div className="flex gap-1 p-1 rounded-lg bg-muted">
+          {(['all', 'active', 'completed'] as FilterType[]).map(f => (
+            <button
+              key={f}
+              onClick={() => setFilter(f)}
+              className={`px-3 py-1 rounded-md text-sm font-medium transition-colors capitalize ${
+                filter === f
+                  ? 'bg-background text-foreground shadow-sm'
+                  : 'text-muted-foreground hover:text-foreground'
+              }`}
+
+            >
+              {f === 'all' ? 'All' : f === 'active' ? 'Active' : t('assignments.completed')}
+              <span className="ml-1.5 text-xs opacity-70">
+                {f === 'all' ? assignments.length
+                  : f === 'active' ? assignments.filter(a => a.status !== 'completed').length
+                  : assignments.filter(a => a.status === 'completed').length}
+              </span>
+            </button>
+          ))}
+        </div>
+        <Button size="sm" onClick={onCreateClick} variant="outline">
+          <Plus className="h-4 w-4 mr-1" />
+          {t('assignments.create')}
+        </Button>
+      </div>
+
+      {filtered.length === 0 && (
+        <Card>
+          <CardContent className="p-6 text-center text-muted-foreground text-sm">
+            No {filter} assignments.
+          </CardContent>
+        </Card>
+      )}
+
+      {filtered.map((assignment) => (
         <Card key={assignment.id}>
           <CardContent className="p-4">
-            <div className="flex items-start justify-between">
-              <div className="flex-1">
-                <div className="flex items-center gap-2 mb-1">
+            <div className="flex items-start justify-between gap-3">
+              <div className="flex-1 min-w-0">
+                <div className="flex items-center gap-2 mb-1 flex-wrap">
                   <Badge variant={
                     assignment.status === 'completed' ? 'default' :
                     assignment.status === 'started' ? 'secondary' : 'outline'
@@ -47,7 +118,7 @@ export function AssignmentsTab({ assignments, onCreateClick }: AssignmentsTabPro
                     {assignment.assignment_type.replace('_', ' ')}
                   </Badge>
                 </div>
-                <h4 className="font-medium">{assignment.title}</h4>
+                <h4 className="font-medium truncate">{assignment.title}</h4>
                 <p className="text-sm text-muted-foreground">
                   For: {assignment.client?.nickname || 'Unknown'}
                 </p>
@@ -57,9 +128,22 @@ export function AssignmentsTab({ assignments, onCreateClick }: AssignmentsTabPro
                   </p>
                 )}
               </div>
-              {assignment.status === 'completed' && (
-                <CheckCircle2 className="h-5 w-5 text-success" />
-              )}
+              <div className="flex items-center gap-2 shrink-0">
+                {assignment.status === 'completed' ? (
+                  <CheckCircle2 className="h-5 w-5 text-green-500" />
+                ) : (
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    className="h-7 px-2 text-xs text-muted-foreground hover:text-foreground"
+                    disabled={markingComplete === assignment.id}
+                    onClick={() => handleMarkComplete(assignment)}
+                  >
+                    <Circle className="h-4 w-4 mr-1" />
+                    {markingComplete === assignment.id ? '…' : 'Complete'}
+                  </Button>
+                )}
+              </div>
             </div>
           </CardContent>
         </Card>
