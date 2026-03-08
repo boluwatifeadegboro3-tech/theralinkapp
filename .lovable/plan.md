@@ -1,115 +1,128 @@
 
-## Summary of All Changes
+## Three Issues to Fix
 
-There are 4 distinct areas to address:
+### Issue 1 — Streak counter broken (only shows max 7 days)
 
----
+**Root cause**: `get_dashboard_data` SQL function fetches check-ins with `created_at >= seven_days_ago` — hard-capped at 7 days. `calculateStreak` receives at most 7 entries so can never report a streak longer than 7.
 
-### 1 — Get Started: Replace with Welcome Popup → Feature Explorer
+**Fix**: Change the `get_dashboard_data` function to fetch check-ins for the last 90 days for the `checkIns` array (enough to cover the longest milestone of 60 days). The `previousWeekCheckIns` section can stay at 14 days since it's only used for mood comparison.
 
-**Current behaviour**: `GettingStartedChecklist` auto-slides in after 3s as a drawer. When items are clicked, users go directly to individual routes.
-
-**Requested behaviour**:
-- On first visit, show a **welcome popup/modal** (not the bottom drawer).
-- The popup has a CTA "Explore Features" that navigates to `/guide` (AppGuide page).
-- The floating "Get Started" pill (collapsed state) also navigates to `/guide` when clicked — not opens the drawer.
-- The checklist drawer is removed (the `/guide` page IS the checklist/explorer).
-
-**Changes**:
-- **`GettingStartedChecklist.tsx`**: Replace drawer with a centred welcome modal that auto-shows after 2s. It says "Welcome to Theralink 👋" with a short blurb and a single "Explore Features →" button that goes to `/guide`. Dismissable with X. Stored in localStorage so it shows once.
-- The floating pill (if dismissed the modal but not "explored") still shows and navigates to `/guide` on click.
-
----
-
-### 2 — AppGuide `/guide` page: Rename + Add All Features
-
-**Current**: Title is "I'm Feeling..." and content is feeling-based pathways + basic feature cards.
-
-**Requested**: 
-- Rename the section from "What do you need right now?" / "I'm Feeling..." to something like **"Explore Theralink"** or **"Everything Available to You"** — making it clear this is a feature discovery page.
-- Add ALL app features as clickable cards:
-  - Daily Check-In → `/check-in`
-  - AI Support Chat (Thera) → `/support-chat`
-  - Skill Library → `/skill-library`
-  - Guided Tracks → `/tracks`
-  - Peer Circles → `/circles`
-  - Emergency Calm → `/emergency-calm`
-  - Journal → `/journal`
-  - My Progress → `/activity`
-  - Reflections → `/reflections`
-  - Find a Therapist → `/therapists`
-  - Stability Sprint → `/stability-sprint`
-  - Get Help Resources → `/get-help`
-  - Feeling Pathways (keep but rename section to "Not sure where to start? Go by how you feel")
-- Each card shows: icon, title, 1-line description, and navigates on click — all working.
-
----
-
-### 3 — Fix AppTour freeze (third image)
-
-**Issue**: The tour tooltip appears but the page freezes/becomes unresponsive. Looking at `AppTour.tsx`, the overlay uses `pointerEvents: 'auto'` on the whole fixed overlay, which **blocks all scroll and interaction on the page** — including the dashboard's own scroll container. The clipPath cutout only visually shows the element but the pointer event blocking covers everything.
-
-**Fix**:
-- Change the overlay backdrop `div` to `pointer-events: none` on the outer wrapper.
-- Keep `pointer-events: auto` only on the backdrop click target (which closes the tour) and the tooltip itself.
-- Or simpler: convert the tour from a page-blocking spotlight overlay to a **lightweight modal-style popup** that appears at the bottom/centre without freezing the page. Since the tour is already cancellable with X/Skip, simplifying it to a non-blocking card overlay resolves the freeze.
-
-The safest fix: set `pointer-events: none` on the outer `motion.div` wrapper, and only apply `pointer-events: auto` to the tooltip card itself. The semi-transparent backdrop stays visual-only. Clicking anywhere (including outside the tooltip) should NOT be blocked.
-
----
-
-### 4 — Therapist Console: Major Feature Upgrade
-
-The 10 requested features map to the existing console structure plus several new tabs. Here's the mapping plan:
-
-**Existing tabs to keep/enhance**:
-- `Clients` → already exists, keep
-- `Assignments` → maps to Feature 7 (Therapist-Assigned Exercises), keep + improve label
-- `Session Prep` → maps to Feature 6, keep + enhance with the snapshot layout (key triggers, emotional spikes, suggested discussion points)
-- `Moderation`, `Verification`, `Subscription` → keep as-is
-
-**New tabs to add**:
-- **Insight Dashboard** (Feature 5) → New tab `insights` — shows emotional trend graphs (using recharts), trigger frequency, regulation tool usage per client. Uses existing `get_client_checkins_for_therapist` RPC.
-- **Workspace** (Feature 10) → New tab `workspace` — private session notes, treatment goals, therapy milestones, client progress observations. Uses existing `SessionNotesEditor`/`SessionNotesHistory`.
-- **Crisis Alerts** (Feature 9) → Already partially exists via `risk_flags`. Add a dedicated `crisis` section within the Clients tab (high-risk clients at the top) and surface it in the stats grid. The `RiskFlagClientCard` already exists for this.
-
-**Features 1–4 and 8 (client-side features)**: These are features the CLIENT uses (emotional check-in, spiral tracking, regulation toolkit, journal, pattern engine). They already exist in the app as:
-- Feature 1 → `/check-in` (existing)
-- Feature 2 → Spiral sessions (existing)
-- Feature 3 → `/emergency-calm` + `/skill-library` (existing)
-- Feature 4 → `/journal` + `/reflections` (existing)
-- Feature 8 → `My Progress` / Activity page (existing)
-
-The therapist console already SHOWS the output of these (check-in data, mood trends, risk flags). So for the therapist side, what's new is:
-
-**Therapist Console Tab Changes**:
-
-| New Tab | Content |
-|---|---|
-| **Insight Dashboard** | Per-client mood trend charts + trigger frequency (recharts), weekly summaries |
-| **Workspace** | Private session notes (SessionNotesEditor) + treatment goals + therapy milestones per client |
-
-**Improved existing tabs**:
-- **Session Prep** — Add "Session Snapshot" cards: weekly emotional overview, key triggers, major spikes, regulation attempts, reflection highlights, suggested discussion points (the AI can generate these)
-- **Assignments** — Relabel to "Exercises & Assignments", add exercise scheduling, client response review
-
-**Updated tab list**:
-```
-Clients | Exercises | Insight Dashboard | Session Prep | Workspace | Moderation | Verification | Subscription
+**Migration**:
+```sql
+-- Change checkIns window from 7 days to 90 days
+-- previousWeekCheckIns stays at 7–14 days window (for weekly comparison)
+UPDATE the get_dashboard_data function:
+  seven_days_ago → ninety_days_ago (for checkIns query only)
+  Keep previousWeekCheckIns at 7–14 day window
 ```
 
-**New components to create**:
-- `TherapistInsightDashboard.tsx` — recharts mood trend per client, trigger frequency bar chart, regulation tool usage
-- `TherapistWorkspace.tsx` — wraps SessionNotesEditor + SessionNotesHistory + a simple treatment goals tracker (goals stored in `therapist_clients.settings` JSONB, no new table needed)
+This is a single SQL function update. No component changes needed — `calculateStreak` already works correctly once it receives enough history.
 
-### Files Changed
+---
+
+### Issue 2 — Every connected client should show in the dropdown
+
+**Current behaviour**: All dropdowns in `TherapistInsightDashboard`, `TherapistWorkspace`, `SessionPrepTab`, and `CreateAssignmentDialog` receive `activeClients` (status = 'active' only). This is the correct filter for these use cases — pending clients haven't accepted yet so can't be assigned work or have insights viewed.
+
+**Actual problem from image**: The `selectedClientId` in both `TherapistInsightDashboard` and `TherapistWorkspace` is initialised with `activeClients[0]?.client_user_id || ''` on the first render. The `useEffect` guard `!selectedClientId` means if `activeClients` changes (refetch), the selected client is NOT updated to reflect the new list. When `activeClients` is empty on first render then populates, the selector stays blank.
+
+**Fix in `TherapistInsightDashboard`**: Remove the `!selectedClientId` guard — always sync `selectedClientId` to `activeClients[0]` if the current selection is not in the list:
+```tsx
+useEffect(() => {
+  const ids = activeClients.map(c => c.client_user_id);
+  if (!ids.includes(selectedClientId)) {
+    setSelectedClientId(activeClients[0]?.client_user_id || '');
+  }
+}, [activeClients]);
+```
+
+**Same fix for `TherapistWorkspace`**.
+
+Also add a "no clients" empty state guard that's more helpful — showing a button to go invite clients.
+
+---
+
+### Issue 3 — Improve the therapist console
+
+From the screenshot and overall feedback, several UX improvements:
+
+**A. Better stats header**: The current `TherapistStatsGrid` shows 4 simple number cards. Improve with richer context — add "Last active" timestamps, a mini mood indicator badge for clients with recent high stress.
+
+**B. Client cards improvements in `ClientCard.tsx`**: 
+- Add a streak/consistency badge showing how many check-ins the client did this week
+- Show last check-in relative time more helpfully ("2h ago", "Yesterday" instead of just "N days ago")
+- Add a coloured mood indicator dot (green/amber/red) based on last mood score
+
+**C. Insight Dashboard improvements**:
+- Add a "Weekly Summary" card at the top showing a plain-text AI summary of the client's week
+- Fix the empty state when no check-in data — show "This client hasn't checked in yet" with a prompt to assign a check-in task
+
+**D. Session Prep tab** — currently very minimal (just a select + button + raw text). Add structured sections to the result display:
+- Parse and render the AI summary with sections (Key Triggers, Mood Overview, Suggested Topics)
+
+**E. Tab layout** — the tabs bar scrolls horizontally on mobile but the active indicator can be hard to see. Ensure the active tab is visually clear.
+
+---
+
+## Files to Change
 
 | File | Change |
 |---|---|
-| `src/components/onboarding/GettingStartedChecklist.tsx` | Replace drawer with welcome modal → navigate to /guide |
-| `src/pages/AppGuide.tsx` | Rename sections, add all feature cards |
-| `src/components/onboarding/AppTour.tsx` | Fix pointer-events freeze |
-| `src/pages/Therapist.tsx` | Add new tabs: Insight Dashboard + Workspace |
-| `src/components/therapist/TherapistInsightDashboard.tsx` | New: per-client charts + summaries |
-| `src/components/therapist/TherapistWorkspace.tsx` | New: session notes + treatment goals |
-| `src/components/therapist/index.ts` | Export new components |
+| Database migration | Update `get_dashboard_data` to fetch 90 days of check-ins instead of 7 |
+| `src/components/therapist/TherapistInsightDashboard.tsx` | Fix client selection sync; add weekly summary card; improve empty states |
+| `src/components/therapist/TherapistWorkspace.tsx` | Fix client selection sync |
+| `src/components/therapist/ClientCard.tsx` | Add mood colour dot; improve last check-in display; add weekly check-in count badge |
+| `src/components/therapist/SessionPrepTab.tsx` | Add structured rendering of AI prep result with sections |
+| `src/components/therapist/TherapistStatsGrid.tsx` | Show richer stats with context |
+| `src/lib/streakUtils.ts` | Add timezone-safe streak calculation (minor hardening) |
+
+---
+
+## Technical Details
+
+**Streak fix SQL** (migration):
+```sql
+CREATE OR REPLACE FUNCTION public.get_dashboard_data(p_user_id uuid)
+RETURNS json LANGUAGE plpgsql SECURITY DEFINER AS $$
+DECLARE
+  result json;
+  ninety_days_ago timestamptz := now() - interval '90 days'; -- was 7 days
+  seven_days_ago timestamptz := now() - interval '7 days';
+  fourteen_days_ago timestamptz := now() - interval '14 days';
+BEGIN
+  SELECT json_build_object(
+    'checkIns', ( -- Now fetches 90 days for streak calculation
+      SELECT COALESCE(json_agg(row_to_json(ci) ORDER BY ci.created_at ASC), '[]'::json)
+      FROM (
+        SELECT id, mood_int, stress_int, created_at, reflection_text, feeling_tags
+        FROM check_ins
+        WHERE user_id = p_user_id
+        AND created_at >= ninety_days_ago
+      ) ci
+    ),
+    -- previousWeekCheckIns stays at 7–14 day window
+    ...rest unchanged
+  ) INTO result;
+END;
+$$;
+```
+
+**Client selector sync fix** (both Insight Dashboard + Workspace):
+```tsx
+useEffect(() => {
+  const validIds = activeClients.map(c => c.client_user_id);
+  if (activeClients.length > 0 && !validIds.includes(selectedClientId)) {
+    setSelectedClientId(activeClients[0].client_user_id);
+    setSelectedTCId(activeClients[0].therapistClientId || ''); // Workspace only
+  }
+}, [activeClients, selectedClientId]);
+```
+
+**Mood dot in ClientCard**:
+```tsx
+const moodColor = !client.lastCheckIn ? 'bg-muted' 
+  : client.lastCheckIn.mood_int >= 7 ? 'bg-green-500'
+  : client.lastCheckIn.mood_int >= 4 ? 'bg-amber-400'
+  : 'bg-red-500';
+// Add dot as small circle before the avatar
+```
