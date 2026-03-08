@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Bell, MessageCircle, Sparkles, Check, Loader2 } from 'lucide-react';
+import { Bell, MessageCircle, Sparkles, Check, Loader2, AlertTriangle, BookOpen } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import {
@@ -18,48 +18,63 @@ export function MessageNotificationBell() {
   const [open, setOpen] = useState(false);
 
   const handleNotificationClick = async (notification: { id: string; message_type: string; reference_id: string | null; read_at: string | null }) => {
-    // Mark as read
     if (!notification.read_at) {
       await markAsRead(notification.id);
     }
 
-    // Navigate based on type
-    if (notification.message_type === 'therapist_client') {
-      navigate('/therapist-client');
-    } else if (notification.message_type === 'daily_quote') {
-      navigate('/dashboard');
+    switch (notification.message_type) {
+      case 'therapist_client':
+        navigate('/therapist-client');
+        break;
+      case 'daily_quote':
+        navigate('/dashboard');
+        break;
+      case 'risk_flag':
+        navigate('/therapist');
+        break;
+      case 'new_assignment':
+        navigate('/my-therapist');
+        break;
+      default:
+        navigate('/dashboard');
     }
 
     setOpen(false);
   };
 
   const getNotificationIcon = (type: string) => {
-    if (type === 'daily_quote') {
-      return <Sparkles className="w-4 h-4" />;
+    switch (type) {
+      case 'daily_quote': return <Sparkles className="w-4 h-4" />;
+      case 'risk_flag': return <AlertTriangle className="w-4 h-4" />;
+      case 'new_assignment': return <BookOpen className="w-4 h-4" />;
+      default: return <MessageCircle className="w-4 h-4" />;
     }
-    return <MessageCircle className="w-4 h-4" />;
   };
 
   const getNotificationLabel = (type: string) => {
-    if (type === 'daily_quote') {
-      return 'Daily inspiration';
+    switch (type) {
+      case 'daily_quote': return 'Daily inspiration';
+      case 'risk_flag': return '⚠ Client risk alert';
+      case 'new_assignment': return 'New exercise assigned';
+      default: return 'New message';
     }
-    return 'New message';
   };
 
   const getNotificationColor = (type: string) => {
-    if (type === 'daily_quote') {
-      return 'bg-amber-500/10 text-amber-600';
+    switch (type) {
+      case 'daily_quote': return 'bg-amber-500/10 text-amber-600';
+      case 'risk_flag': return 'bg-destructive/10 text-destructive';
+      case 'new_assignment': return 'bg-primary/10 text-primary';
+      default: return 'bg-primary/10 text-primary';
     }
-    return 'bg-primary/10 text-primary';
   };
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <Button 
-          variant="ghost" 
-          size="icon" 
+        <Button
+          variant="ghost"
+          size="icon"
           className="relative"
           aria-label={unreadCount > 0 ? `Notifications, ${unreadCount} unread` : 'Notifications'}
           aria-haspopup="true"
@@ -67,8 +82,8 @@ export function MessageNotificationBell() {
         >
           <Bell className="h-5 w-5" aria-hidden="true" />
           {unreadCount > 0 && (
-            <Badge 
-              variant="destructive" 
+            <Badge
+              variant="destructive"
               className="absolute -top-1 -right-1 h-5 w-5 flex items-center justify-center p-0 text-xs"
               aria-hidden="true"
             >
