@@ -117,6 +117,11 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
     setSaving(false);
   };
 
+  const debouncedSaveWorkspace = (updated: WorkspaceData) => {
+    if (saveDebounceRef.current) clearTimeout(saveDebounceRef.current);
+    saveDebounceRef.current = setTimeout(() => saveWorkspace(updated), 500);
+  };
+
   const addGoal = () => {
     if (!newGoal.trim()) return;
     const updated: WorkspaceData = {
