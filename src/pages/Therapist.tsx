@@ -449,10 +449,11 @@ export default function Therapist() {
           </div>
 
           <TabsContent value="clients" className="space-y-4">
-            <ClientsTab
+          <ClientsTab
               onRefresh={fetchData}
               activeClients={activeClients}
               pendingClients={pendingClients}
+              therapistId={user!.id}
               onInviteClick={() => setInviteOpen(true)}
               onChat={(c) => { setChatClient(c); setChatOpen(true); }}
               onVideo={(c) => { setVideoClient(c); setVideoModalOpen(true); }}
