@@ -242,14 +242,58 @@ export default function MyTherapist() {
             )}
           </TabsContent>
 
-          <TabsContent value="sessions" className="mt-4">
-            <Card className="border-dashed">
-              <CardContent className="p-8 text-center">
-                <Video className="h-8 w-8 text-muted-foreground mx-auto mb-3" />
-                <p className="text-muted-foreground">{t('myTherapist.noSessions')}</p>
-              </CardContent>
-            </Card>
+          <TabsContent value="sessions" className="mt-4 space-y-3">
+            {sessionsLoading ? (
+              <div className="flex items-center justify-center py-8">
+                <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-primary" />
+              </div>
+            ) : sessions.length === 0 ? (
+              <Card className="border-dashed">
+                <CardContent className="p-8 text-center">
+                  <Video className="h-8 w-8 text-muted-foreground mx-auto mb-3" />
+                  <p className="text-muted-foreground">{t('myTherapist.noSessions')}</p>
+                </CardContent>
+              </Card>
+            ) : (
+              <>
+                {sessions.filter(s => s.status === 'scheduled' && new Date(s.scheduled_for) > new Date()).length > 0 && (
+                  <div>
+                    <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-2">Upcoming</p>
+                    <div className="space-y-2">
+                      {sessions
+                        .filter(s => s.status === 'scheduled' && new Date(s.scheduled_for) > new Date())
+                        .map(session => (
+                          <VideoSessionCard
+                            key={session.id}
+                            session={session}
+                            onJoin={(roomName) => window.open(getJitsiUrl(roomName), '_blank')}
+                            showCancelButton={false}
+                          />
+                        ))}
+                    </div>
+                  </div>
+                )}
+                {sessions.filter(s => s.status !== 'scheduled' || new Date(s.scheduled_for) <= new Date()).length > 0 && (
+                  <div>
+                    <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-2">Past</p>
+                    <div className="space-y-2">
+                      {sessions
+                        .filter(s => s.status !== 'scheduled' || new Date(s.scheduled_for) <= new Date())
+                        .map(session => (
+                          <VideoSessionCard
+                            key={session.id}
+                            session={session}
+                            onJoin={(roomName) => window.open(getJitsiUrl(roomName), '_blank')}
+                            showCancelButton={false}
+                          />
+                        ))}
+                    </div>
+                  </div>
+                )}
+              </>
+            )}
           </TabsContent>
+
         </Tabs>
       </main>
 
