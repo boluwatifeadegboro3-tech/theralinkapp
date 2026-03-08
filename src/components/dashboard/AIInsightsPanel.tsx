@@ -160,7 +160,7 @@ const InsightCard = forwardRef<HTMLDivElement, InsightCardProps>(function Insigh
       </CardContent>
     </Card>
   );
-}
+});
 
 function InsightSkeleton() {
   return (
