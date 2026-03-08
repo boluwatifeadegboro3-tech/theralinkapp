@@ -35,7 +35,7 @@ function CheckInCard({ data }: { data: Record<string, any> }) {
       <span className="text-2xl">{MOOD_EMOJI[data.mood_int] || '😐'}</span>
       <div className="flex-1 min-w-0">
         <div className="flex items-center gap-2 text-sm">
-          <span className="font-medium text-foreground">Mood {data.mood_int}/5</span>
+          <span className="font-medium text-foreground">Mood {data.mood_int}/10</span>
           <span className="text-muted-foreground">• Stress {data.stress_int}/5</span>
         </div>
         {data.feeling_tags?.length > 0 && (
