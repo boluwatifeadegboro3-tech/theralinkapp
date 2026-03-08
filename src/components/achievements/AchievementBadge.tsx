@@ -1,4 +1,4 @@
-import { memo } from 'react';
+import { memo, forwardRef } from 'react';
 import { 
   Footprints, Flame, Trophy, BookOpen, Compass, Award, 
   Users, Sparkles, Star, Sunrise, Moon, CalendarCheck 
@@ -37,7 +37,7 @@ const categoryColors: Record<string, string> = {
   exploration: 'from-warning to-warning/60',
 };
 
-export const AchievementBadge = memo(function AchievementBadge({
+export const AchievementBadge = memo(forwardRef<HTMLDivElement, AchievementBadgeProps>(function AchievementBadge({
   name,
   description,
   icon,
@@ -45,7 +45,7 @@ export const AchievementBadge = memo(function AchievementBadge({
   unlocked,
   unlockedAt,
   size = 'md',
-}: AchievementBadgeProps) {
+}, ref) {
   const Icon = iconMap[icon] || Star;
 
   const sizeClasses = {
@@ -61,7 +61,7 @@ export const AchievementBadge = memo(function AchievementBadge({
   };
 
   return (
-    <div className="flex flex-col items-center text-center gap-2">
+    <div ref={ref} className="flex flex-col items-center text-center gap-2">
       <div
         className={cn(
           'rounded-full flex items-center justify-center transition-all',
@@ -93,4 +93,4 @@ export const AchievementBadge = memo(function AchievementBadge({
       </div>
     </div>
   );
-});
+}));

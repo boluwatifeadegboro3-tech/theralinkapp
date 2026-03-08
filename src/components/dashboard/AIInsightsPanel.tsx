@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, forwardRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -100,13 +100,13 @@ interface InsightCardProps {
   onAction: () => void;
 }
 
-function InsightCard({ insight, onDismiss, onAction }: InsightCardProps) {
+const InsightCard = forwardRef<HTMLDivElement, InsightCardProps>(function InsightCard({ insight, onDismiss, onAction }, ref) {
   const { insight_data, insight_type, acted_on } = insight;
   const IconComponent = iconMap[insight_data.icon || 'Lightbulb'] || Lightbulb;
   const styles = typeStyles[insight_type] || typeStyles.intervention;
 
   return (
-    <Card className={cn(
+    <Card ref={ref} className={cn(
       'transition-all duration-200 hover:shadow-md',
       styles.bg,
       styles.border,
@@ -160,7 +160,7 @@ function InsightCard({ insight, onDismiss, onAction }: InsightCardProps) {
       </CardContent>
     </Card>
   );
-}
+});
 
 function InsightSkeleton() {
   return (
