@@ -141,7 +141,7 @@ export default function BecomeTherapist() {
                   ))}
                 </div>
                 <span>Joined by therapists across 30+ countries</span>
-                <div className="flex items-center gap-1 text-amber-500">
+                <div className="flex items-center gap-1 text-primary">
                   <Star className="h-3.5 w-3.5 fill-current" />
                   <span className="font-medium text-foreground">4.9</span>
                 </div>
@@ -151,17 +151,17 @@ export default function BecomeTherapist() {
               {existingApplication ? (
                 <div className="max-w-md mx-auto">
                   {existingApplication.status === 'pending' && (
-                    <Card className="border-amber-500/30 bg-amber-50/50 dark:bg-amber-950/20">
+                    <Card className="border-border bg-muted/30">
                       <CardContent className="pt-6 text-center space-y-3">
-                        <div className="w-14 h-14 rounded-2xl bg-amber-500/10 flex items-center justify-center mx-auto">
-                          <Clock className="h-7 w-7 text-amber-500" />
+                        <div className="w-14 h-14 rounded-2xl bg-muted flex items-center justify-center mx-auto">
+                          <Clock className="h-7 w-7 text-muted-foreground" />
                         </div>
                         <h3 className="text-lg font-semibold text-foreground">Application Under Review</h3>
                         <p className="text-muted-foreground text-sm">
                           We're reviewing your credentials. You'll hear from us within 2–3 business days via email.
                         </p>
-                        <div className="p-3 bg-amber-500/10 rounded-lg flex items-start gap-2 text-left">
-                          <Mail className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
+                        <div className="p-3 bg-primary/5 rounded-lg flex items-start gap-2 text-left">
+                          <Mail className="h-4 w-4 text-primary shrink-0 mt-0.5" />
                           <p className="text-xs text-amber-800 dark:text-amber-300">
                             Keep an eye on your inbox — we'll notify you as soon as a decision is made.
                           </p>
