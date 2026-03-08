@@ -77,6 +77,13 @@ export const ClientCard = memo(function ClientCard({
 
   const hasHighRisk = client.hasRiskFlag;
 
+  const engagementLevel = client.engagementLevel as EngagementLevel | undefined;
+  const engagementConfig: Record<EngagementLevel, { label: string; className: string }> = {
+    high:   { label: t('clients.engagementHigh'),   className: 'bg-[hsl(142_70%_45%/0.12)] text-[hsl(142_70%_30%)] border-[hsl(142_70%_45%/0.3)] dark:text-[hsl(142_60%_55%)]' },
+    medium: { label: t('clients.engagementMedium'), className: 'bg-[hsl(38_92%_50%/0.12)] text-[hsl(38_70%_35%)] border-[hsl(38_92%_50%/0.3)] dark:text-[hsl(38_80%_60%)]' },
+    low:    { label: t('clients.engagementLow'),    className: 'bg-[hsl(var(--destructive)/0.08)] text-[hsl(var(--destructive))] border-[hsl(var(--destructive)/0.25)]' },
+  };
+
   const startEditing = () => {
     setNameInput(clientName);
     setEditingName(true);
