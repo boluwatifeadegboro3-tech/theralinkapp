@@ -425,7 +425,8 @@ export default function Therapist() {
         <TherapistStatsGrid 
           activeClients={activeClients} 
           pendingClients={pendingClients} 
-          assignments={assignments} 
+          assignments={assignments}
+          sessionsThisWeek={sessionsThisWeek}
         />
 
         {subscriptionStatus && (
