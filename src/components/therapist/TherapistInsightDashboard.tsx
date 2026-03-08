@@ -1,15 +1,19 @@
 import { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import {
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
   BarChart, Bar, Legend
 } from 'recharts';
-import { TrendingUp, AlertTriangle, Activity, Brain, Calendar } from 'lucide-react';
+import { TrendingUp, AlertTriangle, Activity, Brain, Calendar, Download, Loader2 } from 'lucide-react';
 import { format, subDays } from 'date-fns';
+import { useToast } from '@/hooks/use-toast';
+import { exportClientProgressPDF } from '@/lib/exportClientProgressPDF';
 import type { Client } from './types';
 
 interface CheckIn {
@@ -26,9 +30,12 @@ interface InsightDashboardProps {
 
 export function TherapistInsightDashboard({ activeClients }: InsightDashboardProps) {
   const { user } = useAuth();
+  const { t } = useTranslation('therapist');
+  const { toast } = useToast();
   const [selectedClientId, setSelectedClientId] = useState<string>(activeClients[0]?.client_user_id || '');
   const [checkIns, setCheckIns] = useState<CheckIn[]>([]);
   const [loading, setLoading] = useState(false);
+  const [exporting, setExporting] = useState(false);
 
   useEffect(() => {
     const validIds = activeClients.map(c => c.client_user_id);
@@ -60,8 +67,8 @@ export function TherapistInsightDashboard({ activeClients }: InsightDashboardPro
     .reverse()
     .map((ci) => ({
       date: format(new Date(ci.created_at), 'MMM d'),
-      mood: ci.mood_int,
-      stress: ci.stress_int,
+      [t('insights.mood')]: ci.mood_int,
+      [t('insights.stress')]: ci.stress_int,
     }));
 
   // Trigger frequency
@@ -88,13 +95,51 @@ export function TherapistInsightDashboard({ activeClients }: InsightDashboardPro
     new Date(c.created_at) >= subDays(new Date(), 7)
   ).length;
 
+  const handleGenerateReport = async () => {
+    if (!selectedClient || !user) return;
+    setExporting(true);
+    try {
+      // Fetch assignments for this client
+      const { data: assignmentsData } = await supabase
+        .from('therapist_assignments')
+        .select('id, title, status, created_at')
+        .eq('therapist_id', user.id)
+        .eq('client_id', selectedClientId)
+        .order('created_at', { ascending: false })
+        .limit(50);
+
+      // Count completed sessions (video sessions)
+      const { count: sessionCount } = await (supabase as any)
+        .from('therapist_client_video_sessions')
+        .select('id', { count: 'exact', head: true })
+        .eq('status', 'completed')
+        .eq('therapist_client_id', selectedClient.therapistClientId);
+
+      const periodLabel = format(new Date(), 'MMMM yyyy');
+
+      exportClientProgressPDF({
+        clientName: selectedClient.profile.nickname || 'Client',
+        periodLabel,
+        checkIns,
+        assignments: (assignmentsData || []) as any,
+        sessionCount: sessionCount || 0,
+      });
+
+      toast({ title: 'Report exported', description: `Monthly progress report downloaded.` });
+    } catch {
+      toast({ title: 'Export failed', description: 'Could not generate report.', variant: 'destructive' });
+    } finally {
+      setExporting(false);
+    }
+  };
+
   if (activeClients.length === 0) {
     return (
       <Card>
         <CardContent className="p-12 text-center">
           <TrendingUp className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-          <h3 className="text-lg font-semibold mb-2">No active clients</h3>
-          <p className="text-muted-foreground">Connect with clients to view their emotional insights.</p>
+          <h3 className="text-lg font-semibold mb-2">{t('insights.noActiveClients')}</h3>
+          <p className="text-muted-foreground">{t('insights.noActiveClientsDesc')}</p>
         </CardContent>
       </Card>
     );
@@ -102,39 +147,51 @@ export function TherapistInsightDashboard({ activeClients }: InsightDashboardPro
 
   return (
     <div className="space-y-6">
-      {/* Client selector */}
-      <div className="flex items-center gap-4 flex-wrap">
-        <div className="flex items-center gap-2">
-          <TrendingUp className="h-5 w-5 text-primary" />
-          <h3 className="font-semibold text-foreground">Client Insights</h3>
+      {/* Client selector + export */}
+      <div className="flex items-center gap-4 flex-wrap justify-between">
+        <div className="flex items-center gap-3 flex-wrap">
+          <div className="flex items-center gap-2">
+            <TrendingUp className="h-5 w-5 text-primary" />
+            <h3 className="font-semibold text-foreground">{t('insights.title')}</h3>
+          </div>
+          <Select value={selectedClientId} onValueChange={setSelectedClientId}>
+            <SelectTrigger className="w-52">
+              <SelectValue placeholder={t('clients.selectClient')} />
+            </SelectTrigger>
+            <SelectContent>
+              {activeClients.map((c) => (
+                <SelectItem key={c.client_user_id} value={c.client_user_id}>
+                  {c.profile.nickname || 'Client'}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          {selectedClient?.hasRiskFlag && (
+            <Badge variant="destructive" className="gap-1">
+              <AlertTriangle className="h-3 w-3" />
+              {t('clients.riskFlag')}
+            </Badge>
+          )}
         </div>
-        <Select value={selectedClientId} onValueChange={setSelectedClientId}>
-          <SelectTrigger className="w-52">
-            <SelectValue placeholder="Select client" />
-          </SelectTrigger>
-          <SelectContent>
-            {activeClients.map((c) => (
-              <SelectItem key={c.client_user_id} value={c.client_user_id}>
-                {c.profile.nickname || 'Client'}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-        {selectedClient?.hasRiskFlag && (
-          <Badge variant="destructive" className="gap-1">
-            <AlertTriangle className="h-3 w-3" />
-            Risk Flag Active
-          </Badge>
-        )}
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={handleGenerateReport}
+          disabled={exporting || !selectedClientId}
+          className="gap-2 shrink-0"
+        >
+          {exporting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />}
+          {exporting ? t('insights.generatingReport') : t('insights.generateReport')}
+        </Button>
       </div>
 
       {/* Stats grid */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         {[
-          { label: 'Avg. Mood', value: avgMood, sub: 'out of 10', icon: Activity, color: 'text-green-500' },
-          { label: 'Avg. Stress', value: avgStress, sub: 'out of 10', icon: Brain, color: 'text-orange-500' },
-          { label: 'Check-ins (7d)', value: checkInsThisWeek, sub: 'this week', icon: Calendar, color: 'text-blue-500' },
-          { label: 'Distress Events', value: riskCount, sub: 'last 30 days', icon: AlertTriangle, color: 'text-red-500' },
+          { label: t('insights.avgMood'), value: avgMood, sub: t('insights.outOf10'), icon: Activity, color: 'text-green-500' },
+          { label: t('insights.avgStress'), value: avgStress, sub: t('insights.outOf10'), icon: Brain, color: 'text-orange-500' },
+          { label: t('insights.checkInsThisWeek'), value: checkInsThisWeek, sub: t('insights.thisWeek'), icon: Calendar, color: 'text-blue-500' },
+          { label: t('insights.distressEvents'), value: riskCount, sub: t('insights.last30Days'), icon: AlertTriangle, color: 'text-red-500' },
         ].map((stat) => (
           <Card key={stat.label}>
             <CardContent className="p-4">
@@ -154,7 +211,7 @@ export function TherapistInsightDashboard({ activeClients }: InsightDashboardPro
         <CardHeader className="pb-2">
           <CardTitle className="text-sm font-semibold flex items-center gap-2">
             <Activity className="h-4 w-4 text-primary" />
-            Mood & Stress Trend (Last 14 Check-ins)
+            {t('insights.moodStressTrend')}
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -164,7 +221,7 @@ export function TherapistInsightDashboard({ activeClients }: InsightDashboardPro
             </div>
           ) : chartData.length === 0 ? (
             <div className="h-48 flex items-center justify-center text-muted-foreground text-sm">
-              No check-in data available yet.
+              {t('insights.noCheckInData')}
             </div>
           ) : (
             <ResponsiveContainer width="100%" height={220}>
@@ -174,8 +231,8 @@ export function TherapistInsightDashboard({ activeClients }: InsightDashboardPro
                 <YAxis domain={[0, 10]} tick={{ fontSize: 11 }} />
                 <Tooltip contentStyle={{ fontSize: 12 }} />
                 <Legend wrapperStyle={{ fontSize: 12 }} />
-                <Line type="monotone" dataKey="mood" stroke="hsl(var(--primary))" strokeWidth={2} dot={{ r: 3 }} name="Mood" />
-                <Line type="monotone" dataKey="stress" stroke="hsl(var(--destructive))" strokeWidth={2} dot={{ r: 3 }} name="Stress" strokeDasharray="4 2" />
+                <Line type="monotone" dataKey={t('insights.mood')} stroke="hsl(var(--primary))" strokeWidth={2} dot={{ r: 3 }} />
+                <Line type="monotone" dataKey={t('insights.stress')} stroke="hsl(var(--destructive))" strokeWidth={2} dot={{ r: 3 }} strokeDasharray="4 2" />
               </LineChart>
             </ResponsiveContainer>
           )}
@@ -188,9 +245,9 @@ export function TherapistInsightDashboard({ activeClients }: InsightDashboardPro
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-semibold flex items-center gap-2">
               <Brain className="h-4 w-4 text-primary" />
-              Most Common Emotional Tags
+              {t('insights.commonTags')}
             </CardTitle>
-            <CardDescription className="text-xs">Recurring feelings logged by this client</CardDescription>
+            <CardDescription className="text-xs">{t('insights.recurringFeelings')}</CardDescription>
           </CardHeader>
           <CardContent>
             <ResponsiveContainer width="100%" height={200}>
@@ -210,7 +267,7 @@ export function TherapistInsightDashboard({ activeClients }: InsightDashboardPro
       {checkIns.length > 0 && (
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-semibold">Recent Check-ins</CardTitle>
+            <CardTitle className="text-sm font-semibold">{t('insights.recentCheckIns')}</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-2">
@@ -221,10 +278,10 @@ export function TherapistInsightDashboard({ activeClients }: InsightDashboardPro
                   </div>
                   <div className="flex gap-3 text-xs">
                     <span className={`font-medium ${ci.mood_int >= 7 ? 'text-green-600' : ci.mood_int <= 3 ? 'text-red-500' : 'text-foreground'}`}>
-                      Mood {ci.mood_int}/10
+                      {t('insights.mood')} {ci.mood_int}/10
                     </span>
                     <span className={`font-medium ${ci.stress_int >= 8 ? 'text-red-500' : ci.stress_int >= 5 ? 'text-orange-500' : 'text-green-600'}`}>
-                      Stress {ci.stress_int}/10
+                      {t('insights.stress')} {ci.stress_int}/10
                     </span>
                   </div>
                   {ci.feeling_tags && ci.feeling_tags.length > 0 && (

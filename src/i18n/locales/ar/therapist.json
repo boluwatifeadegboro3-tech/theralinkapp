@@ -5,15 +5,29 @@
   },
   "tabs": {
     "clients": "العملاء",
-    "assignments": "المهام",
+    "assignments": "التمارين",
+    "insights": "لوحة الرؤى",
     "sessionPrep": "تحضير الجلسة",
-    "moderation": "الإشراف"
+    "workspace": "مساحة العمل",
+    "moderation": "الإشراف",
+    "verification": "التحقق",
+    "subscription": "الاشتراك"
   },
   "stats": {
     "activeClients": "العملاء النشطون",
     "pendingInvites": "الدعوات المعلقة",
     "riskFlags": "تنبيهات الخطر",
-    "sessionsThisWeek": "جلسات هذا الأسبوع"
+    "sessionsThisWeek": "جلسات هذا الأسبوع",
+    "assignments": "المهام",
+    "needsAttention": "يحتاج انتباهاً",
+    "activeThisWeek": "{{count}} نشط هذا الأسبوع",
+    "noRecentActivity": "لا يوجد نشاط حديث",
+    "awaitingAcceptance": "في انتظار قبول العميل",
+    "noPendingInvites": "لا توجد دعوات معلقة",
+    "completedCount": "{{count}} مكتملة",
+    "activeTasksAssigned": "مهام نشطة مُسندة",
+    "riskFlagsDetected": "تم اكتشاف تنبيهات خطر",
+    "allClientsStable": "جميع العملاء مستقرون"
   },
   "clients": {
     "title": "عملائي",
@@ -24,7 +38,18 @@
     "scheduleSession": "جدولة جلسة",
     "removeClient": "إزالة العميل",
     "lastActive": "آخر نشاط {{date}}",
-    "riskFlag": "تنبيه خطر نشط"
+    "riskFlag": "تنبيه خطر نشط",
+    "prep": "تحضير",
+    "view": "عرض",
+    "chat": "محادثة",
+    "scheduleVideo": "جدولة مرئي",
+    "removeConfirmTitle": "إزالة العميل؟",
+    "removeConfirmDesc": "هل أنت متأكد من إزالة {{name}} من قائمة عملائك؟",
+    "cancel": "إلغاء",
+    "editName": "تعديل الاسم",
+    "saveName": "حفظ الاسم",
+    "customNamePlaceholder": "أدخل تسمية...",
+    "selectClient": "اختر عميلاً"
   },
   "invite": {
     "title": "دعوة عميل",
@@ -58,12 +83,125 @@
     "history": "سجل الملاحظات"
   },
   "sessionPrep": {
-    "title": "تحضير الجلسة",
-    "clientOverview": "نظرة عامة على العميل",
-    "recentActivity": "النشاط الأخير",
-    "moodTrends": "اتجاهات المزاج",
-    "suggestedTopics": "مواضيع مقترحة",
-    "generateInsights": "توليد رؤى الذكاء الاصطناعي"
+    "title": "تحضير الجلسة بالذكاء الاصطناعي",
+    "description": "أنشئ ملخصاً بالذكاء الاصطناعي للنشاط الأخير لعميلك.",
+    "selectClient": "اختر عميلاً",
+    "generateBtn": "إنشاء تحضير",
+    "generating": "جارٍ الإنشاء…",
+    "analysingData": "تحليل بيانات العميل…",
+    "summaryTitle": "ملخص التحضير",
+    "aiGenerated": "تم إنشاؤه بالذكاء الاصطناعي",
+    "clickToGenerate": "انقر على {{btn}} لإنشاء ملخص.",
+    "generateBtnLabel": "إنشاء تحضير",
+    "copyBtn": "نسخ",
+    "copied": "تم النسخ!",
+    "saveToNotes": "حفظ في الملاحظات",
+    "savedToNotes": "تم الحفظ في ملاحظات الجلسة.",
+    "refreshBtn": "تحديث",
+    "generatedJustNow": "تم إنشاؤه للتو",
+    "generatedAgo": "تم إنشاؤه منذ {{time}}",
+    "noClientSelected": "اختر عميلاً لإنشاء التحضير."
+  },
+  "insights": {
+    "title": "رؤى العميل",
+    "noActiveClients": "لا يوجد عملاء نشطون",
+    "noActiveClientsDesc": "تواصل مع العملاء لعرض رؤاهم العاطفية.",
+    "avgMood": "متوسط المزاج",
+    "avgStress": "متوسط التوتر",
+    "checkInsThisWeek": "التسجيلات (7 أيام)",
+    "distressEvents": "أحداث الضيق",
+    "outOf10": "من 10",
+    "thisWeek": "هذا الأسبوع",
+    "last30Days": "آخر 30 يومًا",
+    "moodStressTrend": "اتجاه المزاج والتوتر (آخر 14)",
+    "commonTags": "أكثر الوسوم العاطفية شيوعاً",
+    "recurringFeelings": "المشاعر المتكررة المسجلة",
+    "recentCheckIns": "التسجيلات الأخيرة",
+    "noCheckInData": "لا توجد بيانات تسجيل متاحة.",
+    "mood": "المزاج",
+    "stress": "التوتر",
+    "generateReport": "تقرير شهري",
+    "generatingReport": "جارٍ الإنشاء…"
+  },
+  "workspace": {
+    "title": "مساحة العمل الخاصة",
+    "noActiveClients": "لا يوجد عملاء نشطون",
+    "noActiveClientsDesc": "ستظهر مساحة عملك هنا بمجرد وجود عملاء نشطين.",
+    "saving": "جارٍ الحفظ…",
+    "exportPDF": "تصدير PDF",
+    "exporting": "جارٍ التصدير…",
+    "tabs": {
+      "notes": "ملاحظات الجلسة",
+      "goals": "أهداف العلاج",
+      "observations": "الملاحظات",
+      "sessions": "جلسات الفيديو",
+      "availability": "التوفر"
+    },
+    "goals": {
+      "title": "أهداف العلاج",
+      "description": "تتبع الأهداف العلاجية لـ {{name}}.",
+      "placeholder": "إضافة هدف علاجي...",
+      "noGoals": "لا توجد أهداف مضافة.",
+      "done": "مكتمل"
+    },
+    "milestones": {
+      "title": "معالم العلاج",
+      "placeholder": "تسجيل معلم محقق...",
+      "noMilestones": "لا توجد معالم مسجلة."
+    },
+    "observations": {
+      "title": "الملاحظات السريرية",
+      "description": "ملاحظات خاصة حول الأنماط والتقدم. غير مشتركة مع العميل.",
+      "placeholder": "سجّل ملاحظاتك السريرية الخاصة هنا...",
+      "save": "حفظ الملاحظات",
+      "saved": "تم حفظ الملاحظات."
+    },
+    "sessions": {
+      "title": "جلسات {{name}}",
+      "scheduleBtn": "جدولة جلسة",
+      "scheduleFirst": "جدولة الجلسة الأولى",
+      "noSessions": "لا توجد جلسات مجدولة مع هذا العميل.",
+      "upcoming": "القادمة",
+      "past": "الجلسات السابقة",
+      "markComplete": "تحديد كمكتملة",
+      "completeAndNotes": "إكمال وإضافة ملاحظات"
+    }
+  },
+  "availability": {
+    "title": "التوفر الأسبوعي",
+    "description": "حدد الأيام والأوقات المتاحة للجلسات.",
+    "addSlot": "إضافة وقت متاح",
+    "noSlots": "لا توجد أوقات متاحة.",
+    "noSlotsDesc": "أضف أوقاتك المتاحة حتى يتمكن العملاء من طلب الجلسات.",
+    "day": "اليوم",
+    "startTime": "وقت البداية",
+    "endTime": "وقت النهاية",
+    "active": "نشط",
+    "inactive": "غير نشط",
+    "remove": "إزالة",
+    "days": {
+      "0": "الأحد",
+      "1": "الاثنين",
+      "2": "الثلاثاء",
+      "3": "الأربعاء",
+      "4": "الخميس",
+      "5": "الجمعة",
+      "6": "السبت"
+    },
+    "saving": "جارٍ الحفظ…",
+    "saved": "تم تحديث التوفر.",
+    "requests": {
+      "title": "طلبات الجلسات",
+      "noRequests": "لا توجد طلبات معلقة.",
+      "from": "من {{name}}",
+      "proposed": "المقترح: {{time}}",
+      "note": "ملاحظة: {{note}}",
+      "confirm": "تأكيد",
+      "decline": "رفض",
+      "confirmed": "مؤكد",
+      "declined": "مرفوض",
+      "pending": "معلق"
+    }
   },
   "engagement": {
     "title": "درجة المشاركة",

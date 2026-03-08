@@ -5,15 +5,29 @@
   },
   "tabs": {
     "clients": "Clientes",
-    "assignments": "Tareas",
+    "assignments": "Ejercicios",
+    "insights": "Panel de Perspectivas",
     "sessionPrep": "Prep. Sesión",
-    "moderation": "Moderación"
+    "workspace": "Espacio de Trabajo",
+    "moderation": "Moderación",
+    "verification": "Verificación",
+    "subscription": "Suscripción"
   },
   "stats": {
     "activeClients": "Clientes Activos",
     "pendingInvites": "Invitaciones Pendientes",
     "riskFlags": "Alertas de Riesgo",
-    "sessionsThisWeek": "Sesiones Esta Semana"
+    "sessionsThisWeek": "Sesiones Esta Semana",
+    "assignments": "Tareas",
+    "needsAttention": "Requiere Atención",
+    "activeThisWeek": "{{count}} activos esta semana",
+    "noRecentActivity": "Sin actividad reciente",
+    "awaitingAcceptance": "Esperando aceptación del cliente",
+    "noPendingInvites": "Sin invitaciones pendientes",
+    "completedCount": "{{count}} completadas",
+    "activeTasksAssigned": "Tareas activas asignadas",
+    "riskFlagsDetected": "Alertas de riesgo detectadas",
+    "allClientsStable": "Todos los clientes estables"
   },
   "clients": {
     "title": "Mis Clientes",
@@ -24,7 +38,18 @@
     "scheduleSession": "Programar Sesión",
     "removeClient": "Eliminar Cliente",
     "lastActive": "Última actividad {{date}}",
-    "riskFlag": "Alerta de Riesgo Activa"
+    "riskFlag": "Alerta de Riesgo Activa",
+    "prep": "Prep",
+    "view": "Ver",
+    "chat": "Chat",
+    "scheduleVideo": "Programar Video",
+    "removeConfirmTitle": "¿Eliminar Cliente?",
+    "removeConfirmDesc": "¿Está seguro de que desea eliminar a {{name}} de su lista de clientes?",
+    "cancel": "Cancelar",
+    "editName": "Editar nombre",
+    "saveName": "Guardar nombre",
+    "customNamePlaceholder": "Ingrese etiqueta...",
+    "selectClient": "Seleccionar cliente"
   },
   "invite": {
     "title": "Invitar Cliente",
@@ -58,12 +83,125 @@
     "history": "Historial de Notas"
   },
   "sessionPrep": {
-    "title": "Preparación de Sesión",
-    "clientOverview": "Resumen del Cliente",
-    "recentActivity": "Actividad Reciente",
-    "moodTrends": "Tendencias de Ánimo",
-    "suggestedTopics": "Temas Sugeridos",
-    "generateInsights": "Generar Insights IA"
+    "title": "Prep. de Sesión con IA",
+    "description": "Genere un resumen impulsado por IA de la actividad reciente de su cliente para prepararse para la sesión.",
+    "selectClient": "Seleccionar cliente",
+    "generateBtn": "Generar Prep",
+    "generating": "Generando…",
+    "analysingData": "Analizando datos del cliente…",
+    "summaryTitle": "Resumen de Preparación",
+    "aiGenerated": "Generado por IA",
+    "clickToGenerate": "Haga clic en {{btn}} para crear un resumen de IA.",
+    "generateBtnLabel": "Generar Prep",
+    "copyBtn": "Copiar",
+    "copied": "¡Copiado!",
+    "saveToNotes": "Guardar en Notas",
+    "savedToNotes": "Guardado en notas de sesión.",
+    "refreshBtn": "Actualizar",
+    "generatedJustNow": "Generado ahora mismo",
+    "generatedAgo": "Generado hace {{time}}",
+    "noClientSelected": "Seleccione un cliente para generar la preparación."
+  },
+  "insights": {
+    "title": "Perspectivas del Cliente",
+    "noActiveClients": "Sin clientes activos",
+    "noActiveClientsDesc": "Conéctese con clientes para ver sus perspectivas emocionales.",
+    "avgMood": "Ánimo Prom.",
+    "avgStress": "Estrés Prom.",
+    "checkInsThisWeek": "Check-ins (7d)",
+    "distressEvents": "Eventos de Angustia",
+    "outOf10": "de 10",
+    "thisWeek": "esta semana",
+    "last30Days": "últimos 30 días",
+    "moodStressTrend": "Tendencia de Ánimo y Estrés (Últimos 14)",
+    "commonTags": "Etiquetas Emocionales Más Comunes",
+    "recurringFeelings": "Sentimientos recurrentes registrados",
+    "recentCheckIns": "Check-ins Recientes",
+    "noCheckInData": "Sin datos de check-in disponibles.",
+    "mood": "Ánimo",
+    "stress": "Estrés",
+    "generateReport": "Informe Mensual",
+    "generatingReport": "Generando…"
+  },
+  "workspace": {
+    "title": "Espacio de Trabajo Privado",
+    "noActiveClients": "Sin clientes activos",
+    "noActiveClientsDesc": "Su espacio de trabajo aparecerá aquí cuando tenga clientes activos.",
+    "saving": "Guardando…",
+    "exportPDF": "Exportar PDF",
+    "exporting": "Exportando…",
+    "tabs": {
+      "notes": "Notas de Sesión",
+      "goals": "Objetivos de Tratamiento",
+      "observations": "Observaciones",
+      "sessions": "Sesiones de Video",
+      "availability": "Disponibilidad"
+    },
+    "goals": {
+      "title": "Objetivos de Tratamiento",
+      "description": "Seguimiento de objetivos para {{name}}.",
+      "placeholder": "Agregar un objetivo...",
+      "noGoals": "Sin objetivos añadidos.",
+      "done": "Hecho"
+    },
+    "milestones": {
+      "title": "Hitos de Terapia",
+      "placeholder": "Registrar un hito...",
+      "noMilestones": "Sin hitos registrados."
+    },
+    "observations": {
+      "title": "Observaciones Clínicas",
+      "description": "Notas privadas sobre patrones y progreso. No compartidas con el cliente.",
+      "placeholder": "Registre sus observaciones clínicas privadas aquí...",
+      "save": "Guardar Observaciones",
+      "saved": "Observaciones guardadas."
+    },
+    "sessions": {
+      "title": "Sesiones de {{name}}",
+      "scheduleBtn": "Programar Sesión",
+      "scheduleFirst": "Programar Primera Sesión",
+      "noSessions": "Sin sesiones programadas con este cliente.",
+      "upcoming": "Próximas",
+      "past": "Sesiones Pasadas",
+      "markComplete": "Marcar Completa",
+      "completeAndNotes": "Completar y Añadir Notas"
+    }
+  },
+  "availability": {
+    "title": "Disponibilidad Semanal",
+    "description": "Establezca los días y horarios disponibles para sesiones.",
+    "addSlot": "Agregar Horario",
+    "noSlots": "Sin horarios establecidos.",
+    "noSlotsDesc": "Agregue sus horarios disponibles para que los clientes puedan solicitar sesiones.",
+    "day": "Día",
+    "startTime": "Hora de Inicio",
+    "endTime": "Hora de Fin",
+    "active": "Activo",
+    "inactive": "Inactivo",
+    "remove": "Eliminar",
+    "days": {
+      "0": "Domingo",
+      "1": "Lunes",
+      "2": "Martes",
+      "3": "Miércoles",
+      "4": "Jueves",
+      "5": "Viernes",
+      "6": "Sábado"
+    },
+    "saving": "Guardando…",
+    "saved": "Disponibilidad actualizada.",
+    "requests": {
+      "title": "Solicitudes de Sesión",
+      "noRequests": "Sin solicitudes pendientes.",
+      "from": "De {{name}}",
+      "proposed": "Propuesto: {{time}}",
+      "note": "Nota: {{note}}",
+      "confirm": "Confirmar",
+      "decline": "Rechazar",
+      "confirmed": "Confirmado",
+      "declined": "Rechazado",
+      "pending": "Pendiente"
+    }
   },
   "engagement": {
     "title": "Puntuación de Compromiso",

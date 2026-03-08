@@ -57,6 +57,7 @@ export default function Therapist() {
   const [prepClientId, setPrepClientId] = useState<string | null>(null);
   const [sessionPrep, setSessionPrep] = useState<string | null>(null);
   const [prepLoading, setPrepLoading] = useState(false);
+  const [prepGeneratedAt, setPrepGeneratedAt] = useState<Date | null>(null);
   
   // Upgrade modal state
   const [upgradeModalOpen, setUpgradeModalOpen] = useState(false);
@@ -94,7 +95,7 @@ export default function Therapist() {
     
     const { data: clientsData } = await supabase
       .from('therapist_clients')
-      .select('id, client_user_id, status, connected_at, invited_at')
+      .select('id, client_user_id, status, connected_at, invited_at, settings')
       .eq('therapist_user_id', user.id)
       .order('connected_at', { ascending: false, nullsFirst: false });
 

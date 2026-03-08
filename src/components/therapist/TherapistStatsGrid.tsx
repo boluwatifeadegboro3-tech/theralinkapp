@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { Users, Clock, Clipboard, AlertTriangle, TrendingUp } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -11,47 +12,56 @@ interface TherapistStatsGridProps {
 }
 
 export function TherapistStatsGrid({ activeClients, pendingClients, assignments }: TherapistStatsGridProps) {
+  const { t } = useTranslation('therapist');
+
   const activeAssignments = assignments.filter(a => a.status !== 'completed').length;
   const completedAssignments = assignments.filter(a => a.status === 'completed').length;
   const clientsNeedingAttention = activeClients.filter(c => c.hasRiskFlag).length;
 
-  // Clients who checked in within the last 7 days
   const recentlyActive = activeClients.filter(c =>
     c.lastCheckIn && new Date(c.lastCheckIn.created_at) >= subDays(new Date(), 7)
   ).length;
 
   const stats = [
     {
-      label: 'Active Clients',
+      label: t('stats.activeClients'),
       value: activeClients.length,
-      sub: recentlyActive > 0 ? `${recentlyActive} active this week` : 'No recent activity',
+      sub: recentlyActive > 0
+        ? t('stats.activeThisWeek', { count: recentlyActive })
+        : t('stats.noRecentActivity'),
       icon: Users,
       iconBg: 'bg-primary/10',
       iconColor: 'text-primary',
       badge: null,
     },
     {
-      label: 'Pending Invites',
+      label: t('stats.pendingInvites'),
       value: pendingClients.length,
-      sub: pendingClients.length > 0 ? 'Awaiting client acceptance' : 'No pending invites',
+      sub: pendingClients.length > 0
+        ? t('stats.awaitingAcceptance')
+        : t('stats.noPendingInvites'),
       icon: Clock,
       iconBg: 'bg-warning/10',
       iconColor: 'text-warning',
       badge: pendingClients.length > 0 ? pendingClients.length : null,
     },
     {
-      label: 'Assignments',
+      label: t('stats.assignments'),
       value: activeAssignments,
-      sub: completedAssignments > 0 ? `${completedAssignments} completed` : 'Active tasks assigned',
+      sub: completedAssignments > 0
+        ? t('stats.completedCount', { count: completedAssignments })
+        : t('stats.activeTasksAssigned'),
       icon: Clipboard,
       iconBg: 'bg-accent/10',
       iconColor: 'text-accent-foreground',
       badge: null,
     },
     {
-      label: 'Needs Attention',
+      label: t('stats.needsAttention'),
       value: clientsNeedingAttention,
-      sub: clientsNeedingAttention > 0 ? 'Risk flags detected' : 'All clients stable',
+      sub: clientsNeedingAttention > 0
+        ? t('stats.riskFlagsDetected')
+        : t('stats.allClientsStable'),
       icon: clientsNeedingAttention > 0 ? AlertTriangle : TrendingUp,
       iconBg: clientsNeedingAttention > 0 ? 'bg-destructive/10' : 'bg-green-500/10',
       iconColor: clientsNeedingAttention > 0 ? 'text-destructive' : 'text-green-600',

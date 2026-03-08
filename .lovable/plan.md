@@ -1,127 +1,115 @@
 
-## Full Analysis
+## Summary of All Changes
 
-### Scope of work — 6 distinct tasks
-
-**1. i18n: Translate remaining hardcoded English strings**
-Most therapist console components (`TherapistInsightDashboard`, `TherapistWorkspace`, `ClientCard`, `TherapistStatsGrid`, `SessionPrepTab`) use zero `useTranslation` calls — all strings are hardcoded English. The `therapist.json` translation files exist for en/es/fr/ar but have no keys for "workspace", "insights", "clientCard", "sessionPrep" sections. Dashboard check-in components also have many untranslated strings.
-
-Plan:
-- Add new keys to `en/therapist.json` for: workspace, insights, clientCard, sessionPrep sections
-- Mirror those keys in `es/therapist.json`, `fr/therapist.json`, `ar/therapist.json`
-- Wire `useTranslation('therapist')` into: `TherapistInsightDashboard`, `TherapistWorkspace`, `ClientCard`, `TherapistStatsGrid`, `SessionPrepTab`
-- Update `Therapist.tsx` tabs (currently hardcoded "Clients", "Exercises", "Insight Dashboard" etc.)
-
-**2. Therapist Availability Calendar + Client session request flow**
-No `therapist_availability` table exists. Need:
-- DB migration: `therapist_availability_slots` table (therapist_id, day_of_week, start_time, end_time, is_active)
-- DB migration: `session_requests` table (therapist_client_id, requested_at, proposed_time, status: pending/confirmed/declined, client_note)
-- New `TherapistAvailabilityManager.tsx` component in therapist workspace — a tab where therapist sets their weekly availability slots
-- On `/my-therapist` (client side): show available time slots calendar, "Request Session" button that creates a `session_requests` row
-- Therapist sees session requests in a new "Requests" area with Confirm/Decline buttons that optionally create a `therapist_client_video_sessions` row on confirm
-
-**3. Monthly Progress PDF Report in Therapist Console (Insight Dashboard)**
-The `TherapistInsightDashboard` already shows charts for the selected client but has no export. Need to:
-- Add "Generate Monthly Report" button to `TherapistInsightDashboard.tsx`
-- Create `exportClientProgressPDF.ts` utility (separate from existing workspace PDF) that generates a PDF with: mood trend chart data (tabular), avg mood/stress, check-in frequency, feeling tag summary, completed assignments count, key session themes from notes
-- This is purely client-side jsPDF, no new edge function needed
-
-**4. My Sessions — client-facing (already partially built, needs enhancements)**
-`MyTherapist.tsx` already has a Sessions tab with `useVideoSessions`. Currently missing:
-- "Request Reschedule" button on past/upcoming sessions → sends a message or creates a session_requests row
-- Clear visual distinction between upcoming (join button) vs past sessions
-- Request a new session button (links to availability calendar once implemented in #2)
-
-**5. Custom client name editable by therapist**
-Currently `settings` JSONB in `therapist_clients` stores workspace data (goals, milestones, observations). We can store `custom_label` there too — no migration needed.
-- Add an inline edit field on `ClientCard.tsx` (pencil icon next to the name) that saves `settings.custom_label` to the `therapist_clients.settings` JSONB
-- In `Therapist.tsx` `fetchData`, read `settings.custom_label` from the `therapist_clients` row and use it as the display name override (takes priority over `profile.nickname`)
-- Need to fetch `settings` in the main client query
-
-**6. Improve AI Session Prep**
-The edge function already uses Gemini 2.5 Flash and sends a well-structured prompt. The parsing in `SessionPrepTab.tsx` handles structured output. The main improvements needed:
-- Update the AI system prompt to explicitly output JSON-structured sections (less ambiguous parsing)
-- Add a "Copy Summary" button and "Save to Notes" button that inserts the prep into a new session note
-- Add `lastGeneratedAt` timestamp display so therapists know when prep was last generated
-- In `SessionPrepTab.tsx`: Add a "Refresh" icon button to regenerate; show client name prominently in the header of the generated card
+There are 4 distinct areas to address:
 
 ---
 
-## Files to Change
+### 1 — Get Started: Replace with Welcome Popup → Feature Explorer
+
+**Current behaviour**: `GettingStartedChecklist` auto-slides in after 3s as a drawer. When items are clicked, users go directly to individual routes.
+
+**Requested behaviour**:
+- On first visit, show a **welcome popup/modal** (not the bottom drawer).
+- The popup has a CTA "Explore Features" that navigates to `/guide` (AppGuide page).
+- The floating "Get Started" pill (collapsed state) also navigates to `/guide` when clicked — not opens the drawer.
+- The checklist drawer is removed (the `/guide` page IS the checklist/explorer).
+
+**Changes**:
+- **`GettingStartedChecklist.tsx`**: Replace drawer with a centred welcome modal that auto-shows after 2s. It says "Welcome to Theralink 👋" with a short blurb and a single "Explore Features →" button that goes to `/guide`. Dismissable with X. Stored in localStorage so it shows once.
+- The floating pill (if dismissed the modal but not "explored") still shows and navigates to `/guide` on click.
+
+---
+
+### 2 — AppGuide `/guide` page: Rename + Add All Features
+
+**Current**: Title is "I'm Feeling..." and content is feeling-based pathways + basic feature cards.
+
+**Requested**: 
+- Rename the section from "What do you need right now?" / "I'm Feeling..." to something like **"Explore Theralink"** or **"Everything Available to You"** — making it clear this is a feature discovery page.
+- Add ALL app features as clickable cards:
+  - Daily Check-In → `/check-in`
+  - AI Support Chat (Thera) → `/support-chat`
+  - Skill Library → `/skill-library`
+  - Guided Tracks → `/tracks`
+  - Peer Circles → `/circles`
+  - Emergency Calm → `/emergency-calm`
+  - Journal → `/journal`
+  - My Progress → `/activity`
+  - Reflections → `/reflections`
+  - Find a Therapist → `/therapists`
+  - Stability Sprint → `/stability-sprint`
+  - Get Help Resources → `/get-help`
+  - Feeling Pathways (keep but rename section to "Not sure where to start? Go by how you feel")
+- Each card shows: icon, title, 1-line description, and navigates on click — all working.
+
+---
+
+### 3 — Fix AppTour freeze (third image)
+
+**Issue**: The tour tooltip appears but the page freezes/becomes unresponsive. Looking at `AppTour.tsx`, the overlay uses `pointerEvents: 'auto'` on the whole fixed overlay, which **blocks all scroll and interaction on the page** — including the dashboard's own scroll container. The clipPath cutout only visually shows the element but the pointer event blocking covers everything.
+
+**Fix**:
+- Change the overlay backdrop `div` to `pointer-events: none` on the outer wrapper.
+- Keep `pointer-events: auto` only on the backdrop click target (which closes the tour) and the tooltip itself.
+- Or simpler: convert the tour from a page-blocking spotlight overlay to a **lightweight modal-style popup** that appears at the bottom/centre without freezing the page. Since the tour is already cancellable with X/Skip, simplifying it to a non-blocking card overlay resolves the freeze.
+
+The safest fix: set `pointer-events: none` on the outer `motion.div` wrapper, and only apply `pointer-events: auto` to the tooltip card itself. The semi-transparent backdrop stays visual-only. Clicking anywhere (including outside the tooltip) should NOT be blocked.
+
+---
+
+### 4 — Therapist Console: Major Feature Upgrade
+
+The 10 requested features map to the existing console structure plus several new tabs. Here's the mapping plan:
+
+**Existing tabs to keep/enhance**:
+- `Clients` → already exists, keep
+- `Assignments` → maps to Feature 7 (Therapist-Assigned Exercises), keep + improve label
+- `Session Prep` → maps to Feature 6, keep + enhance with the snapshot layout (key triggers, emotional spikes, suggested discussion points)
+- `Moderation`, `Verification`, `Subscription` → keep as-is
+
+**New tabs to add**:
+- **Insight Dashboard** (Feature 5) → New tab `insights` — shows emotional trend graphs (using recharts), trigger frequency, regulation tool usage per client. Uses existing `get_client_checkins_for_therapist` RPC.
+- **Workspace** (Feature 10) → New tab `workspace` — private session notes, treatment goals, therapy milestones, client progress observations. Uses existing `SessionNotesEditor`/`SessionNotesHistory`.
+- **Crisis Alerts** (Feature 9) → Already partially exists via `risk_flags`. Add a dedicated `crisis` section within the Clients tab (high-risk clients at the top) and surface it in the stats grid. The `RiskFlagClientCard` already exists for this.
+
+**Features 1–4 and 8 (client-side features)**: These are features the CLIENT uses (emotional check-in, spiral tracking, regulation toolkit, journal, pattern engine). They already exist in the app as:
+- Feature 1 → `/check-in` (existing)
+- Feature 2 → Spiral sessions (existing)
+- Feature 3 → `/emergency-calm` + `/skill-library` (existing)
+- Feature 4 → `/journal` + `/reflections` (existing)
+- Feature 8 → `My Progress` / Activity page (existing)
+
+The therapist console already SHOWS the output of these (check-in data, mood trends, risk flags). So for the therapist side, what's new is:
+
+**Therapist Console Tab Changes**:
+
+| New Tab | Content |
+|---|---|
+| **Insight Dashboard** | Per-client mood trend charts + trigger frequency (recharts), weekly summaries |
+| **Workspace** | Private session notes (SessionNotesEditor) + treatment goals + therapy milestones per client |
+
+**Improved existing tabs**:
+- **Session Prep** — Add "Session Snapshot" cards: weekly emotional overview, key triggers, major spikes, regulation attempts, reflection highlights, suggested discussion points (the AI can generate these)
+- **Assignments** — Relabel to "Exercises & Assignments", add exercise scheduling, client response review
+
+**Updated tab list**:
+```
+Clients | Exercises | Insight Dashboard | Session Prep | Workspace | Moderation | Verification | Subscription
+```
+
+**New components to create**:
+- `TherapistInsightDashboard.tsx` — recharts mood trend per client, trigger frequency bar chart, regulation tool usage
+- `TherapistWorkspace.tsx` — wraps SessionNotesEditor + SessionNotesHistory + a simple treatment goals tracker (goals stored in `therapist_clients.settings` JSONB, no new table needed)
+
+### Files Changed
 
 | File | Change |
 |---|---|
-| DB migration | `therapist_availability_slots` + `session_requests` tables |
-| `src/i18n/locales/en/therapist.json` | Add workspace, insights, clientCard, sessionPrep keys |
-| `src/i18n/locales/es/therapist.json` | Mirror in Spanish |
-| `src/i18n/locales/fr/therapist.json` | Mirror in French |
-| `src/i18n/locales/ar/therapist.json` | Mirror in Arabic |
-| `src/components/therapist/TherapistInsightDashboard.tsx` | i18n + "Generate Monthly Report" button |
-| `src/components/therapist/TherapistWorkspace.tsx` | i18n + read custom_label |
-| `src/components/therapist/ClientCard.tsx` | i18n + inline name editing (pencil icon) |
-| `src/components/therapist/TherapistStatsGrid.tsx` | i18n |
-| `src/components/therapist/SessionPrepTab.tsx` | i18n + "Save to Notes" + "Copy" + refresh button + last generated timestamp |
-| `src/lib/exportClientProgressPDF.ts` (NEW) | Monthly client progress PDF utility |
-| `src/components/therapist/TherapistAvailabilityManager.tsx` (NEW) | Therapist sets weekly availability slots |
-| `src/pages/Therapist.tsx` | i18n on tabs + custom_label in fetchData + include settings in query |
-| `src/pages/MyTherapist.tsx` | Availability calendar / session request flow |
-
----
-
-## Key Technical Details
-
-**Custom label storage** — no migration needed:
-```ts
-// In fetchData query — add settings to select:
-.select('id, client_user_id, status, connected_at, invited_at, settings')
-
-// Extract custom label:
-const customLabel = (client.settings as any)?.custom_label || null;
-const displayName = customLabel || profileData?.[0]?.nickname || fallbackName;
-```
-
-**Inline name edit in ClientCard** — adds a `Pencil` icon that toggles an inline `<Input>`:
-```tsx
-// On save → supabase.from('therapist_clients').update({ settings: { ...existingSettings, custom_label: newName } })
-```
-
-**Availability tables (migration)**:
-```sql
-CREATE TABLE public.therapist_availability_slots (
-  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  therapist_id uuid NOT NULL,
-  day_of_week integer NOT NULL, -- 0=Sun ... 6=Sat
-  start_time time NOT NULL,
-  end_time time NOT NULL,
-  is_active boolean DEFAULT true,
-  created_at timestamptz DEFAULT now()
-);
-
-CREATE TABLE public.session_requests (
-  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  therapist_client_id uuid NOT NULL REFERENCES therapist_clients(id) ON DELETE CASCADE,
-  requested_by uuid NOT NULL,
-  proposed_time timestamptz NOT NULL,
-  status text NOT NULL DEFAULT 'pending',
-  client_note text,
-  therapist_note text,
-  created_at timestamptz DEFAULT now()
-);
--- RLS: therapist can see requests for their clients; client can see their own
-```
-
-**Monthly Report PDF** — extends existing jsPDF pattern:
-```ts
-// exportClientProgressPDF(options) generates:
-// - Header: client name + report period  
-// - Mood trend table (date | mood | stress | tags)
-// - Summary stats (avg mood, avg stress, check-in frequency)
-// - Top 5 feeling tags with counts
-// - Completed assignments list
-// - All saved to file: theralink-progress-{client}-{month}.pdf
-```
-
-**Session Prep improvements**:
-- `onSaveToNotes(summary)` callback from `SessionPrepTab` → parent calls `supabase.from('therapist_session_notes').insert({ ... content: summary, note_type: 'session_prep' })`
-- `generatedAt` state tracks timestamp, displayed as "Generated just now" / "Generated 5 min ago"
-- Refresh icon re-calls `onGenerate()` when prep already exists
+| `src/components/onboarding/GettingStartedChecklist.tsx` | Replace drawer with welcome modal → navigate to /guide |
+| `src/pages/AppGuide.tsx` | Rename sections, add all feature cards |
+| `src/components/onboarding/AppTour.tsx` | Fix pointer-events freeze |
+| `src/pages/Therapist.tsx` | Add new tabs: Insight Dashboard + Workspace |
+| `src/components/therapist/TherapistInsightDashboard.tsx` | New: per-client charts + summaries |
+| `src/components/therapist/TherapistWorkspace.tsx` | New: session notes + treatment goals |
+| `src/components/therapist/index.ts` | Export new components |

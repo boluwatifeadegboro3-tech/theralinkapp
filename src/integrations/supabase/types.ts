@@ -1881,6 +1881,50 @@ export type Database = {
           },
         ]
       }
+      session_requests: {
+        Row: {
+          client_note: string | null
+          created_at: string | null
+          id: string
+          proposed_time: string
+          requested_by: string
+          status: string
+          therapist_client_id: string
+          therapist_note: string | null
+          updated_at: string | null
+        }
+        Insert: {
+          client_note?: string | null
+          created_at?: string | null
+          id?: string
+          proposed_time: string
+          requested_by: string
+          status?: string
+          therapist_client_id: string
+          therapist_note?: string | null
+          updated_at?: string | null
+        }
+        Update: {
+          client_note?: string | null
+          created_at?: string | null
+          id?: string
+          proposed_time?: string
+          requested_by?: string
+          status?: string
+          therapist_client_id?: string
+          therapist_note?: string | null
+          updated_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "session_requests_therapist_client_id_fkey"
+            columns: ["therapist_client_id"]
+            isOneToOne: false
+            referencedRelation: "therapist_clients"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       skill_confidence_ratings: {
         Row: {
           confidence_level: number
@@ -2383,6 +2427,36 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      therapist_availability_slots: {
+        Row: {
+          created_at: string | null
+          day_of_week: number
+          end_time: string
+          id: string
+          is_active: boolean | null
+          start_time: string
+          therapist_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          day_of_week: number
+          end_time: string
+          id?: string
+          is_active?: boolean | null
+          start_time: string
+          therapist_id: string
+        }
+        Update: {
+          created_at?: string | null
+          day_of_week?: number
+          end_time?: string
+          id?: string
+          is_active?: boolean | null
+          start_time?: string
+          therapist_id?: string
+        }
+        Relationships: []
       }
       therapist_client_messages: {
         Row: {

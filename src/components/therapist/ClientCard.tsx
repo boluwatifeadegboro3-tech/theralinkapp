@@ -1,9 +1,11 @@
 import { memo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
-import { TrendingUp, TrendingDown, Minus, Brain, MessageCircle, Video, ChevronRight, MoreVertical, UserX } from 'lucide-react';
+import { TrendingUp, TrendingDown, Minus, Brain, MessageCircle, Video, ChevronRight, MoreVertical, UserX, Pencil, Check, X } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import { Input } from '@/components/ui/input';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -21,7 +23,8 @@ import {
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
 import { formatDistanceToNow } from 'date-fns';
-import { subDays } from 'date-fns';
+import { supabase } from '@/integrations/supabase/client';
+import { useToast } from '@/hooks/use-toast';
 import type { Client } from './types';
 
 interface ClientCardProps {
@@ -30,14 +33,22 @@ interface ClientCardProps {
   onVideo: (client: { therapistClientId: string; name: string }) => void;
   onGeneratePrep: (clientId: string) => void;
   onRemoveClient?: (clientUserId: string) => void;
+  onNameChange?: (clientUserId: string, newName: string) => void;
 }
 
-export const ClientCard = memo(function ClientCard({ client, onChat, onVideo, onGeneratePrep, onRemoveClient }: ClientCardProps) {
+export const ClientCard = memo(function ClientCard({
+  client, onChat, onVideo, onGeneratePrep, onRemoveClient, onNameChange
+}: ClientCardProps) {
+  const { t } = useTranslation('therapist');
+  const { toast } = useToast();
   const [removeDialogOpen, setRemoveDialogOpen] = useState(false);
+  const [editingName, setEditingName] = useState(false);
+  const [nameInput, setNameInput] = useState('');
+  const [savingName, setSavingName] = useState(false);
+
   const clientName = client.profile.nickname || 'Client';
   const therapistClientId = client.therapistClientId || client.id;
 
-  // Mood colour dot — uses semantic tokens where possible
   const moodDotClass = !client.lastCheckIn
     ? 'bg-muted'
     : client.lastCheckIn.mood_int >= 7
@@ -46,13 +57,49 @@ export const ClientCard = memo(function ClientCard({ client, onChat, onVideo, on
     ? 'bg-[hsl(var(--warning,38_92%_50%))]'
     : 'bg-destructive';
 
-  // Relative last check-in
   const lastCheckInRelative = client.lastCheckIn
     ? formatDistanceToNow(new Date(client.lastCheckIn.created_at), { addSuffix: true })
     : null;
 
-  // Weekly check-in count (last 7 days) — derived from pendingAssignments as proxy if unavailable
   const hasHighRisk = client.hasRiskFlag;
+
+  const startEditing = () => {
+    setNameInput(clientName);
+    setEditingName(true);
+  };
+
+  const cancelEditing = () => {
+    setEditingName(false);
+    setNameInput('');
+  };
+
+  const saveName = async () => {
+    const trimmed = nameInput.trim();
+    if (!trimmed) return;
+    setSavingName(true);
+    try {
+      // Read current settings first to merge
+      const { data: current } = await supabase
+        .from('therapist_clients')
+        .select('settings')
+        .eq('id', therapistClientId)
+        .single();
+      const existingSettings = (current?.settings && typeof current.settings === 'object' && !Array.isArray(current.settings))
+        ? (current.settings as Record<string, unknown>)
+        : {};
+      await supabase
+        .from('therapist_clients')
+        .update({ settings: { ...existingSettings, custom_label: trimmed } as any })
+        .eq('id', therapistClientId);
+      onNameChange?.(client.client_user_id, trimmed);
+      toast({ title: t('clients.saveName'), description: trimmed });
+    } catch {
+      toast({ title: 'Error', description: 'Could not save name.', variant: 'destructive' });
+    } finally {
+      setSavingName(false);
+      setEditingName(false);
+    }
+  };
 
   return (
     <>
@@ -71,17 +118,63 @@ export const ClientCard = memo(function ClientCard({ client, onChat, onVideo, on
               </div>
 
               <div className="min-w-0">
-                <div className="flex items-center gap-2 flex-wrap">
-                  <p className="font-medium truncate">{clientName}</p>
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  {editingName ? (
+                    <div className="flex items-center gap-1">
+                      <Input
+                        value={nameInput}
+                        onChange={(e) => setNameInput(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter') saveName();
+                          if (e.key === 'Escape') cancelEditing();
+                        }}
+                        className="h-7 text-sm w-36 px-2"
+                        autoFocus
+                        placeholder={t('clients.customNamePlaceholder')}
+                      />
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="h-6 w-6 text-primary"
+                        onClick={saveName}
+                        disabled={savingName}
+                        title={t('clients.saveName')}
+                      >
+                        <Check className="h-3.5 w-3.5" />
+                      </Button>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="h-6 w-6 text-muted-foreground"
+                        onClick={cancelEditing}
+                        title={t('clients.cancel')}
+                      >
+                        <X className="h-3.5 w-3.5" />
+                      </Button>
+                    </div>
+                  ) : (
+                    <>
+                      <p className="font-medium truncate">{clientName}</p>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="h-5 w-5 text-muted-foreground hover:text-foreground opacity-0 group-hover:opacity-100 transition-opacity"
+                        onClick={startEditing}
+                        title={t('clients.editName')}
+                      >
+                        <Pencil className="h-3 w-3" />
+                      </Button>
+                    </>
+                  )}
                   {hasHighRisk && (
-                    <Badge variant="destructive" className="text-[10px] px-1.5 py-0 shrink-0">Risk</Badge>
+                    <Badge variant="destructive" className="text-[10px] px-1.5 py-0 shrink-0">{t('clients.riskFlag')}</Badge>
                   )}
                 </div>
                 <div className="flex items-center flex-wrap gap-x-3 gap-y-0.5 text-xs text-muted-foreground mt-0.5">
                   {client.lastCheckIn && (
                     <span className="flex items-center gap-1">
-                  {client.moodTrend === 'up' && <TrendingUp className="h-3 w-3 text-[hsl(var(--success,142_70%_45%))]" />}
-                  {client.moodTrend === 'down' && <TrendingDown className="h-3 w-3 text-destructive" />}
+                      {client.moodTrend === 'up' && <TrendingUp className="h-3 w-3 text-[hsl(var(--success,142_70%_45%))]" />}
+                      {client.moodTrend === 'down' && <TrendingDown className="h-3 w-3 text-destructive" />}
                       {client.moodTrend === 'stable' && <Minus className="h-3 w-3" />}
                       Mood {client.lastCheckIn.mood_int}/10
                     </span>
@@ -96,13 +189,13 @@ export const ClientCard = memo(function ClientCard({ client, onChat, onVideo, on
               </div>
             </div>
 
-            <div className="flex items-center gap-1.5 shrink-0">
+            <div className="flex items-center gap-1.5 shrink-0 group">
               <Button
                 variant="ghost"
                 size="icon"
                 className="h-8 w-8"
                 onClick={() => onChat({ therapistClientId, name: clientName })}
-                title="Chat"
+                title={t('clients.chat')}
               >
                 <MessageCircle className="h-4 w-4" />
               </Button>
@@ -111,7 +204,7 @@ export const ClientCard = memo(function ClientCard({ client, onChat, onVideo, on
                 size="icon"
                 className="h-8 w-8"
                 onClick={() => onVideo({ therapistClientId, name: clientName })}
-                title="Schedule Video"
+                title={t('clients.scheduleVideo')}
               >
                 <Video className="h-4 w-4" />
               </Button>
@@ -122,11 +215,20 @@ export const ClientCard = memo(function ClientCard({ client, onChat, onVideo, on
                 onClick={() => onGeneratePrep(client.client_user_id)}
               >
                 <Brain className="h-3.5 w-3.5 mr-1" />
-                Prep
+                {t('clients.prep')}
+              </Button>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="h-8 w-8 text-muted-foreground"
+                onClick={startEditing}
+                title={t('clients.editName')}
+              >
+                <Pencil className="h-3.5 w-3.5" />
               </Button>
               <Link to={`/therapist/client/${client.client_user_id}`}>
                 <Button variant="outline" size="sm" className="h-8">
-                  View
+                  {t('clients.view')}
                   <ChevronRight className="h-3.5 w-3.5 ml-1" />
                 </Button>
               </Link>
@@ -143,7 +245,7 @@ export const ClientCard = memo(function ClientCard({ client, onChat, onVideo, on
                       onClick={() => setRemoveDialogOpen(true)}
                     >
                       <UserX className="h-4 w-4 mr-2" />
-                      Remove Client
+                      {t('clients.removeClient')}
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
@@ -156,14 +258,13 @@ export const ClientCard = memo(function ClientCard({ client, onChat, onVideo, on
       <AlertDialog open={removeDialogOpen} onOpenChange={setRemoveDialogOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Remove Client?</AlertDialogTitle>
+            <AlertDialogTitle>{t('clients.removeConfirmTitle')}</AlertDialogTitle>
             <AlertDialogDescription>
-              Are you sure you want to remove {clientName} from your client list? 
-              They will no longer be able to communicate with you through the platform.
+              {t('clients.removeConfirmDesc', { name: clientName })}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>{t('clients.cancel')}</AlertDialogCancel>
             <AlertDialogAction
               onClick={() => {
                 onRemoveClient?.(client.client_user_id);
@@ -171,7 +272,7 @@ export const ClientCard = memo(function ClientCard({ client, onChat, onVideo, on
               }}
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
             >
-              Remove Client
+              {t('clients.removeClient')}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
