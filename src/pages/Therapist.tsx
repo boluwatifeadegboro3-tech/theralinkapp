@@ -24,6 +24,7 @@ import {
   VerificationStatus,
   TherapistInsightDashboard,
   TherapistWorkspace,
+  TherapistOnboardingTour,
 } from '@/components/therapist';
 import { TherapistFeatureGate } from '@/components/therapist/TherapistFeatureGate';
 import type { Client, Assignment, Track, Skill } from '@/components/therapist';
