@@ -388,6 +388,7 @@ export default function Therapist() {
 
           <TabsContent value="clients" className="space-y-4">
             <ClientsTab
+              onRefresh={fetchData}
               activeClients={activeClients}
               pendingClients={pendingClients}
               onInviteClick={() => setInviteOpen(true)}
