@@ -64,7 +64,14 @@
     "filtered": "Filtré",
     "noSearchResults": "Aucun client ne correspond à votre recherche ou filtre.",
     "noClientsHint": "Invitez votre premier client pour commencer avec le portail.",
-    "checkedIn": "Check-in {{time}}"
+    "checkedIn": "Check-in {{time}}",
+    "quickNote": "Note Rapide",
+    "quickNoteSave": "Enregistrer la Note",
+    "quickNoteSaved": "Note enregistrée",
+    "quickNotePlaceholder": "Notez une observation rapide…",
+    "quickNoteTypeFollowUp": "Suivi",
+    "quickNoteTypeObservation": "Observation",
+    "quickNoteTypeCheckIn": "Check-in"
   },
   "clientDetail": {
     "openWorkspace": "Espace de Travail"
