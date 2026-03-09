@@ -98,18 +98,6 @@ export default function Onboarding() {
   const canProceedStep3 = selectedGoals.length > 0;
   const canProceedStep5 = consent1 && consent2 && consent3;
 
-  const handleResendEmail = async () => {
-    if (!user?.email) return;
-    setResendingEmail(true);
-    try {
-      await supabase.auth.resend({ type: 'signup', email: user.email });
-      toast({ title: 'Email sent', description: 'Check your inbox for the verification link.' });
-    } catch {
-      toast({ title: 'Could not resend', description: 'Please try again in a moment.', variant: 'destructive' });
-    } finally {
-      setResendingEmail(false);
-    }
-  };
 
   const fireConfetti = () => {
     const end = Date.now() + 2200;
