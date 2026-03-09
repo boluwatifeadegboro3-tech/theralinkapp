@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import confetti from 'canvas-confetti';
 import {
   CheckCircle2, Globe, Shield, ArrowRight, ArrowLeft,
-  ChevronsUpDown, Check, Lock, Mail, X, Heart, ShieldCheck,
+  ChevronsUpDown, Check, Lock, Heart, ShieldCheck,
   Users, Sparkles
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
