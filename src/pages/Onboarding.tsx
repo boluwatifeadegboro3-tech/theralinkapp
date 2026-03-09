@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import confetti from 'canvas-confetti';
 import {
   CheckCircle2, Globe, Shield, ArrowRight, ArrowLeft,
-  ChevronsUpDown, Check, Lock, Mail, X, Heart, ShieldCheck,
+  ChevronsUpDown, Check, Lock, Heart, ShieldCheck,
   Users, Sparkles
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -65,8 +65,6 @@ export default function Onboarding() {
   const [consent2, setConsent2] = useState(false);
   const [consent3, setConsent3] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [emailBannerDismissed, setEmailBannerDismissed] = useState(false);
-  const [resendingEmail, setResendingEmail] = useState(false);
 
   const { user, profile, refreshProfile, loading: authLoading } = useAuth();
   const navigate = useNavigate();
@@ -100,18 +98,6 @@ export default function Onboarding() {
   const canProceedStep3 = selectedGoals.length > 0;
   const canProceedStep5 = consent1 && consent2 && consent3;
 
-  const handleResendEmail = async () => {
-    if (!user?.email) return;
-    setResendingEmail(true);
-    try {
-      await supabase.auth.resend({ type: 'signup', email: user.email });
-      toast({ title: 'Email sent', description: 'Check your inbox for the verification link.' });
-    } catch {
-      toast({ title: 'Could not resend', description: 'Please try again in a moment.', variant: 'destructive' });
-    } finally {
-      setResendingEmail(false);
-    }
-  };
 
   const fireConfetti = () => {
     const end = Date.now() + 2200;
@@ -210,25 +196,6 @@ export default function Onboarding() {
           </div>
         )}
 
-        {/* Email verification banner */}
-        {showProgress && !emailBannerDismissed && (
-          <div className="flex items-center gap-3 bg-primary/5 border border-primary/20 rounded-xl px-4 py-3 mb-6 text-sm">
-            <Mail className="h-4 w-4 text-primary shrink-0" />
-            <span className="text-muted-foreground flex-1">
-              <span className="font-medium text-foreground">Check your inbox</span> — verify your email to secure your account.{' '}
-              <button
-                onClick={handleResendEmail}
-                disabled={resendingEmail}
-                className="text-primary hover:underline disabled:opacity-50 font-medium"
-              >
-                {resendingEmail ? 'Sending…' : 'Resend'}
-              </button>
-            </span>
-            <button onClick={() => setEmailBannerDismissed(true)} className="text-muted-foreground hover:text-foreground">
-              <X className="h-3.5 w-3.5" />
-            </button>
-          </div>
-        )}
 
         <AnimatePresence mode="wait">
           {/* ─── Step 0: Welcome ─── */}
