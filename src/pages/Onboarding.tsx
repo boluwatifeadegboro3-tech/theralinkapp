@@ -65,8 +65,6 @@ export default function Onboarding() {
   const [consent2, setConsent2] = useState(false);
   const [consent3, setConsent3] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [emailBannerDismissed, setEmailBannerDismissed] = useState(false);
-  const [resendingEmail, setResendingEmail] = useState(false);
 
   const { user, profile, refreshProfile, loading: authLoading } = useAuth();
   const navigate = useNavigate();
