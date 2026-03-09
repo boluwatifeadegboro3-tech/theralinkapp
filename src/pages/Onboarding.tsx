@@ -196,25 +196,6 @@ export default function Onboarding() {
           </div>
         )}
 
-        {/* Email verification banner */}
-        {showProgress && !emailBannerDismissed && (
-          <div className="flex items-center gap-3 bg-primary/5 border border-primary/20 rounded-xl px-4 py-3 mb-6 text-sm">
-            <Mail className="h-4 w-4 text-primary shrink-0" />
-            <span className="text-muted-foreground flex-1">
-              <span className="font-medium text-foreground">Check your inbox</span> — verify your email to secure your account.{' '}
-              <button
-                onClick={handleResendEmail}
-                disabled={resendingEmail}
-                className="text-primary hover:underline disabled:opacity-50 font-medium"
-              >
-                {resendingEmail ? 'Sending…' : 'Resend'}
-              </button>
-            </span>
-            <button onClick={() => setEmailBannerDismissed(true)} className="text-muted-foreground hover:text-foreground">
-              <X className="h-3.5 w-3.5" />
-            </button>
-          </div>
-        )}
 
         <AnimatePresence mode="wait">
           {/* ─── Step 0: Welcome ─── */}
