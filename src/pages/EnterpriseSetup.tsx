@@ -37,7 +37,7 @@ const PER_SEAT_RATE = 5.5; // £5.50 per seat
 const calculateCustomPrice = (seats: number) => Math.ceil(seats * PER_SEAT_RATE);
 
 export default function EnterpriseSetup() {
-  const { user, loading: authLoading } = useAuth();
+  const { user, loading: authLoading, refreshProfile } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
   const [searchParams] = useSearchParams();
@@ -342,6 +342,9 @@ export default function EnterpriseSetup() {
         title: 'Welcome!',
         description: 'You have joined the organization.',
       });
+
+      // Refresh profile so subscription-context picks up the new organization_id immediately
+      await refreshProfile();
 
       navigate('/enterprise', { state: { justCreated: true } });
     } catch (error: any) {
