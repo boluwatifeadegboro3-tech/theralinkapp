@@ -343,6 +343,9 @@ export default function EnterpriseSetup() {
         description: 'You have joined the organization.',
       });
 
+      // Refresh profile so subscription-context picks up the new organization_id immediately
+      await refreshProfile();
+
       navigate('/enterprise', { state: { justCreated: true } });
     } catch (error: any) {
       toast({
