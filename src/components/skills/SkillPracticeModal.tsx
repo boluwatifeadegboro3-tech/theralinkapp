@@ -161,7 +161,7 @@ export function SkillPracticeModal({
                 {instructionSteps.map((instruction, index) => (
                   <p key={index} className="text-sm text-muted-foreground">
                     <span className="font-medium text-foreground mr-1">{index + 1}.</span>
-                    {instruction}
+                    {instruction.replace(/^\d+\.\s*/, '')}
                   </p>
                 ))}
               </div>
