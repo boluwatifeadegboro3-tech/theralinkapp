@@ -101,7 +101,13 @@ export function SubscriptionProvider({ children }: { children: ReactNode }) {
         .gt('expires_at', new Date().toISOString())
         .maybeSingle();
 
-      setIsOrgMember(!!data);
+      const orgMember = !!data;
+      setIsOrgMember(orgMember);
+
+      // If org membership is confirmed, force a subscription re-check so isPremium is updated immediately
+      if (orgMember) {
+        checkSubscription();
+      }
     };
 
     checkOrgLicense();
