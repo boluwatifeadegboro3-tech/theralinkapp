@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ChevronDown, Book, Users, Shield, Stethoscope, Building2, UserPlus, Search, Menu, Compass } from 'lucide-react';
+import { ChevronDown, Book, Users, Shield, Stethoscope, Building2, UserPlus, Search, Menu, Compass, Settings } from 'lucide-react';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { LanguageSelector } from '@/components/LanguageSelector';
 import { MessageNotificationBell } from '@/components/notifications';
@@ -122,6 +122,11 @@ export function DashboardHeader({ userRole, hasOrganization, onSignOut }: Dashbo
 
           <LanguageSelector />
           <MessageNotificationBell />
+          <Link to="/profile" aria-label="Settings">
+            <button className="flex items-center justify-center h-9 w-9 rounded-md hover:bg-accent text-foreground hover:text-primary transition-colors">
+              <Settings className="h-4 w-4" />
+            </button>
+          </Link>
         </div>
 
       </div>
