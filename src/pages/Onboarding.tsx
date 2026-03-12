@@ -205,7 +205,7 @@ export default function Onboarding() {
                 <CardContent className="pt-8 pb-8 text-center space-y-6">
                   <div className="flex justify-center">
                     <div className="w-24 h-24 rounded-t-full rounded-b-3xl bg-primary/10 flex items-center justify-center">
-                      <Heart className="h-10 w-10 text-primary" />
+                      <TheralinkLogo size="lg" />
                     </div>
                   </div>
                   <div className="space-y-2">
