@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ChevronDown, Book, Users, Shield, Stethoscope, Building2, UserPlus, Search, Menu, Compass } from 'lucide-react';
+import { ChevronDown, Book, Users, Shield, Stethoscope, Building2, UserPlus, Search, Menu, Compass, Settings } from 'lucide-react';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { LanguageSelector } from '@/components/LanguageSelector';
 import { MessageNotificationBell } from '@/components/notifications';
