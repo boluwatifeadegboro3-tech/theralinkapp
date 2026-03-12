@@ -122,6 +122,11 @@ export function DashboardHeader({ userRole, hasOrganization, onSignOut }: Dashbo
 
           <LanguageSelector />
           <MessageNotificationBell />
+          <Link to="/profile" aria-label="Settings">
+            <button className="flex items-center justify-center h-9 w-9 rounded-md hover:bg-accent text-foreground hover:text-primary transition-colors">
+              <Settings className="h-4 w-4" />
+            </button>
+          </Link>
         </div>
 
       </div>
