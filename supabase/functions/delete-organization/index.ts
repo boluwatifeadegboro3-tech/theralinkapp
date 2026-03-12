@@ -57,28 +57,18 @@ Deno.serve(async (req) => {
       })
     }
 
-    // Get all member user_ids to clear their org reference
-    const { data: members } = await supabaseAdmin
-      .from('organization_members')
-      .select('user_id')
+    // Step 1: Clear profiles.organization_id FIRST (before any deletes)
+    // This prevents the FK constraint violation when deleting the org
+    await supabaseAdmin
+      .from('profiles')
+      .update({ organization_id: null })
       .eq('organization_id', organization_id)
 
-    // Delete in order: members → departments → licenses → invite codes → org
+    // Step 2: Delete in order: members → departments → licenses → invite codes → org
     await supabaseAdmin.from('organization_members').delete().eq('organization_id', organization_id)
     await supabaseAdmin.from('organization_departments').delete().eq('organization_id', organization_id)
     await supabaseAdmin.from('organization_licenses').delete().eq('organization_id', organization_id)
     await supabaseAdmin.from('org_invite_codes').delete().eq('organization_id', organization_id)
-
-    // Clear profiles.organization_id for all members (trigger may handle some, but be safe)
-    if (members?.length) {
-      for (const m of members) {
-        await supabaseAdmin
-          .from('profiles')
-          .update({ organization_id: null })
-          .eq('id', m.user_id)
-          .eq('organization_id', organization_id)
-      }
-    }
 
     // Delete the organization itself
     const { error: deleteError } = await supabaseAdmin
