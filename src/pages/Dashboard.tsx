@@ -141,6 +141,27 @@ export default function Dashboard() {
     }
   }, [user, profile, authLoading, navigate]);
 
+  // Fire Thera micro-moment when a streak milestone is first reached in this session
+  const streak = useMemo(() => calculateStreakWithShield(checkIns).streak, [checkIns]);
+  const firedStreakMilestone = useState<number>(0);
+  useEffect(() => {
+    if (streak === 0 || dataLoading) return;
+    if (streak >= 30 && firedStreakMilestone[0] < 30) {
+      triggerThera('streak_30');
+      firedStreakMilestone[1](30);
+    } else if (streak >= 14 && firedStreakMilestone[0] < 14) {
+      triggerThera('streak_14');
+      firedStreakMilestone[1](14);
+    } else if (streak >= 7 && firedStreakMilestone[0] < 7) {
+      triggerThera('streak_7');
+      firedStreakMilestone[1](7);
+    } else if (streak >= 3 && firedStreakMilestone[0] < 3) {
+      triggerThera('streak_3');
+      firedStreakMilestone[1](3);
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [streak, dataLoading]);
+
   // Calculate active track info for "Continue" card
   const activeTrackInfo = useMemo(() => {
     if (!activeTrackProgress) return null;
