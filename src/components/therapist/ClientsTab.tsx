@@ -143,16 +143,24 @@ export function ClientsTab({
           </Card>
         )}
 
-        {/* Clients needing attention */}
+        {/* Crisis Alerts panel */}
         {riskFlagClients.length > 0 && (
-          <div className="mb-4">
-            <h3 className="text-sm font-medium text-destructive mb-2 flex items-center gap-2">
-              <AlertTriangle className="h-4 w-4" />
-              {t('stats.needsAttention')}
-            </h3>
-            <div className="space-y-2">
+          <div className="mb-4 rounded-xl border border-destructive/40 bg-destructive/5 overflow-hidden">
+            <div className="flex items-center gap-2.5 px-4 py-3 bg-destructive/10 border-b border-destructive/20">
+              <div className="w-7 h-7 rounded-full bg-destructive/20 flex items-center justify-center shrink-0">
+                <AlertTriangle className="h-4 w-4 text-destructive" />
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="text-sm font-semibold text-destructive">Crisis Alerts</p>
+                <p className="text-xs text-destructive/70">
+                  {riskFlagClients.length} client{riskFlagClients.length > 1 ? 's' : ''} with active risk flags — review and follow up
+                </p>
+              </div>
+              <Badge variant="destructive" className="text-xs shrink-0">{riskFlagClients.length}</Badge>
+            </div>
+            <div className="divide-y divide-destructive/10">
               {riskFlagClients.map((client) => (
-                <div key={client.id} className="cursor-pointer" onClick={() => setDetailClient(client)}>
+                <div key={client.id} className="cursor-pointer hover:bg-destructive/5 transition-colors" onClick={() => setDetailClient(client)}>
                   <RiskFlagClientCard client={client} />
                 </div>
               ))}
