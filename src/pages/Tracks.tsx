@@ -24,6 +24,7 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { useAchievements } from '@/hooks/useAchievements';
 import { AchievementUnlockModal } from '@/components/achievements';
+import { useTheraMoment } from '@/components/feedback/TheraMoment';
 
 // Get the start of the current week (Monday)
 const getWeekStart = () => {
