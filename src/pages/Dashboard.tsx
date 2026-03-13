@@ -90,6 +90,34 @@ export default function Dashboard() {
     [completions]
   );
 
+  // Smart visibility: last mood/stress from most recent check-in
+  const lastMood = useMemo(() => checkIns[0]?.mood_int ?? null, [checkIns]);
+  const lastStress = useMemo(() => checkIns[0]?.stress_int ?? null, [checkIns]);
+
+  // Smart visibility: has any spiral session in last 14 days
+  const hasSpiralRecently = useMemo(() => {
+    // SpiralHistoryCard manages its own data; we use stored flag from localStorage as proxy
+    return localStorage.getItem('lastSpiralSession') !== null;
+  }, []);
+
+  // Smart visibility: has done ≥1 check-in this week
+  const hasCheckedInThisWeek = useMemo(() => {
+    const sevenDaysAgo = new Date();
+    sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
+    return checkIns.some(c => new Date(c.created_at) > sevenDaysAgo);
+  }, [checkIns]);
+
+  // Smart visibility: account age ≥ 7 days for referral banner
+  const accountOldEnoughForReferral = useMemo(() => {
+    if (!profile?.created_at) return false;
+    const createdAt = new Date(profile.created_at);
+    const daysSinceCreation = (Date.now() - createdAt.getTime()) / (1000 * 60 * 60 * 24);
+    return daysSinceCreation >= 7;
+  }, [profile?.created_at]);
+
+  // Smart visibility: has used ≥3 features (proxy: has ≥3 check-ins)
+  const hasUsedEnoughForPremiumBanner = useMemo(() => checkIns.length >= 3, [checkIns]);
+
   useEffect(() => {
     if (!authLoading && !user) {
       navigate('/auth');
