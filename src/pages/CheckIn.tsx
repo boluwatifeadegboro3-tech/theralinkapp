@@ -310,9 +310,9 @@ export default function CheckIn() {
             initial={{ scale: 0.5, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ type: 'spring', damping: 14, stiffness: 260 }}
-            className="w-16 h-16 rounded-full bg-green-500/10 flex items-center justify-center mx-auto"
+            className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto"
           >
-            <CheckCircle2 className="h-8 w-8 text-green-600" />
+            <CheckCircle2 className="h-8 w-8 text-primary" />
           </motion.div>
           <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }}>
             <h2 className="text-xl font-bold text-foreground">Check-in complete ✨</h2>
