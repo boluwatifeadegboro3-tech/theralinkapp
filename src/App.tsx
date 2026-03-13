@@ -10,6 +10,7 @@ import { ThemeProvider } from "next-themes";
 import { OfflineIndicator } from "@/components/OfflineIndicator";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { SkipLink } from "@/components/SkipLink";
+import { TheraMomentProvider } from "@/components/feedback/TheraMoment";
 
 
 // Lazy load pages for code splitting - reduces initial bundle size
@@ -61,15 +62,17 @@ const PageLoader = () => (
 const RootLayout = () => (
   <AuthProvider>
     <SubscriptionProvider>
-      <TooltipProvider>
-        <SkipLink />
-        <Toaster />
-        <Sonner />
-        <OfflineIndicator />
-        <Suspense fallback={<PageLoader />}>
-          <Outlet />
-        </Suspense>
-      </TooltipProvider>
+      <TheraMomentProvider>
+        <TooltipProvider>
+          <SkipLink />
+          <Toaster />
+          <Sonner />
+          <OfflineIndicator />
+          <Suspense fallback={<PageLoader />}>
+            <Outlet />
+          </Suspense>
+        </TooltipProvider>
+      </TheraMomentProvider>
     </SubscriptionProvider>
   </AuthProvider>
 );

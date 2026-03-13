@@ -19,6 +19,7 @@ import { useAchievements } from '@/hooks/useAchievements';
 import { AchievementUnlockModal } from '@/components/achievements';
 import { useTranslation } from 'react-i18next';
 import { JournalPrompts } from '@/components/journal/JournalPrompts';
+import { useTheraMoment } from '@/components/feedback/TheraMoment';
 
 const CRISIS_KEYWORDS = ['self-harm', 'suicide', 'kill myself', 'end it', "can't go on", 'want to die', 'hurt myself'];
 
@@ -63,6 +64,7 @@ export default function CheckIn() {
   const { toast } = useToast();
   const { track } = useAnalytics();
   const { checkAndUnlockAchievements, newlyUnlocked, dismissNewlyUnlocked } = useAchievements();
+  const { trigger: triggerThera } = useTheraMoment();
 
   // Time-based greeting and prompt
   const getTimeContext = () => {
@@ -213,6 +215,17 @@ export default function CheckIn() {
         eveningCheckin: isEveningCheckin,
       });
 
+      // Fire Thera micro-moment
+      if (isFirstCheckIn) {
+        triggerThera('first_checkin');
+      } else if (hasCrisisKeywords || hasLowMood) {
+        triggerThera('low_mood_checkin');
+      } else if (hasHighStress) {
+        triggerThera('high_stress_checkin');
+      } else {
+        triggerThera('good_checkin');
+      }
+
       // Tier 2: True crisis (keywords detected) - create risk flag
       if (hasCrisisKeywords) {
         let reason = [];
@@ -238,10 +251,6 @@ export default function CheckIn() {
       // Normal completion
       else {
         setCompleted(true);
-        toast({
-          title: t('dashboard:checkIn.toastComplete'),
-          description: t('dashboard:checkIn.toastCompleteDesc'),
-        });
       }
     } catch (error: any) {
       toast({

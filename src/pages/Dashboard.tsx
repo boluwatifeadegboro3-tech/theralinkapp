@@ -33,6 +33,7 @@ import {
   MoodGoalTracker,
   MoodGoalReflection,
 } from '@/components/dashboard';
+import { TodayFocusCard } from '@/components/dashboard/TodayFocusCard';
 import { StabilitySprintBanner } from '@/components/sprint/StabilitySprintBanner';
 import { AppTour } from '@/components/onboarding/AppTour';
 import { GettingStartedChecklist } from '@/components/onboarding/GettingStartedChecklist';
@@ -88,6 +89,34 @@ export default function Dashboard() {
     () => calculateWeeklyModuleStats(completions),
     [completions]
   );
+
+  // Smart visibility: last mood/stress from most recent check-in
+  const lastMood = useMemo(() => checkIns[0]?.mood_int ?? null, [checkIns]);
+  const lastStress = useMemo(() => checkIns[0]?.stress_int ?? null, [checkIns]);
+
+  // Smart visibility: has any spiral session in last 14 days
+  const hasSpiralRecently = useMemo(() => {
+    // SpiralHistoryCard manages its own data; we use stored flag from localStorage as proxy
+    return localStorage.getItem('lastSpiralSession') !== null;
+  }, []);
+
+  // Smart visibility: has done ≥1 check-in this week
+  const hasCheckedInThisWeek = useMemo(() => {
+    const sevenDaysAgo = new Date();
+    sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
+    return checkIns.some(c => new Date(c.created_at) > sevenDaysAgo);
+  }, [checkIns]);
+
+  // Smart visibility: account age ≥ 7 days for referral banner
+  const accountOldEnoughForReferral = useMemo(() => {
+    if (!profile?.created_at) return false;
+    const createdAt = new Date(profile.created_at);
+    const daysSinceCreation = (Date.now() - createdAt.getTime()) / (1000 * 60 * 60 * 24);
+    return daysSinceCreation >= 7;
+  }, [profile?.created_at]);
+
+  // Smart visibility: has used ≥3 features (proxy: has ≥3 check-ins)
+  const hasUsedEnoughForPremiumBanner = useMemo(() => checkIns.length >= 3, [checkIns]);
 
   useEffect(() => {
     if (!authLoading && !user) {
@@ -195,7 +224,7 @@ export default function Dashboard() {
 
         <DashboardGreeting nickname={profile.nickname} todayCheckedIn={todayCheckedIn} checkIns={checkIns} />
 
-        {/* Streak Counter */}
+        {/* Streak Counter — inline, subtle */}
         {(() => {
           const streak = calculateStreak(checkIns);
           const milestone = getStreakMilestone(streak);
@@ -210,6 +239,17 @@ export default function Dashboard() {
           ) : null;
         })()}
 
+        {/* TODAY'S FOCUS — single most relevant action */}
+        {!showSkeletons && (
+          <TodayFocusCard
+            todayCheckedIn={todayCheckedIn}
+            lastMood={lastMood}
+            lastStress={lastStress}
+            activeTrackInfo={isPremium ? activeTrackInfo : null}
+            streak={calculateStreak(checkIns)}
+          />
+        )}
+
         {/* Stability Sprint - top priority banner */}
         <StabilitySprintBanner />
 
@@ -219,10 +259,12 @@ export default function Dashboard() {
         {/* Spiral follow-up check */}
         <SpiralFollowUpHandler onReopenSpiral={() => setSpiralOpen(true)} />
 
-        {/* Spiral history identity card */}
-        <div className="mb-6">
-          <SpiralHistoryCard />
-        </div>
+        {/* Spiral history — only if user has had recent spiral sessions */}
+        {hasSpiralRecently && (
+          <div className="mb-6">
+            <SpiralHistoryCard />
+          </div>
+        )}
 
         {/* Daily personalized quote */}
         <div className="mb-6" id="quote">
@@ -245,20 +287,25 @@ export default function Dashboard() {
           </PremiumGate>
         </div>
 
-        {/* Weekly Challenge */}
-        <div className="mb-6">
-          <PremiumGate feature="weekly_challenges" compact>
-            <WeeklyChallengeCard />
-          </PremiumGate>
-        </div>
+        {/* Weekly Challenge — only if user has checked in this week */}
+        {hasCheckedInThisWeek && (
+          <div className="mb-6">
+            <PremiumGate feature="weekly_challenges" compact>
+              <WeeklyChallengeCard />
+            </PremiumGate>
+          </div>
+        )}
 
         {/* Welcome Back Modal */}
         <WelcomeBackModal lastCheckInDaysAgo={lastCheckInDaysAgo} todayCheckedIn={todayCheckedIn} />
 
-        <ConsistencyNudgeBanner
-          lastCheckInDaysAgo={lastCheckInDaysAgo} 
-          todayCheckedIn={todayCheckedIn} 
-        />
+        {/* Consistency nudge — only when away ≥2 days */}
+        {lastCheckInDaysAgo >= 2 && (
+          <ConsistencyNudgeBanner
+            lastCheckInDaysAgo={lastCheckInDaysAgo} 
+            todayCheckedIn={todayCheckedIn} 
+          />
+        )}
 
         {isPremium && activeTrackInfo && !hasRiskFlag && (
           <div className="mb-6">
@@ -266,13 +313,17 @@ export default function Dashboard() {
           </div>
         )}
 
-        <PremiumUpgradeBanner isPremium={isPremium} />
+        {/* Premium banner — only once user has used the app a bit */}
+        {hasUsedEnoughForPremiumBanner && <PremiumUpgradeBanner isPremium={isPremium} />}
 
         <AISupportBanner hasRiskFlag={hasRiskFlag} />
 
-        <div className="mb-6">
-          <ReferralBanner />
-        </div>
+        {/* Referral banner — only after ≥7 days on platform */}
+        {accountOldEnoughForReferral && (
+          <div className="mb-6">
+            <ReferralBanner />
+          </div>
+        )}
 
         <PageErrorBoundary><div id="quick-action-hub"><QuickActionHub /></div></PageErrorBoundary>
 
