@@ -61,6 +61,7 @@ export default function Dashboard() {
   const { isPremium } = useSubscription();
   const userContext = useUserContext();
   const navigate = useNavigate();
+  const { trigger: triggerThera } = useTheraMoment();
   const [spiralOpen, setSpiralOpen] = useState(false);
   const [reflectionOpen, setReflectionOpen] = useState(false);
   const [reflectionData, setReflectionData] = useState<{
