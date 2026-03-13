@@ -445,8 +445,11 @@ export default function TherapistClient() {
     setSessionPrep(null);
 
     try {
+      const { data: sessionData } = await supabase.auth.getSession();
+      const freshToken = sessionData?.session?.access_token;
       const { data, error } = await supabase.functions.invoke('generate-session-prep', {
         body: { clientId },
+        headers: freshToken ? { Authorization: `Bearer ${freshToken}` } : undefined,
       });
 
       if (error) throw error;
