@@ -62,15 +62,17 @@ const PageLoader = () => (
 const RootLayout = () => (
   <AuthProvider>
     <SubscriptionProvider>
-      <TooltipProvider>
-        <SkipLink />
-        <Toaster />
-        <Sonner />
-        <OfflineIndicator />
-        <Suspense fallback={<PageLoader />}>
-          <Outlet />
-        </Suspense>
-      </TooltipProvider>
+      <TheraMomentProvider>
+        <TooltipProvider>
+          <SkipLink />
+          <Toaster />
+          <Sonner />
+          <OfflineIndicator />
+          <Suspense fallback={<PageLoader />}>
+            <Outlet />
+          </Suspense>
+        </TooltipProvider>
+      </TheraMomentProvider>
     </SubscriptionProvider>
   </AuthProvider>
 );

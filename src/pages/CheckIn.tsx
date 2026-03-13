@@ -19,6 +19,7 @@ import { useAchievements } from '@/hooks/useAchievements';
 import { AchievementUnlockModal } from '@/components/achievements';
 import { useTranslation } from 'react-i18next';
 import { JournalPrompts } from '@/components/journal/JournalPrompts';
+import { useTheraMoment } from '@/components/feedback/TheraMoment';
 
 const CRISIS_KEYWORDS = ['self-harm', 'suicide', 'kill myself', 'end it', "can't go on", 'want to die', 'hurt myself'];
 
