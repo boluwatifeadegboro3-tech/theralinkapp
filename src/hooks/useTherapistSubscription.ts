@@ -30,7 +30,18 @@ export function useTherapistSubscription() {
       setLoading(true);
       setError(null);
 
-      const { data, error: fnError } = await supabase.functions.invoke('check-therapist-subscription');
+      // Get fresh session token (required for Lovable Cloud ES256 JWT validation)
+      const { data: sessionData } = await supabase.auth.getSession();
+      const freshToken = sessionData?.session?.access_token;
+      if (!freshToken) {
+        setStatus({ subscribed: false, tier: 'free', clientLimit: 3, currentClientCount: 0, subscriptionEnd: null });
+        setLoading(false);
+        return;
+      }
+
+      const { data, error: fnError } = await supabase.functions.invoke('check-therapist-subscription', {
+        headers: { Authorization: `Bearer ${freshToken}` },
+      });
 
       if (fnError) {
         throw new Error(fnError.message);
