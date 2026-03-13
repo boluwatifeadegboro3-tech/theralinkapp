@@ -77,11 +77,11 @@ Deno.serve(async (req) => {
     ] = await Promise.all([
       supabase.from('profiles').select('nickname, onboarding_goals, support_goals, coping_patterns').eq('id', clientId).single(),
       supabase.from('check_ins').select('mood_int, stress_int, feeling_tags, reflection_text, created_at').eq('user_id', clientId).order('created_at', { ascending: false }).limit(14),
-      supabase.from('therapist_assignments').select('title, status, assignment_type, created_at').eq('therapist_id', user.id).eq('client_id', clientId).order('created_at', { ascending: false }).limit(10),
+      supabase.from('therapist_assignments').select('title, status, assignment_type, created_at').eq('therapist_id', userId).eq('client_id', clientId).order('created_at', { ascending: false }).limit(10),
       supabase.from('user_track_progress').select('track_id, is_active, pacing_mode').eq('user_id', clientId),
       supabase.from('module_completions').select('module_id, completed_at').eq('user_id', clientId).order('completed_at', { ascending: false }).limit(10),
       supabase.from('risk_flags').select('reason, created_at').eq('user_id', clientId).eq('resolved', false),
-      supabase.from('therapist_session_notes' as any).select('note_type, content, session_date').eq('therapist_id', user.id).eq('client_id', clientId).order('session_date', { ascending: false }).limit(3),
+      supabase.from('therapist_session_notes' as any).select('note_type, content, session_date').eq('therapist_id', userId).eq('client_id', clientId).order('session_date', { ascending: false }).limit(3),
     ]);
 
     const profile = profileResult.data;
