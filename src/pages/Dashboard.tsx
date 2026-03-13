@@ -40,7 +40,7 @@ import { TodayFocusCard } from '@/components/dashboard/TodayFocusCard';
 import { StabilitySprintBanner } from '@/components/sprint/StabilitySprintBanner';
 import { AppTour } from '@/components/onboarding/AppTour';
 import { GettingStartedChecklist } from '@/components/onboarding/GettingStartedChecklist';
-import { WeeklyEmotionalReport } from '@/components/dashboard/WeeklyEmotionalReport';
+
 
 import { DailySkillSuggestion } from '@/components/skills';
 import { WeeklyCheckinPrompt } from '@/components/outcomes';
@@ -301,8 +301,6 @@ export default function Dashboard() {
         {/* Stability Sprint - top priority banner */}
         <StabilitySprintBanner />
 
-        {/* Weekly emotional report */}
-        <WeeklyEmotionalReport />
 
         {/* Spiral follow-up check */}
         <SpiralFollowUpHandler onReopenSpiral={() => setSpiralOpen(true)} />
