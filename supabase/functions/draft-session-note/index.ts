@@ -1,0 +1,152 @@
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+const corsHeaders = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version',
+};
+
+Deno.serve(async (req) => {
+  if (req.method === 'OPTIONS') return new Response(null, { headers: corsHeaders });
+
+  try {
+    const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
+    const supabaseKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
+    const lovableApiKey = Deno.env.get('LOVABLE_API_KEY')!;
+
+    const supabase = createClient(supabaseUrl, supabaseKey);
+
+    const fullAuthHeader = req.headers.get('Authorization');
+    if (!fullAuthHeader?.startsWith('Bearer ')) {
+      return new Response(JSON.stringify({ error: 'Unauthorized' }), {
+        status: 401, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+    const token = fullAuthHeader.replace('Bearer ', '');
+
+    const anonClient = createClient(supabaseUrl, Deno.env.get('SUPABASE_ANON_KEY')!, {
+      global: { headers: { Authorization: fullAuthHeader } },
+      auth: { persistSession: false },
+    });
+    const { data: claimsData, error: claimsError } = await anonClient.auth.getClaims(token);
+    if (claimsError || !claimsData?.claims) {
+      return new Response(JSON.stringify({ error: 'Unauthorized' }), {
+        status: 401, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+    const therapistId = claimsData.claims.sub;
+
+    const { clientId, sessionType, themes, previousNotes } = await req.json();
+
+    if (!clientId) {
+      return new Response(JSON.stringify({ error: 'clientId required' }), {
+        status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
+    // Verify therapist-client relationship
+    const { data: relationship, error: relError } = await supabase
+      .from('therapist_clients')
+      .select('id, settings')
+      .eq('therapist_user_id', therapistId)
+      .eq('client_user_id', clientId)
+      .eq('status', 'active')
+      .single();
+
+    if (relError || !relationship) {
+      return new Response(JSON.stringify({ error: 'Access denied' }), {
+        status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
+    // Fetch recent client check-ins (last 7 days)
+    const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+    const [profileRes, checkInsRes, goalsRes] = await Promise.all([
+      supabase.from('profiles').select('nickname, support_goals, coping_patterns').eq('id', clientId).single(),
+      supabase.from('check_ins').select('mood_int, stress_int, feeling_tags, reflection_text, created_at')
+        .eq('user_id', clientId).gte('created_at', sevenDaysAgo).order('created_at', { ascending: false }).limit(7),
+      supabase.from('therapist_clients').select('settings').eq('id', relationship.id).single(),
+    ]);
+
+    const profile = profileRes.data;
+    const checkIns = checkInsRes.data || [];
+    const workspaceSettings = goalsRes.data?.settings as any;
+    const treatmentGoals = workspaceSettings?.goals || [];
+
+    const clientName = (relationship.settings as any)?.custom_label || profile?.nickname || 'Client';
+    
+    const avgMood = checkIns.length > 0
+      ? (checkIns.reduce((a, c) => a + c.mood_int, 0) / checkIns.length).toFixed(1)
+      : null;
+    const avgStress = checkIns.length > 0
+      ? (checkIns.reduce((a, c) => a + c.stress_int, 0) / checkIns.length).toFixed(1)
+      : null;
+
+    const reflections = checkIns.filter(c => c.reflection_text).map(c => `"${c.reflection_text}"`);
+    const allTags = checkIns.flatMap(c => c.feeling_tags || []);
+    const tagFreq = allTags.reduce((acc: Record<string, number>, tag) => {
+      acc[tag] = (acc[tag] || 0) + 1; return acc;
+    }, {});
+    const topTags = Object.entries(tagFreq).sort((a, b) => (b[1] as number) - (a[1] as number)).slice(0, 5).map(([t]) => t);
+
+    const systemPrompt = `You are a clinical AI assistant helping a therapist draft a concise, professional session note.
+Write in third-person clinical language. Be factual, warm, and structured.
+Output a ready-to-use session note the therapist can edit, NOT a prep document.
+Format: 2-3 short paragraphs. Max 250 words. No bullet points — use flowing prose.`;
+
+    const userPrompt = `Draft a ${sessionType || 'follow-up'} session note for: ${clientName}
+
+**This week's data (${checkIns.length} check-ins):**
+${avgMood ? `- Avg mood: ${avgMood}/10, Avg stress: ${avgStress}/10` : '- No check-in data this week'}
+- Dominant feelings: ${topTags.join(', ') || 'not recorded'}
+${reflections.length > 0 ? `- Client reflections: ${reflections.slice(0, 2).join('; ')}` : ''}
+
+**Active treatment goals:**
+${treatmentGoals.filter((g: any) => !g.done).map((g: any) => `- ${g.text}`).join('\n') || '- Not specified'}
+
+**Themes from this session:** ${(themes || []).join(', ') || 'General check-in'}
+
+${previousNotes ? `**Most recent previous note summary:** ${previousNotes.slice(0, 200)}` : ''}
+
+Write the session note now:`;
+
+    const aiResponse = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${lovableApiKey}`,
+      },
+      body: JSON.stringify({
+        model: 'google/gemini-3-flash-preview',
+        messages: [
+          { role: 'system', content: systemPrompt },
+          { role: 'user', content: userPrompt },
+        ],
+        max_tokens: 500,
+        temperature: 0.7,
+      }),
+    });
+
+    if (!aiResponse.ok) {
+      const errText = await aiResponse.text();
+      console.error('AI error:', aiResponse.status, errText);
+      if (aiResponse.status === 429) {
+        return new Response(JSON.stringify({ error: 'Rate limit reached. Try again in a moment.' }), {
+          status: 429, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        });
+      }
+      throw new Error('AI request failed');
+    }
+
+    const aiData = await aiResponse.json();
+    const draft = aiData.choices?.[0]?.message?.content || '';
+
+    return new Response(JSON.stringify({ draft }), {
+      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+    });
+  } catch (error) {
+    console.error('draft-session-note error:', error);
+    return new Response(JSON.stringify({ error: 'Failed to generate draft' }), {
+      status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+    });
+  }
+});

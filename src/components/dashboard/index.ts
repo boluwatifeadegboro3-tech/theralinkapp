@@ -40,3 +40,4 @@ export { WelcomeBackModal } from './WelcomeBackModal';
 export { MoodGoalTracker } from './MoodGoalTracker';
 export { MoodGoalReflection } from './MoodGoalReflection';
 export { WeeklyChallengeCard } from './WeeklyChallengeCard';
+export { WeeklySummaryCard } from './WeeklySummaryCard';

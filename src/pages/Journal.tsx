@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowLeft, Calendar, List, Search, Filter } from 'lucide-react';
+import { ArrowLeft, Calendar, List, Search, Filter, PenLine } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -134,10 +134,20 @@ export default function Journal() {
 
       <main className="max-w-4xl mx-auto px-4 py-6 pb-24 md:pb-8">
         <div className="mb-6">
-          <h1 className="text-2xl font-semibold mb-1">Journal</h1>
-          <p className="text-muted-foreground text-sm">
-            {checkIns.length} check-ins recorded
-          </p>
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <h1 className="text-2xl font-semibold mb-1">Journal</h1>
+              <p className="text-muted-foreground text-sm">
+                {checkIns.length} check-ins recorded
+              </p>
+            </div>
+            <Button asChild className="shrink-0 gap-2">
+              <Link to="/journal/new">
+                <PenLine className="h-4 w-4" />
+                New entry
+              </Link>
+            </Button>
+          </div>
           <div className="flex gap-2 mt-3">
             <Button
               variant={viewMode === 'all' ? 'secondary' : 'ghost'}

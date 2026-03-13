@@ -136,6 +136,8 @@ export default function CheckIn() {
   const [alreadyCheckedIn, setAlreadyCheckedIn] = useState(false);
   const [checkingTodayStatus, setCheckingTodayStatus] = useState(true);
   const [isFirstCheckIn, setIsFirstCheckIn] = useState(false);
+  const [aiReflection, setAiReflection] = useState<string | null>(null);
+  const [aiReflectionLoading, setAiReflectionLoading] = useState(false);
 
   const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
@@ -248,6 +250,35 @@ export default function CheckIn() {
       else if (hasHighStress) triggerThera('high_stress_checkin');
       else triggerThera('good_checkin');
 
+      // Fire AI reflection in background (non-blocking)
+      if (!hasCrisisKeywords) {
+        setAiReflectionLoading(true);
+        const { data: { session: authSession } } = await supabase.auth.getSession();
+        if (authSession) {
+          const { data: allCI } = await supabase.from('check_ins').select('created_at').eq('user_id', user.id);
+          const streak = calculateStreak(allCI || []);
+          fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/post-checkin-reflection`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${authSession.access_token}`,
+            },
+            body: JSON.stringify({
+              mood: Math.min(10, Math.max(1, Math.round(mood))),
+              stress: Math.min(10, Math.max(1, Math.round(stress))),
+              feelingTags,
+              reflection: sanitizedReflection,
+              streak,
+              nickname: null,
+            }),
+          })
+            .then(r => r.json())
+            .then(d => { if (d.message) setAiReflection(d.message); })
+            .catch(() => {})
+            .finally(() => setAiReflectionLoading(false));
+        }
+      }
+
       if (hasCrisisKeywords) {
         const reason = [];
         if (hasLowMood) reason.push(`Low mood: ${mood}/10`);
@@ -318,17 +349,44 @@ export default function CheckIn() {
             <h2 className="text-xl font-bold text-foreground">Check-in complete ✨</h2>
             <p className="text-sm text-muted-foreground mt-1">Thanks for showing up for yourself today.</p>
           </motion.div>
+
+          {/* AI personalized reflection from Thera */}
+          {(aiReflection || aiReflectionLoading) && (
+            <motion.div
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2 }}
+              className="flex items-start gap-3 text-left p-4 rounded-2xl bg-primary/5 border border-primary/15"
+            >
+              <div className="w-8 h-8 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0">
+                <Sparkles className="h-3.5 w-3.5 text-primary" />
+              </div>
+              {aiReflectionLoading && !aiReflection ? (
+                <div className="flex items-center gap-2 py-1">
+                  <span className="text-sm text-muted-foreground italic">Thera is reflecting…</span>
+                  <span className="flex gap-1">
+                    {[0, 1, 2].map(i => (
+                      <span key={i} className="w-1.5 h-1.5 rounded-full bg-primary/40 animate-bounce" style={{ animationDelay: `${i * 0.15}s` }} />
+                    ))}
+                  </span>
+                </div>
+              ) : (
+                <p className="text-sm text-foreground leading-relaxed">{aiReflection}</p>
+              )}
+            </motion.div>
+          )}
+
           {weeklyCheckInCount > 0 && (
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }}>
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.35 }}>
               <ConsistencyNudge checkInCount={weeklyCheckInCount + 1} />
             </motion.div>
           )}
           {needsSuggestions ? (
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }} className="text-left">
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.45 }} className="text-left">
               <PostCheckinSuggestion mood={mood ?? 5} stress={stress ?? 5} feelingTags={feelingTags} onDismiss={() => navigate('/dashboard')} />
             </motion.div>
           ) : (
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }} className="flex flex-col gap-3">
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.45 }} className="flex flex-col gap-3">
               <Button variant="hero" className="w-full" asChild>
                 <Link to="/tracks">Explore tracks <ArrowRight className="h-4 w-4 ml-1" /></Link>
               </Button>

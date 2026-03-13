@@ -10,6 +10,8 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 
 import { calculateStreak, getStreakMilestone } from '@/lib/streakUtils';
+import { calculateStreakWithShield, getDaysUntilNextShield } from '@/lib/streakShield';
+import { WeeklySummaryCard } from '@/components/dashboard/WeeklySummaryCard';
 import { 
   DashboardHeader,
   DashboardGreeting,
@@ -232,20 +234,40 @@ export default function Dashboard() {
 
         <DashboardGreeting nickname={profile.nickname} todayCheckedIn={todayCheckedIn} checkIns={checkIns} />
 
-        {/* Streak Counter — inline, subtle */}
+        {/* Streak Counter — with shield indicator */}
         {(() => {
-          const streak = calculateStreak(checkIns);
+          const { streak, shieldUsed, shieldAvailable } = calculateStreakWithShield(checkIns);
           const milestone = getStreakMilestone(streak);
+          const daysUntilShield = getDaysUntilNextShield();
           return streak > 0 ? (
-            <div className="mb-4 flex items-center gap-2 px-1">
+            <div className="mb-4 flex items-center gap-2 px-1 flex-wrap">
               <span className="inline-flex items-center gap-1.5 bg-primary/10 text-primary border border-primary/20 rounded-full px-3 py-1 text-sm font-semibold">
                 🔥 {streak}-day streak
                 {milestone && <span>✨</span>}
               </span>
-              {streak === 1 && <span className="text-xs text-muted-foreground">Keep it up!</span>}
+              {shieldUsed && (
+                <span className="inline-flex items-center gap-1 text-xs text-warning border border-warning/30 bg-warning/10 rounded-full px-2.5 py-0.5">
+                  🛡️ Shield used — streak protected!
+                </span>
+              )}
+              {!shieldUsed && shieldAvailable && streak >= 3 && (
+                <span className="inline-flex items-center gap-1 text-xs text-muted-foreground border border-border rounded-full px-2.5 py-0.5">
+                  🛡️ Shield ready
+                </span>
+              )}
+              {!shieldAvailable && daysUntilShield > 0 && (
+                <span className="text-xs text-muted-foreground">
+                  Shield recharges in {daysUntilShield}d
+                </span>
+              )}
             </div>
           ) : null;
         })()}
+
+        {/* Weekly summary — only when user has check-ins this week */}
+        {checkIns.length >= 3 && (
+          <WeeklySummaryCard checkIns={checkIns} previousWeekCheckIns={previousWeekCheckIns} />
+        )}
 
         {/* TODAY'S FOCUS — single most relevant action */}
         {!showSkeletons && (
@@ -254,7 +276,7 @@ export default function Dashboard() {
             lastMood={lastMood}
             lastStress={lastStress}
             activeTrackInfo={isPremium ? activeTrackInfo : null}
-            streak={calculateStreak(checkIns)}
+            streak={calculateStreakWithShield(checkIns).streak}
           />
         )}
 
