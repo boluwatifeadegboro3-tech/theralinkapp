@@ -250,6 +250,35 @@ export default function CheckIn() {
       else if (hasHighStress) triggerThera('high_stress_checkin');
       else triggerThera('good_checkin');
 
+      // Fire AI reflection in background (non-blocking)
+      if (!hasCrisisKeywords) {
+        setAiReflectionLoading(true);
+        const { data: { session: authSession } } = await supabase.auth.getSession();
+        if (authSession) {
+          const { data: allCI } = await supabase.from('check_ins').select('created_at').eq('user_id', user.id);
+          const streak = calculateStreak(allCI || []);
+          fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/post-checkin-reflection`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${authSession.access_token}`,
+            },
+            body: JSON.stringify({
+              mood: Math.min(10, Math.max(1, Math.round(mood))),
+              stress: Math.min(10, Math.max(1, Math.round(stress))),
+              feelingTags,
+              reflection: sanitizedReflection,
+              streak,
+              nickname: null,
+            }),
+          })
+            .then(r => r.json())
+            .then(d => { if (d.message) setAiReflection(d.message); })
+            .catch(() => {})
+            .finally(() => setAiReflectionLoading(false));
+        }
+      }
+
       if (hasCrisisKeywords) {
         const reason = [];
         if (hasLowMood) reason.push(`Low mood: ${mood}/10`);
