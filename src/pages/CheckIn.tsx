@@ -64,6 +64,7 @@ export default function CheckIn() {
   const { toast } = useToast();
   const { track } = useAnalytics();
   const { checkAndUnlockAchievements, newlyUnlocked, dismissNewlyUnlocked } = useAchievements();
+  const { trigger: triggerThera } = useTheraMoment();
 
   // Time-based greeting and prompt
   const getTimeContext = () => {
