@@ -45,14 +45,21 @@ serve(async (req) => {
 
     const token = authHeader.replace("Bearer ", "");
 
-    // Use anon key + token to authenticate the user (required for Lovable Cloud ES256 JWTs)
+    // Use getClaims() for local JWT validation (works with Lovable Cloud ES256 JWTs)
+    // getUser() fails because it does a server-side session lookup (session_not_found)
     const authClient = createClient(
       Deno.env.get("SUPABASE_URL") ?? "",
       Deno.env.get("SUPABASE_ANON_KEY") ?? "",
       { global: { headers: { Authorization: authHeader } }, auth: { persistSession: false } }
     );
-    const { data: userData, error: userError } = await authClient.auth.getUser(token);
-    if (userError) throw new Error(`Authentication error: ${userError.message}`);
+    const { data: claimsData, error: claimsError } = await authClient.auth.getClaims(token);
+    if (claimsError || !claimsData?.claims) {
+      throw new Error(`Authentication error: ${claimsError?.message ?? "Invalid token"}`);
+    }
+    const userId = claimsData.claims.sub;
+    const userEmail = claimsData.claims.email as string | undefined;
+    if (!userId || !userEmail) throw new Error("User not authenticated or email not available");
+    logStep("User authenticated via claims", { userId, email: userEmail });
 
     // Service role client for DB operations
     const supabaseClient = createClient(
@@ -60,8 +67,6 @@ serve(async (req) => {
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "",
       { auth: { persistSession: false } }
     );
-    const user = userData.user;
-    if (!user?.email) throw new Error("User not authenticated or email not available");
     logStep("User authenticated", { userId: user.id, email: user.email });
 
     // Get current client count from database
