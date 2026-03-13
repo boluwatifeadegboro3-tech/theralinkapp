@@ -663,7 +663,7 @@ function ReflectStep({
 }) {
   return (
     <div className="space-y-4">
-      <JournalPrompts mood={mood} onSelect={(prompt) => onChange(prev => prev ? prev : prompt)} />
+      <JournalPrompts mood={mood} onSelect={(prompt: string) => { if (!reflection) onChange(prompt); }} />
       <Textarea
         ref={textareaRef}
         placeholder="Whatever's on your mind… or leave it empty."
