@@ -295,8 +295,8 @@ export default function Dashboard() {
           </PremiumGate>
         </div>
 
-        {/* Weekly Challenge — only if user has checked in this week */}
-        {hasCheckedInThisWeek && (
+        {/* Weekly Challenge — only if user has checked in this week AND ≥3 total check-ins */}
+        {showWeeklyChallenge && (
           <div className="mb-6">
             <PremiumGate feature="weekly_challenges" compact>
               <WeeklyChallengeCard />
