@@ -17,7 +17,7 @@ import { useToast } from '@/hooks/use-toast';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { 
   OrgDashboard, OrgMemberList, OrgInviteManager, OrgAnalytics,
-  OrgSettingsTab, OrgBillingTab, OrgDepartmentsTab 
+  OrgWellnessDashboard, OrgSettingsTab, OrgBillingTab, OrgDepartmentsTab 
 } from '@/components/enterprise';
 import { useEnterprise } from '@/hooks/useEnterprise';
 import { PageLoader } from '@/components/ui/page-loader';
@@ -222,7 +222,11 @@ export default function Enterprise() {
           </TabsContent>
 
           <TabsContent value="analytics">
-            <OrgAnalytics analytics={analytics} memberCount={members.length} />
+            <OrgWellnessDashboard
+              analytics={analytics}
+              memberCount={members.length}
+              organizationName={organization.name}
+            />
           </TabsContent>
 
           <TabsContent value="billing">
