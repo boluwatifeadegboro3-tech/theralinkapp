@@ -118,6 +118,7 @@ const router = createBrowserRouter(
         { path: "/unsubscribe", element: <Unsubscribe /> },
         { path: "/terms", element: <Terms /> },
         { path: "/my-therapist", element: <MyTherapist /> },
+        { path: "/journal/new", element: <JournalNewEntry /> },
         { path: "*", element: <NotFound /> },
       ],
     },
