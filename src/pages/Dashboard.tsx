@@ -246,7 +246,7 @@ export default function Dashboard() {
                 {milestone && <span>✨</span>}
               </span>
               {shieldUsed && (
-                <span className="inline-flex items-center gap-1 text-xs text-amber-600 bg-amber-50 border border-amber-200 rounded-full px-2.5 py-0.5 dark:bg-amber-950/30 dark:border-amber-800 dark:text-amber-400">
+                <span className="inline-flex items-center gap-1 text-xs text-warning border border-warning/30 bg-warning/10 rounded-full px-2.5 py-0.5">
                   🛡️ Shield used — streak protected!
                 </span>
               )}
