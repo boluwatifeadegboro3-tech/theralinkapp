@@ -261,8 +261,9 @@ export default function Tracks() {
 
     const newCompletions = [...completions, { module_id: moduleId }];
     setCompletions(newCompletions);
+    triggerThera('module_completed');
 
-    const completedCount = trackModules.filter(m => 
+    const completedCount = trackModules.filter(m =>
       newCompletions.some(c => c.module_id === m.id)
     ).length;
     const newProgress = Math.round((completedCount / trackModules.length) * 100);
