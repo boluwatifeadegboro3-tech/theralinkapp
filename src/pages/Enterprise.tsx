@@ -222,7 +222,11 @@ export default function Enterprise() {
           </TabsContent>
 
           <TabsContent value="analytics">
-            <OrgAnalytics analytics={analytics} memberCount={members.length} />
+            <OrgWellnessDashboard
+              analytics={analytics}
+              memberCount={members.length}
+              organizationName={organization.name}
+            />
           </TabsContent>
 
           <TabsContent value="billing">
