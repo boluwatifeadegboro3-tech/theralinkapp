@@ -215,6 +215,17 @@ export default function CheckIn() {
         eveningCheckin: isEveningCheckin,
       });
 
+      // Fire Thera micro-moment
+      if (isFirstCheckIn) {
+        triggerThera('first_checkin');
+      } else if (hasCrisisKeywords || hasLowMood) {
+        triggerThera('low_mood_checkin');
+      } else if (hasHighStress) {
+        triggerThera('high_stress_checkin');
+      } else {
+        triggerThera('good_checkin');
+      }
+
       // Tier 2: True crisis (keywords detected) - create risk flag
       if (hasCrisisKeywords) {
         let reason = [];
@@ -240,10 +251,6 @@ export default function CheckIn() {
       // Normal completion
       else {
         setCompleted(true);
-        toast({
-          title: t('dashboard:checkIn.toastComplete'),
-          description: t('dashboard:checkIn.toastCompleteDesc'),
-        });
       }
     } catch (error: any) {
       toast({
