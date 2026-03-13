@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { PageErrorBoundary } from '@/components/PageErrorBoundary';
 import { useNavigate, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -11,6 +11,7 @@ import { PAGE_META } from '@/config/pageMeta';
 
 import { calculateStreak, getStreakMilestone } from '@/lib/streakUtils';
 import { calculateStreakWithShield, getDaysUntilNextShield } from '@/lib/streakShield';
+import { useTheraMoment } from '@/components/feedback/TheraMoment';
 import { WeeklySummaryCard } from '@/components/dashboard/WeeklySummaryCard';
 import { 
   DashboardHeader,
@@ -60,6 +61,7 @@ export default function Dashboard() {
   const { isPremium } = useSubscription();
   const userContext = useUserContext();
   const navigate = useNavigate();
+  const { trigger: triggerThera } = useTheraMoment();
   const [spiralOpen, setSpiralOpen] = useState(false);
   const [reflectionOpen, setReflectionOpen] = useState(false);
   const [reflectionData, setReflectionData] = useState<{
@@ -138,6 +140,22 @@ export default function Dashboard() {
       return;
     }
   }, [user, profile, authLoading, navigate]);
+
+  // Fire Thera micro-moment once per session when a streak milestone is reached
+  const streak = useMemo(() => calculateStreakWithShield(checkIns).streak, [checkIns]);
+  const firedStreakRef = useRef(0);
+  useEffect(() => {
+    if (streak === 0 || dataLoading) return;
+    const milestones = [3, 7, 14, 30] as const;
+    for (const m of [...milestones].reverse()) {
+      if (streak >= m && firedStreakRef.current < m) {
+        firedStreakRef.current = m;
+        triggerThera(`streak_${m}` as `streak_${typeof m}`);
+        break;
+      }
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [streak, dataLoading]);
 
   // Calculate active track info for "Continue" card
   const activeTrackInfo = useMemo(() => {

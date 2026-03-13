@@ -24,6 +24,7 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { useAchievements } from '@/hooks/useAchievements';
 import { AchievementUnlockModal } from '@/components/achievements';
+import { useTheraMoment } from '@/components/feedback/TheraMoment';
 
 // Get the start of the current week (Monday)
 const getWeekStart = () => {
@@ -58,6 +59,7 @@ export default function Tracks() {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const { checkAndUnlockAchievements, newlyUnlocked, dismissNewlyUnlocked } = useAchievements();
+  const { trigger: triggerThera } = useTheraMoment();
 
   useEffect(() => {
     if (!authLoading && !user) {
@@ -259,8 +261,9 @@ export default function Tracks() {
 
     const newCompletions = [...completions, { module_id: moduleId }];
     setCompletions(newCompletions);
+    triggerThera('module_completed');
 
-    const completedCount = trackModules.filter(m => 
+    const completedCount = trackModules.filter(m =>
       newCompletions.some(c => c.module_id === m.id)
     ).length;
     const newProgress = Math.round((completedCount / trackModules.length) * 100);
