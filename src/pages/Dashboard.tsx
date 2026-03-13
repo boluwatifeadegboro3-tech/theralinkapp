@@ -301,8 +301,6 @@ export default function Dashboard() {
         {/* Stability Sprint - top priority banner */}
         <StabilitySprintBanner />
 
-        {/* Weekly emotional report */}
-        <WeeklyEmotionalReport />
 
         {/* Spiral follow-up check */}
         <SpiralFollowUpHandler onReopenSpiral={() => setSpiralOpen(true)} />
