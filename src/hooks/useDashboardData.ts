@@ -43,20 +43,26 @@ interface DashboardData {
   completions: Completion[];
   activeTrackProgress: TrackProgress | null;
   hasRiskFlag: boolean;
+  recentSpiralCount: number;
 }
 
 async function fetchDashboardData(userId: string): Promise<DashboardData> {
-  const { data, error } = await supabase.rpc('get_dashboard_data', {
-    p_user_id: userId
-  });
+  const [rpcResult, spiralResult] = await Promise.all([
+    supabase.rpc('get_dashboard_data', { p_user_id: userId }),
+    supabase
+      .from('spiral_sessions')
+      .select('id', { count: 'exact', head: true })
+      .eq('user_id', userId)
+      .gte('created_at', new Date(Date.now() - 14 * 24 * 60 * 60 * 1000).toISOString()),
+  ]);
 
-  if (error) {
-    console.error('Dashboard data fetch error:', error);
-    throw error;
+  if (rpcResult.error) {
+    console.error('Dashboard data fetch error:', rpcResult.error);
+    throw rpcResult.error;
   }
 
   // Cast the JSON response to the expected shape
-  const result = data as unknown as {
+  const result = rpcResult.data as unknown as {
     checkIns: CheckIn[];
     previousWeekCheckIns: CheckIn[];
     tracks: Track[];
@@ -74,6 +80,7 @@ async function fetchDashboardData(userId: string): Promise<DashboardData> {
     completions: result?.completions || [],
     activeTrackProgress: result?.activeTrackProgress || null,
     hasRiskFlag: result?.hasRiskFlag || false,
+    recentSpiralCount: spiralResult.count ?? 0,
   };
 }
 

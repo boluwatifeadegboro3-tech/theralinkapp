@@ -81,6 +81,7 @@ export default function Dashboard() {
   const completions = dashboardData?.completions || [];
   const activeTrackProgress = dashboardData?.activeTrackProgress || null;
   const hasRiskFlag = dashboardData?.hasRiskFlag || false;
+  const recentSpiralCount = dashboardData?.recentSpiralCount ?? 0;
   
   // Calculate derived state
   const todayCheckedIn = useMemo(() => calculateTodayCheckedIn(checkIns), [checkIns]);
@@ -94,11 +95,8 @@ export default function Dashboard() {
   const lastMood = useMemo(() => checkIns[0]?.mood_int ?? null, [checkIns]);
   const lastStress = useMemo(() => checkIns[0]?.stress_int ?? null, [checkIns]);
 
-  // Smart visibility: has any spiral session in last 14 days
-  const hasSpiralRecently = useMemo(() => {
-    // SpiralHistoryCard manages its own data; we use stored flag from localStorage as proxy
-    return localStorage.getItem('lastSpiralSession') !== null;
-  }, []);
+  // Smart visibility: spiral sessions in last 14 days (real DB count)
+  const hasSpiralRecently = recentSpiralCount > 0;
 
   // Smart visibility: has done ≥1 check-in this week
   const hasCheckedInThisWeek = useMemo(() => {
@@ -107,16 +105,26 @@ export default function Dashboard() {
     return checkIns.some(c => new Date(c.created_at) > sevenDaysAgo);
   }, [checkIns]);
 
-  // Smart visibility: account age ≥ 7 days for referral banner
-  const accountOldEnoughForReferral = useMemo(() => {
-    if (!profile?.created_at) return false;
-    const createdAt = new Date(profile.created_at);
-    const daysSinceCreation = (Date.now() - createdAt.getTime()) / (1000 * 60 * 60 * 24);
-    return daysSinceCreation >= 7;
+  // Smart visibility: account age in days
+  const accountAgeDays = useMemo(() => {
+    if (!profile?.created_at) return 0;
+    return (Date.now() - new Date(profile.created_at).getTime()) / (1000 * 60 * 60 * 24);
   }, [profile?.created_at]);
 
-  // Smart visibility: has used ≥3 features (proxy: has ≥3 check-ins)
-  const hasUsedEnoughForPremiumBanner = useMemo(() => checkIns.length >= 3, [checkIns]);
+  // Smart visibility: referral banner — account ≥ 7 days old
+  const accountOldEnoughForReferral = accountAgeDays >= 7;
+
+  // Smart visibility: premium banner — ≥3 check-ins AND account ≥3 days old
+  const hasUsedEnoughForPremiumBanner = useMemo(
+    () => checkIns.length >= 3 && accountAgeDays >= 3,
+    [checkIns.length, accountAgeDays]
+  );
+
+  // Smart visibility: AI banner — only if user has at least 1 check-in
+  const showAIBanner = checkIns.length >= 1;
+
+  // Smart visibility: weekly challenge — must have checked in this week AND ≥3 total
+  const showWeeklyChallenge = hasCheckedInThisWeek && checkIns.length >= 3;
 
   useEffect(() => {
     if (!authLoading && !user) {
@@ -287,8 +295,8 @@ export default function Dashboard() {
           </PremiumGate>
         </div>
 
-        {/* Weekly Challenge — only if user has checked in this week */}
-        {hasCheckedInThisWeek && (
+        {/* Weekly Challenge — only if user has checked in this week AND ≥3 total check-ins */}
+        {showWeeklyChallenge && (
           <div className="mb-6">
             <PremiumGate feature="weekly_challenges" compact>
               <WeeklyChallengeCard />
@@ -316,7 +324,8 @@ export default function Dashboard() {
         {/* Premium banner — only once user has used the app a bit */}
         {hasUsedEnoughForPremiumBanner && <PremiumUpgradeBanner isPremium={isPremium} />}
 
-        <AISupportBanner hasRiskFlag={hasRiskFlag} />
+        {/* AI Support banner — only once user has at least 1 check-in */}
+        {showAIBanner && <AISupportBanner hasRiskFlag={hasRiskFlag} />}
 
         {/* Referral banner — only after ≥7 days on platform */}
         {accountOldEnoughForReferral && (
