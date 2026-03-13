@@ -33,6 +33,7 @@ import {
   MoodGoalTracker,
   MoodGoalReflection,
 } from '@/components/dashboard';
+import { TodayFocusCard } from '@/components/dashboard/TodayFocusCard';
 import { StabilitySprintBanner } from '@/components/sprint/StabilitySprintBanner';
 import { AppTour } from '@/components/onboarding/AppTour';
 import { GettingStartedChecklist } from '@/components/onboarding/GettingStartedChecklist';
