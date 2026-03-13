@@ -17,21 +17,28 @@ Deno.serve(async (req) => {
 
     const supabase = createClient(supabaseUrl, supabaseKey);
 
-    const authHeader = req.headers.get('Authorization')?.replace('Bearer ', '');
-    if (!authHeader) {
+    const fullAuthHeader = req.headers.get('Authorization');
+    if (!fullAuthHeader?.startsWith('Bearer ')) {
       return new Response(JSON.stringify({ error: 'Unauthorized' }), {
         status: 401,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
     }
+    const token = fullAuthHeader.replace('Bearer ', '');
 
-    const { data: { user }, error: authError } = await supabase.auth.getUser(authHeader);
-    if (authError || !user) {
+    // Use getClaims() for local JWT validation (works with Lovable Cloud ES256 JWTs)
+    const anonClient = createClient(supabaseUrl, Deno.env.get('SUPABASE_ANON_KEY')!, {
+      global: { headers: { Authorization: fullAuthHeader } },
+      auth: { persistSession: false },
+    });
+    const { data: claimsData, error: claimsError } = await anonClient.auth.getClaims(token);
+    if (claimsError || !claimsData?.claims) {
       return new Response(JSON.stringify({ error: 'Unauthorized' }), {
         status: 401,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
     }
+    const userId = claimsData.claims.sub;
 
     const { clientId } = await req.json();
 
@@ -46,7 +53,7 @@ Deno.serve(async (req) => {
     const { data: relationship, error: relError } = await supabase
       .from('therapist_clients')
       .select('id, settings')
-      .eq('therapist_user_id', user.id)
+      .eq('therapist_user_id', userId)
       .eq('client_user_id', clientId)
       .eq('status', 'active')
       .single();
@@ -70,11 +77,11 @@ Deno.serve(async (req) => {
     ] = await Promise.all([
       supabase.from('profiles').select('nickname, onboarding_goals, support_goals, coping_patterns').eq('id', clientId).single(),
       supabase.from('check_ins').select('mood_int, stress_int, feeling_tags, reflection_text, created_at').eq('user_id', clientId).order('created_at', { ascending: false }).limit(14),
-      supabase.from('therapist_assignments').select('title, status, assignment_type, created_at').eq('therapist_id', user.id).eq('client_id', clientId).order('created_at', { ascending: false }).limit(10),
+      supabase.from('therapist_assignments').select('title, status, assignment_type, created_at').eq('therapist_id', userId).eq('client_id', clientId).order('created_at', { ascending: false }).limit(10),
       supabase.from('user_track_progress').select('track_id, is_active, pacing_mode').eq('user_id', clientId),
       supabase.from('module_completions').select('module_id, completed_at').eq('user_id', clientId).order('completed_at', { ascending: false }).limit(10),
       supabase.from('risk_flags').select('reason, created_at').eq('user_id', clientId).eq('resolved', false),
-      supabase.from('therapist_session_notes' as any).select('note_type, content, session_date').eq('therapist_id', user.id).eq('client_id', clientId).order('session_date', { ascending: false }).limit(3),
+      supabase.from('therapist_session_notes' as any).select('note_type, content, session_date').eq('therapist_id', userId).eq('client_id', clientId).order('session_date', { ascending: false }).limit(3),
     ]);
 
     const profile = profileResult.data;
@@ -194,7 +201,7 @@ ${riskFlags.length > 0 ? `**⚠️ ACTIVE RISK FLAGS (${riskFlags.length}):**\n$
       table_name: 'therapist_session_prep',
       operation: 'GENERATE',
       record_id: clientId,
-      user_id: user.id,
+      user_id: userId,
       details: { clientId, timestamp: new Date().toISOString() },
     });
 

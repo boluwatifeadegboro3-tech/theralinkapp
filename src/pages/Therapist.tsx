@@ -370,7 +370,12 @@ export default function Therapist() {
     setPrepGeneratedAt(null);
 
     try {
-      const { data, error } = await supabase.functions.invoke('generate-session-prep', { body: { clientId } });
+      const { data: sessionData } = await supabase.auth.getSession();
+      const freshToken = sessionData?.session?.access_token;
+      const { data, error } = await supabase.functions.invoke('generate-session-prep', {
+        body: { clientId },
+        headers: freshToken ? { Authorization: `Bearer ${freshToken}` } : undefined,
+      });
       if (error) throw error;
       setSessionPrep(data.summary);
       const now = new Date();
