@@ -59,6 +59,7 @@ export default function Tracks() {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const { checkAndUnlockAchievements, newlyUnlocked, dismissNewlyUnlocked } = useAchievements();
+  const { trigger: triggerThera } = useTheraMoment();
 
   useEffect(() => {
     if (!authLoading && !user) {
