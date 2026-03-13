@@ -234,20 +234,40 @@ export default function Dashboard() {
 
         <DashboardGreeting nickname={profile.nickname} todayCheckedIn={todayCheckedIn} checkIns={checkIns} />
 
-        {/* Streak Counter — inline, subtle */}
+        {/* Streak Counter — with shield indicator */}
         {(() => {
-          const streak = calculateStreak(checkIns);
+          const { streak, shieldUsed, shieldAvailable } = calculateStreakWithShield(checkIns);
           const milestone = getStreakMilestone(streak);
+          const daysUntilShield = getDaysUntilNextShield();
           return streak > 0 ? (
-            <div className="mb-4 flex items-center gap-2 px-1">
+            <div className="mb-4 flex items-center gap-2 px-1 flex-wrap">
               <span className="inline-flex items-center gap-1.5 bg-primary/10 text-primary border border-primary/20 rounded-full px-3 py-1 text-sm font-semibold">
                 🔥 {streak}-day streak
                 {milestone && <span>✨</span>}
               </span>
-              {streak === 1 && <span className="text-xs text-muted-foreground">Keep it up!</span>}
+              {shieldUsed && (
+                <span className="inline-flex items-center gap-1 text-xs text-amber-600 bg-amber-50 border border-amber-200 rounded-full px-2.5 py-0.5 dark:bg-amber-950/30 dark:border-amber-800 dark:text-amber-400">
+                  🛡️ Shield used — streak protected!
+                </span>
+              )}
+              {!shieldUsed && shieldAvailable && streak >= 3 && (
+                <span className="inline-flex items-center gap-1 text-xs text-muted-foreground border border-border rounded-full px-2.5 py-0.5">
+                  🛡️ Shield ready
+                </span>
+              )}
+              {!shieldAvailable && daysUntilShield > 0 && (
+                <span className="text-xs text-muted-foreground">
+                  Shield recharges in {daysUntilShield}d
+                </span>
+              )}
             </div>
           ) : null;
         })()}
+
+        {/* Weekly summary — only when user has check-ins this week */}
+        {checkIns.length >= 3 && (
+          <WeeklySummaryCard checkIns={checkIns} previousWeekCheckIns={previousWeekCheckIns} />
+        )}
 
         {/* TODAY'S FOCUS — single most relevant action */}
         {!showSkeletons && (
@@ -256,7 +276,7 @@ export default function Dashboard() {
             lastMood={lastMood}
             lastStress={lastStress}
             activeTrackInfo={isPremium ? activeTrackInfo : null}
-            streak={calculateStreak(checkIns)}
+            streak={calculateStreakWithShield(checkIns).streak}
           />
         )}
 
