@@ -201,7 +201,7 @@ ${riskFlags.length > 0 ? `**⚠️ ACTIVE RISK FLAGS (${riskFlags.length}):**\n$
       table_name: 'therapist_session_prep',
       operation: 'GENERATE',
       record_id: clientId,
-      user_id: user.id,
+      user_id: userId,
       details: { clientId, timestamp: new Date().toISOString() },
     });
 
