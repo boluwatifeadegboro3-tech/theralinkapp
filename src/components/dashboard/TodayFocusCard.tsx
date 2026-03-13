@@ -25,12 +25,10 @@ interface TodayFocusCardProps {
 function getFocusContent(props: TodayFocusCardProps) {
   const { todayCheckedIn, lastMood, lastStress, activeTrackInfo, streak } = props;
 
-  // Not checked in yet — first priority
   if (!todayCheckedIn) {
     return {
-      icon: <Heart className="h-5 w-5 text-rose-400" />,
-      bg: 'from-rose-500/10 to-pink-500/5',
-      accent: 'bg-rose-500',
+      icon: <Heart className="h-5 w-5 text-[hsl(var(--destructive))]" />,
+      bgClass: 'bg-destructive/5',
       label: 'Start here today',
       heading: 'How are you feeling?',
       subtext: 'A 30-second check-in sets the tone for your whole day.',
@@ -39,12 +37,13 @@ function getFocusContent(props: TodayFocusCardProps) {
     };
   }
 
-  // Checked in with low mood/high stress — prioritise calm
-  if (todayCheckedIn && ((lastMood !== null && lastMood !== undefined && lastMood <= 4) || (lastStress !== null && lastStress !== undefined && lastStress >= 7))) {
+  if (
+    todayCheckedIn &&
+    ((lastMood != null && lastMood <= 4) || (lastStress != null && lastStress >= 7))
+  ) {
     return {
-      icon: <Wind className="h-5 w-5 text-sky-400" />,
-      bg: 'from-sky-500/10 to-blue-500/5',
-      accent: 'bg-sky-500',
+      icon: <Wind className="h-5 w-5 text-[hsl(var(--primary))]" />,
+      bgClass: 'bg-primary/5',
       label: 'Feeling heavy today',
       heading: 'Try a 2-minute reset',
       subtext: 'A short breathing exercise can shift how the rest of the day feels.',
@@ -53,13 +52,11 @@ function getFocusContent(props: TodayFocusCardProps) {
     };
   }
 
-  // Active track — continue progress
   if (activeTrackInfo) {
     return {
-      icon: <BookOpen className="h-5 w-5 text-violet-400" />,
-      bg: 'from-violet-500/10 to-purple-500/5',
-      accent: 'bg-violet-500',
-      label: `${activeTrackInfo.trackName}`,
+      icon: <BookOpen className="h-5 w-5 text-[hsl(var(--primary))]" />,
+      bgClass: 'bg-primary/5',
+      label: activeTrackInfo.trackName,
       heading: `Continue Module ${activeTrackInfo.currentModuleIndex}`,
       subtext: activeTrackInfo.currentModuleTitle,
       cta: `Continue — ${activeTrackInfo.progress}% done`,
@@ -67,28 +64,24 @@ function getFocusContent(props: TodayFocusCardProps) {
     };
   }
 
-  // Streak milestone
   if (streak >= 3) {
     return {
-      icon: <Flame className="h-5 w-5 text-orange-400" />,
-      bg: 'from-orange-500/10 to-amber-500/5',
-      accent: 'bg-orange-500',
+      icon: <Flame className="h-5 w-5 text-[hsl(var(--primary))]" />,
+      bgClass: 'bg-primary/5',
       label: `${streak}-day streak 🔥`,
-      heading: 'You\'re on a roll',
+      heading: "You're on a roll",
       subtext: 'Explore a new skill or write a short reflection to keep the momentum.',
       cta: 'Browse skills',
       route: '/skill-library',
     };
   }
 
-  // Everything done / good state
   return {
-    icon: <CheckCircle2 className="h-5 w-5 text-emerald-400" />,
-    bg: 'from-emerald-500/10 to-teal-500/5',
-    accent: 'bg-emerald-500',
+    icon: <CheckCircle2 className="h-5 w-5 text-[hsl(var(--primary))]" />,
+    bgClass: 'bg-primary/5',
     label: 'All caught up',
-    heading: 'You\'re doing great',
-    subtext: 'Explore a guided track or connect with peers when you\'re ready.',
+    heading: "You're doing great",
+    subtext: "Explore a guided track or connect with peers when you're ready.",
     cta: 'Explore tracks',
     route: '/tracks',
   };
@@ -105,10 +98,10 @@ export const TodayFocusCard = memo(function TodayFocusCard(props: TodayFocusCard
       transition={{ duration: 0.4, ease: 'easeOut' }}
       className="mb-6"
     >
-      <Card className={`bg-gradient-to-br ${focus.bg} border-border/50 overflow-hidden`}>
+      <Card className={`${focus.bgClass} border-border/60 overflow-hidden`}>
         <CardContent className="p-5">
           <div className="flex items-start gap-4">
-            <div className="rounded-xl bg-background/60 p-2.5 shrink-0 mt-0.5">
+            <div className="rounded-xl bg-background/70 p-2.5 shrink-0 mt-0.5 border border-border/40">
               {focus.icon}
             </div>
             <div className="flex-1 min-w-0">
