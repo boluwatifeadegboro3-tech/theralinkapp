@@ -17,7 +17,7 @@ import { useToast } from '@/hooks/use-toast';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { 
   OrgDashboard, OrgMemberList, OrgInviteManager, OrgAnalytics,
-  OrgSettingsTab, OrgBillingTab, OrgDepartmentsTab 
+  OrgWellnessDashboard, OrgSettingsTab, OrgBillingTab, OrgDepartmentsTab 
 } from '@/components/enterprise';
 import { useEnterprise } from '@/hooks/useEnterprise';
 import { PageLoader } from '@/components/ui/page-loader';
