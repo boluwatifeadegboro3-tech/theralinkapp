@@ -3,7 +3,7 @@
  * timezone-boundary false streak resets.
  */
 function toUTCDateStr(d: Date): string {
-  return `${d.getUTCFullYear()}-${d.getUTCMonth()}-${d.getUTCDate()}`;
+  return `${d.getUTCFullYear()}-${d.getUTCMonth() + 1}-${d.getUTCDate()}`;
 }
 
 /**
