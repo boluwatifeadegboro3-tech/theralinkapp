@@ -141,23 +141,18 @@ export default function Dashboard() {
     }
   }, [user, profile, authLoading, navigate]);
 
-  // Fire Thera micro-moment when a streak milestone is first reached in this session
+  // Fire Thera micro-moment once per session when a streak milestone is reached
   const streak = useMemo(() => calculateStreakWithShield(checkIns).streak, [checkIns]);
-  const firedStreakMilestone = useState<number>(0);
+  const firedStreakRef = useRef(0);
   useEffect(() => {
     if (streak === 0 || dataLoading) return;
-    if (streak >= 30 && firedStreakMilestone[0] < 30) {
-      triggerThera('streak_30');
-      firedStreakMilestone[1](30);
-    } else if (streak >= 14 && firedStreakMilestone[0] < 14) {
-      triggerThera('streak_14');
-      firedStreakMilestone[1](14);
-    } else if (streak >= 7 && firedStreakMilestone[0] < 7) {
-      triggerThera('streak_7');
-      firedStreakMilestone[1](7);
-    } else if (streak >= 3 && firedStreakMilestone[0] < 3) {
-      triggerThera('streak_3');
-      firedStreakMilestone[1](3);
+    const milestones = [3, 7, 14, 30] as const;
+    for (const m of [...milestones].reverse()) {
+      if (streak >= m && firedStreakRef.current < m) {
+        firedStreakRef.current = m;
+        triggerThera(`streak_${m}` as `streak_${typeof m}`);
+        break;
+      }
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [streak, dataLoading]);
