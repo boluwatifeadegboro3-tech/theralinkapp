@@ -349,17 +349,44 @@ export default function CheckIn() {
             <h2 className="text-xl font-bold text-foreground">Check-in complete ✨</h2>
             <p className="text-sm text-muted-foreground mt-1">Thanks for showing up for yourself today.</p>
           </motion.div>
+
+          {/* AI personalized reflection from Thera */}
+          {(aiReflection || aiReflectionLoading) && (
+            <motion.div
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2 }}
+              className="flex items-start gap-3 text-left p-4 rounded-2xl bg-primary/5 border border-primary/15"
+            >
+              <div className="w-8 h-8 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0">
+                <Sparkles className="h-3.5 w-3.5 text-primary" />
+              </div>
+              {aiReflectionLoading && !aiReflection ? (
+                <div className="flex items-center gap-2 py-1">
+                  <span className="text-sm text-muted-foreground italic">Thera is reflecting…</span>
+                  <span className="flex gap-1">
+                    {[0, 1, 2].map(i => (
+                      <span key={i} className="w-1.5 h-1.5 rounded-full bg-primary/40 animate-bounce" style={{ animationDelay: `${i * 0.15}s` }} />
+                    ))}
+                  </span>
+                </div>
+              ) : (
+                <p className="text-sm text-foreground leading-relaxed">{aiReflection}</p>
+              )}
+            </motion.div>
+          )}
+
           {weeklyCheckInCount > 0 && (
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }}>
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.35 }}>
               <ConsistencyNudge checkInCount={weeklyCheckInCount + 1} />
             </motion.div>
           )}
           {needsSuggestions ? (
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }} className="text-left">
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.45 }} className="text-left">
               <PostCheckinSuggestion mood={mood ?? 5} stress={stress ?? 5} feelingTags={feelingTags} onDismiss={() => navigate('/dashboard')} />
             </motion.div>
           ) : (
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }} className="flex flex-col gap-3">
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.45 }} className="flex flex-col gap-3">
               <Button variant="hero" className="w-full" asChild>
                 <Link to="/tracks">Explore tracks <ArrowRight className="h-4 w-4 ml-1" /></Link>
               </Button>
