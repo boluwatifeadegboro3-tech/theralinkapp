@@ -43,6 +43,7 @@ interface DashboardData {
   completions: Completion[];
   activeTrackProgress: TrackProgress | null;
   hasRiskFlag: boolean;
+  recentSpiralCount: number;
 }
 
 async function fetchDashboardData(userId: string): Promise<DashboardData> {
