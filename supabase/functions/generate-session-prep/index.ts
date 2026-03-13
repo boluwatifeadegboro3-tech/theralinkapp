@@ -53,7 +53,7 @@ Deno.serve(async (req) => {
     const { data: relationship, error: relError } = await supabase
       .from('therapist_clients')
       .select('id, settings')
-      .eq('therapist_user_id', user.id)
+      .eq('therapist_user_id', userId)
       .eq('client_user_id', clientId)
       .eq('status', 'active')
       .single();
