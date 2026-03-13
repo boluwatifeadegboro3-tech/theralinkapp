@@ -36,7 +36,9 @@ Deno.serve(async (req) => {
       })
     }
 
-    const { organization_id } = await req.json()
+    const body = await req.json()
+    // Support both camelCase (from client) and snake_case
+    const organization_id = body.organizationId || body.organization_id
     if (!organization_id) {
       return new Response(JSON.stringify({ error: 'organization_id required' }), {
         status: 400,
