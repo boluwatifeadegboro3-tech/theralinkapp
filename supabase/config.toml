@@ -86,3 +86,9 @@ verify_jwt = false
 
 [functions.send-checkin-reminder]
 verify_jwt = false
+
+[functions.draft-session-note]
+verify_jwt = false
+
+[functions.post-checkin-reflection]
+verify_jwt = false

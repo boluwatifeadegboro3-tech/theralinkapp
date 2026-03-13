@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FileText, Plus, Tag, ListTodo, Target, Save, CalendarIcon } from 'lucide-react';
+import { FileText, Plus, Tag, ListTodo, Target, Save, CalendarIcon, Sparkles, Loader2, RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
@@ -57,6 +57,7 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
   const [newActionItem, setNewActionItem] = useState('');
   const [nextFocus, setNextFocus] = useState('');
   const [saving, setSaving] = useState(false);
+  const [drafting, setDrafting] = useState(false);
 
   const toggleTheme = (theme: string) => {
     setThemes(prev =>
@@ -75,6 +76,43 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
 
   const removeActionItem = (index: number) => {
     setActionItems(prev => prev.filter((_, i) => i !== index));
+  };
+
+  const handleDraftWithAI = async () => {
+    setDrafting(true);
+    try {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session) throw new Error('Not authenticated');
+
+      const response = await fetch(
+        `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/draft-session-note`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${session.access_token}`,
+          },
+          body: JSON.stringify({
+            clientId,
+            sessionType,
+            themes,
+            previousNotes: noteContent || undefined,
+          }),
+        }
+      );
+
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Failed to generate draft');
+      if (data.draft) {
+        setNoteContent(data.draft);
+        toast.success('AI draft ready — edit as needed');
+      }
+    } catch (error: any) {
+      console.error('Draft error:', error);
+      toast.error(error.message || 'Could not generate draft');
+    } finally {
+      setDrafting(false);
+    }
   };
 
   const handleSave = async () => {
@@ -119,10 +157,32 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
   return (
     <Card>
       <CardHeader className="pb-4">
-        <CardTitle className="flex items-center gap-2 text-lg">
-          <FileText className="h-5 w-5 text-primary" />
-          {t('sessionNotes.newTitle')}
-        </CardTitle>
+        <div className="flex items-center justify-between">
+          <CardTitle className="flex items-center gap-2 text-lg">
+            <FileText className="h-5 w-5 text-primary" />
+            {t('sessionNotes.newTitle')}
+          </CardTitle>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={handleDraftWithAI}
+            disabled={drafting}
+            className="gap-2 text-primary border-primary/30 hover:bg-primary/5 hover:border-primary/50"
+          >
+            {drafting ? (
+              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+            ) : (
+              <Sparkles className="h-3.5 w-3.5" />
+            )}
+            {drafting ? 'Drafting…' : noteContent ? 'Re-draft with AI' : 'Draft with AI'}
+            {noteContent && !drafting && <RefreshCw className="h-3 w-3 opacity-50" />}
+          </Button>
+        </div>
+        {!noteContent && (
+          <p className="text-xs text-muted-foreground mt-1">
+            AI will draft from this client's recent check-ins and treatment goals
+          </p>
+        )}
       </CardHeader>
       <CardContent className="space-y-6">
         {/* Session Type + Date row */}
