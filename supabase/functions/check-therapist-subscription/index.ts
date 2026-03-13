@@ -67,17 +67,15 @@ serve(async (req) => {
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "",
       { auth: { persistSession: false } }
     );
-    logStep("User authenticated", { userId: user.id, email: user.email });
-
     // Get current client count from database
     const { data: clientCountData } = await supabaseClient.rpc('get_therapist_client_count', {
-      p_therapist_id: user.id
+      p_therapist_id: userId
     });
     const currentClientCount = clientCountData || 0;
     logStep("Current client count", { currentClientCount });
 
     const stripe = new Stripe(stripeKey, { apiVersion: "2025-08-27.basil" });
-    const customers = await stripe.customers.list({ email: user.email, limit: 1 });
+    const customers = await stripe.customers.list({ email: userEmail, limit: 1 });
 
     if (customers.data.length === 0) {
       logStep("No Stripe customer found, returning free tier");
@@ -86,7 +84,7 @@ serve(async (req) => {
       await supabaseClient
         .from('therapist_subscriptions')
         .upsert({
-          therapist_id: user.id,
+          therapist_id: userId,
           tier: 'free',
           client_limit: TIER_LIMITS.free,
           status: 'active',
@@ -142,7 +140,7 @@ serve(async (req) => {
     await supabaseClient
       .from('therapist_subscriptions')
       .upsert({
-        therapist_id: user.id,
+        therapist_id: userId,
         tier,
         client_limit: clientLimit,
         stripe_customer_id: customerId,
