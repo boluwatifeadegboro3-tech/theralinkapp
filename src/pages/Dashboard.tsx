@@ -324,7 +324,8 @@ export default function Dashboard() {
         {/* Premium banner — only once user has used the app a bit */}
         {hasUsedEnoughForPremiumBanner && <PremiumUpgradeBanner isPremium={isPremium} />}
 
-        <AISupportBanner hasRiskFlag={hasRiskFlag} />
+        {/* AI Support banner — only once user has at least 1 check-in */}
+        {showAIBanner && <AISupportBanner hasRiskFlag={hasRiskFlag} />}
 
         {/* Referral banner — only after ≥7 days on platform */}
         {accountOldEnoughForReferral && (
