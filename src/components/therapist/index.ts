@@ -24,6 +24,7 @@ export { PendingClientCard } from './PendingClientCard';
 export { ClientsTab } from './ClientsTab';
 export { AssignmentsTab } from './AssignmentsTab';
 export { SessionPrepTab } from './SessionPrepTab';
+export { SessionSnapshotStrip } from './SessionSnapshotStrip';
 export { TherapistInsightDashboard } from './TherapistInsightDashboard';
 export { ClientDetailSheet } from './ClientDetailSheet';
 export { TherapistWorkspace } from './TherapistWorkspace';

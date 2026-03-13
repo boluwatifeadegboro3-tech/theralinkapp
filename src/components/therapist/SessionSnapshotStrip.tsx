@@ -1,0 +1,155 @@
+import { useState, useEffect } from 'react';
+import { subDays, format } from 'date-fns';
+import { Activity, Brain, TrendingDown, Tag, Zap } from 'lucide-react';
+import { supabase } from '@/integrations/supabase/client';
+import { useAuth } from '@/lib/auth';
+import { Badge } from '@/components/ui/badge';
+
+interface CheckIn {
+  id: string;
+  mood_int: number;
+  stress_int: number;
+  created_at: string;
+  feeling_tags?: string[] | null;
+}
+
+interface SessionSnapshotStripProps {
+  clientId: string;
+}
+
+interface SnapshotData {
+  avgMood: number | null;
+  avgStress: number | null;
+  checkInsThisWeek: number;
+  spikeCount: number;
+  topTags: string[];
+}
+
+export function SessionSnapshotStrip({ clientId }: SessionSnapshotStripProps) {
+  const { user } = useAuth();
+  const [snapshot, setSnapshot] = useState<SnapshotData | null>(null);
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    if (!clientId || !user) return;
+    const fetch = async () => {
+      setLoading(true);
+      const { data } = await supabase.rpc('get_client_checkins_for_therapist', {
+        p_therapist_id: user.id,
+        p_client_id: clientId,
+        p_limit: 14,
+      });
+
+      const checkIns = (data as CheckIn[]) || [];
+      const sevenDaysAgo = subDays(new Date(), 7);
+      const thisWeek = checkIns.filter(c => new Date(c.created_at) >= sevenDaysAgo);
+
+      const avgMood = thisWeek.length
+        ? +(thisWeek.reduce((s, c) => s + c.mood_int, 0) / thisWeek.length).toFixed(1)
+        : null;
+      const avgStress = thisWeek.length
+        ? +(thisWeek.reduce((s, c) => s + c.stress_int, 0) / thisWeek.length).toFixed(1)
+        : null;
+      const spikeCount = thisWeek.filter(c => c.mood_int <= 2 || c.stress_int >= 8).length;
+
+      const tagCounts: Record<string, number> = {};
+      checkIns.forEach(ci =>
+        (ci.feeling_tags || []).forEach(t => { tagCounts[t] = (tagCounts[t] || 0) + 1; })
+      );
+      const topTags = Object.entries(tagCounts)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 4)
+        .map(([tag]) => tag);
+
+      setSnapshot({ avgMood, avgStress, checkInsThisWeek: thisWeek.length, spikeCount, topTags });
+      setLoading(false);
+    };
+    fetch();
+  }, [clientId, user]);
+
+  if (loading) {
+    return (
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 animate-pulse">
+        {[...Array(4)].map((_, i) => (
+          <div key={i} className="h-16 rounded-xl bg-muted" />
+        ))}
+      </div>
+    );
+  }
+
+  if (!snapshot) return null;
+
+  const moodColor = snapshot.avgMood === null ? 'text-muted-foreground'
+    : snapshot.avgMood >= 7 ? 'text-green-600'
+    : snapshot.avgMood >= 4 ? 'text-amber-500'
+    : 'text-red-500';
+
+  const stressColor = snapshot.avgStress === null ? 'text-muted-foreground'
+    : snapshot.avgStress <= 3 ? 'text-green-600'
+    : snapshot.avgStress <= 6 ? 'text-amber-500'
+    : 'text-red-500';
+
+  const cards = [
+    {
+      icon: Activity,
+      label: 'Avg Mood',
+      value: snapshot.avgMood !== null ? `${snapshot.avgMood}/10` : '—',
+      sub: 'Last 7 days',
+      color: moodColor,
+      bg: 'bg-primary/5',
+    },
+    {
+      icon: Brain,
+      label: 'Avg Stress',
+      value: snapshot.avgStress !== null ? `${snapshot.avgStress}/10` : '—',
+      sub: 'Last 7 days',
+      color: stressColor,
+      bg: 'bg-orange-500/5',
+    },
+    {
+      icon: TrendingDown,
+      label: 'Check-ins',
+      value: snapshot.checkInsThisWeek,
+      sub: 'This week',
+      color: snapshot.checkInsThisWeek >= 3 ? 'text-green-600' : 'text-amber-500',
+      bg: 'bg-blue-500/5',
+    },
+    {
+      icon: Zap,
+      label: 'Distress Spikes',
+      value: snapshot.spikeCount,
+      sub: 'Mood ≤2 or Stress ≥8',
+      color: snapshot.spikeCount > 0 ? 'text-red-500' : 'text-green-600',
+      bg: snapshot.spikeCount > 0 ? 'bg-red-500/5' : 'bg-green-500/5',
+    },
+  ];
+
+  return (
+    <div className="space-y-3">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        {cards.map((card) => (
+          <div key={card.label} className={`rounded-xl border border-border/60 ${card.bg} p-3`}>
+            <div className="flex items-center gap-1.5 mb-1">
+              <card.icon className={`h-3.5 w-3.5 ${card.color}`} />
+              <span className="text-[11px] text-muted-foreground font-medium">{card.label}</span>
+            </div>
+            <p className={`text-xl font-bold ${card.color}`}>{card.value}</p>
+            <p className="text-[10px] text-muted-foreground mt-0.5">{card.sub}</p>
+          </div>
+        ))}
+      </div>
+
+      {snapshot.topTags.length > 0 && (
+        <div className="flex items-center gap-2 flex-wrap">
+          <div className="flex items-center gap-1 text-xs text-muted-foreground">
+            <Tag className="h-3 w-3" />
+            <span>Top feelings:</span>
+          </div>
+          {snapshot.topTags.map(tag => (
+            <Badge key={tag} variant="secondary" className="text-[11px] px-2 py-0 h-5">{tag}</Badge>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
