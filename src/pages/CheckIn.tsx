@@ -79,7 +79,7 @@ const FEELING_OPTIONS = [
 ];
 
 // Thera's conversational questions
-const getTheraPrompt = (step: Step, mood?: number): string => {
+const getTheraPrompt = (step: Step, mood?: number, isTrauma?: boolean): string => {
   const hour = new Date().getHours();
   const timeOfDay = hour < 12 ? 'morning' : hour < 18 ? 'afternoon' : 'evening';
 
@@ -102,7 +102,14 @@ const getTheraPrompt = (step: Step, mood?: number): string => {
     return 'Anything else you\'d like to name? Pick what resonates.';
   }
 
+  if (step === 'ground') {
+    return 'Let\'s take a gentle moment before we continue. 🌿';
+  }
+
   // reflect
+  if (isTrauma) {
+    return 'You\'re safe here. You don\'t have to explain anything. Would you like to write a little, or just let yourself breathe?';
+  }
   const dayOfWeek = new Date().getDay();
   const dayPrompts = [
     'How are you wrapping up your week?',
