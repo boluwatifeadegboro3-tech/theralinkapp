@@ -312,21 +312,23 @@ export default function Dashboard() {
           <DailyQuote />
         </div>
 
-        {/* Daily Wellness Goals + Mood Goal side by side on desktop */}
-        <div className="grid md:grid-cols-2 gap-6 mb-6">
-          <PremiumGate feature="daily_goals" compact>
-            <DailyWellnessGoals />
-          </PremiumGate>
-          <PremiumGate feature="mood_goals" compact>
-            <MoodGoalTracker
-              checkIns={checkIns}
-              onReflectionNeeded={(data) => {
-                setReflectionData(data);
-                setReflectionOpen(true);
-              }}
-            />
-          </PremiumGate>
-        </div>
+        {/* Daily Wellness Goals + Mood Goal — only once user has at least 1 check-in */}
+        {checkIns.length >= 1 && (
+          <div className="grid md:grid-cols-2 gap-6 mb-6">
+            <PremiumGate feature="daily_goals" compact>
+              <DailyWellnessGoals />
+            </PremiumGate>
+            <PremiumGate feature="mood_goals" compact>
+              <MoodGoalTracker
+                checkIns={checkIns}
+                onReflectionNeeded={(data) => {
+                  setReflectionData(data);
+                  setReflectionOpen(true);
+                }}
+              />
+            </PremiumGate>
+          </div>
+        )}
 
         {/* Weekly Challenge — only if user has checked in this week AND ≥3 total check-ins */}
         {showWeeklyChallenge && (
