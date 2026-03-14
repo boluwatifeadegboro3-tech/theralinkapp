@@ -484,7 +484,7 @@ export default function Therapist() {
           />
         )}
 
-        <Tabs defaultValue="clients" className="space-y-6">
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
           <div className="relative">
             <div className="overflow-x-auto scrollbar-hide -mx-4 px-4 pb-2">
               <TabsList className="inline-flex h-10 items-center gap-1 bg-muted p-1 w-max">
