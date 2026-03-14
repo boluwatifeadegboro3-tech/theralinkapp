@@ -188,6 +188,24 @@ export function generateRecommendations(
     }
   }
 
+  // Check for trauma/dissociation tags
+  const traumaTags = ['triggered', 'flashback', 'numb', 'dissociated', 'unsafe', 'hypervigilant'];
+  const traumaCount = traumaTags.reduce((sum, tag) => sum + (tagCounts[tag] || 0), 0);
+  
+  if (traumaCount >= 2 && recommendations.length < 2) {
+    const traumaTrack = tracks.find(t =>
+      t.name.toLowerCase().includes('trauma') || t.name.toLowerCase().includes('grounding')
+    );
+    if (traumaTrack && !completedTracks.some(c => c.trackId === traumaTrack.id)) {
+      recommendations.push({
+        id: traumaTrack.id,
+        name: traumaTrack.name,
+        reason: 'Based on signs of overwhelm in your check-ins',
+        explanation: `We noticed feelings like numbness or being triggered in your recent check-ins. This track offers gentle, body-based tools to help you feel safer.`,
+      });
+    }
+  }
+
   // Declining mood trend
   if (moodTrend === 'declining' && recommendations.length < 2) {
     const moodTrack = tracks.find(t => 
