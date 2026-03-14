@@ -763,8 +763,37 @@ function TagsStep({
   );
 }
 
+function GroundingStep({ onNext }: { onNext: () => void }) {
+  const steps = [
+    { num: 5, sense: 'things you can see', emoji: '👁️' },
+    { num: 4, sense: 'things you can touch or feel', emoji: '🤲' },
+    { num: 3, sense: 'things you can hear', emoji: '👂' },
+    { num: 2, sense: 'things you can smell', emoji: '👃' },
+    { num: 1, sense: 'thing you can taste', emoji: '👅' },
+  ];
+  return (
+    <div className="space-y-5">
+      <div className="p-4 rounded-2xl bg-secondary/10 border border-secondary/20 space-y-3">
+        <p className="text-sm text-muted-foreground text-center italic">Notice {'\u2014'} breathe {'\u2014'} you're here.</p>
+        <div className="space-y-2">
+          {steps.map((s) => (
+            <div key={s.num} className="flex items-center gap-3 text-sm text-foreground">
+              <span className="text-lg leading-none">{s.emoji}</span>
+              <span><span className="font-semibold text-secondary-foreground">{s.num}</span> {s.sense}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+      <Button variant="hero" className="w-full" onClick={onNext}>
+        I'm ready to continue <ArrowRight className="h-4 w-4 ml-1" />
+      </Button>
+      <p className="text-center text-xs text-muted-foreground">Take your time — there's no rush.</p>
+    </div>
+  );
+}
+
 function ReflectStep({
-  mood, reflection, onChange, onSubmit, loading, textareaRef,
+  mood, reflection, onChange, onSubmit, loading, textareaRef, isTraumaMode,
 }: {
   mood: number;
   reflection: string;
@@ -772,13 +801,16 @@ function ReflectStep({
   onSubmit: () => void;
   loading: boolean;
   textareaRef: React.RefObject<HTMLTextAreaElement>;
+  isTraumaMode?: boolean;
 }) {
   return (
     <div className="space-y-4">
       <JournalPrompts mood={mood} onSelect={(prompt: string) => { if (!reflection) onChange(prompt); }} />
       <Textarea
         ref={textareaRef}
-        placeholder="Whatever's on your mind… or leave it empty."
+        placeholder={isTraumaMode
+          ? "Write what feels right, or leave this blank — you've already shown up."
+          : "Whatever's on your mind… or leave it empty."}
         value={reflection}
         onChange={(e) => onChange(e.target.value.slice(0, 200))}
         className="resize-none text-sm"
@@ -796,7 +828,11 @@ function ReflectStep({
         {loading ? 'Saving…' : 'Complete check-in'}
         <CheckCircle2 className="h-4 w-4 ml-1" />
       </Button>
-      <p className="text-center text-xs text-muted-foreground">This is optional — tap above to save without writing anything</p>
+      <p className="text-center text-xs text-muted-foreground">
+        {isTraumaMode
+          ? 'This is entirely optional — you\'ve already done something brave.'
+          : 'This is optional — tap above to save without writing anything'}
+      </p>
     </div>
   );
 }

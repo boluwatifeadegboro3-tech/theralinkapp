@@ -25,6 +25,20 @@ const getSuggestions = (mood: number, stress: number, feelingTags: string[]): Su
   const suggestions: Suggestion[] = [];
   const tagsLower = feelingTags.map(t => t.toLowerCase());
 
+  // Add trauma branch at the top of suggestions
+  const hasTraumaTags = feelingTags.some(t => ['triggered', 'flashback', 'dissociated'].includes(t));
+  if (hasTraumaTags) {
+    suggestions.unshift({
+      icon: BookOpen,
+      titleKey: 'suggestions.traumaTrack.title',
+      descriptionKey: 'suggestions.traumaTrack.description',
+      whyHelpsKey: 'suggestions.traumaTrack.whyHelps',
+      actionKey: 'suggestions.traumaTrack.action',
+      link: '/tracks',
+      color: 'text-secondary',
+    });
+  }
+
   // Very low mood - offer to talk to Thera (AI support)
   if (mood <= 3) {
     suggestions.push({
