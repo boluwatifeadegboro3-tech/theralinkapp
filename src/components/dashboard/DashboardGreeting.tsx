@@ -1,7 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { BookOpen, Flame } from 'lucide-react';
-import { CheckInStreak } from './CheckInStreak';
 
 interface DashboardGreetingProps {
   nickname: string | null;
@@ -9,7 +8,7 @@ interface DashboardGreetingProps {
   checkIns?: { created_at: string }[];
 }
 
-export function DashboardGreeting({ nickname, todayCheckedIn, checkIns = [] }: DashboardGreetingProps) {
+export function DashboardGreeting({ nickname, todayCheckedIn }: DashboardGreetingProps) {
   const { t } = useTranslation('dashboard');
 
   const greeting = () => {
@@ -31,7 +30,6 @@ export function DashboardGreeting({ nickname, todayCheckedIn, checkIns = [] }: D
             : t('status.notCheckedIn')
           }
         </p>
-        <CheckInStreak checkIns={checkIns} />
       </div>
       <div className="flex items-center gap-3 mt-2">
         <Link to="/journal" className="inline-flex items-center gap-1 text-xs text-primary hover:underline">
