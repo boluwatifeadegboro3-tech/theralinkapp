@@ -17,9 +17,6 @@ import {
   DashboardHeader,
   DashboardGreeting,
   RiskFlagWarning,
-  ConsistencyNudgeBanner,
-  PremiumUpgradeBanner,
-  AISupportBanner,
   ContinueTrackCard,
   generateRecommendations,
   FavoritesSection,
@@ -49,7 +46,7 @@ import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { EmergencyRegulationButton } from '@/components/emergency';
 import { SpiralFollowUpHandler } from '@/components/emergency/spiral-v2/SpiralFollowUpHandler';
 import { SpiralSessionModal } from '@/components/emergency/spiral-v2/SpiralSessionModal';
-import { ReferralBanner } from '@/components/referral/ReferralBanner';
+
 import { TherapistConnectionBanner, TherapistAssignmentsCard } from '@/components/therapist';
 import { TherapistChatWidget, MyTherapistCard } from '@/components/client';
 import { SubscriptionSuccessModal, PremiumGate } from '@/components/subscription';
@@ -110,23 +107,6 @@ export default function Dashboard() {
   }, [checkIns]);
 
   // Smart visibility: account age in days
-  const accountAgeDays = useMemo(() => {
-    if (!profile?.created_at) return 0;
-    return (Date.now() - new Date(profile.created_at).getTime()) / (1000 * 60 * 60 * 24);
-  }, [profile?.created_at]);
-
-  // Smart visibility: referral banner — account ≥ 7 days old
-  const accountOldEnoughForReferral = accountAgeDays >= 7;
-
-  // Smart visibility: premium banner — ≥3 check-ins AND account ≥3 days old
-  const hasUsedEnoughForPremiumBanner = useMemo(
-    () => checkIns.length >= 3 && accountAgeDays >= 3,
-    [checkIns.length, accountAgeDays]
-  );
-
-  // Smart visibility: AI banner — only if user has at least 1 check-in
-  const showAIBanner = checkIns.length >= 1;
-
   // Smart visibility: weekly challenge — must have checked in this week AND ≥3 total
   const showWeeklyChallenge = hasCheckedInThisWeek && checkIns.length >= 3;
 
@@ -342,30 +322,9 @@ export default function Dashboard() {
         {/* Welcome Back Modal */}
         <WelcomeBackModal lastCheckInDaysAgo={lastCheckInDaysAgo} todayCheckedIn={todayCheckedIn} />
 
-        {/* Consistency nudge — only when away ≥2 days */}
-        {lastCheckInDaysAgo >= 2 && (
-          <ConsistencyNudgeBanner
-            lastCheckInDaysAgo={lastCheckInDaysAgo} 
-            todayCheckedIn={todayCheckedIn} 
-          />
-        )}
-
         {isPremium && activeTrackInfo && !hasRiskFlag && (
           <div className="mb-6">
             <ContinueTrackCard {...activeTrackInfo} />
-          </div>
-        )}
-
-        {/* Premium banner — only once user has used the app a bit */}
-        {hasUsedEnoughForPremiumBanner && <PremiumUpgradeBanner isPremium={isPremium} />}
-
-        {/* AI Support banner — only once user has at least 1 check-in */}
-        {showAIBanner && <AISupportBanner hasRiskFlag={hasRiskFlag} />}
-
-        {/* Referral banner — only after ≥7 days on platform */}
-        {accountOldEnoughForReferral && (
-          <div className="mb-6">
-            <ReferralBanner />
           </div>
         )}
 
