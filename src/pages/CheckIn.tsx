@@ -150,6 +150,7 @@ export default function CheckIn() {
   const [isFirstCheckIn, setIsFirstCheckIn] = useState(false);
   const [aiReflection, setAiReflection] = useState<string | null>(null);
   const [aiReflectionLoading, setAiReflectionLoading] = useState(false);
+  const [groundingComplete, setGroundingComplete] = useState(false);
 
   const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
