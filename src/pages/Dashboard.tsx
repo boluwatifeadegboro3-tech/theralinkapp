@@ -12,7 +12,7 @@ import { PAGE_META } from '@/config/pageMeta';
 import { calculateStreak, getStreakMilestone } from '@/lib/streakUtils';
 import { calculateStreakWithShield, getDaysUntilNextShield } from '@/lib/streakShield';
 import { useTheraMoment } from '@/components/feedback/TheraMoment';
-import { WeeklySummaryCard } from '@/components/dashboard/WeeklySummaryCard';
+
 import { 
   DashboardHeader,
   DashboardGreeting,

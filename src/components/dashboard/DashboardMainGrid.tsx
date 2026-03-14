@@ -69,7 +69,9 @@ export const DashboardMainGrid = memo(function DashboardMainGrid({
       />
 
       {/* Peer Circles Card */}
-      <PeerCirclesCard isPremium={isPremium} hasRiskFlag={hasRiskFlag} />
+      <div className="md:col-span-2 lg:col-span-2">
+        <PeerCirclesCard isPremium={isPremium} hasRiskFlag={hasRiskFlag} />
+      </div>
 
       {/* Achievements Section */}
       <div className="md:col-span-2 lg:col-span-3">
