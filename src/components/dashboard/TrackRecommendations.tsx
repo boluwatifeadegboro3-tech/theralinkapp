@@ -95,6 +95,7 @@ const GOAL_TO_TRACK_KEYWORDS: Record<string, string[]> = {
   'self_worth': ['self-worth', 'confidence', 'loneliness'],
   'focus': ['focus', 'discipline', 'productivity'],
   'life_transitions': ['transitions', 'uncertainty', 'change'],
+  'trauma': ['trauma', 'ptsd', 'safety', 'grounding'],
 };
 
 // Enhanced helper function to generate recommendations based on check-in data

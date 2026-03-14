@@ -182,6 +182,7 @@ export default function Landing() {
     { name: "Overthinking & Rumination", icon: Brain },
     { name: "Self-Worth & Confidence", icon: Heart },
     { name: "Overcoming Addiction", icon: Heart },
+    { name: "Trauma & Emotional Safety", icon: Shield },
   ];
 
   const whoItsFor = [
@@ -393,11 +394,11 @@ export default function Landing() {
           </div>
         );
 
-      case 5: // 12 Tracks
+      case 5: // Tracks
         return (
           <div className="px-4 max-w-4xl mx-auto">
             <h2 className="text-2xl md:text-4xl font-bold text-center text-foreground mb-4">
-              12 Guided Tracks
+              13 Guided Tracks
             </h2>
             <p className="text-center text-muted-foreground mb-8">
               Structured modules for whatever you're dealing with.

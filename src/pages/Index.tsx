@@ -1,14 +1,5 @@
-import { useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Navigate } from 'react-router-dom';
 
-const Index = () => {
-  const navigate = useNavigate();
-  
-  useEffect(() => {
-    navigate('/');
-  }, [navigate]);
-
-  return null;
-};
+const Index = () => <Navigate to="/" replace />;
 
 export default Index;

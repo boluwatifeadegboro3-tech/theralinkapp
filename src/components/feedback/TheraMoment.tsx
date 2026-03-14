@@ -14,7 +14,8 @@ export type TheraMomentTrigger =
   | 'streak_14'
   | 'streak_30'
   | 'challenge_completed'
-  | 'first_checkin';
+  | 'first_checkin'
+  | 'trauma_checkin';
 
 // ─── Messages ─────────────────────────────────────────────────────────────────
 
@@ -62,6 +63,12 @@ const MESSAGES: Record<TheraMomentTrigger, string[]> = {
   first_checkin: [
     "Your first check-in. Welcome — I'm glad you're here.",
     "That first step is often the hardest. You did it.",
+  ],
+  trauma_checkin: [
+    "You're safe right now. One breath at a time.",
+    "That was brave to name. You don't have to carry it all today.",
+    "Naming hard things takes real courage. I'm here with you.",
+    "You showed up even with this weight on you. That matters.",
   ],
 };
 

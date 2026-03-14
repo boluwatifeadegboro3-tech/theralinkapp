@@ -245,7 +245,9 @@ export default function CheckIn() {
         eveningCheckin: hour >= 22,
       });
 
-      if (isFirstCheckIn) triggerThera('first_checkin');
+      const hasTraumaTags = feelingTags.some(t => ['trauma', 'triggered', 'flashback', 'numb', 'dissociated'].includes(t));
+      if (hasTraumaTags) triggerThera('trauma_checkin');
+      else if (isFirstCheckIn) triggerThera('first_checkin');
       else if (hasCrisisKeywords || hasLowMood) triggerThera('low_mood_checkin');
       else if (hasHighStress) triggerThera('high_stress_checkin');
       else triggerThera('good_checkin');
