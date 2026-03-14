@@ -46,7 +46,7 @@ import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { EmergencyRegulationButton } from '@/components/emergency';
 import { SpiralFollowUpHandler } from '@/components/emergency/spiral-v2/SpiralFollowUpHandler';
 import { SpiralSessionModal } from '@/components/emergency/spiral-v2/SpiralSessionModal';
-import { ReferralBanner } from '@/components/referral/ReferralBanner';
+
 import { TherapistConnectionBanner, TherapistAssignmentsCard } from '@/components/therapist';
 import { TherapistChatWidget, MyTherapistCard } from '@/components/client';
 import { SubscriptionSuccessModal, PremiumGate } from '@/components/subscription';
