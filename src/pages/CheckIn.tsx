@@ -208,8 +208,23 @@ export default function CheckIn() {
     setStepIndex(idx);
   };
 
-  const next = () => goTo(Math.min(stepIndex + 1, STEPS.length - 1));
-  const back = () => goTo(Math.max(stepIndex - 1, 0));
+  const next = () => {
+    // Skip the 'ground' step if no trauma tags selected
+    const nextIndex = stepIndex + 1;
+    if (STEPS[nextIndex] === 'ground' && !isTraumaMode) {
+      goTo(nextIndex + 1);
+    } else {
+      goTo(Math.min(nextIndex, STEPS.length - 1));
+    }
+  };
+  const back = () => {
+    const prevIndex = stepIndex - 1;
+    if (prevIndex >= 0 && STEPS[prevIndex] === 'ground' && !isTraumaMode) {
+      goTo(Math.max(prevIndex - 1, 0));
+    } else {
+      goTo(Math.max(prevIndex, 0));
+    }
+  };
 
   const handleMoodSelect = (value: number) => {
     setMood(value);
