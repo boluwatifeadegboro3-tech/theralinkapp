@@ -533,6 +533,15 @@ export default function Circles() {
             </p>
           </div>
 
+          {/* My Circles — active membership shown prominently at top */}
+          <MyCirclesSection
+            memberships={memberships}
+            circles={circles}
+            meetingLinks={meetingLinks}
+            loading={loading}
+            onLeave={handleLeaveCircle}
+          />
+
           {/* Explainer card */}
           <Card className="mb-6 border-border/50 bg-accent/30">
             <CardContent className="py-3 flex items-center gap-3">

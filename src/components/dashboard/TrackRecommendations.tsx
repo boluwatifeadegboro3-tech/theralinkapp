@@ -135,6 +135,7 @@ export function generateRecommendations(
           'self_worth': 'Self-Worth & Confidence',
           'focus': 'Focus & Productivity',
           'life_transitions': 'Life Transitions',
+          'trauma': 'Trauma & Past Events',
         }[goal] || goal;
         
         recommendations.push({
