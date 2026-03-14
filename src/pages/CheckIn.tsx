@@ -364,7 +364,7 @@ export default function CheckIn() {
   }
 
   if (completed && !showSupportModal) {
-    const needsSuggestions = (mood ?? 5) <= 5 || (stress ?? 5) >= 6;
+    const needsSuggestions = isTraumaMode || (mood ?? 5) <= 5 || (stress ?? 5) >= 6;
     return (
       <ConversationalShell onBack={() => navigate('/dashboard')}>
         <div className="text-center space-y-4">
@@ -372,13 +372,22 @@ export default function CheckIn() {
             initial={{ scale: 0.5, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ type: 'spring', damping: 14, stiffness: 260 }}
-            className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto"
+            className={`w-16 h-16 rounded-full flex items-center justify-center mx-auto ${isTraumaMode ? 'bg-secondary/20' : 'bg-primary/10'}`}
           >
-            <CheckCircle2 className="h-8 w-8 text-primary" />
+            <CheckCircle2 className={`h-8 w-8 ${isTraumaMode ? 'text-secondary' : 'text-primary'}`} />
           </motion.div>
           <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }}>
-            <h2 className="text-xl font-bold text-foreground">Check-in complete ✨</h2>
-            <p className="text-sm text-muted-foreground mt-1">Thanks for showing up for yourself today.</p>
+            {isTraumaMode ? (
+              <>
+                <h2 className="text-xl font-bold text-foreground">That took courage. Well done. 💙</h2>
+                <p className="text-sm text-muted-foreground mt-1">You checked in while carrying something heavy. That matters.</p>
+              </>
+            ) : (
+              <>
+                <h2 className="text-xl font-bold text-foreground">Check-in complete ✨</h2>
+                <p className="text-sm text-muted-foreground mt-1">Thanks for showing up for yourself today.</p>
+              </>
+            )}
           </motion.div>
 
           {/* AI personalized reflection from Thera */}
