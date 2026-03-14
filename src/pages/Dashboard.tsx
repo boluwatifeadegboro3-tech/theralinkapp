@@ -282,10 +282,7 @@ export default function Dashboard() {
           ) : null;
         })()}
 
-        {/* Weekly summary — only when user has check-ins this week */}
-        {checkIns.length >= 3 && (
-          <WeeklySummaryCard checkIns={checkIns} previousWeekCheckIns={previousWeekCheckIns} />
-        )}
+        {/* Weekly summary moved to DashboardInsightsRow → WeeklyProgressSummary (richer) */}
 
         {/* TODAY'S FOCUS — single most relevant action */}
         {!showSkeletons && (
