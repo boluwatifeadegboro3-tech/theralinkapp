@@ -506,7 +506,7 @@ export default function CheckIn() {
             {/* Speech bubble */}
             <div className="relative bg-card border border-border rounded-2xl rounded-tl-sm px-4 py-3 shadow-sm max-w-xs">
               <p className="text-base font-medium text-foreground leading-snug">
-                {getTheraPrompt(currentStep, mood ?? undefined)}
+                {getTheraPrompt(currentStep, mood ?? undefined, isTraumaMode)}
               </p>
               {/* Tail */}
               <div className="absolute -left-1.5 top-3 w-3 h-3 bg-card border-l border-t border-border rotate-[-45deg]" />
