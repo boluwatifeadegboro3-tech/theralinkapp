@@ -534,6 +534,9 @@ export default function CheckIn() {
             {currentStep === 'tags' && (
               <TagsStep selected={feelingTags} onChange={setFeelingTags} onNext={next} />
             )}
+            {currentStep === 'ground' && (
+              <GroundingStep onNext={next} />
+            )}
             {currentStep === 'reflect' && (
               <ReflectStep
                 mood={mood ?? 5}
@@ -542,6 +545,7 @@ export default function CheckIn() {
                 onSubmit={handleSubmit}
                 loading={loading}
                 textareaRef={textareaRef}
+                isTraumaMode={isTraumaMode}
               />
             )}
           </motion.div>
