@@ -24,15 +24,12 @@ export function DashboardGreeting({ nickname, todayCheckedIn, checkIns = [] }: D
       <h1 className="text-2xl md:text-3xl font-bold text-foreground mb-1">
         {greeting()}{nickname ? `, ${nickname}` : ''}
       </h1>
-      <div className="flex items-center gap-3 flex-wrap">
-        <p className="text-muted-foreground">
-          {todayCheckedIn 
-            ? t('status.checkedIn')
-            : t('status.notCheckedIn')
-          }
-        </p>
-        <CheckInStreak checkIns={checkIns} />
-      </div>
+      <p className="text-muted-foreground">
+        {todayCheckedIn 
+          ? t('status.checkedIn')
+          : t('status.notCheckedIn')
+        }
+      </p>
       <div className="flex items-center gap-3 mt-2">
         <Link to="/journal" className="inline-flex items-center gap-1 text-xs text-primary hover:underline">
           <BookOpen className="h-3.5 w-3.5" />
