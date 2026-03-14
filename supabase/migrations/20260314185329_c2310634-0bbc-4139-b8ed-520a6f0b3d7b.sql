@@ -1,0 +1,1 @@
+ALTER TABLE public.circle_members ADD COLUMN IF NOT EXISTS last_prestart_reminder timestamptz;
