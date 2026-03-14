@@ -229,6 +229,9 @@ export default function Dashboard() {
           </PageErrorBoundary>
         )}
 
+        {/* Rotating promotional banner — replaces stacked Premium/AI/Referral banners */}
+        <RotatingPromoBanner isPremium={isPremium} />
+
         <DashboardGreeting nickname={profile.nickname} todayCheckedIn={todayCheckedIn} checkIns={checkIns} />
 
         {/* Streak Counter — with shield indicator */}
