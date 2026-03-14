@@ -12,7 +12,7 @@ import { PAGE_META } from '@/config/pageMeta';
 import { calculateStreak, getStreakMilestone } from '@/lib/streakUtils';
 import { calculateStreakWithShield, getDaysUntilNextShield } from '@/lib/streakShield';
 import { useTheraMoment } from '@/components/feedback/TheraMoment';
-import { WeeklySummaryCard } from '@/components/dashboard/WeeklySummaryCard';
+
 import { 
   DashboardHeader,
   DashboardGreeting,
@@ -244,9 +244,7 @@ export default function Dashboard() {
 
         {user && (
           <PageErrorBoundary>
-            <div className="mb-6">
-              <TherapistConnectionBanner userId={user.id} />
-            </div>
+            <TherapistConnectionBanner userId={user.id} />
           </PageErrorBoundary>
         )}
 
@@ -282,10 +280,7 @@ export default function Dashboard() {
           ) : null;
         })()}
 
-        {/* Weekly summary — only when user has check-ins this week */}
-        {checkIns.length >= 3 && (
-          <WeeklySummaryCard checkIns={checkIns} previousWeekCheckIns={previousWeekCheckIns} />
-        )}
+        {/* Weekly summary moved to DashboardInsightsRow → WeeklyProgressSummary (richer) */}
 
         {/* TODAY'S FOCUS — single most relevant action */}
         {!showSkeletons && (
@@ -317,21 +312,23 @@ export default function Dashboard() {
           <DailyQuote />
         </div>
 
-        {/* Daily Wellness Goals + Mood Goal side by side on desktop */}
-        <div className="grid md:grid-cols-2 gap-6 mb-6">
-          <PremiumGate feature="daily_goals" compact>
-            <DailyWellnessGoals />
-          </PremiumGate>
-          <PremiumGate feature="mood_goals" compact>
-            <MoodGoalTracker
-              checkIns={checkIns}
-              onReflectionNeeded={(data) => {
-                setReflectionData(data);
-                setReflectionOpen(true);
-              }}
-            />
-          </PremiumGate>
-        </div>
+        {/* Daily Wellness Goals + Mood Goal — only once user has at least 1 check-in */}
+        {checkIns.length >= 1 && (
+          <div className="grid md:grid-cols-2 gap-6 mb-6">
+            <PremiumGate feature="daily_goals" compact>
+              <DailyWellnessGoals />
+            </PremiumGate>
+            <PremiumGate feature="mood_goals" compact>
+              <MoodGoalTracker
+                checkIns={checkIns}
+                onReflectionNeeded={(data) => {
+                  setReflectionData(data);
+                  setReflectionOpen(true);
+                }}
+              />
+            </PremiumGate>
+          </div>
+        )}
 
         {/* Weekly Challenge — only if user has checked in this week AND ≥3 total check-ins */}
         {showWeeklyChallenge && (

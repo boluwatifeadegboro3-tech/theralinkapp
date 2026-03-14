@@ -15,7 +15,7 @@ export const PeerCirclesCard = memo(function PeerCirclesCard({ isPremium, hasRis
   const { t } = useTranslation('dashboard');
 
   return (
-    <Card className={`md:col-span-2 lg:col-span-2 ${!isPremium ? 'relative overflow-hidden' : ''}`}>
+    <Card className={!isPremium ? 'relative overflow-hidden' : ''}>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Users className="h-5 w-5 text-primary" />
