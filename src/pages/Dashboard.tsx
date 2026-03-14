@@ -244,9 +244,7 @@ export default function Dashboard() {
 
         {user && (
           <PageErrorBoundary>
-            <div className="mb-6">
-              <TherapistConnectionBanner userId={user.id} />
-            </div>
+            <TherapistConnectionBanner userId={user.id} />
           </PageErrorBoundary>
         )}
 
