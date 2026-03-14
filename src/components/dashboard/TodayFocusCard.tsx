@@ -68,7 +68,7 @@ function getFocusContent(props: TodayFocusCardProps) {
     return {
       icon: <Flame className="h-5 w-5 text-[hsl(var(--primary))]" />,
       bgClass: 'bg-primary/5',
-      label: `${streak}-day streak 🔥`,
+      label: "Keep the momentum",
       heading: "You're on a roll",
       subtext: 'Explore a new skill or write a short reflection to keep the momentum.',
       cta: 'Browse skills',
