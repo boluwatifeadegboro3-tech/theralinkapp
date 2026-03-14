@@ -7,6 +7,7 @@ export { CommunityRulesCard } from './CommunityRulesCard';
 export { WaitlistInviteBanner } from './WaitlistInviteBanner';
 export { CircleCard } from './CircleCard';
 export { TopicAgendaAccordion } from './TopicAgendaAccordion';
+export { MyCirclesSection } from './MyCirclesSection';
 
 // Types and constants
 export type { AgendaTemplate, Circle, CircleMember, WaitlistInvite, GroupedCircles } from './types';

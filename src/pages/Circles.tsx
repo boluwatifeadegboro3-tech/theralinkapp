@@ -15,6 +15,7 @@ import {
   WaitlistInviteBanner,
   CircleCard,
   TopicAgendaAccordion,
+  MyCirclesSection,
   DAY_NAMES,
   TOPIC_LABELS,
 } from '@/components/circles';
@@ -531,6 +532,15 @@ export default function Circles() {
               Moderated group support sessions. No private messaging. Safe boundaries.
             </p>
           </div>
+
+          {/* My Circles — active membership shown prominently at top */}
+          <MyCirclesSection
+            memberships={memberships}
+            circles={circles}
+            meetingLinks={meetingLinks}
+            loading={loading}
+            onLeave={handleLeaveCircle}
+          />
 
           {/* Explainer card */}
           <Card className="mb-6 border-border/50 bg-accent/30">

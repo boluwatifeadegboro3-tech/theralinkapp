@@ -95,7 +95,7 @@ const GOAL_TO_TRACK_KEYWORDS: Record<string, string[]> = {
   'self_worth': ['self-worth', 'confidence', 'loneliness'],
   'focus': ['focus', 'discipline', 'productivity'],
   'life_transitions': ['transitions', 'uncertainty', 'change'],
-  'trauma': ['trauma', 'ptsd', 'safety', 'grounding'],
+  'trauma': ['trauma', 'grounding', 'ptsd', 'safety'],
 };
 
 // Enhanced helper function to generate recommendations based on check-in data
@@ -135,6 +135,7 @@ export function generateRecommendations(
           'self_worth': 'Self-Worth & Confidence',
           'focus': 'Focus & Productivity',
           'life_transitions': 'Life Transitions',
+          'trauma': 'Trauma & Past Events',
         }[goal] || goal;
         
         recommendations.push({
@@ -183,6 +184,24 @@ export function generateRecommendations(
         name: lonelinessTrack.name,
         reason: 'To build connection and confidence',
         explanation: 'Feelings of loneliness have come up in your check-ins. This track helps build social confidence and meaningful connections.',
+      });
+    }
+  }
+
+  // Check for trauma/dissociation tags
+  const traumaTags = ['triggered', 'flashback', 'numb', 'dissociated', 'unsafe', 'hypervigilant'];
+  const traumaCount = traumaTags.reduce((sum, tag) => sum + (tagCounts[tag] || 0), 0);
+  
+  if (traumaCount >= 2 && recommendations.length < 2) {
+    const traumaTrack = tracks.find(t =>
+      t.name.toLowerCase().includes('trauma') || t.name.toLowerCase().includes('grounding')
+    );
+    if (traumaTrack && !completedTracks.some(c => c.trackId === traumaTrack.id)) {
+      recommendations.push({
+        id: traumaTrack.id,
+        name: traumaTrack.name,
+        reason: 'Based on signs of overwhelm in your check-ins',
+        explanation: `We noticed feelings like numbness or being triggered in your recent check-ins. This track offers gentle, body-based tools to help you feel safer.`,
       });
     }
   }
