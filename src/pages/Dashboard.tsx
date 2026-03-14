@@ -342,30 +342,9 @@ export default function Dashboard() {
         {/* Welcome Back Modal */}
         <WelcomeBackModal lastCheckInDaysAgo={lastCheckInDaysAgo} todayCheckedIn={todayCheckedIn} />
 
-        {/* Consistency nudge — only when away ≥2 days */}
-        {lastCheckInDaysAgo >= 2 && (
-          <ConsistencyNudgeBanner
-            lastCheckInDaysAgo={lastCheckInDaysAgo} 
-            todayCheckedIn={todayCheckedIn} 
-          />
-        )}
-
         {isPremium && activeTrackInfo && !hasRiskFlag && (
           <div className="mb-6">
             <ContinueTrackCard {...activeTrackInfo} />
-          </div>
-        )}
-
-        {/* Premium banner — only once user has used the app a bit */}
-        {hasUsedEnoughForPremiumBanner && <PremiumUpgradeBanner isPremium={isPremium} />}
-
-        {/* AI Support banner — only once user has at least 1 check-in */}
-        {showAIBanner && <AISupportBanner hasRiskFlag={hasRiskFlag} />}
-
-        {/* Referral banner — only after ≥7 days on platform */}
-        {accountOldEnoughForReferral && (
-          <div className="mb-6">
-            <ReferralBanner />
           </div>
         )}
 
