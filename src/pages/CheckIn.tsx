@@ -161,6 +161,7 @@ export default function CheckIn() {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   const currentStep = STEPS[stepIndex];
+  const isTraumaMode = feelingTags.some(t => TRAUMA_TAGS.includes(t));
 
   useEffect(() => {
     if (!authLoading && !user) navigate('/auth');
