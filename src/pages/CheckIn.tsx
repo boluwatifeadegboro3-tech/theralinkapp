@@ -427,7 +427,17 @@ export default function CheckIn() {
             </motion.div>
           ) : (
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.45 }} className="flex flex-col gap-3">
-              <Button variant="hero" className="w-full" asChild>
+              {isTraumaMode && (
+                <>
+                  <Button variant="hero" className="w-full" asChild>
+                    <Link to="/tracks">Trauma & Grounding track <ArrowRight className="h-4 w-4 ml-1" /></Link>
+                  </Button>
+                  <Button variant="outline" className="w-full" asChild>
+                    <Link to="/support-chat"><MessageCircle className="h-4 w-4 mr-1.5" />Talk to Thera — no pressure, just support</Link>
+                  </Button>
+                </>
+              )}
+              <Button variant={isTraumaMode ? 'ghost' : 'hero'} className="w-full" asChild>
                 <Link to="/tracks">Explore tracks <ArrowRight className="h-4 w-4 ml-1" /></Link>
               </Button>
               <Button variant="outline" className="w-full" asChild>
