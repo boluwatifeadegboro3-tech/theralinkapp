@@ -73,6 +73,9 @@ const FEELING_OPTIONS = [
   { id: 'lonely', icon: Users, label: 'Lonely' },
   { id: 'sad', icon: CloudRain, label: 'Sad' },
   { id: 'focused', icon: BrainCircuit, label: 'Focused' },
+  { id: 'triggered', icon: Zap, label: 'Triggered' },
+  { id: 'flashback', icon: Droplets, label: 'Flashback' },
+  { id: 'dissociated', icon: Circle, label: 'Dissociated' },
 ];
 
 // Thera's conversational questions
