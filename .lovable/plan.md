@@ -1,89 +1,115 @@
 
-## Overview
+## Summary of All Changes
 
-Three distinct features to build:
-
-1. **30-minute pre-session push notification** — a new edge function that fires 30 min before each circle's `start_time`, replacing the existing day-of reminder with a more timely one
-2. **Verification pass** — visual audit of rotating banner, My Circles, and Trauma track in the live preview
-3. **Trauma-sensitive check-in variant** — detect `triggered`, `flashback`, or `dissociated` tags and swap in softer language, a grounding step, and a trauma-aware post-completion screen
+There are 4 distinct areas to address:
 
 ---
 
-### Task 1 — 30-Minute Pre-Session Push Notification
+### 1 — Get Started: Replace with Welcome Popup → Feature Explorer
 
-**The problem with the existing `send-circle-session-reminder`:**  
-It runs once daily (morning), reminding members whose circle meets *that day*. It doesn't fire 30 minutes before the actual session time.
+**Current behaviour**: `GettingStartedChecklist` auto-slides in after 3s as a drawer. When items are clicked, users go directly to individual routes.
 
-**New edge function:** `supabase/functions/send-circle-session-prestart/index.ts`
+**Requested behaviour**:
+- On first visit, show a **welcome popup/modal** (not the bottom drawer).
+- The popup has a CTA "Explore Features" that navigates to `/guide` (AppGuide page).
+- The floating "Get Started" pill (collapsed state) also navigates to `/guide` when clicked — not opens the drawer.
+- The checklist drawer is removed (the `/guide` page IS the checklist/explorer).
 
-Logic:
-1. Get the current UTC time and compute a 30-minute window: `now + 28 min → now + 32 min` (±2 min tolerance for cron jitter)
-2. Query `circles` where `start_time` falls in that 4-minute window and `day_of_week` matches today
-3. For each matching circle, get active `circle_members`, skip those with `last_prestart_reminder` updated within the last 23 hours (dedup guard)
-4. Fetch `push_subscriptions` for eligible member `user_id`s
-5. Send a push: `"🟢 Session starting in 30 minutes — [Circle Title]"` with deep link to `/circles`
-6. Update `last_prestart_reminder` on those `circle_members` rows
-
-**DB migration needed:** Add `last_prestart_reminder timestamptz` column to `circle_members`.
-
-**pg_cron schedule:** Run every minute via a SQL insert (not via migration tool since it contains the anon key).
-
-**Dedup guard reasoning:** The cron runs every minute but the window is ±2 min. A `last_prestart_reminder` within 23h ensures one push per session per member without time-zone drift issues.
+**Changes**:
+- **`GettingStartedChecklist.tsx`**: Replace drawer with a centred welcome modal that auto-shows after 2s. It says "Welcome to Theralink 👋" with a short blurb and a single "Explore Features →" button that goes to `/guide`. Dismissable with X. Stored in localStorage so it shows once.
+- The floating pill (if dismissed the modal but not "explored") still shows and navigates to `/guide` on click.
 
 ---
 
-### Task 2 — Verification (read-only, no code)
+### 2 — AppGuide `/guide` page: Rename + Add All Features
 
-Using the browser/console tools to confirm:
-- Rotating banner cycles between Premium, AI Support, and Referral banners every 6 seconds on the dashboard
-- Circles page shows the `MyCirclesSection` block at the top for a user who has joined a circle
-- Tracks page (`/tracks`) lists the Trauma & Grounding track seeded in the last migration
+**Current**: Title is "I'm Feeling..." and content is feeling-based pathways + basic feature cards.
 
-If any issue is found, targeted fixes will be applied.
+**Requested**: 
+- Rename the section from "What do you need right now?" / "I'm Feeling..." to something like **"Explore Theralink"** or **"Everything Available to You"** — making it clear this is a feature discovery page.
+- Add ALL app features as clickable cards:
+  - Daily Check-In → `/check-in`
+  - AI Support Chat (Thera) → `/support-chat`
+  - Skill Library → `/skill-library`
+  - Guided Tracks → `/tracks`
+  - Peer Circles → `/circles`
+  - Emergency Calm → `/emergency-calm`
+  - Journal → `/journal`
+  - My Progress → `/activity`
+  - Reflections → `/reflections`
+  - Find a Therapist → `/therapists`
+  - Stability Sprint → `/stability-sprint`
+  - Get Help Resources → `/get-help`
+  - Feeling Pathways (keep but rename section to "Not sure where to start? Go by how you feel")
+- Each card shows: icon, title, 1-line description, and navigates on click — all working.
 
 ---
 
-### Task 3 — Trauma-Sensitive Check-In Variant
+### 3 — Fix AppTour freeze (third image)
 
-**Detection:** After the tags step, check if `feelingTags` includes any of: `triggered`, `flashback`, `dissociated`. This is already partially handled in `handleSubmit` (line 248), but the *flow itself* doesn't adapt.
+**Issue**: The tour tooltip appears but the page freezes/becomes unresponsive. Looking at `AppTour.tsx`, the overlay uses `pointerEvents: 'auto'` on the whole fixed overlay, which **blocks all scroll and interaction on the page** — including the dashboard's own scroll container. The clipPath cutout only visually shows the element but the pointer event blocking covers everything.
 
-**Changes to `src/pages/CheckIn.tsx`:**
+**Fix**:
+- Change the overlay backdrop `div` to `pointer-events: none` on the outer wrapper.
+- Keep `pointer-events: auto` only on the backdrop click target (which closes the tour) and the tooltip itself.
+- Or simpler: convert the tour from a page-blocking spotlight overlay to a **lightweight modal-style popup** that appears at the bottom/centre without freezing the page. Since the tour is already cancellable with X/Skip, simplifying it to a non-blocking card overlay resolves the freeze.
 
-1. **Add trauma tags to `FEELING_OPTIONS`** — add 3 new tags: `triggered` (⚡), `flashback` (🌊), `dissociated` (🫧). These appear in the tags grid alongside existing options.
+The safest fix: set `pointer-events: none` on the outer `motion.div` wrapper, and only apply `pointer-events: auto` to the tooltip card itself. The semi-transparent backdrop stays visual-only. Clicking anywhere (including outside the tooltip) should NOT be blocked.
 
-2. **Trauma-aware `getTheraPrompt()`** — when `feelingTags` contains a trauma tag, the `reflect` step prompt changes from generic day-of-week questions to:
-   > "You're safe here. You don't have to explain anything. Would you like to write a little, or just let yourself breathe?"
+---
 
-3. **Add a grounding interstitial step** — insert a new `'ground'` step between `tags` and `reflect` that only renders when trauma tags are selected. It shows:
-   - A calm heading: "Let's take a moment before we continue."
-   - A short 5-4-3-2-1 grounding prompt (5 things you can see, 4 you can touch…)
-   - A "I'm ready to continue" button
-   - This step is skipped entirely (via logic in `next()`) if no trauma tags are selected
+### 4 — Therapist Console: Major Feature Upgrade
 
-4. **Trauma-aware `ReflectStep` placeholder text** — when trauma tags present, the textarea placeholder becomes: `"Write what feels right, or leave this blank — you've already shown up."` instead of the default.
+The 10 requested features map to the existing console structure plus several new tabs. Here's the mapping plan:
 
-5. **Trauma-aware completion screen** — after submit, if trauma tags were present:
-   - Heading: "That took courage. Well done." (instead of "Check-in complete ✨")
-   - Sub-text: "You checked in while carrying something heavy. That matters."
-   - Show a prominent card linking to the Trauma & Grounding track
-   - Show the Thera chat link with copy: "Talk to Thera — no pressure, just support"
+**Existing tabs to keep/enhance**:
+- `Clients` → already exists, keep
+- `Assignments` → maps to Feature 7 (Therapist-Assigned Exercises), keep + improve label
+- `Session Prep` → maps to Feature 6, keep + enhance with the snapshot layout (key triggers, emotional spikes, suggested discussion points)
+- `Moderation`, `Verification`, `Subscription` → keep as-is
 
-**Updated STEPS constant:**  
-```text
-const STEPS = ['mood', 'stress', 'tags', 'ground', 'reflect'] as const;
+**New tabs to add**:
+- **Insight Dashboard** (Feature 5) → New tab `insights` — shows emotional trend graphs (using recharts), trigger frequency, regulation tool usage per client. Uses existing `get_client_checkins_for_therapist` RPC.
+- **Workspace** (Feature 10) → New tab `workspace` — private session notes, treatment goals, therapy milestones, client progress observations. Uses existing `SessionNotesEditor`/`SessionNotesHistory`.
+- **Crisis Alerts** (Feature 9) → Already partially exists via `risk_flags`. Add a dedicated `crisis` section within the Clients tab (high-risk clients at the top) and surface it in the stats grid. The `RiskFlagClientCard` already exists for this.
+
+**Features 1–4 and 8 (client-side features)**: These are features the CLIENT uses (emotional check-in, spiral tracking, regulation toolkit, journal, pattern engine). They already exist in the app as:
+- Feature 1 → `/check-in` (existing)
+- Feature 2 → Spiral sessions (existing)
+- Feature 3 → `/emergency-calm` + `/skill-library` (existing)
+- Feature 4 → `/journal` + `/reflections` (existing)
+- Feature 8 → `My Progress` / Activity page (existing)
+
+The therapist console already SHOWS the output of these (check-in data, mood trends, risk flags). So for the therapist side, what's new is:
+
+**Therapist Console Tab Changes**:
+
+| New Tab | Content |
+|---|---|
+| **Insight Dashboard** | Per-client mood trend charts + trigger frequency (recharts), weekly summaries |
+| **Workspace** | Private session notes (SessionNotesEditor) + treatment goals + therapy milestones per client |
+
+**Improved existing tabs**:
+- **Session Prep** — Add "Session Snapshot" cards: weekly emotional overview, key triggers, major spikes, regulation attempts, reflection highlights, suggested discussion points (the AI can generate these)
+- **Assignments** — Relabel to "Exercises & Assignments", add exercise scheduling, client response review
+
+**Updated tab list**:
 ```
-Where `ground` is skipped via the `next()` function when no trauma tags exist.
+Clients | Exercises | Insight Dashboard | Session Prep | Workspace | Moderation | Verification | Subscription
+```
 
-**`PostCheckinSuggestion.tsx`** — add a trauma branch: if `feelingTags` includes `triggered`, `flashback`, or `dissociated`, push a Trauma & Grounding track card at the top of suggestions with a gentle intro copy.
+**New components to create**:
+- `TherapistInsightDashboard.tsx` — recharts mood trend per client, trigger frequency bar chart, regulation tool usage
+- `TherapistWorkspace.tsx` — wraps SessionNotesEditor + SessionNotesHistory + a simple treatment goals tracker (goals stored in `therapist_clients.settings` JSONB, no new table needed)
 
----
-
-### Files to create/edit
+### Files Changed
 
 | File | Change |
 |---|---|
-| `supabase/functions/send-circle-session-prestart/index.ts` | **Create** 30-min pre-session push function |
-| DB migration | Add `last_prestart_reminder` column to `circle_members` |
-| `src/pages/CheckIn.tsx` | Add trauma tags, grounding step, soft language, trauma completion screen |
-| `src/components/checkin/PostCheckinSuggestion.tsx` | Add trauma-tag branch pointing to Trauma & Grounding track |
-| pg_cron SQL (insert tool) | Schedule `send-circle-session-prestart` to run every minute |
+| `src/components/onboarding/GettingStartedChecklist.tsx` | Replace drawer with welcome modal → navigate to /guide |
+| `src/pages/AppGuide.tsx` | Rename sections, add all feature cards |
+| `src/components/onboarding/AppTour.tsx` | Fix pointer-events freeze |
+| `src/pages/Therapist.tsx` | Add new tabs: Insight Dashboard + Workspace |
+| `src/components/therapist/TherapistInsightDashboard.tsx` | New: per-client charts + summaries |
+| `src/components/therapist/TherapistWorkspace.tsx` | New: session notes + treatment goals |
+| `src/components/therapist/index.ts` | Export new components |

@@ -25,12 +25,14 @@ import { useTheraMoment } from '@/components/feedback/TheraMoment';
 import { calculateStreak } from '@/lib/streakUtils';
 import {
   CloudRain, Battery, Wind, Waves, Heart, Frown,
-  Sun, Users, BrainCircuit,
+  Sun, Users, BrainCircuit, Zap, Droplets, Circle,
 } from 'lucide-react';
 
 const CRISIS_KEYWORDS = ['self-harm', 'suicide', 'kill myself', 'end it', "can't go on", 'want to die', 'hurt myself'];
 
-const STEPS = ['mood', 'stress', 'tags', 'reflect'] as const;
+const TRAUMA_TAGS = ['triggered', 'flashback', 'dissociated'];
+
+const STEPS = ['mood', 'stress', 'tags', 'ground', 'reflect'] as const;
 type Step = typeof STEPS[number];
 
 const getTimeUntilNextCheckIn = (): string => {
@@ -71,10 +73,13 @@ const FEELING_OPTIONS = [
   { id: 'lonely', icon: Users, label: 'Lonely' },
   { id: 'sad', icon: CloudRain, label: 'Sad' },
   { id: 'focused', icon: BrainCircuit, label: 'Focused' },
+  { id: 'triggered', icon: Zap, label: 'Triggered' },
+  { id: 'flashback', icon: Droplets, label: 'Flashback' },
+  { id: 'dissociated', icon: Circle, label: 'Dissociated' },
 ];
 
 // Thera's conversational questions
-const getTheraPrompt = (step: Step, mood?: number): string => {
+const getTheraPrompt = (step: Step, mood?: number, isTrauma?: boolean): string => {
   const hour = new Date().getHours();
   const timeOfDay = hour < 12 ? 'morning' : hour < 18 ? 'afternoon' : 'evening';
 
@@ -97,7 +102,14 @@ const getTheraPrompt = (step: Step, mood?: number): string => {
     return 'Anything else you\'d like to name? Pick what resonates.';
   }
 
+  if (step === 'ground') {
+    return 'Let\'s take a gentle moment before we continue. 🌿';
+  }
+
   // reflect
+  if (isTrauma) {
+    return 'You\'re safe here. You don\'t have to explain anything. Would you like to write a little, or just let yourself breathe?';
+  }
   const dayOfWeek = new Date().getDay();
   const dayPrompts = [
     'How are you wrapping up your week?',
@@ -138,6 +150,7 @@ export default function CheckIn() {
   const [isFirstCheckIn, setIsFirstCheckIn] = useState(false);
   const [aiReflection, setAiReflection] = useState<string | null>(null);
   const [aiReflectionLoading, setAiReflectionLoading] = useState(false);
+  const [groundingComplete, setGroundingComplete] = useState(false);
 
   const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
@@ -148,6 +161,7 @@ export default function CheckIn() {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   const currentStep = STEPS[stepIndex];
+  const isTraumaMode = feelingTags.some(t => TRAUMA_TAGS.includes(t));
 
   useEffect(() => {
     if (!authLoading && !user) navigate('/auth');
@@ -194,8 +208,23 @@ export default function CheckIn() {
     setStepIndex(idx);
   };
 
-  const next = () => goTo(Math.min(stepIndex + 1, STEPS.length - 1));
-  const back = () => goTo(Math.max(stepIndex - 1, 0));
+  const next = () => {
+    // Skip the 'ground' step if no trauma tags selected
+    const nextIndex = stepIndex + 1;
+    if (STEPS[nextIndex] === 'ground' && !isTraumaMode) {
+      goTo(nextIndex + 1);
+    } else {
+      goTo(Math.min(nextIndex, STEPS.length - 1));
+    }
+  };
+  const back = () => {
+    const prevIndex = stepIndex - 1;
+    if (prevIndex >= 0 && STEPS[prevIndex] === 'ground' && !isTraumaMode) {
+      goTo(Math.max(prevIndex - 1, 0));
+    } else {
+      goTo(Math.max(prevIndex, 0));
+    }
+  };
 
   const handleMoodSelect = (value: number) => {
     setMood(value);
@@ -335,7 +364,7 @@ export default function CheckIn() {
   }
 
   if (completed && !showSupportModal) {
-    const needsSuggestions = (mood ?? 5) <= 5 || (stress ?? 5) >= 6;
+    const needsSuggestions = isTraumaMode || (mood ?? 5) <= 5 || (stress ?? 5) >= 6;
     return (
       <ConversationalShell onBack={() => navigate('/dashboard')}>
         <div className="text-center space-y-4">
@@ -343,13 +372,22 @@ export default function CheckIn() {
             initial={{ scale: 0.5, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ type: 'spring', damping: 14, stiffness: 260 }}
-            className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto"
+            className={`w-16 h-16 rounded-full flex items-center justify-center mx-auto ${isTraumaMode ? 'bg-secondary/20' : 'bg-primary/10'}`}
           >
-            <CheckCircle2 className="h-8 w-8 text-primary" />
+            <CheckCircle2 className={`h-8 w-8 ${isTraumaMode ? 'text-secondary' : 'text-primary'}`} />
           </motion.div>
           <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }}>
-            <h2 className="text-xl font-bold text-foreground">Check-in complete ✨</h2>
-            <p className="text-sm text-muted-foreground mt-1">Thanks for showing up for yourself today.</p>
+            {isTraumaMode ? (
+              <>
+                <h2 className="text-xl font-bold text-foreground">That took courage. Well done. 💙</h2>
+                <p className="text-sm text-muted-foreground mt-1">You checked in while carrying something heavy. That matters.</p>
+              </>
+            ) : (
+              <>
+                <h2 className="text-xl font-bold text-foreground">Check-in complete ✨</h2>
+                <p className="text-sm text-muted-foreground mt-1">Thanks for showing up for yourself today.</p>
+              </>
+            )}
           </motion.div>
 
           {/* AI personalized reflection from Thera */}
@@ -389,7 +427,17 @@ export default function CheckIn() {
             </motion.div>
           ) : (
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.45 }} className="flex flex-col gap-3">
-              <Button variant="hero" className="w-full" asChild>
+              {isTraumaMode && (
+                <>
+                  <Button variant="hero" className="w-full" asChild>
+                    <Link to="/tracks">Trauma & Grounding track <ArrowRight className="h-4 w-4 ml-1" /></Link>
+                  </Button>
+                  <Button variant="outline" className="w-full" asChild>
+                    <Link to="/support-chat"><MessageCircle className="h-4 w-4 mr-1.5" />Talk to Thera — no pressure, just support</Link>
+                  </Button>
+                </>
+              )}
+              <Button variant={isTraumaMode ? 'ghost' : 'hero'} className="w-full" asChild>
                 <Link to="/tracks">Explore tracks <ArrowRight className="h-4 w-4 ml-1" /></Link>
               </Button>
               <Button variant="outline" className="w-full" asChild>
@@ -458,7 +506,7 @@ export default function CheckIn() {
             {/* Speech bubble */}
             <div className="relative bg-card border border-border rounded-2xl rounded-tl-sm px-4 py-3 shadow-sm max-w-xs">
               <p className="text-base font-medium text-foreground leading-snug">
-                {getTheraPrompt(currentStep, mood ?? undefined)}
+                {getTheraPrompt(currentStep, mood ?? undefined, isTraumaMode)}
               </p>
               {/* Tail */}
               <div className="absolute -left-1.5 top-3 w-3 h-3 bg-card border-l border-t border-border rotate-[-45deg]" />
@@ -486,6 +534,9 @@ export default function CheckIn() {
             {currentStep === 'tags' && (
               <TagsStep selected={feelingTags} onChange={setFeelingTags} onNext={next} />
             )}
+            {currentStep === 'ground' && (
+              <GroundingStep onNext={next} />
+            )}
             {currentStep === 'reflect' && (
               <ReflectStep
                 mood={mood ?? 5}
@@ -494,6 +545,7 @@ export default function CheckIn() {
                 onSubmit={handleSubmit}
                 loading={loading}
                 textareaRef={textareaRef}
+                isTraumaMode={isTraumaMode}
               />
             )}
           </motion.div>
@@ -711,8 +763,37 @@ function TagsStep({
   );
 }
 
+function GroundingStep({ onNext }: { onNext: () => void }) {
+  const steps = [
+    { num: 5, sense: 'things you can see', emoji: '👁️' },
+    { num: 4, sense: 'things you can touch or feel', emoji: '🤲' },
+    { num: 3, sense: 'things you can hear', emoji: '👂' },
+    { num: 2, sense: 'things you can smell', emoji: '👃' },
+    { num: 1, sense: 'thing you can taste', emoji: '👅' },
+  ];
+  return (
+    <div className="space-y-5">
+      <div className="p-4 rounded-2xl bg-secondary/10 border border-secondary/20 space-y-3">
+        <p className="text-sm text-muted-foreground text-center italic">Notice {'\u2014'} breathe {'\u2014'} you're here.</p>
+        <div className="space-y-2">
+          {steps.map((s) => (
+            <div key={s.num} className="flex items-center gap-3 text-sm text-foreground">
+              <span className="text-lg leading-none">{s.emoji}</span>
+              <span><span className="font-semibold text-secondary-foreground">{s.num}</span> {s.sense}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+      <Button variant="hero" className="w-full" onClick={onNext}>
+        I'm ready to continue <ArrowRight className="h-4 w-4 ml-1" />
+      </Button>
+      <p className="text-center text-xs text-muted-foreground">Take your time — there's no rush.</p>
+    </div>
+  );
+}
+
 function ReflectStep({
-  mood, reflection, onChange, onSubmit, loading, textareaRef,
+  mood, reflection, onChange, onSubmit, loading, textareaRef, isTraumaMode,
 }: {
   mood: number;
   reflection: string;
@@ -720,13 +801,16 @@ function ReflectStep({
   onSubmit: () => void;
   loading: boolean;
   textareaRef: React.RefObject<HTMLTextAreaElement>;
+  isTraumaMode?: boolean;
 }) {
   return (
     <div className="space-y-4">
       <JournalPrompts mood={mood} onSelect={(prompt: string) => { if (!reflection) onChange(prompt); }} />
       <Textarea
         ref={textareaRef}
-        placeholder="Whatever's on your mind… or leave it empty."
+        placeholder={isTraumaMode
+          ? "Write what feels right, or leave this blank — you've already shown up."
+          : "Whatever's on your mind… or leave it empty."}
         value={reflection}
         onChange={(e) => onChange(e.target.value.slice(0, 200))}
         className="resize-none text-sm"
@@ -744,7 +828,11 @@ function ReflectStep({
         {loading ? 'Saving…' : 'Complete check-in'}
         <CheckCircle2 className="h-4 w-4 ml-1" />
       </Button>
-      <p className="text-center text-xs text-muted-foreground">This is optional — tap above to save without writing anything</p>
+      <p className="text-center text-xs text-muted-foreground">
+        {isTraumaMode
+          ? 'This is entirely optional — you\'ve already done something brave.'
+          : 'This is optional — tap above to save without writing anything'}
+      </p>
     </div>
   );
 }
