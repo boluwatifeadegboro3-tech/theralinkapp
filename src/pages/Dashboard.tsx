@@ -107,23 +107,6 @@ export default function Dashboard() {
   }, [checkIns]);
 
   // Smart visibility: account age in days
-  const accountAgeDays = useMemo(() => {
-    if (!profile?.created_at) return 0;
-    return (Date.now() - new Date(profile.created_at).getTime()) / (1000 * 60 * 60 * 24);
-  }, [profile?.created_at]);
-
-  // Smart visibility: referral banner — account ≥ 7 days old
-  const accountOldEnoughForReferral = accountAgeDays >= 7;
-
-  // Smart visibility: premium banner — ≥3 check-ins AND account ≥3 days old
-  const hasUsedEnoughForPremiumBanner = useMemo(
-    () => checkIns.length >= 3 && accountAgeDays >= 3,
-    [checkIns.length, accountAgeDays]
-  );
-
-  // Smart visibility: AI banner — only if user has at least 1 check-in
-  const showAIBanner = checkIns.length >= 1;
-
   // Smart visibility: weekly challenge — must have checked in this week AND ≥3 total
   const showWeeklyChallenge = hasCheckedInThisWeek && checkIns.length >= 3;
 
