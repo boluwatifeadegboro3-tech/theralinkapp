@@ -92,3 +92,6 @@ verify_jwt = false
 
 [functions.post-checkin-reflection]
 verify_jwt = false
+
+[functions.send-circle-session-prestart]
+verify_jwt = false

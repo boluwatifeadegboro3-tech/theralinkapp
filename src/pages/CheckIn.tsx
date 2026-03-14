@@ -25,12 +25,14 @@ import { useTheraMoment } from '@/components/feedback/TheraMoment';
 import { calculateStreak } from '@/lib/streakUtils';
 import {
   CloudRain, Battery, Wind, Waves, Heart, Frown,
-  Sun, Users, BrainCircuit,
+  Sun, Users, BrainCircuit, Zap, Droplets, Circle,
 } from 'lucide-react';
 
 const CRISIS_KEYWORDS = ['self-harm', 'suicide', 'kill myself', 'end it', "can't go on", 'want to die', 'hurt myself'];
 
-const STEPS = ['mood', 'stress', 'tags', 'reflect'] as const;
+const TRAUMA_TAGS = ['triggered', 'flashback', 'dissociated'];
+
+const STEPS = ['mood', 'stress', 'tags', 'ground', 'reflect'] as const;
 type Step = typeof STEPS[number];
 
 const getTimeUntilNextCheckIn = (): string => {
