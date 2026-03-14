@@ -182,6 +182,7 @@ export default function Landing() {
     { name: "Overthinking & Rumination", icon: Brain },
     { name: "Self-Worth & Confidence", icon: Heart },
     { name: "Overcoming Addiction", icon: Heart },
+    { name: "Trauma & Emotional Safety", icon: Shield },
   ];
 
   const whoItsFor = [
