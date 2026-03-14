@@ -15,6 +15,7 @@ import {
   WaitlistInviteBanner,
   CircleCard,
   TopicAgendaAccordion,
+  MyCirclesSection,
   DAY_NAMES,
   TOPIC_LABELS,
 } from '@/components/circles';
