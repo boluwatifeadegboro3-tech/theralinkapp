@@ -14,7 +14,8 @@ export type TheraMomentTrigger =
   | 'streak_14'
   | 'streak_30'
   | 'challenge_completed'
-  | 'first_checkin';
+  | 'first_checkin'
+  | 'trauma_checkin';
 
 // ─── Messages ─────────────────────────────────────────────────────────────────
 
