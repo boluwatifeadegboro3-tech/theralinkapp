@@ -363,11 +363,15 @@ export default function Therapist() {
     setAssigning(false);
   };
 
-  const handleGenerateSessionPrep = async (clientId: string) => {
+  const [activeTab, setActiveTab] = useState('clients');
+
+  const handleGenerateSessionPrep = useCallback(async (clientId: string) => {
     setPrepClientId(clientId);
     setPrepLoading(true);
     setSessionPrep(null);
     setPrepGeneratedAt(null);
+    // Switch to session-prep tab so user can see the result
+    setActiveTab('session-prep');
 
     try {
       const { data: sessionData } = await supabase.auth.getSession();
@@ -382,45 +386,51 @@ export default function Therapist() {
       setPrepGeneratedAt(now);
 
       // Persist the generated prep into therapist_clients.settings for caching
-      const client = clients.find(c => c.client_user_id === clientId);
-      if (client) {
+      setClients(prev => {
+        const client = prev.find(c => c.client_user_id === clientId);
+        if (!client) return prev;
         const existingSettings = (client as any).settings && typeof (client as any).settings === 'object'
           ? (client as any).settings as Record<string, unknown>
           : {};
-        await supabase
+        const newSettings = {
+          ...existingSettings,
+          lastPrepSummary: { content: data.summary, generatedAt: now.toISOString() },
+        };
+        supabase
           .from('therapist_clients')
-          .update({
-            settings: {
-              ...existingSettings,
-              lastPrepSummary: { content: data.summary, generatedAt: now.toISOString() },
-            } as any,
-          })
+          .update({ settings: newSettings as any })
           .eq('id', client.therapistClientId || client.id);
-      }
+        return prev.map(c =>
+          c.client_user_id === clientId ? { ...c, settings: newSettings } : c
+        );
+      });
     } catch (err) {
       console.error('Error generating session prep:', err);
       toast({ title: "Error", description: "Failed to generate session prep.", variant: "destructive" });
     } finally {
       setPrepLoading(false);
     }
-  };
+  }, [toast]);
 
   // Load cached session prep when a client is selected from Session Prep tab
   const handleSessionPrepClientSelect = useCallback((clientId: string) => {
     setPrepClientId(clientId);
     // Try loading cached prep first
-    const client = clients.find(c => c.client_user_id === clientId);
-    const cached = (client as any)?.settings?.lastPrepSummary as { content: string; generatedAt: string } | undefined;
-    if (cached?.content) {
-      setSessionPrep(cached.content);
-      setPrepGeneratedAt(new Date(cached.generatedAt));
-    } else {
-      setSessionPrep(null);
-      setPrepGeneratedAt(null);
-      // Auto-generate if no cache
-      handleGenerateSessionPrep(clientId);
-    }
-  }, [clients, handleGenerateSessionPrep]);
+    setClients(prev => {
+      const client = prev.find(c => c.client_user_id === clientId);
+      const cached = (client as any)?.settings?.lastPrepSummary as { content: string; generatedAt: string } | undefined;
+      if (cached?.content) {
+        setSessionPrep(cached.content);
+        setPrepGeneratedAt(new Date(cached.generatedAt));
+      } else {
+        setSessionPrep(null);
+        setPrepGeneratedAt(null);
+        // Auto-generate if no cache
+        handleGenerateSessionPrep(clientId);
+      }
+      return prev;
+    });
+  }, [handleGenerateSessionPrep]);
 
   const handleRemoveClient = async (clientUserId: string) => {
     const { error } = await supabase
