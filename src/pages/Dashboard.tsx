@@ -250,6 +250,35 @@ export default function Dashboard() {
 
         <DashboardGreeting nickname={profile.nickname} todayCheckedIn={todayCheckedIn} checkIns={checkIns} />
 
+        {/* Streak Counter — with shield indicator */}
+        {(() => {
+          const { streak, shieldUsed, shieldAvailable } = calculateStreakWithShield(checkIns);
+          const milestone = getStreakMilestone(streak);
+          const daysUntilShield = getDaysUntilNextShield();
+          return streak > 0 ? (
+            <div className="mb-4 flex items-center gap-2 px-1 flex-wrap">
+              <span className="inline-flex items-center gap-1.5 bg-primary/10 text-primary border border-primary/20 rounded-full px-3 py-1 text-sm font-semibold">
+                🔥 {streak}-day streak
+                {milestone && <span>✨</span>}
+              </span>
+              {shieldUsed && (
+                <span className="inline-flex items-center gap-1 text-xs text-warning border border-warning/30 bg-warning/10 rounded-full px-2.5 py-0.5">
+                  🛡️ Shield used — streak protected!
+                </span>
+              )}
+              {!shieldUsed && shieldAvailable && streak >= 3 && (
+                <span className="inline-flex items-center gap-1 text-xs text-muted-foreground border border-border rounded-full px-2.5 py-0.5">
+                  🛡️ Shield ready
+                </span>
+              )}
+              {!shieldAvailable && daysUntilShield > 0 && (
+                <span className="text-xs text-muted-foreground">
+                  Shield recharges in {daysUntilShield}d
+                </span>
+              )}
+            </div>
+          ) : null;
+        })()}
 
         {/* Weekly summary moved to DashboardInsightsRow → WeeklyProgressSummary (richer) */}
 
