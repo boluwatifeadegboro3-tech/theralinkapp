@@ -47,7 +47,7 @@ export function TherapistProfile({ therapistId, onClose, onRefresh }: TherapistP
     // Use secure view that excludes email
     const { data, error } = await supabase
       .from('therapist_profiles_public')
-      .select('id, nickname, therapist_bio, therapist_specialties, therapist_hourly_rate, therapist_available, therapist_verified, therapist_avatar_url')
+      .select('id, nickname, therapist_bio, therapist_specialties, therapist_hourly_rate, therapist_available, therapist_verified, therapist_avatar_url, therapist_currency')
       .eq('id', therapistId)
       .single();
 
