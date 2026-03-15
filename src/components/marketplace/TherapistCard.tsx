@@ -92,7 +92,7 @@ export function TherapistCard({ therapist, onClick }: TherapistCardProps) {
             <div className="flex items-center justify-between">
               {therapist.therapist_hourly_rate ? (
                 <span className="text-sm font-medium">
-                  £{therapist.therapist_hourly_rate}/session
+                  {formatRate(therapist.therapist_hourly_rate, therapist.therapist_currency)}/session
                 </span>
               ) : (
                 <span className="text-sm text-muted-foreground">Contact for pricing</span>

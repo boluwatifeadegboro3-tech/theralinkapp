@@ -163,7 +163,7 @@ export function TherapistProfile({ therapistId, onClose, onRefresh }: TherapistP
 
               {therapist.therapist_hourly_rate && (
                 <p className="text-lg font-semibold text-primary">
-                  £{therapist.therapist_hourly_rate}/session
+                  {formatRate(therapist.therapist_hourly_rate, therapist.therapist_currency)}/session
                 </p>
               )}
 

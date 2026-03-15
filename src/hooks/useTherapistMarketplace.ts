@@ -108,6 +108,7 @@ export function useTherapistMarketplace(options: UseTherapistMarketplaceOptions 
 
           enrichedTherapists.push({
             ...therapist,
+            therapist_currency: (therapist as any).therapist_currency ?? null,
             averageRating,
             reviewCount,
           });
