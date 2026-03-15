@@ -1,115 +1,77 @@
+## What's being changed and why
 
-## Summary of All Changes
+The user image shows the GoalSelector ("What brings you here?") screen. They want four independent changes:
 
-There are 4 distinct areas to address:
-
----
-
-### 1 — Get Started: Replace with Welcome Popup → Feature Explorer
-
-**Current behaviour**: `GettingStartedChecklist` auto-slides in after 3s as a drawer. When items are clicked, users go directly to individual routes.
-
-**Requested behaviour**:
-- On first visit, show a **welcome popup/modal** (not the bottom drawer).
-- The popup has a CTA "Explore Features" that navigates to `/guide` (AppGuide page).
-- The floating "Get Started" pill (collapsed state) also navigates to `/guide` when clicked — not opens the drawer.
-- The checklist drawer is removed (the `/guide` page IS the checklist/explorer).
-
-**Changes**:
-- **`GettingStartedChecklist.tsx`**: Replace drawer with a centred welcome modal that auto-shows after 2s. It says "Welcome to Theralink 👋" with a short blurb and a single "Explore Features →" button that goes to `/guide`. Dismissable with X. Stored in localStorage so it shows once.
-- The floating pill (if dismissed the modal but not "explored") still shows and navigates to `/guide` on click.
+1. **"What brings you here?" — make it fully customisable** — both screens: the pre-signup `PreSignupQuestionnaire` (uses `QUESTIONNAIRE_QUESTIONS` from `questionnaireConfig.ts`) and the post-signup `GoalSelector` (has its own hardcoded `GOALS` array). Both need to pull from the central config so everything is editable in one place.
+2. **Starter plan → 20 clients instead of 10** — update `THERAPIST_TIERS.starter.clientLimit` from `10` to `20` and the matching `features` label string in `src/lib/therapistSubscription.ts`. That single file is the source of truth consumed by the subscription card, the feature gate, and the edge function.
+3. **Only AI Session Prep locked to Starter; unlock Workspace and Insights for free tier** — currently Workspace (`requiredTier="starter"`), Insights (`requiredTier="starter"`), and Session Prep (`requiredTier="starter"`) are all gated. The request is to keep only Session Prep gated, so Workspace and Insights drop their `<TherapistFeatureGate>` wrappers. The availability sub-tab inside Workspace stays gated at `pro`.
+4. **"Any time" in schedule session** — `MINUTES` in `ProposeSessionDialog.tsx` only has `['00', '15', '30', '45']`. Change to all 60 minutes (00–59) so therapists can propose any exact time.  the time should start from 12am and should circle 24 hours from 1 to 12
 
 ---
 
-### 2 — AppGuide `/guide` page: Rename + Add All Features
+### Files to edit
 
-**Current**: Title is "I'm Feeling..." and content is feeling-based pathways + basic feature cards.
 
-**Requested**: 
-- Rename the section from "What do you need right now?" / "I'm Feeling..." to something like **"Explore Theralink"** or **"Everything Available to You"** — making it clear this is a feature discovery page.
-- Add ALL app features as clickable cards:
-  - Daily Check-In → `/check-in`
-  - AI Support Chat (Thera) → `/support-chat`
-  - Skill Library → `/skill-library`
-  - Guided Tracks → `/tracks`
-  - Peer Circles → `/circles`
-  - Emergency Calm → `/emergency-calm`
-  - Journal → `/journal`
-  - My Progress → `/activity`
-  - Reflections → `/reflections`
-  - Find a Therapist → `/therapists`
-  - Stability Sprint → `/stability-sprint`
-  - Get Help Resources → `/get-help`
-  - Feeling Pathways (keep but rename section to "Not sure where to start? Go by how you feel")
-- Each card shows: icon, title, 1-line description, and navigates on click — all working.
+| File                                                | Change                                                                                                                   |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `src/lib/therapistSubscription.ts`                  | `starter.clientLimit` 10 → 20, features label "10 clients" → "20 clients"                                                |
+| `src/components/onboarding/GoalSelector.tsx`        | Move `GOALS` array into `questionnaireConfig.ts` as `GOAL_OPTIONS`, import from there                                    |
+| `src/config/questionnaireConfig.ts`                 | Export new `GOAL_OPTIONS` constant (array of `{id, label, icon}`) — same values as today but now centrally configurable  |
+| `src/pages/Therapist.tsx`                           | Remove `<TherapistFeatureGate>` wrapper from `insights` and `workspace` tabs (Session Prep gate stays)                   |
+| `src/components/therapist/ProposeSessionDialog.tsx` | Replace `MINUTES = ['00','15','30','45']` with all 60 minutes `Array.from({length:60},(_,i)=>String(i).padStart(2,'0'))` |
+
 
 ---
 
-### 3 — Fix AppTour freeze (third image)
+### Detail: GoalSelector config centralisation
 
-**Issue**: The tour tooltip appears but the page freezes/becomes unresponsive. Looking at `AppTour.tsx`, the overlay uses `pointerEvents: 'auto'` on the whole fixed overlay, which **blocks all scroll and interaction on the page** — including the dashboard's own scroll container. The clipPath cutout only visually shows the element but the pointer event blocking covers everything.
+`src/config/questionnaireConfig.ts` will gain:
 
-**Fix**:
-- Change the overlay backdrop `div` to `pointer-events: none` on the outer wrapper.
-- Keep `pointer-events: auto` only on the backdrop click target (which closes the tour) and the tooltip itself.
-- Or simpler: convert the tour from a page-blocking spotlight overlay to a **lightweight modal-style popup** that appears at the bottom/centre without freezing the page. Since the tour is already cancellable with X/Skip, simplifying it to a non-blocking card overlay resolves the freeze.
+```ts
+export interface GoalOption {
+  id: string;
+  label: string;
+  icon: string;
+}
 
-The safest fix: set `pointer-events: none` on the outer `motion.div` wrapper, and only apply `pointer-events: auto` to the tooltip card itself. The semi-transparent backdrop stays visual-only. Clicking anywhere (including outside the tooltip) should NOT be blocked.
-
----
-
-### 4 — Therapist Console: Major Feature Upgrade
-
-The 10 requested features map to the existing console structure plus several new tabs. Here's the mapping plan:
-
-**Existing tabs to keep/enhance**:
-- `Clients` → already exists, keep
-- `Assignments` → maps to Feature 7 (Therapist-Assigned Exercises), keep + improve label
-- `Session Prep` → maps to Feature 6, keep + enhance with the snapshot layout (key triggers, emotional spikes, suggested discussion points)
-- `Moderation`, `Verification`, `Subscription` → keep as-is
-
-**New tabs to add**:
-- **Insight Dashboard** (Feature 5) → New tab `insights` — shows emotional trend graphs (using recharts), trigger frequency, regulation tool usage per client. Uses existing `get_client_checkins_for_therapist` RPC.
-- **Workspace** (Feature 10) → New tab `workspace` — private session notes, treatment goals, therapy milestones, client progress observations. Uses existing `SessionNotesEditor`/`SessionNotesHistory`.
-- **Crisis Alerts** (Feature 9) → Already partially exists via `risk_flags`. Add a dedicated `crisis` section within the Clients tab (high-risk clients at the top) and surface it in the stats grid. The `RiskFlagClientCard` already exists for this.
-
-**Features 1–4 and 8 (client-side features)**: These are features the CLIENT uses (emotional check-in, spiral tracking, regulation toolkit, journal, pattern engine). They already exist in the app as:
-- Feature 1 → `/check-in` (existing)
-- Feature 2 → Spiral sessions (existing)
-- Feature 3 → `/emergency-calm` + `/skill-library` (existing)
-- Feature 4 → `/journal` + `/reflections` (existing)
-- Feature 8 → `My Progress` / Activity page (existing)
-
-The therapist console already SHOWS the output of these (check-in data, mood trends, risk flags). So for the therapist side, what's new is:
-
-**Therapist Console Tab Changes**:
-
-| New Tab | Content |
-|---|---|
-| **Insight Dashboard** | Per-client mood trend charts + trigger frequency (recharts), weekly summaries |
-| **Workspace** | Private session notes (SessionNotesEditor) + treatment goals + therapy milestones per client |
-
-**Improved existing tabs**:
-- **Session Prep** — Add "Session Snapshot" cards: weekly emotional overview, key triggers, major spikes, regulation attempts, reflection highlights, suggested discussion points (the AI can generate these)
-- **Assignments** — Relabel to "Exercises & Assignments", add exercise scheduling, client response review
-
-**Updated tab list**:
-```
-Clients | Exercises | Insight Dashboard | Session Prep | Workspace | Moderation | Verification | Subscription
+export const GOAL_OPTIONS: GoalOption[] = [
+  { id: 'anxiety',          label: 'Anxiety & Worry',            icon: '😰' },
+  { id: 'stress',           label: 'Stress & Burnout',           icon: '🔥' },
+  { id: 'depression',       label: 'Low Mood & Depression',      icon: '😔' },
+  { id: 'overthinking',     label: 'Overthinking & Rumination',  icon: '🧠' },
+  { id: 'relationships',    label: 'Relationship Challenges',    icon: '💔' },
+  { id: 'self_worth',       label: 'Self-Worth & Confidence',    icon: '💪' },
+  { id: 'focus',            label: 'Focus & Productivity',       icon: '🎯' },
+  { id: 'life_transitions', label: 'Life Transitions',           icon: '🦋' },
+  { id: 'trauma',           label: 'Trauma & Past Events',       icon: '🛡️' },
+];
 ```
 
-**New components to create**:
-- `TherapistInsightDashboard.tsx` — recharts mood trend per client, trigger frequency bar chart, regulation tool usage
-- `TherapistWorkspace.tsx` — wraps SessionNotesEditor + SessionNotesHistory + a simple treatment goals tracker (goals stored in `therapist_clients.settings` JSONB, no new table needed)
+`GoalSelector.tsx` replaces its local `GOALS` const with `import { GOAL_OPTIONS } from '@/config/questionnaireConfig'`.
 
-### Files Changed
+The pre-signup questionnaire already reads from `QUESTIONNAIRE_QUESTIONS` — no logic changes there, just the config file gains the new export.
 
-| File | Change |
-|---|---|
-| `src/components/onboarding/GettingStartedChecklist.tsx` | Replace drawer with welcome modal → navigate to /guide |
-| `src/pages/AppGuide.tsx` | Rename sections, add all feature cards |
-| `src/components/onboarding/AppTour.tsx` | Fix pointer-events freeze |
-| `src/pages/Therapist.tsx` | Add new tabs: Insight Dashboard + Workspace |
-| `src/components/therapist/TherapistInsightDashboard.tsx` | New: per-client charts + summaries |
-| `src/components/therapist/TherapistWorkspace.tsx` | New: session notes + treatment goals |
-| `src/components/therapist/index.ts` | Export new components |
+---
+
+### Therapist tier gate changes (Therapist.tsx)
+
+Before:
+
+- `insights` tab → `<TherapistFeatureGate requiredTier="starter">` ✓ gated
+- `session-prep` tab → `<TherapistFeatureGate requiredTier="starter">` ✓ gated
+- `workspace` tab → `<TherapistFeatureGate requiredTier="starter">` ✓ gated
+
+After:
+
+- `insights` tab → no gate, renders directly
+- `session-prep` tab → `<TherapistFeatureGate requiredTier="starter">` — only this stays
+- `workspace` tab → no gate, renders directly
+- availability sub-tab inside Workspace stays at `pro` (no change needed there)
+
+Also update `THERAPIST_TIERS.free.features` to mention the newly unlocked features so the Free plan card is accurate.
+
+---
+
+### Minutes picker change
+
+Replace the 4-option constant with a full 0–59 minute list. The select dropdown will scroll — that's fine for exact time selection.
