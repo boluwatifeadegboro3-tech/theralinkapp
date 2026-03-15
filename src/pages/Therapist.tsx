@@ -532,13 +532,7 @@ export default function Therapist() {
           </TabsContent>
 
           <TabsContent value="insights" className="space-y-4">
-            <TherapistFeatureGate
-              requiredTier="starter"
-              featureName="Insight Dashboard"
-              featureDescription="View mood trends, emotional patterns, and generate monthly progress reports for your clients."
-            >
-              <TherapistInsightDashboard activeClients={activeClients} />
-            </TherapistFeatureGate>
+            <TherapistInsightDashboard activeClients={activeClients} />
           </TabsContent>
 
           <TabsContent value="session-prep" className="space-y-4">
@@ -560,13 +554,7 @@ export default function Therapist() {
           </TabsContent>
 
           <TabsContent value="workspace" className="space-y-4">
-            <TherapistFeatureGate
-              requiredTier="starter"
-              featureName="Client Workspace"
-              featureDescription="Manage session notes, treatment goals, observations, and schedule video sessions with your clients."
-            >
-              <TherapistWorkspace activeClients={activeClients} />
-            </TherapistFeatureGate>
+            <TherapistWorkspace activeClients={activeClients} />
           </TabsContent>
 
           <TabsContent value="moderation" className="space-y-4">

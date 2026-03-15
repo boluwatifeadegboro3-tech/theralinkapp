@@ -2,18 +2,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button';
 import { Target, ArrowRight, ArrowLeft } from 'lucide-react';
 import { cn } from '@/lib/utils';
-
-const GOALS = [
-  { id: 'anxiety', label: 'Anxiety & Worry', icon: '😰' },
-  { id: 'stress', label: 'Stress & Burnout', icon: '🔥' },
-  { id: 'depression', label: 'Low Mood & Depression', icon: '😔' },
-  { id: 'overthinking', label: 'Overthinking & Rumination', icon: '🧠' },
-  { id: 'relationships', label: 'Relationship Challenges', icon: '💔' },
-  { id: 'self_worth', label: 'Self-Worth & Confidence', icon: '💪' },
-  { id: 'focus', label: 'Focus & Productivity', icon: '🎯' },
-  { id: 'life_transitions', label: 'Life Transitions', icon: '🦋' },
-  { id: 'trauma', label: 'Trauma & Past Events', icon: '🛡️' },
-];
+import { GOAL_OPTIONS } from '@/config/questionnaireConfig';
 
 interface GoalSelectorProps {
   selectedGoals: string[];
