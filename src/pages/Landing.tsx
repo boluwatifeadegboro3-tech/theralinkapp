@@ -520,6 +520,15 @@ export default function Landing() {
                   <ArrowRight className="h-5 w-5" />
                 </Button>
               </Link>
+              <div className="mt-6 pt-6 border-t border-border">
+                <p className="text-sm text-muted-foreground mb-3">Are you a mental health professional?</p>
+                <Link to="/become-therapist">
+                  <Button variant="outline" size="default" className="gap-2">
+                    <HeartHandshake className="h-4 w-4" />
+                    Apply to join as a therapist
+                  </Button>
+                </Link>
+              </div>
             </div>
           </div>
         );
