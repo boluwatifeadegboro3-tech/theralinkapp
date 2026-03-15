@@ -177,7 +177,7 @@ export default function TherapistProfilePage() {
                   )}
                 </div>
                 {therapist.therapist_hourly_rate && (
-                  <p className="text-lg font-semibold text-primary mb-2">£{therapist.therapist_hourly_rate}/session</p>
+                  <p className="text-lg font-semibold text-primary mb-2">{formatRate(therapist.therapist_hourly_rate, therapist.therapist_currency)}/session</p>
                 )}
                 <Badge variant={therapist.therapist_available ? 'default' : 'secondary'}
                   className={therapist.therapist_available ? 'bg-success text-success-foreground' : ''}>

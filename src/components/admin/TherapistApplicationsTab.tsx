@@ -346,6 +346,7 @@ export function TherapistApplicationsTab() {
             therapist_bio: application.bio,
             therapist_specialties: application.specialties,
             therapist_hourly_rate: application.hourly_rate,
+            therapist_currency: application.currency ?? 'GBP',
           })
           .eq('id', application.user_id);
       }
