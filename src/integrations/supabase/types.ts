@@ -3700,6 +3700,7 @@ export type Database = {
           therapist_available: boolean | null
           therapist_avatar_url: string | null
           therapist_bio: string | null
+          therapist_currency: string | null
           therapist_hourly_rate: number | null
           therapist_specialties: string[] | null
           therapist_verified: boolean | null
@@ -3710,6 +3711,7 @@ export type Database = {
           therapist_available?: boolean | null
           therapist_avatar_url?: string | null
           therapist_bio?: string | null
+          therapist_currency?: string | null
           therapist_hourly_rate?: number | null
           therapist_specialties?: string[] | null
           therapist_verified?: boolean | null
@@ -3720,6 +3722,7 @@ export type Database = {
           therapist_available?: boolean | null
           therapist_avatar_url?: string | null
           therapist_bio?: string | null
+          therapist_currency?: string | null
           therapist_hourly_rate?: number | null
           therapist_specialties?: string[] | null
           therapist_verified?: boolean | null
