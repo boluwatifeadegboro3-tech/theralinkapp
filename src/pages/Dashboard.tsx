@@ -225,7 +225,7 @@ export default function Dashboard() {
         <RiskFlagWarning hasRiskFlag={hasRiskFlag} />
 
         {/* Therapist console entry point — visible to approved therapists */}
-        {(userRole === 'therapist' || profile?.therapist_verified) && (
+        {userRole === 'therapist' && (
           <TherapistConsoleBanner />
         )}
 
