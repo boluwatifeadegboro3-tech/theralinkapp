@@ -1579,6 +1579,7 @@ export type Database = {
           therapist_available: boolean | null
           therapist_avatar_url: string | null
           therapist_bio: string | null
+          therapist_currency: string | null
           therapist_hourly_rate: number | null
           therapist_specialties: string[] | null
           therapist_verified: boolean | null
@@ -1619,6 +1620,7 @@ export type Database = {
           therapist_available?: boolean | null
           therapist_avatar_url?: string | null
           therapist_bio?: string | null
+          therapist_currency?: string | null
           therapist_hourly_rate?: number | null
           therapist_specialties?: string[] | null
           therapist_verified?: boolean | null
@@ -1659,6 +1661,7 @@ export type Database = {
           therapist_available?: boolean | null
           therapist_avatar_url?: string | null
           therapist_bio?: string | null
+          therapist_currency?: string | null
           therapist_hourly_rate?: number | null
           therapist_specialties?: string[] | null
           therapist_verified?: boolean | null
@@ -2324,6 +2327,7 @@ export type Database = {
       therapist_applications: {
         Row: {
           bio: string | null
+          currency: string | null
           degree: string | null
           full_name: string | null
           graduation_year: number | null
@@ -2348,6 +2352,7 @@ export type Database = {
         }
         Insert: {
           bio?: string | null
+          currency?: string | null
           degree?: string | null
           full_name?: string | null
           graduation_year?: number | null
@@ -2372,6 +2377,7 @@ export type Database = {
         }
         Update: {
           bio?: string | null
+          currency?: string | null
           degree?: string | null
           full_name?: string | null
           graduation_year?: number | null
