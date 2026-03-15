@@ -1,7 +1,7 @@
-import { Star, Clock, Check, MapPin } from 'lucide-react';
+import { Star, Check } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
+import { formatRate } from '@/lib/currencyUtils';
 
 export interface TherapistData {
   id: string;
@@ -12,6 +12,7 @@ export interface TherapistData {
   therapist_available: boolean;
   therapist_verified: boolean;
   therapist_avatar_url: string | null;
+  therapist_currency: string | null;
   averageRating?: number;
   reviewCount?: number;
 }
@@ -91,7 +92,7 @@ export function TherapistCard({ therapist, onClick }: TherapistCardProps) {
             <div className="flex items-center justify-between">
               {therapist.therapist_hourly_rate ? (
                 <span className="text-sm font-medium">
-                  £{therapist.therapist_hourly_rate}/session
+                  {formatRate(therapist.therapist_hourly_rate, therapist.therapist_currency)}/session
                 </span>
               ) : (
                 <span className="text-sm text-muted-foreground">Contact for pricing</span>

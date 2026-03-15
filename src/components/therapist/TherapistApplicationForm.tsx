@@ -27,6 +27,7 @@ import {
 
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
+import { CURRENCY_OPTIONS } from '@/lib/currencyUtils';
 
 const LICENSE_TYPES = [
   'LMFT - Licensed Marriage and Family Therapist',
@@ -104,6 +105,7 @@ const STEPS = [
 export function TherapistApplicationForm({ userId, userEmail, onSuccess }: TherapistApplicationFormProps) {
   const [currentStep, setCurrentStep] = useState(1);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [selectedCurrency, setSelectedCurrency] = useState('GBP');
   const { toast } = useToast();
   
   const {
@@ -178,6 +180,7 @@ export function TherapistApplicationForm({ userId, userEmail, onSuccess }: Thera
           specialties: data.specialties,
           bio: data.bio,
           hourly_rate: data.hourlyRate ? Number(data.hourlyRate) : null,
+          currency: selectedCurrency,
         });
 
       if (error) throw error;
@@ -465,15 +468,25 @@ export function TherapistApplicationForm({ userId, userEmail, onSuccess }: Thera
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="hourlyRate">Hourly Rate (optional)</Label>
-                  <div className="relative">
-                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">$</span>
+                  <Label>Currency & Hourly Rate (optional)</Label>
+                  <div className="flex gap-2">
+                    <Select value={selectedCurrency} onValueChange={setSelectedCurrency}>
+                      <SelectTrigger className="w-36 shrink-0">
+                        <SelectValue placeholder="Currency" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {CURRENCY_OPTIONS.map(opt => (
+                          <SelectItem key={opt.code} value={opt.code}>
+                            {opt.label}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
                     <Input
                       id="hourlyRate"
                       type="number"
                       min="0"
                       placeholder="150"
-                      className="pl-7"
                       {...register('hourlyRate')}
                     />
                   </div>

@@ -10,6 +10,7 @@ interface TherapistData {
   therapist_available: boolean;
   therapist_verified: boolean;
   therapist_avatar_url: string | null;
+  therapist_currency: string | null;
   averageRating?: number;
   reviewCount?: number;
 }
@@ -54,7 +55,7 @@ export function useTherapistMarketplace(options: UseTherapistMarketplaceOptions 
       // Build query using secure view that excludes email
       let query = supabase
         .from('therapist_profiles_public')
-        .select('id, nickname, therapist_bio, therapist_specialties, therapist_hourly_rate, therapist_available, therapist_verified, therapist_avatar_url');
+        .select('id, nickname, therapist_bio, therapist_specialties, therapist_hourly_rate, therapist_available, therapist_verified, therapist_avatar_url, therapist_currency');
 
       // Apply filters
       if (options.minPrice !== undefined && options.minPrice > 0) {
@@ -107,6 +108,7 @@ export function useTherapistMarketplace(options: UseTherapistMarketplaceOptions 
 
           enrichedTherapists.push({
             ...therapist,
+            therapist_currency: (therapist as any).therapist_currency ?? null,
             averageRating,
             reviewCount,
           });

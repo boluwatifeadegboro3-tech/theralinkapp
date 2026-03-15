@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { X, Star, Check, Clock, Send, MessageCircle } from 'lucide-react';
+import { Check, Clock, Send, MessageCircle } from 'lucide-react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -8,7 +8,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
 import { TherapistReviews } from './TherapistReviews';
-import { format } from 'date-fns';
+import { formatRate } from '@/lib/currencyUtils';
 
 interface TherapistProfileProps {
   therapistId: string;
@@ -25,6 +25,7 @@ interface TherapistDetails {
   therapist_available: boolean;
   therapist_verified: boolean;
   therapist_avatar_url: string | null;
+  therapist_currency: string | null;
 }
 
 export function TherapistProfile({ therapistId, onClose, onRefresh }: TherapistProfileProps) {
@@ -46,7 +47,7 @@ export function TherapistProfile({ therapistId, onClose, onRefresh }: TherapistP
     // Use secure view that excludes email
     const { data, error } = await supabase
       .from('therapist_profiles_public')
-      .select('id, nickname, therapist_bio, therapist_specialties, therapist_hourly_rate, therapist_available, therapist_verified, therapist_avatar_url')
+      .select('id, nickname, therapist_bio, therapist_specialties, therapist_hourly_rate, therapist_available, therapist_verified, therapist_avatar_url, therapist_currency')
       .eq('id', therapistId)
       .single();
 
@@ -162,7 +163,7 @@ export function TherapistProfile({ therapistId, onClose, onRefresh }: TherapistP
 
               {therapist.therapist_hourly_rate && (
                 <p className="text-lg font-semibold text-primary">
-                  £{therapist.therapist_hourly_rate}/session
+                  {formatRate(therapist.therapist_hourly_rate, therapist.therapist_currency)}/session
                 </p>
               )}
 

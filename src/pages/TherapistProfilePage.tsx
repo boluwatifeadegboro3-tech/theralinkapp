@@ -12,6 +12,7 @@ import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { PageLoader } from '@/components/ui/page-loader';
+import { formatRate } from '@/lib/currencyUtils';
 
 interface TherapistDetails {
   id: string;
@@ -22,6 +23,7 @@ interface TherapistDetails {
   therapist_available: boolean;
   therapist_verified: boolean;
   therapist_avatar_url: string | null;
+  therapist_currency: string | null;
 }
 
 interface Credentials {
@@ -61,9 +63,9 @@ export default function TherapistProfilePage() {
 
   const fetchTherapist = async () => {
     setLoading(true);
-    const { data } = await supabase
+  const { data } = await supabase
       .from('therapist_profiles_public')
-      .select('id, nickname, therapist_bio, therapist_specialties, therapist_hourly_rate, therapist_available, therapist_verified, therapist_avatar_url')
+      .select('id, nickname, therapist_bio, therapist_specialties, therapist_hourly_rate, therapist_available, therapist_verified, therapist_avatar_url, therapist_currency')
       .eq('id', id!)
       .single();
     if (data) setTherapist(data);
@@ -176,7 +178,7 @@ export default function TherapistProfilePage() {
                   )}
                 </div>
                 {therapist.therapist_hourly_rate && (
-                  <p className="text-lg font-semibold text-primary mb-2">£{therapist.therapist_hourly_rate}/session</p>
+                  <p className="text-lg font-semibold text-primary mb-2">{formatRate(therapist.therapist_hourly_rate, therapist.therapist_currency)}/session</p>
                 )}
                 <Badge variant={therapist.therapist_available ? 'default' : 'secondary'}
                   className={therapist.therapist_available ? 'bg-success text-success-foreground' : ''}>
