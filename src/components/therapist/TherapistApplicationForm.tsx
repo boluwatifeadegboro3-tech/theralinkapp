@@ -468,15 +468,25 @@ export function TherapistApplicationForm({ userId, userEmail, onSuccess }: Thera
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="hourlyRate">Hourly Rate (optional)</Label>
-                  <div className="relative">
-                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">$</span>
+                  <Label>Currency & Hourly Rate (optional)</Label>
+                  <div className="flex gap-2">
+                    <Select value={selectedCurrency} onValueChange={setSelectedCurrency}>
+                      <SelectTrigger className="w-36 shrink-0">
+                        <SelectValue placeholder="Currency" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {CURRENCY_OPTIONS.map(opt => (
+                          <SelectItem key={opt.code} value={opt.code}>
+                            {opt.label}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
                     <Input
                       id="hourlyRate"
                       type="number"
                       min="0"
                       placeholder="150"
-                      className="pl-7"
                       {...register('hourlyRate')}
                     />
                   </div>
