@@ -12,6 +12,7 @@ import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { PageLoader } from '@/components/ui/page-loader';
+import { formatRate } from '@/lib/currencyUtils';
 
 interface TherapistDetails {
   id: string;

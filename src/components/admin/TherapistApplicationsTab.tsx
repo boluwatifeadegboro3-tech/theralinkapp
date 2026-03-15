@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { format } from 'date-fns';
+import { CURRENCY_SYMBOLS } from '@/lib/currencyUtils';
 import { 
   CheckCircle2, 
   XCircle, 
