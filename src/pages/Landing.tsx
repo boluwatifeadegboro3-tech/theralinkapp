@@ -465,7 +465,76 @@ export default function Landing() {
           </div>
         );
 
-      case 7: // Closing
+      case 7: // For Therapists
+        return (
+          <div className="px-4 max-w-2xl mx-auto">
+            <div className="bg-primary/5 border border-primary/20 rounded-2xl p-6 md:p-8">
+              {/* Early Access Badge */}
+              <div className="flex justify-center mb-5">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold uppercase tracking-wide">
+                  <Sparkles className="h-3 w-3" />
+                  Early Access
+                </span>
+              </div>
+
+              <h2 className="text-2xl md:text-4xl font-bold text-center text-foreground mb-2">
+                For Therapists
+              </h2>
+              <p className="text-center text-lg text-primary font-medium mb-2">
+                Spend less time reconstructing the week.
+              </p>
+              <p className="text-center text-muted-foreground mb-8">
+                Spend more time doing therapy.
+              </p>
+
+              {/* Benefit bullets */}
+              <div className="space-y-3 mb-6">
+                {[
+                  { icon: Brain, text: "See what clients struggle with between sessions" },
+                  { icon: BookOpen, text: "Assign therapeutic exercises directly" },
+                  { icon: Zap, text: "AI-powered session preparation summaries" },
+                  { icon: Heart, text: "Monitor client engagement with skills" },
+                  { icon: HeartHandshake, text: "Keep clients connected to the work" },
+                  { icon: Users, text: "Group moderation tools built in" },
+                ].map((item, i) => (
+                  <m.div
+                    key={item.text}
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: i * 0.08 }}
+                    className="flex items-center gap-3"
+                  >
+                    <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+                      <item.icon className="h-4 w-4 text-primary" />
+                    </div>
+                    <span className="text-foreground text-sm">{item.text}</span>
+                  </m.div>
+                ))}
+              </div>
+
+              {/* Credibility line */}
+              <p className="text-center text-xs text-muted-foreground italic mb-6">
+                Designed with therapist workflows and clinical safety in mind.
+              </p>
+
+              {/* CTA */}
+              <div className="text-center">
+                <p className="text-sm text-muted-foreground mb-3">
+                  Free early access for therapists helping shape the platform.
+                </p>
+                <Link to="/become-therapist">
+                  <Button variant="hero" size="lg" className="gap-2">
+                    <HeartHandshake className="h-5 w-5" />
+                    Join as a therapist
+                    <ArrowRight className="h-4 w-4" />
+                  </Button>
+                </Link>
+              </div>
+            </div>
+          </div>
+        );
+
+      case 8: // Closing
         return (
           <div className="px-4 max-w-3xl mx-auto">
             <h2 className="text-2xl md:text-4xl font-bold text-center text-foreground mb-8">
