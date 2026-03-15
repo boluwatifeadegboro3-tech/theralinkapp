@@ -61,6 +61,7 @@ interface Application {
   specialties: string[] | null;
   bio: string | null;
   hourly_rate: number | null;
+  currency: string | null;
   profile?: {
     email: string;
     nickname: string | null;

@@ -22,6 +22,7 @@ interface TherapistDetails {
   therapist_available: boolean;
   therapist_verified: boolean;
   therapist_avatar_url: string | null;
+  therapist_currency: string | null;
 }
 
 interface Credentials {
