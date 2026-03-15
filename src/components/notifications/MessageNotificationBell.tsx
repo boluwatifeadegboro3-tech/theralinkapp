@@ -12,8 +12,9 @@ import { Separator } from '@/components/ui/separator';
 import { useMessageNotifications } from '@/hooks/useMessageNotifications';
 import { formatDistanceToNow } from 'date-fns';
 import { useNavigate } from 'react-router-dom';
+import { useAuth } from '@/lib/auth';
 
-type NotificationType = 'therapist_client' | 'daily_quote' | 'risk_flag' | 'new_assignment' | 'session_request' | 'session_response' | string;
+type NotificationType = 'therapist_client' | 'daily_quote' | 'risk_flag' | 'new_assignment' | 'session_request' | 'session_response' | 'accepted_invite' | string;
 
 const NOTIFICATION_META: Record<string, { label: string; icon: React.ElementType; colorClass: string; group: string }> = {
   risk_flag:        { label: 'Client risk alert',     icon: AlertTriangle,   colorClass: 'bg-destructive/10 text-destructive',    group: 'Clinical' },
@@ -29,13 +30,14 @@ function getMeta(type: string) {
   return NOTIFICATION_META[type] ?? { label: 'Notification', icon: Bell, colorClass: 'bg-muted text-muted-foreground', group: 'Other' };
 }
 
-function getRoute(type: NotificationType): string {
+function getRoute(type: NotificationType, userRole: string | null): string {
   switch (type) {
-    case 'therapist_client': return '/therapist-client';
+    case 'therapist_client': return userRole === 'therapist' ? '/therapist' : '/my-therapist';
     case 'risk_flag':        return '/therapist';
     case 'session_request':  return '/therapist';
     case 'session_response': return '/my-therapist';
     case 'new_assignment':   return '/my-therapist';
+    case 'accepted_invite':  return '/therapist';
     case 'daily_quote':      return '/dashboard';
     default:                 return '/dashboard';
   }
@@ -43,6 +45,7 @@ function getRoute(type: NotificationType): string {
 
 export function MessageNotificationBell() {
   const navigate = useNavigate();
+  const { userRole } = useAuth();
   const { notifications, unreadCount, loading, markAsRead, markAllAsRead } = useMessageNotifications();
   const [open, setOpen] = useState(false);
 
@@ -50,7 +53,7 @@ export function MessageNotificationBell() {
     if (!notification.read_at) {
       await markAsRead(notification.id);
     }
-    navigate(getRoute(notification.message_type));
+    navigate(getRoute(notification.message_type, userRole));
     setOpen(false);
   };
 
