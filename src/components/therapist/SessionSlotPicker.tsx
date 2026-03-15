@@ -4,7 +4,6 @@ import { format } from 'date-fns';
 import { CalendarCheck, CalendarX, Clock } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useVideoSessions } from '@/hooks/useVideoSessions';
@@ -55,13 +54,11 @@ export function SessionSlotPicker({ therapistClientId, therapistName }: SessionS
   const handleAccept = async (proposal: SlotProposal, slotIndex: 1 | 2 | 3, slotTime: string) => {
     setActioning(proposal.id);
     try {
-      // Mark proposal as accepted
       await (supabase as any)
         .from('session_slot_proposals')
         .update({ status: 'accepted', accepted_slot_index: slotIndex })
         .eq('id', proposal.id);
 
-      // Create the video session
       await createSession({
         therapistClientId,
         scheduledFor: new Date(slotTime),
@@ -125,27 +122,30 @@ export function SessionSlotPicker({ therapistClientId, therapistName }: SessionS
                 {proposal.duration_minutes} min
               </div>
               <div className="grid gap-2">
-                {slots.map(({ index, time }) => (
-                  <div key={index} className="flex items-center gap-2 p-2.5 rounded-lg bg-background border border-border/60">
-                    <div className="flex-1 min-w-0">
-                      <p className="text-sm font-medium">
-                        {format(new Date(time), 'EEEE, MMM d, yyyy')}
-                      </p>
-                      <p className="text-xs text-muted-foreground">
-                        {format(new Date(time), 'h:mm a')}
-                      </p>
+                {slots.map(({ index, time }) => {
+                  const date = new Date(time);
+                  return (
+                    <div key={index} className="flex items-center gap-2 p-2.5 rounded-lg bg-background border border-border/60">
+                      <div className="flex-1 min-w-0">
+                        <p className="text-sm font-medium">
+                          {format(date, 'EEEE, MMM d, yyyy')}
+                        </p>
+                        <p className="text-xs text-muted-foreground">
+                          {format(date, 'h:mm a')}
+                        </p>
+                      </div>
+                      <Button
+                        size="sm"
+                        className="h-7 text-xs gap-1"
+                        disabled={actioning === proposal.id}
+                        onClick={() => handleAccept(proposal, index, time)}
+                      >
+                        <CalendarCheck className="h-3 w-3" />
+                        {t('scheduling.acceptSlot')}
+                      </Button>
                     </div>
-                    <Button
-                      size="sm"
-                      className="h-7 text-xs gap-1"
-                      disabled={actioning === proposal.id}
-                      onClick={() => handleAccept(proposal, index, time)}
-                    >
-                      <CalendarCheck className="h-3 w-3" />
-                      {t('scheduling.acceptSlot')}
-                    </Button>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
               <Button
                 size="sm"
