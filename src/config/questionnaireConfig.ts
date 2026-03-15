@@ -1,6 +1,27 @@
 // Questionnaire configuration — edit question text and options here
 // without touching component logic. In future, these can be loaded from the DB.
 
+// ─── GOAL SELECTOR ("What brings you here?" post-signup) ─────────────────────
+// Edit id, label and icon freely. Used by GoalSelector.tsx.
+export interface GoalOption {
+  id: string;
+  label: string;
+  icon: string;
+}
+
+export const GOAL_OPTIONS: GoalOption[] = [
+  { id: 'anxiety',          label: 'Anxiety & Worry',           icon: '😰' },
+  { id: 'stress',           label: 'Stress & Burnout',          icon: '🔥' },
+  { id: 'depression',       label: 'Low Mood & Depression',     icon: '😔' },
+  { id: 'overthinking',     label: 'Overthinking & Rumination', icon: '🧠' },
+  { id: 'relationships',    label: 'Relationship Challenges',   icon: '💔' },
+  { id: 'self_worth',       label: 'Self-Worth & Confidence',   icon: '💪' },
+  { id: 'focus',            label: 'Focus & Productivity',      icon: '🎯' },
+  { id: 'life_transitions', label: 'Life Transitions',          icon: '🦋' },
+  { id: 'trauma',           label: 'Trauma & Past Events',      icon: '🛡️' },
+];
+// ─────────────────────────────────────────────────────────────────────────────
+
 export interface QuestionOption {
   value: string;
   label: string;

@@ -36,8 +36,14 @@ function buildTimestamp(slot: SlotState): Date | null {
   return d;
 }
 
-const HOURS = Array.from({ length: 24 }, (_, i) => String(i).padStart(2, '0'));
-const MINUTES = ['00', '15', '30', '45'];
+// 12-hour clock: 12, 1, 2, … 11 AM then 12, 1, … 11 PM (stored as 24h internally)
+const HOURS_12 = [
+  { label: '12 AM', value: '00' },
+  ...Array.from({ length: 11 }, (_, i) => ({ label: `${i + 1} AM`, value: String(i + 1).padStart(2, '0') })),
+  { label: '12 PM', value: '12' },
+  ...Array.from({ length: 11 }, (_, i) => ({ label: `${i + 1} PM`, value: String(i + 13).padStart(2, '0') })),
+];
+const MINUTES = Array.from({ length: 60 }, (_, i) => String(i).padStart(2, '0'));
 
 function SlotPicker({ slot, onChange, label, required }: {
   slot: SlotState;
@@ -76,12 +82,12 @@ function SlotPicker({ slot, onChange, label, required }: {
           </PopoverContent>
         </Popover>
         <Select value={slot.hour} onValueChange={(v) => onChange({ ...slot, hour: v })}>
-          <SelectTrigger className="h-9 w-20">
+          <SelectTrigger className="h-9 w-28">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
-            {HOURS.map(h => (
-              <SelectItem key={h} value={h}>{h}h</SelectItem>
+            {HOURS_12.map(h => (
+              <SelectItem key={h.value} value={h.value}>{h.label}</SelectItem>
             ))}
           </SelectContent>
         </Select>

@@ -41,14 +41,16 @@ export const THERAPIST_TIERS: Record<TherapistTier, TherapistTierConfig> = {
     features: [
       '3 clients',
       'Basic mood tracking',
+      'Workspace & session notes',
+      'Insight dashboard',
       'Secure messaging',
     ],
   },
   starter: {
     name: 'Starter',
-    clientLimit: 10,
+    clientLimit: 20,
     features: [
-      '10 clients',
+      '20 clients',
       'Session notes',
       'AI session prep',
       'Basic analytics',
