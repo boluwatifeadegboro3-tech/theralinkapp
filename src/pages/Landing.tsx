@@ -25,7 +25,7 @@ export default function Landing() {
   const touchEndRef = useRef<number | null>(null);
   const { track, trackPageView } = useAnalytics();
   
-  const totalSlides = 8;
+  const totalSlides = 9;
 
   // Track initial page view
   useEffect(() => {
