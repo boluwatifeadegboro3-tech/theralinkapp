@@ -33,7 +33,7 @@ export function GoalSelector({ selectedGoals, onChange, onNext, onBack }: GoalSe
       </CardHeader>
       <CardContent className="space-y-6">
         <div className="grid grid-cols-2 gap-3">
-          {GOALS.map((goal) => {
+          {GOAL_OPTIONS.map((goal) => {
             const isSelected = selectedGoals.includes(goal.id);
             return (
               <button

@@ -82,12 +82,12 @@ function SlotPicker({ slot, onChange, label, required }: {
           </PopoverContent>
         </Popover>
         <Select value={slot.hour} onValueChange={(v) => onChange({ ...slot, hour: v })}>
-          <SelectTrigger className="h-9 w-20">
+          <SelectTrigger className="h-9 w-28">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
-            {HOURS.map(h => (
-              <SelectItem key={h} value={h}>{h}h</SelectItem>
+            {HOURS_12.map(h => (
+              <SelectItem key={h.value} value={h.value}>{h.label}</SelectItem>
             ))}
           </SelectContent>
         </Select>
