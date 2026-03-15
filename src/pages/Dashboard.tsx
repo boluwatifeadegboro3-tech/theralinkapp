@@ -49,6 +49,7 @@ import { SpiralFollowUpHandler } from '@/components/emergency/spiral-v2/SpiralFo
 import { SpiralSessionModal } from '@/components/emergency/spiral-v2/SpiralSessionModal';
 
 import { TherapistConnectionBanner, TherapistAssignmentsCard } from '@/components/therapist';
+import { TherapistConsoleBanner } from '@/components/dashboard/TherapistConsoleBanner';
 import { TherapistChatWidget, MyTherapistCard } from '@/components/client';
 import { SubscriptionSuccessModal, PremiumGate } from '@/components/subscription';
 
