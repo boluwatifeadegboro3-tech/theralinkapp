@@ -239,7 +239,9 @@ function ApplicationDetails({ application }: { application: Application }) {
             {application.hourly_rate && (
               <div className="text-sm">
                 <span className="text-muted-foreground">Hourly Rate:</span>
-                <span className="ml-2 text-foreground font-medium">${application.hourly_rate}</span>
+                <span className="ml-2 text-foreground font-medium">
+                  {application.currency ? (CURRENCY_SYMBOLS[application.currency] ?? application.currency) : '$'}{application.hourly_rate}
+                </span>
               </div>
             )}
           </div>
