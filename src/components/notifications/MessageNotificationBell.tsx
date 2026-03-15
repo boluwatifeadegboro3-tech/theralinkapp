@@ -31,13 +31,14 @@ function getMeta(type: string) {
 }
 
 function getRoute(type: NotificationType, userRole: string | null): string {
+  const isTherapist = userRole === 'therapist' || userRole === 'admin';
   switch (type) {
-    case 'therapist_client': return userRole === 'therapist' ? '/therapist' : '/my-therapist';
-    case 'risk_flag':        return '/therapist';
-    case 'session_request':  return '/therapist';
-    case 'session_response': return '/my-therapist';
-    case 'new_assignment':   return '/my-therapist';
-    case 'accepted_invite':  return '/therapist';
+    case 'therapist_client': return isTherapist ? '/therapist' : '/my-therapist';
+    case 'session_request':  return isTherapist ? '/therapist' : '/my-therapist';
+    case 'session_response': return isTherapist ? '/therapist' : '/my-therapist';
+    case 'new_assignment':   return isTherapist ? '/therapist' : '/my-therapist';
+    case 'risk_flag':        return isTherapist ? '/therapist' : '/dashboard';
+    case 'accepted_invite':  return isTherapist ? '/therapist' : '/dashboard';
     case 'daily_quote':      return '/dashboard';
     default:                 return '/dashboard';
   }
