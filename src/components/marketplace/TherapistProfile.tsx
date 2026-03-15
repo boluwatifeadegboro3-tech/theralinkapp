@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { X, Star, Check, Clock, Send, MessageCircle } from 'lucide-react';
+import { Check, Clock, Send, MessageCircle } from 'lucide-react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -8,7 +8,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
 import { TherapistReviews } from './TherapistReviews';
-import { format } from 'date-fns';
+import { formatRate } from '@/lib/currencyUtils';
 
 interface TherapistProfileProps {
   therapistId: string;
