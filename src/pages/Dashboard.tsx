@@ -49,6 +49,7 @@ import { SpiralFollowUpHandler } from '@/components/emergency/spiral-v2/SpiralFo
 import { SpiralSessionModal } from '@/components/emergency/spiral-v2/SpiralSessionModal';
 
 import { TherapistConnectionBanner, TherapistAssignmentsCard } from '@/components/therapist';
+import { TherapistConsoleBanner } from '@/components/dashboard/TherapistConsoleBanner';
 import { TherapistChatWidget, MyTherapistCard } from '@/components/client';
 import { SubscriptionSuccessModal, PremiumGate } from '@/components/subscription';
 
@@ -222,6 +223,11 @@ export default function Dashboard() {
 
       <main id="main-content" className="flex-1 container mx-auto px-4 py-8" role="main" aria-label="Dashboard content">
         <RiskFlagWarning hasRiskFlag={hasRiskFlag} />
+
+        {/* Therapist console entry point — visible to approved therapists */}
+        {userRole === 'therapist' && (
+          <TherapistConsoleBanner />
+        )}
 
         {user && (
           <PageErrorBoundary>
