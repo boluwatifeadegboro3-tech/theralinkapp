@@ -91,7 +91,8 @@ export function ScheduleVideoModal({
 
       onOpenChange(false);
       setDate(undefined);
-      setTime('10:00');
+      setHour('10');
+      setMinute('00');
       setDuration('60');
       setNotes('');
     } catch (err) {
