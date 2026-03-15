@@ -180,6 +180,7 @@ export function TherapistApplicationForm({ userId, userEmail, onSuccess }: Thera
           specialties: data.specialties,
           bio: data.bio,
           hourly_rate: data.hourlyRate ? Number(data.hourlyRate) : null,
+          currency: selectedCurrency,
         });
 
       if (error) throw error;
