@@ -248,10 +248,20 @@ export default function Landing() {
             <p className="text-lg md:text-xl text-muted-foreground mb-6 max-w-2xl">
               When life feels overwhelming, confusing, or emotionally heavy — Theralink helps you slow things down, regain control, and feel steady again.
             </p>
-            <p className="text-base text-foreground/80 mb-10 max-w-xl font-medium">
+            <p className="text-base text-foreground/80 mb-8 max-w-xl font-medium">
               Not therapy. Not motivation.{' '}
               <span className="text-primary">Structured support for people who are functional — but not okay.</span>
             </p>
+            {/* Therapist entry point */}
+            <div className="mt-2 px-4 py-3 bg-muted/60 border border-border rounded-xl flex items-center gap-3 max-w-sm w-full">
+              <HeartHandshake className="h-5 w-5 text-primary shrink-0" />
+              <p className="text-sm text-muted-foreground text-left">
+                Are you a therapist?{' '}
+                <Link to="/become-therapist" className="text-primary font-medium hover:underline underline-offset-2">
+                  Apply to join the platform →
+                </Link>
+              </p>
+            </div>
           </div>
         );
 
@@ -510,6 +520,15 @@ export default function Landing() {
                   <ArrowRight className="h-5 w-5" />
                 </Button>
               </Link>
+              <div className="mt-6 pt-6 border-t border-border">
+                <p className="text-sm text-muted-foreground mb-3">Are you a mental health professional?</p>
+                <Link to="/become-therapist">
+                  <Button variant="outline" size="default" className="gap-2">
+                    <HeartHandshake className="h-4 w-4" />
+                    Apply to join as a therapist
+                  </Button>
+                </Link>
+              </div>
             </div>
           </div>
         );
