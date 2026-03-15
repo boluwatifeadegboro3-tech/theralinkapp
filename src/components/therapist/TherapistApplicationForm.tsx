@@ -105,6 +105,7 @@ const STEPS = [
 export function TherapistApplicationForm({ userId, userEmail, onSuccess }: TherapistApplicationFormProps) {
   const [currentStep, setCurrentStep] = useState(1);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [selectedCurrency, setSelectedCurrency] = useState('GBP');
   const { toast } = useToast();
   
   const {
