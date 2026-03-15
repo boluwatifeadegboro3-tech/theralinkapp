@@ -45,17 +45,18 @@ export function ScheduleVideoModal({
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
   const [date, setDate] = useState<Date>();
-  const [time, setTime] = useState('10:00');
+  const [hour, setHour] = useState('10');
+  const [minute, setMinute] = useState('00');
   const [duration, setDuration] = useState('60');
   const [notes, setNotes] = useState('');
 
-  const timeOptions = [];
-  for (let hour = 8; hour <= 20; hour++) {
-    for (const min of ['00', '30']) {
-      const hourStr = hour.toString().padStart(2, '0');
-      timeOptions.push(`${hourStr}:${min}`);
-    }
-  }
+  const HOURS_12 = [
+    { label: '12 AM', value: '0' },
+    ...Array.from({ length: 11 }, (_, i) => ({ label: `${i + 1} AM`, value: String(i + 1) })),
+    { label: '12 PM', value: '12' },
+    ...Array.from({ length: 11 }, (_, i) => ({ label: `${i + 1} PM`, value: String(i + 13) })),
+  ];
+  const MINUTES = Array.from({ length: 60 }, (_, i) => String(i).padStart(2, '0'));
 
   const handleSchedule = async () => {
     if (!date) {
@@ -69,9 +70,8 @@ export function ScheduleVideoModal({
 
     setLoading(true);
     try {
-      const [hours, minutes] = time.split(':').map(Number);
       const scheduledFor = new Date(date);
-      scheduledFor.setHours(hours, minutes, 0, 0);
+      scheduledFor.setHours(parseInt(hour), parseInt(minute), 0, 0);
 
       if (scheduledFor <= new Date()) {
         toast({
@@ -91,7 +91,8 @@ export function ScheduleVideoModal({
 
       onOpenChange(false);
       setDate(undefined);
-      setTime('10:00');
+      setHour('10');
+      setMinute('00');
       setDuration('60');
       setNotes('');
     } catch (err) {
@@ -154,17 +155,32 @@ export function ScheduleVideoModal({
             </Popover>
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-3 gap-2">
             <div className="space-y-2">
-              <Label>Time</Label>
-              <Select value={time} onValueChange={setTime}>
+              <Label>Hour</Label>
+              <Select value={hour} onValueChange={setHour}>
                 <SelectTrigger>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  {timeOptions.map((t) => (
-                    <SelectItem key={t} value={t}>
-                      {t}
+                  {HOURS_12.map((h) => (
+                    <SelectItem key={h.value} value={h.value}>
+                      {h.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="space-y-2">
+              <Label>Min</Label>
+              <Select value={minute} onValueChange={setMinute}>
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {MINUTES.map((m) => (
+                    <SelectItem key={m} value={m}>
+                      {m}
                     </SelectItem>
                   ))}
                 </SelectContent>
