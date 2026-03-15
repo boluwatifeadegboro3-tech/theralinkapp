@@ -45,17 +45,18 @@ export function ScheduleVideoModal({
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
   const [date, setDate] = useState<Date>();
-  const [time, setTime] = useState('10:00');
+  const [hour, setHour] = useState('10');
+  const [minute, setMinute] = useState('00');
   const [duration, setDuration] = useState('60');
   const [notes, setNotes] = useState('');
 
-  const timeOptions = [];
-  for (let hour = 8; hour <= 20; hour++) {
-    for (const min of ['00', '30']) {
-      const hourStr = hour.toString().padStart(2, '0');
-      timeOptions.push(`${hourStr}:${min}`);
-    }
-  }
+  const HOURS_12 = [
+    { label: '12 AM', value: '0' },
+    ...Array.from({ length: 11 }, (_, i) => ({ label: `${i + 1} AM`, value: String(i + 1) })),
+    { label: '12 PM', value: '12' },
+    ...Array.from({ length: 11 }, (_, i) => ({ label: `${i + 1} PM`, value: String(i + 13) })),
+  ];
+  const MINUTES = Array.from({ length: 60 }, (_, i) => String(i).padStart(2, '0'));
 
   const handleSchedule = async () => {
     if (!date) {
@@ -69,9 +70,8 @@ export function ScheduleVideoModal({
 
     setLoading(true);
     try {
-      const [hours, minutes] = time.split(':').map(Number);
       const scheduledFor = new Date(date);
-      scheduledFor.setHours(hours, minutes, 0, 0);
+      scheduledFor.setHours(parseInt(hour), parseInt(minute), 0, 0);
 
       if (scheduledFor <= new Date()) {
         toast({
