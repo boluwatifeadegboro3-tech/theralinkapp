@@ -155,17 +155,32 @@ export function ScheduleVideoModal({
             </Popover>
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-3 gap-2">
             <div className="space-y-2">
-              <Label>Time</Label>
-              <Select value={time} onValueChange={setTime}>
+              <Label>Hour</Label>
+              <Select value={hour} onValueChange={setHour}>
                 <SelectTrigger>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  {timeOptions.map((t) => (
-                    <SelectItem key={t} value={t}>
-                      {t}
+                  {HOURS_12.map((h) => (
+                    <SelectItem key={h.value} value={h.value}>
+                      {h.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="space-y-2">
+              <Label>Min</Label>
+              <Select value={minute} onValueChange={setMinute}>
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {MINUTES.map((m) => (
+                    <SelectItem key={m} value={m}>
+                      {m}
                     </SelectItem>
                   ))}
                 </SelectContent>
