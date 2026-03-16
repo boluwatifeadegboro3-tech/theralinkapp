@@ -1,7 +1,7 @@
 export const PAGE_META = {
   landing: {
     title: 'Theralink – Strengthen Therapy Between Sessions',
-    description: 'Built for therapists. Designed for clients.'
+    description: 'A platform helping therapists support clients between sessions with emotional regulation tools, session insights, and structured engagement features designed to improve therapy outcomes.'
   },
   auth: {
     title: 'Sign In or Create Account',
