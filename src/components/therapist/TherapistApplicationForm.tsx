@@ -147,13 +147,13 @@ export function TherapistApplicationForm({ userId, userEmail, onSuccess }: Thera
       3: ['specialties'],
       4: ['bio'],
     };
-    
+    if (step === 5) return true; // documents step is optional
     return await trigger(fieldsPerStep[step]);
   };
 
   const nextStep = async () => {
     const isValid = await validateStep(currentStep);
-    if (isValid && currentStep < 4) {
+    if (isValid && currentStep < 5) {
       setCurrentStep(currentStep + 1);
     }
   };
@@ -161,6 +161,52 @@ export function TherapistApplicationForm({ userId, userEmail, onSuccess }: Thera
   const prevStep = () => {
     if (currentStep > 1) {
       setCurrentStep(currentStep - 1);
+    }
+  };
+
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = e.target.files;
+    if (!files || files.length === 0) return;
+
+    const MAX_SIZE = 5 * 1024 * 1024; // 5MB
+    const ALLOWED_TYPES = ['application/pdf', 'image/jpeg', 'image/png'];
+
+    for (const file of Array.from(files)) {
+      if (file.size > MAX_SIZE) {
+        toast({ title: 'File too large', description: `${file.name} exceeds 5MB limit.`, variant: 'destructive' });
+        continue;
+      }
+      if (!ALLOWED_TYPES.includes(file.type)) {
+        toast({ title: 'Invalid file type', description: `${file.name} must be PDF, JPG, or PNG.`, variant: 'destructive' });
+        continue;
+      }
+
+      setIsUploading(true);
+      try {
+        const filePath = `${userId}/${Date.now()}_${file.name}`;
+        const { error } = await supabase.storage
+          .from('therapist-documents')
+          .upload(filePath, file);
+
+        if (error) throw error;
+
+        setUploadedFiles(prev => [...prev, { name: file.name, path: filePath, size: file.size }]);
+      } catch (err: any) {
+        toast({ title: 'Upload failed', description: err.message, variant: 'destructive' });
+      } finally {
+        setIsUploading(false);
+      }
+    }
+    // Reset input
+    e.target.value = '';
+  };
+
+  const removeFile = async (filePath: string) => {
+    try {
+      await supabase.storage.from('therapist-documents').remove([filePath]);
+      setUploadedFiles(prev => prev.filter(f => f.path !== filePath));
+    } catch (err: any) {
+      toast({ title: 'Could not remove file', description: err.message, variant: 'destructive' });
     }
   };
 
