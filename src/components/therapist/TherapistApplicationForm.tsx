@@ -10,7 +10,10 @@ import {
   FileText,
   GraduationCap,
   Sparkles,
-  Check
+  Check,
+  Paperclip,
+  X,
+  Upload,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -100,12 +103,15 @@ const STEPS = [
   { id: 2, title: 'License', icon: FileText },
   { id: 3, title: 'Education', icon: GraduationCap },
   { id: 4, title: 'Profile', icon: Sparkles },
+  { id: 5, title: 'Documents', icon: Paperclip },
 ];
 
 export function TherapistApplicationForm({ userId, userEmail, onSuccess }: TherapistApplicationFormProps) {
   const [currentStep, setCurrentStep] = useState(1);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [selectedCurrency, setSelectedCurrency] = useState('GBP');
+  const [uploadedFiles, setUploadedFiles] = useState<{ name: string; path: string; size: number }[]>([]);
+  const [isUploading, setIsUploading] = useState(false);
   const { toast } = useToast();
   
   const {
@@ -141,13 +147,13 @@ export function TherapistApplicationForm({ userId, userEmail, onSuccess }: Thera
       3: ['specialties'],
       4: ['bio'],
     };
-    
+    if (step === 5) return true; // documents step is optional
     return await trigger(fieldsPerStep[step]);
   };
 
   const nextStep = async () => {
     const isValid = await validateStep(currentStep);
-    if (isValid && currentStep < 4) {
+    if (isValid && currentStep < 5) {
       setCurrentStep(currentStep + 1);
     }
   };
@@ -155,6 +161,52 @@ export function TherapistApplicationForm({ userId, userEmail, onSuccess }: Thera
   const prevStep = () => {
     if (currentStep > 1) {
       setCurrentStep(currentStep - 1);
+    }
+  };
+
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = e.target.files;
+    if (!files || files.length === 0) return;
+
+    const MAX_SIZE = 5 * 1024 * 1024; // 5MB
+    const ALLOWED_TYPES = ['application/pdf', 'image/jpeg', 'image/png'];
+
+    for (const file of Array.from(files)) {
+      if (file.size > MAX_SIZE) {
+        toast({ title: 'File too large', description: `${file.name} exceeds 5MB limit.`, variant: 'destructive' });
+        continue;
+      }
+      if (!ALLOWED_TYPES.includes(file.type)) {
+        toast({ title: 'Invalid file type', description: `${file.name} must be PDF, JPG, or PNG.`, variant: 'destructive' });
+        continue;
+      }
+
+      setIsUploading(true);
+      try {
+        const filePath = `${userId}/${Date.now()}_${file.name}`;
+        const { error } = await supabase.storage
+          .from('therapist-documents')
+          .upload(filePath, file);
+
+        if (error) throw error;
+
+        setUploadedFiles(prev => [...prev, { name: file.name, path: filePath, size: file.size }]);
+      } catch (err: any) {
+        toast({ title: 'Upload failed', description: err.message, variant: 'destructive' });
+      } finally {
+        setIsUploading(false);
+      }
+    }
+    // Reset input
+    e.target.value = '';
+  };
+
+  const removeFile = async (filePath: string) => {
+    try {
+      await supabase.storage.from('therapist-documents').remove([filePath]);
+      setUploadedFiles(prev => prev.filter(f => f.path !== filePath));
+    } catch (err: any) {
+      toast({ title: 'Could not remove file', description: err.message, variant: 'destructive' });
     }
   };
 
@@ -181,6 +233,7 @@ export function TherapistApplicationForm({ userId, userEmail, onSuccess }: Thera
           bio: data.bio,
           hourly_rate: data.hourlyRate ? Number(data.hourlyRate) : null,
           currency: selectedCurrency,
+          attachment_urls: uploadedFiles.map(f => f.path),
         });
 
       if (error) throw error;
@@ -237,12 +290,14 @@ export function TherapistApplicationForm({ userId, userEmail, onSuccess }: Thera
               {currentStep === 2 && 'Professional License'}
               {currentStep === 3 && 'Education & Specialties'}
               {currentStep === 4 && 'Profile Details'}
+              {currentStep === 5 && 'Supporting Documents'}
             </CardTitle>
             <CardDescription>
               {currentStep === 1 && 'Tell us about yourself'}
               {currentStep === 2 && 'Your professional credentials'}
               {currentStep === 3 && 'Your background and areas of expertise'}
               {currentStep === 4 && 'How clients will see you'}
+              {currentStep === 5 && 'Optional — upload your CV, license certificate, or other supporting documents'}
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -505,6 +560,60 @@ export function TherapistApplicationForm({ userId, userEmail, onSuccess }: Thera
                 </div>
               </>
             )}
+
+            {/* Step 5: Documents */}
+            {currentStep === 5 && (
+              <>
+                <div className="space-y-3">
+                  <Label>Accepted formats: PDF, JPG, PNG — max 5MB each</Label>
+                  <label className="flex flex-col items-center justify-center gap-2 w-full h-32 border-2 border-dashed border-border rounded-xl cursor-pointer hover:bg-muted/40 transition-colors">
+                    <Upload className="h-6 w-6 text-muted-foreground" />
+                    <span className="text-sm text-muted-foreground">
+                      {isUploading ? 'Uploading…' : 'Click to upload files'}
+                    </span>
+                    <input
+                      type="file"
+                      className="hidden"
+                      multiple
+                      accept=".pdf,.jpg,.jpeg,.png"
+                      onChange={handleFileUpload}
+                      disabled={isUploading}
+                    />
+                  </label>
+                </div>
+
+                {uploadedFiles.length > 0 && (
+                  <div className="space-y-2">
+                    <p className="text-sm font-medium text-foreground">Uploaded files:</p>
+                    {uploadedFiles.map((file) => (
+                      <div key={file.path} className="flex items-center justify-between gap-2 p-3 bg-muted/40 rounded-lg border border-border">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <Paperclip className="h-4 w-4 text-muted-foreground shrink-0" />
+                          <span className="text-sm text-foreground truncate">{file.name}</span>
+                          <span className="text-xs text-muted-foreground shrink-0">({(file.size / 1024).toFixed(0)} KB)</span>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => removeFile(file.path)}
+                          className="text-muted-foreground hover:text-destructive transition-colors shrink-0"
+                        >
+                          <X className="h-4 w-4" />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                <div className="bg-muted/50 rounded-lg p-4 mt-2">
+                  <h4 className="font-medium text-foreground mb-2">Before you submit:</h4>
+                  <ul className="text-sm text-muted-foreground space-y-1">
+                    <li>• Your application will be reviewed by our team</li>
+                    <li>• We may contact you for additional verification</li>
+                    <li>• Approval typically takes 2-5 business days</li>
+                  </ul>
+                </div>
+              </>
+            )}
           </CardContent>
         </Card>
 
@@ -520,13 +629,13 @@ export function TherapistApplicationForm({ userId, userEmail, onSuccess }: Thera
             Back
           </Button>
 
-          {currentStep < 4 ? (
+          {currentStep < 5 ? (
             <Button type="button" onClick={nextStep}>
               Next
               <ArrowRight className="h-4 w-4 ml-2" />
             </Button>
           ) : (
-            <Button type="submit" disabled={isSubmitting}>
+            <Button type="submit" disabled={isSubmitting || isUploading}>
               {isSubmitting ? (
                 <>
                   <Loader2 className="h-4 w-4 mr-2 animate-spin" />
