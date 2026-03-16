@@ -110,6 +110,8 @@ export function TherapistApplicationForm({ userId, userEmail, onSuccess }: Thera
   const [currentStep, setCurrentStep] = useState(1);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [selectedCurrency, setSelectedCurrency] = useState('GBP');
+  const [uploadedFiles, setUploadedFiles] = useState<{ name: string; path: string; size: number }[]>([]);
+  const [isUploading, setIsUploading] = useState(false);
   const { toast } = useToast();
   
   const {
