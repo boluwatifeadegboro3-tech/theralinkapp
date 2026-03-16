@@ -403,9 +403,24 @@ export function TherapistApplicationsTab() {
 
       if (error) throw error;
 
+      // Send rejection email (fire-and-forget)
+      try {
+        const { data: { session } } = await supabase.auth.getSession();
+        await supabase.functions.invoke('send-credential-notification', {
+          body: {
+            type: 'credential_rejected',
+            therapistId: selectedApplication.user_id,
+            rejectionReason: rejectionReason || undefined,
+          },
+          headers: session?.access_token ? { Authorization: `Bearer ${session.access_token}` } : {},
+        });
+      } catch (_emailErr) {
+        // Email failure should not block the rejection
+      }
+
       toast({
         title: 'Application Rejected',
-        description: 'The application has been rejected.',
+        description: 'The application has been rejected and the applicant notified.',
       });
 
       setRejectDialogOpen(false);

@@ -99,7 +99,7 @@ const getEmailTemplate = (
               </ul>
               
               <div style="text-align: center; margin: 30px 0;">
-                <a href="https://theralinkapp.lovable.app/therapist?utm_source=email&utm_campaign=credential_approved" style="${buttonStyles}">
+                <a href="https://theralinkapp.me/therapist?utm_source=email&utm_campaign=credential_approved" style="${buttonStyles}">
                   Open Your Therapist Console →
                 </a>
               </div>
