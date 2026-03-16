@@ -2326,6 +2326,7 @@ export type Database = {
       }
       therapist_applications: {
         Row: {
+          attachment_urls: string[] | null
           bio: string | null
           currency: string | null
           degree: string | null
@@ -2351,6 +2352,7 @@ export type Database = {
           years_experience: number | null
         }
         Insert: {
+          attachment_urls?: string[] | null
           bio?: string | null
           currency?: string | null
           degree?: string | null
@@ -2376,6 +2378,7 @@ export type Database = {
           years_experience?: number | null
         }
         Update: {
+          attachment_urls?: string[] | null
           bio?: string | null
           currency?: string | null
           degree?: string | null
