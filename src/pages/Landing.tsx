@@ -1,4 +1,4 @@
-import { CheckCircle2, Users, BookOpen, Shield, ArrowRight, Brain, HeartHandshake, XCircle, Zap, RefreshCw, Sparkles, Heart, ChevronLeft, ChevronRight } from 'lucide-react';
+import { CheckCircle2, Users, BookOpen, Shield, ArrowRight, Brain, HeartHandshake, XCircle, Zap, RefreshCw, Sparkles, Heart, ChevronLeft, ChevronRight, ChevronDown } from 'lucide-react';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';

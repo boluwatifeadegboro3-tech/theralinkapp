@@ -11,7 +11,7 @@ import { useToast } from '@/hooks/use-toast';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
 // ── Types ─────────────────────────────────────────────────────────────────────
-const STEPS = ['intro', 'prompt1', 'prompt2', 'prompt3', 'done'] as const;
+const STEPS = ['intro', 'prompt1', 'prompt2', 'prompt3', 'freewrite', 'done'] as const;
 type Step = typeof STEPS[number];
 
 const stepVariants = {
