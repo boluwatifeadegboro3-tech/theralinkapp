@@ -59,6 +59,7 @@ export default function JournalNewEntry() {
   const [stepIndex, setStepIndex] = useState(0);
   const [direction, setDirection] = useState(1);
   const [answers, setAnswers] = useState<string[]>(['', '', '']);
+  const [freeWrite, setFreeWrite] = useState('');
   const [saving, setSaving] = useState(false);
 
   const prompts = getPrompts();

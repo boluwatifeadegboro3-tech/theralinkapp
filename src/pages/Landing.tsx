@@ -26,6 +26,7 @@ export default function Landing() {
   const { track, trackPageView } = useAnalytics();
   
   const totalSlides = 9;
+  const [therapistPanelOpen, setTherapistPanelOpen] = useState(false);
 
   // Track initial page view
   useEffect(() => {
