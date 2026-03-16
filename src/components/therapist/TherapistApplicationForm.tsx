@@ -103,6 +103,7 @@ const STEPS = [
   { id: 2, title: 'License', icon: FileText },
   { id: 3, title: 'Education', icon: GraduationCap },
   { id: 4, title: 'Profile', icon: Sparkles },
+  { id: 5, title: 'Documents', icon: Paperclip },
 ];
 
 export function TherapistApplicationForm({ userId, userEmail, onSuccess }: TherapistApplicationFormProps) {
