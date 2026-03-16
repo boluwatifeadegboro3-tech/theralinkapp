@@ -10,7 +10,10 @@ import {
   FileText,
   GraduationCap,
   Sparkles,
-  Check
+  Check,
+  Paperclip,
+  X,
+  Upload,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
