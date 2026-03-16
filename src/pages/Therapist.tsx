@@ -536,21 +536,15 @@ export default function Therapist() {
           </TabsContent>
 
           <TabsContent value="session-prep" className="space-y-4">
-            <TherapistFeatureGate
-              requiredTier="starter"
-              featureName="AI Session Prep"
-              featureDescription="Get AI-generated clinical snapshots with mood trends, top feeling tags, and session themes before each session."
-            >
-              <SessionPrepTab
-                activeClients={activeClients}
-                selectedClientId={prepClientId}
-                onClientSelect={handleSessionPrepClientSelect}
-                onGenerate={() => prepClientId && handleGenerateSessionPrep(prepClientId)}
-                sessionPrep={sessionPrep}
-                isLoading={prepLoading}
-                generatedAt={prepGeneratedAt}
-              />
-            </TherapistFeatureGate>
+            <SessionPrepTab
+              activeClients={activeClients}
+              selectedClientId={prepClientId}
+              onClientSelect={handleSessionPrepClientSelect}
+              onGenerate={() => prepClientId && handleGenerateSessionPrep(prepClientId)}
+              sessionPrep={sessionPrep}
+              isLoading={prepLoading}
+              generatedAt={prepGeneratedAt}
+            />
           </TabsContent>
 
           <TabsContent value="workspace" className="space-y-4">

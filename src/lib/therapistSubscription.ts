@@ -40,8 +40,10 @@ export const THERAPIST_TIERS: Record<TherapistTier, TherapistTierConfig> = {
     clientLimit: 3,
     features: [
       '3 clients',
-      'Basic mood tracking',
+      'All features included',
       'Workspace & session notes',
+      'AI session prep',
+      'Scheduling & availability',
       'Insight dashboard',
       'Secure messaging',
     ],
