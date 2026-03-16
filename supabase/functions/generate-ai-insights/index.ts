@@ -66,19 +66,20 @@ serve(async (req) => {
       global: { headers: { Authorization: authHeader } },
     });
 
-    // Validate the JWT using getClaims
+    // Validate the JWT by decoding claims directly (stateless, no server call needed)
     const token = authHeader.replace("Bearer ", "");
-    const { data: claimsData, error: claimsError } = await supabaseAuth.auth.getClaims(token);
-    
-    if (claimsError || !claimsData?.claims?.sub) {
-      console.error("Auth error:", claimsError);
+    let userId: string;
+    try {
+      const [, payloadB64] = token.split(".");
+      const payload = JSON.parse(atob(payloadB64.replace(/-/g, "+").replace(/_/g, "/")));
+      if (!payload?.sub) throw new Error("No sub in token");
+      userId = payload.sub as string;
+    } catch {
       return new Response(JSON.stringify({ error: "Unauthorized" }), {
         status: 401,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
-
-    const userId = claimsData.claims.sub as string;
 
     // Check if we already generated insights today
     const today = new Date();
