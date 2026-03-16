@@ -56,15 +56,7 @@ serve(async (req) => {
       });
     }
 
-    const SUPABASE_ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY");
-    if (!SUPABASE_ANON_KEY) {
-      throw new Error("SUPABASE_ANON_KEY is not configured");
-    }
-
     const supabaseAdmin = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
-    const supabaseAuth = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
-      global: { headers: { Authorization: authHeader } },
-    });
 
     // Validate the JWT by decoding claims directly (stateless, no server call needed)
     const token = authHeader.replace("Bearer ", "");
