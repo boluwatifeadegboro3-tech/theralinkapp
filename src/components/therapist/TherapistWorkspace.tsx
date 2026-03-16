@@ -533,13 +533,7 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
 
       {/* Availability */}
       {activeTab === 'availability' && (
-        <TherapistFeatureGate
-          requiredTier="pro"
-          featureName="Scheduling & Availability"
-          featureDescription="Set your weekly availability slots and let clients request sessions directly from your calendar."
-        >
-          <TherapistAvailabilityManager activeClients={activeClients} />
-        </TherapistFeatureGate>
+        <TherapistAvailabilityManager activeClients={activeClients} />
       )}
 
       {/* Schedule modal */}
