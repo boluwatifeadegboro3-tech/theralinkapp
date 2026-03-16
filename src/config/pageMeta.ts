@@ -1,7 +1,7 @@
 export const PAGE_META = {
   landing: {
-    title: 'Stop Overthinking & Regain Emotional Control',
-    description: 'TheraLink is a guided emotional regulation system designed for overthinking, heartbreak, and mental overwhelm. Step-by-step stabilization in minutes — not therapy, but structured control.'
+    title: 'Theralink – Strengthen Therapy Between Sessions',
+    description: 'Built for therapists. Designed for clients.'
   },
   auth: {
     title: 'Sign In or Create Account',
