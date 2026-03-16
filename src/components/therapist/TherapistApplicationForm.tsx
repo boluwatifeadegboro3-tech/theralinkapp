@@ -560,6 +560,60 @@ export function TherapistApplicationForm({ userId, userEmail, onSuccess }: Thera
                 </div>
               </>
             )}
+
+            {/* Step 5: Documents */}
+            {currentStep === 5 && (
+              <>
+                <div className="space-y-3">
+                  <Label>Accepted formats: PDF, JPG, PNG — max 5MB each</Label>
+                  <label className="flex flex-col items-center justify-center gap-2 w-full h-32 border-2 border-dashed border-border rounded-xl cursor-pointer hover:bg-muted/40 transition-colors">
+                    <Upload className="h-6 w-6 text-muted-foreground" />
+                    <span className="text-sm text-muted-foreground">
+                      {isUploading ? 'Uploading…' : 'Click to upload files'}
+                    </span>
+                    <input
+                      type="file"
+                      className="hidden"
+                      multiple
+                      accept=".pdf,.jpg,.jpeg,.png"
+                      onChange={handleFileUpload}
+                      disabled={isUploading}
+                    />
+                  </label>
+                </div>
+
+                {uploadedFiles.length > 0 && (
+                  <div className="space-y-2">
+                    <p className="text-sm font-medium text-foreground">Uploaded files:</p>
+                    {uploadedFiles.map((file) => (
+                      <div key={file.path} className="flex items-center justify-between gap-2 p-3 bg-muted/40 rounded-lg border border-border">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <Paperclip className="h-4 w-4 text-muted-foreground shrink-0" />
+                          <span className="text-sm text-foreground truncate">{file.name}</span>
+                          <span className="text-xs text-muted-foreground shrink-0">({(file.size / 1024).toFixed(0)} KB)</span>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => removeFile(file.path)}
+                          className="text-muted-foreground hover:text-destructive transition-colors shrink-0"
+                        >
+                          <X className="h-4 w-4" />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                <div className="bg-muted/50 rounded-lg p-4 mt-2">
+                  <h4 className="font-medium text-foreground mb-2">Before you submit:</h4>
+                  <ul className="text-sm text-muted-foreground space-y-1">
+                    <li>• Your application will be reviewed by our team</li>
+                    <li>• We may contact you for additional verification</li>
+                    <li>• Approval typically takes 2-5 business days</li>
+                  </ul>
+                </div>
+              </>
+            )}
           </CardContent>
         </Card>
 
@@ -575,13 +629,13 @@ export function TherapistApplicationForm({ userId, userEmail, onSuccess }: Thera
             Back
           </Button>
 
-          {currentStep < 4 ? (
+          {currentStep < 5 ? (
             <Button type="button" onClick={nextStep}>
               Next
               <ArrowRight className="h-4 w-4 ml-2" />
             </Button>
           ) : (
-            <Button type="submit" disabled={isSubmitting}>
+            <Button type="submit" disabled={isSubmitting || isUploading}>
               {isSubmitting ? (
                 <>
                   <Loader2 className="h-4 w-4 mr-2 animate-spin" />
