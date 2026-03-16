@@ -71,7 +71,7 @@ export default function JournalNewEntry() {
   }, [user, authLoading, navigate]);
 
   useEffect(() => {
-    if (currentStep !== 'intro' && currentStep !== 'done') {
+    if (currentStep !== 'intro' && currentStep !== 'done' && currentStep !== 'freewrite') {
       setTimeout(() => textRef.current?.focus(), 350);
     }
   }, [currentStep]);
@@ -99,10 +99,14 @@ export default function JournalNewEntry() {
     if (!user) return;
     setSaving(true);
     try {
-      const combined = prompts
+      const promptEntries = prompts
         .map((p, i) => answers[i]?.trim() ? `${p}\n${answers[i].trim()}` : null)
         .filter(Boolean)
         .join('\n\n');
+
+      const freeWriteEntry = freeWrite.trim() ? `Your thoughts:\n${freeWrite.trim()}` : null;
+
+      const combined = [promptEntries, freeWriteEntry].filter(Boolean).join('\n\n');
 
       if (!combined.trim()) {
         toast({ title: 'Nothing to save', description: 'Write something first.', variant: 'destructive' });
