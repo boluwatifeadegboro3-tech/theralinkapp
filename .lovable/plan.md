@@ -1,115 +1,74 @@
 
-## Summary of All Changes
-
-There are 4 distinct areas to address:
+## Plan: 3 Improvements — Therapist Entry, Application Attachment & Journal Free-Write
 
 ---
 
-### 1 — Get Started: Replace with Welcome Popup → Feature Explorer
+### 1. Therapist "Apply to join" → Preview before application
 
-**Current behaviour**: `GettingStartedChecklist` auto-slides in after 3s as a drawer. When items are clicked, users go directly to individual routes.
+**Current behaviour**: The small banner on slide 0 (`Are you a therapist? Apply to join the platform →`) links directly to `/become-therapist` which immediately shows the full benefits page.
 
-**Requested behaviour**:
-- On first visit, show a **welcome popup/modal** (not the bottom drawer).
-- The popup has a CTA "Explore Features" that navigates to `/guide` (AppGuide page).
-- The floating "Get Started" pill (collapsed state) also navigates to `/guide` when clicked — not opens the drawer.
-- The checklist drawer is removed (the `/guide` page IS the checklist/explorer).
+**What the user wants**: When a therapist clicks that link from the landing page, they see the therapist value proposition ("For Therapists" content) **first**, then can click through to start the application.
+
+**Solution**: The `/become-therapist` page already has all the content (benefits, steps, requirements, CTA). It IS the "preview before application". The problem is the user wants this content surfaced more prominently from the landing page — specifically inline, not a separate page hop.
+
+**Change**: Convert the "Are you a therapist?" banner on slide 0 into a proper expandable card. When clicked, it **expands in-place** (animated) to show a mini version of the therapist pitch (the same 6 bullets from slide 7's "For Therapists" slide), with a "Start your application →" CTA that goes to `/become-therapist`. The slide 7 "For Therapists" stays as-is.
+
+**File**: `src/pages/Landing.tsx` — expand the therapist banner section in `case 0` to be a toggleable panel.
+
+---
+
+### 2. Customizable attachment in the therapist application form
+
+**Current state**: `TherapistApplicationForm.tsx` has 4 steps (Personal Info, License, Education, Profile) with no file upload. Document uploads exist only post-approval in `CredentialSubmissionForm`.
+
+**What the user wants**: Add a file attachment step inside the application form so therapists can upload documents (CV, license certificate, etc.) during their initial application.
 
 **Changes**:
-- **`GettingStartedChecklist.tsx`**: Replace drawer with a centred welcome modal that auto-shows after 2s. It says "Welcome to Theralink 👋" with a short blurb and a single "Explore Features →" button that goes to `/guide`. Dismissable with X. Stored in localStorage so it shows once.
-- The floating pill (if dismissed the modal but not "explored") still shows and navigates to `/guide` on click.
+- Add a Step 5 "Documents" to `TherapistApplicationForm.tsx` with:
+  - File input accepting PDF, JPG, PNG up to 5MB
+  - Label: "Supporting Documents (optional)" — CV, license certificate, certificates
+  - A list of uploaded files with remove button
+  - Files upload to Supabase Storage bucket `therapist-documents` and paths stored
+  - The `STEPS` array updated to include `{ id: 5, title: 'Documents', icon: Paperclip }`
+  - `totalSteps = 5`, navigation updated accordingly
+- Store uploaded file paths in the `therapist_applications` table — need to check if `document_urls` column exists there or only in `therapist_credentials`
+
+From the schema, `document_urls` exists on `therapist_credentials` NOT `therapist_applications`. So we'll add an `attachment_urls` column to `therapist_applications` via a migration, and store file paths there.
+
+**Files changed**:
+- `src/components/therapist/TherapistApplicationForm.tsx` — add step 5 with file upload UI
+- Database migration — add `attachment_urls text[] default '{}'` to `therapist_applications`
 
 ---
 
-### 2 — AppGuide `/guide` page: Rename + Add All Features
+### 3. Journal free-write after AI questions
 
-**Current**: Title is "I'm Feeling..." and content is feeling-based pathways + basic feature cards.
+**Current state**: `JournalNewEntry.tsx` has steps: `intro → prompt1 → prompt2 → prompt3 → done`. After 3 Thera questions there's no free space.
 
-**Requested**: 
-- Rename the section from "What do you need right now?" / "I'm Feeling..." to something like **"Explore Theralink"** or **"Everything Available to You"** — making it clear this is a feature discovery page.
-- Add ALL app features as clickable cards:
-  - Daily Check-In → `/check-in`
-  - AI Support Chat (Thera) → `/support-chat`
-  - Skill Library → `/skill-library`
-  - Guided Tracks → `/tracks`
-  - Peer Circles → `/circles`
-  - Emergency Calm → `/emergency-calm`
-  - Journal → `/journal`
-  - My Progress → `/activity`
-  - Reflections → `/reflections`
-  - Find a Therapist → `/therapists`
-  - Stability Sprint → `/stability-sprint`
-  - Get Help Resources → `/get-help`
-  - Feeling Pathways (keep but rename section to "Not sure where to start? Go by how you feel")
-- Each card shows: icon, title, 1-line description, and navigates on click — all working.
+**What the user wants**: After the 3 guided questions, add a step where users can write freely whatever they want (not prompted by Thera).
 
----
+**Change**: Add a `'freewrite'` step between `prompt3` and `done`:
 
-### 3 — Fix AppTour freeze (third image)
-
-**Issue**: The tour tooltip appears but the page freezes/becomes unresponsive. Looking at `AppTour.tsx`, the overlay uses `pointerEvents: 'auto'` on the whole fixed overlay, which **blocks all scroll and interaction on the page** — including the dashboard's own scroll container. The clipPath cutout only visually shows the element but the pointer event blocking covers everything.
-
-**Fix**:
-- Change the overlay backdrop `div` to `pointer-events: none` on the outer wrapper.
-- Keep `pointer-events: auto` only on the backdrop click target (which closes the tour) and the tooltip itself.
-- Or simpler: convert the tour from a page-blocking spotlight overlay to a **lightweight modal-style popup** that appears at the bottom/centre without freezing the page. Since the tour is already cancellable with X/Skip, simplifying it to a non-blocking card overlay resolves the freeze.
-
-The safest fix: set `pointer-events: none` on the outer `motion.div` wrapper, and only apply `pointer-events: auto` to the tooltip card itself. The semi-transparent backdrop stays visual-only. Clicking anywhere (including outside the tooltip) should NOT be blocked.
-
----
-
-### 4 — Therapist Console: Major Feature Upgrade
-
-The 10 requested features map to the existing console structure plus several new tabs. Here's the mapping plan:
-
-**Existing tabs to keep/enhance**:
-- `Clients` → already exists, keep
-- `Assignments` → maps to Feature 7 (Therapist-Assigned Exercises), keep + improve label
-- `Session Prep` → maps to Feature 6, keep + enhance with the snapshot layout (key triggers, emotional spikes, suggested discussion points)
-- `Moderation`, `Verification`, `Subscription` → keep as-is
-
-**New tabs to add**:
-- **Insight Dashboard** (Feature 5) → New tab `insights` — shows emotional trend graphs (using recharts), trigger frequency, regulation tool usage per client. Uses existing `get_client_checkins_for_therapist` RPC.
-- **Workspace** (Feature 10) → New tab `workspace` — private session notes, treatment goals, therapy milestones, client progress observations. Uses existing `SessionNotesEditor`/`SessionNotesHistory`.
-- **Crisis Alerts** (Feature 9) → Already partially exists via `risk_flags`. Add a dedicated `crisis` section within the Clients tab (high-risk clients at the top) and surface it in the stats grid. The `RiskFlagClientCard` already exists for this.
-
-**Features 1–4 and 8 (client-side features)**: These are features the CLIENT uses (emotional check-in, spiral tracking, regulation toolkit, journal, pattern engine). They already exist in the app as:
-- Feature 1 → `/check-in` (existing)
-- Feature 2 → Spiral sessions (existing)
-- Feature 3 → `/emergency-calm` + `/skill-library` (existing)
-- Feature 4 → `/journal` + `/reflections` (existing)
-- Feature 8 → `My Progress` / Activity page (existing)
-
-The therapist console already SHOWS the output of these (check-in data, mood trends, risk flags). So for the therapist side, what's new is:
-
-**Therapist Console Tab Changes**:
-
-| New Tab | Content |
-|---|---|
-| **Insight Dashboard** | Per-client mood trend charts + trigger frequency (recharts), weekly summaries |
-| **Workspace** | Private session notes (SessionNotesEditor) + treatment goals + therapy milestones per client |
-
-**Improved existing tabs**:
-- **Session Prep** — Add "Session Snapshot" cards: weekly emotional overview, key triggers, major spikes, regulation attempts, reflection highlights, suggested discussion points (the AI can generate these)
-- **Assignments** — Relabel to "Exercises & Assignments", add exercise scheduling, client response review
-
-**Updated tab list**:
 ```
-Clients | Exercises | Insight Dashboard | Session Prep | Workspace | Moderation | Verification | Subscription
+Steps: intro → prompt1 → prompt2 → prompt3 → freewrite → done
 ```
 
-**New components to create**:
-- `TherapistInsightDashboard.tsx` — recharts mood trend per client, trigger frequency bar chart, regulation tool usage
-- `TherapistWorkspace.tsx` — wraps SessionNotesEditor + SessionNotesHistory + a simple treatment goals tracker (goals stored in `therapist_clients.settings` JSONB, no new table needed)
+The free-write step shows:
+- A Thera bubble: "Is there anything else on your mind? This space is entirely yours."
+- A large textarea with placeholder "Write freely — no prompts, no structure…"
+- A "Skip" button and a "Save reflection" button
+- The free-write content is appended to the saved entry with label "Your thoughts:"
 
-### Files Changed
+**Files changed**:
+- `src/pages/JournalNewEntry.tsx` — add `'freewrite'` to `STEPS`, add the step UI, include free-write content in the save logic
+
+---
+
+### Summary of files touched
 
 | File | Change |
 |---|---|
-| `src/components/onboarding/GettingStartedChecklist.tsx` | Replace drawer with welcome modal → navigate to /guide |
-| `src/pages/AppGuide.tsx` | Rename sections, add all feature cards |
-| `src/components/onboarding/AppTour.tsx` | Fix pointer-events freeze |
-| `src/pages/Therapist.tsx` | Add new tabs: Insight Dashboard + Workspace |
-| `src/components/therapist/TherapistInsightDashboard.tsx` | New: per-client charts + summaries |
-| `src/components/therapist/TherapistWorkspace.tsx` | New: session notes + treatment goals |
-| `src/components/therapist/index.ts` | Export new components |
+| `src/pages/Landing.tsx` | Expand therapist banner → toggleable mini-pitch panel on slide 0 |
+| `src/components/therapist/TherapistApplicationForm.tsx` | Add step 5 with optional file attachment upload |
+| `src/pages/JournalNewEntry.tsx` | Add `freewrite` step after prompt3 |
+| DB migration | Add `attachment_urls text[]` to `therapist_applications` |
