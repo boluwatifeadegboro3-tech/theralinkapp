@@ -217,10 +217,41 @@ export default function JournalNewEntry() {
                   </Button>
                   <Button
                     className="flex-1"
-                    onClick={stepIndex === STEPS.indexOf('prompt3') ? handleSave : handleNext}
+                    onClick={handleNext}
                     disabled={saving}
                   >
-                    {saving ? 'Saving…' : stepIndex === STEPS.indexOf('prompt3') ? 'Save reflection' : 'Next →'}
+                    Next →
+                  </Button>
+                </div>
+              </div>
+            )}
+
+            {currentStep === 'freewrite' && (
+              <div className="space-y-4">
+                <TheraBubble text="Is there anything else on your mind? This space is entirely yours." />
+                <Textarea
+                  value={freeWrite}
+                  onChange={(e) => setFreeWrite(e.target.value)}
+                  placeholder="Write freely — no prompts, no structure…"
+                  rows={8}
+                  className="resize-none text-base leading-relaxed border-primary/20 focus:border-primary/50"
+                />
+                <div className="flex gap-2">
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={handleSave}
+                    className="text-muted-foreground"
+                    disabled={saving}
+                  >
+                    Skip
+                  </Button>
+                  <Button
+                    className="flex-1"
+                    onClick={handleSave}
+                    disabled={saving}
+                  >
+                    {saving ? 'Saving…' : 'Save reflection'}
                   </Button>
                 </div>
               </div>

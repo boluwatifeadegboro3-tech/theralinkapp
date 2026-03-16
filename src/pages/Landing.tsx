@@ -253,15 +253,52 @@ export default function Landing() {
               Not therapy. Not motivation.{' '}
               <span className="text-primary">Structured support for people who are functional — but not okay.</span>
             </p>
-            {/* Therapist entry point */}
-            <div className="mt-2 px-4 py-3 bg-muted/60 border border-border rounded-xl flex items-center gap-3 max-w-sm w-full">
-              <HeartHandshake className="h-5 w-5 text-primary shrink-0" />
-              <p className="text-sm text-muted-foreground text-left">
-                Are you a therapist?{' '}
-                <Link to="/become-therapist" className="text-primary font-medium hover:underline underline-offset-2">
-                  Apply to join the platform →
-                </Link>
-              </p>
+            {/* Therapist entry point — expandable panel */}
+            <div className="mt-2 max-w-sm w-full">
+              <button
+                onClick={() => setTherapistPanelOpen(prev => !prev)}
+                className="w-full px-4 py-3 bg-muted/60 border border-border rounded-xl flex items-center gap-3 hover:bg-muted/80 transition-colors"
+              >
+                <HeartHandshake className="h-5 w-5 text-primary shrink-0" />
+                <p className="text-sm text-muted-foreground text-left flex-1">
+                  Are you a therapist? <span className="text-primary font-medium">Apply to join the platform</span>
+                </p>
+                <ChevronDown className={`h-4 w-4 text-muted-foreground shrink-0 transition-transform duration-200 ${therapistPanelOpen ? 'rotate-180' : ''}`} />
+              </button>
+              <AnimatePresence>
+                {therapistPanelOpen && (
+                  <m.div
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: 'auto' }}
+                    exit={{ opacity: 0, height: 0 }}
+                    transition={{ duration: 0.25, ease: 'easeOut' }}
+                    className="overflow-hidden"
+                  >
+                    <div className="mt-2 p-4 bg-primary/5 border border-primary/20 rounded-xl text-left space-y-3">
+                      <p className="text-sm font-semibold text-foreground">Spend less time reconstructing the week. Spend more time doing therapy.</p>
+                      <ul className="space-y-1.5">
+                        {[
+                          'See client struggles between sessions',
+                          'AI-generated session prep summaries',
+                          'Assign exercises and track completion',
+                          'Monitor emotional trends and engagement',
+                          'Crisis alerts for high-risk clients',
+                          'Private session notes & treatment goals',
+                        ].map((item) => (
+                          <li key={item} className="flex items-start gap-2 text-xs text-muted-foreground">
+                            <CheckCircle2 className="h-3.5 w-3.5 text-primary shrink-0 mt-0.5" />
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                      <p className="text-xs text-muted-foreground">Designed with therapist workflows and clinical safety in mind. Free early access.</p>
+                      <Button size="sm" className="w-full" asChild>
+                        <Link to="/become-therapist">Start your application →</Link>
+                      </Button>
+                    </div>
+                  </m.div>
+                )}
+              </AnimatePresence>
             </div>
           </div>
         );
