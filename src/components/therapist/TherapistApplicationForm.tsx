@@ -233,6 +233,7 @@ export function TherapistApplicationForm({ userId, userEmail, onSuccess }: Thera
           bio: data.bio,
           hourly_rate: data.hourlyRate ? Number(data.hourlyRate) : null,
           currency: selectedCurrency,
+          attachment_urls: uploadedFiles.map(f => f.path),
         });
 
       if (error) throw error;
