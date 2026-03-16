@@ -1,33 +1,30 @@
 
-## Root Cause
+## What needs to change
 
-The `theralinkapp.me` domain is serving a **completely different, older version** of the Theralink app — not the current Lovable project. Looking at the fetched HTML from `theralinkapp.me`, the page shows entirely different content: "Calm your mind. Regulate your emotions. Rebuild self-trust." — a totally separate codebase/deployment.
+The user wants therapists to access ALL features in the Therapist Console (AI Session Prep, Scheduling/Availability) without needing a paid plan. The only thing that should remain gated is the **number of clients** — free tier stays at 3, paying tiers get more.
 
-This means:
-- **`theralinkapp.me`** → points to an old/different hosting (not this Lovable project)
-- **`theralinkapp.lovable.app`** → the current Lovable project with all the correct metadata
+### Current behaviour
+- AI Session Prep → locked behind `TherapistFeatureGate requiredTier="starter"`
+- Scheduling & Availability → locked behind `TherapistFeatureGate requiredTier="pro"`
+- Free tier client limit → 3
 
-Google indexed `theralinkapp.me` and shows results from THAT old site. The current Lovable project edits have no effect on `theralinkapp.me` because they are different deployments.
+### Target behaviour
+- AI Session Prep → fully unlocked for all therapists
+- Scheduling & Availability → fully unlocked for all therapists
+- Free tier client limit → still 3 (unchanged)
+- Starter → 20 clients
+- Pro → Unlimited clients
+- Subscription upgrade prompt still appears when the client limit is hit
 
-## What Needs to Happen
+### Files to change
 
-The fix is to connect the `theralinkapp.me` custom domain directly to **this** Lovable project. Once connected, `theralinkapp.me` will serve the current codebase (with all the correct title, description, and OG metadata already in place), and Google will eventually re-index with the right content.
+**1. `src/pages/Therapist.tsx`**
+Remove the `<TherapistFeatureGate requiredTier="starter">` wrapper around the AI Session Prep tab, exposing the `<SessionPrepTab>` component directly.
 
-## Plan
+**2. `src/components/therapist/TherapistWorkspace.tsx`**
+Remove the `<TherapistFeatureGate requiredTier="pro">` wrapper around the Scheduling & Availability tab, exposing `<TherapistAvailabilityManager>` directly.
 
-**Step 1 — Connect the custom domain in Lovable settings**
+**3. `src/lib/therapistSubscription.ts`**
+Update the `free` tier feature list copy to reflect that all features are included — only clients are limited. No logic changes needed, just the marketing copy in `features[]`.
 
-The user needs to connect `theralinkapp.me` to this Lovable project:
-1. Go to **Project → Settings → Domains**
-2. Add `theralinkapp.me` as a custom domain
-3. Update their DNS records at their domain registrar to point to Lovable (Lovable will provide the required DNS records)
-
-This is a settings action — no code changes needed.
-
-**Step 2 — Force Google to re-crawl (after domain is connected)**
-
-Once the domain is serving the correct Lovable build, use Google Search Console to request re-indexing of `https://theralinkapp.me` so Google picks up the updated title and description quickly.
-
-## Summary
-
-The code in this project is already correct. The problem is that `theralinkapp.me` still points to a different old server. Connecting it to this Lovable project through Settings → Domains is the only fix.
+No backend changes needed — the `check-therapist-subscription` edge function already correctly enforces the client limit; the feature gates are purely client-side UI wrappers.
