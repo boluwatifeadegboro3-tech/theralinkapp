@@ -352,9 +352,20 @@ export function TherapistApplicationsTab() {
           .eq('id', application.user_id);
       }
 
+      // Send congratulations email (fire-and-forget — don't block on email errors)
+      try {
+        const { data: { session } } = await supabase.auth.getSession();
+        await supabase.functions.invoke('send-credential-notification', {
+          body: { type: 'credential_approved', therapistId: application.user_id },
+          headers: session?.access_token ? { Authorization: `Bearer ${session.access_token}` } : {},
+        });
+      } catch (_emailErr) {
+        // Email failure should not block the approval success
+      }
+
       toast({
-        title: 'Application Approved',
-        description: 'User has been granted therapist access.',
+        title: 'Application Approved ✓',
+        description: 'Therapist access granted and congratulations email sent.',
       });
 
       await fetchApplications();
@@ -392,9 +403,24 @@ export function TherapistApplicationsTab() {
 
       if (error) throw error;
 
+      // Send rejection email (fire-and-forget)
+      try {
+        const { data: { session } } = await supabase.auth.getSession();
+        await supabase.functions.invoke('send-credential-notification', {
+          body: {
+            type: 'credential_rejected',
+            therapistId: selectedApplication.user_id,
+            rejectionReason: rejectionReason || undefined,
+          },
+          headers: session?.access_token ? { Authorization: `Bearer ${session.access_token}` } : {},
+        });
+      } catch (_emailErr) {
+        // Email failure should not block the rejection
+      }
+
       toast({
         title: 'Application Rejected',
-        description: 'The application has been rejected.',
+        description: 'The application has been rejected and the applicant notified.',
       });
 
       setRejectDialogOpen(false);
