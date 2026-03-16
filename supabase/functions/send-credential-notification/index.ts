@@ -11,7 +11,7 @@ const sendEmail = async (to: string, subject: string, html: string) => {
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
-      from: "Theralink <onboarding@resend.dev>",
+      from: "Theralink <info@theralinkapp.me>",
       to: [to],
       subject,
       html,
