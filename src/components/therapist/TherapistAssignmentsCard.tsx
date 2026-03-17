@@ -169,15 +169,27 @@ export const TherapistAssignmentsCard = ({ userId }: TherapistAssignmentsCardPro
                   </div>
                 </div>
               </div>
-              <Button
-                size="sm"
-                variant="ghost"
-                onClick={() => handleOpenCompletion(assignment)}
-                className="shrink-0"
-              >
-                <CheckCircle2 className="h-4 w-4 mr-1" />
-                Complete
-              </Button>
+              <div className="flex items-center gap-2 shrink-0">
+                {getStartPath(assignment.assignment_type) && (
+                  <Button
+                    size="sm"
+                    variant="soft"
+                    className="h-8 px-3 text-xs gap-1"
+                    onClick={() => navigate(getStartPath(assignment.assignment_type)!)}
+                  >
+                    <ExternalLink className="h-3 w-3" />
+                    Start
+                  </Button>
+                )}
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  onClick={() => handleOpenCompletion(assignment)}
+                >
+                  <CheckCircle2 className="h-4 w-4 mr-1" />
+                  Complete
+                </Button>
+              </div>
             </div>
           ))}
           
