@@ -98,6 +98,16 @@ export const TherapistAssignmentsCard = ({ userId }: TherapistAssignmentsCardPro
     }
   };
 
+  const getStartPath = (type: string): string | null => {
+    switch (type) {
+      case 'track': return '/tracks';
+      case 'module': return '/tracks';
+      case 'skill': return '/skills';
+      case 'journal_prompt': return '/journal';
+      default: return null;
+    }
+  };
+
   const getDueDateBadge = (dueDate: string | null) => {
     if (!dueDate) return null;
     
