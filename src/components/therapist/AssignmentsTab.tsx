@@ -317,9 +317,18 @@ export function AssignmentsTab({ assignments, onCreateClick, onRefresh }: Assign
           </Card>
         )}
 
-      {filtered.map((assignment) => {
-          const [notesExpanded, setNotesExpanded] = useState(false);
-          const hasClientNotes = assignment.status === 'completed' && (assignment as any).client_notes;
+      {filtered.map((assignment) => (
+        <AssignmentRow
+          key={assignment.id}
+          assignment={assignment}
+          selected={selectedIds.has(assignment.id)}
+          onToggle={() => toggleSelect(assignment.id)}
+          markingComplete={markingComplete}
+          onMarkComplete={handleMarkComplete}
+          t={t}
+        />
+      ))}
+      </div>
           return (
           <Card key={assignment.id} className={selectedIds.has(assignment.id) ? 'ring-1 ring-primary/40' : ''}>
             <CardContent className="p-4">
