@@ -26,6 +26,7 @@ interface TherapistAssignmentsCardProps {
 }
 
 export const TherapistAssignmentsCard = ({ userId }: TherapistAssignmentsCardProps) => {
+  const navigate = useNavigate();
   const [assignments, setAssignments] = useState<Assignment[]>([]);
   const [loading, setLoading] = useState(true);
   const [completingId, setCompletingId] = useState<string | null>(null);
