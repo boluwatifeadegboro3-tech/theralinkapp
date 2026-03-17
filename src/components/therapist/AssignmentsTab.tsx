@@ -89,7 +89,7 @@ function AssignmentRow({
           </div>
           <div className="flex items-center gap-2 shrink-0">
             {assignment.status === 'completed' ? (
-              <CheckCircle2 className="h-5 w-5 text-[hsl(var(--success,142_70%_45%))]" />
+              <CheckCircle2 className="h-5 w-5 text-primary" />
             ) : (
               <Button
                 size="sm"
@@ -131,7 +131,6 @@ export function AssignmentsTab({ assignments, onCreateClick, onRefresh }: Assign
     return true;
   });
 
-  const filteredActive = filtered.filter(a => a.status !== 'completed');
   const allFilteredSelected = filtered.length > 0 && filtered.every(a => selectedIds.has(a.id));
 
   const toggleSelect = (id: string) => {
@@ -317,113 +316,17 @@ export function AssignmentsTab({ assignments, onCreateClick, onRefresh }: Assign
           </Card>
         )}
 
-      {filtered.map((assignment) => (
-        <AssignmentRow
-          key={assignment.id}
-          assignment={assignment}
-          selected={selectedIds.has(assignment.id)}
-          onToggle={() => toggleSelect(assignment.id)}
-          markingComplete={markingComplete}
-          onMarkComplete={handleMarkComplete}
-          t={t}
-        />
-      ))}
-      </div>
-
-      {/* Bulk delete confirmation dialog */}
-      <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>{t('assignments.bulkDeleteConfirm')}</AlertDialogTitle>
-            <AlertDialogDescription>
-              {t('assignments.bulkDeleteConfirmDesc', { count: selectedIds.size })}
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel disabled={bulkLoading}>{t('clients.cancel')}</AlertDialogCancel>
-            <AlertDialogAction
-              onClick={handleBulkDelete}
-              disabled={bulkLoading}
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
-            >
-              {bulkLoading ? '…' : t('sessionNotes.deleteConfirmBtn')}
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
-    </>
-  );
-}
-            <CardContent className="p-4">
-              <div className="flex items-start gap-3">
-                <div className="pt-0.5">
-                  <Checkbox
-                    checked={selectedIds.has(assignment.id)}
-                    onCheckedChange={() => toggleSelect(assignment.id)}
-                  />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2 mb-1 flex-wrap">
-                    <Badge variant={
-                      assignment.status === 'completed' ? 'default' :
-                      assignment.status === 'started' ? 'secondary' : 'outline'
-                    }>
-                      {assignment.status === 'completed' ? t('assignments.completed')
-                        : assignment.status === 'started' ? t('assignments.started')
-                        : t('assignments.pending')}
-                    </Badge>
-                    <Badge variant="outline" className="capitalize">
-                      {assignment.assignment_type.replace('_', ' ')}
-                    </Badge>
-                  </div>
-                  <h4 className="font-medium truncate">{assignment.title}</h4>
-                  <p className="text-sm text-muted-foreground">
-                    {t('assignments.for')}: {assignment.client?.nickname || 'Unknown'}
-                  </p>
-                  {assignment.due_date && (
-                    <p className="text-sm text-muted-foreground">
-                      {t('assignments.dueDate')}: {format(new Date(assignment.due_date), 'MMM d, yyyy')}
-                    </p>
-                  )}
-                  {hasClientNotes && (
-                    <div className="mt-2">
-                      <button
-                        onClick={() => setNotesExpanded(v => !v)}
-                        className="flex items-center gap-1 text-xs text-primary hover:text-primary/80 transition-colors"
-                      >
-                        <MessageSquare className="h-3 w-3" />
-                        Client notes
-                        {notesExpanded ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
-                      </button>
-                      {notesExpanded && (
-                        <p className="mt-1.5 text-sm text-muted-foreground bg-muted/50 rounded-md px-3 py-2 border border-border/50">
-                          {(assignment as any).client_notes}
-                        </p>
-                      )}
-                    </div>
-                  )}
-                </div>
-                <div className="flex items-center gap-2 shrink-0">
-                  {assignment.status === 'completed' ? (
-                    <CheckCircle2 className="h-5 w-5 text-[hsl(var(--success,142_70%_45%))]" />
-                  ) : (
-                    <Button
-                      size="sm"
-                      variant="ghost"
-                      className="h-7 px-2 text-xs text-muted-foreground hover:text-foreground"
-                      disabled={markingComplete === assignment.id}
-                      onClick={() => handleMarkComplete(assignment)}
-                    >
-                      <Circle className="h-4 w-4 mr-1" />
-                      {markingComplete === assignment.id ? '…' : t('assignments.markComplete')}
-                    </Button>
-                  )}
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-          );
-        })}
+        {filtered.map((assignment) => (
+          <AssignmentRow
+            key={assignment.id}
+            assignment={assignment}
+            selected={selectedIds.has(assignment.id)}
+            onToggle={() => toggleSelect(assignment.id)}
+            markingComplete={markingComplete}
+            onMarkComplete={handleMarkComplete}
+            t={t}
+          />
+        ))}
       </div>
 
       {/* Bulk delete confirmation dialog */}
