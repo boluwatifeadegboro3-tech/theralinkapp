@@ -145,6 +145,57 @@ export default function MyTherapist() {
     }
   };
 
+  const getTypeIcon = (type: string) => {
+    switch (type) {
+      case 'track': return <BookOpen className="h-4 w-4" />;
+      case 'skill': return <Sparkles className="h-4 w-4" />;
+      case 'module': return <Target className="h-4 w-4" />;
+      case 'journal_prompt': return <ClipboardList className="h-4 w-4" />;
+      default: return <ClipboardList className="h-4 w-4" />;
+    }
+  };
+
+  const getStartPath = (type: string): string | null => {
+    switch (type) {
+      case 'track': return '/tracks';
+      case 'module': return '/tracks';
+      case 'skill': return '/skills';
+      case 'journal_prompt': return '/journal';
+      default: return null;
+    }
+  };
+
+  const openCompletionDialog = (assignment: Assignment) => {
+    setCompletingAssignment(assignment);
+    setCompletionNotes('');
+    setCompletionDialogOpen(true);
+  };
+
+  const submitCompletion = async () => {
+    if (!completingAssignment) return;
+    setSubmittingCompletion(true);
+    try {
+      const { error } = await (supabase as any)
+        .from('therapist_assignments')
+        .update({
+          status: 'completed',
+          completed_at: new Date().toISOString(),
+          client_notes: completionNotes.trim() || null,
+        })
+        .eq('id', completingAssignment.id);
+      if (error) throw error;
+      toast({ title: 'Assignment completed!' });
+      setAssignments(prev => prev.map(a =>
+        a.id === completingAssignment.id ? { ...a, status: 'completed' } : a
+      ));
+      setCompletionDialogOpen(false);
+    } catch {
+      toast({ title: 'Error', description: 'Could not complete assignment.', variant: 'destructive' });
+    } finally {
+      setSubmittingCompletion(false);
+    }
+  };
+
   // Build next-occurrence dates for available slots (next 2 weeks)
   const getNextOccurrences = (): { slot: AvailabilitySlot; date: Date }[] => {
     const results: { slot: AvailabilitySlot; date: Date }[] = [];
