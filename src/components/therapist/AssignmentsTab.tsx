@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FileText, CheckCircle2, Circle, Plus, Trash2 } from 'lucide-react';
+import { FileText, CheckCircle2, Circle, Plus, Trash2, ChevronDown, ChevronUp, MessageSquare } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -19,6 +19,95 @@ import { format } from 'date-fns';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import type { Assignment } from './types';
+
+// Sub-component so hooks aren't called inside map()
+function AssignmentRow({
+  assignment,
+  selected,
+  onToggle,
+  markingComplete,
+  onMarkComplete,
+  t,
+}: {
+  assignment: Assignment;
+  selected: boolean;
+  onToggle: () => void;
+  markingComplete: string | null;
+  onMarkComplete: (a: Assignment) => void;
+  t: (key: string) => string;
+}) {
+  const [notesExpanded, setNotesExpanded] = useState(false);
+  const hasClientNotes = assignment.status === 'completed' && (assignment as any).client_notes;
+
+  return (
+    <Card className={selected ? 'ring-1 ring-primary/40' : ''}>
+      <CardContent className="p-4">
+        <div className="flex items-start gap-3">
+          <div className="pt-0.5">
+            <Checkbox checked={selected} onCheckedChange={onToggle} />
+          </div>
+          <div className="flex-1 min-w-0">
+            <div className="flex items-center gap-2 mb-1 flex-wrap">
+              <Badge variant={
+                assignment.status === 'completed' ? 'default' :
+                assignment.status === 'started' ? 'secondary' : 'outline'
+              }>
+                {assignment.status === 'completed' ? t('assignments.completed')
+                  : assignment.status === 'started' ? t('assignments.started')
+                  : t('assignments.pending')}
+              </Badge>
+              <Badge variant="outline" className="capitalize">
+                {assignment.assignment_type.replace('_', ' ')}
+              </Badge>
+            </div>
+            <h4 className="font-medium truncate">{assignment.title}</h4>
+            <p className="text-sm text-muted-foreground">
+              {t('assignments.for')}: {assignment.client?.nickname || 'Unknown'}
+            </p>
+            {assignment.due_date && (
+              <p className="text-sm text-muted-foreground">
+                {t('assignments.dueDate')}: {format(new Date(assignment.due_date), 'MMM d, yyyy')}
+              </p>
+            )}
+            {hasClientNotes && (
+              <div className="mt-2">
+                <button
+                  onClick={() => setNotesExpanded(v => !v)}
+                  className="flex items-center gap-1 text-xs text-primary hover:text-primary/80 transition-colors"
+                >
+                  <MessageSquare className="h-3 w-3" />
+                  Client notes
+                  {notesExpanded ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
+                </button>
+                {notesExpanded && (
+                  <p className="mt-1.5 text-sm text-muted-foreground bg-muted/50 rounded-md px-3 py-2 border border-border/50">
+                    {(assignment as any).client_notes}
+                  </p>
+                )}
+              </div>
+            )}
+          </div>
+          <div className="flex items-center gap-2 shrink-0">
+            {assignment.status === 'completed' ? (
+              <CheckCircle2 className="h-5 w-5 text-primary" />
+            ) : (
+              <Button
+                size="sm"
+                variant="ghost"
+                className="h-7 px-2 text-xs text-muted-foreground hover:text-foreground"
+                disabled={markingComplete === assignment.id}
+                onClick={() => onMarkComplete(assignment)}
+              >
+                <Circle className="h-4 w-4 mr-1" />
+                {markingComplete === assignment.id ? '…' : t('assignments.markComplete')}
+              </Button>
+            )}
+          </div>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
 
 interface AssignmentsTabProps {
   assignments: Assignment[];
@@ -42,7 +131,6 @@ export function AssignmentsTab({ assignments, onCreateClick, onRefresh }: Assign
     return true;
   });
 
-  const filteredActive = filtered.filter(a => a.status !== 'completed');
   const allFilteredSelected = filtered.length > 0 && filtered.every(a => selectedIds.has(a.id));
 
   const toggleSelect = (id: string) => {
@@ -229,58 +317,15 @@ export function AssignmentsTab({ assignments, onCreateClick, onRefresh }: Assign
         )}
 
         {filtered.map((assignment) => (
-          <Card key={assignment.id} className={selectedIds.has(assignment.id) ? 'ring-1 ring-primary/40' : ''}>
-            <CardContent className="p-4">
-              <div className="flex items-start gap-3">
-                <div className="pt-0.5">
-                  <Checkbox
-                    checked={selectedIds.has(assignment.id)}
-                    onCheckedChange={() => toggleSelect(assignment.id)}
-                  />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2 mb-1 flex-wrap">
-                    <Badge variant={
-                      assignment.status === 'completed' ? 'default' :
-                      assignment.status === 'started' ? 'secondary' : 'outline'
-                    }>
-                      {assignment.status === 'completed' ? t('assignments.completed')
-                        : assignment.status === 'started' ? t('assignments.started')
-                        : t('assignments.pending')}
-                    </Badge>
-                    <Badge variant="outline" className="capitalize">
-                      {assignment.assignment_type.replace('_', ' ')}
-                    </Badge>
-                  </div>
-                  <h4 className="font-medium truncate">{assignment.title}</h4>
-                  <p className="text-sm text-muted-foreground">
-                    {t('assignments.for')}: {assignment.client?.nickname || 'Unknown'}
-                  </p>
-                  {assignment.due_date && (
-                    <p className="text-sm text-muted-foreground">
-                      {t('assignments.dueDate')}: {format(new Date(assignment.due_date), 'MMM d, yyyy')}
-                    </p>
-                  )}
-                </div>
-                <div className="flex items-center gap-2 shrink-0">
-                  {assignment.status === 'completed' ? (
-                    <CheckCircle2 className="h-5 w-5 text-[hsl(var(--success,142_70%_45%))]" />
-                  ) : (
-                    <Button
-                      size="sm"
-                      variant="ghost"
-                      className="h-7 px-2 text-xs text-muted-foreground hover:text-foreground"
-                      disabled={markingComplete === assignment.id}
-                      onClick={() => handleMarkComplete(assignment)}
-                    >
-                      <Circle className="h-4 w-4 mr-1" />
-                      {markingComplete === assignment.id ? '…' : t('assignments.markComplete')}
-                    </Button>
-                  )}
-                </div>
-              </div>
-            </CardContent>
-          </Card>
+          <AssignmentRow
+            key={assignment.id}
+            assignment={assignment}
+            selected={selectedIds.has(assignment.id)}
+            onToggle={() => toggleSelect(assignment.id)}
+            markingComplete={markingComplete}
+            onMarkComplete={handleMarkComplete}
+            t={t}
+          />
         ))}
       </div>
 

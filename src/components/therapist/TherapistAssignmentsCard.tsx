@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
-import { ClipboardList, CheckCircle2, Clock, BookOpen, Sparkles, Target } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { ClipboardList, CheckCircle2, Clock, BookOpen, Sparkles, Target, ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { FeatureInfo } from '@/components/ui/feature-info';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -25,6 +26,7 @@ interface TherapistAssignmentsCardProps {
 }
 
 export const TherapistAssignmentsCard = ({ userId }: TherapistAssignmentsCardProps) => {
+  const navigate = useNavigate();
   const [assignments, setAssignments] = useState<Assignment[]>([]);
   const [loading, setLoading] = useState(true);
   const [completingId, setCompletingId] = useState<string | null>(null);
@@ -96,6 +98,16 @@ export const TherapistAssignmentsCard = ({ userId }: TherapistAssignmentsCardPro
     }
   };
 
+  const getStartPath = (type: string): string | null => {
+    switch (type) {
+      case 'track': return '/tracks';
+      case 'module': return '/tracks';
+      case 'skill': return '/skills';
+      case 'journal_prompt': return '/journal';
+      default: return null;
+    }
+  };
+
   const getDueDateBadge = (dueDate: string | null) => {
     if (!dueDate) return null;
     
@@ -157,15 +169,27 @@ export const TherapistAssignmentsCard = ({ userId }: TherapistAssignmentsCardPro
                   </div>
                 </div>
               </div>
-              <Button
-                size="sm"
-                variant="ghost"
-                onClick={() => handleOpenCompletion(assignment)}
-                className="shrink-0"
-              >
-                <CheckCircle2 className="h-4 w-4 mr-1" />
-                Complete
-              </Button>
+              <div className="flex items-center gap-2 shrink-0">
+                {getStartPath(assignment.assignment_type) && (
+                  <Button
+                    size="sm"
+                    variant="soft"
+                    className="h-8 px-3 text-xs gap-1"
+                    onClick={() => navigate(getStartPath(assignment.assignment_type)!)}
+                  >
+                    <ExternalLink className="h-3 w-3" />
+                    Start
+                  </Button>
+                )}
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  onClick={() => handleOpenCompletion(assignment)}
+                >
+                  <CheckCircle2 className="h-4 w-4 mr-1" />
+                  Complete
+                </Button>
+              </div>
             </div>
           ))}
           

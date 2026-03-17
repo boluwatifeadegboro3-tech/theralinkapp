@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeft, MessageCircle, BookOpen, Video, CheckCircle2, Clock, AlertCircle, UserCheck, Calendar, Plus, Loader2 } from 'lucide-react';
+import { ArrowLeft, MessageCircle, BookOpen, Video, CheckCircle2, Clock, AlertCircle, UserCheck, Calendar, Plus, Loader2, Sparkles, Target, ClipboardList, ExternalLink, ChevronDown, ChevronUp } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -64,6 +64,12 @@ export default function MyTherapist() {
   const [selectedSlotTime, setSelectedSlotTime] = useState<string | null>(null);
   const [requestNote, setRequestNote] = useState('');
   const [submittingRequest, setSubmittingRequest] = useState(false);
+
+  // Exercise completion state
+  const [completionDialogOpen, setCompletionDialogOpen] = useState(false);
+  const [completingAssignment, setCompletingAssignment] = useState<Assignment | null>(null);
+  const [completionNotes, setCompletionNotes] = useState('');
+  const [submittingCompletion, setSubmittingCompletion] = useState(false);
 
   const { sessions, loading: sessionsLoading, getJitsiUrl } = useVideoSessions({
     therapistClientId: connection?.connectionId,
@@ -136,6 +142,57 @@ export default function MyTherapist() {
         return <Badge variant="outline" className="border-amber-500/50 text-amber-600 dark:text-amber-400"><Clock className="h-3 w-3 mr-1" />{t('myTherapist.statusInProgress')}</Badge>;
       default:
         return <Badge variant="outline" className="border-border text-muted-foreground"><AlertCircle className="h-3 w-3 mr-1" />{t('myTherapist.statusPending')}</Badge>;
+    }
+  };
+
+  const getTypeIcon = (type: string) => {
+    switch (type) {
+      case 'track': return <BookOpen className="h-4 w-4" />;
+      case 'skill': return <Sparkles className="h-4 w-4" />;
+      case 'module': return <Target className="h-4 w-4" />;
+      case 'journal_prompt': return <ClipboardList className="h-4 w-4" />;
+      default: return <ClipboardList className="h-4 w-4" />;
+    }
+  };
+
+  const getStartPath = (type: string): string | null => {
+    switch (type) {
+      case 'track': return '/tracks';
+      case 'module': return '/tracks';
+      case 'skill': return '/skills';
+      case 'journal_prompt': return '/journal';
+      default: return null;
+    }
+  };
+
+  const openCompletionDialog = (assignment: Assignment) => {
+    setCompletingAssignment(assignment);
+    setCompletionNotes('');
+    setCompletionDialogOpen(true);
+  };
+
+  const submitCompletion = async () => {
+    if (!completingAssignment) return;
+    setSubmittingCompletion(true);
+    try {
+      const { error } = await (supabase as any)
+        .from('therapist_assignments')
+        .update({
+          status: 'completed',
+          completed_at: new Date().toISOString(),
+          client_notes: completionNotes.trim() || null,
+        })
+        .eq('id', completingAssignment.id);
+      if (error) throw error;
+      toast({ title: 'Assignment completed!' });
+      setAssignments(prev => prev.map(a =>
+        a.id === completingAssignment.id ? { ...a, status: 'completed' } : a
+      ));
+      setCompletionDialogOpen(false);
+    } catch {
+      toast({ title: 'Error', description: 'Could not complete assignment.', variant: 'destructive' });
+    } finally {
+      setSubmittingCompletion(false);
     }
   };
 
@@ -296,6 +353,11 @@ export default function MyTherapist() {
             <TabsTrigger value="exercises" className="flex-1 gap-2">
               <BookOpen className="h-4 w-4" />
               {t('myTherapist.exercises')}
+              {assignments.filter(a => a.status !== 'completed').length > 0 && (
+                <Badge className="ml-0.5 h-5 px-1.5 text-[10px] bg-primary text-primary-foreground">
+                  {assignments.filter(a => a.status !== 'completed').length}
+                </Badge>
+              )}
             </TabsTrigger>
             <TabsTrigger value="sessions" className="flex-1 gap-2">
               <Video className="h-4 w-4" />
@@ -317,26 +379,59 @@ export default function MyTherapist() {
                 </CardContent>
               </Card>
             ) : (
-              assignments.map(a => (
-                <Card key={a.id} className="border-border/50">
-                  <CardContent className="p-4">
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="flex-1 min-w-0">
-                        <p className="font-medium text-foreground">{a.title}</p>
-                        {a.instructions && (
-                          <p className="text-sm text-muted-foreground mt-1 line-clamp-2">{a.instructions}</p>
-                        )}
-                        {a.due_date && (
-                          <p className="text-xs text-muted-foreground mt-2">
-                            {t('myTherapist.dueDate', { date: new Date(a.due_date).toLocaleDateString() })}
-                          </p>
-                        )}
+              assignments.map(a => {
+                const startPath = getStartPath(a.assignment_type);
+                const isPending = a.status !== 'completed';
+                return (
+                  <Card key={a.id} className={`border-border/50 ${isPending ? 'border-primary/20' : ''}`}>
+                    <CardContent className="p-4">
+                      <div className="flex items-start gap-3">
+                        <div className="p-2 rounded-full bg-primary/10 text-primary mt-0.5 shrink-0">
+                          {getTypeIcon(a.assignment_type)}
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-start justify-between gap-2">
+                            <p className="font-medium text-foreground">{a.title}</p>
+                            <div className="shrink-0">{getStatusBadge(a.status)}</div>
+                          </div>
+                          {a.instructions && (
+                            <p className="text-sm text-muted-foreground mt-1 line-clamp-2">{a.instructions}</p>
+                          )}
+                          {a.due_date && (
+                            <p className="text-xs text-muted-foreground mt-2">
+                              {t('myTherapist.dueDate', { date: new Date(a.due_date).toLocaleDateString() })}
+                            </p>
+                          )}
+                          {isPending && (
+                            <div className="flex items-center gap-2 mt-3 flex-wrap">
+                              {startPath && (
+                                <Button
+                                  size="sm"
+                                  variant="soft"
+                                  className="h-7 px-3 text-xs gap-1.5"
+                                  onClick={() => navigate(startPath)}
+                                >
+                                  <ExternalLink className="h-3 w-3" />
+                                  Start
+                                </Button>
+                              )}
+                              <Button
+                                size="sm"
+                                variant="outline"
+                                className="h-7 px-3 text-xs gap-1.5"
+                                onClick={() => openCompletionDialog(a)}
+                              >
+                                <CheckCircle2 className="h-3 w-3" />
+                                Mark Complete
+                              </Button>
+                            </div>
+                          )}
+                        </div>
                       </div>
-                      <div className="shrink-0">{getStatusBadge(a.status)}</div>
-                    </div>
-                  </CardContent>
-                </Card>
-              ))
+                    </CardContent>
+                  </Card>
+                );
+              })
             )}
           </TabsContent>
 
@@ -466,6 +561,36 @@ export default function MyTherapist() {
             <Button onClick={submitSessionRequest} disabled={submittingRequest} className="gap-2">
               {submittingRequest && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
               Send Request
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* Complete assignment dialog */}
+      <Dialog open={completionDialogOpen} onOpenChange={setCompletionDialogOpen}>
+        <DialogContent className="max-w-sm">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <CheckCircle2 className="h-4 w-4 text-primary" />
+              Complete Assignment
+            </DialogTitle>
+          </DialogHeader>
+          {completingAssignment && (
+            <p className="text-sm font-medium text-foreground">{completingAssignment.title}</p>
+          )}
+          <Textarea
+            value={completionNotes}
+            onChange={(e) => setCompletionNotes(e.target.value)}
+            placeholder="Share any reflections or notes (optional)…"
+            rows={3}
+            className="text-sm resize-none"
+          />
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setCompletionDialogOpen(false)}>Cancel</Button>
+            <Button onClick={submitCompletion} disabled={submittingCompletion} className="gap-2">
+              {submittingCompletion && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
+              <CheckCircle2 className="h-3.5 w-3.5" />
+              Mark Complete
             </Button>
           </DialogFooter>
         </DialogContent>
