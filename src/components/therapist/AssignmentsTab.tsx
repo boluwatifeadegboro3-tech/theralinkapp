@@ -329,8 +329,31 @@ export function AssignmentsTab({ assignments, onCreateClick, onRefresh }: Assign
         />
       ))}
       </div>
-          return (
-          <Card key={assignment.id} className={selectedIds.has(assignment.id) ? 'ring-1 ring-primary/40' : ''}>
+
+      {/* Bulk delete confirmation dialog */}
+      <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{t('assignments.bulkDeleteConfirm')}</AlertDialogTitle>
+            <AlertDialogDescription>
+              {t('assignments.bulkDeleteConfirmDesc', { count: selectedIds.size })}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={bulkLoading}>{t('clients.cancel')}</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={handleBulkDelete}
+              disabled={bulkLoading}
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+            >
+              {bulkLoading ? '…' : t('sessionNotes.deleteConfirmBtn')}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </>
+  );
+}
             <CardContent className="p-4">
               <div className="flex items-start gap-3">
                 <div className="pt-0.5">
