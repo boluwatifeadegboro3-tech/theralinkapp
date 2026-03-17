@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
-import { ClipboardList, CheckCircle2, Clock, BookOpen, Sparkles, Target } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { ClipboardList, CheckCircle2, Clock, BookOpen, Sparkles, Target, ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { FeatureInfo } from '@/components/ui/feature-info';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
