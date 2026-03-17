@@ -65,6 +65,12 @@ export default function MyTherapist() {
   const [requestNote, setRequestNote] = useState('');
   const [submittingRequest, setSubmittingRequest] = useState(false);
 
+  // Exercise completion state
+  const [completionDialogOpen, setCompletionDialogOpen] = useState(false);
+  const [completingAssignment, setCompletingAssignment] = useState<Assignment | null>(null);
+  const [completionNotes, setCompletionNotes] = useState('');
+  const [submittingCompletion, setSubmittingCompletion] = useState(false);
+
   const { sessions, loading: sessionsLoading, getJitsiUrl } = useVideoSessions({
     therapistClientId: connection?.connectionId,
   });
