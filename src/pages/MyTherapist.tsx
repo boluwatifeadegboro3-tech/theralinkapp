@@ -566,6 +566,36 @@ export default function MyTherapist() {
         </DialogContent>
       </Dialog>
 
+      {/* Complete assignment dialog */}
+      <Dialog open={completionDialogOpen} onOpenChange={setCompletionDialogOpen}>
+        <DialogContent className="max-w-sm">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <CheckCircle2 className="h-4 w-4 text-primary" />
+              Complete Assignment
+            </DialogTitle>
+          </DialogHeader>
+          {completingAssignment && (
+            <p className="text-sm font-medium text-foreground">{completingAssignment.title}</p>
+          )}
+          <Textarea
+            value={completionNotes}
+            onChange={(e) => setCompletionNotes(e.target.value)}
+            placeholder="Share any reflections or notes (optional)…"
+            rows={3}
+            className="text-sm resize-none"
+          />
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setCompletionDialogOpen(false)}>Cancel</Button>
+            <Button onClick={submitCompletion} disabled={submittingCompletion} className="gap-2">
+              {submittingCompletion && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
+              <CheckCircle2 className="h-3.5 w-3.5" />
+              Mark Complete
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
       <ChatDrawer
         open={chatOpen}
         onOpenChange={setChatOpen}

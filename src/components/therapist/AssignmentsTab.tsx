@@ -228,7 +228,10 @@ export function AssignmentsTab({ assignments, onCreateClick, onRefresh }: Assign
           </Card>
         )}
 
-        {filtered.map((assignment) => (
+      {filtered.map((assignment) => {
+          const [notesExpanded, setNotesExpanded] = useState(false);
+          const hasClientNotes = assignment.status === 'completed' && (assignment as any).client_notes;
+          return (
           <Card key={assignment.id} className={selectedIds.has(assignment.id) ? 'ring-1 ring-primary/40' : ''}>
             <CardContent className="p-4">
               <div className="flex items-start gap-3">
@@ -261,6 +264,23 @@ export function AssignmentsTab({ assignments, onCreateClick, onRefresh }: Assign
                       {t('assignments.dueDate')}: {format(new Date(assignment.due_date), 'MMM d, yyyy')}
                     </p>
                   )}
+                  {hasClientNotes && (
+                    <div className="mt-2">
+                      <button
+                        onClick={() => setNotesExpanded(v => !v)}
+                        className="flex items-center gap-1 text-xs text-primary hover:text-primary/80 transition-colors"
+                      >
+                        <MessageSquare className="h-3 w-3" />
+                        Client notes
+                        {notesExpanded ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
+                      </button>
+                      {notesExpanded && (
+                        <p className="mt-1.5 text-sm text-muted-foreground bg-muted/50 rounded-md px-3 py-2 border border-border/50">
+                          {(assignment as any).client_notes}
+                        </p>
+                      )}
+                    </div>
+                  )}
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
                   {assignment.status === 'completed' ? (
@@ -281,7 +301,8 @@ export function AssignmentsTab({ assignments, onCreateClick, onRefresh }: Assign
               </div>
             </CardContent>
           </Card>
-        ))}
+          );
+        })}
       </div>
 
       {/* Bulk delete confirmation dialog */}
