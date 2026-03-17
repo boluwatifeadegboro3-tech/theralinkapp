@@ -353,6 +353,11 @@ export default function MyTherapist() {
             <TabsTrigger value="exercises" className="flex-1 gap-2">
               <BookOpen className="h-4 w-4" />
               {t('myTherapist.exercises')}
+              {assignments.filter(a => a.status !== 'completed').length > 0 && (
+                <Badge className="ml-0.5 h-5 px-1.5 text-[10px] bg-primary text-primary-foreground">
+                  {assignments.filter(a => a.status !== 'completed').length}
+                </Badge>
+              )}
             </TabsTrigger>
             <TabsTrigger value="sessions" className="flex-1 gap-2">
               <Video className="h-4 w-4" />
@@ -374,26 +379,59 @@ export default function MyTherapist() {
                 </CardContent>
               </Card>
             ) : (
-              assignments.map(a => (
-                <Card key={a.id} className="border-border/50">
-                  <CardContent className="p-4">
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="flex-1 min-w-0">
-                        <p className="font-medium text-foreground">{a.title}</p>
-                        {a.instructions && (
-                          <p className="text-sm text-muted-foreground mt-1 line-clamp-2">{a.instructions}</p>
-                        )}
-                        {a.due_date && (
-                          <p className="text-xs text-muted-foreground mt-2">
-                            {t('myTherapist.dueDate', { date: new Date(a.due_date).toLocaleDateString() })}
-                          </p>
-                        )}
+              assignments.map(a => {
+                const startPath = getStartPath(a.assignment_type);
+                const isPending = a.status !== 'completed';
+                return (
+                  <Card key={a.id} className={`border-border/50 ${isPending ? 'border-primary/20' : ''}`}>
+                    <CardContent className="p-4">
+                      <div className="flex items-start gap-3">
+                        <div className="p-2 rounded-full bg-primary/10 text-primary mt-0.5 shrink-0">
+                          {getTypeIcon(a.assignment_type)}
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-start justify-between gap-2">
+                            <p className="font-medium text-foreground">{a.title}</p>
+                            <div className="shrink-0">{getStatusBadge(a.status)}</div>
+                          </div>
+                          {a.instructions && (
+                            <p className="text-sm text-muted-foreground mt-1 line-clamp-2">{a.instructions}</p>
+                          )}
+                          {a.due_date && (
+                            <p className="text-xs text-muted-foreground mt-2">
+                              {t('myTherapist.dueDate', { date: new Date(a.due_date).toLocaleDateString() })}
+                            </p>
+                          )}
+                          {isPending && (
+                            <div className="flex items-center gap-2 mt-3 flex-wrap">
+                              {startPath && (
+                                <Button
+                                  size="sm"
+                                  variant="soft"
+                                  className="h-7 px-3 text-xs gap-1.5"
+                                  onClick={() => navigate(startPath)}
+                                >
+                                  <ExternalLink className="h-3 w-3" />
+                                  Start
+                                </Button>
+                              )}
+                              <Button
+                                size="sm"
+                                variant="outline"
+                                className="h-7 px-3 text-xs gap-1.5"
+                                onClick={() => openCompletionDialog(a)}
+                              >
+                                <CheckCircle2 className="h-3 w-3" />
+                                Mark Complete
+                              </Button>
+                            </div>
+                          )}
+                        </div>
                       </div>
-                      <div className="shrink-0">{getStatusBadge(a.status)}</div>
-                    </div>
-                  </CardContent>
-                </Card>
-              ))
+                    </CardContent>
+                  </Card>
+                );
+              })
             )}
           </TabsContent>
 
