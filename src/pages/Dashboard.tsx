@@ -345,6 +345,9 @@ export default function Dashboard() {
 
         <WeeklyCheckinPrompt />
 
+        {/* PWA install nudge — iOS-aware, shown once */}
+        <InlinePWANudge />
+
         {/* ── PROGRESSIVE DISCLOSURE ─────────────────────────────────── */}
         <div className="mb-6">
           <button
@@ -354,7 +357,7 @@ export default function Dashboard() {
           >
             <span className="flex items-center gap-2">
               <span>📊</span>
-              <span>Your progress &amp; explore</span>
+              <span>More — progress &amp; explore</span>
             </span>
             {progressExpanded
               ? <ChevronUp className="h-4 w-4 text-muted-foreground" />
