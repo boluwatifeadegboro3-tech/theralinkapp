@@ -1,6 +1,77 @@
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
-import { Download, X, Smartphone } from 'lucide-react';
+import { Download, X, Smartphone, Share } from 'lucide-react';
+
+// ─── Inline nudge (shown once inside the dashboard, iOS-aware) ───────────────
+
+function isIOS() {
+  return /iPhone|iPad|iPod/.test(navigator.userAgent);
+}
+
+function isStandaloneMode() {
+  return (
+    window.matchMedia('(display-mode: standalone)').matches ||
+    (window.navigator as { standalone?: boolean }).standalone === true
+  );
+}
+
+const NUDGE_KEY = 'pwa-nudge-dismissed';
+
+export function InlinePWANudge() {
+  const [dismissed, setDismissed] = useState(() =>
+    localStorage.getItem(NUDGE_KEY) === 'true'
+  );
+  const [standalone, setStandalone] = useState(false);
+
+  useEffect(() => {
+    setStandalone(isStandaloneMode());
+  }, []);
+
+  if (dismissed || standalone) return null;
+
+  const ios = isIOS();
+
+  const handleDismiss = () => {
+    setDismissed(true);
+    localStorage.setItem(NUDGE_KEY, 'true');
+  };
+
+  return (
+    <div className="rounded-xl border border-border bg-card px-4 py-3 flex items-start gap-3 mb-4">
+      <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center shrink-0 mt-0.5">
+        {ios ? (
+          <Share className="h-4 w-4 text-primary" />
+        ) : (
+          <Smartphone className="h-4 w-4 text-primary" />
+        )}
+      </div>
+      <div className="flex-1 min-w-0">
+        <p className="text-sm font-semibold text-foreground leading-snug">
+          Add THERALINK to your home screen
+        </p>
+        {ios ? (
+          <p className="text-xs text-muted-foreground mt-0.5">
+            Tap <span className="font-medium text-foreground">Share</span> then{' '}
+            <span className="font-medium text-foreground">"Add to Home Screen"</span> for quick access, even offline.
+          </p>
+        ) : (
+          <p className="text-xs text-muted-foreground mt-0.5">
+            Install the app on your device for quick access — works offline too.
+          </p>
+        )}
+      </div>
+      <button
+        onClick={handleDismiss}
+        className="text-muted-foreground hover:text-foreground p-1 shrink-0"
+        aria-label="Dismiss install prompt"
+      >
+        <X className="h-3.5 w-3.5" />
+      </button>
+    </div>
+  );
+}
+
+// ─── Floating prompt (Chrome / Android — triggered by beforeinstallprompt) ───
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
