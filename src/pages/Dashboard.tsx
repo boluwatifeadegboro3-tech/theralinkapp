@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { PageErrorBoundary } from '@/components/PageErrorBoundary';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/lib/auth';
 import { useSubscription } from '@/hooks/useSubscription';
@@ -39,7 +39,6 @@ import { StabilitySprintBanner } from '@/components/sprint/StabilitySprintBanner
 import { AppTour } from '@/components/onboarding/AppTour';
 import { GettingStartedChecklist } from '@/components/onboarding/GettingStartedChecklist';
 
-
 import { DailySkillSuggestion } from '@/components/skills';
 import { WeeklyCheckinPrompt } from '@/components/outcomes';
 import { AssessmentCard } from '@/components/assessments';
@@ -52,6 +51,13 @@ import { TherapistConnectionBanner, TherapistAssignmentsCard } from '@/component
 import { TherapistConsoleBanner } from '@/components/dashboard/TherapistConsoleBanner';
 import { TherapistChatWidget, MyTherapistCard } from '@/components/client';
 import { SubscriptionSuccessModal, PremiumGate } from '@/components/subscription';
+import { InstallPrompt } from '@/components/InstallPrompt';
+
+import { ChevronDown, ChevronUp } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+
+// Key for storing whether user has expanded the progress section before
+const EXPANDED_KEY = 'dashboard-progress-expanded';
 
 export default function Dashboard() {
   usePageMeta(PAGE_META.dashboard);
@@ -69,6 +75,17 @@ export default function Dashboard() {
     goalMet: boolean;
     weeklyCheckIns: number;
   } | null>(null);
+
+  // Progressive disclosure: expand state — returning users default to expanded
+  const [progressExpanded, setProgressExpanded] = useState(() => {
+    return localStorage.getItem(EXPANDED_KEY) === 'true';
+  });
+
+  const toggleProgress = () => {
+    const next = !progressExpanded;
+    setProgressExpanded(next);
+    localStorage.setItem(EXPANDED_KEY, String(next));
+  };
   
   // Use batched dashboard data with React Query caching
   const { data: dashboardData, isLoading: dataLoading } = useDashboardData();
@@ -108,7 +125,6 @@ export default function Dashboard() {
     return checkIns.some(c => new Date(c.created_at) > sevenDaysAgo);
   }, [checkIns]);
 
-  // Smart visibility: account age in days
   // Smart visibility: weekly challenge — must have checked in this week AND ≥3 total
   const showWeeklyChallenge = hasCheckedInThisWeek && checkIns.length >= 3;
 
@@ -211,6 +227,10 @@ export default function Dashboard() {
     );
   }
 
+  const { streak: currentStreak, shieldUsed, shieldAvailable } = calculateStreakWithShield(checkIns);
+  const daysUntilShield = getDaysUntilNextShield();
+  const milestone = getStreakMilestone(currentStreak);
+
   return (
     <div className="min-h-screen flex flex-col bg-background pb-28 md:pb-0">
       <SubscriptionSuccessModal />
@@ -221,7 +241,7 @@ export default function Dashboard() {
         onSignOut={handleSignOut} 
       />
 
-      <main id="main-content" className="flex-1 container mx-auto px-4 py-8" role="main" aria-label="Dashboard content">
+      <main id="main-content" className="flex-1 container mx-auto px-4 py-6" role="main" aria-label="Dashboard content">
         <RiskFlagWarning hasRiskFlag={hasRiskFlag} />
 
         {/* Therapist console entry point — visible to approved therapists */}
@@ -235,20 +255,18 @@ export default function Dashboard() {
           </PageErrorBoundary>
         )}
 
-        {/* Rotating promotional banner — replaces stacked Premium/AI/Referral banners */}
+        {/* Rotating promotional banner */}
         <RotatingPromoBanner isPremium={isPremium} />
 
-        <DashboardGreeting nickname={profile.nickname} todayCheckedIn={todayCheckedIn} checkIns={checkIns} />
+        {/* ── ABOVE THE FOLD ─────────────────────────────────────────── */}
 
-        {/* Streak Counter — with shield indicator */}
-        {(() => {
-          const { streak, shieldUsed, shieldAvailable } = calculateStreakWithShield(checkIns);
-          const milestone = getStreakMilestone(streak);
-          const daysUntilShield = getDaysUntilNextShield();
-          return streak > 0 ? (
-            <div className="mb-4 flex items-center gap-2 px-1 flex-wrap">
+        {/* Greeting + streak inline */}
+        <div className="mb-6">
+          <DashboardGreeting nickname={profile.nickname} todayCheckedIn={todayCheckedIn} checkIns={checkIns} />
+          {currentStreak > 0 && (
+            <div className="flex items-center gap-2 flex-wrap -mt-2">
               <span className="inline-flex items-center gap-1.5 bg-primary/10 text-primary border border-primary/20 rounded-full px-3 py-1 text-sm font-semibold">
-                🔥 {streak}-day streak
+                🔥 {currentStreak}-day streak
                 {milestone && <span>✨</span>}
               </span>
               {shieldUsed && (
@@ -256,7 +274,7 @@ export default function Dashboard() {
                   🛡️ Shield used — streak protected!
                 </span>
               )}
-              {!shieldUsed && shieldAvailable && streak >= 3 && (
+              {!shieldUsed && shieldAvailable && currentStreak >= 3 && (
                 <span className="inline-flex items-center gap-1 text-xs text-muted-foreground border border-border rounded-full px-2.5 py-0.5">
                   🛡️ Shield ready
                 </span>
@@ -267,25 +285,11 @@ export default function Dashboard() {
                 </span>
               )}
             </div>
-          ) : null;
-        })()}
+          )}
+        </div>
 
-        {/* Weekly summary moved to DashboardInsightsRow → WeeklyProgressSummary (richer) */}
-
-        {/* TODAY'S FOCUS — single most relevant action */}
-        {!showSkeletons && (
-          <TodayFocusCard
-            todayCheckedIn={todayCheckedIn}
-            lastMood={lastMood}
-            lastStress={lastStress}
-            activeTrackInfo={isPremium ? activeTrackInfo : null}
-            streak={calculateStreakWithShield(checkIns).streak}
-          />
-        )}
-
-        {/* Stability Sprint - top priority banner */}
+        {/* Stability Sprint - high priority contextual */}
         <StabilitySprintBanner />
-
 
         {/* Spiral follow-up check */}
         <SpiralFollowUpHandler onReopenSpiral={() => setSpiralOpen(true)} />
@@ -297,40 +301,18 @@ export default function Dashboard() {
           </div>
         )}
 
-        {/* Daily personalized quote */}
-        <div className="mb-6" id="quote">
-          <DailyQuote />
-        </div>
-
-        {/* Daily Wellness Goals + Mood Goal — only once user has at least 1 check-in */}
-        {checkIns.length >= 1 && (
-          <div className="grid md:grid-cols-2 gap-6 mb-6">
-            <PremiumGate feature="daily_goals" compact>
-              <DailyWellnessGoals />
-            </PremiumGate>
-            <PremiumGate feature="mood_goals" compact>
-              <MoodGoalTracker
-                checkIns={checkIns}
-                onReflectionNeeded={(data) => {
-                  setReflectionData(data);
-                  setReflectionOpen(true);
-                }}
-              />
-            </PremiumGate>
-          </div>
-        )}
-
-        {/* Weekly Challenge — only if user has checked in this week AND ≥3 total check-ins */}
-        {showWeeklyChallenge && (
+        {/* TODAY'S FOCUS — single most relevant action */}
+        {!showSkeletons && (
           <div className="mb-6">
-            <PremiumGate feature="weekly_challenges" compact>
-              <WeeklyChallengeCard />
-            </PremiumGate>
+            <TodayFocusCard
+              todayCheckedIn={todayCheckedIn}
+              lastMood={lastMood}
+              lastStress={lastStress}
+              activeTrackInfo={isPremium ? activeTrackInfo : null}
+              streak={currentStreak}
+            />
           </div>
         )}
-
-        {/* Welcome Back Modal */}
-        <WelcomeBackModal lastCheckInDaysAgo={lastCheckInDaysAgo} todayCheckedIn={todayCheckedIn} />
 
         {isPremium && activeTrackInfo && !hasRiskFlag && (
           <div className="mb-6">
@@ -338,7 +320,12 @@ export default function Dashboard() {
           </div>
         )}
 
-        <PageErrorBoundary><div id="quick-action-hub"><QuickActionHub /></div></PageErrorBoundary>
+        {/* Quick action hub */}
+        <PageErrorBoundary>
+          <div id="quick-action-hub" className="mb-6">
+            <QuickActionHub />
+          </div>
+        </PageErrorBoundary>
 
         {/* My Therapist: shows pending invites + active connection with chat */}
         <div className="mb-6">
@@ -353,43 +340,94 @@ export default function Dashboard() {
           </PageErrorBoundary>
         )}
 
-        {/* Secondary engagement row */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
-          <AssessmentCard />
-          <DailySkillSuggestion />
-          {isPremium && <UpcomingCircleSession />}
-        </div>
-
-        <div className="mb-6">
-          <FavoritesSection />
-        </div>
+        {/* Welcome Back Modal */}
+        <WelcomeBackModal lastCheckInDaysAgo={lastCheckInDaysAgo} todayCheckedIn={todayCheckedIn} />
 
         <WeeklyCheckinPrompt />
 
-        <PageErrorBoundary>
-          <DashboardInsightsRow
-            showSkeletons={showSkeletons}
-            checkIns={checkIns}
-            previousWeekCheckIns={previousWeekCheckIns}
-            modulesCompletedThisWeek={modulesCompletedThisWeek}
-            modulesCompletedLastWeek={modulesCompletedLastWeek}
-            userContext={userContext}
-            isPremium={isPremium}
-          />
-        </PageErrorBoundary>
+        {/* ── PROGRESSIVE DISCLOSURE ─────────────────────────────────── */}
+        <div className="mb-6">
+          <button
+            onClick={toggleProgress}
+            className="w-full flex items-center justify-between px-4 py-3 rounded-xl border border-border bg-card hover:bg-muted/50 transition-colors text-sm font-medium text-foreground"
+            aria-expanded={progressExpanded}
+          >
+            <span className="flex items-center gap-2">
+              <span>📊</span>
+              <span>Your progress &amp; explore</span>
+            </span>
+            {progressExpanded
+              ? <ChevronUp className="h-4 w-4 text-muted-foreground" />
+              : <ChevronDown className="h-4 w-4 text-muted-foreground" />
+            }
+          </button>
 
-        <PageErrorBoundary>
-          <DashboardMainGrid
-            showSkeletons={showSkeletons}
-            todayCheckedIn={todayCheckedIn}
-            hasRiskFlag={hasRiskFlag}
-            checkIns={checkIns}
-            previousWeekCheckIns={previousWeekCheckIns}
-            isPremium={isPremium}
-            recommendations={recommendations}
-            tracks={tracks}
-          />
-        </PageErrorBoundary>
+          {progressExpanded && (
+            <div className="mt-4 space-y-6">
+              {/* Daily personalized quote */}
+              <DailyQuote />
+
+              {/* Daily Wellness Goals + Mood Goal */}
+              {checkIns.length >= 1 && (
+                <div className="grid md:grid-cols-2 gap-6">
+                  <PremiumGate feature="daily_goals" compact>
+                    <DailyWellnessGoals />
+                  </PremiumGate>
+                  <PremiumGate feature="mood_goals" compact>
+                    <MoodGoalTracker
+                      checkIns={checkIns}
+                      onReflectionNeeded={(data) => {
+                        setReflectionData(data);
+                        setReflectionOpen(true);
+                      }}
+                    />
+                  </PremiumGate>
+                </div>
+              )}
+
+              {/* Weekly Challenge */}
+              {showWeeklyChallenge && (
+                <PremiumGate feature="weekly_challenges" compact>
+                  <WeeklyChallengeCard />
+                </PremiumGate>
+              )}
+
+              {/* Secondary engagement grid */}
+              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <AssessmentCard />
+                <DailySkillSuggestion />
+                {isPremium && <UpcomingCircleSession />}
+              </div>
+
+              <FavoritesSection />
+
+              <PageErrorBoundary>
+                <DashboardInsightsRow
+                  showSkeletons={showSkeletons}
+                  checkIns={checkIns}
+                  previousWeekCheckIns={previousWeekCheckIns}
+                  modulesCompletedThisWeek={modulesCompletedThisWeek}
+                  modulesCompletedLastWeek={modulesCompletedLastWeek}
+                  userContext={userContext}
+                  isPremium={isPremium}
+                />
+              </PageErrorBoundary>
+
+              <PageErrorBoundary>
+                <DashboardMainGrid
+                  showSkeletons={showSkeletons}
+                  todayCheckedIn={todayCheckedIn}
+                  hasRiskFlag={hasRiskFlag}
+                  checkIns={checkIns}
+                  previousWeekCheckIns={previousWeekCheckIns}
+                  isPremium={isPremium}
+                  recommendations={recommendations}
+                  tracks={tracks}
+                />
+              </PageErrorBoundary>
+            </div>
+          )}
+        </div>
       </main>
 
       <FirstVisitWalkthrough />
@@ -408,6 +446,8 @@ export default function Dashboard() {
       <MobileBottomNav />
       <EmergencyRegulationButton />
       <SpiralSessionModal open={spiralOpen} onOpenChange={setSpiralOpen} />
+      {/* PWA install nudge — appears automatically when browser fires beforeinstallprompt */}
+      <InstallPrompt />
     </div>
   );
 }
