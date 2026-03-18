@@ -51,7 +51,7 @@ import { TherapistConnectionBanner, TherapistAssignmentsCard } from '@/component
 import { TherapistConsoleBanner } from '@/components/dashboard/TherapistConsoleBanner';
 import { TherapistChatWidget, MyTherapistCard } from '@/components/client';
 import { SubscriptionSuccessModal, PremiumGate } from '@/components/subscription';
-import { InstallPrompt } from '@/components/InstallPrompt';
+import { InstallPrompt, InlinePWANudge } from '@/components/InstallPrompt';
 
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -345,6 +345,9 @@ export default function Dashboard() {
 
         <WeeklyCheckinPrompt />
 
+        {/* PWA install nudge — iOS-aware, shown once */}
+        <InlinePWANudge />
+
         {/* ── PROGRESSIVE DISCLOSURE ─────────────────────────────────── */}
         <div className="mb-6">
           <button
@@ -354,7 +357,7 @@ export default function Dashboard() {
           >
             <span className="flex items-center gap-2">
               <span>📊</span>
-              <span>Your progress &amp; explore</span>
+              <span>More — progress &amp; explore</span>
             </span>
             {progressExpanded
               ? <ChevronUp className="h-4 w-4 text-muted-foreground" />
