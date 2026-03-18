@@ -51,7 +51,7 @@ import { TherapistConnectionBanner, TherapistAssignmentsCard } from '@/component
 import { TherapistConsoleBanner } from '@/components/dashboard/TherapistConsoleBanner';
 import { TherapistChatWidget, MyTherapistCard } from '@/components/client';
 import { SubscriptionSuccessModal, PremiumGate } from '@/components/subscription';
-import { InstallPrompt } from '@/components/InstallPrompt';
+import { InstallPrompt, InlinePWANudge } from '@/components/InstallPrompt';
 
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { Button } from '@/components/ui/button';
