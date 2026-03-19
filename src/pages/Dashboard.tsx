@@ -47,7 +47,7 @@ import { WeeklyCheckinPrompt } from '@/components/outcomes';
 
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Wind, LineChart } from 'lucide-react';
+import { Wind, LineChart, ChevronRight } from 'lucide-react';
 
 // Key for storing whether user has expanded the insights section before
 const INSIGHTS_KEY = 'dashboard-insights-expanded';
