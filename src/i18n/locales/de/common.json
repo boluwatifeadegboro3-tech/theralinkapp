@@ -23,7 +23,8 @@
     "crisis": "Krise",
     "resources": "Ressourcen",
     "console": "Konsole",
-    "growth": "Mein Fortschritt"
+    "growth": "Mein Fortschritt",
+    "progress": "Fortschritt"
   },
   "actions": {
     "save": "Speichern",

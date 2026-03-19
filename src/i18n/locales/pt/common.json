@@ -24,7 +24,8 @@
     "resources": "Recursos",
     "console": "Console",
     "applyTherapist": "Candidatar-se a Terapeuta",
-    "growth": "Meu Progresso"
+    "growth": "Meu Progresso",
+    "progress": "Progresso"
   },
   "actions": {
     "save": "Salvar",

@@ -25,7 +25,8 @@
     "console": "Console",
     "applyTherapist": "Apply to be a Therapist",
     "growth": "My Progress",
-    "reflections": "Reflections"
+    "reflections": "Reflections",
+    "progress": "Progress"
   },
   "myTherapist": {
     "title": "My Therapist",

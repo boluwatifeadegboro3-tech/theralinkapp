@@ -11,7 +11,8 @@
     "login": "ログイン",
     "signup": "サインアップ",
     "back": "戻る",
-    "growth": "マイ進捗"
+    "growth": "マイ進捗",
+    "progress": "進捗"
   },
   "actions": {
     "save": "保存",
