@@ -5,26 +5,17 @@ import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/lib/auth';
 import { useSubscription } from '@/hooks/useSubscription';
 import { useDashboardData, calculateTodayCheckedIn, calculateLastCheckInDaysAgo } from '@/hooks/useDashboardData';
-import { useUserContext } from '@/hooks/useUserContext';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 
-import { calculateStreak, getStreakMilestone } from '@/lib/streakUtils';
 import { calculateStreakWithShield } from '@/lib/streakShield';
+import { getStreakMilestone } from '@/lib/streakUtils';
 import { useTheraMoment } from '@/components/feedback/TheraMoment';
 
-import { 
+import {
   DashboardHeader,
-  DashboardGreeting,
-  RiskFlagWarning,
-  ContinueTrackCard,
-  UpcomingCircleSession,
-  DailyQuote,
-  FirstVisitWalkthrough,
-  SpiralHistoryCard,
   WelcomeBackModal,
-  DailyWellnessGoals,
-  TodaysPractice,
+  FirstVisitWalkthrough,
 } from '@/components/dashboard';
 import { AppTour } from '@/components/onboarding/AppTour';
 import { GettingStartedChecklist } from '@/components/onboarding/GettingStartedChecklist';
@@ -37,106 +28,163 @@ import { TherapistConsoleBanner } from '@/components/dashboard/TherapistConsoleB
 import { MyTherapistCard } from '@/components/client';
 import { SubscriptionSuccessModal } from '@/components/subscription';
 import { InstallPrompt } from '@/components/InstallPrompt';
-import { WeeklyCheckinPrompt } from '@/components/outcomes';
+import { RiskFlagWarning } from '@/components/dashboard/RiskFlagWarning';
 
-import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Wind, LineChart, ChevronRight } from 'lucide-react';
+import {
+  BookOpen,
+  Wind,
+  LayoutGrid,
+  Wrench,
+  AlertTriangle,
+  ChevronRight,
+  TrendingUp,
+  CheckCircle2,
+  Flame,
+} from 'lucide-react';
 
+// ─── Support tile definitions ──────────────────────────────────────────────
+interface SupportTile {
+  id: string;
+  icon: React.ReactNode;
+  label: string;
+  description: string;
+  to: string;
+}
 
+const SUPPORT_TILES: SupportTile[] = [
+  {
+    id: 'journal',
+    icon: <BookOpen className="h-5 w-5" />,
+    label: 'Journal',
+    description: 'Log your daily mood & reflection',
+    to: '/check-in',
+  },
+  {
+    id: 'regulate',
+    icon: <Wind className="h-5 w-5" />,
+    label: 'Regulate emotions',
+    description: 'Breathing & calming exercises',
+    to: '/emergency-calm',
+  },
+  {
+    id: 'tracks',
+    icon: <LayoutGrid className="h-5 w-5" />,
+    label: 'Guided tracks',
+    description: 'Structured therapy programmes',
+    to: '/tracks',
+  },
+  {
+    id: 'tools',
+    icon: <Wrench className="h-5 w-5" />,
+    label: 'Therapeutic tools',
+    description: 'CBT, thought challenges & more',
+    to: '/progress',
+  },
+  {
+    id: 'crisis',
+    icon: <AlertTriangle className="h-5 w-5" />,
+    label: 'Crisis support',
+    description: 'Grounding & crisis resources',
+    to: '/emergency-calm',
+  },
+];
+
+// ─── Mood trend helper ──────────────────────────────────────────────────────
+function getMoodTrend(checkIns: { mood_int: number; created_at: string }[]) {
+  if (checkIns.length < 3) return { label: 'Building baseline', color: 'text-muted-foreground' };
+  const recent = checkIns.slice(-3).map((c) => c.mood_int);
+  const older = checkIns.slice(-6, -3).map((c) => c.mood_int);
+  const avg = (arr: number[]) => arr.reduce((a, b) => a + b, 0) / arr.length;
+  if (older.length === 0) return { label: 'Tracking mood', color: 'text-muted-foreground' };
+  const diff = avg(recent) - avg(older);
+  if (diff > 0.4) return { label: 'Improving ↑', color: 'text-green-600 dark:text-green-400' };
+  if (diff < -0.4) return { label: 'Needs attention', color: 'text-amber-600 dark:text-amber-400' };
+  return { label: 'Stable', color: 'text-primary' };
+}
+
+// ─── 7-day dot heatmap ──────────────────────────────────────────────────────
+function WeekDots({ checkIns }: { checkIns: { created_at: string }[] }) {
+  const dots = Array.from({ length: 7 }, (_, i) => {
+    const d = new Date();
+    d.setDate(d.getDate() - (6 - i));
+    const dateStr = d.toDateString();
+    const active = checkIns.some((c) => new Date(c.created_at).toDateString() === dateStr);
+    return { key: i, active };
+  });
+
+  return (
+    <div className="flex items-center gap-1.5">
+      {dots.map(({ key, active }) => (
+        <div
+          key={key}
+          className={`w-2.5 h-2.5 rounded-full transition-colors ${
+            active ? 'bg-primary' : 'bg-muted'
+          }`}
+        />
+      ))}
+    </div>
+  );
+}
+
+// ─── Main ──────────────────────────────────────────────────────────────────
 export default function Dashboard() {
   usePageMeta(PAGE_META.dashboard);
   const { t: tCommon } = useTranslation('common');
   const { user, profile, userRole, loading: authLoading, signOut } = useAuth();
-  const { isPremium } = useSubscription();
-  const userContext = useUserContext();
   const navigate = useNavigate();
   const { trigger: triggerThera } = useTheraMoment();
   const [spiralOpen, setSpiralOpen] = useState(false);
 
-  // Use batched dashboard data with React Query caching
   const { data: dashboardData, isLoading: dataLoading } = useDashboardData();
-  
-  // Show skeletons during initial load
-  const showSkeletons = dataLoading;
-  
-  // Extract data with defaults
+
   const checkIns = dashboardData?.checkIns || [];
-  const previousWeekCheckIns = dashboardData?.previousWeekCheckIns || [];
-  const tracks = dashboardData?.tracks || [];
-  const modules = dashboardData?.modules || [];
-  const completions = dashboardData?.completions || [];
-  const activeTrackProgress = dashboardData?.activeTrackProgress || null;
   const hasRiskFlag = dashboardData?.hasRiskFlag || false;
-  
   const todayCheckedIn = useMemo(() => calculateTodayCheckedIn(checkIns), [checkIns]);
-  const lastCheckInDaysAgo = useMemo(() => calculateLastCheckInDaysAgo(checkIns, todayCheckedIn), [checkIns, todayCheckedIn]);
+  const lastCheckInDaysAgo = useMemo(
+    () => calculateLastCheckInDaysAgo(checkIns, todayCheckedIn),
+    [checkIns, todayCheckedIn]
+  );
 
   useEffect(() => {
-    if (!authLoading && !user) {
-      navigate('/auth');
-      return;
-    }
-    if (!authLoading && profile && !profile.onboarding_completed) {
-      navigate('/onboarding');
-      return;
-    }
+    if (!authLoading && !user) { navigate('/auth'); return; }
+    if (!authLoading && profile && !profile.onboarding_completed) { navigate('/onboarding'); return; }
   }, [user, profile, authLoading, navigate]);
 
-  // Fire Thera micro-moment once per session when a streak milestone is reached
-  const streak = useMemo(() => calculateStreakWithShield(checkIns).streak, [checkIns]);
+  const { streak: currentStreak } = calculateStreakWithShield(checkIns);
+  const milestone = getStreakMilestone(currentStreak);
+  const moodTrend = useMemo(() => getMoodTrend(checkIns), [checkIns]);
+
+  // Thera streak milestones
   const firedStreakRef = useRef(0);
   useEffect(() => {
-    if (streak === 0 || dataLoading) return;
+    if (currentStreak === 0 || dataLoading) return;
     const milestones = [3, 7, 14, 30] as const;
     for (const m of [...milestones].reverse()) {
-      if (streak >= m && firedStreakRef.current < m) {
+      if (currentStreak >= m && firedStreakRef.current < m) {
         firedStreakRef.current = m;
         triggerThera(`streak_${m}` as `streak_${typeof m}`);
         break;
       }
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [streak, dataLoading]);
+  }, [currentStreak, dataLoading]);
 
-  // Calculate active track info for "Continue" card
-  const activeTrackInfo = useMemo(() => {
-    if (!activeTrackProgress) return null;
+  const handleSignOut = async () => { await signOut(); navigate('/auth'); };
 
-    const track = tracks.find((t) => t.id === activeTrackProgress.track_id);
-    if (!track) return null;
+  // Greeting text
+  const getGreeting = () => {
+    const h = new Date().getHours();
+    if (h < 12) return 'Good morning';
+    if (h < 18) return 'Good afternoon';
+    return 'Good evening';
+  };
 
-    const trackModules = modules
-      .filter((m) => m.track_id === track.id)
-      .sort((a, b) => a.order_index - b.order_index);
-
-    if (trackModules.length === 0) return null;
-
-    const completedModuleIds = new Set(completions.map((c) => c.module_id));
-    const completedCount = trackModules.filter((m) => completedModuleIds.has(m.id)).length;
-    
-    if (completedCount === 0) return null;
-    
-    const nextModule = trackModules.find((m) => !completedModuleIds.has(m.id));
-    if (!nextModule) return null;
-
-    const currentIndex = trackModules.findIndex((m) => m.id === nextModule.id) + 1;
-    const progress = Math.round((completedCount / trackModules.length) * 100);
-
-    return {
-      trackName: track.name,
-      trackId: track.id,
-      currentModuleTitle: nextModule.title,
-      currentModuleIndex: currentIndex,
-      currentModuleId: nextModule.id,
-      totalModules: trackModules.length,
-      progress,
-    };
-  }, [activeTrackProgress, tracks, modules, completions]);
-
-  const handleSignOut = async () => {
-    await signOut();
-    navigate('/auth');
+  const getSubtitle = () => {
+    if (currentStreak >= 7) return 'A week of consistent care. Keep going.';
+    if (currentStreak >= 3) return 'You\'re building real momentum.';
+    if (todayCheckedIn) return 'Great — you\'ve checked in today.';
+    return 'Consistency builds emotional stability.';
   };
 
   if (authLoading || !profile) {
@@ -147,126 +195,180 @@ export default function Dashboard() {
     );
   }
 
-  const { streak: currentStreak, shieldUsed, shieldAvailable } = calculateStreakWithShield(checkIns);
-  const milestone = getStreakMilestone(currentStreak);
-
   return (
     <div className="min-h-screen flex flex-col bg-background pb-28 md:pb-0">
       <SubscriptionSuccessModal />
-      
-      <DashboardHeader 
-        userRole={userRole} 
-        hasOrganization={!!profile?.organization_id} 
-        onSignOut={handleSignOut} 
+
+      <DashboardHeader
+        userRole={userRole}
+        hasOrganization={!!profile?.organization_id}
+        onSignOut={handleSignOut}
       />
 
-      <main id="main-content" className="flex-1 container mx-auto px-4 py-4" role="main" aria-label="Dashboard content">
-        <RiskFlagWarning hasRiskFlag={hasRiskFlag} />
+      <main id="main-content" className="flex-1" role="main" aria-label="Dashboard content">
 
-        {/* Therapist console entry point — visible to approved therapists */}
-        {userRole === 'therapist' && (
-          <TherapistConsoleBanner />
-        )}
+        {/* ── LAYER 1: HERO ARCH ──────────────────────────────────────────── */}
+        <div
+          className="relative w-full bg-primary/8 pt-8 pb-12 px-5 mb-0"
+          style={{ borderRadius: '0 0 50% 50% / 0 0 40% 40%' }}
+        >
+          {/* Risk / therapist banners — low prominence inside hero */}
+          <div className="container mx-auto max-w-lg">
+            <RiskFlagWarning hasRiskFlag={hasRiskFlag} />
+            {userRole === 'therapist' && <TherapistConsoleBanner />}
+            {user && (
+              <PageErrorBoundary>
+                <TherapistConnectionBanner userId={user.id} />
+              </PageErrorBoundary>
+            )}
 
-        {user && (
-          <PageErrorBoundary>
-            <TherapistConnectionBanner userId={user.id} />
-          </PageErrorBoundary>
-        )}
+            {/* Greeting */}
+            <div className="mt-1 mb-6">
+              <h1 className="text-2xl md:text-3xl font-bold text-foreground leading-tight">
+                {getGreeting()}{profile.nickname ? `, ${profile.nickname}` : ''}
+              </h1>
+              <p className="mt-1 text-sm text-muted-foreground">{getSubtitle()}</p>
+            </div>
 
-        {/* ── GREETING + STREAK ─────────────────────────────────────────── */}
-        <div className="mb-5 flex items-start justify-between gap-3">
-          <DashboardGreeting nickname={profile.nickname} todayCheckedIn={todayCheckedIn} checkIns={checkIns} />
-          <div className="flex items-center gap-1.5 shrink-0 mt-1">
-            <span className="inline-flex items-center gap-1 bg-primary/10 text-primary rounded-full px-2.5 py-1 text-xs font-semibold whitespace-nowrap">
-              🔥 {currentStreak > 0 ? `${currentStreak}${milestone ? ' ✨' : ''}` : 'Start streak'}
-            </span>
-            {currentStreak > 0 && shieldUsed ? (
-              <span className="hidden sm:inline-flex items-center gap-1 text-xs text-warning rounded-full px-2 py-0.5 bg-warning/10">
-                🛡️
-              </span>
-            ) : currentStreak > 0 && shieldAvailable && currentStreak >= 3 ? (
-              <span className="hidden sm:inline-flex items-center gap-1 text-xs text-muted-foreground rounded-full px-2 py-0.5 bg-muted/50">
-                🛡️
-              </span>
-            ) : null}
+            {/* Primary action card */}
+            <div className="bg-card rounded-2xl shadow-sm border border-border/40 p-5">
+              {todayCheckedIn ? (
+                <div className="flex items-center gap-4">
+                  <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+                    <CheckCircle2 className="h-6 w-6 text-primary" />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <p className="font-semibold text-foreground text-sm">Check-in complete</p>
+                    <p className="text-xs text-muted-foreground mt-0.5">
+                      {currentStreak > 0
+                        ? `🔥 ${currentStreak}-day streak${milestone ? ' ✨' : ''}`
+                        : 'You showed up today.'}
+                    </p>
+                  </div>
+                  <Button size="sm" variant="outline" asChild>
+                    <Link to="/check-in">Review</Link>
+                  </Button>
+                </div>
+              ) : (
+                <div className="flex items-center gap-4">
+                  <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+                    <Flame className="h-6 w-6 text-primary" />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <p className="font-semibold text-foreground text-sm">Today's check-in</p>
+                    <p className="text-xs text-muted-foreground mt-0.5">
+                      {currentStreak > 0
+                        ? `Keep your ${currentStreak}-day streak alive`
+                        : 'A few minutes to check in with yourself'}
+                    </p>
+                  </div>
+                  <Button size="sm" asChild>
+                    <Link to="/check-in">Start</Link>
+                  </Button>
+                </div>
+              )}
+            </div>
           </div>
         </div>
 
-        {/* ── MAIN CONTENT (7-card ordered list) ────────────────────────── */}
-        <div className="space-y-4 mb-6">
+        <div className="container mx-auto max-w-lg px-5">
 
-          {/* 1. Daily inspiration */}
-          <DailyQuote />
+          {/* ── LAYER 2: PROGRESS ────────────────────────────────────────── */}
+          <section className="mt-8 mb-8" aria-label="Your progress">
+            <div className="flex items-center justify-between mb-3">
+              <h2 className="text-sm font-semibold text-foreground uppercase tracking-wide">Your progress</h2>
+              <Button variant="ghost" size="sm" className="text-xs text-muted-foreground -mr-2 h-7" asChild>
+                <Link to="/progress" className="flex items-center gap-1">
+                  Full report <ChevronRight className="h-3 w-3" />
+                </Link>
+              </Button>
+            </div>
 
-          {/* 2. Weekly progress check-in */}
-          <WeeklyCheckinPrompt />
-
-          {/* 3. Today's wellness goals */}
-          <DailyWellnessGoals />
-
-          {/* 4. Try a 2-minute reset */}
-          <Card className="bg-primary/5 border-transparent">
-            <CardContent className="p-4 flex items-center justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <Wind className="h-5 w-5 text-primary shrink-0" />
-                <div>
-                  <p className="font-semibold text-sm text-foreground">Try a 2-minute reset</p>
-                  <p className="text-xs text-muted-foreground">A short breathing exercise to shift your state.</p>
+            {/* Stats row */}
+            <div className="grid grid-cols-3 gap-3 mb-4">
+              {/* Streak */}
+              <div className="bg-card rounded-xl border border-border/40 p-3 text-center">
+                <div className="text-xl font-bold text-foreground leading-none mb-0.5">
+                  {currentStreak > 0 ? currentStreak : '—'}
+                </div>
+                <div className="text-[10px] text-muted-foreground uppercase tracking-wide">
+                  Day streak
                 </div>
               </div>
-              <Button size="sm" asChild>
-                <Link to="/emergency-calm">Start</Link>
-              </Button>
-            </CardContent>
-          </Card>
 
-          {/* 5. Continue your journey */}
-          {isPremium && activeTrackInfo && (
-            <ContinueTrackCard {...activeTrackInfo} />
-          )}
+              {/* Total check-ins */}
+              <div className="bg-card rounded-xl border border-border/40 p-3 text-center">
+                <div className="text-xl font-bold text-foreground leading-none mb-0.5">
+                  {checkIns.length}
+                </div>
+                <div className="text-[10px] text-muted-foreground uppercase tracking-wide">
+                  Check-ins
+                </div>
+              </div>
 
-          {/* 6. 7 days reset (spiral history — always visible) */}
-          <SpiralHistoryCard />
-
-          {/* 7. Today's practice */}
-          <TodaysPractice />
-
-        </div>
-
-        {/* My Therapist */}
-        <div className="mb-4">
-          <MyTherapistCard />
-        </div>
-
-        {user && (
-          <PageErrorBoundary>
-            <div className="mb-4">
-              <TherapistAssignmentsCard userId={user.id} />
-            </div>
-          </PageErrorBoundary>
-        )}
-
-        {/* Welcome Back Modal */}
-        <WelcomeBackModal lastCheckInDaysAgo={lastCheckInDaysAgo} todayCheckedIn={todayCheckedIn} />
-
-        {/* ── VIEW PROGRESS LINK ────────────────────────────────────────── */}
-        <Card className="border-border/50 bg-muted/30 mb-4">
-          <CardContent className="p-4 flex items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <LineChart className="h-5 w-5 text-primary shrink-0" />
-              <div>
-                <p className="font-semibold text-sm text-foreground">Insights &amp; Progress</p>
-                <p className="text-xs text-muted-foreground">Trends, assessments, goals &amp; more.</p>
+              {/* Mood trend */}
+              <div className="bg-card rounded-xl border border-border/40 p-3 text-center">
+                <div className={`text-xs font-bold leading-none mb-0.5 ${moodTrend.color}`}>
+                  {moodTrend.label.split(' ')[0]}
+                </div>
+                <div className="text-[10px] text-muted-foreground uppercase tracking-wide">
+                  Mood
+                </div>
               </div>
             </div>
-            <Button size="sm" variant="outline" asChild>
-              <Link to="/progress" className="flex items-center gap-1">
-                View <ChevronRight className="h-3.5 w-3.5" />
-              </Link>
-            </Button>
-          </CardContent>
-        </Card>
+
+            {/* 7-day dot strip */}
+            <div className="bg-card rounded-xl border border-border/40 px-4 py-3 flex items-center justify-between">
+              <span className="text-xs text-muted-foreground">Last 7 days</span>
+              <WeekDots checkIns={checkIns} />
+              <TrendingUp className="h-3.5 w-3.5 text-muted-foreground" />
+            </div>
+          </section>
+
+          {/* ── LAYER 3: BETWEEN-SESSION SUPPORT ─────────────────────────── */}
+          <section className="mb-8" aria-label="Between-session support">
+            <h2 className="text-sm font-semibold text-foreground uppercase tracking-wide mb-3">
+              Between-session support
+            </h2>
+
+            <div className="grid grid-cols-2 gap-3">
+              {SUPPORT_TILES.map((tile) => (
+                <Link
+                  key={tile.id}
+                  to={tile.to}
+                  className={`group bg-card rounded-xl border border-border/40 p-4 flex flex-col gap-2 hover:border-primary/40 hover:bg-primary/5 transition-colors ${
+                    tile.id === 'journal' ? 'col-span-2' : ''
+                  }`}
+                >
+                  <div className="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary/20 transition-colors">
+                    {tile.icon}
+                  </div>
+                  <div>
+                    <p className="font-semibold text-sm text-foreground leading-tight">{tile.label}</p>
+                    <p className="text-xs text-muted-foreground mt-0.5 leading-snug">{tile.description}</p>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </section>
+
+          {/* ── LAYER 4: THERAPIST (conditional) ─────────────────────────── */}
+          <div className="mb-4">
+            <MyTherapistCard />
+          </div>
+
+          {user && (
+            <PageErrorBoundary>
+              <div className="mb-6">
+                <TherapistAssignmentsCard userId={user.id} />
+              </div>
+            </PageErrorBoundary>
+          )}
+
+        </div>
+
+        {/* Modals & overlays */}
+        <WelcomeBackModal lastCheckInDaysAgo={lastCheckInDaysAgo} todayCheckedIn={todayCheckedIn} />
       </main>
 
       <FirstVisitWalkthrough />
@@ -275,7 +377,6 @@ export default function Dashboard() {
       <MobileBottomNav />
       <EmergencyRegulationButton />
       <SpiralSessionModal open={spiralOpen} onOpenChange={setSpiralOpen} />
-      {/* PWA install nudge — appears automatically when browser fires beforeinstallprompt */}
       <InstallPrompt />
     </div>
   );

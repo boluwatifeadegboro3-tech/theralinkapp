@@ -6,6 +6,7 @@ interface DashboardGreetingProps {
   checkIns?: { created_at: string }[];
 }
 
+// Kept for any external usage; the dashboard now renders its greeting inline.
 export function DashboardGreeting({ nickname, todayCheckedIn }: DashboardGreetingProps) {
   const { t } = useTranslation('dashboard');
 
@@ -16,17 +17,17 @@ export function DashboardGreeting({ nickname, todayCheckedIn }: DashboardGreetin
     return t('greeting.evening');
   };
 
+  const subtitle = () => {
+    if (todayCheckedIn) return 'You\'ve checked in today — keep it going.';
+    return 'Consistency builds emotional stability.';
+  };
+
   return (
     <div className="mb-2">
       <h1 className="text-2xl md:text-3xl font-bold text-foreground mb-1">
         {greeting()}{nickname ? `, ${nickname}` : ''}
       </h1>
-      <p className="text-sm text-muted-foreground">
-        {todayCheckedIn 
-          ? t('status.checkedIn')
-          : t('status.notCheckedIn')
-        }
-      </p>
+      <p className="text-sm text-muted-foreground">{subtitle()}</p>
     </div>
   );
 }
