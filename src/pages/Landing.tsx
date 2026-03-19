@@ -1,16 +1,245 @@
-import { CheckCircle2, Shield, Brain, HeartHandshake } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { CheckCircle2, Shield, Brain, HeartHandshake, BookOpen, Calendar, Users } from 'lucide-react';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Button } from '@/components/ui/button';
 import { Footer } from '@/components/Footer';
 import { LanguageSelector } from '@/components/LanguageSelector';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '@/lib/auth';
-import { useEffect } from 'react';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { useAnalytics } from '@/hooks/useAnalytics';
+import { cn } from '@/lib/utils';
 
 const REFERRAL_CODE_KEY = 'theralink_referral_code';
+
+type Audience = 'therapist' | 'client' | null;
+
+// ── Therapist content ──────────────────────────────────────────────────────
+
+const therapistProblemPoints = [
+  'Clients struggle with emotional regulation between appointments',
+  'Important session insights are forgotten by the next visit',
+  'Homework and reflections aren\'t always followed through',
+  'Sessions start without context, reducing depth of work',
+  'Therapists lack visibility into how clients are doing between sessions',
+];
+
+const therapistSolutionBlocks = [
+  {
+    icon: Brain,
+    title: 'Client insight tools',
+    description: 'See engagement patterns and reflections to better understand your clients\' progress between sessions.',
+  },
+  {
+    icon: HeartHandshake,
+    title: 'Between-session support',
+    description: 'Clients access structured tools to manage difficult moments — without needing to contact you directly.',
+  },
+  {
+    icon: Calendar,
+    title: 'Better prepared sessions',
+    description: 'Clients arrive more aware and engaged, allowing you to go deeper from the very first minute.',
+  },
+];
+
+const therapistSteps = [
+  { n: '1', title: 'Invite your clients', description: 'Choose suitable clients who would benefit from between-session support.' },
+  { n: '2', title: 'Clients engage between sessions', description: 'Clients use emotional regulation tools and guided reflections at their own pace.' },
+  { n: '3', title: 'Prepare more effectively', description: 'Review simple insights before each session so you arrive with context.' },
+];
+
+const therapistBenefits = [
+  'Improve client engagement between sessions',
+  'Support emotional regulation without extra workload',
+  'Reduce session catch-up time',
+  'Strengthen therapy continuity',
+  'Support therapeutic progress outside the room',
+];
+
+// ── Client content ────────────────────────────────────────────────────────
+
+const clientProblemPoints = [
+  'Difficult emotions can hit between sessions with no structured support',
+  'Important realisations from therapy get forgotten before the next visit',
+  'It can be hard to stay motivated between appointments',
+  'Sessions feel rushed just catching up on the week',
+  'Feeling disconnected from your therapeutic work',
+];
+
+const clientSolutionBlocks = [
+  {
+    icon: Brain,
+    title: 'Emotional regulation tools',
+    description: 'Structured exercises to help you manage difficult moments as they happen, not just in the therapy room.',
+  },
+  {
+    icon: BookOpen,
+    title: 'Reflection space',
+    description: 'Capture thoughts and feelings before they fade — so nothing important gets lost between sessions.',
+  },
+  {
+    icon: Calendar,
+    title: 'Arrive prepared',
+    description: 'Come to each session with more clarity and context, so you and your therapist can go deeper.',
+  },
+];
+
+const clientSteps = [
+  { n: '1', title: 'Join via your therapist', description: 'Your therapist invites you to Theralink as part of your ongoing support.' },
+  { n: '2', title: 'Use tools between sessions', description: 'Access regulation exercises and guided reflections whenever you need them.' },
+  { n: '3', title: 'Reflect and prepare', description: 'Capture insights and arrive at your next session ready to go deeper.' },
+];
+
+const clientBenefits = [
+  'Support when difficult emotions arise between sessions',
+  'A space to capture thoughts before they fade',
+  'Feel more prepared and less rushed in sessions',
+  'Stay connected to your therapeutic work',
+  'Tools designed around your therapy journey, not instead of it',
+];
+
+// ── Shared content ────────────────────────────────────────────────────────
+
+const trustPoints = [
+  'Clients control what they share',
+  'No therapy session recordings',
+  'Not a replacement for therapy',
+  'Privacy-focused design',
+  'GDPR aware development',
+];
+
+const quotes = [
+  { text: 'This could really help clients stay engaged between sessions.', attr: 'Therapist, Early Feedback' },
+  { text: 'I like the idea of improving between-session support.', attr: 'Therapist, Early Feedback' },
+  { text: 'Interesting concept for emotional regulation work.', attr: 'Therapist, Early Feedback' },
+];
+
+// ── Sub-components ────────────────────────────────────────────────────────
+
+function AudienceToggle({ audience, onChange }: { audience: Audience; onChange: (a: Audience) => void }) {
+  return (
+    <div className="flex items-center justify-center gap-1 p-1 rounded-full bg-muted border border-border w-fit mx-auto">
+      <button
+        onClick={() => onChange('therapist')}
+        className={cn(
+          'px-5 py-2 rounded-full text-sm font-medium transition-all duration-200',
+          audience === 'therapist'
+            ? 'bg-primary text-primary-foreground shadow-sm'
+            : 'text-muted-foreground hover:text-foreground',
+        )}
+      >
+        I'm a Therapist
+      </button>
+      <button
+        onClick={() => onChange('client')}
+        className={cn(
+          'px-5 py-2 rounded-full text-sm font-medium transition-all duration-200',
+          audience === 'client'
+            ? 'bg-primary text-primary-foreground shadow-sm'
+            : 'text-muted-foreground hover:text-foreground',
+        )}
+      >
+        I'm a Client
+      </button>
+    </div>
+  );
+}
+
+function ProblemSection({ title, subtitle, points, closing }: {
+  title: string; subtitle: string; points: string[]; closing: string;
+}) {
+  return (
+    <section className="py-16 md:py-20 px-4 bg-muted/40">
+      <div className="max-w-2xl mx-auto">
+        <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4 text-center">{title}</h2>
+        <p className="text-muted-foreground text-center mb-10">{subtitle}</p>
+        <ul className="space-y-4 mb-10">
+          {points.map((p) => (
+            <li key={p} className="flex items-start gap-3">
+              <CheckCircle2 className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+              <span className="text-foreground">{p}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="text-center text-foreground font-medium text-lg">{closing}</p>
+      </div>
+    </section>
+  );
+}
+
+function SolutionSection({ title, blocks }: {
+  title: string;
+  blocks: { icon: React.ElementType; title: string; description: string }[];
+}) {
+  return (
+    <section className="py-16 md:py-20 px-4">
+      <div className="max-w-3xl mx-auto">
+        <h2 className="text-2xl md:text-3xl font-bold text-foreground text-center mb-12">{title}</h2>
+        <div className="grid md:grid-cols-3 gap-8">
+          {blocks.map((block) => (
+            <div key={block.title} className="flex flex-col gap-3">
+              <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+                <block.icon className="h-5 w-5 text-primary" />
+              </div>
+              <h3 className="font-semibold text-foreground">{block.title}</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">{block.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function HowItWorksSection({ title, steps }: {
+  title: string;
+  steps: { n: string; title: string; description: string }[];
+}) {
+  return (
+    <section id="how-it-works" className="py-16 md:py-20 px-4 bg-muted/40">
+      <div className="max-w-2xl mx-auto">
+        <h2 className="text-2xl md:text-3xl font-bold text-foreground text-center mb-12">{title}</h2>
+        <div className="space-y-10">
+          {steps.map((step) => (
+            <div key={step.n} className="flex items-start gap-5">
+              <div className="w-10 h-10 rounded-full gradient-calm flex items-center justify-center shrink-0 shadow-sm">
+                <span className="text-sm font-bold text-primary-foreground">{step.n}</span>
+              </div>
+              <div>
+                <h3 className="font-semibold text-foreground mb-1">{step.title}</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">{step.description}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function BenefitsSection({ title, subtitle, benefits }: {
+  title: string; subtitle: string; benefits: string[];
+}) {
+  return (
+    <section className="py-16 md:py-20 px-4">
+      <div className="max-w-2xl mx-auto">
+        <h2 className="text-2xl md:text-3xl font-bold text-foreground text-center mb-4">{title}</h2>
+        <p className="text-muted-foreground text-center mb-10">{subtitle}</p>
+        <ul className="space-y-4 max-w-md mx-auto">
+          {benefits.map((b) => (
+            <li key={b} className="flex items-start gap-3">
+              <CheckCircle2 className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+              <span className="text-foreground">{b}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+// ── Page ──────────────────────────────────────────────────────────────────
 
 export default function Landing() {
   usePageMeta(PAGE_META.landing);
@@ -18,10 +247,9 @@ export default function Landing() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const { trackPageView } = useAnalytics();
+  const [audience, setAudience] = useState<Audience>(null);
 
-  useEffect(() => {
-    trackPageView('landing', {});
-  }, []);
+  useEffect(() => { trackPageView('landing', {}); }, []);
 
   useEffect(() => {
     const refCode = searchParams.get('ref');
@@ -31,9 +259,7 @@ export default function Landing() {
   }, [searchParams]);
 
   useEffect(() => {
-    if (!loading && user) {
-      navigate('/dashboard');
-    }
+    if (!loading && user) navigate('/dashboard');
   }, [user, loading, navigate]);
 
   if (loading || user) {
@@ -43,86 +269,6 @@ export default function Landing() {
       </div>
     );
   }
-
-  const problemPoints = [
-    'Clients struggle with emotional regulation',
-    'Important insights are forgotten between sessions',
-    "Homework isn\u2019t always followed through",
-    'Sessions start without context',
-    'Therapists lack visibility between appointments',
-  ];
-
-  const solutionBlocks = [
-    {
-      icon: Brain,
-      title: 'Emotional regulation support',
-      description:
-        'Clients access structured tools to help them manage difficult moments between sessions.',
-    },
-    {
-      icon: HeartHandshake,
-      title: 'Therapist insight tools',
-      description:
-        'Therapists can see engagement patterns and reflections to better understand progress.',
-    },
-    {
-      icon: Shield,
-      title: 'Better prepared sessions',
-      description:
-        'Clients arrive more aware and engaged, allowing deeper therapeutic work.',
-    },
-  ];
-
-  const steps = [
-    {
-      n: '1',
-      title: 'Invite clients',
-      description:
-        'Therapists choose suitable clients who may benefit from between-session support.',
-    },
-    {
-      n: '2',
-      title: 'Clients engage between sessions',
-      description:
-        'Clients use emotional regulation tools and guided reflections.',
-    },
-    {
-      n: '3',
-      title: 'Prepare more effectively',
-      description: 'Therapists review simple insights before sessions.',
-    },
-  ];
-
-  const therapistBenefits = [
-    'Improve client engagement between sessions',
-    'Support emotional regulation between sessions',
-    'Reduce session catch-up time',
-    'Strengthen therapy continuity',
-    'Support therapeutic progress outside sessions',
-  ];
-
-  const trustPoints = [
-    'Clients control what they share',
-    'No therapy session recordings',
-    'Not a replacement for therapy',
-    'Privacy-focused design',
-    'GDPR aware development',
-  ];
-
-  const quotes = [
-    {
-      text: 'This could really help clients stay engaged between sessions.',
-      attr: 'Therapist, Early Feedback',
-    },
-    {
-      text: 'I like the idea of improving between-session support.',
-      attr: 'Therapist, Early Feedback',
-    },
-    {
-      text: 'Interesting concept for emotional regulation work.',
-      attr: 'Therapist, Early Feedback',
-    },
-  ];
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
@@ -144,7 +290,7 @@ export default function Landing() {
 
       <main className="flex-1">
 
-        {/* ── 1. HERO ── */}
+        {/* ── HERO ── */}
         <section className="py-20 md:py-28 px-4">
           <div className="max-w-2xl mx-auto text-center">
             <p className="text-sm font-medium text-primary uppercase tracking-widest mb-6">
@@ -154,107 +300,143 @@ export default function Landing() {
               Strengthen therapy between sessions
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-xl mx-auto">
-              Theralink helps therapists support clients between sessions with emotional regulation
-              tools and structured engagement support.
+              {audience === 'client'
+                ? 'Tools and reflections to support you between therapy sessions — so you arrive more prepared and get more from every visit.'
+                : audience === 'therapist'
+                ? 'Help clients stay engaged and supported between sessions, with tools designed to extend your clinical impact.'
+                : 'Theralink connects therapists and clients for better between-session support.'}
             </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-6">
-              <Button variant="hero" size="xl" asChild>
-                <Link to="/questionnaire">Start using Theralink</Link>
-              </Button>
-              <Button variant="outline" size="xl" asChild>
-                <a href="#how-it-works">See how it works</a>
-              </Button>
+
+            {/* Audience toggle */}
+            <div className="mb-8">
+              <p className="text-sm text-muted-foreground mb-3">Who are you?</p>
+              <AudienceToggle audience={audience} onChange={setAudience} />
             </div>
+
+            {/* CTAs */}
+            {!audience && (
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-6">
+                <Button variant="hero" size="xl" asChild>
+                  <Link to="/questionnaire">Get started</Link>
+                </Button>
+                <Button variant="outline" size="xl" asChild>
+                  <a href="#how-it-works">See how it works</a>
+                </Button>
+              </div>
+            )}
+            {audience === 'therapist' && (
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-6">
+                <Button variant="hero" size="xl" asChild>
+                  <Link to="/questionnaire">Start using Theralink</Link>
+                </Button>
+                <Button variant="outline" size="xl" asChild>
+                  <a href="#how-it-works">See how it works</a>
+                </Button>
+              </div>
+            )}
+            {audience === 'client' && (
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-6">
+                <Button variant="hero" size="xl" asChild>
+                  <Link to="/questionnaire">Get started with Theralink</Link>
+                </Button>
+                <Button variant="outline" size="xl" asChild>
+                  <a href="#how-it-works">See how it works</a>
+                </Button>
+              </div>
+            )}
             <p className="text-sm text-muted-foreground">Built with therapist feedback.</p>
           </div>
         </section>
 
-        {/* ── 2. PROBLEM ── */}
-        <section className="py-16 md:py-20 px-4 bg-muted/40">
-          <div className="max-w-2xl mx-auto">
-            <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4 text-center">
-              Therapy doesn't stop when the session ends.
-            </h2>
-            <p className="text-muted-foreground text-center mb-10">
-              Most therapeutic challenges happen between sessions:
-            </p>
-            <ul className="space-y-4 mb-10">
-              {problemPoints.map((point) => (
-                <li key={point} className="flex items-start gap-3">
-                  <CheckCircle2 className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                  <span className="text-foreground">{point}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="text-center text-foreground font-medium text-lg">
-              Theralink helps bridge this gap.
-            </p>
-          </div>
-        </section>
+        {/* ── AUDIENCE-SPECIFIC SECTIONS ── */}
+        {audience === 'therapist' && (
+          <>
+            <ProblemSection
+              title="Between sessions, clients struggle without support."
+              subtitle="Most therapeutic challenges happen outside the therapy room:"
+              points={therapistProblemPoints}
+              closing="Theralink helps you bridge this gap."
+            />
+            <SolutionSection
+              title="Built to extend your clinical reach"
+              blocks={therapistSolutionBlocks}
+            />
+            <HowItWorksSection
+              title="How therapists use Theralink"
+              steps={therapistSteps}
+            />
+            <BenefitsSection
+              title="Built to support your clinical work"
+              subtitle="Theralink helps therapists:"
+              benefits={therapistBenefits}
+            />
 
-        {/* ── 3. SOLUTION ── */}
-        <section className="py-16 md:py-20 px-4">
-          <div className="max-w-3xl mx-auto">
-            <h2 className="text-2xl md:text-3xl font-bold text-foreground text-center mb-12">
-              Designed to support real therapeutic work
-            </h2>
-            <div className="grid md:grid-cols-3 gap-8">
-              {solutionBlocks.map((block) => (
-                <div key={block.title} className="flex flex-col gap-3">
-                  <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
-                    <block.icon className="h-5 w-5 text-primary" />
-                  </div>
-                  <h3 className="font-semibold text-foreground">{block.title}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{block.description}</p>
+            {/* Therapist CTA */}
+            <section className="py-16 md:py-20 px-4 bg-muted/40">
+              <div className="max-w-xl mx-auto text-center">
+                <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
+                  Make therapy more effective between sessions.
+                </h2>
+                <p className="text-muted-foreground mb-10">
+                  Theralink is built to help therapists extend their impact beyond the therapy room.
+                </p>
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-6">
+                  <Button variant="hero" size="xl" asChild>
+                    <Link to="/questionnaire">Start using Theralink</Link>
+                  </Button>
+                  <Button variant="outline" size="xl" asChild>
+                    <Link to="/become-therapist">Explore therapist tools</Link>
+                  </Button>
                 </div>
-              ))}
-            </div>
-          </div>
-        </section>
+                <p className="text-sm text-muted-foreground">For therapists supporting real change.</p>
+              </div>
+            </section>
+          </>
+        )}
 
-        {/* ── 4. HOW IT WORKS ── */}
-        <section id="how-it-works" className="py-16 md:py-20 px-4 bg-muted/40">
-          <div className="max-w-2xl mx-auto">
-            <h2 className="text-2xl md:text-3xl font-bold text-foreground text-center mb-12">
-              How therapists use Theralink
-            </h2>
-            <div className="space-y-10">
-              {steps.map((step) => (
-                <div key={step.n} className="flex items-start gap-5">
-                  <div className="w-10 h-10 rounded-full gradient-calm flex items-center justify-center shrink-0 shadow-sm">
-                    <span className="text-sm font-bold text-primary-foreground">{step.n}</span>
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-foreground mb-1">{step.title}</h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed">{step.description}</p>
-                  </div>
+        {audience === 'client' && (
+          <>
+            <ProblemSection
+              title="Therapy once a week isn't always enough."
+              subtitle="Most of life — and the emotions it brings — happens between sessions:"
+              points={clientProblemPoints}
+              closing="Theralink supports you in the space between."
+            />
+            <SolutionSection
+              title="Support designed around your therapy journey"
+              blocks={clientSolutionBlocks}
+            />
+            <HowItWorksSection
+              title="How clients use Theralink"
+              steps={clientSteps}
+            />
+            <BenefitsSection
+              title="Theralink supports you between sessions"
+              subtitle="Designed to complement your therapy, not replace it:"
+              benefits={clientBenefits}
+            />
+
+            {/* Client CTA */}
+            <section className="py-16 md:py-20 px-4 bg-muted/40">
+              <div className="max-w-xl mx-auto text-center">
+                <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
+                  Stay connected to your therapeutic work.
+                </h2>
+                <p className="text-muted-foreground mb-10">
+                  Theralink is designed to support you in the moments between — with tools that are calm, structured, and built around therapy.
+                </p>
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-6">
+                  <Button variant="hero" size="xl" asChild>
+                    <Link to="/questionnaire">Get started with Theralink</Link>
+                  </Button>
                 </div>
-              ))}
-            </div>
-          </div>
-        </section>
+                <p className="text-sm text-muted-foreground">A complement to therapy, not a replacement for it.</p>
+              </div>
+            </section>
+          </>
+        )}
 
-        {/* ── 5. THERAPIST BENEFITS ── */}
-        <section className="py-16 md:py-20 px-4">
-          <div className="max-w-2xl mx-auto">
-            <h2 className="text-2xl md:text-3xl font-bold text-foreground text-center mb-4">
-              Built to support your clinical work
-            </h2>
-            <p className="text-muted-foreground text-center mb-10">
-              Theralink helps therapists:
-            </p>
-            <ul className="space-y-4 max-w-md mx-auto">
-              {therapistBenefits.map((benefit) => (
-                <li key={benefit} className="flex items-start gap-3">
-                  <CheckCircle2 className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                  <span className="text-foreground">{benefit}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        {/* ── 6. TRUST & SAFETY ── */}
+        {/* ── TRUST & SAFETY (always shown) ── */}
         <section className="py-16 md:py-20 px-4 bg-muted/40">
           <div className="max-w-2xl mx-auto text-center">
             <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
@@ -271,7 +453,7 @@ export default function Landing() {
           </div>
         </section>
 
-        {/* ── 7. SOCIAL PROOF ── */}
+        {/* ── SOCIAL PROOF (always shown) ── */}
         <section className="py-16 md:py-20 px-4">
           <div className="max-w-2xl mx-auto">
             <h2 className="text-2xl md:text-3xl font-bold text-foreground text-center mb-12">
@@ -279,10 +461,7 @@ export default function Landing() {
             </h2>
             <div className="space-y-6">
               {quotes.map((q) => (
-                <blockquote
-                  key={q.text}
-                  className="border-l-2 border-primary/40 pl-5 py-1"
-                >
+                <blockquote key={q.text} className="border-l-2 border-primary/40 pl-5 py-1">
                   <p className="text-foreground italic mb-2">"{q.text}"</p>
                   <cite className="text-sm text-muted-foreground not-italic">— {q.attr}</cite>
                 </blockquote>
@@ -291,28 +470,27 @@ export default function Landing() {
           </div>
         </section>
 
-        {/* ── 8. MAIN CTA ── */}
-        <section className="py-16 md:py-20 px-4 bg-muted/40">
-          <div className="max-w-xl mx-auto text-center">
-            <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
-              Make therapy more effective between sessions.
-            </h2>
-            <p className="text-muted-foreground mb-10">
-              Theralink is built to help therapists extend their impact beyond the therapy room.
-            </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-6">
-              <Button variant="hero" size="xl" asChild>
-                <Link to="/questionnaire">Get started with Theralink</Link>
-              </Button>
-              <Button variant="outline" size="xl" asChild>
-                <Link to="/become-therapist">Explore therapist tools</Link>
-              </Button>
+        {/* ── DEFAULT CTA (no audience selected) ── */}
+        {!audience && (
+          <section className="py-16 md:py-20 px-4 bg-muted/40">
+            <div className="max-w-xl mx-auto text-center">
+              <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
+                Ready to get started?
+              </h2>
+              <p className="text-muted-foreground mb-10">
+                Whether you're a therapist or a client, Theralink is built to strengthen what happens between sessions.
+              </p>
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-4">
+                <Button variant="hero" size="xl" asChild>
+                  <Link to="/questionnaire">Start using Theralink</Link>
+                </Button>
+              </div>
+              <p className="text-sm text-muted-foreground">Built with therapist feedback. Designed for clients.</p>
             </div>
-            <p className="text-sm text-muted-foreground">For therapists supporting real change.</p>
-          </div>
-        </section>
+          </section>
+        )}
 
-        {/* ── 9. FOUNDER ── */}
+        {/* ── FOUNDER (always shown) ── */}
         <section className="py-16 md:py-20 px-4">
           <div className="max-w-xl mx-auto">
             <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-6">
