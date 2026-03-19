@@ -337,8 +337,6 @@ export default function Dashboard() {
 
         <WeeklyCheckinPrompt />
 
-        {/* PWA install nudge — iOS-aware, shown once */}
-        <InlinePWANudge />
 
         {/* ── PROGRESSIVE DISCLOSURE ─────────────────────────────────── */}
         <div className="mb-4">
