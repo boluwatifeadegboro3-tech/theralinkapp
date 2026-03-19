@@ -105,18 +105,19 @@ export function FocusBlockScheduler() {
     if (!user) return;
     setSaving(true);
     try {
+      const entryData = {
+        task,
+        planned_duration_s: selectedDuration,
+        actual_duration_s: elapsed,
+        distractions,
+        distraction_count: distractions.length,
+        focus_rating: focusRating,
+        completed_output: completed,
+      };
       await supabase.from('user_tool_entries').insert({
         user_id: user.id,
         tool_type: 'focus_block',
-        entry_data: {
-          task,
-          planned_duration_s: selectedDuration,
-          actual_duration_s: elapsed,
-          distractions,
-          distraction_count: distractions.length,
-          focus_rating: focusRating,
-          completed_output: completed,
-        },
+        entry_data: entryData as unknown as import('@/integrations/supabase/types').Json,
       });
       toast.success('Focus block saved');
       // Reset

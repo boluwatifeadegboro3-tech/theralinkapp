@@ -81,7 +81,7 @@ export function UrgeSurfingTimer() {
             return TOTAL_SECONDS;
           }
           // Check if a new prompt should appear
-          const nextPromptIdx = PROMPTS.findLastIndex(p => p.atSecond <= next);
+          const nextPromptIdx = PROMPTS.reduce((best, p, i) => p.atSecond <= next ? i : best, 0);
           if (nextPromptIdx >= 0 && nextPromptIdx !== currentPromptIndex) {
             setCurrentPromptIndex(nextPromptIdx);
             setVisiblePrompt(PROMPTS[nextPromptIdx].text);
