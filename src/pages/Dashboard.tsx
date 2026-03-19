@@ -341,17 +341,18 @@ export default function Dashboard() {
         <div className="mb-4">
           <button
             onClick={toggleProgress}
-            className="w-full flex items-center justify-between px-4 py-3 rounded-xl border border-border bg-card hover:bg-muted/50 transition-colors text-sm font-medium text-foreground"
+            className="w-full flex items-center justify-center gap-2 py-2 text-xs text-muted-foreground hover:text-foreground transition-colors group"
             aria-expanded={progressExpanded}
           >
-            <span className="flex items-center gap-2">
-              <span>📊</span>
-              <span>More — progress &amp; explore</span>
+            <span className="flex-1 h-px bg-border/50" />
+            <span className="flex items-center gap-1.5 font-medium">
+              {progressExpanded ? 'Show less' : 'Progress & explore'}
+              {progressExpanded
+                ? <ChevronUp className="h-3.5 w-3.5" />
+                : <ChevronDown className="h-3.5 w-3.5" />
+              }
             </span>
-            {progressExpanded
-              ? <ChevronUp className="h-4 w-4 text-muted-foreground" />
-              : <ChevronDown className="h-4 w-4 text-muted-foreground" />
-            }
+            <span className="flex-1 h-px bg-border/50" />
           </button>
 
           {progressExpanded && (
