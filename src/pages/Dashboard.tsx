@@ -231,33 +231,21 @@ export default function Dashboard() {
                 {getGreeting()}{profile.nickname ? `, ${profile.nickname}` : ''}
               </h1>
               <p className="mt-1 text-sm text-muted-foreground">{getSubtitle()}</p>
+              {todayCheckedIn && currentStreak > 0 && (
+                <p className="mt-2 text-sm font-medium text-orange-500">
+                  🔥 {currentStreak}-day streak{milestone ? ' ✨' : ''} — well done
+                </p>
+              )}
             </div>
 
-            {/* Daily motivation — between greeting and check-in card */}
+            {/* Daily motivation */}
             <div className="mb-4">
               <DailyQuote />
             </div>
 
-            {/* Primary action card */}
-            <div className="bg-card rounded-2xl shadow-sm border border-border/40 p-5">
-              {todayCheckedIn ? (
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
-                    <CheckCircle2 className="h-6 w-6 text-primary" />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <p className="font-semibold text-foreground text-sm">Check-in complete</p>
-                    <p className="text-xs text-muted-foreground mt-0.5">
-                      {currentStreak > 0
-                        ? `🔥 ${currentStreak}-day streak${milestone ? ' ✨' : ''}`
-                        : 'You showed up today.'}
-                    </p>
-                  </div>
-                  <Button size="sm" variant="outline" asChild>
-                    <Link to="/check-in">Review</Link>
-                  </Button>
-                </div>
-              ) : (
+            {/* Check-in card — only shown when not yet checked in today */}
+            {!todayCheckedIn && (
+              <div className="bg-card rounded-2xl shadow-sm border border-border/40 p-5">
                 <div className="flex items-center gap-4">
                   <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
                     <Flame className="h-6 w-6 text-primary" />
@@ -274,8 +262,8 @@ export default function Dashboard() {
                     <Link to="/check-in">Start</Link>
                   </Button>
                 </div>
-              )}
-            </div>
+              </div>
+            )}
           </div>
         </div>
 
