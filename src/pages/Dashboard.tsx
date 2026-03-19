@@ -260,22 +260,20 @@ export default function Dashboard() {
         {/* Greeting + streak — single compact row */}
         <div className="mb-5 flex items-start justify-between gap-3">
           <DashboardGreeting nickname={profile.nickname} todayCheckedIn={todayCheckedIn} checkIns={checkIns} />
-          {currentStreak > 0 && (
-            <div className="flex items-center gap-1.5 shrink-0 mt-1">
-              <span className="inline-flex items-center gap-1 bg-primary/10 text-primary rounded-full px-2.5 py-1 text-xs font-semibold whitespace-nowrap">
-                🔥 {currentStreak}{milestone ? ' ✨' : ''}
+          <div className="flex items-center gap-1.5 shrink-0 mt-1">
+            <span className="inline-flex items-center gap-1 bg-primary/10 text-primary rounded-full px-2.5 py-1 text-xs font-semibold whitespace-nowrap">
+              🔥 {currentStreak > 0 ? `${currentStreak}${milestone ? ' ✨' : ''}` : 'Start streak'}
+            </span>
+            {currentStreak > 0 && shieldUsed ? (
+              <span className="hidden sm:inline-flex items-center gap-1 text-xs text-warning rounded-full px-2 py-0.5 bg-warning/10">
+                🛡️
               </span>
-              {shieldUsed ? (
-                <span className="hidden sm:inline-flex items-center gap-1 text-xs text-warning rounded-full px-2 py-0.5 bg-warning/10">
-                  🛡️
-                </span>
-              ) : shieldAvailable && currentStreak >= 3 ? (
-                <span className="hidden sm:inline-flex items-center gap-1 text-xs text-muted-foreground rounded-full px-2 py-0.5 bg-muted/50">
-                  🛡️
-                </span>
-              ) : null}
-            </div>
-          )}
+            ) : currentStreak > 0 && shieldAvailable && currentStreak >= 3 ? (
+              <span className="hidden sm:inline-flex items-center gap-1 text-xs text-muted-foreground rounded-full px-2 py-0.5 bg-muted/50">
+                🛡️
+              </span>
+            ) : null}
+          </div>
         </div>
 
         {/* Stability Sprint - high priority contextual */}

@@ -37,16 +37,16 @@ export function EmergencyRegulationButton() {
       <button
         onClick={() => setOpen(true)}
         className={[
-          'fixed bottom-[5.5rem] right-4 z-50 flex items-center gap-2 rounded-full transition-all duration-300 md:bottom-6',
+          'fixed bottom-[5.5rem] right-4 z-50 flex items-center rounded-full transition-all duration-300 md:bottom-6',
           'text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
           isCollapsed
-            ? 'p-1 bg-primary/90 shadow-md'
-            : 'px-4 py-2.5 bg-primary shadow-lg hover:shadow-xl hover:scale-105',
+            ? 'p-1.5 justify-center bg-primary/90 shadow-md'
+            : 'gap-2 px-4 py-2.5 bg-primary shadow-lg hover:shadow-xl hover:scale-105',
           isPulsing && !isCollapsed ? 'animate-pulse-gentle' : '',
         ].join(' ')}
         aria-label="I'm spiraling - talk to Thera"
       >
-        <img src={theralinkLogo} alt="" className={`w-auto shrink-0 brightness-0 invert drop-shadow-lg transition-all duration-300 ${isCollapsed ? 'h-11' : 'h-6'}`} aria-hidden="true" />
+        <img src={theralinkLogo} alt="" className={`w-auto shrink-0 brightness-0 invert drop-shadow-lg transition-all duration-300 ${isCollapsed ? 'h-10' : 'h-6'}`} aria-hidden="true" />
         <span
           className={[
             'text-sm font-semibold overflow-hidden whitespace-nowrap transition-all duration-300',
