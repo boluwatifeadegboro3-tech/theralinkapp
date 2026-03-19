@@ -1,61 +1,88 @@
 
-## Progress Page — Two fixes + Tools Strategy
+## Dashboard Redesign — 3-Layer Architecture + Hero Arch
 
-### Fix 1: Remove the duplicate "Weekly Stats" section
-
-`DashboardInsightsRow` is just a wrapper that renders `WeeklyProgressSummary` + `FocusAreas` + AI Insights side-by-side in a grid. So the Progress page currently shows:
-- "Weekly Stats" → renders WeeklyProgressSummary + FocusAreas + AI Insights
-- "Your Week at a Glance" → renders WeeklyProgressSummary again
-
-**Fix:** Remove the `DashboardInsightsRow` accordion item entirely and replace it with three flat items:
-1. "Your Week at a Glance" — `WeeklyProgressSummary` (already exists)
-2. "AI Insights" — `AIInsightsPanel` (premium gated, was buried inside DashboardInsightsRow)
-3. Keep "Focus Areas" as its own item (already exists)
-
-This removes the duplication cleanly.
+### What the user wants
+A complete UX overhaul of `src/pages/Dashboard.tsx` following Calm/Apple Health patterns:
+- The arch/tombstone hero shape seen in the uploaded onboarding screenshot — a soft curved top container
+- 3 layers only, each answering one question
+- Maximum 5 items per section, generous whitespace, 1 primary action
 
 ---
 
-### Fix 2: Where should the Tools live?
+### Layer 1 — HERO (What should I do right now?)
 
-Right now, therapeutic tools (Thought Challenger, Exposure Ladder, Worry Tree, TIPP Skill, etc.) only appear inside each individual track's detail page as a buried collapsible. Most users will never find them unless they're already deep inside a track.
+An arched card at the top (CSS `border-radius: 50% 50% 0 0 / 30%` on top edge, or a tall rounded pill shape in SVG-free CSS) containing:
+- Time-based greeting: "Good morning, Sam"
+- Soft subtitle: "Consistency builds emotional stability."
+- Streak badge inline (small, not prominent)
+- **One big action card** — today's check-in status. If not checked in: "Start today's check-in" button. If already checked in: shows mood + streak confirmation.
 
-**Recommendation — dedicated "Tools" accordion section on the Progress page:**
-
-Add a 10th accordion item at the top of Progress called **"Therapeutic Tools"** that lists all available tools in one browsable place, grouped by category (Anxiety, Burnout, Depression, etc.), with the same open-one-at-a-time interaction the existing `TrackToolsSection` provides.
-
-This is the right place because:
-- Progress is already the user's "personal hub" — where they track their journey
-- Tools complement the data (check a trend → open a relevant tool immediately)
-- No new page/route needed — tools stay in context
-
-**New accordion item (first or second position):**
-```
-"Therapeutic Tools" → renders a browsable tool picker showing all categories
-```
-
-Reuse the existing tool components from `src/components/tools/` — they already exist and are fully built. Just list them by category in the accordion, let users tap a tool and it expands inline, same UX as the existing TrackToolsSection.
+**Remove from hero**: DailyQuote, WeeklyCheckinPrompt, DailyWellnessGoals, Wind reset card, TodaysPractice — all move to Layer 3 or are removed.
 
 ---
 
-### Final Progress page accordion order (10 items):
+### Layer 2 — PROGRESS (People stay when they see progress)
 
-1. **Therapeutic Tools** — all tools grouped by focus area
-2. **Your Week at a Glance** — `WeeklyProgressSummary`
-3. **AI Insights** — `AIInsightsPanel` (premium gated)
-4. **7-Day Trend** — `TrendChart`
-5. **Focus Areas** — `FocusAreas` (standalone, not nested inside DashboardInsightsRow)
-6. **Daily Check-In** — `DailyCheckInCard`
-7. **Wellness Goals** — `DailyWellnessGoals` + `MoodGoalTracker`
-8. **Saved Favourites** — `FavoritesSection`
-9. **Clinical Assessment** — `AssessmentCard`
-10. **Tracks & Achievements** — `DashboardMainGrid`
+A compact horizontal stats strip (3 stats max):
+- 🔥 Streak: `4 days`
+- ✅ Check-ins: `12 total`
+- 📈 Mood trend: `Improving` / `Stable` / `Needs attention`
+
+A mini 7-dot activity heatmap row beneath it (reuse existing logic from WeeklyProgressSummary).
+
+Link → "View full progress" → `/progress`
+
+---
+
+### Layer 3 — BETWEEN-SESSION SUPPORT (Tools grouped, max 5 tiles)
+
+Section title: "Between-session support"
+
+5 tiles in a 2+3 or 2-column grid:
+1. **Journal** → `/check-in` (daily reflection)
+2. **Regulate emotions** → `/emergency-calm`
+3. **Guided tracks** → `/tracks`
+4. **Therapeutic tools** → `/progress` (opens AllToolsHub)
+5. **Crisis support** → `/emergency-calm` (spiral)
+
+Each tile: icon + label + one-line description. Compact, tap-friendly.
+
+---
+
+### Layer 4 — THERAPIST (Conditional — only if connected)
+
+Reuse `MyTherapistCard` as-is. It already returns `null` when no therapist. Keep `TherapistAssignmentsCard` too. These only render when relevant — making the app feel "intelligent".
 
 ---
 
 ### Files to change
 
-- `src/pages/Progress.tsx` — remove `DashboardInsightsRow` item, split into 3 separate items, add "Therapeutic Tools" accordion item using the all-tools list from `TrackToolsSection` logic
-- Add `AIInsightsPanel` import (already exported from `@/components/dashboard`)
+**`src/pages/Dashboard.tsx`** — Full restructure:
+- Remove: `DailyWellnessGoals`, `WeeklyCheckinPrompt`, `DailyQuote`, `SpiralHistoryCard`, `TodaysPractice`, the Wind reset card, and the "Insights & Progress" link card
+- Add: Arch hero section, compact progress strip, 5-tile support grid
 
-The tools list is already written in `TrackToolsSection.tsx` — the Progress page will use the same component map but display all categories at once instead of filtering by track name.
+**`src/components/dashboard/DashboardGreeting.tsx`** — Update subtitle copy to "Consistency builds emotional stability." or similar calming line
+
+**The arch shape** — pure CSS, no SVG. A `div` with:
+```css
+border-radius: 50% 50% 0 0 / 40% 40% 0 0;
+```
+Applied to the hero container with a soft primary/sage tinted background.
+
+---
+
+### What stays on `/progress` (unchanged)
+All the analytics, AllToolsHub, TrendChart, FocusAreas, WeeklyProgressSummary, assessments — all exactly as built. The dashboard just links there cleanly from Layer 2 and Layer 3.
+
+---
+
+### What gets removed from dashboard entirely
+- `DailyQuote` (nice but adds noise)
+- `WeeklyCheckinPrompt` (lives on /progress)
+- `DailyWellnessGoals` (lives on /progress)
+- `SpiralHistoryCard` (lives on /progress under trends)
+- `TodaysPractice` (moved into Layer 3 tile)
+- Wind reset card (becomes Layer 3 tile)
+- Insights & Progress nav card (Layer 2 handles this)
+
+### Only `src/pages/Dashboard.tsx` changes significantly.
