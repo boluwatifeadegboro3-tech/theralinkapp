@@ -390,7 +390,7 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
         </div>
 
         {/* Save Button */}
-        <Button onClick={handleSave} disabled={saving} className="w-full">
+        <Button onClick={handleSave} disabled={saving || !hasContent} className="w-full">
           <Save className="h-4 w-4 mr-2" />
           {saving ? t('sessionNotes.saving') : t('sessionNotes.save')}
         </Button>
