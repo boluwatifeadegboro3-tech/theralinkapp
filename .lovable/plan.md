@@ -1,115 +1,141 @@
 
-## Summary of All Changes
 
-There are 4 distinct areas to address:
+## Full Assessment
 
----
+I've now read every single tool file. Here's the complete picture:
 
-### 1 — Get Started: Replace with Welcome Popup → Feature Explorer
+**Existing 10 client tools — quality:**
+- ThoughtChallenger: Excellent (6-step CBT, intensity delta)
+- ExposureLadder: Good (hierarchy, attempt tracking)
+- WorryTimeScheduler: Good (park + process later)
+- BurnoutDiagnostic: Excellent (3-dimension, 9 questions, history)
+- EnergyAudit: Good (drains/gains balance — but local state only, save is single-shot)
+- BehavioralActivationLog: Good (pleasure/mastery ratings)
+- RuminationTimer: Good (10-min containment, reflection save)
+- WorryTree: Very good (decision tree, actionable vs let-go)
+- BoundaryBuilder: Excellent (areas, scripts, usage tracking)
+- CommunicationTemplates: Excellent (favourites, live editing, copy)
+- InnerCriticTranslator: Very good (translation library)
 
-**Current behaviour**: `GettingStartedChecklist` auto-slides in after 3s as a drawer. When items are clicked, users go directly to individual routes.
+**Gaps identified:**
 
-**Requested behaviour**:
-- On first visit, show a **welcome popup/modal** (not the bottom drawer).
-- The popup has a CTA "Explore Features" that navigates to `/guide` (AppGuide page).
-- The floating "Get Started" pill (collapsed state) also navigates to `/guide` when clicked — not opens the drawer.
-- The checklist drawer is removed (the `/guide` page IS the checklist/explorer).
+1. **5 tracks have ZERO dedicated tools** — they reuse the same 2–3 generic tools: Emotional Regulation, Loneliness/Social, Focus/Discipline, Life Transitions, Addiction Recovery. Each should have at least 1 purpose-built tool.
 
-**Changes**:
-- **`GettingStartedChecklist.tsx`**: Replace drawer with a centred welcome modal that auto-shows after 2s. It says "Welcome to Theralink 👋" with a short blurb and a single "Explore Features →" button that goes to `/guide`. Dismissable with X. Stored in localStorage so it shows once.
-- The floating pill (if dismissed the modal but not "explored") still shows and navigates to `/guide` on click.
+2. **TrackToolsSection picker shows no descriptions** — users see just a name like "Rumination Timer" with no hint of what it does. One line under each button would massively reduce friction.
 
----
+3. **EnergyAudit loses state on close** — it doesn't load previous entries from the DB on mount, so the tool always opens blank. History is write-only.
 
-### 2 — AppGuide `/guide` page: Rename + Add All Features
+4. **Depression track has no second tool** — `BehavioralActivationLog` + `ThoughtChallenger` is ok but a dedicated `MoodActivityLog` or `PleasurePrediction` would strengthen it. Given it already has ThoughtChallenger as second, this is lower priority.
 
-**Current**: Title is "I'm Feeling..." and content is feeling-based pathways + basic feature cards.
+5. **Therapist side: tool usage completely invisible** — therapists have no visibility into which track tools clients have used. `TherapistInsightDashboard` shows only check-in mood/stress data.
 
-**Requested**: 
-- Rename the section from "What do you need right now?" / "I'm Feeling..." to something like **"Explore Theralink"** or **"Everything Available to You"** — making it clear this is a feature discovery page.
-- Add ALL app features as clickable cards:
-  - Daily Check-In → `/check-in`
-  - AI Support Chat (Thera) → `/support-chat`
-  - Skill Library → `/skill-library`
-  - Guided Tracks → `/tracks`
-  - Peer Circles → `/circles`
-  - Emergency Calm → `/emergency-calm`
-  - Journal → `/journal`
-  - My Progress → `/activity`
-  - Reflections → `/reflections`
-  - Find a Therapist → `/therapists`
-  - Stability Sprint → `/stability-sprint`
-  - Get Help Resources → `/get-help`
-  - Feeling Pathways (keep but rename section to "Not sure where to start? Go by how you feel")
-- Each card shows: icon, title, 1-line description, and navigates on click — all working.
+6. **SessionNotesEditor has no structured template** — it's free-text. SOAP (Subjective/Objective/Assessment/Plan) is the clinical standard.
 
 ---
 
-### 3 — Fix AppTour freeze (third image)
+## Plan
 
-**Issue**: The tour tooltip appears but the page freezes/becomes unresponsive. Looking at `AppTour.tsx`, the overlay uses `pointerEvents: 'auto'` on the whole fixed overlay, which **blocks all scroll and interaction on the page** — including the dashboard's own scroll container. The clipPath cutout only visually shows the element but the pointer event blocking covers everything.
+### New client-side tools (5 new files)
 
-**Fix**:
-- Change the overlay backdrop `div` to `pointer-events: none` on the outer wrapper.
-- Keep `pointer-events: auto` only on the backdrop click target (which closes the tour) and the tooltip itself.
-- Or simpler: convert the tour from a page-blocking spotlight overlay to a **lightweight modal-style popup** that appears at the bottom/centre without freezing the page. Since the tour is already cancellable with X/Skip, simplifying it to a non-blocking card overlay resolves the freeze.
+**1. `src/components/tools/emotional-regulation/TIPPSkillTool.tsx`**
+- TIPP is a DBT tier-1 physiological regulation skill: Temperature, Intense exercise, Paced breathing, Progressive muscle relaxation
+- Flow: Pick one of the 4 TIPP techniques → guided step-by-step walkthrough with instructions + timer where applicable → rate distress before/after → save to `user_tool_entries`
+- This is purpose-built for Emotional Regulation track
 
-The safest fix: set `pointer-events: none` on the outer `motion.div` wrapper, and only apply `pointer-events: auto` to the tooltip card itself. The semi-transparent backdrop stays visual-only. Clicking anywhere (including outside the tooltip) should NOT be blocked.
+**2. `src/components/tools/social/SocialConfidenceTracker.tsx`**
+- Tracks social "exposure challenges" the user sets for themselves (e.g. "Say hi to a stranger", "Ask a question in a meeting")
+- Shows: challenge list, difficulty rating, outcome (did it / avoided), reflection note
+- Saves to `user_tool_entries` with `tool_type: 'social_confidence'`
+- Purpose-built for Loneliness & Social Confidence track
 
----
+**3. `src/components/tools/focus/FocusBlockScheduler.tsx`**
+- Pomodoro-style focus block planner: set task + duration (25/45/60 min) + distraction log
+- During block: timer + a minimal distraction catch ("had a distraction? write it here, don't stop") → saves distractions to review after
+- Post-block: rate focus quality 1–10, log what was completed
+- Saves to `user_tool_entries` with `tool_type: 'focus_block'`
 
-### 4 — Therapist Console: Major Feature Upgrade
+**4. `src/components/tools/transitions/ChangeReadinessWorksheet.tsx`**
+- 3-section worksheet based on the Stages of Change (Prochaska) model:
+  1. What is changing? (describe the transition)
+  2. Where am I in readiness? (select: Pre-contemplation / Contemplation / Preparation / Action / Maintenance)
+  3. What do I need at this stage? (guided prompts differ per stage — e.g., "What's one piece of information that would help you feel ready?")
+- Saves completed worksheets to `user_tool_entries`
+- Purpose-built for Life Transitions & Uncertainty track
 
-The 10 requested features map to the existing console structure plus several new tabs. Here's the mapping plan:
+**5. `src/components/tools/recovery/UrgeSurfingTimer.tsx`**
+- Evidence-based urge surfing technique for addiction/craving management (Marlatt & Gordon)
+- Flow: Name the urge → rate intensity (1–10) → start 15-min timer with guided mindfulness prompts that appear every 3 minutes ("Notice where you feel this in your body", "Observe the wave — it will peak and pass") → post-timer re-rate intensity → save to `user_tool_entries`
+- Shows a wave animation with the timer to reinforce the "surfing" metaphor
 
-**Existing tabs to keep/enhance**:
-- `Clients` → already exists, keep
-- `Assignments` → maps to Feature 7 (Therapist-Assigned Exercises), keep + improve label
-- `Session Prep` → maps to Feature 6, keep + enhance with the snapshot layout (key triggers, emotional spikes, suggested discussion points)
-- `Moderation`, `Verification`, `Subscription` → keep as-is
+### New folder index files
+- `src/components/tools/emotional-regulation/index.ts`
+- `src/components/tools/social/index.ts`
+- `src/components/tools/focus/index.ts`
+- `src/components/tools/transitions/index.ts`
+- `src/components/tools/recovery/index.ts`
 
-**New tabs to add**:
-- **Insight Dashboard** (Feature 5) → New tab `insights` — shows emotional trend graphs (using recharts), trigger frequency, regulation tool usage per client. Uses existing `get_client_checkins_for_therapist` RPC.
-- **Workspace** (Feature 10) → New tab `workspace` — private session notes, treatment goals, therapy milestones, client progress observations. Uses existing `SessionNotesEditor`/`SessionNotesHistory`.
-- **Crisis Alerts** (Feature 9) → Already partially exists via `risk_flags`. Add a dedicated `crisis` section within the Clients tab (high-risk clients at the top) and surface it in the stats grid. The `RiskFlagClientCard` already exists for this.
+### Update existing files
 
-**Features 1–4 and 8 (client-side features)**: These are features the CLIENT uses (emotional check-in, spiral tracking, regulation toolkit, journal, pattern engine). They already exist in the app as:
-- Feature 1 → `/check-in` (existing)
-- Feature 2 → Spiral sessions (existing)
-- Feature 3 → `/emergency-calm` + `/skill-library` (existing)
-- Feature 4 → `/journal` + `/reflections` (existing)
-- Feature 8 → `My Progress` / Activity page (existing)
+**`src/components/tools/index.ts`**
+- Export the 5 new tool categories
 
-The therapist console already SHOWS the output of these (check-in data, mood trends, risk flags). So for the therapist side, what's new is:
+**`src/components/tracks/TrackToolsSection.tsx`**
+- Add the 5 new tools to their respective track mappings
+- Add a `description` field to the tool picker object
+- Update the picker button to show tool name + 1-line description beneath it
+- Fix Stress track to add a dedicated tool (it currently only reuses Thought Challenger and Worry Time, which is fine — but add a description)
 
-**Therapist Console Tab Changes**:
+### Therapist side: tool usage visibility
 
-| New Tab | Content |
-|---|---|
-| **Insight Dashboard** | Per-client mood trend charts + trigger frequency (recharts), weekly summaries |
-| **Workspace** | Private session notes (SessionNotesEditor) + treatment goals + therapy milestones per client |
+**`src/components/therapist/TherapistInsightDashboard.tsx`**
+- Add a second section below the existing mood trend charts: "Tool Engagement"
+- Query `user_tool_entries` for the selected client using the existing `therapist_can_view_client` security model: use the `get_client_checkins_for_therapist` pattern (needs a new DB function — see below)
+- Display: a bar chart of tool types used (x = tool_type, y = count) for the past 30 days
+- Display: a "Last used" list per tool with how many times used total
 
-**Improved existing tabs**:
-- **Session Prep** — Add "Session Snapshot" cards: weekly emotional overview, key triggers, major spikes, regulation attempts, reflection highlights, suggested discussion points (the AI can generate these)
-- **Assignments** — Relabel to "Exercises & Assignments", add exercise scheduling, client response review
+Since we already have RLS that prevents direct therapist access to `user_tool_entries`, we need a new DB function: `get_client_tool_usage_for_therapist(p_therapist_id, p_client_id)` — same pattern as `get_client_checkins_for_therapist`.
 
-**Updated tab list**:
+**Database migration needed:**
+```sql
+CREATE OR REPLACE FUNCTION public.get_client_tool_usage_for_therapist(
+  p_therapist_id uuid,
+  p_client_id uuid
+)
+RETURNS TABLE(tool_type text, usage_count bigint, last_used timestamp with time zone)
+...
 ```
-Clients | Exercises | Insight Dashboard | Session Prep | Workspace | Moderation | Verification | Subscription
-```
 
-**New components to create**:
-- `TherapistInsightDashboard.tsx` — recharts mood trend per client, trigger frequency bar chart, regulation tool usage
-- `TherapistWorkspace.tsx` — wraps SessionNotesEditor + SessionNotesHistory + a simple treatment goals tracker (goals stored in `therapist_clients.settings` JSONB, no new table needed)
+### Therapist side: SOAP note template
 
-### Files Changed
+**`src/components/therapist/SessionNotesEditor.tsx`**
+- Add a toggle at the top: "Free text" | "SOAP format"
+- In SOAP mode, replace the single `noteContent` textarea with 4 labelled sections:
+  - **S** Subjective — "What the client reported"
+  - **O** Objective — "Your clinical observations"
+  - **A** Assessment — "Your clinical formulation / diagnosis impressions"
+  - **P** Plan — "Next steps, interventions, homework assigned"
+- On save, the four sections are combined into `content` as a structured string (prefixed with S:/O:/A:/P: headers) so existing history display still works
+- The mode preference is stored in component state only (not persisted, default is free text for existing therapists)
 
-| File | Change |
-|---|---|
-| `src/components/onboarding/GettingStartedChecklist.tsx` | Replace drawer with welcome modal → navigate to /guide |
-| `src/pages/AppGuide.tsx` | Rename sections, add all feature cards |
-| `src/components/onboarding/AppTour.tsx` | Fix pointer-events freeze |
-| `src/pages/Therapist.tsx` | Add new tabs: Insight Dashboard + Workspace |
-| `src/components/therapist/TherapistInsightDashboard.tsx` | New: per-client charts + summaries |
-| `src/components/therapist/TherapistWorkspace.tsx` | New: session notes + treatment goals |
-| `src/components/therapist/index.ts` | Export new components |
+---
+
+## Summary of changes
+
+| File | Type | Description |
+|---|---|---|
+| `src/components/tools/emotional-regulation/TIPPSkillTool.tsx` | New | TIPP physiological regulation (DBT) |
+| `src/components/tools/emotional-regulation/index.ts` | New | Export |
+| `src/components/tools/social/SocialConfidenceTracker.tsx` | New | Social exposure challenge tracker |
+| `src/components/tools/social/index.ts` | New | Export |
+| `src/components/tools/focus/FocusBlockScheduler.tsx` | New | Pomodoro-style focus block with distraction log |
+| `src/components/tools/focus/index.ts` | New | Export |
+| `src/components/tools/transitions/ChangeReadinessWorksheet.tsx` | New | Stages-of-change worksheet |
+| `src/components/tools/transitions/index.ts` | New | Export |
+| `src/components/tools/recovery/UrgeSurfingTimer.tsx` | New | 15-min craving urge surfing with guided prompts |
+| `src/components/tools/recovery/index.ts` | New | Export |
+| `src/components/tools/index.ts` | Edit | Re-export all 5 new categories |
+| `src/components/tracks/TrackToolsSection.tsx` | Edit | Wire new tools, add descriptions to picker |
+| `src/components/therapist/TherapistInsightDashboard.tsx` | Edit | Add tool usage section + bar chart |
+| `src/components/therapist/SessionNotesEditor.tsx` | Edit | Add SOAP template mode toggle |
+| DB migration | New | `get_client_tool_usage_for_therapist` RPC function |
+
