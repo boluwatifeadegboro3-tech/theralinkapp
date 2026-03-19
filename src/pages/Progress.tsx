@@ -26,10 +26,8 @@ import {
 import { DailyCheckInCard } from '@/components/dashboard/DailyCheckInCard';
 import { AssessmentCard } from '@/components/assessments';
 import { PremiumGate } from '@/components/subscription';
-import { ArrowLeft, Lock } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Link } from 'react-router-dom';
 import { AllToolsHub } from '@/components/tools/AllToolsHub';
 import { useState } from 'react';
 
