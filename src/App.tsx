@@ -46,6 +46,7 @@ const Growth = lazy(() => import("./pages/Growth"));
 const Reflections = lazy(() => import("./pages/Reflections"));
 const Activity = lazy(() => import("./pages/Activity"));
 const Unsubscribe = lazy(() => import("./pages/Unsubscribe"));
+const Progress = lazy(() => import("./pages/Progress"));
 const Terms = lazy(() => import("./pages/Terms"));
 const MyTherapist = lazy(() => import("./pages/MyTherapist"));
 const JournalNewEntry = lazy(() => import("./pages/JournalNewEntry"));

@@ -1,16 +1,10 @@
 import { useState, useEffect, forwardRef } from 'react';
 import { NavLink } from 'react-router-dom';
-import { Home, CheckCircle2, TrendingUp, AlertTriangle, User, Stethoscope, Shield, Building2 } from 'lucide-react';
+import { Home, CheckCircle2, BarChart2, AlertTriangle, User, Stethoscope, Shield, Building2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { useAuth } from '@/lib/auth';
 import type { LucideIcon } from 'lucide-react';
-
-interface NavItem {
-  to: string;
-  icon: LucideIcon;
-  labelKey: string;
-}
 
 interface NavItem {
   to: string;
@@ -22,7 +16,7 @@ interface NavItem {
 const baseNavItems: NavItem[] = [
   { to: '/dashboard', icon: Home, labelKey: 'nav.home' },
   { to: '/check-in', icon: CheckCircle2, labelKey: 'nav.checkIn' },
-  { to: '/growth', icon: TrendingUp, labelKey: 'nav.growth', navId: 'nav-skills' },
+  { to: '/progress', icon: BarChart2, labelKey: 'nav.progress' },
   { to: '/get-help', icon: AlertTriangle, labelKey: 'nav.getHelp' },
   { to: '/profile', icon: User, labelKey: 'nav.profile' },
 ];
