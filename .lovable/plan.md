@@ -1,29 +1,43 @@
 
-## Adjust the Progress Page — Recommended Restructure
+## Progress Page — Full Accordion Layout
 
-### Current problem
-The Progress page (`/progress`) has its own independent layout that doesn't align with the dashboard restructure. It still uses the heavy `DashboardHeader` (with sign-out), the old `DashboardInsightsRow` stat tiles, a side-by-side goals grid, and `DashboardMainGrid`. Meanwhile the dashboard's "Insights & Assessments" accordion duplicates some of the same content (WeeklyProgressSummary, FocusAreas, DailyCheckInCard, TrendChart, AssessmentCard).
+### What changes
 
-### Recommended structure for `/progress`
+`src/pages/Progress.tsx` only.
 
-The Progress page should be the **dedicated analytics home** — everything in the dashboard's Insights accordion moves here permanently, and the accordion on the dashboard gets removed (or becomes just a link to this page).
+Wrap every section in a single `Accordion` (type="single", collapsible) from `@/components/ui/accordion`. Each section becomes an `AccordionItem` with a styled trigger (title + chevron) and the component as the content. Only one section open at a time — Radix Accordion `type="single"` enforces this natively.
 
-**New Progress page order:**
-1. **Lightweight header** — back arrow + "Progress & Trends" title (remove the full DashboardHeader)
-2. `DashboardInsightsRow` — weekly stat tiles (keep, useful summary at top)
-3. `WeeklyProgressSummary` — your week at a glance
-4. `TrendChart` — 7-day mood/stress chart
-5. `FocusAreas` — your focus areas
-6. `DailyCheckInCard` — daily check-in status
-7. `DailyWellnessGoals` + `MoodGoalTracker` — goals grid (keep, they belong here)
-8. `FavoritesSection` — saved content
-9. `AssessmentCard` — clinical assessment
-10. `DashboardMainGrid` — tracks, circles, achievements
+**9 accordion sections:**
+1. "Weekly Stats" — `DashboardInsightsRow`
+2. "Your Week at a Glance" — `WeeklyProgressSummary`
+3. "7-Day Trend" — `TrendChart`
+4. "Focus Areas" — `FocusAreas`
+5. "Daily Check-In" — `DailyCheckInCard`
+6. "Wellness Goals" — `DailyWellnessGoals` + `MoodGoalTracker` grid
+7. "Saved Favourites" — `FavoritesSection`
+8. "Clinical Assessment" — `AssessmentCard`
+9. "Tracks & Achievements" — `DashboardMainGrid`
 
-**Dashboard change:**
-- Remove the full "Insights & Assessments" accordion (its contents now live on `/progress`)
-- Replace with a single prominent "View Progress & Insights →" link card
+All sections start **closed**. User taps a title → it opens, any previously open one closes automatically.
 
-### Files to change
-- `src/pages/Progress.tsx` — reorder sections, swap header, add WeeklyProgressSummary + TrendChart + FocusAreas + DailyCheckInCard + AssessmentCard (importing from dashboard components)
-- `src/pages/Dashboard.tsx` — remove the full Insights accordion, replace with a simple link card to `/progress`
+### Implementation detail
+
+```tsx
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+
+// Replace the <main> space-y-6 contents with:
+<Accordion type="single" collapsible className="space-y-2">
+  <AccordionItem value="weekly-stats" className="border rounded-lg px-4">
+    <AccordionTrigger className="text-sm font-semibold">Weekly Stats</AccordionTrigger>
+    <AccordionContent>
+      <DashboardInsightsRow ... />
+    </AccordionContent>
+  </AccordionItem>
+  {/* ... repeat for all 9 sections */}
+</Accordion>
+```
+
+The existing `showSkeletons` guards stay inside each `AccordionContent` so data loads correctly when a section is opened.
+
+### Only 1 file changes
+`src/pages/Progress.tsx`
