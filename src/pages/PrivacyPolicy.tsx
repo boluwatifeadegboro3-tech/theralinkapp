@@ -11,7 +11,7 @@ const LAST_UPDATED = 'February 12, 2026';
 export default function PrivacyPolicy() {
   usePageMeta({
     title: 'Privacy Policy',
-    description: 'Learn how TheraLink collects, uses, and protects your personal data in accordance with UK GDPR and the Data Protection Act 2018.',
+    description: 'Learn how Theralink collects, uses, and protects your personal data in accordance with UK GDPR and the Data Protection Act 2018.',
   });
 
   useEffect(() => {
@@ -45,10 +45,10 @@ export default function PrivacyPolicy() {
             {/* Introduction */}
             <section className="space-y-3">
               <p className="text-muted-foreground leading-relaxed">
-                Welcome to TheraLink ("we", "our", "us").
+                Welcome to Theralink ("we", "our", "us").
               </p>
               <p className="text-muted-foreground leading-relaxed">
-                TheraLink is a self-regulation and emotional support platform. <strong>It is not a medical or therapeutic service.</strong>
+                Theralink is a self-regulation and emotional support platform. <strong>It is not a medical or therapeutic service.</strong>
               </p>
               <p className="text-muted-foreground leading-relaxed">
                 This Privacy Policy explains how we collect, use, store, and protect your personal data in accordance 
@@ -59,7 +59,7 @@ export default function PrivacyPolicy() {
             {/* 1. Who We Are */}
             <section className="space-y-3">
               <h2 className="text-xl font-semibold text-foreground">1. Who We Are</h2>
-              <p className="text-muted-foreground leading-relaxed">TheraLink is operated by:</p>
+              <p className="text-muted-foreground leading-relaxed">Theralink is operated by:</p>
               <ul className="list-none pl-0 space-y-1.5 text-muted-foreground">
                 <li>Email: <a href="mailto:info@theralinkapp.me" className="text-primary hover:underline">info@theralinkapp.me</a></li>
                 <li>Location: United Kingdom</li>
@@ -108,7 +108,7 @@ export default function PrivacyPolicy() {
               <h2 className="text-xl font-semibold text-foreground">3. How We Use Your Data</h2>
               <p className="text-muted-foreground leading-relaxed">We use your data to:</p>
               <ul className="list-disc pl-6 space-y-1.5 text-muted-foreground">
-                <li>Provide and maintain the TheraLink platform</li>
+                <li>Provide and maintain the Theralink platform</li>
                 <li>Enable emotional regulation tools</li>
                 <li>Improve user experience</li>
                 <li>Monitor performance and security</li>
@@ -218,7 +218,7 @@ export default function PrivacyPolicy() {
             <section className="space-y-3">
               <h2 className="text-xl font-semibold text-foreground">10. Children's Privacy</h2>
               <p className="text-muted-foreground leading-relaxed">
-                TheraLink is not intended for users under 18 years of age. We do not knowingly collect 
+                Theralink is not intended for users under 18 years of age. We do not knowingly collect 
                 data from minors.
               </p>
             </section>
@@ -227,7 +227,7 @@ export default function PrivacyPolicy() {
             <section className="space-y-3">
               <h2 className="text-xl font-semibold text-foreground">11. Medical Disclaimer</h2>
               <p className="text-muted-foreground leading-relaxed">
-                TheraLink is <strong>not a medical service</strong> and does not provide therapy, diagnosis, or treatment.
+                Theralink is <strong>not a medical service</strong> and does not provide therapy, diagnosis, or treatment.
               </p>
               <p className="text-muted-foreground leading-relaxed">
                 If you are experiencing a mental health crisis, contact emergency services or a licensed professional.

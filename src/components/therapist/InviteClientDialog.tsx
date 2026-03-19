@@ -46,7 +46,7 @@ export function InviteClientDialog({
         <DialogHeader>
           <DialogTitle>Invite a Client</DialogTitle>
           <DialogDescription>
-            Enter your client's email address. They must have a TheraLink account.
+            Enter your client's email address. They must have a Theralink account.
           </DialogDescription>
         </DialogHeader>
         <div className="space-y-4 py-4">

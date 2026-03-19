@@ -145,7 +145,7 @@ export default function TherapistProfilePage() {
           <div className="flex items-center gap-4">
             <Link to="/dashboard" className="flex items-center gap-2">
               <TheralinkLogo size="lg" />
-              <span className="text-base font-bold text-foreground">TheraLink</span>
+              <span className="text-base font-bold text-foreground">Theralink</span>
             </Link>
           </div>
           <Button variant="ghost" size="sm" onClick={() => navigate('/therapists')}>

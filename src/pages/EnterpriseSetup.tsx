@@ -558,7 +558,7 @@ export default function EnterpriseSetup() {
                     >
                       <Button variant="hero" className="w-full">
                         <Mail className="h-4 w-4 mr-2" />
-                        Contact TheraLink Team
+                        Contact Theralink Team
                       </Button>
                     </a>
                     <p className="text-sm text-muted-foreground text-center">

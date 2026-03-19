@@ -17,4 +17,4 @@ User-agent: *
 Allow: /
 
 # Sitemap location
-Sitemap: https://theralinkapp.lovable.app/sitemap.xml
+Sitemap: https://theralinkapp.me/sitemap.xml
