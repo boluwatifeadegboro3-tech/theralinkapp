@@ -1,26 +1,39 @@
 
-## Dashboard Hero — Left-align greeting + add daily motivation
+## Fix: Left-align hero greeting and Daily Inspiration
 
-### What to change
+### What the screenshot shows
+The "Good evening" heading, subtitle, Daily Inspiration card, and check-in card are all visually centered in the hero arch rather than left-aligned. At 393px mobile, `mx-auto` on the inner container combined with centered flex/block defaults causes this.
 
-`src/pages/Dashboard.tsx` only.
-
-**Two targeted edits inside the hero arch section:**
-
-1. **Left-align the greeting** — the `<div className="mt-1 mb-6">` block is already left-aligned by default, but the text looks centered because the container has no explicit `text-left`. Confirm it renders flush-left with `text-left` class and remove any centering.
-
-2. **Insert daily motivation after the subtitle** — import `DailyQuote` and render it between the subtitle line and the primary action card. Strip it of its Card wrapper chrome (the label "Daily Inspiration" + Sparkles icon feels noisy here) by passing it inline, OR just drop the `<DailyQuote />` component as-is directly below `<p>{getSubtitle()}</p>` and let it sit before the check-in card.
-
-### Exact structure inside the hero arch after the change:
-
+### Root cause
+Line 217 in `src/pages/Dashboard.tsx`:
+```tsx
+<div className="container mx-auto max-w-lg">
 ```
-Good evening, Sam          ← text-left, bold
-Consistency builds...      ← text-left, muted subtitle
+`mx-auto` is centering the inner container. On mobile where the viewport is ~393px and max-lg is 512px, there's no centering effect on the container itself — but nested elements (especially the `DailyQuote` Card which has `flex items-start`) are being affected by the outer arch's implicit centering.
 
-[Daily motivation quote]   ← DailyQuote component, no top card chrome needed
+The real issue is simpler: the arch div on line 212–214 has no `text-left` and the inner container wrapping is adding visual mid-screen weight. The fix is:
+1. Add `text-left` to the outer arch div
+2. Ensure the inner container wrapper is `w-full` not centering on mobile
+3. The `DailyQuote` card stretches full-width already — just needs the container to stop centering
 
-[Today's check-in card]    ← primary action (unchanged)
+### Changes — `src/pages/Dashboard.tsx` only
+
+**Line 212–215**: Add `text-left` to the outer arch div:
+```tsx
+<div
+  className="relative w-full bg-primary/8 pt-8 pb-12 px-5 mb-0 text-left"
+  style={{ borderRadius: '0 0 50% 50% / 0 0 40% 40%' }}
+>
 ```
 
-### Files to change
-- `src/pages/Dashboard.tsx` — add `text-left` to greeting div, import `DailyQuote`, render it between subtitle and the primary card (lines ~226–234)
+**Line 217**: Remove `mx-auto` from the inner container so it fills left-to-right on mobile:
+```tsx
+<div className="w-full max-w-lg">
+```
+
+**Line 227**: The greeting div already has `text-left` — keep it, but also add `w-full`:
+```tsx
+<div className="mt-1 mb-4 text-left w-full">
+```
+
+That's all. Three small class changes, one file, restores left-alignment throughout the hero.
