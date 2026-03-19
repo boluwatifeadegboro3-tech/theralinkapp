@@ -210,7 +210,7 @@ export default function PrivacyPolicy() {
             <section className="space-y-3">
               <h2 className="text-xl font-semibold text-foreground">10. Children's Privacy</h2>
               <p className="text-muted-foreground leading-relaxed">
-                TheraLink is not intended for users under 18 years of age. We do not knowingly collect 
+                Theralink is not intended for users under 18 years of age. We do not knowingly collect 
                 data from minors.
               </p>
             </section>
