@@ -41,12 +41,12 @@ export function EmergencyRegulationButton() {
           'text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
           isCollapsed
             ? 'p-3 bg-primary/90 shadow-md'
-            : 'px-5 py-4 bg-primary shadow-lg hover:shadow-xl hover:scale-105',
+            : 'px-4 py-2.5 bg-primary shadow-lg hover:shadow-xl hover:scale-105',
           isPulsing && !isCollapsed ? 'animate-pulse-gentle' : '',
         ].join(' ')}
         aria-label="I'm spiraling - talk to Thera"
       >
-        <Heart className="h-5 w-5 shrink-0" />
+        <img src={theralinkLogo} alt="" className="h-5 w-auto shrink-0 brightness-0 invert" aria-hidden="true" />
         <span
           className={[
             'text-sm font-semibold overflow-hidden whitespace-nowrap transition-all duration-300',
