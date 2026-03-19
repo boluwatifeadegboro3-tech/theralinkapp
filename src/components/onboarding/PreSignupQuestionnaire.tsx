@@ -1,11 +1,11 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, ArrowLeft, SkipForward, Shield, AlertTriangle, PhoneCall } from 'lucide-react';
+import { ArrowRight, ArrowLeft, SkipForward } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { useAnalytics } from '@/hooks/useAnalytics';
-import { QUESTIONNAIRE_QUESTIONS, SIGNUP_CRISIS_KEYWORDS } from '@/config/questionnaireConfig';
+import { QUESTIONNAIRE_QUESTIONS } from '@/config/questionnaireConfig';
 
 interface QuestionnaireResponses {
   intentReasons: string[];
@@ -20,16 +20,9 @@ interface PreSignupQuestionnaireProps {
   onGetHelp: () => void;
 }
 
-/** Returns true if the text matches any crisis keyword */
-function hasCrisisContent(text: string): boolean {
-  const lower = text.toLowerCase();
-  return SIGNUP_CRISIS_KEYWORDS.some((kw) => lower.includes(kw));
-}
-
-export function PreSignupQuestionnaire({ onComplete, onGetHelp }: PreSignupQuestionnaireProps) {
+export function PreSignupQuestionnaire({ onComplete }: PreSignupQuestionnaireProps) {
   const [currentStep, setCurrentStep] = useState(0);
   const [showCustomInput, setShowCustomInput] = useState<Record<string, boolean>>({});
-  const [showCrisisBanner, setShowCrisisBanner] = useState(false);
   const [responses, setResponses] = useState<QuestionnaireResponses>({
     intentReasons: [],
     supportGoals: [],
@@ -44,22 +37,9 @@ export function PreSignupQuestionnaire({ onComplete, onGetHelp }: PreSignupQuest
   const isLastQuestion = currentStep === QUESTIONS.length - 1;
   const progress = ((currentStep + 1) / QUESTIONS.length) * 100;
 
-  // Track questionnaire started on mount
   useEffect(() => {
     track({ eventName: 'questionnaire_started', eventData: { total_questions: QUESTIONS.length } });
   }, []);
-
-  // Re-evaluate crisis banner whenever intent selections change
-  useEffect(() => {
-    if (currentStep === 0) {
-      const hasCrisisOption = (responses.intentReasons || []).some((val) => {
-        const opt = QUESTIONS[0].options?.find((o) => o.value === val);
-        return opt?.isCrisisSignal === true;
-      });
-      const hasCrisisText = hasCrisisContent(responses.customResponses['intent'] || '');
-      setShowCrisisBanner(hasCrisisOption || hasCrisisText);
-    }
-  }, [responses.intentReasons, responses.customResponses, currentStep]);
 
   const getResponseKey = (id: string): keyof QuestionnaireResponses => {
     const map: Record<string, keyof QuestionnaireResponses> = {
@@ -144,12 +124,11 @@ export function PreSignupQuestionnaire({ onComplete, onGetHelp }: PreSignupQuest
   return (
     <div className="min-h-screen bg-background flex flex-col">
       {/* Header */}
-      <div className="p-4 flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <TheralinkLogo size="sm" />
-          <span className="text-lg font-semibold text-foreground">Tell us about yourself</span>
+      <div className="p-6 flex items-center justify-between">
+        <div className="flex-1 flex justify-center">
+          <TheralinkLogo size="xl" />
         </div>
-        <Button variant="ghost" size="sm" onClick={handleSkip} className="text-muted-foreground">
+        <Button variant="ghost" size="sm" onClick={handleSkip} className="text-muted-foreground absolute right-4">
           <SkipForward className="h-4 w-4 mr-1" />
           Skip
         </Button>
@@ -250,39 +229,6 @@ export function PreSignupQuestionnaire({ onComplete, onGetHelp }: PreSignupQuest
 
       {/* Navigation */}
       <div className="p-6 border-t border-border bg-card/50 backdrop-blur-sm space-y-4">
-        {/* Crisis banner — shown when high-risk signal detected on Q1 */}
-        <AnimatePresence>
-          {currentStep === 0 && showCrisisBanner && (
-            <motion.div
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 8 }}
-              className="max-w-md mx-auto p-4 bg-destructive/10 border border-destructive/50 rounded-xl"
-            >
-              <div className="flex items-start gap-3">
-                <AlertTriangle className="h-5 w-5 text-destructive shrink-0 mt-0.5" />
-                <div className="flex-1">
-                  <p className="text-sm font-semibold text-destructive mb-1">
-                    It sounds like you may need immediate support
-                  </p>
-                  <p className="text-xs text-destructive/80 mb-3">
-                    TheraLink is not designed for crisis situations. If you're feeling unsafe or out of control, please reach out for professional help right now.
-                  </p>
-                  <Button
-                    size="sm"
-                    variant="destructive"
-                    onClick={onGetHelp}
-                    className="gap-2"
-                  >
-                    <PhoneCall className="h-3.5 w-3.5" />
-                    Get Help Now
-                  </Button>
-                </div>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-
         <div className="max-w-md mx-auto flex gap-6">
           {currentStep > 0 && (
             <Button variant="outline" onClick={handleBack} className="flex-shrink-0 px-5">
@@ -299,22 +245,6 @@ export function PreSignupQuestionnaire({ onComplete, onGetHelp }: PreSignupQuest
             <ArrowRight className="h-4 w-4" />
           </Button>
         </div>
-
-        {/* Persistent safety note — only on first question when crisis banner NOT shown */}
-        {currentStep === 0 && !showCrisisBanner && (
-          <div className="max-w-md mx-auto p-3 bg-muted/50 rounded-lg">
-            <div className="flex items-start gap-2">
-              <Shield className="h-4 w-4 text-muted-foreground shrink-0 mt-0.5" />
-              <p className="text-xs text-muted-foreground">
-                TheraLink isn't designed for crisis support. If you're feeling unsafe right now,{' '}
-                <button onClick={onGetHelp} className="text-primary underline hover:no-underline">
-                  get immediate help
-                </button>
-                .
-              </p>
-            </div>
-          </div>
-        )}
       </div>
     </div>
   );
