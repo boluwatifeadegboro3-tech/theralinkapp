@@ -305,7 +305,8 @@ export default function Dashboard() {
           </div>
         )}
 
-        {isPremium && activeTrackInfo && !hasRiskFlag && (
+        {/* ContinueTrackCard — only shown when TodayFocusCard is NOT already routing to the track */}
+        {isPremium && activeTrackInfo && !hasRiskFlag && !(todayCheckedIn && lastMood !== null && lastMood > 4 && lastStress !== null && lastStress < 7) && (
           <div className="mb-6">
             <ContinueTrackCard {...activeTrackInfo} />
           </div>
