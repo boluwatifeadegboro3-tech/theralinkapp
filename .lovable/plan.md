@@ -1,47 +1,115 @@
 
-## Current issues with the "I'm Spiraling" button
+## Summary of All Changes
 
-1. **Overlap / position clutter** — At `bottom-36` (9rem = 144px) it sits above the MobileBottomNav (64px) but can partially overlap TheraMoment toasts (`bottom-24`) and GetHelpButton (`bottom-24`). On the current 390×539 viewport this is visually crowded.
-
-2. **Always-on pulse animation** — `animate-pulse-gentle` runs constantly at 3s intervals. On a calm dashboard this draws too much anxious attention. A wellness app should feel grounding, not alarming.
-
-3. **Full label always visible** — "I'm Spiraling" is 12+ characters as a pill. On a mobile viewport the button is wide and sits over content. When users scroll down, it competes with other content.
-
-4. **No scroll-aware collapse** — The button never hides or shrinks while scrolling, unlike MobileBottomNav which auto-hides on scroll down.
-
-5. **Icon + text always both visible** — There's no compact mode; the button is the same size whether users are above or below the fold.
+There are 4 distinct areas to address:
 
 ---
 
-## Plan
+### 1 — Get Started: Replace with Welcome Popup → Feature Explorer
 
-### 1. Scroll-aware collapse in `EmergencyRegulationButton.tsx`
-- Track scroll position (same pattern as MobileBottomNav)
-- **Scrolling down** → collapse to icon-only pill (`px-3 py-3`, Heart icon only, screen-reader label remains)
-- **Scrolling up / at top** → expand to full `Heart + "I'm Spiraling"` label with smooth width transition using `transition-all duration-300`
-- Always stays visible — never hidden — because this is an emergency button
+**Current behaviour**: `GettingStartedChecklist` auto-slides in after 3s as a drawer. When items are clicked, users go directly to individual routes.
 
-### 2. Replace constant pulse with idle-triggered pulse
-- Remove `animate-pulse-gentle` from the default class
-- Add it back only when the button is in expanded state AND has been idle for 8 seconds (via a `setTimeout` that resets on scroll)
-- This means: when the user is actively scrolling, the button is calm. When the user pauses, it gently calls attention.
+**Requested behaviour**:
+- On first visit, show a **welcome popup/modal** (not the bottom drawer).
+- The popup has a CTA "Explore Features" that navigates to `/guide` (AppGuide page).
+- The floating "Get Started" pill (collapsed state) also navigates to `/guide` when clicked — not opens the drawer.
+- The checklist drawer is removed (the `/guide` page IS the checklist/explorer).
 
-### 3. Tighten position to avoid overlap with other floating elements
-- Change mobile position from `bottom-36` → `bottom-[5.5rem]` (88px — just above the 64px nav bar + a small gap)
-- This frees up the space that TheraMoment toasts and future elements need
-- Desktop: keep `md:bottom-6 md:right-6` (tightened from `md:bottom-24`)
-
-### 4. Softer visual weight when collapsed
-- Collapsed: `bg-primary/90` (slightly translucent), icon-only, no shadow-xl
-- Expanded: `bg-primary`, full shadow-lg, text visible
-- This makes the button feel embedded in the UI rather than alarming while still being immediately tappable
+**Changes**:
+- **`GettingStartedChecklist.tsx`**: Replace drawer with a centred welcome modal that auto-shows after 2s. It says "Welcome to Theralink 👋" with a short blurb and a single "Explore Features →" button that goes to `/guide`. Dismissable with X. Stored in localStorage so it shows once.
+- The floating pill (if dismissed the modal but not "explored") still shows and navigates to `/guide` on click.
 
 ---
 
-## Files to change
+### 2 — AppGuide `/guide` page: Rename + Add All Features
+
+**Current**: Title is "I'm Feeling..." and content is feeling-based pathways + basic feature cards.
+
+**Requested**: 
+- Rename the section from "What do you need right now?" / "I'm Feeling..." to something like **"Explore Theralink"** or **"Everything Available to You"** — making it clear this is a feature discovery page.
+- Add ALL app features as clickable cards:
+  - Daily Check-In → `/check-in`
+  - AI Support Chat (Thera) → `/support-chat`
+  - Skill Library → `/skill-library`
+  - Guided Tracks → `/tracks`
+  - Peer Circles → `/circles`
+  - Emergency Calm → `/emergency-calm`
+  - Journal → `/journal`
+  - My Progress → `/activity`
+  - Reflections → `/reflections`
+  - Find a Therapist → `/therapists`
+  - Stability Sprint → `/stability-sprint`
+  - Get Help Resources → `/get-help`
+  - Feeling Pathways (keep but rename section to "Not sure where to start? Go by how you feel")
+- Each card shows: icon, title, 1-line description, and navigates on click — all working.
+
+---
+
+### 3 — Fix AppTour freeze (third image)
+
+**Issue**: The tour tooltip appears but the page freezes/becomes unresponsive. Looking at `AppTour.tsx`, the overlay uses `pointerEvents: 'auto'` on the whole fixed overlay, which **blocks all scroll and interaction on the page** — including the dashboard's own scroll container. The clipPath cutout only visually shows the element but the pointer event blocking covers everything.
+
+**Fix**:
+- Change the overlay backdrop `div` to `pointer-events: none` on the outer wrapper.
+- Keep `pointer-events: auto` only on the backdrop click target (which closes the tour) and the tooltip itself.
+- Or simpler: convert the tour from a page-blocking spotlight overlay to a **lightweight modal-style popup** that appears at the bottom/centre without freezing the page. Since the tour is already cancellable with X/Skip, simplifying it to a non-blocking card overlay resolves the freeze.
+
+The safest fix: set `pointer-events: none` on the outer `motion.div` wrapper, and only apply `pointer-events: auto` to the tooltip card itself. The semi-transparent backdrop stays visual-only. Clicking anywhere (including outside the tooltip) should NOT be blocked.
+
+---
+
+### 4 — Therapist Console: Major Feature Upgrade
+
+The 10 requested features map to the existing console structure plus several new tabs. Here's the mapping plan:
+
+**Existing tabs to keep/enhance**:
+- `Clients` → already exists, keep
+- `Assignments` → maps to Feature 7 (Therapist-Assigned Exercises), keep + improve label
+- `Session Prep` → maps to Feature 6, keep + enhance with the snapshot layout (key triggers, emotional spikes, suggested discussion points)
+- `Moderation`, `Verification`, `Subscription` → keep as-is
+
+**New tabs to add**:
+- **Insight Dashboard** (Feature 5) → New tab `insights` — shows emotional trend graphs (using recharts), trigger frequency, regulation tool usage per client. Uses existing `get_client_checkins_for_therapist` RPC.
+- **Workspace** (Feature 10) → New tab `workspace` — private session notes, treatment goals, therapy milestones, client progress observations. Uses existing `SessionNotesEditor`/`SessionNotesHistory`.
+- **Crisis Alerts** (Feature 9) → Already partially exists via `risk_flags`. Add a dedicated `crisis` section within the Clients tab (high-risk clients at the top) and surface it in the stats grid. The `RiskFlagClientCard` already exists for this.
+
+**Features 1–4 and 8 (client-side features)**: These are features the CLIENT uses (emotional check-in, spiral tracking, regulation toolkit, journal, pattern engine). They already exist in the app as:
+- Feature 1 → `/check-in` (existing)
+- Feature 2 → Spiral sessions (existing)
+- Feature 3 → `/emergency-calm` + `/skill-library` (existing)
+- Feature 4 → `/journal` + `/reflections` (existing)
+- Feature 8 → `My Progress` / Activity page (existing)
+
+The therapist console already SHOWS the output of these (check-in data, mood trends, risk flags). So for the therapist side, what's new is:
+
+**Therapist Console Tab Changes**:
+
+| New Tab | Content |
+|---|---|
+| **Insight Dashboard** | Per-client mood trend charts + trigger frequency (recharts), weekly summaries |
+| **Workspace** | Private session notes (SessionNotesEditor) + treatment goals + therapy milestones per client |
+
+**Improved existing tabs**:
+- **Session Prep** — Add "Session Snapshot" cards: weekly emotional overview, key triggers, major spikes, regulation attempts, reflection highlights, suggested discussion points (the AI can generate these)
+- **Assignments** — Relabel to "Exercises & Assignments", add exercise scheduling, client response review
+
+**Updated tab list**:
+```
+Clients | Exercises | Insight Dashboard | Session Prep | Workspace | Moderation | Verification | Subscription
+```
+
+**New components to create**:
+- `TherapistInsightDashboard.tsx` — recharts mood trend per client, trigger frequency bar chart, regulation tool usage
+- `TherapistWorkspace.tsx` — wraps SessionNotesEditor + SessionNotesHistory + a simple treatment goals tracker (goals stored in `therapist_clients.settings` JSONB, no new table needed)
+
+### Files Changed
 
 | File | Change |
 |---|---|
-| `src/components/emergency/EmergencyRegulationButton.tsx` | Scroll-aware collapse, idle pulse, new position, softer collapsed style |
-
-One file only. No DB changes needed.
+| `src/components/onboarding/GettingStartedChecklist.tsx` | Replace drawer with welcome modal → navigate to /guide |
+| `src/pages/AppGuide.tsx` | Rename sections, add all feature cards |
+| `src/components/onboarding/AppTour.tsx` | Fix pointer-events freeze |
+| `src/pages/Therapist.tsx` | Add new tabs: Insight Dashboard + Workspace |
+| `src/components/therapist/TherapistInsightDashboard.tsx` | New: per-client charts + summaries |
+| `src/components/therapist/TherapistWorkspace.tsx` | New: session notes + treatment goals |
+| `src/components/therapist/index.ts` | Export new components |
