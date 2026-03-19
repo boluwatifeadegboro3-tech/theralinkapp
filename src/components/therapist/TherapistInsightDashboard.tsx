@@ -10,11 +10,30 @@ import {
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
   BarChart, Bar, Legend
 } from 'recharts';
-import { TrendingUp, AlertTriangle, Activity, Brain, Calendar, Download, Loader2 } from 'lucide-react';
+import { TrendingUp, AlertTriangle, Activity, Brain, Calendar, Download, Loader2, Wrench, Clock } from 'lucide-react';
 import { format, subDays } from 'date-fns';
 import { useToast } from '@/hooks/use-toast';
 import { exportClientProgressPDF } from '@/lib/exportClientProgressPDF';
 import type { Client } from './types';
+
+const TOOL_LABELS: Record<string, string> = {
+  tipp_skill: 'TIPP Skill',
+  urge_surfing: 'Urge Surfing',
+  focus_block: 'Focus Block',
+  change_readiness: 'Change Readiness',
+  social_confidence: 'Social Confidence',
+  thought_challenge: 'Thought Challenger',
+  worry_time: 'Worry Time',
+  exposure_ladder: 'Exposure Ladder',
+  burnout_diagnostic: 'Burnout Diagnostic',
+  energy_audit: 'Energy Audit',
+  behavioral_activation: 'Behavioral Activation',
+  rumination_timer: 'Rumination Timer',
+  worry_tree: 'Worry Tree',
+  boundary_builder: 'Boundary Builder',
+  communication_templates: 'Communication Templates',
+  inner_critic: 'Inner Critic Translator',
+};
 
 interface CheckIn {
   id: string;

@@ -51,13 +51,33 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
   const [sessionType, setSessionType] = useState('follow-up');
   const [sessionDate, setSessionDate] = useState<Date>(new Date());
   const [datePickerOpen, setDatePickerOpen] = useState(false);
+  const [noteMode, setNoteMode] = useState<'free' | 'soap'>('free');
   const [noteContent, setNoteContent] = useState('');
+  // SOAP fields
+  const [soapS, setSoapS] = useState('');
+  const [soapO, setSoapO] = useState('');
+  const [soapA, setSoapA] = useState('');
+  const [soapP, setSoapP] = useState('');
   const [themes, setThemes] = useState<string[]>([]);
   const [actionItems, setActionItems] = useState<string[]>([]);
   const [newActionItem, setNewActionItem] = useState('');
   const [nextFocus, setNextFocus] = useState('');
   const [saving, setSaving] = useState(false);
   const [drafting, setDrafting] = useState(false);
+
+  const buildNoteContent = () => {
+    if (noteMode === 'free') return noteContent;
+    const parts: string[] = [];
+    if (soapS.trim()) parts.push(`S (Subjective):\n${soapS.trim()}`);
+    if (soapO.trim()) parts.push(`O (Objective):\n${soapO.trim()}`);
+    if (soapA.trim()) parts.push(`A (Assessment):\n${soapA.trim()}`);
+    if (soapP.trim()) parts.push(`P (Plan):\n${soapP.trim()}`);
+    return parts.join('\n\n');
+  };
+
+  const hasContent = noteMode === 'free'
+    ? noteContent.trim().length > 0
+    : [soapS, soapO, soapA, soapP].some(f => f.trim().length > 0);
 
   const toggleTheme = (theme: string) => {
     setThemes(prev =>
