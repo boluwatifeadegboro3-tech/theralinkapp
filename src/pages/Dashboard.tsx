@@ -4,7 +4,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/lib/auth';
 import { useSubscription } from '@/hooks/useSubscription';
-import { useDashboardData, calculateTodayCheckedIn, calculateLastCheckInDaysAgo, calculateWeeklyModuleStats } from '@/hooks/useDashboardData';
+import { useDashboardData, calculateTodayCheckedIn, calculateLastCheckInDaysAgo } from '@/hooks/useDashboardData';
 import { useUserContext } from '@/hooks/useUserContext';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
@@ -23,17 +23,11 @@ import {
   FirstVisitWalkthrough,
   SpiralHistoryCard,
   WelcomeBackModal,
-  WeeklyProgressSummary,
-  FocusAreas,
-  TrendChart,
   DailyWellnessGoals,
   TodaysPractice,
 } from '@/components/dashboard';
 import { AppTour } from '@/components/onboarding/AppTour';
 import { GettingStartedChecklist } from '@/components/onboarding/GettingStartedChecklist';
-import { DailyCheckInCard } from '@/components/dashboard/DailyCheckInCard';
-
-import { AssessmentCard } from '@/components/assessments';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { EmergencyRegulationButton } from '@/components/emergency';
 import { SpiralSessionModal } from '@/components/emergency/spiral-v2/SpiralSessionModal';
@@ -47,10 +41,8 @@ import { WeeklyCheckinPrompt } from '@/components/outcomes';
 
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { ChevronDown, ChevronUp, Wind, LineChart } from 'lucide-react';
+import { Wind, LineChart, ChevronRight } from 'lucide-react';
 
-// Key for storing whether user has expanded the insights section before
-const INSIGHTS_KEY = 'dashboard-insights-expanded';
 
 export default function Dashboard() {
   usePageMeta(PAGE_META.dashboard);
@@ -62,17 +54,6 @@ export default function Dashboard() {
   const { trigger: triggerThera } = useTheraMoment();
   const [spiralOpen, setSpiralOpen] = useState(false);
 
-  // Progressive disclosure: insights compartment
-  const [insightsExpanded, setInsightsExpanded] = useState(() => {
-    return localStorage.getItem(INSIGHTS_KEY) === 'true';
-  });
-
-  const toggleInsights = () => {
-    const next = !insightsExpanded;
-    setInsightsExpanded(next);
-    localStorage.setItem(INSIGHTS_KEY, String(next));
-  };
-  
   // Use batched dashboard data with React Query caching
   const { data: dashboardData, isLoading: dataLoading } = useDashboardData();
   
@@ -88,10 +69,8 @@ export default function Dashboard() {
   const activeTrackProgress = dashboardData?.activeTrackProgress || null;
   const hasRiskFlag = dashboardData?.hasRiskFlag || false;
   
-  // Calculate derived state
   const todayCheckedIn = useMemo(() => calculateTodayCheckedIn(checkIns), [checkIns]);
   const lastCheckInDaysAgo = useMemo(() => calculateLastCheckInDaysAgo(checkIns, todayCheckedIn), [checkIns, todayCheckedIn]);
-  const weeklyStats = useMemo(() => calculateWeeklyModuleStats(completions), [completions]);
 
   useEffect(() => {
     if (!authLoading && !user) {
@@ -271,58 +250,23 @@ export default function Dashboard() {
         {/* Welcome Back Modal */}
         <WelcomeBackModal lastCheckInDaysAgo={lastCheckInDaysAgo} todayCheckedIn={todayCheckedIn} />
 
-        {/* ── INSIGHTS COMPARTMENT ──────────────────────────────────────── */}
-        <div className="mb-4">
-          <button
-            onClick={toggleInsights}
-            className="w-full flex items-center justify-center gap-2 py-2 text-xs text-muted-foreground hover:text-foreground transition-colors"
-            aria-expanded={insightsExpanded}
-          >
-            <span className="flex-1 h-px bg-border/50" />
-            <span className="flex items-center gap-1.5 font-medium">
-              <LineChart className="h-3.5 w-3.5" />
-              {insightsExpanded ? 'Hide insights' : 'Insights & Assessments'}
-              {insightsExpanded
-                ? <ChevronUp className="h-3.5 w-3.5" />
-                : <ChevronDown className="h-3.5 w-3.5" />
-              }
-            </span>
-            <span className="flex-1 h-px bg-border/50" />
-          </button>
-
-          {insightsExpanded && (
-            <div className="mt-4 space-y-4">
-
-              {/* 1. Your week at a glance */}
-              {!showSkeletons && (
-                <WeeklyProgressSummary
-                  checkIns={checkIns}
-                  previousWeekCheckIns={previousWeekCheckIns}
-                  modulesCompletedThisWeek={weeklyStats.thisWeek}
-                  modulesCompletedLastWeek={weeklyStats.lastWeek}
-                />
-              )}
-
-              {/* 2. Your focus areas */}
-              <FocusAreas userContext={userContext} />
-
-              {/* 3. Daily check-in card */}
-              <DailyCheckInCard todayCheckedIn={todayCheckedIn} hasRiskFlag={hasRiskFlag} />
-
-              {/* 4. 7-day trend */}
-              {!showSkeletons && (
-                <TrendChart
-                  checkIns={checkIns}
-                  previousWeekCheckIns={previousWeekCheckIns}
-                />
-              )}
-
-              {/* 5. Clinical assessment */}
-              <AssessmentCard />
-
+        {/* ── VIEW PROGRESS LINK ────────────────────────────────────────── */}
+        <Card className="border-border/50 bg-muted/30 mb-4">
+          <CardContent className="p-4 flex items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <LineChart className="h-5 w-5 text-primary shrink-0" />
+              <div>
+                <p className="font-semibold text-sm text-foreground">Insights &amp; Progress</p>
+                <p className="text-xs text-muted-foreground">Trends, assessments, goals &amp; more.</p>
+              </div>
             </div>
-          )}
-        </div>
+            <Button size="sm" variant="outline" asChild>
+              <Link to="/progress" className="flex items-center gap-1">
+                View <ChevronRight className="h-3.5 w-3.5" />
+              </Link>
+            </Button>
+          </CardContent>
+        </Card>
       </main>
 
       <FirstVisitWalkthrough />
