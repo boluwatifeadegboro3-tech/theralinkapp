@@ -25,7 +25,8 @@
     "console": "Console",
     "applyTherapist": "Postuler comme Thérapeute",
     "growth": "Mon Progrès",
-    "reflections": "Réflexions"
+    "reflections": "Réflexions",
+    "progress": "Progrès"
   },
   "myTherapist": {
     "title": "Mon Thérapeute",
