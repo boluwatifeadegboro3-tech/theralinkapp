@@ -341,7 +341,7 @@ export default function Dashboard() {
         <InlinePWANudge />
 
         {/* ── PROGRESSIVE DISCLOSURE ─────────────────────────────────── */}
-        <div className="mb-6">
+        <div className="mb-4">
           <button
             onClick={toggleProgress}
             className="w-full flex items-center justify-between px-4 py-3 rounded-xl border border-border bg-card hover:bg-muted/50 transition-colors text-sm font-medium text-foreground"
@@ -359,6 +359,9 @@ export default function Dashboard() {
 
           {progressExpanded && (
             <div className="mt-4 space-y-6">
+              {/* Rotating promotional banner — inside accordion to reduce above-fold noise */}
+              <RotatingPromoBanner isPremium={isPremium} />
+
               {/* Daily personalized quote */}
               <DailyQuote />
 
