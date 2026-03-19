@@ -11,6 +11,7 @@ import { PAGE_META } from '@/config/pageMeta';
 import { calculateStreakWithShield } from '@/lib/streakShield';
 import { getStreakMilestone } from '@/lib/streakUtils';
 import { useTheraMoment } from '@/components/feedback/TheraMoment';
+import { DailyQuote } from '@/components/dashboard/DailyQuote';
 
 import {
   DashboardHeader,
