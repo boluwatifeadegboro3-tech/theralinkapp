@@ -11,7 +11,7 @@ const LAST_UPDATED = 'February 12, 2026';
 export default function PrivacyPolicy() {
   usePageMeta({
     title: 'Privacy Policy',
-    description: 'Learn how TheraLink collects, uses, and protects your personal data in accordance with UK GDPR and the Data Protection Act 2018.',
+    description: 'Learn how Theralink collects, uses, and protects your personal data in accordance with UK GDPR and the Data Protection Act 2018.',
   });
 
   useEffect(() => {
