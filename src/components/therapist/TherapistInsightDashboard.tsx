@@ -10,11 +10,30 @@ import {
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
   BarChart, Bar, Legend
 } from 'recharts';
-import { TrendingUp, AlertTriangle, Activity, Brain, Calendar, Download, Loader2 } from 'lucide-react';
+import { TrendingUp, AlertTriangle, Activity, Brain, Calendar, Download, Loader2, Wrench, Clock } from 'lucide-react';
 import { format, subDays } from 'date-fns';
 import { useToast } from '@/hooks/use-toast';
 import { exportClientProgressPDF } from '@/lib/exportClientProgressPDF';
 import type { Client } from './types';
+
+const TOOL_LABELS: Record<string, string> = {
+  tipp_skill: 'TIPP Skill',
+  urge_surfing: 'Urge Surfing',
+  focus_block: 'Focus Block',
+  change_readiness: 'Change Readiness',
+  social_confidence: 'Social Confidence',
+  thought_challenge: 'Thought Challenger',
+  worry_time: 'Worry Time',
+  exposure_ladder: 'Exposure Ladder',
+  burnout_diagnostic: 'Burnout Diagnostic',
+  energy_audit: 'Energy Audit',
+  behavioral_activation: 'Behavioral Activation',
+  rumination_timer: 'Rumination Timer',
+  worry_tree: 'Worry Tree',
+  boundary_builder: 'Boundary Builder',
+  communication_templates: 'Communication Templates',
+  inner_critic: 'Inner Critic Translator',
+};
 
 interface CheckIn {
   id: string;
@@ -22,6 +41,12 @@ interface CheckIn {
   stress_int: number;
   created_at: string;
   feeling_tags?: string[] | null;
+}
+
+interface ToolUsageRow {
+  tool_type: string;
+  usage_count: number;
+  last_used: string;
 }
 
 interface InsightDashboardProps {
@@ -34,6 +59,7 @@ export function TherapistInsightDashboard({ activeClients }: InsightDashboardPro
   const { toast } = useToast();
   const [selectedClientId, setSelectedClientId] = useState<string>(activeClients[0]?.client_user_id || '');
   const [checkIns, setCheckIns] = useState<CheckIn[]>([]);
+  const [toolUsage, setToolUsage] = useState<ToolUsageRow[]>([]);
   const [loading, setLoading] = useState(false);
   const [exporting, setExporting] = useState(false);
 
@@ -46,17 +72,24 @@ export function TherapistInsightDashboard({ activeClients }: InsightDashboardPro
 
   useEffect(() => {
     if (!selectedClientId || !user) return;
-    const fetch = async () => {
+    const fetchData = async () => {
       setLoading(true);
-      const { data } = await supabase.rpc('get_client_checkins_for_therapist', {
-        p_therapist_id: user.id,
-        p_client_id: selectedClientId,
-        p_limit: 30,
-      });
-      setCheckIns((data as CheckIn[]) || []);
+      const [checkInsResult, toolUsageResult] = await Promise.all([
+        supabase.rpc('get_client_checkins_for_therapist', {
+          p_therapist_id: user.id,
+          p_client_id: selectedClientId,
+          p_limit: 30,
+        }),
+        supabase.rpc('get_client_tool_usage_for_therapist', {
+          p_therapist_id: user.id,
+          p_client_id: selectedClientId,
+        }),
+      ]);
+      setCheckIns((checkInsResult.data as CheckIn[]) || []);
+      setToolUsage((toolUsageResult.data as ToolUsageRow[]) || []);
       setLoading(false);
     };
-    fetch();
+    fetchData();
   }, [selectedClientId, user]);
 
   const selectedClient = activeClients.find(c => c.client_user_id === selectedClientId);
@@ -297,6 +330,62 @@ export function TherapistInsightDashboard({ activeClients }: InsightDashboardPro
           </CardContent>
         </Card>
       )}
+
+      {/* Tool Engagement */}
+      <Card>
+        <CardHeader className="pb-2">
+          <CardTitle className="text-sm font-semibold flex items-center gap-2">
+            <Wrench className="h-4 w-4 text-primary" />
+            Tool Engagement
+          </CardTitle>
+          <CardDescription className="text-xs">Self-help tools this client has used</CardDescription>
+        </CardHeader>
+        <CardContent>
+          {loading ? (
+            <div className="h-32 flex items-center justify-center">
+              <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-primary" />
+            </div>
+          ) : toolUsage.length === 0 ? (
+            <div className="py-6 text-center text-sm text-muted-foreground">
+              No tool usage recorded yet for this client.
+            </div>
+          ) : (
+            <>
+              <ResponsiveContainer width="100%" height={Math.max(160, toolUsage.length * 36)}>
+                <BarChart
+                  data={toolUsage.map(row => ({
+                    name: TOOL_LABELS[row.tool_type] || row.tool_type.replace(/_/g, ' '),
+                    Sessions: row.usage_count,
+                  }))}
+                  layout="vertical"
+                >
+                  <CartesianGrid strokeDasharray="3 3" className="opacity-30" />
+                  <XAxis type="number" tick={{ fontSize: 11 }} allowDecimals={false} />
+                  <YAxis dataKey="name" type="category" tick={{ fontSize: 11 }} width={120} />
+                  <Tooltip contentStyle={{ fontSize: 12 }} />
+                  <Bar dataKey="Sessions" fill="hsl(var(--primary))" radius={[0, 4, 4, 0]} />
+                </BarChart>
+              </ResponsiveContainer>
+              <div className="mt-3 space-y-1.5">
+                {toolUsage.map(row => (
+                  <div key={row.tool_type} className="flex items-center justify-between text-xs">
+                    <span className="text-muted-foreground">
+                      {TOOL_LABELS[row.tool_type] || row.tool_type.replace(/_/g, ' ')}
+                    </span>
+                    <div className="flex items-center gap-3">
+                      <Badge variant="secondary" className="text-xs">{row.usage_count}×</Badge>
+                      <span className="text-muted-foreground flex items-center gap-1">
+                        <Clock className="h-3 w-3" />
+                        {format(new Date(row.last_used), 'MMM d')}
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
+        </CardContent>
+      </Card>
     </div>
   );
 }

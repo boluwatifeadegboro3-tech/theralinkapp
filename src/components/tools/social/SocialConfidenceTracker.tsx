@@ -1,0 +1,290 @@
+import { useState, useEffect } from 'react';
+import { Users, Plus, CheckCircle2, XCircle, Clock, Trash2, ChevronDown, ChevronUp } from 'lucide-react';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { Badge } from '@/components/ui/badge';
+import { Slider } from '@/components/ui/slider';
+import { supabase } from '@/integrations/supabase/client';
+import { useAuth } from '@/lib/auth';
+import { toast } from 'sonner';
+import { format } from 'date-fns';
+
+type Outcome = 'done' | 'avoided' | 'partial';
+
+interface Challenge {
+  id: string;
+  description: string;
+  difficulty: number;
+  outcome: Outcome | null;
+  reflection: string;
+  created_at: string;
+}
+
+interface EntryData {
+  challenges?: Challenge[];
+  [key: string]: unknown;
+}
+
+const EXAMPLE_CHALLENGES = [
+  'Make eye contact and smile at a stranger',
+  'Ask a question in a group setting',
+  'Start a conversation with a colleague I rarely speak to',
+  'Accept an invitation instead of declining',
+  'Share my opinion in a discussion',
+];
+
+const outcomeConfig: Record<Outcome, { label: string; color: string; icon: React.ComponentType<{ className?: string }> }> = {
+  done: { label: 'Did it', color: 'text-green-600 bg-green-50 border-green-200', icon: CheckCircle2 },
+  partial: { label: 'Partially', color: 'text-yellow-600 bg-yellow-50 border-yellow-200', icon: Clock },
+  avoided: { label: 'Avoided', color: 'text-muted-foreground bg-muted border-border', icon: XCircle },
+};
+
+export function SocialConfidenceTracker() {
+  const { user } = useAuth();
+  const [challenges, setChallenges] = useState<Challenge[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [addingNew, setAddingNew] = useState(false);
+  const [newDesc, setNewDesc] = useState('');
+  const [newDifficulty, setNewDifficulty] = useState(5);
+  const [expandedId, setExpandedId] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    if (!user) return;
+    const load = async () => {
+      setLoading(true);
+      const { data } = await supabase
+        .from('user_tool_entries')
+        .select('id, entry_data, created_at')
+        .eq('user_id', user.id)
+        .eq('tool_type', 'social_confidence')
+        .order('created_at', { ascending: false })
+        .limit(20);
+      if (data) {
+        setChallenges(
+          data.map(row => {
+            const d = row.entry_data as EntryData;
+            return {
+              id: row.id,
+              description: (d?.description as string) || '',
+              difficulty: (d?.difficulty as number) || 5,
+              outcome: (d?.outcome as Outcome | null) || null,
+              reflection: (d?.reflection as string) || '',
+              created_at: row.created_at,
+            };
+          })
+        );
+      }
+      setLoading(false);
+    };
+    load();
+  }, [user]);
+
+  const addChallenge = async () => {
+    if (!newDesc.trim() || !user) return;
+    setSaving(true);
+    const { data, error } = await supabase
+      .from('user_tool_entries')
+      .insert({
+        user_id: user.id,
+        tool_type: 'social_confidence',
+        entry_data: { description: newDesc.trim(), difficulty: newDifficulty, outcome: null, reflection: '' },
+      })
+      .select()
+      .single();
+    if (!error && data) {
+      const d = data.entry_data as EntryData;
+      setChallenges(prev => [{
+        id: data.id,
+        description: (d?.description as string) || '',
+        difficulty: (d?.difficulty as number) || 5,
+        outcome: null,
+        reflection: '',
+        created_at: data.created_at,
+      }, ...prev]);
+      setNewDesc('');
+      setNewDifficulty(5);
+      setAddingNew(false);
+      toast.success('Challenge added');
+    } else {
+      toast.error('Could not save challenge');
+    }
+    setSaving(false);
+  };
+
+  const updateChallenge = async (id: string, patch: Partial<Challenge>) => {
+    if (!user) return;
+    const existing = challenges.find(c => c.id === id);
+    if (!existing) return;
+    const updated = { ...existing, ...patch };
+    await supabase
+      .from('user_tool_entries')
+      .update({
+        entry_data: {
+          description: updated.description,
+          difficulty: updated.difficulty,
+          outcome: updated.outcome,
+          reflection: updated.reflection,
+        },
+      })
+      .eq('id', id);
+    setChallenges(prev => prev.map(c => c.id === id ? { ...c, ...patch } : c));
+  };
+
+  const deleteChallenge = async (id: string) => {
+    await supabase.from('user_tool_entries').delete().eq('id', id);
+    setChallenges(prev => prev.filter(c => c.id !== id));
+    toast.success('Challenge removed');
+  };
+
+  const doneCount = challenges.filter(c => c.outcome === 'done').length;
+
+  return (
+    <Card>
+      <CardHeader>
+        <div className="flex items-center justify-between">
+          <CardTitle className="text-base flex items-center gap-2">
+            <Users className="h-5 w-5 text-primary" />
+            Social Confidence Tracker
+          </CardTitle>
+          {challenges.length > 0 && (
+            <Badge variant="secondary">{doneCount}/{challenges.length} done</Badge>
+          )}
+        </div>
+        <p className="text-sm text-muted-foreground mt-1">
+          Set small social challenges, track your attempts, and build confidence step by step.
+        </p>
+      </CardHeader>
+      <CardContent className="space-y-4">
+        {/* Add new */}
+        {addingNew ? (
+          <div className="border border-border rounded-lg p-4 space-y-3 bg-muted/30">
+            <Input
+              placeholder="Describe your social challenge…"
+              value={newDesc}
+              onChange={e => setNewDesc(e.target.value)}
+              autoFocus
+            />
+            <div className="space-y-1">
+              <div className="flex justify-between text-xs text-muted-foreground">
+                <span>Difficulty: {newDifficulty}/10</span>
+                <span>{newDifficulty <= 3 ? '😌 Low' : newDifficulty <= 6 ? '😐 Medium' : '😰 High'}</span>
+              </div>
+              <Slider value={[newDifficulty]} onValueChange={([v]) => setNewDifficulty(v)} min={1} max={10} step={1} className="py-1" />
+            </div>
+            <div className="flex gap-2">
+              <Button size="sm" onClick={addChallenge} disabled={saving || !newDesc.trim()} className="flex-1">
+                {saving ? 'Saving…' : 'Add challenge'}
+              </Button>
+              <Button size="sm" variant="outline" onClick={() => setAddingNew(false)}>Cancel</Button>
+            </div>
+            {/* Example prompts */}
+            <div className="pt-1">
+              <p className="text-xs text-muted-foreground mb-1.5">Or pick an example:</p>
+              <div className="flex flex-wrap gap-1.5">
+                {EXAMPLE_CHALLENGES.map(ex => (
+                  <button
+                    key={ex}
+                    onClick={() => setNewDesc(ex)}
+                    className="text-xs px-2 py-1 rounded border border-border hover:border-primary/50 hover:bg-accent/50 text-muted-foreground transition-colors"
+                  >
+                    {ex}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        ) : (
+          <Button variant="outline" onClick={() => setAddingNew(true)} className="w-full gap-2">
+            <Plus className="h-4 w-4" /> Add a challenge
+          </Button>
+        )}
+
+        {/* Challenge list */}
+        {loading ? (
+          <div className="text-center py-4 text-muted-foreground text-sm">Loading your challenges…</div>
+        ) : challenges.length === 0 ? (
+          <div className="text-center py-6 text-muted-foreground text-sm">
+            No challenges yet. Add one above to get started.
+          </div>
+        ) : (
+          <div className="space-y-2">
+            {challenges.map(c => {
+              const isExpanded = expandedId === c.id;
+              return (
+                <div key={c.id} className="border border-border rounded-lg overflow-hidden">
+                  <div
+                    className="flex items-center gap-3 p-3 cursor-pointer hover:bg-muted/30 transition-colors"
+                    onClick={() => setExpandedId(isExpanded ? null : c.id)}
+                  >
+                    <div className="flex-1 min-w-0">
+                      <p className="text-sm font-medium truncate">{c.description}</p>
+                      <div className="flex items-center gap-2 mt-0.5">
+                        <span className="text-xs text-muted-foreground">Difficulty {c.difficulty}/10</span>
+                        {c.outcome && (
+                          <span className={`text-xs px-1.5 py-0.5 rounded border ${outcomeConfig[c.outcome].color}`}>
+                            {outcomeConfig[c.outcome].label}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-1 shrink-0">
+                      <span className="text-xs text-muted-foreground">{format(new Date(c.created_at), 'MMM d')}</span>
+                      {isExpanded ? <ChevronUp className="h-4 w-4 text-muted-foreground" /> : <ChevronDown className="h-4 w-4 text-muted-foreground" />}
+                    </div>
+                  </div>
+                  {isExpanded && (
+                    <div className="border-t border-border p-3 space-y-3 bg-muted/20">
+                      {/* Outcome selection */}
+                      <div>
+                        <p className="text-xs font-medium mb-2">How did it go?</p>
+                        <div className="flex gap-2 flex-wrap">
+                          {(Object.keys(outcomeConfig) as Outcome[]).map(o => {
+                            const cfg = outcomeConfig[o];
+                            return (
+                              <button
+                                key={o}
+                                onClick={() => updateChallenge(c.id, { outcome: o })}
+                                className={`flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-full border transition-all ${
+                                  c.outcome === o ? cfg.color + ' font-medium' : 'border-border text-muted-foreground hover:border-primary/40'
+                                }`}
+                              >
+                                <cfg.icon className="h-3.5 w-3.5" />
+                                {cfg.label}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                      {/* Reflection */}
+                      <div>
+                        <p className="text-xs font-medium mb-1">Reflection (optional)</p>
+                        <Textarea
+                          placeholder="What happened? What did you notice?"
+                          value={c.reflection}
+                          onChange={e => updateChallenge(c.id, { reflection: e.target.value })}
+                          rows={2}
+                          className="text-sm resize-none"
+                        />
+                      </div>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => deleteChallenge(c.id)}
+                        className="text-destructive hover:text-destructive gap-1.5 text-xs"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" /> Remove challenge
+                      </Button>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </CardContent>
+    </Card>
+  );
+}

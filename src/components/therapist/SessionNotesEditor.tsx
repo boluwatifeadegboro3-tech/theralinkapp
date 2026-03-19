@@ -51,13 +51,33 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
   const [sessionType, setSessionType] = useState('follow-up');
   const [sessionDate, setSessionDate] = useState<Date>(new Date());
   const [datePickerOpen, setDatePickerOpen] = useState(false);
+  const [noteMode, setNoteMode] = useState<'free' | 'soap'>('free');
   const [noteContent, setNoteContent] = useState('');
+  // SOAP fields
+  const [soapS, setSoapS] = useState('');
+  const [soapO, setSoapO] = useState('');
+  const [soapA, setSoapA] = useState('');
+  const [soapP, setSoapP] = useState('');
   const [themes, setThemes] = useState<string[]>([]);
   const [actionItems, setActionItems] = useState<string[]>([]);
   const [newActionItem, setNewActionItem] = useState('');
   const [nextFocus, setNextFocus] = useState('');
   const [saving, setSaving] = useState(false);
   const [drafting, setDrafting] = useState(false);
+
+  const buildNoteContent = () => {
+    if (noteMode === 'free') return noteContent;
+    const parts: string[] = [];
+    if (soapS.trim()) parts.push(`S (Subjective):\n${soapS.trim()}`);
+    if (soapO.trim()) parts.push(`O (Objective):\n${soapO.trim()}`);
+    if (soapA.trim()) parts.push(`A (Assessment):\n${soapA.trim()}`);
+    if (soapP.trim()) parts.push(`P (Plan):\n${soapP.trim()}`);
+    return parts.join('\n\n');
+  };
+
+  const hasContent = noteMode === 'free'
+    ? noteContent.trim().length > 0
+    : [soapS, soapO, soapA, soapP].some(f => f.trim().length > 0);
 
   const toggleTheme = (theme: string) => {
     setThemes(prev =>
@@ -116,7 +136,8 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
   };
 
   const handleSave = async () => {
-    if (!noteContent.trim()) {
+    const content = buildNoteContent();
+    if (!content.trim()) {
       toast.error(t('sessionNotes.errorEmpty'));
       return;
     }
@@ -130,7 +151,7 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
           client_id: clientId,
           session_type: sessionType,
           session_date: format(sessionDate, 'yyyy-MM-dd'),
-          note_content: noteContent,
+          note_content: content,
           key_themes: themes,
           action_items: actionItems,
           next_session_focus: nextFocus || null,
@@ -140,6 +161,7 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
 
       toast.success(t('sessionNotes.saved'));
       setNoteContent('');
+      setSoapS(''); setSoapO(''); setSoapA(''); setSoapP('');
       setThemes([]);
       setActionItems([]);
       setNextFocus('');
@@ -240,16 +262,59 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
           </div>
         </div>
 
-        {/* Notes */}
-        <div className="space-y-2">
-          <label className="text-sm font-medium">{t('sessionNotes.content')}</label>
-          <Textarea
-            placeholder={t('sessionNotes.notesPlaceholder')}
-            value={noteContent}
-            onChange={(e) => setNoteContent(e.target.value)}
-            rows={6}
-            className="resize-none"
-          />
+        {/* Notes mode toggle */}
+        <div className="space-y-3">
+          <div className="flex items-center justify-between">
+            <label className="text-sm font-medium">{t('sessionNotes.content')}</label>
+            <div className="flex rounded-md border border-border overflow-hidden text-xs">
+              <button
+                onClick={() => setNoteMode('free')}
+                className={`px-3 py-1.5 transition-colors ${noteMode === 'free' ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-muted'}`}
+              >
+                Free text
+              </button>
+              <button
+                onClick={() => setNoteMode('soap')}
+                className={`px-3 py-1.5 transition-colors ${noteMode === 'soap' ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-muted'}`}
+              >
+                SOAP format
+              </button>
+            </div>
+          </div>
+
+          {noteMode === 'free' ? (
+            <Textarea
+              placeholder={t('sessionNotes.notesPlaceholder')}
+              value={noteContent}
+              onChange={(e) => setNoteContent(e.target.value)}
+              rows={6}
+              className="resize-none"
+            />
+          ) : (
+            <div className="space-y-3">
+              {[
+                { key: 'S', label: 'Subjective', hint: "What the client reported — their words, feelings, concerns", value: soapS, setter: setSoapS },
+                { key: 'O', label: 'Objective', hint: "Your clinical observations — affect, behaviour, appearance", value: soapO, setter: setSoapO },
+                { key: 'A', label: 'Assessment', hint: "Your clinical formulation and diagnostic impressions", value: soapA, setter: setSoapA },
+                { key: 'P', label: 'Plan', hint: "Next steps, interventions, homework assigned, referrals", value: soapP, setter: setSoapP },
+              ].map(({ key, label, hint, value, setter }) => (
+                <div key={key} className="space-y-1">
+                  <div className="flex items-center gap-2">
+                    <span className="h-6 w-6 rounded-full bg-primary text-primary-foreground text-xs font-bold flex items-center justify-center shrink-0">{key}</span>
+                    <span className="text-sm font-medium">{label}</span>
+                    <span className="text-xs text-muted-foreground">— {hint}</span>
+                  </div>
+                  <Textarea
+                    placeholder={`${label}…`}
+                    value={value}
+                    onChange={(e) => setter(e.target.value)}
+                    rows={3}
+                    className="resize-none text-sm"
+                  />
+                </div>
+              ))}
+            </div>
+          )}
         </div>
 
         {/* Quick Themes */}
@@ -325,7 +390,7 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
         </div>
 
         {/* Save Button */}
-        <Button onClick={handleSave} disabled={saving} className="w-full">
+        <Button onClick={handleSave} disabled={saving || !hasContent} className="w-full">
           <Save className="h-4 w-4 mr-2" />
           {saving ? t('sessionNotes.saving') : t('sessionNotes.save')}
         </Button>

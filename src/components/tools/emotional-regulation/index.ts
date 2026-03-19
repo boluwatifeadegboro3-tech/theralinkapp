@@ -1,0 +1,1 @@
+export { TIPPSkillTool } from './TIPPSkillTool';

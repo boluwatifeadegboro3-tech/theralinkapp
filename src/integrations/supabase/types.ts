@@ -3813,6 +3813,14 @@ export type Database = {
           resolved: boolean
         }[]
       }
+      get_client_tool_usage_for_therapist: {
+        Args: { p_client_id: string; p_therapist_id: string }
+        Returns: {
+          last_used: string
+          tool_type: string
+          usage_count: number
+        }[]
+      }
       get_dashboard_data: { Args: { p_user_id: string }; Returns: Json }
       get_marketplace_therapists: {
         Args: never
