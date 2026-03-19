@@ -47,7 +47,7 @@ export default function Landing() {
   const problemPoints = [
     'Clients struggle with emotional regulation',
     'Important insights are forgotten between sessions',
-    'Homework isn't always followed through',
+    "Homework isn\u2019t always followed through",
     'Sessions start without context',
     'Therapists lack visibility between appointments',
   ];
