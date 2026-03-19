@@ -262,16 +262,59 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
           </div>
         </div>
 
-        {/* Notes */}
-        <div className="space-y-2">
-          <label className="text-sm font-medium">{t('sessionNotes.content')}</label>
-          <Textarea
-            placeholder={t('sessionNotes.notesPlaceholder')}
-            value={noteContent}
-            onChange={(e) => setNoteContent(e.target.value)}
-            rows={6}
-            className="resize-none"
-          />
+        {/* Notes mode toggle */}
+        <div className="space-y-3">
+          <div className="flex items-center justify-between">
+            <label className="text-sm font-medium">{t('sessionNotes.content')}</label>
+            <div className="flex rounded-md border border-border overflow-hidden text-xs">
+              <button
+                onClick={() => setNoteMode('free')}
+                className={`px-3 py-1.5 transition-colors ${noteMode === 'free' ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-muted'}`}
+              >
+                Free text
+              </button>
+              <button
+                onClick={() => setNoteMode('soap')}
+                className={`px-3 py-1.5 transition-colors ${noteMode === 'soap' ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-muted'}`}
+              >
+                SOAP format
+              </button>
+            </div>
+          </div>
+
+          {noteMode === 'free' ? (
+            <Textarea
+              placeholder={t('sessionNotes.notesPlaceholder')}
+              value={noteContent}
+              onChange={(e) => setNoteContent(e.target.value)}
+              rows={6}
+              className="resize-none"
+            />
+          ) : (
+            <div className="space-y-3">
+              {[
+                { key: 'S', label: 'Subjective', hint: "What the client reported — their words, feelings, concerns", value: soapS, setter: setSoapS },
+                { key: 'O', label: 'Objective', hint: "Your clinical observations — affect, behaviour, appearance", value: soapO, setter: setSoapO },
+                { key: 'A', label: 'Assessment', hint: "Your clinical formulation and diagnostic impressions", value: soapA, setter: setSoapA },
+                { key: 'P', label: 'Plan', hint: "Next steps, interventions, homework assigned, referrals", value: soapP, setter: setSoapP },
+              ].map(({ key, label, hint, value, setter }) => (
+                <div key={key} className="space-y-1">
+                  <div className="flex items-center gap-2">
+                    <span className="h-6 w-6 rounded-full bg-primary text-primary-foreground text-xs font-bold flex items-center justify-center shrink-0">{key}</span>
+                    <span className="text-sm font-medium">{label}</span>
+                    <span className="text-xs text-muted-foreground">— {hint}</span>
+                  </div>
+                  <Textarea
+                    placeholder={`${label}…`}
+                    value={value}
+                    onChange={(e) => setter(e.target.value)}
+                    rows={3}
+                    className="resize-none text-sm"
+                  />
+                </div>
+              ))}
+            </div>
+          )}
         </div>
 
         {/* Quick Themes */}
