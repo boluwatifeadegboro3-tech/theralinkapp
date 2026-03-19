@@ -49,6 +49,7 @@ const Unsubscribe = lazy(() => import("./pages/Unsubscribe"));
 const Terms = lazy(() => import("./pages/Terms"));
 const MyTherapist = lazy(() => import("./pages/MyTherapist"));
 const JournalNewEntry = lazy(() => import("./pages/JournalNewEntry"));
+const Contact = lazy(() => import("./pages/Contact"));
 
 const queryClient = new QueryClient();
 
@@ -119,6 +120,7 @@ const router = createBrowserRouter(
         { path: "/terms", element: <Terms /> },
         { path: "/my-therapist", element: <MyTherapist /> },
         { path: "/journal/new", element: <JournalNewEntry /> },
+        { path: "/contact", element: <Contact /> },
         { path: "*", element: <NotFound /> },
       ],
     },
