@@ -28,9 +28,6 @@ import {
 } from '@/components/dashboard';
 import { AppTour } from '@/components/onboarding/AppTour';
 import { GettingStartedChecklist } from '@/components/onboarding/GettingStartedChecklist';
-import { DailyCheckInCard } from '@/components/dashboard/DailyCheckInCard';
-
-
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { EmergencyRegulationButton } from '@/components/emergency';
 import { SpiralSessionModal } from '@/components/emergency/spiral-v2/SpiralSessionModal';
