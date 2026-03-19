@@ -47,7 +47,7 @@ export function InlinePWANudge() {
       </div>
       <div className="flex-1 min-w-0">
         <p className="text-sm font-semibold text-foreground leading-snug">
-          Add THERALINK to your home screen
+          Install the app on your phone
         </p>
         {ios ? (
           <p className="text-xs text-muted-foreground mt-0.5">
