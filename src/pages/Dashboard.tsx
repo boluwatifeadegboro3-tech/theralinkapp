@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { PageErrorBoundary } from '@/components/PageErrorBoundary';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/lib/auth';
 import { useSubscription } from '@/hooks/useSubscription';
@@ -19,23 +19,14 @@ import {
   RiskFlagWarning,
   ContinueTrackCard,
   generateRecommendations,
-  FavoritesSection,
   UpcomingCircleSession,
-  DashboardInsightsRow,
-  DashboardMainGrid,
   DailyQuote,
   QuickActionHub,
   FirstVisitWalkthrough,
   SpiralHistoryCard,
-  DailyWellnessGoals,
   WelcomeBackModal,
-  WeeklyChallengeCard,
-  MoodGoalTracker,
-  MoodGoalReflection,
 } from '@/components/dashboard';
 import { TodayFocusCard } from '@/components/dashboard/TodayFocusCard';
-import { RotatingPromoBanner } from '@/components/dashboard/RotatingPromoBanner';
-import { StabilitySprintBanner } from '@/components/sprint/StabilitySprintBanner';
 import { AppTour } from '@/components/onboarding/AppTour';
 import { GettingStartedChecklist } from '@/components/onboarding/GettingStartedChecklist';
 
@@ -50,11 +41,10 @@ import { SpiralSessionModal } from '@/components/emergency/spiral-v2/SpiralSessi
 import { TherapistConnectionBanner, TherapistAssignmentsCard } from '@/components/therapist';
 import { TherapistConsoleBanner } from '@/components/dashboard/TherapistConsoleBanner';
 import { TherapistChatWidget, MyTherapistCard } from '@/components/client';
-import { SubscriptionSuccessModal, PremiumGate } from '@/components/subscription';
-import { InstallPrompt, InlinePWANudge } from '@/components/InstallPrompt';
+import { SubscriptionSuccessModal } from '@/components/subscription';
+import { InstallPrompt } from '@/components/InstallPrompt';
 
-import { ChevronDown, ChevronUp } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { ChevronDown, ChevronUp, BarChart2 } from 'lucide-react';
 
 // Key for storing whether user has expanded the progress section before
 const EXPANDED_KEY = 'dashboard-progress-expanded';
@@ -68,13 +58,6 @@ export default function Dashboard() {
   const navigate = useNavigate();
   const { trigger: triggerThera } = useTheraMoment();
   const [spiralOpen, setSpiralOpen] = useState(false);
-  const [reflectionOpen, setReflectionOpen] = useState(false);
-  const [reflectionData, setReflectionData] = useState<{
-    goalTarget: number;
-    avgMood: number | null;
-    goalMet: boolean;
-    weeklyCheckIns: number;
-  } | null>(null);
 
   // Progressive disclosure: expand state — returning users default to expanded
   const [progressExpanded, setProgressExpanded] = useState(() => {
@@ -106,10 +89,6 @@ export default function Dashboard() {
   // Calculate derived state
   const todayCheckedIn = useMemo(() => calculateTodayCheckedIn(checkIns), [checkIns]);
   const lastCheckInDaysAgo = useMemo(() => calculateLastCheckInDaysAgo(checkIns, todayCheckedIn), [checkIns, todayCheckedIn]);
-  const { thisWeek: modulesCompletedThisWeek, lastWeek: modulesCompletedLastWeek } = useMemo(
-    () => calculateWeeklyModuleStats(completions),
-    [completions]
-  );
 
   // Smart visibility: last mood/stress from most recent check-in
   const lastMood = useMemo(() => checkIns[0]?.mood_int ?? null, [checkIns]);
@@ -117,16 +96,6 @@ export default function Dashboard() {
 
   // Smart visibility: spiral sessions in last 14 days (real DB count)
   const hasSpiralRecently = recentSpiralCount > 0;
-
-  // Smart visibility: has done ≥1 check-in this week
-  const hasCheckedInThisWeek = useMemo(() => {
-    const sevenDaysAgo = new Date();
-    sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
-    return checkIns.some(c => new Date(c.created_at) > sevenDaysAgo);
-  }, [checkIns]);
-
-  // Smart visibility: weekly challenge — must have checked in this week AND ≥3 total
-  const showWeeklyChallenge = hasCheckedInThisWeek && checkIns.length >= 3;
 
   useEffect(() => {
     if (!authLoading && !user) {
@@ -190,30 +159,6 @@ export default function Dashboard() {
     };
   }, [activeTrackProgress, tracks, modules, completions]);
 
-  // Calculate recommendations
-  const recommendations = useMemo(() => {
-    if (tracks.length === 0) return [];
-
-    const avgMood = checkIns.length > 0 
-      ? checkIns.reduce((acc, c) => acc + c.mood_int, 0) / checkIns.length 
-      : 5;
-    const avgStress = checkIns.length > 0 
-      ? checkIns.reduce((acc, c) => acc + c.stress_int, 0) / checkIns.length 
-      : 5;
-
-    const completedTracks = userContext.completedTracks.map(name => {
-      const track = tracks.find(t => t.name === name);
-      return track ? { trackId: track.id, trackName: track.name } : null;
-    }).filter(Boolean) as { trackId: string; trackName: string }[];
-
-    return generateRecommendations(avgMood, avgStress, tracks, {
-      recentCheckIns: checkIns,
-      completedTracks,
-      moodTrend: userContext.moodTrend,
-      onboardingGoals: profile?.onboarding_goals || [],
-    });
-  }, [checkIns, tracks, userContext.completedTracks, userContext.moodTrend, profile?.onboarding_goals]);
-
   const handleSignOut = async () => {
     await signOut();
     navigate('/auth');
@@ -228,7 +173,6 @@ export default function Dashboard() {
   }
 
   const { streak: currentStreak, shieldUsed, shieldAvailable } = calculateStreakWithShield(checkIns);
-  const daysUntilShield = getDaysUntilNextShield();
   const milestone = getStreakMilestone(currentStreak);
 
   return (
@@ -275,9 +219,6 @@ export default function Dashboard() {
             ) : null}
           </div>
         </div>
-
-        {/* Stability Sprint - high priority contextual */}
-        <StabilitySprintBanner />
 
         {/* Spiral follow-up check */}
         <SpiralFollowUpHandler onReopenSpiral={() => setSpiralOpen(true)} />
@@ -334,7 +275,6 @@ export default function Dashboard() {
 
         <WeeklyCheckinPrompt />
 
-
         {/* ── PROGRESSIVE DISCLOSURE ─────────────────────────────────── */}
         <div className="mb-4">
           <button
@@ -344,7 +284,7 @@ export default function Dashboard() {
           >
             <span className="flex-1 h-px bg-border/50" />
             <span className="flex items-center gap-1.5 font-medium">
-              {progressExpanded ? 'Show less' : 'Progress & explore'}
+              {progressExpanded ? 'Show less' : 'Explore'}
               {progressExpanded
                 ? <ChevronUp className="h-3.5 w-3.5" />
                 : <ChevronDown className="h-3.5 w-3.5" />
@@ -355,36 +295,8 @@ export default function Dashboard() {
 
           {progressExpanded && (
             <div className="mt-4 space-y-6">
-              {/* Rotating promotional banner — inside accordion to reduce above-fold noise */}
-              <RotatingPromoBanner isPremium={isPremium} />
-
               {/* Daily personalized quote */}
               <DailyQuote />
-
-              {/* Daily Wellness Goals + Mood Goal */}
-              {checkIns.length >= 1 && (
-                <div className="grid md:grid-cols-2 gap-6">
-                  <PremiumGate feature="daily_goals" compact>
-                    <DailyWellnessGoals />
-                  </PremiumGate>
-                  <PremiumGate feature="mood_goals" compact>
-                    <MoodGoalTracker
-                      checkIns={checkIns}
-                      onReflectionNeeded={(data) => {
-                        setReflectionData(data);
-                        setReflectionOpen(true);
-                      }}
-                    />
-                  </PremiumGate>
-                </div>
-              )}
-
-              {/* Weekly Challenge */}
-              {showWeeklyChallenge && (
-                <PremiumGate feature="weekly_challenges" compact>
-                  <WeeklyChallengeCard />
-                </PremiumGate>
-              )}
 
               {/* Secondary engagement grid */}
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -393,32 +305,14 @@ export default function Dashboard() {
                 {isPremium && <UpcomingCircleSession />}
               </div>
 
-              <FavoritesSection />
-
-              <PageErrorBoundary>
-                <DashboardInsightsRow
-                  showSkeletons={showSkeletons}
-                  checkIns={checkIns}
-                  previousWeekCheckIns={previousWeekCheckIns}
-                  modulesCompletedThisWeek={modulesCompletedThisWeek}
-                  modulesCompletedLastWeek={modulesCompletedLastWeek}
-                  userContext={userContext}
-                  isPremium={isPremium}
-                />
-              </PageErrorBoundary>
-
-              <PageErrorBoundary>
-                <DashboardMainGrid
-                  showSkeletons={showSkeletons}
-                  todayCheckedIn={todayCheckedIn}
-                  hasRiskFlag={hasRiskFlag}
-                  checkIns={checkIns}
-                  previousWeekCheckIns={previousWeekCheckIns}
-                  isPremium={isPremium}
-                  recommendations={recommendations}
-                  tracks={tracks}
-                />
-              </PageErrorBoundary>
+              {/* Link to full Progress page */}
+              <Link
+                to="/progress"
+                className="flex items-center justify-center gap-2 w-full py-3 rounded-xl border border-border/60 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/40 transition-colors"
+              >
+                <BarChart2 className="h-4 w-4" />
+                View all trends &amp; progress →
+              </Link>
             </div>
           )}
         </div>
@@ -427,16 +321,6 @@ export default function Dashboard() {
       <FirstVisitWalkthrough />
       <AppTour />
       <GettingStartedChecklist />
-      {reflectionData && (
-        <MoodGoalReflection
-          open={reflectionOpen}
-          onOpenChange={setReflectionOpen}
-          goalTarget={reflectionData.goalTarget}
-          avgMood={reflectionData.avgMood}
-          goalMet={reflectionData.goalMet}
-          weeklyCheckIns={reflectionData.weeklyCheckIns}
-        />
-      )}
       <MobileBottomNav />
       <EmergencyRegulationButton />
       <SpiralSessionModal open={spiralOpen} onOpenChange={setSpiralOpen} />
@@ -445,3 +329,4 @@ export default function Dashboard() {
     </div>
   );
 }
+
