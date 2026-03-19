@@ -258,58 +258,23 @@ export default function Dashboard() {
         {/* Welcome Back Modal */}
         <WelcomeBackModal lastCheckInDaysAgo={lastCheckInDaysAgo} todayCheckedIn={todayCheckedIn} />
 
-        {/* ── INSIGHTS COMPARTMENT ──────────────────────────────────────── */}
-        <div className="mb-4">
-          <button
-            onClick={toggleInsights}
-            className="w-full flex items-center justify-center gap-2 py-2 text-xs text-muted-foreground hover:text-foreground transition-colors"
-            aria-expanded={insightsExpanded}
-          >
-            <span className="flex-1 h-px bg-border/50" />
-            <span className="flex items-center gap-1.5 font-medium">
-              <LineChart className="h-3.5 w-3.5" />
-              {insightsExpanded ? 'Hide insights' : 'Insights & Assessments'}
-              {insightsExpanded
-                ? <ChevronUp className="h-3.5 w-3.5" />
-                : <ChevronDown className="h-3.5 w-3.5" />
-              }
-            </span>
-            <span className="flex-1 h-px bg-border/50" />
-          </button>
-
-          {insightsExpanded && (
-            <div className="mt-4 space-y-4">
-
-              {/* 1. Your week at a glance */}
-              {!showSkeletons && (
-                <WeeklyProgressSummary
-                  checkIns={checkIns}
-                  previousWeekCheckIns={previousWeekCheckIns}
-                  modulesCompletedThisWeek={weeklyStats.thisWeek}
-                  modulesCompletedLastWeek={weeklyStats.lastWeek}
-                />
-              )}
-
-              {/* 2. Your focus areas */}
-              <FocusAreas userContext={userContext} />
-
-              {/* 3. Daily check-in card */}
-              <DailyCheckInCard todayCheckedIn={todayCheckedIn} hasRiskFlag={hasRiskFlag} />
-
-              {/* 4. 7-day trend */}
-              {!showSkeletons && (
-                <TrendChart
-                  checkIns={checkIns}
-                  previousWeekCheckIns={previousWeekCheckIns}
-                />
-              )}
-
-              {/* 5. Clinical assessment */}
-              <AssessmentCard />
-
+        {/* ── VIEW PROGRESS LINK ────────────────────────────────────────── */}
+        <Card className="border-border/50 bg-muted/30 mb-4">
+          <CardContent className="p-4 flex items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <LineChart className="h-5 w-5 text-primary shrink-0" />
+              <div>
+                <p className="font-semibold text-sm text-foreground">Insights &amp; Progress</p>
+                <p className="text-xs text-muted-foreground">Trends, assessments, goals &amp; more.</p>
+              </div>
             </div>
-          )}
-        </div>
+            <Button size="sm" variant="outline" asChild>
+              <Link to="/progress" className="flex items-center gap-1">
+                View <ChevronRight className="h-3.5 w-3.5" />
+              </Link>
+            </Button>
+          </CardContent>
+        </Card>
       </main>
 
       <FirstVisitWalkthrough />
