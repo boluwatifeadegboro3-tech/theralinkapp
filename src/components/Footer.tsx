@@ -31,7 +31,7 @@ export function Footer() {
           </div>
 
           {/* Links */}
-          <div className="flex items-center gap-4 text-sm text-muted-foreground">
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
             <Link to="/become-therapist" className="hover:text-primary transition-colors">
               For Therapists
             </Link>
@@ -43,6 +43,17 @@ export function Footer() {
             <Link to="/privacy-policy" className="hover:text-primary transition-colors">
               Privacy Policy
             </Link>
+            <span className="text-border">|</span>
+            <Link to="/terms" className="hover:text-primary transition-colors">
+              Terms
+            </Link>
+            <span className="text-border">|</span>
+            <a
+              href="mailto:info@theralinkapp.me"
+              className="hover:text-primary transition-colors"
+            >
+              Contact
+            </a>
             <span className="text-border">|</span>
             <span>© {new Date().getFullYear()}</span>
           </div>
