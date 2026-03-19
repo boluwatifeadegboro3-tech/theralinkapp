@@ -40,13 +40,13 @@ export function EmergencyRegulationButton() {
           'fixed bottom-[5.5rem] right-4 z-50 flex items-center gap-2 rounded-full transition-all duration-300 md:bottom-6',
           'text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
           isCollapsed
-            ? 'p-3 bg-primary/90 shadow-md'
+            ? 'p-2 bg-primary/90 shadow-md'
             : 'px-4 py-2.5 bg-primary shadow-lg hover:shadow-xl hover:scale-105',
           isPulsing && !isCollapsed ? 'animate-pulse-gentle' : '',
         ].join(' ')}
         aria-label="I'm spiraling - talk to Thera"
       >
-        <img src={theralinkLogo} alt="" className="h-6 w-auto shrink-0 brightness-0 invert drop-shadow" aria-hidden="true" />
+        <img src={theralinkLogo} alt="" className={`w-auto shrink-0 brightness-0 invert drop-shadow transition-all duration-300 ${isCollapsed ? 'h-8' : 'h-6'}`} aria-hidden="true" />
         <span
           className={[
             'text-sm font-semibold overflow-hidden whitespace-nowrap transition-all duration-300',
