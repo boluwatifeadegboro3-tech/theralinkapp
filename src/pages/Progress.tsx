@@ -107,23 +107,15 @@ export default function Progress() {
       <main id="main-content" className="flex-1 container mx-auto px-4 py-4" role="main" aria-label="Progress content">
         <Accordion type="single" collapsible className="space-y-2">
 
-          {/* 1. Weekly Stats */}
-          <AccordionItem value="weekly-stats" className="border border-border/50 rounded-lg px-4 bg-card">
-            <AccordionTrigger className="text-sm font-semibold hover:no-underline">Weekly Stats</AccordionTrigger>
+          {/* 1. Therapeutic Tools */}
+          <AccordionItem value="therapeutic-tools" className="border border-border/50 rounded-lg px-4 bg-card">
+            <AccordionTrigger className="text-sm font-semibold hover:no-underline">Therapeutic Tools</AccordionTrigger>
             <AccordionContent>
-              <PageErrorBoundary>
-                <DashboardInsightsRow
-                  showSkeletons={showSkeletons}
-                  checkIns={checkIns}
-                  previousWeekCheckIns={previousWeekCheckIns}
-                  modulesCompletedThisWeek={modulesCompletedThisWeek}
-                  modulesCompletedLastWeek={modulesCompletedLastWeek}
-                  userContext={userContext}
-                  isPremium={isPremium}
-                />
-              </PageErrorBoundary>
+              <AllToolsHub />
             </AccordionContent>
           </AccordionItem>
+
+          {/* 2. Your Week at a Glance */}
 
           {/* 2. Your Week at a Glance */}
           <AccordionItem value="weekly-summary" className="border border-border/50 rounded-lg px-4 bg-card">
