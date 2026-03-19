@@ -219,7 +219,7 @@ export default function PrivacyPolicy() {
             <section className="space-y-3">
               <h2 className="text-xl font-semibold text-foreground">11. Medical Disclaimer</h2>
               <p className="text-muted-foreground leading-relaxed">
-                TheraLink is <strong>not a medical service</strong> and does not provide therapy, diagnosis, or treatment.
+                Theralink is <strong>not a medical service</strong> and does not provide therapy, diagnosis, or treatment.
               </p>
               <p className="text-muted-foreground leading-relaxed">
                 If you are experiencing a mental health crisis, contact emergency services or a licensed professional.

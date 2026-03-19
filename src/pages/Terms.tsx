@@ -7,26 +7,26 @@ const sections = [
   {
     icon: FileText,
     title: '1. Platform Scope',
-    content: `TheraLink is a digital wellbeing support tool designed to assist individuals with emotional regulation, reflection, and guided self-help exercises between therapy sessions. TheraLink is NOT a therapy service, clinical treatment, medical service, or crisis intervention platform.
+    content: `Theralink is a digital wellbeing support tool designed to assist individuals with emotional regulation, reflection, and guided self-help exercises between therapy sessions. Theralink is NOT a therapy service, clinical treatment, medical service, or crisis intervention platform.
 
-By using TheraLink you acknowledge that:
+By using Theralink you acknowledge that:
 • The platform supplements but does not replace professional therapy, counselling, or psychiatric care.
-• TheraLink is intended for individuals with mild to moderate emotional or psychological difficulties.
+• Theralink is intended for individuals with mild to moderate emotional or psychological difficulties.
 • If you are experiencing severe or complex mental health issues, you should seek qualified professional support.`,
   },
   {
     icon: AlertTriangle,
     title: '2. Clinical Responsibility & Crisis Disclaimer',
-    content: `TheraLink does not hold clinical responsibility for any user. The platform does not provide diagnosis, prescriptions, or clinical assessments.
+    content: `Theralink does not hold clinical responsibility for any user. The platform does not provide diagnosis, prescriptions, or clinical assessments.
 
 In a mental health emergency or crisis situation:
 • Call emergency services (e.g., 999 in the UK, 911 in the US).
 • Contact a crisis line such as Samaritans (116 123 – UK) or a local equivalent.
 • Visit your nearest A&E / emergency department.
 
-If you disclose suicidal thoughts, self-harm, or imminent risk to yourself or others, TheraLink will direct you to crisis resources. This is a safety feature, not clinical intervention. TheraLink cannot contact emergency services on your behalf.
+If you disclose suicidal thoughts, self-harm, or imminent risk to yourself or others, Theralink will direct you to crisis resources. This is a safety feature, not clinical intervention. Theralink cannot contact emergency services on your behalf.
 
-Therapists on the platform are independent professionals. TheraLink does not employ therapists and accepts no liability for the advice, conduct, or professional decisions of any therapist using the platform.`,
+Therapists on the platform are independent professionals. Theralink does not employ therapists and accepts no liability for the advice, conduct, or professional decisions of any therapist using the platform.`,
   },
   {
     icon: Lock,
@@ -41,12 +41,12 @@ How we protect your data:
 
 Data retention: You may request deletion of your account and data at any time via Profile Settings. Certain anonymised analytical data may be retained for platform improvement.
 
-For full details, see our Privacy Policy at theralinkapp.lovable.app/privacy-policy.`,
+For full details, see our Privacy Policy at theralinkapp.me/privacy-policy.`,
   },
   {
     icon: Users,
     title: '4. User Responsibilities',
-    content: `By using TheraLink you agree to:
+    content: `By using Theralink you agree to:
 • Use the platform only for personal mental health support and not for any unlawful purpose.
 • Provide accurate information during onboarding and account setup.
 • Not share your login credentials with others.
@@ -61,20 +61,20 @@ Violation of these terms may result in account suspension or termination.`,
     icon: Shield,
     title: '5. Mental Health Data Sensitivity',
     content: `You understand and consent that:
-• The information you share on TheraLink (check-ins, journal entries, chat conversations, assessments) is sensitive mental health data.
+• The information you share on Theralink (check-ins, journal entries, chat conversations, assessments) is sensitive mental health data.
 • This data is processed to provide personalised support features.
 • Your connected therapist (if any) can access data you share with them as part of your therapeutic relationship.
 • AI-generated insights are not clinical assessments and should not be relied upon as such.
-• TheraLink uses privacy-preserving AI models. Your conversations with Thera (the AI companion) are used to provide in-session responses only.`,
+• Theralink uses privacy-preserving AI models. Your conversations with Thera (the AI companion) are used to provide in-session responses only.`,
   },
   {
     icon: Scale,
     title: '6. Limitation of Liability',
     content: `To the maximum extent permitted by law:
-• TheraLink provides the platform "as is" without warranties of any kind.
-• TheraLink is not liable for any emotional distress, harm, or adverse outcomes arising from use of the platform.
-• TheraLink is not responsible for the conduct or advice of independent therapists on the platform.
-• TheraLink's total liability to you for any claims shall not exceed the amount you paid for the service in the preceding 12 months.
+• Theralink provides the platform "as is" without warranties of any kind.
+• Theralink is not liable for any emotional distress, harm, or adverse outcomes arising from use of the platform.
+• Theralink is not responsible for the conduct or advice of independent therapists on the platform.
+• Theralink's total liability to you for any claims shall not exceed the amount you paid for the service in the preceding 12 months.
 
 These limitations do not apply where prohibited by applicable law (e.g., in cases of gross negligence or fraud).`,
   },
@@ -103,14 +103,14 @@ export default function Terms() {
             Last updated: March 2026 · Effective immediately upon account creation.
           </p>
           <div className="mt-4 p-4 bg-destructive/10 border border-destructive/30 rounded-lg text-sm text-destructive font-medium">
-            ⚠️ TheraLink is a support tool, NOT a crisis service or clinical treatment. 
+            ⚠️ Theralink is a support tool, NOT a crisis service or clinical treatment. 
             If you are in immediate danger, call emergency services now.
           </div>
         </div>
 
         {/* Intro */}
         <p className="text-muted-foreground mb-8 leading-relaxed">
-          These Terms of Service ("Terms") govern your use of the TheraLink platform operated by TheraLink Ltd ("we", "us", "our"). 
+          These Terms of Service ("Terms") govern your use of the Theralink platform operated by Theralink Ltd ("we", "us", "our"). 
           By creating an account or using our services, you agree to be bound by these Terms. 
           Please read them carefully.
         </p>
