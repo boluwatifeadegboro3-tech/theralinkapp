@@ -12,7 +12,6 @@ import { EmergencyRegulationButton } from '@/components/emergency';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 
 import {
-  DashboardInsightsRow,
   DashboardMainGrid,
   FavoritesSection,
   DailyWellnessGoals,
@@ -21,13 +20,17 @@ import {
   WeeklyProgressSummary,
   FocusAreas,
   TrendChart,
+  AIInsightsPanel,
   generateRecommendations,
 } from '@/components/dashboard';
 import { DailyCheckInCard } from '@/components/dashboard/DailyCheckInCard';
 import { AssessmentCard } from '@/components/assessments';
 import { PremiumGate } from '@/components/subscription';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, Lock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Link } from 'react-router-dom';
+import { AllToolsHub } from '@/components/tools/AllToolsHub';
 import { useState } from 'react';
 
 export default function Progress() {
