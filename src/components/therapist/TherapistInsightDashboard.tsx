@@ -330,6 +330,62 @@ export function TherapistInsightDashboard({ activeClients }: InsightDashboardPro
           </CardContent>
         </Card>
       )}
+
+      {/* Tool Engagement */}
+      <Card>
+        <CardHeader className="pb-2">
+          <CardTitle className="text-sm font-semibold flex items-center gap-2">
+            <Wrench className="h-4 w-4 text-primary" />
+            Tool Engagement
+          </CardTitle>
+          <CardDescription className="text-xs">Self-help tools this client has used</CardDescription>
+        </CardHeader>
+        <CardContent>
+          {loading ? (
+            <div className="h-32 flex items-center justify-center">
+              <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-primary" />
+            </div>
+          ) : toolUsage.length === 0 ? (
+            <div className="py-6 text-center text-sm text-muted-foreground">
+              No tool usage recorded yet for this client.
+            </div>
+          ) : (
+            <>
+              <ResponsiveContainer width="100%" height={Math.max(160, toolUsage.length * 36)}>
+                <BarChart
+                  data={toolUsage.map(row => ({
+                    name: TOOL_LABELS[row.tool_type] || row.tool_type.replace(/_/g, ' '),
+                    Sessions: row.usage_count,
+                  }))}
+                  layout="vertical"
+                >
+                  <CartesianGrid strokeDasharray="3 3" className="opacity-30" />
+                  <XAxis type="number" tick={{ fontSize: 11 }} allowDecimals={false} />
+                  <YAxis dataKey="name" type="category" tick={{ fontSize: 11 }} width={120} />
+                  <Tooltip contentStyle={{ fontSize: 12 }} />
+                  <Bar dataKey="Sessions" fill="hsl(var(--primary))" radius={[0, 4, 4, 0]} />
+                </BarChart>
+              </ResponsiveContainer>
+              <div className="mt-3 space-y-1.5">
+                {toolUsage.map(row => (
+                  <div key={row.tool_type} className="flex items-center justify-between text-xs">
+                    <span className="text-muted-foreground">
+                      {TOOL_LABELS[row.tool_type] || row.tool_type.replace(/_/g, ' ')}
+                    </span>
+                    <div className="flex items-center gap-3">
+                      <Badge variant="secondary" className="text-xs">{row.usage_count}×</Badge>
+                      <span className="text-muted-foreground flex items-center gap-1">
+                        <Clock className="h-3 w-3" />
+                        {format(new Date(row.last_used), 'MMM d')}
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
+        </CardContent>
+      </Card>
     </div>
   );
 }
