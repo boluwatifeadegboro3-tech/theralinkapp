@@ -72,10 +72,8 @@ export default function Dashboard() {
   const activeTrackProgress = dashboardData?.activeTrackProgress || null;
   const hasRiskFlag = dashboardData?.hasRiskFlag || false;
   
-  // Calculate derived state
   const todayCheckedIn = useMemo(() => calculateTodayCheckedIn(checkIns), [checkIns]);
   const lastCheckInDaysAgo = useMemo(() => calculateLastCheckInDaysAgo(checkIns, todayCheckedIn), [checkIns, todayCheckedIn]);
-  const weeklyStats = useMemo(() => calculateWeeklyModuleStats(completions), [completions]);
 
   useEffect(() => {
     if (!authLoading && !user) {
