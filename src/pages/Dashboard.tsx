@@ -210,11 +210,11 @@ export default function Dashboard() {
 
         {/* ── LAYER 1: HERO ARCH ──────────────────────────────────────────── */}
         <div
-          className="relative w-full bg-primary/8 pt-8 pb-12 px-5 mb-0"
+          className="relative w-full bg-primary/8 pt-8 pb-12 px-5 mb-0 text-left"
           style={{ borderRadius: '0 0 50% 50% / 0 0 40% 40%' }}
         >
           {/* Risk / therapist banners — low prominence inside hero */}
-          <div className="container mx-auto max-w-lg">
+          <div className="w-full max-w-lg">
             <RiskFlagWarning hasRiskFlag={hasRiskFlag} />
             {userRole === 'therapist' && <TherapistConsoleBanner />}
             {user && (
@@ -224,7 +224,7 @@ export default function Dashboard() {
             )}
 
             {/* Greeting */}
-            <div className="mt-1 mb-4 text-left">
+            <div className="mt-1 mb-4 text-left w-full">
               <h1 className="text-2xl md:text-3xl font-bold text-foreground leading-tight">
                 {getGreeting()}{profile.nickname ? `, ${profile.nickname}` : ''}
               </h1>
