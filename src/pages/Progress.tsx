@@ -9,6 +9,7 @@ import { PAGE_META } from '@/config/pageMeta';
 import { PageErrorBoundary } from '@/components/PageErrorBoundary';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { EmergencyRegulationButton } from '@/components/emergency';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 
 import {
   DashboardInsightsRow,
@@ -100,82 +101,130 @@ export default function Progress() {
         </div>
       </header>
 
-      <main id="main-content" className="flex-1 container mx-auto px-4 py-4 space-y-6" role="main" aria-label="Progress content">
+      <main id="main-content" className="flex-1 container mx-auto px-4 py-4" role="main" aria-label="Progress content">
+        <Accordion type="single" collapsible className="space-y-2">
 
-        {/* 1. Weekly stat tiles */}
-        <PageErrorBoundary>
-          <DashboardInsightsRow
-            showSkeletons={showSkeletons}
-            checkIns={checkIns}
-            previousWeekCheckIns={previousWeekCheckIns}
-            modulesCompletedThisWeek={modulesCompletedThisWeek}
-            modulesCompletedLastWeek={modulesCompletedLastWeek}
-            userContext={userContext}
-            isPremium={isPremium}
-          />
-        </PageErrorBoundary>
+          {/* 1. Weekly Stats */}
+          <AccordionItem value="weekly-stats" className="border border-border/50 rounded-lg px-4 bg-card">
+            <AccordionTrigger className="text-sm font-semibold hover:no-underline">Weekly Stats</AccordionTrigger>
+            <AccordionContent>
+              <PageErrorBoundary>
+                <DashboardInsightsRow
+                  showSkeletons={showSkeletons}
+                  checkIns={checkIns}
+                  previousWeekCheckIns={previousWeekCheckIns}
+                  modulesCompletedThisWeek={modulesCompletedThisWeek}
+                  modulesCompletedLastWeek={modulesCompletedLastWeek}
+                  userContext={userContext}
+                  isPremium={isPremium}
+                />
+              </PageErrorBoundary>
+            </AccordionContent>
+          </AccordionItem>
 
-        {/* 2. Your week at a glance */}
-        {!showSkeletons && (
-          <WeeklyProgressSummary
-            checkIns={checkIns}
-            previousWeekCheckIns={previousWeekCheckIns}
-            modulesCompletedThisWeek={modulesCompletedThisWeek}
-            modulesCompletedLastWeek={modulesCompletedLastWeek}
-          />
-        )}
+          {/* 2. Your Week at a Glance */}
+          <AccordionItem value="weekly-summary" className="border border-border/50 rounded-lg px-4 bg-card">
+            <AccordionTrigger className="text-sm font-semibold hover:no-underline">Your Week at a Glance</AccordionTrigger>
+            <AccordionContent>
+              {!showSkeletons && (
+                <WeeklyProgressSummary
+                  checkIns={checkIns}
+                  previousWeekCheckIns={previousWeekCheckIns}
+                  modulesCompletedThisWeek={modulesCompletedThisWeek}
+                  modulesCompletedLastWeek={modulesCompletedLastWeek}
+                />
+              )}
+            </AccordionContent>
+          </AccordionItem>
 
-        {/* 3. 7-day trend chart */}
-        {!showSkeletons && (
-          <TrendChart
-            checkIns={checkIns}
-            previousWeekCheckIns={previousWeekCheckIns}
-          />
-        )}
+          {/* 3. 7-Day Trend */}
+          <AccordionItem value="trend-chart" className="border border-border/50 rounded-lg px-4 bg-card">
+            <AccordionTrigger className="text-sm font-semibold hover:no-underline">7-Day Trend</AccordionTrigger>
+            <AccordionContent>
+              {!showSkeletons && (
+                <TrendChart
+                  checkIns={checkIns}
+                  previousWeekCheckIns={previousWeekCheckIns}
+                />
+              )}
+            </AccordionContent>
+          </AccordionItem>
 
-        {/* 4. Focus areas */}
-        <FocusAreas userContext={userContext} />
+          {/* 4. Focus Areas */}
+          <AccordionItem value="focus-areas" className="border border-border/50 rounded-lg px-4 bg-card">
+            <AccordionTrigger className="text-sm font-semibold hover:no-underline">Focus Areas</AccordionTrigger>
+            <AccordionContent>
+              <FocusAreas userContext={userContext} />
+            </AccordionContent>
+          </AccordionItem>
 
-        {/* 5. Daily check-in status */}
-        <DailyCheckInCard todayCheckedIn={todayCheckedIn} hasRiskFlag={hasRiskFlag} />
+          {/* 5. Daily Check-In */}
+          <AccordionItem value="daily-checkin" className="border border-border/50 rounded-lg px-4 bg-card">
+            <AccordionTrigger className="text-sm font-semibold hover:no-underline">Daily Check-In</AccordionTrigger>
+            <AccordionContent>
+              <DailyCheckInCard todayCheckedIn={todayCheckedIn} hasRiskFlag={hasRiskFlag} />
+            </AccordionContent>
+          </AccordionItem>
 
-        {/* 6. Wellness goals */}
-        {checkIns.length >= 1 && (
-          <div className="grid md:grid-cols-2 gap-6">
-            <PremiumGate feature="daily_goals" compact>
-              <DailyWellnessGoals />
-            </PremiumGate>
-            <PremiumGate feature="mood_goals" compact>
-              <MoodGoalTracker
-                checkIns={checkIns}
-                onReflectionNeeded={(data) => {
-                  setReflectionData(data);
-                  setReflectionOpen(true);
-                }}
-              />
-            </PremiumGate>
-          </div>
-        )}
+          {/* 6. Wellness Goals */}
+          {checkIns.length >= 1 && (
+            <AccordionItem value="wellness-goals" className="border border-border/50 rounded-lg px-4 bg-card">
+              <AccordionTrigger className="text-sm font-semibold hover:no-underline">Wellness Goals</AccordionTrigger>
+              <AccordionContent>
+                <div className="grid md:grid-cols-2 gap-6">
+                  <PremiumGate feature="daily_goals" compact>
+                    <DailyWellnessGoals />
+                  </PremiumGate>
+                  <PremiumGate feature="mood_goals" compact>
+                    <MoodGoalTracker
+                      checkIns={checkIns}
+                      onReflectionNeeded={(data) => {
+                        setReflectionData(data);
+                        setReflectionOpen(true);
+                      }}
+                    />
+                  </PremiumGate>
+                </div>
+              </AccordionContent>
+            </AccordionItem>
+          )}
 
-        {/* 7. Favorites */}
-        <FavoritesSection />
+          {/* 7. Saved Favourites */}
+          <AccordionItem value="favourites" className="border border-border/50 rounded-lg px-4 bg-card">
+            <AccordionTrigger className="text-sm font-semibold hover:no-underline">Saved Favourites</AccordionTrigger>
+            <AccordionContent>
+              <FavoritesSection />
+            </AccordionContent>
+          </AccordionItem>
 
-        {/* 8. Clinical assessment */}
-        <AssessmentCard />
+          {/* 8. Clinical Assessment */}
+          <AccordionItem value="assessment" className="border border-border/50 rounded-lg px-4 bg-card">
+            <AccordionTrigger className="text-sm font-semibold hover:no-underline">Clinical Assessment</AccordionTrigger>
+            <AccordionContent>
+              <AssessmentCard />
+            </AccordionContent>
+          </AccordionItem>
 
-        {/* 9. Tracks, circles, achievements */}
-        <PageErrorBoundary>
-          <DashboardMainGrid
-            showSkeletons={showSkeletons}
-            todayCheckedIn={todayCheckedIn}
-            hasRiskFlag={hasRiskFlag}
-            checkIns={checkIns}
-            previousWeekCheckIns={previousWeekCheckIns}
-            isPremium={isPremium}
-            recommendations={recommendations}
-            tracks={tracks}
-          />
-        </PageErrorBoundary>
+          {/* 9. Tracks & Achievements */}
+          <AccordionItem value="tracks-achievements" className="border border-border/50 rounded-lg px-4 bg-card">
+            <AccordionTrigger className="text-sm font-semibold hover:no-underline">Tracks &amp; Achievements</AccordionTrigger>
+            <AccordionContent>
+              <PageErrorBoundary>
+                <DashboardMainGrid
+                  showSkeletons={showSkeletons}
+                  todayCheckedIn={todayCheckedIn}
+                  hasRiskFlag={hasRiskFlag}
+                  checkIns={checkIns}
+                  previousWeekCheckIns={previousWeekCheckIns}
+                  isPremium={isPremium}
+                  recommendations={recommendations}
+                  tracks={tracks}
+                />
+              </PageErrorBoundary>
+            </AccordionContent>
+          </AccordionItem>
+
+        </Accordion>
       </main>
 
       {reflectionData && (
@@ -193,3 +242,4 @@ export default function Progress() {
     </div>
   );
 }
+
