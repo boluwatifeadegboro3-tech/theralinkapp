@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { Heart } from 'lucide-react';
+import theralinkLogo from "@/assets/theralink-logo.webp";
 import { SpiralSessionModal } from './spiral-v2';
 
 export function EmergencyRegulationButton() {
