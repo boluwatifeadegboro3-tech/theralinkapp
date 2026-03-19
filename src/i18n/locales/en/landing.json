@@ -1,121 +1,92 @@
 {
   "hero": {
     "tagline": "THERALINK",
-    "headline": "Get Your Life Back",
-    "subheadline": "Evidence-based tools to overcome anxiety, depression, and burnout.",
-    "cta": "Get Started Free",
-    "loginCta": "I Have an Account"
+    "headline": "Strengthen therapy between sessions",
+    "subheadline": "Theralink helps therapists support clients between sessions with emotional regulation tools and structured engagement support.",
+    "cta": "Start using Theralink",
+    "loginCta": "Sign in",
+    "trustLine": "Built with therapist feedback."
   },
   "problem": {
-    "title": "You're Not Broken",
-    "subtitle": "You're Just Overwhelmed",
-    "description": "Life throws a lot at us. Sometimes it feels like too much.",
+    "title": "Therapy doesn't stop when the session ends.",
+    "subtitle": "Most therapeutic challenges happen between sessions:",
     "painPoints": {
-      "anxiety": "Constant worry that won't shut off",
-      "depression": "Feeling stuck and unable to move forward",
-      "burnout": "Exhausted but can't seem to rest",
-      "relationships": "Struggling to connect with others",
-      "selfWorth": "Never feeling good enough",
-      "overthinking": "Mind racing with 'what ifs'"
-    }
+      "regulation": "Clients struggle with emotional regulation",
+      "insights": "Important insights are forgotten between sessions",
+      "homework": "Homework isn't always followed through",
+      "context": "Sessions start without context",
+      "visibility": "Therapists lack visibility between appointments"
+    },
+    "closing": "Theralink helps bridge this gap."
   },
-  "triedMethods": {
-    "title": "You've Already Tried...",
-    "items": [
-      "Self-help books that collect dust",
-      "Meditation apps that made you more anxious",
-      "Therapy waitlists that are months long",
-      "Friends who mean well but don't understand",
-      "Pushing through and pretending you're fine"
-    ]
-  },
-  "whatIs": {
-    "title": "What Is THERALINK?",
-    "description": "A guided mental health companion that works alongside your journey—whether you're in therapy, waiting for one, or simply looking for daily support.",
-    "notList": {
-      "title": "THERALINK Is Not",
-      "items": [
-        "A replacement for professional therapy",
-        "Quick fixes or magic solutions",
-        "One-size-fits-all advice",
-        "Another meditation app"
-      ]
-    }
-  },
-  "howItWorks": {
-    "title": "How It Works",
-    "steps": {
-      "checkin": {
-        "title": "Daily Check-In",
-        "description": "Track your mood and stress in seconds"
+  "solution": {
+    "title": "Designed to support real therapeutic work",
+    "blocks": {
+      "emotional": {
+        "title": "Emotional regulation support",
+        "description": "Clients access structured tools to help them manage difficult moments between sessions."
       },
-      "tracks": {
-        "title": "Guided Tracks",
-        "description": "Evidence-based modules for your specific challenges"
+      "insights": {
+        "title": "Therapist insight tools",
+        "description": "Therapists can see engagement patterns and reflections to better understand progress."
       },
-      "skills": {
-        "title": "Skill Building",
-        "description": "Learn practical techniques you can use anywhere"
-      },
-      "circles": {
-        "title": "Peer Support",
-        "description": "Connect with others who understand"
+      "sessions": {
+        "title": "Better prepared sessions",
+        "description": "Clients arrive more aware and engaged, allowing deeper therapeutic work."
       }
     }
   },
-  "tracks": {
-    "title": "Guided Tracks",
-    "subtitle": "Choose your focus area",
-    "items": {
-      "anxiety": "Managing Anxiety",
-      "depression": "Overcoming Depression",
-      "burnout": "Recovery from Burnout",
-      "relationships": "Building Better Relationships",
-      "selfWorth": "Developing Self-Worth",
-      "overthinking": "Quieting Overthinking"
+  "howItWorks": {
+    "title": "How therapists use Theralink",
+    "steps": {
+      "invite": {
+        "title": "Invite clients",
+        "description": "Therapists choose suitable clients who may benefit from between-session support."
+      },
+      "engage": {
+        "title": "Clients engage between sessions",
+        "description": "Clients use emotional regulation tools and guided reflections."
+      },
+      "prepare": {
+        "title": "Prepare more effectively",
+        "description": "Therapists review simple insights before sessions."
+      }
     }
   },
   "benefits": {
-    "title": "What You'll Get",
+    "title": "Built to support your clinical work",
+    "subtitle": "Theralink helps therapists:",
     "items": [
-      "Evidence-based techniques from CBT, DBT, and ACT",
-      "Daily practices that fit your schedule",
-      "Progress tracking to see your growth",
-      "Community support from peers on similar journeys",
-      "Tools for crisis moments when you need them most"
+      "Improve client engagement between sessions",
+      "Support emotional regulation between sessions",
+      "Reduce session catch-up time",
+      "Strengthen therapy continuity",
+      "Support therapeutic progress outside sessions"
     ]
   },
-  "whoItsFor": {
-    "title": "Who Is This For?",
+  "trust": {
+    "title": "Designed with clinical responsibility in mind",
     "items": [
-      "People waiting for therapy to start",
-      "Those who want extra support between sessions",
-      "Anyone ready to take control of their mental health",
-      "People who've tried other apps without success"
+      "Clients control what they share",
+      "No therapy session recordings",
+      "Not a replacement for therapy",
+      "Privacy-focused design",
+      "GDPR aware development"
     ]
   },
-  "promise": {
-    "title": "Our Promise",
-    "willNot": {
-      "title": "We Will Not",
-      "items": [
-        "Pretend we can fix everything",
-        "Rush you or set unrealistic expectations",
-        "Shame you for struggling"
-      ]
-    },
-    "willDo": {
-      "title": "We Will",
-      "items": [
-        "Meet you where you are",
-        "Provide tools that actually work",
-        "Support you at your own pace"
-      ]
-    }
+  "socialProof": {
+    "title": "Early therapist feedback"
   },
   "finalCta": {
-    "title": "Ready to Start?",
-    "subtitle": "Take the first step today.",
-    "button": "Begin Your Journey"
+    "title": "Make therapy more effective between sessions.",
+    "subtitle": "Theralink is built to help therapists extend their impact beyond the therapy room.",
+    "button": "Get started with Theralink",
+    "secondary": "Explore therapist tools",
+    "trustLine": "For therapists supporting real change."
+  },
+  "founder": {
+    "title": "Why I built Theralink",
+    "text": "I built Theralink after seeing how much therapeutic work happens outside the therapy room. My goal is simple: help therapists support clients between sessions without increasing workload.",
+    "attribution": "Sam Tife, Founder"
   }
 }
