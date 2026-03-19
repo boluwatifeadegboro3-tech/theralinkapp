@@ -98,7 +98,7 @@ export const TodayFocusCard = memo(function TodayFocusCard(props: TodayFocusCard
       transition={{ duration: 0.4, ease: 'easeOut' }}
       className="mb-6"
     >
-      <Card className={`${focus.bgClass} border-border/60 overflow-hidden`}>
+      <Card className={`${focus.bgClass} border-transparent shadow-sm overflow-hidden`}>
         <CardContent className="p-5">
           <div className="flex items-start gap-4">
             <div className="rounded-xl bg-background/70 p-2.5 shrink-0 mt-0.5 border border-border/40">

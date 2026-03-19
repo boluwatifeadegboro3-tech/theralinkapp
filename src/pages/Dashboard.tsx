@@ -241,7 +241,7 @@ export default function Dashboard() {
         onSignOut={handleSignOut} 
       />
 
-      <main id="main-content" className="flex-1 container mx-auto px-4 py-6" role="main" aria-label="Dashboard content">
+      <main id="main-content" className="flex-1 container mx-auto px-4 py-4" role="main" aria-label="Dashboard content">
         <RiskFlagWarning hasRiskFlag={hasRiskFlag} />
 
         {/* Therapist console entry point — visible to approved therapists */}
@@ -257,22 +257,21 @@ export default function Dashboard() {
 
         {/* ── ABOVE THE FOLD ─────────────────────────────────────────── */}
 
-        {/* Greeting + streak inline */}
-        <div className="mb-4">
+        {/* Greeting + streak — single compact row */}
+        <div className="mb-5 flex items-start justify-between gap-3">
           <DashboardGreeting nickname={profile.nickname} todayCheckedIn={todayCheckedIn} checkIns={checkIns} />
           {currentStreak > 0 && (
-            <div className="flex items-center gap-2 mt-1">
-              <span className="inline-flex items-center gap-1.5 bg-primary/10 text-primary border border-primary/20 rounded-full px-3 py-1 text-sm font-semibold">
-                🔥 {currentStreak}-day streak
-                {milestone && <span>✨</span>}
+            <div className="flex items-center gap-1.5 shrink-0 mt-1">
+              <span className="inline-flex items-center gap-1 bg-primary/10 text-primary rounded-full px-2.5 py-1 text-xs font-semibold whitespace-nowrap">
+                🔥 {currentStreak}{milestone ? ' ✨' : ''}
               </span>
               {shieldUsed ? (
-                <span className="inline-flex items-center gap-1 text-xs text-warning border border-warning/30 bg-warning/10 rounded-full px-2.5 py-0.5">
-                  🛡️ Protected
+                <span className="hidden sm:inline-flex items-center gap-1 text-xs text-warning rounded-full px-2 py-0.5 bg-warning/10">
+                  🛡️
                 </span>
               ) : shieldAvailable && currentStreak >= 3 ? (
-                <span className="inline-flex items-center gap-1 text-xs text-muted-foreground border border-border rounded-full px-2.5 py-0.5">
-                  🛡️ Shield ready
+                <span className="hidden sm:inline-flex items-center gap-1 text-xs text-muted-foreground rounded-full px-2 py-0.5 bg-muted/50">
+                  🛡️
                 </span>
               ) : null}
             </div>
@@ -342,17 +341,18 @@ export default function Dashboard() {
         <div className="mb-4">
           <button
             onClick={toggleProgress}
-            className="w-full flex items-center justify-between px-4 py-3 rounded-xl border border-border bg-card hover:bg-muted/50 transition-colors text-sm font-medium text-foreground"
+            className="w-full flex items-center justify-center gap-2 py-2 text-xs text-muted-foreground hover:text-foreground transition-colors group"
             aria-expanded={progressExpanded}
           >
-            <span className="flex items-center gap-2">
-              <span>📊</span>
-              <span>More — progress &amp; explore</span>
+            <span className="flex-1 h-px bg-border/50" />
+            <span className="flex items-center gap-1.5 font-medium">
+              {progressExpanded ? 'Show less' : 'Progress & explore'}
+              {progressExpanded
+                ? <ChevronUp className="h-3.5 w-3.5" />
+                : <ChevronDown className="h-3.5 w-3.5" />
+              }
             </span>
-            {progressExpanded
-              ? <ChevronUp className="h-4 w-4 text-muted-foreground" />
-              : <ChevronDown className="h-4 w-4 text-muted-foreground" />
-            }
+            <span className="flex-1 h-px bg-border/50" />
           </button>
 
           {progressExpanded && (
