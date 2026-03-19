@@ -328,24 +328,45 @@ export default function Dashboard() {
             </h2>
 
             <div className="grid grid-cols-2 gap-3">
-              {SUPPORT_TILES.map((tile) => (
-                <Link
-                  key={tile.id}
-                  to={tile.to}
-                  className={`group bg-card rounded-xl border border-border/40 p-4 flex flex-col gap-2 hover:border-primary/40 hover:bg-primary/5 transition-colors ${
-                    tile.id === 'journal' ? 'col-span-2' : ''
-                  }`}
-                >
-                  <div className="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary/20 transition-colors">
-                    {tile.icon}
-                  </div>
-                  <div>
-                    <p className="font-semibold text-sm text-foreground leading-tight">{tile.label}</p>
-                    <p className="text-xs text-muted-foreground mt-0.5 leading-snug">{tile.description}</p>
-                  </div>
-                </Link>
-              ))}
+              {SUPPORT_TILES.map((tile) => {
+                const tileClass = `group bg-card rounded-xl border border-border/40 p-4 flex flex-col gap-2 hover:border-primary/40 hover:bg-primary/5 transition-colors text-left ${
+                  tile.id === 'journal' ? 'col-span-2' : ''
+                }`;
+                const inner = (
+                  <>
+                    <div className="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary/20 transition-colors">
+                      {tile.icon}
+                    </div>
+                    <div>
+                      <p className="font-semibold text-sm text-foreground leading-tight">{tile.label}</p>
+                      <p className="text-xs text-muted-foreground mt-0.5 leading-snug">{tile.description}</p>
+                    </div>
+                  </>
+                );
+                if (tile.id === 'tools') {
+                  return (
+                    <button key={tile.id} onClick={() => setToolsOpen(true)} className={tileClass}>
+                      {inner}
+                    </button>
+                  );
+                }
+                return (
+                  <Link key={tile.id} to={tile.to} className={tileClass}>
+                    {inner}
+                  </Link>
+                );
+              })}
             </div>
+
+            {/* Therapeutic Tools Modal */}
+            <Dialog open={toolsOpen} onOpenChange={setToolsOpen}>
+              <DialogContent className="max-w-lg w-[calc(100%-2rem)] max-h-[90vh] overflow-y-auto">
+                <DialogHeader>
+                  <DialogTitle>Therapeutic Tools</DialogTitle>
+                </DialogHeader>
+                <AllToolsHub />
+              </DialogContent>
+            </Dialog>
           </section>
 
           {/* ── LAYER 4: THERAPIST (conditional) ─────────────────────────── */}
