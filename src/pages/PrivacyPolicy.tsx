@@ -49,7 +49,15 @@ export default function PrivacyPolicy() {
               </p>
               <p className="text-muted-foreground leading-relaxed">
                 Theralink is a self-regulation and emotional support platform. <strong>It is not a medical or therapeutic service.</strong>
-...
+              </p>
+              <p className="text-muted-foreground leading-relaxed">
+                This Privacy Policy explains how we collect, use, store, and protect your personal data in accordance 
+                with <strong>UK GDPR</strong> and the <strong>Data Protection Act 2018</strong>.
+              </p>
+            </section>
+
+            {/* 1. Who We Are */}
+            <section className="space-y-3">
               <h2 className="text-xl font-semibold text-foreground">1. Who We Are</h2>
               <p className="text-muted-foreground leading-relaxed">Theralink is operated by:</p>
               <ul className="list-none pl-0 space-y-1.5 text-muted-foreground">
