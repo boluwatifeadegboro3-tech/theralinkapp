@@ -114,8 +114,6 @@ export default function Progress() {
           </AccordionItem>
 
           {/* 2. Your Week at a Glance */}
-
-          {/* 2. Your Week at a Glance */}
           <AccordionItem value="weekly-summary" className="border border-border/50 rounded-lg px-4 bg-card">
             <AccordionTrigger className="text-sm font-semibold hover:no-underline">Your Week at a Glance</AccordionTrigger>
             <AccordionContent>
