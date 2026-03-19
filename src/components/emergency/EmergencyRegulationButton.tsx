@@ -1,19 +1,61 @@
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Heart } from 'lucide-react';
 import { SpiralSessionModal } from './spiral-v2';
 
 export function EmergencyRegulationButton() {
   const [open, setOpen] = useState(false);
+  const [isCollapsed, setIsCollapsed] = useState(false);
+  const [isPulsing, setIsPulsing] = useState(false);
+  const lastScrollY = useRef(0);
+  const idleTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const resetIdleTimer = () => {
+    setIsPulsing(false);
+    if (idleTimer.current) clearTimeout(idleTimer.current);
+    idleTimer.current = setTimeout(() => setIsPulsing(true), 8000);
+  };
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      setIsCollapsed(currentScrollY > lastScrollY.current && currentScrollY > 50);
+      lastScrollY.current = currentScrollY;
+      resetIdleTimer();
+    };
+
+    resetIdleTimer();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (idleTimer.current) clearTimeout(idleTimer.current);
+    };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <>
       <button
         onClick={() => setOpen(true)}
-        className="fixed bottom-36 right-4 z-50 flex items-center gap-2 px-5 py-4 bg-primary text-primary-foreground rounded-full shadow-lg hover:shadow-xl transition-all hover:scale-105 animate-pulse-gentle md:bottom-24"
+        className={[
+          'fixed bottom-[5.5rem] right-4 z-50 flex items-center gap-2 rounded-full transition-all duration-300 md:bottom-6',
+          'text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
+          isCollapsed
+            ? 'p-3 bg-primary/90 shadow-md'
+            : 'px-5 py-4 bg-primary shadow-lg hover:shadow-xl hover:scale-105',
+          isPulsing && !isCollapsed ? 'animate-pulse-gentle' : '',
+        ].join(' ')}
         aria-label="I'm spiraling - talk to Thera"
       >
-        <Heart className="h-5 w-5" />
-        <span className="text-sm font-semibold">I'm Spiraling</span>
+        <Heart className="h-5 w-5 shrink-0" />
+        <span
+          className={[
+            'text-sm font-semibold overflow-hidden whitespace-nowrap transition-all duration-300',
+            isCollapsed ? 'max-w-0 opacity-0' : 'max-w-[8rem] opacity-100',
+          ].join(' ')}
+          aria-hidden={isCollapsed}
+        >
+          I'm Spiraling
+        </span>
       </button>
 
       <SpiralSessionModal open={open} onOpenChange={setOpen} />
