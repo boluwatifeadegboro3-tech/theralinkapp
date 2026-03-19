@@ -10,7 +10,7 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 
 import { calculateStreak, getStreakMilestone } from '@/lib/streakUtils';
-import { calculateStreakWithShield, getDaysUntilNextShield } from '@/lib/streakShield';
+import { calculateStreakWithShield } from '@/lib/streakShield';
 import { useTheraMoment } from '@/components/feedback/TheraMoment';
 
 import { 
@@ -18,36 +18,39 @@ import {
   DashboardGreeting,
   RiskFlagWarning,
   ContinueTrackCard,
-  generateRecommendations,
   UpcomingCircleSession,
   DailyQuote,
-  QuickActionHub,
   FirstVisitWalkthrough,
   SpiralHistoryCard,
   WelcomeBackModal,
+  WeeklyProgressSummary,
+  FocusAreas,
+  TrendChart,
+  DailyWellnessGoals,
+  TodaysPractice,
 } from '@/components/dashboard';
-import { TodayFocusCard } from '@/components/dashboard/TodayFocusCard';
 import { AppTour } from '@/components/onboarding/AppTour';
 import { GettingStartedChecklist } from '@/components/onboarding/GettingStartedChecklist';
+import { DailyCheckInCard } from '@/components/dashboard/DailyCheckInCard';
 
-import { DailySkillSuggestion } from '@/components/skills';
-import { WeeklyCheckinPrompt } from '@/components/outcomes';
 import { AssessmentCard } from '@/components/assessments';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { EmergencyRegulationButton } from '@/components/emergency';
-import { SpiralFollowUpHandler } from '@/components/emergency/spiral-v2/SpiralFollowUpHandler';
 import { SpiralSessionModal } from '@/components/emergency/spiral-v2/SpiralSessionModal';
 
 import { TherapistConnectionBanner, TherapistAssignmentsCard } from '@/components/therapist';
 import { TherapistConsoleBanner } from '@/components/dashboard/TherapistConsoleBanner';
-import { TherapistChatWidget, MyTherapistCard } from '@/components/client';
+import { MyTherapistCard } from '@/components/client';
 import { SubscriptionSuccessModal } from '@/components/subscription';
 import { InstallPrompt } from '@/components/InstallPrompt';
+import { WeeklyCheckinPrompt } from '@/components/outcomes';
 
-import { ChevronDown, ChevronUp, BarChart2 } from 'lucide-react';
+import { Card, CardContent } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { ChevronDown, ChevronUp, Wind, LineChart } from 'lucide-react';
 
-// Key for storing whether user has expanded the progress section before
-const EXPANDED_KEY = 'dashboard-progress-expanded';
+// Key for storing whether user has expanded the insights section before
+const INSIGHTS_KEY = 'dashboard-insights-expanded';
 
 export default function Dashboard() {
   usePageMeta(PAGE_META.dashboard);
@@ -59,15 +62,15 @@ export default function Dashboard() {
   const { trigger: triggerThera } = useTheraMoment();
   const [spiralOpen, setSpiralOpen] = useState(false);
 
-  // Progressive disclosure: expand state — returning users default to expanded
-  const [progressExpanded, setProgressExpanded] = useState(() => {
-    return localStorage.getItem(EXPANDED_KEY) === 'true';
+  // Progressive disclosure: insights compartment
+  const [insightsExpanded, setInsightsExpanded] = useState(() => {
+    return localStorage.getItem(INSIGHTS_KEY) === 'true';
   });
 
-  const toggleProgress = () => {
-    const next = !progressExpanded;
-    setProgressExpanded(next);
-    localStorage.setItem(EXPANDED_KEY, String(next));
+  const toggleInsights = () => {
+    const next = !insightsExpanded;
+    setInsightsExpanded(next);
+    localStorage.setItem(INSIGHTS_KEY, String(next));
   };
   
   // Use batched dashboard data with React Query caching
@@ -84,18 +87,11 @@ export default function Dashboard() {
   const completions = dashboardData?.completions || [];
   const activeTrackProgress = dashboardData?.activeTrackProgress || null;
   const hasRiskFlag = dashboardData?.hasRiskFlag || false;
-  const recentSpiralCount = dashboardData?.recentSpiralCount ?? 0;
   
   // Calculate derived state
   const todayCheckedIn = useMemo(() => calculateTodayCheckedIn(checkIns), [checkIns]);
   const lastCheckInDaysAgo = useMemo(() => calculateLastCheckInDaysAgo(checkIns, todayCheckedIn), [checkIns, todayCheckedIn]);
-
-  // Smart visibility: last mood/stress from most recent check-in
-  const lastMood = useMemo(() => checkIns[0]?.mood_int ?? null, [checkIns]);
-  const lastStress = useMemo(() => checkIns[0]?.stress_int ?? null, [checkIns]);
-
-  // Smart visibility: spiral sessions in last 14 days (real DB count)
-  const hasSpiralRecently = recentSpiralCount > 0;
+  const weeklyStats = useMemo(() => calculateWeeklyModuleStats(completions), [completions]);
 
   useEffect(() => {
     if (!authLoading && !user) {
@@ -199,9 +195,7 @@ export default function Dashboard() {
           </PageErrorBoundary>
         )}
 
-        {/* ── ABOVE THE FOLD ─────────────────────────────────────────── */}
-
-        {/* Greeting + streak — single compact row */}
+        {/* ── GREETING + STREAK ─────────────────────────────────────────── */}
         <div className="mb-5 flex items-start justify-between gap-3">
           <DashboardGreeting nickname={profile.nickname} todayCheckedIn={todayCheckedIn} checkIns={checkIns} />
           <div className="flex items-center gap-1.5 shrink-0 mt-1">
@@ -220,51 +214,55 @@ export default function Dashboard() {
           </div>
         </div>
 
-        {/* Spiral follow-up check */}
-        <SpiralFollowUpHandler onReopenSpiral={() => setSpiralOpen(true)} />
+        {/* ── MAIN CONTENT (7-card ordered list) ────────────────────────── */}
+        <div className="space-y-4 mb-6">
 
-        {/* Spiral history — only if user has had recent spiral sessions */}
-        {hasSpiralRecently && (
-          <div className="mb-6">
-            <SpiralHistoryCard />
-          </div>
-        )}
+          {/* 1. Daily inspiration */}
+          <DailyQuote />
 
-        {/* TODAY'S FOCUS — single most relevant action */}
-        {!showSkeletons && (
-          <div className="mb-6">
-            <TodayFocusCard
-              todayCheckedIn={todayCheckedIn}
-              lastMood={lastMood}
-              lastStress={lastStress}
-              activeTrackInfo={isPremium ? activeTrackInfo : null}
-              streak={currentStreak}
-            />
-          </div>
-        )}
+          {/* 2. Weekly progress check-in */}
+          <WeeklyCheckinPrompt />
 
-        {/* ContinueTrackCard — only shown when TodayFocusCard is NOT already routing to the track */}
-        {isPremium && activeTrackInfo && !hasRiskFlag && !(todayCheckedIn && lastMood !== null && lastMood > 4 && lastStress !== null && lastStress < 7) && (
-          <div className="mb-6">
+          {/* 3. Today's wellness goals */}
+          <DailyWellnessGoals />
+
+          {/* 4. Try a 2-minute reset */}
+          <Card className="bg-primary/5 border-transparent">
+            <CardContent className="p-4 flex items-center justify-between gap-4">
+              <div className="flex items-center gap-3">
+                <Wind className="h-5 w-5 text-primary shrink-0" />
+                <div>
+                  <p className="font-semibold text-sm text-foreground">Try a 2-minute reset</p>
+                  <p className="text-xs text-muted-foreground">A short breathing exercise to shift your state.</p>
+                </div>
+              </div>
+              <Button size="sm" asChild>
+                <Link to="/emergency-calm">Start</Link>
+              </Button>
+            </CardContent>
+          </Card>
+
+          {/* 5. Continue your journey */}
+          {isPremium && activeTrackInfo && (
             <ContinueTrackCard {...activeTrackInfo} />
-          </div>
-        )}
+          )}
 
-        {/* Quick action hub */}
-        <PageErrorBoundary>
-          <div id="quick-action-hub" className="mb-6">
-            <QuickActionHub />
-          </div>
-        </PageErrorBoundary>
+          {/* 6. 7 days reset (spiral history — always visible) */}
+          <SpiralHistoryCard />
 
-        {/* My Therapist: shows pending invites + active connection with chat */}
-        <div className="mb-6">
+          {/* 7. Today's practice */}
+          <TodaysPractice />
+
+        </div>
+
+        {/* My Therapist */}
+        <div className="mb-4">
           <MyTherapistCard />
         </div>
 
         {user && (
           <PageErrorBoundary>
-            <div className="mb-6">
+            <div className="mb-4">
               <TherapistAssignmentsCard userId={user.id} />
             </div>
           </PageErrorBoundary>
@@ -273,19 +271,18 @@ export default function Dashboard() {
         {/* Welcome Back Modal */}
         <WelcomeBackModal lastCheckInDaysAgo={lastCheckInDaysAgo} todayCheckedIn={todayCheckedIn} />
 
-        <WeeklyCheckinPrompt />
-
-        {/* ── PROGRESSIVE DISCLOSURE ─────────────────────────────────── */}
+        {/* ── INSIGHTS COMPARTMENT ──────────────────────────────────────── */}
         <div className="mb-4">
           <button
-            onClick={toggleProgress}
-            className="w-full flex items-center justify-center gap-2 py-2 text-xs text-muted-foreground hover:text-foreground transition-colors group"
-            aria-expanded={progressExpanded}
+            onClick={toggleInsights}
+            className="w-full flex items-center justify-center gap-2 py-2 text-xs text-muted-foreground hover:text-foreground transition-colors"
+            aria-expanded={insightsExpanded}
           >
             <span className="flex-1 h-px bg-border/50" />
             <span className="flex items-center gap-1.5 font-medium">
-              {progressExpanded ? 'Show less' : 'Explore'}
-              {progressExpanded
+              <LineChart className="h-3.5 w-3.5" />
+              {insightsExpanded ? 'Hide insights' : 'Insights & Assessments'}
+              {insightsExpanded
                 ? <ChevronUp className="h-3.5 w-3.5" />
                 : <ChevronDown className="h-3.5 w-3.5" />
               }
@@ -293,26 +290,36 @@ export default function Dashboard() {
             <span className="flex-1 h-px bg-border/50" />
           </button>
 
-          {progressExpanded && (
-            <div className="mt-4 space-y-6">
-              {/* Daily personalized quote */}
-              <DailyQuote />
+          {insightsExpanded && (
+            <div className="mt-4 space-y-4">
 
-              {/* Secondary engagement grid */}
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-                <AssessmentCard />
-                <DailySkillSuggestion />
-                {isPremium && <UpcomingCircleSession />}
-              </div>
+              {/* 1. Your week at a glance */}
+              {!showSkeletons && (
+                <WeeklyProgressSummary
+                  checkIns={checkIns}
+                  previousWeekCheckIns={previousWeekCheckIns}
+                  modulesCompletedThisWeek={weeklyStats.thisWeek}
+                  modulesCompletedLastWeek={weeklyStats.lastWeek}
+                />
+              )}
 
-              {/* Link to full Progress page */}
-              <Link
-                to="/progress"
-                className="flex items-center justify-center gap-2 w-full py-3 rounded-xl border border-border/60 text-sm text-muted-foreground hover:text-foreground hover:bg-accent/40 transition-colors"
-              >
-                <BarChart2 className="h-4 w-4" />
-                View all trends &amp; progress →
-              </Link>
+              {/* 2. Your focus areas */}
+              <FocusAreas userContext={userContext} />
+
+              {/* 3. Daily check-in card */}
+              <DailyCheckInCard todayCheckedIn={todayCheckedIn} hasRiskFlag={hasRiskFlag} />
+
+              {/* 4. 7-day trend */}
+              {!showSkeletons && (
+                <TrendChart
+                  checkIns={checkIns}
+                  previousWeekCheckIns={previousWeekCheckIns}
+                />
+              )}
+
+              {/* 5. Clinical assessment */}
+              <AssessmentCard />
+
             </div>
           )}
         </div>
@@ -329,4 +336,3 @@ export default function Dashboard() {
     </div>
   );
 }
-
