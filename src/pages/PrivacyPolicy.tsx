@@ -100,7 +100,7 @@ export default function PrivacyPolicy() {
               <h2 className="text-xl font-semibold text-foreground">3. How We Use Your Data</h2>
               <p className="text-muted-foreground leading-relaxed">We use your data to:</p>
               <ul className="list-disc pl-6 space-y-1.5 text-muted-foreground">
-                <li>Provide and maintain the TheraLink platform</li>
+                <li>Provide and maintain the Theralink platform</li>
                 <li>Enable emotional regulation tools</li>
                 <li>Improve user experience</li>
                 <li>Monitor performance and security</li>
