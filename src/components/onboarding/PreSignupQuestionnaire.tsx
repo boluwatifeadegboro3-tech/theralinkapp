@@ -147,7 +147,7 @@ export function PreSignupQuestionnaire({ onComplete, onGetHelp }: PreSignupQuest
       <div className="p-4 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <TheralinkLogo size="sm" />
-          <span className="text-lg font-semibold text-foreground">THERALINK</span>
+          <span className="text-lg font-semibold text-foreground">Tell us about yourself</span>
         </div>
         <Button variant="ghost" size="sm" onClick={handleSkip} className="text-muted-foreground">
           <SkipForward className="h-4 w-4 mr-1" />
