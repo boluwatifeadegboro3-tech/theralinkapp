@@ -128,7 +128,19 @@ export default function Progress() {
             </AccordionContent>
           </AccordionItem>
 
-          {/* 3. 7-Day Trend */}
+          {/* 3. AI Insights */}
+          <AccordionItem value="ai-insights" className="border border-border/50 rounded-lg px-4 bg-card">
+            <AccordionTrigger className="text-sm font-semibold hover:no-underline">AI Insights</AccordionTrigger>
+            <AccordionContent>
+              {isPremium ? (
+                <AIInsightsPanel maxInsights={5} />
+              ) : (
+                <p className="text-sm text-muted-foreground py-2">AI Insights are available on the Premium plan. <a href="/profile" className="underline text-primary">Upgrade →</a></p>
+              )}
+            </AccordionContent>
+          </AccordionItem>
+
+          {/* 4. 7-Day Trend */}
           <AccordionItem value="trend-chart" className="border border-border/50 rounded-lg px-4 bg-card">
             <AccordionTrigger className="text-sm font-semibold hover:no-underline">7-Day Trend</AccordionTrigger>
             <AccordionContent>
