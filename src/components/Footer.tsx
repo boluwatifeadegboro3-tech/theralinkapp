@@ -48,12 +48,9 @@ export function Footer() {
               Terms
             </Link>
             <span className="text-border">|</span>
-            <a
-              href="mailto:info@theralinkapp.me"
-              className="hover:text-primary transition-colors"
-            >
+            <Link to="/contact" className="hover:text-primary transition-colors">
               Contact
-            </a>
+            </Link>
             <span className="text-border">|</span>
             <span>© {new Date().getFullYear()}</span>
           </div>
