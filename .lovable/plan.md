@@ -1,71 +1,115 @@
 
-## Current Dashboard Audit
+## Summary of All Changes
 
-The dashboard already has a progressive disclosure accordion in place. But the **above-the-fold section still has too many stacked pieces** that appear before the toggle, creating the overwhelm users feel:
-
-**Currently always visible (above the accordion):**
-1. `SubscriptionSuccessModal` (modal, fine)
-2. `DashboardHeader`
-3. `RiskFlagWarning` (conditional, fine)
-4. `TherapistConsoleBanner` (therapist-only, fine)
-5. `TherapistConnectionBanner` (conditional, fine)
-6. **`RotatingPromoBanner`** — a promo card that auto-rotates every 6 seconds. Adds noise.
-7. `DashboardGreeting` — greeting + subtitle + 2 links
-8. **Streak pill row** — up to 3 badges (streak, shield used, shield ready/recharging)
-9. `StabilitySprintBanner` (conditional)
-10. `SpiralFollowUpHandler` / `SpiralHistoryCard` (conditional)
-11. **`TodayFocusCard`** ✅ core, keep
-12. **`ContinueTrackCard`** — premium only, adds a second action card right below TodayFocusCard
-13. **`QuickActionHub`** ✅ core, keep (already dismissible per session)
-14. **`MyTherapistCard`** — only renders if user has a therapist; returns null otherwise ✅
-15. **`TherapistAssignmentsCard`** — only renders if pending assignments exist ✅
-16. `WelcomeBackModal` (modal, fine)
-17. `WeeklyCheckinPrompt` (conditional)
-18. **`InlinePWANudge`** — always visible until dismissed
-19. Accordion toggle
-
-**Problems to fix:**
-
-- **`RotatingPromoBanner`** sits right at the top before the greeting — it's the first content card users see, which is wrong for a mental health app. It should move inside the accordion or be shown far less prominently.
-- **`DashboardGreeting`** has `mb-8` bottom margin that pushes the streak pills and everything below it down a lot. Reduce to `mb-4` or integrate the subtitle and links more compactly.
-- **`ContinueTrackCard`** duplicates `TodayFocusCard`'s track CTA — if TodayFocusCard already shows "Continue Module X", showing a full separate card below it is redundant. Only show it if `TodayFocusCard` is NOT showing the track route.
-- **Streak pill area** currently shows up to 3 separate pill elements. Consolidate into a single compact pill row with a max of 1-2 items shown.
-- **`InlinePWANudge`** appears mid-page between `WeeklyCheckinPrompt` and the accordion toggle. This is good placement; no change needed.
-
-## Plan
-
-### 1. Move `RotatingPromoBanner` inside the accordion
-Remove it from the above-fold area entirely. Place it at the top of the collapsible section. This removes the noisiest element from the landing view. For premium users it's already mostly empty (2 of 3 banners hidden), so this has minimal loss.
-
-### 2. Compact the greeting section
-- `DashboardGreeting`: reduce `mb-8` to `mb-2` — the Dashboard.tsx wrapper `div.mb-6` already provides spacing.
-- Remove the "View Journal" and "View Activity" quick links from the greeting — these are already reachable via the bottom nav and add visual noise. (Or keep but make them text-only without icons to reduce footprint.)
-- Integrate the streak pill into a single compact line: show `🔥 N-day streak` and at most one shield status in a single line, not a flex-wrap that could become 3 rows.
-
-### 3. Suppress `ContinueTrackCard` when `TodayFocusCard` is already showing the track
-- `TodayFocusCard` shows the track route when `activeTrackInfo` is set and mood/stress are OK.
-- In Dashboard.tsx, derive a boolean `todayFocusIsTrack` = `todayCheckedIn && lastMood > 4 && lastStress < 7 && !!activeTrackInfo`.
-- Conditionally render `ContinueTrackCard` only when `todayFocusIsTrack` is false.
-
-### 4. Minor: reduce gap between sections above the fold
-- Change accordion toggle `div.mb-6` wrapper to `div.mb-4` to tighten the bottom gap before the toggle.
+There are 4 distinct areas to address:
 
 ---
 
-## Files to Change
+### 1 — Get Started: Replace with Welcome Popup → Feature Explorer
 
-```text
-src/pages/Dashboard.tsx
-  - Remove <RotatingPromoBanner> from above-fold, place it first inside {progressExpanded && ...}
-  - Reduce greeting wrapper from mb-6 to mb-4
-  - Consolidate streak pills into a single compact line (max 2 items)
-  - Add todayFocusIsTrack logic to suppress ContinueTrackCard when redundant
+**Current behaviour**: `GettingStartedChecklist` auto-slides in after 3s as a drawer. When items are clicked, users go directly to individual routes.
 
-src/components/dashboard/DashboardGreeting.tsx
-  - Reduce mb-8 → mb-2 on the outer div
-  - Make the Journal/Activity links smaller / optional (remove icons, just text links)
+**Requested behaviour**:
+- On first visit, show a **welcome popup/modal** (not the bottom drawer).
+- The popup has a CTA "Explore Features" that navigates to `/guide` (AppGuide page).
+- The floating "Get Started" pill (collapsed state) also navigates to `/guide` when clicked — not opens the drawer.
+- The checklist drawer is removed (the `/guide` page IS the checklist/explorer).
+
+**Changes**:
+- **`GettingStartedChecklist.tsx`**: Replace drawer with a centred welcome modal that auto-shows after 2s. It says "Welcome to Theralink 👋" with a short blurb and a single "Explore Features →" button that goes to `/guide`. Dismissable with X. Stored in localStorage so it shows once.
+- The floating pill (if dismissed the modal but not "explored") still shows and navigates to `/guide` on click.
+
+---
+
+### 2 — AppGuide `/guide` page: Rename + Add All Features
+
+**Current**: Title is "I'm Feeling..." and content is feeling-based pathways + basic feature cards.
+
+**Requested**: 
+- Rename the section from "What do you need right now?" / "I'm Feeling..." to something like **"Explore Theralink"** or **"Everything Available to You"** — making it clear this is a feature discovery page.
+- Add ALL app features as clickable cards:
+  - Daily Check-In → `/check-in`
+  - AI Support Chat (Thera) → `/support-chat`
+  - Skill Library → `/skill-library`
+  - Guided Tracks → `/tracks`
+  - Peer Circles → `/circles`
+  - Emergency Calm → `/emergency-calm`
+  - Journal → `/journal`
+  - My Progress → `/activity`
+  - Reflections → `/reflections`
+  - Find a Therapist → `/therapists`
+  - Stability Sprint → `/stability-sprint`
+  - Get Help Resources → `/get-help`
+  - Feeling Pathways (keep but rename section to "Not sure where to start? Go by how you feel")
+- Each card shows: icon, title, 1-line description, and navigates on click — all working.
+
+---
+
+### 3 — Fix AppTour freeze (third image)
+
+**Issue**: The tour tooltip appears but the page freezes/becomes unresponsive. Looking at `AppTour.tsx`, the overlay uses `pointerEvents: 'auto'` on the whole fixed overlay, which **blocks all scroll and interaction on the page** — including the dashboard's own scroll container. The clipPath cutout only visually shows the element but the pointer event blocking covers everything.
+
+**Fix**:
+- Change the overlay backdrop `div` to `pointer-events: none` on the outer wrapper.
+- Keep `pointer-events: auto` only on the backdrop click target (which closes the tour) and the tooltip itself.
+- Or simpler: convert the tour from a page-blocking spotlight overlay to a **lightweight modal-style popup** that appears at the bottom/centre without freezing the page. Since the tour is already cancellable with X/Skip, simplifying it to a non-blocking card overlay resolves the freeze.
+
+The safest fix: set `pointer-events: none` on the outer `motion.div` wrapper, and only apply `pointer-events: auto` to the tooltip card itself. The semi-transparent backdrop stays visual-only. Clicking anywhere (including outside the tooltip) should NOT be blocked.
+
+---
+
+### 4 — Therapist Console: Major Feature Upgrade
+
+The 10 requested features map to the existing console structure plus several new tabs. Here's the mapping plan:
+
+**Existing tabs to keep/enhance**:
+- `Clients` → already exists, keep
+- `Assignments` → maps to Feature 7 (Therapist-Assigned Exercises), keep + improve label
+- `Session Prep` → maps to Feature 6, keep + enhance with the snapshot layout (key triggers, emotional spikes, suggested discussion points)
+- `Moderation`, `Verification`, `Subscription` → keep as-is
+
+**New tabs to add**:
+- **Insight Dashboard** (Feature 5) → New tab `insights` — shows emotional trend graphs (using recharts), trigger frequency, regulation tool usage per client. Uses existing `get_client_checkins_for_therapist` RPC.
+- **Workspace** (Feature 10) → New tab `workspace` — private session notes, treatment goals, therapy milestones, client progress observations. Uses existing `SessionNotesEditor`/`SessionNotesHistory`.
+- **Crisis Alerts** (Feature 9) → Already partially exists via `risk_flags`. Add a dedicated `crisis` section within the Clients tab (high-risk clients at the top) and surface it in the stats grid. The `RiskFlagClientCard` already exists for this.
+
+**Features 1–4 and 8 (client-side features)**: These are features the CLIENT uses (emotional check-in, spiral tracking, regulation toolkit, journal, pattern engine). They already exist in the app as:
+- Feature 1 → `/check-in` (existing)
+- Feature 2 → Spiral sessions (existing)
+- Feature 3 → `/emergency-calm` + `/skill-library` (existing)
+- Feature 4 → `/journal` + `/reflections` (existing)
+- Feature 8 → `My Progress` / Activity page (existing)
+
+The therapist console already SHOWS the output of these (check-in data, mood trends, risk flags). So for the therapist side, what's new is:
+
+**Therapist Console Tab Changes**:
+
+| New Tab | Content |
+|---|---|
+| **Insight Dashboard** | Per-client mood trend charts + trigger frequency (recharts), weekly summaries |
+| **Workspace** | Private session notes (SessionNotesEditor) + treatment goals + therapy milestones per client |
+
+**Improved existing tabs**:
+- **Session Prep** — Add "Session Snapshot" cards: weekly emotional overview, key triggers, major spikes, regulation attempts, reflection highlights, suggested discussion points (the AI can generate these)
+- **Assignments** — Relabel to "Exercises & Assignments", add exercise scheduling, client response review
+
+**Updated tab list**:
+```
+Clients | Exercises | Insight Dashboard | Session Prep | Workspace | Moderation | Verification | Subscription
 ```
 
-No database changes needed. These are purely visual / layout changes.
+**New components to create**:
+- `TherapistInsightDashboard.tsx` — recharts mood trend per client, trigger frequency bar chart, regulation tool usage
+- `TherapistWorkspace.tsx` — wraps SessionNotesEditor + SessionNotesHistory + a simple treatment goals tracker (goals stored in `therapist_clients.settings` JSONB, no new table needed)
 
-**Result:** New users see: Header → Greeting (compact) → TodayFocusCard → QuickActionHub → (therapist cards if applicable) → accordion toggle. That's 3–4 meaningful items before the fold, with everything else one tap away.
+### Files Changed
+
+| File | Change |
+|---|---|
+| `src/components/onboarding/GettingStartedChecklist.tsx` | Replace drawer with welcome modal → navigate to /guide |
+| `src/pages/AppGuide.tsx` | Rename sections, add all feature cards |
+| `src/components/onboarding/AppTour.tsx` | Fix pointer-events freeze |
+| `src/pages/Therapist.tsx` | Add new tabs: Insight Dashboard + Workspace |
+| `src/components/therapist/TherapistInsightDashboard.tsx` | New: per-client charts + summaries |
+| `src/components/therapist/TherapistWorkspace.tsx` | New: session notes + treatment goals |
+| `src/components/therapist/index.ts` | Export new components |

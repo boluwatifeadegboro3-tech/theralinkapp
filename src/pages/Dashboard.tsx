@@ -255,35 +255,26 @@ export default function Dashboard() {
           </PageErrorBoundary>
         )}
 
-        {/* Rotating promotional banner */}
-        <RotatingPromoBanner isPremium={isPremium} />
-
         {/* ── ABOVE THE FOLD ─────────────────────────────────────────── */}
 
         {/* Greeting + streak inline */}
-        <div className="mb-6">
+        <div className="mb-4">
           <DashboardGreeting nickname={profile.nickname} todayCheckedIn={todayCheckedIn} checkIns={checkIns} />
           {currentStreak > 0 && (
-            <div className="flex items-center gap-2 flex-wrap -mt-2">
+            <div className="flex items-center gap-2 mt-1">
               <span className="inline-flex items-center gap-1.5 bg-primary/10 text-primary border border-primary/20 rounded-full px-3 py-1 text-sm font-semibold">
                 🔥 {currentStreak}-day streak
                 {milestone && <span>✨</span>}
               </span>
-              {shieldUsed && (
+              {shieldUsed ? (
                 <span className="inline-flex items-center gap-1 text-xs text-warning border border-warning/30 bg-warning/10 rounded-full px-2.5 py-0.5">
-                  🛡️ Shield used — streak protected!
+                  🛡️ Protected
                 </span>
-              )}
-              {!shieldUsed && shieldAvailable && currentStreak >= 3 && (
+              ) : shieldAvailable && currentStreak >= 3 ? (
                 <span className="inline-flex items-center gap-1 text-xs text-muted-foreground border border-border rounded-full px-2.5 py-0.5">
                   🛡️ Shield ready
                 </span>
-              )}
-              {!shieldAvailable && daysUntilShield > 0 && (
-                <span className="text-xs text-muted-foreground">
-                  Shield recharges in {daysUntilShield}d
-                </span>
-              )}
+              ) : null}
             </div>
           )}
         </div>
@@ -314,7 +305,8 @@ export default function Dashboard() {
           </div>
         )}
 
-        {isPremium && activeTrackInfo && !hasRiskFlag && (
+        {/* ContinueTrackCard — only shown when TodayFocusCard is NOT already routing to the track */}
+        {isPremium && activeTrackInfo && !hasRiskFlag && !(todayCheckedIn && lastMood !== null && lastMood > 4 && lastStress !== null && lastStress < 7) && (
           <div className="mb-6">
             <ContinueTrackCard {...activeTrackInfo} />
           </div>
@@ -349,7 +341,7 @@ export default function Dashboard() {
         <InlinePWANudge />
 
         {/* ── PROGRESSIVE DISCLOSURE ─────────────────────────────────── */}
-        <div className="mb-6">
+        <div className="mb-4">
           <button
             onClick={toggleProgress}
             className="w-full flex items-center justify-between px-4 py-3 rounded-xl border border-border bg-card hover:bg-muted/50 transition-colors text-sm font-medium text-foreground"
@@ -367,6 +359,9 @@ export default function Dashboard() {
 
           {progressExpanded && (
             <div className="mt-4 space-y-6">
+              {/* Rotating promotional banner — inside accordion to reduce above-fold noise */}
+              <RotatingPromoBanner isPremium={isPremium} />
+
               {/* Daily personalized quote */}
               <DailyQuote />
 
