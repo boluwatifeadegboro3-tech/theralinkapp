@@ -45,21 +45,13 @@ export default function PrivacyPolicy() {
             {/* Introduction */}
             <section className="space-y-3">
               <p className="text-muted-foreground leading-relaxed">
-                Welcome to TheraLink ("we", "our", "us").
+                Welcome to Theralink ("we", "our", "us").
               </p>
               <p className="text-muted-foreground leading-relaxed">
-                TheraLink is a self-regulation and emotional support platform. <strong>It is not a medical or therapeutic service.</strong>
-              </p>
-              <p className="text-muted-foreground leading-relaxed">
-                This Privacy Policy explains how we collect, use, store, and protect your personal data in accordance 
-                with <strong>UK GDPR</strong> and the <strong>Data Protection Act 2018</strong>.
-              </p>
-            </section>
-
-            {/* 1. Who We Are */}
-            <section className="space-y-3">
+                Theralink is a self-regulation and emotional support platform. <strong>It is not a medical or therapeutic service.</strong>
+...
               <h2 className="text-xl font-semibold text-foreground">1. Who We Are</h2>
-              <p className="text-muted-foreground leading-relaxed">TheraLink is operated by:</p>
+              <p className="text-muted-foreground leading-relaxed">Theralink is operated by:</p>
               <ul className="list-none pl-0 space-y-1.5 text-muted-foreground">
                 <li>Email: <a href="mailto:info@theralinkapp.me" className="text-primary hover:underline">info@theralinkapp.me</a></li>
                 <li>Location: United Kingdom</li>
