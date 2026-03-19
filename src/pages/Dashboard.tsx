@@ -32,6 +32,8 @@ import { InstallPrompt } from '@/components/InstallPrompt';
 import { RiskFlagWarning } from '@/components/dashboard/RiskFlagWarning';
 
 import { Button } from '@/components/ui/button';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { AllToolsHub } from '@/components/tools/AllToolsHub';
 import {
   BookOpen,
   Wind,
@@ -40,7 +42,6 @@ import {
   AlertTriangle,
   ChevronRight,
   TrendingUp,
-  CheckCircle2,
   Flame,
 } from 'lucide-react';
 
