@@ -43,6 +43,12 @@ interface CheckIn {
   feeling_tags?: string[] | null;
 }
 
+interface ToolUsageRow {
+  tool_type: string;
+  usage_count: number;
+  last_used: string;
+}
+
 interface InsightDashboardProps {
   activeClients: Client[];
 }
@@ -53,6 +59,7 @@ export function TherapistInsightDashboard({ activeClients }: InsightDashboardPro
   const { toast } = useToast();
   const [selectedClientId, setSelectedClientId] = useState<string>(activeClients[0]?.client_user_id || '');
   const [checkIns, setCheckIns] = useState<CheckIn[]>([]);
+  const [toolUsage, setToolUsage] = useState<ToolUsageRow[]>([]);
   const [loading, setLoading] = useState(false);
   const [exporting, setExporting] = useState(false);
 
