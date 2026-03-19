@@ -72,17 +72,24 @@ export function TherapistInsightDashboard({ activeClients }: InsightDashboardPro
 
   useEffect(() => {
     if (!selectedClientId || !user) return;
-    const fetch = async () => {
+    const fetchData = async () => {
       setLoading(true);
-      const { data } = await supabase.rpc('get_client_checkins_for_therapist', {
-        p_therapist_id: user.id,
-        p_client_id: selectedClientId,
-        p_limit: 30,
-      });
-      setCheckIns((data as CheckIn[]) || []);
+      const [checkInsResult, toolUsageResult] = await Promise.all([
+        supabase.rpc('get_client_checkins_for_therapist', {
+          p_therapist_id: user.id,
+          p_client_id: selectedClientId,
+          p_limit: 30,
+        }),
+        supabase.rpc('get_client_tool_usage_for_therapist', {
+          p_therapist_id: user.id,
+          p_client_id: selectedClientId,
+        }),
+      ]);
+      setCheckIns((checkInsResult.data as CheckIn[]) || []);
+      setToolUsage((toolUsageResult.data as ToolUsageRow[]) || []);
       setLoading(false);
     };
-    fetch();
+    fetchData();
   }, [selectedClientId, user]);
 
   const selectedClient = activeClients.find(c => c.client_user_id === selectedClientId);
