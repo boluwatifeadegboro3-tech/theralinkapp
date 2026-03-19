@@ -46,7 +46,7 @@ export function EmergencyRegulationButton() {
         ].join(' ')}
         aria-label="I'm spiraling - talk to Thera"
       >
-        <img src={theralinkLogo} alt="" className="h-5 w-auto shrink-0 brightness-0 invert" aria-hidden="true" />
+        <img src={theralinkLogo} alt="" className="h-6 w-auto shrink-0 brightness-0 invert drop-shadow" aria-hidden="true" />
         <span
           className={[
             'text-sm font-semibold overflow-hidden whitespace-nowrap transition-all duration-300',
