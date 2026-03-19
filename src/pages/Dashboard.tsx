@@ -23,9 +23,6 @@ import {
   FirstVisitWalkthrough,
   SpiralHistoryCard,
   WelcomeBackModal,
-  WeeklyProgressSummary,
-  FocusAreas,
-  TrendChart,
   DailyWellnessGoals,
   TodaysPractice,
 } from '@/components/dashboard';
