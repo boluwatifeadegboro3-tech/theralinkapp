@@ -255,35 +255,26 @@ export default function Dashboard() {
           </PageErrorBoundary>
         )}
 
-        {/* Rotating promotional banner */}
-        <RotatingPromoBanner isPremium={isPremium} />
-
         {/* ── ABOVE THE FOLD ─────────────────────────────────────────── */}
 
         {/* Greeting + streak inline */}
-        <div className="mb-6">
+        <div className="mb-4">
           <DashboardGreeting nickname={profile.nickname} todayCheckedIn={todayCheckedIn} checkIns={checkIns} />
           {currentStreak > 0 && (
-            <div className="flex items-center gap-2 flex-wrap -mt-2">
+            <div className="flex items-center gap-2 mt-1">
               <span className="inline-flex items-center gap-1.5 bg-primary/10 text-primary border border-primary/20 rounded-full px-3 py-1 text-sm font-semibold">
                 🔥 {currentStreak}-day streak
                 {milestone && <span>✨</span>}
               </span>
-              {shieldUsed && (
+              {shieldUsed ? (
                 <span className="inline-flex items-center gap-1 text-xs text-warning border border-warning/30 bg-warning/10 rounded-full px-2.5 py-0.5">
-                  🛡️ Shield used — streak protected!
+                  🛡️ Protected
                 </span>
-              )}
-              {!shieldUsed && shieldAvailable && currentStreak >= 3 && (
+              ) : shieldAvailable && currentStreak >= 3 ? (
                 <span className="inline-flex items-center gap-1 text-xs text-muted-foreground border border-border rounded-full px-2.5 py-0.5">
                   🛡️ Shield ready
                 </span>
-              )}
-              {!shieldAvailable && daysUntilShield > 0 && (
-                <span className="text-xs text-muted-foreground">
-                  Shield recharges in {daysUntilShield}d
-                </span>
-              )}
+              ) : null}
             </div>
           )}
         </div>
