@@ -12,7 +12,6 @@ import { EmergencyRegulationButton } from '@/components/emergency';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 
 import {
-  DashboardInsightsRow,
   DashboardMainGrid,
   FavoritesSection,
   DailyWellnessGoals,
@@ -21,6 +20,7 @@ import {
   WeeklyProgressSummary,
   FocusAreas,
   TrendChart,
+  AIInsightsPanel,
   generateRecommendations,
 } from '@/components/dashboard';
 import { DailyCheckInCard } from '@/components/dashboard/DailyCheckInCard';
@@ -28,6 +28,7 @@ import { AssessmentCard } from '@/components/assessments';
 import { PremiumGate } from '@/components/subscription';
 import { ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { AllToolsHub } from '@/components/tools/AllToolsHub';
 import { useState } from 'react';
 
 export default function Progress() {
@@ -104,21 +105,11 @@ export default function Progress() {
       <main id="main-content" className="flex-1 container mx-auto px-4 py-4" role="main" aria-label="Progress content">
         <Accordion type="single" collapsible className="space-y-2">
 
-          {/* 1. Weekly Stats */}
-          <AccordionItem value="weekly-stats" className="border border-border/50 rounded-lg px-4 bg-card">
-            <AccordionTrigger className="text-sm font-semibold hover:no-underline">Weekly Stats</AccordionTrigger>
+          {/* 1. Therapeutic Tools */}
+          <AccordionItem value="therapeutic-tools" className="border border-border/50 rounded-lg px-4 bg-card">
+            <AccordionTrigger className="text-sm font-semibold hover:no-underline">Therapeutic Tools</AccordionTrigger>
             <AccordionContent>
-              <PageErrorBoundary>
-                <DashboardInsightsRow
-                  showSkeletons={showSkeletons}
-                  checkIns={checkIns}
-                  previousWeekCheckIns={previousWeekCheckIns}
-                  modulesCompletedThisWeek={modulesCompletedThisWeek}
-                  modulesCompletedLastWeek={modulesCompletedLastWeek}
-                  userContext={userContext}
-                  isPremium={isPremium}
-                />
-              </PageErrorBoundary>
+              <AllToolsHub />
             </AccordionContent>
           </AccordionItem>
 
@@ -137,7 +128,19 @@ export default function Progress() {
             </AccordionContent>
           </AccordionItem>
 
-          {/* 3. 7-Day Trend */}
+          {/* 3. AI Insights */}
+          <AccordionItem value="ai-insights" className="border border-border/50 rounded-lg px-4 bg-card">
+            <AccordionTrigger className="text-sm font-semibold hover:no-underline">AI Insights</AccordionTrigger>
+            <AccordionContent>
+              {isPremium ? (
+                <AIInsightsPanel maxInsights={5} />
+              ) : (
+                <p className="text-sm text-muted-foreground py-2">AI Insights are available on the Premium plan. <a href="/profile" className="underline text-primary">Upgrade →</a></p>
+              )}
+            </AccordionContent>
+          </AccordionItem>
+
+          {/* 4. 7-Day Trend */}
           <AccordionItem value="trend-chart" className="border border-border/50 rounded-lg px-4 bg-card">
             <AccordionTrigger className="text-sm font-semibold hover:no-underline">7-Day Trend</AccordionTrigger>
             <AccordionContent>
