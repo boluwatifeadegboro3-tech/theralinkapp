@@ -241,7 +241,7 @@ export default function Dashboard() {
         onSignOut={handleSignOut} 
       />
 
-      <main id="main-content" className="flex-1 container mx-auto px-4 py-6" role="main" aria-label="Dashboard content">
+      <main id="main-content" className="flex-1 container mx-auto px-4 py-4" role="main" aria-label="Dashboard content">
         <RiskFlagWarning hasRiskFlag={hasRiskFlag} />
 
         {/* Therapist console entry point — visible to approved therapists */}
