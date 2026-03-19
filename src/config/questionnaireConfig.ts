@@ -38,22 +38,17 @@ export interface Question {
   options?: QuestionOption[];
 }
 
-// ─── CUSTOMISE "What brought you here?" below ────────────────────────────────
+// ─── CUSTOMISE "What best describes you?" below ──────────────────────────────
 // Add, remove or reorder options freely.
-// Set isCrisisSignal: true on any option that should trigger the safety banner.
-export const INTENT_QUESTION_TEXT = 'What brought you here today?';
+export const INTENT_QUESTION_TEXT = 'What best describes you?';
 
 export const INTENT_OPTIONS: QuestionOption[] = [
-  { value: 'anxious',       label: 'Feeling anxious or tense' },
-  { value: 'overthinking',  label: 'Overthinking / mental loops' },
-  { value: 'low_mood',      label: 'Feeling low or emotionally heavy' },
-  { value: 'burnout',       label: 'Burnout or exhaustion' },
-  { value: 'relationships', label: 'Relationship stress' },
-  { value: 'work_stress',   label: 'Work or academic pressure' },
-  { value: 'grief',         label: 'Grief or loss' },
-  { value: 'identity',      label: 'Identity or self-worth struggles' },
-  { value: 'control',       label: 'Feeling out of control', isCrisisSignal: true },
-  { value: 'not_sure',      label: "Not sure — I just need support" },
+  { value: 'therapist',       label: 'I\'m a therapist or clinician' },
+  { value: 'counsellor',      label: 'I\'m a counsellor or psychologist' },
+  { value: 'coach',           label: 'I\'m a coach or wellness professional' },
+  { value: 'client',          label: 'I\'m a client seeking support' },
+  { value: 'organisation',    label: 'I represent a clinic or organisation' },
+  { value: 'exploring',       label: 'Just exploring Theralink' },
 ];
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -61,44 +56,41 @@ export const QUESTIONNAIRE_QUESTIONS: Question[] = [
   {
     id: 'intent',
     question: INTENT_QUESTION_TEXT,
-    multiSelect: true,
+    multiSelect: false,
     options: INTENT_OPTIONS,
   },
   {
     id: 'goals',
-    question: 'What are you hoping Theralink helps you with?',
+    question: 'What are you hoping Theralink helps with?',
     multiSelect: true,
     options: [
-      { value: 'calmer',     label: 'Feeling calmer' },
-      { value: 'clarity',    label: 'Thinking more clearly' },
-      { value: 'emotions',   label: 'Regulating emotions' },
-      { value: 'stable',     label: 'Feeling more stable' },
-      { value: 'understand', label: 'Understanding myself better' },
-      { value: 'daily',      label: 'Getting through the day more easily' },
+      { value: 'client_engagement',  label: 'Improving client engagement & outcomes' },
+      { value: 'session_prep',       label: 'Faster session preparation & notes' },
+      { value: 'emotional_support',  label: 'Providing emotional regulation tools for clients' },
+      { value: 'between_sessions',   label: 'Supporting clients between sessions' },
+      { value: 'group_work',         label: 'Running group therapy or circles' },
+      { value: 'personal_support',   label: 'Personal mental wellness support' },
     ],
   },
   {
     id: 'preference',
-    question: 'How do you usually prefer support?',
+    question: 'How do you primarily work?',
     multiSelect: false,
     options: [
-      { value: 'quick',      label: 'Short guidance I can use quickly' },
-      { value: 'gentle',     label: 'Gentle explanations that help me understand' },
-      { value: 'practical',  label: 'Practical exercises' },
-      { value: 'mix',        label: 'A mix of everything' },
+      { value: 'solo',        label: 'Solo private practice' },
+      { value: 'clinic',      label: 'Clinic or group practice' },
+      { value: 'organisation', label: 'Organisation or employee wellness' },
+      { value: 'remote',      label: 'Fully remote / telehealth' },
+      { value: 'na',          label: 'Not applicable — I\'m a client' },
     ],
   },
   {
     id: 'context',
-    question: 'Anything else you want to share?',
+    question: 'Anything you\'d like us to know before you start?',
     isOpenText: true,
-    placeholder: 'Optional — keep it brief or skip this.',
+    placeholder: 'Optional — tell us about your practice, client base, or goals.',
   },
 ];
 
-/** Crisis keywords detected in free-text fields during signup */
-export const SIGNUP_CRISIS_KEYWORDS = [
-  'suicid', 'kill myself', 'end my life', 'self-harm', 'self harm',
-  'hurt myself', 'cutting', 'overdose', 'not want to live', "don't want to live",
-  'want to die', 'harm myself', 'no reason to live',
-];
+/** Crisis keywords — kept as empty array for therapist-first flow (no longer applied) */
+export const SIGNUP_CRISIS_KEYWORDS: string[] = [];
