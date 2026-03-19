@@ -257,22 +257,21 @@ export default function Dashboard() {
 
         {/* ── ABOVE THE FOLD ─────────────────────────────────────────── */}
 
-        {/* Greeting + streak inline */}
-        <div className="mb-4">
+        {/* Greeting + streak — single compact row */}
+        <div className="mb-5 flex items-start justify-between gap-3">
           <DashboardGreeting nickname={profile.nickname} todayCheckedIn={todayCheckedIn} checkIns={checkIns} />
           {currentStreak > 0 && (
-            <div className="flex items-center gap-2 mt-1">
-              <span className="inline-flex items-center gap-1.5 bg-primary/10 text-primary border border-primary/20 rounded-full px-3 py-1 text-sm font-semibold">
-                🔥 {currentStreak}-day streak
-                {milestone && <span>✨</span>}
+            <div className="flex items-center gap-1.5 shrink-0 mt-1">
+              <span className="inline-flex items-center gap-1 bg-primary/10 text-primary rounded-full px-2.5 py-1 text-xs font-semibold whitespace-nowrap">
+                🔥 {currentStreak}{milestone ? ' ✨' : ''}
               </span>
               {shieldUsed ? (
-                <span className="inline-flex items-center gap-1 text-xs text-warning border border-warning/30 bg-warning/10 rounded-full px-2.5 py-0.5">
-                  🛡️ Protected
+                <span className="hidden sm:inline-flex items-center gap-1 text-xs text-warning rounded-full px-2 py-0.5 bg-warning/10">
+                  🛡️
                 </span>
               ) : shieldAvailable && currentStreak >= 3 ? (
-                <span className="inline-flex items-center gap-1 text-xs text-muted-foreground border border-border rounded-full px-2.5 py-0.5">
-                  🛡️ Shield ready
+                <span className="hidden sm:inline-flex items-center gap-1 text-xs text-muted-foreground rounded-full px-2 py-0.5 bg-muted/50">
+                  🛡️
                 </span>
               ) : null}
             </div>
