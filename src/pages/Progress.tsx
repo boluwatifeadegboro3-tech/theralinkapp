@@ -11,24 +11,28 @@ import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { EmergencyRegulationButton } from '@/components/emergency';
 
 import {
-  DashboardHeader,
   DashboardInsightsRow,
   DashboardMainGrid,
   FavoritesSection,
   DailyWellnessGoals,
   MoodGoalTracker,
   MoodGoalReflection,
+  WeeklyProgressSummary,
+  FocusAreas,
+  TrendChart,
   generateRecommendations,
 } from '@/components/dashboard';
+import { DailyCheckInCard } from '@/components/dashboard/DailyCheckInCard';
+import { AssessmentCard } from '@/components/assessments';
 import { PremiumGate } from '@/components/subscription';
 import { ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useState } from 'react';
 
 export default function Progress() {
-  usePageMeta(PAGE_META.dashboard); // reuse dashboard meta for now
+  usePageMeta(PAGE_META.dashboard);
   const navigate = useNavigate();
-  const { user, profile, userRole, loading: authLoading, signOut } = useAuth();
+  const { profile, loading: authLoading } = useAuth();
   const { isPremium } = useSubscription();
   const userContext = useUserContext();
   const [reflectionOpen, setReflectionOpen] = useState(false);
@@ -76,11 +80,6 @@ export default function Progress() {
     });
   }, [checkIns, tracks, userContext.completedTracks, userContext.moodTrend, profile?.onboarding_goals]);
 
-  const handleSignOut = async () => {
-    await signOut();
-    navigate('/auth');
-  };
-
   if (authLoading || !profile) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
@@ -91,22 +90,19 @@ export default function Progress() {
 
   return (
     <div className="min-h-screen flex flex-col bg-background pb-28 md:pb-0">
-      <DashboardHeader
-        userRole={userRole}
-        hasOrganization={!!profile?.organization_id}
-        onSignOut={handleSignOut}
-      />
-
-      <main id="main-content" className="flex-1 container mx-auto px-4 py-4 space-y-6" role="main" aria-label="Progress content">
-        {/* Back + title */}
-        <div className="flex items-center gap-3">
+      {/* Lightweight header */}
+      <header className="sticky top-0 z-20 bg-background/80 backdrop-blur border-b border-border/50">
+        <div className="container mx-auto px-4 h-14 flex items-center gap-3">
           <Button variant="ghost" size="icon" onClick={() => navigate('/dashboard')} className="shrink-0">
             <ArrowLeft className="h-4 w-4" />
           </Button>
-          <h1 className="text-xl font-semibold text-foreground">Progress &amp; Trends</h1>
+          <h1 className="text-base font-semibold text-foreground">Progress &amp; Trends</h1>
         </div>
+      </header>
 
-        {/* Insights row */}
+      <main id="main-content" className="flex-1 container mx-auto px-4 py-4 space-y-6" role="main" aria-label="Progress content">
+
+        {/* 1. Weekly stat tiles */}
         <PageErrorBoundary>
           <DashboardInsightsRow
             showSkeletons={showSkeletons}
@@ -119,7 +115,31 @@ export default function Progress() {
           />
         </PageErrorBoundary>
 
-        {/* Wellness goals grid */}
+        {/* 2. Your week at a glance */}
+        {!showSkeletons && (
+          <WeeklyProgressSummary
+            checkIns={checkIns}
+            previousWeekCheckIns={previousWeekCheckIns}
+            modulesCompletedThisWeek={modulesCompletedThisWeek}
+            modulesCompletedLastWeek={modulesCompletedLastWeek}
+          />
+        )}
+
+        {/* 3. 7-day trend chart */}
+        {!showSkeletons && (
+          <TrendChart
+            checkIns={checkIns}
+            previousWeekCheckIns={previousWeekCheckIns}
+          />
+        )}
+
+        {/* 4. Focus areas */}
+        <FocusAreas userContext={userContext} />
+
+        {/* 5. Daily check-in status */}
+        <DailyCheckInCard todayCheckedIn={todayCheckedIn} hasRiskFlag={hasRiskFlag} />
+
+        {/* 6. Wellness goals */}
         {checkIns.length >= 1 && (
           <div className="grid md:grid-cols-2 gap-6">
             <PremiumGate feature="daily_goals" compact>
@@ -137,10 +157,13 @@ export default function Progress() {
           </div>
         )}
 
-        {/* Favorites */}
+        {/* 7. Favorites */}
         <FavoritesSection />
 
-        {/* Main grid: charts, tracks, circles, achievements */}
+        {/* 8. Clinical assessment */}
+        <AssessmentCard />
+
+        {/* 9. Tracks, circles, achievements */}
         <PageErrorBoundary>
           <DashboardMainGrid
             showSkeletons={showSkeletons}
