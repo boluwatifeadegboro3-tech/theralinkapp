@@ -11,6 +11,7 @@ import { PAGE_META } from '@/config/pageMeta';
 import { calculateStreakWithShield } from '@/lib/streakShield';
 import { getStreakMilestone } from '@/lib/streakUtils';
 import { useTheraMoment } from '@/components/feedback/TheraMoment';
+import { DailyQuote } from '@/components/dashboard/DailyQuote';
 
 import {
   DashboardHeader,
@@ -223,11 +224,16 @@ export default function Dashboard() {
             )}
 
             {/* Greeting */}
-            <div className="mt-1 mb-6">
+            <div className="mt-1 mb-4 text-left">
               <h1 className="text-2xl md:text-3xl font-bold text-foreground leading-tight">
                 {getGreeting()}{profile.nickname ? `, ${profile.nickname}` : ''}
               </h1>
               <p className="mt-1 text-sm text-muted-foreground">{getSubtitle()}</p>
+            </div>
+
+            {/* Daily motivation — between greeting and check-in card */}
+            <div className="mb-4">
+              <DailyQuote />
             </div>
 
             {/* Primary action card */}
