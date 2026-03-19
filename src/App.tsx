@@ -120,6 +120,7 @@ const router = createBrowserRouter(
         { path: "/terms", element: <Terms /> },
         { path: "/my-therapist", element: <MyTherapist /> },
         { path: "/journal/new", element: <JournalNewEntry /> },
+        { path: "/contact", element: <Contact /> },
         { path: "*", element: <NotFound /> },
       ],
     },
