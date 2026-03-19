@@ -60,17 +60,6 @@ export default function Dashboard() {
   const { trigger: triggerThera } = useTheraMoment();
   const [spiralOpen, setSpiralOpen] = useState(false);
 
-  // Progressive disclosure: insights compartment
-  const [insightsExpanded, setInsightsExpanded] = useState(() => {
-    return localStorage.getItem(INSIGHTS_KEY) === 'true';
-  });
-
-  const toggleInsights = () => {
-    const next = !insightsExpanded;
-    setInsightsExpanded(next);
-    localStorage.setItem(INSIGHTS_KEY, String(next));
-  };
-  
   // Use batched dashboard data with React Query caching
   const { data: dashboardData, isLoading: dataLoading } = useDashboardData();
   
