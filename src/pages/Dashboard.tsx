@@ -224,7 +224,7 @@ export default function Dashboard() {
             )}
 
             {/* Greeting */}
-            <div className="mt-1 mb-4 text-left">
+            <div className="mt-1 mb-4 text-left w-full">
               <h1 className="text-2xl md:text-3xl font-bold text-foreground leading-tight">
                 {getGreeting()}{profile.nickname ? `, ${profile.nickname}` : ''}
               </h1>
