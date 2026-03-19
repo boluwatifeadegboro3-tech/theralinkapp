@@ -1,39 +1,53 @@
 
-## Fix: Left-align hero greeting and Daily Inspiration
+## Two focused changes to `src/pages/Dashboard.tsx`
 
-### What the screenshot shows
-The "Good evening" heading, subtitle, Daily Inspiration card, and check-in card are all visually centered in the hero arch rather than left-aligned. At 393px mobile, `mx-auto` on the inner container combined with centered flex/block defaults causes this.
+### Change 1 — Therapeutic tools: inline modal instead of redirect
 
-### Root cause
-Line 217 in `src/pages/Dashboard.tsx`:
-```tsx
-<div className="container mx-auto max-w-lg">
+The "Therapeutic tools" tile currently sends users to `/progress`. Instead, clicking it should open the `AllToolsHub` directly on the dashboard in a bottom sheet / full-screen overlay — no page navigation needed.
+
+**Implementation:**
+- Add a `toolsOpen` boolean state
+- When the "Therapeutic tools" tile is clicked, set `toolsOpen = true` instead of navigating
+- Render a `Dialog` (shadcn full-screen on mobile) containing `<AllToolsHub />` with a close button
+- The tile `to` prop gets replaced with an `onClick` handler (convert from `<Link>` to a `<button>` for this tile only)
+
+The `AllToolsHub` component already handles its own internal navigation (category → tool → back), so it works perfectly inside a modal.
+
+### Change 2 — Remove "Check-in complete" card state
+
+When `todayCheckedIn === true`, the primary action card currently shows a full row with icon + "Check-in complete" + "Review" button. The user doesn't want this — it's unnecessary noise when the check-in is done.
+
+**Replace with:** a small inline streak badge beneath the greeting (no card), so the hero simply shows the greeting, subtitle, quote, and only the check-in card when the user *hasn't* checked in yet. When already checked in, the card disappears and a subtle streak line sits under the subtitle instead.
+
 ```
-`mx-auto` is centering the inner container. On mobile where the viewport is ~393px and max-lg is 512px, there's no centering effect on the container itself — but nested elements (especially the `DailyQuote` Card which has `flex items-start`) are being affected by the outer arch's implicit centering.
+Good evening, Sam
+Consistency builds emotional stability.
+🔥 4-day streak          ← subtle, no card
 
-The real issue is simpler: the arch div on line 212–214 has no `text-left` and the inner container wrapping is adding visual mid-screen weight. The fix is:
-1. Add `text-left` to the outer arch div
-2. Ensure the inner container wrapper is `w-full` not centering on mobile
-3. The `DailyQuote` card stretches full-width already — just needs the container to stop centering
+[DailyQuote]
 
-### Changes — `src/pages/Dashboard.tsx` only
-
-**Line 212–215**: Add `text-left` to the outer arch div:
-```tsx
-<div
-  className="relative w-full bg-primary/8 pt-8 pb-12 px-5 mb-0 text-left"
-  style={{ borderRadius: '0 0 50% 50% / 0 0 40% 40%' }}
->
-```
-
-**Line 217**: Remove `mx-auto` from the inner container so it fills left-to-right on mobile:
-```tsx
-<div className="w-full max-w-lg">
+[Check-in card only visible if NOT checked in today]
 ```
 
-**Line 227**: The greeting div already has `text-left` — keep it, but also add `w-full`:
-```tsx
-<div className="mt-1 mb-4 text-left w-full">
+### Files changed
+- `src/pages/Dashboard.tsx` only
+
+### Exact structure after changes
+
+**Hero when NOT checked in:**
+```
+Greeting + subtitle
+🔥 streak badge (if streak > 0)
+DailyQuote
+[Today's check-in card → Start button]
 ```
 
-That's all. Three small class changes, one file, restores left-alignment throughout the hero.
+**Hero when already checked in:**
+```
+Greeting + subtitle  
+🔥 4-day streak — well done  ← one small line, no card
+DailyQuote
+(no card)
+```
+
+**Therapeutic tools tile:** becomes a button that opens `AllToolsHub` in a `Dialog` sheet, no redirect.
