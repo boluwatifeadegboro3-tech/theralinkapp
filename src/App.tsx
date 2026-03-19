@@ -117,6 +117,7 @@ const router = createBrowserRouter(
         { path: "/growth", element: <Growth /> },
         { path: "/reflections", element: <Reflections /> },
         { path: "/activity", element: <Activity /> },
+        { path: "/progress", element: <Progress /> },
         { path: "/unsubscribe", element: <Unsubscribe /> },
         { path: "/terms", element: <Terms /> },
         { path: "/my-therapist", element: <MyTherapist /> },
