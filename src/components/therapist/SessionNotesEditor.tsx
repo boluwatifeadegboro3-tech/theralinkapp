@@ -136,7 +136,8 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
   };
 
   const handleSave = async () => {
-    if (!noteContent.trim()) {
+    const content = buildNoteContent();
+    if (!content.trim()) {
       toast.error(t('sessionNotes.errorEmpty'));
       return;
     }
@@ -150,7 +151,7 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
           client_id: clientId,
           session_type: sessionType,
           session_date: format(sessionDate, 'yyyy-MM-dd'),
-          note_content: noteContent,
+          note_content: content,
           key_themes: themes,
           action_items: actionItems,
           next_session_focus: nextFocus || null,
@@ -160,6 +161,7 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
 
       toast.success(t('sessionNotes.saved'));
       setNoteContent('');
+      setSoapS(''); setSoapO(''); setSoapA(''); setSoapP('');
       setThemes([]);
       setActionItems([]);
       setNextFocus('');
