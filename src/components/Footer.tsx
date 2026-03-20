@@ -11,13 +11,13 @@ export function Footer() {
   ];
 
   return (
-    <footer className="border-t border-border bg-card/50 py-8 mt-auto">
+    <footer className="border-t border-border bg-card/50 py-10 mt-auto">
       <div className="container mx-auto px-4">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-          {/* Brand */}
+        <div className="flex flex-col items-center gap-6 text-center">
+          {/* Brand — centered */}
           <div className="flex items-center gap-2">
             <TheralinkLogo size="sm" />
-            <span className="font-semibold text-foreground">THERALINK</span>
+            <span className="font-semibold text-foreground tracking-wide">THERALINK</span>
           </div>
 
           {/* Reassurances */}
