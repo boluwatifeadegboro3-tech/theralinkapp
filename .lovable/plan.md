@@ -1,53 +1,66 @@
 
-## Two focused changes to `src/pages/Dashboard.tsx`
+## Guided Therapy Exercises — Full Restructure
 
-### Change 1 — Therapeutic tools: inline modal instead of redirect
+### Summary of all requested changes
 
-The "Therapeutic tools" tile currently sends users to `/progress`. Instead, clicking it should open the `AllToolsHub` directly on the dashboard in a bottom sheet / full-screen overlay — no page navigation needed.
+**1. Dashboard tiles — fix routing**
+- "Journal" tile: change `to` from `/check-in` → `/journal`
+- "Regulate emotions" tile: stays at `/emergency-calm` (correct — grounding is already there)
+- "Crisis support" tile: stays at `/emergency-calm` for now (it already goes there; this is the correct page)
+- The `EmergencyCalm` page already has breathing + grounding (5-4-3-2-1) + body scan, so grounding techniques are already inside regulate emotions ✓
 
-**Implementation:**
-- Add a `toolsOpen` boolean state
-- When the "Therapeutic tools" tile is clicked, set `toolsOpen = true` instead of navigating
-- Render a `Dialog` (shadcn full-screen on mobile) containing `<AllToolsHub />` with a close button
-- The tile `to` prop gets replaced with an `onClick` handler (convert from `<Link>` to a `<button>` for this tile only)
+**2. Therapeutic tools tile label** — rename from "Therapeutic tools" to "Guided exercises" and update description to "Evidence-based therapy exercises"
 
-The `AllToolsHub` component already handles its own internal navigation (category → tool → back), so it works perfectly inside a modal.
+**3. AllToolsHub — complete rebuild** into therapy framework sections with the clinical structure the user outlined. Map existing tool components into the new framework sections.
 
-### Change 2 — Remove "Check-in complete" card state
+### New `AllToolsHub` structure
 
-When `todayCheckedIn === true`, the primary action card currently shows a full row with icon + "Check-in complete" + "Review" button. The user doesn't want this — it's unnecessary noise when the check-in is done.
+**Header**: "Guided Therapy Exercises" + subtitle "Evidence-based exercises used between sessions"
 
-**Replace with:** a small inline streak badge beneath the greeting (no card), so the hero simply shows the greeting, subtitle, quote, and only the check-in card when the user *hasn't* checked in yet. When already checked in, the card disappears and a subtle streak line sits under the subtitle instead.
+**Section 1 — Thinking** (CBT)
+- Thought challenge → `<ThoughtChallenger />` · 3–5 min
+- Cognitive distortions (new lightweight card — maps to ThoughtChallenger with distortions focus)
+- Belief examination → `<InnerCriticTranslator />` · 5 min
+- Worry tree → `<WorryTree />` · 3 min
 
-```
-Good evening, Sam
-Consistency builds emotional stability.
-🔥 4-day streak          ← subtle, no card
+**Section 2 — Emotions**
+- Breathing regulation → link to `/emergency-calm` (breathing sequence already exists)
+- Grounding exercise → link to `/emergency-calm` (5-4-3-2-1 already exists)
+- TIPP skill → `<TIPPSkillTool />` · 5 min
+- Urge surfing → `<UrgeSurfingTimer />` · 15 min
 
-[DailyQuote]
+**Section 3 — Patterns** (Behaviour)
+- Exposure ladder → `<ExposureLadder />` · 10 min
+- Behaviour log → `<BehavioralActivationLog />` · 5 min
+- Rumination timer → `<RuminationTimer />` · 10 min
+- Energy audit → `<EnergyAudit />` · 5 min
 
-[Check-in card only visible if NOT checked in today]
-```
+**Section 4 — Session prep** (Differentiation)
+- Safe place visualisation (new simple inline exercise)
+- Worry time scheduler → `<WorryTimeScheduler />` · 5 min
+- Change readiness → `<ChangeReadinessWorksheet />` · 10 min
+
+**Section 5 — Quick support**
+- 2-minute reset → link to `/emergency-calm`
+- Focus block → `<FocusBlockScheduler />` · Pomodoro
+
+### UX per tool card
+Each card shows:
+- Title (bold)
+- 1-line description
+- ⏱ time estimate badge
+- On click → opens the tool component inline within the modal (existing pattern preserved)
+
+### "From your therapist" section
+At the top of the hub (above all sections), show a `TherapistAssignedTools` block that queries `therapist_assignments` from the existing hook for any `tool`-type assignments. If a connected therapist has assigned tools, they appear here first. If none, the section is hidden.
+
+### Journal privacy note
+Journal tile on dashboard now routes to `/journal` (not `/check-in`). The Journal page (`src/pages/Journal.tsx`) already shows past entries + new entry button — no changes needed to that page. Journal entries (stored in `check_ins.reflection_text`) are already visible to connected therapists via the existing `therapist_can_view_client` RLS policy — no DB changes needed.
 
 ### Files changed
-- `src/pages/Dashboard.tsx` only
+1. **`src/pages/Dashboard.tsx`** — change journal tile `to` from `/check-in` to `/journal`; rename "Therapeutic tools" tile label/description
+2. **`src/components/tools/AllToolsHub.tsx`** — full rebuild with 5 framework sections + therapist-assigned block at top + time estimates + cleaner card UI
 
-### Exact structure after changes
-
-**Hero when NOT checked in:**
-```
-Greeting + subtitle
-🔥 streak badge (if streak > 0)
-DailyQuote
-[Today's check-in card → Start button]
-```
-
-**Hero when already checked in:**
-```
-Greeting + subtitle  
-🔥 4-day streak — well done  ← one small line, no card
-DailyQuote
-(no card)
-```
-
-**Therapeutic tools tile:** becomes a button that opens `AllToolsHub` in a `Dialog` sheet, no redirect.
+### No DB changes needed
+- Therapist journal access is already covered by `therapist_can_view_client` RLS on `check_ins`
+- Therapist assignment display reuses existing `TherapistAssignmentsCard` data
