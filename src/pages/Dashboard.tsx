@@ -361,9 +361,12 @@ export default function Dashboard() {
 
             {/* Daily motivation card */}
             <div className="bg-primary/12 border border-primary/25 rounded-2xl px-4 py-4">
-              <p className="text-[10px] font-semibold text-primary uppercase tracking-widest mb-1.5">
-                Today's motivation
-              </p>
+              <div className="flex items-center gap-1.5 mb-1.5">
+                <p className="text-[10px] font-semibold text-primary uppercase tracking-widest">
+                  Today's motivation
+                </p>
+                <FeatureInfo info="A daily affirmation drawn from evidence-based therapeutic principles." />
+              </div>
               <p className="text-sm text-foreground/85 leading-relaxed italic">
                 "{dailyMotivation}"
               </p>
