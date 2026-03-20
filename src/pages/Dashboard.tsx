@@ -435,13 +435,6 @@ export default function Dashboard() {
                     </div>
                   </>
                 );
-                if (tile.id === 'tools') {
-                  return (
-                    <button key={tile.id} onClick={() => setToolsOpen(true)} className={tileClass}>
-                      {inner}
-                    </button>
-                  );
-                }
                 return (
                   <Link key={tile.id} to={tile.to} className={tileClass}>
                     {inner}
