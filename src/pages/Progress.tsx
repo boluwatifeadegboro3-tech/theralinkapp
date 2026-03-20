@@ -235,7 +235,7 @@ export default function Progress() {
         </Section>
 
         {/* ── Section 4: Patterns & insights ───────────────────────────── */}
-        <Section icon={<Lightbulb className="h-4 w-4" />} title="Patterns & Insights">
+        <Section icon={<Lightbulb className="h-4 w-4" />} title="Patterns & Insights" info="Emotional patterns drawn from your check-in feeling tags. Spot recurring themes to discuss in your next session.">
           {!growthLoading && growthData?.tagBreakdown && growthData.tagBreakdown.length > 0 ? (
             <div className="space-y-3">
               <FeelingTagBreakdown tagBreakdown={growthData.tagBreakdown} />
