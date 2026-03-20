@@ -72,6 +72,7 @@ export function SupportChatContainer() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [crisisDialogOpen, setCrisisDialogOpen] = useState(false);
   const [pendingMessage, setPendingMessage] = useState<string | null>(null);
+  const [insightsOpen, setInsightsOpen] = useState(false);
 
   const displayGreeting = greetingLoading ? "Hey. How can I help you today?" : greeting;
 
