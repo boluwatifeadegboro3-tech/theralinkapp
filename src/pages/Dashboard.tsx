@@ -251,7 +251,7 @@ export default function Dashboard() {
             </div>
 
             {/* Daily motivation — inline, minimal */}
-            <div className="my-4 pl-4 border-l-2 border-primary/30">
+            <div className="my-3 pl-4 border-l-2 border-primary/30">
               <p className="text-sm text-foreground/75 italic leading-relaxed">{quote.text}</p>
               <span className="text-xs text-muted-foreground mt-1 block">{CATEGORY_EMOJIS[category] ?? '🌟'}</span>
             </div>
