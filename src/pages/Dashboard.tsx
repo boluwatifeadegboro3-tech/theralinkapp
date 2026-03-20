@@ -283,13 +283,11 @@ export default function Dashboard() {
         <div className="container mx-auto max-w-lg px-5">
 
           {/* ── LAYER 2: PROGRESS ────────────────────────────────────────── */}
-          <section className="mt-8 mb-8" aria-label="Your progress">
+          <section className="mt-4 mb-6" aria-label="Your progress">
             <div className="flex items-center justify-between mb-3">
               <h2 className="text-sm font-semibold text-foreground uppercase tracking-wide">Your progress</h2>
-              <Button variant="ghost" size="sm" className="text-xs text-muted-foreground -mr-2 h-7" asChild>
-                <Link to="/progress" className="flex items-center gap-1">
-                  Full report <ChevronRight className="h-3 w-3" />
-                </Link>
+              <Button variant="ghost" size="sm" className="text-xs text-muted-foreground -mr-2 h-7" onClick={() => setReportOpen(true)}>
+                <span className="flex items-center gap-1">Full report <ChevronRight className="h-3 w-3" /></span>
               </Button>
             </div>
 
