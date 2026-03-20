@@ -158,6 +158,16 @@ export default function Dashboard() {
   const milestone = getStreakMilestone(currentStreak);
   const moodTrend = useMemo(() => getMoodTrend(checkIns), [checkIns]);
 
+  const { quote, category } = useMemo(() => {
+    const goals = profile?.onboarding_goals || [];
+    return getPersonalizedQuote(goals);
+  }, [profile?.onboarding_goals]);
+
+  const CATEGORY_EMOJIS: Record<string, string> = {
+    anxiety: '🌊', low_mood: '☀️', burnout: '🌿', relationships: '💝',
+    self_worth: '✨', clarity: '💡', general: '🌟',
+  };
+
   // Thera streak milestones
   const firedStreakRef = useRef(0);
   useEffect(() => {
