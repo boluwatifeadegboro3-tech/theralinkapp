@@ -59,14 +59,14 @@ const SUPPORT_TILES: SupportTile[] = [
     id: 'journal',
     icon: <BookOpen className="h-5 w-5" />,
     label: 'Journal',
-    description: 'Log your daily mood & reflection',
-    to: '/check-in',
+    description: 'Reflect and view past entries',
+    to: '/journal',
   },
   {
     id: 'regulate',
     icon: <Wind className="h-5 w-5" />,
     label: 'Regulate emotions',
-    description: 'Breathing & calming exercises',
+    description: 'Breathing, grounding & calming',
     to: '/emergency-calm',
   },
   {
@@ -79,15 +79,15 @@ const SUPPORT_TILES: SupportTile[] = [
   {
     id: 'tools',
     icon: <Wrench className="h-5 w-5" />,
-    label: 'Therapeutic tools',
-    description: 'CBT, thought challenges & more',
+    label: 'Guided exercises',
+    description: 'Evidence-based therapy exercises',
     to: '/progress',
   },
   {
     id: 'crisis',
     icon: <AlertTriangle className="h-5 w-5" />,
     label: 'Crisis support',
-    description: 'Grounding & crisis resources',
+    description: 'Immediate help & crisis resources',
     to: '/emergency-calm',
   },
 ];

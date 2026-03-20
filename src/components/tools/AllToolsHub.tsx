@@ -1,10 +1,16 @@
-import { useState } from 'react';
-import { Button } from '@/components/ui/button';
+import { useState, useEffect } from 'react';
 import { Badge } from '@/components/ui/badge';
-import { ExposureLadder, ThoughtChallenger, WorryTimeScheduler } from './anxiety';
+import { Clock, ChevronRight, ArrowLeft, Star } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { supabase } from '@/integrations/supabase/client';
+import { useAuth } from '@/lib/auth';
+
+// Tool components
+import { ThoughtChallenger, ExposureLadder, WorryTimeScheduler } from './anxiety';
+import { WorryTree } from './overthinking';
 import { BurnoutDiagnostic, EnergyAudit } from './burnout';
 import { BehavioralActivationLog } from './depression';
-import { RuminationTimer, WorryTree } from './overthinking';
+import { RuminationTimer } from './overthinking';
 import { BoundaryBuilder, CommunicationTemplates } from './relationships';
 import { InnerCriticTranslator } from './self-worth';
 import { TIPPSkillTool } from './emotional-regulation';
@@ -13,170 +19,405 @@ import { FocusBlockScheduler } from './focus';
 import { ChangeReadinessWorksheet } from './transitions';
 import { UrgeSurfingTimer } from './recovery';
 
-interface Tool {
+interface ToolDef {
   id: string;
-  name: string;
+  title: string;
   description: string;
-  component: React.ReactNode;
+  time: string;
+  component: React.ReactNode | null;
+  externalPath?: string;
 }
 
-interface ToolCategory {
+interface Section {
   id: string;
   label: string;
-  tools: Tool[];
+  subtitle: string;
+  emoji: string;
+  tools: ToolDef[];
 }
 
-const ALL_CATEGORIES: ToolCategory[] = [
+const SECTIONS: Section[] = [
   {
-    id: 'anxiety',
-    label: 'Anxiety',
+    id: 'thinking',
+    label: 'Thinking',
+    subtitle: 'CBT-based thought work',
+    emoji: '🧠',
     tools: [
-      { id: 'exposure-ladder', name: 'Exposure Ladder', description: 'Gradually face fears step-by-step with tracked progress', component: <ExposureLadder /> },
-      { id: 'thought-challenger', name: 'Thought Challenger', description: 'Examine and reframe anxious thoughts using CBT', component: <ThoughtChallenger /> },
-      { id: 'worry-time', name: 'Worry Time Scheduler', description: "Contain worry to a set window so it doesn't take over your day", component: <WorryTimeScheduler /> },
+      {
+        id: 'thought-challenge',
+        title: 'Thought challenge',
+        description: 'Identify and reframe negative thinking patterns',
+        time: '3–5 min',
+        component: <ThoughtChallenger />,
+      },
+      {
+        id: 'belief-examination',
+        title: 'Belief examination',
+        description: 'Challenge harsh inner criticism and core beliefs',
+        time: '5 min',
+        component: <InnerCriticTranslator />,
+      },
+      {
+        id: 'worry-tree',
+        title: 'Worry tree',
+        description: 'Decide if a worry is actionable or needs letting go',
+        time: '3 min',
+        component: <WorryTree />,
+      },
+      {
+        id: 'exposure-ladder',
+        title: 'Exposure ladder',
+        description: 'Gradually face fears step-by-step with tracking',
+        time: '10 min',
+        component: <ExposureLadder />,
+      },
     ],
   },
   {
-    id: 'burnout',
-    label: 'Burnout',
+    id: 'emotions',
+    label: 'Emotions',
+    subtitle: 'Regulation and stabilisation',
+    emoji: '💙',
     tools: [
-      { id: 'burnout-diagnostic', name: 'Burnout Diagnostic', description: 'Measure your burnout across 3 clinical dimensions', component: <BurnoutDiagnostic /> },
-      { id: 'energy-audit', name: 'Energy Audit', description: 'Map what drains and restores your energy each day', component: <EnergyAudit /> },
+      {
+        id: 'breathing',
+        title: 'Breathing regulation',
+        description: 'Guided breathing to calm the nervous system',
+        time: '2–5 min',
+        component: null,
+        externalPath: '/emergency-calm',
+      },
+      {
+        id: 'grounding',
+        title: 'Grounding exercise',
+        description: '5-4-3-2-1 sensory grounding method',
+        time: '3 min',
+        component: null,
+        externalPath: '/emergency-calm',
+      },
+      {
+        id: 'tipp',
+        title: 'TIPP skill',
+        description: 'DBT physiological technique — reduce intense emotions fast',
+        time: '5 min',
+        component: <TIPPSkillTool />,
+      },
+      {
+        id: 'urge-surfing',
+        title: 'Urge surfing',
+        description: 'Ride out cravings without acting on them',
+        time: '15 min',
+        component: <UrgeSurfingTimer />,
+      },
     ],
   },
   {
-    id: 'depression',
-    label: 'Low Mood',
+    id: 'patterns',
+    label: 'Patterns',
+    subtitle: 'Behavioural awareness',
+    emoji: '🔁',
     tools: [
-      { id: 'behavioral-activation', name: 'Behavioral Activation Log', description: 'Schedule activities that bring pleasure and mastery', component: <BehavioralActivationLog /> },
+      {
+        id: 'behaviour-log',
+        title: 'Behaviour log',
+        description: 'Schedule activities that bring pleasure and mastery',
+        time: '5 min',
+        component: <BehavioralActivationLog />,
+      },
+      {
+        id: 'rumination-timer',
+        title: 'Rumination timer',
+        description: 'Contain overthinking to a focused window, then redirect',
+        time: '10 min',
+        component: <RuminationTimer />,
+      },
+      {
+        id: 'energy-audit',
+        title: 'Energy audit',
+        description: 'Map what drains and restores your energy each day',
+        time: '5 min',
+        component: <EnergyAudit />,
+      },
+      {
+        id: 'boundary-builder',
+        title: 'Boundary builder',
+        description: 'Define, practise, and track your personal boundaries',
+        time: '8 min',
+        component: <BoundaryBuilder />,
+      },
     ],
   },
   {
-    id: 'overthinking',
-    label: 'Overthinking',
+    id: 'session-prep',
+    label: 'Preparation',
+    subtitle: 'Between-session awareness',
+    emoji: '📋',
     tools: [
-      { id: 'worry-tree', name: 'Worry Tree', description: 'Decide if a worry is actionable or needs to be let go', component: <WorryTree /> },
-      { id: 'rumination-timer', name: 'Rumination Timer', description: 'Contain rumination to a 10-minute window, then redirect', component: <RuminationTimer /> },
+      {
+        id: 'worry-time',
+        title: 'Worry time scheduler',
+        description: "Contain worry to a set window so it doesn't take over",
+        time: '5 min',
+        component: <WorryTimeScheduler />,
+      },
+      {
+        id: 'change-readiness',
+        title: 'Change readiness',
+        description: 'Identify your stage of change and what moves you forward',
+        time: '10 min',
+        component: <ChangeReadinessWorksheet />,
+      },
+      {
+        id: 'communication-templates',
+        title: 'Communication scripts',
+        description: 'Ready-made scripts for difficult conversations',
+        time: '5 min',
+        component: <CommunicationTemplates />,
+      },
+      {
+        id: 'social-confidence',
+        title: 'Social confidence tracker',
+        description: 'Set and track small social exposure challenges',
+        time: '5 min',
+        component: <SocialConfidenceTracker />,
+      },
     ],
   },
   {
-    id: 'relationships',
-    label: 'Relationships',
+    id: 'quick',
+    label: 'Quick support',
+    subtitle: 'Under 5 minutes',
+    emoji: '⚡',
     tools: [
-      { id: 'communication-templates', name: 'Communication Templates', description: 'Ready-made scripts for difficult conversations', component: <CommunicationTemplates /> },
-      { id: 'boundary-builder', name: 'Boundary Builder', description: 'Define, practise, and track your personal boundaries', component: <BoundaryBuilder /> },
-    ],
-  },
-  {
-    id: 'self-worth',
-    label: 'Self-Worth',
-    tools: [
-      { id: 'inner-critic-translator', name: 'Inner Critic Translator', description: 'Translate harsh self-criticism into self-compassionate language', component: <InnerCriticTranslator /> },
-    ],
-  },
-  {
-    id: 'emotional-regulation',
-    label: 'Emotional Regulation',
-    tools: [
-      { id: 'tipp-skill', name: 'TIPP Skill', description: 'DBT physiological technique — reduce overwhelming emotions fast', component: <TIPPSkillTool /> },
-    ],
-  },
-  {
-    id: 'social',
-    label: 'Social Confidence',
-    tools: [
-      { id: 'social-confidence', name: 'Social Confidence Tracker', description: 'Set and track small social exposure challenges to build confidence', component: <SocialConfidenceTracker /> },
-    ],
-  },
-  {
-    id: 'focus',
-    label: 'Focus & Clarity',
-    tools: [
-      { id: 'focus-block', name: 'Focus Block Scheduler', description: 'Pomodoro-style blocks with a distraction log to protect deep work', component: <FocusBlockScheduler /> },
-    ],
-  },
-  {
-    id: 'transitions',
-    label: 'Life Transitions',
-    tools: [
-      { id: 'change-readiness', name: 'Change Readiness Worksheet', description: 'Identify your stage of change and what you need to move forward', component: <ChangeReadinessWorksheet /> },
-    ],
-  },
-  {
-    id: 'recovery',
-    label: 'Recovery',
-    tools: [
-      { id: 'urge-surfing', name: 'Urge Surfing Timer', description: '15-minute guided technique to ride out cravings without acting on them', component: <UrgeSurfingTimer /> },
+      {
+        id: 'reset',
+        title: '2-minute reset',
+        description: 'Quick calm — breathing and grounding combined',
+        time: '2 min',
+        component: null,
+        externalPath: '/emergency-calm',
+      },
+      {
+        id: 'focus-block',
+        title: 'Focus block',
+        description: 'Pomodoro-style deep work with a distraction log',
+        time: 'Pomodoro',
+        component: <FocusBlockScheduler />,
+      },
+      {
+        id: 'burnout-check',
+        title: 'Burnout diagnostic',
+        description: 'Measure burnout across 3 clinical dimensions',
+        time: '5 min',
+        component: <BurnoutDiagnostic />,
+      },
     ],
   },
 ];
 
+// ─── Therapist-assigned tools block ────────────────────────────────────────
+interface Assignment {
+  id: string;
+  title: string;
+  instructions: string | null;
+  assignment_type: string;
+  status: string;
+}
+
+function TherapistAssignedSection({ onOpen }: { onOpen: (assignment: Assignment) => void }) {
+  const { user } = useAuth();
+  const [assignments, setAssignments] = useState<Assignment[]>([]);
+
+  useEffect(() => {
+    if (!user) return;
+    supabase
+      .from('therapist_assignments')
+      .select('id, title, instructions, assignment_type, status')
+      .eq('client_id', user.id)
+      .neq('status', 'completed')
+      .limit(5)
+      .then(({ data }) => {
+        if (data) setAssignments(data as Assignment[]);
+      });
+  }, [user]);
+
+  if (!assignments.length) return null;
+
+  return (
+    <div className="mb-6">
+      <div className="flex items-center gap-2 mb-3">
+        <Star className="h-4 w-4 text-primary" />
+        <h3 className="text-sm font-semibold text-foreground uppercase tracking-wide">From your therapist</h3>
+      </div>
+      <div className="space-y-2">
+        {assignments.map((a) => (
+          <button
+            key={a.id}
+            onClick={() => onOpen(a)}
+            className="w-full text-left bg-primary/5 border border-primary/20 rounded-xl px-4 py-3 hover:bg-primary/10 transition-colors"
+          >
+            <div className="flex items-start justify-between gap-2">
+              <div className="min-w-0">
+                <p className="text-sm font-semibold text-foreground leading-tight">{a.title}</p>
+                {a.instructions && (
+                  <p className="text-xs text-muted-foreground mt-0.5 line-clamp-1">{a.instructions}</p>
+                )}
+              </div>
+              <Badge variant="secondary" className="shrink-0 text-xs capitalize">{a.assignment_type}</Badge>
+            </div>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// ─── Tool card ───────────────────────────────────────────────────────────────
+function ToolCard({ tool, onClick }: { tool: ToolDef; onClick: () => void }) {
+  return (
+    <button
+      onClick={onClick}
+      className="w-full text-left bg-card border border-border/50 rounded-xl px-4 py-3.5 hover:border-primary/30 hover:bg-primary/5 transition-colors group"
+    >
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0 flex-1">
+          <p className="text-sm font-semibold text-foreground leading-tight group-hover:text-primary transition-colors">
+            {tool.title}
+          </p>
+          <p className="text-xs text-muted-foreground mt-0.5 leading-snug">{tool.description}</p>
+        </div>
+        <div className="flex items-center gap-1.5 shrink-0">
+          <Clock className="h-3 w-3 text-muted-foreground" />
+          <span className="text-[11px] text-muted-foreground whitespace-nowrap">{tool.time}</span>
+          <ChevronRight className="h-3.5 w-3.5 text-muted-foreground group-hover:text-primary transition-colors" />
+        </div>
+      </div>
+    </button>
+  );
+}
+
+// ─── Main hub ────────────────────────────────────────────────────────────────
 export function AllToolsHub() {
-  const [activeCategoryId, setActiveCategoryId] = useState<string | null>(null);
+  const [activeSectionId, setActiveSectionId] = useState<string | null>(null);
   const [activeToolId, setActiveToolId] = useState<string | null>(null);
+  const [therapistAssignment, setTherapistAssignment] = useState<Assignment | null>(null);
 
-  const activeCategory = ALL_CATEGORIES.find(c => c.id === activeCategoryId);
-  const activeTool = activeCategory?.tools.find(t => t.id === activeToolId);
+  const activeSection = SECTIONS.find((s) => s.id === activeSectionId);
+  const activeTool = activeSection?.tools.find((t) => t.id === activeToolId);
 
-  if (activeTool && activeCategory) {
+  // Therapist assignment detail view
+  if (therapistAssignment) {
+    return (
+      <div className="space-y-4">
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={() => setTherapistAssignment(null)}
+          className="text-muted-foreground -ml-1"
+        >
+          <ArrowLeft className="h-3.5 w-3.5 mr-1" /> Back
+        </Button>
+        <div className="bg-primary/5 border border-primary/20 rounded-xl p-4">
+          <div className="flex items-center gap-2 mb-1">
+            <Star className="h-4 w-4 text-primary" />
+            <span className="text-xs text-primary font-medium uppercase tracking-wide">From your therapist</span>
+          </div>
+          <h3 className="font-semibold text-foreground">{therapistAssignment.title}</h3>
+          {therapistAssignment.instructions && (
+            <p className="text-sm text-muted-foreground mt-1">{therapistAssignment.instructions}</p>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  // Tool view
+  if (activeTool && activeSection) {
+    if (activeTool.externalPath) {
+      window.location.href = activeTool.externalPath;
+      return null;
+    }
     return (
       <div className="space-y-4">
         <Button
           variant="ghost"
           size="sm"
           onClick={() => setActiveToolId(null)}
-          className="text-muted-foreground"
+          className="text-muted-foreground -ml-1"
         >
-          ← Back to {activeCategory.label}
+          <ArrowLeft className="h-3.5 w-3.5 mr-1" /> {activeSection.label}
         </Button>
         {activeTool.component}
       </div>
     );
   }
 
-  if (activeCategory) {
+  // Section view
+  if (activeSection) {
     return (
       <div className="space-y-3">
         <Button
           variant="ghost"
           size="sm"
-          onClick={() => setActiveCategoryId(null)}
-          className="text-muted-foreground"
+          onClick={() => setActiveSectionId(null)}
+          className="text-muted-foreground -ml-1"
         >
-          ← All categories
+          <ArrowLeft className="h-3.5 w-3.5 mr-1" /> All exercises
         </Button>
-        <p className="text-sm text-muted-foreground">{activeCategory.label} tools</p>
-        <div className="grid gap-2">
-          {activeCategory.tools.map(tool => (
-            <Button
+        <div className="mb-4">
+          <h3 className="text-base font-semibold text-foreground flex items-center gap-2">
+            <span>{activeSection.emoji}</span> {activeSection.label}
+          </h3>
+          <p className="text-xs text-muted-foreground mt-0.5">{activeSection.subtitle}</p>
+        </div>
+        <div className="space-y-2">
+          {activeSection.tools.map((tool) => (
+            <ToolCard
               key={tool.id}
-              variant="outline"
-              className="justify-start h-auto py-3 px-4"
+              tool={tool}
               onClick={() => setActiveToolId(tool.id)}
-            >
-              <div className="text-left">
-                <div className="font-medium text-sm">{tool.name}</div>
-                <div className="text-xs text-muted-foreground font-normal mt-0.5">{tool.description}</div>
-              </div>
-            </Button>
+            />
           ))}
         </div>
       </div>
     );
   }
 
+  // Hub overview
   return (
-    <div className="space-y-3">
-      <p className="text-sm text-muted-foreground">Browse all therapeutic tools by focus area.</p>
-      <div className="flex flex-wrap gap-2">
-        {ALL_CATEGORIES.map(cat => (
+    <div className="space-y-5">
+      <div>
+        <p className="text-xs text-muted-foreground">Evidence-based exercises used between sessions</p>
+      </div>
+
+      {/* Therapist-assigned tools */}
+      <TherapistAssignedSection onOpen={setTherapistAssignment} />
+
+      {/* Section pills */}
+      <div className="space-y-2">
+        {SECTIONS.map((section) => (
           <button
-            key={cat.id}
-            onClick={() => setActiveCategoryId(cat.id)}
-            className="group flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-border/60 bg-muted/40 hover:bg-accent hover:border-accent-foreground/20 transition-colors"
+            key={section.id}
+            onClick={() => setActiveSectionId(section.id)}
+            className="w-full text-left bg-card border border-border/50 rounded-xl px-4 py-3.5 hover:border-primary/30 hover:bg-primary/5 transition-colors group"
           >
-            <span className="text-sm font-medium text-foreground group-hover:text-accent-foreground">{cat.label}</span>
-            <Badge variant="secondary" className="h-4 px-1.5 text-xs">{cat.tools.length}</Badge>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <span className="text-xl leading-none">{section.emoji}</span>
+                <div>
+                  <p className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors">
+                    {section.label}
+                  </p>
+                  <p className="text-xs text-muted-foreground mt-0.5">{section.subtitle}</p>
+                </div>
+              </div>
+              <div className="flex items-center gap-2 shrink-0">
+                <Badge variant="secondary" className="h-5 px-1.5 text-xs">
+                  {section.tools.length}
+                </Badge>
+                <ChevronRight className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors" />
+              </div>
+            </div>
           </button>
         ))}
       </div>
