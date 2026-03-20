@@ -1,7 +1,9 @@
 import { useRef, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Sparkles, History, X, Plus, PhoneCall, AlertTriangle } from 'lucide-react';
+import { History, X, PhoneCall, AlertTriangle, ChevronDown } from 'lucide-react';
+import theralinkLogo from '@/assets/theralink-logo.webp';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
