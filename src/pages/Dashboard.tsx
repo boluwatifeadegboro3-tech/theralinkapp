@@ -30,6 +30,7 @@ import { MyTherapistCard } from '@/components/client';
 import { SubscriptionSuccessModal } from '@/components/subscription';
 import { InstallPrompt } from '@/components/InstallPrompt';
 import { RiskFlagWarning } from '@/components/dashboard/RiskFlagWarning';
+import { ProgressReportGenerator } from '@/components/reports';
 
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
