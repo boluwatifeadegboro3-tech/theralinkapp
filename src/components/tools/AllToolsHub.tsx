@@ -83,6 +83,7 @@ const SECTIONS: Section[] = [
     label: 'Emotions',
     subtitle: 'Regulation and stabilisation',
     emoji: '💙',
+    info: 'DBT and somatic-based tools to regulate intense emotions, reduce distress, and calm the nervous system.',
     tools: [
       {
         id: 'breathing',
