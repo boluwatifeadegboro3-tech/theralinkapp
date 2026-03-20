@@ -232,7 +232,7 @@ export default function Dashboard() {
               </h1>
               <p className="mt-1 text-sm text-muted-foreground">{getSubtitle()}</p>
               {todayCheckedIn && currentStreak > 0 && (
-                <p className="mt-2 text-sm font-medium text-orange-500">
+                <p className="mt-2 text-sm font-medium text-primary">
                   🔥 {currentStreak}-day streak{milestone ? ' ✨' : ''} — well done
                 </p>
               )}
