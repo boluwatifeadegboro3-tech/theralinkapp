@@ -255,7 +255,7 @@ export default function Progress() {
         </Section>
 
         {/* ── Section 5: Session preparation ───────────────────────────── */}
-        <Section icon={<BookOpen className="h-4 w-4" />} title="Session Preparation">
+        <Section icon={<BookOpen className="h-4 w-4" />} title="Session Preparation" info="A summary of your recent emotional themes to bring to your next therapy session — automatically generated from your check-ins.">
           <Card>
             <CardContent className="pt-4 pb-5">
               <p className="text-xs text-muted-foreground mb-3 font-medium uppercase tracking-wide">For your next session</p>
