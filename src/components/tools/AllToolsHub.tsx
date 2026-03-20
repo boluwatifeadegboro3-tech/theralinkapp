@@ -377,6 +377,7 @@ function ToolCard({ tool, onClick }: { tool: ToolDef; onClick: () => void }) {
 
 // ─── Main hub ────────────────────────────────────────────────────────────────
 export function AllToolsHub() {
+  const navigate = useNavigate();
   const [activeSectionId, setActiveSectionId] = useState<string | null>(null);
   const [activeToolId, setActiveToolId] = useState<string | null>(null);
   const [therapistAssignment, setTherapistAssignment] = useState<Assignment | null>(null);
@@ -413,7 +414,7 @@ export function AllToolsHub() {
   // Tool view
   if (activeTool && activeSection) {
     if (activeTool.externalPath) {
-      window.location.href = activeTool.externalPath;
+      navigate(activeTool.externalPath);
       return null;
     }
     return (
