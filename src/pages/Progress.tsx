@@ -49,12 +49,13 @@ function getConsistencyLabel(checkIns: { created_at: string }[]): { label: strin
 }
 
 // ─── Section wrapper ──────────────────────────────────────────────────────────
-function Section({ icon, title, children }: { icon: React.ReactNode; title: string; children: React.ReactNode }) {
+function Section({ icon, title, info, children }: { icon: React.ReactNode; title: string; info?: string; children: React.ReactNode }) {
   return (
     <section className="mb-6">
       <div className="flex items-center gap-2 mb-3">
         <div className="text-primary">{icon}</div>
         <h2 className="text-sm font-bold text-primary uppercase tracking-wide">{title}</h2>
+        {info && <FeatureInfo info={info} />}
       </div>
       {children}
     </section>
