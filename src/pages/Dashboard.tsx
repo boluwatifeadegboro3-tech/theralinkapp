@@ -37,7 +37,6 @@ import { AllToolsHub } from '@/components/tools/AllToolsHub';
 import {
   BookOpen,
   Wind,
-  LayoutGrid,
   Wrench,
   AlertTriangle,
   ChevronRight,
