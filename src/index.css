@@ -6,76 +6,76 @@
 
 @layer base {
   :root {
-    /* Warmer sage green palette - therapeutic and calming */
-    
-    /* Background - warm off-white with subtle sage undertone */
-    --background: 90 15% 97%;
-    --foreground: 160 30% 15%;
+    /* Clean forest green + white — clinical, modern, trustworthy */
 
-    /* Cards - warm cream */
-    --card: 85 20% 98%;
-    --card-foreground: 160 30% 15%;
+    /* Background — pure white */
+    --background: 0 0% 100%;
+    --foreground: 160 30% 12%;
 
-    /* Popover - soft sage mist */
-    --popover: 100 15% 95%;
-    --popover-foreground: 160 30% 15%;
+    /* Cards — pure white */
+    --card: 0 0% 100%;
+    --card-foreground: 160 30% 12%;
 
-    /* Primary - rich sage green */
-    --primary: 150 25% 35%;
-    --primary-foreground: 90 20% 98%;
+    /* Popover */
+    --popover: 0 0% 100%;
+    --popover-foreground: 160 30% 12%;
 
-    /* Secondary - warm moss */
-    --secondary: 145 20% 45%;
-    --secondary-foreground: 90 20% 98%;
+    /* Primary — clean forest green */
+    --primary: 152 45% 38%;
+    --primary-foreground: 0 0% 100%;
 
-    /* Muted - soft sage gray */
-    --muted: 120 10% 90%;
-    --muted-foreground: 160 15% 40%;
+    /* Secondary — medium green for labels/accents */
+    --secondary: 152 25% 92%;
+    --secondary-foreground: 152 45% 25%;
 
-    /* Accent - pale sage cream */
-    --accent: 95 15% 94%;
-    --accent-foreground: 150 25% 30%;
+    /* Muted — near-white with green tint */
+    --muted: 152 10% 94%;
+    --muted-foreground: 160 15% 42%;
 
-    /* Coral for warnings/destructive */
+    /* Accent — very light green tint */
+    --accent: 152 20% 95%;
+    --accent-foreground: 152 45% 30%;
+
+    /* Destructive */
     --destructive: 0 72% 50%;
-    --destructive-foreground: 0 85% 97%;
+    --destructive-foreground: 0 0% 100%;
 
-    /* Safety/help - warm amber */
+    /* Safety/help — warm amber */
     --safety: 35 90% 55%;
     --safety-foreground: 35 90% 15%;
 
-    /* Warmer success green */
-    --success: 145 55% 42%;
+    /* Success */
+    --success: 152 45% 38%;
     --success-foreground: 0 0% 100%;
 
     /* Warning amber */
     --warning: 38 92% 50%;
     --warning-foreground: 38 92% 15%;
 
-    /* Softer borders */
-    --border: 120 12% 85%;
-    --input: 120 12% 85%;
-    --ring: 150 25% 35%;
+    /* Borders — soft green-grey */
+    --border: 152 15% 88%;
+    --input: 152 15% 88%;
+    --ring: 152 45% 38%;
 
-    /* Soft rounded corners */
+    /* Radius */
     --radius: 0.75rem;
 
-    /* Warmer, harmonious gradients */
-    --gradient-calm: linear-gradient(135deg, hsl(145 28% 42%) 0%, hsl(160 30% 48%) 100%);
-    --gradient-hero: linear-gradient(180deg, hsl(85 20% 98%) 0%, hsl(95 18% 95%) 100%);
-    --gradient-card: linear-gradient(145deg, hsl(90 15% 99%) 0%, hsl(95 15% 97%) 100%);
+    /* Gradients */
+    --gradient-calm: linear-gradient(135deg, hsl(152 45% 38%) 0%, hsl(152 40% 48%) 100%);
+    --gradient-hero: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(152 20% 97%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%) 0%, hsl(152 15% 98%) 100%);
     --gradient-safety: linear-gradient(135deg, hsl(35 90% 55%) 0%, hsl(25 85% 50%) 100%);
 
-    /* Sage-tinted shadows - organic and calming */
-    --shadow-2xs: 0 1px 2px 0px hsl(150 20% 20% / 0.04);
-    --shadow-xs: 0 1px 3px 0px hsl(150 20% 20% / 0.05);
-    --shadow-sm: 0 1px 3px 0px hsl(150 20% 20% / 0.06), 0 1px 2px -1px hsl(150 20% 20% / 0.04);
-    --shadow: 0 2px 4px 0px hsl(150 20% 20% / 0.06), 0 1px 2px -1px hsl(150 20% 20% / 0.04);
-    --shadow-md: 0 4px 6px -1px hsl(150 20% 20% / 0.07), 0 2px 4px -2px hsl(150 20% 20% / 0.05);
-    --shadow-lg: 0 10px 15px -3px hsl(150 20% 20% / 0.08), 0 4px 6px -4px hsl(150 20% 20% / 0.04);
-    --shadow-xl: 0 20px 25px -5px hsl(150 20% 20% / 0.08), 0 8px 10px -6px hsl(150 20% 20% / 0.04);
-    --shadow-2xl: 0 25px 50px -12px hsl(150 20% 20% / 0.15);
-    --shadow-glow: 0 0 25px hsl(150 30% 50% / 0.12);
+    /* Clean green-tinted shadows */
+    --shadow-2xs: 0 1px 2px 0px hsl(152 30% 15% / 0.04);
+    --shadow-xs: 0 1px 3px 0px hsl(152 30% 15% / 0.05);
+    --shadow-sm: 0 1px 3px 0px hsl(152 30% 15% / 0.06), 0 1px 2px -1px hsl(152 30% 15% / 0.04);
+    --shadow: 0 2px 4px 0px hsl(152 30% 15% / 0.06), 0 1px 2px -1px hsl(152 30% 15% / 0.04);
+    --shadow-md: 0 4px 6px -1px hsl(152 30% 15% / 0.07), 0 2px 4px -2px hsl(152 30% 15% / 0.05);
+    --shadow-lg: 0 10px 15px -3px hsl(152 30% 15% / 0.08), 0 4px 6px -4px hsl(152 30% 15% / 0.04);
+    --shadow-xl: 0 20px 25px -5px hsl(152 30% 15% / 0.08), 0 8px 10px -6px hsl(152 30% 15% / 0.04);
+    --shadow-2xl: 0 25px 50px -12px hsl(152 30% 15% / 0.15);
+    --shadow-glow: 0 0 25px hsl(152 45% 50% / 0.15);
 
     /* Sidebar - matching sage theme */
     --sidebar-background: 95 18% 97%;
