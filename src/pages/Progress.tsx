@@ -53,7 +53,7 @@ function Section({ icon, title, children }: { icon: React.ReactNode; title: stri
     <section className="mb-6">
       <div className="flex items-center gap-2 mb-3">
         <div className="text-primary">{icon}</div>
-        <h2 className="text-sm font-semibold text-foreground uppercase tracking-wide">{title}</h2>
+        <h2 className="text-sm font-bold text-primary uppercase tracking-wide">{title}</h2>
       </div>
       {children}
     </section>
