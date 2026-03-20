@@ -1,0 +1,225 @@
+import { useState, useEffect, useCallback } from 'react';
+import { Plus, Trash2, Zap } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Slider } from '@/components/ui/slider';
+import { Textarea } from '@/components/ui/textarea';
+import { supabase } from '@/integrations/supabase/client';
+import { useAuth } from '@/lib/auth';
+
+interface TriggerEntry {
+  id: string;
+  situation: string;
+  emotion: string;
+  intensity: number;
+  response: string;
+  created_at: string;
+}
+
+const EMOTION_OPTIONS = [
+  'Anxious', 'Angry', 'Sad', 'Overwhelmed', 'Frustrated',
+  'Fearful', 'Lonely', 'Ashamed', 'Irritable', 'Numb',
+];
+
+export function TriggerTracker() {
+  const { user } = useAuth();
+  const [entries, setEntries] = useState<TriggerEntry[]>([]);
+  const [adding, setAdding] = useState(false);
+  const [saving, setSaving] = useState(false);
+
+  const [situation, setSituation] = useState('');
+  const [emotion, setEmotion] = useState('');
+  const [intensity, setIntensity] = useState(5);
+  const [response, setResponse] = useState('');
+
+  const fetchEntries = useCallback(async () => {
+    if (!user) return;
+    const { data } = await supabase
+      .from('user_tool_entries')
+      .select('id, entry_data, created_at')
+      .eq('user_id', user.id)
+      .eq('tool_type', 'trigger_tracker')
+      .order('created_at', { ascending: false })
+      .limit(5);
+
+    if (data) {
+      setEntries(
+        data.map((d) => ({
+          id: d.id,
+          ...(d.entry_data as object),
+          created_at: d.created_at ?? '',
+        })) as TriggerEntry[]
+      );
+    }
+  }, [user]);
+
+  useEffect(() => { fetchEntries(); }, [fetchEntries]);
+
+  const handleSave = async () => {
+    if (!user || !situation.trim() || !emotion.trim()) return;
+    setSaving(true);
+    try {
+      await supabase.from('user_tool_entries').insert({
+        user_id: user.id,
+        tool_type: 'trigger_tracker',
+        entry_data: { situation, emotion, intensity, response },
+      });
+      setSituation('');
+      setEmotion('');
+      setIntensity(5);
+      setResponse('');
+      setAdding(false);
+      fetchEntries();
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleDelete = async (id: string) => {
+    await supabase.from('user_tool_entries').delete().eq('id', id);
+    setEntries((prev) => prev.filter((e) => e.id !== id));
+  };
+
+  const intensityColor = intensity <= 3 ? 'text-green-600' : intensity <= 6 ? 'text-yellow-600' : 'text-red-500';
+
+  return (
+    <div className="space-y-5">
+      <div>
+        <h3 className="text-base font-bold text-primary">Trigger Tracker</h3>
+        <p className="text-xs text-muted-foreground mt-0.5">
+          Log situations that trigger difficult emotions — helps identify patterns over time
+        </p>
+      </div>
+
+      {!adding ? (
+        <Button
+          onClick={() => setAdding(true)}
+          className="w-full"
+          variant="outline"
+        >
+          <Plus className="h-4 w-4 mr-2" />
+          Log a trigger
+        </Button>
+      ) : (
+        <div className="bg-muted/40 border border-border rounded-xl p-4 space-y-4">
+          <div className="space-y-1.5">
+            <Label className="text-xs font-semibold text-foreground">What happened? (the situation)</Label>
+            <Input
+              placeholder="e.g. My manager gave critical feedback in front of the team"
+              value={situation}
+              onChange={(e) => setSituation(e.target.value)}
+            />
+          </div>
+
+          <div className="space-y-1.5">
+            <Label className="text-xs font-semibold text-foreground">How did you feel?</Label>
+            <div className="flex flex-wrap gap-2">
+              {EMOTION_OPTIONS.map((e) => (
+                <button
+                  key={e}
+                  onClick={() => setEmotion(e)}
+                  className={`text-xs px-3 py-1.5 rounded-full border transition-colors ${
+                    emotion === e
+                      ? 'bg-primary text-primary-foreground border-primary'
+                      : 'bg-background border-border hover:border-primary/50'
+                  }`}
+                >
+                  {e}
+                </button>
+              ))}
+            </div>
+            <Input
+              placeholder="Or type your own emotion..."
+              value={emotion}
+              onChange={(e) => setEmotion(e.target.value)}
+              className="mt-1"
+            />
+          </div>
+
+          <div className="space-y-2">
+            <Label className="text-xs font-semibold text-foreground">
+              Intensity: <span className={`font-bold ${intensityColor}`}>{intensity}/10</span>
+            </Label>
+            <Slider
+              value={[intensity]}
+              onValueChange={([v]) => setIntensity(v)}
+              min={1}
+              max={10}
+              step={1}
+              className="w-full"
+            />
+            <div className="flex justify-between text-[10px] text-muted-foreground">
+              <span>Low</span>
+              <span>Moderate</span>
+              <span>Very high</span>
+            </div>
+          </div>
+
+          <div className="space-y-1.5">
+            <Label className="text-xs font-semibold text-foreground">How did you respond? (optional)</Label>
+            <Textarea
+              placeholder="e.g. I went quiet and avoided eye contact, then worried about it all evening"
+              value={response}
+              onChange={(e) => setResponse(e.target.value)}
+              rows={2}
+              className="resize-none"
+            />
+          </div>
+
+          <div className="flex gap-2">
+            <Button
+              onClick={handleSave}
+              disabled={saving || !situation.trim() || !emotion.trim()}
+              className="flex-1"
+            >
+              {saving ? 'Saving…' : 'Save entry'}
+            </Button>
+            <Button variant="ghost" onClick={() => setAdding(false)}>
+              Cancel
+            </Button>
+          </div>
+        </div>
+      )}
+
+      {entries.length > 0 && (
+        <div className="space-y-2">
+          <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Recent triggers</p>
+          {entries.map((entry) => (
+            <div
+              key={entry.id}
+              className="bg-card border border-border rounded-xl px-4 py-3 flex items-start gap-3"
+            >
+              <div className="mt-0.5">
+                <Zap className={`h-4 w-4 ${entry.intensity >= 7 ? 'text-red-500' : entry.intensity >= 4 ? 'text-yellow-500' : 'text-green-500'}`} />
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="text-sm font-medium text-foreground leading-tight">{entry.situation}</p>
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  {entry.emotion} · Intensity {entry.intensity}/10
+                </p>
+                {entry.response && (
+                  <p className="text-xs text-muted-foreground mt-1 italic line-clamp-2">{entry.response}</p>
+                )}
+              </div>
+              <button
+                onClick={() => handleDelete(entry.id)}
+                className="text-muted-foreground hover:text-destructive transition-colors shrink-0"
+              >
+                <Trash2 className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {entries.length === 0 && !adding && (
+        <div className="text-center py-8 text-muted-foreground">
+          <Zap className="h-8 w-8 mx-auto mb-2 opacity-30" />
+          <p className="text-sm">No triggers logged yet.</p>
+          <p className="text-xs mt-0.5">Tracking patterns helps you and your therapist.</p>
+        </div>
+      )}
+    </div>
+  );
+}

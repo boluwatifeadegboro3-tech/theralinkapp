@@ -1,0 +1,133 @@
+import { useState, useEffect, useCallback } from 'react';
+import { BookOpen, Save } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Textarea } from '@/components/ui/textarea';
+import { Label } from '@/components/ui/label';
+import { supabase } from '@/integrations/supabase/client';
+import { useAuth } from '@/lib/auth';
+import { useToast } from '@/hooks/use-toast';
+import { formatDistanceToNow } from 'date-fns';
+
+export function WeeklyReflection() {
+  const { user } = useAuth();
+  const { toast } = useToast();
+  const [wentWell, setWentWell] = useState('');
+  const [challenged, setChallenged] = useState('');
+  const [doOver, setDoOver] = useState('');
+  const [saving, setSaving] = useState(false);
+  const [lastSaved, setLastSaved] = useState<string | null>(null);
+
+  const loadLatest = useCallback(async () => {
+    if (!user) return;
+    const { data } = await supabase
+      .from('user_tool_entries')
+      .select('entry_data, created_at')
+      .eq('user_id', user.id)
+      .eq('tool_type', 'weekly_reflection')
+      .order('created_at', { ascending: false })
+      .limit(1)
+      .single();
+
+    if (data) {
+      const d = data.entry_data as any;
+      setWentWell(d.went_well ?? '');
+      setChallenged(d.challenged ?? '');
+      setDoOver(d.do_over ?? '');
+      setLastSaved(data.created_at);
+    }
+  }, [user]);
+
+  useEffect(() => { loadLatest(); }, [loadLatest]);
+
+  const handleSave = async () => {
+    if (!user) return;
+    setSaving(true);
+    try {
+      await supabase.from('user_tool_entries').insert({
+        user_id: user.id,
+        tool_type: 'weekly_reflection',
+        entry_data: {
+          went_well: wentWell,
+          challenged,
+          do_over: doOver,
+        },
+      });
+      toast({ title: 'Reflection saved', description: 'Great work reflecting on your week.' });
+      loadLatest();
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const hasContent = wentWell || challenged || doOver;
+
+  return (
+    <div className="space-y-5">
+      <div>
+        <h3 className="text-base font-bold text-primary">Weekly Reflection</h3>
+        <p className="text-xs text-muted-foreground mt-0.5">
+          Three prompts to close the week with intention
+        </p>
+        {lastSaved && (
+          <p className="text-[11px] text-muted-foreground mt-1">
+            Last reflection {formatDistanceToNow(new Date(lastSaved), { addSuffix: true })}
+          </p>
+        )}
+      </div>
+
+      <div className="space-y-4">
+        <div className="space-y-1.5">
+          <Label className="text-xs font-semibold text-foreground">
+            ✅ What went well this week?
+          </Label>
+          <Textarea
+            placeholder="Even small wins count — a good conversation, keeping a habit, feeling proud…"
+            value={wentWell}
+            onChange={(e) => setWentWell(e.target.value)}
+            rows={3}
+            className="resize-none"
+          />
+        </div>
+
+        <div className="space-y-1.5">
+          <Label className="text-xs font-semibold text-foreground">
+            🌊 What challenged you?
+          </Label>
+          <Textarea
+            placeholder="Situations, emotions, or patterns that were difficult…"
+            value={challenged}
+            onChange={(e) => setChallenged(e.target.value)}
+            rows={3}
+            className="resize-none"
+          />
+        </div>
+
+        <div className="space-y-1.5">
+          <Label className="text-xs font-semibold text-foreground">
+            🔄 One thing you'd do differently
+          </Label>
+          <Textarea
+            placeholder="Not self-criticism — just one honest learning…"
+            value={doOver}
+            onChange={(e) => setDoOver(e.target.value)}
+            rows={2}
+            className="resize-none"
+          />
+        </div>
+      </div>
+
+      <Button onClick={handleSave} disabled={saving || !hasContent} className="w-full">
+        <Save className="h-4 w-4 mr-2" />
+        {saving ? 'Saving…' : 'Save reflection'}
+      </Button>
+
+      {!hasContent && !lastSaved && (
+        <div className="text-center py-6 text-muted-foreground">
+          <BookOpen className="h-8 w-8 mx-auto mb-2 opacity-30" />
+          <p className="text-sm">No reflections yet.</p>
+          <p className="text-xs mt-0.5">A 5-minute weekly habit that compounds fast.</p>
+        </div>
+      )}
+    </div>
+  );
+}

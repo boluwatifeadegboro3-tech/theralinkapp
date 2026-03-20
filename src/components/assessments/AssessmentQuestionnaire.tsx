@@ -79,6 +79,10 @@ export function AssessmentQuestionnaire({ type, onComplete, onCancel }: Assessme
   // Intro text varies by assessment type
   const introText = isWho5
     ? 'Over the last 2 weeks, how much of the time...'
+    : type === 'dass21'
+    ? 'Over the past week, please rate how much each statement applied to you:'
+    : type === 'core10'
+    ? 'Over the last week, how true were the following for you?'
     : 'Over the last 2 weeks, how often have you been bothered by:';
 
   return (

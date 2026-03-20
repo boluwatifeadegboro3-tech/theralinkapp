@@ -18,6 +18,7 @@ import { SocialConfidenceTracker } from './social';
 import { FocusBlockScheduler } from './focus';
 import { ChangeReadinessWorksheet } from './transitions';
 import { UrgeSurfingTimer } from './recovery';
+import { TriggerTracker, SessionPrep, WeeklyReflection } from './session-prep';
 
 interface ToolDef {
   id: string;
@@ -132,6 +133,13 @@ const SECTIONS: Section[] = [
         component: <RuminationTimer />,
       },
       {
+        id: 'trigger-tracker',
+        title: 'Trigger tracker',
+        description: 'Log triggers, emotions and responses — spot patterns over time',
+        time: '3 min',
+        component: <TriggerTracker />,
+      },
+      {
         id: 'energy-audit',
         title: 'Energy audit',
         description: 'Map what drains and restores your energy each day',
@@ -153,6 +161,20 @@ const SECTIONS: Section[] = [
     subtitle: 'Between-session awareness',
     emoji: '📋',
     tools: [
+      {
+        id: 'session-prep',
+        title: 'Session preparation',
+        description: 'Prepare notes for your next therapy session — therapist can see these',
+        time: '5 min',
+        component: <SessionPrep />,
+      },
+      {
+        id: 'weekly-reflection',
+        title: 'Weekly reflection',
+        description: 'Three prompts to close the week with intention',
+        time: '5 min',
+        component: <WeeklyReflection />,
+      },
       {
         id: 'worry-time',
         title: 'Worry time scheduler',
