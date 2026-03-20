@@ -166,6 +166,7 @@ const SECTIONS: Section[] = [
     label: 'Preparation',
     subtitle: 'Between-session awareness',
     emoji: '📋',
+    info: 'Prepare for your therapy sessions and reflect on your week — your therapist can see your session prep notes.',
     tools: [
       {
         id: 'session-prep',
