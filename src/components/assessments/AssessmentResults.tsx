@@ -12,7 +12,6 @@ import {
   getWHO5Percentage,
   getDASS21Subscores,
   getDASS21SubscoreSeverity,
-  getSeverityBgColor as getBgColor,
 } from '@/hooks/useClinicalAssessments';
 
 interface AssessmentResultsProps {
