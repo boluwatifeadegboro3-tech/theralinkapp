@@ -1,86 +1,144 @@
-import { useMemo } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useMemo, useState } from 'react';
+import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '@/lib/auth';
 import { useSubscription } from '@/hooks/useSubscription';
-import { useDashboardData, calculateTodayCheckedIn, calculateWeeklyModuleStats } from '@/hooks/useDashboardData';
-import { useUserContext } from '@/hooks/useUserContext';
+import { useDashboardData, calculateTodayCheckedIn } from '@/hooks/useDashboardData';
+import { useGrowthData } from '@/hooks/useGrowthData';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { PageErrorBoundary } from '@/components/PageErrorBoundary';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { EmergencyRegulationButton } from '@/components/emergency';
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-
-import {
-  DashboardMainGrid,
-  FavoritesSection,
-  DailyWellnessGoals,
-  MoodGoalTracker,
-  MoodGoalReflection,
-  WeeklyProgressSummary,
-  FocusAreas,
-  TrendChart,
-  AIInsightsPanel,
-  generateRecommendations,
-} from '@/components/dashboard';
-import { DailyCheckInCard } from '@/components/dashboard/DailyCheckInCard';
-import { AssessmentCard } from '@/components/assessments';
+import { TrendChart } from '@/components/dashboard/TrendChart';
+import { AIInsightsPanel } from '@/components/dashboard/AIInsightsPanel';
+import { PatternInsights } from '@/components/dashboard/PatternInsights';
+import { FeelingTagBreakdown } from '@/components/growth/FeelingTagBreakdown';
 import { PremiumGate } from '@/components/subscription';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, Activity, TrendingUp, Calendar, Lightbulb, BookOpen, BarChart2, Sparkles, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { AllToolsHub } from '@/components/tools/AllToolsHub';
-import { useState } from 'react';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { differenceInDays, format, subDays } from 'date-fns';
+
+// ─── Helper: mood trend label ─────────────────────────────────────────────────
+function getMoodTrendLabel(checkIns: { mood_int: number; created_at: string }[]): {
+  label: string;
+  direction: 'up' | 'down' | 'stable';
+  color: string;
+} {
+  if (checkIns.length < 4) return { label: 'Building baseline', direction: 'stable', color: 'text-muted-foreground' };
+  const recent = checkIns.slice(-4).map(c => c.mood_int);
+  const older = checkIns.slice(-8, -4).map(c => c.mood_int);
+  if (older.length === 0) return { label: 'Tracking', direction: 'stable', color: 'text-muted-foreground' };
+  const avg = (arr: number[]) => arr.reduce((a, b) => a + b, 0) / arr.length;
+  const diff = avg(recent) - avg(older);
+  if (diff > 0.4) return { label: 'Improving ↑', direction: 'up', color: 'text-green-600 dark:text-green-400' };
+  if (diff < -0.4) return { label: 'Declining ↓', direction: 'down', color: 'text-amber-600 dark:text-amber-400' };
+  return { label: 'Stable →', direction: 'stable', color: 'text-primary' };
+}
+
+function getConsistencyLabel(checkIns: { created_at: string }[]): { label: string; sub: string } {
+  const last7 = Array.from({ length: 7 }, (_, i) => {
+    const d = new Date(); d.setDate(d.getDate() - i);
+    return d.toDateString();
+  });
+  const activeDays = last7.filter(d => checkIns.some(c => new Date(c.created_at).toDateString() === d)).length;
+  if (activeDays >= 6) return { label: 'Excellent', sub: `${activeDays}/7 days` };
+  if (activeDays >= 4) return { label: 'Good', sub: `${activeDays}/7 days` };
+  if (activeDays >= 2) return { label: 'Building', sub: `${activeDays}/7 days` };
+  return { label: 'Getting started', sub: `${activeDays}/7 days` };
+}
+
+// ─── Section wrapper ──────────────────────────────────────────────────────────
+function Section({ icon, title, children }: { icon: React.ReactNode; title: string; children: React.ReactNode }) {
+  return (
+    <section className="mb-6">
+      <div className="flex items-center gap-2 mb-3">
+        <div className="text-primary">{icon}</div>
+        <h2 className="text-sm font-semibold text-foreground uppercase tracking-wide">{title}</h2>
+      </div>
+      {children}
+    </section>
+  );
+}
+
+// ─── Stat pill ────────────────────────────────────────────────────────────────
+function StatPill({ label, value, valueClass }: { label: string; value: string; valueClass?: string }) {
+  return (
+    <div className="bg-card border border-border/40 rounded-xl p-3 flex flex-col gap-0.5">
+      <span className={`text-sm font-semibold leading-tight ${valueClass || 'text-foreground'}`}>{value}</span>
+      <span className="text-[11px] text-muted-foreground">{label}</span>
+    </div>
+  );
+}
+
+// ─── Time range toggle ────────────────────────────────────────────────────────
+function TimeToggle({ value, onChange }: { value: 7 | 30 | 90; onChange: (v: 7 | 30 | 90) => void }) {
+  return (
+    <div className="flex gap-1 bg-muted rounded-lg p-0.5 w-fit">
+      {([7, 30, 90] as const).map(v => (
+        <button
+          key={v}
+          onClick={() => onChange(v)}
+          className={`px-3 py-1 rounded-md text-xs font-medium transition-colors ${
+            value === v ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground'
+          }`}
+        >
+          {v === 7 ? '7d' : v === 30 ? '30d' : '90d'}
+        </button>
+      ))}
+    </div>
+  );
+}
 
 export default function Progress() {
   usePageMeta(PAGE_META.dashboard);
   const navigate = useNavigate();
   const { profile, loading: authLoading } = useAuth();
   const { isPremium } = useSubscription();
-  const userContext = useUserContext();
-  const [reflectionOpen, setReflectionOpen] = useState(false);
-  const [reflectionData, setReflectionData] = useState<{
-    goalTarget: number;
-    avgMood: number | null;
-    goalMet: boolean;
-    weeklyCheckIns: number;
-  } | null>(null);
+  const [trendDays, setTrendDays] = useState<7 | 30 | 90>(30);
 
   const { data: dashboardData, isLoading: dataLoading } = useDashboardData();
-  const showSkeletons = dataLoading;
+  const { data: growthData, isLoading: growthLoading } = useGrowthData(trendDays);
 
   const checkIns = dashboardData?.checkIns || [];
   const previousWeekCheckIns = dashboardData?.previousWeekCheckIns || [];
-  const tracks = dashboardData?.tracks || [];
-  const modules = dashboardData?.modules || [];
   const completions = dashboardData?.completions || [];
-  const activeTrackProgress = dashboardData?.activeTrackProgress || null;
-  const hasRiskFlag = dashboardData?.hasRiskFlag || false;
 
   const todayCheckedIn = useMemo(() => calculateTodayCheckedIn(checkIns), [checkIns]);
-  const { thisWeek: modulesCompletedThisWeek, lastWeek: modulesCompletedLastWeek } = useMemo(
-    () => calculateWeeklyModuleStats(completions),
-    [completions]
+  const moodTrend = useMemo(() => getMoodTrendLabel(checkIns), [checkIns]);
+  const consistency = useMemo(() => getConsistencyLabel(checkIns), [checkIns]);
+
+  const reflectionsCount = useMemo(
+    () => checkIns.filter(c => c.reflection_text && c.reflection_text.trim().length > 0).length,
+    [checkIns]
   );
 
-  const recommendations = useMemo(() => {
-    if (tracks.length === 0) return [];
-    const avgMood = checkIns.length > 0
-      ? checkIns.reduce((acc, c) => acc + c.mood_int, 0) / checkIns.length
-      : 5;
-    const avgStress = checkIns.length > 0
-      ? checkIns.reduce((acc, c) => acc + c.stress_int, 0) / checkIns.length
-      : 5;
-    const completedTracks = userContext.completedTracks.map(name => {
-      const track = tracks.find(t => t.name === name);
-      return track ? { trackId: track.id, trackName: track.name } : null;
-    }).filter(Boolean) as { trackId: string; trackName: string }[];
-    return generateRecommendations(avgMood, avgStress, tracks, {
-      recentCheckIns: checkIns,
-      completedTracks,
-      moodTrend: userContext.moodTrend,
-      onboardingGoals: profile?.onboarding_goals || [],
-    });
-  }, [checkIns, tracks, userContext.completedTracks, userContext.moodTrend, profile?.onboarding_goals]);
+  const reflectionRate = checkIns.length > 0
+    ? Math.round((reflectionsCount / checkIns.length) * 100)
+    : 0;
+
+  const lastActivity = useMemo(() => {
+    if (checkIns.length === 0) return 'No activity yet';
+    const last = checkIns[checkIns.length - 1];
+    const days = differenceInDays(new Date(), new Date(last.created_at));
+    if (days === 0) return 'Today';
+    if (days === 1) return 'Yesterday';
+    return `${days} days ago`;
+  }, [checkIns]);
+
+  // Trend chart needs filtered check-ins for the selected time range
+  const trendCheckIns = useMemo(() => {
+    const cutoff = subDays(new Date(), trendDays);
+    return checkIns.filter(c => new Date(c.created_at) >= cutoff);
+  }, [checkIns, trendDays]);
+
+  // Session prep: top tags from growth data
+  const topTags = growthData?.tagBreakdown?.slice(0, 5) || [];
+
+  // Insights from growth data
+  const patterns = growthData?.patterns;
+  const insights = growthData?.insights || [];
 
   if (authLoading || !profile) {
     return (
@@ -98,151 +156,202 @@ export default function Progress() {
           <Button variant="ghost" size="icon" onClick={() => navigate('/dashboard')} className="shrink-0">
             <ArrowLeft className="h-4 w-4" />
           </Button>
-          <h1 className="text-base font-semibold text-foreground">Progress &amp; Trends</h1>
+          <h1 className="text-base font-semibold text-foreground">Progress Insights</h1>
         </div>
       </header>
 
-      <main id="main-content" className="flex-1 container mx-auto px-4 py-4" role="main" aria-label="Progress content">
-        <Accordion type="single" collapsible className="space-y-2">
+      <main id="main-content" className="flex-1 container mx-auto max-w-lg px-4 py-5" role="main" aria-label="Progress insights">
 
-          {/* 1. Therapeutic Tools */}
-          <AccordionItem value="therapeutic-tools" className="border border-border/50 rounded-lg px-4 bg-card">
-            <AccordionTrigger className="text-sm font-semibold hover:no-underline">Therapeutic Tools</AccordionTrigger>
-            <AccordionContent>
-              <AllToolsHub />
-            </AccordionContent>
-          </AccordionItem>
+        {/* ── Section 1: Overview snapshot ──────────────────────────────── */}
+        <Section icon={<Activity className="h-4 w-4" />} title="Overview">
+          <div className="grid grid-cols-2 gap-3">
+            <StatPill
+              label="Emotional stability"
+              value={moodTrend.label}
+              valueClass={moodTrend.color}
+            />
+            <StatPill
+              label="Check-in consistency"
+              value={consistency.label}
+              valueClass="text-foreground"
+            />
+            <StatPill
+              label="Reflection completion"
+              value={`${reflectionRate}%`}
+              valueClass="text-foreground"
+            />
+            <StatPill
+              label="Last activity"
+              value={lastActivity}
+              valueClass="text-foreground"
+            />
+          </div>
+        </Section>
 
-          {/* 2. Your Week at a Glance */}
-          <AccordionItem value="weekly-summary" className="border border-border/50 rounded-lg px-4 bg-card">
-            <AccordionTrigger className="text-sm font-semibold hover:no-underline">Your Week at a Glance</AccordionTrigger>
-            <AccordionContent>
-              {!showSkeletons && (
-                <WeeklyProgressSummary
-                  checkIns={checkIns}
-                  previousWeekCheckIns={previousWeekCheckIns}
-                  modulesCompletedThisWeek={modulesCompletedThisWeek}
-                  modulesCompletedLastWeek={modulesCompletedLastWeek}
-                />
-              )}
-            </AccordionContent>
-          </AccordionItem>
-
-          {/* 3. AI Insights */}
-          <AccordionItem value="ai-insights" className="border border-border/50 rounded-lg px-4 bg-card">
-            <AccordionTrigger className="text-sm font-semibold hover:no-underline">AI Insights</AccordionTrigger>
-            <AccordionContent>
-              {isPremium ? (
-                <AIInsightsPanel maxInsights={5} />
-              ) : (
-                <p className="text-sm text-muted-foreground py-2">AI Insights are available on the Premium plan. <a href="/profile" className="underline text-primary">Upgrade →</a></p>
-              )}
-            </AccordionContent>
-          </AccordionItem>
-
-          {/* 4. 7-Day Trend */}
-          <AccordionItem value="trend-chart" className="border border-border/50 rounded-lg px-4 bg-card">
-            <AccordionTrigger className="text-sm font-semibold hover:no-underline">7-Day Trend</AccordionTrigger>
-            <AccordionContent>
-              {!showSkeletons && (
+        {/* ── Section 2: Emotional trends ───────────────────────────────── */}
+        <Section icon={<TrendingUp className="h-4 w-4" />} title="Emotional Trends">
+          <Card>
+            <CardContent className="pt-4">
+              <div className="flex items-center justify-between mb-4">
+                <p className="text-xs text-muted-foreground">Mood &amp; stress over time</p>
+                <TimeToggle value={trendDays} onChange={setTrendDays} />
+              </div>
+              {!dataLoading && (
                 <TrendChart
-                  checkIns={checkIns}
+                  checkIns={trendCheckIns}
                   previousWeekCheckIns={previousWeekCheckIns}
                 />
               )}
-            </AccordionContent>
-          </AccordionItem>
+            </CardContent>
+          </Card>
+        </Section>
 
-          {/* 4. Focus Areas */}
-          <AccordionItem value="focus-areas" className="border border-border/50 rounded-lg px-4 bg-card">
-            <AccordionTrigger className="text-sm font-semibold hover:no-underline">Focus Areas</AccordionTrigger>
-            <AccordionContent>
-              <FocusAreas userContext={userContext} />
-            </AccordionContent>
-          </AccordionItem>
+        {/* ── Section 3: Engagement ─────────────────────────────────────── */}
+        <Section icon={<Calendar className="h-4 w-4" />} title="Engagement">
+          <div className="grid grid-cols-3 gap-3">
+            <div className="bg-card border border-border/40 rounded-xl p-3 text-center">
+              <div className="text-2xl font-bold text-foreground">{checkIns.length}</div>
+              <div className="text-[11px] text-muted-foreground mt-0.5">Check-ins</div>
+            </div>
+            <div className="bg-card border border-border/40 rounded-xl p-3 text-center">
+              <div className="text-2xl font-bold text-foreground">{completions.length}</div>
+              <div className="text-[11px] text-muted-foreground mt-0.5">Exercises</div>
+            </div>
+            <div className="bg-card border border-border/40 rounded-xl p-3 text-center">
+              <div className="text-2xl font-bold text-foreground">{reflectionsCount}</div>
+              <div className="text-[11px] text-muted-foreground mt-0.5">Reflections</div>
+            </div>
+          </div>
+          <div className="mt-3 bg-card border border-border/40 rounded-xl px-4 py-3 flex items-center justify-between">
+            <span className="text-xs text-muted-foreground">Last 7 days active</span>
+            <div className="flex gap-1.5">
+              {Array.from({ length: 7 }, (_, i) => {
+                const d = new Date(); d.setDate(d.getDate() - (6 - i));
+                const active = checkIns.some(c => new Date(c.created_at).toDateString() === d.toDateString());
+                return <div key={i} className={`w-2.5 h-2.5 rounded-full ${active ? 'bg-primary' : 'bg-muted'}`} />;
+              })}
+            </div>
+          </div>
+        </Section>
 
-          {/* 5. Daily Check-In */}
-          <AccordionItem value="daily-checkin" className="border border-border/50 rounded-lg px-4 bg-card">
-            <AccordionTrigger className="text-sm font-semibold hover:no-underline">Daily Check-In</AccordionTrigger>
-            <AccordionContent>
-              <DailyCheckInCard todayCheckedIn={todayCheckedIn} hasRiskFlag={hasRiskFlag} />
-            </AccordionContent>
-          </AccordionItem>
-
-          {/* 6. Wellness Goals */}
-          {checkIns.length >= 1 && (
-            <AccordionItem value="wellness-goals" className="border border-border/50 rounded-lg px-4 bg-card">
-              <AccordionTrigger className="text-sm font-semibold hover:no-underline">Wellness Goals</AccordionTrigger>
-              <AccordionContent>
-                <div className="grid md:grid-cols-2 gap-6">
-                  <PremiumGate feature="daily_goals" compact>
-                    <DailyWellnessGoals />
-                  </PremiumGate>
-                  <PremiumGate feature="mood_goals" compact>
-                    <MoodGoalTracker
-                      checkIns={checkIns}
-                      onReflectionNeeded={(data) => {
-                        setReflectionData(data);
-                        setReflectionOpen(true);
-                      }}
-                    />
-                  </PremiumGate>
-                </div>
-              </AccordionContent>
-            </AccordionItem>
+        {/* ── Section 4: Patterns & insights ───────────────────────────── */}
+        <Section icon={<Lightbulb className="h-4 w-4" />} title="Patterns & Insights">
+          {!growthLoading && growthData?.tagBreakdown && growthData.tagBreakdown.length > 0 ? (
+            <div className="space-y-3">
+              <FeelingTagBreakdown tagBreakdown={growthData.tagBreakdown} />
+              {patterns && insights.length > 0 && (
+                <PageErrorBoundary>
+                  <PatternInsights checkIns={checkIns.map(c => ({ ...c, feeling_tags: c.feeling_tags ?? null }))} />
+                </PageErrorBoundary>
+              )}
+            </div>
+          ) : (
+            <Card>
+              <CardContent className="py-6 text-center">
+                <p className="text-sm text-muted-foreground">Complete more check-ins to reveal patterns.</p>
+              </CardContent>
+            </Card>
           )}
+        </Section>
 
-          {/* 7. Saved Favourites */}
-          <AccordionItem value="favourites" className="border border-border/50 rounded-lg px-4 bg-card">
-            <AccordionTrigger className="text-sm font-semibold hover:no-underline">Saved Favourites</AccordionTrigger>
-            <AccordionContent>
-              <FavoritesSection />
-            </AccordionContent>
-          </AccordionItem>
+        {/* ── Section 5: Session preparation ───────────────────────────── */}
+        <Section icon={<BookOpen className="h-4 w-4" />} title="Session Preparation">
+          <Card>
+            <CardContent className="pt-4 pb-5">
+              <p className="text-xs text-muted-foreground mb-3 font-medium uppercase tracking-wide">For your next session</p>
+              {topTags.length > 0 ? (
+                <div className="space-y-3">
+                  <div>
+                    <p className="text-xs font-semibold text-foreground mb-2">Most common emotions</p>
+                    <div className="flex flex-wrap gap-2">
+                      {topTags.map(({ tag, count }) => (
+                        <Badge key={tag} variant="secondary" className="text-xs font-normal">
+                          {tag} <span className="ml-1 text-muted-foreground">×{count}</span>
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
+                  {patterns?.recurringFeelings && patterns.recurringFeelings.length > 0 && (
+                    <div>
+                      <p className="text-xs font-semibold text-foreground mb-1">Recurring themes</p>
+                      <p className="text-sm text-muted-foreground">{patterns.recurringFeelings.join(', ')}</p>
+                    </div>
+                  )}
+                  {patterns?.preferredCheckInTime && (
+                    <div>
+                      <p className="text-xs font-semibold text-foreground mb-1">Check-in pattern</p>
+                      <p className="text-sm text-muted-foreground">
+                        You typically check in during the <span className="font-medium text-foreground">{patterns.preferredCheckInTime}</span>.
+                      </p>
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <p className="text-sm text-muted-foreground">Complete more check-ins to build your session prep summary.</p>
+              )}
+            </CardContent>
+          </Card>
+        </Section>
 
-          {/* 8. Clinical Assessment */}
-          <AccordionItem value="assessment" className="border border-border/50 rounded-lg px-4 bg-card">
-            <AccordionTrigger className="text-sm font-semibold hover:no-underline">Clinical Assessment</AccordionTrigger>
-            <AccordionContent>
-              <AssessmentCard />
-            </AccordionContent>
-          </AccordionItem>
+        {/* ── Section 6: AI Insights (premium) ─────────────────────────── */}
+        <Section icon={<Sparkles className="h-4 w-4" />} title="AI Insights">
+          <PremiumGate feature="ai_insights" compact>
+            <AIInsightsPanel maxInsights={5} />
+          </PremiumGate>
+        </Section>
 
-          {/* 9. Tracks & Achievements */}
-          <AccordionItem value="tracks-achievements" className="border border-border/50 rounded-lg px-4 bg-card">
-            <AccordionTrigger className="text-sm font-semibold hover:no-underline">Tracks &amp; Achievements</AccordionTrigger>
-            <AccordionContent>
-              <PageErrorBoundary>
-                <DashboardMainGrid
-                  showSkeletons={showSkeletons}
-                  todayCheckedIn={todayCheckedIn}
-                  hasRiskFlag={hasRiskFlag}
-                  checkIns={checkIns}
-                  previousWeekCheckIns={previousWeekCheckIns}
-                  isPremium={isPremium}
-                  recommendations={recommendations}
-                  tracks={tracks}
-                />
-              </PageErrorBoundary>
-            </AccordionContent>
-          </AccordionItem>
+        {/* ── Section 7: What helps most ────────────────────────────────── */}
+        <Section icon={<BarChart2 className="h-4 w-4" />} title="What Helps Most">
+          <Card>
+            <CardContent className="pt-4 pb-5">
+              {completions.length > 0 ? (
+                <div className="space-y-2">
+                  <p className="text-xs text-muted-foreground mb-3">
+                    Based on your {completions.length} completed exercises
+                  </p>
+                  <div
+                    className="flex items-center justify-between p-3 rounded-lg bg-muted/50 cursor-pointer hover:bg-muted transition-colors"
+                    onClick={() => navigate('/tools')}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={e => e.key === 'Enter' && navigate('/tools')}
+                  >
+                    <div>
+                      <p className="text-sm font-medium text-foreground">Open Therapeutic Tools</p>
+                      <p className="text-xs text-muted-foreground mt-0.5">Continue your exercise practice</p>
+                    </div>
+                    <ChevronRight className="h-4 w-4 text-muted-foreground shrink-0" />
+                  </div>
+                  {growthData?.sprintMoodDelta !== null && growthData?.sprintMoodDelta !== undefined && (
+                    <div className="flex items-center justify-between p-3 rounded-lg bg-primary/5">
+                      <div>
+                        <p className="text-sm font-medium text-foreground">Stability Sprint impact</p>
+                        <p className="text-xs text-muted-foreground mt-0.5">Mood during sprint vs before</p>
+                      </div>
+                      <span className={`text-sm font-bold ${growthData.sprintMoodDelta >= 0 ? 'text-green-600 dark:text-green-400' : 'text-amber-600 dark:text-amber-400'}`}>
+                        {growthData.sprintMoodDelta >= 0 ? '+' : ''}{growthData.sprintMoodDelta}
+                      </span>
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <div className="text-center py-2">
+                  <p className="text-sm text-muted-foreground mb-3">
+                    Start using therapeutic exercises to see what helps you most.
+                  </p>
+                  <Button variant="outline" size="sm" onClick={() => navigate('/tools')}>
+                    Explore tools
+                  </Button>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+        </Section>
 
-        </Accordion>
       </main>
 
-      {reflectionData && (
-        <MoodGoalReflection
-          open={reflectionOpen}
-          onOpenChange={setReflectionOpen}
-          goalTarget={reflectionData.goalTarget}
-          avgMood={reflectionData.avgMood}
-          goalMet={reflectionData.goalMet}
-          weeklyCheckIns={reflectionData.weeklyCheckIns}
-        />
-      )}
       <MobileBottomNav />
       <EmergencyRegulationButton />
     </div>
   );
 }
-

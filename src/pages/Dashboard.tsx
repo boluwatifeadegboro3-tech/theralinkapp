@@ -79,9 +79,9 @@ const SUPPORT_TILES: SupportTile[] = [
   {
     id: 'tools',
     icon: <Wrench className="h-5 w-5" />,
-    label: 'Guided exercises',
+    label: 'Therapeutic Tools',
     description: 'Evidence-based therapy exercises',
-    to: '/progress',
+    to: '/tools',
   },
   {
     id: 'crisis',
@@ -298,7 +298,7 @@ export default function Dashboard() {
             )}
 
             {/* Greeting */}
-            <div className="mt-1 mb-3 text-left w-full">
+            <div className="mt-1 mb-6 text-left w-full">
               <h1 className="text-2xl md:text-3xl font-bold text-foreground leading-tight">
                 {getGreeting()}{profile.nickname ? `, ${profile.nickname}` : ''}
               </h1>
@@ -316,8 +316,8 @@ export default function Dashboard() {
             </div>
 
             {/* Today's focus */}
-            <div className="mb-3">
-              <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-widest mb-1">
+            <div className="mb-4 pt-4 border-t border-border/30">
+              <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-widest mb-1.5">
                 Today's focus
               </p>
               <p className="text-sm text-foreground/80 leading-relaxed">
@@ -435,13 +435,6 @@ export default function Dashboard() {
                     </div>
                   </>
                 );
-                if (tile.id === 'tools') {
-                  return (
-                    <button key={tile.id} onClick={() => setToolsOpen(true)} className={tileClass}>
-                      {inner}
-                    </button>
-                  );
-                }
                 return (
                   <Link key={tile.id} to={tile.to} className={tileClass}>
                     {inner}
