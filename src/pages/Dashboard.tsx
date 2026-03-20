@@ -377,9 +377,12 @@ export default function Dashboard() {
 
           {/* ── LAYER 3: BETWEEN-SESSION SUPPORT ─────────────────────────── */}
           <section className="mb-8" aria-label="Between-session support">
-            <h2 className="text-sm font-bold text-primary uppercase tracking-wide mb-3">
-              Between-session support
-            </h2>
+            <div className="flex items-center gap-1.5 mb-3">
+              <h2 className="text-sm font-bold text-primary uppercase tracking-wide">
+                Between-session support
+              </h2>
+              <FeatureInfo info="Tools and resources to help you regulate, reflect, and connect between your therapy sessions." />
+            </div>
 
             <div className="grid grid-cols-2 gap-3">
               {SUPPORT_TILES.map((tile) => {
