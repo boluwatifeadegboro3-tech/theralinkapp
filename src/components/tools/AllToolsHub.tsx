@@ -122,6 +122,7 @@ const SECTIONS: Section[] = [
     label: 'Patterns',
     subtitle: 'Behavioural awareness',
     emoji: '🔁',
+    info: 'Track triggers, behaviours, and daily patterns to understand what drives your emotional responses.',
     tools: [
       {
         id: 'behaviour-log',
