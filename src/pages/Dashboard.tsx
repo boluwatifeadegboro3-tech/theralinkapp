@@ -11,7 +11,7 @@ import { PAGE_META } from '@/config/pageMeta';
 import { calculateStreakWithShield } from '@/lib/streakShield';
 import { getStreakMilestone } from '@/lib/streakUtils';
 import { useTheraMoment } from '@/components/feedback/TheraMoment';
-import { DailyQuote } from '@/components/dashboard/DailyQuote';
+import { getPersonalizedQuote } from '@/data/quotes';
 
 import {
   DashboardHeader,
@@ -158,6 +158,16 @@ export default function Dashboard() {
   const milestone = getStreakMilestone(currentStreak);
   const moodTrend = useMemo(() => getMoodTrend(checkIns), [checkIns]);
 
+  const { quote, category } = useMemo(() => {
+    const goals = profile?.onboarding_goals || [];
+    return getPersonalizedQuote(goals);
+  }, [profile?.onboarding_goals]);
+
+  const CATEGORY_EMOJIS: Record<string, string> = {
+    anxiety: '🌊', low_mood: '☀️', burnout: '🌿', relationships: '💝',
+    self_worth: '✨', clarity: '💡', general: '🌟',
+  };
+
   // Thera streak milestones
   const firedStreakRef = useRef(0);
   useEffect(() => {
@@ -238,9 +248,10 @@ export default function Dashboard() {
               )}
             </div>
 
-            {/* Daily motivation */}
-            <div className="mb-4">
-              <DailyQuote />
+            {/* Daily motivation — inline, minimal */}
+            <div className="my-4 pl-4 border-l-2 border-primary/30">
+              <p className="text-sm text-foreground/75 italic leading-relaxed">{quote.text}</p>
+              <span className="text-xs text-muted-foreground mt-1 block">{CATEGORY_EMOJIS[category] ?? '🌟'}</span>
             </div>
 
             {/* Check-in card — only shown when not yet checked in today */}
