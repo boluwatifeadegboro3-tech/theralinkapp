@@ -248,7 +248,7 @@ export function SupportChatContainer() {
                   <div className="relative mb-8">
                     <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-accent/10 to-transparent rounded-full blur-3xl scale-150" />
                     <div className="relative w-16 h-16 rounded-full bg-gradient-to-br from-primary/10 to-accent/10 flex items-center justify-center">
-                      <Sparkles className="w-8 h-8 text-primary" />
+                      <img src={theralinkLogo} alt="Thera" className="w-10 h-10 object-contain" />
                     </div>
                   </div>
                   
@@ -256,13 +256,18 @@ export function SupportChatContainer() {
                     {displayGreeting}
                   </h2>
 
-                  {/* AI Insights — personal context before chatting */}
+                  {/* AI Insights — collapsible */}
                   <div className="w-full max-w-xl mb-6">
                     <PremiumGate feature="ai_insights" compact>
-                      <div className="mb-1">
-                        <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-widest mb-2">Your insights</p>
-                        <AIInsightsPanel maxInsights={3} compact showHeader={false} />
-                      </div>
+                      <Collapsible open={insightsOpen} onOpenChange={setInsightsOpen}>
+                        <CollapsibleTrigger className="flex items-center gap-2 w-full justify-between mb-2 px-1 group">
+                          <span className="text-[10px] font-semibold text-muted-foreground uppercase tracking-widest">Your insights</span>
+                          <ChevronDown className={`h-3 w-3 text-muted-foreground transition-transform duration-200 ${insightsOpen ? 'rotate-180' : ''}`} />
+                        </CollapsibleTrigger>
+                        <CollapsibleContent>
+                          <AIInsightsPanel maxInsights={3} compact showHeader={false} />
+                        </CollapsibleContent>
+                      </Collapsible>
                     </PremiumGate>
                   </div>
 
