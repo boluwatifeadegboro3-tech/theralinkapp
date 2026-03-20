@@ -37,7 +37,6 @@ import { AllToolsHub } from '@/components/tools/AllToolsHub';
 import {
   BookOpen,
   Wind,
-  LayoutGrid,
   Wrench,
   AlertTriangle,
   ChevronRight,
@@ -70,11 +69,11 @@ const SUPPORT_TILES: SupportTile[] = [
     to: '/emergency-calm',
   },
   {
-    id: 'tracks',
-    icon: <LayoutGrid className="h-5 w-5" />,
-    label: 'Guided tracks',
-    description: 'Structured therapy programmes',
-    to: '/tracks',
+    id: 'thera',
+    icon: <MessageCircle className="h-5 w-5" />,
+    label: 'Chat with Thera',
+    description: '24/7 support from your AI companion',
+    to: '/support-chat',
   },
   {
     id: 'tools',
@@ -87,8 +86,8 @@ const SUPPORT_TILES: SupportTile[] = [
     id: 'crisis',
     icon: <AlertTriangle className="h-5 w-5" />,
     label: 'Crisis support',
-    description: 'Immediate help & crisis resources',
-    to: '/emergency-calm',
+    description: 'Emergency lines & crisis resources',
+    to: '/get-help',
   },
 ];
 
@@ -275,7 +274,7 @@ export default function Dashboard() {
 
         {/* ── LAYER 1: HERO ARCH ──────────────────────────────────────────── */}
         <div
-          className="relative w-full bg-primary/8 pt-8 pb-6 px-5 mb-0 text-left"
+          className="relative w-full bg-gradient-to-br from-primary/20 via-primary/10 to-accent/15 pt-8 pb-6 px-5 mb-0 text-left"
           style={{ borderRadius: '0 0 50% 50% / 0 0 40% 40%' }}
         >
           <div className="w-full max-w-lg">
@@ -357,7 +356,7 @@ export default function Dashboard() {
           <section className="mt-5 mb-6 flex flex-col gap-3" aria-label="Your daily support">
 
             {/* Daily motivation card */}
-            <div className="bg-primary/6 border border-primary/20 rounded-2xl px-4 py-4">
+            <div className="bg-primary/12 border border-primary/25 rounded-2xl px-4 py-4">
               <p className="text-[10px] font-semibold text-primary uppercase tracking-widest mb-1.5">
                 Today's motivation
               </p>

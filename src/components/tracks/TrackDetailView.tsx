@@ -73,13 +73,13 @@ export function TrackDetailView({
           </button>
 
           <div className="mb-6 animate-fade-in">
-            <div className="flex items-center gap-4 mb-4">
-              <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center">
-                <Icon className="h-7 w-7 text-primary" />
+            <div className="flex items-center gap-3 mb-4 flex-wrap">
+              <div className="w-12 h-12 shrink-0 rounded-xl bg-primary/10 flex items-center justify-center">
+                <Icon className="h-6 w-6 text-primary" />
               </div>
-              <div>
-                <h1 className="text-2xl font-bold text-foreground">{track.name}</h1>
-                <p className="text-muted-foreground">{modules.length} modules</p>
+              <div className="min-w-0 flex-1">
+                <h1 className="text-xl font-bold text-foreground break-words">{track.name}</h1>
+                <p className="text-muted-foreground text-sm">{modules.length} modules</p>
               </div>
             </div>
             <p className="text-muted-foreground mb-4">{track.description}</p>
