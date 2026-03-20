@@ -230,14 +230,6 @@ export function SupportChatContainer() {
                 <PhoneCall className="h-3 w-3" />
                 In crisis? Get help
               </button>
-              <Button
-                variant="ghost"
-                size="icon"
-                onClick={startNewChat}
-                className="h-8 w-8"
-              >
-                <Plus className="w-4 h-4" />
-              </Button>
             </div>
           </div>
 
