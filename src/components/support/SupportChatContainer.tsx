@@ -21,6 +21,8 @@ import { useIsMobile } from '@/hooks/use-mobile';
 import { useAIChatUsage } from '@/hooks/useAIChatUsage';
 import { usePersonalizedGreeting } from '@/hooks/usePersonalizedGreeting';
 import { UsageLimitBanner } from '@/components/subscription/UsageLimitBanner';
+import { AIInsightsPanel } from '@/components/dashboard/AIInsightsPanel';
+import { PremiumGate } from '@/components/subscription';
 import { useToast } from '@/hooks/use-toast';
 import { useNavigate } from 'react-router-dom';
 
