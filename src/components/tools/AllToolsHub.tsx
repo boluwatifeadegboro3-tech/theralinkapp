@@ -217,6 +217,7 @@ const SECTIONS: Section[] = [
     label: 'Quick support',
     subtitle: 'Under 5 minutes',
     emoji: '⚡',
+    info: 'Fast-access tools for moments when you need immediate support — breathing resets, focus timers, and burnout checks.',
     tools: [
       {
         id: 'reset',
