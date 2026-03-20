@@ -353,54 +353,35 @@ export default function Dashboard() {
 
         <div className="container mx-auto max-w-lg px-5">
 
-          {/* ── LAYER 2: PROGRESS ────────────────────────────────────────── */}
-          <section className="mt-4 mb-6" aria-label="Your progress">
-            <div className="flex items-center justify-between mb-3">
-              <h2 className="text-sm font-semibold text-foreground uppercase tracking-wide">Your progress</h2>
-              <Button variant="ghost" size="sm" className="text-xs text-muted-foreground -mr-2 h-7" onClick={() => setReportOpen(true)}>
-                <span className="flex items-center gap-1">Full report <ChevronRight className="h-3 w-3" /></span>
+          {/* ── LAYER 2: DAILY MOTIVATION + CHAT WITH THERA ──────────────── */}
+          <section className="mt-5 mb-6 flex flex-col gap-3" aria-label="Your daily support">
+
+            {/* Daily motivation card */}
+            <div className="bg-primary/6 border border-primary/20 rounded-2xl px-4 py-4">
+              <p className="text-[10px] font-semibold text-primary uppercase tracking-widest mb-1.5">
+                Today's motivation
+              </p>
+              <p className="text-sm text-foreground/85 leading-relaxed italic">
+                "{dailyMotivation}"
+              </p>
+            </div>
+
+            {/* Chat with Thera card */}
+            <div className="bg-card border border-border/40 rounded-2xl px-4 py-4 flex items-center gap-4">
+              <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
+                <MessageCircle className="h-5 w-5 text-primary" />
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="font-semibold text-sm text-foreground leading-tight">Chat with Thera</p>
+                <p className="text-xs text-muted-foreground mt-0.5">Available 24/7 — no judgment, just support</p>
+              </div>
+              <Button size="sm" variant="ghost" className="shrink-0 text-primary" asChild>
+                <Link to="/support-chat">
+                  <ChevronRight className="h-4 w-4" />
+                </Link>
               </Button>
             </div>
 
-            {/* Stats row */}
-            <div className="grid grid-cols-3 gap-3 mb-4">
-              {/* Streak */}
-              <div className="bg-card rounded-xl border border-border/40 p-3 text-center">
-                <div className="text-xl font-bold text-foreground leading-none mb-0.5">
-                  {currentStreak > 0 ? currentStreak : '—'}
-                </div>
-                <div className="text-[10px] text-muted-foreground uppercase tracking-wide">
-                  Day streak
-                </div>
-              </div>
-
-              {/* Total check-ins */}
-              <div className="bg-card rounded-xl border border-border/40 p-3 text-center">
-                <div className="text-xl font-bold text-foreground leading-none mb-0.5">
-                  {checkIns.length}
-                </div>
-                <div className="text-[10px] text-muted-foreground uppercase tracking-wide">
-                  Check-ins
-                </div>
-              </div>
-
-              {/* Mood trend */}
-              <div className="bg-card rounded-xl border border-border/40 p-3 text-center">
-                <div className={`text-xs font-bold leading-none mb-0.5 ${moodTrend.color}`}>
-                  {moodTrend.label.split(' ')[0]}
-                </div>
-                <div className="text-[10px] text-muted-foreground uppercase tracking-wide">
-                  Mood
-                </div>
-              </div>
-            </div>
-
-            {/* 7-day dot strip */}
-            <div className="bg-card rounded-xl border border-border/40 px-4 py-3 flex items-center justify-between">
-              <span className="text-xs text-muted-foreground">Last 7 days</span>
-              <WeekDots checkIns={checkIns} />
-              <TrendingUp className="h-3.5 w-3.5 text-muted-foreground" />
-            </div>
           </section>
 
           {/* ── LAYER 3: BETWEEN-SESSION SUPPORT ─────────────────────────── */}
