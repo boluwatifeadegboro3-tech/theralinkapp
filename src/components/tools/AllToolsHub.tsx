@@ -453,9 +453,12 @@ export function AllToolsHub() {
           <ArrowLeft className="h-3.5 w-3.5 mr-1" /> All exercises
         </Button>
         <div className="mb-4">
-          <h3 className="text-base font-semibold text-foreground flex items-center gap-2">
-            <span>{activeSection.emoji}</span> {activeSection.label}
-          </h3>
+          <div className="flex items-center gap-2">
+            <h3 className="text-base font-semibold text-foreground flex items-center gap-2">
+              <span>{activeSection.emoji}</span> {activeSection.label}
+            </h3>
+            <FeatureInfo info={activeSection.info} />
+          </div>
           <p className="text-xs text-muted-foreground mt-0.5">{activeSection.subtitle}</p>
         </div>
         <div className="space-y-2">
