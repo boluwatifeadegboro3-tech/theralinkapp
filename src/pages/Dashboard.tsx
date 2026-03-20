@@ -41,7 +41,7 @@ import {
   Wrench,
   AlertTriangle,
   ChevronRight,
-  TrendingUp,
+  MessageCircle,
   Sparkles,
 } from 'lucide-react';
 
@@ -140,41 +140,29 @@ function getTodaysFocus(goals: string[]): string {
   return prompts[dayOfYear % prompts.length];
 }
 
-// ─── Mood trend helper ──────────────────────────────────────────────────────
-function getMoodTrend(checkIns: { mood_int: number; created_at: string }[]) {
-  if (checkIns.length < 3) return { label: 'Building baseline', color: 'text-muted-foreground' };
-  const recent = checkIns.slice(-3).map((c) => c.mood_int);
-  const older = checkIns.slice(-6, -3).map((c) => c.mood_int);
-  const avg = (arr: number[]) => arr.reduce((a, b) => a + b, 0) / arr.length;
-  if (older.length === 0) return { label: 'Tracking mood', color: 'text-muted-foreground' };
-  const diff = avg(recent) - avg(older);
-  if (diff > 0.4) return { label: 'Improving ↑', color: 'text-green-600 dark:text-green-400' };
-  if (diff < -0.4) return { label: 'Needs attention', color: 'text-amber-600 dark:text-amber-400' };
-  return { label: 'Stable', color: 'text-primary' };
-}
+// ─── Daily motivation prompts ────────────────────────────────────────────────
+const DAILY_MOTIVATIONS = [
+  "Every check-in is evidence that you're choosing yourself.",
+  "Progress in therapy is rarely linear — and that's completely normal.",
+  "Showing up, even on hard days, is the work.",
+  "Awareness is the first step. You're already doing it.",
+  "You don't have to feel ready. You just have to begin.",
+  "Small, consistent steps create lasting change.",
+  "Your emotions are data, not verdicts.",
+  "Reaching out for support is a sign of strength, not weakness.",
+  "Growth happens between sessions too.",
+  "You are more than your hardest days.",
+  "Naming what you feel is a clinical skill. You're practising it.",
+  "Every honest reflection moves you forward.",
+  "Healing is not a straight line — trust the process.",
+  "You're building emotional resilience one day at a time.",
+];
 
-// ─── 7-day dot heatmap ──────────────────────────────────────────────────────
-function WeekDots({ checkIns }: { checkIns: { created_at: string }[] }) {
-  const dots = Array.from({ length: 7 }, (_, i) => {
-    const d = new Date();
-    d.setDate(d.getDate() - (6 - i));
-    const dateStr = d.toDateString();
-    const active = checkIns.some((c) => new Date(c.created_at).toDateString() === dateStr);
-    return { key: i, active };
-  });
-
-  return (
-    <div className="flex items-center gap-1.5">
-      {dots.map(({ key, active }) => (
-        <div
-          key={key}
-          className={`w-2.5 h-2.5 rounded-full transition-colors ${
-            active ? 'bg-primary' : 'bg-muted'
-          }`}
-        />
-      ))}
-    </div>
+function getDailyMotivation(): string {
+  const dayOfYear = Math.floor(
+    (Date.now() - new Date(new Date().getFullYear(), 0, 0).getTime()) / 86400000
   );
+  return DAILY_MOTIVATIONS[dayOfYear % DAILY_MOTIVATIONS.length];
 }
 
 // ─── Main ──────────────────────────────────────────────────────────────────
@@ -205,7 +193,7 @@ export default function Dashboard() {
 
   const { streak: currentStreak } = calculateStreakWithShield(checkIns);
   const milestone = getStreakMilestone(currentStreak);
-  const moodTrend = useMemo(() => getMoodTrend(checkIns), [checkIns]);
+  const dailyMotivation = useMemo(() => getDailyMotivation(), []);
 
   const todaysFocus = useMemo(
     () => getTodaysFocus(profile?.onboarding_goals || []),
@@ -256,6 +244,8 @@ export default function Dashboard() {
     return 'Good evening';
   };
 
+  const displayName = profile?.nickname || (profile as any)?.full_name?.split(' ')[0] || null;
+
   const getSubtitle = () => {
     if (todayCheckedIn) return "You've checked in today.";
     if (currentStreak >= 7) return 'A week of consistent care. Keep going.';
@@ -300,7 +290,7 @@ export default function Dashboard() {
             {/* Greeting */}
             <div className="mt-1 mb-6 text-left w-full">
               <h1 className="text-2xl md:text-3xl font-bold text-foreground leading-tight">
-                {getGreeting()}{profile.nickname ? `, ${profile.nickname}` : ''}
+                {getGreeting()}{displayName ? `, ${displayName}` : ''}
               </h1>
               <p className="mt-1 text-sm text-muted-foreground">{getSubtitle()}</p>
 
@@ -363,54 +353,35 @@ export default function Dashboard() {
 
         <div className="container mx-auto max-w-lg px-5">
 
-          {/* ── LAYER 2: PROGRESS ────────────────────────────────────────── */}
-          <section className="mt-4 mb-6" aria-label="Your progress">
-            <div className="flex items-center justify-between mb-3">
-              <h2 className="text-sm font-semibold text-foreground uppercase tracking-wide">Your progress</h2>
-              <Button variant="ghost" size="sm" className="text-xs text-muted-foreground -mr-2 h-7" onClick={() => setReportOpen(true)}>
-                <span className="flex items-center gap-1">Full report <ChevronRight className="h-3 w-3" /></span>
+          {/* ── LAYER 2: DAILY MOTIVATION + CHAT WITH THERA ──────────────── */}
+          <section className="mt-5 mb-6 flex flex-col gap-3" aria-label="Your daily support">
+
+            {/* Daily motivation card */}
+            <div className="bg-primary/6 border border-primary/20 rounded-2xl px-4 py-4">
+              <p className="text-[10px] font-semibold text-primary uppercase tracking-widest mb-1.5">
+                Today's motivation
+              </p>
+              <p className="text-sm text-foreground/85 leading-relaxed italic">
+                "{dailyMotivation}"
+              </p>
+            </div>
+
+            {/* Chat with Thera card */}
+            <div className="bg-card border border-border/40 rounded-2xl px-4 py-4 flex items-center gap-4">
+              <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
+                <MessageCircle className="h-5 w-5 text-primary" />
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="font-semibold text-sm text-foreground leading-tight">Chat with Thera</p>
+                <p className="text-xs text-muted-foreground mt-0.5">Available 24/7 — no judgment, just support</p>
+              </div>
+              <Button size="sm" variant="ghost" className="shrink-0 text-primary" asChild>
+                <Link to="/support-chat">
+                  <ChevronRight className="h-4 w-4" />
+                </Link>
               </Button>
             </div>
 
-            {/* Stats row */}
-            <div className="grid grid-cols-3 gap-3 mb-4">
-              {/* Streak */}
-              <div className="bg-card rounded-xl border border-border/40 p-3 text-center">
-                <div className="text-xl font-bold text-foreground leading-none mb-0.5">
-                  {currentStreak > 0 ? currentStreak : '—'}
-                </div>
-                <div className="text-[10px] text-muted-foreground uppercase tracking-wide">
-                  Day streak
-                </div>
-              </div>
-
-              {/* Total check-ins */}
-              <div className="bg-card rounded-xl border border-border/40 p-3 text-center">
-                <div className="text-xl font-bold text-foreground leading-none mb-0.5">
-                  {checkIns.length}
-                </div>
-                <div className="text-[10px] text-muted-foreground uppercase tracking-wide">
-                  Check-ins
-                </div>
-              </div>
-
-              {/* Mood trend */}
-              <div className="bg-card rounded-xl border border-border/40 p-3 text-center">
-                <div className={`text-xs font-bold leading-none mb-0.5 ${moodTrend.color}`}>
-                  {moodTrend.label.split(' ')[0]}
-                </div>
-                <div className="text-[10px] text-muted-foreground uppercase tracking-wide">
-                  Mood
-                </div>
-              </div>
-            </div>
-
-            {/* 7-day dot strip */}
-            <div className="bg-card rounded-xl border border-border/40 px-4 py-3 flex items-center justify-between">
-              <span className="text-xs text-muted-foreground">Last 7 days</span>
-              <WeekDots checkIns={checkIns} />
-              <TrendingUp className="h-3.5 w-3.5 text-muted-foreground" />
-            </div>
           </section>
 
           {/* ── LAYER 3: BETWEEN-SESSION SUPPORT ─────────────────────────── */}
