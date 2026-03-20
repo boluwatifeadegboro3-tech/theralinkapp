@@ -381,7 +381,7 @@ export default function Dashboard() {
                 }`;
                 const inner = (
                   <>
-                    <div className="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary/20 transition-colors">
+                    <div className="w-9 h-9 rounded-lg bg-primary/15 flex items-center justify-center text-primary group-hover:bg-primary/25 transition-colors">
                       {tile.icon}
                     </div>
                     <div>
