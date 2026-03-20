@@ -79,9 +79,9 @@ const SUPPORT_TILES: SupportTile[] = [
   {
     id: 'tools',
     icon: <Wrench className="h-5 w-5" />,
-    label: 'Guided exercises',
+    label: 'Therapeutic Tools',
     description: 'Evidence-based therapy exercises',
-    to: '/progress',
+    to: '/tools',
   },
   {
     id: 'crisis',
