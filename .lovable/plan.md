@@ -1,71 +1,33 @@
 
-## Two changes: Journal routing fix + Hero visual polish
+## Two fixes to `src/pages/Dashboard.tsx`
 
-### What the screenshot shows
-The hero currently has:
-- Large bold greeting (good)
-- Subtitle + streak line (good)
-- `DailyQuote` card — but it has a coloured gradient Card background with emoji circle, icon label, quote marks, and border — feels heavy and nested, not like it belongs to the clean hero
-- Large gap / dead space between the quote and "YOUR PROGRESS"
-- The check-in card (not shown since already checked in) would sit below
+### Issue 1 — Dead space / "don't like it like this"
 
-The image shows that after checking in, the hero looks cluttered and the DailyQuote card feels like a separate widget rather than part of the breathing space of the hero.
+From the screenshots, the hero arch ends with `pb-12` (48px) at the bottom, then the progress section adds `mt-8` (32px) on top — that's ~80px of dead air between the quote and "YOUR PROGRESS". When the user has already checked in (no check-in card visible), this gap is completely empty and looks unfinished.
 
-### Change 1 — Journal tile routing (already done in SUPPORT_TILES, but the `to` is `/journal` — need to verify it stayed correct)
+**Fix:** 
+- Reduce hero arch bottom padding from `pb-12` → `pb-6`
+- Pull the progress section up with `-mt-2` (slight overlap) and tighten to `mt-4 mb-6` instead of `mt-8 mb-8`
+- Tighten the quote block from `my-4` → `my-3` to reduce internal breathing slightly
+- The result: the greeting, streak, quote, and "YOUR PROGRESS" stats feel like one unified section rather than two disconnected blocks with a canyon between them
 
-Looking at line 63: `to: '/journal'` — this is already correct. The journal tile already routes to `/journal`. No change needed here.
+### Issue 2 — "Full report" must show the report, not redirect to /progress
 
-### Change 2 — Hero visual redesign (the main request)
+Currently `Full report >` is a `<Link to="/progress">` — it takes the user away from the dashboard entirely.
 
-**Current DailyQuote** is a `Card` with gradient background, emoji circle, sparkles icon, "DAILY INSPIRATION" label, quote marks icon — too much chrome for a hero section.
+**Fix:**
+- Add `reportOpen` state to the Dashboard component
+- Change the `Full report` link to a `<button onClick={() => setReportOpen(true)}>`
+- Add a `Dialog` containing `<ProgressReportGenerator userName={profile.nickname || 'User'} />` — this already has its own date range selector, preview, and PDF download built in
+- Import `ProgressReportGenerator` from `@/components/reports`
 
-**Goal:** Clean, modern, minimal hero that feels like one cohesive unit:
-
-```
-Good morning, Sam
-Consistency builds emotional stability.
-🔥 2-day streak — well done
-
-" This feeling will pass. The fear is real but the danger is not. "
-   [category emoji]   ← tiny, subtle
-
-[Check-in card — only if not checked in]
-```
-
-**Approach:** Replace the `<DailyQuote />` component (which renders a full Card) with an inline stripped-down quote display directly in the hero. The quote is rendered as a simple italic blockquote with a thin left border accent — no Card wrapper, no gradient, no icon badges. Just the text, breathing.
-
-### Files to change
-
-**`src/pages/Dashboard.tsx`** — replace the `<DailyQuote />` block with an inline minimal quote render. Import `getPersonalizedQuote` and `CATEGORY_ICONS` data directly (or pass from the hook already used), and render inline:
-
-```tsx
-{/* Quote — minimal inline style */}
-<div className="my-5 pl-4 border-l-2 border-primary/30">
-  <p className="text-sm text-foreground/80 italic leading-relaxed">{quote.text}</p>
-  <span className="text-xs text-muted-foreground mt-1 block">{emoji}</span>
-</div>
-```
-
-This removes the Card chrome entirely, keeping the quote as a typographic element within the hero arch — clean and modern.
-
-**`src/components/dashboard/DailyQuote.tsx`** — keep the component unchanged (used elsewhere potentially), but the Dashboard will render its own inline version.
+### Files changed
+- `src/pages/Dashboard.tsx` only
 
 ### Summary of changes
-1. `src/pages/Dashboard.tsx`:
-   - Add import for `getPersonalizedQuote` from `@/data/quotes`  
-   - Add a `useMemo` to get `{ quote, category }` using profile goals
-   - Replace `<div className="mb-4"><DailyQuote /></div>` with a clean inline quote block (left border accent, italic text, small emoji, no card/background)
-   - Remove the `DailyQuote` import if no longer needed
-   - Keep journal tile at `/journal` (already correct)
-
-2. No other files need changing.
-
-### Visual result
-The hero becomes one cohesive breathing section:
-- Greeting (bold, large)
-- Subtitle (muted, small)
-- Streak line (if applicable)
-- Quote (italic, left-bordered, part of the text flow — not a card widget)
-- Check-in card (only if not checked in — sits naturally at the bottom)
-
-The "YOUR PROGRESS" section starts cleanly below the arch with no visual competition.
+```
+Hero arch:      pb-12 → pb-6    (removes dead space at arch bottom)
+Progress sec:   mt-8 mb-8 → mt-4 mb-6  (tighter connection to hero)
+Quote block:    my-4 → my-3     (minor tightening)
+Full report:    <Link to="/progress"> → button → opens Dialog with ProgressReportGenerator
+```
