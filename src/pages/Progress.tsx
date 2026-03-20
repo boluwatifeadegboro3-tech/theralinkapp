@@ -163,7 +163,7 @@ export default function Progress() {
       <main id="main-content" className="flex-1 container mx-auto max-w-lg px-4 py-5" role="main" aria-label="Progress insights">
 
         {/* ── Section 1: Overview snapshot ──────────────────────────────── */}
-        <Section icon={<Activity className="h-4 w-4" />} title="Overview">
+        <Section icon={<Activity className="h-4 w-4" />} title="Overview" info="A snapshot of your emotional stability, check-in consistency, and overall engagement with the app.">
           <div className="grid grid-cols-2 gap-3">
             <StatPill
               label="Emotional stability"
