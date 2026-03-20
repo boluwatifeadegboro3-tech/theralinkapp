@@ -13,6 +13,7 @@ import { TrendChart } from '@/components/dashboard/TrendChart';
 import { PatternInsights } from '@/components/dashboard/PatternInsights';
 import { FeelingTagBreakdown } from '@/components/growth/FeelingTagBreakdown';
 import { ArrowLeft, Activity, TrendingUp, Calendar, Lightbulb, BookOpen, BarChart2, ChevronRight } from 'lucide-react';
+import { FeatureInfo } from '@/components/ui/feature-info';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
