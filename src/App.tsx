@@ -112,6 +112,7 @@ const router = createBrowserRouter(
         { path: "/assessment/:type", element: <Assessment /> },
         { path: "/assessment", element: <Assessment /> },
         { path: "/guide", element: <AppGuide /> },
+        { path: "/tools", element: <TherapeuticTools /> },
         { path: "/privacy-policy", element: <PrivacyPolicy /> },
         { path: "/journal", element: <Journal /> },
         { path: "/sprint", element: <StabilitySprint /> },
