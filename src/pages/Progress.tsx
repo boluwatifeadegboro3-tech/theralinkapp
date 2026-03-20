@@ -13,6 +13,7 @@ import { TrendChart } from '@/components/dashboard/TrendChart';
 import { PatternInsights } from '@/components/dashboard/PatternInsights';
 import { FeelingTagBreakdown } from '@/components/growth/FeelingTagBreakdown';
 import { ArrowLeft, Activity, TrendingUp, Calendar, Lightbulb, BookOpen, BarChart2, ChevronRight } from 'lucide-react';
+import { FeatureInfo } from '@/components/ui/feature-info';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -48,12 +49,13 @@ function getConsistencyLabel(checkIns: { created_at: string }[]): { label: strin
 }
 
 // ─── Section wrapper ──────────────────────────────────────────────────────────
-function Section({ icon, title, children }: { icon: React.ReactNode; title: string; children: React.ReactNode }) {
+function Section({ icon, title, info, children }: { icon: React.ReactNode; title: string; info?: string; children: React.ReactNode }) {
   return (
     <section className="mb-6">
       <div className="flex items-center gap-2 mb-3">
         <div className="text-primary">{icon}</div>
         <h2 className="text-sm font-bold text-primary uppercase tracking-wide">{title}</h2>
+        {info && <FeatureInfo info={info} />}
       </div>
       {children}
     </section>
@@ -161,7 +163,7 @@ export default function Progress() {
       <main id="main-content" className="flex-1 container mx-auto max-w-lg px-4 py-5" role="main" aria-label="Progress insights">
 
         {/* ── Section 1: Overview snapshot ──────────────────────────────── */}
-        <Section icon={<Activity className="h-4 w-4" />} title="Overview">
+        <Section icon={<Activity className="h-4 w-4" />} title="Overview" info="A snapshot of your emotional stability, check-in consistency, and overall engagement with the app.">
           <div className="grid grid-cols-2 gap-3">
             <StatPill
               label="Emotional stability"
@@ -187,7 +189,7 @@ export default function Progress() {
         </Section>
 
         {/* ── Section 2: Emotional trends ───────────────────────────────── */}
-        <Section icon={<TrendingUp className="h-4 w-4" />} title="Emotional Trends">
+        <Section icon={<TrendingUp className="h-4 w-4" />} title="Emotional Trends" info="Your mood and stress levels plotted over your selected time range. Trends help you and your therapist see the bigger picture.">
           <Card>
             <CardContent className="pt-4">
               <div className="flex items-center justify-between mb-4">
@@ -233,7 +235,7 @@ export default function Progress() {
         </Section>
 
         {/* ── Section 4: Patterns & insights ───────────────────────────── */}
-        <Section icon={<Lightbulb className="h-4 w-4" />} title="Patterns & Insights">
+        <Section icon={<Lightbulb className="h-4 w-4" />} title="Patterns & Insights" info="Emotional patterns drawn from your check-in feeling tags. Spot recurring themes to discuss in your next session.">
           {!growthLoading && growthData?.tagBreakdown && growthData.tagBreakdown.length > 0 ? (
             <div className="space-y-3">
               <FeelingTagBreakdown tagBreakdown={growthData.tagBreakdown} />
@@ -253,7 +255,7 @@ export default function Progress() {
         </Section>
 
         {/* ── Section 5: Session preparation ───────────────────────────── */}
-        <Section icon={<BookOpen className="h-4 w-4" />} title="Session Preparation">
+        <Section icon={<BookOpen className="h-4 w-4" />} title="Session Preparation" info="A summary of your recent emotional themes to bring to your next therapy session — automatically generated from your check-ins.">
           <Card>
             <CardContent className="pt-4 pb-5">
               <p className="text-xs text-muted-foreground mb-3 font-medium uppercase tracking-wide">For your next session</p>

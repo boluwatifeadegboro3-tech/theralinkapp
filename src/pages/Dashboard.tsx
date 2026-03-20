@@ -43,6 +43,7 @@ import {
   MessageCircle,
   Sparkles,
 } from 'lucide-react';
+import { FeatureInfo } from '@/components/ui/feature-info';
 
 // ─── Support tile definitions ──────────────────────────────────────────────
 interface SupportTile {
@@ -306,9 +307,12 @@ export default function Dashboard() {
 
             {/* Today's focus */}
             <div className="mb-4 pt-4 border-t border-border/30">
-              <p className="text-[10px] font-bold text-primary uppercase tracking-widest mb-1.5">
-                Today's focus
-              </p>
+              <div className="flex items-center gap-1.5 mb-1.5">
+                <p className="text-[10px] font-bold text-primary uppercase tracking-widest">
+                  Today's focus
+                </p>
+                <FeatureInfo info="A personalised reflection prompt based on your therapy goals, refreshed daily." />
+              </div>
               <p className="text-sm text-foreground/80 leading-relaxed">
                 {todaysFocus}
               </p>
@@ -357,9 +361,12 @@ export default function Dashboard() {
 
             {/* Daily motivation card */}
             <div className="bg-primary/12 border border-primary/25 rounded-2xl px-4 py-4">
-              <p className="text-[10px] font-semibold text-primary uppercase tracking-widest mb-1.5">
-                Today's motivation
-              </p>
+              <div className="flex items-center gap-1.5 mb-1.5">
+                <p className="text-[10px] font-semibold text-primary uppercase tracking-widest">
+                  Today's motivation
+                </p>
+                <FeatureInfo info="A daily affirmation drawn from evidence-based therapeutic principles." />
+              </div>
               <p className="text-sm text-foreground/85 leading-relaxed italic">
                 "{dailyMotivation}"
               </p>
@@ -370,9 +377,12 @@ export default function Dashboard() {
 
           {/* ── LAYER 3: BETWEEN-SESSION SUPPORT ─────────────────────────── */}
           <section className="mb-8" aria-label="Between-session support">
-            <h2 className="text-sm font-bold text-primary uppercase tracking-wide mb-3">
-              Between-session support
-            </h2>
+            <div className="flex items-center gap-1.5 mb-3">
+              <h2 className="text-sm font-bold text-primary uppercase tracking-wide">
+                Between-session support
+              </h2>
+              <FeatureInfo info="Tools and resources to help you regulate, reflect, and connect between your therapy sessions." />
+            </div>
 
             <div className="grid grid-cols-2 gap-3">
               {SUPPORT_TILES.map((tile) => {

@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Badge } from '@/components/ui/badge';
 import { Clock, ChevronRight, ArrowLeft, Star } from 'lucide-react';
+import { FeatureInfo } from '@/components/ui/feature-info';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
@@ -35,6 +36,7 @@ interface Section {
   label: string;
   subtitle: string;
   emoji: string;
+  info: string;
   tools: ToolDef[];
 }
 
@@ -44,6 +46,7 @@ const SECTIONS: Section[] = [
     label: 'Thinking',
     subtitle: 'CBT-based thought work',
     emoji: '🧠',
+    info: 'CBT-based tools to identify and reframe unhelpful thoughts, core beliefs, and worry patterns.',
     tools: [
       {
         id: 'thought-challenge',
@@ -80,6 +83,7 @@ const SECTIONS: Section[] = [
     label: 'Emotions',
     subtitle: 'Regulation and stabilisation',
     emoji: '💙',
+    info: 'DBT and somatic-based tools to regulate intense emotions, reduce distress, and calm the nervous system.',
     tools: [
       {
         id: 'breathing',
@@ -118,6 +122,7 @@ const SECTIONS: Section[] = [
     label: 'Patterns',
     subtitle: 'Behavioural awareness',
     emoji: '🔁',
+    info: 'Track triggers, behaviours, and daily patterns to understand what drives your emotional responses.',
     tools: [
       {
         id: 'behaviour-log',
@@ -161,6 +166,7 @@ const SECTIONS: Section[] = [
     label: 'Preparation',
     subtitle: 'Between-session awareness',
     emoji: '📋',
+    info: 'Prepare for your therapy sessions and reflect on your week — your therapist can see your session prep notes.',
     tools: [
       {
         id: 'session-prep',
@@ -211,6 +217,7 @@ const SECTIONS: Section[] = [
     label: 'Quick support',
     subtitle: 'Under 5 minutes',
     emoji: '⚡',
+    info: 'Fast-access tools for moments when you need immediate support — breathing resets, focus timers, and burnout checks.',
     tools: [
       {
         id: 'reset',
@@ -241,6 +248,7 @@ const SECTIONS: Section[] = [
     label: 'Clinical assessments',
     subtitle: 'Validated mental health screenings',
     emoji: '🩺',
+    info: 'Standardised, clinically validated assessments (PHQ-9, GAD-7, CORE-10 and more) to measure your mental health over time.',
     tools: [
       {
         id: 'phq9',
@@ -445,9 +453,12 @@ export function AllToolsHub() {
           <ArrowLeft className="h-3.5 w-3.5 mr-1" /> All exercises
         </Button>
         <div className="mb-4">
-          <h3 className="text-base font-semibold text-foreground flex items-center gap-2">
-            <span>{activeSection.emoji}</span> {activeSection.label}
-          </h3>
+          <div className="flex items-center gap-2">
+            <h3 className="text-base font-semibold text-foreground flex items-center gap-2">
+              <span>{activeSection.emoji}</span> {activeSection.label}
+            </h3>
+            <FeatureInfo info={activeSection.info} />
+          </div>
           <p className="text-xs text-muted-foreground mt-0.5">{activeSection.subtitle}</p>
         </div>
         <div className="space-y-2">
