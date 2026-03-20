@@ -290,7 +290,7 @@ export default function Dashboard() {
             {/* Greeting */}
             <div className="mt-1 mb-6 text-left w-full">
               <h1 className="text-2xl md:text-3xl font-bold text-foreground leading-tight">
-                {getGreeting()}{profile.nickname ? `, ${profile.nickname}` : ''}
+                {getGreeting()}{displayName ? `, ${displayName}` : ''}
               </h1>
               <p className="mt-1 text-sm text-muted-foreground">{getSubtitle()}</p>
 
