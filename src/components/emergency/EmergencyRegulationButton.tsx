@@ -37,7 +37,7 @@ export function EmergencyRegulationButton() {
       <button
         onClick={() => setOpen(true)}
         className={[
-          'fixed bottom-[5.5rem] right-4 z-50 flex items-center rounded-full transition-all duration-300 md:bottom-6',
+          'fixed bottom-[8rem] right-4 z-50 flex items-center rounded-full transition-all duration-300 md:bottom-6',
           'text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
           isCollapsed
             ? 'p-1.5 justify-center bg-primary/90 shadow-md'

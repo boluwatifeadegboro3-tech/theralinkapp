@@ -10,11 +10,9 @@ import { PageErrorBoundary } from '@/components/PageErrorBoundary';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { EmergencyRegulationButton } from '@/components/emergency';
 import { TrendChart } from '@/components/dashboard/TrendChart';
-import { AIInsightsPanel } from '@/components/dashboard/AIInsightsPanel';
 import { PatternInsights } from '@/components/dashboard/PatternInsights';
 import { FeelingTagBreakdown } from '@/components/growth/FeelingTagBreakdown';
-import { PremiumGate } from '@/components/subscription';
-import { ArrowLeft, Activity, TrendingUp, Calendar, Lightbulb, BookOpen, BarChart2, Sparkles, ChevronRight } from 'lucide-react';
+import { ArrowLeft, Activity, TrendingUp, Calendar, Lightbulb, BookOpen, BarChart2, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -293,12 +291,6 @@ export default function Progress() {
           </Card>
         </Section>
 
-        {/* ── Section 6: AI Insights (premium) ─────────────────────────── */}
-        <Section icon={<Sparkles className="h-4 w-4" />} title="AI Insights">
-          <PremiumGate feature="ai_insights" compact>
-            <AIInsightsPanel maxInsights={5} />
-          </PremiumGate>
-        </Section>
 
         {/* ── Section 7: What helps most ────────────────────────────────── */}
         <Section icon={<BarChart2 className="h-4 w-4" />} title="What Helps Most">

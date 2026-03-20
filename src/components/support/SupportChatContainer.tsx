@@ -21,6 +21,8 @@ import { useIsMobile } from '@/hooks/use-mobile';
 import { useAIChatUsage } from '@/hooks/useAIChatUsage';
 import { usePersonalizedGreeting } from '@/hooks/usePersonalizedGreeting';
 import { UsageLimitBanner } from '@/components/subscription/UsageLimitBanner';
+import { AIInsightsPanel } from '@/components/dashboard/AIInsightsPanel';
+import { PremiumGate } from '@/components/subscription';
 import { useToast } from '@/hooks/use-toast';
 import { useNavigate } from 'react-router-dom';
 
@@ -255,9 +257,20 @@ export function SupportChatContainer() {
                     </div>
                   </div>
                   
-                  <h2 className="text-2xl font-medium mb-8 text-foreground">
+                  <h2 className="text-2xl font-medium mb-6 text-foreground">
                     {displayGreeting}
                   </h2>
+
+                  {/* AI Insights — personal context before chatting */}
+                  <div className="w-full max-w-xl mb-6">
+                    <PremiumGate feature="ai_insights" compact>
+                      <div className="mb-1">
+                        <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-widest mb-2">Your insights</p>
+                        <AIInsightsPanel maxInsights={3} compact showHeader={false} />
+                      </div>
+                    </PremiumGate>
+                  </div>
+
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl w-full">
                     {WELCOME_SUGGESTIONS.map((suggestion) => (
                       <button
