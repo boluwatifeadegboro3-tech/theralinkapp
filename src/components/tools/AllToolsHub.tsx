@@ -6,9 +6,8 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 
 // Tool components
-import { ThoughtChallenger, WorryTree } from './anxiety';
-import { ExposureLadder } from './anxiety';
-import { WorryTimeScheduler } from './anxiety';
+import { ThoughtChallenger, ExposureLadder, WorryTimeScheduler } from './anxiety';
+import { WorryTree } from './overthinking';
 import { BurnoutDiagnostic, EnergyAudit } from './burnout';
 import { BehavioralActivationLog } from './depression';
 import { RuminationTimer } from './overthinking';
