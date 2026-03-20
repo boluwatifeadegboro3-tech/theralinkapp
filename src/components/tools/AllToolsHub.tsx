@@ -36,6 +36,7 @@ interface Section {
   label: string;
   subtitle: string;
   emoji: string;
+  info: string;
   tools: ToolDef[];
 }
 
@@ -45,6 +46,7 @@ const SECTIONS: Section[] = [
     label: 'Thinking',
     subtitle: 'CBT-based thought work',
     emoji: '🧠',
+    info: 'CBT-based tools to identify and reframe unhelpful thoughts, core beliefs, and worry patterns.',
     tools: [
       {
         id: 'thought-challenge',
