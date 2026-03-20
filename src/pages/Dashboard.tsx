@@ -139,6 +139,7 @@ export default function Dashboard() {
   const { trigger: triggerThera } = useTheraMoment();
   const [spiralOpen, setSpiralOpen] = useState(false);
   const [toolsOpen, setToolsOpen] = useState(false);
+  const [reportOpen, setReportOpen] = useState(false);
 
   const { data: dashboardData, isLoading: dataLoading } = useDashboardData();
 
