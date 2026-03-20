@@ -370,7 +370,7 @@ export default function Dashboard() {
 
           {/* ── LAYER 3: BETWEEN-SESSION SUPPORT ─────────────────────────── */}
           <section className="mb-8" aria-label="Between-session support">
-            <h2 className="text-sm font-semibold text-foreground uppercase tracking-wide mb-3">
+            <h2 className="text-sm font-bold text-primary uppercase tracking-wide mb-3">
               Between-session support
             </h2>
 
