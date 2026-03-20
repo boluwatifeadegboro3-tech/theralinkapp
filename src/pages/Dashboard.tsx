@@ -356,7 +356,7 @@ export default function Dashboard() {
           <section className="mt-5 mb-6 flex flex-col gap-3" aria-label="Your daily support">
 
             {/* Daily motivation card */}
-            <div className="bg-primary/6 border border-primary/20 rounded-2xl px-4 py-4">
+            <div className="bg-primary/12 border border-primary/25 rounded-2xl px-4 py-4">
               <p className="text-[10px] font-semibold text-primary uppercase tracking-widest mb-1.5">
                 Today's motivation
               </p>
