@@ -70,11 +70,11 @@ const SUPPORT_TILES: SupportTile[] = [
     to: '/emergency-calm',
   },
   {
-    id: 'tracks',
-    icon: <LayoutGrid className="h-5 w-5" />,
-    label: 'Guided tracks',
-    description: 'Structured therapy programmes',
-    to: '/tracks',
+    id: 'thera',
+    icon: <MessageCircle className="h-5 w-5" />,
+    label: 'Chat with Thera',
+    description: '24/7 support from your AI companion',
+    to: '/support-chat',
   },
   {
     id: 'tools',
@@ -87,8 +87,8 @@ const SUPPORT_TILES: SupportTile[] = [
     id: 'crisis',
     icon: <AlertTriangle className="h-5 w-5" />,
     label: 'Crisis support',
-    description: 'Immediate help & crisis resources',
-    to: '/emergency-calm',
+    description: 'Emergency lines & crisis resources',
+    to: '/get-help',
   },
 ];
 
