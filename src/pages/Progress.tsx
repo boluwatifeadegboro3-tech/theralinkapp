@@ -154,7 +154,7 @@ export default function Progress() {
           <Button variant="ghost" size="icon" onClick={() => navigate('/dashboard')} className="shrink-0">
             <ArrowLeft className="h-4 w-4" />
           </Button>
-          <h1 className="text-base font-semibold text-foreground">Progress Insights</h1>
+          <h1 className="text-base font-bold text-primary">Progress Insights</h1>
         </div>
       </header>
 
