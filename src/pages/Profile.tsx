@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeft, Save, Shield, Users, Crown, Stethoscope, Heart, Building2, LogOut, BookOpen } from 'lucide-react';
+import { ArrowLeft, Save, Shield, Users, Crown, Stethoscope, Heart, Building2, LogOut, BookOpen, ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 
@@ -24,13 +24,14 @@ import { LanguageSettings } from '@/components/settings/LanguageSettings';
 import { AchievementsList } from '@/components/achievements/AchievementsList';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
-import { ProgressReportGenerator } from '@/components/reports/ProgressReportGenerator';
 
 import { SubscriptionCard } from '@/components/subscription/SubscriptionCard';
 import { ReferralCard } from '@/components/referral/ReferralCard';
 import { FeedbackCard } from '@/components/FeedbackButton';
+import { cn } from '@/lib/utils';
 
 interface UserPreferences {
   theme: string;
@@ -57,6 +58,50 @@ const defaultPreferences: UserPreferences = {
   midday_reset_enabled: false,
   night_intercept_enabled: true,
 };
+
+// Reusable collapsible section wrapper
+function CollapsibleSection({
+  title,
+  icon,
+  children,
+  defaultOpen = false,
+}: {
+  title: string;
+  icon: React.ReactNode;
+  children: React.ReactNode;
+  defaultOpen?: boolean;
+}) {
+  const [open, setOpen] = useState(defaultOpen);
+  return (
+    <Collapsible open={open} onOpenChange={setOpen}>
+      <Card>
+        <CollapsibleTrigger asChild>
+          <button className="w-full text-left">
+            <CardHeader className="pb-3">
+              <div className="flex items-center justify-between">
+                <CardTitle className="text-lg flex items-center gap-2">
+                  {icon}
+                  {title}
+                </CardTitle>
+                <ChevronDown
+                  className={cn(
+                    'h-4 w-4 text-muted-foreground transition-transform duration-200',
+                    open && 'rotate-180'
+                  )}
+                />
+              </div>
+            </CardHeader>
+          </button>
+        </CollapsibleTrigger>
+        <CollapsibleContent>
+          <CardContent className="pt-0 pb-4">
+            {children}
+          </CardContent>
+        </CollapsibleContent>
+      </Card>
+    </Collapsible>
+  );
+}
 
 export default function Profile() {
   usePageMeta(PAGE_META.profile);
@@ -88,12 +133,11 @@ export default function Profile() {
     }
   }, [profile]);
 
-  // Fetch user preferences
   useEffect(() => {
     const fetchPreferences = async () => {
       if (!user) return;
 
-      const { data, error } = await supabase
+      const { data } = await supabase
         .from('user_preferences')
         .select('*')
         .eq('user_id', user.id)
@@ -126,10 +170,8 @@ export default function Profile() {
   const handleSave = async () => {
     if (!user) return;
 
-    // Validate and sanitize nickname (limit to 50 characters, alphanumeric and spaces)
     const sanitizedNickname = nickname.trim().slice(0, 50) || null;
     
-    // Validate nickname contains only safe characters (letters, numbers, spaces, hyphens, underscores)
     if (sanitizedNickname && !/^[\p{L}\p{N}\s\-_]+$/u.test(sanitizedNickname)) {
       toast({
         title: 'Invalid nickname',
@@ -141,19 +183,13 @@ export default function Profile() {
 
     setLoading(true);
     try {
-      // Update profile
       const { error: profileError } = await supabase
         .from('profiles')
-        .update({
-          nickname: sanitizedNickname,
-          country,
-          timezone
-        })
+        .update({ nickname: sanitizedNickname, country, timezone })
         .eq('id', user.id);
 
       if (profileError) throw profileError;
 
-      // Upsert preferences
       const { error: prefError } = await supabase
         .from('user_preferences')
         .upsert({
@@ -252,7 +288,7 @@ export default function Profile() {
           <ReferralCard />
 
           <div className="space-y-4">
-            {/* Goals Section - First */}
+            {/* Focus Areas — always visible, inline editing */}
             <GoalSettings 
               userId={user.id}
               currentGoals={currentGoals}
@@ -262,6 +298,7 @@ export default function Profile() {
               }}
             />
 
+            {/* Profile — always visible */}
             <ProfileSection
               profile={{ email: profile.email, nickname: profile.nickname, created_at: profile.created_at }}
               nickname={nickname}
@@ -269,111 +306,159 @@ export default function Profile() {
               userId={user.id}
             />
 
-            <LocationSection
-              country={country}
-              timezone={timezone}
-              onCountryChange={(value) => { setCountry(value); setHasChanges(true); }}
-              onTimezoneChange={(value) => { setTimezone(value); setHasChanges(true); }}
-            />
+            {/* Location & Timezone — collapsible */}
+            <CollapsibleSection
+              title={t('settings:location.title', 'Location & Timezone')}
+              icon={<span className="h-5 w-5 text-primary">🌍</span>}
+            >
+              <LocationSection
+                country={country}
+                timezone={timezone}
+                onCountryChange={(value) => { setCountry(value); setHasChanges(true); }}
+                onTimezoneChange={(value) => { setTimezone(value); setHasChanges(true); }}
+              />
+            </CollapsibleSection>
 
-            <NotificationSettings
-              preferences={preferences}
-              onPreferenceChange={(key, value) => handlePreferenceChange(key, value)}
-            />
+            {/* Notifications — collapsible */}
+            <CollapsibleSection
+              title={t('settings:notifications.title', 'Notifications')}
+              icon={<span className="h-5 w-5 text-primary">🔔</span>}
+            >
+              <NotificationSettings
+                preferences={preferences}
+                onPreferenceChange={(key, value) => handlePreferenceChange(key, value)}
+              />
+            </CollapsibleSection>
 
-            <AppearanceSettings
-              theme={preferences.theme}
-              onThemeChange={(value) => handlePreferenceChange('theme', value)}
-            />
+            {/* Theme & Voice — collapsible */}
+            <CollapsibleSection
+              title={t('settings:appearance.title', 'Theme & Voice')}
+              icon={<span className="h-5 w-5 text-primary">🎨</span>}
+            >
+              <AppearanceSettings
+                theme={preferences.theme}
+                onThemeChange={(value) => handlePreferenceChange('theme', value)}
+              />
+            </CollapsibleSection>
 
-            <LanguageSettings />
+            {/* Language — collapsible */}
+            <CollapsibleSection
+              title={t('settings:language.title', 'Language')}
+              icon={<span className="h-5 w-5 text-primary">🌐</span>}
+            >
+              <LanguageSettings />
+            </CollapsibleSection>
 
-            <CircleMemberships userId={user.id} />
+            {/* Privacy & Data — collapsible */}
+            <CollapsibleSection
+              title={t('settings:privacy.title', 'Privacy & Data')}
+              icon={<Shield className="h-5 w-5 text-primary" />}
+            >
+              <PrivacySettings userId={user.id} userEmail={profile.email} />
+            </CollapsibleSection>
 
-            <PrivacySettings userId={user.id} userEmail={profile.email} />
-
+            {/* Security — always visible */}
             <SecuritySettings />
           </div>
 
-          {/* More Features Section */}
-          <Card>
-            <CardHeader className="pb-3">
-              <CardTitle className="text-lg flex items-center gap-2">
-                <Heart className="h-5 w-5 text-primary" />
-                {t('settings:moreFeatures.title', 'More Features')}
-              </CardTitle>
-              <CardDescription>
-                {t('settings:moreFeatures.description', 'Explore additional support options')}
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-3">
-              <Link to="/therapists" className="block">
-                <Button variant="outline" className="w-full justify-start">
-                  <Stethoscope className="h-4 w-4 mr-2" />
-                  {t('common:nav.findTherapist')}
-                </Button>
-              </Link>
-              <Link to="/reflections" className="block">
-                <Button variant="outline" className="w-full justify-start">
-                  <BookOpen className="h-4 w-4 mr-2" />
-                  My Reflections
-                </Button>
-              </Link>
-              <Link to="/enterprise" className="block">
-                <Button variant="outline" className="w-full justify-start">
-                  <Building2 className="h-4 w-4 mr-2" />
-                  {t('settings:moreFeatures.enterprisePortal', 'Enterprise Portal')}
-                </Button>
-              </Link>
-            </CardContent>
-          </Card>
-
-          {/* Console Access - For therapists, moderators, and admins */}
-          {(userRole === 'therapist' || userRole === 'moderator' || userRole === 'admin') && (
-            <Card className="border-primary/20 bg-primary/5">
-              <CardHeader className="pb-3">
-                <CardTitle className="text-lg flex items-center gap-2">
-                  <Shield className="h-5 w-5 text-primary" />
-                  {t('settings:consoleAccess.title', 'Console Access')}
-                </CardTitle>
-                <CardDescription>
-                  {t('settings:consoleAccess.description', 'You have professional access on this platform.')}
-                </CardDescription>
-              </CardHeader>
-            <CardContent className="space-y-3">
-                {(userRole === 'therapist' || userRole === 'admin') && (
-                  <Link to="/therapist" className="block">
+          {/* More Features — collapsible */}
+          <Collapsible>
+            <Card>
+              <CollapsibleTrigger asChild>
+                <button className="w-full text-left">
+                  <CardHeader className="pb-3">
+                    <div className="flex items-center justify-between">
+                      <CardTitle className="text-lg flex items-center gap-2">
+                        <Heart className="h-5 w-5 text-primary" />
+                        {t('settings:moreFeatures.title', 'More Features')}
+                      </CardTitle>
+                      <ChevronDown className="h-4 w-4 text-muted-foreground transition-transform duration-200 [[data-state=open]_&]:rotate-180" />
+                    </div>
+                    <CardDescription>
+                      {t('settings:moreFeatures.description', 'Explore additional support options')}
+                    </CardDescription>
+                  </CardHeader>
+                </button>
+              </CollapsibleTrigger>
+              <CollapsibleContent>
+                <CardContent className="pt-0 pb-4 space-y-3">
+                  <Link to="/therapists" className="block">
                     <Button variant="outline" className="w-full justify-start">
                       <Stethoscope className="h-4 w-4 mr-2" />
-                      {t('common:nav.therapistPortal')}
+                      {t('common:nav.findTherapist')}
                     </Button>
                   </Link>
-                )}
-                {(userRole === 'moderator' || userRole === 'admin') && (
-                  <Link to="/moderator" className="block">
+                  <Link to="/reflections" className="block">
                     <Button variant="outline" className="w-full justify-start">
-                      <Users className="h-4 w-4 mr-2" />
-                      {t('settings:consoleAccess.moderatorConsole', 'Moderator Console')}
+                      <BookOpen className="h-4 w-4 mr-2" />
+                      My Reflections
                     </Button>
                   </Link>
-                )}
-                {userRole === 'admin' && (
-                  <Link to="/admin" className="block">
+                  <Link to="/enterprise" className="block">
                     <Button variant="outline" className="w-full justify-start">
-                      <Shield className="h-4 w-4 mr-2" />
-                      {t('settings:consoleAccess.adminConsole', 'Admin Console')}
+                      <Building2 className="h-4 w-4 mr-2" />
+                      {t('settings:moreFeatures.enterprisePortal', 'Enterprise Portal')}
                     </Button>
                   </Link>
-                )}
-              </CardContent>
+                </CardContent>
+              </CollapsibleContent>
             </Card>
+          </Collapsible>
+
+          {/* Console Access — collapsible, role-gated */}
+          {(userRole === 'therapist' || userRole === 'moderator' || userRole === 'admin') && (
+            <Collapsible>
+              <Card className="border-primary/20 bg-primary/5">
+                <CollapsibleTrigger asChild>
+                  <button className="w-full text-left">
+                    <CardHeader className="pb-3">
+                      <div className="flex items-center justify-between">
+                        <CardTitle className="text-lg flex items-center gap-2">
+                          <Shield className="h-5 w-5 text-primary" />
+                          {t('settings:consoleAccess.title', 'Console Access')}
+                        </CardTitle>
+                        <ChevronDown className="h-4 w-4 text-muted-foreground transition-transform duration-200 [[data-state=open]_&]:rotate-180" />
+                      </div>
+                      <CardDescription>
+                        {t('settings:consoleAccess.description', 'You have professional access on this platform.')}
+                      </CardDescription>
+                    </CardHeader>
+                  </button>
+                </CollapsibleTrigger>
+                <CollapsibleContent>
+                  <CardContent className="pt-0 pb-4 space-y-3">
+                    {(userRole === 'therapist' || userRole === 'admin') && (
+                      <Link to="/therapist" className="block">
+                        <Button variant="outline" className="w-full justify-start">
+                          <Stethoscope className="h-4 w-4 mr-2" />
+                          {t('common:nav.therapistPortal')}
+                        </Button>
+                      </Link>
+                    )}
+                    {(userRole === 'moderator' || userRole === 'admin') && (
+                      <Link to="/moderator" className="block">
+                        <Button variant="outline" className="w-full justify-start">
+                          <Users className="h-4 w-4 mr-2" />
+                          {t('settings:consoleAccess.moderatorConsole', 'Moderator Console')}
+                        </Button>
+                      </Link>
+                    )}
+                    {userRole === 'admin' && (
+                      <Link to="/admin" className="block">
+                        <Button variant="outline" className="w-full justify-start">
+                          <Shield className="h-4 w-4 mr-2" />
+                          {t('settings:consoleAccess.adminConsole', 'Admin Console')}
+                        </Button>
+                      </Link>
+                    )}
+                  </CardContent>
+                </CollapsibleContent>
+              </Card>
+            </Collapsible>
           )}
 
           {/* Feedback Section */}
           <FeedbackCard />
-
-          {/* Progress Report & Data Export */}
-          <ProgressReportGenerator userName={nickname || 'User'} />
 
           {/* Account Actions - Sign Out */}
           <Card>
@@ -415,7 +500,7 @@ export default function Profile() {
           {/* Achievements Section */}
           <AchievementsList showAll={true} />
 
-          {/* Danger Zone - Outside accordion */}
+          {/* Danger Zone */}
           <DangerZone userId={user.id} />
         </div>
       </main>
