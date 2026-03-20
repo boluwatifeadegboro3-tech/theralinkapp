@@ -30,6 +30,7 @@ import { MyTherapistCard } from '@/components/client';
 import { SubscriptionSuccessModal } from '@/components/subscription';
 import { InstallPrompt } from '@/components/InstallPrompt';
 import { RiskFlagWarning } from '@/components/dashboard/RiskFlagWarning';
+import { ProgressReportGenerator } from '@/components/reports';
 
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
@@ -138,6 +139,7 @@ export default function Dashboard() {
   const { trigger: triggerThera } = useTheraMoment();
   const [spiralOpen, setSpiralOpen] = useState(false);
   const [toolsOpen, setToolsOpen] = useState(false);
+  const [reportOpen, setReportOpen] = useState(false);
 
   const { data: dashboardData, isLoading: dataLoading } = useDashboardData();
 
@@ -222,7 +224,7 @@ export default function Dashboard() {
 
         {/* ── LAYER 1: HERO ARCH ──────────────────────────────────────────── */}
         <div
-          className="relative w-full bg-primary/8 pt-8 pb-12 px-5 mb-0 text-left"
+          className="relative w-full bg-primary/8 pt-8 pb-6 px-5 mb-0 text-left"
           style={{ borderRadius: '0 0 50% 50% / 0 0 40% 40%' }}
         >
           {/* Risk / therapist banners — low prominence inside hero */}
@@ -249,7 +251,7 @@ export default function Dashboard() {
             </div>
 
             {/* Daily motivation — inline, minimal */}
-            <div className="my-4 pl-4 border-l-2 border-primary/30">
+            <div className="my-3 pl-4 border-l-2 border-primary/30">
               <p className="text-sm text-foreground/75 italic leading-relaxed">{quote.text}</p>
               <span className="text-xs text-muted-foreground mt-1 block">{CATEGORY_EMOJIS[category] ?? '🌟'}</span>
             </div>
@@ -281,13 +283,11 @@ export default function Dashboard() {
         <div className="container mx-auto max-w-lg px-5">
 
           {/* ── LAYER 2: PROGRESS ────────────────────────────────────────── */}
-          <section className="mt-8 mb-8" aria-label="Your progress">
+          <section className="mt-4 mb-6" aria-label="Your progress">
             <div className="flex items-center justify-between mb-3">
               <h2 className="text-sm font-semibold text-foreground uppercase tracking-wide">Your progress</h2>
-              <Button variant="ghost" size="sm" className="text-xs text-muted-foreground -mr-2 h-7" asChild>
-                <Link to="/progress" className="flex items-center gap-1">
-                  Full report <ChevronRight className="h-3 w-3" />
-                </Link>
+              <Button variant="ghost" size="sm" className="text-xs text-muted-foreground -mr-2 h-7" onClick={() => setReportOpen(true)}>
+                <span className="flex items-center gap-1">Full report <ChevronRight className="h-3 w-3" /></span>
               </Button>
             </div>
 
@@ -397,6 +397,16 @@ export default function Dashboard() {
 
         {/* Modals & overlays */}
         <WelcomeBackModal lastCheckInDaysAgo={lastCheckInDaysAgo} todayCheckedIn={todayCheckedIn} />
+
+        {/* Full Report Modal */}
+        <Dialog open={reportOpen} onOpenChange={setReportOpen}>
+          <DialogContent className="max-w-lg w-[calc(100%-2rem)] max-h-[90vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle>Your Progress Report</DialogTitle>
+            </DialogHeader>
+            <ProgressReportGenerator userName={profile?.nickname || 'User'} />
+          </DialogContent>
+        </Dialog>
       </main>
 
       <FirstVisitWalkthrough />
