@@ -32,6 +32,8 @@ import { InstallPrompt } from '@/components/InstallPrompt';
 import { RiskFlagWarning } from '@/components/dashboard/RiskFlagWarning';
 
 import { Button } from '@/components/ui/button';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { AllToolsHub } from '@/components/tools/AllToolsHub';
 import {
   BookOpen,
   Wind,
@@ -40,7 +42,6 @@ import {
   AlertTriangle,
   ChevronRight,
   TrendingUp,
-  CheckCircle2,
   Flame,
 } from 'lucide-react';
 
@@ -136,6 +137,7 @@ export default function Dashboard() {
   const navigate = useNavigate();
   const { trigger: triggerThera } = useTheraMoment();
   const [spiralOpen, setSpiralOpen] = useState(false);
+  const [toolsOpen, setToolsOpen] = useState(false);
 
   const { data: dashboardData, isLoading: dataLoading } = useDashboardData();
 
@@ -229,33 +231,21 @@ export default function Dashboard() {
                 {getGreeting()}{profile.nickname ? `, ${profile.nickname}` : ''}
               </h1>
               <p className="mt-1 text-sm text-muted-foreground">{getSubtitle()}</p>
+              {todayCheckedIn && currentStreak > 0 && (
+                <p className="mt-2 text-sm font-medium text-primary">
+                  🔥 {currentStreak}-day streak{milestone ? ' ✨' : ''} — well done
+                </p>
+              )}
             </div>
 
-            {/* Daily motivation — between greeting and check-in card */}
+            {/* Daily motivation */}
             <div className="mb-4">
               <DailyQuote />
             </div>
 
-            {/* Primary action card */}
-            <div className="bg-card rounded-2xl shadow-sm border border-border/40 p-5">
-              {todayCheckedIn ? (
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
-                    <CheckCircle2 className="h-6 w-6 text-primary" />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <p className="font-semibold text-foreground text-sm">Check-in complete</p>
-                    <p className="text-xs text-muted-foreground mt-0.5">
-                      {currentStreak > 0
-                        ? `🔥 ${currentStreak}-day streak${milestone ? ' ✨' : ''}`
-                        : 'You showed up today.'}
-                    </p>
-                  </div>
-                  <Button size="sm" variant="outline" asChild>
-                    <Link to="/check-in">Review</Link>
-                  </Button>
-                </div>
-              ) : (
+            {/* Check-in card — only shown when not yet checked in today */}
+            {!todayCheckedIn && (
+              <div className="bg-card rounded-2xl shadow-sm border border-border/40 p-5">
                 <div className="flex items-center gap-4">
                   <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
                     <Flame className="h-6 w-6 text-primary" />
@@ -272,8 +262,8 @@ export default function Dashboard() {
                     <Link to="/check-in">Start</Link>
                   </Button>
                 </div>
-              )}
-            </div>
+              </div>
+            )}
           </div>
         </div>
 
@@ -338,24 +328,45 @@ export default function Dashboard() {
             </h2>
 
             <div className="grid grid-cols-2 gap-3">
-              {SUPPORT_TILES.map((tile) => (
-                <Link
-                  key={tile.id}
-                  to={tile.to}
-                  className={`group bg-card rounded-xl border border-border/40 p-4 flex flex-col gap-2 hover:border-primary/40 hover:bg-primary/5 transition-colors ${
-                    tile.id === 'journal' ? 'col-span-2' : ''
-                  }`}
-                >
-                  <div className="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary/20 transition-colors">
-                    {tile.icon}
-                  </div>
-                  <div>
-                    <p className="font-semibold text-sm text-foreground leading-tight">{tile.label}</p>
-                    <p className="text-xs text-muted-foreground mt-0.5 leading-snug">{tile.description}</p>
-                  </div>
-                </Link>
-              ))}
+              {SUPPORT_TILES.map((tile) => {
+                const tileClass = `group bg-card rounded-xl border border-border/40 p-4 flex flex-col gap-2 hover:border-primary/40 hover:bg-primary/5 transition-colors text-left ${
+                  tile.id === 'journal' ? 'col-span-2' : ''
+                }`;
+                const inner = (
+                  <>
+                    <div className="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary/20 transition-colors">
+                      {tile.icon}
+                    </div>
+                    <div>
+                      <p className="font-semibold text-sm text-foreground leading-tight">{tile.label}</p>
+                      <p className="text-xs text-muted-foreground mt-0.5 leading-snug">{tile.description}</p>
+                    </div>
+                  </>
+                );
+                if (tile.id === 'tools') {
+                  return (
+                    <button key={tile.id} onClick={() => setToolsOpen(true)} className={tileClass}>
+                      {inner}
+                    </button>
+                  );
+                }
+                return (
+                  <Link key={tile.id} to={tile.to} className={tileClass}>
+                    {inner}
+                  </Link>
+                );
+              })}
             </div>
+
+            {/* Therapeutic Tools Modal */}
+            <Dialog open={toolsOpen} onOpenChange={setToolsOpen}>
+              <DialogContent className="max-w-lg w-[calc(100%-2rem)] max-h-[90vh] overflow-y-auto">
+                <DialogHeader>
+                  <DialogTitle>Therapeutic Tools</DialogTitle>
+                </DialogHeader>
+                <AllToolsHub />
+              </DialogContent>
+            </Dialog>
           </section>
 
           {/* ── LAYER 4: THERAPIST (conditional) ─────────────────────────── */}
