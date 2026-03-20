@@ -1,132 +1,149 @@
 
-## Visual Refresh — Colours, Bold Headers & Nickname Personalisation
+## Clinical Assessments, Tools Expansion & Colour Refresh
 
-### What the screenshot shows vs. what needs to change
-
-The screenshot shows:
-- "THERALINK" header in plain black — needs to be **primary (sage) colour**
-- "Good evening, Sam" — greeting is personalised ✅ (working)  
-- The dashboard is very muted/grey — needs colour accent restored to section headers, tiles, and motivation card
-- All section headers (h2 labels like "Between-session support", "Today's focus", "Today's motivation") need to be **bold and in primary colour**
-- Greeting personalisation should strictly use `profile.nickname` only — not fall back to full_name or email
-
----
-
-### Change 1 — THERALINK wordmark in primary colour
-
-**File:** `src/components/dashboard/DashboardHeader.tsx` line 35
-
-Change:
-```tsx
-<span className="text-sm font-bold text-foreground tracking-wide">THERALINK</span>
-```
-To:
-```tsx
-<span className="text-sm font-bold text-primary tracking-widest">THERALINK</span>
-```
+### What exists already
+- PHQ-9, GAD-7, WHO-5 are fully implemented (questions, scoring, severity, history, trend chart)
+- `AssessmentType = 'phq9' | 'gad7' | 'who5'` in `useClinicalAssessments.ts`
+- Assessment page at `/assessment/:type`, stores results in `clinical_assessments` table
+- `AllToolsHub` has: Thought Challenger, Exposure Ladder, Worry Tree, TIPP, Urge Surfing, Behavioural Activation Log, Rumination Timer, Energy Audit, Boundary Builder, Focus Block, Burnout Diagnostic, Change Readiness, Communication Templates, Social Confidence Tracker
+- **What's missing**: DASS-21, CORE-10 assessments; Trigger Tracker, Session Preparation tool, Weekly Reflection tool; Thought Record (a more detailed CBT tool); Grounding/Breathing tools currently redirect externally
+- Colour: `--primary: 150 25% 35%` (sage) — user wants "clean shade of green and white"
 
 ---
 
-### Change 2 — Greeting uses nickname only
-
-**File:** `src/pages/Dashboard.tsx` line 246-248
-
-Change the `displayName` fallback chain so it only uses `profile.nickname`:
-```tsx
-const displayName = profile?.nickname || null;
-```
-If nickname is null → greeting is just "Good morning" (no name shown). The nickname is set during onboarding, so users with an account should always have one. This avoids showing raw email fragments.
+### The 5 areas of change
 
 ---
 
-### Change 3 — Dashboard section headers bold + primary colour
+### 1. Colour refresh — cleaner green & white
 
-**File:** `src/pages/Dashboard.tsx`
+**File:** `src/index.css`
 
-Four labels to update:
+Current primary is `150 25% 35%` — a muted, greyish sage. The user wants a clean, vibrant green palette that is still clinical (not garish).
 
-1. "Today's focus" label (line 311):
-```tsx
-<p className="text-[10px] font-semibold text-primary uppercase tracking-widest mb-1.5">
+Replace the light-mode tokens with a fresher green-and-white system:
+
+```css
+/* Light mode */
+--background: 0 0% 100%;          /* Pure white */
+--card: 0 0% 100%;                 /* White cards */
+--primary: 152 45% 38%;            /* Clean forest green — legible, clinical */
+--primary-foreground: 0 0% 100%;
+--secondary: 152 25% 92%;          /* Very light green tint */
+--muted: 152 10% 94%;              /* Near-white green-tinted muted */
+--accent: 152 20% 95%;             /* Light green accent */
+--border: 152 15% 88%;             /* Soft green-grey border */
+--input: 152 15% 88%;
+--ring: 152 45% 38%;
 ```
-→ already primary? Check — `text-muted-foreground`, change to `text-primary`
 
-2. "Today's motivation" label (line 362):
-```tsx
-// already `text-primary` ✅ — leave as is
-```
+Dark mode stays largely the same, just warmed up to match.
 
-3. "Between-session support" heading (line 375):
-```tsx
-<h2 className="text-sm font-bold text-primary uppercase tracking-wide mb-3">
-```
-Change `font-semibold text-foreground` → `font-bold text-primary`
-
-4. Recommended next step card — the 💡 icon background:
-Change `bg-primary/10` → `bg-primary/15` for slightly richer colour
+This gives: **white backgrounds**, **clean green headers/borders/icons**, clinical and modern.
 
 ---
 
-### Change 4 — Tile icon backgrounds — restore colour
+### 2. Add DASS-21 assessment
 
-**File:** `src/pages/Dashboard.tsx` lines 386-388
+**Files:**
+- `src/hooks/useClinicalAssessments.ts` — add type, questions, scoring, severity
+- `src/pages/Assessment.tsx` — add tile to the assessment list
+- `src/components/assessments/AssessmentCard.tsx` — add DASS-21 row (or keep as 3 core + "View all")
 
-The tile icon divs use `bg-primary/10`. To restore visible colour:
-```tsx
-<div className="w-9 h-9 rounded-lg bg-primary/15 flex items-center justify-center text-primary group-hover:bg-primary/25 transition-colors">
-```
+**DASS-21 details:**
+- 21 questions, 7 per subscale (Depression, Anxiety, Stress)
+- Each scored 0–3, subscale max = 21, multiplied × 2 for the 42-item norm
+- Response options: same 0–3 frequency scale as PHQ-9/GAD-7
+- 3 scores produced, not one — requires a special multi-score result display
 
-Also give each tile a slightly more visible border:
-```tsx
-hover:border-primary/50 hover:bg-primary/8
-```
+The data model is: `responses: number[21]`, `total_score: number` (sum), but also store subscores. Since the `clinical_assessments` table stores `responses` as JSONB we can derive subscores on the fly from responses without schema change.
 
----
+**Severity thresholds (DASS-21 × 2 norm):**
+- Depression: ≤9 Normal, 10-13 Mild, 14-20 Moderate, 21-27 Severe, ≥28 Extremely Severe
+- Anxiety: ≤7 Normal, 8-9 Mild, 10-14 Moderate, 15-19 Severe, ≥20 Extremely Severe  
+- Stress: ≤14 Normal, 15-18 Mild, 19-25 Moderate, 26-33 Severe, ≥34 Extremely Severe
 
-### Change 5 — Hero arch — richer gradient
-
-**File:** `src/pages/Dashboard.tsx` line 278-280
-
-Update the hero arch background to be more visibly coloured:
-```tsx
-className="relative w-full bg-gradient-to-br from-primary/25 via-primary/15 to-accent/20 pt-8 pb-6 px-5 mb-0 text-left"
-```
-This brings the sage green back into the hero visually without being overwhelming.
+**New `AssessmentType`**: add `'dass21'`
 
 ---
 
-### Change 6 — Progress Insights page headers bold + primary
+### 3. Add CORE-10 assessment
 
-**File:** `src/pages/Progress.tsx`
+**Files:** same as DASS-21
 
-The page title in the sticky header (line 157):
-```tsx
-<h1 className="text-base font-bold text-primary">Progress Insights</h1>
-```
+**CORE-10 details:**
+- 10 questions, 0–4 scale ("Not at all" to "Most or all of the time")
+- Max score = 40; mean = total/10
+- Severity: ≤5 Healthy, 6–10 Low, 11–14 Mild, 15–19 Moderate, 20–24 Moderate-Severe, ≥25 Severe
+- 2 items are "well-being" (positively scored), 8 are "problems" (standard scored)
+- BACP-aligned, widely used in UK therapy
+- Stored same as other assessments
 
-The `Section` component `h2` (line 56):
-```tsx
-<h2 className="text-sm font-bold text-primary uppercase tracking-wide">{title}</h2>
-```
-
----
-
-### Change 7 — Settings page header bold + primary
-
-**File:** `src/pages/Profile.tsx` line 267:
-```tsx
-<h1 className="text-2xl font-bold text-primary mb-1">Settings</h1>
-```
+**New `AssessmentType`**: add `'core10'`
 
 ---
 
-### Summary of files changed
+### 4. Add new therapeutic tools to AllToolsHub
 
-| File | Change |
+Three new tools directly matching the "minimum serious feature set":
+
+**A. Trigger Tracker** (new component)
+- `src/components/tools/anxiety/TriggerTracker.tsx`
+- Simple: user logs a trigger event (situation → emotion → intensity 1-10 → response)
+- Stored locally (or via `user_tool_entries` if logged in)
+- Shows last 5 entries in a timeline list
+- Goes in the **Patterns** section of `AllToolsHub`
+
+**B. Session Preparation** (new component)
+- `src/components/tools/session-prep/SessionPrep.tsx`
+- 4 guided fields: "What happened this week", "How I felt", "What I want to bring to session", "Questions for my therapist"
+- Saves to `user_tool_entries` as `tool_type: 'session_prep'`
+- Goes into a new **Session Prep** section in `AllToolsHub`, or under existing "Preparation" section
+- Therapists can see this via the clinical suite
+
+**C. Weekly Reflection** (new component)
+- `src/components/tools/session-prep/WeeklyReflection.tsx`
+- 3 prompts: "What went well this week", "What challenged you", "One thing you'd do differently"
+- Stored in `user_tool_entries`
+- Goes under "Preparation" section
+
+---
+
+### 5. Assessment list page — add new assessments + clean up styling
+
+**File:** `src/pages/Assessment.tsx`
+
+Add DASS-21 and CORE-10 tiles to the assessment list with proper descriptions and icons. Also update `assessmentType` validation to include them. The header section becomes a proper clinical grid: 2 columns on mobile, with the "View History" at the bottom.
+
+Also update `AssessmentCard.tsx` on Dashboard to show all 5 assessments OR cap at 3 and link "View all" — keep it at PHQ-9, GAD-7, WHO-5 for Dashboard (the 3 most frequent), and show DASS-21 + CORE-10 only on the full `/assessment` page.
+
+---
+
+### New files to create
+
+| File | Purpose |
 |---|---|
-| `src/components/dashboard/DashboardHeader.tsx` | THERALINK wordmark → `text-primary` |
-| `src/pages/Dashboard.tsx` | Nickname-only greeting, section h2 → bold+primary, hero gradient richer, tile icon colours |
-| `src/pages/Progress.tsx` | Page title + Section h2 → bold+primary |
-| `src/pages/Profile.tsx` | Settings h1 → bold+primary |
+| `src/components/tools/anxiety/TriggerTracker.tsx` | Trigger log tool |
+| `src/components/tools/session-prep/SessionPrep.tsx` | Session prep tool |
+| `src/components/tools/session-prep/WeeklyReflection.tsx` | Weekly reflection tool |
+| `src/components/tools/session-prep/index.ts` | Exports |
 
-These 4 files cover all visible headers in the main user journey. The changes are surgical — only colour and font-weight tokens, no layout changes.
+### Existing files to modify
+
+| File | Changes |
+|---|---|
+| `src/index.css` | Clean green + white colour tokens |
+| `src/hooks/useClinicalAssessments.ts` | Add DASS-21 + CORE-10 types, questions, scoring |
+| `src/pages/Assessment.tsx` | Add DASS-21, CORE-10 tiles; update type validation |
+| `src/components/assessments/AssessmentResults.tsx` | DASS-21 multi-score display, CORE-10 mean score |
+| `src/components/tools/AllToolsHub.tsx` | Add Trigger Tracker, Session Prep, Weekly Reflection |
+| `src/components/tools/anxiety/index.ts` | Export TriggerTracker |
+| `src/components/tools/session-prep/index.ts` | Export new tools |
+
+---
+
+### Notes on scope
+
+- **No database migration needed** — `responses` is already JSONB; DASS-21 subscores are derived from responses at runtime. `user_tool_entries` already exists for tool data storage.
+- **AssessmentCard on dashboard** stays showing PHQ-9, GAD-7, WHO-5 only (3 is the right density for a dashboard card). Full list is at `/assessment`.
+- **CORE-10 note**: 2 positively worded items (Q1: "I have felt OK about myself", Q5: "I have felt able to cope when things go wrong") are reverse-scored — code handles this in `getCORE10Score()`.
