@@ -77,23 +77,23 @@
     --shadow-2xl: 0 25px 50px -12px hsl(152 30% 15% / 0.15);
     --shadow-glow: 0 0 25px hsl(152 45% 50% / 0.15);
 
-    /* Sidebar - matching sage theme */
-    --sidebar-background: 95 18% 97%;
-    --sidebar-foreground: 160 30% 15%;
-    --sidebar-primary: 150 25% 35%;
-    --sidebar-primary-foreground: 90 20% 98%;
-    --sidebar-accent: 145 20% 45%;
-    --sidebar-accent-foreground: 90 20% 98%;
-    --sidebar-border: 120 12% 88%;
-    --sidebar-ring: 150 25% 35%;
-    --sidebar: 85 20% 98%;
+    /* Sidebar */
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 160 30% 12%;
+    --sidebar-primary: 152 45% 38%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 152 20% 95%;
+    --sidebar-accent-foreground: 152 45% 30%;
+    --sidebar-border: 152 15% 88%;
+    --sidebar-ring: 152 45% 38%;
+    --sidebar: 0 0% 100%;
 
-    /* Chart colors - sage spectrum */
-    --chart-1: 145 25% 55%;
-    --chart-2: 150 20% 45%;
-    --chart-3: 155 18% 38%;
-    --chart-4: 140 15% 50%;
-    --chart-5: 160 22% 42%;
+    /* Chart colors — clean green spectrum */
+    --chart-1: 152 45% 45%;
+    --chart-2: 152 35% 58%;
+    --chart-3: 152 25% 68%;
+    --chart-4: 200 40% 55%;
+    --chart-5: 160 30% 42%;
 
     /* Typography */
     --font-sans: 'DM Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;

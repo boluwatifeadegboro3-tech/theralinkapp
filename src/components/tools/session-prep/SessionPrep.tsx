@@ -1,0 +1,178 @@
+import { useState, useEffect, useCallback } from 'react';
+import { ClipboardList, Save, ChevronDown, ChevronUp } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Textarea } from '@/components/ui/textarea';
+import { Label } from '@/components/ui/label';
+import { supabase } from '@/integrations/supabase/client';
+import { useAuth } from '@/lib/auth';
+import { useToast } from '@/hooks/use-toast';
+import { formatDistanceToNow } from 'date-fns';
+
+interface PrepEntry {
+  week_events: string;
+  how_felt: string;
+  bring_to_session: string;
+  questions_for_therapist: string;
+  saved_at: string;
+}
+
+export function SessionPrep() {
+  const { user } = useAuth();
+  const { toast } = useToast();
+  const [weekEvents, setWeekEvents] = useState('');
+  const [howFelt, setHowFelt] = useState('');
+  const [bringToSession, setBringToSession] = useState('');
+  const [questionsForTherapist, setQuestionsForTherapist] = useState('');
+  const [saving, setSaving] = useState(false);
+  const [lastSaved, setLastSaved] = useState<string | null>(null);
+  const [showHistory, setShowHistory] = useState(false);
+  const [history, setHistory] = useState<PrepEntry[]>([]);
+
+  const loadDraft = useCallback(async () => {
+    if (!user) return;
+    const { data } = await supabase
+      .from('user_tool_entries')
+      .select('entry_data, created_at')
+      .eq('user_id', user.id)
+      .eq('tool_type', 'session_prep')
+      .order('created_at', { ascending: false })
+      .limit(3);
+
+    if (data && data.length > 0) {
+      const latest = data[0].entry_data as any;
+      setWeekEvents(latest.week_events ?? '');
+      setHowFelt(latest.how_felt ?? '');
+      setBringToSession(latest.bring_to_session ?? '');
+      setQuestionsForTherapist(latest.questions_for_therapist ?? '');
+      setLastSaved(data[0].created_at);
+      setHistory(
+        data.map((d) => ({ ...(d.entry_data as object), saved_at: d.created_at ?? '' })) as PrepEntry[]
+      );
+    }
+  }, [user]);
+
+  useEffect(() => { loadDraft(); }, [loadDraft]);
+
+  const handleSave = async () => {
+    if (!user) return;
+    setSaving(true);
+    try {
+      await supabase.from('user_tool_entries').insert({
+        user_id: user.id,
+        tool_type: 'session_prep',
+        entry_data: {
+          week_events: weekEvents,
+          how_felt: howFelt,
+          bring_to_session: bringToSession,
+          questions_for_therapist: questionsForTherapist,
+        },
+      });
+      toast({ title: 'Session prep saved', description: 'Your notes are ready for your next session.' });
+      loadDraft();
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const hasContent = weekEvents || howFelt || bringToSession || questionsForTherapist;
+
+  return (
+    <div className="space-y-5">
+      <div>
+        <h3 className="text-base font-bold text-primary">Session Preparation</h3>
+        <p className="text-xs text-muted-foreground mt-0.5">
+          Prepare for your therapy session — your therapist can see these notes
+        </p>
+        {lastSaved && (
+          <p className="text-[11px] text-muted-foreground mt-1">
+            Last saved {formatDistanceToNow(new Date(lastSaved), { addSuffix: true })}
+          </p>
+        )}
+      </div>
+
+      <div className="space-y-4">
+        <div className="space-y-1.5">
+          <Label className="text-xs font-semibold text-foreground">What happened this week?</Label>
+          <Textarea
+            placeholder="Key events, situations, or moments that stood out…"
+            value={weekEvents}
+            onChange={(e) => setWeekEvents(e.target.value)}
+            rows={3}
+            className="resize-none"
+          />
+        </div>
+
+        <div className="space-y-1.5">
+          <Label className="text-xs font-semibold text-foreground">How did you feel overall?</Label>
+          <Textarea
+            placeholder="Emotional tone of the week — e.g. anxious, more hopeful, exhausted…"
+            value={howFelt}
+            onChange={(e) => setHowFelt(e.target.value)}
+            rows={2}
+            className="resize-none"
+          />
+        </div>
+
+        <div className="space-y-1.5">
+          <Label className="text-xs font-semibold text-foreground">What do you want to bring to your session?</Label>
+          <Textarea
+            placeholder="The topic, theme, or feeling you most want to explore…"
+            value={bringToSession}
+            onChange={(e) => setBringToSession(e.target.value)}
+            rows={2}
+            className="resize-none"
+          />
+        </div>
+
+        <div className="space-y-1.5">
+          <Label className="text-xs font-semibold text-foreground">Questions for your therapist</Label>
+          <Textarea
+            placeholder="Anything you've been wondering about or want to ask…"
+            value={questionsForTherapist}
+            onChange={(e) => setQuestionsForTherapist(e.target.value)}
+            rows={2}
+            className="resize-none"
+          />
+        </div>
+      </div>
+
+      <Button onClick={handleSave} disabled={saving || !hasContent} className="w-full">
+        <Save className="h-4 w-4 mr-2" />
+        {saving ? 'Saving…' : 'Save prep notes'}
+      </Button>
+
+      {history.length > 1 && (
+        <div>
+          <button
+            onClick={() => setShowHistory(!showHistory)}
+            className="text-xs text-primary font-medium flex items-center gap-1"
+          >
+            {showHistory ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
+            {showHistory ? 'Hide' : 'Show'} previous notes ({history.length - 1} saved)
+          </button>
+          {showHistory && (
+            <div className="mt-3 space-y-3">
+              {history.slice(1).map((h, i) => (
+                <div key={i} className="bg-muted/40 border border-border rounded-xl p-3 text-xs text-muted-foreground space-y-1">
+                  <p className="font-medium text-foreground">
+                    {formatDistanceToNow(new Date(h.saved_at), { addSuffix: true })}
+                  </p>
+                  {h.bring_to_session && <p>🎯 {h.bring_to_session}</p>}
+                  {h.questions_for_therapist && <p>❓ {h.questions_for_therapist}</p>}
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      {!hasContent && !lastSaved && (
+        <div className="text-center py-6 text-muted-foreground">
+          <ClipboardList className="h-8 w-8 mx-auto mb-2 opacity-30" />
+          <p className="text-sm">Nothing saved yet.</p>
+          <p className="text-xs mt-0.5">Fill in what's on your mind before your next session.</p>
+        </div>
+      )}
+    </div>
+  );
+}
