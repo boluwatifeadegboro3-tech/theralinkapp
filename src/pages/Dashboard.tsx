@@ -244,6 +244,8 @@ export default function Dashboard() {
     return 'Good evening';
   };
 
+  const displayName = profile?.nickname || (profile as any)?.full_name?.split(' ')[0] || null;
+
   const getSubtitle = () => {
     if (todayCheckedIn) return "You've checked in today.";
     if (currentStreak >= 7) return 'A week of consistent care. Keep going.';
