@@ -1,101 +1,68 @@
 
-## Settings, Dashboard, Spiral & Tracks — Multi-change Plan
+## 5 focused changes
 
-### Changes overview (8 distinct fixes)
+### What needs to change
 
----
+1. **"I'm Spiraling" button too close to the footer** — On mobile, the button is at `bottom-[5.5rem]` which sits just above the nav bar. The image shows it's nearly touching the nav. Need to raise it to `bottom-[7rem]` to create breathing room.
 
-### 1. Settings — Remove ProgressReportGenerator
-**File:** `src/pages/Profile.tsx`
-Remove line: `<ProgressReportGenerator userName={nickname || 'User'} />` and its import.
+2. **"Chat with Thera" card above Between-session support — remove it** — In Layer 2 of Dashboard, there's a dedicated "Chat with Thera" card. The user wants this removed since Chat with Thera already lives inside the "Between-session support" grid tiles.
 
----
+3. **"Chat with Thera" tile should be IN the Between-session support grid** — It's already there in `SUPPORT_TILES` with id `'thera'`. This is already correct — no change needed here. The removal of the separate card above is the main fix.
 
-### 2. Settings — GoalSettings renamed to "Focus Areas" and always editable
-**File:** `src/components/settings/GoalSettings.tsx`
-- Rename title from "What I'm Working On" to "Focus Areas"
-- Remove the "Edit" button — show the goal grid always in edit mode inline, auto-save on toggle (no cancel/save buttons needed — each click saves immediately via debounce or on-click)
-- This makes it feel like tappable chips, not a modal flow
+4. **AI Insights in Progress page → move into Chat with Thera** — Remove Section 6 (AI Insights with PremiumGate + AIInsightsPanel) from `Progress.tsx`. Instead, add an "AI Insights" tab/section inside `SupportChatContainer` — a collapsible panel above the chat suggestions on the welcome screen that shows `AIInsightsPanel`. When there are no messages, the empty state shows AI Insights as a contextual panel before the user types, framed as "Your personal insights" so Thera can reference them. This makes Chat with Thera feel intelligent/personalized.
+
+5. **Greeting personalisation** — `displayName` is already computed as `profile?.nickname || (profile as any)?.full_name?.split(' ')[0] || null`. The issue is that if both are null (no nickname, no full_name), greeting is just "Good morning" without a name. Since this is set during onboarding, the fix is to also check `profile?.email` as a last resort and strip the domain (e.g. `john@gmail.com` → `John`). This ensures a name always shows.
 
 ---
 
-### 3. Settings — Make sections collapsible (accordion)
-**File:** `src/pages/Profile.tsx`
-Wrap the following sections in a `Collapsible` (Radix, already in project) with a chevron toggle:
-- Location & Timezone (`LocationSection`)
-- Notifications (`NotificationSettings`)
-- Theme & Voice (`AppearanceSettings`) — these are two cards inside one component, wrap together
-- Language (`LanguageSettings`)
-- More Features card
-- Console Access card (role-gated)
-- Privacy & Data (`PrivacySettings`)
+### Implementation detail
 
-Keep always-visible (not collapsible): Subscription, Referral, Profile, Focus Areas (Goal Settings), Security, Feedback, Account/Sign-out, Danger Zone, Save button, Achievements.
+**Change 1 — EmergencyRegulationButton spacing**
+`src/components/emergency/EmergencyRegulationButton.tsx` line 40:
+- Change `bottom-[5.5rem]` → `bottom-[8rem]` to give clear separation from the nav bar (nav is ~68px, so 8rem = 128px gives ~60px of breathing room)
 
----
+**Change 2 — Remove Chat with Thera card from Dashboard Layer 2**
+`src/pages/Dashboard.tsx` — In Layer 2 section (lines ~355-384):
+- Keep the "Daily motivation" card
+- Remove the entire "Chat with Thera card" div (lines ~368-382)
+- The section label `aria-label="Your daily support"` can stay just wrapping the motivation card, or we keep the motivation card standalone without a wrapper section
 
-### 4. Settings — Remove "Export My Data" from PrivacySettings
-**File:** `src/components/settings/PrivacySettings.tsx`
-Remove the entire "Export My Data" row (the `handleExportData` function, the `exporting` state, and the export button row in the JSX). Keep only "Clear Check-in History".
-
----
-
-### 5. Dashboard — Remove "Guided tracks" tile, add "Chat with Thera"
-**File:** `src/pages/Dashboard.tsx`
-In `SUPPORT_TILES`, remove the `tracks` tile and change the `crisis` tile to route to `/get-help` instead of `/emergency-calm`. Add a "Chat with Thera" tile. The grid already has a Chat with Thera card above, but the tile in the support grid should also have it so users have a persistent access point.
-
-Actually re-reading: the request says "remove guided tracks in your progress and replace with chat with Thera" — the "your progress" here refers to the support tiles / dashboard layer (not the /progress page). And "crisis support should lead to emergency lines alone" means `/get-help` not `/emergency-calm`.
-
-Changes to `SUPPORT_TILES`:
-- Remove `tracks` tile (id: 'tracks') 
-- Change `crisis` tile `to` from `/emergency-calm` → `/get-help`
-- Add a new tile: `{ id: 'thera', label: 'Chat with Thera', description: '24/7 support from your AI companion', to: '/support-chat', icon: <MessageCircle> }`
-
----
-
-### 6. Dashboard — Add colours back to the hero arch
-**File:** `src/pages/Dashboard.tsx`
-The hero arch `bg-primary/8` is very faint. The user wants colours back. Change the hero arch background to use a richer gradient:
-```
-bg-gradient-to-br from-primary/20 via-primary/10 to-accent/15
-```
-Also add back a subtle coloured treatment to the support tiles and today's motivation card — increase opacity from `/6` to `/12` for the motivation card background.
-
----
-
-### 7. Spiral — Countdown centred in the viewport
-**File:** `src/components/emergency/spiral-v2/InterruptPhase.tsx`
-
-Current: `flex flex-col items-center justify-center bg-background px-6 pb-8` — the `justify-center` is there but the container has no height, so it aligns to the top of its parent.
-
-Fix: Add `min-h-screen` (or `h-full`) to the wrapper div so `justify-center` has space to work:
+**Change 3 — AI Insights inside SupportChatContainer**
+`src/components/support/SupportChatContainer.tsx`:
+- Import `AIInsightsPanel` from `@/components/dashboard/AIInsightsPanel`
+- Import `PremiumGate` from `@/components/subscription`
+- In the welcome state (when `messages.length === 0`), add a collapsible "Your insights" panel above the suggestion grid:
 ```tsx
-<div className="flex flex-col items-center justify-center min-h-screen bg-background px-6 pb-8 select-none">
+<div className="w-full max-w-xl mb-4">
+  <PremiumGate feature="ai_insights" compact>
+    <AIInsightsPanel maxInsights={3} compact showHeader={false} />
+  </PremiumGate>
+</div>
 ```
-Also need to check what wraps `InterruptPhase` — look at `SpiralSessionModal.tsx`.
+This sits between the greeting and the suggestion chips so Thera's empty state feels smart.
+
+**Change 4 — Remove AI Insights section from Progress page**
+`src/pages/Progress.tsx`:
+- Remove Section 6 entirely (lines 296-301): the `<Section icon={<Sparkles>} title="AI Insights">` block
+- Remove `AIInsightsPanel` import
+- Remove `Sparkles` from lucide imports if unused
+
+**Change 5 — Greeting email fallback**
+`src/pages/Dashboard.tsx` line 246:
+```tsx
+const displayName = profile?.nickname 
+  || (profile as any)?.full_name?.split(' ')[0] 
+  || (profile as any)?.email?.split('@')[0]?.split('.')[0] 
+  || null;
+```
+This way even a bare email gives a first name token.
 
 ---
 
-### 8. Guided Tracks — Fix horizontal overflow on mobile
-The tracks components use `max-w-2xl mx-auto` with `px-4` which should be fine. The actual overflow is likely in `ModuleContent.tsx` lesson navigation row or `TrackDetailView` header. 
-
-Looking at `TrackDetailView`: `<div className="flex items-center gap-4 mb-4">` with `w-14 h-14` icon + `h1 text-2xl` — this might overflow on narrow screens.
-
-Fix: In `TrackDetailView.tsx`, the flex header: wrap to `flex-wrap` and add `min-w-0` on the text div. Also in `ModuleContent.tsx` the lesson navigation footer could be tight — add `gap-2` and ensure buttons don't have fixed min widths.
-
-Check `TracksHeader.tsx` as well since it appears at top of the Tracks page.
-
----
-
-### Files to change
-
-| File | Changes |
+### Files changed
+| File | Change |
 |---|---|
-| `src/pages/Profile.tsx` | Remove ProgressReportGenerator, add Collapsible wrappers to 7 sections |
-| `src/components/settings/GoalSettings.tsx` | Rename to "Focus Areas", make always-editable with instant save |
-| `src/components/settings/PrivacySettings.tsx` | Remove Export My Data row |
-| `src/pages/Dashboard.tsx` | Remove tracks tile, fix crisis tile to /get-help, add Thera tile, restore hero colours |
-| `src/components/emergency/spiral-v2/InterruptPhase.tsx` | Add `min-h-screen` to centre countdown |
-| `src/components/tracks/TrackDetailView.tsx` | Add `flex-wrap min-w-0` to header, prevent horizontal overflow |
-| `src/components/tracks/ModuleContent.tsx` | Ensure lesson navigation doesn't cause overflow |
-
+| `src/components/emergency/EmergencyRegulationButton.tsx` | Raise button position to `bottom-[8rem]` on mobile |
+| `src/pages/Dashboard.tsx` | Remove Chat with Thera card from Layer 2; email fallback for greeting |
+| `src/components/support/SupportChatContainer.tsx` | Add AI Insights panel in welcome empty state |
+| `src/pages/Progress.tsx` | Remove AI Insights section (Section 6) |
