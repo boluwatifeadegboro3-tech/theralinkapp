@@ -11,7 +11,6 @@ import { PAGE_META } from '@/config/pageMeta';
 import { calculateStreakWithShield } from '@/lib/streakShield';
 import { getStreakMilestone } from '@/lib/streakUtils';
 import { useTheraMoment } from '@/components/feedback/TheraMoment';
-import { getPersonalizedQuote } from '@/data/quotes';
 
 import {
   DashboardHeader,
@@ -43,7 +42,7 @@ import {
   AlertTriangle,
   ChevronRight,
   TrendingUp,
-  Flame,
+  Sparkles,
 } from 'lucide-react';
 
 // ─── Support tile definitions ──────────────────────────────────────────────
@@ -92,6 +91,54 @@ const SUPPORT_TILES: SupportTile[] = [
     to: '/emergency-calm',
   },
 ];
+
+// ─── Today's focus prompts ──────────────────────────────────────────────────
+const FOCUS_PROMPTS: Record<string, string[]> = {
+  anxiety: [
+    'Notice what triggered worry today and how your body responded.',
+    'Identify one anxious thought you had. Was it based on fact or assumption?',
+    'When did you feel most tense today? What was happening around you?',
+  ],
+  burnout: [
+    'Identify one boundary you upheld today — or one you wish you had.',
+    'What drained your energy most today, and what helped restore it?',
+    'Notice any moment today where you put yourself last. What drove that?',
+  ],
+  low_mood: [
+    'What was one small thing that felt manageable today?',
+    'Notice any automatic negative thoughts. Were they accurate?',
+    'What would you say to a friend feeling exactly how you feel right now?',
+  ],
+  relationships: [
+    'Reflect on one interaction today — what went well, what felt hard?',
+    'Did you communicate a need today? If not, what stopped you?',
+    'Notice any moment where you felt misunderstood. What did you need?',
+  ],
+  self_worth: [
+    'What did you do today that you don\'t give yourself credit for?',
+    'Notice any self-critical thoughts. Rewrite one in a compassionate tone.',
+    'When did you feel most like yourself today?',
+  ],
+  clarity: [
+    'What decision are you avoiding? What\'s the fear underneath it?',
+    'Identify one area of your life that feels uncertain. What would help?',
+    'What values guided your choices today?',
+  ],
+  general: [
+    'What challenged you emotionally today, and how did you handle it?',
+    'Notice one moment where you responded differently than you expected.',
+    'What would you want to process further with your therapist this week?',
+  ],
+};
+
+function getTodaysFocus(goals: string[]): string {
+  const dayOfYear = Math.floor(
+    (Date.now() - new Date(new Date().getFullYear(), 0, 0).getTime()) / 86400000
+  );
+  const key = goals.find((g) => FOCUS_PROMPTS[g]) || 'general';
+  const prompts = FOCUS_PROMPTS[key];
+  return prompts[dayOfYear % prompts.length];
+}
 
 // ─── Mood trend helper ──────────────────────────────────────────────────────
 function getMoodTrend(checkIns: { mood_int: number; created_at: string }[]) {
@@ -160,15 +207,29 @@ export default function Dashboard() {
   const milestone = getStreakMilestone(currentStreak);
   const moodTrend = useMemo(() => getMoodTrend(checkIns), [checkIns]);
 
-  const { quote, category } = useMemo(() => {
-    const goals = profile?.onboarding_goals || [];
-    return getPersonalizedQuote(goals);
-  }, [profile?.onboarding_goals]);
+  const todaysFocus = useMemo(
+    () => getTodaysFocus(profile?.onboarding_goals || []),
+    [profile?.onboarding_goals]
+  );
 
-  const CATEGORY_EMOJIS: Record<string, string> = {
-    anxiety: '🌊', low_mood: '☀️', burnout: '🌿', relationships: '💝',
-    self_worth: '✨', clarity: '💡', general: '🌟',
+  // Check if user has used a tool today
+  const hasUsedToolToday = useMemo(() => {
+    const lastToolDate = localStorage.getItem('last_tool_date');
+    return lastToolDate === new Date().toDateString();
+  }, []);
+
+  // Smart next step
+  const getNextStep = () => {
+    if (!todayCheckedIn) {
+      return { label: "Complete today's check-in", sub: 'Takes 2 minutes', to: '/check-in', action: null };
+    }
+    if (!hasUsedToolToday) {
+      return { label: 'Thought challenge exercise', sub: 'Recommended · 3 min', to: null, action: () => setToolsOpen(true) };
+    }
+    return { label: 'Open your journal', sub: 'Reflect on today', to: '/journal', action: null };
   };
+
+  const nextStep = getNextStep();
 
   // Thera streak milestones
   const firedStreakRef = useRef(0);
@@ -196,9 +257,9 @@ export default function Dashboard() {
   };
 
   const getSubtitle = () => {
+    if (todayCheckedIn) return "You've checked in today.";
     if (currentStreak >= 7) return 'A week of consistent care. Keep going.';
-    if (currentStreak >= 3) return 'You\'re building real momentum.';
-    if (todayCheckedIn) return 'Great — you\'ve checked in today.';
+    if (currentStreak >= 3) return "You're building real momentum.";
     return 'Consistency builds emotional stability.';
   };
 
@@ -227,7 +288,6 @@ export default function Dashboard() {
           className="relative w-full bg-primary/8 pt-8 pb-6 px-5 mb-0 text-left"
           style={{ borderRadius: '0 0 50% 50% / 0 0 40% 40%' }}
         >
-          {/* Risk / therapist banners — low prominence inside hero */}
           <div className="w-full max-w-lg">
             <RiskFlagWarning hasRiskFlag={hasRiskFlag} />
             {userRole === 'therapist' && <TherapistConsoleBanner />}
@@ -238,45 +298,66 @@ export default function Dashboard() {
             )}
 
             {/* Greeting */}
-            <div className="mt-1 mb-4 text-left w-full">
+            <div className="mt-1 mb-3 text-left w-full">
               <h1 className="text-2xl md:text-3xl font-bold text-foreground leading-tight">
                 {getGreeting()}{profile.nickname ? `, ${profile.nickname}` : ''}
               </h1>
               <p className="mt-1 text-sm text-muted-foreground">{getSubtitle()}</p>
-              {todayCheckedIn && currentStreak > 0 && (
-                <p className="mt-2 text-sm font-medium text-primary">
-                  🔥 {currentStreak}-day streak{milestone ? ' ✨' : ''} — well done
+
+              {/* Streak — professional, not gamified */}
+              {currentStreak > 0 && (
+                <p className="mt-1.5 text-xs text-muted-foreground font-medium tracking-wide">
+                  Consistency · {currentStreak} day{currentStreak !== 1 ? 's' : ''} streak
+                  {milestone && currentStreak >= 7 && (
+                    <Sparkles className="inline h-3 w-3 ml-1 text-primary" />
+                  )}
                 </p>
               )}
             </div>
 
-            {/* Daily motivation — inline, minimal */}
-            <div className="my-3 pl-4 border-l-2 border-primary/30">
-              <p className="text-sm text-foreground/75 italic leading-relaxed">{quote.text}</p>
-              <span className="text-xs text-muted-foreground mt-1 block">{CATEGORY_EMOJIS[category] ?? '🌟'}</span>
+            {/* Today's focus */}
+            <div className="mb-3">
+              <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-widest mb-1">
+                Today's focus
+              </p>
+              <p className="text-sm text-foreground/80 leading-relaxed">
+                {todaysFocus}
+              </p>
             </div>
 
-            {/* Check-in card — only shown when not yet checked in today */}
-            {!todayCheckedIn && (
-              <div className="bg-card rounded-2xl shadow-sm border border-border/40 p-5">
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
-                    <Flame className="h-6 w-6 text-primary" />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <p className="font-semibold text-foreground text-sm">Today's check-in</p>
-                    <p className="text-xs text-muted-foreground mt-0.5">
-                      {currentStreak > 0
-                        ? `Keep your ${currentStreak}-day streak alive`
-                        : 'A few minutes to check in with yourself'}
-                    </p>
-                  </div>
-                  <Button size="sm" asChild>
-                    <Link to="/check-in">Start</Link>
-                  </Button>
+            {/* Recommended next step — always visible */}
+            <div className="bg-card rounded-2xl shadow-sm border border-border/40 p-4">
+              <div className="flex items-center gap-3">
+                <div className="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+                  <span className="text-base">💡</span>
                 </div>
+                <div className="flex-1 min-w-0">
+                  <p className="font-semibold text-foreground text-sm leading-tight">
+                    {nextStep.label}
+                  </p>
+                  <p className="text-xs text-muted-foreground mt-0.5">{nextStep.sub}</p>
+                </div>
+                {nextStep.action ? (
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    className="shrink-0 text-primary"
+                    onClick={() => {
+                      localStorage.setItem('last_tool_date', new Date().toDateString());
+                      nextStep.action!();
+                    }}
+                  >
+                    <ChevronRight className="h-4 w-4" />
+                  </Button>
+                ) : (
+                  <Button size="sm" variant="ghost" className="shrink-0 text-primary" asChild>
+                    <Link to={nextStep.to!}>
+                      <ChevronRight className="h-4 w-4" />
+                    </Link>
+                  </Button>
+                )}
               </div>
-            )}
+            </div>
           </div>
         </div>
 
