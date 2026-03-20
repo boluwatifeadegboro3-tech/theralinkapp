@@ -189,7 +189,7 @@ export default function Progress() {
         </Section>
 
         {/* ── Section 2: Emotional trends ───────────────────────────────── */}
-        <Section icon={<TrendingUp className="h-4 w-4" />} title="Emotional Trends">
+        <Section icon={<TrendingUp className="h-4 w-4" />} title="Emotional Trends" info="Your mood and stress levels plotted over your selected time range. Trends help you and your therapist see the bigger picture.">
           <Card>
             <CardContent className="pt-4">
               <div className="flex items-center justify-between mb-4">
