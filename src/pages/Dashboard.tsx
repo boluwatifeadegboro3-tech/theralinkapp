@@ -248,9 +248,10 @@ export default function Dashboard() {
               )}
             </div>
 
-            {/* Daily motivation */}
-            <div className="mb-4">
-              <DailyQuote />
+            {/* Daily motivation — inline, minimal */}
+            <div className="my-4 pl-4 border-l-2 border-primary/30">
+              <p className="text-sm text-foreground/75 italic leading-relaxed">{quote.text}</p>
+              <span className="text-xs text-muted-foreground mt-1 block">{CATEGORY_EMOJIS[category] ?? '🌟'}</span>
             </div>
 
             {/* Check-in card — only shown when not yet checked in today */}
