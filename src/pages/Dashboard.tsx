@@ -397,6 +397,16 @@ export default function Dashboard() {
 
         {/* Modals & overlays */}
         <WelcomeBackModal lastCheckInDaysAgo={lastCheckInDaysAgo} todayCheckedIn={todayCheckedIn} />
+
+        {/* Full Report Modal */}
+        <Dialog open={reportOpen} onOpenChange={setReportOpen}>
+          <DialogContent className="max-w-lg w-[calc(100%-2rem)] max-h-[90vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle>Your Progress Report</DialogTitle>
+            </DialogHeader>
+            <ProgressReportGenerator userName={profile?.nickname || 'User'} />
+          </DialogContent>
+        </Dialog>
       </main>
 
       <FirstVisitWalkthrough />
