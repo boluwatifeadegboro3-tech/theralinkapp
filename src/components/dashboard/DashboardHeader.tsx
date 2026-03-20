@@ -32,7 +32,7 @@ export function DashboardHeader({ userRole, hasOrganization, onSignOut }: Dashbo
           aria-label="Theralink home"
         >
           <TheralinkLogo size="lg" />
-          <span className="text-sm font-bold text-foreground tracking-wide" aria-hidden="true">THERALINK</span>
+          <span className="text-sm font-bold text-primary tracking-widest" aria-hidden="true">THERALINK</span>
         </Link>
 
         <div className="flex items-center gap-1" role="group" aria-label="User actions">

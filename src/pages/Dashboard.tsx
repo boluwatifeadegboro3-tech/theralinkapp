@@ -243,9 +243,7 @@ export default function Dashboard() {
     return 'Good evening';
   };
 
-  const displayName = profile?.nickname
-    || (profile as any)?.full_name?.split(' ')[0]
-    || (profile as any)?.email?.split('@')[0]?.split('.')[0]?.replace(/[^a-zA-Z]/g, '') || null;
+  const displayName = profile?.nickname || null;
 
   const getSubtitle = () => {
     if (todayCheckedIn) return "You've checked in today.";
@@ -276,7 +274,7 @@ export default function Dashboard() {
 
         {/* ── LAYER 1: HERO ARCH ──────────────────────────────────────────── */}
         <div
-          className="relative w-full bg-gradient-to-br from-primary/20 via-primary/10 to-accent/15 pt-8 pb-6 px-5 mb-0 text-left"
+          className="relative w-full bg-gradient-to-br from-primary/25 via-primary/15 to-accent/20 pt-8 pb-6 px-5 mb-0 text-left"
           style={{ borderRadius: '0 0 50% 50% / 0 0 40% 40%' }}
         >
           <div className="w-full max-w-lg">
@@ -308,7 +306,7 @@ export default function Dashboard() {
 
             {/* Today's focus */}
             <div className="mb-4 pt-4 border-t border-border/30">
-              <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-widest mb-1.5">
+              <p className="text-[10px] font-bold text-primary uppercase tracking-widest mb-1.5">
                 Today's focus
               </p>
               <p className="text-sm text-foreground/80 leading-relaxed">
@@ -319,7 +317,7 @@ export default function Dashboard() {
             {/* Recommended next step — always visible */}
             <div className="bg-card rounded-2xl shadow-sm border border-border/40 p-4">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-lg bg-primary/15 flex items-center justify-center shrink-0">
                   <span className="text-base">💡</span>
                 </div>
                 <div className="flex-1 min-w-0">
@@ -372,7 +370,7 @@ export default function Dashboard() {
 
           {/* ── LAYER 3: BETWEEN-SESSION SUPPORT ─────────────────────────── */}
           <section className="mb-8" aria-label="Between-session support">
-            <h2 className="text-sm font-semibold text-foreground uppercase tracking-wide mb-3">
+            <h2 className="text-sm font-bold text-primary uppercase tracking-wide mb-3">
               Between-session support
             </h2>
 
@@ -383,7 +381,7 @@ export default function Dashboard() {
                 }`;
                 const inner = (
                   <>
-                    <div className="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary/20 transition-colors">
+                    <div className="w-9 h-9 rounded-lg bg-primary/15 flex items-center justify-center text-primary group-hover:bg-primary/25 transition-colors">
                       {tile.icon}
                     </div>
                     <div>

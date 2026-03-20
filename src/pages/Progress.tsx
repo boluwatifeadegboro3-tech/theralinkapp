@@ -53,7 +53,7 @@ function Section({ icon, title, children }: { icon: React.ReactNode; title: stri
     <section className="mb-6">
       <div className="flex items-center gap-2 mb-3">
         <div className="text-primary">{icon}</div>
-        <h2 className="text-sm font-semibold text-foreground uppercase tracking-wide">{title}</h2>
+        <h2 className="text-sm font-bold text-primary uppercase tracking-wide">{title}</h2>
       </div>
       {children}
     </section>
@@ -154,7 +154,7 @@ export default function Progress() {
           <Button variant="ghost" size="icon" onClick={() => navigate('/dashboard')} className="shrink-0">
             <ArrowLeft className="h-4 w-4" />
           </Button>
-          <h1 className="text-base font-semibold text-foreground">Progress Insights</h1>
+          <h1 className="text-base font-bold text-primary">Progress Insights</h1>
         </div>
       </header>
 
