@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
-import { ArrowLeft, Brain, Heart, History, Smile } from 'lucide-react';
+import { ArrowLeft, Brain, Heart, History, Smile, Activity, BarChart2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useAuth } from '@/lib/auth';
@@ -18,16 +18,58 @@ import {
   getAssessmentInfo,
 } from '@/hooks/useClinicalAssessments';
 
+const VALID_TYPES: AssessmentType[] = ['phq9', 'gad7', 'who5', 'dass21', 'core10'];
+
+const ASSESSMENT_TILES = [
+  {
+    type: 'phq9' as AssessmentType,
+    icon: Heart,
+    iconColor: 'text-rose-500',
+    badge: 'Depression',
+    description: 'Patient Health Questionnaire-9 — Gold-standard depression screening',
+  },
+  {
+    type: 'gad7' as AssessmentType,
+    icon: Brain,
+    iconColor: 'text-blue-500',
+    badge: 'Anxiety',
+    description: 'Generalized Anxiety Disorder-7 — Validated anxiety severity measure',
+  },
+  {
+    type: 'who5' as AssessmentType,
+    icon: Smile,
+    iconColor: 'text-emerald-500',
+    badge: 'Well-being',
+    description: 'WHO Well-Being Index — Positive psychological well-being',
+  },
+  {
+    type: 'dass21' as AssessmentType,
+    icon: Activity,
+    iconColor: 'text-violet-500',
+    badge: 'Depression · Anxiety · Stress',
+    description: 'DASS-21 — Three validated subscales in one comprehensive assessment',
+  },
+  {
+    type: 'core10' as AssessmentType,
+    icon: BarChart2,
+    iconColor: 'text-amber-500',
+    badge: 'Psychological distress',
+    description: 'CORE-10 — BACP-aligned distress measure widely used in UK therapy',
+  },
+];
+
 export default function Assessment() {
   const { type } = useParams<{ type: string }>();
   const navigate = useNavigate();
   const { user, loading: authLoading } = useAuth();
   const [showQuestionnaire, setShowQuestionnaire] = useState(false);
   const [justCompleted, setJustCompleted] = useState(false);
-  
+
   const isHistoryView = type === 'history';
-  const assessmentType = (type === 'phq9' || type === 'gad7' || type === 'who5') ? type as AssessmentType : null;
-  
+  const assessmentType = VALID_TYPES.includes(type as AssessmentType)
+    ? (type as AssessmentType)
+    : null;
+
   const { assessments, loading, getLatestAssessment, getAssessmentsByType, refetch } = useClinicalAssessments();
 
   usePageMeta({
@@ -58,8 +100,8 @@ export default function Assessment() {
   // History view
   if (isHistoryView) {
     return (
-      <div className="min-h-screen bg-gradient-to-b from-background to-muted/20 pb-28 md:pb-8">
-        <header className="sticky top-0 z-50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b">
+      <div className="min-h-screen bg-background pb-28 md:pb-8">
+        <header className="sticky top-0 z-50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b border-border">
           <div className="container mx-auto px-4 h-16 flex items-center justify-between">
             <div className="flex items-center gap-4">
               <Link to="/dashboard">
@@ -69,24 +111,22 @@ export default function Assessment() {
               </Link>
               <TheralinkLogo size="sm" />
             </div>
-            <h1 className="text-lg font-semibold">Assessment History</h1>
+            <h1 className="text-base font-bold text-primary">Assessment History</h1>
           </div>
         </header>
-
         <main className="container mx-auto px-4 py-6">
           <AssessmentHistory assessments={assessments} />
         </main>
-
         <MobileBottomNav />
       </div>
     );
   }
 
-  // Invalid type
+  // Assessment list (index)
   if (!assessmentType) {
     return (
-      <div className="min-h-screen bg-gradient-to-b from-background to-muted/20 pb-28 md:pb-8">
-        <header className="sticky top-0 z-50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b">
+      <div className="min-h-screen bg-background pb-28 md:pb-8">
+        <header className="sticky top-0 z-50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b border-border">
           <div className="container mx-auto px-4 h-16 flex items-center justify-between">
             <div className="flex items-center gap-4">
               <Link to="/dashboard">
@@ -96,68 +136,54 @@ export default function Assessment() {
               </Link>
               <TheralinkLogo size="sm" />
             </div>
+            <h1 className="text-base font-bold text-primary">Clinical Assessments</h1>
           </div>
         </header>
 
         <main className="container mx-auto px-4 py-6">
-          <div className="max-w-2xl mx-auto space-y-6">
-            <h1 className="text-2xl font-bold text-center">Clinical Assessments</h1>
-            <p className="text-center text-muted-foreground">
-              Choose an assessment to track your mental health
+          <div className="max-w-2xl mx-auto space-y-5">
+            <p className="text-sm text-muted-foreground">
+              Evidence-based screening tools. Results are private and only shared with your connected therapist.
             </p>
 
-            <div className="grid gap-4">
-              <Link to="/assessment/phq9">
-                <Card className="cursor-pointer hover:shadow-md transition-shadow">
-                  <CardHeader>
-                    <CardTitle className="flex items-center gap-2">
-                      <Heart className="h-5 w-5 text-rose-500" />
-                      PHQ-9 (Depression)
-                    </CardTitle>
-                    <CardDescription>
-                      Patient Health Questionnaire-9 — A validated screening tool for depression severity
-                    </CardDescription>
-                  </CardHeader>
-                </Card>
-              </Link>
-
-              <Link to="/assessment/gad7">
-                <Card className="cursor-pointer hover:shadow-md transition-shadow">
-                  <CardHeader>
-                    <CardTitle className="flex items-center gap-2">
-                      <Brain className="h-5 w-5 text-blue-500" />
-                      GAD-7 (Anxiety)
-                    </CardTitle>
-                    <CardDescription>
-                      Generalized Anxiety Disorder-7 — A validated screening tool for anxiety severity
-                    </CardDescription>
-                  </CardHeader>
-                </Card>
-              </Link>
-
-              <Link to="/assessment/who5">
-                <Card className="cursor-pointer hover:shadow-md transition-shadow">
-                  <CardHeader>
-                    <CardTitle className="flex items-center gap-2">
-                      <Smile className="h-5 w-5 text-emerald-500" />
-                      WHO-5 (Well-Being)
-                    </CardTitle>
-                    <CardDescription>
-                      WHO Well-Being Index — Track your overall psychological well-being
-                    </CardDescription>
-                  </CardHeader>
-                </Card>
-              </Link>
+            <div className="grid gap-3">
+              {ASSESSMENT_TILES.map(({ type: t, icon: Icon, iconColor, badge, description }) => {
+                const info = getAssessmentInfo(t);
+                const latest = getLatestAssessment(t);
+                return (
+                  <Link to={`/assessment/${t}`} key={t}>
+                    <Card className="cursor-pointer hover:border-primary/40 hover:bg-primary/[0.02] transition-all">
+                      <CardHeader className="pb-2 pt-4 px-4">
+                        <CardTitle className="flex items-center gap-2 text-sm font-bold">
+                          <Icon className={`h-4 w-4 ${iconColor}`} />
+                          {info.name}
+                          <span className="ml-auto text-[10px] font-medium text-muted-foreground bg-muted px-2 py-0.5 rounded-full">
+                            {badge}
+                          </span>
+                        </CardTitle>
+                        <CardDescription className="text-xs">{description}</CardDescription>
+                      </CardHeader>
+                      {latest && (
+                        <CardContent className="pb-3 px-4 pt-0">
+                          <p className="text-xs text-muted-foreground">
+                            Last score: <strong>{latest.total_score}</strong> · {latest.severity}
+                          </p>
+                        </CardContent>
+                      )}
+                    </Card>
+                  </Link>
+                );
+              })}
 
               <Link to="/assessment/history">
-                <Card className="cursor-pointer hover:shadow-md transition-shadow">
-                  <CardHeader>
-                    <CardTitle className="flex items-center gap-2">
-                      <History className="h-5 w-5 text-primary" />
-                      View History
+                <Card className="cursor-pointer hover:border-primary/40 hover:bg-primary/[0.02] transition-all">
+                  <CardHeader className="pb-3 pt-4 px-4">
+                    <CardTitle className="flex items-center gap-2 text-sm font-bold text-muted-foreground">
+                      <History className="h-4 w-4" />
+                      View all history
                     </CardTitle>
-                    <CardDescription>
-                      Review your past assessments and track your progress over time
+                    <CardDescription className="text-xs">
+                      Review past assessments and track your progress over time
                     </CardDescription>
                   </CardHeader>
                 </Card>
@@ -183,23 +209,23 @@ export default function Assessment() {
     refetch();
   };
 
-  const Icon = assessmentType === 'phq9' ? Heart : assessmentType === 'who5' ? Smile : Brain;
-  const iconColor = assessmentType === 'phq9' ? 'text-rose-500' : assessmentType === 'who5' ? 'text-emerald-500' : 'text-blue-500';
-  const isWho5 = assessmentType === 'who5';
+  const tile = ASSESSMENT_TILES.find((t) => t.type === assessmentType);
+  const Icon = tile?.icon ?? Brain;
+  const iconColor = tile?.iconColor ?? 'text-primary';
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-background to-muted/20 pb-28 md:pb-8">
-      <header className="sticky top-0 z-50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b">
+    <div className="min-h-screen bg-background pb-28 md:pb-8">
+      <header className="sticky top-0 z-50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b border-border">
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">
           <div className="flex items-center gap-4">
-            <Link to="/dashboard">
+            <Link to="/assessment">
               <Button variant="ghost" size="icon">
                 <ArrowLeft className="h-5 w-5" />
               </Button>
             </Link>
             <TheralinkLogo size="sm" />
           </div>
-          <h1 className="text-lg font-semibold">{info.name} Assessment</h1>
+          <h1 className="text-base font-bold text-primary">{info.name}</h1>
         </div>
       </header>
 
@@ -236,45 +262,41 @@ export default function Assessment() {
                 <div className="mx-auto mb-4 p-4 rounded-full bg-primary/10 w-fit">
                   <Icon className={`h-8 w-8 ${iconColor}`} />
                 </div>
-                <CardTitle>{info.fullName}</CardTitle>
-                <CardDescription className="max-w-md mx-auto">
-                  {info.description}. This assessment takes about 2-3 minutes to complete.
+                <CardTitle className="text-base font-bold">{info.fullName}</CardTitle>
+                <CardDescription className="max-w-md mx-auto text-sm">
+                  {info.description}. This assessment takes about {info.questions.length <= 10 ? '2–3' : '5'} minutes.
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
-                <div className="bg-muted/50 p-4 rounded-lg space-y-2 text-sm">
+                <div className="bg-muted/50 p-4 rounded-xl space-y-2 text-sm">
                   <p>
-                    <strong>How it works:</strong> You'll answer {info.questions.length} questions about 
-                    how you've been feeling over the past 2 weeks.
+                    <strong>{info.questions.length} questions</strong> — each scored 0–{info.responseOptions[info.responseOptions.length - 1].value}, max {info.maxScore}.
+                    {info.isInverted && ' Higher scores indicate better well-being.'}
+                    {info.isDASS21 && ' Three subscales: Depression, Anxiety, and Stress.'}
+                    {info.isCORE10 && ' Mean score of ≤1.0 is within healthy range.'}
                   </p>
-                  <p>
-                    <strong>Scoring:</strong> Each question is scored 0-{isWho5 ? '5' : '3'}, with a maximum score of {info.maxScore}.
-                    {isWho5 && ' Higher scores indicate better well-being.'}
-                  </p>
-                  <p>
-                    <strong>Privacy:</strong> Your responses are private and only visible to you and 
-                    any therapist you're connected with.
+                  <p className="text-muted-foreground text-xs">
+                    Your responses are private and only visible to you and any therapist you're connected with.
                   </p>
                 </div>
 
                 {latestAssessment && (
-                  <div className="p-4 border rounded-lg">
-                    <p className="text-sm text-muted-foreground mb-2">Your last assessment:</p>
+                  <div className="p-4 border border-border rounded-xl">
+                    <p className="text-xs text-muted-foreground mb-1">Previous result</p>
                     <div className="flex items-center justify-between">
-                      <span>
+                      <span className="text-sm">
                         Score: <strong>{latestAssessment.total_score}/{info.maxScore}</strong>
+                        <span className="ml-2 text-muted-foreground capitalize">({latestAssessment.severity.replace('_', ' ')})</span>
                       </span>
                       <Link to="/assessment/history">
-                        <Button variant="link" size="sm">
-                          View History
-                        </Button>
+                        <Button variant="link" size="sm" className="text-xs">History</Button>
                       </Link>
                     </div>
                   </div>
                 )}
 
                 <div className="flex justify-center gap-4">
-                  <Link to="/dashboard">
+                  <Link to="/assessment">
                     <Button variant="outline">Cancel</Button>
                   </Link>
                   <Button onClick={() => setShowQuestionnaire(true)}>

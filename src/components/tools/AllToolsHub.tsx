@@ -18,6 +18,7 @@ import { SocialConfidenceTracker } from './social';
 import { FocusBlockScheduler } from './focus';
 import { ChangeReadinessWorksheet } from './transitions';
 import { UrgeSurfingTimer } from './recovery';
+import { TriggerTracker, SessionPrep, WeeklyReflection } from './session-prep';
 
 interface ToolDef {
   id: string;
