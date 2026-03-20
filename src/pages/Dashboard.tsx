@@ -140,41 +140,29 @@ function getTodaysFocus(goals: string[]): string {
   return prompts[dayOfYear % prompts.length];
 }
 
-// ─── Mood trend helper ──────────────────────────────────────────────────────
-function getMoodTrend(checkIns: { mood_int: number; created_at: string }[]) {
-  if (checkIns.length < 3) return { label: 'Building baseline', color: 'text-muted-foreground' };
-  const recent = checkIns.slice(-3).map((c) => c.mood_int);
-  const older = checkIns.slice(-6, -3).map((c) => c.mood_int);
-  const avg = (arr: number[]) => arr.reduce((a, b) => a + b, 0) / arr.length;
-  if (older.length === 0) return { label: 'Tracking mood', color: 'text-muted-foreground' };
-  const diff = avg(recent) - avg(older);
-  if (diff > 0.4) return { label: 'Improving ↑', color: 'text-green-600 dark:text-green-400' };
-  if (diff < -0.4) return { label: 'Needs attention', color: 'text-amber-600 dark:text-amber-400' };
-  return { label: 'Stable', color: 'text-primary' };
-}
+// ─── Daily motivation prompts ────────────────────────────────────────────────
+const DAILY_MOTIVATIONS = [
+  "Every check-in is evidence that you're choosing yourself.",
+  "Progress in therapy is rarely linear — and that's completely normal.",
+  "Showing up, even on hard days, is the work.",
+  "Awareness is the first step. You're already doing it.",
+  "You don't have to feel ready. You just have to begin.",
+  "Small, consistent steps create lasting change.",
+  "Your emotions are data, not verdicts.",
+  "Reaching out for support is a sign of strength, not weakness.",
+  "Growth happens between sessions too.",
+  "You are more than your hardest days.",
+  "Naming what you feel is a clinical skill. You're practising it.",
+  "Every honest reflection moves you forward.",
+  "Healing is not a straight line — trust the process.",
+  "You're building emotional resilience one day at a time.",
+];
 
-// ─── 7-day dot heatmap ──────────────────────────────────────────────────────
-function WeekDots({ checkIns }: { checkIns: { created_at: string }[] }) {
-  const dots = Array.from({ length: 7 }, (_, i) => {
-    const d = new Date();
-    d.setDate(d.getDate() - (6 - i));
-    const dateStr = d.toDateString();
-    const active = checkIns.some((c) => new Date(c.created_at).toDateString() === dateStr);
-    return { key: i, active };
-  });
-
-  return (
-    <div className="flex items-center gap-1.5">
-      {dots.map(({ key, active }) => (
-        <div
-          key={key}
-          className={`w-2.5 h-2.5 rounded-full transition-colors ${
-            active ? 'bg-primary' : 'bg-muted'
-          }`}
-        />
-      ))}
-    </div>
+function getDailyMotivation(): string {
+  const dayOfYear = Math.floor(
+    (Date.now() - new Date(new Date().getFullYear(), 0, 0).getTime()) / 86400000
   );
+  return DAILY_MOTIVATIONS[dayOfYear % DAILY_MOTIVATIONS.length];
 }
 
 // ─── Main ──────────────────────────────────────────────────────────────────
