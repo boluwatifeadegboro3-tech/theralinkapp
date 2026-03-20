@@ -243,7 +243,9 @@ export default function Dashboard() {
     return 'Good evening';
   };
 
-  const displayName = profile?.nickname || (profile as any)?.full_name?.split(' ')[0] || null;
+  const displayName = profile?.nickname
+    || (profile as any)?.full_name?.split(' ')[0]
+    || (profile as any)?.email?.split('@')[0]?.split('.')[0]?.replace(/[^a-zA-Z]/g, '') || null;
 
   const getSubtitle = () => {
     if (todayCheckedIn) return "You've checked in today.";
