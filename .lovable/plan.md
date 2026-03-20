@@ -1,68 +1,132 @@
 
-## 5 focused changes
+## Visual Refresh — Colours, Bold Headers & Nickname Personalisation
 
-### What needs to change
+### What the screenshot shows vs. what needs to change
 
-1. **"I'm Spiraling" button too close to the footer** — On mobile, the button is at `bottom-[5.5rem]` which sits just above the nav bar. The image shows it's nearly touching the nav. Need to raise it to `bottom-[7rem]` to create breathing room.
-
-2. **"Chat with Thera" card above Between-session support — remove it** — In Layer 2 of Dashboard, there's a dedicated "Chat with Thera" card. The user wants this removed since Chat with Thera already lives inside the "Between-session support" grid tiles.
-
-3. **"Chat with Thera" tile should be IN the Between-session support grid** — It's already there in `SUPPORT_TILES` with id `'thera'`. This is already correct — no change needed here. The removal of the separate card above is the main fix.
-
-4. **AI Insights in Progress page → move into Chat with Thera** — Remove Section 6 (AI Insights with PremiumGate + AIInsightsPanel) from `Progress.tsx`. Instead, add an "AI Insights" tab/section inside `SupportChatContainer` — a collapsible panel above the chat suggestions on the welcome screen that shows `AIInsightsPanel`. When there are no messages, the empty state shows AI Insights as a contextual panel before the user types, framed as "Your personal insights" so Thera can reference them. This makes Chat with Thera feel intelligent/personalized.
-
-5. **Greeting personalisation** — `displayName` is already computed as `profile?.nickname || (profile as any)?.full_name?.split(' ')[0] || null`. The issue is that if both are null (no nickname, no full_name), greeting is just "Good morning" without a name. Since this is set during onboarding, the fix is to also check `profile?.email` as a last resort and strip the domain (e.g. `john@gmail.com` → `John`). This ensures a name always shows.
+The screenshot shows:
+- "THERALINK" header in plain black — needs to be **primary (sage) colour**
+- "Good evening, Sam" — greeting is personalised ✅ (working)  
+- The dashboard is very muted/grey — needs colour accent restored to section headers, tiles, and motivation card
+- All section headers (h2 labels like "Between-session support", "Today's focus", "Today's motivation") need to be **bold and in primary colour**
+- Greeting personalisation should strictly use `profile.nickname` only — not fall back to full_name or email
 
 ---
 
-### Implementation detail
+### Change 1 — THERALINK wordmark in primary colour
 
-**Change 1 — EmergencyRegulationButton spacing**
-`src/components/emergency/EmergencyRegulationButton.tsx` line 40:
-- Change `bottom-[5.5rem]` → `bottom-[8rem]` to give clear separation from the nav bar (nav is ~68px, so 8rem = 128px gives ~60px of breathing room)
+**File:** `src/components/dashboard/DashboardHeader.tsx` line 35
 
-**Change 2 — Remove Chat with Thera card from Dashboard Layer 2**
-`src/pages/Dashboard.tsx` — In Layer 2 section (lines ~355-384):
-- Keep the "Daily motivation" card
-- Remove the entire "Chat with Thera card" div (lines ~368-382)
-- The section label `aria-label="Your daily support"` can stay just wrapping the motivation card, or we keep the motivation card standalone without a wrapper section
-
-**Change 3 — AI Insights inside SupportChatContainer**
-`src/components/support/SupportChatContainer.tsx`:
-- Import `AIInsightsPanel` from `@/components/dashboard/AIInsightsPanel`
-- Import `PremiumGate` from `@/components/subscription`
-- In the welcome state (when `messages.length === 0`), add a collapsible "Your insights" panel above the suggestion grid:
+Change:
 ```tsx
-<div className="w-full max-w-xl mb-4">
-  <PremiumGate feature="ai_insights" compact>
-    <AIInsightsPanel maxInsights={3} compact showHeader={false} />
-  </PremiumGate>
-</div>
+<span className="text-sm font-bold text-foreground tracking-wide">THERALINK</span>
 ```
-This sits between the greeting and the suggestion chips so Thera's empty state feels smart.
-
-**Change 4 — Remove AI Insights section from Progress page**
-`src/pages/Progress.tsx`:
-- Remove Section 6 entirely (lines 296-301): the `<Section icon={<Sparkles>} title="AI Insights">` block
-- Remove `AIInsightsPanel` import
-- Remove `Sparkles` from lucide imports if unused
-
-**Change 5 — Greeting email fallback**
-`src/pages/Dashboard.tsx` line 246:
+To:
 ```tsx
-const displayName = profile?.nickname 
-  || (profile as any)?.full_name?.split(' ')[0] 
-  || (profile as any)?.email?.split('@')[0]?.split('.')[0] 
-  || null;
+<span className="text-sm font-bold text-primary tracking-widest">THERALINK</span>
 ```
-This way even a bare email gives a first name token.
 
 ---
 
-### Files changed
+### Change 2 — Greeting uses nickname only
+
+**File:** `src/pages/Dashboard.tsx` line 246-248
+
+Change the `displayName` fallback chain so it only uses `profile.nickname`:
+```tsx
+const displayName = profile?.nickname || null;
+```
+If nickname is null → greeting is just "Good morning" (no name shown). The nickname is set during onboarding, so users with an account should always have one. This avoids showing raw email fragments.
+
+---
+
+### Change 3 — Dashboard section headers bold + primary colour
+
+**File:** `src/pages/Dashboard.tsx`
+
+Four labels to update:
+
+1. "Today's focus" label (line 311):
+```tsx
+<p className="text-[10px] font-semibold text-primary uppercase tracking-widest mb-1.5">
+```
+→ already primary? Check — `text-muted-foreground`, change to `text-primary`
+
+2. "Today's motivation" label (line 362):
+```tsx
+// already `text-primary` ✅ — leave as is
+```
+
+3. "Between-session support" heading (line 375):
+```tsx
+<h2 className="text-sm font-bold text-primary uppercase tracking-wide mb-3">
+```
+Change `font-semibold text-foreground` → `font-bold text-primary`
+
+4. Recommended next step card — the 💡 icon background:
+Change `bg-primary/10` → `bg-primary/15` for slightly richer colour
+
+---
+
+### Change 4 — Tile icon backgrounds — restore colour
+
+**File:** `src/pages/Dashboard.tsx` lines 386-388
+
+The tile icon divs use `bg-primary/10`. To restore visible colour:
+```tsx
+<div className="w-9 h-9 rounded-lg bg-primary/15 flex items-center justify-center text-primary group-hover:bg-primary/25 transition-colors">
+```
+
+Also give each tile a slightly more visible border:
+```tsx
+hover:border-primary/50 hover:bg-primary/8
+```
+
+---
+
+### Change 5 — Hero arch — richer gradient
+
+**File:** `src/pages/Dashboard.tsx` line 278-280
+
+Update the hero arch background to be more visibly coloured:
+```tsx
+className="relative w-full bg-gradient-to-br from-primary/25 via-primary/15 to-accent/20 pt-8 pb-6 px-5 mb-0 text-left"
+```
+This brings the sage green back into the hero visually without being overwhelming.
+
+---
+
+### Change 6 — Progress Insights page headers bold + primary
+
+**File:** `src/pages/Progress.tsx`
+
+The page title in the sticky header (line 157):
+```tsx
+<h1 className="text-base font-bold text-primary">Progress Insights</h1>
+```
+
+The `Section` component `h2` (line 56):
+```tsx
+<h2 className="text-sm font-bold text-primary uppercase tracking-wide">{title}</h2>
+```
+
+---
+
+### Change 7 — Settings page header bold + primary
+
+**File:** `src/pages/Profile.tsx` line 267:
+```tsx
+<h1 className="text-2xl font-bold text-primary mb-1">Settings</h1>
+```
+
+---
+
+### Summary of files changed
+
 | File | Change |
 |---|---|
-| `src/components/emergency/EmergencyRegulationButton.tsx` | Raise button position to `bottom-[8rem]` on mobile |
-| `src/pages/Dashboard.tsx` | Remove Chat with Thera card from Layer 2; email fallback for greeting |
-| `src/components/support/SupportChatContainer.tsx` | Add AI Insights panel in welcome empty state |
-| `src/pages/Progress.tsx` | Remove AI Insights section (Section 6) |
+| `src/components/dashboard/DashboardHeader.tsx` | THERALINK wordmark → `text-primary` |
+| `src/pages/Dashboard.tsx` | Nickname-only greeting, section h2 → bold+primary, hero gradient richer, tile icon colours |
+| `src/pages/Progress.tsx` | Page title + Section h2 → bold+primary |
+| `src/pages/Profile.tsx` | Settings h1 → bold+primary |
+
+These 4 files cover all visible headers in the main user journey. The changes are surgical — only colour and font-weight tokens, no layout changes.
