@@ -193,7 +193,7 @@ export default function Dashboard() {
 
   const { streak: currentStreak } = calculateStreakWithShield(checkIns);
   const milestone = getStreakMilestone(currentStreak);
-  const moodTrend = useMemo(() => getMoodTrend(checkIns), [checkIns]);
+  const dailyMotivation = useMemo(() => getDailyMotivation(), []);
 
   const todaysFocus = useMemo(
     () => getTodaysFocus(profile?.onboarding_goals || []),
