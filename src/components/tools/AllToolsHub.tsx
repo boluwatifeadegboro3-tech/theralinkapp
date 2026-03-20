@@ -236,6 +236,62 @@ const SECTIONS: Section[] = [
       },
     ],
   },
+  {
+    id: 'assessments',
+    label: 'Clinical assessments',
+    subtitle: 'Validated mental health screenings',
+    emoji: '🩺',
+    tools: [
+      {
+        id: 'phq9',
+        title: 'PHQ-9 — Depression',
+        description: 'Gold-standard 9-item depression severity screening',
+        time: '2–3 min',
+        component: null,
+        externalPath: '/assessment/phq9',
+      },
+      {
+        id: 'gad7',
+        title: 'GAD-7 — Anxiety',
+        description: 'Validated 7-item anxiety severity measure',
+        time: '2 min',
+        component: null,
+        externalPath: '/assessment/gad7',
+      },
+      {
+        id: 'who5',
+        title: 'WHO-5 — Well-being',
+        description: 'Positive well-being index — higher scores = better',
+        time: '2 min',
+        component: null,
+        externalPath: '/assessment/who5',
+      },
+      {
+        id: 'dass21',
+        title: 'DASS-21 — Depression, Anxiety & Stress',
+        description: 'Three subscales in one comprehensive assessment',
+        time: '5 min',
+        component: null,
+        externalPath: '/assessment/dass21',
+      },
+      {
+        id: 'core10',
+        title: 'CORE-10 — Psychological distress',
+        description: 'BACP-aligned distress measure widely used in UK therapy',
+        time: '3 min',
+        component: null,
+        externalPath: '/assessment/core10',
+      },
+      {
+        id: 'assessment-history',
+        title: 'View assessment history',
+        description: 'Review past scores and track your progress over time',
+        time: '',
+        component: null,
+        externalPath: '/assessment/history',
+      },
+    ],
+  },
 ];
 
 // ─── Therapist-assigned tools block ────────────────────────────────────────
