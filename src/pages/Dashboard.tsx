@@ -43,6 +43,7 @@ import {
   MessageCircle,
   Sparkles,
 } from 'lucide-react';
+import { FeatureInfo } from '@/components/ui/feature-info';
 
 // ─── Support tile definitions ──────────────────────────────────────────────
 interface SupportTile {
