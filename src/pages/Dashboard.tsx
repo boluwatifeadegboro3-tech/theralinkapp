@@ -367,21 +367,6 @@ export default function Dashboard() {
               </p>
             </div>
 
-            {/* Chat with Thera card */}
-            <div className="bg-card border border-border/40 rounded-2xl px-4 py-4 flex items-center gap-4">
-              <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
-                <MessageCircle className="h-5 w-5 text-primary" />
-              </div>
-              <div className="flex-1 min-w-0">
-                <p className="font-semibold text-sm text-foreground leading-tight">Chat with Thera</p>
-                <p className="text-xs text-muted-foreground mt-0.5">Available 24/7 — no judgment, just support</p>
-              </div>
-              <Button size="sm" variant="ghost" className="shrink-0 text-primary" asChild>
-                <Link to="/support-chat">
-                  <ChevronRight className="h-4 w-4" />
-                </Link>
-              </Button>
-            </div>
 
           </section>
 

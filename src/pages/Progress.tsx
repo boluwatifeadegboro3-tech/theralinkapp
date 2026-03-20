@@ -293,12 +293,6 @@ export default function Progress() {
           </Card>
         </Section>
 
-        {/* ── Section 6: AI Insights (premium) ─────────────────────────── */}
-        <Section icon={<Sparkles className="h-4 w-4" />} title="AI Insights">
-          <PremiumGate feature="ai_insights" compact>
-            <AIInsightsPanel maxInsights={5} />
-          </PremiumGate>
-        </Section>
 
         {/* ── Section 7: What helps most ────────────────────────────────── */}
         <Section icon={<BarChart2 className="h-4 w-4" />} title="What Helps Most">
