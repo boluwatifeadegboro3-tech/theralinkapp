@@ -1,66 +1,71 @@
 
-## Guided Therapy Exercises — Full Restructure
+## Two changes: Journal routing fix + Hero visual polish
 
-### Summary of all requested changes
+### What the screenshot shows
+The hero currently has:
+- Large bold greeting (good)
+- Subtitle + streak line (good)
+- `DailyQuote` card — but it has a coloured gradient Card background with emoji circle, icon label, quote marks, and border — feels heavy and nested, not like it belongs to the clean hero
+- Large gap / dead space between the quote and "YOUR PROGRESS"
+- The check-in card (not shown since already checked in) would sit below
 
-**1. Dashboard tiles — fix routing**
-- "Journal" tile: change `to` from `/check-in` → `/journal`
-- "Regulate emotions" tile: stays at `/emergency-calm` (correct — grounding is already there)
-- "Crisis support" tile: stays at `/emergency-calm` for now (it already goes there; this is the correct page)
-- The `EmergencyCalm` page already has breathing + grounding (5-4-3-2-1) + body scan, so grounding techniques are already inside regulate emotions ✓
+The image shows that after checking in, the hero looks cluttered and the DailyQuote card feels like a separate widget rather than part of the breathing space of the hero.
 
-**2. Therapeutic tools tile label** — rename from "Therapeutic tools" to "Guided exercises" and update description to "Evidence-based therapy exercises"
+### Change 1 — Journal tile routing (already done in SUPPORT_TILES, but the `to` is `/journal` — need to verify it stayed correct)
 
-**3. AllToolsHub — complete rebuild** into therapy framework sections with the clinical structure the user outlined. Map existing tool components into the new framework sections.
+Looking at line 63: `to: '/journal'` — this is already correct. The journal tile already routes to `/journal`. No change needed here.
 
-### New `AllToolsHub` structure
+### Change 2 — Hero visual redesign (the main request)
 
-**Header**: "Guided Therapy Exercises" + subtitle "Evidence-based exercises used between sessions"
+**Current DailyQuote** is a `Card` with gradient background, emoji circle, sparkles icon, "DAILY INSPIRATION" label, quote marks icon — too much chrome for a hero section.
 
-**Section 1 — Thinking** (CBT)
-- Thought challenge → `<ThoughtChallenger />` · 3–5 min
-- Cognitive distortions (new lightweight card — maps to ThoughtChallenger with distortions focus)
-- Belief examination → `<InnerCriticTranslator />` · 5 min
-- Worry tree → `<WorryTree />` · 3 min
+**Goal:** Clean, modern, minimal hero that feels like one cohesive unit:
 
-**Section 2 — Emotions**
-- Breathing regulation → link to `/emergency-calm` (breathing sequence already exists)
-- Grounding exercise → link to `/emergency-calm` (5-4-3-2-1 already exists)
-- TIPP skill → `<TIPPSkillTool />` · 5 min
-- Urge surfing → `<UrgeSurfingTimer />` · 15 min
+```
+Good morning, Sam
+Consistency builds emotional stability.
+🔥 2-day streak — well done
 
-**Section 3 — Patterns** (Behaviour)
-- Exposure ladder → `<ExposureLadder />` · 10 min
-- Behaviour log → `<BehavioralActivationLog />` · 5 min
-- Rumination timer → `<RuminationTimer />` · 10 min
-- Energy audit → `<EnergyAudit />` · 5 min
+" This feeling will pass. The fear is real but the danger is not. "
+   [category emoji]   ← tiny, subtle
 
-**Section 4 — Session prep** (Differentiation)
-- Safe place visualisation (new simple inline exercise)
-- Worry time scheduler → `<WorryTimeScheduler />` · 5 min
-- Change readiness → `<ChangeReadinessWorksheet />` · 10 min
+[Check-in card — only if not checked in]
+```
 
-**Section 5 — Quick support**
-- 2-minute reset → link to `/emergency-calm`
-- Focus block → `<FocusBlockScheduler />` · Pomodoro
+**Approach:** Replace the `<DailyQuote />` component (which renders a full Card) with an inline stripped-down quote display directly in the hero. The quote is rendered as a simple italic blockquote with a thin left border accent — no Card wrapper, no gradient, no icon badges. Just the text, breathing.
 
-### UX per tool card
-Each card shows:
-- Title (bold)
-- 1-line description
-- ⏱ time estimate badge
-- On click → opens the tool component inline within the modal (existing pattern preserved)
+### Files to change
 
-### "From your therapist" section
-At the top of the hub (above all sections), show a `TherapistAssignedTools` block that queries `therapist_assignments` from the existing hook for any `tool`-type assignments. If a connected therapist has assigned tools, they appear here first. If none, the section is hidden.
+**`src/pages/Dashboard.tsx`** — replace the `<DailyQuote />` block with an inline minimal quote render. Import `getPersonalizedQuote` and `CATEGORY_ICONS` data directly (or pass from the hook already used), and render inline:
 
-### Journal privacy note
-Journal tile on dashboard now routes to `/journal` (not `/check-in`). The Journal page (`src/pages/Journal.tsx`) already shows past entries + new entry button — no changes needed to that page. Journal entries (stored in `check_ins.reflection_text`) are already visible to connected therapists via the existing `therapist_can_view_client` RLS policy — no DB changes needed.
+```tsx
+{/* Quote — minimal inline style */}
+<div className="my-5 pl-4 border-l-2 border-primary/30">
+  <p className="text-sm text-foreground/80 italic leading-relaxed">{quote.text}</p>
+  <span className="text-xs text-muted-foreground mt-1 block">{emoji}</span>
+</div>
+```
 
-### Files changed
-1. **`src/pages/Dashboard.tsx`** — change journal tile `to` from `/check-in` to `/journal`; rename "Therapeutic tools" tile label/description
-2. **`src/components/tools/AllToolsHub.tsx`** — full rebuild with 5 framework sections + therapist-assigned block at top + time estimates + cleaner card UI
+This removes the Card chrome entirely, keeping the quote as a typographic element within the hero arch — clean and modern.
 
-### No DB changes needed
-- Therapist journal access is already covered by `therapist_can_view_client` RLS on `check_ins`
-- Therapist assignment display reuses existing `TherapistAssignmentsCard` data
+**`src/components/dashboard/DailyQuote.tsx`** — keep the component unchanged (used elsewhere potentially), but the Dashboard will render its own inline version.
+
+### Summary of changes
+1. `src/pages/Dashboard.tsx`:
+   - Add import for `getPersonalizedQuote` from `@/data/quotes`  
+   - Add a `useMemo` to get `{ quote, category }` using profile goals
+   - Replace `<div className="mb-4"><DailyQuote /></div>` with a clean inline quote block (left border accent, italic text, small emoji, no card/background)
+   - Remove the `DailyQuote` import if no longer needed
+   - Keep journal tile at `/journal` (already correct)
+
+2. No other files need changing.
+
+### Visual result
+The hero becomes one cohesive breathing section:
+- Greeting (bold, large)
+- Subtitle (muted, small)
+- Streak line (if applicable)
+- Quote (italic, left-bordered, part of the text flow — not a card widget)
+- Check-in card (only if not checked in — sits naturally at the bottom)
+
+The "YOUR PROGRESS" section starts cleanly below the arch with no visual competition.
