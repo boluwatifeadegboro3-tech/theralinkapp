@@ -224,7 +224,7 @@ export default function Dashboard() {
 
         {/* ── LAYER 1: HERO ARCH ──────────────────────────────────────────── */}
         <div
-          className="relative w-full bg-primary/8 pt-8 pb-12 px-5 mb-0 text-left"
+          className="relative w-full bg-primary/8 pt-8 pb-6 px-5 mb-0 text-left"
           style={{ borderRadius: '0 0 50% 50% / 0 0 40% 40%' }}
         >
           {/* Risk / therapist banners — low prominence inside hero */}
