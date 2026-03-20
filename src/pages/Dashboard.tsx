@@ -41,7 +41,7 @@ import {
   Wrench,
   AlertTriangle,
   ChevronRight,
-  TrendingUp,
+  MessageCircle,
   Sparkles,
 } from 'lucide-react';
 
