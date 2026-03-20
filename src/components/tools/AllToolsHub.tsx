@@ -248,6 +248,7 @@ const SECTIONS: Section[] = [
     label: 'Clinical assessments',
     subtitle: 'Validated mental health screenings',
     emoji: '🩺',
+    info: 'Standardised, clinically validated assessments (PHQ-9, GAD-7, CORE-10 and more) to measure your mental health over time.',
     tools: [
       {
         id: 'phq9',
