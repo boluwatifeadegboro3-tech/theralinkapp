@@ -72,10 +72,12 @@ export function AppTour() {
   const [step, setStep] = useState(0);
 
   useEffect(() => {
-    const done = localStorage.getItem(TOUR_KEY);
-    if (done) return;
+    const completedAt = localStorage.getItem(TOUR_KEY);
+    if (completedAt) {
+      const daysSince = (Date.now() - Number(completedAt)) / (1000 * 60 * 60 * 24);
+      if (daysSince < 30) return;
+    }
 
-    // Auto-fire for all new users OR pending from "Explore Features" click
     const timer = setTimeout(() => setVisible(true), 1200);
     return () => clearTimeout(timer);
   }, []);
