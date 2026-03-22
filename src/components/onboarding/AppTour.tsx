@@ -85,7 +85,6 @@ export function AppTour() {
   const dismiss = () => {
     localStorage.setItem(TOUR_KEY, String(Date.now()));
     localStorage.removeItem(TOUR_PENDING_KEY);
-    setVisible(false);
   };
 
   const next = () => {
