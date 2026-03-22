@@ -354,7 +354,7 @@ export default function Dashboard() {
           </div>
         </div>
 
-        <div className="container mx-auto max-w-lg px-5">
+        <div className="container max-w-lg md:ml-0 md:mr-auto px-5 md:pl-12">
 
           {/* ── LAYER 2: DAILY MOTIVATION + CHAT WITH THERA ──────────────── */}
           <section className="mt-5 mb-6 flex flex-col gap-3" aria-label="Your daily support">
