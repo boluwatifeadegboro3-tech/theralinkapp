@@ -54,7 +54,7 @@ export default function BecomeTherapist() {
   const benefits = [
     { icon: Users, title: 'Reach More Clients', description: 'Connect with people actively seeking mental health support.' },
     { icon: Briefcase, title: 'Flexible Practice', description: 'Work on your own schedule with remote session options.' },
-    { icon: DollarSign, title: 'Competitive Rates', description: 'Set your own rates and keep a larger share of your earnings.' },
+    { icon: DollarSign, title: 'Competitive Rates', description: 'Set your own rates and keep all your earnings.' },
     { icon: Shield, title: 'Verified Platform', description: 'Join a trusted community with full credential verification.' },
   ];
 

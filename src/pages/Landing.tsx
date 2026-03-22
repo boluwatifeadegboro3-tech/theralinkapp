@@ -119,7 +119,7 @@ const quotes = [
 
 function AudienceToggle({ audience, onChange }: { audience: Audience; onChange: (a: Audience) => void }) {
   return (
-    <div className="flex items-center justify-center gap-1 p-1 rounded-full bg-muted border border-border w-fit mx-auto">
+    <div className="flex items-center justify-center gap-1 p-1 rounded-full bg-muted border border-border w-fit md:mx-0 mx-auto">
       <button
         onClick={() => onChange('therapist')}
         className={cn(
@@ -151,10 +151,10 @@ function ProblemSection({ title, subtitle, points, closing }: {
 }) {
   return (
     <section className="py-16 md:py-20 px-4 bg-muted/40">
-      <div className="max-w-2xl mx-auto">
-        <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4 text-center">{title}</h2>
-        <p className="text-muted-foreground text-center mb-10">{subtitle}</p>
-        <ul className="space-y-4 mb-10">
+      <div className="max-w-4xl mx-auto">
+        <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4 text-center md:text-left">{title}</h2>
+        <p className="text-muted-foreground text-center md:text-left mb-10">{subtitle}</p>
+        <ul className="space-y-4 mb-10 md:mx-0">
           {points.map((p) => (
             <li key={p} className="flex items-start gap-3">
               <CheckCircle2 className="h-5 w-5 text-primary shrink-0 mt-0.5" />
@@ -162,7 +162,7 @@ function ProblemSection({ title, subtitle, points, closing }: {
             </li>
           ))}
         </ul>
-        <p className="text-center text-foreground font-medium text-lg">{closing}</p>
+        <p className="text-center md:text-left text-foreground font-medium text-lg">{closing}</p>
       </div>
     </section>
   );
@@ -174,8 +174,8 @@ function SolutionSection({ title, blocks }: {
 }) {
   return (
     <section className="py-16 md:py-20 px-4">
-      <div className="max-w-3xl mx-auto">
-        <h2 className="text-2xl md:text-3xl font-bold text-foreground text-center mb-12">{title}</h2>
+      <div className="max-w-4xl mx-auto">
+        <h2 className="text-2xl md:text-3xl font-bold text-foreground text-center md:text-left mb-12">{title}</h2>
         <div className="grid md:grid-cols-3 gap-8">
           {blocks.map((block) => (
             <div key={block.title} className="flex flex-col gap-3">
@@ -198,8 +198,8 @@ function HowItWorksSection({ title, steps }: {
 }) {
   return (
     <section id="how-it-works" className="py-16 md:py-20 px-4 bg-muted/40">
-      <div className="max-w-2xl mx-auto">
-        <h2 className="text-2xl md:text-3xl font-bold text-foreground text-center mb-12">{title}</h2>
+      <div className="max-w-4xl mx-auto">
+        <h2 className="text-2xl md:text-3xl font-bold text-foreground text-center md:text-left mb-12">{title}</h2>
         <div className="space-y-10">
           {steps.map((step) => (
             <div key={step.n} className="flex items-start gap-5">
@@ -223,10 +223,10 @@ function BenefitsSection({ title, subtitle, benefits }: {
 }) {
   return (
     <section className="py-16 md:py-20 px-4">
-      <div className="max-w-2xl mx-auto">
-        <h2 className="text-2xl md:text-3xl font-bold text-foreground text-center mb-4">{title}</h2>
-        <p className="text-muted-foreground text-center mb-10">{subtitle}</p>
-        <ul className="space-y-4 max-w-md mx-auto">
+      <div className="max-w-4xl mx-auto">
+        <h2 className="text-2xl md:text-3xl font-bold text-foreground text-center md:text-left mb-4">{title}</h2>
+        <p className="text-muted-foreground text-center md:text-left mb-10">{subtitle}</p>
+        <ul className="space-y-4 max-w-md md:mx-0 mx-auto">
           {benefits.map((b) => (
             <li key={b} className="flex items-start gap-3">
               <CheckCircle2 className="h-5 w-5 text-primary shrink-0 mt-0.5" />
@@ -292,14 +292,14 @@ export default function Landing() {
 
         {/* ── HERO ── */}
         <section className="py-20 md:py-28 px-4">
-          <div className="max-w-2xl mx-auto text-center">
+          <div className="max-w-4xl mx-auto text-center md:text-left">
             <p className="text-sm font-medium text-primary uppercase tracking-widest mb-6">
               Theralink
             </p>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight mb-6 text-balance">
               Strengthen therapy between sessions
             </h1>
-            <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-xl mx-auto">
+            <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-xl md:mx-0 mx-auto">
               {audience === 'client'
                 ? 'Tools and reflections to support you between therapy sessions — so you arrive more prepared and get more from every visit.'
                 : audience === 'therapist'
@@ -309,13 +309,13 @@ export default function Landing() {
 
             {/* Audience toggle */}
             <div className="mb-8">
-              <p className="text-sm text-muted-foreground mb-3">Who are you?</p>
+              <p className="text-sm text-muted-foreground mb-3 md:text-left">Who are you?</p>
               <AudienceToggle audience={audience} onChange={setAudience} />
             </div>
 
             {/* CTAs */}
             {!audience && (
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-6">
+              <div className="flex flex-col sm:flex-row items-center md:justify-start justify-center gap-3 mb-6">
                 <Button variant="hero" size="xl" asChild>
                   <Link to="/questionnaire">Get started</Link>
                 </Button>
@@ -325,7 +325,7 @@ export default function Landing() {
               </div>
             )}
             {audience === 'therapist' && (
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-6">
+              <div className="flex flex-col sm:flex-row items-center md:justify-start justify-center gap-3 mb-6">
                 <Button variant="hero" size="xl" asChild>
                   <Link to="/questionnaire">Start using Theralink</Link>
                 </Button>
@@ -335,7 +335,7 @@ export default function Landing() {
               </div>
             )}
             {audience === 'client' && (
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-6">
+              <div className="flex flex-col sm:flex-row items-center md:justify-start justify-center gap-3 mb-6">
                 <Button variant="hero" size="xl" asChild>
                   <Link to="/questionnaire">Get started with Theralink</Link>
                 </Button>
@@ -373,14 +373,14 @@ export default function Landing() {
 
             {/* Therapist CTA */}
             <section className="py-16 md:py-20 px-4 bg-muted/40">
-              <div className="max-w-xl mx-auto text-center">
+              <div className="max-w-4xl mx-auto text-center md:text-left">
                 <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
                   Make therapy more effective between sessions.
                 </h2>
                 <p className="text-muted-foreground mb-10">
                   Theralink is built to help therapists extend their impact beyond the therapy room.
                 </p>
-                <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-6">
+                <div className="flex flex-col sm:flex-row items-center md:justify-start justify-center gap-3 mb-6">
                   <Button variant="hero" size="xl" asChild>
                     <Link to="/questionnaire">Start using Theralink</Link>
                   </Button>
@@ -418,14 +418,14 @@ export default function Landing() {
 
             {/* Client CTA */}
             <section className="py-16 md:py-20 px-4 bg-muted/40">
-              <div className="max-w-xl mx-auto text-center">
+              <div className="max-w-4xl mx-auto text-center md:text-left">
                 <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
                   Stay connected to your therapeutic work.
                 </h2>
                 <p className="text-muted-foreground mb-10">
                   Theralink is designed to support you in the moments between — with tools that are calm, structured, and built around therapy.
                 </p>
-                <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-6">
+                <div className="flex flex-col sm:flex-row items-center md:justify-start justify-center gap-3 mb-6">
                   <Button variant="hero" size="xl" asChild>
                     <Link to="/questionnaire">Get started with Theralink</Link>
                   </Button>
@@ -438,11 +438,11 @@ export default function Landing() {
 
         {/* ── TRUST & SAFETY (always shown) ── */}
         <section className="py-16 md:py-20 px-4 bg-muted/40">
-          <div className="max-w-2xl mx-auto text-center">
+          <div className="max-w-4xl mx-auto text-center md:text-left">
             <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
               Designed with clinical responsibility in mind
             </h2>
-            <ul className="mt-10 space-y-4 text-left max-w-md mx-auto">
+            <ul className="mt-10 space-y-4 text-left max-w-md md:mx-0 mx-auto">
               {trustPoints.map((point) => (
                 <li key={point} className="flex items-start gap-3">
                   <Shield className="h-5 w-5 text-primary shrink-0 mt-0.5" />
@@ -455,8 +455,8 @@ export default function Landing() {
 
         {/* ── SOCIAL PROOF (always shown) ── */}
         <section className="py-16 md:py-20 px-4">
-          <div className="max-w-2xl mx-auto">
-            <h2 className="text-2xl md:text-3xl font-bold text-foreground text-center mb-12">
+          <div className="max-w-4xl mx-auto">
+            <h2 className="text-2xl md:text-3xl font-bold text-foreground text-center md:text-left mb-12">
               Early therapist feedback
             </h2>
             <div className="space-y-6">
@@ -473,14 +473,14 @@ export default function Landing() {
         {/* ── DEFAULT CTA (no audience selected) ── */}
         {!audience && (
           <section className="py-16 md:py-20 px-4 bg-muted/40">
-            <div className="max-w-xl mx-auto text-center">
+            <div className="max-w-4xl mx-auto text-center md:text-left">
               <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
                 Ready to get started?
               </h2>
               <p className="text-muted-foreground mb-10">
                 Whether you're a therapist or a client, Theralink is built to strengthen what happens between sessions.
               </p>
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-4">
+              <div className="flex flex-col sm:flex-row items-center md:justify-start justify-center gap-3 mb-4">
                 <Button variant="hero" size="xl" asChild>
                   <Link to="/questionnaire">Start using Theralink</Link>
                 </Button>

@@ -41,7 +41,7 @@ How we protect your data:
 
 Data retention: You may request deletion of your account and data at any time via Profile Settings. Certain anonymised analytical data may be retained for platform improvement.
 
-For full details, see our Privacy Policy at theralinkapp.me/privacy-policy.`,
+For full details, see our Privacy Policy at theralinkapp.lovable.app/privacy-policy.`,
   },
   {
     icon: Users,
@@ -100,7 +100,7 @@ export default function Terms() {
         <div className="mb-10">
           <h1 className="text-3xl font-bold text-foreground mb-3">Terms of Service</h1>
           <p className="text-muted-foreground text-sm">
-            Last updated: March 2026 · Effective immediately upon account creation.
+            Last updated: 22 March 2026 · Effective immediately upon account creation.
           </p>
           <div className="mt-4 p-4 bg-destructive/10 border border-destructive/30 rounded-lg text-sm text-destructive font-medium">
             ⚠️ Theralink is a support tool, NOT a crisis service or clinical treatment. 
