@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import theralinkLogo from '@/assets/theralink-logo.webp';
 
-const TOUR_KEY = 'theralink_tour_completed';
+const TOUR_KEY = 'theralink_tour_completed_at';
 const TOUR_PENDING_KEY = 'theralink_tour_pending';
 
 const STEPS = [
@@ -72,16 +72,18 @@ export function AppTour() {
   const [step, setStep] = useState(0);
 
   useEffect(() => {
-    const done = localStorage.getItem(TOUR_KEY);
-    if (done) return;
+    const completedAt = localStorage.getItem(TOUR_KEY);
+    if (completedAt) {
+      const daysSince = (Date.now() - Number(completedAt)) / (1000 * 60 * 60 * 24);
+      if (daysSince < 30) return;
+    }
 
-    // Auto-fire for all new users OR pending from "Explore Features" click
     const timer = setTimeout(() => setVisible(true), 1200);
     return () => clearTimeout(timer);
   }, []);
 
   const dismiss = () => {
-    localStorage.setItem(TOUR_KEY, 'true');
+    localStorage.setItem(TOUR_KEY, String(Date.now()));
     localStorage.removeItem(TOUR_PENDING_KEY);
     setVisible(false);
   };
