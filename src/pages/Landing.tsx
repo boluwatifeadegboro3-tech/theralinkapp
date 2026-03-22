@@ -119,7 +119,7 @@ const quotes = [
 
 function AudienceToggle({ audience, onChange }: { audience: Audience; onChange: (a: Audience) => void }) {
   return (
-    <div className="flex items-center justify-center gap-1 p-1 rounded-full bg-muted border border-border w-fit mx-auto">
+    <div className="flex items-center justify-center gap-1 p-1 rounded-full bg-muted border border-border w-fit md:mx-0 mx-auto">
       <button
         onClick={() => onChange('therapist')}
         className={cn(
