@@ -5,8 +5,8 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
-const EFFECTIVE_DATE = 'February 12, 2026';
-const LAST_UPDATED = 'February 12, 2026';
+const EFFECTIVE_DATE = 'March 22, 2026';
+const LAST_UPDATED = 'March 22, 2026';
 
 export default function PrivacyPolicy() {
   usePageMeta({

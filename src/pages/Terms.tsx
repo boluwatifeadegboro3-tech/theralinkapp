@@ -41,7 +41,7 @@ How we protect your data:
 
 Data retention: You may request deletion of your account and data at any time via Profile Settings. Certain anonymised analytical data may be retained for platform improvement.
 
-For full details, see our Privacy Policy at theralinkapp.me/privacy-policy.`,
+For full details, see our Privacy Policy at theralinkapp.lovable.app/privacy-policy.`,
   },
   {
     icon: Users,

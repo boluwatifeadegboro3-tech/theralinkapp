@@ -438,11 +438,11 @@ export default function Landing() {
 
         {/* ── TRUST & SAFETY (always shown) ── */}
         <section className="py-16 md:py-20 px-4 bg-muted/40">
-          <div className="max-w-2xl mx-auto text-center">
+          <div className="max-w-4xl mx-auto text-center md:text-left">
             <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
               Designed with clinical responsibility in mind
             </h2>
-            <ul className="mt-10 space-y-4 text-left max-w-md mx-auto">
+            <ul className="mt-10 space-y-4 text-left max-w-md md:mx-0 mx-auto">
               {trustPoints.map((point) => (
                 <li key={point} className="flex items-start gap-3">
                   <Shield className="h-5 w-5 text-primary shrink-0 mt-0.5" />
@@ -455,8 +455,8 @@ export default function Landing() {
 
         {/* ── SOCIAL PROOF (always shown) ── */}
         <section className="py-16 md:py-20 px-4">
-          <div className="max-w-2xl mx-auto">
-            <h2 className="text-2xl md:text-3xl font-bold text-foreground text-center mb-12">
+          <div className="max-w-4xl mx-auto">
+            <h2 className="text-2xl md:text-3xl font-bold text-foreground text-center md:text-left mb-12">
               Early therapist feedback
             </h2>
             <div className="space-y-6">
@@ -473,14 +473,14 @@ export default function Landing() {
         {/* ── DEFAULT CTA (no audience selected) ── */}
         {!audience && (
           <section className="py-16 md:py-20 px-4 bg-muted/40">
-            <div className="max-w-xl mx-auto text-center">
+            <div className="max-w-4xl mx-auto text-center md:text-left">
               <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
                 Ready to get started?
               </h2>
               <p className="text-muted-foreground mb-10">
                 Whether you're a therapist or a client, Theralink is built to strengthen what happens between sessions.
               </p>
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-4">
+              <div className="flex flex-col sm:flex-row items-center md:justify-start justify-center gap-3 mb-4">
                 <Button variant="hero" size="xl" asChild>
                   <Link to="/questionnaire">Start using Theralink</Link>
                 </Button>
