@@ -418,14 +418,14 @@ export default function Landing() {
 
             {/* Client CTA */}
             <section className="py-16 md:py-20 px-4 bg-muted/40">
-              <div className="max-w-xl mx-auto text-center">
+              <div className="max-w-4xl mx-auto text-center md:text-left">
                 <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
                   Stay connected to your therapeutic work.
                 </h2>
                 <p className="text-muted-foreground mb-10">
                   Theralink is designed to support you in the moments between — with tools that are calm, structured, and built around therapy.
                 </p>
-                <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-6">
+                <div className="flex flex-col sm:flex-row items-center md:justify-start justify-center gap-3 mb-6">
                   <Button variant="hero" size="xl" asChild>
                     <Link to="/questionnaire">Get started with Theralink</Link>
                   </Button>
