@@ -223,10 +223,10 @@ function BenefitsSection({ title, subtitle, benefits }: {
 }) {
   return (
     <section className="py-16 md:py-20 px-4">
-      <div className="max-w-2xl mx-auto">
-        <h2 className="text-2xl md:text-3xl font-bold text-foreground text-center mb-4">{title}</h2>
-        <p className="text-muted-foreground text-center mb-10">{subtitle}</p>
-        <ul className="space-y-4 max-w-md mx-auto">
+      <div className="max-w-4xl mx-auto">
+        <h2 className="text-2xl md:text-3xl font-bold text-foreground text-center md:text-left mb-4">{title}</h2>
+        <p className="text-muted-foreground text-center md:text-left mb-10">{subtitle}</p>
+        <ul className="space-y-4 max-w-md md:mx-0 mx-auto">
           {benefits.map((b) => (
             <li key={b} className="flex items-start gap-3">
               <CheckCircle2 className="h-5 w-5 text-primary shrink-0 mt-0.5" />
