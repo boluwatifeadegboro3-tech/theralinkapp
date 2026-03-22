@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import theralinkLogo from '@/assets/theralink-logo.webp';
 
-const TOUR_KEY = 'theralink_tour_completed';
+const TOUR_KEY = 'theralink_tour_completed_at';
 const TOUR_PENDING_KEY = 'theralink_tour_pending';
 
 const STEPS = [
