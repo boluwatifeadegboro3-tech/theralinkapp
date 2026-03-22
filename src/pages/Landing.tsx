@@ -292,14 +292,14 @@ export default function Landing() {
 
         {/* ── HERO ── */}
         <section className="py-20 md:py-28 px-4">
-          <div className="max-w-2xl mx-auto text-center">
+          <div className="max-w-4xl mx-auto text-center md:text-left">
             <p className="text-sm font-medium text-primary uppercase tracking-widest mb-6">
               Theralink
             </p>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight mb-6 text-balance">
               Strengthen therapy between sessions
             </h1>
-            <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-xl mx-auto">
+            <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-xl md:mx-0 mx-auto">
               {audience === 'client'
                 ? 'Tools and reflections to support you between therapy sessions — so you arrive more prepared and get more from every visit.'
                 : audience === 'therapist'
@@ -309,13 +309,13 @@ export default function Landing() {
 
             {/* Audience toggle */}
             <div className="mb-8">
-              <p className="text-sm text-muted-foreground mb-3">Who are you?</p>
+              <p className="text-sm text-muted-foreground mb-3 md:text-left">Who are you?</p>
               <AudienceToggle audience={audience} onChange={setAudience} />
             </div>
 
             {/* CTAs */}
             {!audience && (
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-6">
+              <div className="flex flex-col sm:flex-row items-center md:justify-start justify-center gap-3 mb-6">
                 <Button variant="hero" size="xl" asChild>
                   <Link to="/questionnaire">Get started</Link>
                 </Button>
@@ -325,7 +325,7 @@ export default function Landing() {
               </div>
             )}
             {audience === 'therapist' && (
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-6">
+              <div className="flex flex-col sm:flex-row items-center md:justify-start justify-center gap-3 mb-6">
                 <Button variant="hero" size="xl" asChild>
                   <Link to="/questionnaire">Start using Theralink</Link>
                 </Button>
@@ -335,7 +335,7 @@ export default function Landing() {
               </div>
             )}
             {audience === 'client' && (
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-6">
+              <div className="flex flex-col sm:flex-row items-center md:justify-start justify-center gap-3 mb-6">
                 <Button variant="hero" size="xl" asChild>
                   <Link to="/questionnaire">Get started with Theralink</Link>
                 </Button>
