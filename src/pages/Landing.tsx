@@ -198,8 +198,8 @@ function HowItWorksSection({ title, steps }: {
 }) {
   return (
     <section id="how-it-works" className="py-16 md:py-20 px-4 bg-muted/40">
-      <div className="max-w-2xl mx-auto">
-        <h2 className="text-2xl md:text-3xl font-bold text-foreground text-center mb-12">{title}</h2>
+      <div className="max-w-4xl mx-auto">
+        <h2 className="text-2xl md:text-3xl font-bold text-foreground text-center md:text-left mb-12">{title}</h2>
         <div className="space-y-10">
           {steps.map((step) => (
             <div key={step.n} className="flex items-start gap-5">
