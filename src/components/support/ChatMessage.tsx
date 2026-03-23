@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { User, Sparkles, Copy, Check } from 'lucide-react';
+import { User, Copy, Check } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import ReactMarkdown from 'react-markdown';
 import type { Message } from '@/hooks/useSupportChat';
 import { ConversationInsightCard } from './ConversationInsightCard';
 import type { ConversationAnalysis } from '@/hooks/useSupportChat';
+import theralinkLogo from '@/assets/theralink-logo.webp';
 
 interface ChatMessageProps {
   message: Message;
@@ -46,7 +47,7 @@ export function ChatMessage({ message, analysis }: ChatMessageProps) {
           {isUser ? (
             <User className="w-3 h-3" />
           ) : (
-            <Sparkles className="w-3 h-3 text-primary" />
+            <img src={theralinkLogo} alt="Theralink" className="w-4 h-4 object-contain" />
           )}
         </div>
 
