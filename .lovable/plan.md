@@ -1,54 +1,36 @@
 
-## Two Changes — Dashboard left-aligned on PC + Revert Landing Page
+## Revert Landing Page to Centered Layout
 
----
+The previous change added `md:text-left` and `md:justify-start` classes throughout `Landing.tsx`. These need to be removed so the page is fully centered on all screen sizes, matching the original design.
 
-### Landing page revert
+### File: `src/pages/Landing.tsx`
 
-The landing page left-align changes need to be rolled back. Use the revert button in chat history — click the revert arrow on the message just before the landing page edits were applied.
+All `md:text-left` and `md:justify-start` instances need reverting:
 
----
+| Location | Current | Revert to |
+|---|---|---|
+| Hero container (line 295) | `text-center md:text-left` | `text-center` |
+| Hero subheadline (line 302) | `max-w-xl md:mx-0 mx-auto` | `max-w-xl mx-auto` |
+| "Who are you?" label (line 312) | `mb-3 md:text-left` | `mb-3` |
+| CTA button groups ×3 (lines 318, 328, 338) | `md:justify-start justify-center` | `justify-center` |
+| ProblemSection heading (line 155) | `text-center md:text-left` | `text-center` |
+| ProblemSection subtitle (line 156) | `text-center md:text-left` | `text-center` |
+| ProblemSection closing (line 165) | `text-center md:text-left` | `text-center` |
+| SolutionSection heading (line 178) | `text-center md:text-left` | `text-center` |
+| HowItWorksSection heading (line 202) | `text-center md:text-left` | `text-center` |
+| BenefitsSection heading (line 227) | `text-center md:text-left` | `text-center` |
+| BenefitsSection subtitle (line 228) | `text-center md:text-left` | `text-center` |
+| BenefitsSection list (line 229) | `max-w-md md:mx-0 mx-auto` | `max-w-md mx-auto` |
+| Therapist CTA container (line 376) | `text-center md:text-left` | `text-center` |
+| Therapist CTA buttons (line 383) | `md:justify-start justify-center` | `justify-center` |
+| Client CTA container (line 421) | `text-center md:text-left` | `text-center` |
+| Client CTA buttons (line 428) | `md:justify-start justify-center` | `justify-center` |
+| Trust section container (line 441) | `text-center md:text-left` | `text-center` |
+| Trust section list (line 445) | `max-w-md md:mx-0 mx-auto` | `max-w-md mx-auto` |
+| Social proof heading (line 459) | `text-center md:text-left` | `text-center` |
+| Default CTA container (line 476) | `text-center md:text-left` | `text-center` |
+| Default CTA buttons (line 483) | `md:justify-start justify-center` | `justify-center` |
 
-### Dashboard: left-aligned on PC (md+ screens)
+Also revert `max-w-4xl` back to `max-w-2xl` / `max-w-3xl` where appropriate (ProblemSection, SolutionSection, HowItWorksSection, BenefitsSection were all widened from their original values).
 
-The image shows the dashboard content sitting centered in a narrow column on a wide laptop screen. The fix is to remove the `mx-auto` centering on desktop so content anchors to the left side.
-
-**File:** `src/pages/Dashboard.tsx`
-
-**Hero arch section** (line 281):
-```tsx
-// Before
-<div className="w-full max-w-lg">
-
-// After
-<div className="w-full max-w-lg md:mx-0">
-```
-
-**Body container** (line 357):
-```tsx
-// Before
-<div className="container mx-auto max-w-lg px-5">
-
-// After
-<div className="container max-w-lg md:ml-0 md:mr-auto px-5 md:pl-8">
-```
-
-The `md:ml-0` removes the auto left margin on desktop, pinning content to the left edge with a comfortable `pl-8` inset. On mobile, the layout stays centered with `px-5`.
-
-The hero arch also needs `px-5 md:pl-8` to align with the body:
-```tsx
-// Before (line 278)
-className="relative w-full bg-gradient-to-br ... pt-8 pb-6 px-5 ..."
-
-// After
-className="relative w-full bg-gradient-to-br ... pt-8 pb-6 px-5 md:pl-8 ..."
-```
-
----
-
-### Files changed
-
-| File | Change |
-|---|---|
-| `src/pages/Dashboard.tsx` | Hero + body container left-aligned on md+ screens |
-| Landing page | Use revert button in chat history (below the landing page edit message) |
+Single file change: `src/pages/Landing.tsx`
