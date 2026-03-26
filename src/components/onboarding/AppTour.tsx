@@ -72,13 +72,8 @@ export function AppTour() {
   const [step, setStep] = useState(0);
 
   useEffect(() => {
-    const completedAt = localStorage.getItem(TOUR_KEY);
-    if (completedAt) {
-      const daysSince = (Date.now() - Number(completedAt)) / (1000 * 60 * 60 * 24);
-      if (daysSince < 30) return;
-    }
-
-    const timer = setTimeout(() => setVisible(true), 1200);
+    if (localStorage.getItem(TOUR_PENDING_KEY) !== 'true') return;
+    const timer = setTimeout(() => setVisible(true), 800);
     return () => clearTimeout(timer);
   }, []);
 

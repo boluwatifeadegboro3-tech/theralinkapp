@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -7,7 +7,7 @@ import {
   UserPlus, ShieldCheck, User, FileSignature, Send,
   Check, ArrowLeft, ArrowRight, Loader2,
   Upload, Paperclip, X, Eye, EyeOff,
-  GraduationCap, FileText, Sparkles,
+  GraduationCap, FileText, Sparkles, Plus,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
