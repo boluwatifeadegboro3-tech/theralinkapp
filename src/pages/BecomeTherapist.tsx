@@ -8,7 +8,6 @@ import {
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
-import { TherapistApplicationForm } from '@/components/therapist/TherapistApplicationForm';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
@@ -20,7 +19,6 @@ export default function BecomeTherapist() {
   const { toast } = useToast();
   const [existingApplication, setExistingApplication] = useState<any>(null);
   const [checkingApplication, setCheckingApplication] = useState(true);
-  const [showForm, setShowForm] = useState(false);
 
   useEffect(() => {
     const checkExistingApplication = async () => {
@@ -37,18 +35,7 @@ export default function BecomeTherapist() {
   }, [user, authLoading]);
 
   const handleStartApplication = () => {
-    if (!user) { navigate('/auth?redirect=/become-therapist'); return; }
-    setShowForm(true);
-  };
-
-  const handleApplicationSuccess = () => {
-    const pendingApp = { status: 'pending', submitted_at: new Date().toISOString() };
-    setExistingApplication(pendingApp);
-    setShowForm(false);
-    toast({
-      title: '✅ Application submitted!',
-      description: "We'll review your credentials and notify you within 2–3 business days.",
-    });
+    navigate('/therapist-signup');
   };
 
   const benefits = [
@@ -94,7 +81,7 @@ export default function BecomeTherapist() {
             {!user && (
               <Button variant="ghost" size="sm" onClick={() => navigate('/auth')}>Sign In</Button>
             )}
-            {user && !showForm && existingApplication?.status !== 'approved' && (
+            {user && existingApplication?.status !== 'approved' && (
               <Button variant="ghost" size="sm" onClick={() => navigate('/dashboard')}>Dashboard</Button>
             )}
           </div>
@@ -102,22 +89,7 @@ export default function BecomeTherapist() {
       </header>
 
       <main className="container mx-auto px-4 py-12 max-w-5xl">
-        {/* Application Form */}
-        {showForm && user && (
-          <div className="mb-8 max-w-2xl mx-auto">
-            <Button variant="ghost" onClick={() => setShowForm(false)} className="mb-4">
-              ← Back to Overview
-            </Button>
-            <TherapistApplicationForm
-              userId={user.id}
-              userEmail={user.email || ''}
-              onSuccess={handleApplicationSuccess}
-            />
-          </div>
-        )}
-
-        {!showForm && (
-          <>
+        <>
             {/* ─── Hero ─── */}
             <div className="text-center max-w-3xl mx-auto mb-16 space-y-6">
               <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-medium">
@@ -215,8 +187,8 @@ export default function BecomeTherapist() {
                             try {
                               const { error } = await supabase.from('therapist_applications').delete().eq('user_id', user!.id);
                               if (error) throw error;
-                              setExistingApplication(null);
-                              setShowForm(true);
+                               setExistingApplication(null);
+                              navigate('/therapist-signup');
                               toast({ title: 'Ready to reapply', description: 'You can now submit a new application.' });
                             } catch (err: any) {
                               toast({ title: 'Error', description: err.message || 'Could not delete previous application.', variant: 'destructive' });
@@ -324,7 +296,6 @@ export default function BecomeTherapist() {
               </section>
             )}
           </>
-        )}
       </main>
     </div>
   );

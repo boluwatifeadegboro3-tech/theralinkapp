@@ -39,6 +39,7 @@ const EnterpriseSetup = lazy(() => import("./pages/EnterpriseSetup"));
 const TherapistMarketplace = lazy(() => import("./pages/TherapistMarketplace"));
 const TherapistProfilePage = lazy(() => import("./pages/TherapistProfilePage"));
 const BecomeTherapist = lazy(() => import("./pages/BecomeTherapist"));
+const TherapistSignup = lazy(() => import("./pages/TherapistSignup"));
 const AppGuide = lazy(() => import("./pages/AppGuide"));
 const TherapeuticTools = lazy(() => import("./pages/TherapeuticTools"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
@@ -107,6 +108,7 @@ const router = createBrowserRouter(
         { path: "/therapists", element: <TherapistMarketplace /> },
         { path: "/therapists/:id", element: <TherapistProfilePage /> },
         { path: "/become-therapist", element: <BecomeTherapist /> },
+        { path: "/therapist-signup", element: <TherapistSignup /> },
         { path: "/enterprise", element: <Enterprise /> },
         { path: "/enterprise/setup", element: <EnterpriseSetup /> },
         { path: "/assessment/:type", element: <Assessment /> },
