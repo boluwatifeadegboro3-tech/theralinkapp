@@ -37,8 +37,7 @@ export default function BecomeTherapist() {
   }, [user, authLoading]);
 
   const handleStartApplication = () => {
-    if (!user) { navigate('/auth?redirect=/become-therapist'); return; }
-    setShowForm(true);
+    navigate('/therapist-signup');
   };
 
   const handleApplicationSuccess = () => {

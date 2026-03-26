@@ -108,6 +108,7 @@ const router = createBrowserRouter(
         { path: "/therapists", element: <TherapistMarketplace /> },
         { path: "/therapists/:id", element: <TherapistProfilePage /> },
         { path: "/become-therapist", element: <BecomeTherapist /> },
+        { path: "/therapist-signup", element: <TherapistSignup /> },
         { path: "/enterprise", element: <Enterprise /> },
         { path: "/enterprise/setup", element: <EnterpriseSetup /> },
         { path: "/assessment/:type", element: <Assessment /> },
