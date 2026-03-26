@@ -66,7 +66,7 @@ serve(async (req) => {
       const name = user.nickname || "there";
       const unsubscribeToken = await generateUnsubscribeToken(user.id);
       const unsubscribeUrl = `https://theralinkapp.lovable.app/unsubscribe?token=${encodeURIComponent(unsubscribeToken)}`;
-      
+
       try {
         const emailResponse = await fetch("https://api.resend.com/emails", {
           method: "POST",
@@ -77,43 +77,132 @@ serve(async (req) => {
           body: JSON.stringify({
             from: "Theralink <info@theralinkapp.me>",
             to: [user.email],
-            subject: `Hey ${name} — Theralink is here when you're ready`,
+            subject: `Hey ${name} — we've been thinking about you 🌿`,
             html: `
-              <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 520px; margin: 0 auto; padding: 32px 20px; color: #2d2d2d;">
-                <div style="text-align: center; margin-bottom: 24px;">
-                  <img src="https://theralinkapp.lovable.app/theralink-logo.webp" alt="Theralink" style="height: 48px; width: auto;" />
-                </div>
-                
-                <h2 style="font-size: 22px; font-weight: 600; margin-bottom: 16px; color: #1a1a1a;">
-                  Hey ${name},
-                </h2>
-                
-                <p style="font-size: 16px; line-height: 1.6; color: #444; margin-bottom: 16px;">
-                  Just checking in. Life gets busy, and sometimes we forget to pause and check in with ourselves — that's totally okay.
-                </p>
-                
-                <p style="font-size: 16px; line-height: 1.6; color: #444; margin-bottom: 16px;">
-                  Whenever you're ready, Theralink is here. Whether you need a quick mood check-in, someone to talk to, or just a moment of calm — we're not going anywhere.
-                </p>
-                
-                <div style="text-align: center; margin: 32px 0;">
-                  <a href="https://theralinkapp.lovable.app" 
-                     style="display: inline-block; background: #7c5cbf; color: white; padding: 14px 32px; border-radius: 12px; text-decoration: none; font-weight: 600; font-size: 16px;">
-                    Open Theralink
-                  </a>
-                </div>
-                
-                <p style="font-size: 14px; line-height: 1.6; color: #888; margin-top: 32px; text-align: center;">
-                  Take care of yourself. You deserve it.
-                </p>
-                
-                <hr style="border: none; border-top: 1px solid #eee; margin: 32px 0;" />
-                
-                <p style="font-size: 12px; color: #aaa; text-align: center;">
-                  You're receiving this because you signed up for Theralink.<br/>
-                  <a href="${unsubscribeUrl}" style="color: #aaa; text-decoration: underline;">Unsubscribe from reminder emails</a>
-                </p>
-              </div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>We miss you — Theralink</title>
+</head>
+<body style="margin:0;padding:0;background-color:#f4f0f9;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#f4f0f9;padding:40px 20px;">
+    <tr>
+      <td align="center">
+        <table width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;">
+
+          <!-- Logo header -->
+          <tr>
+            <td align="center" style="padding-bottom:24px;">
+              <img src="https://theralinkapp.lovable.app/theralink-logo.webp"
+                   alt="Theralink"
+                   style="height:48px;width:auto;display:block;" />
+            </td>
+          </tr>
+
+          <!-- Card -->
+          <tr>
+            <td style="background-color:#ffffff;border-radius:16px;padding:40px 36px;box-shadow:0 2px 12px rgba(124,92,191,0.08);">
+
+              <!-- Greeting -->
+              <table width="100%" cellpadding="0" cellspacing="0">
+                <tr>
+                  <td style="padding-bottom:20px;">
+                    <h1 style="margin:0;font-size:22px;font-weight:700;color:#1a1a2e;line-height:1.3;">
+                      Hey ${name}, we've been thinking about you 💜
+                    </h1>
+                  </td>
+                </tr>
+
+                <!-- Body copy -->
+                <tr>
+                  <td style="padding-bottom:16px;">
+                    <p style="margin:0;font-size:15px;line-height:1.7;color:#4a4a6a;">
+                      Life gets busy — and sometimes taking care of your mental wellbeing is the first thing that gets pushed aside. That's okay. You don't have to have it all figured out.
+                    </p>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding-bottom:28px;">
+                    <p style="margin:0;font-size:15px;line-height:1.7;color:#4a4a6a;">
+                      Whenever you're ready, Theralink is here — no pressure, no judgement. Even a small check-in can make a real difference.
+                    </p>
+                  </td>
+                </tr>
+
+                <!-- Feature highlights -->
+                <tr>
+                  <td style="padding-bottom:28px;">
+                    <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#f4f0f9;border-radius:12px;padding:20px 20px;">
+                      <tr>
+                        <td style="padding-bottom:12px;">
+                          <p style="margin:0;font-size:13px;font-weight:600;color:#7c5cbf;text-transform:uppercase;letter-spacing:0.5px;">Pick up where you left off</p>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style="padding-bottom:8px;">
+                          <p style="margin:0;font-size:14px;color:#4a4a6a;line-height:1.6;">
+                            🌡️ <strong>Mood check-in</strong> — track how you're feeling today
+                          </p>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style="padding-bottom:8px;">
+                          <p style="margin:0;font-size:14px;color:#4a4a6a;line-height:1.6;">
+                            💬 <strong>Thera chat</strong> — talk through what's on your mind
+                          </p>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <p style="margin:0;font-size:14px;color:#4a4a6a;line-height:1.6;">
+                            📚 <strong>Guided tracks</strong> — structured support at your own pace
+                          </p>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+
+                <!-- CTA button -->
+                <tr>
+                  <td align="center" style="padding-bottom:28px;">
+                    <a href="https://theralinkapp.lovable.app"
+                       style="display:inline-block;background-color:#7c5cbf;color:#ffffff;padding:14px 36px;border-radius:12px;text-decoration:none;font-weight:600;font-size:15px;letter-spacing:0.2px;">
+                      Come back to Theralink →
+                    </a>
+                  </td>
+                </tr>
+
+                <!-- Closing note -->
+                <tr>
+                  <td>
+                    <p style="margin:0;font-size:14px;line-height:1.7;color:#888;text-align:center;">
+                      You deserve to feel good. We'll be here whenever you need us. 🌿
+                    </p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td style="padding-top:24px;">
+              <p style="margin:0;font-size:12px;color:#aaa;text-align:center;line-height:1.6;">
+                You're receiving this because you signed up for Theralink.<br/>
+                <a href="${unsubscribeUrl}" style="color:#aaa;text-decoration:underline;">Unsubscribe from reminder emails</a>
+              </p>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
             `,
           }),
         });
@@ -123,7 +212,7 @@ serve(async (req) => {
             .from("profiles")
             .update({ last_reengagement_email: new Date().toISOString() })
             .eq("id", user.id);
-          
+
           sentCount++;
         } else {
           const errorText = await emailResponse.text();

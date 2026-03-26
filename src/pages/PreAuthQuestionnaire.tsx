@@ -17,20 +17,24 @@ export default function PreAuthQuestionnaire() {
   usePageMeta(PAGE_META.questionnaire);
   const navigate = useNavigate();
 
-  const handleQuestionnaireComplete = (responses: QuestionnaireResponses) => {
+  const handleQuestionnaireComplete = (
+    responses: QuestionnaireResponses,
+    isTherapistIntent: boolean,
+  ) => {
     localStorage.setItem(QUESTIONNAIRE_KEY, JSON.stringify(responses));
-    navigate('/auth?mode=signup');
-  };
 
-  const handleGetHelp = () => {
-    navigate('/get-help');
+    if (isTherapistIntent) {
+      // Route professional users to the therapist application flow
+      navigate('/become-therapist');
+    } else {
+      navigate('/auth?mode=signup');
+    }
   };
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <PreSignupQuestionnaire
         onComplete={handleQuestionnaireComplete}
-        onGetHelp={handleGetHelp}
       />
       <div className="pb-6 text-center">
         <button

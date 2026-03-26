@@ -5,7 +5,11 @@ import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { useAnalytics } from '@/hooks/useAnalytics';
-import { QUESTIONNAIRE_QUESTIONS } from '@/config/questionnaireConfig';
+import {
+  THERAPIST_QUESTIONS,
+  CLIENT_QUESTIONS,
+  THERAPIST_INTENTS,
+} from '@/config/questionnaireConfig';
 
 interface QuestionnaireResponses {
   intentReasons: string[];
@@ -16,8 +20,8 @@ interface QuestionnaireResponses {
 }
 
 interface PreSignupQuestionnaireProps {
-  onComplete: (responses: QuestionnaireResponses) => void;
-  onGetHelp: () => void;
+  onComplete: (responses: QuestionnaireResponses, isTherapistIntent: boolean) => void;
+  onGetHelp?: () => void;
 }
 
 export function PreSignupQuestionnaire({ onComplete }: PreSignupQuestionnaireProps) {
@@ -32,7 +36,22 @@ export function PreSignupQuestionnaire({ onComplete }: PreSignupQuestionnairePro
   });
   const { track } = useAnalytics();
 
-  const QUESTIONS = QUESTIONNAIRE_QUESTIONS;
+  // Determine question set based on intent selected in Q1
+  const selectedIntent = Array.isArray(responses.intentReasons)
+    ? responses.intentReasons[0]
+    : responses.intentReasons;
+
+  const isTherapistIntent = selectedIntent
+    ? THERAPIST_INTENTS.includes(selectedIntent as string)
+    : false;
+
+  const QUESTIONS = currentStep === 0
+    // Always show intent question as Q1 (same in both sets)
+    ? CLIENT_QUESTIONS
+    : isTherapistIntent
+      ? THERAPIST_QUESTIONS
+      : CLIENT_QUESTIONS;
+
   const currentQuestion = QUESTIONS[currentStep];
   const isLastQuestion = currentStep === QUESTIONS.length - 1;
   const progress = ((currentStep + 1) / QUESTIONS.length) * 100;
@@ -87,7 +106,7 @@ export function PreSignupQuestionnaire({ onComplete }: PreSignupQuestionnairePro
     });
     if (isLastQuestion) {
       track({ eventName: 'questionnaire_completed', eventData: { total_questions: QUESTIONS.length } });
-      onComplete(responses);
+      onComplete(responses, isTherapistIntent);
     } else {
       setCurrentStep(currentStep + 1);
     }
@@ -121,6 +140,13 @@ export function PreSignupQuestionnaire({ onComplete }: PreSignupQuestionnairePro
     return current !== '';
   };
 
+  // Label for the Continue button
+  const continueLabel = isLastQuestion
+    ? isTherapistIntent
+      ? 'Apply as a Therapist'
+      : 'Continue to Sign Up'
+    : 'Continue';
+
   return (
     <div className="min-h-screen bg-background flex flex-col">
       {/* Header */}
@@ -148,6 +174,22 @@ export function PreSignupQuestionnaire({ onComplete }: PreSignupQuestionnairePro
           {currentStep + 1} of {QUESTIONS.length}
         </p>
       </div>
+
+      {/* Therapist notice after Q1 */}
+      <AnimatePresence>
+        {currentStep > 0 && isTherapistIntent && (
+          <motion.div
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            className="mx-4 mb-2 px-4 py-2 rounded-lg bg-primary/10 border border-primary/20 text-center"
+          >
+            <p className="text-xs text-primary font-medium">
+              🌿 You're on the professional path — we'll set you up as a therapist
+            </p>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Question content */}
       <div className="flex-1 flex flex-col items-center justify-center px-4 pb-8">
@@ -241,7 +283,7 @@ export function PreSignupQuestionnaire({ onComplete }: PreSignupQuestionnairePro
             className="flex-1"
             disabled={!canProceed() && !currentQuestion.isOpenText}
           >
-            {isLastQuestion ? 'Continue to Sign Up' : 'Continue'}
+            {continueLabel}
             <ArrowRight className="h-4 w-4" />
           </Button>
         </div>
