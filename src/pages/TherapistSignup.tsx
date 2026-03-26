@@ -611,6 +611,45 @@ export default function TherapistSignup() {
                               </div>
                             );
                           })}
+                          {/* Custom specialties (added by user) */}
+                          {selectedSpecialties
+                            .filter(s => !SPECIALTIES.includes(s))
+                            .map(s => (
+                              <div key={s}
+                                className="flex items-center gap-2 p-2.5 rounded-md border cursor-pointer transition-colors border-primary bg-primary/10">
+                                <div className="w-4 h-4 shrink-0 rounded-sm border flex items-center justify-center bg-primary border-primary">
+                                  <Check className="w-3 h-3 text-primary-foreground" />
+                                </div>
+                                <span className="text-sm leading-tight flex-1">{s}</span>
+                                <button
+                                  type="button"
+                                  onClick={(e) => { e.stopPropagation(); toggleSpecialty(s); }}
+                                  className="text-muted-foreground hover:text-destructive ml-1 shrink-0"
+                                >
+                                  <X className="w-3 h-3" />
+                                </button>
+                              </div>
+                            ))}
+                        </div>
+                        {/* Add custom specialty */}
+                        <div className="flex gap-2 mt-3">
+                          <Input
+                            placeholder="Add a custom specialty…"
+                            value={customSpecialtyInput}
+                            onChange={e => setCustomSpecialtyInput(e.target.value)}
+                            onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); addCustomSpecialty(); } }}
+                            className="flex-1"
+                          />
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="sm"
+                            onClick={addCustomSpecialty}
+                            disabled={!customSpecialtyInput.trim()}
+                            className="shrink-0 gap-1"
+                          >
+                            <Plus className="w-4 h-4" /> Add
+                          </Button>
                         </div>
                         {aboutForm.formState.errors.specialties && <p className="text-sm text-destructive">{aboutForm.formState.errors.specialties.message}</p>}
                       </div>
