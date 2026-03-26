@@ -8,7 +8,6 @@ import {
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
-import { TherapistApplicationForm } from '@/components/therapist/TherapistApplicationForm';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
@@ -20,7 +19,6 @@ export default function BecomeTherapist() {
   const { toast } = useToast();
   const [existingApplication, setExistingApplication] = useState<any>(null);
   const [checkingApplication, setCheckingApplication] = useState(true);
-  const [showForm, setShowForm] = useState(false);
 
   useEffect(() => {
     const checkExistingApplication = async () => {
