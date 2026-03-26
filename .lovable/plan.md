@@ -1,77 +1,80 @@
 
-## Three-Part Plan
+## Therapist Signup: Full 5-Step Guided Flow
 
-### What the user wants:
-1. **Dynamic questionnaire** — "What brings you here?" questions differ based on who the user is (therapist vs client), and selecting "I'm a therapist" routes to the therapist application flow instead of normal signup.
-2. **Welcome email** — Already implemented (send-welcome-email edge function exists, triggered in Auth.tsx). This is done.
-3. **Updated re-engagement reminder email** — Improve the HTML/copy of `supabase/functions/send-reengagement-email/index.ts` to match the Theralink brand style.
+### What the user wants
+When someone selects "I'm a therapist" in the questionnaire, they should go through a **complete guided journey** in this exact order:
 
----
+1. **Create Account** — email/password signup (inline, no redirect to the generic Auth page)
+2. **Safety** — acknowledge platform limitations and clinical responsibility
+3. **About You** — professional details (existing TherapistApplicationForm fields)
+4. **Agreement** — therapist-specific terms (platform rules, ethical practice, rate transparency)
+5. **Submit** — final review and submit for approval
 
-## Part 1 — Dynamic Questionnaire by User Type
-
-### Current flow
-All users see the same 4 questions regardless of their answer to Q1 (intent). A therapist sees client-focused goal options like "Personal mental wellness support" which don't apply to them.
+### Current flow (the problem)
+- Questionnaire → `/become-therapist` → landing page with a button → `TherapistApplicationForm`
+- The user must already be logged in; there's no account creation step built into the therapist path
+- No safety or agreement steps exist
 
 ### New flow
-After Q1 (intent), branch:
 
-**Therapist / Clinician / Coach / Organisation path** → show therapist-specific questions:
-- Q2: "What are you hoping Theralink helps with?" → therapist-specific options (session prep, client engagement, group work, etc.)
-- Q3: "How do you primarily work?" → practice type options
-- Q4: "Anything you'd like us to know?" → open text
+```
+/questionnaire → selects therapist intent
+      ↓
+/become-therapist  (landing page, unchanged — overview, benefits, how it works)
+      ↓  "Start Your Application" button
+/therapist-signup  (NEW page — 5-step wizard)
+  Step 1: Create Account  (email + password fields, calls supabase signUp)
+  Step 2: Safety          (5 checkboxes, therapist-specific)
+  Step 3: About You       (existing TherapistApplicationForm fields, steps 1–5)
+  Step 4: Agreement       (therapist platform terms, 4 checkboxes)
+  Step 5: Submit          (summary + submit button → inserts therapist_applications row)
+```
 
-**Client / Exploring path** → show client-specific questions:
-- Q2: "What brings you to Theralink?" → client-specific options (anxiety, depression, stress, relationships, etc.)
-- Q3: "What kind of support are you looking for?" → individual therapy, self-guided tools, peer support, etc.
-- Q4: "Anything you'd like us to know?" → open text
+If the user is **already logged in** when they hit `/become-therapist`, Step 1 (Create Account) is skipped automatically and they start at Step 2.
 
-**When "I'm a therapist or clinician" is selected AND the user clicks Continue** → after saving responses to localStorage, redirect to `/become-therapist` instead of `/auth?mode=signup`.
+### Files to create / change
 
-### Files to change:
 | File | Change |
 |---|---|
-| `src/config/questionnaireConfig.ts` | Add `CLIENT_QUESTIONS` array and `THERAPIST_QUESTIONS` array. Keep existing `QUESTIONNAIRE_QUESTIONS` as default. Add therapist intent values constant. |
-| `src/components/onboarding/PreSignupQuestionnaire.tsx` | Detect selected intent after Q1. Use appropriate question set for subsequent steps. On "therapist/clinician" selection → redirect to `/become-therapist` after Q1. |
-| `src/pages/PreAuthQuestionnaire.tsx` | Update `handleQuestionnaireComplete` to check intent and redirect therapists to `/become-therapist`. |
+| `src/pages/TherapistSignup.tsx` | **New page** — the 5-step wizard |
+| `src/components/therapist/TherapistApplicationForm.tsx` | Extract form fields into a reusable `TherapistAboutYouFields` component so they can be embedded in Step 3 |
+| `src/pages/BecomeTherapist.tsx` | Update "Start Your Application" button to navigate to `/therapist-signup` |
+| `src/App.tsx` | Add `/therapist-signup` route |
 
-### Therapist redirect logic
-When the user selects `therapist` or `counsellor` on Q1 and clicks Continue, the flow should:
-1. Save the partial responses to localStorage
-2. Navigate to `/become-therapist` (the existing therapist application page)
+### Step details
 
-This is cleaner than duplicating a signup form — `/become-therapist` already handles the full therapist application. The navigation happens in `PreAuthQuestionnaire.tsx`.
+**Step 1 — Create Account**
+- Email + password + confirm password fields
+- "Already have an account? Sign in" link
+- Calls `supabase.auth.signUp()` on Next; stores session
+- If user already authenticated → skip to Step 2 automatically
 
----
+**Step 2 — Safety**
+Checkbox list (all required to proceed):
+- I understand Theralink is a support tool, not a crisis service
+- I accept clinical responsibility for clients I work with on this platform
+- I will not use the platform with high-risk clients without additional in-person support
+- I agree to maintain client confidentiality in line with my professional obligations
+- I acknowledge that Theralink may audit platform activity for safety compliance
 
-## Part 2 — Welcome Email
+**Step 3 — About You**
+Reuse the 5 existing form steps from `TherapistApplicationForm` (Personal Info, License, Education, Profile, Documents) — rendered inline inside the wizard.
 
-Already implemented — `supabase/functions/send-welcome-email/index.ts` exists and is invoked in `Auth.tsx` after signup. No changes needed.
+**Step 4 — Agreement**
+Checkbox list (all required to proceed):
+- I confirm all credentials and information provided are accurate and can be verified
+- I agree to the Theralink Therapist Terms of Service
+- I understand my profile will only be visible to clients after approval
+- I agree to respond to client messages within 48 hours
 
----
+**Step 5 — Submit**
+- Summary card: name, license, email
+- "Submit Application" button → inserts row in `therapist_applications`
+- On success: shows confirmation card (same as existing pending state on `/become-therapist`)
+- Also invokes a therapist-specific welcome email (reuse `send-welcome-email` with a `role: 'therapist'` flag)
 
-## Part 3 — Updated Re-engagement Reminder Email
+### Account creation + application linking
+After `signUp()` succeeds in Step 1, the `userId` is held in state for the rest of the wizard. The `therapist_applications.user_id` is set from this value at submit time — same as the existing form.
 
-### Current issues with `send-reengagement-email/index.ts`:
-- Plain/simple HTML, inconsistent with the styled welcome email
-- No branded header structure
-- No feature highlights
-- Misses the warm Theralink brand tone
-
-### Updated email will match the welcome email's HTML structure:
-- Same purple header (`#7c5cbf`) with Theralink branding
-- Warm, personal re-engagement copy
-- Feature reminder section (mood check-ins, Thera chat, guided tracks)
-- CTA button: "Come back to Theralink →"
-- Unsubscribe link retained at the bottom
-
----
-
-## Summary of file changes
-
-| File | What changes |
-|---|---|
-| `src/config/questionnaireConfig.ts` | Add `THERAPIST_QUESTIONS`, `CLIENT_QUESTIONS`, and `THERAPIST_INTENTS` constant |
-| `src/components/onboarding/PreSignupQuestionnaire.tsx` | Branch question set by detected intent; pass intent detection up |
-| `src/pages/PreAuthQuestionnaire.tsx` | Route therapist intents to `/become-therapist` |
-| `supabase/functions/send-reengagement-email/index.ts` | Rebrand the HTML email to match the welcome email style |
+### No database changes needed
+The existing `therapist_applications` table already has all required columns. The new flow just collects the data across more structured steps and adds the safety/agreement checkboxes (stored as boolean flags in state only — no new columns required unless tracking consent is needed).
