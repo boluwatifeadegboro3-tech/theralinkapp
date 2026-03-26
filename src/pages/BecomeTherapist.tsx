@@ -38,14 +38,8 @@ export default function BecomeTherapist() {
     navigate('/therapist-signup');
   };
 
-  const handleApplicationSuccess = () => {
-    const pendingApp = { status: 'pending', submitted_at: new Date().toISOString() };
-    setExistingApplication(pendingApp);
-    setShowForm(false);
-    toast({
-      title: '✅ Application submitted!',
-      description: "We'll review your credentials and notify you within 2–3 business days.",
-    });
+  const handleStartApplication = () => {
+    navigate('/therapist-signup');
   };
 
   const benefits = [
