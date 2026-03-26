@@ -85,7 +85,7 @@ export default function BecomeTherapist() {
             {!user && (
               <Button variant="ghost" size="sm" onClick={() => navigate('/auth')}>Sign In</Button>
             )}
-            {user && !showForm && existingApplication?.status !== 'approved' && (
+            {user && existingApplication?.status !== 'approved' && (
               <Button variant="ghost" size="sm" onClick={() => navigate('/dashboard')}>Dashboard</Button>
             )}
           </div>
