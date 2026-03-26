@@ -296,7 +296,6 @@ export default function BecomeTherapist() {
               </section>
             )}
           </>
-        )}
       </main>
     </div>
   );
