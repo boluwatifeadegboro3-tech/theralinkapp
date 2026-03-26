@@ -1,80 +1,70 @@
 
-## Therapist Signup: Full 5-Step Guided Flow
+## Three Fixes
 
-### What the user wants
-When someone selects "I'm a therapist" in the questionnaire, they should go through a **complete guided journey** in this exact order:
+### 1. Therapist Signup — Customisable Specialties
 
-1. **Create Account** — email/password signup (inline, no redirect to the generic Auth page)
-2. **Safety** — acknowledge platform limitations and clinical responsibility
-3. **About You** — professional details (existing TherapistApplicationForm fields)
-4. **Agreement** — therapist-specific terms (platform rules, ethical practice, rate transparency)
-5. **Submit** — final review and submit for approval
+**Problem**: Specialties are a fixed grid of 18 chips. Therapists cannot add their own.
 
-### Current flow (the problem)
-- Questionnaire → `/become-therapist` → landing page with a button → `TherapistApplicationForm`
-- The user must already be logged in; there's no account creation step built into the therapist path
-- No safety or agreement steps exist
+**Fix in `src/pages/TherapistSignup.tsx`** — Sub-step 3 (Education & Specialties):
+- Keep the existing chip grid as predefined suggestions
+- Add an "Add custom specialty" input below the grid: a text input + "Add" button
+- Custom entries are stored alongside selected SPECIALTIES in the `selectedSpecialties` state array
+- Custom chips render in the same grid style with a small × to remove them
+- No schema change needed — `specialties` is already a `string[]` field
 
-### New flow
+### 2. AppTour — Don't Show Again After First Dismissal
 
+**Problem**: The AppTour fires automatically after 1.2s for any user who hasn't seen it in 30 days. The GettingStartedChecklist also shows a "Welcome to Theralink / Explore Features" modal. Together they produce two consecutive welcome modals.
+
+**Root cause in `src/components/onboarding/AppTour.tsx`**:
+The `useEffect` fires the tour whenever `TOUR_KEY` is absent or older than 30 days — regardless of whether the user actively requested the tour. `TOUR_PENDING_KEY` is set by GettingStartedChecklist when "Explore Features" is clicked, but AppTour ignores it.
+
+**Fix**: Change the AppTour trigger to **only** fire when `TOUR_PENDING_KEY === 'true'`. Remove the automatic 30-day re-fire logic entirely. The tour will only play when explicitly requested.
+
+```ts
+// Before (auto-fires)
+useEffect(() => {
+  const completedAt = localStorage.getItem(TOUR_KEY);
+  if (completedAt) {
+    const daysSince = (Date.now() - Number(completedAt)) / (1000 * 60 * 60 * 24);
+    if (daysSince < 30) return;
+  }
+  const timer = setTimeout(() => setVisible(true), 1200);
+  ...
+}, []);
+
+// After (only fires on explicit request)
+useEffect(() => {
+  if (localStorage.getItem(TOUR_PENDING_KEY) !== 'true') return;
+  const timer = setTimeout(() => setVisible(true), 800);
+  return () => clearTimeout(timer);
+}, []);
 ```
-/questionnaire → selects therapist intent
-      ↓
-/become-therapist  (landing page, unchanged — overview, benefits, how it works)
-      ↓  "Start Your Application" button
-/therapist-signup  (NEW page — 5-step wizard)
-  Step 1: Create Account  (email + password fields, calls supabase signUp)
-  Step 2: Safety          (5 checkboxes, therapist-specific)
-  Step 3: About You       (existing TherapistApplicationForm fields, steps 1–5)
-  Step 4: Agreement       (therapist platform terms, 4 checkboxes)
-  Step 5: Submit          (summary + submit button → inserts therapist_applications row)
-```
 
-If the user is **already logged in** when they hit `/become-therapist`, Step 1 (Create Account) is skipped automatically and they start at Step 2.
+### 3. Terms of Service — Professional Redesign + Correct Emails
 
-### Files to create / change
+**Problem**: 
+- Layout uses `whitespace-pre-line` plain text blocks — not formatted; looks like a draft document
+- Email addresses (`legal@theralinkapp.com`, `privacy@theralinkapp.com`) use `.com` domain, but the official domain is `info@theralinkapp.me`
+- Bullet points are plain `•` characters inline in paragraph text
+
+**Fix in `src/pages/Terms.tsx`**:
+
+- Replace `.com` emails with `.me` equivalents:
+  - `legal@theralinkapp.me`
+  - `privacy@theralinkapp.me`
+- Reformat section content: convert `•` bullet lists into proper `<ul>/<li>` elements with styled list items (left border accent, indented)
+- Add a subtle table-of-contents navigation block at the top of the page (anchor links to each section heading)
+- Add a last-updated badge and effective date in a cleaner metadata row
+- Replace the plain `<p className="whitespace-pre-line">` block with structured sub-components: intro paragraph + bullet list (separately rendered)
+- Widen max-width slightly to `max-w-4xl` for better readability on desktop
+- Section cards: add a thin left border accent in `border-primary/30` for a legal document feel
+- Add a "7. Governing Law" section: "These Terms are governed by the laws of England and Wales. Any disputes shall be subject to the exclusive jurisdiction of the courts of England and Wales."
+
+### Files Changed
 
 | File | Change |
 |---|---|
-| `src/pages/TherapistSignup.tsx` | **New page** — the 5-step wizard |
-| `src/components/therapist/TherapistApplicationForm.tsx` | Extract form fields into a reusable `TherapistAboutYouFields` component so they can be embedded in Step 3 |
-| `src/pages/BecomeTherapist.tsx` | Update "Start Your Application" button to navigate to `/therapist-signup` |
-| `src/App.tsx` | Add `/therapist-signup` route |
-
-### Step details
-
-**Step 1 — Create Account**
-- Email + password + confirm password fields
-- "Already have an account? Sign in" link
-- Calls `supabase.auth.signUp()` on Next; stores session
-- If user already authenticated → skip to Step 2 automatically
-
-**Step 2 — Safety**
-Checkbox list (all required to proceed):
-- I understand Theralink is a support tool, not a crisis service
-- I accept clinical responsibility for clients I work with on this platform
-- I will not use the platform with high-risk clients without additional in-person support
-- I agree to maintain client confidentiality in line with my professional obligations
-- I acknowledge that Theralink may audit platform activity for safety compliance
-
-**Step 3 — About You**
-Reuse the 5 existing form steps from `TherapistApplicationForm` (Personal Info, License, Education, Profile, Documents) — rendered inline inside the wizard.
-
-**Step 4 — Agreement**
-Checkbox list (all required to proceed):
-- I confirm all credentials and information provided are accurate and can be verified
-- I agree to the Theralink Therapist Terms of Service
-- I understand my profile will only be visible to clients after approval
-- I agree to respond to client messages within 48 hours
-
-**Step 5 — Submit**
-- Summary card: name, license, email
-- "Submit Application" button → inserts row in `therapist_applications`
-- On success: shows confirmation card (same as existing pending state on `/become-therapist`)
-- Also invokes a therapist-specific welcome email (reuse `send-welcome-email` with a `role: 'therapist'` flag)
-
-### Account creation + application linking
-After `signUp()` succeeds in Step 1, the `userId` is held in state for the rest of the wizard. The `therapist_applications.user_id` is set from this value at submit time — same as the existing form.
-
-### No database changes needed
-The existing `therapist_applications` table already has all required columns. The new flow just collects the data across more structured steps and adds the safety/agreement checkboxes (stored as boolean flags in state only — no new columns required unless tracking consent is needed).
+| `src/pages/TherapistSignup.tsx` | Add custom specialty input + "Add" button below the specialty chip grid |
+| `src/components/onboarding/AppTour.tsx` | Only show when `TOUR_PENDING_KEY` is set; remove 30-day auto-refire |
+| `src/pages/Terms.tsx` | Structured bullet rendering, correct `.me` emails, ToC, governing law section |
