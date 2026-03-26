@@ -202,8 +202,8 @@ export default function BecomeTherapist() {
                             try {
                               const { error } = await supabase.from('therapist_applications').delete().eq('user_id', user!.id);
                               if (error) throw error;
-                              setExistingApplication(null);
-                              setShowForm(true);
+                               setExistingApplication(null);
+                              navigate('/therapist-signup');
                               toast({ title: 'Ready to reapply', description: 'You can now submit a new application.' });
                             } catch (err: any) {
                               toast({ title: 'Error', description: err.message || 'Could not delete previous application.', variant: 'destructive' });
