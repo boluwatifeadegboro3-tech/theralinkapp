@@ -1,29 +1,36 @@
 
-## Replace AI Chat Avatar with Theralink Logo
+## Send Welcome Email on Signup
 
-### The issue
-In `src/components/support/ChatMessage.tsx`, the AI (Thera) message avatar uses a `Sparkles` lucide icon. Every other place in the app that shows a "logo" already uses either the `TheralinkLogo` component or the raw `theralink-logo.webp` image. The chat avatar is the one outlier.
+### What
+Create a branded "Welcome to Theralink" email that fires immediately when a new user signs up. It will follow the exact same Resend-based pattern used by the other email functions in this project.
 
-### Change — `src/components/ChatMessage.tsx`
+### How
 
-Replace the `Sparkles` icon in the AI avatar with the Theralink logo image:
+**1. New Edge Function: `supabase/functions/send-welcome-email/index.ts`**
+- Uses Resend via `RESEND_API_KEY` (already configured)
+- Sends from `Theralink <info@theralinkapp.me>` (matches existing emails)
+- Accepts `{ email, nickname }` in the request body
+- Branded HTML email with the Theralink logo, warm welcome message, and a CTA button linking to the app
+- Auth handled via the Authorization header (same pattern as other functions)
 
-```tsx
-// Before (line 49)
-<Sparkles className="w-3 h-3 text-primary" />
-
-// After
-<img src={theralinkLogo} alt="Theralink" className="w-4 h-4 object-contain" />
+**2. Trigger in `src/pages/Auth.tsx` (around line 208)**
+After `track({ eventName: 'signup_completed' })` and before `navigate('/onboarding')`, invoke the welcome email as fire-and-forget:
+```ts
+supabase.functions.invoke('send-welcome-email', {
+  body: { email, nickname: null }
+}).catch(() => {});
 ```
 
-Also add the logo import at the top:
-```tsx
-import theralinkLogo from '@/assets/theralink-logo.webp';
-```
+### Email Content
+- Subject: `Welcome to Theralink 🌿`
+- Theralink logo at top
+- Warm greeting: "You've taken the first step"
+- Brief description of what Theralink offers
+- CTA button: "Start your journey →" → `https://theralinkapp.lovable.app`
+- Matches the purple brand colour (`#7c5cbf`) used in the re-engagement email
 
-And remove `Sparkles` from the lucide import since it's no longer used.
-
-### Files changed
+### Files Changed
 | File | Change |
 |---|---|
-| `src/components/support/ChatMessage.tsx` | Swap `Sparkles` icon → Theralink logo image in AI avatar |
+| `supabase/functions/send-welcome-email/index.ts` | New edge function |
+| `src/pages/Auth.tsx` | Invoke welcome email after successful signup |
