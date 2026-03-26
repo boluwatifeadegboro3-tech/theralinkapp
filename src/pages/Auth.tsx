@@ -207,6 +207,9 @@ export default function Auth() {
         } else {
           track({ eventName: 'signup_completed' });
           if (data?.user?.id) await syncQuestionnaireToProfile(data.user.id);
+          supabase.functions.invoke('send-welcome-email', {
+            body: { email, nickname: null },
+          }).catch(() => {});
           toast({ title: t('signup.title'), description: t('signup.subtitle') });
           const redirectParam = searchParams.get('redirect');
           if (redirectParam && redirectParam.startsWith('/') && !redirectParam.startsWith('//')) {
