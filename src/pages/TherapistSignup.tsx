@@ -178,6 +178,13 @@ export default function TherapistSignup() {
     aboutForm.setValue('specialties', cur.includes(s) ? cur.filter(x => x !== s) : [...cur, s]);
   };
 
+  const addCustomSpecialty = () => {
+    const trimmed = customSpecialtyInput.trim();
+    if (!trimmed || selectedSpecialties.includes(trimmed)) return;
+    aboutForm.setValue('specialties', [...selectedSpecialties, trimmed]);
+    setCustomSpecialtyInput('');
+  };
+
   // ── Step 1: Create Account ─────────────────────────────────────────────────
 
   const handleCreateAccount = accountForm.handleSubmit(async (data) => {
