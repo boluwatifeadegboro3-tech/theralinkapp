@@ -152,6 +152,7 @@ export default function TherapistSignup() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
   const [aboutSubStep, setAboutSubStep] = useState(1); // 1=PersonalInfo, 2=License, 3=Education, 4=Profile, 5=Documents
+  const [customSpecialtyInput, setCustomSpecialtyInput] = useState('');
 
   // If user is already logged in, skip step 1
   useEffect(() => {
