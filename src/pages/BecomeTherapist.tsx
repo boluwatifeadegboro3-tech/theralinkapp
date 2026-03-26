@@ -38,10 +38,6 @@ export default function BecomeTherapist() {
     navigate('/therapist-signup');
   };
 
-  const handleStartApplication = () => {
-    navigate('/therapist-signup');
-  };
-
   const benefits = [
     { icon: Users, title: 'Reach More Clients', description: 'Connect with people actively seeking mental health support.' },
     { icon: Briefcase, title: 'Flexible Practice', description: 'Work on your own schedule with remote session options.' },
