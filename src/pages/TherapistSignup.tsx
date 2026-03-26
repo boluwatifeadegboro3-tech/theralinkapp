@@ -1,0 +1,801 @@
+import { useState, useEffect } from 'react';
+import { useNavigate, Link } from 'react-router-dom';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { z } from 'zod';
+import {
+  UserPlus, ShieldCheck, User, FileSignature, Send,
+  Check, ArrowLeft, ArrowRight, Loader2,
+  Upload, Paperclip, X, Eye, EyeOff,
+  GraduationCap, FileText, Sparkles,
+} from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { Label } from '@/components/ui/label';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import {
+  Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
+} from '@/components/ui/select';
+import { Checkbox } from '@/components/ui/checkbox';
+import { TheralinkLogo } from '@/components/TheralinkLogo';
+import { supabase } from '@/integrations/supabase/client';
+import { useToast } from '@/hooks/use-toast';
+import { useAuth } from '@/lib/auth';
+import { CURRENCY_OPTIONS } from '@/lib/currencyUtils';
+
+// ─── Constants ────────────────────────────────────────────────────────────────
+
+const LICENSE_TYPES = [
+  'LMFT - Licensed Marriage and Family Therapist',
+  'LCSW - Licensed Clinical Social Worker',
+  'LPC - Licensed Professional Counselor',
+  'LPCC - Licensed Professional Clinical Counselor',
+  'PhD - Doctor of Philosophy in Psychology',
+  'PsyD - Doctor of Psychology',
+  'MD - Medical Doctor (Psychiatrist)',
+  'LMHC - Licensed Mental Health Counselor',
+  'Other',
+];
+
+const SPECIALTIES = [
+  'Anxiety', 'Depression', 'Trauma & PTSD', 'Relationship Issues',
+  'Family Therapy', 'Grief & Loss', 'Addiction & Recovery', 'Eating Disorders',
+  'OCD', 'Stress Management', 'Self-Esteem', 'Life Transitions',
+  'LGBTQ+ Issues', 'Anger Management', 'Career Counseling', 'Couples Therapy',
+  'Child & Adolescent', 'Burnout',
+];
+
+const SAFETY_ITEMS = [
+  'I understand Theralink is a support tool, not a crisis service',
+  'I accept clinical responsibility for clients I work with on this platform',
+  'I will not use the platform with high-risk clients without additional in-person support',
+  'I agree to maintain client confidentiality in line with my professional obligations',
+  'I acknowledge that Theralink may audit platform activity for safety compliance',
+];
+
+const AGREEMENT_ITEMS = [
+  'I confirm all credentials and information provided are accurate and can be verified',
+  'I agree to the Theralink Therapist Terms of Service',
+  'I understand my profile will only be visible to clients after approval',
+  'I agree to respond to client messages within 48 hours',
+];
+
+// ─── Schemas ──────────────────────────────────────────────────────────────────
+
+const accountSchema = z.object({
+  email: z.string().email('Enter a valid email'),
+  password: z.string().min(8, 'Password must be at least 8 characters'),
+  confirmPassword: z.string(),
+}).refine(d => d.password === d.confirmPassword, {
+  message: "Passwords don't match",
+  path: ['confirmPassword'],
+});
+
+const aboutSchema = z.object({
+  fullName: z.string().min(2, 'Full name is required').max(100),
+  phone: z.string().optional(),
+  professionalTitle: z.string().min(2, 'Professional title is required').max(100),
+  website: z.string().url('Enter a valid URL').optional().or(z.literal('')),
+  licenseType: z.string().min(1, 'License type is required'),
+  licenseNumber: z.string().min(1, 'License number is required'),
+  licenseState: z.string().min(1, 'State/Region is required'),
+  licenseExpiry: z.string().optional(),
+  yearsExperience: z.coerce.number().min(0).max(60),
+  degree: z.string().optional(),
+  institution: z.string().optional(),
+  graduationYear: z.coerce.number().min(1950).max(new Date().getFullYear()).optional().or(z.literal('')),
+  specialties: z.array(z.string()).min(1, 'Select at least one specialty'),
+  bio: z.string().min(50, 'Bio must be at least 50 characters').max(500, 'Max 500 characters'),
+  hourlyRate: z.coerce.number().min(0).optional().or(z.literal('')),
+});
+
+type AccountFormData = z.infer<typeof accountSchema>;
+type AboutFormData = z.infer<typeof aboutSchema>;
+
+// ─── Wizard steps ─────────────────────────────────────────────────────────────
+
+const WIZARD_STEPS = [
+  { id: 1, label: 'Account',   icon: UserPlus },
+  { id: 2, label: 'Safety',    icon: ShieldCheck },
+  { id: 3, label: 'About You', icon: User },
+  { id: 4, label: 'Agreement', icon: FileSignature },
+  { id: 5, label: 'Submit',    icon: Send },
+];
+
+// ─── Helper: step indicator ────────────────────────────────────────────────────
+
+function StepBar({ current }: { current: number }) {
+  return (
+    <div className="flex items-center justify-center gap-1 mb-8">
+      {WIZARD_STEPS.map((s, i) => (
+        <div key={s.id} className="flex items-center">
+          <div className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-all ${
+            current === s.id
+              ? 'bg-primary text-primary-foreground'
+              : current > s.id
+              ? 'bg-primary/20 text-primary'
+              : 'bg-muted text-muted-foreground'
+          }`}>
+            {current > s.id
+              ? <Check className="h-3 w-3" />
+              : <s.icon className="h-3 w-3" />}
+            <span className="hidden sm:inline">{s.label}</span>
+          </div>
+          {i < WIZARD_STEPS.length - 1 && (
+            <div className={`w-4 sm:w-6 h-0.5 ${current > s.id ? 'bg-primary' : 'bg-border'}`} />
+          )}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// ─── Main component ───────────────────────────────────────────────────────────
+
+export default function TherapistSignup() {
+  const navigate = useNavigate();
+  const { toast } = useToast();
+  const { user, loading: authLoading } = useAuth();
+
+  // Wizard state
+  const [step, setStep] = useState(1);
+  const [userId, setUserId] = useState<string | null>(null);
+  const [userEmail, setUserEmail] = useState('');
+  const [safetyChecked, setSafetyChecked] = useState<boolean[]>(Array(SAFETY_ITEMS.length).fill(false));
+  const [agreementChecked, setAgreementChecked] = useState<boolean[]>(Array(AGREEMENT_ITEMS.length).fill(false));
+  const [selectedCurrency, setSelectedCurrency] = useState('GBP');
+  const [uploadedFiles, setUploadedFiles] = useState<{ name: string; path: string; size: number }[]>([]);
+  const [isUploading, setIsUploading] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirm, setShowConfirm] = useState(false);
+  const [aboutSubStep, setAboutSubStep] = useState(1); // 1=PersonalInfo, 2=License, 3=Education, 4=Profile, 5=Documents
+
+  // If user is already logged in, skip step 1
+  useEffect(() => {
+    if (!authLoading && user) {
+      setUserId(user.id);
+      setUserEmail(user.email || '');
+      setStep(2);
+    }
+  }, [user, authLoading]);
+
+  // ── Forms ──────────────────────────────────────────────────────────────────
+
+  const accountForm = useForm<AccountFormData>({ resolver: zodResolver(accountSchema) });
+  const aboutForm = useForm<AboutFormData>({
+    resolver: zodResolver(aboutSchema),
+    defaultValues: { specialties: [], yearsExperience: 0 },
+  });
+
+  const selectedSpecialties = aboutForm.watch('specialties') || [];
+
+  const toggleSpecialty = (s: string) => {
+    const cur = selectedSpecialties;
+    aboutForm.setValue('specialties', cur.includes(s) ? cur.filter(x => x !== s) : [...cur, s]);
+  };
+
+  // ── Step 1: Create Account ─────────────────────────────────────────────────
+
+  const handleCreateAccount = accountForm.handleSubmit(async (data) => {
+    try {
+      const { data: signUpData, error } = await supabase.auth.signUp({
+        email: data.email,
+        password: data.password,
+        options: { emailRedirectTo: window.location.origin },
+      });
+      if (error) throw error;
+      const uid = signUpData.user?.id;
+      if (!uid) throw new Error('Sign up succeeded but no user ID returned.');
+      setUserId(uid);
+      setUserEmail(data.email);
+      setStep(2);
+    } catch (err: any) {
+      toast({ title: 'Sign up failed', description: err.message, variant: 'destructive' });
+    }
+  });
+
+  // ── Step 2: Safety ─────────────────────────────────────────────────────────
+
+  const allSafetyChecked = safetyChecked.every(Boolean);
+
+  // ── Step 3: About You (sub-steps) ──────────────────────────────────────────
+
+  const ABOUT_SUBSTEP_FIELDS: Record<number, (keyof AboutFormData)[]> = {
+    1: ['fullName', 'professionalTitle'],
+    2: ['licenseType', 'licenseNumber', 'licenseState', 'yearsExperience'],
+    3: ['specialties'],
+    4: ['bio'],
+    5: [],
+  };
+
+  const handleAboutNext = async () => {
+    const fields = ABOUT_SUBSTEP_FIELDS[aboutSubStep];
+    const valid = fields.length ? await aboutForm.trigger(fields) : true;
+    if (!valid) return;
+    if (aboutSubStep < 5) { setAboutSubStep(s => s + 1); return; }
+    setStep(4);
+  };
+
+  const handleAboutBack = () => {
+    if (aboutSubStep > 1) { setAboutSubStep(s => s - 1); return; }
+    setStep(2);
+  };
+
+  // File upload helpers
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (!userId) return;
+    const files = e.target.files;
+    if (!files?.length) return;
+    const MAX = 5 * 1024 * 1024;
+    const ALLOWED = ['application/pdf', 'image/jpeg', 'image/png'];
+    for (const file of Array.from(files)) {
+      if (file.size > MAX) { toast({ title: 'File too large', description: `${file.name} exceeds 5 MB`, variant: 'destructive' }); continue; }
+      if (!ALLOWED.includes(file.type)) { toast({ title: 'Invalid type', description: `${file.name} must be PDF/JPG/PNG`, variant: 'destructive' }); continue; }
+      setIsUploading(true);
+      try {
+        const path = `${userId}/${Date.now()}_${file.name}`;
+        const { error } = await supabase.storage.from('therapist-documents').upload(path, file);
+        if (error) throw error;
+        setUploadedFiles(p => [...p, { name: file.name, path, size: file.size }]);
+      } catch (err: any) {
+        toast({ title: 'Upload failed', description: err.message, variant: 'destructive' });
+      } finally {
+        setIsUploading(false);
+      }
+    }
+    e.target.value = '';
+  };
+
+  const removeFile = async (path: string) => {
+    await supabase.storage.from('therapist-documents').remove([path]);
+    setUploadedFiles(p => p.filter(f => f.path !== path));
+  };
+
+  // ── Step 4: Agreement ──────────────────────────────────────────────────────
+
+  const allAgreementChecked = agreementChecked.every(Boolean);
+
+  // ── Step 5: Submit ─────────────────────────────────────────────────────────
+
+  const handleSubmit = async () => {
+    if (!userId) return;
+    setIsSubmitting(true);
+    try {
+      const data = aboutForm.getValues();
+      const { error } = await supabase.from('therapist_applications').insert({
+        user_id: userId,
+        full_name: data.fullName,
+        professional_title: data.professionalTitle,
+        phone: data.phone || null,
+        website: data.website || null,
+        license_type: data.licenseType,
+        license_number: data.licenseNumber,
+        license_state: data.licenseState,
+        license_expiry: data.licenseExpiry || null,
+        years_experience: data.yearsExperience,
+        degree: data.degree || null,
+        institution: data.institution || null,
+        graduation_year: data.graduationYear ? Number(data.graduationYear) : null,
+        specialties: data.specialties,
+        bio: data.bio,
+        hourly_rate: data.hourlyRate ? Number(data.hourlyRate) : null,
+        currency: selectedCurrency,
+        attachment_urls: uploadedFiles.map(f => f.path),
+      });
+      if (error) throw error;
+
+      // Send therapist welcome email
+      try {
+        await supabase.functions.invoke('send-welcome-email', {
+          body: { userId, email: userEmail, role: 'therapist' },
+        });
+      } catch (_) { /* non-blocking */ }
+
+      setSubmitted(true);
+    } catch (err: any) {
+      toast({ title: 'Submission failed', description: err.message, variant: 'destructive' });
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  // ── Render ─────────────────────────────────────────────────────────────────
+
+  if (authLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-background">
+        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-background">
+      {/* Header */}
+      <header className="border-b border-border bg-card/50 backdrop-blur-sm sticky top-0 z-50">
+        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
+          <button onClick={() => navigate('/')} className="flex items-center gap-2">
+            <TheralinkLogo size="sm" />
+            <span className="font-semibold text-foreground">THERALINK</span>
+          </button>
+          <Button variant="ghost" size="sm" onClick={() => navigate('/become-therapist')}>
+            <ArrowLeft className="h-4 w-4 mr-1" /> Overview
+          </Button>
+        </div>
+      </header>
+
+      <main className="container mx-auto px-4 py-10 max-w-2xl">
+        {/* Success state */}
+        {submitted ? (
+          <Card className="border-primary/30 bg-primary/5 text-center">
+            <CardContent className="pt-10 pb-10 space-y-4">
+              <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto">
+                <Check className="h-8 w-8 text-primary" />
+              </div>
+              <h2 className="text-2xl font-bold text-foreground">Application Submitted! 🎉</h2>
+              <p className="text-muted-foreground max-w-sm mx-auto">
+                Our team will review your credentials within 2–3 business days. Keep an eye on your inbox — we'll notify you as soon as a decision is made.
+              </p>
+              <Button onClick={() => navigate('/dashboard')}>Continue to Dashboard</Button>
+            </CardContent>
+          </Card>
+        ) : (
+          <>
+            <div className="text-center mb-6">
+              <h1 className="text-2xl font-bold text-foreground">Join as a Therapist</h1>
+              <p className="text-muted-foreground text-sm mt-1">Complete all steps to submit your application for review</p>
+            </div>
+
+            <StepBar current={step} />
+
+            {/* ── STEP 1: Create Account ── */}
+            {step === 1 && (
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <UserPlus className="h-5 w-5 text-primary" /> Create Your Account
+                  </CardTitle>
+                  <CardDescription>Set up your Theralink login credentials</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <form onSubmit={handleCreateAccount} className="space-y-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="email">Email address *</Label>
+                      <Input id="email" type="email" placeholder="you@example.com" {...accountForm.register('email')} />
+                      {accountForm.formState.errors.email && (
+                        <p className="text-sm text-destructive">{accountForm.formState.errors.email.message}</p>
+                      )}
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="password">Password *</Label>
+                      <div className="relative">
+                        <Input
+                          id="password"
+                          type={showPassword ? 'text' : 'password'}
+                          placeholder="Min. 8 characters"
+                          {...accountForm.register('password')}
+                          className="pr-10"
+                        />
+                        <button type="button" onClick={() => setShowPassword(p => !p)}
+                          className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground">
+                          {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                        </button>
+                      </div>
+                      {accountForm.formState.errors.password && (
+                        <p className="text-sm text-destructive">{accountForm.formState.errors.password.message}</p>
+                      )}
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="confirmPassword">Confirm Password *</Label>
+                      <div className="relative">
+                        <Input
+                          id="confirmPassword"
+                          type={showConfirm ? 'text' : 'password'}
+                          placeholder="Repeat your password"
+                          {...accountForm.register('confirmPassword')}
+                          className="pr-10"
+                        />
+                        <button type="button" onClick={() => setShowConfirm(p => !p)}
+                          className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground">
+                          {showConfirm ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                        </button>
+                      </div>
+                      {accountForm.formState.errors.confirmPassword && (
+                        <p className="text-sm text-destructive">{accountForm.formState.errors.confirmPassword.message}</p>
+                      )}
+                    </div>
+                    <div className="flex items-center justify-between pt-2">
+                      <p className="text-sm text-muted-foreground">
+                        Already have an account?{' '}
+                        <Link to="/auth" className="text-primary hover:underline">Sign in</Link>
+                      </p>
+                      <Button type="submit" disabled={accountForm.formState.isSubmitting}>
+                        {accountForm.formState.isSubmitting
+                          ? <Loader2 className="h-4 w-4 animate-spin mr-2" />
+                          : null}
+                        Next <ArrowRight className="h-4 w-4 ml-2" />
+                      </Button>
+                    </div>
+                  </form>
+                </CardContent>
+              </Card>
+            )}
+
+            {/* ── STEP 2: Safety ── */}
+            {step === 2 && (
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <ShieldCheck className="h-5 w-5 text-primary" /> Clinical Safety
+                  </CardTitle>
+                  <CardDescription>
+                    Please read and confirm each statement before continuing. All items are required.
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  {SAFETY_ITEMS.map((item, i) => (
+                    <div key={i} className={`flex items-start gap-3 p-4 rounded-lg border transition-colors ${
+                      safetyChecked[i] ? 'border-primary/40 bg-primary/5' : 'border-border bg-muted/30'
+                    }`}>
+                      <Checkbox
+                        id={`safety-${i}`}
+                        checked={safetyChecked[i]}
+                        onCheckedChange={(v) => {
+                          const next = [...safetyChecked];
+                          next[i] = Boolean(v);
+                          setSafetyChecked(next);
+                        }}
+                        className="mt-0.5 shrink-0"
+                      />
+                      <label htmlFor={`safety-${i}`} className="text-sm text-foreground leading-relaxed cursor-pointer">
+                        {item}
+                      </label>
+                    </div>
+                  ))}
+                  <div className="flex justify-between pt-2">
+                    <Button variant="outline" onClick={() => setStep(user ? 1 : 1)}>
+                      <ArrowLeft className="h-4 w-4 mr-2" /> Back
+                    </Button>
+                    <Button onClick={() => setStep(3)} disabled={!allSafetyChecked}>
+                      Next <ArrowRight className="h-4 w-4 ml-2" />
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            )}
+
+            {/* ── STEP 3: About You (sub-steps) ── */}
+            {step === 3 && (
+              <Card>
+                <CardHeader>
+                  <div className="flex items-center justify-between">
+                    <CardTitle className="flex items-center gap-2">
+                      <User className="h-5 w-5 text-primary" /> About You
+                    </CardTitle>
+                    <span className="text-xs text-muted-foreground">{aboutSubStep} / 5</span>
+                  </div>
+                  <CardDescription>
+                    {aboutSubStep === 1 && 'Personal information'}
+                    {aboutSubStep === 2 && 'Professional licence details'}
+                    {aboutSubStep === 3 && 'Education & specialties'}
+                    {aboutSubStep === 4 && 'Your public profile'}
+                    {aboutSubStep === 5 && 'Supporting documents (optional)'}
+                  </CardDescription>
+                  {/* Sub-step pills */}
+                  <div className="flex gap-1.5 pt-1">
+                    {[
+                      { n: 1, icon: User },
+                      { n: 2, icon: FileText },
+                      { n: 3, icon: GraduationCap },
+                      { n: 4, icon: Sparkles },
+                      { n: 5, icon: Paperclip },
+                    ].map(({ n, icon: Icon }) => (
+                      <div key={n} className={`h-1.5 flex-1 rounded-full transition-all ${
+                        aboutSubStep >= n ? 'bg-primary' : 'bg-muted'
+                      }`} />
+                    ))}
+                  </div>
+                </CardHeader>
+                <CardContent className="space-y-4">
+
+                  {/* Sub-step 1: Personal Info */}
+                  {aboutSubStep === 1 && (
+                    <>
+                      <div className="space-y-2">
+                        <Label>Full Name *</Label>
+                        <Input placeholder="Dr. Jane Smith" {...aboutForm.register('fullName')} />
+                        {aboutForm.formState.errors.fullName && <p className="text-sm text-destructive">{aboutForm.formState.errors.fullName.message}</p>}
+                      </div>
+                      <div className="space-y-2">
+                        <Label>Email</Label>
+                        <Input value={userEmail} disabled className="bg-muted" />
+                        <p className="text-xs text-muted-foreground">From your account</p>
+                      </div>
+                      <div className="space-y-2">
+                        <Label>Phone Number</Label>
+                        <Input placeholder="+1 (555) 123-4567" {...aboutForm.register('phone')} />
+                      </div>
+                      <div className="space-y-2">
+                        <Label>Professional Title *</Label>
+                        <Input placeholder="Licensed Clinical Psychologist" {...aboutForm.register('professionalTitle')} />
+                        {aboutForm.formState.errors.professionalTitle && <p className="text-sm text-destructive">{aboutForm.formState.errors.professionalTitle.message}</p>}
+                      </div>
+                      <div className="space-y-2">
+                        <Label>Website / LinkedIn (optional)</Label>
+                        <Input placeholder="https://linkedin.com/in/yourprofile" {...aboutForm.register('website')} />
+                        {aboutForm.formState.errors.website && <p className="text-sm text-destructive">{aboutForm.formState.errors.website.message}</p>}
+                      </div>
+                    </>
+                  )}
+
+                  {/* Sub-step 2: License */}
+                  {aboutSubStep === 2 && (
+                    <>
+                      <div className="space-y-2">
+                        <Label>Licence Type *</Label>
+                        <Select onValueChange={(v) => aboutForm.setValue('licenseType', v)}>
+                          <SelectTrigger><SelectValue placeholder="Select licence type" /></SelectTrigger>
+                          <SelectContent>
+                            {LICENSE_TYPES.map(t => <SelectItem key={t} value={t}>{t}</SelectItem>)}
+                          </SelectContent>
+                        </Select>
+                        {aboutForm.formState.errors.licenseType && <p className="text-sm text-destructive">{aboutForm.formState.errors.licenseType.message}</p>}
+                      </div>
+                      <div className="grid grid-cols-2 gap-4">
+                        <div className="space-y-2">
+                          <Label>Licence Number *</Label>
+                          <Input placeholder="MFT-12345" {...aboutForm.register('licenseNumber')} />
+                          {aboutForm.formState.errors.licenseNumber && <p className="text-sm text-destructive">{aboutForm.formState.errors.licenseNumber.message}</p>}
+                        </div>
+                        <div className="space-y-2">
+                          <Label>State / Region *</Label>
+                          <Input placeholder="e.g. California" {...aboutForm.register('licenseState')} />
+                          {aboutForm.formState.errors.licenseState && <p className="text-sm text-destructive">{aboutForm.formState.errors.licenseState.message}</p>}
+                        </div>
+                      </div>
+                      <div className="grid grid-cols-2 gap-4">
+                        <div className="space-y-2">
+                          <Label>Licence Expiry</Label>
+                          <Input type="date" {...aboutForm.register('licenseExpiry')} />
+                        </div>
+                        <div className="space-y-2">
+                          <Label>Years Experience *</Label>
+                          <Input type="number" min="0" max="60" placeholder="5" {...aboutForm.register('yearsExperience')} />
+                          {aboutForm.formState.errors.yearsExperience && <p className="text-sm text-destructive">{aboutForm.formState.errors.yearsExperience.message}</p>}
+                        </div>
+                      </div>
+                    </>
+                  )}
+
+                  {/* Sub-step 3: Education & Specialties */}
+                  {aboutSubStep === 3 && (
+                    <>
+                      <div className="space-y-2">
+                        <Label>Degree</Label>
+                        <Input placeholder="Master of Arts in Clinical Psychology" {...aboutForm.register('degree')} />
+                      </div>
+                      <div className="grid grid-cols-2 gap-4">
+                        <div className="space-y-2">
+                          <Label>Institution</Label>
+                          <Input placeholder="University name" {...aboutForm.register('institution')} />
+                        </div>
+                        <div className="space-y-2">
+                          <Label>Graduation Year</Label>
+                          <Input type="number" min="1950" max={new Date().getFullYear()} placeholder="2015" {...aboutForm.register('graduationYear')} />
+                        </div>
+                      </div>
+                      <div className="space-y-2">
+                        <Label>Specialties * (select all that apply)</Label>
+                        <div className="grid grid-cols-2 gap-2 mt-1">
+                          {SPECIALTIES.map(s => {
+                            const sel = selectedSpecialties.includes(s);
+                            return (
+                              <div key={s}
+                                onClick={() => toggleSpecialty(s)}
+                                className={`flex items-center gap-2 p-2.5 rounded-md border cursor-pointer transition-colors ${sel ? 'border-primary bg-primary/10' : 'border-border hover:border-primary/50'}`}>
+                                <div className={`w-4 h-4 shrink-0 rounded-sm border flex items-center justify-center ${sel ? 'bg-primary border-primary' : 'border-muted-foreground'}`}>
+                                  {sel && <Check className="w-3 h-3 text-primary-foreground" />}
+                                </div>
+                                <span className="text-sm leading-tight">{s}</span>
+                              </div>
+                            );
+                          })}
+                        </div>
+                        {aboutForm.formState.errors.specialties && <p className="text-sm text-destructive">{aboutForm.formState.errors.specialties.message}</p>}
+                      </div>
+                    </>
+                  )}
+
+                  {/* Sub-step 4: Profile */}
+                  {aboutSubStep === 4 && (
+                    <>
+                      <div className="space-y-2">
+                        <Label>Professional Bio * (50–500 characters)</Label>
+                        <Textarea
+                          placeholder="Tell potential clients about your approach, philosophy, and what makes you unique as a therapist..."
+                          rows={5}
+                          {...aboutForm.register('bio')}
+                        />
+                        <div className="flex justify-between text-xs text-muted-foreground">
+                          <span className="text-destructive">{aboutForm.formState.errors.bio?.message}</span>
+                          <span>{(aboutForm.watch('bio') || '').length}/500</span>
+                        </div>
+                      </div>
+                      <div className="space-y-2">
+                        <Label>Currency & Hourly Rate (optional)</Label>
+                        <div className="flex gap-2">
+                          <Select value={selectedCurrency} onValueChange={setSelectedCurrency}>
+                            <SelectTrigger className="w-36 shrink-0">
+                              <SelectValue placeholder="Currency" />
+                            </SelectTrigger>
+                            <SelectContent>
+                              {CURRENCY_OPTIONS.map(o => <SelectItem key={o.code} value={o.code}>{o.label}</SelectItem>)}
+                            </SelectContent>
+                          </Select>
+                          <Input type="number" min="0" placeholder="150" {...aboutForm.register('hourlyRate')} />
+                        </div>
+                        <p className="text-xs text-muted-foreground">You can update this anytime in your therapist profile</p>
+                      </div>
+                    </>
+                  )}
+
+                  {/* Sub-step 5: Documents */}
+                  {aboutSubStep === 5 && (
+                    <>
+                      <label className="flex flex-col items-center justify-center gap-2 w-full h-32 border-2 border-dashed border-border rounded-xl cursor-pointer hover:bg-muted/40 transition-colors">
+                        <Upload className="h-6 w-6 text-muted-foreground" />
+                        <span className="text-sm text-muted-foreground">{isUploading ? 'Uploading…' : 'Click to upload (PDF, JPG, PNG — max 5 MB)'}</span>
+                        <input type="file" className="hidden" multiple accept=".pdf,.jpg,.jpeg,.png"
+                          onChange={handleFileUpload} disabled={isUploading} />
+                      </label>
+                      {uploadedFiles.length > 0 && (
+                        <div className="space-y-2">
+                          {uploadedFiles.map(f => (
+                            <div key={f.path} className="flex items-center justify-between gap-2 p-3 bg-muted/40 rounded-lg border border-border">
+                              <div className="flex items-center gap-2 min-w-0">
+                                <Paperclip className="h-4 w-4 text-muted-foreground shrink-0" />
+                                <span className="text-sm truncate">{f.name}</span>
+                                <span className="text-xs text-muted-foreground shrink-0">({(f.size / 1024).toFixed(0)} KB)</span>
+                              </div>
+                              <button type="button" onClick={() => removeFile(f.path)} className="text-muted-foreground hover:text-destructive">
+                                <X className="h-4 w-4" />
+                              </button>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                      <p className="text-xs text-muted-foreground">Documents are optional but may speed up your review.</p>
+                    </>
+                  )}
+
+                  <div className="flex justify-between pt-2">
+                    <Button variant="outline" onClick={handleAboutBack}>
+                      <ArrowLeft className="h-4 w-4 mr-2" /> Back
+                    </Button>
+                    <Button onClick={handleAboutNext} disabled={isUploading}>
+                      {aboutSubStep < 5 ? 'Next' : 'Continue'}
+                      <ArrowRight className="h-4 w-4 ml-2" />
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            )}
+
+            {/* ── STEP 4: Agreement ── */}
+            {step === 4 && (
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <FileSignature className="h-5 w-5 text-primary" /> Platform Agreement
+                  </CardTitle>
+                  <CardDescription>
+                    Please read and confirm each item. All are required to submit.
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  {AGREEMENT_ITEMS.map((item, i) => (
+                    <div key={i} className={`flex items-start gap-3 p-4 rounded-lg border transition-colors ${
+                      agreementChecked[i] ? 'border-primary/40 bg-primary/5' : 'border-border bg-muted/30'
+                    }`}>
+                      <Checkbox
+                        id={`agree-${i}`}
+                        checked={agreementChecked[i]}
+                        onCheckedChange={(v) => {
+                          const next = [...agreementChecked];
+                          next[i] = Boolean(v);
+                          setAgreementChecked(next);
+                        }}
+                        className="mt-0.5 shrink-0"
+                      />
+                      <label htmlFor={`agree-${i}`} className="text-sm text-foreground leading-relaxed cursor-pointer">
+                        {item}
+                        {i === 1 && (
+                          <Link to="/terms" target="_blank" className="text-primary hover:underline ml-1">
+                            View Terms →
+                          </Link>
+                        )}
+                      </label>
+                    </div>
+                  ))}
+                  <div className="flex justify-between pt-2">
+                    <Button variant="outline" onClick={() => setStep(3)}>
+                      <ArrowLeft className="h-4 w-4 mr-2" /> Back
+                    </Button>
+                    <Button onClick={() => setStep(5)} disabled={!allAgreementChecked}>
+                      Next <ArrowRight className="h-4 w-4 ml-2" />
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            )}
+
+            {/* ── STEP 5: Submit ── */}
+            {step === 5 && (
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Send className="h-5 w-5 text-primary" /> Review & Submit
+                  </CardTitle>
+                  <CardDescription>Check your details below, then submit your application for review.</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  {/* Summary card */}
+                  <div className="bg-muted/40 rounded-xl border border-border p-5 space-y-3">
+                    <h3 className="font-semibold text-foreground text-sm">Application Summary</h3>
+                    <div className="grid grid-cols-2 gap-3 text-sm">
+                      <div>
+                        <p className="text-muted-foreground text-xs">Name</p>
+                        <p className="font-medium text-foreground">{aboutForm.getValues('fullName') || '—'}</p>
+                      </div>
+                      <div>
+                        <p className="text-muted-foreground text-xs">Email</p>
+                        <p className="font-medium text-foreground truncate">{userEmail || '—'}</p>
+                      </div>
+                      <div>
+                        <p className="text-muted-foreground text-xs">Title</p>
+                        <p className="font-medium text-foreground">{aboutForm.getValues('professionalTitle') || '—'}</p>
+                      </div>
+                      <div>
+                        <p className="text-muted-foreground text-xs">Licence</p>
+                        <p className="font-medium text-foreground">{aboutForm.getValues('licenseNumber') || '—'}</p>
+                      </div>
+                      <div>
+                        <p className="text-muted-foreground text-xs">Specialties</p>
+                        <p className="font-medium text-foreground">{(aboutForm.getValues('specialties') || []).slice(0, 3).join(', ')}{(aboutForm.getValues('specialties') || []).length > 3 ? '…' : ''}</p>
+                      </div>
+                      <div>
+                        <p className="text-muted-foreground text-xs">Documents</p>
+                        <p className="font-medium text-foreground">{uploadedFiles.length} uploaded</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="bg-primary/5 border border-primary/20 rounded-lg p-4 text-sm text-muted-foreground space-y-1">
+                    <p className="font-medium text-foreground">What happens next?</p>
+                    <p>• Our team reviews your application within 2–3 business days</p>
+                    <p>• We may reach out for additional verification</p>
+                    <p>• You'll be notified by email once a decision is made</p>
+                  </div>
+
+                  <div className="flex justify-between pt-2">
+                    <Button variant="outline" onClick={() => setStep(4)}>
+                      <ArrowLeft className="h-4 w-4 mr-2" /> Back
+                    </Button>
+                    <Button onClick={handleSubmit} disabled={isSubmitting}>
+                      {isSubmitting
+                        ? <><Loader2 className="h-4 w-4 animate-spin mr-2" />Submitting…</>
+                        : <><Send className="h-4 w-4 mr-2" />Submit Application</>}
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            )}
+          </>
+        )}
+      </main>
+    </div>
+  );
+}

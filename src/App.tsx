@@ -39,6 +39,7 @@ const EnterpriseSetup = lazy(() => import("./pages/EnterpriseSetup"));
 const TherapistMarketplace = lazy(() => import("./pages/TherapistMarketplace"));
 const TherapistProfilePage = lazy(() => import("./pages/TherapistProfilePage"));
 const BecomeTherapist = lazy(() => import("./pages/BecomeTherapist"));
+const TherapistSignup = lazy(() => import("./pages/TherapistSignup"));
 const AppGuide = lazy(() => import("./pages/AppGuide"));
 const TherapeuticTools = lazy(() => import("./pages/TherapeuticTools"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
