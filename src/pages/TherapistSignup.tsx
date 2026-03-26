@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -7,7 +7,7 @@ import {
   UserPlus, ShieldCheck, User, FileSignature, Send,
   Check, ArrowLeft, ArrowRight, Loader2,
   Upload, Paperclip, X, Eye, EyeOff,
-  GraduationCap, FileText, Sparkles,
+  GraduationCap, FileText, Sparkles, Plus,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -152,6 +152,7 @@ export default function TherapistSignup() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
   const [aboutSubStep, setAboutSubStep] = useState(1); // 1=PersonalInfo, 2=License, 3=Education, 4=Profile, 5=Documents
+  const [customSpecialtyInput, setCustomSpecialtyInput] = useState('');
 
   // If user is already logged in, skip step 1
   useEffect(() => {
@@ -175,6 +176,13 @@ export default function TherapistSignup() {
   const toggleSpecialty = (s: string) => {
     const cur = selectedSpecialties;
     aboutForm.setValue('specialties', cur.includes(s) ? cur.filter(x => x !== s) : [...cur, s]);
+  };
+
+  const addCustomSpecialty = () => {
+    const trimmed = customSpecialtyInput.trim();
+    if (!trimmed || selectedSpecialties.includes(trimmed)) return;
+    aboutForm.setValue('specialties', [...selectedSpecialties, trimmed]);
+    setCustomSpecialtyInput('');
   };
 
   // ── Step 1: Create Account ─────────────────────────────────────────────────
@@ -603,6 +611,45 @@ export default function TherapistSignup() {
                               </div>
                             );
                           })}
+                          {/* Custom specialties (added by user) */}
+                          {selectedSpecialties
+                            .filter(s => !SPECIALTIES.includes(s))
+                            .map(s => (
+                              <div key={s}
+                                className="flex items-center gap-2 p-2.5 rounded-md border cursor-pointer transition-colors border-primary bg-primary/10">
+                                <div className="w-4 h-4 shrink-0 rounded-sm border flex items-center justify-center bg-primary border-primary">
+                                  <Check className="w-3 h-3 text-primary-foreground" />
+                                </div>
+                                <span className="text-sm leading-tight flex-1">{s}</span>
+                                <button
+                                  type="button"
+                                  onClick={(e) => { e.stopPropagation(); toggleSpecialty(s); }}
+                                  className="text-muted-foreground hover:text-destructive ml-1 shrink-0"
+                                >
+                                  <X className="w-3 h-3" />
+                                </button>
+                              </div>
+                            ))}
+                        </div>
+                        {/* Add custom specialty */}
+                        <div className="flex gap-2 mt-3">
+                          <Input
+                            placeholder="Add a custom specialty…"
+                            value={customSpecialtyInput}
+                            onChange={e => setCustomSpecialtyInput(e.target.value)}
+                            onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); addCustomSpecialty(); } }}
+                            className="flex-1"
+                          />
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="sm"
+                            onClick={addCustomSpecialty}
+                            disabled={!customSpecialtyInput.trim()}
+                            className="shrink-0 gap-1"
+                          >
+                            <Plus className="w-4 h-4" /> Add
+                          </Button>
                         </div>
                         {aboutForm.formState.errors.specialties && <p className="text-sm text-destructive">{aboutForm.formState.errors.specialties.message}</p>}
                       </div>
