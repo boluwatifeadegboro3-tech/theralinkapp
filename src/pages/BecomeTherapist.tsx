@@ -89,22 +89,7 @@ export default function BecomeTherapist() {
       </header>
 
       <main className="container mx-auto px-4 py-12 max-w-5xl">
-        {/* Application Form */}
-        {showForm && user && (
-          <div className="mb-8 max-w-2xl mx-auto">
-            <Button variant="ghost" onClick={() => setShowForm(false)} className="mb-4">
-              ← Back to Overview
-            </Button>
-            <TherapistApplicationForm
-              userId={user.id}
-              userEmail={user.email || ''}
-              onSuccess={handleApplicationSuccess}
-            />
-          </div>
-        )}
-
-        {!showForm && (
-          <>
+        <>
             {/* ─── Hero ─── */}
             <div className="text-center max-w-3xl mx-auto mb-16 space-y-6">
               <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-medium">
