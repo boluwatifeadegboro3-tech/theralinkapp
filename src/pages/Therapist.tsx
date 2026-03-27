@@ -468,10 +468,7 @@ export default function Therapist() {
 
   return (
     <div className="min-h-screen flex flex-col bg-background pb-28 md:pb-0">
-      <TherapistHeader
-        onInviteClient={() => setInviteOpen(true)}
-        onNewAssignment={() => setAssignOpen(true)}
-      />
+      <TherapistHeader />
 
       <main className="flex-1 container mx-auto px-4 sm:px-5 py-6 sm:py-8 space-y-6">
         {/* 1. Greeting — slim, one line */}
