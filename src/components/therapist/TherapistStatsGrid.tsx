@@ -62,22 +62,22 @@ export function TherapistStatsGrid({ activeClients, pendingClients, assignments,
   ];
 
   return (
-    <div className="grid grid-cols-2 gap-2.5 mb-4 sm:grid-cols-3 md:grid-cols-5">
+    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
       {stats.map((stat, i) => (
         <div
           key={stat.label}
-          className={`group relative rounded-xl border bg-card/80 backdrop-blur-sm p-3 ring-1 ${stat.ring} hover:shadow-md transition-all duration-200 ${i === 4 ? 'col-span-2 sm:col-span-1' : ''}`}
+          className={`group relative rounded-xl border bg-card/80 backdrop-blur-sm p-4 hover:shadow-md transition-all duration-200 ${i === 4 ? 'col-span-2 sm:col-span-1' : ''}`}
         >
-          <div className="flex items-center gap-2 mb-1.5">
-            <div className={`w-7 h-7 rounded-lg ${stat.bg} flex items-center justify-center`}>
-              <stat.icon className={`h-3.5 w-3.5 ${stat.color}`} />
+          <div className="flex items-center gap-2 mb-3">
+            <div className={`w-8 h-8 rounded-lg ${stat.bg} flex items-center justify-center`}>
+              <stat.icon className={`h-4 w-4 ${stat.color}`} />
             </div>
             {stat.pulse && (
-              <span className="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-destructive animate-pulse" />
+              <span className="absolute top-3 right-3 w-2 h-2 rounded-full bg-destructive animate-pulse" />
             )}
           </div>
-          <p className="text-2xl font-bold tracking-tight leading-none text-foreground">{stat.value}</p>
-          <p className="text-[11px] text-muted-foreground mt-1 leading-tight">{stat.label}</p>
+          <p className="text-3xl font-bold tracking-tight leading-none text-foreground">{stat.value}</p>
+          <p className="text-xs text-muted-foreground mt-1.5 leading-tight">{stat.label}</p>
         </div>
       ))}
     </div>

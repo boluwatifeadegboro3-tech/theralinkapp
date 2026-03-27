@@ -499,9 +499,9 @@ export default function Therapist() {
         onNewAssignment={() => setAssignOpen(true)}
       />
 
-      <main className="flex-1 container mx-auto px-3 sm:px-4 py-4 sm:py-5">
+      <main className="flex-1 container mx-auto px-4 sm:px-5 py-6 sm:py-8 space-y-6">
         {/* Greeting bar */}
-        <GreetingBar activeClients={activeClients} />
+        <GreetingBar activeClients={activeClients} nickname={profile?.nickname} />
 
         <TherapistStatsGrid 
           activeClients={activeClients} 
