@@ -11,12 +11,20 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Progress } from '@/components/ui/progress';
-import { TrendingUp, TrendingDown, Minus, AlertTriangle, Activity, ClipboardList, FileText, Calendar, MessageCircle, Brain, ClipboardEdit, ShieldCheck } from 'lucide-react';
+import { TrendingUp, TrendingDown, Minus, AlertTriangle, Activity, ClipboardList, FileText, Calendar, MessageCircle, Brain, ClipboardEdit, ShieldCheck, BarChart3 } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { ProposeSessionDialog } from './ProposeSessionDialog';
+import { ClientPatternDetection } from './ClientPatternDetection';
 import { useToast } from '@/hooks/use-toast';
 import type { Client } from './types';
+
+interface AssessmentScore {
+  assessment_type: string;
+  total_score: number;
+  severity: string;
+  created_at: string;
+}
 
 interface CheckIn {
   id: string;
@@ -74,6 +82,7 @@ export function ClientDetailSheet({ client, open, onOpenChange }: ClientDetailSh
   const [notes, setNotes] = useState<SessionNote[]>([]);
   const [nextSession, setNextSession] = useState<VideoSession | null>(null);
   const [riskFlags, setRiskFlags] = useState<RiskFlag[]>([]);
+  const [assessmentScores, setAssessmentScores] = useState<AssessmentScore[]>([]);
   const [loading, setLoading] = useState(true);
   const [proposeOpen, setProposeOpen] = useState(false);
   const [markingFlagId, setMarkingFlagId] = useState<string | null>(null);
@@ -85,11 +94,11 @@ export function ClientDetailSheet({ client, open, onOpenChange }: ClientDetailSh
     setLoading(true);
 
     const fetchAll = async () => {
-      const [checkInsRes, assignmentsRes, allAssignmentsRes, notesRes, sessionsRes, flagsRes] = await Promise.all([
+      const [checkInsRes, assignmentsRes, allAssignmentsRes, notesRes, sessionsRes, flagsRes, assessRes] = await Promise.all([
         supabase.rpc('get_client_checkins_for_therapist', {
           p_therapist_id: user.id,
           p_client_id: client.client_user_id,
-          p_limit: 7,
+          p_limit: 30,
         }),
         supabase
           .from('therapist_assignments' as any)
@@ -123,6 +132,12 @@ export function ClientDetailSheet({ client, open, onOpenChange }: ClientDetailSh
           p_therapist_id: user.id,
           p_client_id: client.client_user_id,
         }),
+        supabase
+          .from('clinical_assessments')
+          .select('assessment_type, total_score, severity, created_at')
+          .eq('user_id', client.client_user_id)
+          .order('created_at', { ascending: false })
+          .limit(20),
       ]);
 
       setCheckIns((checkInsRes.data as CheckIn[]) || []);
@@ -134,6 +149,7 @@ export function ClientDetailSheet({ client, open, onOpenChange }: ClientDetailSh
       })));
       setNextSession(sessionsRes.data?.[0] || null);
       setRiskFlags(((flagsRes.data as any[]) || []).filter((f: any) => !f.resolved));
+      setAssessmentScores((assessRes.data as AssessmentScore[]) || []);
       setLoading(false);
     };
 
@@ -459,6 +475,55 @@ export function ClientDetailSheet({ client, open, onOpenChange }: ClientDetailSh
                   )}
                 </CardContent>
               </Card>
+
+              {/* Pattern Detection */}
+              <ClientPatternDetection checkIns={checkIns} clientName={clientName} />
+
+              {/* Assessment History */}
+              {assessmentScores.length > 0 && (
+                <Card>
+                  <CardHeader className="pb-2 pt-4 px-4">
+                    <CardTitle className="text-sm flex items-center gap-2">
+                      <BarChart3 className="h-4 w-4 text-primary" />
+                      Assessment History
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="px-4 pb-4">
+                    <div className="space-y-2">
+                      {(() => {
+                        // Show latest score per assessment type
+                        const seen = new Set<string>();
+                        const latest: AssessmentScore[] = [];
+                        for (const s of assessmentScores) {
+                          if (!seen.has(s.assessment_type)) {
+                            seen.add(s.assessment_type);
+                            latest.push(s);
+                          }
+                        }
+                        return latest.map(score => (
+                          <div key={score.assessment_type} className="flex items-center justify-between py-1.5 border-b border-border last:border-0">
+                            <div>
+                              <span className="text-sm font-medium uppercase">{score.assessment_type.replace(/_/g, '-')}</span>
+                              <p className="text-xs text-muted-foreground">
+                                {format(new Date(score.created_at), 'MMM d, yyyy')}
+                              </p>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <span className="text-lg font-bold text-foreground">{score.total_score}</span>
+                              <Badge
+                                variant={score.severity === 'severe' || score.severity === 'extremely_severe' ? 'destructive' : 'secondary'}
+                                className="text-[10px]"
+                              >
+                                {score.severity.replace(/_/g, ' ')}
+                              </Badge>
+                            </div>
+                          </div>
+                        ));
+                      })()}
+                    </div>
+                  </CardContent>
+                </Card>
+              )}
             </div>
           </ScrollArea>
         </SheetContent>

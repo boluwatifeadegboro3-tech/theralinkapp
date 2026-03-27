@@ -9,6 +9,7 @@ import { ClientCard } from './ClientCard';
 import { RiskFlagClientCard } from './RiskFlagClientCard';
 import { PendingClientCard } from './PendingClientCard';
 import { ClientDetailSheet } from './ClientDetailSheet';
+import { ClientTriageList } from './ClientTriageList';
 import type { Client } from './types';
 
 type MoodFilter = 'all' | 'risk' | 'up' | 'down' | 'stable';
@@ -87,6 +88,11 @@ export function ClientsTab({
   return (
     <>
       <div className="space-y-4">
+        {/* Triage list — clients needing review */}
+        {activeClients.length > 0 && moodFilter === 'all' && !search && (
+          <ClientTriageList clients={activeClients} onSelectClient={setDetailClient} />
+        )}
+
         {/* Search + filters */}
         {activeClients.length > 0 && (
           <div className="space-y-2">

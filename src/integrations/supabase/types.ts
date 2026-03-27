@@ -2766,6 +2766,33 @@ export type Database = {
           },
         ]
       }
+      therapist_invite_tokens: {
+        Row: {
+          created_at: string
+          expires_at: string
+          id: string
+          therapist_user_id: string
+          token: string
+          used_by: string | null
+        }
+        Insert: {
+          created_at?: string
+          expires_at?: string
+          id?: string
+          therapist_user_id: string
+          token?: string
+          used_by?: string | null
+        }
+        Update: {
+          created_at?: string
+          expires_at?: string
+          id?: string
+          therapist_user_id?: string
+          token?: string
+          used_by?: string | null
+        }
+        Relationships: []
+      }
       therapist_reviews: {
         Row: {
           created_at: string | null
