@@ -42,6 +42,23 @@ import { ChatDrawer, ScheduleVideoModal } from '@/components/communication';
 
 
 
+function GreetingBar({ activeClients }: { activeClients: Client[] }) {
+  const needsAttention = activeClients.filter(c => c.hasRiskFlag).length;
+  const hour = new Date().getHours();
+  const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+  const summary = needsAttention > 0
+    ? `${needsAttention} client${needsAttention > 1 ? 's' : ''} need${needsAttention === 1 ? 's' : ''} attention`
+    : activeClients.length > 0
+      ? 'All clients stable'
+      : 'No active clients yet';
+
+  return (
+    <p className="text-sm text-muted-foreground mb-3">
+      {greeting} — <span className={needsAttention > 0 ? 'text-destructive font-medium' : ''}>{summary}</span>
+    </p>
+  );
+}
+
 export default function Therapist() {
   const { user, userRole, loading: authLoading } = useAuth();
   const navigate = useNavigate();
