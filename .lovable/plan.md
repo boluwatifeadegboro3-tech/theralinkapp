@@ -1,70 +1,133 @@
 
-## Three Fixes
 
-### 1. Therapist Signup — Customisable Specialties
+## Comprehensive Therapeutic Tools Expansion
 
-**Problem**: Specialties are a fixed grid of 18 chips. Therapists cannot add their own.
+### Audit: What exists vs what's missing
 
-**Fix in `src/pages/TherapistSignup.tsx`** — Sub-step 3 (Education & Specialties):
-- Keep the existing chip grid as predefined suggestions
-- Add an "Add custom specialty" input below the grid: a text input + "Add" button
-- Custom entries are stored alongside selected SPECIALTIES in the `selectedSpecialties` state array
-- Custom chips render in the same grid style with a small × to remove them
-- No schema change needed — `specialties` is already a `string[]` field
+| Category | Exists | Missing |
+|---|---|---|
+| **1. Assessments** | PHQ-9, GAD-7, WHO-5, DASS-21, CORE-10, history | ORS, SRS |
+| **2. Emotional regulation** | Breathing, grounding, body scan, TIPP, urge surfing | Safe place visualization, self-soothing kit |
+| **3. Reflection** | Thought challenger, journaling, weekly reflection, trigger tracker | Pattern identification (mostly covered) |
+| **4. Psychoeducation** | Nothing | Entire category needed |
+| **5. Behaviour change** | Behavioral activation, exposure ladder | Habit tracker, micro-task goals |
+| **6. Progress tracking** | Progress page, mood trends, therapist insight dashboard | Deterioration alerts |
+| **7. Communication continuity** | Session prep, weekly reflection, check-ins | Crisis coping plan, relapse prevention plan |
+| **8. Therapist efficiency** | AI session notes, client dashboard, tool engagement | Pattern detection alerts, deterioration alerts |
 
-### 2. AppTour — Don't Show Again After First Dismissal
+### What to build (10 new tools + 1 new hub section)
 
-**Problem**: The AppTour fires automatically after 1.2s for any user who hasn't seen it in 30 days. The GettingStartedChecklist also shows a "Welcome to Theralink / Explore Features" modal. Together they produce two consecutive welcome modals.
+#### A. New Assessment Tools — ORS & SRS
+Add to existing assessment infrastructure (`useClinicalAssessments` hook + Assessment page).
 
-**Root cause in `src/components/onboarding/AppTour.tsx`**:
-The `useEffect` fires the tour whenever `TOUR_KEY` is absent or older than 30 days — regardless of whether the user actively requested the tour. `TOUR_PENDING_KEY` is set by GettingStartedChecklist when "Explore Features" is clicked, but AppTour ignores it.
+**ORS (Outcome Rating Scale)** — 4 visual analog scales (Individual, Interpersonal, Social, Overall) scored 0–10. Takes 1 minute. Designed for start of each session.
 
-**Fix**: Change the AppTour trigger to **only** fire when `TOUR_PENDING_KEY === 'true'`. Remove the automatic 30-day re-fire logic entirely. The tour will only play when explicitly requested.
+**SRS (Session Rating Scale)** — 4 visual analog scales (Relationship, Goals/Topics, Approach, Overall) scored 0–10. Takes 1 minute. Designed for end of each session.
 
-```ts
-// Before (auto-fires)
-useEffect(() => {
-  const completedAt = localStorage.getItem(TOUR_KEY);
-  if (completedAt) {
-    const daysSince = (Date.now() - Number(completedAt)) / (1000 * 60 * 60 * 24);
-    if (daysSince < 30) return;
-  }
-  const timer = setTimeout(() => setVisible(true), 1200);
-  ...
-}, []);
+Both store to `clinical_assessments` table with `assessment_type: 'ors'` / `'srs'`. Add to AllToolsHub assessments section.
 
-// After (only fires on explicit request)
-useEffect(() => {
-  if (localStorage.getItem(TOUR_PENDING_KEY) !== 'true') return;
-  const timer = setTimeout(() => setVisible(true), 800);
-  return () => clearTimeout(timer);
-}, []);
-```
+**Files**: `src/hooks/useClinicalAssessments.ts` (add types + questions), `src/pages/Assessment.tsx` (add tiles), `src/components/tools/AllToolsHub.tsx` (add entries)
 
-### 3. Terms of Service — Professional Redesign + Correct Emails
+#### B. New Emotional Regulation Tools
 
-**Problem**: 
-- Layout uses `whitespace-pre-line` plain text blocks — not formatted; looks like a draft document
-- Email addresses (`legal@theralinkapp.com`, `privacy@theralinkapp.com`) use `.com` domain, but the official domain is `info@theralinkapp.me`
-- Bullet points are plain `•` characters inline in paragraph text
+**Safe Place Visualization** — Guided imagery exercise: user builds a mental safe place (describe what you see, hear, feel, smell), stored for quick future recall. Timed steps with gentle prompts.
 
-**Fix in `src/pages/Terms.tsx`**:
+**Self-Soothing Kit** — 5 senses-based coping menu: sight, sound, touch, taste, smell. User picks or adds their own items per sense. Saves personalized kit for quick access during distress.
 
-- Replace `.com` emails with `.me` equivalents:
-  - `legal@theralinkapp.me`
-  - `privacy@theralinkapp.me`
-- Reformat section content: convert `•` bullet lists into proper `<ul>/<li>` elements with styled list items (left border accent, indented)
-- Add a subtle table-of-contents navigation block at the top of the page (anchor links to each section heading)
-- Add a last-updated badge and effective date in a cleaner metadata row
-- Replace the plain `<p className="whitespace-pre-line">` block with structured sub-components: intro paragraph + bullet list (separately rendered)
-- Widen max-width slightly to `max-w-4xl` for better readability on desktop
-- Section cards: add a thin left border accent in `border-primary/30` for a legal document feel
-- Add a "7. Governing Law" section: "These Terms are governed by the laws of England and Wales. Any disputes shall be subject to the exclusive jurisdiction of the courts of England and Wales."
+**Files**: `src/components/tools/emotional-regulation/SafePlaceVisualization.tsx`, `src/components/tools/emotional-regulation/SelfSoothingKit.tsx`
 
-### Files Changed
+#### C. Psychoeducation Library (NEW section in AllToolsHub)
 
-| File | Change |
+New section: 📚 Psychoeducation — "Understanding what's happening in your mind and body"
+
+5 visual explainer cards, each with:
+- Illustrated diagram/infographic (using styled HTML/CSS, not images)
+- Short explanation text
+- "Key takeaway" summary
+- Related tool link
+
+Topics:
+1. **The anxiety cycle** — Trigger → Thought → Physical response → Avoidance → Reinforcement. Links to Thought Challenger.
+2. **Cognitive distortions** — 10 common distortions with examples (all-or-nothing, catastrophising, etc). Links to Thought Challenger.
+3. **The stress response** — Fight/flight/freeze/fawn explained. Nervous system regulation. Links to TIPP skill.
+4. **Attachment styles** — Secure, anxious, avoidant, disorganised with brief descriptions.
+5. **The window of tolerance** — Hyperarousal / window / hypoarousal zones. Links to breathing/grounding.
+
+**Files**: `src/components/tools/psychoeducation/` directory with `AnxietyCycleExplainer.tsx`, `CognitiveDistortionsGuide.tsx`, `StressResponseExplainer.tsx`, `AttachmentStylesGuide.tsx`, `WindowOfToleranceExplainer.tsx`, `index.ts`
+
+#### D. Behaviour Change Tools
+
+**Habit Tracker** — Daily habit checklist. User creates habits (e.g., "Take medication", "Walk 15 min", "Practice breathing"). Check off daily. Shows weekly completion grid. Stores to `user_tool_entries` with `tool_type: 'habit_tracker'`.
+
+**Micro-Task Goals** — Set a SMART goal, break into 3–5 micro-tasks. Mark tasks complete. Shows progress bar. Stores to `user_tool_entries` with `tool_type: 'micro_goals'`.
+
+**Files**: `src/components/tools/behaviour-change/HabitTracker.tsx`, `src/components/tools/behaviour-change/MicroTaskGoals.tsx`, `src/components/tools/behaviour-change/index.ts`
+
+#### E. Safety Planning Tools
+
+**Crisis Coping Plan** — Structured safety plan following Stanley-Brown model: warning signs, internal coping strategies, people/places for distraction, people to contact, professionals to contact, making the environment safe. Saved and accessible from emergency button.
+
+**Relapse Prevention Plan** — Identify triggers, early warning signs, coping strategies, support contacts, and commitments. Saved for ongoing reference.
+
+**Files**: `src/components/tools/safety/CrisisCopingPlan.tsx`, `src/components/tools/safety/RelapsePreventionPlan.tsx`, `src/components/tools/safety/index.ts`
+
+#### F. Therapist Deterioration Alerts
+
+Add to the existing therapist insight dashboard: when a client's mood drops ≥2 points over 7 days, or PHQ-9 score increases by ≥5, show an alert banner on the therapist's client detail view.
+
+**Files**: `src/components/therapist/DeteriorationAlert.tsx`, integrate into existing therapist client view
+
+### AllToolsHub restructure
+
+Updated sections in order:
+1. 🧠 Thinking (existing)
+2. 💙 Emotions (existing + safe place + self-soothing)
+3. 🔁 Patterns (existing)
+4. 📚 Psychoeducation (NEW — 5 explainers)
+5. 🎯 Behaviour change (NEW — habit tracker + micro-tasks)
+6. 🛡️ Safety planning (NEW — crisis plan + relapse prevention)
+7. 📋 Preparation (existing)
+8. ⚡ Quick support (existing)
+9. 🩺 Clinical assessments (existing + ORS + SRS)
+
+### Database changes
+
+**Migration**: Add `'ors'` and `'srs'` to the assessment type validation (if any exists as a check constraint), or simply use them as string values in `clinical_assessments.assessment_type` if it's a free text field.
+
+No new tables needed — all new tools use `user_tool_entries` with different `tool_type` values, consistent with existing pattern.
+
+### Implementation order
+
+1. Psychoeducation library (biggest gap, no dependencies)
+2. Behaviour change tools (habit tracker + micro-tasks)
+3. Safety planning tools (crisis plan + relapse prevention)
+4. Emotional regulation additions (safe place + self-soothing)
+5. ORS + SRS assessments
+6. Deterioration alerts
+7. AllToolsHub restructure to include all new sections
+
+### Files created/changed summary
+
+| Action | File |
 |---|---|
-| `src/pages/TherapistSignup.tsx` | Add custom specialty input + "Add" button below the specialty chip grid |
-| `src/components/onboarding/AppTour.tsx` | Only show when `TOUR_PENDING_KEY` is set; remove 30-day auto-refire |
-| `src/pages/Terms.tsx` | Structured bullet rendering, correct `.me` emails, ToC, governing law section |
+| Create | `src/components/tools/psychoeducation/AnxietyCycleExplainer.tsx` |
+| Create | `src/components/tools/psychoeducation/CognitiveDistortionsGuide.tsx` |
+| Create | `src/components/tools/psychoeducation/StressResponseExplainer.tsx` |
+| Create | `src/components/tools/psychoeducation/AttachmentStylesGuide.tsx` |
+| Create | `src/components/tools/psychoeducation/WindowOfToleranceExplainer.tsx` |
+| Create | `src/components/tools/psychoeducation/index.ts` |
+| Create | `src/components/tools/behaviour-change/HabitTracker.tsx` |
+| Create | `src/components/tools/behaviour-change/MicroTaskGoals.tsx` |
+| Create | `src/components/tools/behaviour-change/index.ts` |
+| Create | `src/components/tools/safety/CrisisCopingPlan.tsx` |
+| Create | `src/components/tools/safety/RelapsePreventionPlan.tsx` |
+| Create | `src/components/tools/safety/index.ts` |
+| Create | `src/components/tools/emotional-regulation/SafePlaceVisualization.tsx` |
+| Create | `src/components/tools/emotional-regulation/SelfSoothingKit.tsx` |
+| Create | `src/components/therapist/DeteriorationAlert.tsx` |
+| Edit | `src/components/tools/emotional-regulation/index.ts` |
+| Edit | `src/components/tools/index.ts` |
+| Edit | `src/components/tools/AllToolsHub.tsx` |
+| Edit | `src/hooks/useClinicalAssessments.ts` |
+| Edit | `src/pages/Assessment.tsx` |
+
