@@ -1,61 +1,37 @@
 
 
-## Clean & Modern Therapist Dashboard Redesign
-
-### Problems identified from screenshot
-- Stats grid uses 2-column layout on mobile with 5 cards, leaving an orphaned card at the bottom
-- Cards are tall with wasted whitespace — icon + text layout is verbose
-- 8 tabs overflow horizontally with no visual hierarchy
-- No welcome/greeting area — jumps straight to stats
-- Overall feel is functional but cluttered, not "clean clinical"
-
-### Design approach
-Align with the existing Theralink design system (forest green, minimal, clinical calm) while making the therapist view feel like a professional practice tool.
+## Personalised & Clean Therapist Dashboard
 
 ### Changes
 
-#### 1. Redesign TherapistStatsGrid — compact horizontal strip
-Replace the 2x3 card grid with a **single-row scrollable stat strip** on mobile (2x2 grid on tablet+). Each stat becomes a compact pill: icon + number + label on one line. Removes the sub-text to reduce noise — the detail lives in the tabs.
+#### 1. Personalised Greeting Bar
+Replace the generic "Good morning" with the therapist's nickname from `useAuth().profile`. Add a contextual subtitle that adapts based on client status — e.g. "You have 2 clients needing attention" or "All 5 clients are stable today". Add today's date for professional context.
 
-On mobile: horizontal scroll strip with snap points, 4 visible stats.
-On desktop: stays as a row of 5.
+**File**: `src/pages/Therapist.tsx` (GreetingBar component, lines 45-67)
+
+#### 2. Better spacing and visual hierarchy
+- Increase `main` padding from `py-4` to `py-6` and `px-3` to `px-4`
+- Add `gap-6` between greeting → stats → subscription → tabs (currently `mb-4` everywhere, feels cramped)
+- Greeting card: increase `py-3.5` to `py-5`, add more breathing room
+- Stats grid: increase `gap-2.5` to `gap-3`, increase card padding `p-3` to `p-4`
+- Tabs section: increase `space-y-4` to `space-y-5`
+- Remove the decorative orb from greeting (visual noise)
+
+**Files**: `src/pages/Therapist.tsx`, `src/components/therapist/TherapistStatsGrid.tsx`
+
+#### 3. Cleaner stat cards
+- Remove the `ring-1` border effect (too busy with border already present)
+- Increase number size from `text-2xl` to `text-3xl` for stronger visual impact
+- Add more vertical spacing between icon row and number
 
 **File**: `src/components/therapist/TherapistStatsGrid.tsx`
 
-#### 2. Simplify tab navigation — icon tabs with labels
-Replace the 8-item horizontal scroll TabsList with a **grouped approach**:
-- Primary tabs (clients, workspace, insights) get prominent placement
-- Secondary tabs (moderation, verification, subscription) move into a "More" dropdown or settings area
-- Tabs get icons + shorter labels on mobile
+#### 4. Subscription banner spacing
+- Change `mb-4` to `mb-6` for breathing room
 
-**File**: `src/pages/Therapist.tsx` (TabsList section)
+**File**: `src/components/therapist/SubscriptionStatusBanner.tsx`
 
-#### 3. Add a quick-glance greeting bar
-Below the header, add a subtle one-liner: "Good morning — 1 client needs attention" or "All clients stable" as a contextual summary. Replaces the need to scan all stat cards.
+### Technical details
 
-**File**: `src/pages/Therapist.tsx` (new section between header and stats)
-
-#### 4. Tighten spacing and card styling
-- Reduce `py-8` main padding to `py-5` on mobile
-- Stats grid `mb-8` → `mb-5`
-- Subscription banner gets slimmer padding
-- Cards use slightly smaller border-radius and tighter padding
-
-**Files**: `src/pages/Therapist.tsx`, `src/components/therapist/TherapistStatsGrid.tsx`, `src/components/therapist/SubscriptionStatusBanner.tsx`
-
-#### 5. Header cleanup
-- Remove redundant "THERALINK" text (logo is sufficient)
-- Keep badge, notification bell, and quick-actions
-- Tighten padding
-
-**File**: `src/components/therapist/TherapistHeader.tsx`
-
-### Summary of file changes
-
-| File | Change |
-|---|---|
-| `src/components/therapist/TherapistStatsGrid.tsx` | Redesign to compact stat cards, 2x2 mobile grid |
-| `src/components/therapist/TherapistHeader.tsx` | Tighten layout, cleaner spacing |
-| `src/pages/Therapist.tsx` | Add greeting bar, group tabs (primary + "More"), reduce spacing |
-| `src/components/therapist/SubscriptionStatusBanner.tsx` | Slim down padding |
+All changes are CSS/layout adjustments plus adding `profile?.nickname` from the existing `useAuth()` hook already imported in `Therapist.tsx`. No new dependencies or database changes needed.
 
