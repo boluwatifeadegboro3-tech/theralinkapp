@@ -4,7 +4,7 @@ import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
 import { subWeeks, isAfter } from 'date-fns';
 
-export type AssessmentType = 'phq9' | 'gad7' | 'who5' | 'dass21' | 'core10';
+export type AssessmentType = 'phq9' | 'gad7' | 'who5' | 'dass21' | 'core10' | 'ors' | 'srs';
 export type SeverityLevel = 'minimal' | 'mild' | 'moderate' | 'moderately_severe' | 'severe';
 
 export interface ClinicalAssessment {
