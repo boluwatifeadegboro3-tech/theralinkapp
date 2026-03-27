@@ -18,7 +18,7 @@ import {
   getAssessmentInfo,
 } from '@/hooks/useClinicalAssessments';
 
-const VALID_TYPES: AssessmentType[] = ['phq9', 'gad7', 'who5', 'dass21', 'core10'];
+const VALID_TYPES: AssessmentType[] = ['phq9', 'gad7', 'who5', 'dass21', 'core10', 'ors', 'srs'];
 
 const ASSESSMENT_TILES = [
   {
