@@ -56,6 +56,20 @@ const ASSESSMENT_TILES = [
     badge: 'Psychological distress',
     description: 'CORE-10 — BACP-aligned distress measure widely used in UK therapy',
   },
+  {
+    type: 'ors' as AssessmentType,
+    icon: Gauge,
+    iconColor: 'text-teal-500',
+    badge: 'Session outcome',
+    description: 'ORS — Quick 4-item outcome measure for the start of each session',
+  },
+  {
+    type: 'srs' as AssessmentType,
+    icon: MessageCircle,
+    iconColor: 'text-cyan-500',
+    badge: 'Therapeutic alliance',
+    description: 'SRS — Quick 4-item alliance measure for the end of each session',
+  },
 ];
 
 export default function Assessment() {
