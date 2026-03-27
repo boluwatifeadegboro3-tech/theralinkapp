@@ -398,6 +398,22 @@ const SECTIONS: Section[] = [
         externalPath: '/assessment/core10',
       },
       {
+        id: 'ors',
+        title: 'ORS — Outcome Rating Scale',
+        description: 'Quick 4-item session outcome measure (start of session)',
+        time: '1 min',
+        component: null,
+        externalPath: '/assessment/ors',
+      },
+      {
+        id: 'srs',
+        title: 'SRS — Session Rating Scale',
+        description: 'Quick 4-item therapeutic alliance measure (end of session)',
+        time: '1 min',
+        component: null,
+        externalPath: '/assessment/srs',
+      },
+      {
         id: 'assessment-history',
         title: 'View assessment history',
         description: 'Review past scores and track your progress over time',
