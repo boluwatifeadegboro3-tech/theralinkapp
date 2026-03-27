@@ -49,13 +49,20 @@ function GreetingBar({ activeClients }: { activeClients: Client[] }) {
   const summary = needsAttention > 0
     ? `${needsAttention} client${needsAttention > 1 ? 's' : ''} need${needsAttention === 1 ? 's' : ''} attention`
     : activeClients.length > 0
-      ? 'All clients stable'
+      ? `${activeClients.length} active · All stable`
       : 'No active clients yet';
 
   return (
-    <p className="text-sm text-muted-foreground mb-3">
-      {greeting} — <span className={needsAttention > 0 ? 'text-destructive font-medium' : ''}>{summary}</span>
-    </p>
+    <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-primary/8 via-primary/4 to-transparent border border-primary/10 px-4 py-3.5 mb-4">
+      <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -translate-y-1/2 translate-x-1/2" />
+      <p className="text-base font-semibold text-foreground">{greeting}</p>
+      <p className="text-xs text-muted-foreground mt-0.5 flex items-center gap-1.5">
+        {needsAttention > 0 && (
+          <span className="inline-block w-1.5 h-1.5 rounded-full bg-destructive animate-pulse" />
+        )}
+        <span className={needsAttention > 0 ? 'text-destructive font-medium' : ''}>{summary}</span>
+      </p>
+    </div>
   );
 }
 
