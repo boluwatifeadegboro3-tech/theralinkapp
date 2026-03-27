@@ -9,6 +9,7 @@ import { ClientCard } from './ClientCard';
 import { RiskFlagClientCard } from './RiskFlagClientCard';
 import { PendingClientCard } from './PendingClientCard';
 import { ClientDetailSheet } from './ClientDetailSheet';
+import { ClientTriageList } from './ClientTriageList';
 import type { Client } from './types';
 
 type MoodFilter = 'all' | 'risk' | 'up' | 'down' | 'stable';
