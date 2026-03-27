@@ -11,7 +11,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Progress } from '@/components/ui/progress';
-import { TrendingUp, TrendingDown, Minus, AlertTriangle, Activity, ClipboardList, FileText, Calendar, MessageCircle, Brain, ClipboardEdit, ShieldCheck } from 'lucide-react';
+import { TrendingUp, TrendingDown, Minus, AlertTriangle, Activity, ClipboardList, FileText, Calendar, MessageCircle, Brain, ClipboardEdit, ShieldCheck, BarChart3 } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { ProposeSessionDialog } from './ProposeSessionDialog';
