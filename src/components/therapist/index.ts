@@ -37,6 +37,7 @@ export { ClientListTable } from './ClientListTable';
 export { WeeklyInsightsSummary } from './WeeklyInsightsSummary';
 export { RecentActivityFeed } from './RecentActivityFeed';
 export { QuickActionsBar } from './QuickActionsBar';
+export { SessionPrepPreview } from './SessionPrepPreview';
 
 
 // Types

@@ -38,6 +38,7 @@ import {
   RecentActivityFeed,
   QuickActionsBar,
   ClientDetailSheet,
+  SessionPrepPreview,
 } from '@/components/therapist';
 import { TherapistFeatureGate } from '@/components/therapist/TherapistFeatureGate';
 import type { Client, Assignment, Track, Skill } from '@/components/therapist';
@@ -467,10 +468,7 @@ export default function Therapist() {
 
   return (
     <div className="min-h-screen flex flex-col bg-background pb-28 md:pb-0">
-      <TherapistHeader
-        onInviteClient={() => setInviteOpen(true)}
-        onNewAssignment={() => setAssignOpen(true)}
-      />
+      <TherapistHeader />
 
       <main className="flex-1 container mx-auto px-4 sm:px-5 py-6 sm:py-8 space-y-6">
         {/* 1. Greeting — slim, one line */}
@@ -505,14 +503,18 @@ export default function Therapist() {
         {/* 5. This Week's Insights */}
         <WeeklyInsightsSummary clients={activeClients} assignments={assignments} />
 
-        {/* 6. Recent Activity */}
+        {/* 6. Session Preparation Preview */}
+        <SessionPrepPreview clients={activeClients} onPrepare={handleGenerateSessionPrep} />
+
+        {/* 7. Recent Activity */}
         <RecentActivityFeed clients={activeClients} />
 
-        {/* 7. Quick Actions */}
+        {/* 8. Quick Actions */}
         <QuickActionsBar
           onInviteClient={() => setInviteOpen(true)}
           onAssignTool={() => setAssignOpen(true)}
           onViewReports={() => setActiveTab('insights')}
+          onCreateReflection={() => setAssignOpen(true)}
         />
 
         {/* Secondary navigation — existing tabs below the clinical view */}
