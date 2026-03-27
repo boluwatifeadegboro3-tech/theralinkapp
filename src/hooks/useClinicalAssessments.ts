@@ -261,6 +261,22 @@ export function getCORE10Severity(score: number): SeverityLevel {
   return 'severe';
 }
 
+// ORS — clinical cutoff is 25 (scores below indicate concern)
+export function getORSSeverity(score: number): SeverityLevel {
+  if (score >= 33) return 'minimal';
+  if (score >= 25) return 'mild';
+  if (score >= 15) return 'moderate';
+  return 'severe';
+}
+
+// SRS — clinical cutoff is 36 (scores below indicate alliance issue)
+export function getSRSSeverity(score: number): SeverityLevel {
+  if (score >= 36) return 'minimal';
+  if (score >= 28) return 'mild';
+  if (score >= 20) return 'moderate';
+  return 'severe';
+}
+
 // ─── Label & colour helpers ───────────────────────────────────────────────────
 
 export function getSeverityLabel(severity: SeverityLevel, isWho5 = false): string {
