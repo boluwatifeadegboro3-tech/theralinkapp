@@ -1,105 +1,75 @@
 
 
-## Clinical Control Panel — Therapist Dashboard Rebuild
+## Clinical Control Panel — Refined to Spec
 
-The current dashboard structure is: Header → Greeting → Stats Grid → Subscription Banner → Tabs (Clients, Assignments, Insights, etc). This buries the most important information (who needs attention) inside a tab, behind filters.
+The current dashboard already has the right sections in the right order. The changes needed are refinements to match the detailed spec: header cleanup, status tags on clients, session prep previews on the main page, filter tabs on the client list, and a "Therapist Weekly Summary" addition.
 
-The new structure follows the user's clinical hierarchy — no tabs on the main view. Everything a therapist needs is visible on one scrollable page.
+### Changes
 
-### New layout (top to bottom)
+#### 1. Header — add search + profile
+**File**: `src/components/therapist/TherapistHeader.tsx`
+- Add a search input (searches clients by name, collapses to icon on mobile)
+- Keep notification bell
+- Add profile avatar/icon linking to `/settings`
+- Remove the "Back to dashboard" button and the "+" dropdown (quick actions live in the main page now)
+- Clean, minimal: Logo left, Search + Notifications + Profile right
 
-```text
-┌─────────────────────────────────┐
-│ HEADER (existing, no change)    │
-├─────────────────────────────────┤
-│ GREETING + DATE (slim, 1 line)  │
-├─────────────────────────────────┤
-│ 4 OVERVIEW CARDS (2x2 grid)    │
-│ Clients | Needs Attention       │
-│ Mood Trend | Engagement Rate    │
-├─────────────────────────────────┤
-│ NEEDS ATTENTION (list)          │
-│ Sarah → Mood declined           │
-│ James → No activity 6 days      │
-├─────────────────────────────────┤
-│ CLIENT LIST (table-style)       │
-│ Name | Status | Mood | Last     │
-│ Activity | Engagement           │
-│ (clickable rows)                │
-├─────────────────────────────────┤
-│ THIS WEEK'S INSIGHTS (summary)  │
-│ 5 improved, 2 anxiety spikes... │
-├─────────────────────────────────┤
-│ RECENT ACTIVITY (feed)          │
-│ Sarah completed reflection...   │
-├─────────────────────────────────┤
-│ QUICK ACTIONS (3 buttons)       │
-│ Invite | Assign | Reports       │
-├─────────────────────────────────┤
-│ [tabs for secondary views]      │
-│ Assignments | Workspace | More  │
-└─────────────────────────────────┘
-```
+#### 2. Stats Grid — add status colors to cards
+**File**: `src/components/therapist/TherapistStatsGrid.tsx`
+- Minor: add emoji indicators (⚠️ for attention, ↔️ for stable) matching the spec
+- Keep the existing 4-card layout (already matches spec)
 
-### Changes by file
+#### 3. Needs Attention — add "View client" button + highlight background
+**File**: `src/components/therapist/ClientTriageList.tsx`
+- Add light warning background (`bg-amber-50/50 dark:bg-amber-950/20`) to the section
+- Add a "View client" button per row instead of the chevron
+- Show last activity date under the reason text
+- Use 🔴/🟡 colored dots (already there, keep)
 
-**1. `src/pages/Therapist.tsx`** — Major restructure
-- Replace the current greeting + stats + tabs-first layout with the 6-section clinical layout
-- Sections 1-6 render as the **default view** (no tab needed)
-- Existing tabs (Assignments, Insights, Session Prep, Workspace, Moderation, Verification, Subscription) move below into a secondary nav area
-- The "clients" tab content is replaced by the inline client list + needs attention sections
+#### 4. Client List — add filter tabs + status tags
+**File**: `src/components/therapist/ClientListTable.tsx`
+- Add filter row above table: All | Active | Needs Attention | Inactive
+- Add a "Status Tag" column showing: `Stable` (green), `Monitor` (yellow), `Needs Attention` (red) — derived from mood trend + engagement + risk flags
+- Keep clickable rows, search bar, existing columns
 
-**2. `src/components/therapist/TherapistStatsGrid.tsx`** — Redesign to 4 cards
-- Remove "unread messages" and "sessions this week" stats
-- Keep: Active Clients, Needs Attention, Average Mood Trend (text: "Stable"/"Improving"/"Declining"), Engagement Rate (percentage)
-- Each card: colored status dot (green/yellow/red) + big value + label
-- 2x2 grid on mobile, 4-col on desktop
+#### 5. Session Preparation preview — new section on main page
+**File**: `src/components/therapist/SessionPrepPreview.tsx` (new)
+- Title: "Upcoming Sessions" / "Session Preparation"
+- Show top 3 clients with: name, one-line summary (mood trend + last tool completed), suggested focus area
+- "Prepare session" button per client that triggers the existing `handleGenerateSessionPrep`
+- This is a preview — full session prep stays in the secondary tab
 
-**3. `src/components/therapist/ClientTriageList.tsx`** — Simplify
-- Remove the card wrapper, make it a clean section with heading
-- Each row: Name → reason (one line), clickable
-- Status dot per row (red/yellow)
-- Max 5 items, "View all" link if more
+#### 6. Weekly Summary card
+**File**: `src/components/therapist/WeeklyInsightsSummary.tsx`
+- Add a "Therapist Weekly Summary" sub-section at the bottom:
+  - `X active clients`
+  - `X need review`
+  - `X showed improvement`
+  - `X disengaged`
+- Feels enterprise-ready per spec
 
-**4. New: `src/components/therapist/ClientListTable.tsx`** — Simple table
-- Columns: Name | Status dot | Mood trend arrow | Last activity (relative) | Engagement (High/Med/Low)
-- Clickable rows open detail sheet
-- On mobile: simplified 2-column (Name + status, Mood + activity)
-- Search bar above the table
+#### 7. Quick Actions — add "Create reflection task" button
+**File**: `src/components/therapist/QuickActionsBar.tsx`
+- Add 4th button: "Create Reflection Task"
+- Keep minimal horizontal layout
 
-**5. New: `src/components/therapist/WeeklyInsightsSummary.tsx`** — Intelligence card
-- Compute from existing activeClients data:
-  - Clients with mood improving
-  - Clients with anxiety/stress spikes
-  - Clients with low engagement
-  - Most-used tool (if available from assignments)
-- Render as a clean list of bullet points with icons
+#### 8. Main page layout — insert Session Prep preview
+**File**: `src/pages/Therapist.tsx`
+- Insert `SessionPrepPreview` between Weekly Insights and Recent Activity (section 5 in the spec)
+- Pass `activeClients` and the session prep handler
+- Keep everything else in order: Overview → Attention → Clients → Insights → Session Prep → Activity → Actions
 
-**6. New: `src/components/therapist/RecentActivityFeed.tsx`** — Activity feed
-- Pull from existing client data (last check-ins, assignment completions)
-- Show 5 most recent items: "Sarah completed reflection exercise", "James missed check-in"
-- Simple vertical list with timestamps
+### File summary
 
-**7. New: `src/components/therapist/QuickActionsBar.tsx`** — 3 buttons
-- Invite Client, Assign Tool, View Reports
-- Minimal horizontal row
-
-### Technical details
-- No database changes needed — all data already available from existing `activeClients`, `assignments`, and enriched client data
-- Engagement rate = percentage of active clients with engagement level "high" or "medium"
-- Average mood trend = majority trend across active clients
-- Recent activity derived from `lastCheckIn` timestamps and assignment status changes
-- The existing tabs (Assignments, Insights, etc.) remain accessible but move below the main clinical view
-
-### Files summary
 | File | Action |
 |---|---|
-| `src/pages/Therapist.tsx` | Major restructure — clinical layout |
-| `src/components/therapist/TherapistStatsGrid.tsx` | Redesign to 4 focused cards |
-| `src/components/therapist/ClientTriageList.tsx` | Simplify to clean list |
-| `src/components/therapist/ClientListTable.tsx` | New — simple client table |
-| `src/components/therapist/WeeklyInsightsSummary.tsx` | New — weekly intelligence |
-| `src/components/therapist/RecentActivityFeed.tsx` | New — activity feed |
-| `src/components/therapist/QuickActionsBar.tsx` | New — action buttons |
-| `src/components/therapist/index.ts` | Export new components |
+| `src/components/therapist/TherapistHeader.tsx` | Redesign: search + profile, remove clutter |
+| `src/components/therapist/TherapistStatsGrid.tsx` | Minor: status indicators |
+| `src/components/therapist/ClientTriageList.tsx` | Highlight bg, "View client" button, last activity |
+| `src/components/therapist/ClientListTable.tsx` | Filter tabs + status tags |
+| `src/components/therapist/SessionPrepPreview.tsx` | New: session prep preview cards |
+| `src/components/therapist/WeeklyInsightsSummary.tsx` | Add weekly summary block |
+| `src/components/therapist/QuickActionsBar.tsx` | Add 4th button |
+| `src/pages/Therapist.tsx` | Insert SessionPrepPreview section |
+| `src/components/therapist/index.ts` | Export new component |
 
