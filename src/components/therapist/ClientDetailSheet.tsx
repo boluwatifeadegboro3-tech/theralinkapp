@@ -149,6 +149,7 @@ export function ClientDetailSheet({ client, open, onOpenChange }: ClientDetailSh
       })));
       setNextSession(sessionsRes.data?.[0] || null);
       setRiskFlags(((flagsRes.data as any[]) || []).filter((f: any) => !f.resolved));
+      setAssessmentScores((assessRes.data as AssessmentScore[]) || []);
       setLoading(false);
     };
 
