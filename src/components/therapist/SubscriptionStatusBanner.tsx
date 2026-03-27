@@ -21,22 +21,26 @@ export function SubscriptionStatusBanner({
   onUpgrade,
 }: SubscriptionStatusBannerProps) {
   const tierLabels: Record<TherapistTier, string> = {
-    free: 'Free Trial',
+    free: 'Free',
     starter: 'Starter',
     pro: 'Pro',
     enterprise: 'Enterprise',
   };
 
   return (
-    <div className={`flex items-center gap-3 rounded-lg border px-3 py-2 mb-4 text-sm ${isNearLimit ? 'border-amber-500/50 bg-amber-50/50 dark:bg-amber-950/20' : 'border-border bg-card/50'}`}>
-      <Crown className={`h-4 w-4 shrink-0 ${tier !== 'free' ? 'text-primary' : 'text-muted-foreground'}`} />
-      <span className="font-medium">{tierLabels[tier]}</span>
-      <span className="text-muted-foreground text-xs">
-        {currentClientCount}/{clientLimit === Infinity ? '∞' : clientLimit}
-      </span>
-      <Progress value={usagePercentage} className={`w-16 h-1.5 ${isNearLimit ? '[&>div]:bg-amber-500' : ''}`} />
+    <div className={`flex items-center gap-3 rounded-xl border px-3.5 py-2.5 mb-4 text-sm transition-colors ${isNearLimit ? 'border-amber-400/40 bg-amber-50/60 dark:bg-amber-950/20' : 'border-border/60 bg-card/50'}`}>
+      <div className={`w-6 h-6 rounded-full flex items-center justify-center ${tier !== 'free' ? 'bg-primary/10' : 'bg-muted'}`}>
+        <Crown className={`h-3 w-3 ${tier !== 'free' ? 'text-primary' : 'text-muted-foreground'}`} />
+      </div>
+      <div className="flex items-center gap-2 flex-1 min-w-0">
+        <span className="font-medium text-xs">{tierLabels[tier]}</span>
+        <span className="text-muted-foreground text-[11px]">
+          {currentClientCount}/{clientLimit === Infinity ? '∞' : clientLimit}
+        </span>
+        <Progress value={usagePercentage} className={`w-14 h-1 ${isNearLimit ? '[&>div]:bg-amber-500' : ''}`} />
+      </div>
       {tier === 'free' && (
-        <Button size="sm" variant="outline" onClick={onUpgrade} className="ml-auto h-7 text-xs px-2">
+        <Button size="sm" onClick={onUpgrade} className="h-6 text-[11px] px-2.5 rounded-full">
           Upgrade
         </Button>
       )}

@@ -49,13 +49,20 @@ function GreetingBar({ activeClients }: { activeClients: Client[] }) {
   const summary = needsAttention > 0
     ? `${needsAttention} client${needsAttention > 1 ? 's' : ''} need${needsAttention === 1 ? 's' : ''} attention`
     : activeClients.length > 0
-      ? 'All clients stable'
+      ? `${activeClients.length} active · All stable`
       : 'No active clients yet';
 
   return (
-    <p className="text-sm text-muted-foreground mb-3">
-      {greeting} — <span className={needsAttention > 0 ? 'text-destructive font-medium' : ''}>{summary}</span>
-    </p>
+    <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-primary/8 via-primary/4 to-transparent border border-primary/10 px-4 py-3.5 mb-4">
+      <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -translate-y-1/2 translate-x-1/2" />
+      <p className="text-base font-semibold text-foreground">{greeting}</p>
+      <p className="text-xs text-muted-foreground mt-0.5 flex items-center gap-1.5">
+        {needsAttention > 0 && (
+          <span className="inline-block w-1.5 h-1.5 rounded-full bg-destructive animate-pulse" />
+        )}
+        <span className={needsAttention > 0 ? 'text-destructive font-medium' : ''}>{summary}</span>
+      </p>
+    </div>
   );
 }
 
@@ -513,29 +520,31 @@ export default function Therapist() {
         )}
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4">
-          <div className="flex items-center gap-1">
-            <TabsList className="h-9 bg-muted p-0.5 gap-0.5">
-              <TabsTrigger value="clients" className="text-xs px-2.5 h-8 gap-1">
-                <Users className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">{t('tabs.clients')}</span>
-              </TabsTrigger>
-              <TabsTrigger value="assignments" className="text-xs px-2.5 h-8 gap-1">
-                <Clipboard className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">{t('tabs.assignments')}</span>
-              </TabsTrigger>
-              <TabsTrigger value="insights" className="text-xs px-2.5 h-8 gap-1">
-                <BarChart3 className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">{t('tabs.insights')}</span>
-              </TabsTrigger>
-              <TabsTrigger value="session-prep" className="text-xs px-2.5 h-8 gap-1">
-                <FileText className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">{t('tabs.sessionPrep')}</span>
-              </TabsTrigger>
-              <TabsTrigger value="workspace" className="text-xs px-2.5 h-8 gap-1">
-                <Briefcase className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">{t('tabs.workspace')}</span>
-              </TabsTrigger>
-            </TabsList>
+          <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-1 p-1 bg-muted/60 rounded-xl overflow-x-auto scrollbar-hide">
+              <TabsList className="h-auto bg-transparent p-0 gap-0.5">
+                <TabsTrigger value="clients" className="text-[11px] px-3 py-1.5 rounded-lg gap-1.5 data-[state=active]:bg-background data-[state=active]:shadow-sm data-[state=active]:text-foreground">
+                  <Users className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">{t('tabs.clients')}</span>
+                </TabsTrigger>
+                <TabsTrigger value="assignments" className="text-[11px] px-3 py-1.5 rounded-lg gap-1.5 data-[state=active]:bg-background data-[state=active]:shadow-sm data-[state=active]:text-foreground">
+                  <Clipboard className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">{t('tabs.assignments')}</span>
+                </TabsTrigger>
+                <TabsTrigger value="insights" className="text-[11px] px-3 py-1.5 rounded-lg gap-1.5 data-[state=active]:bg-background data-[state=active]:shadow-sm data-[state=active]:text-foreground">
+                  <BarChart3 className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">{t('tabs.insights')}</span>
+                </TabsTrigger>
+                <TabsTrigger value="session-prep" className="text-[11px] px-3 py-1.5 rounded-lg gap-1.5 data-[state=active]:bg-background data-[state=active]:shadow-sm data-[state=active]:text-foreground">
+                  <FileText className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">{t('tabs.sessionPrep')}</span>
+                </TabsTrigger>
+                <TabsTrigger value="workspace" className="text-[11px] px-3 py-1.5 rounded-lg gap-1.5 data-[state=active]:bg-background data-[state=active]:shadow-sm data-[state=active]:text-foreground">
+                  <Briefcase className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">{t('tabs.workspace')}</span>
+                </TabsTrigger>
+              </TabsList>
+            </div>
 
             {/* Secondary tabs in "More" dropdown */}
             <DropdownMenu>
@@ -543,7 +552,7 @@ export default function Therapist() {
                 <Button
                   variant={['moderation', 'verification', 'subscription'].includes(activeTab) ? 'secondary' : 'ghost'}
                   size="sm"
-                  className="h-9 w-9 p-0 shrink-0"
+                  className="h-8 w-8 p-0 shrink-0 rounded-full"
                 >
                   <MoreHorizontal className="h-4 w-4" />
                 </Button>
