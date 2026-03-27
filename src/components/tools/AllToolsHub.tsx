@@ -118,6 +118,20 @@ const SECTIONS: Section[] = [
         time: '15 min',
         component: <UrgeSurfingTimer />,
       },
+      {
+        id: 'safe-place',
+        title: 'Safe place visualization',
+        description: 'Build a mental safe place for moments of overwhelm',
+        time: '5 min',
+        component: <SafePlaceVisualization />,
+      },
+      {
+        id: 'self-soothing',
+        title: 'Self-soothing kit',
+        description: 'Personalised 5-senses coping menu for distress',
+        time: '5 min',
+        component: <SelfSoothingKit />,
+      },
     ],
   },
   {
