@@ -1,37 +1,105 @@
 
 
-## Personalised & Clean Therapist Dashboard
+## Clinical Control Panel — Therapist Dashboard Rebuild
 
-### Changes
+The current dashboard structure is: Header → Greeting → Stats Grid → Subscription Banner → Tabs (Clients, Assignments, Insights, etc). This buries the most important information (who needs attention) inside a tab, behind filters.
 
-#### 1. Personalised Greeting Bar
-Replace the generic "Good morning" with the therapist's nickname from `useAuth().profile`. Add a contextual subtitle that adapts based on client status — e.g. "You have 2 clients needing attention" or "All 5 clients are stable today". Add today's date for professional context.
+The new structure follows the user's clinical hierarchy — no tabs on the main view. Everything a therapist needs is visible on one scrollable page.
 
-**File**: `src/pages/Therapist.tsx` (GreetingBar component, lines 45-67)
+### New layout (top to bottom)
 
-#### 2. Better spacing and visual hierarchy
-- Increase `main` padding from `py-4` to `py-6` and `px-3` to `px-4`
-- Add `gap-6` between greeting → stats → subscription → tabs (currently `mb-4` everywhere, feels cramped)
-- Greeting card: increase `py-3.5` to `py-5`, add more breathing room
-- Stats grid: increase `gap-2.5` to `gap-3`, increase card padding `p-3` to `p-4`
-- Tabs section: increase `space-y-4` to `space-y-5`
-- Remove the decorative orb from greeting (visual noise)
+```text
+┌─────────────────────────────────┐
+│ HEADER (existing, no change)    │
+├─────────────────────────────────┤
+│ GREETING + DATE (slim, 1 line)  │
+├─────────────────────────────────┤
+│ 4 OVERVIEW CARDS (2x2 grid)    │
+│ Clients | Needs Attention       │
+│ Mood Trend | Engagement Rate    │
+├─────────────────────────────────┤
+│ NEEDS ATTENTION (list)          │
+│ Sarah → Mood declined           │
+│ James → No activity 6 days      │
+├─────────────────────────────────┤
+│ CLIENT LIST (table-style)       │
+│ Name | Status | Mood | Last     │
+│ Activity | Engagement           │
+│ (clickable rows)                │
+├─────────────────────────────────┤
+│ THIS WEEK'S INSIGHTS (summary)  │
+│ 5 improved, 2 anxiety spikes... │
+├─────────────────────────────────┤
+│ RECENT ACTIVITY (feed)          │
+│ Sarah completed reflection...   │
+├─────────────────────────────────┤
+│ QUICK ACTIONS (3 buttons)       │
+│ Invite | Assign | Reports       │
+├─────────────────────────────────┤
+│ [tabs for secondary views]      │
+│ Assignments | Workspace | More  │
+└─────────────────────────────────┘
+```
 
-**Files**: `src/pages/Therapist.tsx`, `src/components/therapist/TherapistStatsGrid.tsx`
+### Changes by file
 
-#### 3. Cleaner stat cards
-- Remove the `ring-1` border effect (too busy with border already present)
-- Increase number size from `text-2xl` to `text-3xl` for stronger visual impact
-- Add more vertical spacing between icon row and number
+**1. `src/pages/Therapist.tsx`** — Major restructure
+- Replace the current greeting + stats + tabs-first layout with the 6-section clinical layout
+- Sections 1-6 render as the **default view** (no tab needed)
+- Existing tabs (Assignments, Insights, Session Prep, Workspace, Moderation, Verification, Subscription) move below into a secondary nav area
+- The "clients" tab content is replaced by the inline client list + needs attention sections
 
-**File**: `src/components/therapist/TherapistStatsGrid.tsx`
+**2. `src/components/therapist/TherapistStatsGrid.tsx`** — Redesign to 4 cards
+- Remove "unread messages" and "sessions this week" stats
+- Keep: Active Clients, Needs Attention, Average Mood Trend (text: "Stable"/"Improving"/"Declining"), Engagement Rate (percentage)
+- Each card: colored status dot (green/yellow/red) + big value + label
+- 2x2 grid on mobile, 4-col on desktop
 
-#### 4. Subscription banner spacing
-- Change `mb-4` to `mb-6` for breathing room
+**3. `src/components/therapist/ClientTriageList.tsx`** — Simplify
+- Remove the card wrapper, make it a clean section with heading
+- Each row: Name → reason (one line), clickable
+- Status dot per row (red/yellow)
+- Max 5 items, "View all" link if more
 
-**File**: `src/components/therapist/SubscriptionStatusBanner.tsx`
+**4. New: `src/components/therapist/ClientListTable.tsx`** — Simple table
+- Columns: Name | Status dot | Mood trend arrow | Last activity (relative) | Engagement (High/Med/Low)
+- Clickable rows open detail sheet
+- On mobile: simplified 2-column (Name + status, Mood + activity)
+- Search bar above the table
+
+**5. New: `src/components/therapist/WeeklyInsightsSummary.tsx`** — Intelligence card
+- Compute from existing activeClients data:
+  - Clients with mood improving
+  - Clients with anxiety/stress spikes
+  - Clients with low engagement
+  - Most-used tool (if available from assignments)
+- Render as a clean list of bullet points with icons
+
+**6. New: `src/components/therapist/RecentActivityFeed.tsx`** — Activity feed
+- Pull from existing client data (last check-ins, assignment completions)
+- Show 5 most recent items: "Sarah completed reflection exercise", "James missed check-in"
+- Simple vertical list with timestamps
+
+**7. New: `src/components/therapist/QuickActionsBar.tsx`** — 3 buttons
+- Invite Client, Assign Tool, View Reports
+- Minimal horizontal row
 
 ### Technical details
+- No database changes needed — all data already available from existing `activeClients`, `assignments`, and enriched client data
+- Engagement rate = percentage of active clients with engagement level "high" or "medium"
+- Average mood trend = majority trend across active clients
+- Recent activity derived from `lastCheckIn` timestamps and assignment status changes
+- The existing tabs (Assignments, Insights, etc.) remain accessible but move below the main clinical view
 
-All changes are CSS/layout adjustments plus adding `profile?.nickname` from the existing `useAuth()` hook already imported in `Therapist.tsx`. No new dependencies or database changes needed.
+### Files summary
+| File | Action |
+|---|---|
+| `src/pages/Therapist.tsx` | Major restructure — clinical layout |
+| `src/components/therapist/TherapistStatsGrid.tsx` | Redesign to 4 focused cards |
+| `src/components/therapist/ClientTriageList.tsx` | Simplify to clean list |
+| `src/components/therapist/ClientListTable.tsx` | New — simple client table |
+| `src/components/therapist/WeeklyInsightsSummary.tsx` | New — weekly intelligence |
+| `src/components/therapist/RecentActivityFeed.tsx` | New — activity feed |
+| `src/components/therapist/QuickActionsBar.tsx` | New — action buttons |
+| `src/components/therapist/index.ts` | Export new components |
 
