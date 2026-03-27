@@ -628,19 +628,6 @@ export default function Therapist() {
           client={selectedClient}
           open={!!selectedClient}
           onOpenChange={(open) => { if (!open) setSelectedClient(null); }}
-          therapistId={user!.id}
-          onChat={(c) => { setChatClient(c); setChatOpen(true); }}
-          onVideo={(c) => { setVideoClient(c); setVideoModalOpen(true); }}
-          onGeneratePrep={handleGenerateSessionPrep}
-          onRemoveClient={handleRemoveClient}
-          onNameChange={(clientUserId, newName) => {
-            setClients(prev => prev.map(c =>
-              c.client_user_id === clientUserId
-                ? { ...c, profile: { ...c.profile, nickname: newName } }
-                : c
-            ));
-          }}
-          onRefresh={fetchData}
         />
       )}
 
