@@ -401,6 +401,34 @@ export function getAssessmentInfo(type: AssessmentType) {
       isCORE10: true,
     };
   }
+  if (type === 'ors') {
+    return {
+      name: 'ORS',
+      fullName: 'Outcome Rating Scale',
+      description: 'A brief 4-item visual analog measure of client functioning — designed for the start of each session',
+      questions: ORS_QUESTIONS,
+      maxScore: 40,
+      getSeverity: getORSSeverity,
+      responseOptions: VAS_RESPONSE_OPTIONS,
+      isInverted: true,
+      isDASS21: false,
+      isCORE10: false,
+    };
+  }
+  if (type === 'srs') {
+    return {
+      name: 'SRS',
+      fullName: 'Session Rating Scale',
+      description: 'A brief 4-item visual analog measure of therapeutic alliance — designed for the end of each session',
+      questions: SRS_QUESTIONS,
+      maxScore: 40,
+      getSeverity: getSRSSeverity,
+      responseOptions: VAS_RESPONSE_OPTIONS,
+      isInverted: true,
+      isDASS21: false,
+      isCORE10: false,
+    };
+  }
   // gad7 default
   return {
     name: 'GAD-7',
