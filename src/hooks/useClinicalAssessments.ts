@@ -4,7 +4,7 @@ import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
 import { subWeeks, isAfter } from 'date-fns';
 
-export type AssessmentType = 'phq9' | 'gad7' | 'who5' | 'dass21' | 'core10';
+export type AssessmentType = 'phq9' | 'gad7' | 'who5' | 'dass21' | 'core10' | 'ors' | 'srs';
 export type SeverityLevel = 'minimal' | 'mild' | 'moderate' | 'moderately_severe' | 'severe';
 
 export interface ClinicalAssessment {
@@ -154,6 +154,28 @@ export const CORE10_RESPONSE_OPTIONS = [
   { value: 4, label: "Most or all of the time" },
 ];
 
+// ORS Questions (Outcome Rating Scale — 4 visual analog items, 0–10)
+export const ORS_QUESTIONS: AssessmentQuestion[] = [
+  { id: 1, text: "Individually — Personal well-being" },
+  { id: 2, text: "Interpersonally — How well things are going in close relationships" },
+  { id: 3, text: "Socially — Satisfaction with work, school, friendships" },
+  { id: 4, text: "Overall — General sense of well-being" },
+];
+
+// SRS Questions (Session Rating Scale — 4 visual analog items, 0–10)
+export const SRS_QUESTIONS: AssessmentQuestion[] = [
+  { id: 1, text: "Relationship — I felt heard, understood, and respected" },
+  { id: 2, text: "Goals and Topics — We worked on and talked about what I wanted" },
+  { id: 3, text: "Approach or Method — The therapist's approach is a good fit for me" },
+  { id: 4, text: "Overall — Overall, today's session was right for me" },
+];
+
+// ORS/SRS use a 0–10 visual analog scale
+export const VAS_RESPONSE_OPTIONS = Array.from({ length: 11 }, (_, i) => ({
+  value: i,
+  label: i === 0 ? 'Not at all' : i === 10 ? 'Very much' : String(i),
+}));
+
 // ─── Severity functions ───────────────────────────────────────────────────────
 
 export function getPHQ9Severity(score: number): SeverityLevel {
@@ -236,6 +258,22 @@ export function getCORE10Severity(score: number): SeverityLevel {
   if (mean <= 1.4) return 'mild';
   if (mean <= 1.9) return 'moderate';
   if (mean <= 2.4) return 'moderately_severe';
+  return 'severe';
+}
+
+// ORS — clinical cutoff is 25 (scores below indicate concern)
+export function getORSSeverity(score: number): SeverityLevel {
+  if (score >= 33) return 'minimal';
+  if (score >= 25) return 'mild';
+  if (score >= 15) return 'moderate';
+  return 'severe';
+}
+
+// SRS — clinical cutoff is 36 (scores below indicate alliance issue)
+export function getSRSSeverity(score: number): SeverityLevel {
+  if (score >= 36) return 'minimal';
+  if (score >= 28) return 'mild';
+  if (score >= 20) return 'moderate';
   return 'severe';
 }
 
@@ -361,6 +399,34 @@ export function getAssessmentInfo(type: AssessmentType) {
       isInverted: false,
       isDASS21: false,
       isCORE10: true,
+    };
+  }
+  if (type === 'ors') {
+    return {
+      name: 'ORS',
+      fullName: 'Outcome Rating Scale',
+      description: 'A brief 4-item visual analog measure of client functioning — designed for the start of each session',
+      questions: ORS_QUESTIONS,
+      maxScore: 40,
+      getSeverity: getORSSeverity,
+      responseOptions: VAS_RESPONSE_OPTIONS,
+      isInverted: true,
+      isDASS21: false,
+      isCORE10: false,
+    };
+  }
+  if (type === 'srs') {
+    return {
+      name: 'SRS',
+      fullName: 'Session Rating Scale',
+      description: 'A brief 4-item visual analog measure of therapeutic alliance — designed for the end of each session',
+      questions: SRS_QUESTIONS,
+      maxScore: 40,
+      getSeverity: getSRSSeverity,
+      responseOptions: VAS_RESPONSE_OPTIONS,
+      isInverted: true,
+      isDASS21: false,
+      isCORE10: false,
     };
   }
   // gad7 default

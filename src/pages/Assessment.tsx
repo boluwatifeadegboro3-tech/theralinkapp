@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
-import { ArrowLeft, Brain, Heart, History, Smile, Activity, BarChart2 } from 'lucide-react';
+import { ArrowLeft, Brain, Heart, History, Smile, Activity, BarChart2, Gauge, MessageCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useAuth } from '@/lib/auth';
@@ -18,7 +18,7 @@ import {
   getAssessmentInfo,
 } from '@/hooks/useClinicalAssessments';
 
-const VALID_TYPES: AssessmentType[] = ['phq9', 'gad7', 'who5', 'dass21', 'core10'];
+const VALID_TYPES: AssessmentType[] = ['phq9', 'gad7', 'who5', 'dass21', 'core10', 'ors', 'srs'];
 
 const ASSESSMENT_TILES = [
   {
@@ -55,6 +55,20 @@ const ASSESSMENT_TILES = [
     iconColor: 'text-amber-500',
     badge: 'Psychological distress',
     description: 'CORE-10 — BACP-aligned distress measure widely used in UK therapy',
+  },
+  {
+    type: 'ors' as AssessmentType,
+    icon: Gauge,
+    iconColor: 'text-teal-500',
+    badge: 'Session outcome',
+    description: 'ORS — Quick 4-item outcome measure for the start of each session',
+  },
+  {
+    type: 'srs' as AssessmentType,
+    icon: MessageCircle,
+    iconColor: 'text-cyan-500',
+    badge: 'Therapeutic alliance',
+    description: 'SRS — Quick 4-item alliance measure for the end of each session',
   },
 ];
 

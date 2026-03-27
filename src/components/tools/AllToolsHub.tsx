@@ -15,12 +15,15 @@ import { BehavioralActivationLog } from './depression';
 import { RuminationTimer } from './overthinking';
 import { BoundaryBuilder, CommunicationTemplates } from './relationships';
 import { InnerCriticTranslator } from './self-worth';
-import { TIPPSkillTool } from './emotional-regulation';
+import { TIPPSkillTool, SafePlaceVisualization, SelfSoothingKit } from './emotional-regulation';
 import { SocialConfidenceTracker } from './social';
 import { FocusBlockScheduler } from './focus';
 import { ChangeReadinessWorksheet } from './transitions';
 import { UrgeSurfingTimer } from './recovery';
 import { TriggerTracker, SessionPrep, WeeklyReflection } from './session-prep';
+import { AnxietyCycleExplainer, CognitiveDistortionsGuide, StressResponseExplainer, AttachmentStylesGuide, WindowOfToleranceExplainer } from './psychoeducation';
+import { HabitTracker, MicroTaskGoals } from './behaviour-change';
+import { CrisisCopingPlan, RelapsePreventionPlan } from './safety';
 
 interface ToolDef {
   id: string;
@@ -115,6 +118,20 @@ const SECTIONS: Section[] = [
         time: '15 min',
         component: <UrgeSurfingTimer />,
       },
+      {
+        id: 'safe-place',
+        title: 'Safe place visualization',
+        description: 'Build a mental safe place for moments of overwhelm',
+        time: '5 min',
+        component: <SafePlaceVisualization />,
+      },
+      {
+        id: 'self-soothing',
+        title: 'Self-soothing kit',
+        description: 'Personalised 5-senses coping menu for distress',
+        time: '5 min',
+        component: <SelfSoothingKit />,
+      },
     ],
   },
   {
@@ -158,6 +175,96 @@ const SECTIONS: Section[] = [
         description: 'Define, practise, and track your personal boundaries',
         time: '8 min',
         component: <BoundaryBuilder />,
+      },
+    ],
+  },
+  {
+    id: 'psychoeducation',
+    label: 'Psychoeducation',
+    subtitle: 'Understanding your mind and body',
+    emoji: '📚',
+    info: 'Visual explainers to help you understand anxiety cycles, cognitive distortions, stress responses, attachment styles, and the window of tolerance.',
+    tools: [
+      {
+        id: 'anxiety-cycle',
+        title: 'The anxiety cycle',
+        description: 'Understand the trigger → avoidance → reinforcement loop',
+        time: '3 min',
+        component: <AnxietyCycleExplainer />,
+      },
+      {
+        id: 'cognitive-distortions',
+        title: 'Cognitive distortions',
+        description: '10 common thinking traps with examples and fixes',
+        time: '5 min',
+        component: <CognitiveDistortionsGuide />,
+      },
+      {
+        id: 'stress-response',
+        title: 'The stress response',
+        description: 'Fight, flight, freeze, and fawn explained',
+        time: '3 min',
+        component: <StressResponseExplainer />,
+      },
+      {
+        id: 'attachment-styles',
+        title: 'Attachment styles',
+        description: 'Secure, anxious, avoidant, and disorganised patterns',
+        time: '4 min',
+        component: <AttachmentStylesGuide />,
+      },
+      {
+        id: 'window-of-tolerance',
+        title: 'Window of tolerance',
+        description: 'Hyper/hypoarousal zones and how to stay regulated',
+        time: '3 min',
+        component: <WindowOfToleranceExplainer />,
+      },
+    ],
+  },
+  {
+    id: 'behaviour-change',
+    label: 'Behaviour change',
+    subtitle: 'Build habits and track goals',
+    emoji: '🎯',
+    info: 'Tools to build daily habits, set micro-goals, and track your progress toward meaningful behaviour change.',
+    tools: [
+      {
+        id: 'habit-tracker',
+        title: 'Habit tracker',
+        description: 'Track daily habits with a weekly completion grid',
+        time: '2 min',
+        component: <HabitTracker />,
+      },
+      {
+        id: 'micro-goals',
+        title: 'Micro-task goals',
+        description: 'Break goals into small steps — track your progress',
+        time: '5 min',
+        component: <MicroTaskGoals />,
+      },
+    ],
+  },
+  {
+    id: 'safety',
+    label: 'Safety planning',
+    subtitle: 'Crisis support and prevention',
+    emoji: '🛡️',
+    info: 'Structured safety plans for crisis moments and relapse prevention — ideally completed with your therapist.',
+    tools: [
+      {
+        id: 'crisis-plan',
+        title: 'Crisis coping plan',
+        description: 'Stanley-Brown safety plan — structured crisis support',
+        time: '15 min',
+        component: <CrisisCopingPlan />,
+      },
+      {
+        id: 'relapse-prevention',
+        title: 'Relapse prevention plan',
+        description: 'Identify triggers, warning signs, and coping strategies',
+        time: '10 min',
+        component: <RelapsePreventionPlan />,
       },
     ],
   },
@@ -289,6 +396,22 @@ const SECTIONS: Section[] = [
         time: '3 min',
         component: null,
         externalPath: '/assessment/core10',
+      },
+      {
+        id: 'ors',
+        title: 'ORS — Outcome Rating Scale',
+        description: 'Quick 4-item session outcome measure (start of session)',
+        time: '1 min',
+        component: null,
+        externalPath: '/assessment/ors',
+      },
+      {
+        id: 'srs',
+        title: 'SRS — Session Rating Scale',
+        description: 'Quick 4-item therapeutic alliance measure (end of session)',
+        time: '1 min',
+        component: null,
+        externalPath: '/assessment/srs',
       },
       {
         id: 'assessment-history',
