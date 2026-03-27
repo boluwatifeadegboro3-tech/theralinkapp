@@ -94,11 +94,11 @@ export function ClientDetailSheet({ client, open, onOpenChange }: ClientDetailSh
     setLoading(true);
 
     const fetchAll = async () => {
-      const [checkInsRes, assignmentsRes, allAssignmentsRes, notesRes, sessionsRes, flagsRes] = await Promise.all([
+      const [checkInsRes, assignmentsRes, allAssignmentsRes, notesRes, sessionsRes, flagsRes, assessRes] = await Promise.all([
         supabase.rpc('get_client_checkins_for_therapist', {
           p_therapist_id: user.id,
           p_client_id: client.client_user_id,
-          p_limit: 7,
+          p_limit: 30,
         }),
         supabase
           .from('therapist_assignments' as any)
@@ -132,6 +132,12 @@ export function ClientDetailSheet({ client, open, onOpenChange }: ClientDetailSh
           p_therapist_id: user.id,
           p_client_id: client.client_user_id,
         }),
+        supabase
+          .from('clinical_assessments')
+          .select('assessment_type, total_score, severity, created_at')
+          .eq('user_id', client.client_user_id)
+          .order('created_at', { ascending: false })
+          .limit(20),
       ]);
 
       setCheckIns((checkInsRes.data as CheckIn[]) || []);
