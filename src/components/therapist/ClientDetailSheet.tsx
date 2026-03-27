@@ -15,8 +15,16 @@ import { TrendingUp, TrendingDown, Minus, AlertTriangle, Activity, ClipboardList
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { ProposeSessionDialog } from './ProposeSessionDialog';
+import { ClientPatternDetection } from './ClientPatternDetection';
 import { useToast } from '@/hooks/use-toast';
 import type { Client } from './types';
+
+interface AssessmentScore {
+  assessment_type: string;
+  total_score: number;
+  severity: string;
+  created_at: string;
+}
 
 interface CheckIn {
   id: string;
