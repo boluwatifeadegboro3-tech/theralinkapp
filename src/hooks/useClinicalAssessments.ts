@@ -154,6 +154,28 @@ export const CORE10_RESPONSE_OPTIONS = [
   { value: 4, label: "Most or all of the time" },
 ];
 
+// ORS Questions (Outcome Rating Scale — 4 visual analog items, 0–10)
+export const ORS_QUESTIONS: AssessmentQuestion[] = [
+  { id: 1, text: "Individually — Personal well-being" },
+  { id: 2, text: "Interpersonally — How well things are going in close relationships" },
+  { id: 3, text: "Socially — Satisfaction with work, school, friendships" },
+  { id: 4, text: "Overall — General sense of well-being" },
+];
+
+// SRS Questions (Session Rating Scale — 4 visual analog items, 0–10)
+export const SRS_QUESTIONS: AssessmentQuestion[] = [
+  { id: 1, text: "Relationship — I felt heard, understood, and respected" },
+  { id: 2, text: "Goals and Topics — We worked on and talked about what I wanted" },
+  { id: 3, text: "Approach or Method — The therapist's approach is a good fit for me" },
+  { id: 4, text: "Overall — Overall, today's session was right for me" },
+];
+
+// ORS/SRS use a 0–10 visual analog scale
+export const VAS_RESPONSE_OPTIONS = Array.from({ length: 11 }, (_, i) => ({
+  value: i,
+  label: i === 0 ? 'Not at all' : i === 10 ? 'Very much' : String(i),
+}));
+
 // ─── Severity functions ───────────────────────────────────────────────────────
 
 export function getPHQ9Severity(score: number): SeverityLevel {
