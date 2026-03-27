@@ -31,6 +31,8 @@ export { TherapistWorkspace } from './TherapistWorkspace';
 export { ProposeSessionDialog } from './ProposeSessionDialog';
 export { SessionSlotPicker } from './SessionSlotPicker';
 export { TherapistOnboardingTour } from './TherapistOnboardingTour';
+export { ClientTriageList } from './ClientTriageList';
+export { ClientPatternDetection } from './ClientPatternDetection';
 
 
 // Types
