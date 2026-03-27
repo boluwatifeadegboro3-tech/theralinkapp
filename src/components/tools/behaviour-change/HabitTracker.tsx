@@ -60,7 +60,7 @@ export function HabitTracker() {
       user_id: user.id,
       tool_type: 'habit_tracker',
       entry_data: { habits: updatedHabits, entries: updatedEntries } as any,
-    });
+    }]);
   }
 
   function addHabit() {

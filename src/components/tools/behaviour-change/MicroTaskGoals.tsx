@@ -57,7 +57,7 @@ export function MicroTaskGoals() {
       user_id: user.id,
       tool_type: 'micro_goals',
       entry_data: { goals: updatedGoals } as any,
-    });
+    }]);
   }
 
   function addGoal() {
