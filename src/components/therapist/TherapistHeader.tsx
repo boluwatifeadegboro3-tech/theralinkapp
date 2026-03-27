@@ -21,22 +21,20 @@ export function TherapistHeader({ onInviteClient, onNewAssignment }: TherapistHe
   const { t } = useTranslation('therapist');
 
   return (
-    <header className="border-b border-border bg-card/50 backdrop-blur-sm sticky top-0 z-40">
-      <div className="container mx-auto px-3 sm:px-4 py-3 flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2 sm:gap-4 min-w-0">
-          <Link to="/dashboard" className="flex items-center gap-2 shrink-0">
+    <header className="border-b border-border bg-card/80 backdrop-blur-sm sticky top-0 z-40">
+      <div className="container mx-auto px-3 py-2 flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2 min-w-0">
+          <Link to="/dashboard" className="flex items-center gap-1.5 shrink-0">
             <TheralinkLogo size="lg" />
-            <span className="text-base font-bold text-foreground hidden sm:inline">THERALINK</span>
           </Link>
-          <Badge variant="secondary" className="bg-primary/10 text-primary text-xs sm:text-sm shrink-0">
+          <Badge variant="secondary" className="bg-primary/10 text-primary text-xs shrink-0">
             <span className="hidden sm:inline">{t('header.title')}</span>
             <span className="sm:hidden">Therapist</span>
           </Badge>
         </div>
-        <div className="flex items-center gap-1 shrink-0">
+        <div className="flex items-center gap-0.5 shrink-0">
           <MessageNotificationBell />
 
-          {/* Quick actions dropdown */}
           {(onInviteClient || onNewAssignment) && (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
@@ -62,9 +60,9 @@ export function TherapistHeader({ onInviteClient, onNewAssignment }: TherapistHe
           )}
 
           <Link to="/dashboard">
-            <Button variant="ghost" size="sm" className="h-8 px-2 sm:px-3">
+            <Button variant="ghost" size="sm" className="h-8 px-2">
               <ArrowLeft className="h-4 w-4" />
-              <span className="hidden sm:inline ml-2">{t('header.backToDashboard')}</span>
+              <span className="hidden sm:inline ml-1.5 text-xs">{t('header.backToDashboard')}</span>
             </Button>
           </Link>
         </div>
