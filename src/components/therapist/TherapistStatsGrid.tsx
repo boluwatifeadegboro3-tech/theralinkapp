@@ -1,6 +1,5 @@
 import { useTranslation } from 'react-i18next';
 import { Users, Clipboard, AlertTriangle, TrendingUp, MessageSquare, CalendarCheck } from 'lucide-react';
-import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { subDays } from 'date-fns';
 import type { Client, Assignment } from './types';
@@ -16,93 +15,68 @@ export function TherapistStatsGrid({ activeClients, pendingClients, assignments,
   const { t } = useTranslation('therapist');
 
   const unreadCount = activeClients.reduce((sum, c) => sum + (c.unreadMessages ?? 0), 0);
-
   const activeAssignments = assignments.filter(a => a.status !== 'completed').length;
-  const completedAssignments = assignments.filter(a => a.status === 'completed').length;
   const clientsNeedingAttention = activeClients.filter(c => c.hasRiskFlag).length;
-
-  const recentlyActive = activeClients.filter(c =>
-    c.lastCheckIn && new Date(c.lastCheckIn.created_at) >= subDays(new Date(), 7)
-  ).length;
 
   const stats = [
     {
       label: t('stats.activeClients'),
       value: activeClients.length,
-      sub: recentlyActive > 0
-        ? t('stats.activeThisWeek', { count: recentlyActive })
-        : t('stats.noRecentActivity'),
       icon: Users,
-      iconBg: 'bg-primary/10',
-      iconColor: 'text-primary',
-      badge: null,
+      color: 'text-primary',
+      bg: 'bg-primary/10',
     },
     {
       label: t('stats.unreadMessages'),
       value: unreadCount,
-      sub: unreadCount > 0 ? t('stats.awaitingReply') : t('stats.allCaughtUp'),
       icon: MessageSquare,
-      iconBg: unreadCount > 0 ? 'bg-blue-500/10' : 'bg-muted',
-      iconColor: unreadCount > 0 ? 'text-blue-500' : 'text-muted-foreground',
+      color: unreadCount > 0 ? 'text-blue-600' : 'text-muted-foreground',
+      bg: unreadCount > 0 ? 'bg-blue-500/10' : 'bg-muted/60',
       badge: unreadCount > 0 ? unreadCount : null,
     },
     {
       label: t('stats.assignments'),
       value: activeAssignments,
-      sub: completedAssignments > 0
-        ? t('stats.completedCount', { count: completedAssignments })
-        : t('stats.activeTasksAssigned'),
       icon: Clipboard,
-      iconBg: 'bg-accent/10',
-      iconColor: 'text-accent-foreground',
-      badge: null,
+      color: 'text-primary',
+      bg: 'bg-primary/10',
     },
     {
       label: t('stats.sessionsThisWeek'),
       value: sessionsThisWeek,
-      sub: sessionsThisWeek > 0
-        ? t('stats.scheduledSessions', { count: sessionsThisWeek })
-        : t('stats.noSessionsThisWeek'),
       icon: CalendarCheck,
-      iconBg: sessionsThisWeek > 0 ? 'bg-primary/10' : 'bg-muted',
-      iconColor: sessionsThisWeek > 0 ? 'text-primary' : 'text-muted-foreground',
-      badge: null,
+      color: sessionsThisWeek > 0 ? 'text-primary' : 'text-muted-foreground',
+      bg: sessionsThisWeek > 0 ? 'bg-primary/10' : 'bg-muted/60',
     },
     {
       label: t('stats.needsAttention'),
       value: clientsNeedingAttention,
-      sub: clientsNeedingAttention > 0
-        ? t('stats.riskFlagsDetected')
-        : t('stats.allClientsStable'),
       icon: clientsNeedingAttention > 0 ? AlertTriangle : TrendingUp,
-      iconBg: clientsNeedingAttention > 0 ? 'bg-destructive/10' : 'bg-green-500/10',
-      iconColor: clientsNeedingAttention > 0 ? 'text-destructive' : 'text-green-600',
-      badge: null,
+      color: clientsNeedingAttention > 0 ? 'text-destructive' : 'text-green-600',
+      bg: clientsNeedingAttention > 0 ? 'bg-destructive/10' : 'bg-green-500/10',
     },
   ];
 
   return (
-    <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-8">
+    <div className="flex gap-2 overflow-x-auto scrollbar-hide snap-x snap-mandatory pb-1 mb-4 -mx-1 px-1 md:grid md:grid-cols-5 md:overflow-visible md:snap-none">
       {stats.map((stat) => (
-        <Card key={stat.label} className="relative overflow-hidden">
-          <CardContent className="p-4">
-            <div className="flex items-start gap-3">
-              <div className={`w-10 h-10 rounded-full ${stat.iconBg} flex items-center justify-center shrink-0`}>
-                <stat.icon className={`h-5 w-5 ${stat.iconColor}`} />
-              </div>
-              <div className="min-w-0">
-                <div className="flex items-center gap-1.5">
-                  <p className="text-2xl font-bold leading-none">{stat.value}</p>
-                  {stat.badge && (
-                    <Badge variant="secondary" className="text-[10px] px-1 py-0 h-4">{stat.badge}</Badge>
-                  )}
-                </div>
-                <p className="text-xs font-medium text-foreground mt-0.5">{stat.label}</p>
-                <p className="text-[11px] text-muted-foreground mt-0.5 truncate">{stat.sub}</p>
-              </div>
+        <div
+          key={stat.label}
+          className="flex items-center gap-2.5 rounded-xl border bg-card px-3.5 py-2.5 min-w-[140px] snap-start shrink-0 md:min-w-0 md:shrink"
+        >
+          <div className={`w-8 h-8 rounded-lg ${stat.bg} flex items-center justify-center shrink-0`}>
+            <stat.icon className={`h-4 w-4 ${stat.color}`} />
+          </div>
+          <div className="min-w-0">
+            <div className="flex items-center gap-1">
+              <span className="text-lg font-bold leading-none">{stat.value}</span>
+              {stat.badge && (
+                <Badge variant="secondary" className="text-[10px] px-1 py-0 h-4 leading-none">{stat.badge}</Badge>
+              )}
             </div>
-          </CardContent>
-        </Card>
+            <p className="text-[11px] text-muted-foreground mt-0.5 truncate leading-tight">{stat.label}</p>
+          </div>
+        </div>
       ))}
     </div>
   );
