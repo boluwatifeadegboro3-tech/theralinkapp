@@ -473,7 +473,10 @@ export default function Therapist() {
         onNewAssignment={() => setAssignOpen(true)}
       />
 
-      <main className="flex-1 container mx-auto px-4 py-8">
+      <main className="flex-1 container mx-auto px-3 sm:px-4 py-4 sm:py-5">
+        {/* Greeting bar */}
+        <GreetingBar activeClients={activeClients} />
+
         <TherapistStatsGrid 
           activeClients={activeClients} 
           pendingClients={pendingClients} 
@@ -492,21 +495,57 @@ export default function Therapist() {
           />
         )}
 
-        <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-          <div className="relative">
-            <div className="overflow-x-auto scrollbar-hide -mx-4 px-4 pb-2">
-              <TabsList className="inline-flex h-10 items-center gap-1 bg-muted p-1 w-max">
-                <TabsTrigger value="clients" className="whitespace-nowrap text-xs sm:text-sm px-3">{t('tabs.clients')}</TabsTrigger>
-                <TabsTrigger value="assignments" className="whitespace-nowrap text-xs sm:text-sm px-3">{t('tabs.assignments')}</TabsTrigger>
-                <TabsTrigger value="insights" className="whitespace-nowrap text-xs sm:text-sm px-3">{t('tabs.insights')}</TabsTrigger>
-                <TabsTrigger value="session-prep" className="whitespace-nowrap text-xs sm:text-sm px-3">{t('tabs.sessionPrep')}</TabsTrigger>
-                <TabsTrigger value="workspace" className="whitespace-nowrap text-xs sm:text-sm px-3">{t('tabs.workspace')}</TabsTrigger>
-                <TabsTrigger value="moderation" className="whitespace-nowrap text-xs sm:text-sm px-3">{t('tabs.moderation')}</TabsTrigger>
-                <TabsTrigger value="verification" className="whitespace-nowrap text-xs sm:text-sm px-3">{t('tabs.verification')}</TabsTrigger>
-                <TabsTrigger value="subscription" className="whitespace-nowrap text-xs sm:text-sm px-3">{t('tabs.subscription')}</TabsTrigger>
-              </TabsList>
-            </div>
-            <div className="absolute right-0 top-0 bottom-2 w-8 bg-gradient-to-l from-background to-transparent pointer-events-none sm:hidden" />
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4">
+          <div className="flex items-center gap-1">
+            <TabsList className="h-9 bg-muted p-0.5 gap-0.5">
+              <TabsTrigger value="clients" className="text-xs px-2.5 h-8 gap-1">
+                <Users className="h-3.5 w-3.5" />
+                <span className="hidden sm:inline">{t('tabs.clients')}</span>
+              </TabsTrigger>
+              <TabsTrigger value="assignments" className="text-xs px-2.5 h-8 gap-1">
+                <Clipboard className="h-3.5 w-3.5" />
+                <span className="hidden sm:inline">{t('tabs.assignments')}</span>
+              </TabsTrigger>
+              <TabsTrigger value="insights" className="text-xs px-2.5 h-8 gap-1">
+                <BarChart3 className="h-3.5 w-3.5" />
+                <span className="hidden sm:inline">{t('tabs.insights')}</span>
+              </TabsTrigger>
+              <TabsTrigger value="session-prep" className="text-xs px-2.5 h-8 gap-1">
+                <FileText className="h-3.5 w-3.5" />
+                <span className="hidden sm:inline">{t('tabs.sessionPrep')}</span>
+              </TabsTrigger>
+              <TabsTrigger value="workspace" className="text-xs px-2.5 h-8 gap-1">
+                <Briefcase className="h-3.5 w-3.5" />
+                <span className="hidden sm:inline">{t('tabs.workspace')}</span>
+              </TabsTrigger>
+            </TabsList>
+
+            {/* Secondary tabs in "More" dropdown */}
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  variant={['moderation', 'verification', 'subscription'].includes(activeTab) ? 'secondary' : 'ghost'}
+                  size="sm"
+                  className="h-9 w-9 p-0 shrink-0"
+                >
+                  <MoreHorizontal className="h-4 w-4" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-40">
+                <DropdownMenuItem onClick={() => setActiveTab('moderation')}>
+                  <Shield className="h-4 w-4 mr-2" />
+                  {t('tabs.moderation')}
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => setActiveTab('verification')}>
+                  <BadgeCheck className="h-4 w-4 mr-2" />
+                  {t('tabs.verification')}
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => setActiveTab('subscription')}>
+                  <CreditCard className="h-4 w-4 mr-2" />
+                  {t('tabs.subscription')}
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
           </div>
           
           <div className="flex gap-2 flex-wrap pt-2">
