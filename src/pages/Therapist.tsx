@@ -69,7 +69,7 @@ function GreetingBar({ activeClients, nickname }: { activeClients: Client[]; nic
 }
 
 export default function Therapist() {
-  const { user, userRole, loading: authLoading } = useAuth();
+  const { user, userRole, profile, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const { toast } = useToast();
