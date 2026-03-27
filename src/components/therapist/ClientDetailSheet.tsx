@@ -475,6 +475,55 @@ export function ClientDetailSheet({ client, open, onOpenChange }: ClientDetailSh
                   )}
                 </CardContent>
               </Card>
+
+              {/* Pattern Detection */}
+              <ClientPatternDetection checkIns={checkIns} clientName={clientName} />
+
+              {/* Assessment History */}
+              {assessmentScores.length > 0 && (
+                <Card>
+                  <CardHeader className="pb-2 pt-4 px-4">
+                    <CardTitle className="text-sm flex items-center gap-2">
+                      <BarChart3 className="h-4 w-4 text-primary" />
+                      Assessment History
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="px-4 pb-4">
+                    <div className="space-y-2">
+                      {(() => {
+                        // Show latest score per assessment type
+                        const seen = new Set<string>();
+                        const latest: AssessmentScore[] = [];
+                        for (const s of assessmentScores) {
+                          if (!seen.has(s.assessment_type)) {
+                            seen.add(s.assessment_type);
+                            latest.push(s);
+                          }
+                        }
+                        return latest.map(score => (
+                          <div key={score.assessment_type} className="flex items-center justify-between py-1.5 border-b border-border last:border-0">
+                            <div>
+                              <span className="text-sm font-medium uppercase">{score.assessment_type.replace(/_/g, '-')}</span>
+                              <p className="text-xs text-muted-foreground">
+                                {format(new Date(score.created_at), 'MMM d, yyyy')}
+                              </p>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <span className="text-lg font-bold text-foreground">{score.total_score}</span>
+                              <Badge
+                                variant={score.severity === 'severe' || score.severity === 'extremely_severe' ? 'destructive' : 'secondary'}
+                                className="text-[10px]"
+                              >
+                                {score.severity.replace(/_/g, ' ')}
+                              </Badge>
+                            </div>
+                          </div>
+                        ));
+                      })()}
+                    </div>
+                  </CardContent>
+                </Card>
+              )}
             </div>
           </ScrollArea>
         </SheetContent>
