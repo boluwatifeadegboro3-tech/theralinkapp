@@ -53,6 +53,7 @@ const Terms = lazy(() => import("./pages/Terms"));
 const MyTherapist = lazy(() => import("./pages/MyTherapist"));
 const JournalNewEntry = lazy(() => import("./pages/JournalNewEntry"));
 const Contact = lazy(() => import("./pages/Contact"));
+const JoinTherapist = lazy(() => import("./pages/JoinTherapist"));
 
 const queryClient = new QueryClient();
 
