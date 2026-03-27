@@ -33,6 +33,10 @@ export { SessionSlotPicker } from './SessionSlotPicker';
 export { TherapistOnboardingTour } from './TherapistOnboardingTour';
 export { ClientTriageList } from './ClientTriageList';
 export { ClientPatternDetection } from './ClientPatternDetection';
+export { ClientListTable } from './ClientListTable';
+export { WeeklyInsightsSummary } from './WeeklyInsightsSummary';
+export { RecentActivityFeed } from './RecentActivityFeed';
+export { QuickActionsBar } from './QuickActionsBar';
 
 
 // Types
