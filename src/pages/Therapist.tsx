@@ -42,21 +42,23 @@ import { ChatDrawer, ScheduleVideoModal } from '@/components/communication';
 
 
 
-function GreetingBar({ activeClients }: { activeClients: Client[] }) {
+function GreetingBar({ activeClients, nickname }: { activeClients: Client[]; nickname?: string | null }) {
   const needsAttention = activeClients.filter(c => c.hasRiskFlag).length;
   const hour = new Date().getHours();
-  const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+  const timeGreeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+  const greeting = nickname ? `${timeGreeting}, ${nickname}` : timeGreeting;
+  const today = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
   const summary = needsAttention > 0
     ? `${needsAttention} client${needsAttention > 1 ? 's' : ''} need${needsAttention === 1 ? 's' : ''} attention`
     : activeClients.length > 0
-      ? `${activeClients.length} active · All stable`
+      ? `All ${activeClients.length} clients are stable today`
       : 'No active clients yet';
 
   return (
-    <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-primary/8 via-primary/4 to-transparent border border-primary/10 px-4 py-3.5 mb-4">
-      <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -translate-y-1/2 translate-x-1/2" />
-      <p className="text-base font-semibold text-foreground">{greeting}</p>
-      <p className="text-xs text-muted-foreground mt-0.5 flex items-center gap-1.5">
+    <div className="rounded-2xl bg-gradient-to-br from-primary/8 via-primary/4 to-transparent border border-primary/10 px-5 py-5 mb-6">
+      <p className="text-lg font-semibold text-foreground tracking-tight">{greeting}</p>
+      <p className="text-xs text-muted-foreground mt-1">{today}</p>
+      <p className="text-sm text-muted-foreground mt-2 flex items-center gap-1.5">
         {needsAttention > 0 && (
           <span className="inline-block w-1.5 h-1.5 rounded-full bg-destructive animate-pulse" />
         )}
