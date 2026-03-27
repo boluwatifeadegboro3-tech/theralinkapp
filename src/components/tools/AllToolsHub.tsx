@@ -15,12 +15,15 @@ import { BehavioralActivationLog } from './depression';
 import { RuminationTimer } from './overthinking';
 import { BoundaryBuilder, CommunicationTemplates } from './relationships';
 import { InnerCriticTranslator } from './self-worth';
-import { TIPPSkillTool } from './emotional-regulation';
+import { TIPPSkillTool, SafePlaceVisualization, SelfSoothingKit } from './emotional-regulation';
 import { SocialConfidenceTracker } from './social';
 import { FocusBlockScheduler } from './focus';
 import { ChangeReadinessWorksheet } from './transitions';
 import { UrgeSurfingTimer } from './recovery';
 import { TriggerTracker, SessionPrep, WeeklyReflection } from './session-prep';
+import { AnxietyCycleExplainer, CognitiveDistortionsGuide, StressResponseExplainer, AttachmentStylesGuide, WindowOfToleranceExplainer } from './psychoeducation';
+import { HabitTracker, MicroTaskGoals } from './behaviour-change';
+import { CrisisCopingPlan, RelapsePreventionPlan } from './safety';
 
 interface ToolDef {
   id: string;
