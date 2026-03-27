@@ -82,6 +82,7 @@ export function ClientDetailSheet({ client, open, onOpenChange }: ClientDetailSh
   const [notes, setNotes] = useState<SessionNote[]>([]);
   const [nextSession, setNextSession] = useState<VideoSession | null>(null);
   const [riskFlags, setRiskFlags] = useState<RiskFlag[]>([]);
+  const [assessmentScores, setAssessmentScores] = useState<AssessmentScore[]>([]);
   const [loading, setLoading] = useState(true);
   const [proposeOpen, setProposeOpen] = useState(false);
   const [markingFlagId, setMarkingFlagId] = useState<string | null>(null);
