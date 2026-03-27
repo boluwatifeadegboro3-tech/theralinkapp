@@ -88,6 +88,11 @@ export function ClientsTab({
   return (
     <>
       <div className="space-y-4">
+        {/* Triage list — clients needing review */}
+        {activeClients.length > 0 && moodFilter === 'all' && !search && (
+          <ClientTriageList clients={activeClients} onSelectClient={setDetailClient} />
+        )}
+
         {/* Search + filters */}
         {activeClients.length > 0 && (
           <div className="space-y-2">
