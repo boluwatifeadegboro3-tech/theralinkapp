@@ -72,11 +72,11 @@ export function CrisisCopingPlan() {
 
   async function savePlan() {
     if (!user) return;
-    await supabase.from('user_tool_entries').insert({
+    await supabase.from('user_tool_entries').insert([{
       user_id: user.id,
       tool_type: 'crisis_coping_plan',
       entry_data: plan as any,
-    });
+    }]);
     toast({ title: 'Safety plan saved', description: 'Your crisis coping plan has been updated.' });
   }
 

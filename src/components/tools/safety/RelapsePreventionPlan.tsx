@@ -62,11 +62,11 @@ export function RelapsePreventionPlan() {
 
   async function savePlan() {
     if (!user) return;
-    await supabase.from('user_tool_entries').insert({
+    await supabase.from('user_tool_entries').insert([{
       user_id: user.id,
       tool_type: 'relapse_prevention',
       entry_data: plan as any,
-    });
+    }]);
     toast({ title: 'Plan saved', description: 'Your relapse prevention plan has been updated.' });
   }
 

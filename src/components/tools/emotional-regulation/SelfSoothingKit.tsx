@@ -48,11 +48,11 @@ export function SelfSoothingKit() {
 
   async function saveKit() {
     if (!user) return;
-    await supabase.from('user_tool_entries').insert({
+    await supabase.from('user_tool_entries').insert([{
       user_id: user.id,
       tool_type: 'self_soothing_kit',
       entry_data: kit as any,
-    });
+    }]);
     toast({ title: 'Kit saved', description: 'Your self-soothing kit is ready for when you need it.' });
   }
 

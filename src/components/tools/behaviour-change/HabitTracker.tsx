@@ -56,10 +56,10 @@ export function HabitTracker() {
 
   async function saveData(updatedHabits: Habit[], updatedEntries: HabitEntry[]) {
     if (!user) return;
-    await supabase.from('user_tool_entries').insert({
+    await supabase.from('user_tool_entries').insert([{
       user_id: user.id,
       tool_type: 'habit_tracker',
-      entry_data: { habits: updatedHabits, entries: updatedEntries },
+      entry_data: { habits: updatedHabits, entries: updatedEntries } as any,
     });
   }
 

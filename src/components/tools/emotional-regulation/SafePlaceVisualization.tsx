@@ -53,11 +53,11 @@ export function SafePlaceVisualization() {
 
   async function savePlace() {
     if (!user) return;
-    await supabase.from('user_tool_entries').insert({
+    await supabase.from('user_tool_entries').insert([{
       user_id: user.id,
       tool_type: 'safe_place',
       entry_data: place as any,
-    });
+    }]);
     setSavedPlace(place);
     toast({ title: 'Safe place saved', description: 'You can revisit this any time.' });
   }

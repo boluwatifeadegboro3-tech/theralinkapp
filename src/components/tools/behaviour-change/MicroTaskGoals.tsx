@@ -53,10 +53,10 @@ export function MicroTaskGoals() {
 
   async function saveData(updatedGoals: Goal[]) {
     if (!user) return;
-    await supabase.from('user_tool_entries').insert({
+    await supabase.from('user_tool_entries').insert([{
       user_id: user.id,
       tool_type: 'micro_goals',
-      entry_data: { goals: updatedGoals },
+      entry_data: { goals: updatedGoals } as any,
     });
   }
 
