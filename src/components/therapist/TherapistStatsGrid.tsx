@@ -8,14 +8,13 @@ interface TherapistStatsGridProps {
 export function TherapistStatsGrid({ activeClients }: TherapistStatsGridProps) {
   const needsAttention = activeClients.filter(c => c.hasRiskFlag || c.moodTrend === 'down' || c.engagementLevel === 'low').length;
 
-  // Mood trend: majority vote
   const upCount = activeClients.filter(c => c.moodTrend === 'up').length;
   const downCount = activeClients.filter(c => c.moodTrend === 'down').length;
   const moodLabel = downCount > upCount ? 'Declining' : upCount > downCount ? 'Improving' : 'Stable';
+  const moodEmoji = downCount > upCount ? '↓' : upCount > downCount ? '↑' : '↔️';
   const moodColor = downCount > upCount ? 'text-destructive' : upCount > downCount ? 'text-green-600 dark:text-green-400' : 'text-foreground';
   const moodDot = downCount > upCount ? 'bg-destructive' : upCount > downCount ? 'bg-green-500' : 'bg-amber-500';
 
-  // Engagement rate
   const engaged = activeClients.filter(c => c.engagementLevel === 'high' || c.engagementLevel === 'medium').length;
   const engagementRate = activeClients.length > 0 ? Math.round((engaged / activeClients.length) * 100) : 0;
   const engDot = engagementRate >= 70 ? 'bg-green-500' : engagementRate >= 40 ? 'bg-amber-500' : 'bg-destructive';
@@ -32,12 +31,13 @@ export function TherapistStatsGrid({ activeClients }: TherapistStatsGridProps) {
     {
       label: 'Needs Attention',
       value: needsAttention,
+      suffix: needsAttention > 0 ? ' ⚠️' : '',
       icon: AlertTriangle,
       dot: attentionDot,
     },
     {
       label: 'Mood Trend',
-      value: moodLabel,
+      value: `${moodLabel} ${moodEmoji}`,
       icon: TrendingUp,
       dot: moodDot,
       valueClass: moodColor,
@@ -64,7 +64,7 @@ export function TherapistStatsGrid({ activeClients }: TherapistStatsGridProps) {
             <span className={`w-2 h-2 rounded-full ${stat.dot}`} />
           </div>
           <p className={`text-2xl sm:text-3xl font-bold tracking-tight leading-none ${stat.valueClass || 'text-foreground'}`}>
-            {stat.value}
+            {stat.value}{stat.suffix || ''}
           </p>
           <p className="text-[11px] text-muted-foreground mt-1.5">{stat.label}</p>
         </div>
