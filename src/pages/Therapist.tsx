@@ -503,14 +503,18 @@ export default function Therapist() {
         {/* 5. This Week's Insights */}
         <WeeklyInsightsSummary clients={activeClients} assignments={assignments} />
 
-        {/* 6. Recent Activity */}
+        {/* 6. Session Preparation Preview */}
+        <SessionPrepPreview clients={activeClients} onPrepare={handleGenerateSessionPrep} />
+
+        {/* 7. Recent Activity */}
         <RecentActivityFeed clients={activeClients} />
 
-        {/* 7. Quick Actions */}
+        {/* 8. Quick Actions */}
         <QuickActionsBar
           onInviteClient={() => setInviteOpen(true)}
           onAssignTool={() => setAssignOpen(true)}
           onViewReports={() => setActiveTab('insights')}
+          onCreateReflection={() => setAssignOpen(true)}
         />
 
         {/* Secondary navigation — existing tabs below the clinical view */}
