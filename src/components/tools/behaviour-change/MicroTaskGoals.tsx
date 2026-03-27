@@ -1,0 +1,209 @@
+import { useState, useEffect } from 'react';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Plus, Check, Target, Trash2 } from 'lucide-react';
+import { Progress } from '@/components/ui/progress';
+import { supabase } from '@/integrations/supabase/client';
+import { useAuth } from '@/lib/auth';
+import { useToast } from '@/hooks/use-toast';
+
+interface MicroTask {
+  id: string;
+  text: string;
+  completed: boolean;
+}
+
+interface Goal {
+  id: string;
+  title: string;
+  tasks: MicroTask[];
+  created_at: string;
+}
+
+export function MicroTaskGoals() {
+  const { user } = useAuth();
+  const { toast } = useToast();
+  const [goals, setGoals] = useState<Goal[]>([]);
+  const [newGoal, setNewGoal] = useState('');
+  const [newTask, setNewTask] = useState<Record<string, string>>({});
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    if (!user) return;
+    loadData();
+  }, [user]);
+
+  async function loadData() {
+    if (!user) return;
+    setLoading(true);
+    const { data } = await supabase
+      .from('user_tool_entries')
+      .select('id, entry_data, created_at')
+      .eq('user_id', user.id)
+      .eq('tool_type', 'micro_goals')
+      .order('created_at', { ascending: false })
+      .limit(1);
+
+    if (data?.[0]?.entry_data) {
+      setGoals((data[0].entry_data as any).goals || []);
+    }
+    setLoading(false);
+  }
+
+  async function saveData(updatedGoals: Goal[]) {
+    if (!user) return;
+    await supabase.from('user_tool_entries').insert({
+      user_id: user.id,
+      tool_type: 'micro_goals',
+      entry_data: { goals: updatedGoals },
+    });
+  }
+
+  function addGoal() {
+    if (!newGoal.trim()) return;
+    const goal: Goal = {
+      id: crypto.randomUUID(),
+      title: newGoal.trim(),
+      tasks: [],
+      created_at: new Date().toISOString(),
+    };
+    const updated = [goal, ...goals];
+    setGoals(updated);
+    setNewGoal('');
+    saveData(updated);
+  }
+
+  function deleteGoal(goalId: string) {
+    const updated = goals.filter(g => g.id !== goalId);
+    setGoals(updated);
+    saveData(updated);
+  }
+
+  function addTask(goalId: string) {
+    const text = newTask[goalId]?.trim();
+    if (!text) return;
+    const task: MicroTask = { id: crypto.randomUUID(), text, completed: false };
+    const updated = goals.map(g =>
+      g.id === goalId ? { ...g, tasks: [...g.tasks, task] } : g
+    );
+    setGoals(updated);
+    setNewTask(prev => ({ ...prev, [goalId]: '' }));
+    saveData(updated);
+  }
+
+  function toggleTask(goalId: string, taskId: string) {
+    const updated = goals.map(g =>
+      g.id === goalId
+        ? { ...g, tasks: g.tasks.map(t => t.id === taskId ? { ...t, completed: !t.completed } : t) }
+        : g
+    );
+    setGoals(updated);
+    saveData(updated);
+
+    const goal = updated.find(g => g.id === goalId);
+    if (goal && goal.tasks.every(t => t.completed) && goal.tasks.length > 0) {
+      toast({ title: '🎉 Goal completed!', description: goal.title });
+    }
+  }
+
+  if (loading) {
+    return <div className="flex justify-center p-8"><div className="animate-spin rounded-full h-6 w-6 border-b-2 border-primary" /></div>;
+  }
+
+  return (
+    <div className="max-w-2xl mx-auto space-y-4">
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-base font-bold flex items-center gap-2">
+            <Target className="h-4 w-4 text-primary" />
+            Micro-Task Goals
+          </CardTitle>
+          <p className="text-sm text-muted-foreground">
+            Set a goal, break it into small steps. Small wins build momentum.
+          </p>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="flex gap-2">
+            <Input
+              placeholder="e.g., Improve sleep routine"
+              value={newGoal}
+              onChange={e => setNewGoal(e.target.value)}
+              onKeyDown={e => e.key === 'Enter' && addGoal()}
+              className="text-sm"
+            />
+            <Button size="sm" onClick={addGoal} disabled={!newGoal.trim()}>
+              <Plus className="h-4 w-4" />
+            </Button>
+          </div>
+
+          {goals.length === 0 ? (
+            <p className="text-sm text-muted-foreground text-center py-6">
+              Create your first goal to get started
+            </p>
+          ) : (
+            <div className="space-y-4">
+              {goals.map(goal => {
+                const completed = goal.tasks.filter(t => t.completed).length;
+                const total = goal.tasks.length;
+                const progress = total > 0 ? (completed / total) * 100 : 0;
+
+                return (
+                  <div key={goal.id} className="border border-border/50 rounded-xl p-4 space-y-3">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="flex-1">
+                        <p className="text-sm font-semibold text-foreground">{goal.title}</p>
+                        {total > 0 && (
+                          <div className="flex items-center gap-2 mt-1.5">
+                            <Progress value={progress} className="h-1.5 flex-1" />
+                            <span className="text-xs text-muted-foreground whitespace-nowrap">{completed}/{total}</span>
+                          </div>
+                        )}
+                      </div>
+                      <button onClick={() => deleteGoal(goal.id)} className="text-muted-foreground hover:text-destructive">
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+
+                    {/* Tasks */}
+                    <div className="space-y-1.5">
+                      {goal.tasks.map(task => (
+                        <button
+                          key={task.id}
+                          onClick={() => toggleTask(goal.id, task.id)}
+                          className="w-full flex items-center gap-2 text-left px-2 py-1.5 rounded-md hover:bg-muted/50 transition-colors"
+                        >
+                          <div className={`w-5 h-5 rounded border flex items-center justify-center shrink-0 transition-all ${task.completed ? 'bg-primary border-primary text-primary-foreground' : 'border-border'}`}>
+                            {task.completed && <Check className="h-3 w-3" />}
+                          </div>
+                          <span className={`text-sm ${task.completed ? 'line-through text-muted-foreground' : 'text-foreground'}`}>
+                            {task.text}
+                          </span>
+                        </button>
+                      ))}
+                    </div>
+
+                    {goal.tasks.length < 5 && (
+                      <div className="flex gap-2">
+                        <Input
+                          placeholder="Add a micro-task..."
+                          value={newTask[goal.id] || ''}
+                          onChange={e => setNewTask(prev => ({ ...prev, [goal.id]: e.target.value }))}
+                          onKeyDown={e => e.key === 'Enter' && addTask(goal.id)}
+                          className="text-xs h-8"
+                        />
+                        <Button size="sm" variant="ghost" onClick={() => addTask(goal.id)} className="h-8 px-2">
+                          <Plus className="h-3.5 w-3.5" />
+                        </Button>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
