@@ -38,6 +38,7 @@ import {
   RecentActivityFeed,
   QuickActionsBar,
   ClientDetailSheet,
+  SessionPrepPreview,
 } from '@/components/therapist';
 import { TherapistFeatureGate } from '@/components/therapist/TherapistFeatureGate';
 import type { Client, Assignment, Track, Skill } from '@/components/therapist';
