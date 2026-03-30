@@ -40,6 +40,7 @@ import {
   ClientDetailSheet,
   SessionPrepPreview,
 } from '@/components/therapist';
+import { HowItWorksSection } from '@/components/therapist/HowItWorksSection';
 import { TherapistFeatureGate } from '@/components/therapist/TherapistFeatureGate';
 import type { Client, Assignment, Track, Skill } from '@/components/therapist';
 import { useTherapistSubscription } from '@/hooks/useTherapistSubscription';
@@ -470,52 +471,57 @@ export default function Therapist() {
     <div className="min-h-screen flex flex-col bg-background pb-28 md:pb-0">
       <TherapistHeader />
 
-      <main className="flex-1 container mx-auto px-4 sm:px-5 py-6 sm:py-8 space-y-6">
-        {/* 1. Greeting — slim, one line */}
-        <GreetingBar activeClients={activeClients} nickname={profile?.nickname} />
+      <main className="flex-1 container mx-auto px-4 sm:px-5 py-6 sm:py-8 space-y-8">
+        {/* Layer 1 — Overview */}
+        <section className="space-y-4">
+          <GreetingBar activeClients={activeClients} nickname={profile?.nickname} />
+          <TherapistStatsGrid activeClients={activeClients} />
+          {subscriptionStatus && (
+            <SubscriptionStatusBanner
+              tier={subscriptionStatus.tier}
+              currentClientCount={subscriptionStatus.currentClientCount}
+              clientLimit={subscriptionStatus.clientLimit}
+              usagePercentage={usagePercentage}
+              isNearLimit={isNearLimit}
+              onUpgrade={() => { setUpgradeReason('upgrade'); setUpgradeModalOpen(true); }}
+            />
+          )}
+        </section>
 
-        {/* 2. Overview cards — 4 focused stats */}
-        <TherapistStatsGrid activeClients={activeClients} />
-
-        {subscriptionStatus && (
-          <SubscriptionStatusBanner
-            tier={subscriptionStatus.tier}
-            currentClientCount={subscriptionStatus.currentClientCount}
-            clientLimit={subscriptionStatus.clientLimit}
-            usagePercentage={usagePercentage}
-            isNearLimit={isNearLimit}
-            onUpgrade={() => { setUpgradeReason('upgrade'); setUpgradeModalOpen(true); }}
+        {/* Layer 2 — Your Clients */}
+        <section className="space-y-4">
+          <h2 className="text-sm font-bold text-primary uppercase tracking-wide">Your Clients</h2>
+          <ClientTriageList
+            clients={activeClients}
+            onSelectClient={(client) => setSelectedClient(client)}
           />
-        )}
+          <ClientListTable
+            clients={activeClients}
+            onSelectClient={(client) => setSelectedClient(client)}
+          />
+        </section>
 
-        {/* 3. Needs Attention — most important clinical section */}
-        <ClientTriageList
-          clients={activeClients}
-          onSelectClient={(client) => setSelectedClient(client)}
-        />
+        {/* Layer 3 — Insights & Preparation */}
+        <section className="space-y-4">
+          <h2 className="text-sm font-bold text-primary uppercase tracking-wide">Insights & Preparation</h2>
+          <WeeklyInsightsSummary clients={activeClients} assignments={assignments} />
+          <SessionPrepPreview clients={activeClients} onPrepare={handleGenerateSessionPrep} />
+        </section>
 
-        {/* 4. Client List — main working area */}
-        <ClientListTable
-          clients={activeClients}
-          onSelectClient={(client) => setSelectedClient(client)}
-        />
+        {/* Layer 4 — Activity & Actions */}
+        <section className="space-y-4">
+          <h2 className="text-sm font-bold text-primary uppercase tracking-wide">Activity & Actions</h2>
+          <RecentActivityFeed clients={activeClients} />
+          <QuickActionsBar
+            onInviteClient={() => setInviteOpen(true)}
+            onAssignTool={() => setAssignOpen(true)}
+            onViewReports={() => setActiveTab('insights')}
+            onCreateReflection={() => setAssignOpen(true)}
+          />
+        </section>
 
-        {/* 5. This Week's Insights */}
-        <WeeklyInsightsSummary clients={activeClients} assignments={assignments} />
-
-        {/* 6. Session Preparation Preview */}
-        <SessionPrepPreview clients={activeClients} onPrepare={handleGenerateSessionPrep} />
-
-        {/* 7. Recent Activity */}
-        <RecentActivityFeed clients={activeClients} />
-
-        {/* 8. Quick Actions */}
-        <QuickActionsBar
-          onInviteClient={() => setInviteOpen(true)}
-          onAssignTool={() => setAssignOpen(true)}
-          onViewReports={() => setActiveTab('insights')}
-          onCreateReflection={() => setAssignOpen(true)}
-        />
+        {/* Layer 5 — How It Works guide */}
+        <HowItWorksSection />
 
         {/* Secondary navigation — existing tabs below the clinical view */}
         <div className="pt-4 border-t">

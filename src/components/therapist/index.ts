@@ -38,7 +38,7 @@ export { WeeklyInsightsSummary } from './WeeklyInsightsSummary';
 export { RecentActivityFeed } from './RecentActivityFeed';
 export { QuickActionsBar } from './QuickActionsBar';
 export { SessionPrepPreview } from './SessionPrepPreview';
-
+export { HowItWorksSection } from './HowItWorksSection';
 
 // Types
 export type { Client, Assignment, Track, Module, Skill } from './types';
