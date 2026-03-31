@@ -17,7 +17,7 @@ interface ClientTriageListProps {
   onChat?: (client: Client) => void;
 }
 
-export function ClientTriageList({ clients, onSelectClient }: ClientTriageListProps) {
+export function ClientTriageList({ clients, onSelectClient, onChat }: ClientTriageListProps) {
   const triageItems = useMemo(() => {
     const items: TriageItem[] = [];
 
