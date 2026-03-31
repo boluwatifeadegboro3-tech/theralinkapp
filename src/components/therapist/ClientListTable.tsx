@@ -110,13 +110,14 @@ export function ClientListTable({ clients, onSelectClient, onChat }: ClientListT
       ) : (
         <div className="rounded-xl border bg-card overflow-hidden">
           {/* Desktop header */}
-          <div className="hidden sm:grid grid-cols-[1fr_90px_80px_100px_80px_100px] gap-2 px-4 py-2.5 border-b bg-muted/30 text-[11px] font-medium text-muted-foreground uppercase tracking-wider">
+          <div className={`hidden sm:grid ${onChat ? 'grid-cols-[1fr_90px_80px_100px_80px_100px_40px]' : 'grid-cols-[1fr_90px_80px_100px_80px_100px]'} gap-2 px-4 py-2.5 border-b bg-muted/30 text-[11px] font-medium text-muted-foreground uppercase tracking-wider`}>
             <span>Name</span>
             <span>Status</span>
             <span>Mood</span>
             <span>Last Activity</span>
             <span>Engagement</span>
             <span>Tag</span>
+            {onChat && <span />}
           </div>
 
           {filtered.map((client) => {
