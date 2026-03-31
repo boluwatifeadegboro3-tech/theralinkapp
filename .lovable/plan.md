@@ -1,23 +1,61 @@
 
 
-## Fix: Center Breathing Exercise Vertically
+## Update Therapist Pricing: £12/mo Starter, £29/mo Pro
 
-The breathing circle sits at the top because `RegulatePhase`'s root `div` has `justify-center` but no height — it just wraps its content. The parent modal container (`flex-1 min-h-0`) provides available height, but the child doesn't stretch to fill it.
+Clients remain free. Only therapists pay. The tier structure, pricing, features, and Stripe price IDs all need updating.
 
-### Change
+### New Pricing Structure
 
-**File: `src/components/emergency/spiral-v2/RegulatePhase.tsx`** (line 87)
+| Tier | Monthly | Annual | Client Limit |
+|---|---|---|---|
+| Free (Early Access) | £0 | — | 3 |
+| Starter | £12/mo | £99/yr (Save £45) | 10 |
+| Pro | £29/mo | £249/yr (Save £99) | Unlimited |
 
-Change the root div class from:
-```
-flex flex-col items-center justify-center px-6 pb-8
-```
-to:
-```
-flex flex-col items-center justify-center px-6 pb-8 flex-1 min-h-full
-```
+Enterprise tier removed from UI (can stay as a type for future use).
 
-This makes the component stretch to fill the modal's scrollable area, allowing `justify-center` to actually center the breathing circle vertically in the viewport.
+### Step 1: Create New Stripe Prices
 
-One file, one line change.
+Create 4 new prices on the existing Stripe products:
+- **Starter Monthly**: £12/mo on `prod_TqQ8sgVQ7JrpcQ`
+- **Starter Annual**: £99/yr on `prod_TqQ8E0VpYvYqEn`
+- **Pro Monthly**: £29/mo on `prod_TqQ9Q1InPuMjsq`
+- **Pro Annual**: £249/yr on `prod_TqQ91JNT5eCWqo`
+
+### Step 2: Update `src/lib/therapistSubscription.ts`
+
+- Update `THERAPIST_STRIPE_IDS` with new price IDs
+- Update `THERAPIST_PRICING` amounts: Starter £12/£99, Pro £29/£249
+- Update feature lists to match the spec:
+  - **Free**: Up to 3 clients, Core tools, Feedback access
+  - **Starter**: Up to 10 clients, Therapist dashboard, Assign tools, Progress tracking
+  - **Pro**: Unlimited clients, Full analytics, AI session prep, Priority features
+- Update `THERAPIST_TIERS` — Pro `clientLimit` stays `Infinity`
+
+### Step 3: Update Edge Functions
+
+**`supabase/functions/create-therapist-checkout/index.ts`**:
+- Update `PRICE_IDS` with new Stripe price IDs
+- Update `TIER_LIMITS`: starter = 10, pro = unlimited (999999)
+
+**`supabase/functions/check-therapist-subscription/index.ts`**:
+- Update `TIER_LIMITS`: starter = 10, pro = 999999
+
+### Step 4: Update UI Copy
+
+**`TherapistSubscriptionCard.tsx`** and **`TherapistUpgradeModal.tsx`**:
+- Free tier label: "Free (Early Access)" instead of "Free Trial"
+- Free tier description: "Get started" → "Start with the essentials"
+- Starter description: "For growing practices" (keep)
+- Pro description: "For established practices" → "Full clinical suite"
+
+### Files Changed
+
+| File | Change |
+|---|---|
+| `src/lib/therapistSubscription.ts` | New prices, features, limits |
+| `supabase/functions/create-therapist-checkout/index.ts` | New price IDs |
+| `supabase/functions/check-therapist-subscription/index.ts` | Updated tier limits |
+| `src/components/therapist/TherapistSubscriptionCard.tsx` | Updated copy |
+| `src/components/therapist/TherapistUpgradeModal.tsx` | Updated copy |
 
