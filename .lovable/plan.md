@@ -1,61 +1,49 @@
 
 
-## Update Therapist Pricing: £12/mo Starter, £29/mo Pro
+## Fix: Therapist Console Chat Not Working
 
-Clients remain free. Only therapists pay. The tier structure, pricing, features, and Stripe price IDs all need updating.
+### Problem
+The chat system is fully built (ChatDrawer, ChatWindow, useTherapistClientChat) but never gets triggered from the Therapist page. Specifically:
+- `setChatClient` and `setChatOpen` are defined in `Therapist.tsx` but **never called**
+- The `ClientDetailSheet` navigates to `/therapist?tab=clients&chat=<id>` but the page never reads URL params
+- The `ClientListTable` and `ClientTriageList` only support `onSelectClient` (opens detail sheet), with no direct chat action
+- The `ClientsTab` component (which has `onChat` prop) is **not used** in the current page layout
 
-### New Pricing Structure
+### Solution
+Wire up the chat by:
+1. Reading URL params to open chat when navigated from `ClientDetailSheet`
+2. Adding a chat button to the client list/triage UI so therapists can message clients directly
 
-| Tier | Monthly | Annual | Client Limit |
-|---|---|---|---|
-| Free (Early Access) | £0 | — | 3 |
-| Starter | £12/mo | £99/yr (Save £45) | 10 |
-| Pro | £29/mo | £249/yr (Save £99) | Unlimited |
+### Changes
 
-Enterprise tier removed from UI (can stay as a type for future use).
+#### 1. `src/pages/Therapist.tsx` — Read URL params + wire up chat handlers
 
-### Step 1: Create New Stripe Prices
+- Import `useSearchParams` from react-router-dom
+- Add a `useEffect` that reads `chat` param from the URL, finds the matching client, and calls `setChatClient` + `setChatOpen(true)`
+- Clean up the URL param after opening the chat
+- Create a `handleOpenChat` callback that sets `chatClient` and opens the drawer
+- Also handle `setChatOpen(false)` properly to clear `chatClient`
 
-Create 4 new prices on the existing Stripe products:
-- **Starter Monthly**: £12/mo on `prod_TqQ8sgVQ7JrpcQ`
-- **Starter Annual**: £99/yr on `prod_TqQ8E0VpYvYqEn`
-- **Pro Monthly**: £29/mo on `prod_TqQ9Q1InPuMjsq`
-- **Pro Annual**: £249/yr on `prod_TqQ91JNT5eCWqo`
+#### 2. `src/components/therapist/ClientDetailSheet.tsx` — Fix chat button
 
-### Step 2: Update `src/lib/therapistSubscription.ts`
+- Instead of navigating to a URL, accept an `onChat` callback prop
+- Call `onChat({ therapistClientId, name })` directly, which avoids the URL param dance and works immediately
 
-- Update `THERAPIST_STRIPE_IDS` with new price IDs
-- Update `THERAPIST_PRICING` amounts: Starter £12/£99, Pro £29/£249
-- Update feature lists to match the spec:
-  - **Free**: Up to 3 clients, Core tools, Feedback access
-  - **Starter**: Up to 10 clients, Therapist dashboard, Assign tools, Progress tracking
-  - **Pro**: Unlimited clients, Full analytics, AI session prep, Priority features
-- Update `THERAPIST_TIERS` — Pro `clientLimit` stays `Infinity`
+#### 3. `src/components/therapist/ClientListTable.tsx` — Add chat action
 
-### Step 3: Update Edge Functions
+- Add optional `onChat` prop
+- Add a small chat icon button to each client row so therapists can open chat directly from the list without opening the detail sheet first
 
-**`supabase/functions/create-therapist-checkout/index.ts`**:
-- Update `PRICE_IDS` with new Stripe price IDs
-- Update `TIER_LIMITS`: starter = 10, pro = unlimited (999999)
+#### 4. `src/components/therapist/ClientTriageList.tsx` — Add chat action
 
-**`supabase/functions/check-therapist-subscription/index.ts`**:
-- Update `TIER_LIMITS`: starter = 10, pro = 999999
+- Same pattern: optional `onChat` prop with a chat icon button on each triage card
 
-### Step 4: Update UI Copy
-
-**`TherapistSubscriptionCard.tsx`** and **`TherapistUpgradeModal.tsx`**:
-- Free tier label: "Free (Early Access)" instead of "Free Trial"
-- Free tier description: "Get started" → "Start with the essentials"
-- Starter description: "For growing practices" (keep)
-- Pro description: "For established practices" → "Full clinical suite"
-
-### Files Changed
+### Files
 
 | File | Change |
 |---|---|
-| `src/lib/therapistSubscription.ts` | New prices, features, limits |
-| `supabase/functions/create-therapist-checkout/index.ts` | New price IDs |
-| `supabase/functions/check-therapist-subscription/index.ts` | Updated tier limits |
-| `src/components/therapist/TherapistSubscriptionCard.tsx` | Updated copy |
-| `src/components/therapist/TherapistUpgradeModal.tsx` | Updated copy |
+| `src/pages/Therapist.tsx` | Read URL params, create `handleOpenChat`, pass to child components |
+| `src/components/therapist/ClientDetailSheet.tsx` | Add `onChat` prop, replace navigate with direct callback |
+| `src/components/therapist/ClientListTable.tsx` | Add optional `onChat` prop + chat button per row |
+| `src/components/therapist/ClientTriageList.tsx` | Add optional `onChat` prop + chat button per card |
 
