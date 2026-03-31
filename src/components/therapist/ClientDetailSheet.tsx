@@ -69,9 +69,10 @@ interface ClientDetailSheetProps {
   client: Client;
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  onChat?: (info: { therapistClientId: string; name: string }) => void;
 }
 
-export function ClientDetailSheet({ client, open, onOpenChange }: ClientDetailSheetProps) {
+export function ClientDetailSheet({ client, open, onOpenChange, onChat }: ClientDetailSheetProps) {
   const { user } = useAuth();
   const { t } = useTranslation('therapist');
   const navigate = useNavigate();
