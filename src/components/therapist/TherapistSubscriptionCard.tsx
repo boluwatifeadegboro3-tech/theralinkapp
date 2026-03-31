@@ -150,7 +150,7 @@ export function TherapistSubscriptionCard({ compact = false }: TherapistSubscrip
             <Users className="h-5 w-5 text-amber-600 mt-0.5" />
             <div>
               <p className="font-medium text-amber-800 dark:text-amber-200">
-                Free Trial: {status.currentClientCount}/{status.clientLimit} clients
+                Free (Early Access): {status.currentClientCount}/{status.clientLimit} clients
               </p>
               <p className="text-sm text-amber-700 dark:text-amber-300 mt-1">
                 Upgrade to add more clients and unlock advanced features.
@@ -184,7 +184,7 @@ export function TherapistSubscriptionCard({ compact = false }: TherapistSubscrip
         <Card className="border-2 border-border">
           <CardHeader>
             <CardTitle>Free</CardTitle>
-            <CardDescription>Get started</CardDescription>
+            <CardDescription>Start with the essentials</CardDescription>
             <div className="pt-2">
               <span className="text-3xl font-bold">£0</span>
               <span className="text-muted-foreground">/mo</span>
@@ -252,7 +252,7 @@ export function TherapistSubscriptionCard({ compact = false }: TherapistSubscrip
               <Crown className="h-5 w-5 text-primary" />
               Pro
             </CardTitle>
-            <CardDescription>For established practices</CardDescription>
+            <CardDescription>Full clinical suite</CardDescription>
             <div className="pt-2">
               <span className="text-3xl font-bold">
                 £{billingInterval === 'monthly' 

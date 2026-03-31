@@ -14,15 +14,15 @@ const logStep = (step: string, details?: Record<string, unknown>) => {
 
 // Stripe price IDs for therapist subscriptions
 const PRICE_IDS: Record<string, string> = {
-  starter_monthly: 'price_1SsjI9RHrxzpkxJH4YZDRcBm',
-  starter_annual: 'price_1SsjIQRHrxzpkxJH3VYvXAJO',
-  pro_monthly: 'price_1SsjInRHrxzpkxJHKtJEe2rb',
-  pro_annual: 'price_1SsjJ3RHrxzpkxJHojMGbnxV',
+  starter_monthly: 'price_1TH8iORHrxzpkxJHOwbb5UIP',
+  starter_annual: 'price_1TH8iPRHrxzpkxJHCjxkI2gd',
+  pro_monthly: 'price_1TH8iQRHrxzpkxJHFDcIoNox',
+  pro_annual: 'price_1TH8iRRHrxzpkxJHxLe0ZPce',
 };
 
 const TIER_LIMITS: Record<string, number> = {
   starter: 10,
-  pro: 50,
+  pro: 999999,
 };
 
 serve(async (req) => {

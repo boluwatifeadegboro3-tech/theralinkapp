@@ -21,7 +21,7 @@ export function SubscriptionStatusBanner({
   onUpgrade,
 }: SubscriptionStatusBannerProps) {
   const tierLabels: Record<TherapistTier, string> = {
-    free: 'Free',
+    free: 'Free (Early Access)',
     starter: 'Starter',
     pro: 'Pro',
     enterprise: 'Enterprise',

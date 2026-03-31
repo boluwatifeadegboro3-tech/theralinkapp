@@ -1,29 +1,29 @@
 // Stripe Product/Price IDs for Therapist Subscriptions
 export const THERAPIST_STRIPE_IDS = {
   starter_monthly: {
-    productId: 'prod_TqQ8sgVQ7JrpcQ',
-    priceId: 'price_1SsjI9RHrxzpkxJH4YZDRcBm',
+    productId: 'prod_UFe0KEDqhSaIi8',
+    priceId: 'price_1TH8iORHrxzpkxJHOwbb5UIP',
   },
   starter_annual: {
-    productId: 'prod_TqQ8E0VpYvYqEn',
-    priceId: 'price_1SsjIQRHrxzpkxJH3VYvXAJO',
+    productId: 'prod_UFe00hnYqPiLB0',
+    priceId: 'price_1TH8iPRHrxzpkxJHCjxkI2gd',
   },
   pro_monthly: {
-    productId: 'prod_TqQ9Q1InPuMjsq',
-    priceId: 'price_1SsjInRHrxzpkxJHKtJEe2rb',
+    productId: 'prod_UFe0DtTed9qAz3',
+    priceId: 'price_1TH8iQRHrxzpkxJHFDcIoNox',
   },
   pro_annual: {
-    productId: 'prod_TqQ91JNT5eCWqo',
-    priceId: 'price_1SsjJ3RHrxzpkxJHojMGbnxV',
+    productId: 'prod_UFe03vqXVFDzFZ',
+    priceId: 'price_1TH8iRRHrxzpkxJHxLe0ZPce',
   },
 } as const;
 
 // Product ID to tier mapping
 export const THERAPIST_PRODUCT_TIERS: Record<string, TherapistTier> = {
-  'prod_TqQ8sgVQ7JrpcQ': 'starter',
-  'prod_TqQ8E0VpYvYqEn': 'starter',
-  'prod_TqQ9Q1InPuMjsq': 'pro',
-  'prod_TqQ91JNT5eCWqo': 'pro',
+  'prod_UFe0KEDqhSaIi8': 'starter',
+  'prod_UFe00hnYqPiLB0': 'starter',
+  'prod_UFe0DtTed9qAz3': 'pro',
+  'prod_UFe03vqXVFDzFZ': 'pro',
 };
 
 export type TherapistTier = 'free' | 'starter' | 'pro' | 'enterprise';
@@ -36,27 +36,22 @@ export interface TherapistTierConfig {
 
 export const THERAPIST_TIERS: Record<TherapistTier, TherapistTierConfig> = {
   free: {
-    name: 'Free Trial',
+    name: 'Free (Early Access)',
     clientLimit: 3,
     features: [
-      '3 clients',
-      'All features included',
-      'Workspace & session notes',
-      'AI session prep',
-      'Scheduling & availability',
-      'Insight dashboard',
-      'Secure messaging',
+      'Up to 3 clients',
+      'Core tools',
+      'Feedback access',
     ],
   },
   starter: {
     name: 'Starter',
-    clientLimit: 20,
+    clientLimit: 10,
     features: [
-      '20 clients',
-      'Session notes',
-      'AI session prep',
-      'Basic analytics',
-      'Secure messaging',
+      'Up to 10 clients',
+      'Therapist dashboard',
+      'Assign tools',
+      'Progress tracking',
     ],
   },
   pro: {
@@ -64,12 +59,9 @@ export const THERAPIST_TIERS: Record<TherapistTier, TherapistTierConfig> = {
     clientLimit: Infinity,
     features: [
       'Unlimited clients',
-      'Built-In Appointment Scheduling',
-      'Secure messaging',
-      'AI session summaries',
-      'Progress reports',
-      'Featured therapist profile',
-      'Advanced analytics',
+      'Full analytics',
+      'AI session prep',
+      'Priority features',
     ],
   },
   enterprise: {
@@ -96,33 +88,33 @@ export interface TherapistPricing {
 export const THERAPIST_PRICING: Record<string, TherapistPricing> = {
   starter_monthly: {
     priceId: THERAPIST_STRIPE_IDS.starter_monthly.priceId,
-    amount: 29,
+    amount: 12,
     currency: 'GBP',
     interval: 'month',
     tier: 'starter',
   },
   starter_annual: {
     priceId: THERAPIST_STRIPE_IDS.starter_annual.priceId,
-    amount: 249,
+    amount: 99,
     currency: 'GBP',
     interval: 'year',
     tier: 'starter',
-    savings: 'Save £99/year',
+    savings: 'Save £45/year',
   },
   pro_monthly: {
     priceId: THERAPIST_STRIPE_IDS.pro_monthly.priceId,
-    amount: 79,
+    amount: 29,
     currency: 'GBP',
     interval: 'month',
     tier: 'pro',
   },
   pro_annual: {
     priceId: THERAPIST_STRIPE_IDS.pro_annual.priceId,
-    amount: 699,
+    amount: 249,
     currency: 'GBP',
     interval: 'year',
     tier: 'pro',
-    savings: 'Save £249/year',
+    savings: 'Save £99/year',
   },
 };
 
