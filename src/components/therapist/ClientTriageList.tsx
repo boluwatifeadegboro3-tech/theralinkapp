@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { AlertTriangle } from 'lucide-react';
+import { AlertTriangle, MessageCircle } from 'lucide-react';
 import { differenceInDays, formatDistanceToNow } from 'date-fns';
 import { Button } from '@/components/ui/button';
 import type { Client } from './types';
@@ -14,9 +14,10 @@ interface TriageItem {
 interface ClientTriageListProps {
   clients: Client[];
   onSelectClient: (client: Client) => void;
+  onChat?: (client: Client) => void;
 }
 
-export function ClientTriageList({ clients, onSelectClient }: ClientTriageListProps) {
+export function ClientTriageList({ clients, onSelectClient, onChat }: ClientTriageListProps) {
   const triageItems = useMemo(() => {
     const items: TriageItem[] = [];
 
@@ -86,14 +87,26 @@ export function ClientTriageList({ clients, onSelectClient }: ClientTriageListPr
                 <p className="text-sm font-medium truncate">{name}</p>
                 <p className="text-xs text-muted-foreground mt-0.5">{item.reason} · Last activity {item.lastActivity}</p>
               </div>
-              <Button
-                variant="outline"
-                size="sm"
-                className="shrink-0 text-xs h-7 rounded-lg"
-                onClick={() => onSelectClient(item.client)}
-              >
-                View client
-              </Button>
+              <div className="flex items-center gap-1 shrink-0">
+                {onChat && (
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="h-7 w-7"
+                    onClick={() => onChat(item.client)}
+                  >
+                    <MessageCircle className="h-3.5 w-3.5" />
+                  </Button>
+                )}
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="text-xs h-7 rounded-lg"
+                  onClick={() => onSelectClient(item.client)}
+                >
+                  View client
+                </Button>
+              </div>
             </div>
           );
         })}

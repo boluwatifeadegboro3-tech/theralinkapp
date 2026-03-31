@@ -1,12 +1,14 @@
 import { useState } from 'react';
-import { Search, TrendingUp, TrendingDown, Minus, ChevronRight } from 'lucide-react';
+import { Search, TrendingUp, TrendingDown, Minus, ChevronRight, MessageCircle } from 'lucide-react';
 import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
 import { formatDistanceToNow } from 'date-fns';
 import type { Client } from './types';
 
 interface ClientListTableProps {
   clients: Client[];
   onSelectClient: (client: Client) => void;
+  onChat?: (client: Client) => void;
 }
 
 type FilterTab = 'all' | 'active' | 'attention' | 'inactive';
@@ -59,7 +61,7 @@ function filterClients(clients: Client[], filter: FilterTab): Client[] {
   }
 }
 
-export function ClientListTable({ clients, onSelectClient }: ClientListTableProps) {
+export function ClientListTable({ clients, onSelectClient, onChat }: ClientListTableProps) {
   const [search, setSearch] = useState('');
   const [activeFilter, setActiveFilter] = useState<FilterTab>('all');
 
@@ -108,13 +110,14 @@ export function ClientListTable({ clients, onSelectClient }: ClientListTableProp
       ) : (
         <div className="rounded-xl border bg-card overflow-hidden">
           {/* Desktop header */}
-          <div className="hidden sm:grid grid-cols-[1fr_90px_80px_100px_80px_100px] gap-2 px-4 py-2.5 border-b bg-muted/30 text-[11px] font-medium text-muted-foreground uppercase tracking-wider">
+          <div className={`hidden sm:grid ${onChat ? 'grid-cols-[1fr_90px_80px_100px_80px_100px_40px]' : 'grid-cols-[1fr_90px_80px_100px_80px_100px]'} gap-2 px-4 py-2.5 border-b bg-muted/30 text-[11px] font-medium text-muted-foreground uppercase tracking-wider`}>
             <span>Name</span>
             <span>Status</span>
             <span>Mood</span>
             <span>Last Activity</span>
             <span>Engagement</span>
             <span>Tag</span>
+            {onChat && <span />}
           </div>
 
           {filtered.map((client) => {
@@ -132,7 +135,7 @@ export function ClientListTable({ clients, onSelectClient }: ClientListTableProp
                 className="w-full text-left border-b last:border-b-0 hover:bg-accent/50 transition-colors"
               >
                 {/* Desktop row */}
-                <div className="hidden sm:grid grid-cols-[1fr_90px_80px_100px_80px_100px] gap-2 items-center px-4 py-3">
+                <div className={`hidden sm:grid ${onChat ? 'grid-cols-[1fr_90px_80px_100px_80px_100px_40px]' : 'grid-cols-[1fr_90px_80px_100px_80px_100px]'} gap-2 items-center px-4 py-3`}>
                   <div className="flex items-center gap-2.5 min-w-0">
                     <div className={`w-2 h-2 rounded-full shrink-0 ${statusDot[engagement]}`} />
                     <span className="text-sm font-medium truncate">{name}</span>
@@ -146,6 +149,16 @@ export function ClientListTable({ clients, onSelectClient }: ClientListTableProp
                   <span className={`text-[10px] font-medium px-2 py-0.5 rounded-full ${tag.className}`}>
                     {tag.label}
                   </span>
+                  {onChat && (
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="h-7 w-7 shrink-0"
+                      onClick={(e) => { e.stopPropagation(); onChat(client); }}
+                    >
+                      <MessageCircle className="h-3.5 w-3.5" />
+                    </Button>
+                  )}
                 </div>
 
                 {/* Mobile row */}
@@ -166,6 +179,16 @@ export function ClientListTable({ clients, onSelectClient }: ClientListTableProp
                   <span className={`text-[10px] font-medium px-2 py-0.5 rounded-full capitalize ${engagementStyles[engagement]}`}>
                     {engagement}
                   </span>
+                  {onChat && (
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="h-7 w-7 shrink-0"
+                      onClick={(e) => { e.stopPropagation(); onChat(client); }}
+                    >
+                      <MessageCircle className="h-3.5 w-3.5" />
+                    </Button>
+                  )}
                   <ChevronRight className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
                 </div>
               </button>

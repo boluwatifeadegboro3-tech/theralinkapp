@@ -69,9 +69,10 @@ interface ClientDetailSheetProps {
   client: Client;
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  onChat?: (info: { therapistClientId: string; name: string }) => void;
 }
 
-export function ClientDetailSheet({ client, open, onOpenChange }: ClientDetailSheetProps) {
+export function ClientDetailSheet({ client, open, onOpenChange, onChat }: ClientDetailSheetProps) {
   const { user } = useAuth();
   const { t } = useTranslation('therapist');
   const navigate = useNavigate();
@@ -216,8 +217,12 @@ export function ClientDetailSheet({ client, open, onOpenChange }: ClientDetailSh
                 variant="outline"
                 className="flex-1 gap-1.5 text-xs h-8 min-w-[70px]"
                 onClick={() => {
-                  onOpenChange(false);
-                  navigate(`/therapist?tab=clients&chat=${client.therapistClientId}`);
+                  if (onChat) {
+                    onChat({ therapistClientId: client.therapistClientId || client.id, name: clientName });
+                  } else {
+                    onOpenChange(false);
+                    navigate(`/therapist?tab=clients&chat=${client.therapistClientId}`);
+                  }
                 }}
               >
                 <MessageCircle className="h-3.5 w-3.5" />
