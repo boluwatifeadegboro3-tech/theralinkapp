@@ -113,6 +113,27 @@ export default function Therapist() {
   // Secondary tabs
   const [activeTab, setActiveTab] = useState('assignments');
 
+  // Handle chat param from URL (e.g. from ClientDetailSheet navigation)
+  useEffect(() => {
+    const chatId = searchParams.get('chat');
+    if (chatId && clients.length > 0) {
+      const client = clients.find(c => c.therapistClientId === chatId);
+      if (client) {
+        setChatClient({ therapistClientId: chatId, name: client.profile.nickname || 'Client' });
+        setChatOpen(true);
+      }
+      // Clean up the param
+      const newParams = new URLSearchParams(searchParams);
+      newParams.delete('chat');
+      navigate(`/therapist${newParams.toString() ? `?${newParams.toString()}` : ''}`, { replace: true });
+    }
+  }, [searchParams, clients, navigate]);
+
+  const handleOpenChat = useCallback((info: { therapistClientId: string; name: string }) => {
+    setChatClient(info);
+    setChatOpen(true);
+  }, []);
+
   // Handle subscription success/cancel from URL params
   useEffect(() => {
     const subscriptionParam = searchParams.get('subscription');
