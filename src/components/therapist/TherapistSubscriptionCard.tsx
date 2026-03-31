@@ -184,7 +184,7 @@ export function TherapistSubscriptionCard({ compact = false }: TherapistSubscrip
         <Card className="border-2 border-border">
           <CardHeader>
             <CardTitle>Free</CardTitle>
-            <CardDescription>Get started</CardDescription>
+            <CardDescription>Start with the essentials</CardDescription>
             <div className="pt-2">
               <span className="text-3xl font-bold">£0</span>
               <span className="text-muted-foreground">/mo</span>
