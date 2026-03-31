@@ -1,12 +1,14 @@
 import { useState } from 'react';
-import { Search, TrendingUp, TrendingDown, Minus, ChevronRight } from 'lucide-react';
+import { Search, TrendingUp, TrendingDown, Minus, ChevronRight, MessageCircle } from 'lucide-react';
 import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
 import { formatDistanceToNow } from 'date-fns';
 import type { Client } from './types';
 
 interface ClientListTableProps {
   clients: Client[];
   onSelectClient: (client: Client) => void;
+  onChat?: (client: Client) => void;
 }
 
 type FilterTab = 'all' | 'active' | 'attention' | 'inactive';
