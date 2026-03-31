@@ -61,7 +61,7 @@ function filterClients(clients: Client[], filter: FilterTab): Client[] {
   }
 }
 
-export function ClientListTable({ clients, onSelectClient }: ClientListTableProps) {
+export function ClientListTable({ clients, onSelectClient, onChat }: ClientListTableProps) {
   const [search, setSearch] = useState('');
   const [activeFilter, setActiveFilter] = useState<FilterTab>('all');
 
