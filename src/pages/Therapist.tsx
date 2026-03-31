@@ -665,6 +665,10 @@ export default function Therapist() {
           client={selectedClient}
           open={!!selectedClient}
           onOpenChange={(open) => { if (!open) setSelectedClient(null); }}
+          onChat={(info) => {
+            setSelectedClient(null);
+            handleOpenChat(info);
+          }}
         />
       )}
 

@@ -179,6 +179,16 @@ export function ClientListTable({ clients, onSelectClient, onChat }: ClientListT
                   <span className={`text-[10px] font-medium px-2 py-0.5 rounded-full capitalize ${engagementStyles[engagement]}`}>
                     {engagement}
                   </span>
+                  {onChat && (
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="h-7 w-7 shrink-0"
+                      onClick={(e) => { e.stopPropagation(); onChat(client); }}
+                    >
+                      <MessageCircle className="h-3.5 w-3.5" />
+                    </Button>
+                  )}
                   <ChevronRight className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
                 </div>
               </button>

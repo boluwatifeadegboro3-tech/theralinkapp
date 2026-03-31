@@ -217,8 +217,12 @@ export function ClientDetailSheet({ client, open, onOpenChange, onChat }: Client
                 variant="outline"
                 className="flex-1 gap-1.5 text-xs h-8 min-w-[70px]"
                 onClick={() => {
-                  onOpenChange(false);
-                  navigate(`/therapist?tab=clients&chat=${client.therapistClientId}`);
+                  if (onChat) {
+                    onChat({ therapistClientId: client.therapistClientId || client.id, name: clientName });
+                  } else {
+                    onOpenChange(false);
+                    navigate(`/therapist?tab=clients&chat=${client.therapistClientId}`);
+                  }
                 }}
               >
                 <MessageCircle className="h-3.5 w-3.5" />

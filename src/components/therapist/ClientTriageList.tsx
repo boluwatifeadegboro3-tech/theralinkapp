@@ -87,14 +87,26 @@ export function ClientTriageList({ clients, onSelectClient, onChat }: ClientTria
                 <p className="text-sm font-medium truncate">{name}</p>
                 <p className="text-xs text-muted-foreground mt-0.5">{item.reason} · Last activity {item.lastActivity}</p>
               </div>
-              <Button
-                variant="outline"
-                size="sm"
-                className="shrink-0 text-xs h-7 rounded-lg"
-                onClick={() => onSelectClient(item.client)}
-              >
-                View client
-              </Button>
+              <div className="flex items-center gap-1 shrink-0">
+                {onChat && (
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="h-7 w-7"
+                    onClick={() => onChat(item.client)}
+                  >
+                    <MessageCircle className="h-3.5 w-3.5" />
+                  </Button>
+                )}
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="text-xs h-7 rounded-lg"
+                  onClick={() => onSelectClient(item.client)}
+                >
+                  View client
+                </Button>
+              </div>
             </div>
           );
         })}
