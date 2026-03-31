@@ -515,10 +515,18 @@ export default function Therapist() {
           <ClientTriageList
             clients={activeClients}
             onSelectClient={(client) => setSelectedClient(client)}
+            onChat={(client) => handleOpenChat({
+              therapistClientId: client.therapistClientId || client.id,
+              name: client.profile.nickname || 'Client',
+            })}
           />
           <ClientListTable
             clients={activeClients}
             onSelectClient={(client) => setSelectedClient(client)}
+            onChat={(client) => handleOpenChat({
+              therapistClientId: client.therapistClientId || client.id,
+              name: client.profile.nickname || 'Client',
+            })}
           />
         </section>
 
