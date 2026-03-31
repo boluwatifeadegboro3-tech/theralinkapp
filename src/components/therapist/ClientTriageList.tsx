@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { AlertTriangle } from 'lucide-react';
+import { AlertTriangle, MessageCircle } from 'lucide-react';
 import { differenceInDays, formatDistanceToNow } from 'date-fns';
 import { Button } from '@/components/ui/button';
 import type { Client } from './types';
@@ -14,6 +14,7 @@ interface TriageItem {
 interface ClientTriageListProps {
   clients: Client[];
   onSelectClient: (client: Client) => void;
+  onChat?: (client: Client) => void;
 }
 
 export function ClientTriageList({ clients, onSelectClient }: ClientTriageListProps) {
