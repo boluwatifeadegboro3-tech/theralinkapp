@@ -150,7 +150,7 @@ export function TherapistSubscriptionCard({ compact = false }: TherapistSubscrip
             <Users className="h-5 w-5 text-amber-600 mt-0.5" />
             <div>
               <p className="font-medium text-amber-800 dark:text-amber-200">
-                Free Trial: {status.currentClientCount}/{status.clientLimit} clients
+                Free (Early Access): {status.currentClientCount}/{status.clientLimit} clients
               </p>
               <p className="text-sm text-amber-700 dark:text-amber-300 mt-1">
                 Upgrade to add more clients and unlock advanced features.
