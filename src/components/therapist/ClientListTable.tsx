@@ -135,7 +135,7 @@ export function ClientListTable({ clients, onSelectClient, onChat }: ClientListT
                 className="w-full text-left border-b last:border-b-0 hover:bg-accent/50 transition-colors"
               >
                 {/* Desktop row */}
-                <div className="hidden sm:grid grid-cols-[1fr_90px_80px_100px_80px_100px] gap-2 items-center px-4 py-3">
+                <div className={`hidden sm:grid ${onChat ? 'grid-cols-[1fr_90px_80px_100px_80px_100px_40px]' : 'grid-cols-[1fr_90px_80px_100px_80px_100px]'} gap-2 items-center px-4 py-3`}>
                   <div className="flex items-center gap-2.5 min-w-0">
                     <div className={`w-2 h-2 rounded-full shrink-0 ${statusDot[engagement]}`} />
                     <span className="text-sm font-medium truncate">{name}</span>
@@ -149,6 +149,16 @@ export function ClientListTable({ clients, onSelectClient, onChat }: ClientListT
                   <span className={`text-[10px] font-medium px-2 py-0.5 rounded-full ${tag.className}`}>
                     {tag.label}
                   </span>
+                  {onChat && (
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="h-7 w-7 shrink-0"
+                      onClick={(e) => { e.stopPropagation(); onChat(client); }}
+                    >
+                      <MessageCircle className="h-3.5 w-3.5" />
+                    </Button>
+                  )}
                 </div>
 
                 {/* Mobile row */}
