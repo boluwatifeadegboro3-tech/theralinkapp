@@ -14,16 +14,16 @@ const logStep = (step: string, details?: Record<string, unknown>) => {
 
 // Product ID to tier mapping
 const PRODUCT_TIERS: Record<string, string> = {
-  'prod_TqQ8sgVQ7JrpcQ': 'starter', // Starter Monthly
-  'prod_TqQ8E0VpYvYqEn': 'starter', // Starter Annual
-  'prod_TqQ9Q1InPuMjsq': 'pro',     // Pro Monthly
-  'prod_TqQ91JNT5eCWqo': 'pro',     // Pro Annual
+  'prod_UFe0KEDqhSaIi8': 'starter', // Starter Monthly
+  'prod_UFe00hnYqPiLB0': 'starter', // Starter Annual
+  'prod_UFe0DtTed9qAz3': 'pro',     // Pro Monthly
+  'prod_UFe03vqXVFDzFZ': 'pro',     // Pro Annual
 };
 
 const TIER_LIMITS: Record<string, number> = {
   free: 3,
   starter: 10,
-  pro: 50,
+  pro: 999999,
   enterprise: 999999,
 };
 

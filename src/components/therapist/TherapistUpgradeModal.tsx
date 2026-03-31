@@ -176,7 +176,7 @@ export function TherapistUpgradeModal({
                       <Crown className="h-5 w-5 text-primary" />
                       Pro
                     </h3>
-                    <p className="text-sm text-muted-foreground">For established practices</p>
+                    <p className="text-sm text-muted-foreground">Full clinical suite</p>
                     <div className="mt-2">
                       <span className="text-2xl font-bold">
                         £{billingInterval === 'monthly' 
