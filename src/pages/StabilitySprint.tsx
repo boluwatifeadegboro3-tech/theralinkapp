@@ -7,8 +7,6 @@ import { SprintDayContent } from '@/components/sprint/SprintDayContent';
 import { useStabilitySprint, SPRINT_DAYS } from '@/hooks/useStabilitySprint';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { useToast } from '@/hooks/use-toast';
-import { useSubscription } from '@/hooks/useSubscription';
-import { SubscriptionCard } from '@/components/subscription/SubscriptionCard';
 import confetti from 'canvas-confetti';
 import { motion } from 'framer-motion';
 
