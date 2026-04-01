@@ -133,20 +133,7 @@ export default function StabilitySprint() {
           <SprintProgress completedDays={completedDayNumbers} currentDay={currentDay} />
         </div>
 
-        {needsPremium ? (
-          <Card className="text-center">
-            <CardContent className="p-8 space-y-4">
-              <div className="w-16 h-16 mx-auto rounded-full bg-muted flex items-center justify-center">
-                <Lock className="w-8 h-8 text-muted-foreground" />
-              </div>
-              <h2 className="text-xl font-bold text-foreground">Upgrade to Continue Your Sprint</h2>
-              <p className="text-sm text-muted-foreground">
-                Day 1 is free. Unlock Days 2–7 with Premium to complete your reset.
-              </p>
-              <SubscriptionCard compact />
-            </CardContent>
-          </Card>
-        ) : waitingForCooldown ? (
+        {waitingForCooldown ? (
           <Card className="text-center">
             <CardContent className="p-8 space-y-3">
               <p className="text-lg font-semibold text-foreground">Day {completedDayNumbers.has(currentDay) ? currentDay : currentDay - 1} complete ✓</p>

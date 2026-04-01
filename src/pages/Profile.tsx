@@ -266,24 +266,6 @@ export default function Profile() {
             <p className="text-muted-foreground">{t('settings:profile.description', 'Manage your account and preferences.')}</p>
           </div>
 
-          {/* Subscription Section */}
-          <Card>
-            <CardHeader className="pb-3">
-              <CardTitle className="text-lg flex items-center gap-2">
-                <Crown className="h-5 w-5 text-primary" />
-                {t('settings:subscription.title', 'Subscription')}
-              </CardTitle>
-              <CardDescription>
-                {t('settings:subscription.description', 'Manage your Theralink subscription')}
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <SubscriptionCard />
-            </CardContent>
-          </Card>
-
-          {/* Referral Section */}
-          <ReferralCard />
 
           <div className="space-y-4">
             {/* Focus Areas — always visible, inline editing */}
