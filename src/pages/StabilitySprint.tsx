@@ -103,9 +103,6 @@ export default function StabilitySprint() {
                       <p className="font-medium text-sm text-foreground">{day.title}</p>
                       <p className="text-xs text-muted-foreground">{day.subtitle}</p>
                     </div>
-                    {day.day > 1 && !isPremium && (
-                      <Lock className="h-4 w-4 text-muted-foreground" />
-                    )}
                   </CardContent>
                 </Card>
               ))}
