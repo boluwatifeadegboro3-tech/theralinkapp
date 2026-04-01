@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeft, Save, Shield, Users, Crown, Stethoscope, Heart, Building2, LogOut, BookOpen, ChevronDown } from 'lucide-react';
+import { ArrowLeft, Save, Shield, Users, Stethoscope, Heart, Building2, LogOut, BookOpen, ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 
