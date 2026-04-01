@@ -97,7 +97,9 @@ export function SubscriptionCard({ compact = false }: SubscriptionCardProps) {
     );
   }
 
-  // Show upgrade options for free users
+  // App is free for all client users — hide upgrade UI when no active Stripe sub
+  return null;
+
   if (compact) {
     return (
       <Card className="border-primary/30 bg-gradient-to-br from-primary/5 to-transparent">
