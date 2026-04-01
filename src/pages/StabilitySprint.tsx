@@ -24,11 +24,7 @@ export default function StabilitySprint() {
     completeDay,
     canUnlockNextDay,
   } = useStabilitySprint();
-  const { isPremium, loading: subLoading } = useSubscription();
-
-  const needsPremium = currentDay > 1 && !isPremium && !subLoading;
-
-  if (isLoading || subLoading) {
+  if (isLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="animate-pulse text-muted-foreground">Loading...</div>
