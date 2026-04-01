@@ -291,8 +291,12 @@ export default function Landing() {
       <main className="flex-1">
 
         {/* ── HERO ── */}
-        <section className="py-20 md:py-28 px-4">
-          <div className="max-w-2xl mx-auto text-center">
+        <section
+          className="py-20 md:py-28 px-4 relative bg-cover bg-center"
+          style={{ backgroundImage: "url('/therapy-room-bg.jpg')" }}
+        >
+          <div className="absolute inset-0 bg-background/80" />
+          <div className="max-w-2xl mx-auto text-center relative z-10">
             <p className="text-sm font-medium text-primary uppercase tracking-widest mb-6">
               Theralink
             </p>
