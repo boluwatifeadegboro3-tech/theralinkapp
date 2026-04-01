@@ -28,8 +28,6 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/component
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 
-import { SubscriptionCard } from '@/components/subscription/SubscriptionCard';
-import { ReferralCard } from '@/components/referral/ReferralCard';
 import { FeedbackCard } from '@/components/FeedbackButton';
 import { cn } from '@/lib/utils';
 
