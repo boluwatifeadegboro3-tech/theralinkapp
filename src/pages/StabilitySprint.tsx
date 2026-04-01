@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import { ArrowLeft, Trophy, Lock } from 'lucide-react';
+import { ArrowLeft, Trophy } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { SprintProgress } from '@/components/sprint/SprintProgress';
@@ -7,8 +7,6 @@ import { SprintDayContent } from '@/components/sprint/SprintDayContent';
 import { useStabilitySprint, SPRINT_DAYS } from '@/hooks/useStabilitySprint';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { useToast } from '@/hooks/use-toast';
-import { useSubscription } from '@/hooks/useSubscription';
-import { SubscriptionCard } from '@/components/subscription/SubscriptionCard';
 import confetti from 'canvas-confetti';
 import { motion } from 'framer-motion';
 
@@ -26,11 +24,7 @@ export default function StabilitySprint() {
     completeDay,
     canUnlockNextDay,
   } = useStabilitySprint();
-  const { isPremium, loading: subLoading } = useSubscription();
-
-  const needsPremium = currentDay > 1 && !isPremium && !subLoading;
-
-  if (isLoading || subLoading) {
+  if (isLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="animate-pulse text-muted-foreground">Loading...</div>
@@ -109,9 +103,6 @@ export default function StabilitySprint() {
                       <p className="font-medium text-sm text-foreground">{day.title}</p>
                       <p className="text-xs text-muted-foreground">{day.subtitle}</p>
                     </div>
-                    {day.day > 1 && !isPremium && (
-                      <Lock className="h-4 w-4 text-muted-foreground" />
-                    )}
                   </CardContent>
                 </Card>
               ))}
@@ -142,20 +133,7 @@ export default function StabilitySprint() {
           <SprintProgress completedDays={completedDayNumbers} currentDay={currentDay} />
         </div>
 
-        {needsPremium ? (
-          <Card className="text-center">
-            <CardContent className="p-8 space-y-4">
-              <div className="w-16 h-16 mx-auto rounded-full bg-muted flex items-center justify-center">
-                <Lock className="w-8 h-8 text-muted-foreground" />
-              </div>
-              <h2 className="text-xl font-bold text-foreground">Upgrade to Continue Your Sprint</h2>
-              <p className="text-sm text-muted-foreground">
-                Day 1 is free. Unlock Days 2–7 with Premium to complete your reset.
-              </p>
-              <SubscriptionCard compact />
-            </CardContent>
-          </Card>
-        ) : waitingForCooldown ? (
+        {waitingForCooldown ? (
           <Card className="text-center">
             <CardContent className="p-8 space-y-3">
               <p className="text-lg font-semibold text-foreground">Day {completedDayNumbers.has(currentDay) ? currentDay : currentDay - 1} complete ✓</p>
