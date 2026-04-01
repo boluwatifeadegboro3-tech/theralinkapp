@@ -260,27 +260,8 @@ export function SubscriptionProvider({ children }: { children: ReactNode }) {
     return () => clearInterval(interval);
   }, [user, checkSubscription]);
 
-  const isPremium = isAdmin || isModerator || isOrgMember || status.subscribed || status.tier === 'premium' || status.tier === 'premium_annual';
-
-  // Check for admin-granted premium
-  const [hasGrantedPremium, setHasGrantedPremium] = useState(false);
-
-  useEffect(() => {
-    if (!user) { setHasGrantedPremium(false); return; }
-    supabase
-      .from('user_feature_grants')
-      .select('expires_at')
-      .eq('user_id', user.id)
-      .eq('grant_type', 'premium')
-      .maybeSingle()
-      .then(({ data }) => {
-        if (!data) { setHasGrantedPremium(false); return; }
-        const expired = data.expires_at && new Date(data.expires_at) < new Date();
-        setHasGrantedPremium(!expired);
-      });
-  }, [user]);
-
-  const isPremiumFinal = isPremium || hasGrantedPremium;
+  // All client users are now free — isPremium is always true
+  const isPremiumFinal = true;
 
   return (
     <SubscriptionContext.Provider value={{
