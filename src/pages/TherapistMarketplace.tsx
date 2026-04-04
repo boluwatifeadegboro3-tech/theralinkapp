@@ -19,14 +19,12 @@ export default function TherapistMarketplace() {
   const [selectedSpecialties, setSelectedSpecialties] = useState<string[]>([]);
   const [priceRange, setPriceRange] = useState<[number, number]>([0, 200]);
   const [showFilters, setShowFilters] = useState(false);
-  const [hasSearched, setHasSearched] = useState(false);
 
   const { therapists, loading, error, refreshData } = useTherapistMarketplace({
     searchQuery,
     specialties: selectedSpecialties,
     minPrice: priceRange[0],
     maxPrice: priceRange[1],
-    enabled: hasSearched,
   });
 
   useEffect(() => {
@@ -34,16 +32,6 @@ export default function TherapistMarketplace() {
       navigate('/auth');
     }
   }, [user, authLoading, navigate]);
-
-  const handleSearch = () => {
-    setHasSearched(true);
-  };
-
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === 'Enter') {
-      setHasSearched(true);
-    }
-  };
 
   if (authLoading) {
     return (
@@ -92,13 +80,8 @@ export default function TherapistMarketplace() {
                 className="pl-10"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                onKeyDown={handleKeyDown}
               />
             </div>
-            <Button onClick={handleSearch} className="gap-2">
-              <Search className="h-4 w-4" />
-              Search
-            </Button>
             <Button
               variant="outline"
               onClick={() => setShowFilters(!showFilters)}
@@ -126,17 +109,7 @@ export default function TherapistMarketplace() {
         </div>
 
         {/* Results */}
-        {!hasSearched ? (
-          <Card>
-            <CardContent className="p-12 text-center">
-              <Search className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-              <h3 className="font-semibold text-lg mb-2">Search for a Therapist</h3>
-              <p className="text-muted-foreground">
-                Enter a name or specialty and click Search to find therapists.
-              </p>
-            </CardContent>
-          </Card>
-        ) : loading ? (
+        {loading ? (
           <PageLoader variant="cards" />
         ) : error ? (
           <Card>

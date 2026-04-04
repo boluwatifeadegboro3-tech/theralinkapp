@@ -20,44 +20,32 @@ interface UseTherapistMarketplaceOptions {
   specialties?: string[];
   minPrice?: number;
   maxPrice?: number;
-  enabled?: boolean;
 }
 
 export function useTherapistMarketplace(options: UseTherapistMarketplaceOptions = {}) {
   const [therapists, setTherapists] = useState<TherapistData[]>([]);
   const [loading, setLoading] = useState(true);
-  const [isSearching, setIsSearching] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [debouncedSearch, setDebouncedSearch] = useState(options.searchQuery || '');
 
-  // Debounce search query to prevent API calls on every keystroke
   useEffect(() => {
-    setIsSearching(true);
     const timer = setTimeout(() => {
       setDebouncedSearch(options.searchQuery || '');
-      setIsSearching(false);
     }, 300);
     return () => clearTimeout(timer);
   }, [options.searchQuery]);
 
   const fetchTherapists = useCallback(async () => {
-    if (options.enabled === false) {
-      setLoading(false);
-      return;
-    }
-    // Only show full loading on initial load, not during search
     if (therapists.length === 0) {
       setLoading(true);
     }
     setError(null);
 
     try {
-      // Build query using secure view that excludes email
       let query = supabase
         .from('therapist_profiles_public')
         .select('id, nickname, therapist_bio, therapist_specialties, therapist_hourly_rate, therapist_available, therapist_verified, therapist_avatar_url, therapist_currency');
 
-      // Apply filters
       if (options.minPrice !== undefined && options.minPrice > 0) {
         query = query.gte('therapist_hourly_rate', options.minPrice);
       }
@@ -70,12 +58,11 @@ export function useTherapistMarketplace(options: UseTherapistMarketplaceOptions 
       if (queryError) throw queryError;
 
       if (data) {
-        // Filter by search query and specialties in memory
         let filteredData = data;
 
         if (debouncedSearch) {
           const search = debouncedSearch.toLowerCase();
-          filteredData = filteredData.filter(t => 
+          filteredData = filteredData.filter(t =>
             (t.nickname?.toLowerCase().includes(search)) ||
             (t.therapist_bio?.toLowerCase().includes(search)) ||
             (t.therapist_specialties?.some(s => s.toLowerCase().includes(search)))
@@ -84,37 +71,43 @@ export function useTherapistMarketplace(options: UseTherapistMarketplaceOptions 
 
         if (options.specialties && options.specialties.length > 0) {
           filteredData = filteredData.filter(t =>
-            t.therapist_specialties?.some(s => 
+            t.therapist_specialties?.some(s =>
               options.specialties!.includes(s)
             )
           );
         }
 
-        // Fetch ratings for each therapist
-        const enrichedTherapists: TherapistData[] = [];
-        for (const therapist of filteredData) {
+        // Batch fetch reviews for all therapists in one query
+        const therapistIds = filteredData.map(t => t.id);
+        let reviewsByTherapist: Record<string, { total: number; count: number }> = {};
+
+        if (therapistIds.length > 0) {
           const { data: reviews } = await supabase
             .from('therapist_reviews')
-            .select('rating')
-            .eq('therapist_user_id', therapist.id);
+            .select('therapist_user_id, rating')
+            .in('therapist_user_id', therapistIds);
 
-          let averageRating = 0;
-          let reviewCount = 0;
-
-          if (reviews && reviews.length > 0) {
-            reviewCount = reviews.length;
-            averageRating = reviews.reduce((sum, r) => sum + r.rating, 0) / reviewCount;
+          if (reviews) {
+            for (const r of reviews) {
+              if (!reviewsByTherapist[r.therapist_user_id]) {
+                reviewsByTherapist[r.therapist_user_id] = { total: 0, count: 0 };
+              }
+              reviewsByTherapist[r.therapist_user_id].total += r.rating;
+              reviewsByTherapist[r.therapist_user_id].count += 1;
+            }
           }
-
-          enrichedTherapists.push({
-            ...therapist,
-            therapist_currency: (therapist as any).therapist_currency ?? null,
-            averageRating,
-            reviewCount,
-          });
         }
 
-        // Sort by rating (verified first, then by rating)
+        const enrichedTherapists: TherapistData[] = filteredData.map(therapist => {
+          const rev = reviewsByTherapist[therapist.id];
+          return {
+            ...therapist,
+            therapist_currency: (therapist as any).therapist_currency ?? null,
+            averageRating: rev ? rev.total / rev.count : 0,
+            reviewCount: rev ? rev.count : 0,
+          };
+        });
+
         enrichedTherapists.sort((a, b) => {
           if (a.therapist_verified !== b.therapist_verified) {
             return b.therapist_verified ? 1 : -1;
@@ -130,7 +123,7 @@ export function useTherapistMarketplace(options: UseTherapistMarketplaceOptions 
     } finally {
       setLoading(false);
     }
-  }, [debouncedSearch, options.specialties, options.minPrice, options.maxPrice, options.enabled]);
+  }, [debouncedSearch, options.specialties, options.minPrice, options.maxPrice]);
 
   useEffect(() => {
     fetchTherapists();
