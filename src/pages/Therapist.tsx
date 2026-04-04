@@ -117,6 +117,22 @@ export default function Therapist() {
     }
   }, [searchParams, clients, navigate]);
 
+  // Handle tab + client params from URL (e.g. Prep button in client detail)
+  useEffect(() => {
+    const tabParam = searchParams.get('tab');
+    const clientParam = searchParams.get('client');
+    if (tabParam === 'sessionPrep') {
+      setActiveTab('session-prep');
+      if (clientParam) {
+        handleSessionPrepClientSelect(clientParam);
+      }
+      const newParams = new URLSearchParams(searchParams);
+      newParams.delete('tab');
+      newParams.delete('client');
+      navigate(`/therapist${newParams.toString() ? `?${newParams.toString()}` : ''}`, { replace: true });
+    }
+  }, [searchParams, navigate]);
+
   const handleOpenChat = useCallback((info: { therapistClientId: string; name: string }) => {
     setChatClient(info);
     setChatOpen(true);
