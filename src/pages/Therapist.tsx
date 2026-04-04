@@ -39,6 +39,11 @@ import {
   QuickActionsBar,
   ClientDetailSheet,
   SessionPrepPreview,
+  GreetingHero,
+  CaseloadHealth,
+  TherapistInsightsCard,
+  TodaysAppointments,
+  OnYourRadar,
 } from '@/components/therapist';
 import { HowItWorksSection } from '@/components/therapist/HowItWorksSection';
 import { TherapistFeatureGate } from '@/components/therapist/TherapistFeatureGate';
@@ -46,22 +51,6 @@ import type { Client, Assignment, Track, Skill } from '@/components/therapist';
 import { useTherapistSubscription } from '@/hooks/useTherapistSubscription';
 import { ChatDrawer, ScheduleVideoModal } from '@/components/communication';
 
-
-function GreetingBar({ activeClients, nickname }: { activeClients: Client[]; nickname?: string | null }) {
-  const hour = new Date().getHours();
-  const timeGreeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
-  const greeting = nickname ? `${timeGreeting}, ${nickname}` : timeGreeting;
-  const today = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
-
-  return (
-    <div className="flex items-center justify-between">
-      <div>
-        <p className="text-lg font-semibold text-foreground tracking-tight">{greeting}</p>
-        <p className="text-xs text-muted-foreground mt-0.5">{today}</p>
-      </div>
-    </div>
-  );
-}
 
 export default function Therapist() {
   const { user, userRole, profile, loading: authLoading } = useAuth();
@@ -113,7 +102,7 @@ export default function Therapist() {
   // Secondary tabs
   const [activeTab, setActiveTab] = useState('assignments');
 
-  // Handle chat param from URL (e.g. from ClientDetailSheet navigation)
+  // Handle chat param from URL
   useEffect(() => {
     const chatId = searchParams.get('chat');
     if (chatId && clients.length > 0) {
@@ -122,7 +111,6 @@ export default function Therapist() {
         setChatClient({ therapistClientId: chatId, name: client.profile.nickname || 'Client' });
         setChatOpen(true);
       }
-      // Clean up the param
       const newParams = new URLSearchParams(searchParams);
       newParams.delete('chat');
       navigate(`/therapist${newParams.toString() ? `?${newParams.toString()}` : ''}`, { replace: true });
@@ -492,68 +480,81 @@ export default function Therapist() {
     <div className="min-h-screen flex flex-col bg-background pb-28 md:pb-0">
       <TherapistHeader />
 
-      <main className="flex-1 container mx-auto px-4 sm:px-5 py-6 sm:py-8 space-y-8">
-        {/* Layer 1 — Overview */}
-        <section className="space-y-4">
-          <GreetingBar activeClients={activeClients} nickname={profile?.nickname} />
-          <TherapistStatsGrid activeClients={activeClients} />
-          {subscriptionStatus && (
-            <SubscriptionStatusBanner
-              tier={subscriptionStatus.tier}
-              currentClientCount={subscriptionStatus.currentClientCount}
-              clientLimit={subscriptionStatus.clientLimit}
-              usagePercentage={usagePercentage}
-              isNearLimit={isNearLimit}
-              onUpgrade={() => { setUpgradeReason('upgrade'); setUpgradeModalOpen(true); }}
+      <main className="flex-1 container mx-auto px-4 sm:px-5 py-6 sm:py-8">
+        {/* Two-column layout on desktop */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          
+          {/* Main content — left 8 cols */}
+          <div className="lg:col-span-8 space-y-6">
+            {/* Hero greeting */}
+            <GreetingHero />
+
+            {/* Stats overview */}
+            <TherapistStatsGrid activeClients={activeClients} />
+
+            {subscriptionStatus && (
+              <SubscriptionStatusBanner
+                tier={subscriptionStatus.tier}
+                currentClientCount={subscriptionStatus.currentClientCount}
+                clientLimit={subscriptionStatus.clientLimit}
+                usagePercentage={usagePercentage}
+                isNearLimit={isNearLimit}
+                onUpgrade={() => { setUpgradeReason('upgrade'); setUpgradeModalOpen(true); }}
+              />
+            )}
+
+            {/* Requiring Attention */}
+            <ClientTriageList
+              clients={activeClients}
+              onSelectClient={(client) => setSelectedClient(client)}
+              onChat={(client) => handleOpenChat({
+                therapistClientId: client.therapistClientId || client.id,
+                name: client.profile.nickname || 'Client',
+              })}
             />
-          )}
-        </section>
 
-        {/* Layer 2 — Your Clients */}
-        <section className="space-y-4">
-          <h2 className="text-sm font-bold text-primary uppercase tracking-wide">Your Clients</h2>
-          <ClientTriageList
-            clients={activeClients}
-            onSelectClient={(client) => setSelectedClient(client)}
-            onChat={(client) => handleOpenChat({
-              therapistClientId: client.therapistClientId || client.id,
-              name: client.profile.nickname || 'Client',
-            })}
-          />
-          <ClientListTable
-            clients={activeClients}
-            onSelectClient={(client) => setSelectedClient(client)}
-            onChat={(client) => handleOpenChat({
-              therapistClientId: client.therapistClientId || client.id,
-              name: client.profile.nickname || 'Client',
-            })}
-          />
-        </section>
+            {/* Session Preparation */}
+            <SessionPrepPreview clients={activeClients} onPrepare={handleGenerateSessionPrep} />
 
-        {/* Layer 3 — Insights & Preparation */}
-        <section className="space-y-4">
-          <h2 className="text-sm font-bold text-primary uppercase tracking-wide">Insights & Preparation</h2>
-          <WeeklyInsightsSummary clients={activeClients} assignments={assignments} />
-          <SessionPrepPreview clients={activeClients} onPrepare={handleGenerateSessionPrep} />
-        </section>
+            {/* Client List */}
+            <section className="space-y-3">
+              <h2 className="text-sm font-bold text-primary uppercase tracking-wide">All Clients</h2>
+              <ClientListTable
+                clients={activeClients}
+                onSelectClient={(client) => setSelectedClient(client)}
+                onChat={(client) => handleOpenChat({
+                  therapistClientId: client.therapistClientId || client.id,
+                  name: client.profile.nickname || 'Client',
+                })}
+              />
+            </section>
 
-        {/* Layer 4 — Activity & Actions */}
-        <section className="space-y-4">
-          <h2 className="text-sm font-bold text-primary uppercase tracking-wide">Activity & Actions</h2>
-          <RecentActivityFeed clients={activeClients} />
-          <QuickActionsBar
-            onInviteClient={() => setInviteOpen(true)}
-            onAssignTool={() => setAssignOpen(true)}
-            onViewReports={() => setActiveTab('insights')}
-            onCreateReflection={() => setAssignOpen(true)}
-          />
-        </section>
+            {/* Quick Actions */}
+            <QuickActionsBar
+              onInviteClient={() => setInviteOpen(true)}
+              onAssignTool={() => setAssignOpen(true)}
+              onViewReports={() => setActiveTab('insights')}
+              onCreateReflection={() => setAssignOpen(true)}
+            />
+          </div>
 
-        {/* Layer 5 — How It Works guide */}
-        <HowItWorksSection />
+          {/* Sidebar — right 4 cols */}
+          <aside className="lg:col-span-4 space-y-6">
+            <TodaysAppointments />
+            <OnYourRadar clients={activeClients} />
+            <CaseloadHealth clients={activeClients} />
+            <TherapistInsightsCard clients={activeClients} assignments={assignments} />
+            <WeeklyInsightsSummary clients={activeClients} assignments={assignments} />
+          </aside>
+        </div>
 
-        {/* Secondary navigation — existing tabs below the clinical view */}
-        <div className="pt-4 border-t">
+        {/* How It Works guide */}
+        <div className="mt-8">
+          <HowItWorksSection />
+        </div>
+
+        {/* Secondary navigation — tabs below */}
+        <div className="pt-6 mt-6 border-t">
           <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4">
             <div className="flex items-center gap-1.5">
               <div className="flex items-center gap-1 p-1 bg-muted/60 rounded-xl overflow-x-auto scrollbar-hide">
