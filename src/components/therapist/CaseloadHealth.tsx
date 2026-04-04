@@ -1,0 +1,58 @@
+import { useMemo } from 'react';
+import { Activity } from 'lucide-react';
+import type { Client } from './types';
+
+interface CaseloadHealthProps {
+  clients: Client[];
+}
+
+export function CaseloadHealth({ clients }: CaseloadHealthProps) {
+  const buckets = useMemo(() => {
+    let active = 0, improving = 0, atRisk = 0, disengaged = 0;
+    for (const c of clients) {
+      if (c.hasRiskFlag || c.moodTrend === 'down') atRisk++;
+      else if (c.engagementLevel === 'low') disengaged++;
+      else if (c.moodTrend === 'up') improving++;
+      else active++;
+    }
+    return [
+      { label: 'Active', count: active, color: 'bg-primary' },
+      { label: 'Improving', count: improving, color: 'bg-green-500' },
+      { label: 'At Risk', count: atRisk, color: 'bg-destructive' },
+      { label: 'Disengaged', count: disengaged, color: 'bg-amber-500' },
+    ];
+  }, [clients]);
+
+  const total = clients.length || 1;
+
+  return (
+    <div className="rounded-2xl border bg-card p-5 space-y-4">
+      <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
+        <Activity className="h-4 w-4 text-primary" />
+        Caseload Health
+      </h3>
+
+      {/* Bar */}
+      <div className="flex h-2.5 rounded-full overflow-hidden bg-muted">
+        {buckets.map(b => b.count > 0 && (
+          <div
+            key={b.label}
+            className={`${b.color} transition-all`}
+            style={{ width: `${(b.count / total) * 100}%` }}
+          />
+        ))}
+      </div>
+
+      {/* Legend */}
+      <div className="grid grid-cols-2 gap-2">
+        {buckets.map(b => (
+          <div key={b.label} className="flex items-center gap-2">
+            <span className={`w-2.5 h-2.5 rounded-full ${b.color} shrink-0`} />
+            <span className="text-xs text-muted-foreground">{b.label}</span>
+            <span className="text-xs font-bold text-foreground ml-auto">{b.count}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
