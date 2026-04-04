@@ -62,7 +62,7 @@ function deriveSuggestion(props: SuggestedFocusTodayProps): {
   // 5. No recent exercises (last 7 days)
   const sevenDaysAgo = new Date();
   sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
-  const recentExercises = completions.filter(c => new Date(c.created_at) >= sevenDaysAgo);
+  const recentExercises = completions.filter(c => c.completed_at && new Date(c.completed_at) >= sevenDaysAgo);
   if (recentExercises.length === 0) {
     return {
       message: "Try a therapeutic exercise — clients who practice between sessions improve faster.",
