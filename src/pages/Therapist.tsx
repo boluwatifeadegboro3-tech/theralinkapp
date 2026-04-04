@@ -46,6 +46,7 @@ import {
   OnYourRadar,
 } from '@/components/therapist';
 import { HowItWorksSection } from '@/components/therapist/HowItWorksSection';
+import { SessionPrepQuickAccess } from '@/components/therapist/SessionPrepQuickAccess';
 import { TherapistFeatureGate } from '@/components/therapist/TherapistFeatureGate';
 import type { Client, Assignment, Track, Skill } from '@/components/therapist';
 import { useTherapistSubscription } from '@/hooks/useTherapistSubscription';
