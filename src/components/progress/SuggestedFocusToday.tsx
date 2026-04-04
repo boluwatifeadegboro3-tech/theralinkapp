@@ -6,7 +6,7 @@ import { Card, CardContent } from '@/components/ui/card';
 
 interface SuggestedFocusTodayProps {
   checkIns: { mood_int: number; stress_int: number; created_at: string; reflection_text?: string | null }[];
-  completions: { created_at: string }[];
+  completions: { completed_at?: string | null }[];
   moodTrend: { direction: 'up' | 'down' | 'stable' };
   todayCheckedIn: boolean;
 }
