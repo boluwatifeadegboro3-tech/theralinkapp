@@ -46,6 +46,7 @@ import {
   OnYourRadar,
 } from '@/components/therapist';
 import { HowItWorksSection } from '@/components/therapist/HowItWorksSection';
+import { SessionPrepQuickAccess } from '@/components/therapist/SessionPrepQuickAccess';
 import { TherapistFeatureGate } from '@/components/therapist/TherapistFeatureGate';
 import type { Client, Assignment, Track, Skill } from '@/components/therapist';
 import { useTherapistSubscription } from '@/hooks/useTherapistSubscription';
@@ -555,6 +556,10 @@ export default function Therapist() {
           {/* Sidebar — right 4 cols */}
           <aside className="lg:col-span-4 space-y-6">
             <TodaysAppointments />
+            <SessionPrepQuickAccess onOpenSessionPrep={() => {
+              setActiveTab('session-prep');
+              document.querySelector('[data-tabs-section]')?.scrollIntoView({ behavior: 'smooth' });
+            }} />
             <OnYourRadar clients={activeClients} />
             <CaseloadHealth clients={activeClients} />
             <TherapistInsightsCard clients={activeClients} assignments={assignments} />
@@ -568,7 +573,7 @@ export default function Therapist() {
         </div>
 
         {/* Secondary navigation — tabs below */}
-        <div className="pt-6 mt-6 border-t">
+        <div className="pt-6 mt-6 border-t" data-tabs-section>
           <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4">
             <div className="flex items-center gap-1.5">
               <div className="flex items-center gap-1 p-1 bg-muted/60 rounded-xl overflow-x-auto scrollbar-hide">

@@ -13,6 +13,7 @@ import { TrendChart } from '@/components/dashboard/TrendChart';
 import { PatternInsights } from '@/components/dashboard/PatternInsights';
 import { FeelingTagBreakdown } from '@/components/growth/FeelingTagBreakdown';
 import { ArrowLeft, Activity, TrendingUp, Calendar, Lightbulb, BookOpen, BarChart2, ChevronRight } from 'lucide-react';
+import { SuggestedFocusToday } from '@/components/progress/SuggestedFocusToday';
 import { FeatureInfo } from '@/components/ui/feature-info';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -205,6 +206,16 @@ export default function Progress() {
             </CardContent>
           </Card>
         </Section>
+
+        {/* ── Suggested Focus Today ──────────────────────────────────── */}
+        <section className="mb-6">
+          <SuggestedFocusToday
+            checkIns={checkIns}
+            completions={completions}
+            moodTrend={moodTrend}
+            todayCheckedIn={todayCheckedIn}
+          />
+        </section>
 
         {/* ── Section 3: Engagement ─────────────────────────────────────── */}
         <Section icon={<Calendar className="h-4 w-4" />} title="Engagement">
