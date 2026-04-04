@@ -555,6 +555,10 @@ export default function Therapist() {
           {/* Sidebar — right 4 cols */}
           <aside className="lg:col-span-4 space-y-6">
             <TodaysAppointments />
+            <SessionPrepQuickAccess onOpenSessionPrep={() => {
+              setActiveTab('session-prep');
+              document.querySelector('[data-tabs-section]')?.scrollIntoView({ behavior: 'smooth' });
+            }} />
             <OnYourRadar clients={activeClients} />
             <CaseloadHealth clients={activeClients} />
             <TherapistInsightsCard clients={activeClients} assignments={assignments} />
