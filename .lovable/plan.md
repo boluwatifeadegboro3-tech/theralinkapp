@@ -1,42 +1,89 @@
 
 
-## Add Background Image to Landing Page Hero
+## Restructure Therapist Console to Match Reference Design
 
-### Approach
+The reference image shows a polished SaaS-style therapist dashboard with a left sidebar, greeting hero, client overview stats, "Requiring Attention" list, "Today's Appointments", and an "On Your Radar" sidebar. Here's the plan to restructure the console to match this design and incorporate all 5 requested enhancements.
 
-1. **Generate the image** using the AI image generation API (Nano banana pro model for high quality) with the user's detailed brief: a clean modern therapy room with laptop, desk, natural light, neutral tones — no faces, no emotional scenes.
+---
 
-2. **Upload to storage** — save the generated image to the project's public assets so it loads reliably.
+### Layout Overhaul
 
-3. **Apply to hero section** — add the image as a background on the hero `<section>` (lines ~275-320 in Landing.tsx) with:
-   - `background-image` with a semi-transparent overlay to maintain text readability
-   - `background-size: cover`, `background-position: center`
-   - A dark or light gradient overlay (likely white/light overlay at ~70-80% opacity to keep the calm, minimal aesthetic and ensure text contrast on the white/neutral theme)
+**Current**: Single-column vertical stack with sticky header, stats grid, triage list, client table, insights, activity feed, then tabs.
 
-### Technical Details
+**New**: Two-panel layout on desktop — main content area (left ~70%) + sidebar (right ~30%). Left sidebar navigation is out of scope (the app already uses top nav + mobile bottom nav, which is fine).
 
-**Image generation**: Create an edge function or use the AI gateway directly from a small utility to generate the image with this prompt:
-> "A clean modern therapy room, no people. Laptop open on a wooden desk showing a dashboard screen. Therapist chair nearby. Notebook, small green plant, soft natural daylight through a window. Neutral tones: white walls, beige, soft grey. Calm, professional, minimal, productivity-focused. No faces, no emotional scenes. Photorealistic."
+---
 
-**Hero section change** (`src/pages/Landing.tsx`):
-```tsx
-<section
-  className="py-20 md:py-28 px-4 relative bg-cover bg-center"
-  style={{ backgroundImage: "url('/therapy-room-bg.jpg')" }}
->
-  {/* Overlay for text readability */}
-  <div className="absolute inset-0 bg-background/75" />
-  <div className="max-w-2xl mx-auto text-center relative z-10">
-    {/* existing hero content */}
-  </div>
-</section>
-```
+### New Sections & Components
 
-**Files changed**:
+#### 1. Hero Banner (top of main area)
+- Greeting: "Good morning, [Name]"  
+- Subtitle: "Track your clients' engagement between sessions and make your therapy delivery more efficient."
+- Illustration on right (decorative SVG or the existing therapy room image, stylized)
+
+#### 2. Client Overview Cards (replaces TherapistStatsGrid)
+Rename to use **therapist language**:
+- "Clients Engaged This Week" (not "Active Clients")
+- "Check-Ins Logged" → "Client Reflections Submitted"
+- "Journal Entries Completed" → "Journal Reflections"
+- "Exercises Done" → "Exercises Completed"
+
+Four stat cards in a row, each with a large number and descriptive label.
+
+#### 3. "Requiring Attention" Section (replaces ClientTriageList)
+Redesigned to match the reference:
+- Each row: Avatar placeholder, client name, time since last activity, status badges (Low / Inactive / Disconnected)
+- Activity summary beneath each name
+- Color-coded status tags
+
+#### 4. "On Your Radar" Sidebar Panel (NEW)
+Right sidebar showing recent notable client activity:
+- Client name, activity type (Journal update, Check-in), time ago
+- Tags: "Low Mood", "Skipped Homework", "Higher Anxiety", "Coping Skills"
+- Color-coded tag chips
+
+#### 5. "Today's Appointments" Section (NEW)
+Shows scheduled sessions for today:
+- Client name, time range, session type (CBT, DBT, etc.)
+- Focus notes from session prep
+
+#### 6. Caseload Health Summary (NEW — "Therapist Insights")
+A card showing:
+- X Active, X Improving, X At Risk, X Disengaged
+- Weekly insight bullets: "3 clients improved mood scores", "2 clients disengaging", "Anxiety themes increasing", "Reflection completion: 68%"
+
+#### 7. Session Prep Panel (enhanced)
+Stays in main flow but redesigned:
+- Shows next client's prep automatically
+- Last mood, last exercise status, key theme, suggested focus
+- "Generate Full Prep" button
+
+---
+
+### Technical Changes
 
 | File | Change |
 |---|---|
-| Edge function (new) | Generate therapy room image via AI |
-| `public/therapy-room-bg.jpg` | Store generated image |
-| `src/pages/Landing.tsx` | Add background image + overlay to hero section |
+| `src/pages/Therapist.tsx` | Restructure JSX to two-column layout; reorder sections; add Today's Appointments query; move tabs to secondary area |
+| `src/components/therapist/TherapistStatsGrid.tsx` | Redesign with therapist language labels, fetch real check-in/journal/exercise counts |
+| `src/components/therapist/ClientTriageList.tsx` | Redesign UI to match reference (avatars, status badges, activity summaries) |
+| `src/components/therapist/OnYourRadar.tsx` (NEW) | Sidebar panel showing recent notable client events with tags |
+| `src/components/therapist/TodaysAppointments.tsx` (NEW) | Shows today's scheduled video sessions with session type and focus |
+| `src/components/therapist/CaseloadHealth.tsx` (NEW) | Caseload overview: Active/Improving/At Risk/Disengaged counts |
+| `src/components/therapist/TherapistInsightsCard.tsx` (NEW) | Weekly intelligence bullets derived from client data |
+| `src/components/therapist/SessionPrepPreview.tsx` | Enhanced to show structured fields (last mood, exercise status, key theme, suggested focus) |
+| `src/components/therapist/TherapistHeader.tsx` | Add search, mail, notification, and profile icons to match reference header |
+| `src/components/therapist/GreetingHero.tsx` (NEW) | Hero banner with greeting, subtitle, and decorative illustration |
+
+### Data Requirements
+- Today's appointments: query `therapist_client_video_sessions` for today's date
+- Journal/exercise counts: query via existing RPC functions (`get_client_checkins_for_therapist`, `get_client_tool_usage_for_therapist`)
+- No new database tables needed — all data derives from existing tables
+
+### Wording Changes (Therapist Language)
+- "Active Clients" → "Clients Engaged This Week"
+- "Check-ins logged" → "Client Reflections Submitted"  
+- "Journal entries" → "Journal Reflections"
+- "Needs Attention" → "Requiring Attention"
+- "Engagement" → "Client Engagement This Week"
 
