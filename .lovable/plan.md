@@ -1,46 +1,46 @@
 
 
-## Two Changes: Session Prep Visibility + "Suggested Focus Today" Section
+## Fix: Therapist Marketplace Not Showing Registered Therapists
 
----
+### Root Cause
 
-### 1. Make Session Prep Accessible on Therapist Dashboard
+The database view `therapist_profiles_public` filters with `WHERE therapist_available = true`. The only registered therapist in the database has `therapist_available = false`, so the marketplace always returns zero results.
 
-**Problem**: Session Prep is buried in a secondary tab below the fold. Therapists must scroll past "How It Works" and then find a tiny tab.
+Beyond that, even when therapists exist, the marketplace requires clicking "Search" before showing anything -- a real marketplace should show all available therapists by default and let search narrow results.
 
-**Solution**: Add a "Session Preparation" card directly in the main dashboard sidebar (above or below "Today's Appointments") with a quick-access button that scrolls to / activates the Session Prep tab.
+### Changes
 
-| File | Change |
-|---|---|
-| `src/pages/Therapist.tsx` | Add a `SessionPrepQuickAccess` card in the sidebar (`<aside>`) that shows the next client needing prep and a "Open Session Prep" button that sets `activeTab` to `'session-prep'` and scrolls to the tabs section |
-| `src/components/therapist/SessionPrepQuickAccess.tsx` (NEW) | Small card showing: next upcoming client name, last mood score, and a prominent "Prepare Session" button |
+#### 1. Database Migration: Update the view to show all therapists with a bio
 
----
+Remove the `therapist_available = true` filter. Instead, show any therapist who has set up a bio (indicating they've completed their profile). Availability will still be displayed as a badge on each card so clients know who's accepting new clients.
 
-### 2. Add "Suggested Focus Today" to Progress Page
+```sql
+CREATE OR REPLACE VIEW public.therapist_profiles_public AS
+SELECT id, nickname, therapist_bio, therapist_specialties,
+       therapist_available, therapist_verified, therapist_hourly_rate,
+       therapist_avatar_url, therapist_currency
+FROM profiles
+WHERE therapist_bio IS NOT NULL;
+```
 
-**Problem**: The Progress page shows data but gives no actionable direction. Clients look at trends and leave without doing anything.
-
-**Solution**: New `SuggestedFocusToday` component inserted between "Emotional Trends" (Section 2) and "Engagement" (Section 3) in `Progress.tsx`.
-
-**Logic** — derives a single actionable suggestion from existing data (no new DB queries needed):
-
-| Signal | Suggestion | CTA |
-|---|---|---|
-| Mood trending down (last 4 avg < previous 4) | "Your mood has been lower recently. A grounding exercise might help." | → `/tools` (exercises) |
-| High stress (latest stress_int ≥ 4) | "Your stress is elevated. Try a calming session." | → `/calm` |
-| No check-in today | "You haven't checked in today. A quick reflection helps track patterns." | → `/check-in` |
-| Low reflection rate (<30%) | "Adding reflections to your check-ins helps your therapist understand context." | → `/check-in` |
-| Streak active & mood stable | "You're on a roll! Keep the momentum with today's exercise." | → `/tools` |
-| No recent exercises (0 completions in 7d) | "Try a therapeutic exercise — clients who practice between sessions improve faster." | → `/tools` |
-| Default (everything OK) | "Things look stable. Consider journaling about what's working well." | → `/check-in` |
-
-**Priority order**: risk signals first (declining mood, high stress), then engagement gaps (no check-in, no exercises), then positive reinforcement.
+#### 2. Show therapists by default (no "Search" gate)
 
 | File | Change |
 |---|---|
-| `src/components/progress/SuggestedFocusToday.tsx` (NEW) | Card with icon, suggestion text, and a single CTA button. Uses `useNavigate` for routing. Accepts check-in data, completions, mood trend, and stress as props. |
-| `src/pages/Progress.tsx` | Import and render `<SuggestedFocusToday>` between Emotional Trends and Engagement sections. Pass existing `checkIns`, `completions`, `moodTrend`, and `trendCheckIns` as props. |
+| `src/pages/TherapistMarketplace.tsx` | Remove the `hasSearched` gate. Load and display all therapists on page load. The search/filter controls narrow results in real-time. Remove the "Search for a Therapist" empty state card. |
+| `src/hooks/useTherapistMarketplace.ts` | Remove the `enabled` option check -- always fetch. Make search filtering happen live as the user types (already debounced). |
 
-**Design**: Matches existing `Section` + `Card` pattern. Subtle gradient background (primary/5) to make it stand out as the key action item. Single prominent button, not a list.
+#### 3. Improve the N+1 reviews query
+
+Currently the hook fetches reviews one-by-one per therapist in a loop. This will be changed to a single batch query for all therapist IDs to improve performance.
+
+| File | Change |
+|---|---|
+| `src/hooks/useTherapistMarketplace.ts` | Replace the per-therapist review loop with a single query using `.in('therapist_user_id', ids)`, then group results client-side. |
+
+### Summary
+- View shows all therapists with a profile (not just "available")
+- Marketplace loads results immediately on page visit
+- Search and filters narrow results in real-time
+- Reviews fetched in one query instead of N
 
