@@ -23,27 +23,27 @@ export function TherapistStatsGrid({ activeClients }: TherapistStatsGridProps) {
 
   const stats = [
     {
-      label: 'Active Clients',
+      label: 'Clients Engaged',
       value: activeClients.length,
       icon: Users,
       dot: 'bg-primary',
     },
     {
-      label: 'Needs Attention',
+      label: 'Requiring Attention',
       value: needsAttention,
       suffix: needsAttention > 0 ? ' ⚠️' : '',
       icon: AlertTriangle,
       dot: attentionDot,
     },
     {
-      label: 'Mood Trend',
+      label: 'Overall Mood Trend',
       value: `${moodLabel} ${moodEmoji}`,
       icon: TrendingUp,
       dot: moodDot,
       valueClass: moodColor,
     },
     {
-      label: 'Engagement',
+      label: 'Client Engagement',
       value: `${engagementRate}%`,
       icon: Activity,
       dot: engDot,
@@ -55,18 +55,18 @@ export function TherapistStatsGrid({ activeClients }: TherapistStatsGridProps) {
       {stats.map((stat) => (
         <div
           key={stat.label}
-          className="rounded-xl border bg-card p-4 hover:shadow-sm transition-shadow"
+          className="rounded-2xl border bg-card p-4 hover:shadow-md transition-shadow"
         >
           <div className="flex items-center gap-2 mb-3">
-            <div className="w-8 h-8 rounded-lg bg-muted flex items-center justify-center">
-              <stat.icon className="h-4 w-4 text-muted-foreground" />
+            <div className="w-9 h-9 rounded-xl bg-primary/8 flex items-center justify-center">
+              <stat.icon className="h-4 w-4 text-primary" />
             </div>
             <span className={`w-2 h-2 rounded-full ${stat.dot}`} />
           </div>
           <p className={`text-2xl sm:text-3xl font-bold tracking-tight leading-none ${stat.valueClass || 'text-foreground'}`}>
             {stat.value}{stat.suffix || ''}
           </p>
-          <p className="text-[11px] text-muted-foreground mt-1.5">{stat.label}</p>
+          <p className="text-[11px] text-muted-foreground mt-1.5 font-medium">{stat.label}</p>
         </div>
       ))}
     </div>
