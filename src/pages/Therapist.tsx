@@ -513,8 +513,6 @@ export default function Therapist() {
               })}
             />
 
-            {/* Session Preparation */}
-            <SessionPrepPreview clients={activeClients} onPrepare={handleGenerateSessionPrep} />
 
             {/* Client List */}
             <section className="space-y-3">
