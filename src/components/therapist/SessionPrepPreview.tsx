@@ -16,28 +16,23 @@ function getSuggestedFocus(client: Client): string {
   return 'General check-in';
 }
 
-function getSummary(client: Client): string {
-  const parts: string[] = [];
-  if (client.moodTrend === 'down') parts.push('Mood declined');
-  else if (client.moodTrend === 'up') parts.push('Mood improving');
-  else parts.push('Mood stable');
+function getMoodLabel(client: Client): string {
+  if (!client.lastCheckIn) return 'No data';
+  const m = client.lastCheckIn.mood_int;
+  if (m >= 7) return 'Good';
+  if (m >= 4) return 'Moderate';
+  return 'Low';
+}
 
-  if (client.engagementLevel === 'low') parts.push('low engagement');
-  else if (client.engagementLevel === 'high') parts.push('strong engagement');
-
-  if (client.hasRiskFlag) parts.push('active risk flag');
-
-  const completed = client.assignmentCount && client.pendingAssignments != null
-    ? client.assignmentCount - client.pendingAssignments
-    : 0;
-  if (completed > 0) parts.push(`${completed} tools completed`);
-
-  return parts.join(' · ');
+function getExerciseStatus(client: Client): string {
+  if (!client.assignmentCount) return 'No exercises assigned';
+  const completed = client.assignmentCount - (client.pendingAssignments || 0);
+  if (completed === 0) return 'Not completed';
+  return `${completed}/${client.assignmentCount} completed`;
 }
 
 export function SessionPrepPreview({ clients, onPrepare }: SessionPrepPreviewProps) {
   const prepClients = useMemo(() => {
-    // Prioritize: risk > declining > low engagement > others
     const sorted = [...clients].sort((a, b) => {
       const score = (c: Client) => {
         let s = 0;
@@ -62,27 +57,42 @@ export function SessionPrepPreview({ clients, onPrepare }: SessionPrepPreviewPro
       <div className="grid gap-3 sm:grid-cols-3">
         {prepClients.map((client) => {
           const name = client.profile.nickname || 'Client';
-          const summary = getSummary(client);
+          const mood = getMoodLabel(client);
+          const exercise = getExerciseStatus(client);
           const focus = getSuggestedFocus(client);
+
+          const moodColor = mood === 'Low' ? 'text-destructive' : mood === 'Good' ? 'text-green-600 dark:text-green-400' : 'text-amber-600 dark:text-amber-400';
 
           return (
             <div
               key={client.id}
-              className="rounded-xl border bg-card p-4 space-y-3"
+              className="rounded-2xl border bg-card p-4 space-y-3"
             >
               <p className="text-sm font-semibold text-foreground">{name}</p>
-              <p className="text-xs text-muted-foreground leading-relaxed">{summary}</p>
-              <div className="flex items-center gap-1.5">
-                <FileText className="h-3 w-3 text-primary shrink-0" />
-                <span className="text-xs text-primary font-medium">Focus: {focus}</span>
+
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] text-muted-foreground">Last mood</span>
+                  <span className={`text-[11px] font-semibold ${moodColor}`}>{mood}</span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] text-muted-foreground">Exercises</span>
+                  <span className="text-[11px] font-medium text-foreground">{exercise}</span>
+                </div>
               </div>
+
+              <div className="flex items-center gap-1.5 pt-1 border-t border-border/50">
+                <FileText className="h-3 w-3 text-primary shrink-0" />
+                <span className="text-[11px] text-primary font-medium">Focus: {focus}</span>
+              </div>
+
               <Button
                 variant="outline"
                 size="sm"
-                className="w-full text-xs h-8 rounded-lg"
+                className="w-full text-xs h-8 rounded-full"
                 onClick={() => onPrepare(client.client_user_id)}
               >
-                Prepare session
+                Generate Full Prep
               </Button>
             </div>
           );
