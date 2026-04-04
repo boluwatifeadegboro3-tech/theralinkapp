@@ -39,6 +39,11 @@ export { RecentActivityFeed } from './RecentActivityFeed';
 export { QuickActionsBar } from './QuickActionsBar';
 export { SessionPrepPreview } from './SessionPrepPreview';
 export { HowItWorksSection } from './HowItWorksSection';
+export { GreetingHero } from './GreetingHero';
+export { CaseloadHealth } from './CaseloadHealth';
+export { TherapistInsightsCard } from './TherapistInsightsCard';
+export { TodaysAppointments } from './TodaysAppointments';
+export { OnYourRadar } from './OnYourRadar';
 
 // Types
 export type { Client, Assignment, Track, Module, Skill } from './types';
