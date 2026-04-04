@@ -573,7 +573,7 @@ export default function Therapist() {
         </div>
 
         {/* Secondary navigation — tabs below */}
-        <div className="pt-6 mt-6 border-t">
+        <div className="pt-6 mt-6 border-t" data-tabs-section>
           <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4">
             <div className="flex items-center gap-1.5">
               <div className="flex items-center gap-1 p-1 bg-muted/60 rounded-xl overflow-x-auto scrollbar-hide">

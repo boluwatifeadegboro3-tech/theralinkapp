@@ -207,6 +207,16 @@ export default function Progress() {
           </Card>
         </Section>
 
+        {/* ── Suggested Focus Today ──────────────────────────────────── */}
+        <section className="mb-6">
+          <SuggestedFocusToday
+            checkIns={checkIns}
+            completions={completions}
+            moodTrend={moodTrend}
+            todayCheckedIn={todayCheckedIn}
+          />
+        </section>
+
         {/* ── Section 3: Engagement ─────────────────────────────────────── */}
         <Section icon={<Calendar className="h-4 w-4" />} title="Engagement">
           <div className="grid grid-cols-3 gap-3">
