@@ -493,12 +493,12 @@ export default function Therapist() {
             <ClientsTab
               activeClients={activeClients}
               pendingClients={clients.filter(c => c.status === 'pending')}
-              onSelectClient={setSelectedClient}
-              onChat={(client) => handleOpenChat({
-                therapistClientId: client.therapistClientId || client.id,
-                name: client.profile.nickname || 'Client',
-              })}
-              onInvite={() => setInviteOpen(true)}
+              therapistId={user!.id}
+              onInviteClick={() => setInviteOpen(true)}
+              onChat={(info) => handleOpenChat(info)}
+              onVideo={(info) => { setVideoClient(info); setVideoModalOpen(true); }}
+              onGeneratePrep={(clientId) => { setActiveView('insights'); handleSessionPrepClientSelect(clientId); }}
+              onRefresh={fetchData}
             />
             <InviteClientDialog open={inviteOpen} onOpenChange={setInviteOpen} onInvite={handleInviteClient} isInviting={inviting} />
           </div>
