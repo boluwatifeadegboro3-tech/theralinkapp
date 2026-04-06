@@ -3,55 +3,36 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { startOfWeek, endOfWeek } from 'date-fns';
 import { computeEngagement } from '@/components/therapist/engagementUtils';
-import { Clipboard, BarChart3, Briefcase, Shield, BadgeCheck, CreditCard, FileText, MoreHorizontal } from 'lucide-react';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Button } from '@/components/ui/button';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
-import { 
-  TherapistHeader,
+import {
+  TherapistLayout,
   TherapistStatsGrid,
   SubscriptionStatusBanner,
   InviteClientDialog,
   CreateAssignmentDialog,
   AssignmentsTab,
   SessionPrepTab,
-  TherapistSubscriptionCard,
-  TherapistUpgradeModal,
-  ModerationTab,
-  CredentialSubmissionForm,
-  VerificationStatus,
   TherapistInsightDashboard,
   TherapistWorkspace,
   TherapistOnboardingTour,
-  ClientTriageList,
   ClientListTable,
   WeeklyInsightsSummary,
-  RecentActivityFeed,
-  QuickActionsBar,
   ClientDetailSheet,
-  
-  GreetingHero,
+  ClientsTab,
   CaseloadHealth,
-  TherapistInsightsCard,
-  TodaysAppointments,
-  OnYourRadar,
+  TodaysFocusPanel,
+  BetweenSessionActivity,
+  TherapistTaskManager,
+  TherapistAdminView,
+  TherapistUpgradeModal,
 } from '@/components/therapist';
-import { HowItWorksSection } from '@/components/therapist/HowItWorksSection';
-import { SessionPrepQuickAccess } from '@/components/therapist/SessionPrepQuickAccess';
-import { TherapistFeatureGate } from '@/components/therapist/TherapistFeatureGate';
 import type { Client, Assignment, Track, Skill } from '@/components/therapist';
+import type { TherapistView } from '@/components/therapist/TherapistSidebar';
 import { useTherapistSubscription } from '@/hooks/useTherapistSubscription';
 import { ChatDrawer, ScheduleVideoModal } from '@/components/communication';
-
 
 export default function Therapist() {
   const { user, userRole, profile, loading: authLoading } = useAuth();
@@ -59,22 +40,23 @@ export default function Therapist() {
   const [searchParams] = useSearchParams();
   const { toast } = useToast();
   const { t } = useTranslation('therapist');
-  
-  const { 
-    status: subscriptionStatus, 
-    canAddClient, 
-    usagePercentage, 
+
+  const {
+    status: subscriptionStatus,
+    canAddClient,
+    usagePercentage,
     isNearLimit,
-    checkSubscription 
+    checkSubscription
   } = useTherapistSubscription();
-  
+
+  const [activeView, setActiveView] = useState<TherapistView>('dashboard');
   const [clients, setClients] = useState<Client[]>([]);
   const [assignments, setAssignments] = useState<Assignment[]>([]);
   const [tracks, setTracks] = useState<Track[]>([]);
   const [skills, setSkills] = useState<Skill[]>([]);
   const [loading, setLoading] = useState(true);
   const [sessionsThisWeek, setSessionsThisWeek] = useState(0);
-  
+
   // Dialog states
   const [inviteOpen, setInviteOpen] = useState(false);
   const [inviting, setInviting] = useState(false);
@@ -86,12 +68,12 @@ export default function Therapist() {
   const [sessionPrep, setSessionPrep] = useState<string | null>(null);
   const [prepLoading, setPrepLoading] = useState(false);
   const [prepGeneratedAt, setPrepGeneratedAt] = useState<Date | null>(null);
-  
-  // Upgrade modal state
+
+  // Upgrade modal
   const [upgradeModalOpen, setUpgradeModalOpen] = useState(false);
   const [upgradeReason, setUpgradeReason] = useState<'limit_reached' | 'approaching_limit' | 'upgrade'>('upgrade');
 
-  // Chat and video state
+  // Chat and video
   const [chatOpen, setChatOpen] = useState(false);
   const [chatClient, setChatClient] = useState<{ therapistClientId: string; name: string } | null>(null);
   const [videoModalOpen, setVideoModalOpen] = useState(false);
@@ -100,10 +82,7 @@ export default function Therapist() {
   // Client detail sheet
   const [selectedClient, setSelectedClient] = useState<Client | null>(null);
 
-  // Secondary tabs
-  const [activeTab, setActiveTab] = useState('assignments');
-
-  // Handle chat param from URL
+  // URL param handlers
   useEffect(() => {
     const chatId = searchParams.get('chat');
     if (chatId && clients.length > 0) {
@@ -118,15 +97,12 @@ export default function Therapist() {
     }
   }, [searchParams, clients, navigate]);
 
-  // Handle tab + client params from URL (e.g. Prep button in client detail)
   useEffect(() => {
     const tabParam = searchParams.get('tab');
     const clientParam = searchParams.get('client');
     if (tabParam === 'sessionPrep') {
-      setActiveTab('session-prep');
-      if (clientParam) {
-        handleSessionPrepClientSelect(clientParam);
-      }
+      setActiveView('insights');
+      if (clientParam) handleSessionPrepClientSelect(clientParam);
       const newParams = new URLSearchParams(searchParams);
       newParams.delete('tab');
       newParams.delete('client');
@@ -139,7 +115,6 @@ export default function Therapist() {
     setChatOpen(true);
   }, []);
 
-  // Handle subscription success/cancel from URL params
   useEffect(() => {
     const subscriptionParam = searchParams.get('subscription');
     if (subscriptionParam === 'success') {
@@ -162,7 +137,7 @@ export default function Therapist() {
   const fetchData = useCallback(async () => {
     if (!user) return;
     setLoading(true);
-    
+
     const { data: clientsData } = await supabase
       .from('therapist_clients')
       .select('id, client_user_id, status, connected_at, invited_at, settings')
@@ -329,41 +304,27 @@ export default function Therapist() {
       setUpgradeModalOpen(true);
       return;
     }
-    
     setInviting(true);
-    
     const { data: profileData, error: lookupError } = await supabase
       .rpc('lookup_profile_by_email', { _email: email.toLowerCase().trim() });
-
     if (lookupError) {
-      console.error('Lookup error:', lookupError);
-      if (lookupError.message?.includes('Unauthorized') || lookupError.code === '42501') {
-        toast({ title: "Authorization Error", description: "Your account doesn't have permission to invite clients.", variant: "destructive" });
-      } else {
-        toast({ title: "Lookup Failed", description: lookupError.message || "Failed to search for user.", variant: "destructive" });
-      }
+      toast({ title: "Authorization Error", description: lookupError.message || "Failed to search for user.", variant: "destructive" });
       setInviting(false);
       return;
     }
-
     if (!profileData || profileData.length === 0) {
       toast({ title: "User not found", description: "No user found with this email. They must sign up for THERALINK first.", variant: "destructive" });
       setInviting(false);
       return;
     }
-
     const foundUser = profileData[0];
-
     const { data: existing } = await supabase.from('therapist_clients').select('id').eq('therapist_user_id', user!.id).eq('client_user_id', foundUser.id).single();
-
     if (existing) {
       toast({ title: "Already connected", description: "This user is already in your client list.", variant: "destructive" });
       setInviting(false);
       return;
     }
-
     const { error } = await supabase.from('therapist_clients').insert({ therapist_user_id: user!.id, client_user_id: foundUser.id, status: 'pending' });
-
     if (error) {
       toast({ title: "Error", description: "Failed to send invitation.", variant: "destructive" });
     } else {
@@ -394,8 +355,7 @@ export default function Therapist() {
       if (failed > 0) {
         toast({ title: t('assignments.bulkAssignError'), variant: "destructive" });
       } else {
-        const count = data.clientIds.length;
-        toast({ title: t('assignments.bulkAssignSuccess', { count }) });
+        toast({ title: t('assignments.bulkAssignSuccess', { count: data.clientIds.length }) });
         setAssignOpen(false);
         fetchData();
       }
@@ -410,8 +370,6 @@ export default function Therapist() {
     setPrepLoading(true);
     setSessionPrep(null);
     setPrepGeneratedAt(null);
-    setActiveTab('session-prep');
-
     try {
       const { data: sessionData } = await supabase.auth.getSession();
       const freshToken = sessionData?.session?.access_token;
@@ -423,7 +381,6 @@ export default function Therapist() {
       setSessionPrep(data.summary);
       const now = new Date();
       setPrepGeneratedAt(now);
-
       setClients(prev => {
         const client = prev.find(c => c.client_user_id === clientId);
         if (!client) return prev;
@@ -467,23 +424,7 @@ export default function Therapist() {
     });
   }, [handleGenerateSessionPrep]);
 
-  const handleRemoveClient = async (clientUserId: string) => {
-    const { error } = await supabase
-      .from('therapist_clients')
-      .delete()
-      .eq('therapist_user_id', user!.id)
-      .eq('client_user_id', clientUserId);
-
-    if (error) {
-      toast({ title: "Error", description: "Failed to remove client.", variant: "destructive" });
-    } else {
-      toast({ title: "Client removed", description: "The client has been removed from your list." });
-      fetchData();
-    }
-  };
-
   const activeClients = clients.filter(c => c.status === 'active');
-  const pendingClients = clients.filter(c => c.status === 'pending');
 
   if (authLoading || loading) {
     return (
@@ -493,21 +434,21 @@ export default function Therapist() {
     );
   }
 
-  return (
-    <div className="min-h-screen flex flex-col bg-background pb-28 md:pb-0">
-      <TherapistHeader />
+  const greeting = profile?.nickname ? `Good ${new Date().getHours() < 12 ? 'morning' : new Date().getHours() < 17 ? 'afternoon' : 'evening'}, ${profile.nickname}` : 'Welcome back';
 
-      <main className="flex-1 container mx-auto px-4 sm:px-5 py-6 sm:py-8">
-        {/* Two-column layout on desktop */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          
-          {/* Main content — left 8 cols */}
-          <div className="lg:col-span-8 space-y-6">
-            {/* Hero greeting */}
-            <GreetingHero />
+  const renderView = () => {
+    switch (activeView) {
+      case 'dashboard':
+        return (
+          <div className="p-4 sm:p-6 space-y-6">
+            {/* Greeting */}
+            <div>
+              <h1 className="text-xl font-semibold text-foreground">{greeting}</h1>
+              <p className="text-sm text-muted-foreground mt-0.5">Here's what needs your attention today.</p>
+            </div>
 
-            {/* Stats overview */}
-            <TherapistStatsGrid activeClients={activeClients} />
+            {/* KPI row */}
+            <TherapistStatsGrid activeClients={activeClients} assignments={assignments} sessionsThisWeek={sessionsThisWeek} />
 
             {subscriptionStatus && (
               <SubscriptionStatusBanner
@@ -520,154 +461,98 @@ export default function Therapist() {
               />
             )}
 
-            {/* Requiring Attention */}
-            <ClientTriageList
-              clients={activeClients}
-              onSelectClient={(client) => setSelectedClient(client)}
+            {/* Main content: table + focus panel */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <div className="lg:col-span-8 space-y-4">
+                <ClientListTable
+                  clients={activeClients}
+                  onSelectClient={(client) => setSelectedClient(client)}
+                  onChat={(client) => handleOpenChat({
+                    therapistClientId: client.therapistClientId || client.id,
+                    name: client.profile.nickname || 'Client',
+                  })}
+                />
+
+                {/* Quick action buttons */}
+                <div className="flex gap-2 flex-wrap">
+                  <InviteClientDialog open={inviteOpen} onOpenChange={setInviteOpen} onInvite={handleInviteClient} isInviting={inviting} />
+                  <CreateAssignmentDialog open={assignOpen} onOpenChange={setAssignOpen} activeClients={activeClients} tracks={tracks} skills={skills} onCreateAssignment={handleCreateAssignment} isCreating={assigning} />
+                </div>
+              </div>
+
+              <aside className="lg:col-span-4">
+                <TodaysFocusPanel clients={activeClients} onSelectClient={setSelectedClient} />
+              </aside>
+            </div>
+          </div>
+        );
+
+      case 'clients':
+        return (
+          <div className="p-4 sm:p-6">
+            <ClientsTab
+              activeClients={activeClients}
+              pendingClients={clients.filter(c => c.status === 'pending')}
+              onSelectClient={setSelectedClient}
               onChat={(client) => handleOpenChat({
                 therapistClientId: client.therapistClientId || client.id,
                 name: client.profile.nickname || 'Client',
               })}
+              onInvite={() => setInviteOpen(true)}
             />
+            <InviteClientDialog open={inviteOpen} onOpenChange={setInviteOpen} onInvite={handleInviteClient} isInviting={inviting} />
+          </div>
+        );
 
+      case 'activity':
+        return <BetweenSessionActivity assignments={assignments} />;
 
-            {/* Client List */}
-            <section className="space-y-3">
-              <h2 className="text-sm font-bold text-primary uppercase tracking-wide">All Clients</h2>
-              <ClientListTable
-                clients={activeClients}
-                onSelectClient={(client) => setSelectedClient(client)}
-                onChat={(client) => handleOpenChat({
-                  therapistClientId: client.therapistClientId || client.id,
-                  name: client.profile.nickname || 'Client',
-                })}
-              />
-            </section>
-
-            {/* Quick Actions */}
-            <QuickActionsBar
-              onInviteClient={() => setInviteOpen(true)}
-              onAssignTool={() => setAssignOpen(true)}
-              onViewReports={() => setActiveTab('insights')}
-              onCreateReflection={() => setAssignOpen(true)}
+      case 'insights':
+        return (
+          <div className="p-4 sm:p-6 space-y-6">
+            <div>
+              <h2 className="text-lg font-semibold text-foreground">Insights & Session Prep</h2>
+              <p className="text-sm text-muted-foreground mt-1">Practice-level intelligence and session preparation.</p>
+            </div>
+            <TherapistInsightDashboard activeClients={activeClients} />
+            <WeeklyInsightsSummary clients={activeClients} assignments={assignments} />
+            <CaseloadHealth clients={activeClients} />
+            <SessionPrepTab
+              activeClients={activeClients}
+              selectedClientId={prepClientId}
+              onClientSelect={handleSessionPrepClientSelect}
+              onGenerate={() => prepClientId && handleGenerateSessionPrep(prepClientId)}
+              sessionPrep={sessionPrep}
+              isLoading={prepLoading}
+              generatedAt={prepGeneratedAt}
             />
           </div>
+        );
 
-          {/* Sidebar — right 4 cols */}
-          <aside className="lg:col-span-4 space-y-6">
-            <TodaysAppointments />
-            <SessionPrepQuickAccess onOpenSessionPrep={() => {
-              setActiveTab('session-prep');
-              document.querySelector('[data-tabs-section]')?.scrollIntoView({ behavior: 'smooth' });
-            }} />
-            <OnYourRadar clients={activeClients} />
-            <CaseloadHealth clients={activeClients} />
-            <TherapistInsightsCard clients={activeClients} assignments={assignments} />
-            <WeeklyInsightsSummary clients={activeClients} assignments={assignments} />
-          </aside>
-        </div>
+      case 'tasks':
+        return <TherapistTaskManager clients={activeClients} />;
 
-        {/* How It Works guide */}
-        <div className="mt-8">
-          <HowItWorksSection />
-        </div>
+      case 'admin':
+        return <TherapistAdminView />;
 
-        {/* Secondary navigation — tabs below */}
-        <div className="pt-6 mt-6 border-t" data-tabs-section>
-          <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4">
-            <div className="flex items-center gap-1.5">
-              <div className="flex items-center gap-1 p-1 bg-muted/60 rounded-xl overflow-x-auto scrollbar-hide">
-                <TabsList className="h-auto bg-transparent p-0 gap-0.5">
-                  <TabsTrigger value="assignments" className="text-[11px] px-3 py-1.5 rounded-lg gap-1.5 data-[state=active]:bg-background data-[state=active]:shadow-sm data-[state=active]:text-foreground">
-                    <Clipboard className="h-3.5 w-3.5" />
-                    <span className="hidden sm:inline">{t('tabs.assignments')}</span>
-                  </TabsTrigger>
-                  <TabsTrigger value="insights" className="text-[11px] px-3 py-1.5 rounded-lg gap-1.5 data-[state=active]:bg-background data-[state=active]:shadow-sm data-[state=active]:text-foreground">
-                    <BarChart3 className="h-3.5 w-3.5" />
-                    <span className="hidden sm:inline">{t('tabs.insights')}</span>
-                  </TabsTrigger>
-                  <TabsTrigger value="session-prep" className="text-[11px] px-3 py-1.5 rounded-lg gap-1.5 data-[state=active]:bg-background data-[state=active]:shadow-sm data-[state=active]:text-foreground">
-                    <FileText className="h-3.5 w-3.5" />
-                    <span className="hidden sm:inline">{t('tabs.sessionPrep')}</span>
-                  </TabsTrigger>
-                  <TabsTrigger value="workspace" className="text-[11px] px-3 py-1.5 rounded-lg gap-1.5 data-[state=active]:bg-background data-[state=active]:shadow-sm data-[state=active]:text-foreground">
-                    <Briefcase className="h-3.5 w-3.5" />
-                    <span className="hidden sm:inline">{t('tabs.workspace')}</span>
-                  </TabsTrigger>
-                </TabsList>
-              </div>
+      case 'settings':
+        return (
+          <div className="p-6">
+            <h2 className="text-lg font-semibold text-foreground">Settings</h2>
+            <p className="text-sm text-muted-foreground mt-1">Notification preferences, availability, and more coming soon.</p>
+          </div>
+        );
 
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <Button
-                    variant={['moderation', 'verification', 'subscription'].includes(activeTab) ? 'secondary' : 'ghost'}
-                    size="sm"
-                    className="h-8 w-8 p-0 shrink-0 rounded-full"
-                  >
-                    <MoreHorizontal className="h-4 w-4" />
-                  </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="w-40">
-                  <DropdownMenuItem onClick={() => setActiveTab('moderation')}>
-                    <Shield className="h-4 w-4 mr-2" />
-                    {t('tabs.moderation')}
-                  </DropdownMenuItem>
-                  <DropdownMenuItem onClick={() => setActiveTab('verification')}>
-                    <BadgeCheck className="h-4 w-4 mr-2" />
-                    {t('tabs.verification')}
-                  </DropdownMenuItem>
-                  <DropdownMenuItem onClick={() => setActiveTab('subscription')}>
-                    <CreditCard className="h-4 w-4 mr-2" />
-                    {t('tabs.subscription')}
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
-            </div>
-            
-            <div className="flex gap-2 flex-wrap pt-2">
-              <InviteClientDialog open={inviteOpen} onOpenChange={setInviteOpen} onInvite={handleInviteClient} isInviting={inviting} />
-              <CreateAssignmentDialog open={assignOpen} onOpenChange={setAssignOpen} activeClients={activeClients} tracks={tracks} skills={skills} onCreateAssignment={handleCreateAssignment} isCreating={assigning} />
-            </div>
+      default:
+        return null;
+    }
+  };
 
-            <TabsContent value="assignments" className="space-y-4">
-              <AssignmentsTab assignments={assignments} onCreateClick={() => setAssignOpen(true)} onRefresh={fetchData} />
-            </TabsContent>
-
-            <TabsContent value="insights" className="space-y-4">
-              <TherapistInsightDashboard activeClients={activeClients} />
-            </TabsContent>
-
-            <TabsContent value="session-prep" className="space-y-4">
-              <SessionPrepTab
-                activeClients={activeClients}
-                selectedClientId={prepClientId}
-                onClientSelect={handleSessionPrepClientSelect}
-                onGenerate={() => prepClientId && handleGenerateSessionPrep(prepClientId)}
-                sessionPrep={sessionPrep}
-                isLoading={prepLoading}
-                generatedAt={prepGeneratedAt}
-              />
-            </TabsContent>
-
-            <TabsContent value="workspace" className="space-y-4">
-              <TherapistWorkspace activeClients={activeClients} />
-            </TabsContent>
-
-            <TabsContent value="moderation" className="space-y-4">
-              <ModerationTab />
-            </TabsContent>
-
-            <TabsContent value="verification" className="space-y-6">
-              <VerificationStatus />
-              <CredentialSubmissionForm />
-            </TabsContent>
-
-            <TabsContent value="subscription" className="space-y-4">
-              <TherapistSubscriptionCard />
-            </TabsContent>
-          </Tabs>
-        </div>
-      </main>
+  return (
+    <>
+      <TherapistLayout activeView={activeView} onViewChange={setActiveView}>
+        {renderView()}
+      </TherapistLayout>
 
       <TherapistOnboardingTour />
       <TherapistUpgradeModal open={upgradeModalOpen} onOpenChange={setUpgradeModalOpen} reason={upgradeReason} />
@@ -693,6 +578,6 @@ export default function Therapist() {
       )}
 
       <MobileBottomNav />
-    </div>
+    </>
   );
 }
