@@ -1,0 +1,75 @@
+import { ClipboardList, CheckCircle2, Clock, AlertCircle } from 'lucide-react';
+import type { Assignment } from './types';
+
+interface BetweenSessionActivityProps {
+  assignments: Assignment[];
+}
+
+export function BetweenSessionActivity({ assignments }: BetweenSessionActivityProps) {
+  const pending = assignments.filter(a => a.status === 'pending' || a.status === 'assigned');
+  const completed = assignments.filter(a => a.status === 'completed');
+  const overdue = assignments.filter(a => {
+    if (!a.due_date || a.status === 'completed') return false;
+    return new Date(a.due_date) < new Date();
+  });
+
+  const stats = [
+    { label: 'Assigned', count: assignments.length, icon: ClipboardList, color: 'text-primary' },
+    { label: 'Completed', count: completed.length, icon: CheckCircle2, color: 'text-green-600 dark:text-green-400' },
+    { label: 'Pending', count: pending.length, icon: Clock, color: 'text-warning-foreground' },
+    { label: 'Overdue', count: overdue.length, icon: AlertCircle, color: 'text-destructive' },
+  ];
+
+  return (
+    <div className="p-6 space-y-6">
+      <div>
+        <h2 className="text-lg font-semibold text-foreground">Between-Session Activity</h2>
+        <p className="text-sm text-muted-foreground mt-1">Track reflections, assignments, and engagement across your caseload.</p>
+      </div>
+
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        {stats.map(s => (
+          <div key={s.label} className="rounded-2xl border border-border bg-card p-4">
+            <s.icon className={`h-5 w-5 ${s.color} mb-2`} />
+            <p className="text-2xl font-bold text-foreground">{s.count}</p>
+            <p className="text-[11px] text-muted-foreground mt-1">{s.label}</p>
+          </div>
+        ))}
+      </div>
+
+      {/* Recent assignments list */}
+      <div className="rounded-2xl border border-border bg-card overflow-hidden">
+        <div className="px-4 py-3 border-b border-border bg-muted/30">
+          <h3 className="text-sm font-semibold text-foreground">Recent Assignments</h3>
+        </div>
+        {assignments.length === 0 ? (
+          <p className="text-sm text-muted-foreground text-center py-8">No assignments yet.</p>
+        ) : (
+          <div className="divide-y divide-border">
+            {assignments.slice(0, 20).map(a => {
+              const statusColor = a.status === 'completed'
+                ? 'bg-green-500/10 text-green-700 dark:text-green-400'
+                : a.due_date && new Date(a.due_date) < new Date()
+                  ? 'bg-destructive/10 text-destructive'
+                  : 'bg-primary/10 text-primary';
+
+              return (
+                <div key={a.id} className="flex items-center gap-3 px-4 py-3">
+                  <div className="flex-1 min-w-0">
+                    <p className="text-sm font-medium truncate">{a.title}</p>
+                    <p className="text-[11px] text-muted-foreground">
+                      {a.client?.nickname || 'Client'} · {a.assignment_type}
+                    </p>
+                  </div>
+                  <span className={`text-[10px] font-medium px-2 py-0.5 rounded-full capitalize ${statusColor}`}>
+                    {a.status}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
