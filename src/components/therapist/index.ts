@@ -12,7 +12,11 @@ export { ModerationTab } from './ModerationTab';
 export { CredentialSubmissionForm } from './CredentialSubmissionForm';
 export { VerificationStatus } from './VerificationStatus';
 
-// New refactored components
+// Core layout
+export { TherapistSidebar } from './TherapistSidebar';
+export { TherapistLayout } from './TherapistLayout';
+
+// Dashboard components
 export { TherapistHeader } from './TherapistHeader';
 export { TherapistStatsGrid } from './TherapistStatsGrid';
 export { SubscriptionStatusBanner } from './SubscriptionStatusBanner';
@@ -45,6 +49,11 @@ export { TherapistInsightsCard } from './TherapistInsightsCard';
 export { TodaysAppointments } from './TodaysAppointments';
 export { OnYourRadar } from './OnYourRadar';
 
+// New command center components
+export { TodaysFocusPanel } from './TodaysFocusPanel';
+export { BetweenSessionActivity } from './BetweenSessionActivity';
+export { TherapistTaskManager } from './TherapistTaskManager';
+export { TherapistAdminView } from './TherapistAdminView';
+
 // Types
 export type { Client, Assignment, Track, Module, Skill } from './types';
-

@@ -1,52 +1,43 @@
-import { Users, AlertTriangle, TrendingUp, Activity } from 'lucide-react';
-import type { Client } from './types';
+import { Users, AlertTriangle, FileText, Calendar } from 'lucide-react';
+import type { Client, Assignment } from './types';
 
 interface TherapistStatsGridProps {
   activeClients: Client[];
+  assignments?: Assignment[];
+  sessionsThisWeek?: number;
 }
 
-export function TherapistStatsGrid({ activeClients }: TherapistStatsGridProps) {
+export function TherapistStatsGrid({ activeClients, assignments = [], sessionsThisWeek = 0 }: TherapistStatsGridProps) {
   const needsAttention = activeClients.filter(c => c.hasRiskFlag || c.moodTrend === 'down' || c.engagementLevel === 'low').length;
-
-  const upCount = activeClients.filter(c => c.moodTrend === 'up').length;
-  const downCount = activeClients.filter(c => c.moodTrend === 'down').length;
-  const moodLabel = downCount > upCount ? 'Declining' : upCount > downCount ? 'Improving' : 'Stable';
-  const moodEmoji = downCount > upCount ? '↓' : upCount > downCount ? '↑' : '↔️';
-  const moodColor = downCount > upCount ? 'text-destructive' : upCount > downCount ? 'text-green-600 dark:text-green-400' : 'text-foreground';
-  const moodDot = downCount > upCount ? 'bg-destructive' : upCount > downCount ? 'bg-green-500' : 'bg-amber-500';
-
-  const engaged = activeClients.filter(c => c.engagementLevel === 'high' || c.engagementLevel === 'medium').length;
-  const engagementRate = activeClients.length > 0 ? Math.round((engaged / activeClients.length) * 100) : 0;
-  const engDot = engagementRate >= 70 ? 'bg-green-500' : engagementRate >= 40 ? 'bg-amber-500' : 'bg-destructive';
+  const pendingReflections = assignments.filter(a => a.status === 'pending' || a.status === 'assigned').length;
 
   const attentionDot = needsAttention > 0 ? 'bg-destructive' : 'bg-green-500';
+  const pendingDot = pendingReflections > 0 ? 'bg-amber-500' : 'bg-green-500';
 
   const stats = [
     {
-      label: 'Clients Engaged',
+      label: 'Active Clients',
       value: activeClients.length,
       icon: Users,
-      dot: 'bg-primary',
+      dot: 'bg-green-500',
     },
     {
-      label: 'Requiring Attention',
+      label: 'Needs Attention',
       value: needsAttention,
-      suffix: needsAttention > 0 ? ' ⚠️' : '',
       icon: AlertTriangle,
       dot: attentionDot,
     },
     {
-      label: 'Overall Mood Trend',
-      value: `${moodLabel} ${moodEmoji}`,
-      icon: TrendingUp,
-      dot: moodDot,
-      valueClass: moodColor,
+      label: 'Pending Reflections',
+      value: pendingReflections,
+      icon: FileText,
+      dot: pendingDot,
     },
     {
-      label: 'Client Engagement',
-      value: `${engagementRate}%`,
-      icon: Activity,
-      dot: engDot,
+      label: 'Sessions This Week',
+      value: sessionsThisWeek,
+      icon: Calendar,
+      dot: 'bg-primary',
     },
   ];
 
@@ -55,7 +46,7 @@ export function TherapistStatsGrid({ activeClients }: TherapistStatsGridProps) {
       {stats.map((stat) => (
         <div
           key={stat.label}
-          className="rounded-2xl border bg-card p-4 hover:shadow-md transition-shadow"
+          className="rounded-2xl border border-border bg-card p-4 hover:shadow-md transition-shadow"
         >
           <div className="flex items-center gap-2 mb-3">
             <div className="w-9 h-9 rounded-xl bg-primary/8 flex items-center justify-center">
@@ -63,8 +54,8 @@ export function TherapistStatsGrid({ activeClients }: TherapistStatsGridProps) {
             </div>
             <span className={`w-2 h-2 rounded-full ${stat.dot}`} />
           </div>
-          <p className={`text-2xl sm:text-3xl font-bold tracking-tight leading-none ${stat.valueClass || 'text-foreground'}`}>
-            {stat.value}{stat.suffix || ''}
+          <p className="text-2xl sm:text-3xl font-bold tracking-tight leading-none text-foreground">
+            {stat.value}
           </p>
           <p className="text-[11px] text-muted-foreground mt-1.5 font-medium">{stat.label}</p>
         </div>
