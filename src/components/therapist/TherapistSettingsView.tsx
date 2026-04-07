@@ -18,7 +18,7 @@ interface NotifPrefs {
 }
 
 export function TherapistSettingsView() {
-  const { user, profile } = useAuth();
+  const { user } = useAuth();
   const { toast } = useToast();
 
   const [available, setAvailable] = useState(true);
