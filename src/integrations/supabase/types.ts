@@ -3939,6 +3939,14 @@ export type Database = {
         Args: { check_org_id: string; check_user_id: string }
         Returns: boolean
       }
+      lookup_invite_token: {
+        Args: { p_token: string }
+        Returns: {
+          expires_at: string
+          therapist_user_id: string
+          used_by: string
+        }[]
+      }
       lookup_profile_by_email: {
         Args: { _email: string }
         Returns: {
