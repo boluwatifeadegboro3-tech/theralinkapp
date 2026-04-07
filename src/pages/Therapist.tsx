@@ -443,27 +443,13 @@ export default function Therapist() {
       case 'dashboard':
         return (
           <div className="p-4 sm:p-6 space-y-6">
-            {/* Greeting */}
             <div>
               <h1 className="text-xl font-semibold text-foreground">{greeting}</h1>
               <p className="text-sm text-muted-foreground mt-0.5">Here's what needs your attention today.</p>
             </div>
 
-            {/* KPI row */}
             <TherapistStatsGrid activeClients={activeClients} assignments={assignments} sessionsThisWeek={sessionsThisWeek} />
 
-            {subscriptionStatus && (
-              <SubscriptionStatusBanner
-                tier={subscriptionStatus.tier}
-                currentClientCount={subscriptionStatus.currentClientCount}
-                clientLimit={subscriptionStatus.clientLimit}
-                usagePercentage={usagePercentage}
-                isNearLimit={isNearLimit}
-                onUpgrade={() => { setUpgradeReason('upgrade'); setUpgradeModalOpen(true); }}
-              />
-            )}
-
-            {/* Main content: table + focus panel */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
               <div className="lg:col-span-8 space-y-4">
                 <ClientListTable
@@ -474,14 +460,7 @@ export default function Therapist() {
                     name: client.profile.nickname || 'Client',
                   })}
                 />
-
-                {/* Quick action buttons */}
-                <div className="flex gap-2 flex-wrap">
-                  <InviteClientDialog open={inviteOpen} onOpenChange={setInviteOpen} onInvite={handleInviteClient} isInviting={inviting} />
-                  <CreateAssignmentDialog open={assignOpen} onOpenChange={setAssignOpen} activeClients={activeClients} tracks={tracks} skills={skills} onCreateAssignment={handleCreateAssignment} isCreating={assigning} />
-                </div>
               </div>
-
               <aside className="lg:col-span-4">
                 <TodaysFocusPanel clients={activeClients} onSelectClient={setSelectedClient} />
               </aside>
