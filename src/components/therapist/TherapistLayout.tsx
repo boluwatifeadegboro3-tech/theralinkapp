@@ -1,11 +1,25 @@
 import { ReactNode } from 'react';
-import { SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar';
+import { Menu } from 'lucide-react';
+import { SidebarProvider, useSidebar } from '@/components/ui/sidebar';
 import { TherapistSidebar, type TherapistView } from './TherapistSidebar';
 
 interface TherapistLayoutProps {
   activeView: TherapistView;
   onViewChange: (view: TherapistView) => void;
   children: ReactNode;
+}
+
+function SidebarToggle() {
+  const { toggleSidebar } = useSidebar();
+  return (
+    <button
+      onClick={toggleSidebar}
+      className="p-1.5 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+      aria-label="Toggle menu"
+    >
+      <Menu className="w-5 h-5" />
+    </button>
+  );
 }
 
 export function TherapistLayout({ activeView, onViewChange, children }: TherapistLayoutProps) {
@@ -15,10 +29,10 @@ export function TherapistLayout({ activeView, onViewChange, children }: Therapis
         <TherapistSidebar activeView={activeView} onViewChange={onViewChange} />
         <div className="flex-1 flex flex-col min-w-0">
           <header className="h-12 flex items-center border-b border-border px-4 bg-card shrink-0">
-            <SidebarTrigger className="text-muted-foreground" />
+            <SidebarToggle />
             <span className="ml-3 text-sm font-semibold text-foreground capitalize">{activeView}</span>
           </header>
-          <main className="flex-1 overflow-y-auto">
+          <main className="flex-1 overflow-y-auto pb-24">
             {children}
           </main>
         </div>
