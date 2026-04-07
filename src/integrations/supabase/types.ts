@@ -3783,6 +3783,15 @@ export type Database = {
         Args: { _profile_id: string; _viewer_id: string }
         Returns: boolean
       }
+      check_org_seat_availability: {
+        Args: { p_organization_id: string }
+        Returns: {
+          has_seats: boolean
+          license_id: string
+          seat_count: number
+          used_seats: number
+        }[]
+      }
       cleanup_user_data: {
         Args: { target_user_id: string }
         Returns: undefined
