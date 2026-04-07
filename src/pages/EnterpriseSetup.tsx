@@ -335,7 +335,7 @@ export default function EnterpriseSetup() {
       await supabase
         .from('organization_licenses')
         .update({ used_seats: license.used_seats + 1 })
-        .eq('id', license.id);
+        .eq('id', license.license_id);
 
       toast({
         title: 'Welcome!',
