@@ -291,19 +291,18 @@ export default function EnterpriseSetup() {
       }
 
       // Check seat availability BEFORE joining
-      const { data: license, error: licenseError } = await supabase
-        .from('organization_licenses')
-        .select('id, seat_count, used_seats')
-        .eq('organization_id', invite.organization_id)
-        .maybeSingle();
+      const { data: seatData, error: seatError } = await supabase
+        .rpc('check_org_seat_availability', { p_organization_id: invite.organization_id });
 
-      if (licenseError) throw licenseError;
+      if (seatError) throw seatError;
+
+      const license = seatData?.[0];
 
       if (!license) {
         throw new Error('This organization does not have a valid license');
       }
 
-      if (license.used_seats >= license.seat_count) {
+      if (!license.has_seats) {
         throw new Error('This organization has no available seats. Please contact the administrator.');
       }
 
@@ -336,7 +335,7 @@ export default function EnterpriseSetup() {
       await supabase
         .from('organization_licenses')
         .update({ used_seats: license.used_seats + 1 })
-        .eq('id', license.id);
+        .eq('id', license.license_id);
 
       toast({
         title: 'Welcome!',
