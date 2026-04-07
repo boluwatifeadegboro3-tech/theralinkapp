@@ -24,24 +24,23 @@ export default function JoinTherapist() {
     }
 
     const checkToken = async () => {
-      // Look up the token
-      const { data: tokenData, error } = await (supabase as any)
-        .from('therapist_invite_tokens')
-        .select('therapist_user_id, used_by, expires_at')
-        .eq('token', token)
-        .single();
+      // Use secure RPC to look up token (no direct table access)
+      const { data: tokenData, error } = await supabase
+        .rpc('lookup_invite_token', { p_token: token });
 
-      if (error || !tokenData) {
+      if (error || !tokenData || tokenData.length === 0) {
         setState('error');
         return;
       }
 
-      if (tokenData.used_by) {
+      const row = tokenData[0];
+
+      if (row.used_by) {
         setState('error');
         return;
       }
 
-      if (new Date(tokenData.expires_at) < new Date()) {
+      if (new Date(row.expires_at) < new Date()) {
         setState('expired');
         return;
       }
@@ -50,7 +49,7 @@ export default function JoinTherapist() {
       const { data: profile } = await supabase
         .from('profiles')
         .select('nickname')
-        .eq('id', tokenData.therapist_user_id)
+        .eq('id', row.therapist_user_id)
         .single();
 
       setTherapistName(profile?.nickname || 'Your therapist');
@@ -62,19 +61,12 @@ export default function JoinTherapist() {
 
       setState('accepting');
 
-      // Create therapist-client connection
-      const { error: insertError } = await supabase
-        .from('therapist_clients')
-        .insert([{
-          therapist_user_id: tokenData.therapist_user_id,
-          client_user_id: user.id,
-          status: 'active',
-          connected_at: new Date().toISOString(),
-        }]);
+      // Use secure RPC to accept invite (creates connection + marks token used)
+      const { error: acceptError } = await supabase
+        .rpc('accept_invite_token', { p_token: token });
 
-      if (insertError) {
-        if (insertError.code === '23505') {
-          // Already connected
+      if (acceptError) {
+        if (acceptError.message?.includes('already') || acceptError.code === '23505') {
           toast({ title: 'Already connected', description: 'You are already connected with this therapist.' });
           navigate('/my-therapist');
           return;
@@ -82,12 +74,6 @@ export default function JoinTherapist() {
         setState('error');
         return;
       }
-
-      // Mark token as used
-      await (supabase as any)
-        .from('therapist_invite_tokens')
-        .update({ used_by: user.id })
-        .eq('token', token);
 
       setState('success');
       toast({ title: 'Connected!', description: `You are now connected with ${therapistName}.` });
