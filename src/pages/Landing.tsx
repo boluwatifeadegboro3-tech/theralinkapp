@@ -301,14 +301,14 @@ export default function Landing() {
               Theralink
             </p>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight mb-6 text-balance">
-              Strengthen therapy between sessions
+              The operating system for modern mental healthcare
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-xl mx-auto">
               {audience === 'client'
                 ? 'Tools and reflections to support you between therapy sessions — so you arrive more prepared and get more from every visit.'
                 : audience === 'therapist'
                 ? 'Help clients stay engaged and supported between sessions, with tools designed to extend your clinical impact.'
-                : 'Theralink connects therapists and clients for better between-session support.'}
+                : 'Manage clients, reduce admin, support clients between sessions, and grow your practice — all in one platform.'}
             </p>
 
             {/* Audience toggle */}
