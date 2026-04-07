@@ -29,6 +29,8 @@ import {
   TherapistAdminView,
   TherapistUpgradeModal,
 } from '@/components/therapist';
+import { PracticeInsightsGrid } from '@/components/therapist/PracticeInsightsGrid';
+import { TherapistSettingsView } from '@/components/therapist/TherapistSettingsView';
 import type { Client, Assignment, Track, Skill } from '@/components/therapist';
 import type { TherapistView } from '@/components/therapist/TherapistSidebar';
 import { useTherapistSubscription } from '@/hooks/useTherapistSubscription';
