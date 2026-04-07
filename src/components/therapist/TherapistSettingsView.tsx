@@ -21,9 +21,22 @@ export function TherapistSettingsView() {
   const { user, profile } = useAuth();
   const { toast } = useToast();
 
-  const [available, setAvailable] = useState(profile?.therapist_available ?? true);
-  const [bio, setBio] = useState(profile?.therapist_bio ?? '');
-  const [specialties, setSpecialties] = useState((profile?.therapist_specialties ?? []).join(', '));
+  const [available, setAvailable] = useState(true);
+  const [bio, setBio] = useState('');
+  const [specialties, setSpecialties] = useState('');
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    if (!user) return;
+    supabase.from('profiles').select('therapist_available, therapist_bio, therapist_specialties').eq('id', user.id).single().then(({ data }) => {
+      if (data) {
+        setAvailable((data as any).therapist_available ?? true);
+        setBio((data as any).therapist_bio ?? '');
+        setSpecialties(((data as any).therapist_specialties ?? []).join(', '));
+      }
+      setLoaded(true);
+    });
+  }, [user]);
   const [saving, setSaving] = useState(false);
 
   const [notifs, setNotifs] = useState<NotifPrefs>(() => {

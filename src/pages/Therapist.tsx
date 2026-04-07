@@ -538,12 +538,7 @@ export default function Therapist() {
         return <TherapistAdminView />;
 
       case 'settings':
-        return (
-          <div className="p-6">
-            <h2 className="text-lg font-semibold text-foreground">Settings</h2>
-            <p className="text-sm text-muted-foreground mt-1">Notification preferences, availability, and more coming soon.</p>
-          </div>
-        );
+        return <TherapistSettingsView />;
 
       default:
         return null;
