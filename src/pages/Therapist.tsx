@@ -511,12 +511,14 @@ export default function Therapist() {
         return (
           <div className="p-4 sm:p-6 space-y-6">
             <div>
-              <h2 className="text-lg font-semibold text-foreground">Insights & Session Prep</h2>
-              <p className="text-sm text-muted-foreground mt-1">Practice-level intelligence and session preparation.</p>
+              <h2 className="text-lg font-semibold text-foreground">Practice Insights</h2>
+              <p className="text-sm text-muted-foreground mt-1">Where should you focus? Are clients improving?</p>
             </div>
-            <TherapistInsightDashboard activeClients={activeClients} />
-            <WeeklyInsightsSummary clients={activeClients} assignments={assignments} />
-            <CaseloadHealth clients={activeClients} />
+            <PracticeInsightsGrid
+              clients={activeClients}
+              assignments={assignments}
+              onViewClients={() => setActiveView('clients')}
+            />
             <SessionPrepTab
               activeClients={activeClients}
               selectedClientId={prepClientId}
