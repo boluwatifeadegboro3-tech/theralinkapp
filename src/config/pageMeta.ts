@@ -1,7 +1,7 @@
 export const PAGE_META = {
   landing: {
-    title: 'Theralink – Strengthen Therapy Between Sessions',
-    description: 'A platform helping therapists support clients between sessions with emotional regulation tools, session insights, and structured engagement features designed to improve therapy outcomes.'
+    title: 'TheraLink – The operating system for modern therapy practices',
+    description: 'Manage clients, reduce admin, support clients between sessions, and grow your practice — all in one platform.'
   },
   auth: {
     title: 'Sign In or Create Account',
