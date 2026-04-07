@@ -3761,6 +3761,7 @@ export type Database = {
       }
     }
     Functions: {
+      accept_invite_token: { Args: { p_token: string }; Returns: string }
       admin_view_user_checkins: {
         Args: { _reason: string; _user_id: string }
         Returns: {
