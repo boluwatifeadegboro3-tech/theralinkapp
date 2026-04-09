@@ -14,6 +14,21 @@ describe("ClientsTab", () => {
   const mockOnVideo = vi.fn();
   const mockOnGeneratePrep = vi.fn();
 
+  const defaultProps = {
+    onInviteClick: mockOnInviteClick,
+    onChat: mockOnChat,
+    onVideo: mockOnVideo,
+    onGeneratePrep: mockOnGeneratePrep,
+    therapistId: "t1",
+    allAssignments: [],
+    prepClientId: null,
+    sessionPrep: null,
+    prepLoading: false,
+    prepGeneratedAt: null,
+    onPrepClientSelect: vi.fn(),
+    onGenerateSessionPrep: vi.fn(),
+  };
+
   const activeClients: Client[] = [
     {
       id: "1", client_user_id: "u1", status: "active", therapistClientId: "tc1",
