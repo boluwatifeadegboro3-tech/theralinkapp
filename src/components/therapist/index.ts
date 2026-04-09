@@ -54,6 +54,8 @@ export { TodaysFocusPanel } from './TodaysFocusPanel';
 export { BetweenSessionActivity } from './BetweenSessionActivity';
 export { TherapistTaskManager } from './TherapistTaskManager';
 export { TherapistAdminView } from './TherapistAdminView';
+export { ClientDetailPanel } from './ClientDetailPanel';
+export { ClientDetailOverview } from './ClientDetailOverview';
 
 // Types
 export type { Client, Assignment, Track, Module, Skill } from './types';

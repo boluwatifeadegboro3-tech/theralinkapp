@@ -8,9 +8,9 @@ import { Badge } from '@/components/ui/badge';
 import { ClientCard } from './ClientCard';
 import { RiskFlagClientCard } from './RiskFlagClientCard';
 import { PendingClientCard } from './PendingClientCard';
-import { ClientDetailSheet } from './ClientDetailSheet';
 import { ClientTriageList } from './ClientTriageList';
-import type { Client } from './types';
+import { ClientDetailPanel } from './ClientDetailPanel';
+import type { Client, Assignment } from './types';
 
 type MoodFilter = 'all' | 'risk' | 'up' | 'down' | 'stable';
 
@@ -25,6 +25,14 @@ interface ClientsTabProps {
   onRemoveClient?: (clientUserId: string) => void;
   onNameChange?: (clientUserId: string, newName: string) => void;
   onRefresh?: () => void;
+  // New props for inline detail panel
+  allAssignments: Assignment[];
+  prepClientId: string | null;
+  sessionPrep: string | null;
+  prepLoading: boolean;
+  prepGeneratedAt: Date | null;
+  onPrepClientSelect: (clientId: string) => void;
+  onGenerateSessionPrep: (clientId: string) => void;
 }
 
 export function ClientsTab({
@@ -38,6 +46,13 @@ export function ClientsTab({
   onRemoveClient,
   onNameChange,
   onRefresh,
+  allAssignments,
+  prepClientId,
+  sessionPrep,
+  prepLoading,
+  prepGeneratedAt,
+  onPrepClientSelect,
+  onGenerateSessionPrep,
 }: ClientsTabProps) {
   const { t } = useTranslation('therapist');
   const [search, setSearch] = useState('');
@@ -69,6 +84,25 @@ export function ClientsTab({
     { key: 'stable', label: t('clients.filterStable'), icon: <Minus className="h-3 w-3" /> },
   ];
 
+  // If a client is selected, show inline detail panel
+  if (detailClient) {
+    return (
+      <ClientDetailPanel
+        client={detailClient}
+        allClients={activeClients}
+        assignments={allAssignments}
+        onBack={() => setDetailClient(null)}
+        onChat={onChat}
+        prepClientId={prepClientId}
+        sessionPrep={sessionPrep}
+        prepLoading={prepLoading}
+        prepGeneratedAt={prepGeneratedAt}
+        onPrepClientSelect={onPrepClientSelect}
+        onGeneratePrep={onGenerateSessionPrep}
+      />
+    );
+  }
+
   if (activeClients.length === 0 && pendingClients.length === 0) {
     return (
       <Card>
@@ -86,145 +120,134 @@ export function ClientsTab({
   }
 
   return (
-    <>
-      <div className="space-y-4">
-        {/* Triage list — clients needing review */}
-        {activeClients.length > 0 && moodFilter === 'all' && !search && (
-          <ClientTriageList clients={activeClients} onSelectClient={setDetailClient} />
-        )}
-
-        {/* Search + filters */}
-        {activeClients.length > 0 && (
-          <div className="space-y-2">
-            <div className="relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-              <Input
-                className="pl-9 pr-8"
-                placeholder={t('clients.searchPlaceholder')}
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-              />
-              {search && (
-                <button
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
-                  onClick={() => setSearch('')}
-                >
-                  <X className="h-3.5 w-3.5" />
-                </button>
-              )}
-            </div>
-            <div className="flex gap-1.5 flex-wrap">
-              {moodFilters.map(f => (
-                <button
-                  key={f.key}
-                  onClick={() => setMoodFilter(f.key)}
-                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium border transition-colors ${
-                    moodFilter === f.key
-                      ? 'bg-primary text-primary-foreground border-primary'
-                      : 'bg-background text-muted-foreground border-border hover:border-primary/40 hover:text-foreground'
-                  }`}
-                >
-                  {f.icon}
-                  {f.label}
-                  {f.key !== 'all' && (
-                    <span className="opacity-70">
-                      ({f.key === 'risk' ? activeClients.filter(c => c.hasRiskFlag).length
-                        : f.key === 'up' ? activeClients.filter(c => c.moodTrend === 'up').length
-                        : f.key === 'down' ? activeClients.filter(c => c.moodTrend === 'down').length
-                        : activeClients.filter(c => c.moodTrend === 'stable').length})
-                    </span>
-                  )}
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* No results */}
-        {activeClients.length > 0 && filteredActive.length === 0 && (
-          <Card>
-            <CardContent className="p-6 text-center text-muted-foreground text-sm">
-              {t('clients.noSearchResults')}
-            </CardContent>
-          </Card>
-        )}
-
-        {/* Crisis Alerts panel */}
-        {riskFlagClients.length > 0 && (
-          <div className="mb-4 rounded-xl border border-destructive/40 bg-destructive/5 overflow-hidden">
-            <div className="flex items-center gap-2.5 px-4 py-3 bg-destructive/10 border-b border-destructive/20">
-              <div className="w-7 h-7 rounded-full bg-destructive/20 flex items-center justify-center shrink-0">
-                <AlertTriangle className="h-4 w-4 text-destructive" />
-              </div>
-              <div className="flex-1 min-w-0">
-                <p className="text-sm font-semibold text-destructive">Crisis Alerts</p>
-                <p className="text-xs text-destructive/70">
-                  {riskFlagClients.length} client{riskFlagClients.length > 1 ? 's' : ''} with active risk flags — review and follow up
-                </p>
-              </div>
-              <Badge variant="destructive" className="text-xs shrink-0">{riskFlagClients.length}</Badge>
-            </div>
-            <div className="divide-y divide-destructive/10">
-              {riskFlagClients.map((client) => (
-                <div key={client.id} className="cursor-pointer hover:bg-destructive/5 transition-colors" onClick={() => setDetailClient(client)}>
-                  <RiskFlagClientCard client={client} />
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* Active clients */}
-        {normalClients.length > 0 && (
-          <div>
-            <h3 className="text-sm font-medium text-muted-foreground mb-2 flex items-center gap-2">
-              {t('stats.activeClients')} ({filteredActive.length}
-              {search || moodFilter !== 'all' ? ` / ${activeClients.length}` : ''})
-              {(search || moodFilter !== 'all') && (
-                <Badge variant="secondary" className="text-[10px]">{t('clients.filtered')}</Badge>
-              )}
-            </h3>
-            <div className="grid gap-3">
-              {normalClients.map((client) => (
-                <ClientCard
-                  key={client.id}
-                  client={client}
-                  therapistId={therapistId}
-                  onChat={onChat}
-                  onVideo={onVideo}
-                  onGeneratePrep={onGeneratePrep}
-                  onRemoveClient={onRemoveClient}
-                  onNameChange={onNameChange}
-                  onViewDetail={() => setDetailClient(client)}
-                />
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* Pending invitations */}
-        {pendingClients.length > 0 && (
-          <div>
-            <h3 className="text-sm font-medium text-muted-foreground mb-2">
-              {t('invite.pending')} ({pendingClients.length})
-            </h3>
-            <div className="grid gap-2">
-              {pendingClients.map((client) => (
-                <PendingClientCard key={client.id} client={client} onCancelled={onRefresh} />
-              ))}
-            </div>
-          </div>
-        )}
-      </div>
-
-      {/* Client detail slide-over */}
-      {detailClient && (
-        <ClientDetailSheet
-          client={detailClient}
-          open={!!detailClient}
-          onOpenChange={(open) => !open && setDetailClient(null)}
-        />
+    <div className="space-y-4">
+      {/* Triage list — clients needing review */}
+      {activeClients.length > 0 && moodFilter === 'all' && !search && (
+        <ClientTriageList clients={activeClients} onSelectClient={setDetailClient} />
       )}
-    </>
+
+      {/* Search + filters */}
+      {activeClients.length > 0 && (
+        <div className="space-y-2">
+          <div className="relative">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+            <Input
+              className="pl-9 pr-8"
+              placeholder={t('clients.searchPlaceholder')}
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+            {search && (
+              <button
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                onClick={() => setSearch('')}
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            )}
+          </div>
+          <div className="flex gap-1.5 flex-wrap">
+            {moodFilters.map(f => (
+              <button
+                key={f.key}
+                onClick={() => setMoodFilter(f.key)}
+                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium border transition-colors ${
+                  moodFilter === f.key
+                    ? 'bg-primary text-primary-foreground border-primary'
+                    : 'bg-background text-muted-foreground border-border hover:border-primary/40 hover:text-foreground'
+                }`}
+              >
+                {f.icon}
+                {f.label}
+                {f.key !== 'all' && (
+                  <span className="opacity-70">
+                    ({f.key === 'risk' ? activeClients.filter(c => c.hasRiskFlag).length
+                      : f.key === 'up' ? activeClients.filter(c => c.moodTrend === 'up').length
+                      : f.key === 'down' ? activeClients.filter(c => c.moodTrend === 'down').length
+                      : activeClients.filter(c => c.moodTrend === 'stable').length})
+                  </span>
+                )}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* No results */}
+      {activeClients.length > 0 && filteredActive.length === 0 && (
+        <Card>
+          <CardContent className="p-6 text-center text-muted-foreground text-sm">
+            {t('clients.noSearchResults')}
+          </CardContent>
+        </Card>
+      )}
+
+      {/* Crisis Alerts panel */}
+      {riskFlagClients.length > 0 && (
+        <div className="mb-4 rounded-xl border border-destructive/40 bg-destructive/5 overflow-hidden">
+          <div className="flex items-center gap-2.5 px-4 py-3 bg-destructive/10 border-b border-destructive/20">
+            <div className="w-7 h-7 rounded-full bg-destructive/20 flex items-center justify-center shrink-0">
+              <AlertTriangle className="h-4 w-4 text-destructive" />
+            </div>
+            <div className="flex-1 min-w-0">
+              <p className="text-sm font-semibold text-destructive">Crisis Alerts</p>
+              <p className="text-xs text-destructive/70">
+                {riskFlagClients.length} client{riskFlagClients.length > 1 ? 's' : ''} with active risk flags — review and follow up
+              </p>
+            </div>
+            <Badge variant="destructive" className="text-xs shrink-0">{riskFlagClients.length}</Badge>
+          </div>
+          <div className="divide-y divide-destructive/10">
+            {riskFlagClients.map((client) => (
+              <div key={client.id} className="cursor-pointer hover:bg-destructive/5 transition-colors" onClick={() => setDetailClient(client)}>
+                <RiskFlagClientCard client={client} />
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Active clients */}
+      {normalClients.length > 0 && (
+        <div>
+          <h3 className="text-sm font-medium text-muted-foreground mb-2 flex items-center gap-2">
+            {t('stats.activeClients')} ({filteredActive.length}
+            {search || moodFilter !== 'all' ? ` / ${activeClients.length}` : ''})
+            {(search || moodFilter !== 'all') && (
+              <Badge variant="secondary" className="text-[10px]">{t('clients.filtered')}</Badge>
+            )}
+          </h3>
+          <div className="grid gap-3">
+            {normalClients.map((client) => (
+              <ClientCard
+                key={client.id}
+                client={client}
+                therapistId={therapistId}
+                onChat={onChat}
+                onVideo={onVideo}
+                onGeneratePrep={onGeneratePrep}
+                onRemoveClient={onRemoveClient}
+                onNameChange={onNameChange}
+                onViewDetail={() => setDetailClient(client)}
+              />
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Pending invitations */}
+      {pendingClients.length > 0 && (
+        <div>
+          <h3 className="text-sm font-medium text-muted-foreground mb-2">
+            {t('invite.pending')} ({pendingClients.length})
+          </h3>
+          <div className="grid gap-2">
+            {pendingClients.map((client) => (
+              <PendingClientCard key={client.id} client={client} onCancelled={onRefresh} />
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
   );
 }
