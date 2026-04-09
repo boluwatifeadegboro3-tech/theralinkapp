@@ -9,18 +9,13 @@ describe("ClientsTab", () => {
     return render(<BrowserRouter>{component}</BrowserRouter>);
   };
 
-  const mockOnInviteClick = vi.fn();
-  const mockOnChat = vi.fn();
-  const mockOnVideo = vi.fn();
-  const mockOnGeneratePrep = vi.fn();
-
   const defaultProps = {
-    onInviteClick: mockOnInviteClick,
-    onChat: mockOnChat,
-    onVideo: mockOnVideo,
-    onGeneratePrep: mockOnGeneratePrep,
+    onInviteClick: vi.fn(),
+    onChat: vi.fn(),
+    onVideo: vi.fn(),
+    onGeneratePrep: vi.fn(),
     therapistId: "t1",
-    allAssignments: [],
+    allAssignments: [] as any[],
     prepClientId: null,
     sessionPrep: null,
     prepLoading: false,
@@ -48,15 +43,7 @@ describe("ClientsTab", () => {
 
   it("shows empty state when no clients", () => {
     renderWithRouter(
-      <ClientsTab
-        activeClients={[]}
-        pendingClients={[]}
-        therapistId="t1"
-        onInviteClick={mockOnInviteClick}
-        onChat={mockOnChat}
-        onVideo={mockOnVideo}
-        onGeneratePrep={mockOnGeneratePrep}
-      />
+      <ClientsTab {...defaultProps} activeClients={[]} pendingClients={[]} />
     );
     expect(screen.getByText("No clients yet")).toBeInTheDocument();
     expect(screen.getByText(/Invite your first client/)).toBeInTheDocument();
@@ -64,48 +51,24 @@ describe("ClientsTab", () => {
 
   it("renders active clients section", () => {
     renderWithRouter(
-      <ClientsTab
-        activeClients={activeClients}
-        pendingClients={[]}
-        therapistId="t1"
-        onInviteClick={mockOnInviteClick}
-        onChat={mockOnChat}
-        onVideo={mockOnVideo}
-        onGeneratePrep={mockOnGeneratePrep}
-      />
+      <ClientsTab {...defaultProps} activeClients={activeClients} pendingClients={[]} />
     );
     expect(screen.getByText("Active Clients (1)")).toBeInTheDocument();
   });
 
   it("renders pending invitations section", () => {
     renderWithRouter(
-      <ClientsTab
-        activeClients={[]}
-        pendingClients={pendingClients}
-        therapistId="t1"
-        onInviteClick={mockOnInviteClick}
-        onChat={mockOnChat}
-        onVideo={mockOnVideo}
-        onGeneratePrep={mockOnGeneratePrep}
-      />
+      <ClientsTab {...defaultProps} activeClients={[]} pendingClients={pendingClients} />
     );
     expect(screen.getByText("Pending Invitations (1)")).toBeInTheDocument();
   });
 
   it("calls onInviteClick when invite button clicked in empty state", () => {
     renderWithRouter(
-      <ClientsTab
-        activeClients={[]}
-        pendingClients={[]}
-        therapistId="t1"
-        onInviteClick={mockOnInviteClick}
-        onChat={mockOnChat}
-        onVideo={mockOnVideo}
-        onGeneratePrep={mockOnGeneratePrep}
-      />
+      <ClientsTab {...defaultProps} activeClients={[]} pendingClients={[]} />
     );
     fireEvent.click(screen.getByRole("button", { name: /Invite Client/i }));
-    expect(mockOnInviteClick).toHaveBeenCalled();
+    expect(defaultProps.onInviteClick).toHaveBeenCalled();
   });
 
   it("shows risk flag section when clients have flags", () => {
@@ -118,16 +81,8 @@ describe("ClientsTab", () => {
     ];
 
     renderWithRouter(
-      <ClientsTab
-        activeClients={riskFlagClients}
-        pendingClients={[]}
-        therapistId="t1"
-        onInviteClick={mockOnInviteClick}
-        onChat={mockOnChat}
-        onVideo={mockOnVideo}
-        onGeneratePrep={mockOnGeneratePrep}
-      />
+      <ClientsTab {...defaultProps} activeClients={riskFlagClients} pendingClients={[]} />
     );
-    expect(screen.getByText("Needs Attention")).toBeInTheDocument();
+    expect(screen.getByText("Crisis Alerts")).toBeInTheDocument();
   });
 });
