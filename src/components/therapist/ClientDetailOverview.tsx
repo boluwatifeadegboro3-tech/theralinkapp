@@ -9,7 +9,7 @@ import { Progress } from '@/components/ui/progress';
 import { Activity, ClipboardList, Calendar, AlertTriangle, ShieldCheck, TrendingUp, TrendingDown, Minus } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
-import { ClientPatternDetection } from './ClientPatternDetection';
+
 import { useToast } from '@/hooks/use-toast';
 import type { Client } from './types';
 
@@ -265,8 +265,6 @@ export function ClientDetailOverview({ client }: ClientDetailOverviewProps) {
         </CardContent>
       </Card>
 
-      {/* Pattern detection */}
-      <ClientPatternDetection clientId={client.client_user_id} />
     </div>
   );
 }

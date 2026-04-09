@@ -13,21 +13,15 @@ import {
   SubscriptionStatusBanner,
   InviteClientDialog,
   CreateAssignmentDialog,
-  AssignmentsTab,
-  SessionPrepTab,
-  TherapistInsightDashboard,
-  TherapistWorkspace,
   TherapistOnboardingTour,
   ClientListTable,
-  WeeklyInsightsSummary,
-  ClientDetailSheet,
   ClientsTab,
   CaseloadHealth,
   TodaysFocusPanel,
-  BetweenSessionActivity,
   TherapistTaskManager,
   TherapistAdminView,
   TherapistUpgradeModal,
+  ClientDetailSheet,
 } from '@/components/therapist';
 import { PracticeInsightsGrid } from '@/components/therapist/PracticeInsightsGrid';
 import { TherapistSettingsView } from '@/components/therapist/TherapistSettingsView';
@@ -81,7 +75,7 @@ export default function Therapist() {
   const [videoModalOpen, setVideoModalOpen] = useState(false);
   const [videoClient, setVideoClient] = useState<{ therapistClientId: string; name: string } | null>(null);
 
-  // Client detail sheet
+  // Client detail sheet (for dashboard quick-peek)
   const [selectedClient, setSelectedClient] = useState<Client | null>(null);
 
   // URL param handlers
@@ -103,7 +97,7 @@ export default function Therapist() {
     const tabParam = searchParams.get('tab');
     const clientParam = searchParams.get('client');
     if (tabParam === 'sessionPrep') {
-      setActiveView('insights');
+      setActiveView('clients');
       if (clientParam) handleSessionPrepClientSelect(clientParam);
       const newParams = new URLSearchParams(searchParams);
       newParams.delete('tab');
@@ -461,10 +455,18 @@ export default function Therapist() {
                   })}
                 />
               </div>
-              <aside className="lg:col-span-4">
+              <aside className="lg:col-span-4 space-y-4">
                 <TodaysFocusPanel clients={activeClients} onSelectClient={setSelectedClient} />
+                <CaseloadHealth clients={activeClients} />
               </aside>
             </div>
+
+            {/* Practice Insights — consolidated from old Insights view */}
+            <PracticeInsightsGrid
+              clients={activeClients}
+              assignments={assignments}
+              onViewClients={() => setActiveView('clients')}
+            />
           </div>
         );
 
@@ -478,37 +480,19 @@ export default function Therapist() {
               onInviteClick={() => setInviteOpen(true)}
               onChat={(info) => handleOpenChat(info)}
               onVideo={(info) => { setVideoClient(info); setVideoModalOpen(true); }}
-              onGeneratePrep={(clientId) => { setActiveView('insights'); handleSessionPrepClientSelect(clientId); }}
+              onGeneratePrep={(clientId) => handleSessionPrepClientSelect(clientId)}
+              onRemoveClient={undefined}
+              onNameChange={undefined}
               onRefresh={fetchData}
+              allAssignments={assignments}
+              prepClientId={prepClientId}
+              sessionPrep={sessionPrep}
+              prepLoading={prepLoading}
+              prepGeneratedAt={prepGeneratedAt}
+              onPrepClientSelect={handleSessionPrepClientSelect}
+              onGenerateSessionPrep={handleGenerateSessionPrep}
             />
             <InviteClientDialog open={inviteOpen} onOpenChange={setInviteOpen} onInvite={handleInviteClient} isInviting={inviting} />
-          </div>
-        );
-
-      case 'activity':
-        return <BetweenSessionActivity assignments={assignments} />;
-
-      case 'insights':
-        return (
-          <div className="p-4 sm:p-6 space-y-6">
-            <div>
-              <h2 className="text-lg font-semibold text-foreground">Practice Insights</h2>
-              <p className="text-sm text-muted-foreground mt-1">Where should you focus? Are clients improving?</p>
-            </div>
-            <PracticeInsightsGrid
-              clients={activeClients}
-              assignments={assignments}
-              onViewClients={() => setActiveView('clients')}
-            />
-            <SessionPrepTab
-              activeClients={activeClients}
-              selectedClientId={prepClientId}
-              onClientSelect={handleSessionPrepClientSelect}
-              onGenerate={() => prepClientId && handleGenerateSessionPrep(prepClientId)}
-              sessionPrep={sessionPrep}
-              isLoading={prepLoading}
-              generatedAt={prepGeneratedAt}
-            />
           </div>
         );
 
