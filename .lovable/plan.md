@@ -1,83 +1,48 @@
 
 
-## Simplify Therapist Portal — "Everything in One Place"
+## Three Changes
 
-The current therapist portal has 7 sidebar views (Dashboard, Clients, Activity, Insights, Tasks, Admin, Settings). Most features already exist but are scattered. The user wants the 4 core priorities front-and-center with everything else accessible but not in the way.
+### 1. Therapists Can Use TheraLink Without Clients
+Currently the platform assumes therapists will invite clients. The therapist portal already works without clients (dashboard, tasks, admin, settings all function). The main gap is messaging — the empty states in Clients tab and Dashboard should feel empowering rather than incomplete. We'll update empty states to emphasize that the tools work standalone (notes, session prep templates, task management, availability) and that inviting clients is optional.
 
-### Architecture: Reduce from 7 to 5 sidebar views
+**Files:**
+- `src/components/therapist/ClientsTab.tsx` — update empty state copy: "You can use TheraLink to organise your practice even without connected clients. Invite clients when you're ready."
+- `src/pages/Therapist.tsx` — ensure Dashboard renders fully even with 0 clients (it already does, just verify KPI cards show zeros gracefully)
 
-```text
-Current (7 views)          →  New (5 views)
-─────────────────             ──────────────
-Dashboard                  →  Dashboard (enhanced)
-Clients                    →  Clients (enhanced — add workspace inline)
-Activity                   →  (merged into Clients)
-Insights                   →  (session prep moved to Clients; insights merged into Dashboard)
-Tasks                      →  Tasks (keep)
-Admin                      →  Admin (keep, bottom section)
-Settings                   →  Settings (keep, bottom section)
-```
+### 2. Welcome Tours Show First 3 Visits (Not Just Once)
 
-### Sidebar: Cleaner, grouped navigation
+Both `AppTour` (client) and `TherapistOnboardingTour` use a boolean localStorage flag — once dismissed, never shown again. Change both to use a **visit counter**: store the count of times shown, and display the tour on visits 1, 2, and 3 only.
 
-```text
-MAIN
-  Dashboard     (overview + insights)
-  Clients       (list + detail + notes + session prep + between-session)
-  Tasks         (follow-ups & reminders)
+**Files:**
+- `src/components/onboarding/AppTour.tsx` — change `TOUR_KEY` logic: instead of checking `TOUR_PENDING_KEY`, track `theralink_tour_show_count` (increment on each dashboard visit, show if count <= 3)
+- `src/components/therapist/TherapistOnboardingTour.tsx` — same pattern: track `therapist_tour_show_count`, show if <= 3
+- `src/components/onboarding/GettingStartedChecklist.tsx` — update to work with new counter-based approach
 
-MANAGE
-  Admin
-  Settings
-```
+### 3. Benefit Blocks Show Only When "I'm a therapist" Is Selected
 
-### View-by-view changes
+Currently the 3 benefit blocks (Reduce admin load, Support clients, Grow your practice) and the "Built for..." line are always visible. Move them inside the `audience === 'therapist'` conditional block so they only appear when the therapist toggle is active.
 
-**1. Dashboard — "What needs my attention today"**
-- Keep: Greeting, StatsGrid, ClientListTable (quick overview), TodaysFocusPanel
-- Add: PracticeInsightsGrid (moved from Insights view) below the main grid
-- Add: CaseloadHealth widget
-- Remove: Nothing, just consolidate insights here
+**Files:**
+- `src/pages/Landing.tsx` — move lines 355-373 (the benefit blocks section) inside the `{audience === 'therapist' && ( ... )}` block (after line 376), before the ProblemSection
 
-**2. Clients — "Everything about my clients, one place"**
-This becomes the power view. Currently it's just a filterable client list. We enhance it:
-- Keep: Client list with search/filter, invite, pending clients
-- Add: **Tabbed client detail area** — when a client is selected from the list, show an inline panel (not just a sheet) with tabs:
-  - **Overview** — mood trend, engagement, risk flags, last check-in, next session
-  - **Session Prep** — AI summary (moved from Insights view)
-  - **Notes** — SessionNotesEditor + SessionNotesHistory (moved from Workspace)
-  - **Between Sessions** — check-ins, reflections, assignments for this client
-  - **Goals & Observations** — treatment goals, milestones (moved from Workspace)
-- This replaces the current `ClientDetailSheet` (slide-over) with inline content, and absorbs the `TherapistWorkspace`, `BetweenSessionActivity`, and `SessionPrepTab` functionality
+### 4. Update Tour Content to Match New Architecture
 
-**3. Tasks — Keep as-is**
-- TherapistTaskManager already handles follow-ups, reminders, and auto-suggested actions
+The therapist tour still references "Activity view in the sidebar" and old 7-view navigation. Update steps to reflect the consolidated 5-view layout:
+- Step 4: "Between-Session Activity" → reference the Clients > Activity tab instead of sidebar
+- Step 5: "Insights & Session Prep" → reference Clients > Prep tab
 
-**4. Admin & Settings — Keep, move to bottom group in sidebar**
+The client tour content is already accurate.
 
-### Files to modify
+**Files:**
+- `src/components/therapist/TherapistOnboardingTour.tsx` — update STEPS content
+
+### Summary of file changes
 
 | File | Change |
 |---|---|
-| `src/components/therapist/TherapistSidebar.tsx` | Restructure nav: 3 main items + 2 manage items with visual separator |
-| `src/pages/Therapist.tsx` | Remove `activity` and `insights` cases; merge their content into `dashboard` and `clients` views |
-| `src/components/therapist/ClientsTab.tsx` | Add inline client detail panel with tabs (Overview, Prep, Notes, Between Sessions, Goals) when a client is selected — replace sheet with inline split layout |
-| `src/components/therapist/index.ts` | Update exports |
-| `src/components/therapist/types.ts` | No change needed |
-
-### Design principles applied
-- No new pages or routes — everything stays at `/therapist`
-- Mobile: client detail tabs stack vertically; sidebar stays collapsible
-- Clicking a client in the list shows their detail inline (split view on desktop, full view on mobile)
-- Session prep, notes, and workspace content all accessible from the same client context
-- The `ClientDetailSheet` remains available as a quick-peek option from the Dashboard's ClientListTable
-
-### What this achieves
-The user's 4 priorities mapped:
-1. **Client overview dashboard** → Dashboard view (stats + who needs attention)
-2. **Between-session tracking** → Clients view > Between Sessions tab
-3. **Session prep summary** → Clients view > Session Prep tab  
-4. **Simple notes system** → Clients view > Notes tab
-
-Everything in one place. No hunting through 7 sidebar items.
+| `src/pages/Landing.tsx` | Move benefit blocks inside therapist audience conditional |
+| `src/components/onboarding/AppTour.tsx` | Counter-based show logic (3 visits) |
+| `src/components/therapist/TherapistOnboardingTour.tsx` | Counter-based show logic (3 visits) + update step copy |
+| `src/components/therapist/ClientsTab.tsx` | Update empty state messaging for standalone use |
+| `src/components/onboarding/GettingStartedChecklist.tsx` | Adapt to counter-based tour trigger |
 
