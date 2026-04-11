@@ -5,8 +5,8 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import theralinkLogo from '@/assets/theralink-logo.webp';
 
-const TOUR_KEY = 'theralink_tour_completed_at';
-const TOUR_PENDING_KEY = 'theralink_tour_pending';
+const TOUR_COUNT_KEY = 'theralink_tour_show_count';
+const MAX_SHOWS = 3;
 
 const STEPS = [
   {
@@ -72,14 +72,16 @@ export function AppTour() {
   const [step, setStep] = useState(0);
 
   useEffect(() => {
-    if (localStorage.getItem(TOUR_PENDING_KEY) !== 'true') return;
-    const timer = setTimeout(() => setVisible(true), 800);
+    const count = parseInt(localStorage.getItem(TOUR_COUNT_KEY) || '0', 10);
+    if (count >= MAX_SHOWS) return;
+    const timer = setTimeout(() => {
+      setVisible(true);
+      localStorage.setItem(TOUR_COUNT_KEY, String(count + 1));
+    }, 800);
     return () => clearTimeout(timer);
   }, []);
 
   const dismiss = () => {
-    localStorage.setItem(TOUR_KEY, String(Date.now()));
-    localStorage.removeItem(TOUR_PENDING_KEY);
     setVisible(false);
   };
 
@@ -97,7 +99,6 @@ export function AppTour() {
     <AnimatePresence>
       {visible && (
         <>
-          {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -105,8 +106,6 @@ export function AppTour() {
             className="fixed inset-0 bg-black/50 z-[60]"
             onClick={dismiss}
           />
-
-          {/* Modal */}
           <motion.div
             initial={{ opacity: 0, scale: 0.93, y: 24 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -115,7 +114,6 @@ export function AppTour() {
             className="fixed inset-0 z-[61] flex items-center justify-center p-4 pointer-events-none"
           >
             <div className="bg-card border border-border rounded-2xl shadow-2xl w-full max-w-sm pointer-events-auto overflow-hidden">
-              {/* Progress dots + close */}
               <div className="flex items-center justify-between px-5 pt-5 pb-0">
                 <div className="flex gap-1.5">
                   {STEPS.map((_, i) => (
@@ -140,8 +138,6 @@ export function AppTour() {
                   <X className="w-4 h-4" />
                 </button>
               </div>
-
-              {/* Content */}
               <div className="p-6 space-y-5">
                 <AnimatePresence mode="wait">
                   <motion.div
@@ -152,7 +148,6 @@ export function AppTour() {
                     transition={{ duration: 0.18 }}
                     className="space-y-4"
                   >
-                    {/* Icon / logo */}
                     <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto">
                       {current.useLogo ? (
                         <img
@@ -164,8 +159,6 @@ export function AppTour() {
                         <span className="text-3xl leading-none">{current.emoji}</span>
                       )}
                     </div>
-
-                    {/* Text */}
                     <div className="text-center space-y-2">
                       <h2 className="text-lg font-bold text-foreground leading-snug">
                         {current.title}
@@ -176,8 +169,6 @@ export function AppTour() {
                     </div>
                   </motion.div>
                 </AnimatePresence>
-
-                {/* CTA */}
                 <Button
                   className="w-full gap-2"
                   variant={current.isLast ? 'hero' : 'default'}
@@ -190,7 +181,6 @@ export function AppTour() {
                     <ChevronRight className="w-4 h-4" />
                   )}
                 </Button>
-
                 {step < STEPS.length - 1 && (
                   <button
                     onClick={dismiss}
