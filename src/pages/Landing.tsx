@@ -352,29 +352,29 @@ export default function Landing() {
           </div>
         </section>
 
-        {/* ── BENEFIT BLOCKS ── */}
-        <section className="w-full max-w-5xl mx-auto px-4 py-12 md:py-16">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {[
-              { icon: ClipboardList, title: 'Reduce admin load', desc: 'Spend less time on notes and organisation.' },
-              { icon: HeartHandshake, title: 'Support clients between sessions', desc: 'Track mood, reflections, and progress easily.' },
-              { icon: TrendingUp, title: 'Grow your practice', desc: 'Get discovered and manage your caseload in one place.' },
-            ].map(({ icon: Icon, title, desc }) => (
-              <div key={title} className="rounded-xl border border-border bg-card p-6 text-center">
-                <Icon className="mx-auto h-8 w-8 text-primary mb-4" />
-                <h3 className="text-lg font-semibold text-foreground mb-2">{title}</h3>
-                <p className="text-sm text-muted-foreground">{desc}</p>
-              </div>
-            ))}
-          </div>
-          <p className="text-center text-sm text-muted-foreground mt-8">
-            Built for private therapists, student therapists, and growing practices.
-          </p>
-        </section>
-
         {/* ── AUDIENCE-SPECIFIC SECTIONS ── */}
         {audience === 'therapist' && (
           <>
+            {/* ── BENEFIT BLOCKS (therapist only) ── */}
+            <section className="w-full max-w-5xl mx-auto px-4 py-12 md:py-16">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {[
+                  { icon: ClipboardList, title: 'Reduce admin load', desc: 'Spend less time on notes and organisation.' },
+                  { icon: HeartHandshake, title: 'Support clients between sessions', desc: 'Track mood, reflections, and progress easily.' },
+                  { icon: TrendingUp, title: 'Grow your practice', desc: 'Get discovered and manage your caseload in one place.' },
+                ].map(({ icon: Icon, title, desc }) => (
+                  <div key={title} className="rounded-xl border border-border bg-card p-6 text-center">
+                    <Icon className="mx-auto h-8 w-8 text-primary mb-4" />
+                    <h3 className="text-lg font-semibold text-foreground mb-2">{title}</h3>
+                    <p className="text-sm text-muted-foreground">{desc}</p>
+                  </div>
+                ))}
+              </div>
+              <p className="text-center text-sm text-muted-foreground mt-8">
+                Built for private therapists, student therapists, and growing practices.
+              </p>
+            </section>
+
             <ProblemSection
               title="Between sessions, clients struggle without support."
               subtitle="Most therapeutic challenges happen outside the therapy room:"

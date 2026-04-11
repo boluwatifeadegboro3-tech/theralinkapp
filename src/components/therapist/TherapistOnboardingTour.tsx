@@ -1,44 +1,45 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, LayoutDashboard, Eye, Activity, BarChart3, CheckCircle2, ChevronRight } from 'lucide-react';
+import { X, LayoutDashboard, Users, Activity, ClipboardList, CheckCircle2, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
-const STORAGE_KEY = 'therapist_tour_seen';
+const TOUR_COUNT_KEY = 'therapist_tour_show_count';
+const MAX_SHOWS = 3;
 
 const STEPS = [
   {
     icon: '👋',
-    title: 'Welcome to Your Command Center',
-    body: "Everything you need is organized in the sidebar. This quick tour shows you the key areas.",
+    title: 'Welcome to Your Command Centre',
+    body: "Everything you need is organised in the sidebar. This quick tour shows you the key areas.",
     cta: "Let's go",
     bg: 'bg-primary/10',
   },
   {
     icon: <LayoutDashboard className="w-8 h-8 text-primary" />,
     title: 'Your Dashboard at a Glance',
-    body: 'The KPI row shows active clients, who needs attention, pending reflections, and upcoming sessions — all color-coded for urgency.',
+    body: 'See active clients, who needs attention, pending reflections, and upcoming sessions — all colour-coded for urgency.',
     cta: 'Next',
     bg: 'bg-primary/10',
   },
   {
-    icon: <Eye className="w-8 h-8 text-blue-500" />,
-    title: "Today's Focus Panel",
-    body: 'See risk alerts, missed check-ins, and new reflections in one place. Click any item to jump straight to that client.',
+    icon: <Users className="w-8 h-8 text-blue-500" />,
+    title: 'Client Workspace',
+    body: 'Select any client to see their overview, session prep, notes, and between-session activity — all in one place.',
     cta: 'Next',
     bg: 'bg-blue-500/10',
   },
   {
     icon: <Activity className="w-8 h-8 text-purple-500" />,
-    title: 'Between-Session Activity',
-    body: 'Track assigned reflections, engagement metrics, and response rates across your caseload from the Activity view in the sidebar.',
+    title: 'Between-Session Tracking',
+    body: "Inside each client\u2019s workspace, the Activity tab shows check-ins, reflections, and engagement metrics at a glance.",
     cta: 'Next',
     bg: 'bg-purple-500/10',
   },
   {
-    icon: <BarChart3 className="w-8 h-8 text-emerald-500" />,
-    title: 'Insights & Session Prep',
-    body: 'Practice-level insights show who needs attention and overall engagement. Generate AI session prep summaries before each appointment.',
+    icon: <ClipboardList className="w-8 h-8 text-emerald-500" />,
+    title: 'Session Prep & Notes',
+    body: 'Generate AI session prep summaries and manage notes directly from the client workspace. No switching views.',
     cta: 'Next',
     bg: 'bg-emerald-500/10',
   },
@@ -61,15 +62,16 @@ export function TherapistOnboardingTour({ onComplete }: TherapistOnboardingTourP
   const [step, setStep] = useState(0);
 
   useEffect(() => {
-    const seen = localStorage.getItem(STORAGE_KEY);
-    if (!seen) {
-      const timer = setTimeout(() => setVisible(true), 800);
-      return () => clearTimeout(timer);
-    }
+    const count = parseInt(localStorage.getItem(TOUR_COUNT_KEY) || '0', 10);
+    if (count >= MAX_SHOWS) return;
+    const timer = setTimeout(() => {
+      setVisible(true);
+      localStorage.setItem(TOUR_COUNT_KEY, String(count + 1));
+    }, 800);
+    return () => clearTimeout(timer);
   }, []);
 
   const dismiss = () => {
-    localStorage.setItem(STORAGE_KEY, '1');
     setVisible(false);
     onComplete?.();
   };

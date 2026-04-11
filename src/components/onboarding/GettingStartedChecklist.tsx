@@ -7,7 +7,6 @@ import { Button } from '@/components/ui/button';
 
 const WELCOME_SHOWN_KEY = 'theralink_welcome_shown';
 const WELCOME_DISMISSED_KEY = 'theralink_welcome_dismissed';
-const TOUR_PENDING_KEY = 'theralink_tour_pending';
 
 export function GettingStartedChecklist() {
   const { user, profile } = useAuth();
@@ -30,14 +29,11 @@ export function GettingStartedChecklist() {
       return;
     }
     if (localStorage.getItem(WELCOME_SHOWN_KEY) === 'true') {
-      // Already seen modal, show pill instead
       setShowPill(true);
       return;
     }
     if (!user || !isNewUser) return;
-    // Don't fire on the onboarding page itself (confetti/nav timing window)
     if (pathname === '/onboarding') return;
-    // Show welcome modal after 2s
     const t = setTimeout(() => {
       setShowModal(true);
       localStorage.setItem(WELCOME_SHOWN_KEY, 'true');
@@ -49,15 +45,12 @@ export function GettingStartedChecklist() {
     setShowModal(false);
     setShowPill(false);
     localStorage.setItem(WELCOME_DISMISSED_KEY, 'true');
-    // Signal AppTour to start on the next dashboard visit
-    localStorage.setItem(TOUR_PENDING_KEY, 'true');
     setDismissed(true);
     navigate('/guide');
   };
 
   const handleDismissModal = () => {
     setShowModal(false);
-    // Delay pill appearance so modal exit animation completes cleanly
     setTimeout(() => setShowPill(true), 300);
   };
 
@@ -71,7 +64,6 @@ export function GettingStartedChecklist() {
 
   return (
     <>
-      {/* Welcome Modal */}
       <AnimatePresence>
         {showModal && (
           <>
@@ -93,20 +85,15 @@ export function GettingStartedChecklist() {
                 className="relative w-full max-w-sm bg-card border border-border rounded-2xl shadow-2xl p-6 pointer-events-auto"
                 onClick={(e) => e.stopPropagation()}
               >
-                {/* Close button */}
                 <button
                   onClick={handleDismissModal}
                   className="absolute top-3 right-3 text-muted-foreground hover:text-foreground p-1.5 rounded-lg hover:bg-muted transition-colors"
                 >
                   <X className="h-4 w-4" />
                 </button>
-
-                {/* Icon */}
                 <div className="flex items-center justify-center w-14 h-14 rounded-2xl bg-primary/10 mb-4 mx-auto">
                   <Sparkles className="h-7 w-7 text-primary" />
                 </div>
-
-                {/* Content */}
                 <div className="text-center mb-6">
                   <h2 className="text-xl font-bold text-foreground mb-2">
                     Welcome to Theralink 👋
@@ -115,8 +102,6 @@ export function GettingStartedChecklist() {
                     You're all set! Theralink has everything you need to support your emotional wellbeing. Let's show you around.
                   </p>
                 </div>
-
-                {/* CTA */}
                 <Button
                   onClick={handleExplore}
                   className="w-full gap-2"
@@ -126,7 +111,6 @@ export function GettingStartedChecklist() {
                   Explore Features
                   <ArrowRight className="h-4 w-4" />
                 </Button>
-
                 <button
                   onClick={handleDismissModal}
                   className="w-full mt-3 text-xs text-muted-foreground hover:text-foreground transition-colors py-1"
@@ -139,7 +123,6 @@ export function GettingStartedChecklist() {
         )}
       </AnimatePresence>
 
-      {/* Floating Pill */}
       <AnimatePresence>
         {showPill && !showModal && (
           <motion.div
