@@ -32,7 +32,7 @@ const STEPS = [
   {
     icon: <Activity className="w-8 h-8 text-purple-500" />,
     title: 'Between-Session Tracking',
-    body: 'Inside each client's workspace, the Activity tab shows check-ins, reflections, and engagement metrics at a glance.',
+    body: "Inside each client\u2019s workspace, the Activity tab shows check-ins, reflections, and engagement metrics at a glance.",
     cta: 'Next',
     bg: 'bg-purple-500/10',
   },
