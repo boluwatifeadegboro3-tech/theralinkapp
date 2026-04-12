@@ -52,6 +52,18 @@ export function Footer() {
               Contact
             </Link>
             <span className="text-border">|</span>
+            <Link to="/dpa" className="hover:text-primary transition-colors">
+              DPA
+            </Link>
+            <span className="text-border">|</span>
+            <Link to="/safeguarding" className="hover:text-primary transition-colors">
+              Safeguarding
+            </Link>
+            <span className="text-border">|</span>
+            <Link to="/acceptable-use" className="hover:text-primary transition-colors">
+              Acceptable Use
+            </Link>
+            <span className="text-border">|</span>
             <span>© {new Date().getFullYear()}</span>
           </div>
         </div>

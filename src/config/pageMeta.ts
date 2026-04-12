@@ -66,5 +66,21 @@ export const PAGE_META = {
   notFound: {
     title: 'Page Not Found',
     description: 'The page you are looking for does not exist. Return to the homepage to continue.'
+  },
+  dpa: {
+    title: 'Data Processing Agreement',
+    description: 'How TheraLink processes personal data on behalf of therapists, in compliance with UK GDPR and the Data Protection Act 2018.'
+  },
+  safeguarding: {
+    title: 'Safeguarding Policy',
+    description: 'TheraLink\'s approach to safeguarding users at risk of harm, including crisis detection, escalation procedures, and duty of care.'
+  },
+  therapistAgreement: {
+    title: 'Therapist Agreement',
+    description: 'Terms governing the professional relationship between therapists and the TheraLink platform.'
+  },
+  acceptableUse: {
+    title: 'Acceptable Use Policy',
+    description: 'Platform rules and expectations for all TheraLink users, including prohibited conduct and enforcement.'
   }
 };

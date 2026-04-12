@@ -523,9 +523,11 @@ export default function Auth() {
                   {mode === 'signup' && (
                     <p className="text-xs text-muted-foreground">
                       By signing up you agree to our{' '}
-                      <Link to="/terms" className="text-primary hover:underline">Terms of Service</Link>
+                      <Link to="/terms" className="text-primary hover:underline">Terms of Service</Link>,{' '}
+                      <Link to="/privacy-policy" className="text-primary hover:underline">Privacy Policy</Link>,{' '}
+                      <Link to="/acceptable-use" className="text-primary hover:underline">Acceptable Use Policy</Link>
                       {' '}and{' '}
-                      <Link to="/privacy-policy" className="text-primary hover:underline">Privacy Policy</Link>.
+                      <Link to="/therapist-agreement" className="text-primary hover:underline">Therapist Agreement</Link> (if applicable).
                     </p>
                   )}
                   {/* Therapist sign-up link */}
