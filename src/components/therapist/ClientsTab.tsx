@@ -58,6 +58,18 @@ export function ClientsTab({
   const [search, setSearch] = useState('');
   const [moodFilter, setMoodFilter] = useState<MoodFilter>('all');
   const [detailClient, setDetailClient] = useState<Client | null>(null);
+  const [initialDetailTab, setInitialDetailTab] = useState('overview');
+
+  const handlePrepClick = (client: Client) => {
+    setInitialDetailTab('prep');
+    setDetailClient(client);
+    onGenerateSessionPrep(client.client_user_id);
+  };
+
+  const handleViewDetail = (client: Client) => {
+    setInitialDetailTab('overview');
+    setDetailClient(client);
+  };
 
   const filteredActive = useMemo(() => {
     return activeClients.filter(c => {

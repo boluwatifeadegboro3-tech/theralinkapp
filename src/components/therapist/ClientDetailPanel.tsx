@@ -26,6 +26,7 @@ interface ClientDetailPanelProps {
   prepGeneratedAt: Date | null;
   onPrepClientSelect: (clientId: string) => void;
   onGeneratePrep: (clientId: string) => void;
+  initialTab?: string;
 }
 
 export function ClientDetailPanel({
@@ -40,10 +41,11 @@ export function ClientDetailPanel({
   prepGeneratedAt,
   onPrepClientSelect,
   onGeneratePrep,
+  initialTab = 'overview',
 }: ClientDetailPanelProps) {
   const { user } = useAuth();
   const { t } = useTranslation('therapist');
-  const [activeTab, setActiveTab] = useState('overview');
+  const [activeTab, setActiveTab] = useState(initialTab);
   const [notesKey, setNotesKey] = useState(0);
 
   const clientName = client.profile.nickname || 'Client';
