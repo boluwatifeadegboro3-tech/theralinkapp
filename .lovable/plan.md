@@ -1,33 +1,53 @@
 
 
-## Fix "Prep" Button on Client Card
+## Compliance Documents — In-App Pages + Downloadable PDFs
 
-The "Prep" button on each client card currently calls `onGeneratePrep` which triggers the session prep data fetch, but it does **not** open the Client Detail Panel or navigate to the Prep tab. The user sees nothing happen visually.
+Build 4 compliance documents as in-app pages (matching Privacy Policy / Terms pattern) and generate downloadable PDF versions.
 
-### Fix
+### Documents to Create
 
-When the Prep button is clicked, it should:
-1. Open the inline Client Detail Panel for that client
-2. Auto-navigate to the "prep" tab
-3. Trigger the session prep generation
+1. **Data Processing Agreement (DPA)** — `/dpa` — Covers therapist-as-controller, TheraLink-as-processor relationship, data handling obligations, sub-processors, breach notification
+2. **Safeguarding Policy** — `/safeguarding` — Crisis detection, escalation procedures, duty of care boundaries, Samaritans/Shout/999 referrals
+3. **Therapist Agreement** — `/therapist-agreement` — Professional conduct, credential verification, liability boundaries, data responsibilities, acceptable use
+4. **Acceptable Use Policy** — `/acceptable-use` — Platform rules for all users, prohibited content, account suspension criteria
 
-### Changes
+### Implementation
 
-**`src/components/therapist/ClientsTab.tsx`**
-- Change `onGeneratePrep` handler passed to `ClientCard`: instead of just calling the prep generation, also call `setDetailClient(client)` to open the detail panel
-- Add a new state or ref to track which tab to open (e.g. `initialTab`) and pass it to `ClientDetailPanel`
+**4 new page files** (matching `PrivacyPolicy.tsx` pattern — Card layout, Shield icon, back button, sections):
+- `src/pages/DataProcessingAgreement.tsx`
+- `src/pages/SafeguardingPolicy.tsx`
+- `src/pages/TherapistAgreement.tsx`
+- `src/pages/AcceptableUsePolicy.tsx`
 
-**`src/components/therapist/ClientDetailPanel.tsx`**  
-- Accept an optional `initialTab` prop (default `'overview'`)
-- Use it as the initial value for `activeTab` state
+Each page will include a "Download PDF" button at the top that generates the document as a PDF using jsPDF (already installed — used in `exportPDF.ts`).
 
-**`src/components/therapist/ClientCard.tsx`**
-- No changes needed — it already calls `onGeneratePrep` which we'll rewire in `ClientsTab`
+**Routing** — Add 4 lazy routes in `src/App.tsx`
+
+**Footer** — Add links to DPA and Safeguarding in `src/components/Footer.tsx`
+
+**Auth page** — Update signup disclaimer in `src/pages/Auth.tsx` to reference the new documents
+
+**Page meta** — Add entries in `src/config/pageMeta.ts`
+
+### Content Scope
+
+All documents will be UK GDPR compliant, referencing:
+- Data Protection Act 2018
+- UK GDPR Articles 28, 32, 33 (DPA)
+- ICO guidance on safeguarding
+- TheraLink's existing clinical disclaimers (not a medical service)
+- Existing privacy policy terms for consistency
 
 ### Files
 
 | File | Change |
 |---|---|
-| `src/components/therapist/ClientsTab.tsx` | Add `initialDetailTab` state; set it to `'prep'` + `setDetailClient` when Prep is clicked; pass to `ClientDetailPanel` |
-| `src/components/therapist/ClientDetailPanel.tsx` | Accept `initialTab` prop, use as default for `activeTab` |
+| `src/pages/DataProcessingAgreement.tsx` | New — DPA page with PDF download |
+| `src/pages/SafeguardingPolicy.tsx` | New — Safeguarding policy page with PDF download |
+| `src/pages/TherapistAgreement.tsx` | New — Therapist agreement page with PDF download |
+| `src/pages/AcceptableUsePolicy.tsx` | New — AUP page with PDF download |
+| `src/App.tsx` | Add 4 lazy routes |
+| `src/components/Footer.tsx` | Add DPA + Safeguarding links |
+| `src/pages/Auth.tsx` | Add Therapist Agreement reference on therapist signup |
+| `src/config/pageMeta.ts` | Add 4 new meta entries |
 
