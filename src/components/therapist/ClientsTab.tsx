@@ -111,6 +111,7 @@ export function ClientsTab({
         prepGeneratedAt={prepGeneratedAt}
         onPrepClientSelect={onPrepClientSelect}
         onGeneratePrep={onGenerateSessionPrep}
+        initialTab={initialDetailTab}
       />
     );
   }
@@ -139,7 +140,7 @@ export function ClientsTab({
     <div className="space-y-4">
       {/* Triage list — clients needing review */}
       {activeClients.length > 0 && moodFilter === 'all' && !search && (
-        <ClientTriageList clients={activeClients} onSelectClient={setDetailClient} />
+        <ClientTriageList clients={activeClients} onSelectClient={handleViewDetail} />
       )}
 
       {/* Search + filters */}
@@ -215,7 +216,7 @@ export function ClientsTab({
           </div>
           <div className="divide-y divide-destructive/10">
             {riskFlagClients.map((client) => (
-              <div key={client.id} className="cursor-pointer hover:bg-destructive/5 transition-colors" onClick={() => setDetailClient(client)}>
+              <div key={client.id} className="cursor-pointer hover:bg-destructive/5 transition-colors" onClick={() => handleViewDetail(client)}>
                 <RiskFlagClientCard client={client} />
               </div>
             ))}
@@ -241,10 +242,10 @@ export function ClientsTab({
                 therapistId={therapistId}
                 onChat={onChat}
                 onVideo={onVideo}
-                onGeneratePrep={onGeneratePrep}
+                onGeneratePrep={() => handlePrepClick(client)}
                 onRemoveClient={onRemoveClient}
                 onNameChange={onNameChange}
-                onViewDetail={() => setDetailClient(client)}
+                onViewDetail={() => handleViewDetail(client)}
               />
             ))}
           </div>
