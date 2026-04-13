@@ -41,7 +41,6 @@ const formatTime = (timeStr: string): string => {
 };
 
 export const CircleCard = memo(function CircleCard({
-  const { t } = useTranslation('circles');
   circle,
   memberStatus,
   memberCount,
@@ -61,6 +60,7 @@ export const CircleCard = memo(function CircleCard({
   onReportNotesChange,
   onSubmitReport,
 }: CircleCardProps) {
+  const { t } = useTranslation('circles');
   const isFull = memberCount >= circle.max_size;
   const spotsLeft = circle.max_size - memberCount;
 

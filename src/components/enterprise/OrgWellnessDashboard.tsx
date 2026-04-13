@@ -7,8 +7,8 @@ import {
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { Badge } from '@/components/ui/badge';
-import {
 import { useTranslation } from 'react-i18next';
+import {
   ResponsiveContainer, AreaChart, Area, XAxis, YAxis,
   Tooltip, BarChart, Bar, Cell
 } from 'recharts';

@@ -18,7 +18,6 @@ interface RiskFlagCardProps {
 }
 
 export function RiskFlagCard({
-  const { t } = useTranslation('moderator');
   flag,
   resolvingFlagId,
   resolveNotes,
