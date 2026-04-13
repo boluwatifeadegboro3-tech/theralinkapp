@@ -15,9 +15,9 @@ export function Footer() {
       <div className="container mx-auto px-4">
         <div className="flex flex-col items-center gap-6 text-center">
           {/* Brand — centered */}
-          <div className="flex items-center gap-2">
-            <TheralinkLogo size="sm" />
-            <span className="font-semibold text-foreground tracking-wide">THERALINK</span>
+          <div className="flex items-center justify-center gap-2">
+            <TheralinkLogo size="sm" className="h-6 w-auto" />
+            <span className="font-semibold text-foreground tracking-wide text-base leading-none">THERALINK</span>
           </div>
 
           {/* Reassurances */}
