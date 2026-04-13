@@ -17,7 +17,6 @@ interface ContinueTrackCardProps {
 }
 
 export function ContinueTrackCard({
-  const { t } = useTranslation('dashboard');
   trackName,
   trackId,
   currentModuleTitle,
@@ -26,6 +25,8 @@ export function ContinueTrackCard({
   totalModules,
   progress,
 }: ContinueTrackCardProps) {
+  const { t } = useTranslation('dashboard');
+
   return (
     <Card className="border-2 border-primary/30 bg-gradient-to-br from-primary/5 to-primary/10">
       <CardContent className="p-5">
@@ -34,7 +35,7 @@ export function ContinueTrackCard({
             <div className="flex items-center gap-2 mb-2">
               <BookOpen className="h-4 w-4 text-primary" />
               <span className="text-sm font-medium text-primary">Continue Your Journey</span>
-              <FeatureInfo info=t('continueTrack.info') />
+              <FeatureInfo info={t('continueTrack.info')} />
             </div>
             <h3 className="font-semibold text-foreground mb-1 truncate">{trackName}</h3>
             <p className="text-sm text-muted-foreground mb-3">

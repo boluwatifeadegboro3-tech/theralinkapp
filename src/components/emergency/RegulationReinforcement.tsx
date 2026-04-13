@@ -28,7 +28,6 @@ const DEFAULT_ENCOURAGEMENT = [
 ];
 
 export function RegulationReinforcement({
-  const { t } = useTranslation('emergency');
   aiEncouragement,
   suggestedTechnique,
   onComplete,
@@ -55,6 +54,8 @@ export function RegulationReinforcement({
     haptics.tap();
     onStartExercise(suggestedTechnique || 'breathing');
   };
+
+  const { t } = useTranslation('emergency');
 
   return (
     <motion.div

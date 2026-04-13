@@ -74,7 +74,6 @@ interface OrgDepartmentsTabProps {
 const PRIVACY_THRESHOLD = 5; // Minimum members for analytics
 
 export function OrgDepartmentsTab({ 
-  const { t } = useTranslation('enterprise');
   organizationId, 
   members, 
   isAdmin, 
@@ -315,6 +314,8 @@ export function OrgDepartmentsTab({
   const unassignedMembers = members.filter(m => !m.department_id);
 
   if (!isAdmin) {
+  const { t } = useTranslation('enterprise');
+
     return (
       <Card>
         <CardContent className="p-6">

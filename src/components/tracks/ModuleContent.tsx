@@ -64,7 +64,6 @@ function isLessonsContent(content: string): LessonsContent | null {
 }
 
 export function ModuleContent({
-  const { t } = useTranslation('tracks');
   whyThisHappens,
   todaysAction,
   lowEnergyOption,
@@ -106,6 +105,8 @@ export function ModuleContent({
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     };
+
+  const { t } = useTranslation('tracks');
 
     return (
       <div className="space-y-6">

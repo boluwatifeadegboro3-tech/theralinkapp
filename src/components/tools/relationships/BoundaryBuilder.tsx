@@ -158,7 +158,7 @@ export function BoundaryBuilder() {
               <Input
                 value={boundary}
                 onChange={(e) => setBoundary(e.target.value)}
-                placeholder=t('boundaryBuilder.boundaryPlaceholder')
+                placeholder={t('boundaryBuilder.boundaryPlaceholder')}
               />
             </div>
 
@@ -167,7 +167,7 @@ export function BoundaryBuilder() {
               <Textarea
                 value={responseScript}
                 onChange={(e) => setResponseScript(e.target.value)}
-                placeholder=t('boundaryBuilder.responsePlaceholder')
+                placeholder={t('boundaryBuilder.responsePlaceholder')}
                 rows={2}
               />
             </div>

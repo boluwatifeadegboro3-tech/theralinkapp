@@ -15,7 +15,6 @@ interface ShareableProgressCardProps {
 }
 
 export function ShareableProgressCard({
-  const { t } = useTranslation('dashboard');
   averageMood,
   totalCheckIns,
   streak,
@@ -71,6 +70,8 @@ export function ShareableProgressCard({
       setSharing(false);
     }
   };
+
+  const { t } = useTranslation('dashboard');
 
   return (
     <div className="space-y-3">

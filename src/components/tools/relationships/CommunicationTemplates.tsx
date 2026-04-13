@@ -226,7 +226,7 @@ export function CommunicationTemplates() {
                 value={customizedScript}
                 onChange={(e) => setCustomizedScript(e.target.value)}
                 className="min-h-[150px] resize-none"
-                placeholder=t('communicationTemplates.customizePlaceholder')
+                placeholder={t('communicationTemplates.customizePlaceholder')}
               />
 
               <div className="flex gap-2">

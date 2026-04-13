@@ -131,7 +131,7 @@ export function RuminationTimer() {
             <Textarea
               value={reflection}
               onChange={(e) => setReflection(e.target.value)}
-              placeholder=t('ruminationTimer.insightPlaceholder')
+              placeholder={t('ruminationTimer.insightPlaceholder')}
               rows={3}
             />
           </div>
@@ -190,7 +190,7 @@ export function RuminationTimer() {
             <Textarea
               value={worryTopic}
               onChange={(e) => setWorryTopic(e.target.value)}
-              placeholder=t('ruminationTimer.thoughtPlaceholder')
+              placeholder={t('ruminationTimer.thoughtPlaceholder')}
               rows={2}
             />
           </div>

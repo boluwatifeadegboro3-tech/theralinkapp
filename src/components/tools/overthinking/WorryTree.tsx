@@ -95,7 +95,7 @@ export function WorryTree() {
             </div>
             
             <Textarea
-              placeholder=t('worryTree.worryPlaceholder')
+              placeholder={t('worryTree.worryPlaceholder')}
               value={session.worry}
               onChange={(e) => setSession({ ...session, worry: e.target.value })}
               className="min-h-[120px] resize-none"

@@ -96,7 +96,7 @@ export function SessionPrep() {
         <div className="space-y-1.5">
           <Label className="text-xs font-semibold text-foreground">What happened this week?</Label>
           <Textarea
-            placeholder=t('sessionPrep.weekHighlightsPlaceholder')
+            placeholder={t('sessionPrep.weekHighlightsPlaceholder')}
             value={weekEvents}
             onChange={(e) => setWeekEvents(e.target.value)}
             rows={3}
@@ -107,7 +107,7 @@ export function SessionPrep() {
         <div className="space-y-1.5">
           <Label className="text-xs font-semibold text-foreground">How did you feel overall?</Label>
           <Textarea
-            placeholder=t('sessionPrep.emotionalTonePlaceholder')
+            placeholder={t('sessionPrep.emotionalTonePlaceholder')}
             value={howFelt}
             onChange={(e) => setHowFelt(e.target.value)}
             rows={2}
@@ -118,7 +118,7 @@ export function SessionPrep() {
         <div className="space-y-1.5">
           <Label className="text-xs font-semibold text-foreground">What do you want to bring to your session?</Label>
           <Textarea
-            placeholder=t('sessionPrep.topicToExplorePlaceholder')
+            placeholder={t('sessionPrep.topicToExplorePlaceholder')}
             value={bringToSession}
             onChange={(e) => setBringToSession(e.target.value)}
             rows={2}
@@ -129,7 +129,7 @@ export function SessionPrep() {
         <div className="space-y-1.5">
           <Label className="text-xs font-semibold text-foreground">Questions for your therapist</Label>
           <Textarea
-            placeholder=t('sessionPrep.questionsPlaceholder')
+            placeholder={t('sessionPrep.questionsPlaceholder')}
             value={questionsForTherapist}
             onChange={(e) => setQuestionsForTherapist(e.target.value)}
             rows={2}

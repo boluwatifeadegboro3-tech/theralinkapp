@@ -48,7 +48,6 @@ const milestoneConfig = {
 };
 
 export function MilestoneModal({
-  const { t } = useTranslation('tracks');
   milestone,
   trackName,
   completedModules,
@@ -79,6 +78,8 @@ export function MilestoneModal({
       setIsVisible(false);
       setTimeout(onClose, 300);
     }, 4000);
+
+  const { t } = useTranslation('tracks');
 
     return () => clearTimeout(timer);
   }, [onClose]);

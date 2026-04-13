@@ -26,7 +26,6 @@ const GUIDANCE_MESSAGES = [
 const MILESTONES = [30, 60, 90, 120];
 
 export function GuidedPracticeTimer({ 
-  const { t } = useTranslation('tracks');
   onComplete, 
   onCancel, 
   exerciseText,
@@ -54,6 +53,8 @@ export function GuidedPracticeTimer({
         return prev - 1;
       });
     }, 1000);
+
+  const { t } = useTranslation('tracks');
 
     return () => clearInterval(timer);
   }, [isRunning, timeLeft]);

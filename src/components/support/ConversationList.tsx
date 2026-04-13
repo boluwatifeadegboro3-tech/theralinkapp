@@ -61,6 +61,8 @@ function ConversationGroup({
 }) {
   if (conversations.length === 0) return null;
 
+  const { t } = useTranslation('support');
+
   return (
     <div className="mb-4">
       <p className="text-xs font-medium text-muted-foreground px-3 py-2">
@@ -101,7 +103,6 @@ function ConversationGroup({
 }
 
 export function ConversationList({
-  const { t } = useTranslation('support');
   conversations,
   currentConversationId,
   isLoading,

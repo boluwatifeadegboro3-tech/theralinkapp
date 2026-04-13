@@ -173,7 +173,7 @@ export function ThoughtChallenger() {
               ))}
             </div>
             <Input
-              placeholder=t('thoughtChallenger.emotionPlaceholder')
+              placeholder={t('thoughtChallenger.emotionPlaceholder')}
               value={emotion}
               onChange={(e) => setEmotion(e.target.value)}
             />
@@ -195,7 +195,7 @@ export function ThoughtChallenger() {
       case 3:
         return (
           <Textarea
-            placeholder=t('thoughtChallenger.evidenceForPlaceholder')
+            placeholder={t('thoughtChallenger.evidenceForPlaceholder')}
             value={evidenceFor}
             onChange={(e) => setEvidenceFor(e.target.value)}
             className="min-h-[100px]"
@@ -205,7 +205,7 @@ export function ThoughtChallenger() {
         return (
           <div className="space-y-3">
             <Textarea
-              placeholder=t('thoughtChallenger.evidenceAgainstPlaceholder')
+              placeholder={t('thoughtChallenger.evidenceAgainstPlaceholder')}
               value={evidenceAgainst}
               onChange={(e) => setEvidenceAgainst(e.target.value)}
               className="min-h-[100px]"

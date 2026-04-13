@@ -132,7 +132,7 @@ export function TriggerTracker() {
               ))}
             </div>
             <Input
-              placeholder=t('triggerTracker.emotionPlaceholder')
+              placeholder={t('triggerTracker.emotionPlaceholder')}
               value={emotion}
               onChange={(e) => setEmotion(e.target.value)}
               className="mt-1"

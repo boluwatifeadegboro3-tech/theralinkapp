@@ -37,7 +37,6 @@ interface ScheduleVideoModalProps {
 }
 
 export function ScheduleVideoModal({
-  const { t } = useTranslation('therapist');
   open,
   onOpenChange,
   therapistClientId,
@@ -108,6 +107,8 @@ export function ScheduleVideoModal({
       setLoading(false);
     }
   };
+
+  const { t } = useTranslation('therapist');
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>

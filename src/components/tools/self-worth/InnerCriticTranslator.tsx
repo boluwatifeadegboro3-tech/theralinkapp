@@ -212,7 +212,7 @@ export function InnerCriticTranslator() {
                   <span className="text-destructive">Inner Critic says:</span>
                 </label>
                 <Textarea
-                  placeholder=t('innerCriticTranslator.criticPlaceholder')
+                  placeholder={t('innerCriticTranslator.criticPlaceholder')}
                   value={criticStatement}
                   onChange={(e) => setCriticStatement(e.target.value)}
                   className="resize-none min-h-[80px]"
@@ -242,7 +242,7 @@ export function InnerCriticTranslator() {
                   <span className="text-primary">Compassionate translation:</span>
                 </label>
                 <Textarea
-                  placeholder=t('innerCriticTranslator.compassionatePlaceholder')
+                  placeholder={t('innerCriticTranslator.compassionatePlaceholder')}
                   value={translation}
                   onChange={(e) => setTranslation(e.target.value)}
                   className="resize-none min-h-[80px]"
