@@ -244,6 +244,15 @@ function BenefitsSection({ title, subtitle, benefits }: {
   );
 }
 
+function FadeSection({ children, className, id }: { children: React.ReactNode; className?: string; id?: string }) {
+  const fadeRef = useFadeInOnScroll<HTMLElement>();
+  return (
+    <section ref={fadeRef} id={id} className={cn('fade-section', className)}>
+      {children}
+    </section>
+  );
+}
+
 // ── Page ──────────────────────────────────────────────────────────────────
 
 export default function Landing() {
