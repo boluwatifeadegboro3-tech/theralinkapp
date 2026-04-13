@@ -31,40 +31,22 @@ export function Footer() {
           </div>
 
           {/* Links */}
-          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
-            <Link to="/become-therapist" className="hover:text-primary transition-colors">
-              For Therapists
-            </Link>
-            <span className="text-border">|</span>
-            <Link to="/get-help" className="hover:text-primary transition-colors">
-              Get Help
-            </Link>
-            <span className="text-border">|</span>
-            <Link to="/privacy-policy" className="hover:text-primary transition-colors">
-              Privacy Policy
-            </Link>
-            <span className="text-border">|</span>
-            <Link to="/terms" className="hover:text-primary transition-colors">
-              Terms
-            </Link>
-            <span className="text-border">|</span>
-            <Link to="/contact" className="hover:text-primary transition-colors">
-              Contact
-            </Link>
-            <span className="text-border">|</span>
-            <Link to="/dpa" className="hover:text-primary transition-colors">
-              DPA
-            </Link>
-            <span className="text-border">|</span>
-            <Link to="/safeguarding" className="hover:text-primary transition-colors">
-              Safeguarding
-            </Link>
-            <span className="text-border">|</span>
-            <Link to="/acceptable-use" className="hover:text-primary transition-colors">
-              Acceptable Use
-            </Link>
-            <span className="text-border">|</span>
-            <span>© {new Date().getFullYear()}</span>
+          <div className="flex flex-col items-center gap-2 text-sm text-muted-foreground">
+            <div className="flex items-center justify-center gap-4">
+              <Link to="/become-therapist" className="hover:text-primary transition-colors">For Therapists</Link>
+              <Link to="/get-help" className="hover:text-primary transition-colors">Get Help</Link>
+              <Link to="/privacy-policy" className="hover:text-primary transition-colors">Privacy Policy</Link>
+            </div>
+            <div className="flex items-center justify-center gap-4">
+              <Link to="/terms" className="hover:text-primary transition-colors">Terms</Link>
+              <Link to="/contact" className="hover:text-primary transition-colors">Contact</Link>
+              <Link to="/dpa" className="hover:text-primary transition-colors">DPA</Link>
+            </div>
+            <div className="flex items-center justify-center gap-4">
+              <Link to="/safeguarding" className="hover:text-primary transition-colors">Safeguarding</Link>
+              <Link to="/acceptable-use" className="hover:text-primary transition-colors">Acceptable Use</Link>
+              <span>© {new Date().getFullYear()}</span>
+            </div>
           </div>
         </div>
       </div>
