@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ChevronRight, CheckCircle2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -8,66 +9,18 @@ import theralinkLogo from '@/assets/theralink-logo.webp';
 const TOUR_COUNT_KEY = 'theralink_tour_show_count';
 const MAX_SHOWS = 3;
 
-const STEPS = [
-  {
-    emoji: null,
-    useLogo: true,
-    title: 'Welcome to Theralink 👋',
-    body: "Your personal mental wellness companion. Let's take a quick tour so you know your way around.",
-    cta: "Let's go",
-    isLast: false,
-  },
-  {
-    emoji: '🏠',
-    useLogo: false,
-    title: 'Your Dashboard',
-    body: "Your home base. See your daily focus prompt, streak, and quick access to everything you need — all in one place.",
-    cta: 'Next',
-    isLast: false,
-  },
-  {
-    emoji: '✅',
-    useLogo: false,
-    title: 'Daily Check-in',
-    body: "Rate your mood and stress each day. Just a few taps. Over time, this builds patterns your therapist can see too.",
-    cta: 'Next',
-    isLast: false,
-  },
-  {
-    emoji: '🧰',
-    useLogo: false,
-    title: 'Between-session Support',
-    body: 'Journal, chat with Thera, run clinical assessments, and use evidence-based therapeutic tools — all between your therapy sessions.',
-    cta: 'Next',
-    isLast: false,
-  },
-  {
-    emoji: '📊',
-    useLogo: false,
-    title: 'Progress Insights',
-    body: 'Track your mood trends, emotional patterns, and consistency over time. A great thing to bring up in your next session.',
-    cta: 'Next',
-    isLast: false,
-  },
-  {
-    emoji: '💬',
-    useLogo: false,
-    title: 'Chat with Thera',
-    body: 'Your AI companion, available 24/7. Ask anything, explore your feelings, vent freely — Thera is here whenever you need it.',
-    cta: 'Next',
-    isLast: false,
-  },
-  {
-    emoji: '🎉',
-    useLogo: false,
-    title: "You're all set!",
-    body: "Explore at your own pace. We're here whenever you need us. Your therapist can also assign you exercises directly through the app.",
-    cta: 'Start exploring',
-    isLast: true,
-  },
+const STEP_KEYS = [
+  { emoji: null, useLogo: true, titleKey: 'tour.welcome', bodyKey: 'tour.welcomeBody', ctaKey: 'tour.letsGo', isLast: false },
+  { emoji: '🏠', useLogo: false, titleKey: 'tour.dashboard', bodyKey: 'tour.dashboardBody', ctaKey: 'tour.next', isLast: false },
+  { emoji: '✅', useLogo: false, titleKey: 'tour.checkIn', bodyKey: 'tour.checkInBody', ctaKey: 'tour.next', isLast: false },
+  { emoji: '🧰', useLogo: false, titleKey: 'tour.support', bodyKey: 'tour.supportBody', ctaKey: 'tour.next', isLast: false },
+  { emoji: '📊', useLogo: false, titleKey: 'tour.insights', bodyKey: 'tour.insightsBody', ctaKey: 'tour.next', isLast: false },
+  { emoji: '💬', useLogo: false, titleKey: 'tour.thera', bodyKey: 'tour.theraBody', ctaKey: 'tour.next', isLast: false },
+  { emoji: '🎉', useLogo: false, titleKey: 'tour.allSet', bodyKey: 'tour.allSetBody', ctaKey: 'tour.startExploring', isLast: true },
 ];
 
 export function AppTour() {
+  const { t } = useTranslation('dashboard');
   const [visible, setVisible] = useState(false);
   const [step, setStep] = useState(0);
 
@@ -81,31 +34,19 @@ export function AppTour() {
     return () => clearTimeout(timer);
   }, []);
 
-  const dismiss = () => {
-    setVisible(false);
-  };
-
+  const dismiss = () => setVisible(false);
   const next = () => {
-    if (step < STEPS.length - 1) {
-      setStep((s) => s + 1);
-    } else {
-      dismiss();
-    }
+    if (step < STEP_KEYS.length - 1) setStep((s) => s + 1);
+    else dismiss();
   };
 
-  const current = STEPS[step];
+  const current = STEP_KEYS[step];
 
   return (
     <AnimatePresence>
       {visible && (
         <>
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black/50 z-[60]"
-            onClick={dismiss}
-          />
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 bg-black/50 z-[60]" onClick={dismiss} />
           <motion.div
             initial={{ opacity: 0, scale: 0.93, y: 24 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -116,77 +57,33 @@ export function AppTour() {
             <div className="bg-card border border-border rounded-2xl shadow-2xl w-full max-w-sm pointer-events-auto overflow-hidden">
               <div className="flex items-center justify-between px-5 pt-5 pb-0">
                 <div className="flex gap-1.5">
-                  {STEPS.map((_, i) => (
-                    <div
-                      key={i}
-                      className={cn(
-                        'h-1.5 rounded-full transition-all duration-300',
-                        i === step
-                          ? 'w-6 bg-primary'
-                          : i < step
-                          ? 'w-3 bg-primary/40'
-                          : 'w-3 bg-muted'
-                      )}
-                    />
+                  {STEP_KEYS.map((_, i) => (
+                    <div key={i} className={cn('h-1.5 rounded-full transition-all duration-300', i === step ? 'w-6 bg-primary' : i < step ? 'w-3 bg-primary/40' : 'w-3 bg-muted')} />
                   ))}
                 </div>
-                <button
-                  onClick={dismiss}
-                  className="text-muted-foreground hover:text-foreground transition-colors p-1 rounded-md"
-                  aria-label="Close tour"
-                >
+                <button onClick={dismiss} className="text-muted-foreground hover:text-foreground transition-colors p-1 rounded-md" aria-label={t('tour.closeTour')}>
                   <X className="w-4 h-4" />
                 </button>
               </div>
               <div className="p-6 space-y-5">
                 <AnimatePresence mode="wait">
-                  <motion.div
-                    key={step}
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -20 }}
-                    transition={{ duration: 0.18 }}
-                    className="space-y-4"
-                  >
+                  <motion.div key={step} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.18 }} className="space-y-4">
                     <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto">
-                      {current.useLogo ? (
-                        <img
-                          src={theralinkLogo}
-                          alt="Theralink"
-                          className="w-10 h-10 object-contain"
-                        />
-                      ) : (
-                        <span className="text-3xl leading-none">{current.emoji}</span>
-                      )}
+                      {current.useLogo ? <img src={theralinkLogo} alt="Theralink" className="w-10 h-10 object-contain" /> : <span className="text-3xl leading-none">{current.emoji}</span>}
                     </div>
                     <div className="text-center space-y-2">
-                      <h2 className="text-lg font-bold text-foreground leading-snug">
-                        {current.title}
-                      </h2>
-                      <p className="text-sm text-muted-foreground leading-relaxed">
-                        {current.body}
-                      </p>
+                      <h2 className="text-lg font-bold text-foreground leading-snug">{t(current.titleKey)}</h2>
+                      <p className="text-sm text-muted-foreground leading-relaxed">{t(current.bodyKey)}</p>
                     </div>
                   </motion.div>
                 </AnimatePresence>
-                <Button
-                  className="w-full gap-2"
-                  variant={current.isLast ? 'hero' : 'default'}
-                  onClick={next}
-                >
-                  {current.cta}
-                  {current.isLast ? (
-                    <CheckCircle2 className="w-4 h-4" />
-                  ) : (
-                    <ChevronRight className="w-4 h-4" />
-                  )}
+                <Button className="w-full gap-2" variant={current.isLast ? 'hero' : 'default'} onClick={next}>
+                  {t(current.ctaKey)}
+                  {current.isLast ? <CheckCircle2 className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
                 </Button>
-                {step < STEPS.length - 1 && (
-                  <button
-                    onClick={dismiss}
-                    className="w-full text-xs text-muted-foreground hover:text-foreground transition-colors py-1"
-                  >
-                    Skip tour
+                {step < STEP_KEYS.length - 1 && (
+                  <button onClick={dismiss} className="w-full text-xs text-muted-foreground hover:text-foreground transition-colors py-1">
+                    {t('tour.skipTour')}
                   </button>
                 )}
               </div>
