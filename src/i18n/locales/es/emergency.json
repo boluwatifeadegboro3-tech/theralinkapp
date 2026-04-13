@@ -1,0 +1,57 @@
+{
+  "containment": {
+    "messages": [
+      "Te tengo.",
+      "Vamos a calmar esto juntos.",
+      "Estás a salvo aquí."
+    ]
+  },
+  "feelings": {
+    "racing-thoughts": "Mis pensamientos no paran",
+    "emotionally-overwhelmed": "Me siento abrumado/a emocionalmente",
+    "panicky-body": "Siento pánico en mi cuerpo",
+    "numb-detached": "Me siento entumecido/a o desconectado/a",
+    "everything-wrong": "No estoy seguro/a, todo se siente mal"
+  },
+  "matched": {
+    "racing-thoughts": {
+      "title": "Vamos a calmar tus pensamientos.",
+      "regulation": "Ahora mismo, solo nota dónde estás. Siente tus manos. El aire a tu alrededor. Tus pensamientos van rápido, pero no tienes que seguirlos."
+    },
+    "emotionally-overwhelmed": {
+      "title": "Está bien sentir tanto.",
+      "regulation": "No tienes que entenderlo todo ahora mismo. Solo tienes que dejar que esté aquí. Respira. Esta ola crecerá y pasará."
+    },
+    "panicky-body": {
+      "title": "Tu cuerpo está hablando fuerte.",
+      "regulation": "Apoya tus pies en el suelo. Empuja hacia abajo. Siente la presión. Ahora, una larga exhalación. Hazle saber a tu cuerpo que estás a salvo.",
+      "cue": "Exhala lentamente ahora..."
+    },
+    "numb-detached": {
+      "title": "Todavía estás aquí.",
+      "regulation": "Toca algo cerca de ti. Nota la textura. La temperatura. Estás volviendo. Despacio. No hay prisa."
+    },
+    "everything-wrong": {
+      "title": "Está bien.",
+      "regulation": "Cuando todo se siente mal, empieza aquí: una respiración profunda, una respiración lenta. Es suficiente por este momento.",
+      "cue": "Respira conmigo..."
+    }
+  },
+  "orientation": {
+    "title": "¿Qué está pasando ahora?",
+    "subtitle": "No tienes que explicar todo. Solo elige lo que se sienta más cercano."
+  },
+  "deceleration": {
+    "breatheIn": "Inhala...",
+    "holdBreath": "Sostén...",
+    "breatheOut": "Suelta...",
+    "instruction": "Sigue la respiración. Nada más importa ahora mismo."
+  },
+  "stabilization": {
+    "title": "Lo lograste.",
+    "message": "Eso requirió coraje. Lo que sea que estuvieras sintiendo era real, y te quedaste con ello.",
+    "talkToThera": "Habla con Thera",
+    "returnToDashboard": "Volver al Panel",
+    "practiceSkill": "Practica una Habilidad"
+  }
+}

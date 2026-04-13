@@ -1,0 +1,57 @@
+{
+  "containment": {
+    "messages": [
+      "Je vous tiens.",
+      "Ralentissons cela ensemble.",
+      "Vous êtes en sécurité ici."
+    ]
+  },
+  "feelings": {
+    "racing-thoughts": "Mes pensées ne s'arrêtent pas",
+    "emotionally-overwhelmed": "Je me sens submergé émotionnellement",
+    "panicky-body": "Je me sens paniqué dans mon corps",
+    "numb-detached": "Je me sens engourdi ou détaché",
+    "everything-wrong": "Je ne suis pas sûr - tout semble faux"
+  },
+  "matched": {
+    "racing-thoughts": {
+      "title": "Ralentissons vos pensées.",
+      "regulation": "Pour l'instant, remarquez simplement où vous êtes. Sentez vos mains. L'air autour de vous. Vos pensées vont vite, mais vous n'êtes pas obligé de les suivre."
+    },
+    "emotionally-overwhelmed": {
+      "title": "C'est normal de ressentir autant.",
+      "regulation": "Vous n'avez pas à tout comprendre tout de suite. Il vous suffit de le laisser être là. Respirez. Cette vague va se calmer et passer."
+    },
+    "panicky-body": {
+      "title": "Votre corps parle fort.",
+      "regulation": "Posez vos pieds par terre. Poussez. Sentez la pression. Maintenant, une longue expiration. Dites à votre corps que vous êtes en sécurité.",
+      "cue": "Expirez lentement maintenant..."
+    },
+    "numb-detached": {
+      "title": "Vous êtes toujours là.",
+      "regulation": "Touchez quelque chose près de vous. Remarquez la texture. La température. Vous revenez. Lentement. Il n'y a pas de précipitation."
+    },
+    "everything-wrong": {
+      "title": "C'est normal.",
+      "regulation": "Quand tout semble faux, commencez ici: une inspiration, une expiration. C'est suffisant pour ce moment.",
+      "cue": "Respirez avec moi..."
+    }
+  },
+  "orientation": {
+    "title": "Que se passe-t-il en ce moment?",
+    "subtitle": "Vous n'avez pas à tout expliquer. Choisissez simplement ce qui vous semble le plus proche."
+  },
+  "deceleration": {
+    "breatheIn": "Inspirez...",
+    "holdBreath": "Retenez...",
+    "breatheOut": "Laissez aller...",
+    "instruction": "Suivez la respiration. Rien d'autre n'a d'importance en ce moment."
+  },
+  "stabilization": {
+    "title": "Vous avez traversé cela.",
+    "message": "Cela a demandé du courage. Quoi que vous ressentiez était réel, et vous êtes resté avec.",
+    "talkToThera": "Parlez à Thera",
+    "returnToDashboard": "Retour à la page d'accueil",
+    "practiceSkill": "Pratiquer une compétence"
+  }
+}
