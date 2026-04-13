@@ -345,5 +345,20 @@
       "smellQ": "Cosa annusi?",
       "smellPlaceholder": "es., Pioggia fresca, fiori..."
     }
-  }
+  },
+  "moodGoal.hitTitle": "Hai raggiunto il tuo obiettivo! 🎉",
+  "moodGoal.keepGoal": "Mantieni obiettivo",
+  "moodGoal.progressTitle": "Il progresso non è sempre lineare",
+  "moodGoal.breathe": "Prenditi un momento per respirare",
+  "moodGoal.keepTrying": "Continua a provare",
+  "reflection.editTitle": "Modifica Riflessione",
+  "reflection.writeTitle": "Scrivi una Riflessione",
+  "reflection.cancel": "Annulla",
+  "reflection.save": "Salva",
+  "promo.unlockPremium": "Sblocca Premium",
+  "therapistBanner.title": "La tua Console Terapeuta è pronta",
+  "weekly.title": "Questa settimana a colpo d'occhio",
+  "insights.aiInsights": "Approfondimenti IA",
+  "feedback.sendFeedback": "Invia Feedback",
+  "feedback.thankYou": "Grazie!"
 }

@@ -345,5 +345,20 @@
       "smellQ": "무슨 냄새가 나나요?",
       "smellPlaceholder": "예: 신선한 비, 꽃..."
     }
-  }
+  },
+  "moodGoal.hitTitle": "기분 목표를 달성했습니다! 🎉",
+  "moodGoal.keepGoal": "목표 유지",
+  "moodGoal.progressTitle": "진보는 항상 직선적이지 않습니다",
+  "moodGoal.breathe": "잠시 호흡하세요",
+  "moodGoal.keepTrying": "계속 노력하기",
+  "reflection.editTitle": "성찰 수정",
+  "reflection.writeTitle": "성찰 작성",
+  "reflection.cancel": "취소",
+  "reflection.save": "저장",
+  "promo.unlockPremium": "프리미엄 잠금 해제",
+  "therapistBanner.title": "치료사 콘솔이 준비되었습니다",
+  "weekly.title": "이번 주 한눈에",
+  "insights.aiInsights": "AI 인사이트",
+  "feedback.sendFeedback": "피드백 보내기",
+  "feedback.thankYou": "감사합니다!"
 }

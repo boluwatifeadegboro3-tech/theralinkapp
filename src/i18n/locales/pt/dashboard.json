@@ -202,5 +202,32 @@
       "smellQ": "O que você cheira?",
       "smellPlaceholder": "ex., Chuva fresca, flores..."
     }
-  }
+  },
+  "moodGoal.hitTitle": "Você atingiu sua meta! 🎉",
+  "moodGoal.keepGoal": "Manter minha meta",
+  "moodGoal.progressTitle": "O progresso nem sempre é linear",
+  "moodGoal.breathe": "Reserve um momento para respirar",
+  "moodGoal.keepTrying": "Continuar tentando",
+  "moodGoal.removeGoal": "Remover meta por enquanto",
+  "reflection.editTitle": "Editar Reflexão",
+  "reflection.writeTitle": "Escrever uma Reflexão",
+  "reflection.cancel": "Cancelar",
+  "reflection.save": "Salvar",
+  "promo.unlockPremium": "Desbloquear Premium",
+  "promo.chatThera": "Conversar com Thera",
+  "promo.inviteFriend": "Convidar um Amigo",
+  "therapistBanner.title": "Seu Console de Terapeuta está pronto",
+  "therapistBanner.openConsole": "Abrir Console",
+  "weekly.title": "Esta semana em resumo",
+  "weekly.avgMood": "Humor méd.",
+  "weekly.avgStress": "Estresse méd.",
+  "weekly.bestDay": "Melhor dia",
+  "weekly.vsLastWeek": "vs semana passada",
+  "insights.aiInsights": "Insights de IA",
+  "insights.premiumFeature": "Recurso Premium",
+  "insights.upgrade": "Melhorar",
+  "feedback.sendFeedback": "Enviar Feedback",
+  "feedback.submitFeedback": "Enviar",
+  "feedback.thankYou": "Obrigado!",
+  "feedback.shareFeedback": "Compartilhe seu feedback"
 }
