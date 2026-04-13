@@ -15,6 +15,7 @@ import subscription from '../locales/ko/subscription.json';
 import achievements from '../locales/ko/achievements.json';
 import assessments from '../locales/ko/assessments.json';
 import emergency from '../locales/ko/emergency.json';
+import tools from '../locales/ko/tools.json';
 import support from '../locales/ko/support.json';
 
-export default { common, landing, auth, dashboard, settings, tracks, circles, skills, help, therapist, admin, moderator, enterprise, subscription, achievements, assessments, emergency, support };
+export default { common, landing, auth, dashboard, settings, tracks, circles, skills, help, therapist, admin, moderator, enterprise, subscription, achievements, assessments, emergency, support, tools };
