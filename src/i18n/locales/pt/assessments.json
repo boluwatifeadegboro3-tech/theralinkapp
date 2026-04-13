@@ -1,0 +1,54 @@
+{
+  "title": "Avaliações Clínicas",
+  "subtitle": "Rastreios de saúde mental baseados em evidências",
+  "backToDashboard": "Painel de controlo",
+  "types": {
+    "phq9": "Depressão PHQ-9",
+    "gad7": "Ansiedade GAD-7",
+    "burnout": "Avaliação de Burnout"
+  },
+  "start": "Iniciar Avaliação",
+  "continue": "Continuar Avaliação",
+  "retake": "Refazer Avaliação",
+  "lastTaken": "Última vez feita em {{date}}",
+  "questions": {
+    "instructions": "Nas últimas 2 semanas, com que frequência se sentiu incomodado(a) com o seguinte?",
+    "previous": "Anterior",
+    "next": "Próximo",
+    "submit": "Enviar",
+    "questionOf": "Pergunta {{current}} de {{total}}"
+  },
+  "options": {
+    "notAtAll": "De modo nenhum",
+    "severalDays": "Vários dias",
+    "moreThanHalf": "Mais da metade dos dias",
+    "nearlyEveryDay": "Quase todos os dias"
+  },
+  "results": {
+    "title": "Os Seus Resultados",
+    "score": "Pontuação",
+    "severity": "Nível de Gravidade",
+    "minimal": "Mínimo",
+    "mild": "Leve",
+    "moderate": "Moderado",
+    "moderatelySevere": "Moderadamente Grave",
+    "severe": "Grave",
+    "recommendations": "Recomendações",
+    "history": "Histórico de Avaliações",
+    "trends": "Tendência ao Longo do Tempo",
+    "improvement": "Melhoria",
+    "decline": "Declínio",
+    "noChange": "Sem Alterações"
+  },
+  "reminder": {
+    "title": "Lembrete de Avaliação",
+    "message": "Faz {{days}} dias desde a sua última avaliação",
+    "takeNow": "Fazer Agora",
+    "later": "Lembrar Mais Tarde",
+    "disable": "Desativar Lembretes"
+  },
+  "disclaimer": {
+    "title": "Aviso Importante",
+    "text": "Estas avaliações são apenas para fins de rastreio e não constituem um diagnóstico médico. Consulte um profissional de saúde para uma avaliação adequada."
+  }
+}

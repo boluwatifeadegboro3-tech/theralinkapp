@@ -1,0 +1,85 @@
+{
+  "header": {
+    "title": "エンタープライズポータル",
+    "backToDashboard": "ダッシュボード"
+  },
+  "tabs": {
+    "dashboard": "ダッシュボード",
+    "members": "メンバー",
+    "departments": "部署",
+    "invite": "招待",
+    "analytics": "分析",
+    "billing": "請求",
+    "settings": "設定"
+  },
+  "stats": {
+    "totalMembers": "合計メンバー数",
+    "activeThisWeek": "今週のアクティブユーザー",
+    "avgEngagement": "平均エンゲージメント",
+    "seatsUsed": "使用中のシート"
+  },
+  "dashboard": {
+    "title": "組織概要",
+    "welcome": "{{orgName}}へようこそ",
+    "quickStats": "クイック統計",
+    "recentActivity": "最近のアクティビティ"
+  },
+  "members": {
+    "title": "メンバー管理",
+    "search": "メンバーを検索...",
+    "viewProfile": "プロフィールを表示",
+    "remove": "メンバーを削除",
+    "changeDepartment": "部署を変更",
+    "lastActive": "最終アクティブ",
+    "joined": "参加日",
+    "department": "部署"
+  },
+  "departments": {
+    "title": "部署管理",
+    "create": "部署を作成",
+    "edit": "部署を編集",
+    "delete": "部署を削除",
+    "name": "部署名",
+    "description": "説明",
+    "members": "メンバー",
+    "noDepartments": "部署は作成されていません"
+  },
+  "invite": {
+    "title": "メンバーを招待",
+    "email": "メールで招待",
+    "code": "招待コード",
+    "generateCode": "コードを生成",
+    "copyCode": "コードをコピー",
+    "codeCopied": "コードをコピーしました！",
+    "send": "招待状を送信",
+    "seatsAvailable": "利用可能なシート数：{{count}}"
+  },
+  "analytics": {
+    "title": "組織分析",
+    "engagement": "エンゲージメント指標",
+    "usage": "プラットフォーム利用状況",
+    "trends": "トレンド",
+    "export": "レポートをエクスポート"
+  },
+  "billing": {
+    "title": "請求とサブスクリプション",
+    "currentPlan": "現在のプラン",
+    "seats": "シート",
+    "renewalDate": "更新日",
+    "managePayment": "支払い管理",
+    "addSeats": "シートを追加",
+    "viewInvoices": "請求書を表示"
+  },
+  "settings": {
+    "title": "組織設定",
+    "name": "組織名",
+    "logo": "組織ロゴ",
+    "type": "組織の種類",
+    "save": "変更を保存"
+  },
+  "license": {
+    "standard": "スタンダード",
+    "premium": "プレミアム",
+    "enterprise": "エンタープライズ"
+  }
+}

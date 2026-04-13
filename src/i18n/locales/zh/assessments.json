@@ -1,0 +1,54 @@
+{
+  "title": "临床评估",
+  "subtitle": "循证心理健康筛查",
+  "backToDashboard": "仪表盘",
+  "types": {
+    "phq9": "PHQ-9 抑郁症",
+    "gad7": "GAD-7 焦虑症",
+    "burnout": "职业倦怠评估"
+  },
+  "start": "开始评估",
+  "continue": "继续评估",
+  "retake": "重新评估",
+  "lastTaken": "上次测量于 {{date}}",
+  "questions": {
+    "instructions": "在过去的2周里，您多久会被以下事情困扰一次？",
+    "previous": "上一个",
+    "next": "下一个",
+    "submit": "提交",
+    "questionOf": "问题 {{current}} 共 {{total}}"
+  },
+  "options": {
+    "notAtAll": "完全没有",
+    "severalDays": "几天",
+    "moreThanHalf": "超过一半时间",
+    "nearlyEveryDay": "几乎每天"
+  },
+  "results": {
+    "title": "您的结果",
+    "score": "分数",
+    "severity": "严重程度",
+    "minimal": "轻微",
+    "mild": "轻度",
+    "moderate": "中度",
+    "moderatelySevere": "中度偏重",
+    "severe": "重度",
+    "recommendations": "建议",
+    "history": "评估历史",
+    "trends": "随时间变化趋势",
+    "improvement": "改善",
+    "decline": "恶化",
+    "noChange": "无变化"
+  },
+  "reminder": {
+    "title": "评估提醒",
+    "message": "距离您上次评估已有 {{days}} 天",
+    "takeNow": "立即评估",
+    "later": "稍后提醒我",
+    "disable": "禁用提醒"
+  },
+  "disclaimer": {
+    "title": "重要提示",
+    "text": "这些评估仅用于筛查目的，不构成医学诊断。请咨询医疗保健专业人员以获得正确评估。"
+  }
+}

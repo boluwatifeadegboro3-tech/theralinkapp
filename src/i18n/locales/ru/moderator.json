@@ -1,0 +1,65 @@
+{
+  "header": {
+    "title": "Панель модерации",
+    "backToDashboard": "Панель управления"
+  },
+  "tabs": {
+    "flags": "Флаги риска",
+    "circles": "Мои круги",
+    "strikes": "Нарушения",
+    "logs": "Журналы"
+  },
+  "stats": {
+    "openFlags": "Открытые флага",
+    "assignedCircles": "Назначенные круги",
+    "totalStrikes": "Всего нарушений",
+    "resolvedToday": "Решено сегодня"
+  },
+  "flags": {
+    "title": "Очередь флагов риска",
+    "noFlags": "Нет открытых флагов",
+    "priority": "Приоритет",
+    "high": "Высокий",
+    "medium": "Средний",
+    "low": "Низкий",
+    "review": "Просмотр",
+    "resolve": "Разрешить",
+    "escalate": "Передать администратору",
+    "user": "Пользователь",
+    "reason": "Причина",
+    "createdAt": "Помечено"
+  },
+  "circles": {
+    "title": "Назначенные круги",
+    "noCircles": "Нет назначенных кругов",
+    "nextSession": "Следующая сессия",
+    "members": "Участники",
+    "observe": "Наблюдать",
+    "notes": "Заметки о сессии"
+  },
+  "strikes": {
+    "title": "Нарушения пользователя",
+    "issueStrike": "Выдать нарушение",
+    "reason": "Причина",
+    "violationType": "Тип нарушения",
+    "user": "Пользователь",
+    "issuedBy": "Выдано",
+    "issuedAt": "Дата выдачи",
+    "noStrikes": "Нарушений не выдано"
+  },
+  "logs": {
+    "title": "Журналы модерации",
+    "noLogs": "Нет журналов",
+    "action": "Действие",
+    "moderator": "Модератор",
+    "timestamp": "Отметка времени",
+    "details": "Подробности"
+  },
+  "violations": {
+    "harassment": "Домогательства",
+    "spam": "Спам",
+    "inappropriateContent": "Неприемлемый контент",
+    "privacyViolation": "Нарушение конфиденциальности",
+    "other": "Другое"
+  }
+}

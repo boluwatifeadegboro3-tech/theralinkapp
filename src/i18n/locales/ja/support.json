@@ -1,0 +1,45 @@
+{
+  "header": {
+    "title": "Thera とチャット",
+    "backToDashboard": "ダッシュボード"
+  },
+  "chat": {
+    "placeholder": "Thera にメッセージを入力...",
+    "limitReachedPlaceholder": "一日の制限に達しました - 続行するにはアップグレードしてください",
+    "send": "送信",
+    "typing": "Thera が入力中...",
+    "newConversation": "新しい会話",
+    "conversations": "会話",
+    "noConversations": "まだ会話はありません",
+    "startChat": "会話を始める",
+    "welcomeTitle": "今日はどんなお手伝いができますか？"
+  },
+  "messages": {
+    "welcome": "こんにちは！私は Thera です。あなたのためにここにいます。今日の気分はどうですか？",
+    "error": "申し訳ありません、何かがうまくいきませんでした。もう一度お試しください。",
+    "limit": "1日のメッセージ制限に達しました。",
+    "limitReached": "1日の制限に達しました",
+    "upgradePrompt": "私との無制限の会話のためにプレミアムにアップグレードしてください。"
+  },
+  "suggestions": {
+    "title": "提案されたトピック",
+    "anxiety": "これから起こる状況について不安を感じています",
+    "moodPatterns": "自分の気分パターンを理解するのを手伝ってください",
+    "groundingTechniques": "グラウンディングテクニックにはどのようなものがありますか？",
+    "stressManagement": "ストレスをより効果的に管理するにはどうすればよいですか？",
+    "stress": "仕事でストレスを感じています",
+    "sleep": "よく眠れません",
+    "mood": "気分が落ち込んでいます",
+    "relationships": "人間関係に問題を抱えています"
+  },
+  "disclaimer": {
+    "title": "AIサポート免責事項",
+    "text": "Thera はサポート的な会話を提供しますが、専門的なメンタルヘルスケアの代わりにはなりません。危機的な状況にある場合は、メンタルヘルスの専門家または緊急サービスにご連絡ください。"
+  },
+  "feedback": {
+    "helpful": "これは役に立ちましたか？",
+    "yes": "はい",
+    "no": "いいえ",
+    "thankYou": "フィードバックありがとうございます"
+  }
+}

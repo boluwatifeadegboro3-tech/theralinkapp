@@ -1,0 +1,49 @@
+{
+  "title": "アチーブメント",
+  "subtitle": "進捗を記録してバッジを獲得しましょう",
+  "unlocked": "ロック解除済みです！",
+  "locked": "ロックされています",
+  "unlockedAt": "{{date}}にロック解除されました",
+  "progress": "{{current}}/{{total}}",
+  "modal": {
+    "title": "アチーブメントを解除しました！",
+    "congratulations": "おめでとうございます！",
+    "youEarned": "あなたは次の",
+    "badge": "バッジを獲得しました",
+    "continue": "続行"
+  },
+  "categories": {
+    "checkins": "チェックイン",
+    "tracks": "トラック",
+    "circles": "サークル",
+    "skills": "スキル",
+    "streaks": "連続記録",
+    "special": "スペシャル"
+  },
+  "badges": {
+    "first_checkin": "最初のチェックイン",
+    "checkin_streak_7": "週間ウォリアー",
+    "checkin_streak_30": "マンスリーマスター",
+    "morning_checkin": "早起きさん",
+    "evening_checkin": "夜型",
+    "first_track": "トラック初心者",
+    "track_complete": "トラック完走者",
+    "all_tracks": "トラックチャンピオン",
+    "first_circle": "サークル参加者",
+    "skill_master": "スキルマスター",
+    "first_skill": "最初の練習"
+  },
+  "descriptions": {
+    "first_checkin": "最初のデイリーチェックインを完了する",
+    "checkin_streak_7": "7日間連続でチェックインする",
+    "checkin_streak_30": "30日間連続でチェックインする",
+    "morning_checkin": "午前9時までにチェックインする",
+    "evening_checkin": "午後8時以降にチェックインする",
+    "first_track": "最初のガイド付きトラックを開始する",
+    "track_complete": "ガイド付きトラックを完了する",
+    "all_tracks": "すべてのガイド付きトラックを完了する",
+    "first_circle": "最初のピアサークルに参加する",
+    "skill_master": "10種類のスキルを練習する",
+    "first_skill": "最初のスキルを練習する"
+  }
+}

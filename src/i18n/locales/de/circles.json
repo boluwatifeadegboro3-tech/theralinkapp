@@ -1,0 +1,69 @@
+{
+  "header": {
+    "title": "Peer Support Circles",
+    "backToDashboard": "Dashboard"
+  },
+  "list": {
+    "myCircles": "Meine Circles",
+    "availableCircles": "Verfügbare Circles",
+    "noCircles": "Keine Circles verfügbar",
+    "joinWaitlist": "Auf die Warteliste setzen"
+  },
+  "card": {
+    "members": "{{count}} Mitglieder",
+    "maxSize": "Max. {{count}}",
+    "spotsLeft": "Noch {{count}} Plätze frei",
+    "full": "Voll",
+    "join": "Circle beitreten",
+    "leave": "Circle verlassen",
+    "joined": "Beigetreten",
+    "waitlisted": "Auf Warteliste",
+    "nextSession": "Nächste Sitzung",
+    "schedule": "Zeitplan"
+  },
+  "session": {
+    "notes": "Sitzungsnotizen",
+    "keyTakeaways": "Wichtige Erkenntnisse",
+    "actionItems": "Aufgaben",
+    "saveNotes": "Notizen speichern",
+    "noNotes": "Noch keine Notizen"
+  },
+  "agenda": {
+    "title": "Sitzungsagenda",
+    "objective": "Zielsetzung",
+    "steps": "Diskussionsschritte",
+    "exercise": "Geführte Übung"
+  },
+  "rules": {
+    "title": "Community-Richtlinien",
+    "respectful": "Seien Sie respektvoll und unterstützend",
+    "confidential": "Halten Sie Diskussionen vertraulich",
+    "noAdvice": "Teilen Sie Erfahrungen, keine Ratschläge",
+    "safeSpace": "Dies ist ein sicherer Raum"
+  },
+  "waitlist": {
+    "invited": "Sie sind eingeladen!",
+    "spotAvailable": "Ein Platz ist frei",
+    "acceptInvite": "Einladung annehmen",
+    "declineInvite": "Ablehnen",
+    "expiresIn": "Läuft in {{hours}} Stunden ab"
+  },
+  "topics": {
+    "anxiety": "Angst",
+    "depression": "Depression",
+    "burnout": "Burnout",
+    "relationships": "Beziehungen",
+    "self-worth": "Selbstwertgefühl",
+    "overthinking": "Grübeln",
+    "general": "Allgemeine Unterstützung"
+  },
+  "days": {
+    "sunday": "Sonntag",
+    "monday": "Montag",
+    "tuesday": "Dienstag",
+    "wednesday": "Mittwoch",
+    "thursday": "Donnerstag",
+    "friday": "Freitag",
+    "saturday": "Samstag"
+  }
+}

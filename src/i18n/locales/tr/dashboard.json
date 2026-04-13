@@ -1,0 +1,221 @@
+{
+  "featureInfo": {
+    "checkIn": "Nasıl hissettiğinizi kaydetmek için 30 saniye ayırın. Bu, zaman içindeki kalıpları izlemenize ve deneyiminizi kişiselleştirmenize yardımcı olur.",
+    "thera": "Yapay zeka arkadaşınızla istediğiniz zaman konuşun. Thera yargılamadan dinler ve ihtiyaç duyduğunuzda nazik rehberlik sunar.",
+    "tracks": "Akıl sağlığı uzmanları tarafından tasarlanmış yapılandırılmış öğrenme yolları. Kaygı, tükenmişlik veya ilişkiler gibi konuları kendi hızınızda çalışın.",
+    "circles": "Benzer zorluklarla karşılaşan diğer kişilerle denetimli grup oturumlarına katılın. Güvenli bir alanda deneyimlerinizi paylaşın ve birbirinizden öğrenin.",
+    "assessments": "Depresyon, anksiyete ve iyilik halini zaman içinde ölçmek için kanıta dayalı anketler (PHQ-9, GAD-7, WHO-5).",
+    "skillPractice": "Nefes teknikleri ve topraklama gibi kısa egzersizler. Uygulama, zihinsel sağlık araç kutunuzu oluşturur.",
+    "trends": "Ruh halinizin ve stresinizin zamanla nasıl değiştiğini görün. Desenler, refahınızı neyin etkilediğini anlamanıza yardımcı olur.",
+    "focusAreas": "Hedeflerinize ve check-in'lerinize göre ilerlemeniz ve önceliklendirilecek alanlar hakkında yapay zeka tarafından oluşturulan içgörüler.",
+    "dailyQuote": "Üzerinde çalıştığınız şeye göre kişiselleştirilmiş motivasyonel içerik.",
+    "favorites": "Favori olarak işaretlediğiniz becerilere, modüllere veya araçlara hızlı erişim.",
+    "upcomingSession": "Bir sonraki planlanmış akran çemberi oturumunuz. Grup desteği için canlı katılın.",
+    "weeklyProgress": "Haftanızın bir özeti: ruh hali ortalamaları, stres seviyeleri ve geçen haftaya göre tamamlanan modüller.",
+    "continueTrack": "Mevcut öğrenme yolunuzda kaldığınız yerden devam edin.",
+    "referral": "Referans kodunuzu arkadaşlarınızla paylaşın. İkiniz de ücretsiz premium günler kazanın.",
+    "therapistConnection": "Kişisel yardım yolculuğunuzun yanı sıra profesyonel rehberlik için lisanslı bir terapist ile bağlantı kurun.",
+    "therapistAssignments": "Seanslar arası pratik için terapistiniz tarafından atanan görevler ve egzersizler.",
+    "therapistChat": "Bağlı terapistinize güvenli mesajlar gönderin.",
+    "spiral": "Acil kriz destek aracı. 7 dakikadan kısa sürede nefes alma, düşünce kontrolü ve topraklama konusunda size rehberlik eder.",
+    "insights": "Check-in'lerinizden elde edilen, trendleri belirleyen ve odak alanları öneren yapay zeka tarafından oluşturulan kalıplar."
+  },
+  "greeting": {
+    "morning": "Günaydın",
+    "afternoon": "Tünaydın",
+    "evening": "İyi akşamlar",
+    "hello": "Merhaba"
+  },
+  "status": {
+    "checkedIn": "Bugün giriş yaptınız. İşte ilerlemeniz.",
+    "notCheckedIn": "Güne hızlı bir check-in ile başlayın."
+  },
+  "riskWarning": {
+    "title": "Sizi Önemsiyoruz",
+    "message": "Son yanıtlarınıza dayanarak, destek aldığınızdan emin olmak istiyoruz. Lütfen kaynaklarımıza bakın veya güvendiğiniz biriyle konuşun."
+  },
+  "checkIn": {
+    "title": "Günlük Kontrol",
+    "description": "Bugün nasıl hissediyorsun?",
+    "button": "Şimdi Kontrol Et",
+    "complete": "Kontrolü Tamamla",
+    "saving": "Kaydediliyor...",
+    "moodQuestion": "Ruh haliniz nasıl?",
+    "stressQuestion": "Ne kadar streslisiniz?",
+    "feelingsQuestion": "Hangi duygular mevcut?",
+    "feelingsOptional": "(isteğe bağlı)",
+    "reflectionPlaceholder": "Biraz düşünmek için zaman ayırın...",
+    "characters": "{{current}}/{{max}} karakter",
+    "privacyNotice": "Lütfen isim, adres veya kimlik bilgilerini dahil etmeyin.",
+    "alreadyCheckedIn": "Bugün zaten kontrol yaptınız",
+    "alreadyCheckedInDesc": "Kendinize zaman ayırdığınız için harika bir iş çıkardınız! Bir sonraki kontrolünüz için yarın tekrar gelin.",
+    "nextCheckIn": "Bir sonraki kontrol {{time}} içinde mevcut",
+    "checkInComplete": "Kontrol Tamamlandı!",
+    "checkInCompleteDesc": "Bugün yansıtmak için zaman ayırdığınız için harika bir iş çıkardınız. Tutarlılık, öz farkındalık oluşturur.",
+    "toastComplete": "Kontrol tamamlandı",
+    "toastCompleteDesc": "Bugün yansıtmak için zaman ayırdığınız için harika bir iş çıkardınız."
+  },
+  "prompts": {
+    "morning": "Güne başlarken nasıl hissediyorsun?",
+    "evening": "Gün genel olarak nasıldı?",
+    "default": "Şu an nasıl hissediyorsun?",
+    "sunday": "Yeni haftadan önce kurtulmak istediğin bir şey nedir?",
+    "monday": "Bu hafta başarmak istediğin küçük bir şey nedir?",
+    "tuesday": "Son zamanlarda aklını kurcalayan nedir?",
+    "wednesday": "Son zamanlarda sana huzur veren bir şey ne oldu?",
+    "thursday": "Hafta hakkında şimdiye kadar nasıl hissediyorsun?",
+    "friday": "Dört gözle beklediğin bir şey ne?",
+    "saturday": "Bu hafta kendine nasıl baktın?"
+  },
+  "mood": {
+    "veryLow": "Çok düşük",
+    "low": "Düşük",
+    "neutral": "Tarafsız",
+    "good": "İyi",
+    "great": "Harika"
+  },
+  "stress": {
+    "veryCalm": "Çok sakin",
+    "calm": "Sakin",
+    "neutral": "Tarafsız",
+    "stressed": "Stresli",
+    "veryStressed": "Çok stresli"
+  },
+  "feelings": {
+    "anxious": "Kaygılı",
+    "tired": "Yorgun",
+    "hopeful": "Umutlu",
+    "overwhelmed": "Bunaltıcı",
+    "grateful": "Minnettar",
+    "frustrated": "Hayal kırıklığına uğramış",
+    "calm": "Sakin",
+    "lonely": "Yalnız",
+    "sad": "Üzgün",
+    "focused": "Odaklanmış"
+  },
+  "quickActions": {
+    "title": "Şu anda neye ihtiyacın var?",
+    "anxious": "Kaygılıyım",
+    "anxiousDesc": "Topraklama ve sakinleştirme",
+    "stressed": "Stresliyim",
+    "stressedDesc": "Nefes sıfırlama",
+    "sad": "Üzgünüm",
+    "sadDesc": "Thera ile konuş",
+    "spiraling": "Spiraldeyim",
+    "spiralingDesc": "Acil destek",
+    "exploreAll": "Tüm özellikleri keşfet",
+    "dismiss": "İyiyim"
+  },
+  "walkthrough": {
+    "step1Title": "Bir Kontrol ile Başlayın",
+    "step1Desc": "Nasıl hissettiğinizi kaydetmek için 30 saniye ayırın. Bu, kalıpları izlemenize ve deneyiminizi kişiselleştirmenize yardımcı olur.",
+    "step2Title": "Her Zaman Destek Alın",
+    "step2Desc": "Hemen rehberlik için Thera ile sohbet edin veya hızlı bir sıfırlamaya ihtiyacınız olduğunda kütüphaneden bir beceri deneyin.",
+    "step3Title": "Yollarla Daha Derine İnin",
+    "step3Desc": "Kalıcı beceriler oluşturmak için rehberli bir yola başlayın. Her yol, kendi hızınızda yapabileceğiniz kısa, uzman tasarım modüllere sahiptir.",
+    "next": "İleri",
+    "getStarted": "Başla"
+  },
+  "suggestions": {
+    "title": "Nasıl hissettiğinize bağlı olarak",
+    "talkToThera": {
+      "title": "Thera ile konuş",
+      "description": "Bazen hissettiklerinizi yargılamadan dinleyen biriyle paylaşmak yardımcı olur.",
+      "whyHelps": "Duyguları ifade etmek onların yoğunluğunu azaltır.",
+      "action": "Bir sohbet başlat"
+    },
+    "breathing": {
+      "title": "Hızlı Nefes Egzersizi",
+      "description": "Stresiniz yükseldi. 60 saniyelik bir nefes sıfırlaması, sakin tepkinizi etkinleştirmeye yardımcı olabilir.",
+      "whyHelps": "Yavaş nefes alma, parasempatik sinir sisteminizi etkinleştirir.",
+      "action": "Şimdi Dene"
+    },
+    "bodyScan": {
+      "title": "Nazik Vücut Taraması",
+      "description": "Ruh hali düşük olduğunda, vücudunuzla yeniden bağlantı kurmak yardımcı olabilir. Bu 2 dakikadan az sürer.",
+      "whyHelps": "Vücut farkındalığı tekrarlayan düşünce döngülerini keser.",
+      "action": "Taramayı Başlat"
+    },
+    "grounding": {
+      "title": "5-4-3-2-1 Topraklama",
+      "description": "Zihniniz meşgul görünüyor. Bu duyusal egzersiz, endişeli düşünce kalıplarını keser.",
+      "whyHelps": "Duyularınızı devreye sokmak, odağı endişeden uzaklaştırır.",
+      "action": "Kendini Toprakla"
+    },
+    "thoughtReset": {
+      "title": "Düşünce Sıfırlama",
+      "description": "Düşünceler spiral oluşturduğunda, yapılandırılmış bir nefes egzersizi zihinsel alan yaratmaya yardımcı olabilir.",
+      "whyHelps": "Düşünceler arasında alan yaratmak bunalımı azaltır.",
+      "action": "Sıfırla"
+    },
+    "peerCircle": {
+      "title": "Başkalarıyla Bağlantı Kurun",
+      "description": "Bunu yalnız yaşamak zorunda değilsiniz. Anlayan diğerleriyle denetimli bir gruba katılın.",
+      "whyHelps": "Sosyal bağlantı, yalnızlığa karşı güçlü bir tampon görevi görür.",
+      "action": "Çevreleri Görüntüle"
+    },
+    "guidedTrack": {
+      "title": "Rehberli Bir Yol Başlat",
+      "description": "Yapılandırılmış, uzman tasarım modüllerle kendi hızınızda kalıcı beceriler oluşturun.",
+      "whyHelps": "Tutarlı uygulama zamanla duygusal dayanıklılık oluşturur.",
+      "action": "Yollara Göz At"
+    },
+    "exploreTracks": "Rehberli Yolları Keşfet",
+    "continueDashboard": "Kontrol Paneline Devam Et"
+  },
+  "supportModal": {
+    "title": "Zor zamanlar geçirdiğinizi fark ettik",
+    "description": "Yüksek stres ve düşük ruh hali, dikkat edilmesi gereken sinyallerdir. İşte size nasıl yardımcı olabileceğimiz:",
+    "talkToThera": "Thera ile konuş",
+    "talkToTheraDesc": "Hissettiklerinizi yargılamadan dinleyen biriyle paylaşın",
+    "exploreTracks": "Rehberli Yolları Keşfet",
+    "exploreTracksDesc": "Stres ve ruh halini yönetmek için pratik beceriler öğrenin",
+    "talkToSomeone": "Biriyle Konuş – Yardım Al",
+    "talkToSomeoneDesc": "İhtiyacınız olursa kriz desteği ile bağlantı kurun",
+    "continueDashboard": "Kontrol Paneline Devam Et"
+  },
+  "crisisModal": {
+    "title": "Yanınızdayız",
+    "description": "Paylaştığınız bazı şeylerin gerçekten zor göründüğünü fark ettik. Güvenliğiniz her şeyden önemlidir.",
+    "recommendation": "Şu anda size yardımcı olabilecek biriyle iletişime geçmenizi öneririz:",
+    "crisisResources": "Kriz Kaynakları",
+    "close": "Anlıyorum"
+  },
+  "continueTrack": {
+    "title": "Yolculuğunuza Devam Edin",
+    "progress": "%{{percent}} tamamlandı",
+    "nextModule": "Sonraki: {{title}}",
+    "button": "Devam Et"
+  },
+  "aiSupport": {
+    "title": "Thera ile sohbet et",
+    "description": "İstediğiniz zaman kişiselleştirilmiş rehberlik alın",
+    "button": "Şimdi Sohbet Et"
+  },
+  "weeklyProgress": {
+    "title": "Haftalık İlerleme",
+    "checkIns": "Kontroller",
+    "modules": "Modüller",
+    "skills": "Beceriler"
+  },
+  "trends": {
+    "title": "Trendleriniz",
+    "mood": "Ruh Hali",
+    "stress": "Stres",
+    "noData": "Trendlerinizi görmek için kontrol tamamlama"
+  },
+  "tracks": {
+    "title": "Rehberli Yollar",
+    "viewAll": "Tümünü Görüntüle",
+    "recommended": "Size özel önerilenler"
+  },
+  "circles": {
+    "title": "Akran Çevreleri",
+    "description": "Destekleyici topluluklarla bağlantı kurun",
+    "viewAll": "Çevreleri Görüntüle"
+  },
+  "achievements": {
+    "title": "Başarılarınız",
+    "viewAll": "Tümünü Görüntüle"
+  }
+}

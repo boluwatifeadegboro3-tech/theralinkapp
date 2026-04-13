@@ -1,0 +1,80 @@
+{
+  "header": {
+    "title": "立即寻求帮助",
+    "backToDashboard": "仪表盘"
+  },
+  "emergency": {
+    "title": "紧急服务",
+    "description": "如遇危及生命的情况，请拨打当地紧急电话寻求即时帮助。",
+    "call": "呼叫",
+    "police": "警察",
+    "ambulance": "救护车",
+    "fire": "消防",
+    "crisis": "危机热线",
+    "international": "国际",
+    "usCanada": "美国和加拿大",
+    "uk": "英国",
+    "australia": "澳大利亚",
+    "worksInEU": "适用于欧盟及许多其他国家",
+    "policeFireMedical": "警察、消防、医疗",
+    "emergencyServices": "紧急服务",
+    "tapToCall": "点击号码拨打电话。如果您不确定要使用哪个，请尝试拨打112（在许多国家/地区适用）。"
+  },
+  "crisis": {
+    "title": "危机支持",
+    "subtitle": "如果您处于即时危险中，请致电紧急服务部门",
+    "hotlines": "危机热线",
+    "text": "短信支持",
+    "chat": "在线聊天",
+    "emergencyNotice": "如果您感到不安全、有自残念头或可能伤害他人，请立即联系当地紧急电话。THERALINK 无法提供紧急服务。"
+  },
+  "grounding": {
+    "title": "稳定情绪技巧",
+    "subtitle": "尝试这些简单的技巧，帮助您立即平静神经系统。",
+    "tip1": "缓慢呼吸：吸气4秒，呼气6秒（重复5次）。",
+    "tip2": "说出你看到的5样东西，感觉到的4样东西，听到的3样东西。",
+    "tip3": "如果可能，移动到更安全、更明亮的地方。",
+    "breathing": "盒式呼吸法",
+    "breathingDesc": "吸气4秒，屏气4秒，呼气4秒，屏气4秒",
+    "fiveSenses": "5-4-3-2-1 感官技巧",
+    "fiveSensesDesc": "注意你看到的5样东西，听到的4样东西，感觉到的3样东西，闻到的2样东西，尝到的1样东西",
+    "coldWater": "冷水",
+    "coldWaterDesc": "用冷水拍打脸部或手握冰块"
+  },
+  "resources": {
+    "title": "有用资源",
+    "articles": "文章",
+    "videos": "视频",
+    "apps": "推荐应用",
+    "inCountry": "{{country}}的资源",
+    "globalResources": "全球资源",
+    "byCountry": "按国家/地区划分的资源",
+    "visitWebsite": "访问网站",
+    "varyByCountry": "紧急服务因国家/地区而异。",
+    "noResourcesNotice": "如果您处于即时危险中，请联系当地紧急电话。我们尚未列出{{country}}的特定危机资源。",
+    "howToFind": "如何寻求当地帮助：",
+    "searchTip": "搜索“【您的国家】危机热线”或“心理健康热线”",
+    "hospitalTip": "联系当地医院或医疗服务机构获取紧急心理健康支持",
+    "generalEmergencyTip": "在许多国家/地区，通用紧急服务（如911、999或112）可以提供帮助",
+    "findHelpline": "查找热线 (findahelpline.com)"
+  },
+  "calm": {
+    "title": "立即平静",
+    "subtitle": "紧急调节工具",
+    "startExercise": "开始练习",
+    "breathe": "与我一起呼吸",
+    "youAreSafe": "你是安全的"
+  },
+  "professional": {
+    "title": "专业帮助",
+    "findTherapist": "寻找治疗师",
+    "talkToSomeone": "与某人交谈",
+    "scheduleSession": "安排会话"
+  },
+  "safety": {
+    "title": "安全计划",
+    "warningSigns": "警示迹象",
+    "copingStrategies": "应对策略",
+    "supportContacts": "支持联系人"
+  }
+}

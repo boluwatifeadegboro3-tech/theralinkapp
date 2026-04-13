@@ -1,0 +1,69 @@
+{
+  "header": {
+    "title": "पीयर सपोर्ट सर्कल",
+    "backToDashboard": "डैशबोर्ड"
+  },
+  "list": {
+    "myCircles": "मेरे सर्कल",
+    "availableCircles": "उपलब्ध सर्कल",
+    "noCircles": "कोई सर्कल उपलब्ध नहीं हैं",
+    "joinWaitlist": "प्रतीक्षा सूची में शामिल हों"
+  },
+  "card": {
+    "members": "{{count}} सदस्य",
+    "maxSize": "अधिकतम {{count}}",
+    "spotsLeft": "{{count}} स्थान शेष",
+    "full": "पूर्ण",
+    "join": "सर्कल में शामिल हों",
+    "leave": "सर्कल छोड़ें",
+    "joined": "शामिल हो गए",
+    "waitlisted": "प्रतीक्षा सूची में",
+    "nextSession": "अगला सत्र",
+    "schedule": "अनुसूची"
+  },
+  "session": {
+    "notes": "सत्र के नोट्स",
+    "keyTakeaways": "मुख्य बिंदु",
+    "actionItems": "कार्य बिंदु",
+    "saveNotes": "नोट्स सहेजें",
+    "noNotes": "अभी कोई नोट्स नहीं"
+  },
+  "agenda": {
+    "title": "सत्र कार्यसूची",
+    "objective": "उद्देश्य",
+    "steps": "चर्चा के चरण",
+    "exercise": "निर्देशित अभ्यास"
+  },
+  "rules": {
+    "title": "सामुदायिक दिशानिर्देश",
+    "respectful": "सम्मानजनक और सहायक बनें",
+    "confidential": "चर्चाओं को गोपनीय रखें",
+    "noAdvice": "अनुभव साझा करें, सलाह नहीं",
+    "safeSpace": "यह एक सुरक्षित स्थान है"
+  },
+  "waitlist": {
+    "invited": "आपको आमंत्रित किया गया है!",
+    "spotAvailable": "एक स्थान उपलब्ध है",
+    "acceptInvite": "आमंत्रण स्वीकार करें",
+    "declineInvite": "अस्वीकार करें",
+    "expiresIn": "{{hours}} घंटों में समाप्त होगा"
+  },
+  "topics": {
+    "anxiety": "चिंता",
+    "depression": "अवसाद",
+    "burnout": "थकावट",
+    "relationships": "रिश्ते",
+    "self-worth": "आत्म-मूल्य",
+    "overthinking": "अधिक सोचना",
+    "general": "सामान्य सहायता"
+  },
+  "days": {
+    "sunday": "रविवार",
+    "monday": "सोमवार",
+    "tuesday": "मंगलवार",
+    "wednesday": "बुधवार",
+    "thursday": "गुरुवार",
+    "friday": "शुक्रवार",
+    "saturday": "शनिवार"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "title": "Klinische Beurteilungen",
+  "subtitle": "Evidenzbasierte Screenings zur psychischen Gesundheit",
+  "backToDashboard": "Dashboard",
+  "types": {
+    "phq9": "PHQ-9 Depression",
+    "gad7": "GAD-7 Angst",
+    "burnout": "Burnout-Bewertung"
+  },
+  "start": "Bewertung starten",
+  "continue": "Bewertung fortsetzen",
+  "retake": "Bewertung wiederholen",
+  "lastTaken": "Zuletzt durchgeführt am {{date}}",
+  "questions": {
+    "instructions": "Wie oft wurden Sie in den letzten 2 Wochen durch die folgenden Punkte beeinträchtigt?",
+    "previous": "Zurück",
+    "next": "Weiter",
+    "submit": "Senden",
+    "questionOf": "Frage {{current}} von {{total}}"
+  },
+  "options": {
+    "notAtAll": "Überhaupt nicht",
+    "severalDays": "Einzelne Tage",
+    "moreThanHalf": "Mehr als die Hälfte der Tage",
+    "nearlyEveryDay": "Fast jeden Tag"
+  },
+  "results": {
+    "title": "Ihre Ergebnisse",
+    "score": "Punktzahl",
+    "severity": "Schweregrad",
+    "minimal": "Minimal",
+    "mild": "Leicht",
+    "moderate": "Mittel",
+    "moderatelySevere": "Mittelstark bis schwer",
+    "severe": "Schwer",
+    "recommendations": "Empfehlungen",
+    "history": "Bewertungsverlauf",
+    "trends": "Trend im Zeitverlauf",
+    "improvement": "Verbesserung",
+    "decline": "Rückgang",
+    "noChange": "Keine Veränderung"
+  },
+  "reminder": {
+    "title": "Bewertungserinnerung",
+    "message": "Es sind {{days}} Tage seit Ihrer letzten Bewertung vergangen",
+    "takeNow": "Jetzt durchführen",
+    "later": "Später erinnern",
+    "disable": "Erinnerungen deaktivieren"
+  },
+  "disclaimer": {
+    "title": "Wichtiger Hinweis",
+    "text": "Diese Bewertungen dienen ausschließlich Screening-Zwecken und stellen keine medizinische Diagnose dar. Bitte konsultieren Sie einen Arzt für eine angemessene Beurteilung."
+  }
+}

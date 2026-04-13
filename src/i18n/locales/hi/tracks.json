@@ -1,0 +1,67 @@
+{
+  "header": {
+    "title": "निर्देशित ट्रैक",
+    "backToDashboard": "डैशबोर्ड"
+  },
+  "list": {
+    "recommended": "आपके लिए अनुशंसित",
+    "allTracks": "सभी ट्रैक",
+    "progress": "{{percent}}% पूरा हुआ",
+    "modules": "{{count}} मॉड्यूल",
+    "estimatedTime": "{{minutes}} मिनट"
+  },
+  "module": {
+    "complete": "मॉड्यूल पूरा करें",
+    "markComplete": "पूरा के रूप में चिह्नित करें",
+    "next": "अगला मॉड्यूल",
+    "previous": "पिछला",
+    "practice": "अभी अभ्यास करें",
+    "exercise": "अभ्यास",
+    "content": "सामग्री",
+    "bookmark": "बुकमार्क करें",
+    "bookmarked": "बुकमार्क किया गया",
+    "silentMode": "साइलेंट मोड",
+    "lowEnergy": "कम ऊर्जा विकल्प",
+    "minimumAction": "न्यूनतम व्यवहार्य कार्रवाई"
+  },
+  "premium": {
+    "locked": "प्रीमियम सामग्री",
+    "upgrade": "एक्सेस करने के लिए अपग्रेड करें",
+    "unlockAll": "सभी ट्रैक अनलॉक करें"
+  },
+  "completion": {
+    "congratulations": "बधाई हो!",
+    "trackComplete": "आपने यह ट्रैक पूरा कर लिया है",
+    "nextSteps": "आगे क्या?",
+    "exploreMore": "अधिक ट्रैक एक्सप्लोर करें",
+    "returnToDashboard": "डैशबोर्ड पर लौटें"
+  },
+  "intro": {
+    "startTrack": "ट्रैक शुरू करें",
+    "continueTrack": "ट्रैक जारी रखें",
+    "about": "इस ट्रैक के बारे में",
+    "whatYouWillLearn": "आप क्या सीखेंगे",
+    "duration": "अवधि",
+    "difficulty": "कठिनाई"
+  },
+  "feedback": {
+    "howWasIt": "यह मॉड्यूल कैसा था?",
+    "helpful": "सहायक",
+    "notHelpful": "सहायक नहीं",
+    "neutral": "तटस्थ",
+    "thankYou": "आपकी प्रतिक्रिया के लिए धन्यवाद!"
+  },
+  "pacing": {
+    "adaptive": "अनुकूलनीय गति",
+    "adjustedForYou": "आपकी ऊर्जा स्तर के आधार पर समायोजित",
+    "capacity": "वर्तमान क्षमता"
+  },
+  "names": {
+    "managing-anxiety": "चिंता का प्रबंधन",
+    "overcoming-depression": "अवसाद पर काबू पाना",
+    "building-self-worth": "आत्म-मूल्य का निर्माण",
+    "healing-relationships": "संबंधों को ठीक करना",
+    "beating-burnout": "बर्नआउट को हराना",
+    "stopping-overthinking": "अति-सोचना बंद करना"
+  }
+}

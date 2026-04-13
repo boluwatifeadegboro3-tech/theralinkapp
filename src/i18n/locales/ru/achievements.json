@@ -1,0 +1,49 @@
+{
+  "title": "Достижения",
+  "subtitle": "Отслеживайте свой прогресс и зарабатывайте значки",
+  "unlocked": "Разблокировано!",
+  "locked": "Заблокировано",
+  "unlockedAt": "Разблокировано {{date}}",
+  "progress": "{{current}}/{{total}}",
+  "modal": {
+    "title": "Достижение разблокировано!",
+    "congratulations": "Поздравляем!",
+    "youEarned": "Вы получили",
+    "badge": "значок",
+    "continue": "Продолжить"
+  },
+  "categories": {
+    "checkins": "Отметки",
+    "tracks": "Сессии",
+    "circles": "Круги",
+    "skills": "Навыки",
+    "streaks": "Серии",
+    "special": "Особое"
+  },
+  "badges": {
+    "first_checkin": "Первая отметка",
+    "checkin_streak_7": "Воин недели",
+    "checkin_streak_30": "Мастер месяца",
+    "morning_checkin": "Ранняя пташка",
+    "evening_checkin": "Ночная сова",
+    "first_track": "Начало сессии",
+    "track_complete": "Завершение сессии",
+    "all_tracks": "Чемпион сессий",
+    "first_circle": "Вступление в круг",
+    "skill_master": "Мастер навыков",
+    "first_skill": "Первая практика"
+  },
+  "descriptions": {
+    "first_checkin": "Выполните свою первую ежедневную отметку",
+    "checkin_streak_7": "Отмечайтесь 7 дней подряд",
+    "checkin_streak_30": "Отмечайтесь 30 дней подряд",
+    "morning_checkin": "Отмечайтесь до 9 утра",
+    "evening_checkin": "Отмечайтесь после 8 вечера",
+    "first_track": "Начните свою первую управляемую сессию",
+    "track_complete": "Завершите управляемую сессию",
+    "all_tracks": "Завершите все управляемые сессии",
+    "first_circle": "Присоединитесь к своему первому кругу коллег",
+    "skill_master": "Практикуйте 10 различных навыков",
+    "first_skill": "Практикуйте свой первый навык"
+  }
+}

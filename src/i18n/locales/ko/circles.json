@@ -1,0 +1,69 @@
+{
+  "header": {
+    "title": "동료 지원 서클",
+    "backToDashboard": "대시보드"
+  },
+  "list": {
+    "myCircles": "내 서클",
+    "availableCircles": "참여 가능한 서클",
+    "noCircles": "참여 가능한 서클이 없습니다",
+    "joinWaitlist": "대기자 명단에 등록"
+  },
+  "card": {
+    "members": "회원 {{count}}명",
+    "maxSize": "최대 {{count}}명",
+    "spotsLeft": "{{count}}석 남음",
+    "full": "정원 마감",
+    "join": "서클 참여",
+    "leave": "서클 나가기",
+    "joined": "참여 중",
+    "waitlisted": "대기자 명단에 등록됨",
+    "nextSession": "다음 세션",
+    "schedule": "일정"
+  },
+  "session": {
+    "notes": "세션 노트",
+    "keyTakeaways": "핵심 내용",
+    "actionItems": "실행 항목",
+    "saveNotes": "노트 저장",
+    "noNotes": "아직 작성된 노트가 없습니다"
+  },
+  "agenda": {
+    "title": "세션 안건",
+    "objective": "목표",
+    "steps": "토론 단계",
+    "exercise": "가이드 운동"
+  },
+  "rules": {
+    "title": "커뮤니티 가이드라인",
+    "respectful": "정중하고 지지적인 태도를 유지하세요",
+    "confidential": "토론 내용을 기밀로 유지하세요",
+    "noAdvice": "조언이 아닌 경험을 공유하세요",
+    "safeSpace": "이곳은 안전한 공간입니다"
+  },
+  "waitlist": {
+    "invited": "초대합니다!",
+    "spotAvailable": "자리가 생겼습니다",
+    "acceptInvite": "초대 수락",
+    "declineInvite": "거절",
+    "expiresIn": "{{hours}}시간 내 만료"
+  },
+  "topics": {
+    "anxiety": "불안",
+    "depression": "우울증",
+    "burnout": "번아웃",
+    "relationships": "인간 관계",
+    "self-worth": "자존감",
+    "overthinking": "과도한 생각",
+    "general": "일반 지원"
+  },
+  "days": {
+    "sunday": "일요일",
+    "monday": "월요일",
+    "tuesday": "화요일",
+    "wednesday": "수요일",
+    "thursday": "목요일",
+    "friday": "금요일",
+    "saturday": "토요일"
+  }
+}

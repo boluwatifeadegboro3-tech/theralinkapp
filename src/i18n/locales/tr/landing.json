@@ -1,0 +1,92 @@
+{
+  "hero": {
+    "tagline": "THERALINK",
+    "headline": "Modern ruh sağlığı hizmetleri için işletim sistemi",
+    "subheadline": "Yönetici iş yükünü azaltın, vaka sayınızı yönetin, seanslar arasında danışanlarınızı destekleyin ve pratiğinizi büyütün — hepsi tek bir platformda.",
+    "cta": "Theralink'i kullanmaya başlayın",
+    "loginCta": "Giriş yap",
+    "trustLine": "Terapist geri bildirimleriyle geliştirildi."
+  },
+  "problem": {
+    "title": "Terapi, seans bittiğinde durmaz.",
+    "subtitle": "Terapötik zorlukların çoğu seanslar arasında ortaya çıkar:",
+    "painPoints": {
+      "regulation": "Danışanlar duygusal düzenleme konusunda zorlanırlar",
+      "insights": "Önemli içgörüler seanslar arasında unutulur",
+      "homework": "Ev ödevleri her zaman yapılmaz",
+      "context": "Seanslar bağlam olmadan başlar",
+      "visibility": "Terapistler randevular arasında görünürlükten yoksundur"
+    },
+    "closing": "Theralink bu boşluğu kapatmaya yardımcı olur."
+  },
+  "solution": {
+    "title": "Gerçek terapötik çalışmayı desteklemek için tasarlandı",
+    "blocks": {
+      "emotional": {
+        "title": "Duygusal düzenleme desteği",
+        "description": "Danışanlar, seanslar arasındaki zor anları yönetmelerine yardımcı olacak yapılandırılmış araçlara erişir."
+      },
+      "insights": {
+        "title": "Terapist içgörü araçları",
+        "description": "Terapistler, ilerlemeyi daha iyi anlamak için katılım kalıplarını ve yansımaları görebilir."
+      },
+      "sessions": {
+        "title": "Daha iyi hazırlanmış seanslar",
+        "description": "Danışanlar daha bilinçli ve ilgili gelir, bu da daha derin terapötik çalışmaya olanak tanır."
+      }
+    }
+  },
+  "howItWorks": {
+    "title": "Terapistler Theralink'i nasıl kullanır",
+    "steps": {
+      "invite": {
+        "title": "Danışanları davet edin",
+        "description": "Terapistler, seanslar arası destekten faydalanabilecek uygun danışanları seçer."
+      },
+      "engage": {
+        "title": "Danışanlar seanslar arasında etkileşim kurar",
+        "description": "Danışanlar duygusal düzenleme araçlarını ve rehberli yansımaları kullanır."
+      },
+      "prepare": {
+        "title": "Daha etkili hazırlanın",
+        "description": "Terapistler seanslardan önce basit içgörüleri gözden geçirir."
+      }
+    }
+  },
+  "benefits": {
+    "title": "Klinik çalışmanızı desteklemek için tasarlandı",
+    "subtitle": "Theralink terapistlere şu konularda yardımcı olur:",
+    "items": [
+      "Seanslar arasında danışan katılımını artırma",
+      "Seanslar arasında duygusal düzenlemeyi destekleme",
+      "Seans telafi süresini azaltma",
+      "Terapi sürekliliğini güçlendirme",
+      "Seanslar dışında terapötik ilerlemeyi destekleme"
+    ]
+  },
+  "trust": {
+    "title": "Klinik sorumluluk göz önünde bulundurularak tasarlandı",
+    "items": [
+      "Danışanlar ne paylaştıklarını kontrol eder",
+      "Terapi seansı kaydı yapılmaz",
+      "Terapiye bir alternatif değildir",
+      "Gizlilik odaklı tasarım",
+      "GDPR farkındalıklı geliştirme"
+    ]
+  },
+  "socialProof": {
+    "title": "İlk terapist geri bildirimleri"
+  },
+  "finalCta": {
+    "title": "Seanslar arasında terapiyi daha etkili hale getirin.",
+    "subtitle": "Theralink, terapistlerin etkilerini terapi odasının ötesine taşımalarına yardımcı olmak için geliştirildi.",
+    "button": "Theralink ile başlayın",
+    "secondary": "Terapist araçlarını keşfedin",
+    "trustLine": "Gerçek değişimi destekleyen terapistler için."
+  },
+  "founder": {
+    "title": "Theralink'i neden yarattım",
+    "text": "Theralink'i, terapötik çalışmanın ne kadarının terapi odası dışında gerçekleştiğini gördükten sonra yarattım. Amacım basit: terapistlerin iş yüklerini artırmadan seanslar arasında danışanları desteklemelerine yardımcı olmak.",
+    "attribution": "Sam Tife, Kurucu"
+  }
+}

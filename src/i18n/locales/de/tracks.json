@@ -1,0 +1,67 @@
+{
+  "header": {
+    "title": "Geführte Tracks",
+    "backToDashboard": "Dashboard"
+  },
+  "list": {
+    "recommended": "Für Sie empfohlen",
+    "allTracks": "Alle Tracks",
+    "progress": "{{percent}}% abgeschlossen",
+    "modules": "{{count}} Module",
+    "estimatedTime": "{{minutes}} min"
+  },
+  "module": {
+    "complete": "Modul abschließen",
+    "markComplete": "Als abgeschlossen markieren",
+    "next": "Nächstes Modul",
+    "previous": "Zurück",
+    "practice": "Jetzt üben",
+    "exercise": "Übung",
+    "content": "Inhalt",
+    "bookmark": "Lesezeichen",
+    "bookmarked": "Als Lesezeichen gespeichert",
+    "silentMode": "Stiller Modus",
+    "lowEnergy": "Option bei wenig Energie",
+    "minimumAction": "Minimal effektive Aktion"
+  },
+  "premium": {
+    "locked": "Premium-Inhalte",
+    "upgrade": "Upgrade für Zugang",
+    "unlockAll": "Alle Tracks freischalten"
+  },
+  "completion": {
+    "congratulations": "Herzlichen Glückwunsch!",
+    "trackComplete": "Sie haben diesen Track abgeschlossen",
+    "nextSteps": "Was kommt als Nächstes?",
+    "exploreMore": "Weitere Tracks entdecken",
+    "returnToDashboard": "Zum Dashboard zurückkehren"
+  },
+  "intro": {
+    "startTrack": "Track starten",
+    "continueTrack": "Track fortsetzen",
+    "about": "Über diesen Track",
+    "whatYouWillLearn": "Was Sie lernen werden",
+    "duration": "Dauer",
+    "difficulty": "Schwierigkeit"
+  },
+  "feedback": {
+    "howWasIt": "Wie war dieses Modul?",
+    "helpful": "Hilfreich",
+    "notHelpful": "Nicht hilfreich",
+    "neutral": "Neutral",
+    "thankYou": "Vielen Dank für Ihr Feedback!"
+  },
+  "pacing": {
+    "adaptive": "Adaptives Tempo",
+    "adjustedForYou": "Angepasst an Ihr Energieniveau",
+    "capacity": "Aktuelle Kapazität"
+  },
+  "names": {
+    "managing-anxiety": "Angst bewältigen",
+    "overcoming-depression": "Depressionen überwinden",
+    "building-self-worth": "Selbstwertgefühl aufbauen",
+    "healing-relationships": "Beziehungen heilen",
+    "beating-burnout": "Burnout besiegen",
+    "stopping-overthinking": "Grübeln stoppen"
+  }
+}

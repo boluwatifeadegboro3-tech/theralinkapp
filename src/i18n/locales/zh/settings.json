@@ -1,0 +1,89 @@
+{
+  "title": "设置",
+  "save": "保存更改",
+  "saving": "正在保存...",
+  "saved": "更改已成功保存",
+  "profile": {
+    "title": "您的个人资料",
+    "description": "管理您的账户和偏好设置。",
+    "email": "电子邮件",
+    "nickname": "昵称",
+    "nicknamePlaceholder": "我们应该如何称呼您？",
+    "memberSince": "注册于 {{date}}",
+    "stats": {
+      "checkIns": "签到",
+      "modules": "模块",
+      "circles": "小组"
+    }
+  },
+  "subscription": {
+    "title": "订阅",
+    "description": "管理您的 Theralink 订阅"
+  },
+  "goals": {
+    "title": "目标设置",
+    "description": "更新您的重点关注领域和目标"
+  },
+  "location": {
+    "title": "位置和时区",
+    "country": "国家",
+    "timezone": "时区"
+  },
+  "notifications": {
+    "title": "通知",
+    "description": "管理您接收通知的方式和时间",
+    "checkInReminder": "每日签到提醒",
+    "checkInTime": "提醒时间",
+    "circleReminders": "小组会议提醒",
+    "weeklySummary": "每周进度总结",
+    "milestones": "成就通知"
+  },
+  "appearance": {
+    "title": "外观",
+    "description": "自定义 THERALINK 的显示方式",
+    "theme": "主题",
+    "themeLight": "浅色",
+    "themeDark": "深色",
+    "themeSystem": "系统",
+    "voice": "语音",
+    "voiceDescription": "为朗读内容选择一种语音"
+  },
+  "language": {
+    "title": "语言",
+    "description": "选择您的首选语言",
+    "current": "当前语言",
+    "select": "选择语言"
+  },
+  "circles": {
+    "title": "我的小组",
+    "description": "管理您的小组会员资格"
+  },
+  "privacy": {
+    "title": "隐私与数据",
+    "description": "控制您的数据和隐私设置"
+  },
+  "security": {
+    "title": "安全",
+    "description": "密码和账户安全",
+    "changePassword": "更改密码"
+  },
+  "moreFeatures": {
+    "title": "更多功能",
+    "description": "探索其他支持选项",
+    "findTherapist": "寻找治疗师",
+    "enterprisePortal": "企业门户"
+  },
+  "consoleAccess": {
+    "title": "控制台访问",
+    "description": "您在此平台拥有专业访问权限。",
+    "therapistPortal": "治疗师门户",
+    "moderatorConsole": "版主控制台",
+    "adminConsole": "管理员控制台"
+  },
+  "dangerZone": {
+    "title": "危险区域",
+    "description": "不可逆的账户操作",
+    "deleteAccount": "删除账户",
+    "deleteWarning": "此操作无法撤消。您的所有数据将被永久删除。"
+  }
+}

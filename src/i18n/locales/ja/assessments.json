@@ -1,0 +1,54 @@
+{
+  "title": "臨床アセスメント",
+  "subtitle": "科学的根拠に基づいたメンタルヘルススクリーニング",
+  "backToDashboard": "ダッシュボード",
+  "types": {
+    "phq9": "PHQ-9 うつ病",
+    "gad7": "GAD-7 不安",
+    "burnout": "燃え尽き症候群アセスメント"
+  },
+  "start": "アセスメントを開始",
+  "continue": "アセスメントを続ける",
+  "retake": "アセスメントを再受験",
+  "lastTaken": "最終受験日：{{date}}",
+  "questions": {
+    "instructions": "過去2週間で、以下のことでどれくらいの頻度で悩まされましたか？",
+    "previous": "前へ",
+    "next": "次へ",
+    "submit": "送信",
+    "questionOf": "{{current}}/{{total}} 問目"
+  },
+  "options": {
+    "notAtAll": "全くない",
+    "severalDays": "数日",
+    "moreThanHalf": "半分以上の日数",
+    "nearlyEveryDay": "ほとんど毎日"
+  },
+  "results": {
+    "title": "あなたの結果",
+    "score": "スコア",
+    "severity": "重症度レベル",
+    "minimal": "最小限",
+    "mild": "軽度",
+    "moderate": "中程度",
+    "moderatelySevere": "中等度から重度",
+    "severe": "重度",
+    "recommendations": "推奨事項",
+    "history": "アセスメント履歴",
+    "trends": "経時的な傾向",
+    "improvement": "改善",
+    "decline": "悪化",
+    "noChange": "変化なし"
+  },
+  "reminder": {
+    "title": "アセスメントリマインダー",
+    "message": "前回のアセスメントから{{days}}日経過しました",
+    "takeNow": "今すぐ受ける",
+    "later": "後でリマインドする",
+    "disable": "リマインダーを無効にする"
+  },
+  "disclaimer": {
+    "title": "重要なお知らせ",
+    "text": "これらのアセスメントはスクリーニングのみを目的としており、医学的診断を構成するものではありません。適切な評価については、医療専門家にご相談ください。"
+  }
+}

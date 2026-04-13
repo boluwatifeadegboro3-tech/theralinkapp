@@ -1,0 +1,82 @@
+{
+  "description": "{{count}}가지 치료 기술로 구성된 개인별 도구입니다. 각 기술은 스트레스를 관리하고 감정을 조절하며 회복력을 기르는 데 언제든지 사용할 수 있는 실용적인 연습입니다. 각 기술을 탭하여 자세히 알아보고 연습을 시작하세요.",
+  "header": {
+    "title": "내 기술 라이브러리",
+    "backToDashboard": "대시보드"
+  },
+  "search": {
+    "placeholder": "기술 이름, 카테고리 또는 도움이 필요한 내용을 기준으로 검색...",
+    "noResults": "검색 기준에 맞는 기술을 찾을 수 없습니다. 다른 키워드를 시도하거나 위에서 카테고리별로 찾아보세요.",
+    "clearSearch": "검색 지우기"
+  },
+  "list": {
+    "allSkills": "모든 기술",
+    "favorites": "즐겨찾기",
+    "practiced": "최근 연습함",
+    "recommended": "추천"
+  },
+  "card": {
+    "practice": "연습 시작하기",
+    "duration": "{{minutes}}분",
+    "practiced": "이것을 {{count}}번 연습했습니다",
+    "lastPracticed": "마지막 연습일: {{date}}",
+    "confidence": "자신감: {{level}}/5"
+  },
+  "practice": {
+    "start": "연습 시작",
+    "pause": "일시 중지",
+    "resume": "재개",
+    "complete": "완료",
+    "skip": "건너뛰기",
+    "instructions": "단계별 지침",
+    "listenAloud": "소리 듣기",
+    "stopAudio": "오디오 중지",
+    "beginPractice": "준비되었습니다 — 연습 시작",
+    "quickReference": "단계별 가이드 (따라하기)",
+    "donePracticing": "완료 — 연습 마치기",
+    "niceWork": "연습 완료 수고하셨습니다!",
+    "practicedFor": "이 기술에 {{time}}을 사용하셨습니다 — 모든 순간이 회복력을 기르는 데 중요합니다.",
+    "confidenceQuestion": "1에서 5까지의 척도에서 다음에 이 기술을 스스로 사용하는 것에 대해 얼마나 자신감을 느끼십니까?",
+    "reflectionsQuestion": "잠시 시간을 내어 성찰해보세요 — 이 연습 중에 무엇을 느끼셨습니까?",
+    "reflectionsPlaceholder": "예: 몸이 어떻게 느껴졌나요? 어떤 생각이 떠올랐나요? 놀라거나 어려운 점이 있었나요?",
+    "logPractice": "이 연습 저장 및 기록",
+    "introHint": "아래 지침을 읽어본 다음 준비가 되면 시작을 탭하세요. 서두르지 마세요 — 자신의 속도에 맞춰 진행하세요.",
+    "timerHint": "타이머는 추적용일 뿐입니다 — 필요한 만큼 시간을 가지세요. 언제든지 일시 중지할 수 있습니다."
+  },
+  "confidence": {
+    "title": "얼마나 자신감을 느끼십니까?",
+    "notConfident": "자신 없음",
+    "somewhat": "어느 정도",
+    "confident": "자신 있음",
+    "veryConfident": "매우 자신 있음"
+  },
+  "streak": {
+    "title": "연습 연속 기록",
+    "days": "{{count}}일",
+    "day": "일 연속",
+    "keepGoing": "잘하고 있습니다 — 연속 기록을 이어가세요!",
+    "startStreak": "오늘 기술을 연습하여 연속 기록을 시작하세요!"
+  },
+  "categories": {
+    "breathing": "호흡",
+    "grounding": "접지",
+    "mindfulness": "마음 챙김",
+    "relaxation": "이완",
+    "cognitive": "인지",
+    "emotional": "감정 조절",
+    "behavioral": "행동",
+    "social": "사회적",
+    "all": "모든 카테고리",
+    "description": "카테고리별로 기술을 필터링하여 현재 필요에 가장 적합한 것을 찾으세요."
+  },
+  "difficulty": {
+    "beginner": "초급",
+    "intermediate": "중급",
+    "advanced": "고급"
+  },
+  "daily": {
+    "title": "오늘의 추천 기술",
+    "basedOn": "최근 체크인 기반",
+    "tryThis": "이것 시도하기"
+  }
+}

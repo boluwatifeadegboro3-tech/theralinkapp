@@ -1,0 +1,82 @@
+{
+  "description": "{{count}}個の治療スキルの個人用ツールキット。各スキルは、ストレスを管理し、感情を調整し、回復力を構築するためにいつでも使用できる実用的な演習です。詳細を確認し、練習を開始するには、いずれかのスキルをタップしてください。",
+  "header": {
+    "title": "スキルライブラリ",
+    "backToDashboard": "ダッシュボード"
+  },
+  "search": {
+    "placeholder": "スキル名、カテゴリ、または何を求めているかで検索...",
+    "noResults": "検索条件に一致するスキルが見つかりませんでした。別のキーワードを試すか、上記のカテゴリで絞り込んでください。",
+    "clearSearch": "検索をクリア"
+  },
+  "list": {
+    "allSkills": "すべてのスキル",
+    "favorites": "お気に入り",
+    "practiced": "最近練習したスキル",
+    "recommended": "おすすめ"
+  },
+  "card": {
+    "practice": "練習を開始",
+    "duration": "{{minutes}}分",
+    "practiced": "これを{{count}}回練習しました",
+    "lastPracticed": "最終練習日: {{date}}",
+    "confidence": "自信度: {{level}}/5"
+  },
+  "practice": {
+    "start": "練習を開始",
+    "pause": "一時停止",
+    "resume": "再開",
+    "complete": "完了",
+    "skip": "スキップ",
+    "instructions": "ステップバイステップの手順",
+    "listenAloud": "読み上げ",
+    "stopAudio": "音声停止",
+    "beginPractice": "準備OK — 練習開始",
+    "quickReference": "ステップバイステップガイド（一緒に進めることができます）",
+    "donePracticing": "終了 — 練習を完了",
+    "niceWork": "練習完了お疲れ様でした！",
+    "practicedFor": "このスキルに{{time}}を費やしました — 瞬間ごとに回復力を築いています。",
+    "confidenceQuestion": "次回、このスキルを自分で使う自信は1から5のスケールでどのくらいありますか？",
+    "reflectionsQuestion": "少し時間を取って振り返ってみましょう — この練習中に何に気づきましたか？",
+    "reflectionsPlaceholder": "例: 体はどのように感じましたか？何か思考が浮かびましたか？驚いたことや挑戦的なことはありましたか？",
+    "logPractice": "この練習を保存して記録する",
+    "introHint": "以下の手順を読み、準備ができたら開始をタップしてください。急ぐ必要はありません — 自分のペースで進めてください。",
+    "timerHint": "タイマーは追跡用です — 必要なだけ時間をかけてください。いつでも一時停止できます。"
+  },
+  "confidence": {
+    "title": "どのくらい自信がありますか？",
+    "notConfident": "自信がない",
+    "somewhat": "やや自信がある",
+    "confident": "自信がある",
+    "veryConfident": "非常に自信がある"
+  },
+  "streak": {
+    "title": "練習ストリーク",
+    "days": "{{count}}日間",
+    "day": "日連続",
+    "keepGoing": "順調です — ストリークを続けましょう！",
+    "startStreak": "今日、スキルを練習してストリークを開始しましょう！"
+  },
+  "categories": {
+    "breathing": "呼吸法",
+    "grounding": "グラウンディング",
+    "mindfulness": "マインドフルネス",
+    "relaxation": "リラクセーション",
+    "cognitive": "認知",
+    "emotional": "感情調整",
+    "behavioral": "行動",
+    "social": "ソーシャル",
+    "all": "すべてのカテゴリ",
+    "description": "カテゴリ別にスキルをフィルターして、現在のニーズに最適なものを見つけましょう"
+  },
+  "difficulty": {
+    "beginner": "初心者",
+    "intermediate": "中級者",
+    "advanced": "上級者"
+  },
+  "daily": {
+    "title": "今日の提案スキル",
+    "basedOn": "最近のチェックインに基づいています",
+    "tryThis": "これを試す"
+  }
+}

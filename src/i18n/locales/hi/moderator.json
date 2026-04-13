@@ -1,0 +1,65 @@
+{
+  "header": {
+    "title": "मॉडरेशन डैशबोर्ड",
+    "backToDashboard": "डैशबोर्ड"
+  },
+  "tabs": {
+    "flags": "जोखिम फ़्लैग",
+    "circles": "मेरे मंडल",
+    "strikes": "स्ट्राइक",
+    "logs": "लॉग"
+  },
+  "stats": {
+    "openFlags": "खुले फ़्लैग",
+    "assignedCircles": "निर्धारित मंडल",
+    "totalStrikes": "कुल स्ट्राइक",
+    "resolvedToday": "आज हल किए गए"
+  },
+  "flags": {
+    "title": "जोखिम फ़्लैग कतार",
+    "noFlags": "कोई खुला फ़्लैग नहीं",
+    "priority": "प्राथमिकता",
+    "high": "उच्च",
+    "medium": "मध्यम",
+    "low": "कम",
+    "review": "समीक्षा करें",
+    "resolve": "हल करें",
+    "escalate": "प्रशासक को भेजें",
+    "user": "उपयोगकर्ता",
+    "reason": "कारण",
+    "createdAt": "इस तारीख़ को फ़्लैग किया गया"
+  },
+  "circles": {
+    "title": "निर्धारित मंडल",
+    "noCircles": "कोई निर्धारित मंडल नहीं",
+    "nextSession": "अगला सत्र",
+    "members": "सदस्य",
+    "observe": "अवलोकन करें",
+    "notes": "सत्र नोट्स"
+  },
+  "strikes": {
+    "title": "उपयोगकर्ता स्ट्राइक",
+    "issueStrike": "स्ट्राइक जारी करें",
+    "reason": "कारण",
+    "violationType": "उल्लंघन का प्रकार",
+    "user": "उपयोगकर्ता",
+    "issuedBy": "इनके द्वारा जारी किया गया",
+    "issuedAt": "इस तारीख़ को जारी किया गया",
+    "noStrikes": "कोई स्ट्राइक जारी नहीं की गई"
+  },
+  "logs": {
+    "title": "मॉडरेशन लॉग",
+    "noLogs": "कोई लॉग नहीं",
+    "action": "कार्य",
+    "moderator": "मॉडरेटर",
+    "timestamp": "टाइमस्टैम्प",
+    "details": "विवरण"
+  },
+  "violations": {
+    "harassment": "उत्पीड़न",
+    "spam": "स्पैम",
+    "inappropriateContent": "अनुपयुक्त सामग्री",
+    "privacyViolation": "गोपनीयता का उल्लंघन",
+    "other": "अन्य"
+  }
+}

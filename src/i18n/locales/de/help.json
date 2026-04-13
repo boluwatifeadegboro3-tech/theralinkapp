@@ -1,0 +1,80 @@
+{
+  "header": {
+    "title": "Jetzt Hilfe erhalten",
+    "backToDashboard": "Dashboard"
+  },
+  "emergency": {
+    "title": "Notdienste",
+    "description": "Rufen Sie Ihre lokale Notrufnummer an, um sofortige Hilfe bei lebensbedrohlichen Situationen zu erhalten.",
+    "call": "Anrufen",
+    "police": "Polizei",
+    "ambulance": "Ambulanz",
+    "fire": "Feuerwehr",
+    "crisis": "Krisenhotline",
+    "international": "International",
+    "usCanada": "Vereinigte Staaten & Kanada",
+    "uk": "Vereinigtes Königreich",
+    "australia": "Australien",
+    "worksInEU": "Funktioniert in der EU, vielen anderen Ländern",
+    "policeFireMedical": "Polizei, Feuerwehr, Ärztliche Hilfe",
+    "emergencyServices": "Notdienste",
+    "tapToCall": "Tippen Sie auf eine Nummer, um anzurufen. Wenn Sie sich unsicher sind, welche Sie verwenden sollen, versuchen Sie 112 (funktioniert in vielen Ländern)."
+  },
+  "crisis": {
+    "title": "Krisenunterstützung",
+    "subtitle": "Wenn Sie in unmittelbarer Gefahr sind, rufen Sie die Notdienste an",
+    "hotlines": "Krisenhotlines",
+    "text": "Text-Unterstützung",
+    "chat": "Online-Chat",
+    "emergencyNotice": "Wenn Sie sich unsicher fühlen, über Selbstverletzung nachdenken oder jemand anderem Schaden zufügen könnten, kontaktieren Sie sofort Ihre lokale Notrufnummer. THERALINK kann keine Notdienste bereitstellen."
+  },
+  "grounding": {
+    "title": "Erdungstechniken",
+    "subtitle": "Probieren Sie diese einfachen Techniken aus, um Ihr Nervensystem sofort zu beruhigen.",
+    "tip1": "Atmen Sie langsam: 4 Sekunden einatmen, 6 Sekunden ausatmen (5 Mal wiederholen).",
+    "tip2": "Nennen Sie 5 Dinge, die Sie sehen, 4, die Sie fühlen, 3, die Sie hören.",
+    "tip3": "Bewegen Sie sich, wenn möglich, an einen sichereren, helleren Ort.",
+    "breathing": "Kastenatmung",
+    "breathingDesc": "4 Sek. einatmen, 4 Sek. halten, 4 Sek. ausatmen, 4 Sek. halten",
+    "fiveSenses": "5-4-3-2-1 Technik",
+    "fiveSensesDesc": "Beachten Sie 5 Dinge, die Sie sehen, 4, die Sie hören, 3, die Sie fühlen, 2, die Sie riechen, 1, die Sie schmecken",
+    "coldWater": "Kaltes Wasser",
+    "coldWaterDesc": "Spritzen Sie kaltes Wasser ins Gesicht oder halten Sie Eis"
+  },
+  "resources": {
+    "title": "Hilfreiche Ressourcen",
+    "articles": "Artikel",
+    "videos": "Videos",
+    "apps": "Empfohlene Apps",
+    "inCountry": "Ressourcen in {{country}}",
+    "globalResources": "Globale Ressourcen",
+    "byCountry": "Ressourcen nach Land",
+    "visitWebsite": "Webseite besuchen",
+    "varyByCountry": "Notdienste variieren je nach Land.",
+    "noResourcesNotice": "Wenn Sie in unmittelbarer Gefahr sind, kontaktieren Sie Ihre lokale Notrufnummer. Wir haben noch keine spezifischen Krisenressourcen für {{country}} gelistet.",
+    "howToFind": "Wie Sie lokale Hilfe finden:",
+    "searchTip": "Suchen Sie nach „[Ihr Land] Krisenhotline“ oder „Psychische Gesundheit Helpline“",
+    "hospitalTip": "Kontaktieren Sie lokale Krankenhäuser oder Gesundheitsdienste für Notfallhilfe bei psychischen Problemen.",
+    "generalEmergencyTip": "In vielen Ländern können allgemeine Notdienste (wie 911, 999 oder 112) helfen",
+    "findHelpline": "Eine Helpline finden (findahelpline.com)"
+  },
+  "calm": {
+    "title": "Jetzt beruhigen",
+    "subtitle": "Notfall-Regulierungshilfen",
+    "startExercise": "Übung starten",
+    "breathe": "Atme mit mir",
+    "youAreSafe": "Du bist sicher"
+  },
+  "professional": {
+    "title": "Professionelle Hilfe",
+    "findTherapist": "Einen Therapeuten finden",
+    "talkToSomeone": "Mit jemandem sprechen",
+    "scheduleSession": "Eine Sitzung vereinbaren"
+  },
+  "safety": {
+    "title": "Sicherheitsplanung",
+    "warningSigns": "Warnsignale",
+    "copingStrategies": "Bewältigungsstrategien",
+    "supportContacts": "Unterstützungskontakte"
+  }
+}

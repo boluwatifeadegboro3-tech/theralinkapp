@@ -1,0 +1,67 @@
+{
+  "header": {
+    "title": "ガイド付きトラック",
+    "backToDashboard": "ダッシュボード"
+  },
+  "list": {
+    "recommended": "あなたへのおすすめ",
+    "allTracks": "すべてのトラック",
+    "progress": "{{percent}}%完了",
+    "modules": "{{count}}モジュール",
+    "estimatedTime": "{{minutes}}分"
+  },
+  "module": {
+    "complete": "モジュールを完了する",
+    "markComplete": "完了としてマーク",
+    "next": "次のモジュール",
+    "previous": "前へ",
+    "practice": "今すぐ練習する",
+    "exercise": "練習",
+    "content": "コンテンツ",
+    "bookmark": "ブックマーク",
+    "bookmarked": "ブックマーク済み",
+    "silentMode": "サイレントモード",
+    "lowEnergy": "低エネルギーオプション",
+    "minimumAction": "最小限の実現可能なアクション"
+  },
+  "premium": {
+    "locked": "プレミアムコンテンツ",
+    "upgrade": "アクセスするにはアップグレードしてください",
+    "unlockAll": "すべてのトラックをアンロック"
+  },
+  "completion": {
+    "congratulations": "おめでとうございます！",
+    "trackComplete": "このトラックを完了しました",
+    "nextSteps": "次は何をしますか？",
+    "exploreMore": "その他のトラックを探索する",
+    "returnToDashboard": "ダッシュボードに戻る"
+  },
+  "intro": {
+    "startTrack": "トラックを開始する",
+    "continueTrack": "トラックを続ける",
+    "about": "このトラックについて",
+    "whatYouWillLearn": "学習内容",
+    "duration": "期間",
+    "difficulty": "難易度"
+  },
+  "feedback": {
+    "howWasIt": "このモジュールはどうでしたか？",
+    "helpful": "役に立った",
+    "notHelpful": "役に立たなかった",
+    "neutral": "どちらでもない",
+    "thankYou": "フィードバックありがとうございます！"
+  },
+  "pacing": {
+    "adaptive": "アダプティブ・ペーシング",
+    "adjustedForYou": "あなたのエネルギーレベルに基づいて調整されます",
+    "capacity": "現在のキャパシティ"
+  },
+  "names": {
+    "managing-anxiety": "不安を管理する",
+    "overcoming-depression": "うつ病を克服する",
+    "building-self-worth": "自己価値を築く",
+    "healing-relationships": "人間関係を癒す",
+    "beating-burnout": "燃え尽き症候群を克服する",
+    "stopping-overthinking": "考えすぎをやめる"
+  }
+}

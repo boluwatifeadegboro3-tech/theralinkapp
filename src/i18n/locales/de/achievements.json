@@ -1,0 +1,49 @@
+{
+  "title": "Errungenschaften",
+  "subtitle": "Verfolge deinen Fortschritt und verdiene Abzeichen",
+  "unlocked": "Freigeschaltet!",
+  "locked": "Gesperrt",
+  "unlockedAt": "Freigeschaltet am {{date}}",
+  "progress": "{{current}}/{{total}}",
+  "modal": {
+    "title": "Errungenschaft freigeschaltet!",
+    "congratulations": "Herzlichen Glückwunsch!",
+    "youEarned": "Du hast das",
+    "badge": "Abzeichen verdient",
+    "continue": "Weiter"
+  },
+  "categories": {
+    "checkins": "Check-ins",
+    "tracks": "Pfade",
+    "circles": "Kreise",
+    "skills": "Fähigkeiten",
+    "streaks": "Serien",
+    "special": "Besondere"
+  },
+  "badges": {
+    "first_checkin": "Erster Check-in",
+    "checkin_streak_7": "Wochen-Krieger",
+    "checkin_streak_30": "Monats-Meister",
+    "morning_checkin": "Frühaufsteher",
+    "evening_checkin": "Nachteule",
+    "first_track": "Pfad Starter",
+    "track_complete": "Pfad-Finisher",
+    "all_tracks": "Pfad-Champion",
+    "first_circle": "Kreis-Teilnehmer",
+    "skill_master": "Fähigkeiten-Meister",
+    "first_skill": "Erste Übung"
+  },
+  "descriptions": {
+    "first_checkin": "Schließe deinen ersten täglichen Check-in ab",
+    "checkin_streak_7": "Checke 7 Tage hintereinander ein",
+    "checkin_streak_30": "Checke 30 Tage hintereinander ein",
+    "morning_checkin": "Checke vor 9 Uhr morgens ein",
+    "evening_checkin": "Checke nach 20 Uhr abends ein",
+    "first_track": "Starte deinen ersten geführten Pfad",
+    "track_complete": "Schließe einen geführten Pfad ab",
+    "all_tracks": "Schließe alle geführten Pfade ab",
+    "first_circle": "Tritt deinem ersten Peer-Kreis bei",
+    "skill_master": "Übe 10 verschiedene Fähigkeiten",
+    "first_skill": "Übe deine erste Fähigkeit"
+  }
+}

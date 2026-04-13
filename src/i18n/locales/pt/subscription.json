@@ -1,0 +1,68 @@
+{
+  "plans": {
+    "free": "Grátis",
+    "premium": "Premium",
+    "premiumAnnual": "Premium Anual"
+  },
+  "features": {
+    "basicCheckins": "3 check-ins Thera por dia",
+    "basicGrounding": "Ferramentas essenciais de aterramento e respiração",
+    "breathPacing": "Exercícios de ritmo respiratório",
+    "readOnlyContent": "Biblioteca de recursos de saúde mental",
+    "limitedSpiral": "1 Interrupção Espiral por dia",
+    "limitedCalmNow": "2 sessões Calm-Now por dia",
+    "unlimitedAI": "Thera ilimitada — seu companheiro de IA que se lembra de você",
+    "fullSpiral": "Interrupção Espiral instantânea — a qualquer hora, ilimitada",
+    "unlimitedCalmNow": "Calm-Now sob demanda — sem limites diários",
+    "personalizedRegulation": "Regulação personalizada — adaptada ao que funciona para você",
+    "contextAware": "Respostas conscientes do contexto que aprendem com você",
+    "nightMode": "Suporte noturno — sempre presente quando é mais difícil",
+    "humanCoaching": "Acesso a coaching humano individual",
+    "prioritySupport": "Suporte prioritário e acesso antecipado a novos recursos",
+    "fourMonthsFree": "4 meses grátis — melhor valor"
+  },
+  "upgrade": {
+    "title": "Atualize para Premium",
+    "subtitle": "Desbloqueie seu kit completo de bem-estar mental",
+    "monthly": "Mensal",
+    "yearly": "Anual",
+    "save": "Economize {{percent}}%",
+    "perMonth": "/mês",
+    "perYear": "/ano",
+    "subscribe": "Assinar",
+    "currentPlan": "Plano Atual",
+    "earlyBird": "Preço de lançamento"
+  },
+  "gate": {
+    "title": "Recurso Premium",
+    "description": "Este recurso requer uma assinatura Premium",
+    "unlock": "Desbloquear com Premium",
+    "learnMore": "Saiba Mais"
+  },
+  "limit": {
+    "title": "Limite de Uso Atingido",
+    "aiMessages": "Você usou seus check-ins Thera para hoje",
+    "spiral": "Você atingiu seu limite diário de Interrupção Espiral",
+    "calmNow": "Você atingiu seu limite diário de Calm-Now",
+    "upgradePrompt": "Atualize para acesso ilimitado"
+  },
+  "manage": {
+    "title": "Gerenciar Assinatura",
+    "currentPlan": "Plano Atual",
+    "nextBilling": "Próxima Data de Cobrança",
+    "cancel": "Cancelar Assinatura",
+    "resume": "Retomar Assinatura",
+    "updatePayment": "Atualizar Método de Pagamento"
+  },
+  "referral": {
+    "title": "Indique um Amigo",
+    "description": "Ganhe {{days}} dias grátis para cada amigo que se inscrever",
+    "yourCode": "Seu Código de Indicação",
+    "copy": "Copiar Código",
+    "copied": "Copiado!",
+    "share": "Compartilhar",
+    "referrals": "Suas Indicações",
+    "pending": "Pendente",
+    "converted": "Convertido"
+  }
+}

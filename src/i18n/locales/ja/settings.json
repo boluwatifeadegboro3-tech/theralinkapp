@@ -1,0 +1,89 @@
+{
+  "title": "設定",
+  "save": "変更を保存",
+  "saving": "保存中...",
+  "saved": "変更が正常に保存されました",
+  "profile": {
+    "title": "あなたのプロフィール",
+    "description": "アカウントと設定を管理します。",
+    "email": "メールアドレス",
+    "nickname": "ニックネーム",
+    "nicknamePlaceholder": "どのようにご挨拶しましょうか？",
+    "memberSince": "{{date}}から会員",
+    "stats": {
+      "checkIns": "チェックイン",
+      "modules": "モジュール",
+      "circles": "サークル"
+    }
+  },
+  "subscription": {
+    "title": "サブスクリプション",
+    "description": "Theralinkのサブスクリプションを管理する"
+  },
+  "goals": {
+    "title": "目標設定",
+    "description": "関心のある分野と目標を更新する"
+  },
+  "location": {
+    "title": "場所とタイムゾーン",
+    "country": "国",
+    "timezone": "タイムゾーン"
+  },
+  "notifications": {
+    "title": "通知",
+    "description": "通知の受信方法とタイミングを管理する",
+    "checkInReminder": "毎日のチェックインリマインダー",
+    "checkInTime": "リマインダー時間",
+    "circleReminders": "サークルセッションのリマインダー",
+    "weeklySummary": "週ごとの進捗状況のまとめ",
+    "milestones": "達成通知"
+  },
+  "appearance": {
+    "title": "表示設定",
+    "description": "THERALINKの外観をカスタマイズする",
+    "theme": "テーマ",
+    "themeLight": "ライト",
+    "themeDark": "ダーク",
+    "themeSystem": "システム",
+    "voice": "音声",
+    "voiceDescription": "読み上げコンテンツの音声を選択します"
+  },
+  "language": {
+    "title": "言語",
+    "description": "希望する言語を選択してください",
+    "current": "現在の言語",
+    "select": "言語を選択"
+  },
+  "circles": {
+    "title": "マイサークル",
+    "description": "サークルメンバーシップを管理する"
+  },
+  "privacy": {
+    "title": "プライバシーとデータ",
+    "description": "データとプライバシー設定を制御する"
+  },
+  "security": {
+    "title": "セキュリティ",
+    "description": "パスワードとアカウントのセキュリティ",
+    "changePassword": "パスワードの変更"
+  },
+  "moreFeatures": {
+    "title": "その他の機能",
+    "description": "追加のサポートオプションを探索する",
+    "findTherapist": "セラピストを探す",
+    "enterprisePortal": "エンタープライズポータル"
+  },
+  "consoleAccess": {
+    "title": "コンソールアクセス",
+    "description": "このプラットフォームで専門的なアクセス権を持っています。",
+    "therapistPortal": "セラピストポータル",
+    "moderatorConsole": "モデレーターコンソール",
+    "adminConsole": "管理者コンソール"
+  },
+  "dangerZone": {
+    "title": "危険なゾーン",
+    "description": "元に戻せないアカウント操作",
+    "deleteAccount": "アカウントを削除",
+    "deleteWarning": "この操作は元に戻せません。すべてのデータが完全に削除されます。"
+  }
+}

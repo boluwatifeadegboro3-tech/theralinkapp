@@ -1,0 +1,85 @@
+{
+  "header": {
+    "title": "企业门户",
+    "backToDashboard": "仪表盘"
+  },
+  "tabs": {
+    "dashboard": "仪表盘",
+    "members": "成员",
+    "departments": "部门",
+    "invite": "邀请",
+    "analytics": "分析",
+    "billing": "账单",
+    "settings": "设置"
+  },
+  "stats": {
+    "totalMembers": "总成员数",
+    "activeThisWeek": "本周活跃",
+    "avgEngagement": "平均参与度",
+    "seatsUsed": "已用席位"
+  },
+  "dashboard": {
+    "title": "组织概览",
+    "welcome": "欢迎来到 {{orgName}}",
+    "quickStats": "快速统计",
+    "recentActivity": "最近活动"
+  },
+  "members": {
+    "title": "成员管理",
+    "search": "搜索成员...",
+    "viewProfile": "查看资料",
+    "remove": "移除成员",
+    "changeDepartment": "更改部门",
+    "lastActive": "上次活跃",
+    "joined": "加入时间",
+    "department": "部门"
+  },
+  "departments": {
+    "title": "部门管理",
+    "create": "创建部门",
+    "edit": "编辑部门",
+    "delete": "删除部门",
+    "name": "部门名称",
+    "description": "描述",
+    "members": "成员",
+    "noDepartments": "未创建部门"
+  },
+  "invite": {
+    "title": "邀请成员",
+    "email": "通过邮箱邀请",
+    "code": "邀请码",
+    "generateCode": "生成代码",
+    "copyCode": "复制代码",
+    "codeCopied": "代码已复制！",
+    "send": "发送邀请",
+    "seatsAvailable": "剩余 {{count}} 个席位"
+  },
+  "analytics": {
+    "title": "组织分析",
+    "engagement": "参与度指标",
+    "usage": "平台使用情况",
+    "trends": "趋势",
+    "export": "导出报告"
+  },
+  "billing": {
+    "title": "账单与订阅",
+    "currentPlan": "当前计划",
+    "seats": "席位",
+    "renewalDate": "续订日期",
+    "managePayment": "管理支付",
+    "addSeats": "添加席位",
+    "viewInvoices": "查看发票"
+  },
+  "settings": {
+    "title": "组织设置",
+    "name": "组织名称",
+    "logo": "组织徽标",
+    "type": "组织类型",
+    "save": "保存更改"
+  },
+  "license": {
+    "standard": "标准版",
+    "premium": "高级版",
+    "enterprise": "企业版"
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "hero": {
+    "tagline": "THERALINK",
+    "headline": "现代精神卫生保健的操作系统",
+    "subheadline": "简化行政工作，管理您的客户群，在会话之间支持客户，并发展您的业务——所有这些都集成在一个平台中。",
+    "cta": "开始使用 Theralink",
+    "loginCta": "登录",
+    "trustLine": "基于治疗师的反馈构建。"
+  },
+  "problem": {
+    "title": "治疗在会话结束时并未停止。",
+    "subtitle": "大多数治疗挑战发生在会话之间：",
+    "painPoints": {
+      "regulation": "客户在情绪调节方面遇到困难",
+      "insights": "重要的见解在会话之间被遗忘",
+      "homework": "家庭作业不总是能坚持完成",
+      "context": "会话在没有背景信息的情况下开始",
+      "visibility": "治疗师在会诊之间缺乏可见性"
+    },
+    "closing": "Theralink 有助于弥合这一差距。"
+  },
+  "solution": {
+    "title": "旨在支持真实的治疗工作",
+    "blocks": {
+      "emotional": {
+        "title": "情绪调节支持",
+        "description": "客户可以使用结构化工具，帮助他们在会话之间管理困难时刻。"
+      },
+      "insights": {
+        "title": "治疗师洞察工具",
+        "description": "治疗师可以看到参与模式和反思，以更好地理解进展。"
+      },
+      "sessions": {
+        "title": "准备更充分的会话",
+        "description": "客户会更加了解并投入，从而可以进行更深入的治疗工作。"
+      }
+    }
+  },
+  "howItWorks": {
+    "title": "治疗师如何使用 Theralink",
+    "steps": {
+      "invite": {
+        "title": "邀请客户",
+        "description": "治疗师选择合适的客户，他们可能从会话之间的支持中受益。"
+      },
+      "engage": {
+        "title": "客户在会话之间参与",
+        "description": "客户使用情绪调节工具和引导性反思。"
+      },
+      "prepare": {
+        "title": "更有效地准备",
+        "description": "治疗师在会话前查看简单的洞察报告。"
+      }
+    }
+  },
+  "benefits": {
+    "title": "为支持您的临床工作而构建",
+    "subtitle": "Theralink 帮助治疗师：",
+    "items": [
+      "改善客户在会话之间的参与度",
+      "支持会话之间的情绪调节",
+      "减少会话中的追赶时间",
+      "加强治疗的连续性",
+      "支持会话之外的治疗进展"
+    ]
+  },
+  "trust": {
+    "title": "设计时考虑到临床责任",
+    "items": [
+      "客户控制他们分享的内容",
+      "无治疗会话录音",
+      "不能替代治疗",
+      "注重隐私的设计",
+      "符合 GDPR 的开发"
+    ]
+  },
+  "socialProof": {
+    "title": "早期治疗师反馈"
+  },
+  "finalCta": {
+    "title": "让治疗在会话之间更有效。",
+    "subtitle": "Theralink 旨在帮助治疗师将其影响力扩展到治疗室之外。",
+    "button": "开始使用 Theralink",
+    "secondary": "探索治疗师工具",
+    "trustLine": "为支持真正改变的治疗师服务。"
+  },
+  "founder": {
+    "title": "我为什么创建 Theralink",
+    "text": "在看到治疗工作在治疗室之外发生得如此之多后，我创建了 Theralink。我的目标很简单：帮助治疗师在不增加工作量的情况下支持会话之间的客户。",
+    "attribution": "Sam Tife，创始人"
+  }
+}

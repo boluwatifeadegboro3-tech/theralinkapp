@@ -1,0 +1,45 @@
+{
+  "header": {
+    "title": "Chatte mit Thera",
+    "backToDashboard": "Dashboard"
+  },
+  "chat": {
+    "placeholder": "Nachricht an Thera senden...",
+    "limitReachedPlaceholder": "Tageslimit erreicht – für weitere Nutzung upgraden",
+    "send": "Senden",
+    "typing": "Thera tippt...",
+    "newConversation": "Neue Unterhaltung",
+    "conversations": "Unterhaltungen",
+    "noConversations": "Noch keine Unterhaltungen",
+    "startChat": "Unterhaltung beginnen",
+    "welcomeTitle": "Wie kann ich Ihnen heute helfen?"
+  },
+  "messages": {
+    "welcome": "Hallo! Ich bin Thera, und ich bin für Sie da. Wie fühlen Sie sich heute?",
+    "error": "Entschuldigung, etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
+    "limit": "Sie haben Ihr tägliches Nachrichtenlimit erreicht.",
+    "limitReached": "Tageslimit erreicht",
+    "upgradePrompt": "Upgraden Sie auf Premium für unbegrenzte Unterhaltungen mit mir."
+  },
+  "suggestions": {
+    "title": "Vorgeschlagene Themen",
+    "anxiety": "Ich bin wegen einer bevorstehenden Situation ängstlich",
+    "moodPatterns": "Helfen Sie mir, meine Stimmungsmuster zu verstehen",
+    "groundingTechniques": "Was sind einige Erdungstechniken?",
+    "stressManagement": "Wie kann ich Stress besser bewältigen?",
+    "stress": "Die Arbeit stresst mich",
+    "sleep": "Ich kann nicht gut schlafen",
+    "mood": "Meine Stimmung ist schlecht",
+    "relationships": "Ich habe Beziehungsprobleme"
+  },
+  "disclaimer": {
+    "title": "Haftungsausschluss für KI-Unterstützung",
+    "text": "Thera bietet unterstützende Gespräche, ist jedoch kein Ersatz für professionelle psychische Betreuung. Wenn Sie sich in einer Krise befinden, wenden Sie sich bitte an einen Psychologen oder die Notdienste."
+  },
+  "feedback": {
+    "helpful": "War das hilfreich?",
+    "yes": "Ja",
+    "no": "Nein",
+    "thankYou": "Vielen Dank für Ihr Feedback"
+  }
+}

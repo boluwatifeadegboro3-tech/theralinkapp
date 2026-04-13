@@ -1,0 +1,65 @@
+{
+  "header": {
+    "title": "Painel de Moderação",
+    "backToDashboard": "Painel"
+  },
+  "tabs": {
+    "flags": "Sinalizadores de Risco",
+    "circles": "Meus Círculos",
+    "strikes": "Penalidades",
+    "logs": "Logs"
+  },
+  "stats": {
+    "openFlags": "Sinalizadores Aberto",
+    "assignedCircles": "Círculos Atribuídos",
+    "totalStrikes": "Total de Penalidades",
+    "resolvedToday": "Resolvidos Hoje"
+  },
+  "flags": {
+    "title": "Fila de Sinalizadores de Risco",
+    "noFlags": "Nenhum sinalizador aberto",
+    "priority": "Prioridade",
+    "high": "Alta",
+    "medium": "Média",
+    "low": "Baixa",
+    "review": "Revisar",
+    "resolve": "Resolver",
+    "escalate": "Escalar para Administrador",
+    "user": "Usuário",
+    "reason": "Motivo",
+    "createdAt": "Sinalizado em"
+  },
+  "circles": {
+    "title": "Círculos Atribuídos",
+    "noCircles": "Nenhum círculo atribuído",
+    "nextSession": "Próxima Sessão",
+    "members": "Membros",
+    "observe": "Observar",
+    "notes": "Notas da Sessão"
+  },
+  "strikes": {
+    "title": "Penalidades de Usuário",
+    "issueStrike": "Aplicar Penalidade",
+    "reason": "Motivo",
+    "violationType": "Tipo de Violação",
+    "user": "Usuário",
+    "issuedBy": "Aplicado Por",
+    "issuedAt": "Aplicado Em",
+    "noStrikes": "Nenhuma penalidade aplicada"
+  },
+  "logs": {
+    "title": "Logs de Moderação",
+    "noLogs": "Nenhum log",
+    "action": "Ação",
+    "moderator": "Moderador",
+    "timestamp": "Data/Hora",
+    "details": "Detalhes"
+  },
+  "violations": {
+    "harassment": "Assédio",
+    "spam": "Spam",
+    "inappropriateContent": "Conteúdo Inapropriado",
+    "privacyViolation": "Violação de Privacidade",
+    "other": "Outro"
+  }
+}
