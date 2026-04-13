@@ -15,6 +15,7 @@ import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Pencil, CheckCircle2, AlertCircle } from 'lucide-react';
 import { toast } from 'sonner';
+import { useTranslation } from 'react-i18next';
 
 interface ReflectionWriterProps {
   open: boolean;
@@ -22,6 +23,7 @@ interface ReflectionWriterProps {
 }
 
 export const ReflectionWriter = memo(function ReflectionWriter({ open, onOpenChange }: ReflectionWriterProps) {
+  const { t } = useTranslation('dashboard');
   const { user } = useAuth();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -31,7 +33,6 @@ export const ReflectionWriter = memo(function ReflectionWriter({ open, onOpenCha
   today.setHours(0, 0, 0, 0);
   const todayISO = today.toISOString();
 
-  // Fetch today's check-in
   const { data: todayCheckIn, isLoading } = useQuery({
     queryKey: ['today-checkin-reflection', user?.id, todayISO],
     queryFn: async () => {
@@ -48,7 +49,6 @@ export const ReflectionWriter = memo(function ReflectionWriter({ open, onOpenCha
     enabled: !!user && open,
   });
 
-  // Populate textarea when check-in loads
   useEffect(() => {
     if (todayCheckIn?.reflection_text) {
       setText(todayCheckIn.reflection_text);
@@ -69,16 +69,16 @@ export const ReflectionWriter = memo(function ReflectionWriter({ open, onOpenCha
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['daily-goals'] });
       queryClient.invalidateQueries({ queryKey: ['today-checkin-reflection'] });
-      toast.success('Reflection saved', {
+      toast.success(t('reflection.saved'), {
         action: {
-          label: 'View all',
+          label: t('reflection.viewAll'),
           onClick: () => navigate('/reflections'),
         },
       });
       onOpenChange(false);
     },
     onError: () => {
-      toast.error('Failed to save reflection');
+      toast.error(t('reflection.saveFailed'));
     },
   });
 
@@ -91,22 +91,22 @@ export const ReflectionWriter = memo(function ReflectionWriter({ open, onOpenCha
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Pencil className="h-5 w-5 text-primary" />
-            {hasExistingReflection ? 'Edit Reflection' : 'Write a Reflection'}
+            {hasExistingReflection ? t('reflection.editTitle') : t('reflection.writeTitle')}
           </DialogTitle>
           <DialogDescription>
-            Take a moment to reflect on your day. What's on your mind?
+            {t('reflection.description')}
           </DialogDescription>
         </DialogHeader>
 
         {isLoading ? (
           <div className="py-8 text-center text-muted-foreground text-sm animate-pulse">
-            Loading...
+            {t('reflection.loading')}
           </div>
         ) : !hasCheckIn ? (
           <div className="py-6 text-center space-y-3">
             <AlertCircle className="h-8 w-8 text-muted-foreground mx-auto" />
             <p className="text-sm text-muted-foreground">
-              You need to complete a check-in before writing a reflection.
+              {t('reflection.needCheckIn')}
             </p>
             <Button
               size="sm"
@@ -115,13 +115,13 @@ export const ReflectionWriter = memo(function ReflectionWriter({ open, onOpenCha
                 navigate('/check-in');
               }}
             >
-              Go to check-in
+              {t('reflection.goToCheckIn')}
             </Button>
           </div>
         ) : (
           <div className="space-y-4">
             <Textarea
-              placeholder="How are you feeling? What happened today? What are you grateful for?"
+              placeholder={t('reflection.placeholder')}
               value={text}
               onChange={(e) => setText(e.target.value)}
               rows={5}
@@ -130,11 +130,11 @@ export const ReflectionWriter = memo(function ReflectionWriter({ open, onOpenCha
             />
             <div className="flex items-center justify-between">
               <span className="text-xs text-muted-foreground">
-                {text.trim().length > 0 ? `${text.trim().split(/\s+/).length} words` : 'Start writing...'}
+                {text.trim().length > 0 ? t('reflection.words', { count: text.trim().split(/\s+/).length }) : t('reflection.startWriting')}
               </span>
               <div className="flex gap-2">
                 <Button variant="ghost" size="sm" onClick={() => onOpenChange(false)}>
-                  Cancel
+                  {t('reflection.cancel')}
                 </Button>
                 <Button
                   size="sm"
@@ -143,7 +143,7 @@ export const ReflectionWriter = memo(function ReflectionWriter({ open, onOpenCha
                   className="gap-1.5"
                 >
                   <CheckCircle2 className="h-3.5 w-3.5" />
-                  Save
+                  {t('reflection.save')}
                 </Button>
               </div>
             </div>

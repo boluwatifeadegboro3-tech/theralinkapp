@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { TrendingUp, TrendingDown, Minus, BarChart2 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 interface CheckIn {
   mood_int: number;
@@ -13,9 +14,9 @@ interface WeeklySummaryCardProps {
   previousWeekCheckIns: CheckIn[];
 }
 
-function Pill({ label, value, unit, trend }: { label: string; value: string; unit?: string; trend?: 'up' | 'down' | 'flat' | null }) {
+function Pill({ label, value, unit, trend, vsText }: { label: string; value: string; unit?: string; trend?: 'up' | 'down' | 'flat' | null; vsText?: string }) {
   const TrendIcon = trend === 'up' ? TrendingUp : trend === 'down' ? TrendingDown : Minus;
-  const trendColor = label === 'Avg mood'
+  const trendColor = label.includes('mood') || label.includes('Stimmung') || label.includes('humeur') || label.includes('ánimo') || label.includes('心情') || label.includes('مزاج')
     ? (trend === 'up' ? 'text-emerald-500' : trend === 'down' ? 'text-destructive' : 'text-muted-foreground')
     : (trend === 'down' ? 'text-emerald-500' : trend === 'up' ? 'text-destructive' : 'text-muted-foreground');
 
@@ -26,7 +27,7 @@ function Pill({ label, value, unit, trend }: { label: string; value: string; uni
       {trend && (
         <span className={`inline-flex items-center gap-0.5 text-[10px] font-medium ${trendColor}`}>
           <TrendIcon className="h-3 w-3" />
-          vs last week
+          {vsText}
         </span>
       )}
     </div>
@@ -34,6 +35,8 @@ function Pill({ label, value, unit, trend }: { label: string; value: string; uni
 }
 
 export function WeeklySummaryCard({ checkIns, previousWeekCheckIns }: WeeklySummaryCardProps) {
+  const { t, i18n } = useTranslation('dashboard');
+
   const stats = useMemo(() => {
     const sevenDaysAgo = new Date();
     sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
@@ -57,12 +60,11 @@ export function WeeklySummaryCard({ checkIns, previousWeekCheckIns }: WeeklySumm
       stressTrend = Math.abs(stressDiff) < 0.4 ? 'flat' : stressDiff > 0 ? 'up' : 'down';
     }
 
-    // Best day by mood
     const best = thisWeek.reduce((a, b) => a.mood_int > b.mood_int ? a : b);
-    const bestDay = new Date(best.created_at).toLocaleDateString('en-GB', { weekday: 'short' });
+    const bestDay = new Date(best.created_at).toLocaleDateString(i18n.language, { weekday: 'short' });
 
     return { avgMood, avgStress, checkInCount: thisWeek.length, bestDay, moodTrend, stressTrend };
-  }, [checkIns, previousWeekCheckIns]);
+  }, [checkIns, previousWeekCheckIns, i18n.language]);
 
   if (!stats) return null;
 
@@ -71,26 +73,28 @@ export function WeeklySummaryCard({ checkIns, previousWeekCheckIns }: WeeklySumm
       <CardContent className="p-4">
         <div className="flex items-center gap-2 mb-3">
           <BarChart2 className="h-4 w-4 text-primary" />
-          <span className="text-sm font-semibold text-foreground">This week at a glance</span>
-          <span className="ml-auto text-xs text-muted-foreground">{stats.checkInCount} check-in{stats.checkInCount !== 1 ? 's' : ''}</span>
+          <span className="text-sm font-semibold text-foreground">{t('weekly.title')}</span>
+          <span className="ml-auto text-xs text-muted-foreground">{t('weekly.checkIns', { count: stats.checkInCount })}</span>
         </div>
         <div className="grid grid-cols-3 gap-2 text-center divide-x divide-border/40">
           <Pill
-            label="Avg mood"
+            label={t('weekly.avgMood')}
             value={stats.avgMood.toFixed(1)}
             unit="/10"
             trend={stats.moodTrend}
+            vsText={t('weekly.vsLastWeek')}
           />
           <Pill
-            label="Avg stress"
+            label={t('weekly.avgStress')}
             value={stats.avgStress.toFixed(1)}
             unit="/10"
             trend={stats.stressTrend}
+            vsText={t('weekly.vsLastWeek')}
           />
           <div className="flex flex-col items-center gap-0.5">
-            <span className="text-xs text-muted-foreground">Best day</span>
+            <span className="text-xs text-muted-foreground">{t('weekly.bestDay')}</span>
             <span className="text-2xl font-bold text-foreground">{stats.bestDay}</span>
-            <span className="text-[10px] text-muted-foreground">highest mood</span>
+            <span className="text-[10px] text-muted-foreground">{t('weekly.highestMood')}</span>
           </div>
         </div>
       </CardContent>

@@ -9,6 +9,7 @@ import { useAuth } from '@/lib/auth';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import confetti from 'canvas-confetti';
+import { useTranslation } from 'react-i18next';
 
 interface MoodGoalReflectionProps {
   open: boolean;
@@ -27,6 +28,7 @@ export function MoodGoalReflection({
   goalMet,
   weeklyCheckIns,
 }: MoodGoalReflectionProps) {
+  const { t } = useTranslation('dashboard');
   const { user } = useAuth();
   const queryClient = useQueryClient();
   const [breathingOpen, setBreathingOpen] = useState(false);
@@ -39,14 +41,12 @@ export function MoodGoalReflection({
   const gap = avgMood !== null ? Math.round((goalTarget - avgMood) * 10) / 10 : null;
   const progress = avgMood !== null ? Math.min((avgMood / goalTarget) * 100, 100) : 0;
 
-  // Fire confetti for goal met
   useEffect(() => {
     if (open && goalMet) {
       setTimeout(() => confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } }), 400);
     }
   }, [open, goalMet]);
 
-  // Breathing cycle
   useEffect(() => {
     if (!breathingActive) return;
     const phases: Array<{ phase: 'inhale' | 'hold' | 'exhale'; duration: number }> = [
@@ -100,7 +100,6 @@ export function MoodGoalReflection({
   });
 
   const handleKeep = useCallback(() => {
-    // Reset the goal-set date to start a new week
     updateGoal.mutate(goalTarget);
   }, [goalTarget, updateGoal]);
 
@@ -109,7 +108,6 @@ export function MoodGoalReflection({
   }, [goalTarget, updateGoal]);
 
   const handleAdjust = useCallback(() => {
-    // Lower by 1 to make it more achievable
     updateGoal.mutate(Math.max(3, goalTarget - 1));
   }, [goalTarget, updateGoal]);
 
@@ -134,19 +132,19 @@ export function MoodGoalReflection({
               </div>
               <div>
                 <h3 className="text-lg font-semibold text-foreground">
-                  You hit your mood goal! 🎉
+                  {t('moodGoal.hitTitle')}
                 </h3>
                 <p className="text-sm text-muted-foreground mt-1">
-                  Your average was <span className="font-semibold text-success">{avgMood}</span> this week — that's at or above your target of {goalTarget}.
+                  {t('moodGoal.hitDescription', { avgMood, goalTarget })}
                 </p>
               </div>
               <div className="flex flex-col gap-2">
                 <Button onClick={handleKeep} disabled={updateGoal.isPending}>
-                  Keep my goal
+                  {t('moodGoal.keepGoal')}
                 </Button>
                 {goalTarget < 10 && (
                   <Button variant="outline" onClick={handleRaise} disabled={updateGoal.isPending}>
-                    Raise it to {goalTarget + 1}
+                    {t('moodGoal.raiseGoal', { value: goalTarget + 1 })}
                   </Button>
                 )}
               </div>
@@ -159,29 +157,25 @@ export function MoodGoalReflection({
               exit={{ opacity: 0 }}
               className="p-6 space-y-5"
             >
-              {/* Warm header */}
               <div className="text-center space-y-3">
                 <div className="mx-auto w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center">
                   <Heart className="h-8 w-8 text-primary" />
                 </div>
                 <div>
                   <h3 className="text-lg font-semibold text-foreground">
-                    Progress isn't always linear
+                    {t('moodGoal.progressTitle')}
                   </h3>
                   <p className="text-sm text-muted-foreground mt-1">
-                    And that's okay — every week is different.
+                    {t('moodGoal.progressSubtitle')}
                   </p>
                 </div>
               </div>
 
-              {/* How close */}
               {avgMood !== null && (
                 <div className="space-y-2">
                   <p className="text-sm text-foreground text-center">
-                    You averaged <span className="font-semibold">{avgMood}</span>
-                    {gap !== null && gap > 0 && (
-                      <>, just <span className="font-semibold text-primary">{gap}</span> away from your target of {goalTarget}</>
-                    )}
+                    {t('moodGoal.averaged', { avgMood })}
+                    {gap !== null && gap > 0 && t('moodGoal.awayFromTarget', { gap, goalTarget })}
                   </p>
                   <div className="relative h-2.5 rounded-full bg-muted overflow-hidden">
                     <motion.div
@@ -192,12 +186,11 @@ export function MoodGoalReflection({
                     />
                   </div>
                   <p className="text-[11px] text-muted-foreground text-center">
-                    {weeklyCheckIns} check-in{weeklyCheckIns !== 1 ? 's' : ''} this week
+                    {t('moodGoal.checkInsThisWeek', { count: weeklyCheckIns })}
                   </p>
                 </div>
               )}
 
-              {/* Breathing / grounding section */}
               <div className="border border-border rounded-lg overflow-hidden">
                 <button
                   onClick={() => setBreathingOpen(!breathingOpen)}
@@ -205,7 +198,7 @@ export function MoodGoalReflection({
                 >
                   <span className="flex items-center gap-2">
                     <Wind className="h-4 w-4 text-primary" />
-                    Take a moment to breathe
+                    {t('moodGoal.breathe')}
                   </span>
                   {breathingOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
                 </button>
@@ -225,7 +218,7 @@ export function MoodGoalReflection({
                             size="sm"
                             onClick={() => { setBreathingActive(true); setBreathCount(0); }}
                           >
-                            Start 3 breaths
+                            {t('moodGoal.startBreaths')}
                           </Button>
                         ) : (
                           <div className="flex flex-col items-center gap-3">
@@ -244,7 +237,7 @@ export function MoodGoalReflection({
                               </span>
                             </motion.div>
                             <p className="text-xs text-muted-foreground">
-                              Breath {breathCount + 1} of 3
+                              {t('moodGoal.breathOf', { current: breathCount + 1, total: 3 })}
                             </p>
                           </div>
                         )}
@@ -254,39 +247,37 @@ export function MoodGoalReflection({
                 </AnimatePresence>
               </div>
 
-              {/* Reflection prompts */}
               <div className="space-y-3">
                 <div>
                   <label className="text-xs text-muted-foreground block mb-1">
-                    What felt hard this week? <span className="italic">(optional)</span>
+                    {t('moodGoal.whatFeltHard')} <span className="italic">{t('moodGoal.optional')}</span>
                   </label>
                   <Textarea
                     value={reflection1}
                     onChange={(e) => setReflection1(e.target.value)}
-                    placeholder="No judgment — just notice..."
+                    placeholder={t('moodGoal.noJudgment')}
                     className="resize-none h-16 text-sm"
                   />
                 </div>
                 <div>
                   <label className="text-xs text-muted-foreground block mb-1">
-                    What's one small thing that helped? <span className="italic">(optional)</span>
+                    {t('moodGoal.whatHelped')} <span className="italic">{t('moodGoal.optional')}</span>
                   </label>
                   <Textarea
                     value={reflection2}
                     onChange={(e) => setReflection2(e.target.value)}
-                    placeholder="Even the smallest thing counts..."
+                    placeholder={t('moodGoal.smallestThing')}
                     className="resize-none h-16 text-sm"
                   />
                 </div>
               </div>
 
-              {/* Action buttons */}
               <div className="flex flex-col gap-2">
                 <Button onClick={handleKeep} disabled={updateGoal.isPending}>
-                  Keep trying — I've got this
+                  {t('moodGoal.keepTrying')}
                 </Button>
                 <Button variant="outline" onClick={handleAdjust} disabled={updateGoal.isPending}>
-                  Adjust to {Math.max(3, goalTarget - 1)}
+                  {t('moodGoal.adjustTo', { value: Math.max(3, goalTarget - 1) })}
                 </Button>
                 <Button
                   variant="ghost"
@@ -294,7 +285,7 @@ export function MoodGoalReflection({
                   onClick={handleRemove}
                   disabled={updateGoal.isPending}
                 >
-                  Remove goal for now
+                  {t('moodGoal.removeGoal')}
                 </Button>
               </div>
             </motion.div>
