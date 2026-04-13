@@ -7,6 +7,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
 import { formatDistanceToNow } from 'date-fns';
+import { useTranslation } from 'react-i18next';
 
 interface PrepEntry {
   week_events: string;
@@ -17,6 +18,7 @@ interface PrepEntry {
 }
 
 export function SessionPrep() {
+  const { t } = useTranslation('tools');
   const { user } = useAuth();
   const { toast } = useToast();
   const [weekEvents, setWeekEvents] = useState('');
@@ -94,7 +96,7 @@ export function SessionPrep() {
         <div className="space-y-1.5">
           <Label className="text-xs font-semibold text-foreground">What happened this week?</Label>
           <Textarea
-            placeholder="Key events, situations, or moments that stood out…"
+            placeholder=t('sessionPrep.weekHighlightsPlaceholder')
             value={weekEvents}
             onChange={(e) => setWeekEvents(e.target.value)}
             rows={3}
@@ -105,7 +107,7 @@ export function SessionPrep() {
         <div className="space-y-1.5">
           <Label className="text-xs font-semibold text-foreground">How did you feel overall?</Label>
           <Textarea
-            placeholder="Emotional tone of the week — e.g. anxious, more hopeful, exhausted…"
+            placeholder=t('sessionPrep.emotionalTonePlaceholder')
             value={howFelt}
             onChange={(e) => setHowFelt(e.target.value)}
             rows={2}
@@ -116,7 +118,7 @@ export function SessionPrep() {
         <div className="space-y-1.5">
           <Label className="text-xs font-semibold text-foreground">What do you want to bring to your session?</Label>
           <Textarea
-            placeholder="The topic, theme, or feeling you most want to explore…"
+            placeholder=t('sessionPrep.topicToExplorePlaceholder')
             value={bringToSession}
             onChange={(e) => setBringToSession(e.target.value)}
             rows={2}
@@ -127,7 +129,7 @@ export function SessionPrep() {
         <div className="space-y-1.5">
           <Label className="text-xs font-semibold text-foreground">Questions for your therapist</Label>
           <Textarea
-            placeholder="Anything you've been wondering about or want to ask…"
+            placeholder=t('sessionPrep.questionsPlaceholder')
             value={questionsForTherapist}
             onChange={(e) => setQuestionsForTherapist(e.target.value)}
             rows={2}

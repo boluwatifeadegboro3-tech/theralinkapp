@@ -7,6 +7,7 @@ import { Slider } from '@/components/ui/slider';
 import { Textarea } from '@/components/ui/textarea';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
+import { useTranslation } from 'react-i18next';
 
 interface TriggerEntry {
   id: string;
@@ -23,6 +24,7 @@ const EMOTION_OPTIONS = [
 ];
 
 export function TriggerTracker() {
+  const { t } = useTranslation('tools');
   const { user } = useAuth();
   const [entries, setEntries] = useState<TriggerEntry[]>([]);
   const [adding, setAdding] = useState(false);
@@ -130,7 +132,7 @@ export function TriggerTracker() {
               ))}
             </div>
             <Input
-              placeholder="Or type your own emotion..."
+              placeholder=t('triggerTracker.emotionPlaceholder')
               value={emotion}
               onChange={(e) => setEmotion(e.target.value)}
               className="mt-1"

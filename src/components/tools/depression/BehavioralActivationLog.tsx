@@ -12,6 +12,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from '@/hooks/use-toast';
 import { format } from 'date-fns';
 import { cn } from '@/lib/utils';
+import { useTranslation } from 'react-i18next';
 
 type ActivityEntry = {
   id: string;
@@ -29,6 +30,7 @@ const SUGGESTED_ACTIVITIES = [
 ];
 
 export function BehavioralActivationLog() {
+  const { t } = useTranslation('tools');
   const { user } = useAuth();
   const queryClient = useQueryClient();
   const [newActivity, setNewActivity] = useState('');
@@ -86,7 +88,7 @@ export function BehavioralActivationLog() {
       queryClient.invalidateQueries({ queryKey: ['activation-log'] });
       setNewActivity('');
       setIsAdding(false);
-      toast({ title: "Activity added!", description: "Complete it and rate how it felt." });
+      toast({ title: t('behavioralActivation.activityAdded'), description: t('behavioralActivation.activityAddedDesc') });
     }
   });
 
@@ -113,7 +115,7 @@ export function BehavioralActivationLog() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['activation-log'] });
       setRatingActivity(null);
-      toast({ title: "Nice work!", description: "Activity logged." });
+      toast({ title: t('behavioralActivation.niceWork'), description: t('behavioralActivation.activityLogged') });
     }
   });
 
@@ -150,7 +152,7 @@ export function BehavioralActivationLog() {
             </div>
             <div className="flex gap-2">
               <Input
-                placeholder="Or add your own..."
+                placeholder=t('behavioralActivation.activityPlaceholder')
                 value={newActivity}
                 onChange={(e) => setNewActivity(e.target.value)}
                 className="text-sm"

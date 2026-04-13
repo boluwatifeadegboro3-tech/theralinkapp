@@ -10,6 +10,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { toast } from 'sonner';
 import { format } from 'date-fns';
+import { useTranslation } from 'react-i18next';
 
 type Outcome = 'done' | 'avoided' | 'partial';
 
@@ -42,6 +43,7 @@ const outcomeConfig: Record<Outcome, { label: string; color: string; icon: React
 };
 
 export function SocialConfidenceTracker() {
+  const { t } = useTranslation('tools');
   const { user } = useAuth();
   const [challenges, setChallenges] = useState<Challenge[]>([]);
   const [loading, setLoading] = useState(true);
@@ -162,7 +164,7 @@ export function SocialConfidenceTracker() {
         {addingNew ? (
           <div className="border border-border rounded-lg p-4 space-y-3 bg-muted/30">
             <Input
-              placeholder="Describe your social challenge…"
+              placeholder=t('socialConfidence.challengePlaceholder')
               value={newDesc}
               onChange={e => setNewDesc(e.target.value)}
               autoFocus
@@ -262,7 +264,7 @@ export function SocialConfidenceTracker() {
                       <div>
                         <p className="text-xs font-medium mb-1">Reflection (optional)</p>
                         <Textarea
-                          placeholder="What happened? What did you notice?"
+                          placeholder=t('socialConfidence.reflectionPlaceholder')
                           value={c.reflection}
                           onChange={e => updateChallenge(c.id, { reflection: e.target.value })}
                           rows={2}

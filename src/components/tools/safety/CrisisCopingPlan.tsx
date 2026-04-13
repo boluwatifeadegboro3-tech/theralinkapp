@@ -7,6 +7,7 @@ import { Shield, Save, Plus, X } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
+import { useTranslation } from 'react-i18next';
 
 interface CrisisPlan {
   warningSignals: string[];
@@ -38,6 +39,7 @@ const SECTIONS = [
 ];
 
 export function CrisisCopingPlan() {
+  const { t } = useTranslation('tools');
   const { user } = useAuth();
   const { toast } = useToast();
   const [plan, setPlan] = useState<CrisisPlan>(EMPTY_PLAN);
@@ -156,8 +158,8 @@ export function CrisisCopingPlan() {
               </div>
             ))}
             <div className="flex gap-2">
-              <Input placeholder="Name" value={contactName} onChange={e => setContactName(e.target.value)} className="text-sm" />
-              <Input placeholder="Phone" value={contactPhone} onChange={e => setContactPhone(e.target.value)} className="text-sm" />
+              <Input placeholder={t('crisisCopingPlan.namePlaceholder')} value={contactName} onChange={e => setContactName(e.target.value)} className="text-sm" />
+              <Input placeholder={t('crisisCopingPlan.phonePlaceholder')} value={contactPhone} onChange={e => setContactPhone(e.target.value)} className="text-sm" />
               <Button size="sm" variant="ghost" onClick={() => addContact('supportContacts')}><Plus className="h-4 w-4" /></Button>
             </div>
           </div>
@@ -173,8 +175,8 @@ export function CrisisCopingPlan() {
               </div>
             ))}
             <div className="flex gap-2">
-              <Input placeholder="Name / Service" value={proName} onChange={e => setProName(e.target.value)} className="text-sm" />
-              <Input placeholder="Phone" value={proPhone} onChange={e => setProPhone(e.target.value)} className="text-sm" />
+              <Input placeholder={t('crisisCopingPlan.serviceNamePlaceholder')} value={proName} onChange={e => setProName(e.target.value)} className="text-sm" />
+              <Input placeholder={t('crisisCopingPlan.phonePlaceholder')} value={proPhone} onChange={e => setProPhone(e.target.value)} className="text-sm" />
               <Button size="sm" variant="ghost" onClick={() => addContact('professionals')}><Plus className="h-4 w-4" /></Button>
             </div>
           </div>
@@ -183,7 +185,7 @@ export function CrisisCopingPlan() {
           <div className="space-y-2">
             <p className="text-sm font-semibold text-foreground">7. Making the environment safe</p>
             <Textarea
-              placeholder="Steps you can take to make your environment safer..."
+              placeholder=t('crisisCopingPlan.safeEnvironmentPlaceholder')
               value={plan.environmentSafety}
               onChange={e => setPlan(prev => ({ ...prev, environmentSafety: e.target.value }))}
               className="text-sm min-h-[60px]"
@@ -194,7 +196,7 @@ export function CrisisCopingPlan() {
           <div className="space-y-2">
             <p className="text-sm font-semibold text-foreground">8. My reasons for living</p>
             <Textarea
-              placeholder="What matters most to you — people, goals, values..."
+              placeholder=t('crisisCopingPlan.reasonsPlaceholder')
               value={plan.reasonsForLiving}
               onChange={e => setPlan(prev => ({ ...prev, reasonsForLiving: e.target.value }))}
               className="text-sm min-h-[60px]"

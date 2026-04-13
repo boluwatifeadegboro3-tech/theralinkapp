@@ -10,6 +10,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { toast } from 'sonner';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 
 interface ThoughtChallenge {
   id: string;
@@ -39,6 +40,7 @@ const COMMON_EMOTIONS = [
 ];
 
 export function ThoughtChallenger() {
+  const { t } = useTranslation('tools');
   const { user } = useAuth();
   const [step, setStep] = useState(0);
   const [isActive, setIsActive] = useState(false);
@@ -96,7 +98,7 @@ export function ThoughtChallenger() {
     if (error) {
       toast.error('Failed to save');
     } else {
-      toast.success('Thought challenge saved!');
+      toast.success(t('thoughtChallenger.saved'));
       resetForm();
       fetchHistory();
     }
@@ -171,7 +173,7 @@ export function ThoughtChallenger() {
               ))}
             </div>
             <Input
-              placeholder="Or type your own emotion..."
+              placeholder=t('thoughtChallenger.emotionPlaceholder')
               value={emotion}
               onChange={(e) => setEmotion(e.target.value)}
             />
@@ -193,7 +195,7 @@ export function ThoughtChallenger() {
       case 3:
         return (
           <Textarea
-            placeholder="What facts or experiences support this thought? Be honest..."
+            placeholder=t('thoughtChallenger.evidenceForPlaceholder')
             value={evidenceFor}
             onChange={(e) => setEvidenceFor(e.target.value)}
             className="min-h-[100px]"
@@ -203,7 +205,7 @@ export function ThoughtChallenger() {
         return (
           <div className="space-y-3">
             <Textarea
-              placeholder="What evidence contradicts this thought? Consider..."
+              placeholder=t('thoughtChallenger.evidenceAgainstPlaceholder')
               value={evidenceAgainst}
               onChange={(e) => setEvidenceAgainst(e.target.value)}
               className="min-h-[100px]"
@@ -389,7 +391,7 @@ export function ThoughtChallenger() {
             onClick={handleNext}
             disabled={!canProceed()}
           >
-            {step === STEPS.length - 1 ? 'Save & Complete' : 'Next'}
+            {step === STEPS.length - 1 ? t('thoughtChallenger.saveComplete') : t('thoughtChallenger.next')}
             {step < STEPS.length - 1 && <ChevronRight className="h-4 w-4 ml-1" />}
           </Button>
         </div>

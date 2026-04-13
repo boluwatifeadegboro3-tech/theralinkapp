@@ -8,6 +8,7 @@ import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from '@/hooks/use-toast';
+import { useTranslation } from 'react-i18next';
 
 type Step = 'identify' | 'actionable' | 'action-plan' | 'let-go' | 'complete';
 
@@ -26,6 +27,7 @@ const LET_GO_STRATEGIES = [
 ];
 
 export function WorryTree() {
+  const { t } = useTranslation('tools');
   const { user } = useAuth();
   const queryClient = useQueryClient();
   
@@ -93,7 +95,7 @@ export function WorryTree() {
             </div>
             
             <Textarea
-              placeholder="I'm worried about..."
+              placeholder=t('worryTree.worryPlaceholder')
               value={session.worry}
               onChange={(e) => setSession({ ...session, worry: e.target.value })}
               className="min-h-[120px] resize-none"
@@ -261,8 +263,8 @@ export function WorryTree() {
             <h3 className="font-semibold text-lg mb-2">Well done!</h3>
             <p className="text-sm text-muted-foreground mb-6">
               {session.isActionable
-                ? "You've made a plan. Now take that first small step."
-                : "You've chosen to release what you can't control. That takes strength."}
+                ? t('worryTree.actionableMessage')
+                : t('worryTree.releaseMessage')}
             </p>
             <Button onClick={handleReset} variant="outline">
               <RotateCcw className="w-4 h-4 mr-2" /> Work through another worry

@@ -35,7 +35,15 @@
     "intensityLabel": "Intensity",
     "markSuccess": "Mark as successful attempt",
     "recordAttempt": "Record attempt",
-    "emptyState": "Add your first exposure step above"
+    "emptyState": "No items yet. Add your first fear to begin.",
+    "overallProgress": "Overall Progress",
+    "leastScary": "Least scary",
+    "mostScary": "Most scary",
+    "howToUse": "How to use:",
+    "added": "Added to your ladder",
+    "greatProgress": "Great progress! 🎉",
+    "everyAttempt": "Every attempt builds strength",
+    "cancel": "Cancel"
   },
   "thoughtChallenger": {
     "title": "Thought Challenger",
@@ -46,12 +54,16 @@
     "balancedPlaceholder": "Write a more balanced, realistic version of the thought...",
     "prev": "Previous",
     "next": "Next",
-    "history": "History",
-    "guidingQuestions": "Guiding Questions"
+    "history": "Previous Challenges",
+    "guidingQuestions": "Guiding Questions",
+    "saved": "Thought challenge saved!",
+    "newChallenge": "New Challenge",
+    "saveComplete": "Save & Complete",
+    "howItWorks": "How it works"
   },
   "worryTimeScheduler": {
     "title": "Worry Time Scheduler",
-    "description": "Contain worry to a set window so it doesn't take over.",
+    "description": "Park your worries here and process them during your scheduled worry time.",
     "worryPlaceholder": "What's worrying you?",
     "processPlaceholder": "Is this worry actionable? What can you do about it?",
     "worryParked": "Worry parked!",
@@ -61,7 +73,11 @@
     "parkedWorries": "Parked Worries",
     "scheduleTime": "Schedule Worry Time",
     "process": "Process",
-    "park": "Park this worry"
+    "park": "Park this worry",
+    "addWorry": "Add a Worry to Process Later",
+    "processTitle": "Process This Worry",
+    "whatDecided": "What did you decide/realize?",
+    "markProcessed": "Mark as Processed"
   },
   "energyAudit": {
     "title": "Energy Audit",
@@ -381,5 +397,12 @@
     "save": "Save",
     "saved": "Worksheet saved!",
     "history": "History"
+  },
+  "common": {
+    "cancel": "Cancel",
+    "save": "Save",
+    "back": "Back",
+    "next": "Next",
+    "delete": "Delete"
   }
 }

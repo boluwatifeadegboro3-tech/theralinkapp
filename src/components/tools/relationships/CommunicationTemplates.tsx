@@ -12,6 +12,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from '@/hooks/use-toast';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
+import { useTranslation } from 'react-i18next';
 
 interface Template {
   id: string;
@@ -77,6 +78,7 @@ const CATEGORIES = [
 ];
 
 export function CommunicationTemplates() {
+  const { t } = useTranslation('tools');
   const { user } = useAuth();
   const queryClient = useQueryClient();
   
@@ -224,7 +226,7 @@ export function CommunicationTemplates() {
                 value={customizedScript}
                 onChange={(e) => setCustomizedScript(e.target.value)}
                 className="min-h-[150px] resize-none"
-                placeholder="Customize your script..."
+                placeholder=t('communicationTemplates.customizePlaceholder')
               />
 
               <div className="flex gap-2">

@@ -8,6 +8,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { toast } from 'sonner';
 import { format } from 'date-fns';
+import { useTranslation } from 'react-i18next';
 
 type Stage =
   | 'pre-contemplation'
@@ -92,6 +93,7 @@ interface EntryData {
 }
 
 export function ChangeReadinessWorksheet() {
+  const { t } = useTranslation('tools');
   const { user } = useAuth();
   const [transition, setTransition] = useState('');
   const [stage, setStage] = useState<Stage | null>(null);

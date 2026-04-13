@@ -8,6 +8,7 @@ import { Badge } from '@/components/ui/badge';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { toast } from 'sonner';
+import { useTranslation } from 'react-i18next';
 
 type BlockPhase = 'setup' | 'running' | 'done';
 
@@ -51,6 +52,7 @@ function CircleProgress({ pct, timeLeft }: { pct: number; timeLeft: number }) {
 }
 
 export function FocusBlockScheduler() {
+  const { t } = useTranslation('tools');
   const { user } = useAuth();
   const [phase, setPhase] = useState<BlockPhase>('setup');
   const [task, setTask] = useState('');
@@ -173,7 +175,7 @@ export function FocusBlockScheduler() {
           <div className="space-y-2">
             <label className="text-xs font-medium">What did you get done?</label>
             <Input
-              placeholder="Describe what you completed…"
+              placeholder=t('focusBlock.completedPlaceholder')
               value={completed}
               onChange={e => setCompleted(e.target.value)}
             />
@@ -228,7 +230,7 @@ export function FocusBlockScheduler() {
             </p>
             <div className="flex gap-2">
               <Input
-                placeholder="What's distracting you?"
+                placeholder=t('focusBlock.distractionPlaceholder')
                 value={newDistraction}
                 onChange={e => setNewDistraction(e.target.value)}
                 onKeyDown={e => e.key === 'Enter' && logDistraction()}
