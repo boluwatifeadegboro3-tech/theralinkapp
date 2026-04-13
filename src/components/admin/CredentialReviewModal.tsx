@@ -21,7 +21,6 @@ interface CredentialReviewModalProps {
 }
 
 export function CredentialReviewModal({
-  const { t } = useTranslation('admin');
   credential,
   onClose,
   onApprove,
@@ -81,6 +80,8 @@ export function CredentialReviewModal({
   };
 
   const isPending = credential.status === 'pending';
+
+  const { t } = useTranslation('admin');
 
   return (
     <Dialog open onOpenChange={onClose}>

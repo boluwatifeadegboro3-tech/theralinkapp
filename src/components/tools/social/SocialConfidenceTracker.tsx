@@ -164,7 +164,7 @@ export function SocialConfidenceTracker() {
         {addingNew ? (
           <div className="border border-border rounded-lg p-4 space-y-3 bg-muted/30">
             <Input
-              placeholder=t('socialConfidence.challengePlaceholder')
+              placeholder={t('socialConfidence.challengePlaceholder')}
               value={newDesc}
               onChange={e => setNewDesc(e.target.value)}
               autoFocus
@@ -264,7 +264,7 @@ export function SocialConfidenceTracker() {
                       <div>
                         <p className="text-xs font-medium mb-1">Reflection (optional)</p>
                         <Textarea
-                          placeholder=t('socialConfidence.reflectionPlaceholder')
+                          placeholder={t('socialConfidence.reflectionPlaceholder')}
                           value={c.reflection}
                           onChange={e => updateChallenge(c.id, { reflection: e.target.value })}
                           rows={2}

@@ -14,7 +14,6 @@ interface CirclesTabProps {
 }
 
 export function CirclesTab({
-  const { t } = useTranslation('admin');
   circles,
   agendaTemplates,
   moderators,
@@ -22,6 +21,8 @@ export function CirclesTab({
   onAssignAgenda,
   onAssignModerator,
 }: CirclesTabProps) {
+  const { t } = useTranslation('admin');
+
   return (
     <Card>
       <CardHeader>

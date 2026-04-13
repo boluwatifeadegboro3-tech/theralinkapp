@@ -83,7 +83,7 @@ export function WeeklyReflection() {
             ✅ What went well this week?
           </Label>
           <Textarea
-            placeholder=t('weeklyReflection.winsPlaceholder')
+            placeholder={t('weeklyReflection.winsPlaceholder')}
             value={wentWell}
             onChange={(e) => setWentWell(e.target.value)}
             rows={3}
@@ -96,7 +96,7 @@ export function WeeklyReflection() {
             🌊 What challenged you?
           </Label>
           <Textarea
-            placeholder=t('weeklyReflection.challengesPlaceholder')
+            placeholder={t('weeklyReflection.challengesPlaceholder')}
             value={challenged}
             onChange={(e) => setChallenged(e.target.value)}
             rows={3}
@@ -109,7 +109,7 @@ export function WeeklyReflection() {
             🔄 One thing you'd do differently
           </Label>
           <Textarea
-            placeholder=t('weeklyReflection.learningPlaceholder')
+            placeholder={t('weeklyReflection.learningPlaceholder')}
             value={doOver}
             onChange={(e) => setDoOver(e.target.value)}
             rows={2}

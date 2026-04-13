@@ -16,7 +16,6 @@ interface WeeklyOutcomeCheckinProps {
 }
 
 export function WeeklyOutcomeCheckin({ 
-  const { t } = useTranslation('dashboard');
   isOpen, 
   onClose,
   trackType = 'general'
@@ -74,6 +73,8 @@ export function WeeklyOutcomeCheckin({
     setStep(0);
     onClose();
   };
+
+  const { t } = useTranslation('dashboard');
 
   return (
     <Dialog open={isOpen} onOpenChange={handleClose}>

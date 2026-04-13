@@ -24,7 +24,6 @@ interface UsersTabProps {
 }
 
 export function UsersTab({
-  const { t } = useTranslation('admin');
   profiles,
   filteredProfiles,
   searchTerm,
@@ -40,6 +39,8 @@ export function UsersTab({
   onGrantPremium,
   onRevokePremium,
 }: UsersTabProps) {
+  const { t } = useTranslation('admin');
+
   return (
     <Card>
       <CardHeader>

@@ -140,7 +140,7 @@ export function EnergyAudit() {
               </div>
               <div className="flex gap-2">
                 <Input
-                  placeholder=t('energyAudit.customDrainPlaceholder')
+                  placeholder={t('energyAudit.customDrainPlaceholder')}
                   value={customLabel}
                   onChange={(e) => setCustomLabel(e.target.value)}
                   className="text-sm"
@@ -205,7 +205,7 @@ export function EnergyAudit() {
               </div>
               <div className="flex gap-2">
                 <Input
-                  placeholder=t('energyAudit.customGainPlaceholder')
+                  placeholder={t('energyAudit.customGainPlaceholder')}
                   value={customLabel}
                   onChange={(e) => setCustomLabel(e.target.value)}
                   className="text-sm"

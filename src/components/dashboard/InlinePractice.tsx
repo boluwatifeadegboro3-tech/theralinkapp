@@ -75,7 +75,6 @@ const CELEBRATION_MESSAGES = [
 ];
 
 export function InlinePractice({ 
-  const { t } = useTranslation('dashboard');
   title, 
   description, 
   steps, 
@@ -165,6 +164,8 @@ export function InlinePractice({
     const timer = setInterval(() => {
       setTimeRemaining((prev) => prev - 1);
     }, 1000);
+
+  const { t } = useTranslation('dashboard');
 
     return () => clearInterval(timer);
   }, [isActive, timeRemaining, currentStepIndex, steps, onComplete, triggerCelebration]);

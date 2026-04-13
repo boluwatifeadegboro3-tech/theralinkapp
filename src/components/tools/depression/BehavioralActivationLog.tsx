@@ -152,7 +152,7 @@ export function BehavioralActivationLog() {
             </div>
             <div className="flex gap-2">
               <Input
-                placeholder=t('behavioralActivation.activityPlaceholder')
+                placeholder={t('behavioralActivation.activityPlaceholder')}
                 value={newActivity}
                 onChange={(e) => setNewActivity(e.target.value)}
                 className="text-sm"

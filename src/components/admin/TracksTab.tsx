@@ -16,7 +16,6 @@ interface TracksTabProps {
 }
 
 export function TracksTab({
-  const { t } = useTranslation('admin');
   tracks,
   trackAssignments,
   moderators,
@@ -25,6 +24,8 @@ export function TracksTab({
   onAssignTrackModerator,
   onRemoveTrackAssignment,
 }: TracksTabProps) {
+  const { t } = useTranslation('admin');
+
   return (
     <Card>
       <CardHeader>
