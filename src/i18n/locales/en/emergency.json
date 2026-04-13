@@ -1,0 +1,57 @@
+{
+  "containment": {
+    "messages": [
+      "I've got you.",
+      "Let's slow this down together.",
+      "You're safe here."
+    ]
+  },
+  "feelings": {
+    "racing-thoughts": "My thoughts won't stop",
+    "emotionally-overwhelmed": "I feel emotionally overwhelmed",
+    "panicky-body": "I feel panicky in my body",
+    "numb-detached": "I feel numb or detached",
+    "everything-wrong": "I'm not sure — everything feels wrong"
+  },
+  "matched": {
+    "racing-thoughts": {
+      "title": "Let's slow your thoughts down.",
+      "regulation": "Right now, just notice where you are. Feel your hands. The air around you. Your thoughts are moving fast, but you don't have to follow them."
+    },
+    "emotionally-overwhelmed": {
+      "title": "It's okay to feel this much.",
+      "regulation": "You don't have to understand it all right now. You just have to let it be here. Breathe. This wave will crest and pass."
+    },
+    "panicky-body": {
+      "title": "Your body is speaking loudly.",
+      "regulation": "Press your feet into the ground. Push down. Feel the pressure. Now, one long exhale. Let your body know you're safe.",
+      "cue": "Exhale slowly now..."
+    },
+    "numb-detached": {
+      "title": "You're still here.",
+      "regulation": "Touch something near you. Notice the texture. The temperature. You're coming back. Slowly. There's no rush."
+    },
+    "everything-wrong": {
+      "title": "That's okay.",
+      "regulation": "When everything feels wrong, start here: one breath in, one breath out. That's enough for this moment.",
+      "cue": "Breathe with me..."
+    }
+  },
+  "orientation": {
+    "title": "What's happening right now?",
+    "subtitle": "You don't have to explain everything. Just pick what feels closest."
+  },
+  "deceleration": {
+    "breatheIn": "Breathe in...",
+    "holdBreath": "Hold...",
+    "breatheOut": "Let it go...",
+    "instruction": "Follow the breath. Nothing else matters right now."
+  },
+  "stabilization": {
+    "title": "You made it through.",
+    "message": "That took courage. Whatever you were feeling was real, and you stayed with it.",
+    "talkToThera": "Talk to Thera",
+    "returnToDashboard": "Return to Dashboard",
+    "practiceSkill": "Practice a Skill"
+  }
+}
