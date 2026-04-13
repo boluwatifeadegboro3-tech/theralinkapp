@@ -11,6 +11,7 @@ import { OfflineIndicator } from "@/components/OfflineIndicator";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { SkipLink } from "@/components/SkipLink";
 import { TheraMomentProvider } from "@/components/feedback/TheraMoment";
+import { SplashScreen } from "@/components/SplashScreen";
 
 
 // Lazy load pages for code splitting - reduces initial bundle size
