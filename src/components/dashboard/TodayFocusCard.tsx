@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { ArrowRight, Heart, BookOpen, Flame, CheckCircle2, Wind } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 interface ActiveTrackInfo {
   trackName: string;
@@ -88,6 +89,7 @@ function getFocusContent(props: TodayFocusCardProps) {
 }
 
 export const TodayFocusCard = memo(function TodayFocusCard(props: TodayFocusCardProps) {
+  const { t } = useTranslation('dashboard');
   const navigate = useNavigate();
   const focus = getFocusContent(props);
 

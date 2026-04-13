@@ -229,5 +229,8 @@
   "feedback.sendFeedback": "Enviar Feedback",
   "feedback.submitFeedback": "Enviar",
   "feedback.thankYou": "Obrigado!",
-  "feedback.shareFeedback": "Compartilhe seu feedback"
+  "feedback.shareFeedback": "Compartilhe seu feedback",
+  "continueTrack": {
+    "info": "Pick up where you left off in your current learning track."
+  }
 }

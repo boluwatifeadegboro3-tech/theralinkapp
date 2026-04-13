@@ -161,5 +161,8 @@
   "weekly.title": "इस सप्ताह एक नज़र में",
   "insights.aiInsights": "AI अंतर्दृष्टि",
   "feedback.sendFeedback": "प्रतिक्रिया भेजें",
-  "feedback.thankYou": "धन्यवाद!"
+  "feedback.thankYou": "धन्यवाद!",
+  "continueTrack": {
+    "info": "Pick up where you left off in your current learning track."
+  }
 }

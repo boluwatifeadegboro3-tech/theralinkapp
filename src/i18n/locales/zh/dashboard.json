@@ -178,5 +178,8 @@
   "feedback.sendFeedback": "发送反馈",
   "feedback.submitFeedback": "提交",
   "feedback.thankYou": "谢谢！",
-  "feedback.shareFeedback": "分享你的反馈"
+  "feedback.shareFeedback": "分享你的反馈",
+  "continueTrack": {
+    "info": "Pick up where you left off in your current learning track."
+  }
 }

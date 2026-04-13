@@ -197,5 +197,8 @@
   "feedback.helpImprove": "Hilf uns, TheraLink zu verbessern",
   "feedback.submitFeedback": "Absenden",
   "feedback.thankYou": "Danke!",
-  "feedback.shareFeedback": "Teile dein Feedback"
+  "feedback.shareFeedback": "Teile dein Feedback",
+  "continueTrack": {
+    "info": "Pick up where you left off in your current learning track."
+  }
 }
