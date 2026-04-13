@@ -1,0 +1,69 @@
+{
+  "header": {
+    "title": "Peer Support Kringen",
+    "backToDashboard": "Dashboard"
+  },
+  "list": {
+    "myCircles": "Mijn Kringen",
+    "availableCircles": "Beschikbare Kringen",
+    "noCircles": "Geen kringen beschikbaar",
+    "joinWaitlist": "Aanmelden voor wachtlijst"
+  },
+  "card": {
+    "members": "{{count}} leden",
+    "maxSize": "Max {{count}}",
+    "spotsLeft": "{{count}} plekken vrij",
+    "full": "Vol",
+    "join": "Neem deel aan Cirkel",
+    "leave": "Verlaat Cirkel",
+    "joined": "Deelnemer",
+    "waitlisted": "Op Wachtlijst",
+    "nextSession": "Volgende Sessie",
+    "schedule": "Schema"
+  },
+  "session": {
+    "notes": "Sessie Notities",
+    "keyTakeaways": "Belangrijkste Punten",
+    "actionItems": "Actiepunten",
+    "saveNotes": "Sla Notities Op",
+    "noNotes": "Nog geen notities"
+  },
+  "agenda": {
+    "title": "Sessie Agenda",
+    "objective": "Doel",
+    "steps": "Besprekingsstappen",
+    "exercise": "Begeleide Oefening"
+  },
+  "rules": {
+    "title": "Community Richtlijnen",
+    "respectful": "Wees respectvol en ondersteunend",
+    "confidential": "Houd discussies vertrouwelijk",
+    "noAdvice": "Deel ervaringen, geen advies",
+    "safeSpace": "Dit is een veilige ruimte"
+  },
+  "waitlist": {
+    "invited": "Je bent uitgenodigd!",
+    "spotAvailable": "Er is een plek beschikbaar",
+    "acceptInvite": "Accepteer Uitnodiging",
+    "declineInvite": "Weiger",
+    "expiresIn": "Verloopt over {{hours}} uur"
+  },
+  "topics": {
+    "anxiety": "Angst",
+    "depression": "Depressie",
+    "burnout": "Burn-out",
+    "relationships": "Relaties",
+    "self-worth": "Zelfwaarde",
+    "overthinking": "Piekeren",
+    "general": "Algemene Ondersteuning"
+  },
+  "days": {
+    "sunday": "Zondag",
+    "monday": "Maandag",
+    "tuesday": "Dinsdag",
+    "wednesday": "Woensdag",
+    "thursday": "Donderdag",
+    "friday": "Vrijdag",
+    "saturday": "Zaterdag"
+  }
+}

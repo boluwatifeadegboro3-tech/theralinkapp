@@ -1,0 +1,221 @@
+{
+  "featureInfo": {
+    "checkIn": "Dedica 30 secondi per registrare come ti senti. Questo aiuta a tracciare schemi nel tempo e personalizza la tua esperienza.",
+    "thera": "Parla con il tuo compagno AI in qualsiasi momento. Thera ascolta senza giudizio e offre una guida delicata quando ne hai bisogno.",
+    "tracks": "Percorsi di apprendimento strutturati progettati da esperti di salute mentale. Lavora su argomenti come ansia, burnout o relazioni al tuo ritmo.",
+    "circles": "Unisciti a sessioni di gruppo moderate con altri che affrontano sfide simili. Condividi esperienze e impara gli uni dagli altri in uno spazio sicuro.",
+    "assessments": "Questionari basati sull'evidenza (PHQ-9, GAD-7, WHO-5) per misurare depressione, ansia e benessere nel tempo.",
+    "skillPractice": "Brevi esercizi come tecniche di respirazione e radicamento. La pratica costruisce il tuo kit di strumenti per la salute mentale.",
+    "trends": "Vedi come il tuo umore e lo stress cambiano nel tempo. Gli schemi ti aiutano a capire cosa influisce sul tuo benessere.",
+    "focusAreas": "Suggerimenti generati dall'AI sui tuoi progressi e sulle aree su cui concentrarti in base ai tuoi obiettivi e ai check-in.",
+    "dailyQuote": "Contenuti motivazionali personalizzati basati su ciò su cui stai lavorando.",
+    "favorites": "Accesso rapido a competenze, moduli o strumenti che hai contrassegnato come preferiti.",
+    "upcomingSession": "La tua prossima sessione di cerchio tra pari programmata. Partecipa dal vivo per il supporto di gruppo.",
+    "weeklyProgress": "Uno snapshot della tua settimana: medie dell'umore, livelli di stress e moduli completati rispetto alla scorsa settimana.",
+    "continueTrack": "Riprendi da dove avevi interrotto nel tuo percorso di apprendimento attuale.",
+    "referral": "Condividi il tuo codice di riferimento con gli amici. Entrambi otterrete giorni premium gratuiti.",
+    "therapistConnection": "Connettiti con un terapeuta autorizzato per una guida professionale a fianco del tuo percorso di auto-aiuto.",
+    "therapistAssignments": "Compiti ed esercizi assegnati dal tuo terapeuta per la pratica tra le sessioni.",
+    "therapistChat": "Invia messaggi sicuri al tuo terapeuta connesso.",
+    "spiral": "Strumento di supporto immediato per le crisi. Ti guida attraverso la respirazione, il contenimento dei pensieri e il radicamento in meno di 7 minuti.",
+    "insights": "Schemi generati dall'AI dai tuoi check-in, che identificano tendenze e suggeriscono aree su cui concentrarsi."
+  },
+  "greeting": {
+    "morning": "Buongiorno",
+    "afternoon": "Buon pomeriggio",
+    "evening": "Buonasera",
+    "hello": "Ciao"
+  },
+  "status": {
+    "checkedIn": "Hai effettuato il check-in oggi. Ecco i tuoi progressi.",
+    "notCheckedIn": "Inizia la tua giornata con un rapido check-in."
+  },
+  "riskWarning": {
+    "title": "Ci Teniamo a Te",
+    "message": "Sulla base delle tue recenti risposte, vogliamo assicurarci che tu abbia supporto. Controlla le nostre risorse o parla con qualcuno di cui ti fidi."
+  },
+  "checkIn": {
+    "title": "Check-in Giornaliero",
+    "description": "Come ti senti oggi?",
+    "button": "Effettua il Check-in Ora",
+    "complete": "Completa Check-in",
+    "saving": "Salvataggio...",
+    "moodQuestion": "Com'è il tuo umore?",
+    "stressQuestion": "Quanto sei stressato?",
+    "feelingsQuestion": "Quali sentimenti sono presenti?",
+    "feelingsOptional": "(facoltativo)",
+    "reflectionPlaceholder": "Prenditi un momento per riflettere...",
+    "characters": "{{current}}/{{max}} caratteri",
+    "privacyNotice": "Si prega di non includere nomi, indirizzi o dettagli identificativi.",
+    "alreadyCheckedIn": "Hai già effettuato il check-in oggi",
+    "alreadyCheckedInDesc": "Ottimo lavoro a prenderti del tempo per te! Torna domani per il tuo prossimo check-in.",
+    "nextCheckIn": "Prossimo check-in disponibile tra {{time}}",
+    "checkInComplete": "Check-in Completato!",
+    "checkInCompleteDesc": "Ottimo lavoro a prenderti del tempo per riflettere oggi. La costanza costruisce la consapevolezza di sé.",
+    "toastComplete": "Check-in completato",
+    "toastCompleteDesc": "Ottimo lavoro a prenderti del tempo per riflettere oggi."
+  },
+  "prompts": {
+    "morning": "Come ti senti mentre inizi la tua giornata?",
+    "evening": "Com'è stata la tua giornata nel complesso?",
+    "default": "Come ti senti in questo momento?",
+    "sunday": "C'è una cosa a cui vorresti rinunciare prima della nuova settimana?",
+    "monday": "C'è una piccola cosa che vorresti realizzare questa settimana?",
+    "tuesday": "Cosa ti è passato per la testa di recente?",
+    "wednesday": "C'è qualcosa che ti ha portato un momento di pace di recente?",
+    "thursday": "Come ti senti riguardo alla settimana finora?",
+    "friday": "C'è qualcosa che non vedi l'ora di fare?",
+    "saturday": "Come ti sei preso cura di te questa settimana?"
+  },
+  "mood": {
+    "veryLow": "Molto basso",
+    "low": "Basso",
+    "neutral": "Neutro",
+    "good": "Buono",
+    "great": "Ottimo"
+  },
+  "stress": {
+    "veryCalm": "Molto calmo",
+    "calm": "Calmo",
+    "neutral": "Neutro",
+    "stressed": "Stressato",
+    "veryStressed": "Molto stressato"
+  },
+  "feelings": {
+    "anxious": "Ansioso",
+    "tired": "Stanco",
+    "hopeful": "Speranzoso",
+    "overwhelmed": "Sopraffatto",
+    "grateful": "Grato",
+    "frustrated": "Frustrato",
+    "calm": "Calmo",
+    "lonely": "Solo",
+    "sad": "Triste",
+    "focused": "Concentrato"
+  },
+  "quickActions": {
+    "title": "Di cosa hai bisogno in questo momento?",
+    "anxious": "Sono ansioso",
+    "anxiousDesc": "Radicamento e calma",
+    "stressed": "Sono stressato",
+    "stressedDesc": "Reset di respirazione",
+    "sad": "Sono triste",
+    "sadDesc": "Parla con Thera",
+    "spiraling": "Sto andando in spirale",
+    "spiralingDesc": "Supporto immediato",
+    "exploreAll": "Esplora tutte le funzionalità",
+    "dismiss": "Sto bene"
+  },
+  "walkthrough": {
+    "step1Title": "Inizia con un Check-in",
+    "step1Desc": "Dedica 30 secondi per registrare come ti senti. Questo aiuta a tracciare schemi e personalizza la tua esperienza.",
+    "step2Title": "Ottieni Supporto in Qualsiasi Momento",
+    "step2Desc": "Chatta con Thera per una guida immediata, o prova un'abilità dalla libreria quando hai bisogno di un reset rapido.",
+    "step3Title": "Approfondisci con i Percorsi",
+    "step3Desc": "Inizia un percorso guidato per sviluppare abilità durature. Ogni percorso ha moduli brevi, progettati da esperti, che puoi fare al tuo ritmo.",
+    "next": "Avanti",
+    "getStarted": "Inizia"
+  },
+  "suggestions": {
+    "title": "In base a come ti senti",
+    "talkToThera": {
+      "title": "Parla con Thera",
+      "description": "A volte aiuta condividere ciò che provi con qualcuno che ascolta senza giudizio.",
+      "whyHelps": "Esprimere le emozioni ne riduce l'intensità.",
+      "action": "Inizia una conversazione"
+    },
+    "breathing": {
+      "title": "Esercizio di Respirazione Rapida",
+      "description": "Il tuo stress è elevato. Un reset di respirazione di 60 secondi può aiutare ad attivare la tua risposta di calma.",
+      "whyHelps": "Una respirazione lenta attiva il tuo sistema nervoso parasimpatico.",
+      "action": "Prova Ora"
+    },
+    "bodyScan": {
+      "title": "Gentile Scansione Corporea",
+      "description": "Quando l'umore è basso, riconnettersi con il proprio corpo può aiutare. Questo richiede meno di 2 minuti.",
+      "whyHelps": "La consapevolezza del corpo interrompe i cicli di rimuginazione.",
+      "action": "Inizia Scansione"
+    },
+    "grounding": {
+      "title": "Radicamento 5-4-3-2-1",
+      "description": "La tua mente sembra occupata. Questo esercizio sensoriale interrompe i modelli di pensiero ansiosi.",
+      "whyHelps": "Coinvolgere i tuoi sensi distoglie l'attenzione dalla preoccupazione.",
+      "action": "Radicati"
+    },
+    "thoughtReset": {
+      "title": "Reset dei Pensieri",
+      "description": "Quando i pensieri vanno in spirale, un esercizio di respirazione strutturato può aiutare a creare spazio mentale.",
+      "whyHelps": "Creare spazio tra i pensieri riduce il senso di sopraffazione.",
+      "action": "Resetta"
+    },
+    "peerCircle": {
+      "title": "Connettiti con Altri",
+      "description": "Non devi affrontare tutto questo da solo. Unisciti a un gruppo moderato con persone che capiscono.",
+      "whyHelps": "La connessione sociale è un potente antidoto alla solitudine.",
+      "action": "Vedi Cerchi"
+    },
+    "guidedTrack": {
+      "title": "Inizia un Percorso Guidato",
+      "description": "Sviluppa abilità durature con moduli strutturati, progettati da esperti, al tuo ritmo.",
+      "whyHelps": "La pratica costante costruisce resilienza emotiva nel tempo.",
+      "action": "Sfoglia Percorsi"
+    },
+    "exploreTracks": "Esplora Percorsi Guidati",
+    "continueDashboard": "Continua alla Dashboard"
+  },
+  "supportModal": {
+    "title": "Abbiamo notato che stai attraversando un momento difficile",
+    "description": "Alto stress e basso umore sono segnali a cui vale la pena prestare attenzione. Ecco alcuni modi in cui possiamo aiutarti:",
+    "talkToThera": "Parla con Thera",
+    "talkToTheraDesc": "Condividi ciò che provi con qualcuno che ascolta senza giudizio",
+    "exploreTracks": "Esplora Percorsi Guidati",
+    "exploreTracksDesc": "Impara abilità pratiche per gestire lo stress e l'umore",
+    "talkToSomeone": "Parla con Qualcuno – Ottieni Aiuto",
+    "talkToSomeoneDesc": "Connettiti con il supporto in caso di crisi se ne hai bisogno",
+    "continueDashboard": "Continua alla Dashboard"
+  },
+  "crisisModal": {
+    "title": "Siamo Qui per Te",
+    "description": "Abbiamo notato che parte di ciò che hai condiviso sembra davvero difficile. La tua sicurezza è la cosa più importante.",
+    "recommendation": "Ti incoraggiamo a contattare qualcuno che possa aiutarti subito:",
+    "crisisResources": "Risorse per le Crisi",
+    "close": "Capisco"
+  },
+  "continueTrack": {
+    "title": "Continua il Tuo Viaggio",
+    "progress": "{{percent}}% completato",
+    "nextModule": "Prossimo: {{title}}",
+    "button": "Continua"
+  },
+  "aiSupport": {
+    "title": "Chatta con Thera",
+    "description": "Ottieni una guida personalizzata in qualsiasi momento",
+    "button": "Chatta Ora"
+  },
+  "weeklyProgress": {
+    "title": "Progressi Settimanali",
+    "checkIns": "Check-in",
+    "modules": "Moduli",
+    "skills": "Abilità"
+  },
+  "trends": {
+    "title": "Le Tue Tendenze",
+    "mood": "Umore",
+    "stress": "Stress",
+    "noData": "Completa i check-in per vedere le tue tendenze"
+  },
+  "tracks": {
+    "title": "Percorsi Guidati",
+    "viewAll": "Vedi Tutti",
+    "recommended": "Consigliato per te"
+  },
+  "circles": {
+    "title": "Cerchi tra Pari",
+    "description": "Connettiti con comunità di supporto",
+    "viewAll": "Vedi Cerchi"
+  },
+  "achievements": {
+    "title": "I Tuoi Traguardi",
+    "viewAll": "Vedi Tutti"
+  }
+}

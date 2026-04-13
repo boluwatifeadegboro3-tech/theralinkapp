@@ -1,0 +1,69 @@
+{
+  "header": {
+    "title": "Akran Destek Grupları",
+    "backToDashboard": "Kontrol Paneli"
+  },
+  "list": {
+    "myCircles": "Gruplarım",
+    "availableCircles": "Mevcut Gruplar",
+    "noCircles": "Mevcut grup yok",
+    "joinWaitlist": "Bekleme Listesine Katıl"
+  },
+  "card": {
+    "members": "{{count}} üye",
+    "maxSize": "Maksimum {{count}}",
+    "spotsLeft": "{{count}} yer kaldı",
+    "full": "Dolu",
+    "join": "Gruba Katıl",
+    "leave": "Gruptan Ayrıl",
+    "joined": "Katıldı",
+    "waitlisted": "Bekleme Listesinde",
+    "nextSession": "Sonraki Oturum",
+    "schedule": "Program"
+  },
+  "session": {
+    "notes": "Oturum Notları",
+    "keyTakeaways": "Anahtar Çıkarımlar",
+    "actionItems": "Eylem Maddeleri",
+    "saveNotes": "Notları Kaydet",
+    "noNotes": "Henüz not yok"
+  },
+  "agenda": {
+    "title": "Oturum Gündemi",
+    "objective": "Hedef",
+    "steps": "Tartışma Adımları",
+    "exercise": "Rehberli Egzersiz"
+  },
+  "rules": {
+    "title": "Topluluk Kuralları",
+    "respectful": "Saygılı ve destekleyici olun",
+    "confidential": "Tartışmaları gizli tutun",
+    "noAdvice": "Deneyimleri paylaşın, tavsiye vermeyin",
+    "safeSpace": "Burası güvenli bir alan"
+  },
+  "waitlist": {
+    "invited": "Davetlisiniz!",
+    "spotAvailable": "Bir yer müsait",
+    "acceptInvite": "Daveti Kabul Et",
+    "declineInvite": "Reddet",
+    "expiresIn": "{{hours}} saat içinde doluyor"
+  },
+  "topics": {
+    "anxiety": "Anksiyete",
+    "depression": "Depresyon",
+    "burnout": "Tükenmişlik",
+    "relationships": "İlişkiler",
+    "self-worth": "Öz Değer",
+    "overthinking": "Fazla Düşünme",
+    "general": "Genel Destek"
+  },
+  "days": {
+    "sunday": "Pazar",
+    "monday": "Pazartesi",
+    "tuesday": "Salı",
+    "wednesday": "Çarşamba",
+    "thursday": "Perşembe",
+    "friday": "Cuma",
+    "saturday": "Cumartesi"
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "header": {
+    "title": "Unternehmensportal",
+    "backToDashboard": "Dashboard"
+  },
+  "tabs": {
+    "dashboard": "Dashboard",
+    "members": "Mitglieder",
+    "departments": "Abteilungen",
+    "invite": "Einladen",
+    "analytics": "Analysen",
+    "billing": "Abrechnung",
+    "settings": "Einstellungen"
+  },
+  "stats": {
+    "totalMembers": "Gesamtzahl der Mitglieder",
+    "activeThisWeek": "Diese Woche aktiv",
+    "avgEngagement": "Durchschn. Engagement",
+    "seatsUsed": "Genutzte Plätze"
+  },
+  "dashboard": {
+    "title": "Organisationsübersicht",
+    "welcome": "Willkommen bei {{orgName}}",
+    "quickStats": "Schnellstatistiken",
+    "recentActivity": "Letzte Aktivitäten"
+  },
+  "members": {
+    "title": "Mitgliederverwaltung",
+    "search": "Mitglieder suchen...",
+    "viewProfile": "Profil ansehen",
+    "remove": "Mitglied entfernen",
+    "changeDepartment": "Abteilung wechseln",
+    "lastActive": "Zuletzt aktiv",
+    "joined": "Beigetreten am",
+    "department": "Abteilung"
+  },
+  "departments": {
+    "title": "Abteilungsverwaltung",
+    "create": "Abteilung erstellen",
+    "edit": "Abteilung bearbeiten",
+    "delete": "Abteilung löschen",
+    "name": "Abteilungsname",
+    "description": "Beschreibung",
+    "members": "Mitglieder",
+    "noDepartments": "Keine Abteilungen erstellt"
+  },
+  "invite": {
+    "title": "Mitglieder einladen",
+    "email": "Per E-Mail einladen",
+    "code": "Einladungscode",
+    "generateCode": "Code generieren",
+    "copyCode": "Code kopieren",
+    "codeCopied": "Code kopiert!",
+    "send": "Einladung senden",
+    "seatsAvailable": "{{count}} Plätze verfügbar"
+  },
+  "analytics": {
+    "title": "Organisationsanalysen",
+    "engagement": "Engagement-Metriken",
+    "usage": "Plattformnutzung",
+    "trends": "Trends",
+    "export": "Bericht exportieren"
+  },
+  "billing": {
+    "title": "Abrechnung & Abonnement",
+    "currentPlan": "Aktueller Plan",
+    "seats": "Plätze",
+    "renewalDate": "Verlängerungsdatum",
+    "managePayment": "Zahlung verwalten",
+    "addSeats": "Plätze hinzufügen",
+    "viewInvoices": "Rechnungen ansehen"
+  },
+  "settings": {
+    "title": "Organisationseinstellungen",
+    "name": "Organisationsname",
+    "logo": "Organisationslogo",
+    "type": "Organisationstyp",
+    "save": "Änderungen speichern"
+  },
+  "license": {
+    "standard": "Standard",
+    "premium": "Premium",
+    "enterprise": "Enterprise"
+  }
+}

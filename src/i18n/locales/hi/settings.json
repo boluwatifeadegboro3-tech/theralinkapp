@@ -1,0 +1,89 @@
+{
+  "title": "सेटिंग्स",
+  "save": "परिवर्तन सहेजें",
+  "saving": "सहेजा जा रहा है...",
+  "saved": "परिवर्तन सफलतापूर्वक सहेजे गए",
+  "profile": {
+    "title": "आपकी प्रोफ़ाइल",
+    "description": "अपना खाता और प्राथमिकताएँ प्रबंधित करें।",
+    "email": "ईमेल",
+    "nickname": "उपयोगकर्ता नाम",
+    "nicknamePlaceholder": "हम आपको कैसे संबोधित करें?",
+    "memberSince": "सदस्य {{date}} से",
+    "stats": {
+      "checkIns": "चेक-इन",
+      "modules": "मॉड्यूल",
+      "circles": "मंडलियां"
+    }
+  },
+  "subscription": {
+    "title": "सदस्यता",
+    "description": "अपनी Theralink सदस्यता प्रबंधित करें"
+  },
+  "goals": {
+    "title": "लक्ष्य सेटिंग्स",
+    "description": "अपने फ़ोकस क्षेत्रों और लक्ष्यों को अपडेट करें"
+  },
+  "location": {
+    "title": "स्थान और समय क्षेत्र",
+    "country": "देश",
+    "timezone": "समय क्षेत्र"
+  },
+  "notifications": {
+    "title": "सूचनाएं",
+    "description": "प्रबंधित करें कि आपको सूचनाएं कब और कैसे प्राप्त होती हैं",
+    "checkInReminder": "दैनिक चेक-इन अनुस्मारक",
+    "checkInTime": "अनुस्मारक समय",
+    "circleReminders": "सर्कल सत्र अनुस्मारक",
+    "weeklySummary": "साप्ताहिक प्रगति सारांश",
+    "milestones": "उपलब्धि सूचनाएं"
+  },
+  "appearance": {
+    "title": "दिखावट",
+    "description": "कस्टमाइज़ करें कि THERALINK कैसा दिखता है",
+    "theme": "थीम",
+    "themeLight": "प्रकाश",
+    "themeDark": "गहरा",
+    "themeSystem": "सिस्टम",
+    "voice": "आवाज",
+    "voiceDescription": "जोर से पढ़े जाने वाली सामग्री के लिए एक आवाज चुनें"
+  },
+  "language": {
+    "title": "भाषा",
+    "description": "अपनी पसंदीदा भाषा चुनें",
+    "current": "वर्तमान भाषा",
+    "select": "भाषा चुनें"
+  },
+  "circles": {
+    "title": "मेरे वृत्त",
+    "description": "अपनी वृत्त सदस्यताओं को प्रबंधित करें"
+  },
+  "privacy": {
+    "title": "गोपनीयता और डेटा",
+    "description": "अपने डेटा और गोपनीयता सेटिंग्स को नियंत्रित करें"
+  },
+  "security": {
+    "title": "सुरक्षा",
+    "description": "पासवर्ड और खाता सुरक्षा",
+    "changePassword": "पासवर्ड बदलें"
+  },
+  "moreFeatures": {
+    "title": "अधिक सुविधाएँ",
+    "description": "अतिरिक्त सहायता विकल्पों का अन्वेषण करें",
+    "findTherapist": "एक चिकित्सक खोजें",
+    "enterprisePortal": "एंटरप्राइज़ पोर्टल"
+  },
+  "consoleAccess": {
+    "title": "कंसोल एक्सेस",
+    "description": "इस प्लेटफ़ॉर्म पर आपके पास पेशेवर एक्सेस है।",
+    "therapistPortal": "चिकित्सक पोर्टल",
+    "moderatorConsole": "मॉडरेटर कंसोल",
+    "adminConsole": "व्यवस्थापक कंसोल"
+  },
+  "dangerZone": {
+    "title": "खतरे का क्षेत्र",
+    "description": "अपरिवर्तनीय खाता कार्रवाइयां",
+    "deleteAccount": "खाता हटाएँ",
+    "deleteWarning": "इस कार्रवाई को पूर्ववत नहीं किया जा सकता है। आपका सभी डेटा स्थायी रूप से हटा दिया जाएगा।"
+  }
+}

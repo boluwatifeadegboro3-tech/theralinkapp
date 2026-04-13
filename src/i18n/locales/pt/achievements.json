@@ -1,0 +1,49 @@
+{
+  "title": "Conquistas",
+  "subtitle": "Acompanhe seu progresso e ganhe insígnias",
+  "unlocked": "Desbloqueado!",
+  "locked": "Bloqueado",
+  "unlockedAt": "Desbloqueado em {{date}}",
+  "progress": "{{current}}/{{total}}",
+  "modal": {
+    "title": "Conquista Desbloqueada!",
+    "congratulations": "Parabéns!",
+    "youEarned": "Você ganhou a",
+    "badge": "insígnia",
+    "continue": "Continuar"
+  },
+  "categories": {
+    "checkins": "Check-ins",
+    "tracks": "Trilhas",
+    "circles": "Círculos",
+    "skills": "Habilidades",
+    "streaks": "Série",
+    "special": "Especial"
+  },
+  "badges": {
+    "first_checkin": "Primeiro Check-in",
+    "checkin_streak_7": "Guerreiro da Semana",
+    "checkin_streak_30": "Mestre Mensal",
+    "morning_checkin": "Madrugador",
+    "evening_checkin": "Coruja Noturna",
+    "first_track": "Iniciador de Trilha",
+    "track_complete": "Finalizador de Trilha",
+    "all_tracks": "Campeão de Trilhas",
+    "first_circle": "Participante de Círculo",
+    "skill_master": "Mestre de Habilidades",
+    "first_skill": "Primeira Prática"
+  },
+  "descriptions": {
+    "first_checkin": "Complete seu primeiro check-in diário",
+    "checkin_streak_7": "Faça check-in 7 dias seguidos",
+    "checkin_streak_30": "Faça check-in 30 dias seguidos",
+    "morning_checkin": "Faça check-in antes das 9h",
+    "evening_checkin": "Faça check-in depois das 20h",
+    "first_track": "Comece sua primeira trilha guiada",
+    "track_complete": "Complete uma trilha guiada",
+    "all_tracks": "Complete todas as trilhas guiadas",
+    "first_circle": "Participe do seu primeiro círculo de pares",
+    "skill_master": "Pratique 10 habilidades diferentes",
+    "first_skill": "Pratique sua primeira habilidade"
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "description": "Kişisel aracınızda {{count}} adet terapötik beceri. Her beceri stresi yönetmek, duyguları düzenlemek ve dayanıklılık oluşturmak için istediğiniz zaman kullanabileceğiniz pratik bir alıştırmadır. Daha fazla bilgi edinmek ve pratik yapmaya başlamak için herhangi bir beceriye dokunun.",
+  "header": {
+    "title": "Beceri Kütüphaneniz",
+    "backToDashboard": "Kontrol Paneli"
+  },
+  "search": {
+    "placeholder": "Beceri adına, kategoriye veya neye ihtiyacınız olduğuna göre arama yapın...",
+    "noResults": "Aramanızla eşleşen hiçbir beceri bulamadık. Farklı bir anahtar kelime deneyin veya yukarıdaki kategoriye göre göz atın.",
+    "clearSearch": "Aramayı temizle"
+  },
+  "list": {
+    "allSkills": "Tüm Beceriler",
+    "favorites": "Favoriler",
+    "practiced": "Son Pratik",
+    "recommended": "Önerilen"
+  },
+  "card": {
+    "practice": "Pratiğe Başla",
+    "duration": "{{minutes}} dk",
+    "practiced": "Bunu {{count}} kez uyguladınız",
+    "lastPracticed": "Son uygulanma tarihi: {{date}}",
+    "confidence": "Güven: {{level}}/5"
+  },
+  "practice": {
+    "start": "Pratiğe Başla",
+    "pause": "Duraklat",
+    "resume": "Devam Et",
+    "complete": "Tamamla",
+    "skip": "Atla",
+    "instructions": "Adım Adım Talimatlar",
+    "listenAloud": "Sesli Dinle",
+    "stopAudio": "Sesi Durdur",
+    "beginPractice": "Hazırım — Pratiğe Başla",
+    "quickReference": "Adım Adım Rehber (takip edin)",
+    "donePracticing": "Bitti — Pratiği Bitir",
+    "niceWork": "Pratiğinizi tamamladığınız için harika bir iş çıkardınız!",
+    "practicedFor": "Bu beceriye {{time}} harcadınız — her an dayanıklılık oluşturmaya katkıda bulunur.",
+    "confidenceQuestion": "1 ila 5 arası bir ölçekte, bir dahaki sefere bu beceriyi kendi başınıza kullanma konusunda kendinizi ne kadar güvende hissediyorsunuz?",
+    "reflectionsQuestion": "Biraz düşünmek için zaman ayırın — bu pratik sırasında ne fark ettiniz?",
+    "reflectionsPlaceholder": "Örneğin: Vücudunuz nasıl hissetti? Aklınıza herhangi bir düşünce geldi mi? Şaşırtıcı veya zorlayıcı bir şey oldu mu?",
+    "logPractice": "Bu Pratiği Kaydet ve Günlüğe Kaydet",
+    "introHint": "Aşağıdaki talimatları okuyun, ardından hazır olduğunuzda başlata dokunun. Acele etmeyin — kendi hızınızda ilerleyin.",
+    "timerHint": "Zamanlayıcı sadece takipt içindir — istediğiniz kadar zaman ayırın. İstediğiniz zaman duraklatın."
+  },
+  "confidence": {
+    "title": "Kendinizi ne kadar güvende hissediyorsunuz?",
+    "notConfident": "Güvensiz",
+    "somewhat": "Biraz",
+    "confident": "Güvenli",
+    "veryConfident": "Çok güvenli"
+  },
+  "streak": {
+    "title": "Pratik Serisi",
+    "days": "{{count}} gün",
+    "day": "gün serisi",
+    "keepGoing": "Harika gidiyorsunuz — serinizi devam ettirin!",
+    "startStreak": "Serinizi başlatmak için bugün bir beceri uygulayın!"
+  },
+  "categories": {
+    "breathing": "Nefes Alma",
+    "grounding": "Topraklama",
+    "mindfulness": "Farkındalık",
+    "relaxation": "Rahatlama",
+    "cognitive": "Bilişsel",
+    "emotional": "Duygu Düzenleme",
+    "behavioral": "Davranışsal",
+    "social": "Sosyal",
+    "all": "Tüm Kategoriler",
+    "description": "Mevcut ihtiyaçlarınız için en iyi olanı bulmak üzere becerileri kategoriye göre filtreleyin"
+  },
+  "difficulty": {
+    "beginner": "Başlangıç",
+    "intermediate": "Orta",
+    "advanced": "İleri"
+  },
+  "daily": {
+    "title": "Bugünün Önerilen Becerisi",
+    "basedOn": "Son girişlerinize göre",
+    "tryThis": "Bunu Dene"
+  }
+}

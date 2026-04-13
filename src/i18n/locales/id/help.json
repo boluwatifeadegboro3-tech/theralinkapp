@@ -1,0 +1,80 @@
+{
+  "header": {
+    "title": "Dapatkan Bantuan Sekarang",
+    "backToDashboard": "Dasbor"
+  },
+  "emergency": {
+    "title": "Layanan Darurat",
+    "description": "Hubungi nomor darurat setempat Anda untuk bantuan segera dalam situasi yang mengancam jiwa.",
+    "call": "Panggil",
+    "police": "Polisi",
+    "ambulance": "Ambulans",
+    "fire": "Pemadam Kebakaran",
+    "crisis": "Saluran Krisis",
+    "international": "Internasional",
+    "usCanada": "Amerika Serikat & Kanada",
+    "uk": "Inggris Raya",
+    "australia": "Australia",
+    "worksInEU": "Berfungsi di UE, banyak negara lain",
+    "policeFireMedical": "Polisi, Pemadam Kebakaran, Medis",
+    "emergencyServices": "Layanan darurat",
+    "tapToCall": "Ketuk nomor untuk menelepon. Jika Anda tidak yakin mana yang harus digunakan, coba 112 (berfungsi di banyak negara)."
+  },
+  "crisis": {
+    "title": "Dukungan Krisis",
+    "subtitle": "Jika Anda dalam bahaya langsung, hubungi layanan darurat",
+    "hotlines": "Saluran Krisis",
+    "text": "Dukungan Teks",
+    "chat": "Obrolan Daring",
+    "emergencyNotice": "Jika Anda merasa tidak aman, berpikir untuk menyakiti diri sendiri, atau mungkin menyakiti orang lain, segera hubungi nomor darurat setempat Anda. THERALINK tidak dapat menyediakan layanan darurat."
+  },
+  "grounding": {
+    "title": "Teknik Menenangkan Diri",
+    "subtitle": "Coba teknik sederhana ini untuk membantu menenangkan sistem saraf Anda sekarang.",
+    "tip1": "Tarik napas perlahan: tarik napas 4 detik, hembuskan 6 detik (ulangi 5 kali).",
+    "tip2": "Sebutkan 5 hal yang Anda lihat, 4 yang Anda rasakan, 3 yang Anda dengar.",
+    "tip3": "Pindah ke tempat yang lebih aman dan terang jika memungkinkan.",
+    "breathing": "Pernapasan Kotak",
+    "breathingDesc": "Tarik napas 4 detik, tahan 4 detik, hembuskan 4 detik, tahan 4 detik",
+    "fiveSenses": "Teknik 5-4-3-2-1",
+    "fiveSensesDesc": "Perhatikan 5 hal yang Anda lihat, 4 yang Anda dengar, 3 yang Anda rasakan, 2 yang Anda cium, 1 yang Anda cicipi",
+    "coldWater": "Air Dingin",
+    "coldWaterDesc": "Percikkan air dingin ke wajah Anda atau pegang es"
+  },
+  "resources": {
+    "title": "Sumber Daya Bermanfaat",
+    "articles": "Artikel",
+    "videos": "Video",
+    "apps": "Aplikasi yang Direkomendasikan",
+    "inCountry": "Sumber Daya di {{country}}",
+    "globalResources": "Sumber Daya Global",
+    "byCountry": "Sumber Daya Berdasarkan Negara",
+    "visitWebsite": "Kunjungi Situs Web",
+    "varyByCountry": "Layanan darurat bervariasi menurut negara.",
+    "noResourcesNotice": "Jika Anda dalam bahaya langsung, hubungi nomor darurat setempat Anda. Kami belum memiliki sumber daya krisis khusus untuk {{country}} yang terdaftar.",
+    "howToFind": "Cara menemukan bantuan lokal:",
+    "searchTip": "Cari \"[negara Anda] saluran krisis\" atau \"layanan bantuan kesehatan mental\"",
+    "hospitalTip": "Hubungi rumah sakit atau layanan kesehatan setempat untuk dukungan kesehatan mental darurat",
+    "generalEmergencyTip": "Di banyak negara, layanan darurat umum (seperti 911, 999, atau 112) dapat membantu",
+    "findHelpline": "Temukan Saluran Bantuan (findahelpline.com)"
+  },
+  "calm": {
+    "title": "Tenang Sekarang",
+    "subtitle": "Alat regulasi darurat",
+    "startExercise": "Mulai Latihan",
+    "breathe": "Bernapas Bersamaku",
+    "youAreSafe": "Anda aman"
+  },
+  "professional": {
+    "title": "Bantuan Profesional",
+    "findTherapist": "Temukan Terapis",
+    "talkToSomeone": "Bicaralah Dengan Seseorang",
+    "scheduleSession": "Jadwalkan Sesi"
+  },
+  "safety": {
+    "title": "Perencanaan Keselamatan",
+    "warningSigns": "Tanda Peringatan",
+    "copingStrategies": "Strategi Mengatasi",
+    "supportContacts": "Kontak Pendukung"
+  }
+}

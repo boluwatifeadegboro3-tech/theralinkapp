@@ -1,0 +1,92 @@
+{
+  "hero": {
+    "tagline": "THERALINK",
+    "headline": "Il sistema operativo per l'assistenza alla salute mentale moderna",
+    "subheadline": "Riduci l'amministrazione, gestisci il tuo carico di lavoro, supporta i clienti tra una seduta e l'altra e fai crescere la tua attività, tutto in un'unica piattaforma.",
+    "cta": "Inizia a usare Theralink",
+    "loginCta": "Accedi",
+    "trustLine": "Costruito con il feedback dei terapisti."
+  },
+  "problem": {
+    "title": "La terapia non finisce quando la seduta termina.",
+    "subtitle": "La maggior parte delle sfide terapeutiche si verificano tra una seduta e l'altra:",
+    "painPoints": {
+      "regulation": "I clienti lottano con la regolazione emotiva",
+      "insights": "Importanti intuizioni vengono dimenticate tra una seduta e l'altra",
+      "homework": "I compiti a casa non vengono sempre eseguiti",
+      "context": "Le sedute iniziano senza contesto",
+      "visibility": "I terapisti mancano di visibilità tra un appuntamento e l'altro"
+    },
+    "closing": "Theralink aiuta a colmare questo divario."
+  },
+  "solution": {
+    "title": "Progettato per supportare il vero lavoro terapeutico",
+    "blocks": {
+      "emotional": {
+        "title": "Supporto alla regolazione emotiva",
+        "description": "I clienti accedono a strumenti strutturati per aiutarli a gestire momenti difficili tra una seduta e l'altra."
+      },
+      "insights": {
+        "title": "Strumenti di intuizione per terapisti",
+        "description": "I terapisti possono vedere i modelli di coinvolgimento e le riflessioni per comprendere meglio i progressi."
+      },
+      "sessions": {
+        "title": "Sedute meglio preparate",
+        "description": "I clienti arrivano più consapevoli e coinvolti, consentendo un lavoro terapeutico più approfondito."
+      }
+    }
+  },
+  "howItWorks": {
+    "title": "Come i terapisti usano Theralink",
+    "steps": {
+      "invite": {
+        "title": "Invita i clienti",
+        "description": "I terapisti scelgono i clienti idonei che potrebbero beneficiare del supporto tra una seduta e l'altra."
+      },
+      "engage": {
+        "title": "I clienti si impegnano tra le sedute",
+        "description": "I clienti utilizzano strumenti di regolazione emotiva e riflessioni guidate."
+      },
+      "prepare": {
+        "title": "Prepara in modo più efficace",
+        "description": "I terapisti esaminano semplici intuizioni prima delle sedute."
+      }
+    }
+  },
+  "benefits": {
+    "title": "Costruito per supportare il tuo lavoro clinico",
+    "subtitle": "Theralink aiuta i terapisti a:",
+    "items": [
+      "Migliorare il coinvolgimento del cliente tra una seduta e l'altra",
+      "Supportare la regolazione emotiva tra una seduta e l'altra",
+      "Ridurre il tempo di recupero delle sedute",
+      "Rafforzare la continuità della terapia",
+      "Supportare i progressi terapeutici al di fuori delle sedute"
+    ]
+  },
+  "trust": {
+    "title": "Progettato tenendo conto della responsabilità clinica",
+    "items": [
+      "I clienti controllano ciò che condividono",
+      "Nessuna registrazione di sedute terapeutiche",
+      "Non sostituisce la terapia",
+      "Design incentrato sulla privacy",
+      "Sviluppo consapevole del GDPR"
+    ]
+  },
+  "socialProof": {
+    "title": "Prime feedback dei terapisti"
+  },
+  "finalCta": {
+    "title": "Rendi la terapia più efficace tra una seduta e l'altra.",
+    "subtitle": "Theralink è progettato per aiutare i terapisti a estendere il loro impatto oltre la stanza di terapia.",
+    "button": "Inizia con Theralink",
+    "secondary": "Esplora gli strumenti per terapisti",
+    "trustLine": "Per terapisti che supportano un cambiamento reale."
+  },
+  "founder": {
+    "title": "Perché ho costruito Theralink",
+    "text": "Ho costruito Theralink dopo aver visto quanto lavoro terapeutico si svolge al di fuori della stanza di terapia. Il mio obiettivo è semplice: aiutare i terapisti a supportare i clienti tra una seduta e l'altra senza aumentare il carico di lavoro.",
+    "attribution": "Sam Tife, Fondatore"
+  }
+}

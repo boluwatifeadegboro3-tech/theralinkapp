@@ -1,0 +1,67 @@
+{
+  "header": {
+    "title": "引导式课程",
+    "backToDashboard": "仪表盘"
+  },
+  "list": {
+    "recommended": "为您推荐",
+    "allTracks": "所有课程",
+    "progress": "{{percent}}% 完成",
+    "modules": "{{count}} 个单元",
+    "estimatedTime": "{{minutes}} 分钟"
+  },
+  "module": {
+    "complete": "完成单元",
+    "markComplete": "标记为已完成",
+    "next": "下一单元",
+    "previous": "上一单元",
+    "practice": "立即练习",
+    "exercise": "练习",
+    "content": "内容",
+    "bookmark": "书签",
+    "bookmarked": "已收藏",
+    "silentMode": "静音模式",
+    "lowEnergy": "低能量选项",
+    "minimumAction": "最低限度可行行动"
+  },
+  "premium": {
+    "locked": "高级内容",
+    "upgrade": "升级以访问",
+    "unlockAll": "解锁所有课程"
+  },
+  "completion": {
+    "congratulations": "恭喜！",
+    "trackComplete": "您已完成此课程",
+    "nextSteps": "下一步是什么？",
+    "exploreMore": "探索更多课程",
+    "returnToDashboard": "返回仪表盘"
+  },
+  "intro": {
+    "startTrack": "开始课程",
+    "continueTrack": "继续课程",
+    "about": "关于此课程",
+    "whatYouWillLearn": "您将学到什么",
+    "duration": "时长",
+    "difficulty": "难度"
+  },
+  "feedback": {
+    "howWasIt": "这个单元怎么样？",
+    "helpful": "有帮助",
+    "notHelpful": "没有帮助",
+    "neutral": "一般",
+    "thankYou": "感谢您的反馈！"
+  },
+  "pacing": {
+    "adaptive": "自适应节奏",
+    "adjustedForYou": "根据您的精力水平进行调整",
+    "capacity": "当前能力"
+  },
+  "names": {
+    "managing-anxiety": "管理焦虑",
+    "overcoming-depression": "克服抑郁",
+    "building-self-worth": "建立自我价值",
+    "healing-relationships": "修复人际关系",
+    "beating-burnout": "战胜倦怠",
+    "stopping-overthinking": "停止过度思考"
+  }
+}

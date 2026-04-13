@@ -1,0 +1,86 @@
+{
+  "header": {
+    "title": "Admin-Konsole",
+    "backToDashboard": "Dashboard"
+  },
+  "tabs": {
+    "users": "Benutzer",
+    "circles": "Kreise",
+    "tracks": "Tracks",
+    "agendas": "Agenden",
+    "riskFlags": "Risikokennzeichen",
+    "moderators": "Moderatoren",
+    "verifications": "Verifizierungen",
+    "analytics": "Analysen"
+  },
+  "stats": {
+    "totalUsers": "Benutzer gesamt",
+    "activeToday": "Heute aktiv",
+    "premiumUsers": "Premium-Benutzer",
+    "openRiskFlags": "Offene Risikokennzeichen",
+    "pendingVerifications": "Anstehende Verifizierungen"
+  },
+  "users": {
+    "title": "Benutzerverwaltung",
+    "search": "Benutzer suchen...",
+    "filter": "Nach Rolle filtern",
+    "allRoles": "Alle Rollen",
+    "viewProfile": "Profil ansehen",
+    "editRole": "Rolle bearbeiten",
+    "suspend": "Benutzer sperren",
+    "delete": "Benutzer löschen",
+    "lastActive": "Zuletzt aktiv",
+    "joined": "Beigetreten am",
+    "role": "Rolle"
+  },
+  "roles": {
+    "user": "Benutzer",
+    "therapist": "Therapeut",
+    "moderator": "Moderator",
+    "admin": "Administrator",
+    "enterprise_admin": "Unternehmensadministrator"
+  },
+  "circles": {
+    "title": "Kreisverwaltung",
+    "create": "Kreis erstellen",
+    "edit": "Kreis bearbeiten",
+    "delete": "Kreis löschen",
+    "assignModerator": "Moderator zuweisen",
+    "viewMembers": "Mitglieder anzeigen"
+  },
+  "tracks": {
+    "title": "Track-Verwaltung",
+    "create": "Track erstellen",
+    "edit": "Track bearbeiten",
+    "publish": "Veröffentlichen",
+    "unpublish": "Veröffentlichung aufheben",
+    "modules": "Module"
+  },
+  "riskFlags": {
+    "title": "Risikokennzeichen-Verwaltung",
+    "open": "Offen",
+    "resolved": "Gelöst",
+    "review": "Überprüfen",
+    "resolve": "Als gelöst markieren",
+    "escalate": "Eskalieren",
+    "reason": "Grund",
+    "createdAt": "Erstellt am"
+  },
+  "verifications": {
+    "title": "Anmeldeinformationen-Verifizierungen",
+    "pending": "Ausstehend",
+    "approved": "Genehmigt",
+    "rejected": "Abgelehnt",
+    "review": "Anmeldeinformationen überprüfen",
+    "approve": "Genehmigen",
+    "reject": "Ablehnen"
+  },
+  "analytics": {
+    "title": "Plattformanalysen",
+    "userGrowth": "Benutzerwachstum",
+    "engagement": "Engagement-Metriken",
+    "circleAnalytics": "Kreisanalysen",
+    "trackPopularity": "Track-Popularität",
+    "funnelAnalysis": "Trichteranalyse"
+  }
+}

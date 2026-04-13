@@ -1,0 +1,49 @@
+{
+  "title": "उपलब्धियां",
+  "subtitle": "अपनी प्रगति को ट्रैक करें और बैज अर्जित करें",
+  "unlocked": "अनलॉक किया गया!",
+  "locked": "लॉक किया गया",
+  "unlockedAt": "{{date}} को अनलॉक किया गया",
+  "progress": "{{current}}/{{total}}",
+  "modal": {
+    "title": "उपलब्धि अनलॉक!",
+    "congratulations": "बधाई हो!",
+    "youEarned": "आपने अर्जित किया है",
+    "badge": "बैज",
+    "continue": "जारी रखें"
+  },
+  "categories": {
+    "checkins": "चेक-इन",
+    "tracks": "ट्रैक",
+    "circles": "सर्कल",
+    "skills": "कौशल",
+    "streaks": "लकीरें",
+    "special": "विशेष"
+  },
+  "badges": {
+    "first_checkin": "पहला चेक-इन",
+    "checkin_streak_7": "सप्ताह योद्धा",
+    "checkin_streak_30": "मासिक मास्टर",
+    "morning_checkin": "जल्दी उठने वाला",
+    "evening_checkin": "रात में जागने वाला",
+    "first_track": "ट्रैक स्टार्टर",
+    "track_complete": "ट्रैक फिनिशर",
+    "all_tracks": "ट्रैक चैंपियन",
+    "first_circle": "सर्कल जॉइनर",
+    "skill_master": "कौशल मास्टर",
+    "first_skill": "पहला अभ्यास"
+  },
+  "descriptions": {
+    "first_checkin": "अपना पहला दैनिक चेक-इन पूरा करें",
+    "checkin_streak_7": "लगातार 7 दिनों तक चेक-इन करें",
+    "checkin_streak_30": "लगातार 30 दिनों तक चेक-इन करें",
+    "morning_checkin": "सुबह 9 बजे से पहले चेक-इन करें",
+    "evening_checkin": "रात 8 बजे के बाद चेक-इन करें",
+    "first_track": "अपना पहला निर्देशित ट्रैक शुरू करें",
+    "track_complete": "एक निर्देशित ट्रैक पूरा करें",
+    "all_tracks": "सभी निर्देशित ट्रैक पूरे करें",
+    "first_circle": "अपने पहले सहकर्मी सर्कल में शामिल हों",
+    "skill_master": "10 विभिन्न कौशलों का अभ्यास करें",
+    "first_skill": "अपने पहले कौशल का अभ्यास करें"
+  }
+}

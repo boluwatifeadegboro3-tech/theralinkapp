@@ -1,0 +1,86 @@
+{
+  "header": {
+    "title": "एडमिन कंसोल",
+    "backToDashboard": "डैशबोर्ड"
+  },
+  "tabs": {
+    "users": "उपयोगकर्ता",
+    "circles": "सर्कल",
+    "tracks": "ट्रैक",
+    "agendas": "एजेंडा",
+    "riskFlags": "जोखिम फ़्लैग",
+    "moderators": "मॉडरेटर",
+    "verifications": "सत्यापन",
+    "analytics": "एनालिटिक्स"
+  },
+  "stats": {
+    "totalUsers": "कुल उपयोगकर्ता",
+    "activeToday": "आज सक्रिय",
+    "premiumUsers": "प्रीमियम उपयोगकर्ता",
+    "openRiskFlags": "खुले जोखिम फ़्लैग",
+    "pendingVerifications": "लंबित सत्यापन"
+  },
+  "users": {
+    "title": "उपयोगकर्ता प्रबंधन",
+    "search": "उपयोगकर्ताओं को खोजें...",
+    "filter": "भूमिका के अनुसार फ़िल्टर करें",
+    "allRoles": "सभी भूमिकाएँ",
+    "viewProfile": "प्रोफ़ाइल देखें",
+    "editRole": "भूमिका संपादित करें",
+    "suspend": "उपयोगकर्ता को निलंबित करें",
+    "delete": "उपयोगकर्ता को हटाएँ",
+    "lastActive": "अंतिम सक्रिय",
+    "joined": "शामिल हुआ",
+    "role": "भूमिका"
+  },
+  "roles": {
+    "user": "उपयोगकर्ता",
+    "therapist": "थेरेपिस्ट",
+    "moderator": "मॉडरेटर",
+    "admin": "एडमिन",
+    "enterprise_admin": "एंटरप्राइज़ एडमिन"
+  },
+  "circles": {
+    "title": "सर्कल प्रबंधन",
+    "create": "सर्कल बनाएँ",
+    "edit": "सर्कल संपादित करें",
+    "delete": "सर्कल हटाएँ",
+    "assignModerator": "मॉडरेटर असाइन करें",
+    "viewMembers": "सदस्य देखें"
+  },
+  "tracks": {
+    "title": "ट्रैक प्रबंधन",
+    "create": "ट्रैक बनाएँ",
+    "edit": "ट्रैक संपादित करें",
+    "publish": "प्रकाशित करें",
+    "unpublish": "अप्रकाशित करें",
+    "modules": "मॉड्यूल"
+  },
+  "riskFlags": {
+    "title": "जोखिम फ़्लैग प्रबंधन",
+    "open": "खुला",
+    "resolved": "समाधान किया गया",
+    "review": "समीक्षा करें",
+    "resolve": "हल के रूप में चिह्नित करें",
+    "escalate": "आगे बढ़ाएँ",
+    "reason": "कारण",
+    "createdAt": "बनाया गया"
+  },
+  "verifications": {
+    "title": "क्रेडेंशियल सत्यापन",
+    "pending": "लंबित",
+    "approved": "अनुमोदित",
+    "rejected": "अस्वीकृत",
+    "review": "क्रेडेंशियल की समीक्षा करें",
+    "approve": "अनुमोदित करें",
+    "reject": "अस्वीकृत करें"
+  },
+  "analytics": {
+    "title": "प्लेटफ़ॉर्म एनालिटिक्स",
+    "userGrowth": "उपयोगकर्ता वृद्धि",
+    "engagement": "जुड़ाव मेट्रिक्स",
+    "circleAnalytics": "सर्कल एनालिटिक्स",
+    "trackPopularity": "ट्रैक लोकप्रियता",
+    "funnelAnalysis": "फ़नल विश्लेषण"
+  }
+}

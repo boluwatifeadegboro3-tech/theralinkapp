@@ -1,0 +1,54 @@
+{
+  "title": "Valutazioni Cliniche",
+  "subtitle": "Screening sulla salute mentale basati sull'evidenza",
+  "backToDashboard": "Dashboard",
+  "types": {
+    "phq9": "PHQ-9 Depressione",
+    "gad7": "GAD-7 Ansia",
+    "burnout": "Valutazione del Burnout"
+  },
+  "start": "Inizia Valutazione",
+  "continue": "Continua Valutazione",
+  "retake": "Ripeti Valutazione",
+  "lastTaken": "Ultima valutazione il {{date}}",
+  "questions": {
+    "instructions": "Nelle ultime 2 settimane, quanto spesso sei stato infastidito da quanto segue?",
+    "previous": "Precedente",
+    "next": "Successivo",
+    "submit": "Invia",
+    "questionOf": "Domanda {{current}} di {{total}}"
+  },
+  "options": {
+    "notAtAll": "Per niente",
+    "severalDays": "Diversi giorni",
+    "moreThanHalf": "Più della metà dei giorni",
+    "nearlyEveryDay": "Quasi ogni giorno"
+  },
+  "results": {
+    "title": "I Tuoi Risultati",
+    "score": "Punteggio",
+    "severity": "Livello di Gravità",
+    "minimal": "Minimo",
+    "mild": "Lieve",
+    "moderate": "Moderato",
+    "moderatelySevere": "Moderatamente Grave",
+    "severe": "Grave",
+    "recommendations": "Raccomandazioni",
+    "history": "Cronologia Valutazioni",
+    "trends": "Andamento nel Tempo",
+    "improvement": "Miglioramento",
+    "decline": "Declino",
+    "noChange": "Nessun Cambiamento"
+  },
+  "reminder": {
+    "title": "Promemoria Valutazione",
+    "message": "Sono passati {{days}} giorni dalla tua ultima valutazione",
+    "takeNow": "Valuta Ora",
+    "later": "Ricordamelo Più Tardi",
+    "disable": "Disattiva Promemoria"
+  },
+  "disclaimer": {
+    "title": "Avviso Importante",
+    "text": "Queste valutazioni sono solo a scopo di screening e non costituiscono una diagnosi medica. Si prega di consultare un professionista sanitario per una valutazione adeguata."
+  }
+}

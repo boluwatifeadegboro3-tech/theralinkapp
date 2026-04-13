@@ -1,0 +1,45 @@
+{
+  "header": {
+    "title": "Chatta con Thera",
+    "backToDashboard": "Dashboard"
+  },
+  "chat": {
+    "placeholder": "Messaggia Thera...",
+    "limitReachedPlaceholder": "Limite giornaliero raggiunto - aggiorna per continuare",
+    "send": "Invia",
+    "typing": "Thera sta scrivendo...",
+    "newConversation": "Nuova conversazione",
+    "conversations": "Conversazioni",
+    "noConversations": "Nessuna conversazione ancora",
+    "startChat": "Inizia una conversazione",
+    "welcomeTitle": "Come posso aiutarti oggi?"
+  },
+  "messages": {
+    "welcome": "Ciao! Sono Thera e sono qui per te. Come ti senti oggi?",
+    "error": "Spiacente, qualcosa è andato storto. Riprova.",
+    "limit": "Hai raggiunto il tuo limite di messaggi giornaliero.",
+    "limitReached": "Limite giornaliero raggiunto",
+    "upgradePrompt": "Passa a Premium per conversazioni illimitate con me."
+  },
+  "suggestions": {
+    "title": "Argomenti suggeriti",
+    "anxiety": "Sono ansioso per una situazione imminente",
+    "moodPatterns": "Aiutami a capire i miei schemi d'umore",
+    "groundingTechniques": "Quali sono alcune tecniche di radicamento?",
+    "stressManagement": "Come posso gestire meglio lo stress?",
+    "stress": "Sono stressato dal lavoro",
+    "sleep": "Non riesco a dormire bene",
+    "mood": "Il mio umore è stato basso",
+    "relationships": "Ho problemi relazionali"
+  },
+  "disclaimer": {
+    "title": "Disclaimer sul supporto AI",
+    "text": "Thera fornisce una conversazione di supporto ma non sostituisce l'assistenza professionale per la salute mentale. Se sei in crisi, contatta un professionista della salute mentale o i servizi di emergenza."
+  },
+  "feedback": {
+    "helpful": "È stato utile?",
+    "yes": "Sì",
+    "no": "No",
+    "thankYou": "Grazie per il tuo feedback"
+  }
+}

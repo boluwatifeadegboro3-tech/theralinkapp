@@ -1,0 +1,68 @@
+{
+  "plans": {
+    "free": "Ücretsiz",
+    "premium": "Premium",
+    "premiumAnnual": "Premium Yıllık"
+  },
+  "features": {
+    "basicCheckins": "Günde 3 Thera kontrolü",
+    "basicGrounding": "Temel topraklama ve nefes egzersizleri",
+    "breathPacing": "Nefes ritmi egzersizleri",
+    "readOnlyContent": "Ruh sağlığı kaynak kütüphanesi",
+    "limitedSpiral": "Günde 1 Spiral Kesintisi",
+    "limitedCalmNow": "Günde 2 Sakin-Şimdi seansı",
+    "unlimitedAI": "Sınırsız Thera — yapay zeka arkadaşınız sizi hatırlar",
+    "fullSpiral": "Anında Spiral Kesintisi — istediğiniz zaman, sınırsız",
+    "unlimitedCalmNow": "İsteğe bağlı Sakin-Şimdi — günlük sınır yok",
+    "personalizedRegulation": "Kişiselleştirilmiş düzenleme — işe yarayanlara göre ayarlanmış",
+    "contextAware": "Sizden öğrenen bağlama duyarlı yanıtlar",
+    "nightMode": "Gece modu desteği — en zor zamanlarda her zaman yanınızda",
+    "humanCoaching": "1'e 1 insan koçluk erişimi",
+    "prioritySupport": "Öncelikli destek ve yeni özelliklere erken erişim",
+    "fourMonthsFree": "4 ay ücretsiz — en iyi değer"
+  },
+  "upgrade": {
+    "title": "Premium'a Yükseltin",
+    "subtitle": "Tam ruh sağlığı araç setinizin kilidini açın",
+    "monthly": "Aylık",
+    "yearly": "Yıllık",
+    "save": "% {{percent}} Tasarruf Edin",
+    "perMonth": "/ay",
+    "perYear": "/yıl",
+    "subscribe": "Abone Ol",
+    "currentPlan": "Mevcut Plan",
+    "earlyBird": "Erken kayıt fiyatı"
+  },
+  "gate": {
+    "title": "Premium Özellik",
+    "description": "Bu özellik Premium abonelik gerektirir",
+    "unlock": "Premium ile Kilidi Aç",
+    "learnMore": "Daha Fazla Bilgi Al"
+  },
+  "limit": {
+    "title": "Kullanım Sınırı Aşıldı",
+    "aiMessages": "Bugünkü Thera kontrollerinizi kullandınız",
+    "spiral": "Günlük Spiral Kesintisi sınırınıza ulaştınız",
+    "calmNow": "Günlük Sakin-Şimdi sınırınıza ulaştınız",
+    "upgradePrompt": "Sınırsız erişim için yükseltin"
+  },
+  "manage": {
+    "title": "Aboneliği Yönet",
+    "currentPlan": "Mevcut Plan",
+    "nextBilling": "Bir Sonraki Faturalandırma Tarihi",
+    "cancel": "Aboneliği İptal Et",
+    "resume": "Aboneliği Sürdür",
+    "updatePayment": "Ödeme Yöntemini Güncelle"
+  },
+  "referral": {
+    "title": "Arkadaşını Davet Et",
+    "description": "Her arkadaşınız kaydolduğunda {{days}} gün ücretsiz kazanın",
+    "yourCode": "Davet Kodunuz",
+    "copy": "Kodu Kopyala",
+    "copied": "Kopyalandı!",
+    "share": "Paylaş",
+    "referrals": "Davetleriniz",
+    "pending": "Beklemede",
+    "converted": "Dönüştürüldü"
+  }
+}

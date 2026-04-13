@@ -1,0 +1,86 @@
+{
+  "header": {
+    "title": "管理コンソール",
+    "backToDashboard": "ダッシュボード"
+  },
+  "tabs": {
+    "users": "ユーザー",
+    "circles": "サークル",
+    "tracks": "トラック",
+    "agendas": "アジェンダ",
+    "riskFlags": "リスクフラグ",
+    "moderators": "モデレーター",
+    "verifications": "確認",
+    "analytics": "分析"
+  },
+  "stats": {
+    "totalUsers": "総ユーザー数",
+    "activeToday": "今日の活動ユーザー",
+    "premiumUsers": "プレミアムユーザー",
+    "openRiskFlags": "未解決のリスクフラグ",
+    "pendingVerifications": "保留中の確認"
+  },
+  "users": {
+    "title": "ユーザー管理",
+    "search": "ユーザーを検索...",
+    "filter": "役割で絞り込む",
+    "allRoles": "すべての役割",
+    "viewProfile": "プロフィールを見る",
+    "editRole": "役割を編集",
+    "suspend": "ユーザーを停止",
+    "delete": "ユーザーを削除",
+    "lastActive": "最終活動",
+    "joined": "参加日",
+    "role": "役割"
+  },
+  "roles": {
+    "user": "ユーザー",
+    "therapist": "セラピスト",
+    "moderator": "モデレーター",
+    "admin": "管理者",
+    "enterprise_admin": "企業管理者"
+  },
+  "circles": {
+    "title": "サークル管理",
+    "create": "サークルを作成",
+    "edit": "サークルを編集",
+    "delete": "サークルを削除",
+    "assignModerator": "モデレーターを割り当てる",
+    "viewMembers": "メンバーを見る"
+  },
+  "tracks": {
+    "title": "トラック管理",
+    "create": "トラックを作成",
+    "edit": "トラックを編集",
+    "publish": "公開",
+    "unpublish": "非公開",
+    "modules": "モジュール"
+  },
+  "riskFlags": {
+    "title": "リスクフラグ管理",
+    "open": "未解決",
+    "resolved": "解決済み",
+    "review": "レビュー",
+    "resolve": "解決済みにする",
+    "escalate": "エスカレート",
+    "reason": "理由",
+    "createdAt": "作成日"
+  },
+  "verifications": {
+    "title": "資格情報確認",
+    "pending": "保留中",
+    "approved": "承認済み",
+    "rejected": "却下済み",
+    "review": "資格情報をレビュー",
+    "approve": "承認",
+    "reject": "却下"
+  },
+  "analytics": {
+    "title": "プラットフォーム分析",
+    "userGrowth": "ユーザー増加",
+    "engagement": "エンゲージメント指標",
+    "circleAnalytics": "サークル分析",
+    "trackPopularity": "トラックの人気",
+    "funnelAnalysis": "ファネル分析"
+  }
+}

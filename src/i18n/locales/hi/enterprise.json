@@ -1,0 +1,85 @@
+{
+  "header": {
+    "title": "एंटरप्राइज पोर्टल",
+    "backToDashboard": "डैशबोर्ड"
+  },
+  "tabs": {
+    "dashboard": "डैशबोर्ड",
+    "members": "सदस्य",
+    "departments": "विभाग",
+    "invite": "आमंत्रित करें",
+    "analytics": "एनालिटिक्स",
+    "billing": "बिलिंग",
+    "settings": "सेटिंग्स"
+  },
+  "stats": {
+    "totalMembers": "कुल सदस्य",
+    "activeThisWeek": "इस सप्ताह सक्रिय",
+    "avgEngagement": "औसत जुड़ाव",
+    "seatsUsed": "उपयोग की गई सीटें"
+  },
+  "dashboard": {
+    "title": "संगठन अवलोकन",
+    "welcome": "{{orgName}} में आपका स्वागत है",
+    "quickStats": "त्वरित आँकड़े",
+    "recentActivity": "हाल की गतिविधि"
+  },
+  "members": {
+    "title": "सदस्य प्रबंधन",
+    "search": "सदस्यों को खोजें...",
+    "viewProfile": "प्रोफ़ाइल देखें",
+    "remove": "सदस्य हटाएँ",
+    "changeDepartment": "विभाग बदलें",
+    "lastActive": "पिछली बार सक्रिय",
+    "joined": "शामिल हुए",
+    "department": "विभाग"
+  },
+  "departments": {
+    "title": "विभाग प्रबंधन",
+    "create": "विभाग बनाएँ",
+    "edit": "विभाग संपादित करें",
+    "delete": "विभाग हटाएँ",
+    "name": "विभाग का नाम",
+    "description": "विवरण",
+    "members": "सदस्य",
+    "noDepartments": "कोई विभाग नहीं बनाया गया"
+  },
+  "invite": {
+    "title": "सदस्यों को आमंत्रित करें",
+    "email": "ईमेल द्वारा आमंत्रित करें",
+    "code": "आमंत्रण कोड",
+    "generateCode": "कोड जनरेट करें",
+    "copyCode": "कोड कॉपी करें",
+    "codeCopied": "कोड कॉपी हो गया!",
+    "send": "आमंत्रण भेजें",
+    "seatsAvailable": "{{count}} सीटें उपलब्ध हैं"
+  },
+  "analytics": {
+    "title": "संगठन एनालिटिक्स",
+    "engagement": "जुड़ाव मेट्रिक्स",
+    "usage": "प्लेटफ़ॉर्म उपयोग",
+    "trends": "रुझान",
+    "export": "रिपोर्ट निर्यात करें"
+  },
+  "billing": {
+    "title": "बिलिंग और सदस्यता",
+    "currentPlan": "वर्तमान योजना",
+    "seats": "सीटें",
+    "renewalDate": "नवीनीकरण तिथि",
+    "managePayment": "भुगतान प्रबंधित करें",
+    "addSeats": "सीटें जोड़ें",
+    "viewInvoices": "चालान देखें"
+  },
+  "settings": {
+    "title": "संगठन सेटिंग्स",
+    "name": "संगठन का नाम",
+    "logo": "संगठन का लोगो",
+    "type": "संगठन का प्रकार",
+    "save": "परिवर्तन सहेजें"
+  },
+  "license": {
+    "standard": "मानक",
+    "premium": "प्रीमियम",
+    "enterprise": "एंटरप्राइज"
+  }
+}

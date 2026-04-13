@@ -1,0 +1,68 @@
+{
+  "plans": {
+    "free": "Gratuito",
+    "premium": "Premium",
+    "premiumAnnual": "Premium Annual"
+  },
+  "features": {
+    "basicCheckins": "3 check-in Thera al giorno",
+    "basicGrounding": "Strumenti base di radicamento e respirazione",
+    "breathPacing": "Esercizi di respirazione cadenzata",
+    "readOnlyContent": "Libreria di risorse per la salute mentale",
+    "limitedSpiral": "1 Interruzione Spirale al giorno",
+    "limitedCalmNow": "2 sessioni Calm-Now al giorno",
+    "unlimitedAI": "Thera illimitato — il tuo compagno AI ti ricorda",
+    "fullSpiral": "Interruzione Spirale istantanea — in qualsiasi momento, illimitata",
+    "unlimitedCalmNow": "Calm-Now on demand — nessun limite giornaliero",
+    "personalizedRegulation": "Regolazione personalizzata — su misura per ciò che funziona per te",
+    "contextAware": "Risposte contestuali che imparano da te",
+    "nightMode": "Supporto notturno — sempre presente quando è più difficile",
+    "humanCoaching": "Accesso a coaching umano 1-a-1",
+    "prioritySupport": "Supporto prioritario e accesso anticipato a nuove funzionalità",
+    "fourMonthsFree": "4 mesi gratuiti — miglior valore"
+  },
+  "upgrade": {
+    "title": "Passa a Premium",
+    "subtitle": "Sblocca il tuo kit completo per il benessere mentale",
+    "monthly": "Mensile",
+    "yearly": "Annuale",
+    "save": "Risparmia {{percent}}%",
+    "perMonth": "/mese",
+    "perYear": "/anno",
+    "subscribe": "Abbonati",
+    "currentPlan": "Piano Attuale",
+    "earlyBird": "Prezzo Early bird"
+  },
+  "gate": {
+    "title": "Funzionalità Premium",
+    "description": "Questa funzionalità richiede un abbonamento Premium",
+    "unlock": "Sblocca con Premium",
+    "learnMore": "Scopri di più"
+  },
+  "limit": {
+    "title": "Limite di utilizzo raggiunto",
+    "aiMessages": "Hai utilizzato i tuoi check-in Thera per oggi",
+    "spiral": "Hai raggiunto il tuo limite giornaliero di Interruzione Spirale",
+    "calmNow": "Hai raggiunto il tuo limite giornaliero di Calm-Now",
+    "upgradePrompt": "Passa a Premium per accesso illimitato"
+  },
+  "manage": {
+    "title": "Gestisci Abbonamento",
+    "currentPlan": "Piano Attuale",
+    "nextBilling": "Data Prossimo Pagamento",
+    "cancel": "Annulla Abbonamento",
+    "resume": "Riprendi Abbonamento",
+    "updatePayment": "Aggiorna Metodo di Pagamento"
+  },
+  "referral": {
+    "title": "Invita un Amico",
+    "description": "Ottieni {{days}} giorni gratuiti per ogni amico che si iscrive",
+    "yourCode": "Il Tuo Codice di Invito",
+    "copy": "Copia Codice",
+    "copied": "Copiato!",
+    "share": "Condividi",
+    "referrals": "I Tuoi Inviti",
+    "pending": "In attesa",
+    "converted": "Convertito"
+  }
+}

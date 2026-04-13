@@ -1,0 +1,65 @@
+{
+  "header": {
+    "title": "Yönetim Paneli",
+    "backToDashboard": "Gösterge Paneli"
+  },
+  "tabs": {
+    "flags": "Risk İşaretleri",
+    "circles": "Çemberlerim",
+    "strikes": "Uyarılar",
+    "logs": "Kayıtlar"
+  },
+  "stats": {
+    "openFlags": "Açık İşaretler",
+    "assignedCircles": "Atanan Çemberler",
+    "totalStrikes": "Toplam Uyarı",
+    "resolvedToday": "Bugün Çözülenler"
+  },
+  "flags": {
+    "title": "Risk İşaret Sırası",
+    "noFlags": "Açık işaret yok",
+    "priority": "Öncelik",
+    "high": "Yüksek",
+    "medium": "Orta",
+    "low": "Düşük",
+    "review": "Gözden Geçir",
+    "resolve": "Çöz",
+    "escalate": "Yöneticiye Yükselt",
+    "user": "Kullanıcı",
+    "reason": "Neden",
+    "createdAt": "İşaretlenme Zamanı"
+  },
+  "circles": {
+    "title": "Atanan Çemberler",
+    "noCircles": "Atanan çember yok",
+    "nextSession": "Sonraki Oturum",
+    "members": "Üyeler",
+    "observe": "Gözlemle",
+    "notes": "Oturum Notları"
+  },
+  "strikes": {
+    "title": "Kullanıcı Uyarıları",
+    "issueStrike": "Uyarı Ver",
+    "reason": "Neden",
+    "violationType": "İhlal Türü",
+    "user": "Kullanıcı",
+    "issuedBy": "Veren",
+    "issuedAt": "Verilme Zamanı",
+    "noStrikes": "Hiç uyarı verilmemiş"
+  },
+  "logs": {
+    "title": "Yönetim Kayıtları",
+    "noLogs": "Kayıt yok",
+    "action": "Eylem",
+    "moderator": "Moderatör",
+    "timestamp": "Zaman Damgası",
+    "details": "Detaylar"
+  },
+  "violations": {
+    "harassment": "Taciz",
+    "spam": "Spam",
+    "inappropriateContent": "Uygunsuz İçerik",
+    "privacyViolation": "Gizlilik İhlali",
+    "other": "Diğer"
+  }
+}

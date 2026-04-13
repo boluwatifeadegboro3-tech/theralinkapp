@@ -1,0 +1,85 @@
+{
+  "header": {
+    "title": "Kurumsal Portal",
+    "backToDashboard": "Kontrol Paneli"
+  },
+  "tabs": {
+    "dashboard": "Kontrol Paneli",
+    "members": "Üyeler",
+    "departments": "Departmanlar",
+    "invite": "Davet Et",
+    "analytics": "Analitik",
+    "billing": "Faturalandırma",
+    "settings": "Ayarlar"
+  },
+  "stats": {
+    "totalMembers": "Toplam Üye",
+    "activeThisWeek": "Bu Hafta Aktif",
+    "avgEngagement": "Ort. Etkileşim",
+    "seatsUsed": "Kullanılan Koltuklar"
+  },
+  "dashboard": {
+    "title": "Kuruluş Genel Bakışı",
+    "welcome": "{{orgName}}'e Hoş Geldiniz",
+    "quickStats": "Hızlı İstatistikler",
+    "recentActivity": "Son Etkinlik"
+  },
+  "members": {
+    "title": "Üye Yönetimi",
+    "search": "Üyeleri ara...",
+    "viewProfile": "Profili Görüntüle",
+    "remove": "Üyeyi Kaldır",
+    "changeDepartment": "Departmanı Değiştir",
+    "lastActive": "Son Aktif",
+    "joined": "Katıldı",
+    "department": "Departman"
+  },
+  "departments": {
+    "title": "Departman Yönetimi",
+    "create": "Departman Oluştur",
+    "edit": "Departmanı Düzenle",
+    "delete": "Departmanı Sil",
+    "name": "Departman Adı",
+    "description": "Açıklama",
+    "members": "Üyeler",
+    "noDepartments": "Departman oluşturulmadı"
+  },
+  "invite": {
+    "title": "Üyeleri Davet Et",
+    "email": "E-posta ile Davet Et",
+    "code": "Davet Kodu",
+    "generateCode": "Kod Oluştur",
+    "copyCode": "Kodu Kopyala",
+    "codeCopied": "Kod Kopyalandı!",
+    "send": "Davet Gönder",
+    "seatsAvailable": "{{count}} koltuk mevcut"
+  },
+  "analytics": {
+    "title": "Kuruluş Analitikleri",
+    "engagement": "Etkileşim Metrikleri",
+    "usage": "Platform Kullanımı",
+    "trends": "Eğilimler",
+    "export": "Rapor Dışa Aktar"
+  },
+  "billing": {
+    "title": "Faturalandırma ve Abonelik",
+    "currentPlan": "Mevcut Plan",
+    "seats": "Koltuklar",
+    "renewalDate": "Yenileme Tarihi",
+    "managePayment": "Ödemeyi Yönet",
+    "addSeats": "Koltuk Ekle",
+    "viewInvoices": "Faturaları Görüntüle"
+  },
+  "settings": {
+    "title": "Kuruluş Ayarları",
+    "name": "Kuruluş Adı",
+    "logo": "Kuruluş Logosu",
+    "type": "Kuruluş Türü",
+    "save": "Değişiklikleri Kaydet"
+  },
+  "license": {
+    "standard": "Standart",
+    "premium": "Premium",
+    "enterprise": "Kurumsal"
+  }
+}

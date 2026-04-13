@@ -1,0 +1,67 @@
+{
+  "header": {
+    "title": "Направляющие треки",
+    "backToDashboard": "Панель управления"
+  },
+  "list": {
+    "recommended": "Рекомендуемые для вас",
+    "allTracks": "Все треки",
+    "progress": "{{percent}}% завершено",
+    "modules": "{{count}} модулей",
+    "estimatedTime": "{{minutes}} мин"
+  },
+  "module": {
+    "complete": "Завершить модуль",
+    "markComplete": "Отметить как завершено",
+    "next": "Следующий модуль",
+    "previous": "Предыдущий",
+    "practice": "Практиковать сейчас",
+    "exercise": "Упражнение",
+    "content": "Содержание",
+    "bookmark": "Закладка",
+    "bookmarked": "В закладках",
+    "silentMode": "Бесшумный режим",
+    "lowEnergy": "Режим низкого энергопотребления",
+    "minimumAction": "Минимально возможное действие"
+  },
+  "premium": {
+    "locked": "Премиум контент",
+    "upgrade": "Обновить для доступа",
+    "unlockAll": "Разблокировать все треки"
+  },
+  "completion": {
+    "congratulations": "Поздравляем!",
+    "trackComplete": "Вы завершили этот трек",
+    "nextSteps": "Что дальше?",
+    "exploreMore": "Исследовать больше треков",
+    "returnToDashboard": "Вернуться на панель управления"
+  },
+  "intro": {
+    "startTrack": "Начать трек",
+    "continueTrack": "Продолжить трек",
+    "about": "Об этом треке",
+    "whatYouWillLearn": "Что вы узнаете",
+    "duration": "Продолжительность",
+    "difficulty": "Сложность"
+  },
+  "feedback": {
+    "howWasIt": "Как вам этот модуль?",
+    "helpful": "Полезно",
+    "notHelpful": "Бесполезно",
+    "neutral": "Нейтрально",
+    "thankYou": "Спасибо за ваш отзыв!"
+  },
+  "pacing": {
+    "adaptive": "Адаптивный темп",
+    "adjustedForYou": "Скорректировано с учетом вашего уровня энергии",
+    "capacity": "Текущая емкость"
+  },
+  "names": {
+    "managing-anxiety": "Управление тревогой",
+    "overcoming-depression": "Преодоление депрессии",
+    "building-self-worth": "Повышение самооценки",
+    "healing-relationships": "Исцеление отношений",
+    "beating-burnout": "Преодоление выгорания",
+    "stopping-overthinking": "Прекращение излишнего обдумывания"
+  }
+}

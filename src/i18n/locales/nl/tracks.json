@@ -1,0 +1,67 @@
+{
+  "header": {
+    "title": "Begeleide Tracks",
+    "backToDashboard": "Dashboard"
+  },
+  "list": {
+    "recommended": "Aanbevolen voor jou",
+    "allTracks": "Alle Tracks",
+    "progress": "{{percent}}% voltooid",
+    "modules": "{{count}} modules",
+    "estimatedTime": "{{minutes}} min"
+  },
+  "module": {
+    "complete": "Module Voltooid",
+    "markComplete": "Markeer als Voltooid",
+    "next": "Volgende Module",
+    "previous": "Vorige",
+    "practice": "Oefen Nu",
+    "exercise": "Oefening",
+    "content": "Inhoud",
+    "bookmark": "Bladwijzer",
+    "bookmarked": "Gemarkeerd",
+    "silentMode": "Stille Modus",
+    "lowEnergy": "Optie voor Lage Energie",
+    "minimumAction": "Minimale Haalbare Actie"
+  },
+  "premium": {
+    "locked": "Premium Inhoud",
+    "upgrade": "Upgrade om Toegang te Krijgen",
+    "unlockAll": "Ontgrendel Alle Tracks"
+  },
+  "completion": {
+    "congratulations": "Gefeliciteerd!",
+    "trackComplete": "Je hebt deze track voltooid",
+    "nextSteps": "Volgende Stappen?",
+    "exploreMore": "Ontdek Meer Tracks",
+    "returnToDashboard": "Terug naar Dashboard"
+  },
+  "intro": {
+    "startTrack": "Start Track",
+    "continueTrack": "Ga Verder met Track",
+    "about": "Over Deze Track",
+    "whatYouWillLearn": "Wat Je Gaat Leren",
+    "duration": "Duur",
+    "difficulty": "Moeilijkheidsgraad"
+  },
+  "feedback": {
+    "howWasIt": "Hoe was deze module?",
+    "helpful": "Behulpzaam",
+    "notHelpful": "Niet Behulpzaam",
+    "neutral": "Neutraal",
+    "thankYou": "Bedankt voor je feedback!"
+  },
+  "pacing": {
+    "adaptive": "Adaptieve Pacing",
+    "adjustedForYou": "Aangepast op basis van je energieniveau",
+    "currentCapacity": "Huidige Capaciteit"
+  },
+  "names": {
+    "managing-anxiety": "Angst Beheersen",
+    "overcoming-depression": "Depressie Overwinnen",
+    "building-self-worth": "Zelfwaarde Opbouwen",
+    "healing-relationships": "Relaties Heling",
+    "beating-burnout": "Burn-out Verslaan",
+    "stopping-overthinking": "Piekeren Stoppen"
+  }
+}

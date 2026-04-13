@@ -1,0 +1,82 @@
+{
+  "description": "Seu kit de ferramentas pessoal de {{count}} habilidades terapêuticas. Cada habilidade é um exercício prático que você pode usar a qualquer momento para gerenciar o estresse, regular as emoções e construir resiliência. Toque em qualquer habilidade para saber mais e começar a praticar.",
+  "header": {
+    "title": "Sua Biblioteca de Habilidades",
+    "backToDashboard": "Painel"
+  },
+  "search": {
+    "placeholder": "Pesquise por nome da habilidade, categoria ou o que você precisa de ajuda...",
+    "noResults": "Não encontramos nenhuma habilidade que corresponda à sua pesquisa. Tente uma palavra-chave diferente ou navegue por categoria acima.",
+    "clearSearch": "Limpar pesquisa"
+  },
+  "list": {
+    "allSkills": "Todas as Habilidades",
+    "favorites": "Favoritos",
+    "practiced": "Praticados Recentemente",
+    "recommended": "Recomendados"
+  },
+  "card": {
+    "practice": "Começar a Praticar",
+    "duration": "{{minutes}} min",
+    "practiced": "Você praticou isso {{count}} vezes",
+    "lastPracticed": "Última prática {{date}}",
+    "confidence": "Confiança: {{level}}/5"
+  },
+  "practice": {
+    "start": "Iniciar Prática",
+    "pause": "Pausar",
+    "resume": "Continuar",
+    "complete": "Concluir",
+    "skip": "Pular",
+    "instructions": "Instruções Passo a Passo",
+    "listenAloud": "Ouvir em Voz Alta",
+    "stopAudio": "Parar Áudio",
+    "beginPractice": "Estou Pronto — Iniciar Prática",
+    "quickReference": "Guia Passo a Passo (acompanhe)",
+    "donePracticing": "Terminei — Finalizar Prática",
+    "niceWork": "Ótimo trabalho ao concluir sua prática!",
+    "practicedFor": "Você dedicou {{time}} a esta habilidade — cada momento conta para construir resiliência.",
+    "confidenceQuestion": "Em uma escala de 1 a 5, quão confiante você se sente em usar esta habilidade por conta própria da próxima vez?",
+    "reflectionsQuestion": "Reserve um momento para refletir — o que você notou durante esta prática?",
+    "reflectionsPlaceholder": "Por exemplo: Como seu corpo se sentiu? Surgiram pensamentos? Algo foi surpreendente ou desafiador?",
+    "logPractice": "Salvar e Registrar Esta Prática",
+    "introHint": "Leia as instruções abaixo e, em seguida, toque em iniciar quando estiver pronto. Não há pressa — siga seu próprio ritmo.",
+    "timerHint": "O cronômetro é apenas para acompanhamento — leve o tempo que precisar. Pause a qualquer momento."
+  },
+  "confidence": {
+    "title": "Quão confiante você se sente?",
+    "notConfident": "Não confiante",
+    "somewhat": "Um pouco",
+    "confident": "Confiante",
+    "veryConfident": "Muito confiante"
+  },
+  "streak": {
+    "title": "Sequência de Práticas",
+    "days": "{{count}} dias",
+    "day": "dias de sequência",
+    "keepGoing": "Você está em uma boa sequência — continue assim!",
+    "startStreak": "Pratique uma habilidade hoje para iniciar sua sequência!"
+  },
+  "categories": {
+    "breathing": "Respiração",
+    "grounding": "Aterramento",
+    "mindfulness": "Atenção Plena",
+    "relaxation": "Relaxamento",
+    "cognitive": "Cognitivo",
+    "emotional": "Regulação Emocional",
+    "behavioral": "Comportamental",
+    "social": "Social",
+    "all": "Todas as Categorias",
+    "description": "Filtre as habilidades por categoria para encontrar o que melhor funciona para suas necessidades atuais"
+  },
+  "difficulty": {
+    "beginner": "Iniciante",
+    "intermediate": "Intermediário",
+    "advanced": "Avançado"
+  },
+  "daily": {
+    "title": "Habilidade Sugerida Hoje",
+    "basedOn": "Com base em seus check-ins recentes",
+    "tryThis": "Experimente Isto"
+  }
+}

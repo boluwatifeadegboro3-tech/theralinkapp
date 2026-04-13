@@ -1,0 +1,86 @@
+{
+  "header": {
+    "title": "Console de Administração",
+    "backToDashboard": "Dashboard"
+  },
+  "tabs": {
+    "users": "Usuários",
+    "circles": "Círculos",
+    "tracks": "Trilhas",
+    "agendas": "Agendas",
+    "riskFlags": "Sinalizadores de Risco",
+    "moderators": "Moderadores",
+    "verifications": "Verificações",
+    "analytics": "Análises"
+  },
+  "stats": {
+    "totalUsers": "Total de Usuários",
+    "activeToday": "Ativos Hoje",
+    "premiumUsers": "Usuários Premium",
+    "openRiskFlags": "Sinalizadores de Risco Abertos",
+    "pendingVerifications": "Verificações Pendentes"
+  },
+  "users": {
+    "title": "Gerenciamento de Usuários",
+    "search": "Pesquisar usuários...",
+    "filter": "Filtrar por função",
+    "allRoles": "Todas as Funções",
+    "viewProfile": "Ver Perfil",
+    "editRole": "Editar Função",
+    "suspend": "Suspender Usuário",
+    "delete": "Excluir Usuário",
+    "lastActive": "Última Atividade",
+    "joined": "Entrou",
+    "role": "Função"
+  },
+  "roles": {
+    "user": "Usuário",
+    "therapist": "Terapeuta",
+    "moderator": "Moderador",
+    "admin": "Administrador",
+    "enterprise_admin": "Administrador Empresarial"
+  },
+  "circles": {
+    "title": "Gerenciamento de Círculos",
+    "create": "Criar Círculo",
+    "edit": "Editar Círculo",
+    "delete": "Excluir Círculo",
+    "assignModerator": "Atribuir Moderador",
+    "viewMembers": "Ver Membros"
+  },
+  "tracks": {
+    "title": "Gerenciamento de Trilhas",
+    "create": "Criar Trilha",
+    "edit": "Editar Trilha",
+    "publish": "Publicar",
+    "unpublish": "Despublicar",
+    "modules": "Módulos"
+  },
+  "riskFlags": {
+    "title": "Gerenciamento de Sinalizadores de Risco",
+    "open": "Aberto",
+    "resolved": "Resolvido",
+    "review": "Revisar",
+    "resolve": "Marcar como Resolvido",
+    "escalate": "Escalonar",
+    "reason": "Motivo",
+    "createdAt": "Criado em"
+  },
+  "verifications": {
+    "title": "Verificações de Credenciais",
+    "pending": "Pendente",
+    "approved": "Aprovado",
+    "rejected": "Rejeitado",
+    "review": "Revisar Credenciais",
+    "approve": "Aprovar",
+    "reject": "Rejeitar"
+  },
+  "analytics": {
+    "title": "Análise da Plataforma",
+    "userGrowth": "Crescimento de Usuários",
+    "engagement": "Métricas de Engajamento",
+    "circleAnalytics": "Análise de Círculos",
+    "trackPopularity": "Popularidade da Trilha",
+    "funnelAnalysis": "Análise de Funil"
+  }
+}

@@ -1,0 +1,221 @@
+{
+  "featureInfo": {
+    "checkIn": "Neem 30 seconden om in te loggen hoe u zich voelt. Dit helpt bij het volgen van patronen in de loop van de tijd en personaliseert uw ervaring.",
+    "thera": "Praat altijd met uw AI-metgezel. Thera luistert zonder oordeel en biedt zachte begeleiding wanneer u die nodig heeft.",
+    "tracks": "Gestructureerde leertrajecten ontworpen door deskundigen op het gebied van geestelijke gezondheid. Werk op uw eigen tempo door onderwerpen zoals angst, burn-out of relaties.",
+    "circles": "Neem deel aan gemodereerde groepsessies met anderen die vergelijkbare uitdagingen aangaan. Deel ervaringen en leer van elkaar in een veilige omgeving.",
+    "assessments": "Op bewijs gebaseerde vragenlijsten (PHQ-9, GAD-7, WHO-5) om depressie, angst en welzijn in de loop van de tijd te meten.",
+    "skillPractice": "Korte oefeningen zoals ademhalingstechnieken en grondingsoefeningen. Oefening bouwt uw toolkit voor geestelijke gezondheid op.",
+    "trends": "Zie hoe uw stemming en stress in de loop van de tijd veranderen. Patronen helpen u te begrijpen wat uw welzijn beïnvloedt.",
+    "focusAreas": "AI-gegenereerde inzichten over uw voortgang en gebieden waarop u prioriteit moet geven op basis van uw doelen en check-ins.",
+    "dailyQuote": "Gepersonaliseerde motiverende inhoud op basis van waar u mee bezig bent.",
+    "favorites": "Snelle toegang tot vaardigheden, modules of tools die u als favorieten hebt gemarkeerd.",
+    "upcomingSession": "Uw volgende geplande peer circle sessie. Neem live deel voor groepssteun.",
+    "weeklyProgress": "Een momentopname van uw week: gemiddelden van stemming, stressniveaus en voltooide modules vergeleken met vorige week.",
+    "continueTrack": "Pak de draad weer op waar u gebleven bent in uw huidige leertraject.",
+    "referral": "Deel uw verwijzingscode met vrienden. Beiden krijgen gratis premium dagen.",
+    "therapistConnection": "Maak contact met een erkende therapeut voor professionele begeleiding naast uw zelfhulpreis.",
+    "therapistAssignments": "Taken en oefeningen toegewezen door uw therapeut voor oefening tussen sessies.",
+    "therapistChat": "Stuur beveiligde berichten naar uw verbonden therapeut.",
+    "spiral": "Onmiddellijk hulpmiddel voor crisisondersteuning. Begeleidt u door ademhaling, gedachtebeheersing en gronding in minder dan 7 minuten.",
+    "insights": "AI-gegenereerde patronen uit uw check-ins, die trends identificeren en focusgebieden suggereren."
+  },
+  "greeting": {
+    "morning": "Goedemorgen",
+    "afternoon": "Goedemiddag",
+    "evening": "Goedenavond",
+    "hello": "Hallo"
+  },
+  "status": {
+    "checkedIn": "U heeft vandaag ingecheckt. Hier is uw voortgang.",
+    "notCheckedIn": "Begin uw dag met een snelle check-in."
+  },
+  "riskWarning": {
+    "title": "We geven om u",
+    "message": "Op basis van uw recente antwoorden willen we er zeker van zijn dat u ondersteuning krijgt. Bekijk onze bronnen of praat met iemand die u vertrouwt."
+  },
+  "checkIn": {
+    "title": "Dagelijkse Check-in",
+    "description": "Hoe voelt u zich vandaag?",
+    "button": "Check nu in",
+    "complete": "Voltooi check-in",
+    "saving": "Opslaan...",
+    "moodQuestion": "Hoe is uw stemming?",
+    "stressQuestion": "Hoe gestrest bent u?",
+    "feelingsQuestion": "Welke gevoelens zijn aanwezig?",
+    "feelingsOptional": "(optioneel)",
+    "reflectionPlaceholder": "Neem een moment om na te denken...",
+    "characters": "{{current}}/{{max}} tekens",
+    "privacyNotice": "Gelieve geen namen, adressen of identificerende gegevens op te nemen.",
+    "alreadyCheckedIn": "U heeft vandaag al ingecheckt",
+    "alreadyCheckedInDesc": "Goed gedaan dat u tijd neemt voor uzelf! Kom morgen terug voor uw volgende check-in.",
+    "nextCheckIn": "Volgende check-in beschikbaar over {{time}}",
+    "checkInComplete": "Check-in voltooid!",
+    "checkInCompleteDesc": "Goed gedaan dat u vandaag tijd neemt om na te denken. Consistentie bouwt zelfbewustzijn op.",
+    "toastComplete": "Check-in voltooid",
+    "toastCompleteDesc": "Goed gedaan dat u vandaag tijd neemt om na te denken."
+  },
+  "prompts": {
+    "morning": "Hoe voelt u zich als u uw dag begint?",
+    "evening": "Hoe was uw dag over het algemeen?",
+    "default": "Hoe voelt u zich op dit moment?",
+    "sunday": "Wat is één ding dat u wilt loslaten voor de nieuwe week?",
+    "monday": "Wat is één klein ding dat u deze week wilt bereiken?",
+    "tuesday": "Wat houdt u de laatste tijd bezig?",
+    "wednesday": "Wat heeft u onlangs een moment van rust gebracht?",
+    "thursday": "Hoe voelt u zich over de week tot nu toe?",
+    "friday": "Waar kijkt u naar uit?",
+    "saturday": "Hoe heeft u deze week voor uzelf gezorgd?"
+  },
+  "mood": {
+    "veryLow": "Heel laag",
+    "low": "Laag",
+    "neutral": "Neutraal",
+    "good": "Goed",
+    "great": "Geweldig"
+  },
+  "stress": {
+    "veryCalm": "Heel kalm",
+    "calm": "Kalm",
+    "neutral": "Neutraal",
+    "stressed": "Gestrest",
+    "veryStressed": "Erg gestrest"
+  },
+  "feelings": {
+    "anxious": "Angstig",
+    "tired": "Moe",
+    "hopeful": "Hoopvol",
+    "overwhelmed": "Overweldigd",
+    "grateful": "Dankbaar",
+    "frustrated": "Gefrustreerd",
+    "calm": "Kalm",
+    "lonely": "Eenzaam",
+    "sad": "Verdrietig",
+    "focused": "Gericht"
+  },
+  "quickActions": {
+    "title": "Wat heeft u nu nodig?",
+    "anxious": "Ik ben angstig",
+    "anxiousDesc": "Gronding & kalmering",
+    "stressed": "Ik ben gestrest",
+    "stressedDesc": "Ademhalingsreset",
+    "sad": "Ik ben verdrietig",
+    "sadDesc": "Praat met Thera",
+    "spiraling": "Ik ga door het dak",
+    "spiralingDesc": "Onmiddellijke ondersteuning",
+    "exploreAll": "Verken alle functies",
+    "dismiss": "Het gaat goed met me"
+  },
+  "walkthrough": {
+    "step1Title": "Begin met een Check-in",
+    "step1Desc": "Neem 30 seconden om in te loggen hoe u zich voelt. Dit helpt bij het volgen van patronen en personaliseert uw ervaring.",
+    "step2Title": "Krijg altijd ondersteuning",
+    "step2Desc": "Chat met Thera voor onmiddellijke begeleiding, of probeer een vaardigheid uit de bibliotheek wanneer u een snelle reset nodig heeft.",
+    "step3Title": "Ga dieper met Trajecten",
+    "step3Desc": "Start een begeleid traject om blijvende vaardigheden op te bouwen. Elk traject heeft korte, door experts ontworpen modules die u in uw eigen tempo kunt doen.",
+    "next": "Volgende",
+    "getStarted": "Beginnen"
+  },
+  "suggestions": {
+    "title": "Gebaseerd op hoe u zich voelt",
+    "talkToThera": {
+      "title": "Praat met Thera",
+      "description": "Soms helpt het om te delen hoe u zich voelt met iemand die luistert zonder oordeel.",
+      "whyHelps": "Emoties uiten vermindert hun intensiteit.",
+      "action": "Start een gesprek"
+    },
+    "breathing": {
+      "title": "Snelle Ademhalingsoefening",
+      "description": "Uw stress is verhoogd. Een ademhalingsreset van 60 seconden kan helpen uw kalme reactie te activeren.",
+      "whyHelps": "Langzaam ademen activeert uw parasympathische zenuwstelsel.",
+      "action": "Probeer nu"
+    },
+    "bodyScan": {
+      "title": "Zachte Lichaamsscan",
+      "description": "Wanneer de stemming laag is, kan opnieuw contact maken met uw lichaam helpen. Dit duurt minder dan 2 minuten.",
+      "whyHelps": "Lichaamsbewustzijn onderbreekt ruminatie-loops.",
+      "action": "Start Scan"
+    },
+    "grounding": {
+      "title": "5-4-3-2-1 Gronding",
+      "description": "Uw geest lijkt druk. Deze zintuiglijke oefening onderbreekt angstige denkpatronen.",
+      "whyHelps": "Het betrekken van uw zintuigen trekt de focus weg van zorgen.",
+      "action": "Grond uzelf"
+    },
+    "thoughtReset": {
+      "title": "Gedachten Reset",
+      "description": "Wanneer gedachten doordraaien, kan een gestructureerde ademhalingsoefening helpen om mentale ruimte te creëren.",
+      "whyHelps": "Ruimte creëren tussen gedachten vermindert overweldiging.",
+      "action": "Reset"
+    },
+    "peerCircle": {
+      "title": "Maak contact met anderen",
+      "description": "U hoeft dit niet alleen te doorstaan. Neem deel aan een gemodereerde groep met anderen die begrijpen.",
+      "whyHelps": "Sociale verbinding is een krachtige buffer tegen eenzaamheid.",
+      "action": "Bekijk Groepen"
+    },
+    "guidedTrack": {
+      "title": "Start een Begeleid Traject",
+      "description": "Bouw blijvende vaardigheden op met gestructureerde, door experts ontworpen modules in uw eigen tempo.",
+      "whyHelps": "Consistente oefening bouwt emotionele veerkracht op in de loop van de tijd.",
+      "action": "Blader door Trajecten"
+    },
+    "exploreTracks": "Verken Begeleide Trajecten",
+    "continueDashboard": "Doorgaan naar Dashboard"
+  },
+  "supportModal": {
+    "title": "We hebben gemerkt dat u het moeilijk heeft",
+    "description": "Hoge stress en een lage stemming zijn signalen die de moeite waard zijn om op te letten. Hier zijn enkele manieren waarop we kunnen helpen:",
+    "talkToThera": "Praat met Thera",
+    "talkToTheraDesc": "Deel hoe u zich voelt met iemand die luistert zonder oordeel",
+    "exploreTracks": "Verken Begeleide Trajecten",
+    "exploreTracksDesc": "Leer praktische vaardigheden voor het omgaan met stress en stemming",
+    "talkToSomeone": "Praat met Iemand – Krijg Hulp",
+    "talkToSomeoneDesc": "Maak contact met crisisondersteuning als u dat nodig heeft",
+    "continueDashboard": "Doorgaan naar Dashboard"
+  },
+  "crisisModal": {
+    "title": "We zijn er voor u",
+    "description": "We hebben gemerkt dat een deel van wat u deelde erg moeilijk lijkt. Uw veiligheid staat voorop.",
+    "recommendation": "We moedigen u aan om contact op te nemen met iemand die u nu kan helpen:",
+    "crisisResources": "Crisis Hulpbronnen",
+    "close": "Ik begrijp het"
+  },
+  "continueTrack": {
+    "title": "Ga verder met uw Reis",
+    "progress": "{{percent}}% voltooid",
+    "nextModule": "Volgende: {{title}}",
+    "button": "Doorgaan"
+  },
+  "aiSupport": {
+    "title": "Chat met Thera",
+    "description": "Krijg altijd gepersonaliseerde begeleiding",
+    "button": "Chat nu"
+  },
+  "weeklyProgress": {
+    "title": "Wekelijkse Voortgang",
+    "checkIns": "Check-ins",
+    "modules": "Modules",
+    "skills": "Vaardigheden"
+  },
+  "trends": {
+    "title": "Uw Trends",
+    "mood": "Stemming",
+    "stress": "Stress",
+    "noData": "Voltooi check-ins om uw trends te zien"
+  },
+  "tracks": {
+    "title": "Begeleide Trajecten",
+    "viewAll": "Bekijk Alles",
+    "recommended": "Voor u aanbevolen"
+  },
+  "circles": {
+    "title": "Peer Circles",
+    "description": "Maak contact met ondersteunende gemeenschappen",
+    "viewAll": "Bekijk Groepen"
+  },
+  "achievements": {
+    "title": "Uw Prestaties",
+    "viewAll": "Bekijk Alles"
+  }
+}

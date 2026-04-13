@@ -1,0 +1,89 @@
+{
+  "title": "Einstellungen",
+  "save": "Änderungen speichern",
+  "saving": "Speichern...",
+  "saved": "Änderungen erfolgreich gespeichert",
+  "profile": {
+    "title": "Ihr Profil",
+    "description": "Verwalten Sie Ihr Konto und Ihre Präferenzen.",
+    "email": "E-Mail",
+    "nickname": "Spitzname",
+    "nicknamePlaceholder": "Wie sollen wir Sie ansprechen?",
+    "memberSince": "Mitglied seit {{date}}",
+    "stats": {
+      "checkIns": "Check-ins",
+      "modules": "Module",
+      "circles": "Kreise"
+    }
+  },
+  "subscription": {
+    "title": "Abonnement",
+    "description": "Verwalten Sie Ihr Theralink-Abonnement"
+  },
+  "goals": {
+    "title": "Zieleinstellungen",
+    "description": "Aktualisieren Sie Ihre Schwerpunkte und Ziele"
+  },
+  "location": {
+    "title": "Standort & Zeitzone",
+    "country": "Land",
+    "timezone": "Zeitzone"
+  },
+  "notifications": {
+    "title": "Benachrichtigungen",
+    "description": "Verwalten Sie, wie und wann Sie Benachrichtigungen erhalten",
+    "checkInReminder": "Tägliche Check-in-Erinnerung",
+    "checkInTime": "Erinnerungszeit",
+    "circleReminders": "Erinnerungen an Kreissitzungen",
+    "weeklySummary": "Wöchentliche Fortschrittszusammenfassung",
+    "milestones": "Benachrichtigungen über Erfolge"
+  },
+  "appearance": {
+    "title": "Erscheinungsbild",
+    "description": "Passen Sie das Aussehen von THERALINK an",
+    "theme": "Thema",
+    "themeLight": "Hell",
+    "themeDark": "Dunkel",
+    "themeSystem": "System",
+    "voice": "Stimme",
+    "voiceDescription": "Wählen Sie eine Stimme für vorgelesene Inhalte"
+  },
+  "language": {
+    "title": "Sprache",
+    "description": "Wählen Sie Ihre bevorzugte Sprache",
+    "current": "Aktuelle Sprache",
+    "select": "Sprache auswählen"
+  },
+  "circles": {
+    "title": "Meine Kreise",
+    "description": "Verwalten Sie Ihre Kreismitgliedschaften"
+  },
+  "privacy": {
+    "title": "Privatsphäre & Daten",
+    "description": "Kontrollieren Sie Ihre Daten- und Datenschutzeinstellungen"
+  },
+  "security": {
+    "title": "Sicherheit",
+    "description": "Passwort- und Kontosicherheit",
+    "changePassword": "Passwort ändern"
+  },
+  "moreFeatures": {
+    "title": "Weitere Funktionen",
+    "description": "Entdecken Sie zusätzliche Supportoptionen",
+    "findTherapist": "Therapeuten finden",
+    "enterprisePortal": "Unternehmensportal"
+  },
+  "consoleAccess": {
+    "title": "Konsolenzugriff",
+    "description": "Sie haben professionellen Zugang zu dieser Plattform.",
+    "therapistPortal": "Therapeutenportal",
+    "moderatorConsole": "Moderator-Konsole",
+    "adminConsole": "Admin-Konsole"
+  },
+  "dangerZone": {
+    "title": "Gefahrenzone",
+    "description": "Irreversible Kontoaktionen",
+    "deleteAccount": "Konto löschen",
+    "deleteWarning": "Diese Aktion kann nicht rückgängig gemacht werden. Alle Ihre Daten werden dauerhaft gelöscht."
+  }
+}

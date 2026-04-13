@@ -1,0 +1,80 @@
+{
+  "header": {
+    "title": "Şimdi Yardım Alın",
+    "backToDashboard": "Gösterge Paneli"
+  },
+  "emergency": {
+    "title": "Acil Hizmetler",
+    "description": "Hayatı tehdit eden durumlar için anında yardım almak üzere yerel acil durum numaranızı arayın.",
+    "call": "Ara",
+    "police": "Polis",
+    "ambulance": "Ambulans",
+    "fire": "İtfaiye",
+    "crisis": "Kriz Hattı",
+    "international": "Uluslararası",
+    "usCanada": "Amerika Birleşik Devletleri & Kanada",
+    "uk": "Birleşik Krallık",
+    "australia": "Avustralya",
+    "worksInEU": "AB ve birçok diğer ülkede çalışır",
+    "policeFireMedical": "Polis, İtfaiye, Sağlık",
+    "emergencyServices": "Acil servisler",
+    "tapToCall": "Aramak için bir numaraya dokunun. Hangisini kullanacağınızdan emin değilseniz, 112'yi deneyin (birçok ülkede çalışır)."
+  },
+  "crisis": {
+    "title": "Kriz Desteği",
+    "subtitle": "Acil tehlike altındaysanız, acil servisleri arayın",
+    "hotlines": "Kriz Destek Hatları",
+    "text": "Yazılı Destek",
+    "chat": "Çevrimiçi Sohbet",
+    "emergencyNotice": "Kendinizi güvende hissetmiyorsanız, kendinize zarar vermeyi düşünüyorsanız veya başkasına zarar verebileceğinizi düşünüyorsanız, hemen yerel acil durum numaranızla iletişime geçin. THERALINK acil servis hizmetleri sağlayamaz."
+  },
+  "grounding": {
+    "title": "Topraklama Teknikleri",
+    "subtitle": "Sinir sisteminizi hemen sakinleştirmeye yardımcı olmak için bu basit teknikleri deneyin.",
+    "tip1": "Yavaşça nefes alın: 4 saniye nefes alın, 6 saniye nefes verin (5 kez tekrarlayın).",
+    "tip2": "Gördüğünüz 5 şeyi, hissettiğiniz 4 şeyi, duyduğunuz 3 şeyi adlandırın.",
+    "tip3": "Mümkünse daha güvenli, daha aydınlık bir yere geçin.",
+    "breathing": "Kutu Nefesi",
+    "breathingDesc": "4 saniye nefes al, 4 saniye tut, 4 saniye nefes ver, 4 saniye tut",
+    "fiveSenses": "5-4-3-2-1 Tekniği",
+    "fiveSensesDesc": "Gördüğünüz 5 şeye, duyduğunuz 4 şeye, hissettiğiniz 3 şeye, kokladığınız 2 şeye, tattığınız 1 şeye dikkat edin",
+    "coldWater": "Soğuk Su",
+    "coldWaterDesc": "Yüzünüze soğuk su sıçratın veya buz tutun"
+  },
+  "resources": {
+    "title": "Faydalı Kaynaklar",
+    "articles": "Makaleler",
+    "videos": "Videolar",
+    "apps": "Önerilen Uygulamalar",
+    "inCountry": "{{country}}'deki Kaynaklar",
+    "globalResources": "Küresel Kaynaklar",
+    "byCountry": "Ülkelere Göre Kaynaklar",
+    "visitWebsite": "Web Sitesini Ziyaret Edin",
+    "varyByCountry": "Acil servisler ülkeye göre değişir.",
+    "noResourcesNotice": "Acil tehlike altındaysanız, yerel acil durum numaranızla iletişime geçin. {{country}} için henüz belirli kriz kaynakları listelememiş durumdayız.",
+    "howToFind": "Yerel yardım nasıl bulunur:",
+    "searchTip": "\"[ülkeniz] kriz hattı\" veya \"ruh sağlığı destek hattı\" diye aratın",
+    "hospitalTip": "Acil ruh sağlığı desteği için yerel hastanelerle veya sağlık hizmetleriyle iletişime geçin",
+    "generalEmergencyTip": "Birçok ülkede, genel acil servisler (911, 999 veya 112 gibi) yardımcı olabilir",
+    "findHelpline": "Bir Destek Hattı Bulun (findahelpline.com)"
+  },
+  "calm": {
+    "title": "Şimdi Sakinleş",
+    "subtitle": "Acil durum düzenleme araçları",
+    "startExercise": "Egzersize Başla",
+    "breathe": "Benimle Nefes Al",
+    "youAreSafe": "Güvendesin"
+  },
+  "professional": {
+    "title": "Profesyonel Yardım",
+    "findTherapist": "Terapist Bul",
+    "talkToSomeone": "Biriyle Konuş",
+    "scheduleSession": "Seans Programla"
+  },
+  "safety": {
+    "title": "Güvenlik Planlaması",
+    "warningSigns": "Uyarı İşaretleri",
+    "copingStrategies": "Başa Çıkma Stratejileri",
+    "supportContacts": "Destek Kişileri"
+  }
+}

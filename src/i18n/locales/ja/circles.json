@@ -1,0 +1,69 @@
+{
+  "header": {
+    "title": "ピアサポートサークル",
+    "backToDashboard": "ダッシュボード"
+  },
+  "list": {
+    "myCircles": "マイサークル",
+    "availableCircles": "参加可能なサークル",
+    "noCircles": "利用可能なサークルはありません。",
+    "joinWaitlist": "順番待ちリストに参加する"
+  },
+  "card": {
+    "members": "メンバー {{count}} 人",
+    "maxSize": "最大 {{count}}",
+    "spotsLeft": "残り {{count}} 枠",
+    "full": "満員",
+    "join": "サークルに参加",
+    "leave": "サークルを脱退",
+    "joined": "参加済み",
+    "waitlisted": "順番待ちリストに登録済み",
+    "nextSession": "次回のセッション",
+    "schedule": "スケジュール"
+  },
+  "session": {
+    "notes": "セッションノート",
+    "keyTakeaways": "主要なポイント",
+    "actionItems": "行動項目",
+    "saveNotes": "ノートを保存",
+    "noNotes": "まだノートがありません。"
+  },
+  "agenda": {
+    "title": "セッションの議題",
+    "objective": "目的",
+    "steps": "議論のステップ",
+    "exercise": "ガイド付き演習"
+  },
+  "rules": {
+    "title": "コミュニティガイドライン",
+    "respectful": "敬意を払い、協力しましょう",
+    "confidential": "議論は機密にしてください",
+    "noAdvice": "アドバイスではなく、経験を共有しましょう",
+    "safeSpace": "ここは安全な場所です"
+  },
+  "waitlist": {
+    "invited": "招待されています！",
+    "spotAvailable": "空きがあります",
+    "acceptInvite": "招待を承諾する",
+    "declineInvite": "辞退する",
+    "expiresIn": "{{hours}}時間で期限切れになります"
+  },
+  "topics": {
+    "anxiety": "不安",
+    "depression": "うつ病",
+    "burnout": "燃え尽き症候群",
+    "relationships": "人間関係",
+    "self-worth": "自己肯定感",
+    "overthinking": "考えすぎ",
+    "general": "一般的なサポート"
+  },
+  "days": {
+    "sunday": "日曜日",
+    "monday": "月曜日",
+    "tuesday": "火曜日",
+    "wednesday": "水曜日",
+    "thursday": "木曜日",
+    "friday": "金曜日",
+    "saturday": "土曜日"
+  }
+}

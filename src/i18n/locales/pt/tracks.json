@@ -1,0 +1,67 @@
+{
+  "header": {
+    "title": "Trilhas Guiadas",
+    "backToDashboard": "Painel"
+  },
+  "list": {
+    "recommended": "Recomendado para você",
+    "allTracks": "Todas as Trilhas",
+    "progress": "{{percent}}% concluído",
+    "modules": "{{count}} módulos",
+    "estimatedTime": "{{minutes}} min"
+  },
+  "module": {
+    "complete": "Módulo Completo",
+    "markComplete": "Marcar como Concluído",
+    "next": "Próximo Módulo",
+    "previous": "Anterior",
+    "practice": "Praticar Agora",
+    "exercise": "Exercício",
+    "content": "Conteúdo",
+    "bookmark": "Salvar",
+    "bookmarked": "Salvo",
+    "silentMode": "Modo Silencioso",
+    "lowEnergy": "Opção de Baixa Energia",
+    "minimumAction": "Ação Mínima Viável"
+  },
+  "premium": {
+    "locked": "Conteúdo Premium",
+    "upgrade": "Fazer Upgrade para Acessar",
+    "unlockAll": "Desbloquear Todas as Trilhas"
+  },
+  "completion": {
+    "congratulations": "Parabéns!",
+    "trackComplete": "Você completou esta trilha",
+    "nextSteps": "O que vem a seguir?",
+    "exploreMore": "Explorar Mais Trilhas",
+    "returnToDashboard": "Voltar ao Painel"
+  },
+  "intro": {
+    "startTrack": "Iniciar Trilha",
+    "continueTrack": "Continuar Trilha",
+    "about": "Sobre Esta Trilha",
+    "whatYouWillLearn": "O Que Você Aprenderá",
+    "duration": "Duração",
+    "difficulty": "Dificuldade"
+  },
+  "feedback": {
+    "howWasIt": "Como foi este módulo?",
+    "helpful": "Útil",
+    "notHelpful": "Não Útil",
+    "neutral": "Neutro",
+    "thankYou": "Obrigado pelo seu feedback!"
+  },
+  "pacing": {
+    "adaptive": "Ritmo Adaptativo",
+    "adjustedForYou": "Ajustado com base no seu nível de energia",
+    "capacity": "Capacidade Atual"
+  },
+  "names": {
+    "managing-anxiety": "Gerenciando a Ansiedade",
+    "overcoming-depression": "Superando a Depressão",
+    "building-self-worth": "Construindo Autoestima",
+    "healing-relationships": "Curando Relacionamentos",
+    "beating-burnout": "Combatendo o Esgotamento",
+    "stopping-overthinking": "Parando de Pensar Demais"
+  }
+}

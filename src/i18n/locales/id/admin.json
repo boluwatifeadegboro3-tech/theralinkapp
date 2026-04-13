@@ -1,0 +1,86 @@
+{
+  "header": {
+    "title": "Konsol Admin",
+    "backToDashboard": "Dasbor"
+  },
+  "tabs": {
+    "users": "Pengguna",
+    "circles": "Lingkaran",
+    "tracks": "Jalur",
+    "agendas": "Agenda",
+    "riskFlags": "Bendera Risiko",
+    "moderators": "Moderator",
+    "verifications": "Verifikasi",
+    "analytics": "Analitik"
+  },
+  "stats": {
+    "totalUsers": "Total Pengguna",
+    "activeToday": "Aktif Hari Ini",
+    "premiumUsers": "Pengguna Premium",
+    "openRiskFlags": "Bendera Risiko Terbuka",
+    "pendingVerifications": "Verifikasi Tertunda"
+  },
+  "users": {
+    "title": "Manajemen Pengguna",
+    "search": "Cari pengguna...",
+    "filter": "Filter berdasarkan peran",
+    "allRoles": "Semua Peran",
+    "viewProfile": "Lihat Profil",
+    "editRole": "Edit Peran",
+    "suspend": "Tangguhkan Pengguna",
+    "delete": "Hapus Pengguna",
+    "lastActive": "Terakhir Aktif",
+    "joined": "Bergabung",
+    "role": "Peran"
+  },
+  "roles": {
+    "user": "Pengguna",
+    "therapist": "Terapis",
+    "moderator": "Moderator",
+    "admin": "Admin",
+    "enterprise_admin": "Admin Perusahaan"
+  },
+  "circles": {
+    "title": "Manajemen Lingkaran",
+    "create": "Buat Lingkaran",
+    "edit": "Edit Lingkaran",
+    "delete": "Hapus Lingkaran",
+    "assignModerator": "Tetapkan Moderator",
+    "viewMembers": "Lihat Anggota"
+  },
+  "tracks": {
+    "title": "Manajemen Jalur",
+    "create": "Buat Jalur",
+    "edit": "Edit Jalur",
+    "publish": "Terbitkan",
+    "unpublish": "Batalkan Penerbitan",
+    "modules": "Modul"
+  },
+  "riskFlags": {
+    "title": "Manajemen Bendera Risiko",
+    "open": "Terbuka",
+    "resolved": "Teratasi",
+    "review": "Tinjau",
+    "resolve": "Tandai Teratasi",
+    "escalate": "Tingkatkan",
+    "reason": "Alasan",
+    "createdAt": "Dibuat"
+  },
+  "verifications": {
+    "title": "Verifikasi Kredensial",
+    "pending": "Tertunda",
+    "approved": "Disetujui",
+    "rejected": "Ditolak",
+    "review": "Tinjau Kredensial",
+    "approve": "Setujui",
+    "reject": "Tolak"
+  },
+  "analytics": {
+    "title": "Analitik Platform",
+    "userGrowth": "Pertumbuhan Pengguna",
+    "engagement": "Metrik Keterlibatan",
+    "circleAnalytics": "Analitik Lingkaran",
+    "trackPopularity": "Popularitas Jalur",
+    "funnelAnalysis": "Analisis Corong"
+  }
+}

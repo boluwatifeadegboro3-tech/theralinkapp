@@ -1,0 +1,45 @@
+{
+  "header": {
+    "title": "Ngobrol dengan Thera",
+    "backToDashboard": "Dasbor"
+  },
+  "chat": {
+    "placeholder": "Ketik pesan untuk Thera...",
+    "limitReachedPlaceholder": "Batas harian tercapai - tingkatkan untuk melanjutkan",
+    "send": "Kirim",
+    "typing": "Thera sedang mengetik...",
+    "newConversation": "Percakapan Baru",
+    "conversations": "Percakapan",
+    "noConversations": "Belum ada percakapan",
+    "startChat": "Mulai percakapan",
+    "welcomeTitle": "Ada yang bisa saya bantu hari ini?"
+  },
+  "messages": {
+    "welcome": "Hai! Saya Thera, dan saya di sini untuk Anda. Bagaimana perasaan Anda hari ini?",
+    "error": "Maaf, terjadi kesalahan. Silakan coba lagi.",
+    "limit": "Anda telah mencapai batas pesan harian Anda.",
+    "limitReached": "Batas harian tercapai",
+    "upgradePrompt": "Tingkatkan ke Premium untuk percakapan tanpa batas dengan saya."
+  },
+  "suggestions": {
+    "title": "Topik yang Disarankan",
+    "anxiety": "Saya merasa cemas tentang situasi mendatang",
+    "moodPatterns": "Bantu saya memahami pola suasana hati saya",
+    "groundingTechniques": "Apa saja teknik dasar?",
+    "stressManagement": "Bagaimana cara mengelola stres dengan lebih baik?",
+    "stress": "Saya stres karena pekerjaan",
+    "sleep": "Saya sulit tidur nyenyak",
+    "mood": "Suasana hati saya sedang rendah",
+    "relationships": "Saya mengalami masalah hubungan"
+  },
+  "disclaimer": {
+    "title": "Penafian Dukungan AI",
+    "text": "Thera memberikan dukungan percakapan tetapi bukan pengganti perawatan kesehatan mental profesional. Jika Anda dalam krisis, silakan hubungi profesional kesehatan mental atau layanan darurat."
+  },
+  "feedback": {
+    "helpful": "Apakah ini membantu?",
+    "yes": "Ya",
+    "no": "Tidak",
+    "thankYou": "Terima kasih atas masukan Anda"
+  }
+}

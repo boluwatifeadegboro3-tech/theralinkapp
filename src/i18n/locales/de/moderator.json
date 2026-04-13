@@ -1,0 +1,65 @@
+{
+  "header": {
+    "title": "Moderations-Dashboard",
+    "backToDashboard": "Dashboard"
+  },
+  "tabs": {
+    "flags": "Risikokennzeichen",
+    "circles": "Meine Kreise",
+    "strikes": "Verwarnungen",
+    "logs": "Protokolle"
+  },
+  "stats": {
+    "openFlags": "Offene Kennzeichen",
+    "assignedCircles": "Zugewiesene Kreise",
+    "totalStrikes": "Gesamtzahl der Verwarnungen",
+    "resolvedToday": "Heute gelöst"
+  },
+  "flags": {
+    "title": "Warteschlange für Risikokennzeichen",
+    "noFlags": "Keine offenen Kennzeichen",
+    "priority": "Priorität",
+    "high": "Hoch",
+    "medium": "Mittel",
+    "low": "Niedrig",
+    "review": "Überprüfen",
+    "resolve": "Lösen",
+    "escalate": "An Administrator eskalieren",
+    "user": "Benutzer",
+    "reason": "Grund",
+    "createdAt": "Gekennzeichnet am"
+  },
+  "circles": {
+    "title": "Zugewiesene Kreise",
+    "noCircles": "Keine zugewiesenen Kreise",
+    "nextSession": "Nächste Sitzung",
+    "members": "Mitglieder",
+    "observe": "Beobachten",
+    "notes": "Sitzungsnotizen"
+  },
+  "strikes": {
+    "title": "Benutzerverwarnungen",
+    "issueStrike": "Verwarnung erteilen",
+    "reason": "Grund",
+    "violationType": "Art des Verstoßes",
+    "user": "Benutzer",
+    "issuedBy": "Ausgestellt von",
+    "issuedAt": "Ausgestellt am",
+    "noStrikes": "Keine Verwarnungen erteilt"
+  },
+  "logs": {
+    "title": "Moderationsprotokolle",
+    "noLogs": "Keine Protokolle",
+    "action": "Aktion",
+    "moderator": "Moderator",
+    "timestamp": "Zeitstempel",
+    "details": "Details"
+  },
+  "violations": {
+    "harassment": "Belästigung",
+    "spam": "Spam",
+    "inappropriateContent": "Unangemessener Inhalt",
+    "privacyViolation": "Verletzung der Privatsphäre",
+    "other": "Sonstiges"
+  }
+}

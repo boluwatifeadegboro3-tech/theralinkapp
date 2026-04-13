@@ -1,0 +1,65 @@
+{
+  "header": {
+    "title": "モデレーションダッシュボード",
+    "backToDashboard": "ダッシュボード"
+  },
+  "tabs": {
+    "flags": "危険フラグ",
+    "circles": "自分のサークル",
+    "strikes": "ストライク",
+    "logs": "ログ"
+  },
+  "stats": {
+    "openFlags": "オープンフラグ",
+    "assignedCircles": "割り当てられたサークル",
+    "totalStrikes": "合計ストライク数",
+    "resolvedToday": "本日解決済み"
+  },
+  "flags": {
+    "title": "危険フラグキュー",
+    "noFlags": "オープンフラグはありません",
+    "priority": "優先度",
+    "high": "高",
+    "medium": "中",
+    "low": "低",
+    "review": "レビュー",
+    "resolve": "解決",
+    "escalate": "管理者へエスカレート",
+    "user": "ユーザー",
+    "reason": "理由",
+    "createdAt": "フラグ設定日時"
+  },
+  "circles": {
+    "title": "割り当てられたサークル",
+    "noCircles": "割り当てられたサークルはありません",
+    "nextSession": "次回のセッション",
+    "members": "メンバー",
+    "observe": "監視",
+    "notes": "セッションノート"
+  },
+  "strikes": {
+    "title": "ユーザーストライク",
+    "issueStrike": "ストライク発行",
+    "reason": "理由",
+    "violationType": "違反の種類",
+    "user": "ユーザー",
+    "issuedBy": "発行者",
+    "issuedAt": "発行日時",
+    "noStrikes": "ストライクは発行されていません"
+  },
+  "logs": {
+    "title": "モデレーションログ",
+    "noLogs": "ログなし",
+    "action": "アクション",
+    "moderator": "モデレーター",
+    "timestamp": "タイムスタンプ",
+    "details": "詳細"
+  },
+  "violations": {
+    "harassment": "ハラスメント",
+    "spam": "スパム",
+    "inappropriateContent": "不適切なコンテンツ",
+    "privacyViolation": "プライバシー侵害",
+    "other": "その他"
+  }
+}

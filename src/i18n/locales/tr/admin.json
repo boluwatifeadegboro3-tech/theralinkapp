@@ -1,0 +1,86 @@
+{
+  "header": {
+    "title": "Yönetici Konsolu",
+    "backToDashboard": "Kontrol Paneli"
+  },
+  "tabs": {
+    "users": "Kullanıcılar",
+    "circles": "Daireler",
+    "tracks": "İzler",
+    "agendas": "Gündemler",
+    "riskFlags": "Risk İşaretleri",
+    "moderators": "Moderatörler",
+    "verifications": "Doğrulamalar",
+    "analytics": "Analitik"
+  },
+  "stats": {
+    "totalUsers": "Toplam Kullanıcı",
+    "activeToday": "Bugün Aktif",
+    "premiumUsers": "Premium Kullanıcılar",
+    "openRiskFlags": "Açık Risk İşaretleri",
+    "pendingVerifications": "Bekleyen Doğrulamalar"
+  },
+  "users": {
+    "title": "Kullanıcı Yönetimi",
+    "search": "Kullanıcıları ara...",
+    "filter": "Rol'e göre filtrele",
+    "allRoles": "Tüm Roller",
+    "viewProfile": "Profili Görüntüle",
+    "editRole": "Rolü Düzenle",
+    "suspend": "Kullanıcıyı Askıya Al",
+    "delete": "Kullanıcıyı Sil",
+    "lastActive": "Son Aktif",
+    "joined": "Katıldı",
+    "role": "Rol"
+  },
+  "roles": {
+    "user": "Kullanıcı",
+    "therapist": "Terapist",
+    "moderator": "Moderatör",
+    "admin": "Yönetici",
+    "enterprise_admin": "Kurumsal Yönetici"
+  },
+  "circles": {
+    "title": "Daire Yönetimi",
+    "create": "Daire Oluştur",
+    "edit": "Daire Düzenle",
+    "delete": "Daire Sil",
+    "assignModerator": "Moderatör Ata",
+    "viewMembers": "Üyeleri Görüntüle"
+  },
+  "tracks": {
+    "title": "İz Yönetimi",
+    "create": "İz Oluştur",
+    "edit": "İz Düzenle",
+    "publish": "Yayınla",
+    "unpublish": "Yayınlama",
+    "modules": "Modüller"
+  },
+  "riskFlags": {
+    "title": "Risk İşareti Yönetimi",
+    "open": "Açık",
+    "resolved": "Çözüldü",
+    "review": "Gözden Geçir",
+    "resolve": "Çözüldü Olarak İşaretle",
+    "escalate": "Artır",
+    "reason": "Sebep",
+    "createdAt": "Oluşturuldu"
+  },
+  "verifications": {
+    "title": "Kimlik Bilgisi Doğrulamaları",
+    "pending": "Beklemede",
+    "approved": "Onaylandı",
+    "rejected": "Reddedildi",
+    "review": "Kimlik Bilgilerini Gözden Geçir",
+    "approve": "Onayla",
+    "reject": "Reddet"
+  },
+  "analytics": {
+    "title": "Platform Analitikleri",
+    "userGrowth": "Kullanıcı Büyümesi",
+    "engagement": "Etkileşim Metrikleri",
+    "circleAnalytics": "Daire Analitikleri",
+    "trackPopularity": "İz Popülerliği",
+    "funnelAnalysis": "Huni Analizi"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "header": {
+    "title": "Chat met Thera",
+    "backToDashboard": "Dashboard"
+  },
+  "chat": {
+    "placeholder": "Bericht Thera...",
+    "limitReachedPlaceholder": "Dagelijk limiet bereikt - upgrade om door te gaan",
+    "send": "Verzenden",
+    "typing": "Thera typt...",
+    "newConversation": "Nieuw gesprek",
+    "conversations": "Gesprekken",
+    "noConversations": "Nog geen gesprekken",
+    "startChat": "Start een gesprek",
+    "welcomeTitle": "Hoe kan ik u vandaag helpen?"
+  },
+  "messages": {
+    "welcome": "Hoi! Ik ben Thera en ik ben er voor je. Hoe voel je je vandaag?",
+    "error": "Sorry, er ging iets mis. Probeer het opnieuw.",
+    "limit": "Je hebt je dagelijkse berichtlimiet bereikt.",
+    "limitReached": "Dagelijks limiet bereikt",
+    "upgradePrompt": "Upgrade naar Premium voor onbeperkte gesprekken met mij."
+  },
+  "suggestions": {
+    "title": "Voorgestelde onderwerpen",
+    "anxiety": "Ik voel me angstig over een komende situatie",
+    "moodPatterns": "Help me mijn stemmingspatronen te begrijpen",
+    "groundingTechniques": "Wat zijn enkele grounding-technieken?",
+    "stressManagement": "Hoe kan ik beter omgaan met stress?",
+    "stress": "Ik heb stress over werk",
+    "sleep": "Ik kan niet goed slapen",
+    "mood": "Mijn stemming is laag geweest",
+    "relationships": "Ik heb relatieproblemen"
+  },
+  "disclaimer": {
+    "title": "AI Ondersteuning Disclaimer",
+    "text": "Thera biedt ondersteunende gesprekken maar is geen vervanging voor professionele geestelijke gezondheidszorg. Als je in crisis bent, neem dan contact op met een professional in de geestelijke gezondheidszorg of hulpdiensten."
+  },
+  "feedback": {
+    "helpful": "Was dit nuttig?",
+    "yes": "Ja",
+    "no": "Nee",
+    "thankYou": "Bedankt voor uw feedback"
+  }
+}

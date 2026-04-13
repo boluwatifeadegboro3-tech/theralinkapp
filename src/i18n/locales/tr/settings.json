@@ -1,0 +1,89 @@
+{
+  "title": "Ayarlar",
+  "save": "Değişiklikleri Kaydet",
+  "saving": "Kaydediliyor...",
+  "saved": "Değişiklikler başarıyla kaydedildi",
+  "profile": {
+    "title": "Profiliniz",
+    "description": "Hesabınızı ve tercihlerinizi yönetin.",
+    "email": "E-posta",
+    "nickname": "Takma Ad",
+    "nicknamePlaceholder": "Size nasıl hitap edelim?",
+    "memberSince": "{{date}} tarihinden beri üye",
+    "stats": {
+      "checkIns": "Girişler",
+      "modules": "Modüller",
+      "circles": "Çevreler"
+    }
+  },
+  "subscription": {
+    "title": "Abonelik",
+    "description": "Theralink aboneliğinizi yönetin"
+  },
+  "goals": {
+    "title": "Hedef Ayarları",
+    "description": "Odak alanlarınızı ve hedeflerinizi güncelleyin"
+  },
+  "location": {
+    "title": "Konum ve Saat Dilimi",
+    "country": "Ülke",
+    "timezone": "Saat Dilimi"
+  },
+  "notifications": {
+    "title": "Bildirimler",
+    "description": "Bildirimleri ne zaman ve nasıl alacağınızı yönetin",
+    "checkInReminder": "Günlük kontrol hatırlatıcısı",
+    "checkInTime": "Hatırlatma zamanı",
+    "circleReminders": "Çevre oturumu hatırlatıcıları",
+    "weeklySummary": "Haftalık ilerleme özeti",
+    "milestones": "Başarı bildirimleri"
+  },
+  "appearance": {
+    "title": "Görünüm",
+    "description": "THERALINK'in görünümünü özelleştirin",
+    "theme": "Tema",
+    "themeLight": "Açık",
+    "themeDark": "Koyu",
+    "themeSystem": "Sistem",
+    "voice": "Ses",
+    "voiceDescription": "Sesli okunacak içerik için bir ses seçin"
+  },
+  "language": {
+    "title": "Dil",
+    "description": "Tercih ettiğiniz dili seçin",
+    "current": "Mevcut dil",
+    "select": "Dil seçin"
+  },
+  "circles": {
+    "title": "Çevrelerim",
+    "description": "Çevre üyeliklerinizi yönetin"
+  },
+  "privacy": {
+    "title": "Gizlilik ve Veri",
+    "description": "Verilerinizi ve gizlilik ayarlarınızı kontrol edin"
+  },
+  "security": {
+    "title": "Güvenlik",
+    "description": "Parola ve hesap güvenliği",
+    "changePassword": "Şifreyi Değiştir"
+  },
+  "moreFeatures": {
+    "title": "Daha Fazla Özellik",
+    "description": "Ek destek seçeneklerini keşfedin",
+    "findTherapist": "Terapist Bul",
+    "enterprisePortal": "Kurumsal Portal"
+  },
+  "consoleAccess": {
+    "title": "Konsol Erişimi",
+    "description": "Bu platformda profesyonel erişiminiz var.",
+    "therapistPortal": "Terapist Portalı",
+    "moderatorConsole": "Moderatör Konsolu",
+    "adminConsole": "Yönetici Konsolu"
+  },
+  "dangerZone": {
+    "title": "Tehlike Bölgesi",
+    "description": "Geri alınamaz hesap işlemleri",
+    "deleteAccount": "Hesabı Sil",
+    "deleteWarning": "Bu işlem geri alınamaz. Tüm verileriniz kalıcı olarak silinecektir."
+  }
+}

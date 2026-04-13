@@ -1,0 +1,67 @@
+{
+  "header": {
+    "title": "Rehberli Parkurlar",
+    "backToDashboard": "Gösterge Paneli"
+  },
+  "list": {
+    "recommended": "Sizin için önerilenler",
+    "allTracks": "Tüm Parkurlar",
+    "progress": "%{{percent}} tamamlandı",
+    "modules": "{{count}} modül",
+    "estimatedTime": "{{minutes}} dk"
+  },
+  "module": {
+    "complete": "Modülü tamamla",
+    "markComplete": "Tamamlandı olarak işaretle",
+    "next": "Sonraki Modül",
+    "previous": "Önceki",
+    "practice": "Şimdi Pratik Yap",
+    "exercise": "Egzersiz",
+    "content": "İçerik",
+    "bookmark": "Yer İşareti",
+    "bookmarked": "Yer İşaretli",
+    "silentMode": "Sessiz Mod",
+    "lowEnergy": "Düşük Enerji Seçeneği",
+    "minimumAction": "Minimum Uygulanabilir Eylem"
+  },
+  "premium": {
+    "locked": "Premium İçerik",
+    "upgrade": "Erişim için Yükselt",
+    "unlockAll": "Tüm Parkurların Kilidini Aç"
+  },
+  "completion": {
+    "congratulations": "Tebrikler!",
+    "trackComplete": "Bu parkuru tamamladınız",
+    "nextSteps": "Sıradaki Ne Var?",
+    "exploreMore": "Daha Fazla Parkur Keşfet",
+    "returnToDashboard": "Gösterge Paneline Dön"
+  },
+  "intro": {
+    "startTrack": "Parkura Başla",
+    "continueTrack": "Parkura Devam Et",
+    "about": "Bu Parkur Hakkında",
+    "whatYouWillLearn": "Neler Öğreneceksiniz",
+    "duration": "Süre",
+    "difficulty": "Zorluk"
+  },
+  "feedback": {
+    "howWasIt": "Bu modül nasıldı?",
+    "helpful": "Yardımcı",
+    "notHelpful": "Yardımcı Değil",
+    "neutral": "Tarafsız",
+    "thankYou": "Geri bildiriminiz için teşekkür ederiz!"
+  },
+  "pacing": {
+    "adaptive": "Uyarlamalı Hızlandırma",
+    "adjustedForYou": "Enerji seviyenize göre ayarlandı",
+    "capacity": "Mevcut Kapasite"
+  },
+  "names": {
+    "managing-anxiety": "Kaygıyı Yönetmek",
+    "overcoming-depression": "Depresyonu Yenmek",
+    "building-self-worth": "Öz Değer Oluşturmak",
+    "healing-relationships": "İlişkileri İyileştirmek",
+    "beating-burnout": "Tükenmişliği Yenmek",
+    "stopping-overthinking": "Aşırı Düşünmeyi Durdurmak"
+  }
+}

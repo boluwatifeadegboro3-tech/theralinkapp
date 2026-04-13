@@ -1,0 +1,68 @@
+{
+  "plans": {
+    "free": "Gratis",
+    "premium": "Premium",
+    "premiumAnnual": "Premium Jaarlijks"
+  },
+  "features": {
+    "basicCheckins": "3 Thera check-ins per dag",
+    "basicGrounding": "Kern 'grounding' & ademhalingstools",
+    "breathPacing": "Ademhalingsoefeningen",
+    "readOnlyContent": "Bibliotheek met bronnen voor geestelijke gezondheid",
+    "limitedSpiral": "1 Spiral Interruption per dag",
+    "limitedCalmNow": "2 Calm-Now sessies per dag",
+    "unlimitedAI": "Onbeperkt Thera — je persoonlijke AI-gezel onthoudt je",
+    "fullSpiral": "Onmiddellijke Spiral Interruption — altijd en onbeperkt",
+    "unlimitedCalmNow": "Calm-Now op aanvraag — geen dagelijkse limieten",
+    "personalizedRegulation": "Gepersonaliseerde regulatie — afgestemd op wat voor jou werkt",
+    "contextAware": "Contextbewuste reacties die van je leren",
+    "nightMode": "Ondersteuning 's nachts — altijd beschikbaar wanneer het het moeilijkst is",
+    "humanCoaching": "1-op-1 toegang tot menselijke coaching",
+    "prioritySupport": "Prioriteitssupport & vroege toegang tot nieuwe functies",
+    "fourMonthsFree": "4 maanden gratis — de beste deal"
+  },
+  "upgrade": {
+    "title": "Upgrade naar Premium",
+    "subtitle": "Ontgrendel je volledige toolkit voor geestelijke welzijn",
+    "monthly": "Maandelijks",
+    "yearly": "Jaarlijks",
+    "save": "Bespaar {{percent}}%",
+    "perMonth": "/maand",
+    "perYear": "/jaar",
+    "subscribe": "Abonneren",
+    "currentPlan": "Huidig abonnement",
+    "earlyBird": "Introductieprijs"
+  },
+  "gate": {
+    "title": "Premium Functie",
+    "description": "Deze functie vereist een Premium abonnement",
+    "unlock": "Ontgrendelen met Premium",
+    "learnMore": "Meer informatie"
+  },
+  "limit": {
+    "title": "Gebruikslimiet Bereikt",
+    "aiMessages": "Je hebt je Thera check-ins voor vandaag gebruikt",
+    "spiral": "Je hebt je dagelijkse limiet voor Spiral Interruption bereikt",
+    "calmNow": "Je hebt je dagelijkse limiet voor Calm-Now bereikt",
+    "upgradePrompt": "Upgrade voor onbeperkte toegang"
+  },
+  "manage": {
+    "title": "Abonnement Beheren",
+    "currentPlan": "Huidig abonnement",
+    "nextBilling": "Volgende factuurdatum",
+    "cancel": "Abonnement Annuleren",
+    "resume": "Abonnement Hervatten",
+    "updatePayment": "Betaalmethode Bijwerken"
+  },
+  "referral": {
+    "title": "Verwijs een Vriend",
+    "description": "Ontvang {{days}} dagen gratis voor elke vriend die zich aanmeldt",
+    "yourCode": "Jouw Verwijzingscode",
+    "copy": "Code Kopiëren",
+    "copied": "Gekopieerd!",
+    "share": "Delen",
+    "referrals": "Jouw Verwijzingen",
+    "pending": "In behandeling",
+    "converted": "Omgezet"
+  }
+}

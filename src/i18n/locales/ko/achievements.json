@@ -1,0 +1,49 @@
+{
+  "title": "업적",
+  "subtitle": "진행 상황을 추적하고 배지를 획득하세요",
+  "unlocked": "잠금 해제됨!",
+  "locked": "잠김",
+  "unlockedAt": "{{date}}에 잠금 해제됨",
+  "progress": "{{current}}/{{total}}",
+  "modal": {
+    "title": "업적 잠금 해제됨!",
+    "congratulations": "축하합니다!",
+    "youEarned": "다음 배지를 획득했습니다.",
+    "badge": "배지",
+    "continue": "계속"
+  },
+  "categories": {
+    "checkins": "체크인",
+    "tracks": "트랙",
+    "circles": "서클",
+    "skills": "기술",
+    "streaks": "연속",
+    "special": "특별"
+  },
+  "badges": {
+    "first_checkin": "첫 체크인",
+    "checkin_streak_7": "주간 전사",
+    "checkin_streak_30": "월간 마스터",
+    "morning_checkin": "일찍 일어나는 새",
+    "evening_checkin": "올빼미족",
+    "first_track": "트랙 시작자",
+    "track_complete": "트랙 완료자",
+    "all_tracks": "트랙 챔피언",
+    "first_circle": "서클 참가자",
+    "skill_master": "기술 마스터",
+    "first_skill": "첫 연습"
+  },
+  "descriptions": {
+    "first_checkin": "첫 일일 체크인 완료",
+    "checkin_streak_7": "7일 연속 체크인",
+    "checkin_streak_30": "30일 연속 체크인",
+    "morning_checkin": "오전 9시 이전에 체크인",
+    "evening_checkin": "오후 8시 이후에 체크인",
+    "first_track": "첫 가이드 트랙 시작",
+    "track_complete": "가이드 트랙 완료",
+    "all_tracks": "모든 가이드 트랙 완료",
+    "first_circle": "첫 피어 서클 가입",
+    "skill_master": "10가지 다른 기술 연습",
+    "first_skill": "첫 기술 연습"
+  }
+}

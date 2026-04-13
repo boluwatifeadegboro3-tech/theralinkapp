@@ -1,0 +1,92 @@
+{
+  "hero": {
+    "tagline": "THERALINK",
+    "headline": "Het besturingssysteem voor moderne geestelijke gezondheidszorg",
+    "subheadline": "Verminder administratie, beheer uw caseload, ondersteun cliënten tussen sessies en laat uw praktijk groeien – allemaal op één platform.",
+    "cta": "Begin met Theralink",
+    "loginCta": "Inloggen",
+    "trustLine": "Gebouwd met feedback van therapeuten."
+  },
+  "problem": {
+    "title": "Therapie stopt niet als de sessie eindigt.",
+    "subtitle": "De meeste therapeutische uitdagingen vinden plaats tussen sessies:",
+    "painPoints": {
+      "regulation": "Cliënten worstelen met emotieregulatie",
+      "insights": "Belangrijke inzichten worden vergeten tussen sessies",
+      "homework": "Huiswerk wordt niet altijd gevolgd",
+      "context": "Sessies beginnen zonder context",
+      "visibility": "Therapeuten missen zichtbaarheid tussen afspraken"
+    },
+    "closing": "Theralink helpt deze kloof te overbruggen."
+  },
+  "solution": {
+    "title": "Ontworpen om echt therapeutisch werk te ondersteunen",
+    "blocks": {
+      "emotional": {
+        "title": "Ondersteuning van emotieregulatie",
+        "description": "Cliënten hebben toegang tot gestructureerde tools om hen te helpen moeilijke momenten tussen sessies te beheren."
+      },
+      "insights": {
+        "title": "Therapeutische inzichten tools",
+        "description": "Therapeuten kunnen betrokkenheidspatronen en reflecties zien om de voortgang beter te begrijpen."
+      },
+      "sessions": {
+        "title": "Beter voorbereide sessies",
+        "description": "Cliënten komen bewuster en meer betrokken aan, wat dieper therapeutisch werk mogelijk maakt."
+      }
+    }
+  },
+  "howItWorks": {
+    "title": "Hoe therapeuten Theralink gebruiken",
+    "steps": {
+      "invite": {
+        "title": "Nodig cliënten uit",
+        "description": "Therapeuten kiezen geschikte cliënten die baat kunnen hebben bij ondersteuning tussen sessies."
+      },
+      "engage": {
+        "title": "Cliënten hebben contact tussen sessies",
+        "description": "Cliënten gebruiken tools voor emotieregulatie en begeleide reflecties."
+      },
+      "prepare": {
+        "title": "Effectiever voorbereiden",
+        "description": "Therapeuten bekijken eenvoudige inzichten vóór de sessies."
+      }
+    }
+  },
+  "benefits": {
+    "title": "Gebouwd om uw klinische werk te ondersteunen",
+    "subtitle": "Theralink helpt therapeuten:",
+    "items": [
+      "Verbeter de betrokkenheid van cliënten tussen sessies",
+      "Ondersteun emotieregulatie tussen sessies",
+      "Verkort de tijd voor het inhalen van sessies",
+      "Versterk de continuïteit van therapie",
+      "Ondersteun therapeutische vooruitgang buiten sessies"
+    ]
+  },
+  "trust": {
+    "title": "Ontworpen met klinische verantwoordelijkheid in gedachten",
+    "items": [
+      "Cliënten bepalen wat ze delen",
+      "Geen opnames van therapiesessies",
+      "Geen vervanging voor therapie",
+      "Privacygericht ontwerp",
+      "Ontwikkeling met oog voor AVG"
+    ]
+  },
+  "socialProof": {
+    "title": "Vroege feedback van therapeuten"
+  },
+  "finalCta": {
+    "title": "Maak therapie effectiever tussen sessies.",
+    "subtitle": "Theralink is gebouwd om therapeuten te helpen hun impact buiten de therapieruimte te vergroten.",
+    "button": "Begin met Theralink",
+    "secondary": "Ontdek therapeutische tools",
+    "trustLine": "Voor therapeuten die echte verandering ondersteunen."
+  },
+  "founder": {
+    "title": "Waarom ik Theralink heb gebouwd",
+    "text": "Ik heb Theralink gebouwd nadat ik zag hoeveel therapeutisch werk er buiten de therapieruimte plaatsvindt. Mijn doel is simpel: therapeuten helpen cliënten tussen sessies te ondersteunen zonder de werkdruk te verhogen.",
+    "attribution": "Sam Tife, Oprichter"
+  }
+}

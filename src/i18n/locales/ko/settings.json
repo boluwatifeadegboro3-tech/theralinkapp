@@ -1,0 +1,89 @@
+{
+  "title": "설정",
+  "save": "변경 사항 저장",
+  "saving": "저장 중...",
+  "saved": "변경 사항이 성공적으로 저장되었습니다.",
+  "profile": {
+    "title": "내 프로필",
+    "description": "계정 및 기본 설정을 관리합니다.",
+    "email": "이메일",
+    "nickname": "별명",
+    "nicknamePlaceholder": "어떻게 불러드릴까요?",
+    "memberSince": "{{date}}부터 회원",
+    "stats": {
+      "checkIns": "체크인",
+      "modules": "모듈",
+      "circles": "써클"
+    }
+  },
+  "subscription": {
+    "title": "구독",
+    "description": "Theralink 구독을 관리하세요."
+  },
+  "goals": {
+    "title": "목표 설정",
+    "description": "집중 영역 및 목표를 업데이트하세요."
+  },
+  "location": {
+    "title": "위치 및 시간대",
+    "country": "국가",
+    "timezone": "시간대"
+  },
+  "notifications": {
+    "title": "알림",
+    "description": "알림 수신 방법 및 시기를 관리합니다.",
+    "checkInReminder": "일일 체크인 알림",
+    "checkInTime": "알림 시간",
+    "circleReminders": "써클 세션 알림",
+    "weeklySummary": "주간 진행 요약",
+    "milestones": "성과 알림"
+  },
+  "appearance": {
+    "title": "외형",
+    "description": "THERALINK의 모양을 사용자 지정합니다.",
+    "theme": "테마",
+    "themeLight": "밝게",
+    "themeDark": "어둡게",
+    "themeSystem": "시스템",
+    "voice": "음성",
+    "voiceDescription": "소리 내어 읽어주는 콘텐츠의 음성을 선택합니다."
+  },
+  "language": {
+    "title": "언어",
+    "description": "선호하는 언어를 선택하세요.",
+    "current": "현재 언어",
+    "select": "언어 선택"
+  },
+  "circles": {
+    "title": "내 써클",
+    "description": "써클 멤버십을 관리합니다."
+  },
+  "privacy": {
+    "title": "개인 정보 및 데이터",
+    "description": "데이터 및 개인 정보 설정을 제어합니다."
+  },
+  "security": {
+    "title": "보안",
+    "description": "비밀번호 및 계정 보안",
+    "changePassword": "비밀번호 변경"
+  },
+  "moreFeatures": {
+    "title": "더 많은 기능",
+    "description": "추가 지원 옵션을 탐색합니다.",
+    "findTherapist": "치료사 찾기",
+    "enterprisePortal": "기업 포털"
+  },
+  "consoleAccess": {
+    "title": "콘솔 액세스",
+    "description": "이 플랫폼에서 전문적인 액세스 권한을 가지고 있습니다.",
+    "therapistPortal": "치료사 포털",
+    "moderatorConsole": "진행자 콘솔",
+    "adminConsole": "관리자 콘솔"
+  },
+  "dangerZone": {
+    "title": "위험 구역",
+    "description": "되돌릴 수 없는 계정 작업",
+    "deleteAccount": "계정 삭제",
+    "deleteWarning": "이 작업은 취소할 수 없습니다. 모든 데이터가 영구적으로 삭제됩니다."
+  }
+}

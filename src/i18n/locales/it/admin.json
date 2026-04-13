@@ -1,0 +1,86 @@
+{
+  "header": {
+    "title": "Console Admin",
+    "backToDashboard": "Dashboard"
+  },
+  "tabs": {
+    "users": "Utenti",
+    "circles": "Cerchie",
+    "tracks": "Percorsi",
+    "agendas": "Agende",
+    "riskFlags": "Segnalazioni di Rischio",
+    "moderators": "Moderatori",
+    "verifications": "Verifiche",
+    "analytics": "Analisi"
+  },
+  "stats": {
+    "totalUsers": "Utenti Totali",
+    "activeToday": "Attivi Oggi",
+    "premiumUsers": "Utenti Premium",
+    "openRiskFlags": "Segnalazioni di Rischio Aperte",
+    "pendingVerifications": "Verifiche in Sospeso"
+  },
+  "users": {
+    "title": "Gestione Utenti",
+    "search": "Cerca utenti...",
+    "filter": "Filtra per ruolo",
+    "allRoles": "Tutti i Ruoli",
+    "viewProfile": "Visualizza Profilo",
+    "editRole": "Modifica Ruolo",
+    "suspend": "Sospendi Utente",
+    "delete": "Elimina Utente",
+    "lastActive": "Ultimo Attivo",
+    "joined": "Iscritto il",
+    "role": "Ruolo"
+  },
+  "roles": {
+    "user": "Utente",
+    "therapist": "Terapista",
+    "moderator": "Moderatore",
+    "admin": "Amministratore",
+    "enterprise_admin": "Amministratore Aziendale"
+  },
+  "circles": {
+    "title": "Gestione Cerchie",
+    "create": "Crea Cerchia",
+    "edit": "Modifica Cerchia",
+    "delete": "Elimina Cerchia",
+    "assignModerator": "Assegna Moderatore",
+    "viewMembers": "Visualizza Membri"
+  },
+  "tracks": {
+    "title": "Gestione Percorsi",
+    "create": "Crea Percorso",
+    "edit": "Modifica Percorso",
+    "publish": "Pubblica",
+    "unpublish": "Non Pubblicare",
+    "modules": "Moduli"
+  },
+  "riskFlags": {
+    "title": "Gestione Segnalazioni di Rischio",
+    "open": "Aperto",
+    "resolved": "Risolto",
+    "review": "Revisiona",
+    "resolve": "Segna come Risolto",
+    "escalate": "Segnala",
+    "reason": "Motivo",
+    "createdAt": "Creato il"
+  },
+  "verifications": {
+    "title": "Verifiche Credenziali",
+    "pending": "In Attesa",
+    "approved": "Approvato",
+    "rejected": "Rifiutato",
+    "review": "Revisiona Credenziali",
+    "approve": "Approva",
+    "reject": "Rifiuta"
+  },
+  "analytics": {
+    "title": "Analisi Piattaforma",
+    "userGrowth": "Crescita Utenti",
+    "engagement": "Metriche di Coinvolgimento",
+    "circleAnalytics": "Analisi Cerchie",
+    "trackPopularity": "Popolarità Percorsi",
+    "funnelAnalysis": "Analisi Coda"
+  }
+}

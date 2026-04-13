@@ -1,0 +1,65 @@
+{
+  "header": {
+    "title": "운영 대시보드",
+    "backToDashboard": "대시보드"
+  },
+  "tabs": {
+    "flags": "위험 플래그",
+    "circles": "내 서클",
+    "strikes": "경고",
+    "logs": "로그"
+  },
+  "stats": {
+    "openFlags": "열린 플래그",
+    "assignedCircles": "할당된 서클",
+    "totalStrikes": "총 경고",
+    "resolvedToday": "오늘 해결됨"
+  },
+  "flags": {
+    "title": "위험 플래그 대기열",
+    "noFlags": "열린 플래그 없음",
+    "priority": "우선순위",
+    "high": "높음",
+    "medium": "중간",
+    "low": "낮음",
+    "review": "검토",
+    "resolve": "해결",
+    "escalate": "관리자에게 에스컬레이션",
+    "user": "사용자",
+    "reason": "사유",
+    "createdAt": "플래그 지정 시간"
+  },
+  "circles": {
+    "title": "할당된 서클",
+    "noCircles": "할당된 서클 없음",
+    "nextSession": "다음 세션",
+    "members": "회원",
+    "observe": "관찰",
+    "notes": "세션 노트"
+  },
+  "strikes": {
+    "title": "사용자 경고",
+    "issueStrike": "경고 발행",
+    "reason": "사유",
+    "violationType": "위반 유형",
+    "user": "사용자",
+    "issuedBy": "발행자",
+    "issuedAt": "발행 시간",
+    "noStrikes": "발행된 경고 없음"
+  },
+  "logs": {
+    "title": "운영 로그",
+    "noLogs": "로그 없음",
+    "action": "작업",
+    "moderator": "운영자",
+    "timestamp": "타임스탬프",
+    "details": "세부 정보"
+  },
+  "violations": {
+    "harassment": "괴롭힘",
+    "spam": "스팸",
+    "inappropriateContent": "부적절한 콘텐츠",
+    "privacyViolation": "개인 정보 침해",
+    "other": "기타"
+  }
+}

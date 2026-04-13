@@ -1,0 +1,86 @@
+{
+  "header": {
+    "title": "관리자 콘솔",
+    "backToDashboard": "대시보드"
+  },
+  "tabs": {
+    "users": "사용자",
+    "circles": "서클",
+    "tracks": "추적",
+    "agendas": "의제",
+    "riskFlags": "위험 플래그",
+    "moderators": "중재자",
+    "verifications": "인증",
+    "analytics": "분석"
+  },
+  "stats": {
+    "totalUsers": "총 사용자",
+    "activeToday": "오늘 활동 중",
+    "premiumUsers": "프리미엄 사용자",
+    "openRiskFlags": "열린 위험 플래그",
+    "pendingVerifications": "대기 중인 인증"
+  },
+  "users": {
+    "title": "사용자 관리",
+    "search": "사용자 검색...",
+    "filter": "역할별 필터",
+    "allRoles": "모든 역할",
+    "viewProfile": "프로필 보기",
+    "editRole": "역할 편집",
+    "suspend": "사용자 정지",
+    "delete": "사용자 삭제",
+    "lastActive": "마지막 활동",
+    "joined": "가입일",
+    "role": "역할"
+  },
+  "roles": {
+    "user": "사용자",
+    "therapist": "치료사",
+    "moderator": "중재자",
+    "admin": "관리자",
+    "enterprise_admin": "기업 관리자"
+  },
+  "circles": {
+    "title": "서클 관리",
+    "create": "서클 만들기",
+    "edit": "서클 편집",
+    "delete": "서클 삭제",
+    "assignModerator": "중재자 할당",
+    "viewMembers": "회원 보기"
+  },
+  "tracks": {
+    "title": "트랙 관리",
+    "create": "트랙 만들기",
+    "edit": "트랙 편집",
+    "publish": "게시",
+    "unpublish": "게시 취소",
+    "modules": "모듈"
+  },
+  "riskFlags": {
+    "title": "위험 플래그 관리",
+    "open": "열림",
+    "resolved": "해결됨",
+    "review": "검토",
+    "resolve": "해결됨으로 표시",
+    "escalate": "에스컬레이션",
+    "reason": "사유",
+    "createdAt": "생성일"
+  },
+  "verifications": {
+    "title": "자격 증명 확인",
+    "pending": "대기 중",
+    "approved": "승인됨",
+    "rejected": "거부됨",
+    "review": "자격 증명 검토",
+    "approve": "승인",
+    "reject": "거절"
+  },
+  "analytics": {
+    "title": "플랫폼 분석",
+    "userGrowth": "사용자 증가",
+    "engagement": "참여 지표",
+    "circleAnalytics": "서클 분석",
+    "trackPopularity": "트랙 인기",
+    "funnelAnalysis": "퍼널 분석"
+  }
+}

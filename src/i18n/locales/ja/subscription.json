@@ -1,0 +1,68 @@
+{
+  "plans": {
+    "free": "無料",
+    "premium": "プレミアム",
+    "premiumAnnual": "プレミアム年間プラン"
+  },
+  "features": {
+    "basicCheckins": "1日3回のセラチェックイン",
+    "basicGrounding": "コアグラウンディング＆呼吸ツール",
+    "breathPacing": "呼吸ペース調整エクササイズ",
+    "readOnlyContent": "メンタルヘルスリソースライブラリ",
+    "limitedSpiral": "1日1回のスパイラル介入",
+    "limitedCalmNow": "1日2回のカームナウセッション",
+    "unlimitedAI": "セラ無制限 — あなたのAIコンパニオンがあなたを記憶します",
+    "fullSpiral": "インスタントスパイラル介入 — いつでも、無制限",
+    "unlimitedCalmNow": "オンデマンドカームナウ — 1日の制限なし",
+    "personalizedRegulation": "パーソナルな感情調整 — あなたに合った方法に特化",
+    "contextAware": "あなたから学び、文脈を認識した応答",
+    "nightMode": "夜間のサポート — 最も困難な時も常にそばに",
+    "humanCoaching": "1対1の人間によるコーチングへのアクセス",
+    "prioritySupport": "優先サポート＆新機能への早期アクセス",
+    "fourMonthsFree": "4ヶ月無料 — 最もお得"
+  },
+  "upgrade": {
+    "title": "プレミアムにアップグレード",
+    "subtitle": "メンタルヘルスツールキットをフル活用",
+    "monthly": "月払い",
+    "yearly": "年払い",
+    "save": "{{percent}}%節約",
+    "perMonth": "/月",
+    "perYear": "/年",
+    "subscribe": "購読する",
+    "currentPlan": "現在のプラン",
+    "earlyBird": "早期割引価格"
+  },
+  "gate": {
+    "title": "プレミアム機能",
+    "description": "この機能を使用するにはプレミアムサブスクリプションが必要です",
+    "unlock": "プレミアムでロックを解除",
+    "learnMore": "さらに詳しく"
+  },
+  "limit": {
+    "title": "使用制限に達しました",
+    "aiMessages": "今日のセラチェックインは使い切りました",
+    "spiral": "今日のスパイラル介入の制限に達しました",
+    "calmNow": "今日のカームナウの制限に達しました",
+    "upgradePrompt": "無制限アクセスにアップグレードする"
+  },
+  "manage": {
+    "title": "サブスクリプションの管理",
+    "currentPlan": "現在のプラン",
+    "nextBilling": "次回の請求日",
+    "cancel": "サブスクリプションをキャンセル",
+    "resume": "サブスクリプションを再開",
+    "updatePayment": "支払い方法を更新"
+  },
+  "referral": {
+    "title": "友達を紹介する",
+    "description": "登録した友達ごとに{{days}}日無料",
+    "yourCode": "あなたの紹介コード",
+    "copy": "コードをコピー",
+    "copied": "コピーしました！",
+    "share": "共有",
+    "referrals": "あなたの紹介",
+    "pending": "保留中",
+    "converted": "変換済み"
+  }
+}

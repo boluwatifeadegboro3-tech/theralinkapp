@@ -1,0 +1,45 @@
+{
+  "header": {
+    "title": "Thera와 대화하기",
+    "backToDashboard": "대시보드"
+  },
+  "chat": {
+    "placeholder": "Thera에게 메시지 보내기...",
+    "limitReachedPlaceholder": "일일 한도에 도달했습니다 - 계속하려면 업그레이드하세요",
+    "send": "보내기",
+    "typing": "Thera가 입력 중...",
+    "newConversation": "새 대화",
+    "conversations": "대화",
+    "noConversations": "아직 대화가 없습니다",
+    "startChat": "대화 시작",
+    "welcomeTitle": "어떻게 도와드릴까요?"
+  },
+  "messages": {
+    "welcome": "안녕하세요! 저는 Thera입니다. 당신을 위해 여기 있습니다. 오늘 기분은 어떠세요?",
+    "error": "죄송합니다. 문제가 발생했습니다. 다시 시도해 주세요.",
+    "limit": "일일 메시지 한도에 도달했습니다.",
+    "limitReached": "일일 한도 도달",
+    "upgradePrompt": "저와 무제한 대화를 하려면 프리미엄으로 업그레이드하세요."
+  },
+  "suggestions": {
+    "title": "추천 주제",
+    "anxiety": "다가오는 상황 때문에 불안해요",
+    "moodPatterns": "내 기분 패턴을 이해하도록 도와주세요",
+    "groundingTechniques": "어떤 안정화 기법이 있나요?",
+    "stressManagement": "스트레스를 더 잘 관리하려면 어떻게 해야 하나요?",
+    "stress": "업무 때문에 스트레스를 받고 있어요",
+    "sleep": "잠을 잘 못 자요",
+    "mood": "기분이 좋지 않아요",
+    "relationships": "인간관계에 문제가 있어요"
+  },
+  "disclaimer": {
+    "title": "AI 지원 면책 조항",
+    "text": "Thera는 지원적인 대화를 제공하지만 전문적인 정신 건강 관리의 대체품이 아닙니다. 위기에 처한 경우 정신 건강 전문가 또는 응급 서비스에 연락하십시오."
+  },
+  "feedback": {
+    "helpful": "도움이 되셨나요?",
+    "yes": "예",
+    "no": "아니요",
+    "thankYou": "피드백 감사합니다"
+  }
+}

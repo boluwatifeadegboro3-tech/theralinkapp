@@ -1,0 +1,80 @@
+{
+  "header": {
+    "title": "今すぐ助けを求める",
+    "backToDashboard": "ダッシュボード"
+  },
+  "emergency": {
+    "title": "緊急サービス",
+    "description": "生命を脅かす状況で即座に助けが必要な場合は、地域の緊急電話番号に電話してください。",
+    "call": "電話",
+    "police": "警察",
+    "ambulance": "救急車",
+    "fire": "消防",
+    "crisis": "危機ライン",
+    "international": "国際",
+    "usCanada": "米国およびカナダ",
+    "uk": "英国",
+    "australia": "オーストラリア",
+    "worksInEU": "EUおよびその他多くの国で機能",
+    "policeFireMedical": "警察、消防、医療",
+    "emergencyServices": "緊急サービス",
+    "tapToCall": "電話をかけるには番号をタップしてください。どれを使えばよいかわからない場合は、112を試してください（多くの国で機能します）。"
+  },
+  "crisis": {
+    "title": "危機サポート",
+    "subtitle": "差し迫った危険がある場合は、緊急サービスに電話してください",
+    "hotlines": "危機ホットライン",
+    "text": "テキストサポート",
+    "chat": "オンラインチャット",
+    "emergencyNotice": "危険を感じたり、自傷行為を考えていたり、他人を傷つける可能性がある場合は、直ちに地域の緊急電話番号に連絡してください。THERALINKは緊急サービスを提供することはできません。"
+  },
+  "grounding": {
+    "title": "グラウンディングテクニック",
+    "subtitle": "今すぐ神経系を落ち着かせるのに役立つこれらの簡単なテクニックを試してください。",
+    "tip1": "ゆっくり呼吸する：4秒吸って、6秒吐く（5回繰り返す）。",
+    "tip2": "見えているものを5つ、感じているものを4つ、聞こえているものを3つ言う。",
+    "tip3": "可能であれば、より安全で明るい場所に移動する。",
+    "breathing": "ボックス呼吸法",
+    "breathingDesc": "4秒吸って、4秒止めて、4秒吐いて、4秒止める",
+    "fiveSenses": "5-4-3-2-1テクニック",
+    "fiveSensesDesc": "見えているものを5つ、聞こえているものを4つ、感じているものを3つ、匂いを2つ、味を1つ意識する",
+    "coldWater": "冷水",
+    "coldWaterDesc": "顔に冷水をかけたり、氷を保持したりする"
+  },
+  "resources": {
+    "title": "役立つリソース",
+    "articles": "記事",
+    "videos": "動画",
+    "apps": "おすすめアプリ",
+    "inCountry": "{{country}}の資料",
+    "globalResources": "グローバルリソース",
+    "byCountry": "国別のリソース",
+    "visitWebsite": "ウェブサイトを見る",
+    "varyByCountry": "緊急サービスは国によって異なります。",
+    "noResourcesNotice": "差し迫った危険がある場合は、地域の緊急電話番号に連絡してください。{{country}}の特定の危機リソースはまだ掲載されていません。",
+    "howToFind": "地域の助けを見つける方法：",
+    "searchTip": "「[あなたの国] 危機ホットライン」または「メンタルヘルスヘルプライン」を検索",
+    "hospitalTip": "緊急の精神保健サポートについては、地域の病院または医療サービスに連絡してください",
+    "generalEmergencyTip": "多くの国では、一般的な緊急サービス（例：911、999、112）が役立ちます",
+    "findHelpline": "ヘルプラインを探す (findahelpline.com)"
+  },
+  "calm": {
+    "title": "今すぐ落ち着く",
+    "subtitle": "緊急時の規制ツール",
+    "startExercise": "エクササイズ開始",
+    "breathe": "一緒に呼吸しましょう",
+    "youAreSafe": "あなたは安全です"
+  },
+  "professional": {
+    "title": "専門家の助け",
+    "findTherapist": "セラピストを探す",
+    "talkToSomeone": "誰かに話す",
+    "scheduleSession": "セッションを予約する"
+  },
+  "safety": {
+    "title": "安全計画",
+    "warningSigns": "警告サイン",
+    "copingStrategies": "対処戦略",
+    "supportContacts": "サポート連絡先"
+  }
+}

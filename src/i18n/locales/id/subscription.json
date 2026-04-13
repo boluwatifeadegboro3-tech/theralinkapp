@@ -1,0 +1,68 @@
+{
+  "plans": {
+    "free": "Gratis",
+    "premium": "Premium",
+    "premiumAnnual": "Premium Tahunan"
+  },
+  "features": {
+    "basicCheckins": "3 check-in Thera per hari",
+    "basicGrounding": "Alat grounding & pernapasan inti",
+    "breathPacing": "Latihan mengatur napas",
+    "readOnlyContent": "Perpustakaan sumber daya kesehatan mental",
+    "limitedSpiral": "1 Interupsi Spiral per hari",
+    "limitedCalmNow": "2 sesi Calm-Now per hari",
+    "unlimitedAI": "Thera tanpa batas — pendamping AI Anda mengingat Anda",
+    "fullSpiral": "Interupsi Spiral instan — kapan saja, tanpa batas",
+    "unlimitedCalmNow": "Calm-Now sesuai permintaan — tanpa batas harian",
+    "personalizedRegulation": "Regulasi yang dipersonalisasi — disesuaikan dengan apa yang cocok untuk Anda",
+    "contextAware": "Respons sadar konteks yang belajar dari Anda",
+    "nightMode": "Dukungan malam hari — selalu ada saat paling sulit",
+    "humanCoaching": "Akses coaching 1 lawan 1 dengan manusia",
+    "prioritySupport": "Dukungan prioritas & akses awal ke fitur baru",
+    "fourMonthsFree": "Gratis 4 bulan — nilai terbaik"
+  },
+  "upgrade": {
+    "title": "Tingkatkan ke Premium",
+    "subtitle": "Buka seluruh perangkat kesehatan mental Anda",
+    "monthly": "Bulanan",
+    "yearly": "Tahunan",
+    "save": "Hemat {{percent}}%",
+    "perMonth": "/bulan",
+    "perYear": "/tahun",
+    "subscribe": "Berlangganan",
+    "currentPlan": "Paket Saat Ini",
+    "earlyBird": "Harga early bird"
+  },
+  "gate": {
+    "title": "Fitur Premium",
+    "description": "Fitur ini memerlukan langganan Premium",
+    "unlock": "Buka dengan Premium",
+    "learnMore": "Pelajari Lebih Lanjut"
+  },
+  "limit": {
+    "title": "Batas Penggunaan Tercapai",
+    "aiMessages": "Anda telah menggunakan check-in Thera Anda untuk hari ini",
+    "spiral": "Anda telah mencapai batas Interupsi Spiral harian Anda",
+    "calmNow": "Anda telah mencapai batas Calm-Now harian Anda",
+    "upgradePrompt": "Tingkatkan untuk akses tanpa batas"
+  },
+  "manage": {
+    "title": "Kelola Langganan",
+    "currentPlan": "Paket Saat Ini",
+    "nextBilling": "Tanggal Penagihan Berikutnya",
+    "cancel": "Batalkan Langganan",
+    "resume": "Lanjutkan Langganan",
+    "updatePayment": "Perbarui Metode Pembayaran"
+  },
+  "referral": {
+    "title": "Rujuk Teman",
+    "description": "Dapatkan {{days}} hari gratis untuk setiap teman yang mendaftar",
+    "yourCode": "Kode Rujukan Anda",
+    "copy": "Salin Kode",
+    "copied": "Tersalin!",
+    "share": "Bagikan",
+    "referrals": "Rujukan Anda",
+    "pending": "Tertunda",
+    "converted": "Dikonversi"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "title": "임상 평가",
+  "subtitle": "근거 기반 정신 건강 검진",
+  "backToDashboard": "대시보드",
+  "types": {
+    "phq9": "PHQ-9 우울증",
+    "gad7": "GAD-7 불안",
+    "burnout": "번아웃 평가"
+  },
+  "start": "평가 시작",
+  "continue": "평가 계속",
+  "retake": "평가 재시행",
+  "lastTaken": "마지막 시행일: {{date}}",
+  "questions": {
+    "instructions": "지난 2주 동안 다음으로 인해 얼마나 자주 괴로우셨습니까?",
+    "previous": "이전",
+    "next": "다음",
+    "submit": "제출",
+    "questionOf": "{{total}}개 질문 중 {{current}}번째 질문"
+  },
+  "options": {
+    "notAtAll": "전혀 아님",
+    "severalDays": "며칠",
+    "moreThanHalf": "대부분의 날",
+    "nearlyEveryDay": "거의 매일"
+  },
+  "results": {
+    "title": "내 결과",
+    "score": "점수",
+    "severity": "심각도",
+    "minimal": "최소",
+    "mild": "경미",
+    "moderate": "보통",
+    "moderatelySevere": "상당히 심함",
+    "severe": "심함",
+    "recommendations": "권장 사항",
+    "history": "평가 기록",
+    "trends": "시간 경과에 따른 추세",
+    "improvement": "개선",
+    "decline": "악화",
+    "noChange": "변화 없음"
+  },
+  "reminder": {
+    "title": "평가 알림",
+    "message": "지난 평가 이후 {{days}}일이 지났습니다",
+    "takeNow": "지금 시작",
+    "later": "나중에 알림",
+    "disable": "알림 비활성화"
+  },
+  "disclaimer": {
+    "title": "중요 공지",
+    "text": "이 평가는 선별 검사 목적으로만 사용되며 의학적 진단으로 간주되지 않습니다. 정확한 평가를 위해 의료 전문가와 상담하십시오."
+  }
+}

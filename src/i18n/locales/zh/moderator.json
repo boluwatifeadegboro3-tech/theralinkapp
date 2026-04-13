@@ -1,0 +1,65 @@
+{
+  "header": {
+    "title": "审核仪表板",
+    "backToDashboard": "仪表板"
+  },
+  "tabs": {
+    "flags": "风险标记",
+    "circles": "我的圈子",
+    "strikes": "警告",
+    "logs": "日志"
+  },
+  "stats": {
+    "openFlags": "未处理标记",
+    "assignedCircles": "已分配圈子",
+    "totalStrikes": "总警告数",
+    "resolvedToday": "今日已解决"
+  },
+  "flags": {
+    "title": "风险标记队列",
+    "noFlags": "没有未处理的标记",
+    "priority": "优先级",
+    "high": "高",
+    "medium": "中",
+    "low": "低",
+    "review": "审查",
+    "resolve": "解决",
+    "escalate": "上报给管理员",
+    "user": "用户",
+    "reason": "原因",
+    "createdAt": "标记时间"
+  },
+  "circles": {
+    "title": "已分配圈子",
+    "noCircles": "没有已分配的圈子",
+    "nextSession": "下一次会话",
+    "members": "成员",
+    "observe": "观察",
+    "notes": "会话备注"
+  },
+  "strikes": {
+    "title": "用户警告",
+    "issueStrike": "发出警告",
+    "reason": "原因",
+    "violationType": "违规类型",
+    "user": "用户",
+    "issuedBy": "发出人",
+    "issuedAt": "发出时间",
+    "noStrikes": "没有发出警告"
+  },
+  "logs": {
+    "title": "审核日志",
+    "noLogs": "没有日志",
+    "action": "操作",
+    "moderator": "审核员",
+    "timestamp": "时间戳",
+    "details": "详情"
+  },
+  "violations": {
+    "harassment": "骚扰",
+    "spam": "垃圾邮件",
+    "inappropriateContent": "不当内容",
+    "privacyViolation": "隐私侵犯",
+    "other": "其他"
+  }
+}

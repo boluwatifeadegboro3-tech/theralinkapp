@@ -1,0 +1,80 @@
+{
+  "header": {
+    "title": "지금 도움받기",
+    "backToDashboard": "대시보드"
+  },
+  "emergency": {
+    "title": "응급 서비스",
+    "description": "생명을 위협하는 상황에서 즉각적인 도움을 받으려면 지역 응급 번호로 전화하십시오.",
+    "call": "전화",
+    "police": "경찰",
+    "ambulance": "구급차",
+    "fire": "소방",
+    "crisis": "위기 상담 전화",
+    "international": "국제",
+    "usCanada": "미국 및 캐나다",
+    "uk": "영국",
+    "australia": "호주",
+    "worksInEU": "EU를 비롯한 여러 국가에서 작동",
+    "policeFireMedical": "경찰, 소방, 의료",
+    "emergencyServices": "응급 서비스",
+    "tapToCall": "전화하려면 번호를 탭하세요. 어떤 번호를 사용해야 할지 확실하지 않다면 112를 시도해 보세요(많은 국가에서 작동)."
+  },
+  "crisis": {
+    "title": "위기 지원",
+    "subtitle": "즉각적인 위험에 처한 경우 응급 서비스에 전화하세요",
+    "hotlines": "위기 상담 전화",
+    "text": "문자 지원",
+    "chat": "온라인 채팅",
+    "emergencyNotice": "안전하지 않다고 느끼거나, 자해를 생각하고 있거나, 다른 사람을 해칠 수도 있다고 생각한다면 즉시 지역 응급 번호로 연락하세요. THERALINK는 응급 서비스를 제공할 수 없습니다."
+  },
+  "grounding": {
+    "title": "진정 기법",
+    "subtitle": "지금 바로 신경계를 진정시키는 데 도움이 되는 간단한 기법을 시도해 보세요.",
+    "tip1": "천천히 숨쉬기: 4초 흡입, 6초 내쉬기 (5회 반복).",
+    "tip2": "보이는 것 5가지, 느껴지는 것 4가지, 들리는 것 3가지 말하기.",
+    "tip3": "가능하다면 더 안전하고 밝은 곳으로 이동하기.",
+    "breathing": "상자 호흡법",
+    "breathingDesc": "4초 들이쉬고, 4초 참기, 4초 내쉬고, 4초 참기",
+    "fiveSenses": "5-4-3-2-1 기법",
+    "fiveSensesDesc": "보이는 것 5가지, 들리는 것 4가지, 느껴지는 것 3가지, 냄새 맡는 것 2가지, 맛보는 것 1가지 알아채기",
+    "coldWater": "찬물",
+    "coldWaterDesc": "얼굴에 찬물을 튀기거나 얼음 잡기"
+  },
+  "resources": {
+    "title": "유용한 자료",
+    "articles": "기사",
+    "videos": "동영상",
+    "apps": "추천 앱",
+    "inCountry": "{{country}}의 자료",
+    "globalResources": "글로벌 자료",
+    "byCountry": "국가별 자료",
+    "visitWebsite": "웹사이트 방문",
+    "varyByCountry": "응급 서비스는 국가마다 다릅니다.",
+    "noResourcesNotice": "즉각적인 위험에 처한 경우 지역 응급 번호로 연락하십시오. 아직 {{country}}에 대한 특정 위기 자료는 등록되어 있지 않습니다.",
+    "howToFind": "지역 도움말 찾기 방법:",
+    "searchTip": "\"[귀하의 국가] 위기 상담 전화\" 또는 \"정신 건강 상담 전화\" 검색",
+    "hospitalTip": "긴급 정신 건강 지원을 위해 지역 병원 또는 건강 서비스에 문의하십시오.",
+    "generalEmergencyTip": "많은 국가에서 일반 응급 서비스(예: 911, 999 또는 112)가 도움이 될 수 있습니다.",
+    "findHelpline": "상담 전화 찾기 (findahelpline.com)"
+  },
+  "calm": {
+    "title": "지금 진정하기",
+    "subtitle": "응급 조절 도구",
+    "startExercise": "운동 시작",
+    "breathe": "나와 함께 숨쉬세요",
+    "youAreSafe": "당신은 안전합니다"
+  },
+  "professional": {
+    "title": "전문가의 도움",
+    "findTherapist": "치료사 찾기",
+    "talkToSomeone": "누군가와 이야기하기",
+    "scheduleSession": "세션 예약하기"
+  },
+  "safety": {
+    "title": "안전 계획",
+    "warningSigns": "경고 신호",
+    "copingStrategies": "대처 전략",
+    "supportContacts": "지원 연락처"
+  }
+}

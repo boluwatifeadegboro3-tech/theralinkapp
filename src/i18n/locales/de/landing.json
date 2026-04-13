@@ -1,0 +1,92 @@
+{
+  "hero": {
+    "tagline": "THERALINK",
+    "headline": "Das Betriebssystem für moderne psychische Gesundheitsversorgung",
+    "subheadline": "Reduzieren Sie administrativen Aufwand, verwalten Sie Ihren Klientenstamm, unterstützen Sie Klienten zwischen den Sitzungen und erweitern Sie Ihre Praxis – alles auf einer Plattform.",
+    "cta": "Beginnen Sie mit der Nutzung von Theralink",
+    "loginCta": "Anmelden",
+    "trustLine": "Gebaut mit Feedback von Therapeuten."
+  },
+  "problem": {
+    "title": "Therapie endet nicht mit dem Ende der Sitzung.",
+    "subtitle": "Die meisten therapeutischen Herausforderungen treten zwischen den Sitzungen auf:",
+    "painPoints": {
+      "regulation": "Klienten haben Schwierigkeiten mit der emotionalen Regulation",
+      "insights": "Wichtige Erkenntnisse werden zwischen den Sitzungen vergessen",
+      "homework": "Hausaufgaben werden nicht immer erledigt",
+      "context": "Sitzungen beginnen ohne Kontext",
+      "visibility": "Therapeuten fehlt die Einsicht zwischen den Terminen"
+    },
+    "closing": "Theralink hilft, diese Lücke zu schließen."
+  },
+  "solution": {
+    "title": "Entwickelt, um echte therapeutische Arbeit zu unterstützen",
+    "blocks": {
+      "emotional": {
+        "title": "Unterstützung der emotionalen Regulation",
+        "description": "Klienten greifen auf strukturierte Werkzeuge zu, die ihnen helfen, schwierige Momente zwischen den Sitzungen zu bewältigen."
+      },
+      "insights": {
+        "title": "Einblickswerkzeuge für Therapeuten",
+        "description": "Therapeuten können Engagementmuster und Reflexionen sehen, um den Fortschritt besser zu verstehen."
+      },
+      "sessions": {
+        "title": "Besser vorbereitete Sitzungen",
+        "description": "Klienten kommen bewusster und engagierter an, was tiefere therapeutische Arbeit ermöglicht."
+      }
+    }
+  },
+  "howItWorks": {
+    "title": "So nutzen Therapeuten Theralink",
+    "steps": {
+      "invite": {
+        "title": "Klienten einladen",
+        "description": "Therapeuten wählen geeignete Klienten aus, die von der Unterstützung zwischen den Sitzungen profitieren könnten."
+      },
+      "engage": {
+        "title": "Klienten engagieren sich zwischen den Sitzungen",
+        "description": "Klienten nutzen Werkzeuge zur emotionalen Regulation und geführte Reflexionen."
+      },
+      "prepare": {
+        "title": "Effektiver vorbereiten",
+        "description": "Therapeuten überprüfen vor den Sitzungen einfache Einblicke."
+      }
+    }
+  },
+  "benefits": {
+    "title": "Entwickelt, um Ihre klinische Arbeit zu unterstützen",
+    "subtitle": "Theralink hilft Therapeuten:",
+    "items": [
+      "Das Engagement der Klienten zwischen den Sitzungen verbessern",
+      "Die emotionale Regulation zwischen den Sitzungen unterstützen",
+      "Die Nachbesprechungszeit reduzieren",
+      "Die Kontinuität der Therapie stärken",
+      "Den therapeutischen Fortschritt außerhalb der Sitzungen unterstützen"
+    ]
+  },
+  "trust": {
+    "title": "Entwickelt unter Berücksichtigung der klinischen Verantwortung",
+    "items": [
+      "Klienten kontrollieren, was sie teilen",
+      "Keine Aufzeichnungen von Therapiesitzungen",
+      "Kein Ersatz für Therapie",
+      "Datenschutzorientiertes Design",
+      "DSGVO-bewusste Entwicklung"
+    ]
+  },
+  "socialProof": {
+    "title": "Frühes Feedback von Therapeuten"
+  },
+  "finalCta": {
+    "title": "Machen Sie die Therapie zwischen den Sitzungen effektiver.",
+    "subtitle": "Theralink wurde entwickelt, um Therapeuten zu helfen, ihre Wirkung über den Therapieraum hinaus zu erweitern.",
+    "button": "Beginnen Sie mit Theralink",
+    "secondary": "Therapeutenwerkzeuge erkunden",
+    "trustLine": "Für Therapeuten, die echte Veränderungen unterstützen."
+  },
+  "founder": {
+    "title": "Warum ich Theralink gebaut habe",
+    "text": "Ich habe Theralink gebaut, nachdem ich gesehen habe, wie viel therapeutische Arbeit außerhalb des Therapieraums stattfindet. Mein Ziel ist einfach: Therapeuten zu helfen, Klienten zwischen den Sitzungen zu unterstützen, ohne die Arbeitsbelastung zu erhöhen.",
+    "attribution": "Sam Tife, Gründer"
+  }
+}

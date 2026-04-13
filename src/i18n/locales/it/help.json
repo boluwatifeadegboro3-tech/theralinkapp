@@ -1,0 +1,80 @@
+{
+  "header": {
+    "title": "Ottieni Aiuto Ora",
+    "backToDashboard": "Dashboard"
+  },
+  "emergency": {
+    "title": "Servizi di Emergenza",
+    "description": "Chiama il tuo numero di emergenza locale per un aiuto immediato in situazioni potenzialmente letali.",
+    "call": "Chiama",
+    "police": "Polizia",
+    "ambulance": "Ambulanza",
+    "fire": "Vigili del Fuoco",
+    "crisis": "Linea di Crisi",
+    "international": "Internazionale",
+    "usCanada": "Stati Uniti e Canada",
+    "uk": "Regno Unito",
+    "australia": "Australia",
+    "worksInEU": "Funziona nell'UE, in molti altri paesi",
+    "policeFireMedical": "Polizia, Vigili del Fuoco, Medico",
+    "emergencyServices": "Servizi di emergenza",
+    "tapToCall": "Tocca un numero per chiamare. Se non sei sicuro quale usare, prova il 112 (funziona in molti paesi)."
+  },
+  "crisis": {
+    "title": "Supporto Crisi",
+    "subtitle": "Se sei in pericolo immediato, chiama i servizi di emergenza",
+    "hotlines": "Linee di Crisi",
+    "text": "Supporto Testuale",
+    "chat": "Chat Online",
+    "emergencyNotice": "Se ti senti insicuro, stai pensando all'autolesionismo o potresti fare del male a qualcun altro, contatta immediatamente il tuo numero di emergenza locale. THERALINK non può fornire servizi di emergenza."
+  },
+  "grounding": {
+    "title": "Tecniche di Grounding",
+    "subtitle": "Prova queste semplici tecniche per aiutare a calmare il tuo sistema nervoso in questo momento.",
+    "tip1": "Respira lentamente: inspira 4 secondi, espira 6 secondi (ripeti 5 volte).",
+    "tip2": "Nomi 5 cose che vedi, 4 che senti, 3 che ascolti.",
+    "tip3": "Spostati in un posto più sicuro e luminoso, se possibile.",
+    "breathing": "Respirazione Quadrata",
+    "breathingDesc": "Inspira 4s, trattieni 4s, espira 4s, trattieni 4s",
+    "fiveSenses": "Tecnica 5-4-3-2-1",
+    "fiveSensesDesc": "Nota 5 cose che vedi, 4 che senti, 3 che tocchi, 2 che annusi, 1 che assaggi",
+    "coldWater": "Acqua Fredda",
+    "coldWaterDesc": "Sciacquati il viso con acqua fredda o tieni del ghiaccio"
+  },
+  "resources": {
+    "title": "Risorse Utili",
+    "articles": "Articoli",
+    "videos": "Video",
+    "apps": "App Consigliate",
+    "inCountry": "Risorse in {{country}}",
+    "globalResources": "Risorse Globali",
+    "byCountry": "Risorse per Paese",
+    "visitWebsite": "Visita il Sito Web",
+    "varyByCountry": "I servizi di emergenza variano a seconda del paese.",
+    "noResourcesNotice": "Se sei in pericolo immediato, contatta il tuo numero di emergenza locale. Non abbiamo ancora risorse specifiche per la crisi per {{country}} elencate.",
+    "howToFind": "Come trovare aiuto locale:",
+    "searchTip": "Cerca \"[tuo paese] linea di crisi\" o \"linea di ascolto per la salute mentale\"",
+    "hospitalTip": "Contatta ospedali locali o servizi sanitari per supporto di emergenza per la salute mentale",
+    "generalEmergencyTip": "In molti paesi, i servizi di emergenza generali (come 911, 999 o 112) possono aiutare",
+    "findHelpline": "Trova una Helpline (findahelpline.com)"
+  },
+  "calm": {
+    "title": "Calmati Ora",
+    "subtitle": "Strumenti di regolazione d'emergenza",
+    "startExercise": "Inizia Esercizio",
+    "breathe": "Respira con me",
+    "youAreSafe": "Sei al sicuro"
+  },
+  "professional": {
+    "title": "Aiuto Professionale",
+    "findTherapist": "Trova un Terapeuta",
+    "talkToSomeone": "Parla con Qualcuno",
+    "scheduleSession": "Pianifica una Sessione"
+  },
+  "safety": {
+    "title": "Pianificazione della Sicurezza",
+    "warningSigns": "Segnali di Avvertimento",
+    "copingStrategies": "Strategie di Coping",
+    "supportContacts": "Contatti di Supporto"
+  }
+}

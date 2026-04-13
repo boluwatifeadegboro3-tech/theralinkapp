@@ -1,0 +1,45 @@
+{
+  "header": {
+    "title": "与Thera聊天",
+    "backToDashboard": "仪表盘"
+  },
+  "chat": {
+    "placeholder": "给Thera发消息...",
+    "limitReachedPlaceholder": "已达到每日上限 - 升级以继续",
+    "send": "发送",
+    "typing": "Thera正在输入...",
+    "newConversation": "新对话",
+    "conversations": "对话",
+    "noConversations": "暂无对话",
+    "startChat": "开始对话",
+    "welcomeTitle": "我今天能帮您什么？"
+  },
+  "messages": {
+    "welcome": "嘿！我是Thera，我在这里为您服务。您今天感觉如何？",
+    "error": "抱歉，出现了一些问题。请再试一次。",
+    "limit": "您已达到每日消息限制。",
+    "limitReached": "已达到每日上限",
+    "upgradePrompt": "升级到高级版，即可与我进行无限对话。"
+  },
+  "suggestions": {
+    "title": "建议的主题",
+    "anxiety": "我对即将到来的情况感到焦虑",
+    "moodPatterns": "帮我了解我的情绪模式",
+    "groundingTechniques": "有哪些接地气的方法？",
+    "stressManagement": "我如何更好地管理压力？",
+    "stress": "我为工作感到压力",
+    "sleep": "我睡不好",
+    "mood": "我的情绪一直很低落",
+    "relationships": "我遇到了人际关系问题"
+  },
+  "disclaimer": {
+    "title": "AI支持免责声明",
+    "text": "Thera提供支持性对话，但不能替代专业的心理健康护理。如果您遇到危机，请联系心理健康专业人士或紧急服务机构。"
+  },
+  "feedback": {
+    "helpful": "这有帮助吗？",
+    "yes": "是",
+    "no": "否",
+    "thankYou": "感谢您的反馈"
+  }
+}

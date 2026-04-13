@@ -1,0 +1,68 @@
+{
+  "plans": {
+    "free": "免费",
+    "premium": "高级版",
+    "premiumAnnual": "高级年度版"
+  },
+  "features": {
+    "basicCheckins": "每日3次Thera签到",
+    "basicGrounding": "核心基础和呼吸工具",
+    "breathPacing": "呼吸节奏练习",
+    "readOnlyContent": "心理健康资源库",
+    "limitedSpiral": "每日1次螺旋中断",
+    "limitedCalmNow": "每日2次Calm-Now会话",
+    "unlimitedAI": "无限次Thera — 您的AI伴侣会记住您",
+    "fullSpiral": "即时螺旋中断 — 随时随地，无限制",
+    "unlimitedCalmNow": "按需Calm-Now — 无每日限制",
+    "personalizedRegulation": "个性化调节 — 量身定制，对您有效",
+    "contextAware": "根据您的学习提供情境感知响应",
+    "nightMode": "夜间支持 — 在最困难的时候始终陪伴您",
+    "humanCoaching": "1对1人工指导访问",
+    "prioritySupport": "优先支持及新功能抢先体验",
+    "fourMonthsFree": "免费4个月 — 最超值"
+  },
+  "upgrade": {
+    "title": "升级至高级版",
+    "subtitle": "解锁您的完整心理健康工具包",
+    "monthly": "每月",
+    "yearly": "每年",
+    "save": "节省{{percent}}%",
+    "perMonth": "/月",
+    "perYear": "/年",
+    "subscribe": "订阅",
+    "currentPlan": "当前计划",
+    "earlyBird": "早鸟价"
+  },
+  "gate": {
+    "title": "高级功能",
+    "description": "此功能需要高级订阅",
+    "unlock": "使用高级版解锁",
+    "learnMore": "了解更多"
+  },
+  "limit": {
+    "title": "已达使用上限",
+    "aiMessages": "您已用完今日的Thera签到次数",
+    "spiral": "您已达到每日螺旋中断次数限制",
+    "calmNow": "您已达到每日Calm-Now次数限制",
+    "upgradePrompt": "升级以获得无限访问权限"
+  },
+  "manage": {
+    "title": "管理订阅",
+    "currentPlan": "当前计划",
+    "nextBilling": "下个账单日期",
+    "cancel": "取消订阅",
+    "resume": "恢复订阅",
+    "updatePayment": "更新付款方式"
+  },
+  "referral": {
+    "title": "推荐好友",
+    "description": "每成功推荐一位好友注册，您将获得{{days}}天免费使用时长",
+    "yourCode": "您的推荐码",
+    "copy": "复制代码",
+    "copied": "已复制！",
+    "share": "分享",
+    "referrals": "您的推荐",
+    "pending": "待处理",
+    "converted": "已转换"
+  }
+}

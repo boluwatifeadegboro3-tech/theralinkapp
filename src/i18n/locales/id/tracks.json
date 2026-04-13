@@ -1,0 +1,67 @@
+{
+  "header": {
+    "title": "Lagu Terpandu",
+    "backToDashboard": "Dasbor"
+  },
+  "list": {
+    "recommended": "Direkomendasikan untuk Anda",
+    "allTracks": "Semua Lagu",
+    "progress": "{{percent}}% selesai",
+    "modules": "{{count}} modul",
+    "estimatedTime": "{{minutes}} mnt"
+  },
+  "module": {
+    "complete": "Selesaikan Modul",
+    "markComplete": "Tandai Selesai",
+    "next": "Modul Berikutnya",
+    "previous": "Sebelumnya",
+    "practice": "Berlatih Sekarang",
+    "exercise": "Latihan",
+    "content": "Konten",
+    "bookmark": "Tandai",
+    "bookmarked": "Ditandai",
+    "silentMode": "Mode Hening",
+    "lowEnergy": "Pilihan Energi Rendah",
+    "minimumAction": "Tindakan Minimum yang Layak"
+  },
+  "premium": {
+    "locked": "Konten Premium",
+    "upgrade": "Tingkatkan untuk Mengakses",
+    "unlockAll": "Buka Semua Lagu"
+  },
+  "completion": {
+    "congratulations": "Selamat!",
+    "trackComplete": "Anda telah menyelesaikan lagu ini",
+    "nextSteps": "Langkah Selanjutnya?",
+    "exploreMore": "Jelajahi Lagu Lain",
+    "returnToDashboard": "Kembali ke Dasbor"
+  },
+  "intro": {
+    "startTrack": "Mulai Lagu",
+    "continueTrack": "Lanjutkan Lagu",
+    "about": "Tentang Lagu Ini",
+    "whatYouWillLearn": "Apa yang Akan Anda Pelajari",
+    "duration": "Durasi",
+    "difficulty": "Tingkat Kesulitan"
+  },
+  "feedback": {
+    "howWasIt": "Bagaimana modul ini?",
+    "helpful": "Membantu",
+    "notHelpful": "Tidak Membantu",
+    "neutral": "Netral",
+    "thankYou": "Terima kasih atas umpan balik Anda!"
+  },
+  "pacing": {
+    "adaptive": "Penyesuaian Tempo Adaptif",
+    "adjustedForYou": "Disesuaikan berdasarkan tingkat energi Anda",
+    "currentCapacity": "Kapasitas Saat Ini"
+  },
+  "names": {
+    "managing-anxiety": "Mengelola Kecemasan",
+    "overcoming-depression": "Mengatasi Depresi",
+    "building-self-worth": "Membangun Harga Diri",
+    "healing-relationships": "Menyembuhkan Hubungan",
+    "beating-burnout": "Mengatasi Kelelahan",
+    "stopping-overthinking": "Menghentikan Pikiran Berlebih"
+  }
+}

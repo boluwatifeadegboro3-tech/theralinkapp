@@ -1,0 +1,92 @@
+{
+  "hero": {
+    "tagline": "THERALINK",
+    "headline": "O sistema operacional para a saúde mental moderna",
+    "subheadline": "Reduza a administração, gerencie sua carga de pacientes, apoie clientes entre as sessões e faça sua clínica crescer — tudo em uma única plataforma.",
+    "cta": "Comece a usar Theralink",
+    "loginCta": "Entrar",
+    "trustLine": "Construído com feedback de terapeutas."
+  },
+  "problem": {
+    "title": "A terapia não para quando a sessão termina.",
+    "subtitle": "A maioria dos desafios terapêuticos acontece entre as sessões:",
+    "painPoints": {
+      "regulation": "Clientes têm dificuldades com a regulação emocional",
+      "insights": "Insights importantes são esquecidos entre as sessões",
+      "homework": "Nem sempre a tarefa de casa é realizada",
+      "context": "As sessões começam sem contexto",
+      "visibility": "Terapeutas não têm visibilidade entre os atendimentos"
+    },
+    "closing": "Theralink ajuda a preencher essa lacuna."
+  },
+  "solution": {
+    "title": "Projetado para apoiar o trabalho terapêutico real",
+    "blocks": {
+      "emotional": {
+        "title": "Suporte à regulação emocional",
+        "description": "Clientes acessam ferramentas estruturadas para ajudá-los a gerenciar momentos difíceis entre as sessões."
+      },
+      "insights": {
+        "title": "Ferramentas de insight para terapeutas",
+        "description": "Terapeutas podem ver padrões de engajamento e reflexões para entender melhor o progresso."
+      },
+      "sessions": {
+        "title": "Sessões melhor preparadas",
+        "description": "Os clientes chegam mais conscientes e engajados, permitindo um trabalho terapêutico mais profundo."
+      }
+    }
+  },
+  "howItWorks": {
+    "title": "Como os terapeutas usam Theralink",
+    "steps": {
+      "invite": {
+        "title": "Convidar clientes",
+        "description": "Os terapeutas escolhem clientes adequados que podem se beneficiar do suporte entre sessões."
+      },
+      "engage": {
+        "title": "Clientes se envolvem entre as sessões",
+        "description": "Clientes usam ferramentas de regulação emocional e reflexões guiadas."
+      },
+      "prepare": {
+        "title": "Prepare-se de forma mais eficaz",
+        "description": "Os terapeutas revisam insights simples antes das sessões."
+      }
+    }
+  },
+  "benefits": {
+    "title": "Construído para apoiar seu trabalho clínico",
+    "subtitle": "Theralink ajuda os terapeutas a:",
+    "items": [
+      "Melhorar o engajamento do cliente entre as sessões",
+      "Apoiar a regulação emocional entre as sessões",
+      "Reduzir o tempo de atualização da sessão",
+      "Fortalecer a continuidade da terapia",
+      "Apoiar o progresso terapêutico fora das sessões"
+    ]
+  },
+  "trust": {
+    "title": "Projetado com responsabilidade clínica em mente",
+    "items": [
+      "Clientes controlam o que compartilham",
+      "Sem gravações de sessões de terapia",
+      "Não é um substituto para a terapia",
+      "Design focado na privacidade",
+      "Desenvolvimento em conformidade com o GDPR"
+    ]
+  },
+  "socialProof": {
+    "title": "Feedback inicial de terapeutas"
+  },
+  "finalCta": {
+    "title": "Torne a terapia mais eficaz entre as sessões.",
+    "subtitle": "Theralink foi construído para ajudar os terapeutas a estender seu impacto além da sala de terapia.",
+    "button": "Comece com Theralink",
+    "secondary": "Explorar ferramentas para terapeutas",
+    "trustLine": "Para terapeutas que apoiam a mudança real."
+  },
+  "founder": {
+    "title": "Por que construí o Theralink",
+    "text": "Construí o Theralink depois de ver o quanto do trabalho terapêutico acontece fora da sala de terapia. Meu objetivo é simples: ajudar os terapeutas a apoiar os clientes entre as sessões sem aumentar a carga de trabalho.",
+    "attribution": "Sam Tife, Fundador"
+  }
+}
