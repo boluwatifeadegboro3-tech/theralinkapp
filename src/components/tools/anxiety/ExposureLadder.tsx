@@ -9,6 +9,7 @@ import { Progress } from '@/components/ui/progress';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { toast } from 'sonner';
+import { useTranslation } from 'react-i18next';
 
 interface LadderItem {
   id: string;
@@ -22,6 +23,7 @@ interface LadderItem {
 }
 
 export function ExposureLadder() {
+  const { t } = useTranslation('tools');
   const { user } = useAuth();
   const [items, setItems] = useState<LadderItem[]>([]);
   const [loading, setLoading] = useState(true);
@@ -67,7 +69,7 @@ export function ExposureLadder() {
     if (error) {
       toast.error('Failed to add item');
     } else {
-      toast.success('Added to your ladder');
+      toast.success(t('exposureLadder.added'));
       setNewFear('');
       setNewIntensity([5]);
       setIsAdding(false);
@@ -91,7 +93,7 @@ export function ExposureLadder() {
     if (error) {
       toast.error('Failed to record attempt');
     } else {
-      toast.success(successful ? 'Great progress! 🎉' : 'Every attempt builds strength');
+      toast.success(successful ? t('exposureLadder.greatProgress') : t('exposureLadder.everyAttempt'));
       fetchItems();
     }
   };
@@ -206,7 +208,7 @@ export function ExposureLadder() {
                     size="icon"
                     className="h-8 w-8 text-emerald-600 hover:text-emerald-700 hover:bg-emerald-100"
                     onClick={() => recordAttempt(item.id, true)}
-                    title="Mark as successful attempt"
+                    title={t('exposureLadder.markSuccess')}
                   >
                     <Check className="h-4 w-4" />
                   </Button>
@@ -215,7 +217,7 @@ export function ExposureLadder() {
                     size="icon"
                     className="h-8 w-8"
                     onClick={() => recordAttempt(item.id, false)}
-                    title="Record attempt"
+                    title={t('exposureLadder.recordAttempt')}
                   >
                     <ChevronUp className="h-4 w-4" />
                   </Button>
@@ -237,7 +239,7 @@ export function ExposureLadder() {
         {isAdding ? (
           <div className="p-4 rounded-lg border-2 border-dashed border-primary/30 space-y-4">
             <Input
-              placeholder="Describe the feared situation..."
+              placeholder={t('exposureLadder.placeholder')}
               value={newFear}
               onChange={(e) => setNewFear(e.target.value)}
               autoFocus

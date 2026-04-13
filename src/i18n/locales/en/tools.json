@@ -35,7 +35,15 @@
     "intensityLabel": "Intensity",
     "markSuccess": "Mark as successful attempt",
     "recordAttempt": "Record attempt",
-    "emptyState": "Add your first exposure step above"
+    "emptyState": "Add your first exposure step above",
+    "overallProgress": "Overall Progress",
+    "leastScary": "Least scary",
+    "mostScary": "Most scary",
+    "howToUse": "How to use:",
+    "added": "Added to your ladder",
+    "greatProgress": "Great progress! 🎉",
+    "everyAttempt": "Every attempt builds strength",
+    "cancel": "Cancel"
   },
   "thoughtChallenger": {
     "title": "Thought Challenger",
@@ -61,7 +69,11 @@
     "parkedWorries": "Parked Worries",
     "scheduleTime": "Schedule Worry Time",
     "process": "Process",
-    "park": "Park this worry"
+    "park": "Park this worry",
+    "addWorry": "Add a Worry to Process Later",
+    "processTitle": "Process This Worry",
+    "whatDecided": "What did you decide/realize?",
+    "markProcessed": "Mark as Processed"
   },
   "energyAudit": {
     "title": "Energy Audit",
@@ -381,5 +393,12 @@
     "save": "Save",
     "saved": "Worksheet saved!",
     "history": "History"
+  },
+  "common": {
+    "cancel": "Cancel",
+    "save": "Save",
+    "back": "Back",
+    "next": "Next",
+    "delete": "Delete"
   }
 }
