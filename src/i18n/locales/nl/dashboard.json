@@ -345,5 +345,20 @@
       "smellQ": "Wat ruik je?",
       "smellPlaceholder": "bijv., Frisse regen, bloemen..."
     }
-  }
+  },
+  "moodGoal.hitTitle": "Je hebt je stemmingsdoel bereikt! 🎉",
+  "moodGoal.keepGoal": "Doel behouden",
+  "moodGoal.progressTitle": "Vooruitgang is niet altijd lineair",
+  "moodGoal.breathe": "Neem even de tijd om te ademen",
+  "moodGoal.keepTrying": "Doorgaan — ik kan dit",
+  "reflection.editTitle": "Reflectie bewerken",
+  "reflection.writeTitle": "Schrijf een Reflectie",
+  "reflection.cancel": "Annuleren",
+  "reflection.save": "Opslaan",
+  "promo.unlockPremium": "Premium ontgrendelen",
+  "therapistBanner.title": "Je Therapeut Console is klaar",
+  "weekly.title": "Deze week in een oogopslag",
+  "insights.aiInsights": "AI-inzichten",
+  "feedback.sendFeedback": "Feedback sturen",
+  "feedback.thankYou": "Bedankt!"
 }

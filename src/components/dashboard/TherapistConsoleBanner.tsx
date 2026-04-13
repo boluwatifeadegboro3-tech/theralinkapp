@@ -2,10 +2,12 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Stethoscope, X, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { useTranslation } from 'react-i18next';
 
 const DISMISSED_KEY = 'therapist_console_banner_dismissed';
 
 export function TherapistConsoleBanner() {
+  const { t } = useTranslation('dashboard');
   const navigate = useNavigate();
   const [visible, setVisible] = useState(false);
 
@@ -28,16 +30,16 @@ export function TherapistConsoleBanner() {
       </div>
 
       <div className="flex-1 min-w-0">
-        <p className="font-semibold text-foreground">Your Therapist Console is ready</p>
+        <p className="font-semibold text-foreground">{t('therapistBanner.title')}</p>
         <p className="mt-0.5 text-sm text-muted-foreground">
-          Manage clients, prepare sessions, and track progress — all in one place.
+          {t('therapistBanner.description')}
         </p>
         <Button
           size="sm"
           className="mt-3 gap-1.5"
           onClick={() => navigate('/therapist')}
         >
-          Open Therapist Console
+          {t('therapistBanner.openConsole')}
           <ArrowRight className="h-4 w-4" />
         </Button>
       </div>

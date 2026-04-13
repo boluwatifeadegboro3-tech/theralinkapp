@@ -345,5 +345,20 @@
       "smellQ": "Что вы чувствуете носом?",
       "smellPlaceholder": "напр., Свежий дождь, цветы..."
     }
-  }
+  },
+  "moodGoal.hitTitle": "Вы достигли цели настроения! 🎉",
+  "moodGoal.keepGoal": "Сохранить цель",
+  "moodGoal.progressTitle": "Прогресс не всегда линейный",
+  "moodGoal.breathe": "Уделите момент дыханию",
+  "moodGoal.keepTrying": "Продолжать — я справлюсь",
+  "reflection.editTitle": "Редактировать размышление",
+  "reflection.writeTitle": "Написать размышление",
+  "reflection.cancel": "Отмена",
+  "reflection.save": "Сохранить",
+  "promo.unlockPremium": "Разблокировать Премиум",
+  "therapistBanner.title": "Ваша консоль терапевта готова",
+  "weekly.title": "Неделя в обзоре",
+  "insights.aiInsights": "ИИ-аналитика",
+  "feedback.sendFeedback": "Отправить отзыв",
+  "feedback.thankYou": "Спасибо!"
 }

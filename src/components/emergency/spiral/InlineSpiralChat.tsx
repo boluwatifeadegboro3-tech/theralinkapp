@@ -6,6 +6,7 @@ import { Send, ArrowLeft, Loader2 } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import type { ChatMessage } from './types';
+import { useTranslation } from 'react-i18next';
 
 interface InlineSpiralChatProps {
   onBack: () => void;
@@ -13,6 +14,7 @@ interface InlineSpiralChatProps {
 }
 
 export function InlineSpiralChat({ onBack, onComplete }: InlineSpiralChatProps) {
+  const { t } = useTranslation('emergency');
   const { user } = useAuth();
   const greetings = [
     "What's going on? Talk to me.",
@@ -91,7 +93,6 @@ export function InlineSpiralChat({ onBack, onComplete }: InlineSpiralChatProps) 
       animate={{ opacity: 1 }}
       className="flex flex-col h-full"
     >
-      {/* Header */}
       <div className="flex items-center gap-3 px-4 py-3 border-b">
         <Button variant="ghost" size="icon" onClick={onBack}>
           <ArrowLeft className="w-5 h-5" />
@@ -99,7 +100,6 @@ export function InlineSpiralChat({ onBack, onComplete }: InlineSpiralChatProps) 
         <span className="font-medium">Thera</span>
       </div>
 
-      {/* Messages */}
       <div ref={scrollRef} className="flex-1 overflow-y-auto px-4 py-4 space-y-4">
         {messages.map((msg, i) => (
           <motion.div
@@ -128,14 +128,13 @@ export function InlineSpiralChat({ onBack, onComplete }: InlineSpiralChatProps) 
         )}
       </div>
 
-      {/* Input */}
       <div className="px-4 py-3 border-t">
         <div className="flex gap-2">
           <Textarea
             value={input}
             onChange={e => setInput(e.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder="Share what's on your mind..."
+            placeholder={t('spiralChat.shareMind')}
             className="min-h-[48px] max-h-[120px] resize-none"
             rows={1}
           />
@@ -153,7 +152,7 @@ export function InlineSpiralChat({ onBack, onComplete }: InlineSpiralChatProps) 
           variant="ghost"
           className="w-full mt-2 text-muted-foreground"
         >
-          I'm okay for now
+          {t('spiralChat.okayForNow')}
         </Button>
       </div>
     </motion.div>

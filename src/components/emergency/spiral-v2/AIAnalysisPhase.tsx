@@ -3,8 +3,8 @@ import { motion } from 'framer-motion';
 import { Sparkles, Send, Loader2, AlertCircle, Heart } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
-
 import { supabase } from '@/integrations/supabase/client';
+import { useTranslation } from 'react-i18next';
 
 interface ChatMessage {
   role: 'user' | 'assistant';
@@ -21,6 +21,7 @@ interface AIAnalysisPhaseProps {
 const FALLBACK_OPENING = `I hear you. It takes courage to share what's going on inside. Let's work through this together — what feels most overwhelming right now?`;
 
 export function AIAnalysisPhase({ thoughtDump, triggerTags, customTrigger, onContinue }: AIAnalysisPhaseProps) {
+  const { t } = useTranslation('emergency');
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(true);
@@ -30,12 +31,10 @@ export function AIAnalysisPhase({ thoughtDump, triggerTags, customTrigger, onCon
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const historyRef = useRef<ChatMessage[]>([]);
 
-  // Auto-scroll to bottom
   useEffect(() => {
     scrollEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages]);
 
-  // Generate initial opening message
   useEffect(() => {
     const fetchOpening = async () => {
       try {
@@ -128,43 +127,24 @@ export function AIAnalysisPhase({ thoughtDump, triggerTags, customTrigger, onCon
 
   return (
     <div className="flex flex-col h-full">
-      {/* Header */}
       <div className="px-6 pt-6 pb-3">
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          className="flex items-center gap-2"
-        >
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex items-center gap-2">
           <Sparkles className="h-5 w-5 text-primary" />
-          <span className="text-lg text-foreground font-light">Talk with Thera</span>
+          <span className="text-lg text-foreground font-light">{t('analysis.talkWithThera')}</span>
         </motion.div>
         {error && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="flex items-center gap-2 text-xs text-muted-foreground mt-2"
-          >
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex items-center gap-2 text-xs text-muted-foreground mt-2">
             <AlertCircle className="h-3.5 w-3.5" />
-            <span>Connection issues — responses may be limited</span>
+            <span>{t('analysis.connectionIssues')}</span>
           </motion.div>
         )}
       </div>
 
-      {/* Messages */}
       {loading ? (
         <div className="flex-1 flex items-center justify-center">
-          <motion.div
-            animate={{ opacity: [0.4, 1, 0.4] }}
-            transition={{ duration: 1.5, repeat: Infinity }}
-            className="flex gap-1.5"
-          >
+          <motion.div animate={{ opacity: [0.4, 1, 0.4] }} transition={{ duration: 1.5, repeat: Infinity }} className="flex gap-1.5">
             {[0, 1, 2].map(i => (
-              <motion.div
-                key={i}
-                className="w-2 h-2 rounded-full bg-primary"
-                animate={{ y: [0, -6, 0] }}
-                transition={{ duration: 0.6, delay: i * 0.15, repeat: Infinity }}
-              />
+              <motion.div key={i} className="w-2 h-2 rounded-full bg-primary" animate={{ y: [0, -6, 0] }} transition={{ duration: 0.6, delay: i * 0.15, repeat: Infinity }} />
             ))}
           </motion.div>
         </div>
@@ -173,38 +153,17 @@ export function AIAnalysisPhase({ thoughtDump, triggerTags, customTrigger, onCon
           <div className="flex-1 overflow-y-auto px-6 min-h-0 overscroll-contain" style={{ WebkitOverflowScrolling: 'touch' }}>
             <div className="space-y-3 pb-2">
               {messages.map((msg, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i === 0 ? 0.2 : 0 }}
-                  className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
-                >
-                  <div
-                    className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
-                      msg.role === 'user'
-                        ? 'bg-primary text-primary-foreground rounded-br-md'
-                        : 'bg-muted text-foreground rounded-bl-md'
-                    }`}
-                  >
+                <motion.div key={i} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i === 0 ? 0.2 : 0 }} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
+                  <div className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${msg.role === 'user' ? 'bg-primary text-primary-foreground rounded-br-md' : 'bg-muted text-foreground rounded-bl-md'}`}>
                     <p className="whitespace-pre-wrap">{msg.content}</p>
                   </div>
                 </motion.div>
               ))}
               {sending && (
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  className="flex justify-start"
-                >
+                <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex justify-start">
                   <div className="bg-muted rounded-2xl rounded-bl-md px-4 py-2.5 flex gap-1.5">
                     {[0, 1, 2].map(i => (
-                      <motion.div
-                        key={i}
-                        className="w-1.5 h-1.5 rounded-full bg-muted-foreground/50"
-                        animate={{ y: [0, -4, 0] }}
-                        transition={{ duration: 0.5, delay: i * 0.12, repeat: Infinity }}
-                      />
+                      <motion.div key={i} className="w-1.5 h-1.5 rounded-full bg-muted-foreground/50" animate={{ y: [0, -4, 0] }} transition={{ duration: 0.5, delay: i * 0.12, repeat: Infinity }} />
                     ))}
                   </div>
                 </motion.div>
@@ -213,20 +172,13 @@ export function AIAnalysisPhase({ thoughtDump, triggerTags, customTrigger, onCon
             </div>
           </div>
 
-          {/* "I'm okay now" button */}
           <div className="px-6 pt-2">
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={onContinue}
-              className="w-full text-muted-foreground hover:text-foreground gap-2"
-            >
+            <Button variant="ghost" size="sm" onClick={onContinue} className="w-full text-muted-foreground hover:text-foreground gap-2">
               <Heart className="h-4 w-4" />
-              I'm feeling better now
+              {t('analysis.feelingBetter')}
             </Button>
           </div>
 
-          {/* Input area */}
           <div className="px-6 pb-6 pt-2">
             <div className="flex gap-2 items-end">
               <Textarea
@@ -234,21 +186,12 @@ export function AIAnalysisPhase({ thoughtDump, triggerTags, customTrigger, onCon
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={handleKeyDown}
-                placeholder="Type a message..."
+                placeholder={t('analysis.typePlaceholder')}
                 className="min-h-[44px] max-h-[100px] resize-none text-sm"
                 rows={1}
               />
-              <Button
-                onClick={sendMessage}
-                disabled={!input.trim() || sending}
-                size="icon"
-                className="shrink-0"
-              >
-                {sending ? (
-                  <Loader2 className="h-4 w-4 animate-spin" />
-                ) : (
-                  <Send className="h-4 w-4" />
-                )}
+              <Button onClick={sendMessage} disabled={!input.trim() || sending} size="icon" className="shrink-0">
+                {sending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
               </Button>
             </div>
           </div>

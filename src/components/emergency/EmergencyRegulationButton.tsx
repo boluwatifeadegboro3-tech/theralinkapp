@@ -1,8 +1,10 @@
 import { useState, useEffect, useRef } from 'react';
 import theralinkLogo from "@/assets/theralink-logo.webp";
 import { SpiralSessionModal } from './spiral-v2';
+import { useTranslation } from 'react-i18next';
 
 export function EmergencyRegulationButton() {
+  const { t } = useTranslation('emergency');
   const [open, setOpen] = useState(false);
   const [isCollapsed, setIsCollapsed] = useState(false);
   const [isPulsing, setIsPulsing] = useState(false);
@@ -44,7 +46,7 @@ export function EmergencyRegulationButton() {
             : 'gap-2 px-4 py-2.5 bg-primary shadow-lg hover:shadow-xl hover:scale-105',
           isPulsing && !isCollapsed ? 'animate-pulse-gentle' : '',
         ].join(' ')}
-        aria-label="I'm spiraling - talk to Thera"
+        aria-label={t('spiraling.button')}
       >
         <img src={theralinkLogo} alt="" className={`w-auto shrink-0 brightness-0 invert drop-shadow-lg transition-all duration-300 ${isCollapsed ? 'h-10' : 'h-6'}`} aria-hidden="true" />
         <span
@@ -54,7 +56,7 @@ export function EmergencyRegulationButton() {
           ].join(' ')}
           aria-hidden={isCollapsed}
         >
-          I'm Spiraling
+          {t('spiraling.button')}
         </span>
       </button>
 

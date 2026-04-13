@@ -8,16 +8,12 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
-
-const TYPES = [
-  { value: 'bug', label: '🐛 Bug Report' },
-  { value: 'suggestion', label: '💡 Feature Suggestion' },
-  { value: 'other', label: '💬 Other' },
-] as const;
+import { useTranslation } from 'react-i18next';
 
 function useFeedback() {
   const { user } = useAuth();
   const { toast } = useToast();
+  const { t } = useTranslation('dashboard');
   const [open, setOpen] = useState(false);
   const [type, setType] = useState<string>('suggestion');
   const [message, setMessage] = useState('');
@@ -34,17 +30,17 @@ function useFeedback() {
         page_url: window.location.pathname,
       });
       if (error) throw error;
-      toast({ title: 'Thank you!', description: 'Your feedback has been submitted.' });
+      toast({ title: t('feedback.thankYou'), description: t('feedback.submitted') });
       setMessage('');
       setOpen(false);
     } catch {
-      toast({ title: 'Error', description: 'Could not submit feedback.', variant: 'destructive' });
+      toast({ title: t('feedback.error'), description: t('feedback.errorDescription'), variant: 'destructive' });
     } finally {
       setSubmitting(false);
     }
   };
 
-  return { user, open, setOpen, type, setType, message, setMessage, submitting, handleSubmit };
+  return { user, open, setOpen, type, setType, message, setMessage, submitting, handleSubmit, t };
 }
 
 function FeedbackDialog({ open, onOpenChange, type, setType, message, setMessage, submitting, onSubmit }: {
@@ -57,12 +53,20 @@ function FeedbackDialog({ open, onOpenChange, type, setType, message, setMessage
   submitting: boolean;
   onSubmit: () => void;
 }) {
+  const { t } = useTranslation('dashboard');
+
+  const TYPES = [
+    { value: 'bug', label: t('feedback.bugReport') },
+    { value: 'suggestion', label: t('feedback.featureSuggestion') },
+    { value: 'other', label: t('feedback.other') },
+  ];
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Send Feedback</DialogTitle>
-          <DialogDescription>Help us improve TheraLink</DialogDescription>
+          <DialogTitle>{t('feedback.sendFeedback')}</DialogTitle>
+          <DialogDescription>{t('feedback.helpImprove')}</DialogDescription>
         </DialogHeader>
         <div className="space-y-4">
           <div className="flex gap-2">
@@ -81,19 +85,19 @@ function FeedbackDialog({ open, onOpenChange, type, setType, message, setMessage
             ))}
           </div>
           <div>
-            <Label htmlFor="feedback-message">Your message</Label>
+            <Label htmlFor="feedback-message">{t('feedback.yourMessage')}</Label>
             <Textarea
               id="feedback-message"
               value={message}
               onChange={e => setMessage(e.target.value)}
-              placeholder="Tell us what's on your mind..."
+              placeholder={t('feedback.placeholder')}
               rows={4}
               maxLength={1000}
             />
             <p className="text-xs text-muted-foreground mt-1">{message.length}/1000</p>
           </div>
           <Button onClick={onSubmit} disabled={!message.trim() || submitting} className="w-full">
-            {submitting ? 'Submitting...' : 'Submit Feedback'}
+            {submitting ? t('feedback.submitting') : t('feedback.submitFeedback')}
           </Button>
         </div>
       </DialogContent>
@@ -120,6 +124,7 @@ export function FeedbackButton() {
 }
 
 export function FeedbackCard() {
+  const { t } = useTranslation('dashboard');
   const { user, open, setOpen, type, setType, message, setMessage, submitting, handleSubmit } = useFeedback();
   if (!user) return null;
 
@@ -129,14 +134,14 @@ export function FeedbackCard() {
         <CardHeader className="pb-3">
           <CardTitle className="text-lg flex items-center gap-2">
             <MessageSquarePlus className="h-5 w-5 text-primary" />
-            Send Feedback
+            {t('feedback.sendFeedback')}
           </CardTitle>
-          <CardDescription>Help us improve TheraLink</CardDescription>
+          <CardDescription>{t('feedback.helpImprove')}</CardDescription>
         </CardHeader>
         <CardContent>
           <Button variant="outline" className="w-full justify-start" onClick={() => setOpen(true)}>
             <MessageSquarePlus className="h-4 w-4 mr-2" />
-            Share your feedback
+            {t('feedback.shareFeedback')}
           </Button>
         </CardContent>
       </Card>

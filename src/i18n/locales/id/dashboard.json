@@ -345,5 +345,20 @@
       "smellQ": "Apa yang kamu cium?",
       "smellPlaceholder": "cth., Hujan segar, bunga..."
     }
-  }
+  },
+  "moodGoal.hitTitle": "Anda mencapai target suasana hati! 🎉",
+  "moodGoal.keepGoal": "Pertahankan target",
+  "moodGoal.progressTitle": "Kemajuan tidak selalu linear",
+  "moodGoal.breathe": "Luangkan waktu untuk bernapas",
+  "moodGoal.keepTrying": "Terus mencoba",
+  "reflection.editTitle": "Edit Refleksi",
+  "reflection.writeTitle": "Tulis Refleksi",
+  "reflection.cancel": "Batal",
+  "reflection.save": "Simpan",
+  "promo.unlockPremium": "Buka Premium",
+  "therapistBanner.title": "Konsol Terapis Anda siap",
+  "weekly.title": "Minggu ini sekilas",
+  "insights.aiInsights": "Wawasan AI",
+  "feedback.sendFeedback": "Kirim Umpan Balik",
+  "feedback.thankYou": "Terima kasih!"
 }

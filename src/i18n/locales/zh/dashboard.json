@@ -151,5 +151,32 @@
       "smellQ": "你闻到了什么？",
       "smellPlaceholder": "例如：新鲜的雨水，花朵..."
     }
-  }
+  },
+  "moodGoal.hitTitle": "你达到了心情目标！🎉",
+  "moodGoal.keepGoal": "保持目标",
+  "moodGoal.progressTitle": "进步并非总是线性的",
+  "moodGoal.breathe": "花一点时间呼吸",
+  "moodGoal.keepTrying": "继续努力",
+  "moodGoal.removeGoal": "暂时移除目标",
+  "reflection.editTitle": "编辑反思",
+  "reflection.writeTitle": "写反思",
+  "reflection.cancel": "取消",
+  "reflection.save": "保存",
+  "promo.unlockPremium": "解锁高级版",
+  "promo.chatThera": "与Thera聊天",
+  "promo.inviteFriend": "邀请朋友",
+  "therapistBanner.title": "你的治疗师控制台已准备就绪",
+  "therapistBanner.openConsole": "打开控制台",
+  "weekly.title": "本周概览",
+  "weekly.avgMood": "平均心情",
+  "weekly.avgStress": "平均压力",
+  "weekly.bestDay": "最佳日",
+  "weekly.vsLastWeek": "与上周相比",
+  "insights.aiInsights": "AI洞察",
+  "insights.premiumFeature": "高级功能",
+  "insights.upgrade": "升级",
+  "feedback.sendFeedback": "发送反馈",
+  "feedback.submitFeedback": "提交",
+  "feedback.thankYou": "谢谢！",
+  "feedback.shareFeedback": "分享你的反馈"
 }

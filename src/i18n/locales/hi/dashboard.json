@@ -146,5 +146,20 @@
       "smellQ": "आप क्या सूंघते हैं?",
       "smellPlaceholder": "जैसे: ताज़ी बारिश, फूल..."
     }
-  }
+  },
+  "moodGoal.hitTitle": "आपने अपना मूड लक्ष्य हासिल किया! 🎉",
+  "moodGoal.keepGoal": "मेरा लक्ष्य रखें",
+  "moodGoal.progressTitle": "प्रगति हमेशा रैखिक नहीं होती",
+  "moodGoal.breathe": "सांस लेने के लिए एक पल लें",
+  "moodGoal.keepTrying": "कोशिश जारी रखें",
+  "reflection.editTitle": "प्रतिबिंब संपादित करें",
+  "reflection.writeTitle": "एक प्रतिबिंब लिखें",
+  "reflection.cancel": "रद्द करें",
+  "reflection.save": "सहेजें",
+  "promo.unlockPremium": "प्रीमियम अनलॉक करें",
+  "therapistBanner.title": "आपका चिकित्सक कंसोल तैयार है",
+  "weekly.title": "इस सप्ताह एक नज़र में",
+  "insights.aiInsights": "AI अंतर्दृष्टि",
+  "feedback.sendFeedback": "प्रतिक्रिया भेजें",
+  "feedback.thankYou": "धन्यवाद!"
 }

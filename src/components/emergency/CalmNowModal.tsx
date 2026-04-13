@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Wind, Brain, Heart, Sparkles, Loader2, Send, ArrowLeft } from 'lucide-react';
@@ -11,6 +11,7 @@ import { cn } from '@/lib/utils';
 import { useFeatureUsage } from '@/hooks/useFeatureUsage';
 import { useSubscription } from '@/hooks/useSubscription';
 import { FeatureLimitOverlay } from '@/components/subscription/FeatureLimitOverlay';
+import { useTranslation } from 'react-i18next';
 
 interface CalmingStep {
   step: number;
@@ -39,22 +40,23 @@ const TECHNIQUE_ROUTES: Record<string, string> = {
   'bilateral': 'body-scan',
 };
 
-const QUICK_EMOTIONS = [
-  { label: 'Panicking', problem: "I'm having a panic attack and can't calm down" },
-  { label: 'Overwhelmed', problem: "I feel completely overwhelmed and can't think straight" },
-  { label: 'Anxious', problem: "I'm feeling very anxious and my thoughts are racing" },
-  { label: 'Sad', problem: "I'm feeling really down and have no motivation" },
-  { label: 'Angry', problem: "I'm really frustrated and angry right now" },
-  { label: "Can't focus", problem: "I can't concentrate and my mind keeps wandering" },
-];
-
 export function CalmNowModal({ open, onOpenChange }: CalmNowModalProps) {
+  const { t } = useTranslation('emergency');
   const navigate = useNavigate();
   const { user } = useAuth();
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const { isPremium } = useSubscription();
   const { checkCanUse, incrementUsage, getRemaining } = useFeatureUsage();
   
+  const QUICK_EMOTIONS = [
+    { label: t('calmNow.panicking'), problem: "I'm having a panic attack and can't calm down" },
+    { label: t('calmNow.overwhelmed'), problem: "I feel completely overwhelmed and can't think straight" },
+    { label: t('calmNow.anxious'), problem: "I'm feeling very anxious and my thoughts are racing" },
+    { label: t('calmNow.sad'), problem: "I'm feeling really down and have no motivation" },
+    { label: t('calmNow.angry'), problem: "I'm really frustrated and angry right now" },
+    { label: t('calmNow.cantFocus'), problem: "I can't concentrate and my mind keeps wandering" },
+  ];
+
   const [step, setStep] = useState<'input' | 'loading' | 'result' | 'limit'>('input');
   const [userProblem, setUserProblem] = useState('');
   const [aiResponse, setAiResponse] = useState<AIResponse | null>(null);
@@ -64,7 +66,6 @@ export function CalmNowModal({ open, onOpenChange }: CalmNowModalProps) {
 
   useEffect(() => {
     if (open) {
-      // Check usage limit on open
       const canUse = checkCanUse('calm_now');
       if (!canUse) {
         setStep('limit');
@@ -98,7 +99,6 @@ export function CalmNowModal({ open, onOpenChange }: CalmNowModalProps) {
         setAiResponse(data);
         setStep('result');
         
-        // Increment usage after successful response (only once per session)
         if (!usageIncremented && !isPremium) {
           await incrementUsage('calm_now');
           setUsageIncremented(true);
@@ -108,7 +108,7 @@ export function CalmNowModal({ open, onOpenChange }: CalmNowModalProps) {
       }
     } catch (err: any) {
       console.error('Failed to get recommendation:', err);
-      setError('Unable to process your request. Please try again.');
+      setError(t('calmNow.unableToProcess'));
       setStep('input');
     }
   };
@@ -156,24 +156,14 @@ export function CalmNowModal({ open, onOpenChange }: CalmNowModalProps) {
           <div className="flex items-center justify-between">
             <DialogTitle className="text-lg font-semibold flex items-center gap-2">
               {step === 'result' && (
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  onClick={handleBack}
-                  className="h-8 w-8 mr-1"
-                >
+                <Button variant="ghost" size="icon" onClick={handleBack} className="h-8 w-8 mr-1">
                   <ArrowLeft className="h-4 w-4" />
                 </Button>
               )}
               <Sparkles className="h-5 w-5 text-primary" />
-              {step === 'limit' ? 'Daily Limit Reached' : step === 'input' ? 'How are you feeling?' : 'Your Personalized Guide'}
+              {step === 'limit' ? t('calmNow.dailyLimit') : step === 'input' ? t('calmNow.title') : t('calmNow.personalizedGuide')}
             </DialogTitle>
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={handleClose}
-              className="h-8 w-8"
-            >
+            <Button variant="ghost" size="icon" onClick={handleClose} className="h-8 w-8">
               <X className="h-4 w-4" />
             </Button>
           </div>
@@ -182,35 +172,22 @@ export function CalmNowModal({ open, onOpenChange }: CalmNowModalProps) {
         <div className="p-4 overflow-y-auto flex-1">
           <AnimatePresence mode="wait">
             {step === 'limit' && (
-              <motion.div
-                key="limit"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-              >
+              <motion.div key="limit" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
                 <FeatureLimitOverlay feature="calm_now" onDismiss={handleClose} />
               </motion.div>
             )}
 
             {step === 'input' && (
-              <motion.div
-                key="input"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                className="space-y-4"
-              >
-                {/* Remaining uses indicator for free users */}
+              <motion.div key="input" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="space-y-4">
                 {!isPremium && remaining !== 'unlimited' && (
                   <div className="text-xs text-muted-foreground text-center bg-muted/50 py-1.5 px-3 rounded-full">
-                    {remaining} use{remaining !== 1 ? 's' : ''} remaining today
+                    {t('calmNow.remainingUses', { count: remaining })}
                   </div>
                 )}
 
-                {/* Quick emotion buttons */}
                 <div className="space-y-2">
                   <p className="text-sm text-muted-foreground">
-                    Tap how you're feeling, or describe it below:
+                    {t('calmNow.tapFeeling')}
                   </p>
                   <div className="flex flex-wrap gap-2">
                     {QUICK_EMOTIONS.map((emotion) => (
@@ -236,7 +213,7 @@ export function CalmNowModal({ open, onOpenChange }: CalmNowModalProps) {
                   </div>
                   <div className="relative flex justify-center">
                     <span className="bg-background px-2 text-xs text-muted-foreground">
-                      or describe it
+                      {t('calmNow.orDescribe')}
                     </span>
                   </div>
                 </div>
@@ -247,7 +224,7 @@ export function CalmNowModal({ open, onOpenChange }: CalmNowModalProps) {
                     value={userProblem}
                     onChange={(e) => setUserProblem(e.target.value)}
                     onKeyDown={handleKeyDown}
-                    placeholder="e.g., I can't stop worrying about tomorrow..."
+                    placeholder={t('calmNow.placeholder')}
                     className="min-h-[80px] resize-none"
                     maxLength={500}
                   />
@@ -261,45 +238,27 @@ export function CalmNowModal({ open, onOpenChange }: CalmNowModalProps) {
                   </div>
                 </div>
 
-                <Button
-                  variant="hero"
-                  onClick={() => handleSubmit()}
-                  disabled={!userProblem.trim()}
-                  className="w-full"
-                >
+                <Button variant="hero" onClick={() => handleSubmit()} disabled={!userProblem.trim()} className="w-full">
                   <Send className="h-4 w-4 mr-2" />
-                  Get Personalized Help
+                  {t('calmNow.getHelp')}
                 </Button>
               </motion.div>
             )}
 
             {step === 'loading' && (
-              <motion.div
-                key="loading"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                className="py-12 flex flex-col items-center justify-center"
-              >
+              <motion.div key="loading" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="py-12 flex flex-col items-center justify-center">
                 <div className="relative">
                   <div className="absolute inset-0 bg-primary/20 rounded-full blur-xl animate-pulse" />
                   <Loader2 className="relative h-10 w-10 animate-spin text-primary" />
                 </div>
                 <p className="text-sm text-muted-foreground mt-4">
-                  Finding the right technique for you...
+                  {t('calmNow.findingTechnique')}
                 </p>
               </motion.div>
             )}
 
             {step === 'result' && aiResponse && (
-              <motion.div
-                key="result"
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                className="space-y-4"
-              >
-                {/* AI Insight */}
+              <motion.div key="result" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} className="space-y-4">
                 <div className="p-3 bg-accent/50 rounded-lg border border-accent">
                   <p className="text-sm text-accent-foreground flex items-start gap-2">
                     <Brain className="h-4 w-4 shrink-0 mt-0.5" />
@@ -307,7 +266,6 @@ export function CalmNowModal({ open, onOpenChange }: CalmNowModalProps) {
                   </p>
                 </div>
 
-                {/* Steps */}
                 <div className="space-y-3">
                   {aiResponse.steps.map((s, index) => (
                     <motion.div
@@ -335,7 +293,6 @@ export function CalmNowModal({ open, onOpenChange }: CalmNowModalProps) {
                   ))}
                 </div>
 
-                {/* Encouragement */}
                 <div className="p-3 bg-primary/10 rounded-lg border border-primary/20">
                   <p className="text-sm text-foreground flex items-start gap-2">
                     <Heart className="h-4 w-4 shrink-0 mt-0.5 text-primary" />
@@ -344,21 +301,13 @@ export function CalmNowModal({ open, onOpenChange }: CalmNowModalProps) {
                 </div>
 
                 <div className="flex gap-3">
-                  <Button
-                    variant="outline"
-                    onClick={handleBack}
-                    className="flex-shrink-0"
-                  >
-                    Try Different
+                  <Button variant="outline" onClick={handleBack} className="flex-shrink-0">
+                    {t('calmNow.tryDifferent')}
                   </Button>
                   {aiResponse.technique && (
-                    <Button
-                      variant="hero"
-                      onClick={handleStartExercise}
-                      className="flex-1"
-                    >
+                    <Button variant="hero" onClick={handleStartExercise} className="flex-1">
                       <Wind className="h-4 w-4 mr-2" />
-                      Start Guided Exercise
+                      {t('calmNow.startExercise')}
                     </Button>
                   )}
                 </div>

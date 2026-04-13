@@ -146,5 +146,20 @@
       "smellQ": "何の匂いがしますか？",
       "smellPlaceholder": "例：雨の匂い、花..."
     }
-  }
+  },
+  "moodGoal.hitTitle": "気分の目標を達成しました！🎉",
+  "moodGoal.keepGoal": "目標を維持",
+  "moodGoal.progressTitle": "進歩は常に直線的ではありません",
+  "moodGoal.breathe": "呼吸する時間を取りましょう",
+  "moodGoal.keepTrying": "続けていきましょう",
+  "reflection.editTitle": "振り返りを編集",
+  "reflection.writeTitle": "振り返りを書く",
+  "reflection.cancel": "キャンセル",
+  "reflection.save": "保存",
+  "promo.unlockPremium": "プレミアムを解除",
+  "therapistBanner.title": "セラピストコンソールの準備ができました",
+  "weekly.title": "今週の概要",
+  "insights.aiInsights": "AIインサイト",
+  "feedback.sendFeedback": "フィードバックを送信",
+  "feedback.thankYou": "ありがとう！"
 }

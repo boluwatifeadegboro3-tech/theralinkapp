@@ -4,12 +4,14 @@ import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { haptics } from '@/utils/haptics';
 import { SITUATIONS, type SituationType } from './types';
+import { useTranslation } from 'react-i18next';
 
 interface SituationalPhaseProps {
   onSelect: (situation: SituationType, customDescription?: string) => void;
 }
 
 export function SituationalPhase({ onSelect }: SituationalPhaseProps) {
+  const { t } = useTranslation('emergency');
   const [showCustomInput, setShowCustomInput] = useState(false);
   const [customText, setCustomText] = useState('');
 
@@ -34,7 +36,7 @@ export function SituationalPhase({ onSelect }: SituationalPhaseProps) {
         animate={{ opacity: 1 }}
         className="text-xl text-foreground font-light mb-2"
       >
-        What's happening right now?
+        {t('situational.whatsHappening')}
       </motion.p>
 
       <motion.p
@@ -43,7 +45,7 @@ export function SituationalPhase({ onSelect }: SituationalPhaseProps) {
         transition={{ delay: 0.2 }}
         className="text-sm text-muted-foreground mb-6"
       >
-        This helps us guide you through the right steps.
+        {t('situational.helpsGuide')}
       </motion.p>
 
       <AnimatePresence mode="wait">
@@ -58,23 +60,16 @@ export function SituationalPhase({ onSelect }: SituationalPhaseProps) {
             <Textarea
               value={customText}
               onChange={(e) => setCustomText(e.target.value)}
-              placeholder="Describe what's happening..."
+              placeholder={t('situational.describePlaceholder')}
               className="flex-1 min-h-[120px] resize-none text-sm"
               autoFocus
             />
             <div className="flex gap-2">
-              <Button
-                variant="outline"
-                onClick={() => setShowCustomInput(false)}
-                className="flex-1"
-              >
-                Back
+              <Button variant="outline" onClick={() => setShowCustomInput(false)} className="flex-1">
+                {t('situational.back')}
               </Button>
-              <Button
-                onClick={handleCustomSubmit}
-                className="flex-1"
-              >
-                Continue
+              <Button onClick={handleCustomSubmit} className="flex-1">
+                {t('situational.continue')}
               </Button>
             </div>
           </motion.div>
@@ -102,7 +97,7 @@ export function SituationalPhase({ onSelect }: SituationalPhaseProps) {
                   <div className="flex flex-col items-start">
                     <span className="text-sm">{situation.label}</span>
                     {situation.id === 'custom' && (
-                      <span className="text-xs text-muted-foreground">Describe your situation in your own words</span>
+                      <span className="text-xs text-muted-foreground">{t('situational.describeOwn')}</span>
                     )}
                   </div>
                 </Button>

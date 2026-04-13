@@ -345,5 +345,20 @@
       "smellQ": "Ne kokusu alıyorsun?",
       "smellPlaceholder": "örn., Taze yağmur, çiçekler..."
     }
-  }
+  },
+  "moodGoal.hitTitle": "Ruh hali hedefinize ulaştınız! 🎉",
+  "moodGoal.keepGoal": "Hedefimi koru",
+  "moodGoal.progressTitle": "İlerleme her zaman doğrusal değildir",
+  "moodGoal.breathe": "Nefes almak için bir an durun",
+  "moodGoal.keepTrying": "Denemeye devam",
+  "reflection.editTitle": "Yansımayı Düzenle",
+  "reflection.writeTitle": "Yansıma Yaz",
+  "reflection.cancel": "İptal",
+  "reflection.save": "Kaydet",
+  "promo.unlockPremium": "Premium'u Aç",
+  "therapistBanner.title": "Terapist Konsolunuz hazır",
+  "weekly.title": "Bu hafta bir bakışta",
+  "insights.aiInsights": "AI İçgörüleri",
+  "feedback.sendFeedback": "Geri Bildirim Gönder",
+  "feedback.thankYou": "Teşekkürler!"
 }

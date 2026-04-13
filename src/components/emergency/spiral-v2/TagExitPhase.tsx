@@ -3,12 +3,14 @@ import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { haptics } from '@/utils/haptics';
 import { TRIGGER_TAGS, type TriggerTag } from './types';
+import { useTranslation } from 'react-i18next';
 
 interface TagExitPhaseProps {
   onComplete: (tags: string[], customTrigger: string | null) => void;
 }
 
 export function TagExitPhase({ onComplete }: TagExitPhaseProps) {
+  const { t } = useTranslation('emergency');
   const [selectedTags, setSelectedTags] = useState<TriggerTag[]>([]);
   const [customTrigger, setCustomTrigger] = useState('');
 
@@ -31,7 +33,7 @@ export function TagExitPhase({ onComplete }: TagExitPhaseProps) {
         animate={{ opacity: 1 }}
         className="text-xl text-foreground font-light mb-2"
       >
-        What triggered this?
+        {t('tagExit.whatTriggered')}
       </motion.p>
 
       <motion.p
@@ -40,7 +42,7 @@ export function TagExitPhase({ onComplete }: TagExitPhaseProps) {
         transition={{ delay: 0.2 }}
         className="text-sm text-muted-foreground mb-6"
       >
-        Select any that apply, or describe in your own words.
+        {t('tagExit.selectAny')}
       </motion.p>
 
       <div className="flex flex-wrap gap-2 mb-4">
@@ -62,16 +64,12 @@ export function TagExitPhase({ onComplete }: TagExitPhaseProps) {
         ))}
       </div>
 
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.6 }}
-      >
+      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }}>
         <textarea
           value={customTrigger}
           onChange={(e) => setCustomTrigger(e.target.value.slice(0, 200))}
           className="w-full resize-none bg-transparent border border-border rounded-lg p-3 text-foreground placeholder:text-muted-foreground/40 focus:outline-none focus:ring-1 focus:ring-primary/30 text-sm leading-relaxed min-h-[80px]"
-          placeholder="Or describe what triggered this..."
+          placeholder={t('tagExit.describeTrigger')}
           maxLength={200}
         />
         <p className="text-xs text-muted-foreground/50 text-right mt-1">
@@ -81,7 +79,7 @@ export function TagExitPhase({ onComplete }: TagExitPhaseProps) {
 
       <div className="mt-auto">
         <Button onClick={handleContinue} className="w-full">
-          Continue
+          {t('tagExit.continue')}
         </Button>
       </div>
     </div>
