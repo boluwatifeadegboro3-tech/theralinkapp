@@ -14,6 +14,7 @@ import enterprise from '../locales/ar/enterprise.json';
 import subscription from '../locales/ar/subscription.json';
 import achievements from '../locales/ar/achievements.json';
 import assessments from '../locales/ar/assessments.json';
+import emergency from '../locales/ar/emergency.json';
 import support from '../locales/ar/support.json';
 
-export default { common, landing, auth, dashboard, settings, tracks, circles, skills, help, therapist, admin, moderator, enterprise, subscription, achievements, assessments, support };
+export default { common, landing, auth, dashboard, settings, tracks, circles, skills, help, therapist, admin, moderator, enterprise, subscription, achievements, assessments, emergency, support };
