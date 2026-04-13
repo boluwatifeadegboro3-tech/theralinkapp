@@ -2,6 +2,7 @@ import { useState, useMemo } from 'react';
 import { Lightbulb, RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import { useTranslation } from 'react-i18next';
 
 const PROMPTS = {
   morning: [
@@ -69,6 +70,7 @@ function getShuffled<T>(arr: T[], seed = 0): T[] {
 }
 
 export function JournalPrompts({ mood, onSelect, className }: JournalPromptsProps) {
+  const { t } = useTranslation('dashboard');
   const [seed, setSeed] = useState(0);
 
   const prompts = useMemo(() => {

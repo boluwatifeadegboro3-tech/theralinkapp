@@ -7,10 +7,12 @@ import { Input } from '@/components/ui/input';
 import { useAdminCredentials, TherapistCredential } from '@/hooks/useTherapistCredentials';
 import { CredentialReviewModal } from './CredentialReviewModal';
 import { format } from 'date-fns';
+import { useTranslation } from 'react-i18next';
 
 type StatusFilter = 'all' | 'pending' | 'approved' | 'rejected';
 
 export function VerificationRequestsTab() {
+  const { t } = useTranslation('admin');
   const { credentials, loading, approveCredential, rejectCredential, refreshCredentials, getSignedDocumentUrl } = useAdminCredentials();
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('pending');
   const [searchTerm, setSearchTerm] = useState('');

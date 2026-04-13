@@ -36,6 +36,7 @@ import {
 } from '@/components/ui/collapsible';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
+import { useTranslation } from 'react-i18next';
 
 interface Department {
   id: string;
@@ -73,6 +74,7 @@ interface OrgDepartmentsTabProps {
 const PRIVACY_THRESHOLD = 5; // Minimum members for analytics
 
 export function OrgDepartmentsTab({ 
+  const { t } = useTranslation('enterprise');
   organizationId, 
   members, 
   isAdmin, 

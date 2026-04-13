@@ -1,8 +1,10 @@
 import { Lock, Calendar, ThumbsUp, Smile } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
+import { useTranslation } from 'react-i18next';
 
 export function Footer() {
+  const { t } = useTranslation('common');
   const reassurances = [
     { icon: Lock, text: "Private and secure" },
     { icon: Calendar, text: "Cancel anytime" },

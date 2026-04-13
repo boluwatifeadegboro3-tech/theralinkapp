@@ -26,6 +26,7 @@ import { ChatDrawer, VideoSessionCard } from '@/components/communication';
 import { useVideoSessions } from '@/hooks/useVideoSessions';
 import { useTherapistClientChat } from '@/hooks/useTherapistClientChat';
 import { useToast } from '@/hooks/use-toast';
+import { useTranslation } from 'react-i18next';
 
 interface TherapistConnection {
   id: string;
@@ -34,6 +35,7 @@ interface TherapistConnection {
 }
 
 export function TherapistChatWidget() {
+  const { t } = useTranslation('therapist');
   const { user } = useAuth();
   const [connection, setConnection] = useState<TherapistConnection | null>(null);
   const [loading, setLoading] = useState(true);

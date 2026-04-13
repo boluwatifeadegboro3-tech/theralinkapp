@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
 export interface ConversationAnalysis {
   primaryEmotion: string;
@@ -50,6 +51,7 @@ interface Props {
 }
 
 export function ConversationInsightCard({ analysis }: Props) {
+  const { t } = useTranslation('support');
   const navigate = useNavigate();
   const emotionColor = EMOTION_COLORS[analysis.primaryEmotion.toLowerCase()] || EMOTION_COLORS.neutral;
   const crisisLevel = analysis.shouldEscalate && isCrisisLevel(analysis.escalationReason);

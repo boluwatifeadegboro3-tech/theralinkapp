@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { LessonCard } from './LessonCard';
 import { useElevenLabsAudio } from '@/hooks/useElevenLabsAudio';
 import { useToast } from '@/hooks/use-toast';
+import { useTranslation } from 'react-i18next';
 
 interface Exercise {
   name: string;
@@ -63,6 +64,7 @@ function isLessonsContent(content: string): LessonsContent | null {
 }
 
 export function ModuleContent({
+  const { t } = useTranslation('tracks');
   whyThisHappens,
   todaysAction,
   lowEnergyOption,

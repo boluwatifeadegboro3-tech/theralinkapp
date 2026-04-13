@@ -3,6 +3,7 @@ import { Plus, Trash2 } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import type { Client } from './types';
+import { useTranslation } from 'react-i18next';
 
 interface Task {
   id: string;
@@ -28,6 +29,7 @@ function saveTasks(tasks: Task[]) {
 }
 
 export function TherapistTaskManager({ clients }: TherapistTaskManagerProps) {
+  const { t } = useTranslation('therapist');
   const [tasks, setTasks] = useState<Task[]>(loadTasks);
   const [newTask, setNewTask] = useState('');
 

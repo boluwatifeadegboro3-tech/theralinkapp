@@ -5,6 +5,7 @@ import { Badge } from '@/components/ui/badge';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from '@/components/ui/dialog';
 import { Textarea } from '@/components/ui/textarea';
 import type { RiskFlag } from './types';
+import { useTranslation } from 'react-i18next';
 
 interface RiskFlagCardProps {
   flag: RiskFlag;
@@ -17,6 +18,7 @@ interface RiskFlagCardProps {
 }
 
 export function RiskFlagCard({
+  const { t } = useTranslation('moderator');
   flag,
   resolvingFlagId,
   resolveNotes,

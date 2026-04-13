@@ -8,6 +8,7 @@ import type { Message } from '@/hooks/useSupportChat';
 import { ConversationInsightCard } from './ConversationInsightCard';
 import type { ConversationAnalysis } from '@/hooks/useSupportChat';
 import theralinkLogo from '@/assets/theralink-logo.webp';
+import { useTranslation } from 'react-i18next';
 
 interface ChatMessageProps {
   message: Message;
@@ -15,6 +16,7 @@ interface ChatMessageProps {
 }
 
 export function ChatMessage({ message, analysis }: ChatMessageProps) {
+  const { t } = useTranslation('support');
   const isUser = message.role === 'user';
   const [copied, setCopied] = useState(false);
 

@@ -2,6 +2,7 @@ import { Globe } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { useTranslation } from 'react-i18next';
 
 // Complete list of all countries
 export const countries = [
@@ -46,6 +47,7 @@ interface LocationSectionProps {
 }
 
 export function LocationSection({ country, timezone, onCountryChange, onTimezoneChange }: LocationSectionProps) {
+  const { t } = useTranslation('settings');
   return (
     <Card>
       <CardHeader>

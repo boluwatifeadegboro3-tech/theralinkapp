@@ -7,6 +7,7 @@ import { ChatBubble } from './ChatBubble';
 import { useTherapistClientChat, ChatMessage } from '@/hooks/useTherapistClientChat';
 import { useAuth } from '@/lib/auth';
 import { Skeleton } from '@/components/ui/skeleton';
+import { useTranslation } from 'react-i18next';
 
 interface ChatWindowProps {
   therapistClientId: string;
@@ -14,6 +15,7 @@ interface ChatWindowProps {
 }
 
 export function ChatWindow({ therapistClientId, otherPartyName }: ChatWindowProps) {
+  const { t } = useTranslation('support');
   const { user } = useAuth();
   const { messages, loading, sending, sendMessage, markAsRead } =
     useTherapistClientChat({ therapistClientId });

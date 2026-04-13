@@ -4,6 +4,7 @@ import { Input } from '@/components/ui/input';
 import { RoleFilterBar } from './RoleFilterBar';
 import { UserCard } from './UserCard';
 import type { Profile, RoleFilter, RoleCounts } from './types';
+import { useTranslation } from 'react-i18next';
 
 interface UsersTabProps {
   profiles: Profile[];
@@ -23,6 +24,7 @@ interface UsersTabProps {
 }
 
 export function UsersTab({
+  const { t } = useTranslation('admin');
   profiles,
   filteredProfiles,
   searchTerm,

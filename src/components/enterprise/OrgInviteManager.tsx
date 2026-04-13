@@ -8,6 +8,7 @@ import { Badge } from '@/components/ui/badge';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { format, addDays } from 'date-fns';
+import { useTranslation } from 'react-i18next';
 
 interface InviteCode {
   id: string;
@@ -33,6 +34,7 @@ function generateCode(): string {
 }
 
 export function OrgInviteManager({ organizationId, isAdmin, availableSeats }: OrgInviteManagerProps) {
+  const { t } = useTranslation('enterprise');
   const { toast } = useToast();
   const [inviteCodes, setInviteCodes] = useState<InviteCode[]>([]);
   const [loading, setLoading] = useState(true);

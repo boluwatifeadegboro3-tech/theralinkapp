@@ -1,11 +1,13 @@
 import { Card, CardContent } from '@/components/ui/card';
 import { Pause } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 interface AdaptivePacingBannerProps {
   pacingMode: 'slow' | 'stabilize';
 }
 
 export function AdaptivePacingBanner({ pacingMode }: AdaptivePacingBannerProps) {
+  const { t } = useTranslation('tracks');
   const message = pacingMode === 'stabilize' 
     ? "Let's stabilise before moving forward."
     : "We're taking it slower. That's okay.";

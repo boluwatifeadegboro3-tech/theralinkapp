@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Sparkles, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
+import { useTranslation } from 'react-i18next';
 
 interface SuggestedFocusTodayProps {
   checkIns: { mood_int: number; stress_int: number; created_at: string; reflection_text?: string | null }[];
@@ -89,6 +90,7 @@ function deriveSuggestion(props: SuggestedFocusTodayProps): {
 }
 
 export function SuggestedFocusToday(props: SuggestedFocusTodayProps) {
+  const { t } = useTranslation('dashboard');
   const navigate = useNavigate();
   const suggestion = useMemo(() => deriveSuggestion(props), [props]);
 

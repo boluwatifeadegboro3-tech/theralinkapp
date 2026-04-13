@@ -7,6 +7,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { useOutcomeTracking, METRIC_DEFINITIONS } from '@/hooks/useOutcomeTracking';
 import { cn } from '@/lib/utils';
+import { useTranslation } from 'react-i18next';
 
 interface WeeklyOutcomeCheckinProps {
   isOpen: boolean;
@@ -15,6 +16,7 @@ interface WeeklyOutcomeCheckinProps {
 }
 
 export function WeeklyOutcomeCheckin({ 
+  const { t } = useTranslation('dashboard');
   isOpen, 
   onClose,
   trackType = 'general'

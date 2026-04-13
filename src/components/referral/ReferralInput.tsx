@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Gift, Check, X, ChevronDown, ChevronUp } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useTranslation } from 'react-i18next';
 
 interface ReferralInputProps {
   value: string;
@@ -13,6 +14,7 @@ interface ReferralInputProps {
 }
 
 export function ReferralInput({ value, onChange, onValidate, className }: ReferralInputProps) {
+  const { t } = useTranslation('dashboard');
   const [expanded, setExpanded] = useState(!!value);
   const [validating, setValidating] = useState(false);
   const [isValid, setIsValid] = useState<boolean | null>(null);

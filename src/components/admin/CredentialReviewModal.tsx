@@ -9,6 +9,7 @@ import { Separator } from '@/components/ui/separator';
 import { TherapistCredential } from '@/hooks/useTherapistCredentials';
 import { useAuth } from '@/lib/auth';
 import { format } from 'date-fns';
+import { useTranslation } from 'react-i18next';
 
 interface CredentialReviewModalProps {
   credential: TherapistCredential & { therapist?: { nickname: string | null; email: string } };
@@ -20,6 +21,7 @@ interface CredentialReviewModalProps {
 }
 
 export function CredentialReviewModal({
+  const { t } = useTranslation('admin');
   credential,
   onClose,
   onApprove,

@@ -5,6 +5,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
+import { useTranslation } from 'react-i18next';
 
 interface ChatInputProps {
   onSend: (message: string) => void;
@@ -30,6 +31,7 @@ const getErrorMessage = (error: string): string => {
 };
 
 export function ChatInput({ onSend, isLoading, placeholder }: ChatInputProps) {
+  const { t } = useTranslation('support');
   const [input, setInput] = useState('');
   const [isListening, setIsListening] = useState(false);
   const [isTranscribing, setIsTranscribing] = useState(false);

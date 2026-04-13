@@ -9,6 +9,7 @@ import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
 import { TherapistReviews } from './TherapistReviews';
 import { formatRate } from '@/lib/currencyUtils';
+import { useTranslation } from 'react-i18next';
 
 interface TherapistProfileProps {
   therapistId: string;
@@ -29,6 +30,7 @@ interface TherapistDetails {
 }
 
 export function TherapistProfile({ therapistId, onClose, onRefresh }: TherapistProfileProps) {
+  const { t } = useTranslation('therapist');
   const { user } = useAuth();
   const { toast } = useToast();
   const [therapist, setTherapist] = useState<TherapistDetails | null>(null);
