@@ -21,10 +21,10 @@ export function Footer() {
           </div>
 
           {/* Reassurances */}
-          <div className="flex flex-wrap items-center justify-center gap-4 md:gap-6">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm text-muted-foreground">
             {reassurances.map((item, index) => (
-              <div key={index} className="flex items-center gap-1.5 text-sm text-muted-foreground">
-                <item.icon className="h-4 w-4" />
+              <div key={index} className="flex items-center justify-center gap-1.5">
+                <item.icon className="h-4 w-4 shrink-0" />
                 <span>{item.text}</span>
               </div>
             ))}
