@@ -6,6 +6,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { useAnalytics } from '@/hooks/useAnalytics';
 import {
+import { useTranslation } from 'react-i18next';
   THERAPIST_QUESTIONS,
   CLIENT_QUESTIONS,
   THERAPIST_INTENTS,
@@ -25,6 +26,7 @@ interface PreSignupQuestionnaireProps {
 }
 
 export function PreSignupQuestionnaire({ onComplete }: PreSignupQuestionnaireProps) {
+  const { t } = useTranslation('auth');
   const [currentStep, setCurrentStep] = useState(0);
   const [showCustomInput, setShowCustomInput] = useState<Record<string, boolean>>({});
   const [responses, setResponses] = useState<QuestionnaireResponses>({

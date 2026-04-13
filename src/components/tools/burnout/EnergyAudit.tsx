@@ -10,6 +10,7 @@ import { useAuth } from '@/lib/auth';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
+import { useTranslation } from 'react-i18next';
 
 type EnergyEntry = {
   type: 'drain' | 'gain';
@@ -28,6 +29,7 @@ const PRESET_GAINS = [
 ];
 
 export function EnergyAudit() {
+  const { t } = useTranslation('tools');
   const { user } = useAuth();
   const queryClient = useQueryClient();
   const [entries, setEntries] = useState<EnergyEntry[]>([]);
@@ -69,7 +71,7 @@ export function EnergyAudit() {
       if (error) throw error;
     },
     onSuccess: () => {
-      toast({ title: "Energy audit saved!", description: "Check your patterns over time." });
+      toast({ title: t('energyAudit.saved'), description: t('energyAudit.savedDesc') });
       setEntries([]);
     }
   });
@@ -138,7 +140,7 @@ export function EnergyAudit() {
               </div>
               <div className="flex gap-2">
                 <Input
-                  placeholder="Custom drain..."
+                  placeholder=t('energyAudit.customDrainPlaceholder')
                   value={customLabel}
                   onChange={(e) => setCustomLabel(e.target.value)}
                   className="text-sm"
@@ -203,7 +205,7 @@ export function EnergyAudit() {
               </div>
               <div className="flex gap-2">
                 <Input
-                  placeholder="Custom gain..."
+                  placeholder=t('energyAudit.customGainPlaceholder')
                   value={customLabel}
                   onChange={(e) => setCustomLabel(e.target.value)}
                   className="text-sm"

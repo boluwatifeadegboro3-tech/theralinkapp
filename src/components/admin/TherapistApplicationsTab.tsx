@@ -37,6 +37,7 @@ import {
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/lib/auth';
+import { useTranslation } from 'react-i18next';
 
 interface Application {
   id: string;
@@ -253,6 +254,7 @@ function ApplicationDetails({ application }: { application: Application }) {
 }
 
 export function TherapistApplicationsTab() {
+  const { t } = useTranslation('admin');
   const [applications, setApplications] = useState<Application[]>([]);
   const [loading, setLoading] = useState(true);
   const [processingId, setProcessingId] = useState<string | null>(null);

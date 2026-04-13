@@ -7,8 +7,10 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
 import { formatDistanceToNow } from 'date-fns';
+import { useTranslation } from 'react-i18next';
 
 export function WeeklyReflection() {
+  const { t } = useTranslation('tools');
   const { user } = useAuth();
   const { toast } = useToast();
   const [wentWell, setWentWell] = useState('');
@@ -81,7 +83,7 @@ export function WeeklyReflection() {
             ✅ What went well this week?
           </Label>
           <Textarea
-            placeholder="Even small wins count — a good conversation, keeping a habit, feeling proud…"
+            placeholder=t('weeklyReflection.winsPlaceholder')
             value={wentWell}
             onChange={(e) => setWentWell(e.target.value)}
             rows={3}
@@ -94,7 +96,7 @@ export function WeeklyReflection() {
             🌊 What challenged you?
           </Label>
           <Textarea
-            placeholder="Situations, emotions, or patterns that were difficult…"
+            placeholder=t('weeklyReflection.challengesPlaceholder')
             value={challenged}
             onChange={(e) => setChallenged(e.target.value)}
             rows={3}
@@ -107,7 +109,7 @@ export function WeeklyReflection() {
             🔄 One thing you'd do differently
           </Label>
           <Textarea
-            placeholder="Not self-criticism — just one honest learning…"
+            placeholder=t('weeklyReflection.learningPlaceholder')
             value={doOver}
             onChange={(e) => setDoOver(e.target.value)}
             rows={2}

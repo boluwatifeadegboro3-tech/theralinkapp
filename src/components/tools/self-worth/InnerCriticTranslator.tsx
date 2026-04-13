@@ -9,6 +9,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from '@/hooks/use-toast';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { useTranslation } from 'react-i18next';
 
 interface Translation {
   id: string;
@@ -30,6 +31,7 @@ const EXAMPLE_TRANSLATIONS = [
 ];
 
 export function InnerCriticTranslator() {
+  const { t } = useTranslation('tools');
   const { user } = useAuth();
   const queryClient = useQueryClient();
   
@@ -210,7 +212,7 @@ export function InnerCriticTranslator() {
                   <span className="text-destructive">Inner Critic says:</span>
                 </label>
                 <Textarea
-                  placeholder="Write the harsh thing you're telling yourself..."
+                  placeholder=t('innerCriticTranslator.criticPlaceholder')
                   value={criticStatement}
                   onChange={(e) => setCriticStatement(e.target.value)}
                   className="resize-none min-h-[80px]"
@@ -240,7 +242,7 @@ export function InnerCriticTranslator() {
                   <span className="text-primary">Compassionate translation:</span>
                 </label>
                 <Textarea
-                  placeholder="Rewrite with kindness and understanding..."
+                  placeholder=t('innerCriticTranslator.compassionatePlaceholder')
                   value={translation}
                   onChange={(e) => setTranslation(e.target.value)}
                   className="resize-none min-h-[80px]"

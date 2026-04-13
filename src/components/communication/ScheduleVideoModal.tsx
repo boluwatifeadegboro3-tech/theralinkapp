@@ -27,6 +27,7 @@ import { Label } from '@/components/ui/label';
 import { cn } from '@/lib/utils';
 import { useVideoSessions } from '@/hooks/useVideoSessions';
 import { useToast } from '@/hooks/use-toast';
+import { useTranslation } from 'react-i18next';
 
 interface ScheduleVideoModalProps {
   open: boolean;
@@ -36,6 +37,7 @@ interface ScheduleVideoModalProps {
 }
 
 export function ScheduleVideoModal({
+  const { t } = useTranslation('therapist');
   open,
   onOpenChange,
   therapistClientId,

@@ -10,6 +10,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { format, isPast, isToday } from 'date-fns';
+import { useTranslation } from 'react-i18next';
 
 interface Assignment {
   id: string;
@@ -26,6 +27,7 @@ interface TherapistAssignmentsCardProps {
 }
 
 export const TherapistAssignmentsCard = ({ userId }: TherapistAssignmentsCardProps) => {
+  const { t } = useTranslation('therapist');
   const navigate = useNavigate();
   const [assignments, setAssignments] = useState<Assignment[]>([]);
   const [loading, setLoading] = useState(true);

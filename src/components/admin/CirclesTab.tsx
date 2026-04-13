@@ -2,6 +2,7 @@ import { Users } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import type { Circle, AgendaTemplate, Profile } from './types';
+import { useTranslation } from 'react-i18next';
 
 interface CirclesTabProps {
   circles: Circle[];
@@ -13,6 +14,7 @@ interface CirclesTabProps {
 }
 
 export function CirclesTab({
+  const { t } = useTranslation('admin');
   circles,
   agendaTemplates,
   moderators,

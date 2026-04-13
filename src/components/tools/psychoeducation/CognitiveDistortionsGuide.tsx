@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Lightbulb, ChevronDown, ChevronUp } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 const DISTORTIONS = [
   { name: 'All-or-nothing thinking', example: '"If I\'m not perfect, I\'m a total failure."', fix: 'Look for the middle ground — most things exist on a spectrum.' },
@@ -17,6 +18,7 @@ const DISTORTIONS = [
 ];
 
 export function CognitiveDistortionsGuide() {
+  const { t } = useTranslation('tools');
   const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
 
   return (

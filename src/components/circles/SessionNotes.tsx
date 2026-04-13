@@ -6,6 +6,7 @@ import { Label } from '@/components/ui/label';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { FileText, Save } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 interface SessionNotesProps {
   circleId: string;
@@ -16,6 +17,7 @@ interface SessionNotesProps {
 }
 
 export function SessionNotes({ circleId, userId, isOpen, onClose, onSaved }: SessionNotesProps) {
+  const { t } = useTranslation('circles');
   const [notes, setNotes] = useState('');
   const [keyTakeaways, setKeyTakeaways] = useState('');
   const [actionItems, setActionItems] = useState('');

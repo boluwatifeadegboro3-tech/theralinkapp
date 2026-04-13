@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { haptics } from '@/utils/haptics';
 import { NEXT_ACTIONS } from './types';
+import { useTranslation } from 'react-i18next';
 
 const ACTION_AFFIRMATIONS: Record<string, string> = {
   walk: "Fresh air is a great reset. Even 2 minutes can shift your perspective.",
@@ -15,6 +16,7 @@ interface TimeHorizonPhaseProps {
 }
 
 export function TimeHorizonPhase({ onSelect }: TimeHorizonPhaseProps) {
+  const { t } = useTranslation('emergency');
   const [selected, setSelected] = useState<string | null>(null);
 
   const handleSelect = (actionId: string) => {

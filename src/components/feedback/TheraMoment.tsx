@@ -1,6 +1,7 @@
 import { useEffect, useState, createContext, useContext, useCallback, ReactNode } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { X } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -97,6 +98,7 @@ interface ActiveMoment {
 }
 
 export function TheraMomentProvider({ children }: { children: ReactNode }) {
+  const { t } = useTranslation('dashboard');
   const [moments, setMoments] = useState<ActiveMoment[]>([]);
   const [counter, setCounter] = useState(0);
 

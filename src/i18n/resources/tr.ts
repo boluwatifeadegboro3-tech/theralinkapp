@@ -15,6 +15,7 @@ import subscription from '../locales/tr/subscription.json';
 import achievements from '../locales/tr/achievements.json';
 import assessments from '../locales/tr/assessments.json';
 import emergency from '../locales/tr/emergency.json';
+import tools from '../locales/tr/tools.json';
 import support from '../locales/tr/support.json';
 
-export default { common, landing, auth, dashboard, settings, tracks, circles, skills, help, therapist, admin, moderator, enterprise, subscription, achievements, assessments, emergency, support };
+export default { common, landing, auth, dashboard, settings, tracks, circles, skills, help, therapist, admin, moderator, enterprise, subscription, achievements, assessments, emergency, support, tools };

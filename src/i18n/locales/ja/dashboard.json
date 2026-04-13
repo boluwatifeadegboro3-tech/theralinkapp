@@ -161,5 +161,8 @@
   "weekly.title": "今週の概要",
   "insights.aiInsights": "AIインサイト",
   "feedback.sendFeedback": "フィードバックを送信",
-  "feedback.thankYou": "ありがとう！"
+  "feedback.thankYou": "ありがとう！",
+  "continueTrack": {
+    "info": "Pick up where you left off in your current learning track."
+  }
 }

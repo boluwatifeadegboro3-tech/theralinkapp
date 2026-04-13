@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
+import { useTranslation } from 'react-i18next';
 
 interface ShareableProgressCardProps {
   averageMood: number | null;
@@ -14,6 +15,7 @@ interface ShareableProgressCardProps {
 }
 
 export function ShareableProgressCard({
+  const { t } = useTranslation('dashboard');
   averageMood,
   totalCheckIns,
   streak,

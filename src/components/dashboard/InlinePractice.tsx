@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import confetti from 'canvas-confetti';
+import { useTranslation } from 'react-i18next';
 
 interface PracticeStep {
   instruction: string;
@@ -74,6 +75,7 @@ const CELEBRATION_MESSAGES = [
 ];
 
 export function InlinePractice({ 
+  const { t } = useTranslation('dashboard');
   title, 
   description, 
   steps, 

@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Play, Pause, X, Check } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 
 interface GuidedPracticeTimerProps {
   onComplete: () => void;
@@ -25,6 +26,7 @@ const GUIDANCE_MESSAGES = [
 const MILESTONES = [30, 60, 90, 120];
 
 export function GuidedPracticeTimer({ 
+  const { t } = useTranslation('tracks');
   onComplete, 
   onCancel, 
   exerciseText,

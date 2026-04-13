@@ -5,6 +5,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { supabase } from '@/integrations/supabase/client';
 import { format } from 'date-fns';
+import { useTranslation } from 'react-i18next';
 
 interface Profile {
   email: string;
@@ -26,6 +27,7 @@ interface AccountStats {
 }
 
 export function ProfileSection({ profile, nickname, onNicknameChange, userId }: ProfileSectionProps) {
+  const { t } = useTranslation('settings');
   const [stats, setStats] = useState<AccountStats>({
     checkInsCount: 0,
     modulesCompleted: 0,

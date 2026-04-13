@@ -8,6 +8,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Progress } from '@/components/ui/progress';
 import { Badge } from '@/components/ui/badge';
 import {
+import { useTranslation } from 'react-i18next';
   ResponsiveContainer, AreaChart, Area, XAxis, YAxis,
   Tooltip, BarChart, Bar, Cell
 } from 'recharts';
@@ -86,6 +87,7 @@ function MetricCard({
 }
 
 export function OrgWellnessDashboard({ analytics, memberCount, organizationName }: OrgWellnessDashboardProps) {
+  const { t } = useTranslation('enterprise');
   // Simulated 4-week mood trend for sparkline
   const moodTrendData = useMemo(() => {
     if (!analytics) return [];

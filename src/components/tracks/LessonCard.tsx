@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { useElevenLabsAudio } from '@/hooks/useElevenLabsAudio';
 import { useToast } from '@/hooks/use-toast';
+import { useTranslation } from 'react-i18next';
 
 interface Exercise {
   name: string;
@@ -19,6 +20,7 @@ interface LessonCardProps {
 }
 
 export function LessonCard({ number, title, content, exercise }: LessonCardProps) {
+  const { t } = useTranslation('tracks');
   const { play, pause, replayFromCache, isPlaying, isLoading, error, hasCache } = useElevenLabsAudio({ voiceId: 'laura' });
   const { toast } = useToast();
 

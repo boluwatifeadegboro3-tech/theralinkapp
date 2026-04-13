@@ -24,6 +24,7 @@ import { TriggerTracker, SessionPrep, WeeklyReflection } from './session-prep';
 import { AnxietyCycleExplainer, CognitiveDistortionsGuide, StressResponseExplainer, AttachmentStylesGuide, WindowOfToleranceExplainer } from './psychoeducation';
 import { HabitTracker, MicroTaskGoals } from './behaviour-change';
 import { CrisisCopingPlan, RelapsePreventionPlan } from './safety';
+import { useTranslation } from 'react-i18next';
 
 interface ToolDef {
   id: string;
@@ -508,6 +509,7 @@ function ToolCard({ tool, onClick }: { tool: ToolDef; onClick: () => void }) {
 
 // ─── Main hub ────────────────────────────────────────────────────────────────
 export function AllToolsHub() {
+  const { t } = useTranslation('tools');
   const navigate = useNavigate();
   const [activeSectionId, setActiveSectionId] = useState<string | null>(null);
   const [activeToolId, setActiveToolId] = useState<string | null>(null);

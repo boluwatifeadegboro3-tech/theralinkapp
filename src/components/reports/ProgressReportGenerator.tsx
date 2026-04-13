@@ -9,12 +9,14 @@ import { ReportPreview } from './ReportPreview';
 import { useToast } from '@/hooks/use-toast';
 import html2canvas from 'html2canvas';
 import jsPDF from 'jspdf';
+import { useTranslation } from 'react-i18next';
 
 interface ProgressReportGeneratorProps {
   userName?: string;
 }
 
 export function ProgressReportGenerator({ userName = 'User' }: ProgressReportGeneratorProps) {
+  const { t } = useTranslation('dashboard');
   const [dateRange, setDateRange] = useState('30');
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
   const [isDownloading, setIsDownloading] = useState(false);

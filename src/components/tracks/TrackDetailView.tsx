@@ -7,6 +7,7 @@ import { OutcomeStatement } from './OutcomeStatement';
 import { AdaptivePacingBanner } from './AdaptivePacingBanner';
 import { TrackToolsSection } from './TrackToolsSection';
 import type { Track, Module, TrackProgress } from './types';
+import { useTranslation } from 'react-i18next';
 
 const iconMap: Record<string, any> = {
   heart: Heart,
@@ -40,6 +41,7 @@ const isAddictionTrack = (trackName: string) => {
 };
 
 export function TrackDetailView({
+  const { t } = useTranslation('tracks');
   track,
   modules,
   trackProgress,

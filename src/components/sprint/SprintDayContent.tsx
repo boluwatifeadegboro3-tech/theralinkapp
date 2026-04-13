@@ -6,6 +6,7 @@ import { Badge } from '@/components/ui/badge';
 import { Check, Wind, Brain, RefreshCw, Zap, Heart, Trophy } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
+import { useTranslation } from 'react-i18next';
 
 interface SprintDayContentProps {
   dayNumber: number;
@@ -18,6 +19,7 @@ const dayIcons = [Zap, Wind, Brain, RefreshCw, Zap, Heart, Trophy];
 const intensityLabels = ['Low', 'Medium', 'High'];
 
 export function SprintDayContent({ dayNumber, onComplete, isCompleting }: SprintDayContentProps) {
+  const { t } = useTranslation('dashboard');
   const [reflection, setReflection] = useState('');
   const [stressors, setStressors] = useState<{ text: string; intensity: number }[]>([]);
   const [newStressor, setNewStressor] = useState('');

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Trophy, Star, Sparkles, PartyPopper } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import { useTranslation } from 'react-i18next';
 
 interface MilestoneModalProps {
   milestone: 25 | 50 | 75 | 100;
@@ -47,6 +48,7 @@ const milestoneConfig = {
 };
 
 export function MilestoneModal({
+  const { t } = useTranslation('tracks');
   milestone,
   trackName,
   completedModules,

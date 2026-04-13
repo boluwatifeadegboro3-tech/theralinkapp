@@ -7,6 +7,7 @@ import { SprintProgress } from './SprintProgress';
 import { useStabilitySprint, SPRINT_DAYS } from '@/hooks/useStabilitySprint';
 import { useSubscription } from '@/hooks/useSubscription';
 import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 
 function getMotivationalText(started: boolean, currentDay: number) {
   if (!started) return 'Most people feel a difference by Day 3';
@@ -16,6 +17,7 @@ function getMotivationalText(started: boolean, currentDay: number) {
 }
 
 export function StabilitySprintBanner() {
+  const { t } = useTranslation('dashboard');
   const navigate = useNavigate();
   const { sprintStarted, sprintCompleted, completedDayNumbers, currentDay, isLoading, startSprint, canUnlockNextDay } = useStabilitySprint();
   const { isPremium } = useSubscription();

@@ -11,6 +11,7 @@ import { useAuth } from '@/lib/auth';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
+import { useTranslation } from 'react-i18next';
 
 type Boundary = {
   id: string;
@@ -33,6 +34,7 @@ const EXAMPLE_BOUNDARIES = [
 ];
 
 export function BoundaryBuilder() {
+  const { t } = useTranslation('tools');
   const { user } = useAuth();
   const queryClient = useQueryClient();
   const [isAdding, setIsAdding] = useState(false);
@@ -90,7 +92,7 @@ export function BoundaryBuilder() {
       setSelectedArea('');
       setBoundary('');
       setResponseScript('');
-      toast({ title: "Boundary added!", description: "You're building healthier limits." });
+      toast({ title: t('boundaryBuilder.boundaryAdded'), description: t('boundaryBuilder.boundaryAddedDesc') });
     }
   });
 
@@ -111,7 +113,7 @@ export function BoundaryBuilder() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['boundaries'] });
-      toast({ title: "Great job!", description: "Boundary enforced." });
+      toast({ title: t('boundaryBuilder.enforced'), description: t('boundaryBuilder.enforcedDesc') });
     }
   });
 
@@ -156,7 +158,7 @@ export function BoundaryBuilder() {
               <Input
                 value={boundary}
                 onChange={(e) => setBoundary(e.target.value)}
-                placeholder="What limit are you setting?"
+                placeholder=t('boundaryBuilder.boundaryPlaceholder')
               />
             </div>
 
@@ -165,7 +167,7 @@ export function BoundaryBuilder() {
               <Textarea
                 value={responseScript}
                 onChange={(e) => setResponseScript(e.target.value)}
-                placeholder="What will you say when this boundary is tested?"
+                placeholder=t('boundaryBuilder.responsePlaceholder')
                 rows={2}
               />
             </div>

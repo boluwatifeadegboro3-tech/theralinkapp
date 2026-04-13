@@ -2,6 +2,7 @@ import { ReactNode } from 'react';
 import { Menu } from 'lucide-react';
 import { SidebarProvider, useSidebar } from '@/components/ui/sidebar';
 import { TherapistSidebar, type TherapistView } from './TherapistSidebar';
+import { useTranslation } from 'react-i18next';
 
 interface TherapistLayoutProps {
   activeView: TherapistView;
@@ -23,6 +24,7 @@ function SidebarToggle() {
 }
 
 export function TherapistLayout({ activeView, onViewChange, children }: TherapistLayoutProps) {
+  const { t } = useTranslation('therapist');
   return (
     <SidebarProvider defaultOpen={true}>
       <div className="min-h-screen flex w-full bg-background">

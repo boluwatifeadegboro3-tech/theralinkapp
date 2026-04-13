@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Heart, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { haptics } from '@/utils/haptics';
+import { useTranslation } from 'react-i18next';
 
 interface RegulationReinforcementProps {
   aiEncouragement?: string;
@@ -27,6 +28,7 @@ const DEFAULT_ENCOURAGEMENT = [
 ];
 
 export function RegulationReinforcement({
+  const { t } = useTranslation('emergency');
   aiEncouragement,
   suggestedTechnique,
   onComplete,

@@ -9,6 +9,7 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import type { Circle } from './types';
 import { DAY_NAMES } from './types';
+import { useTranslation } from 'react-i18next';
 
 interface CircleCardProps {
   circle: Circle;
@@ -40,6 +41,7 @@ const formatTime = (timeStr: string): string => {
 };
 
 export const CircleCard = memo(function CircleCard({
+  const { t } = useTranslation('circles');
   circle,
   memberStatus,
   memberCount,

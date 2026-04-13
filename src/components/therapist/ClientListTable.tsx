@@ -4,6 +4,7 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { formatDistanceToNow } from 'date-fns';
 import type { Client } from './types';
+import { useTranslation } from 'react-i18next';
 
 interface ClientListTableProps {
   clients: Client[];
@@ -62,6 +63,7 @@ function filterClients(clients: Client[], filter: FilterTab): Client[] {
 }
 
 export function ClientListTable({ clients, onSelectClient, onChat }: ClientListTableProps) {
+  const { t } = useTranslation('therapist');
   const [search, setSearch] = useState('');
   const [activeFilter, setActiveFilter] = useState<FilterTab>('all');
 

@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
 import { Calendar, X } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 interface WeeklyIntegrationPromptProps {
   onSubmit: (source: 'track_action' | 'peer_circle' | 'outside_app', note?: string) => void;
@@ -10,6 +11,7 @@ interface WeeklyIntegrationPromptProps {
 }
 
 export function WeeklyIntegrationPrompt({ onSubmit, onDismiss }: WeeklyIntegrationPromptProps) {
+  const { t } = useTranslation('tracks');
   const [selected, setSelected] = useState<'track_action' | 'peer_circle' | 'outside_app' | null>(null);
   const [note, setNote] = useState('');
 

@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Heart } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { haptics } from '@/utils/haptics';
+import { useTranslation } from 'react-i18next';
 
 const MOTIVATIONAL_MESSAGES = [
   "You just did something brave.",
@@ -17,6 +18,7 @@ interface ExitScreenProps {
 }
 
 export function ExitScreen({ onClose }: ExitScreenProps) {
+  const { t } = useTranslation('emergency');
   const [message] = useState(
     () => MOTIVATIONAL_MESSAGES[Math.floor(Math.random() * MOTIVATIONAL_MESSAGES.length)]
   );

@@ -1,0 +1,408 @@
+{
+  "allToolsHub": {
+    "title": "All Tools",
+    "subtitle": "Evidence-based therapeutic tools",
+    "search": "Search tools...",
+    "categories": "Categories",
+    "favorites": "Favorites",
+    "noFavorites": "No favorites yet",
+    "noResults": "No tools match your search",
+    "recentlyUsed": "Recently Used",
+    "back": "Back"
+  },
+  "habitTracker": {
+    "title": "Habit Tracker",
+    "description": "Build consistent daily habits. Check off each day to see your weekly progress.",
+    "addPlaceholder": "e.g., Take medication, Walk 15 min...",
+    "emptyState": "Add your first habit above to start tracking",
+    "habitColumn": "Habit",
+    "habitAdded": "Habit added",
+    "habitRemoved": "Habit removed"
+  },
+  "microTaskGoals": {
+    "title": "Micro-Task Goals",
+    "description": "Set a goal, break it into small steps. Small wins build momentum.",
+    "goalPlaceholder": "e.g., Improve sleep routine",
+    "taskPlaceholder": "Add a micro-task...",
+    "emptyState": "Create your first goal to get started",
+    "goalCompleted": "🎉 Goal completed!"
+  },
+  "exposureLadder": {
+    "title": "Exposure Ladder",
+    "description": "Gradually face feared situations, starting from the least to most anxiety-provoking.",
+    "addStep": "Add Step",
+    "placeholder": "Describe the feared situation...",
+    "intensityLabel": "Intensity",
+    "markSuccess": "Mark as successful attempt",
+    "recordAttempt": "Record attempt",
+    "emptyState": "No items yet. Add your first fear to begin.",
+    "overallProgress": "Overall Progress",
+    "leastScary": "Least scary",
+    "mostScary": "Most scary",
+    "howToUse": "How to use:",
+    "added": "Added to your ladder",
+    "greatProgress": "Great progress! 🎉",
+    "everyAttempt": "Every attempt builds strength",
+    "cancel": "Cancel"
+  },
+  "thoughtChallenger": {
+    "title": "Thought Challenger",
+    "description": "Challenge unhelpful thought patterns using CBT techniques.",
+    "emotionPlaceholder": "Or type your own emotion...",
+    "evidenceForPlaceholder": "What facts or experiences support this thought? Be honest...",
+    "evidenceAgainstPlaceholder": "What evidence contradicts this thought? Consider...",
+    "balancedPlaceholder": "Write a more balanced, realistic version of the thought...",
+    "prev": "Previous",
+    "next": "Next",
+    "history": "Previous Challenges",
+    "guidingQuestions": "Guiding Questions",
+    "saved": "Thought challenge saved!",
+    "newChallenge": "New Challenge",
+    "saveComplete": "Save & Complete",
+    "howItWorks": "How it works"
+  },
+  "worryTimeScheduler": {
+    "title": "Worry Time Scheduler",
+    "description": "Park your worries here and process them during your scheduled worry time.",
+    "worryPlaceholder": "What's worrying you?",
+    "processPlaceholder": "Is this worry actionable? What can you do about it?",
+    "worryParked": "Worry parked!",
+    "worryParkedDesc": "You can process it during your scheduled worry time.",
+    "worryProcessed": "Worry processed!",
+    "worryProcessedDesc": "Great job working through it.",
+    "parkedWorries": "Parked Worries",
+    "scheduleTime": "Schedule Worry Time",
+    "process": "Process",
+    "park": "Park this worry",
+    "addWorry": "Add a Worry to Process Later",
+    "processTitle": "Process This Worry",
+    "whatDecided": "What did you decide/realize?",
+    "markProcessed": "Mark as Processed"
+  },
+  "energyAudit": {
+    "title": "Energy Audit",
+    "description": "Track what drains and replenishes your energy throughout the day.",
+    "drains": "Energy Drains",
+    "gains": "Energy Gains",
+    "customDrainPlaceholder": "Custom drain...",
+    "customGainPlaceholder": "Custom gain...",
+    "saved": "Energy audit saved!",
+    "savedDesc": "Check your patterns over time.",
+    "cognitiveLoad": "Cognitive Load",
+    "decisions": "Decisions Made"
+  },
+  "behavioralActivation": {
+    "title": "Behavioral Activation Log",
+    "description": "Schedule and track mood-boosting activities to fight depression.",
+    "activityPlaceholder": "Or add your own...",
+    "activityAdded": "Activity added!",
+    "activityAddedDesc": "Complete it and rate how it felt.",
+    "niceWork": "Nice work!",
+    "activityLogged": "Activity logged.",
+    "pleasureRating": "Pleasure",
+    "masteryRating": "Mastery",
+    "suggested": "Suggested Activities"
+  },
+  "focusBlock": {
+    "title": "Focus Block Scheduler",
+    "description": "Structure focus sessions with built-in breaks to manage attention.",
+    "completedPlaceholder": "Describe what you completed…",
+    "distractionPlaceholder": "What's distracting you?",
+    "start": "Start Focus",
+    "pause": "Pause",
+    "resume": "Resume",
+    "reset": "Reset",
+    "focusTime": "Focus Time",
+    "breakTime": "Break Time",
+    "distractions": "Distractions"
+  },
+  "ruminationTimer": {
+    "title": "Rumination Timer",
+    "description": "Set a time limit for worry, then practice letting go.",
+    "timesUp": "Time's up!",
+    "timesUpDesc": "Your dedicated worry time has ended.",
+    "addTopic": "Add a topic",
+    "addTopicDesc": "What do you want to think about during this time?",
+    "sessionSaved": "Session saved!",
+    "sessionSavedDesc": "You're building healthier thinking patterns.",
+    "insightPlaceholder": "Did you gain any insights? Is this worry actionable?",
+    "thoughtPlaceholder": "Write down what's on your mind..."
+  },
+  "worryTree": {
+    "title": "Worry Tree",
+    "description": "A decision tree to help you process worries effectively.",
+    "worryPlaceholder": "I'm worried about...",
+    "actionableMessage": "You've made a plan. Now take that first small step.",
+    "releaseMessage": "You've chosen to release what you can't control. That takes strength.",
+    "isActionable": "Is this actionable?",
+    "yes": "Yes",
+    "no": "No",
+    "whatCanYouDo": "What can you do about it?",
+    "startOver": "Start Over"
+  },
+  "anxietyCycle": {
+    "title": "The Anxiety Cycle",
+    "description": "Understand how anxiety maintains itself through avoidance.",
+    "steps": {
+      "trigger": {
+        "label": "Trigger",
+        "description": "An event or situation — real or imagined"
+      },
+      "anxiousThought": {
+        "label": "Anxious thought",
+        "description": "\"What if something bad happens?\" — catastrophic interpretation"
+      },
+      "physicalResponse": {
+        "label": "Physical response",
+        "description": "Heart racing, sweating, tension — the body's alarm system"
+      },
+      "avoidance": {
+        "label": "Avoidance",
+        "description": "Escaping or avoiding the feared situation"
+      },
+      "reinforcement": {
+        "label": "Reinforcement",
+        "description": "The brain learns: \"Avoidance = safety\" — anxiety grows stronger"
+      }
+    },
+    "breakCycle": "Break the cycle",
+    "tryTool": "Try a tool"
+  },
+  "cognitiveDistortions": {
+    "title": "Cognitive Distortions Guide",
+    "description": "Learn to recognize common thinking traps.",
+    "distortions": [
+      {
+        "name": "All-or-nothing thinking",
+        "example": "\"If I'm not perfect, I'm a total failure.\"",
+        "fix": "Look for the middle ground — most things exist on a spectrum."
+      },
+      {
+        "name": "Catastrophising",
+        "example": "\"I made a mistake at work — I'll definitely get fired.\"",
+        "fix": "Ask: \"What's the most likely outcome?\" not the worst."
+      },
+      {
+        "name": "Mind reading",
+        "example": "\"They think I'm boring and weird.\"",
+        "fix": "You can't read minds. Check the evidence."
+      },
+      {
+        "name": "Fortune telling",
+        "example": "\"This will definitely go wrong.\"",
+        "fix": "Predictions aren't facts. What's happened in similar situations before?"
+      },
+      {
+        "name": "Emotional reasoning",
+        "example": "\"I feel anxious, so something must be dangerous.\"",
+        "fix": "Feelings aren't facts. Anxiety can fire without real danger."
+      },
+      {
+        "name": "Should statements",
+        "example": "\"I should be over this by now.\"",
+        "fix": "Replace \"should\" with \"I'd like to\" — it's gentler and more realistic."
+      },
+      {
+        "name": "Labelling",
+        "example": "\"I'm such an idiot.\"",
+        "fix": "Describe the behaviour, not the person: \"I made a mistake.\""
+      },
+      {
+        "name": "Discounting the positive",
+        "example": "\"That compliment doesn't count — they were just being nice.\"",
+        "fix": "Would you dismiss a friend's achievement the same way?"
+      },
+      {
+        "name": "Personalisation",
+        "example": "\"My friend cancelled — it must be because of me.\"",
+        "fix": "Consider all possible explanations, not just self-blame."
+      }
+    ]
+  },
+  "boundaryBuilder": {
+    "title": "Boundary Builder",
+    "description": "Define and practice healthy boundaries in relationships.",
+    "examples": [
+      {
+        "area": "Work",
+        "boundary": "No work emails after 7pm",
+        "response": "I'll get back to you first thing tomorrow."
+      },
+      {
+        "area": "Family",
+        "boundary": "Need notice for visits",
+        "response": "I'd love to see you! Can we schedule for next week?"
+      },
+      {
+        "area": "Self-care",
+        "boundary": "Protected morning routine",
+        "response": "I have a commitment until 9am. Can we meet after?"
+      }
+    ],
+    "boundaryPlaceholder": "What limit are you setting?",
+    "responsePlaceholder": "What will you say when this boundary is tested?",
+    "boundaryAdded": "Boundary added!",
+    "boundaryAddedDesc": "You're building healthier limits.",
+    "enforced": "Great job!",
+    "enforcedDesc": "Boundary enforced.",
+    "area": "Area",
+    "addBoundary": "Add Boundary"
+  },
+  "communicationTemplates": {
+    "title": "Communication Templates",
+    "description": "Ready-to-use scripts for difficult conversations.",
+    "customizePlaceholder": "Customize your script...",
+    "copied": "Copied to clipboard!",
+    "customize": "Customize",
+    "templates": {
+      "sayingNo": {
+        "title": "Saying No Gracefully",
+        "script": "Thank you for thinking of me. I'm not able to [request] right now. I appreciate you understanding."
+      },
+      "askingForHelp": {
+        "title": "Asking for Help",
+        "script": "I'm struggling with [situation] and could really use some support. Would you be able to help me with [specific ask]? It would mean a lot to me."
+      },
+      "feedback": {
+        "title": "Giving Constructive Feedback",
+        "script": "I've noticed [specific behavior] and I wanted to share my perspective. I think [observation/impact]. What's your take on this? I'm open to hearing your side."
+      },
+      "apology": {
+        "title": "Apologizing Sincerely",
+        "script": "I want to apologize for [specific action]. I can see how that affected you, and I take responsibility for my part. I'm committed to [specific change]. Can we talk about how to move forward?"
+      },
+      "difficultConversation": {
+        "title": "Starting a Difficult Conversation",
+        "script": "There's something I've been meaning to bring up. I've been feeling [emotion] because I need more [need]. Would you be open to [specific request]?"
+      }
+    }
+  },
+  "crisisCopingPlan": {
+    "title": "Crisis Coping Plan",
+    "description": "Create a personalized safety plan for difficult moments.",
+    "warningSigns": "Warning Signs",
+    "copingStrategies": "Coping Strategies",
+    "trustedContacts": "Trusted Contacts",
+    "professionals": "Professionals",
+    "safeEnvironment": "Safe Environment",
+    "reasonsToLive": "Reasons to Live",
+    "namePlaceholder": "Name",
+    "phonePlaceholder": "Phone",
+    "serviceNamePlaceholder": "Name / Service",
+    "safeEnvironmentPlaceholder": "Steps you can take to make your environment safer...",
+    "reasonsPlaceholder": "What matters most to you — people, goals, values...",
+    "saved": "Plan saved!",
+    "savedDesc": "Your crisis coping plan has been updated."
+  },
+  "innerCriticTranslator": {
+    "title": "Inner Critic Translator",
+    "description": "Transform harsh self-talk into compassionate language.",
+    "criticPlaceholder": "Write the harsh thing you're telling yourself...",
+    "compassionatePlaceholder": "Rewrite with kindness and understanding...",
+    "guidingPrompts": [
+      "What would you say to a friend in this situation?",
+      "What's the fear or need behind this criticism?",
+      "Can you add context or acknowledge difficulty?"
+    ],
+    "examples": [
+      {
+        "critic": "You're so lazy.",
+        "compassionate": "You're feeling tired and struggling with motivation. That's okay—everyone has low-energy days."
+      },
+      {
+        "critic": "You're a failure.",
+        "compassionate": "You're facing challenges right now. Struggling doesn't define your worth."
+      },
+      {
+        "critic": "Nobody likes you.",
+        "compassionate": "You're feeling lonely and disconnected. Reaching out takes courage."
+      }
+    ],
+    "saved": "Translation saved!",
+    "journal": "Journal"
+  },
+  "sessionPrep": {
+    "title": "Session Prep",
+    "description": "Prepare for your therapy session with guided prompts.",
+    "weekHighlights": "Week Highlights",
+    "weekHighlightsPlaceholder": "Key events, situations, or moments that stood out…",
+    "emotionalTone": "Emotional Tone",
+    "emotionalTonePlaceholder": "Emotional tone of the week — e.g. anxious, more hopeful, exhausted…",
+    "topicToExplore": "Topic to Explore",
+    "topicToExplorePlaceholder": "The topic, theme, or feeling you most want to explore…",
+    "questionsForTherapist": "Questions for Therapist",
+    "questionsPlaceholder": "Anything you've been wondering about or want to ask…",
+    "save": "Save",
+    "saved": "Session prep saved!"
+  },
+  "triggerTracker": {
+    "title": "Trigger Tracker",
+    "description": "Identify patterns in what triggers strong emotions.",
+    "emotionPlaceholder": "Or type your own emotion...",
+    "addTrigger": "Add Trigger",
+    "situation": "Situation",
+    "emotion": "Emotion",
+    "intensity": "Intensity",
+    "copingUsed": "Coping Used",
+    "emptyState": "No triggers tracked yet"
+  },
+  "weeklyReflection": {
+    "title": "Weekly Reflection",
+    "description": "Reflect on your week to build self-awareness.",
+    "winsLabel": "Wins & Progress",
+    "winsPlaceholder": "Even small wins count — a good conversation, keeping a habit, feeling proud…",
+    "challengesLabel": "Challenges",
+    "challengesPlaceholder": "Situations, emotions, or patterns that were difficult…",
+    "learningLabel": "Key Learning",
+    "learningPlaceholder": "Not self-criticism — just one honest learning…",
+    "save": "Save",
+    "saved": "Reflection saved!"
+  },
+  "socialConfidence": {
+    "title": "Social Confidence Tracker",
+    "description": "Track and build confidence in social situations.",
+    "challengePlaceholder": "Describe your social challenge…",
+    "reflectionPlaceholder": "What happened? What did you notice?",
+    "addChallenge": "Add Challenge",
+    "completed": "Completed",
+    "skipped": "Skipped",
+    "pending": "Pending",
+    "emptyState": "No challenges tracked yet"
+  },
+  "changeReadiness": {
+    "title": "Change Readiness Worksheet",
+    "description": "Assess where you are in the change process.",
+    "stages": {
+      "precontemplation": {
+        "name": "Pre-contemplation",
+        "description": "Not yet thinking about changing — or feeling like change isn't possible."
+      },
+      "contemplation": {
+        "name": "Contemplation",
+        "description": "Aware change may be needed — but ambivalent or not yet committed."
+      },
+      "preparation": {
+        "name": "Preparation",
+        "description": "Getting ready — building motivation and planning first steps."
+      },
+      "action": {
+        "name": "Action",
+        "description": "Actively making changes — effort is high, support is critical."
+      },
+      "maintenance": {
+        "name": "Maintenance",
+        "description": "Sustaining progress — managing setbacks and reinforcing new patterns."
+      }
+    },
+    "save": "Save",
+    "saved": "Worksheet saved!",
+    "history": "History"
+  },
+  "common": {
+    "cancel": "Cancel",
+    "save": "Save",
+    "back": "Back",
+    "next": "Next",
+    "delete": "Delete"
+  }
+}

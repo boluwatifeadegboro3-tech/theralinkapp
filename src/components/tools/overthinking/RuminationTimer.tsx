@@ -9,10 +9,12 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from '@/hooks/use-toast';
+import { useTranslation } from 'react-i18next';
 
 const DEFAULT_DURATION = 10 * 60; // 10 minutes in seconds
 
 export function RuminationTimer() {
+  const { t } = useTranslation('tools');
   const { user } = useAuth();
   const queryClient = useQueryClient();
   const [isRunning, setIsRunning] = useState(false);
@@ -34,8 +36,8 @@ export function RuminationTimer() {
       setShowReflection(true);
       // Play a gentle sound or notification
       toast({
-        title: "Time's up!",
-        description: "Your dedicated worry time has ended."
+        title: t('ruminationTimer.timesUp'),
+        description: t('ruminationTimer.timesUpDesc')
       });
     }
 
@@ -54,8 +56,8 @@ export function RuminationTimer() {
     if (!worryTopic.trim()) {
       toast({
         variant: "destructive",
-        title: "Add a topic",
-        description: "What do you want to think about during this time?"
+        title: t('ruminationTimer.addTopic'),
+        description: t('ruminationTimer.addTopicDesc')
       });
       return;
     }
@@ -100,8 +102,8 @@ export function RuminationTimer() {
     },
     onSuccess: () => {
       toast({ 
-        title: "Session saved!", 
-        description: "You're building healthier thinking patterns." 
+        title: t('ruminationTimer.sessionSaved'), 
+        description: t('ruminationTimer.sessionSavedDesc') 
       });
       handleReset();
     }
@@ -129,7 +131,7 @@ export function RuminationTimer() {
             <Textarea
               value={reflection}
               onChange={(e) => setReflection(e.target.value)}
-              placeholder="Did you gain any insights? Is this worry actionable?"
+              placeholder=t('ruminationTimer.insightPlaceholder')
               rows={3}
             />
           </div>
@@ -188,7 +190,7 @@ export function RuminationTimer() {
             <Textarea
               value={worryTopic}
               onChange={(e) => setWorryTopic(e.target.value)}
-              placeholder="Write down what's on your mind..."
+              placeholder=t('ruminationTimer.thoughtPlaceholder')
               rows={2}
             />
           </div>

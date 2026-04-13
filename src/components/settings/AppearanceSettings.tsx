@@ -5,6 +5,7 @@ import { useTheme } from 'next-themes';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { useElevenLabsAudio } from '@/hooks/useElevenLabsAudio';
+import { useTranslation } from 'react-i18next';
 
 interface AppearanceSettingsProps {
   theme: string;
@@ -12,6 +13,7 @@ interface AppearanceSettingsProps {
 }
 
 export function AppearanceSettings({ theme, onThemeChange }: AppearanceSettingsProps) {
+  const { t } = useTranslation('settings');
   const { setTheme } = useTheme();
   const [selectedVoice, setSelectedVoice] = useState<'laura' | 'brian'>('laura');
   const lauraAudio = useElevenLabsAudio({ voiceId: 'laura' });

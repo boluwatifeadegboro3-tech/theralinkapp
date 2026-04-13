@@ -3,6 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { ArrowRight, Lightbulb } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
 const CYCLE_STEPS = [
   { label: 'Trigger', description: 'Something happens — an event, thought, or memory', color: 'bg-red-100 text-red-700 border-red-200' },
@@ -13,6 +14,7 @@ const CYCLE_STEPS = [
 ];
 
 export function AnxietyCycleExplainer() {
+  const { t } = useTranslation('tools');
   const navigate = useNavigate();
   const [activeStep, setActiveStep] = useState<number | null>(null);
 

@@ -10,6 +10,7 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
 interface Organization {
   id: string;
@@ -30,6 +31,7 @@ interface OrgSettingsTabProps {
 }
 
 export function OrgSettingsTab({ organization, isAdmin, onUpdate }: OrgSettingsTabProps) {
+  const { t } = useTranslation('enterprise');
   const { toast } = useToast();
   const navigate = useNavigate();
   const [saving, setSaving] = useState(false);

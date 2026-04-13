@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Play, Pause, X } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 interface SilentSupportTimerProps {
   onComplete: () => void;
@@ -17,6 +18,7 @@ const SUPPORTIVE_MESSAGES = [
 ];
 
 export function SilentSupportTimer({ onComplete, onCancel }: SilentSupportTimerProps) {
+  const { t } = useTranslation('tracks');
   const [timeLeft, setTimeLeft] = useState(120); // 2 minutes
   const [isRunning, setIsRunning] = useState(true);
   const [messageIndex, setMessageIndex] = useState(0);

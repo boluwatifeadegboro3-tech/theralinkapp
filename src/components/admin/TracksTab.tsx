@@ -3,6 +3,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import type { Track, TrackAssignment, Profile } from './types';
+import { useTranslation } from 'react-i18next';
 
 interface TracksTabProps {
   tracks: Track[];
@@ -15,6 +16,7 @@ interface TracksTabProps {
 }
 
 export function TracksTab({
+  const { t } = useTranslation('admin');
   tracks,
   trackAssignments,
   moderators,

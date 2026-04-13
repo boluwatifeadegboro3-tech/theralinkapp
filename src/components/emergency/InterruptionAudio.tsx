@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Volume2, Loader2 } from 'lucide-react';
 import { useElevenLabsAudio } from '@/hooks/useElevenLabsAudio';
 import { haptics } from '@/utils/haptics';
+import { useTranslation } from 'react-i18next';
 
 interface InterruptionAudioProps {
   onComplete: () => void;
@@ -17,6 +18,7 @@ const PATTERN_BREAK_MESSAGES = [
 ];
 
 export function InterruptionAudio({ onComplete }: InterruptionAudioProps) {
+  const { t } = useTranslation('emergency');
   const [selectedMessage] = useState(() => 
     PATTERN_BREAK_MESSAGES[Math.floor(Math.random() * PATTERN_BREAK_MESSAGES.length)]
   );

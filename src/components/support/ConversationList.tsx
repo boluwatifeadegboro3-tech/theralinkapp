@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Conversation } from '@/hooks/useSupportChat';
 import { cn } from '@/lib/utils';
+import { useTranslation } from 'react-i18next';
 
 interface ConversationListProps {
   conversations: Conversation[];
@@ -100,6 +101,7 @@ function ConversationGroup({
 }
 
 export function ConversationList({
+  const { t } = useTranslation('support');
   conversations,
   currentConversationId,
   isLoading,

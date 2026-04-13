@@ -13,6 +13,7 @@ import { useMessageNotifications } from '@/hooks/useMessageNotifications';
 import { formatDistanceToNow } from 'date-fns';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/lib/auth';
+import { useTranslation } from 'react-i18next';
 
 type NotificationType = 'therapist_client' | 'daily_quote' | 'risk_flag' | 'new_assignment' | 'session_request' | 'session_response' | 'accepted_invite' | string;
 
@@ -45,6 +46,7 @@ function getRoute(type: NotificationType, userRole: string | null): string {
 }
 
 export function MessageNotificationBell() {
+  const { t } = useTranslation('common');
   const navigate = useNavigate();
   const { userRole } = useAuth();
   const { notifications, unreadCount, loading, markAsRead, markAllAsRead } = useMessageNotifications();

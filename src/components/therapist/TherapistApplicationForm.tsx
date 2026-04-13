@@ -31,6 +31,7 @@ import {
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { CURRENCY_OPTIONS } from '@/lib/currencyUtils';
+import { useTranslation } from 'react-i18next';
 
 const LICENSE_TYPES = [
   'LMFT - Licensed Marriage and Family Therapist',
@@ -107,6 +108,7 @@ const STEPS = [
 ];
 
 export function TherapistApplicationForm({ userId, userEmail, onSuccess }: TherapistApplicationFormProps) {
+  const { t } = useTranslation('therapist');
   const [currentStep, setCurrentStep] = useState(1);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [selectedCurrency, setSelectedCurrency] = useState('GBP');

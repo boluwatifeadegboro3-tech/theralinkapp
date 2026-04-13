@@ -7,6 +7,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
 import { format, startOfWeek, addDays, isSameDay } from 'date-fns';
+import { useTranslation } from 'react-i18next';
 
 interface Habit {
   id: string;
@@ -22,6 +23,7 @@ interface HabitEntry {
 export function HabitTracker() {
   const { user } = useAuth();
   const { toast } = useToast();
+  const { t } = useTranslation('tools');
   const [habits, setHabits] = useState<Habit[]>([]);
   const [entries, setEntries] = useState<HabitEntry[]>([]);
   const [newHabit, setNewHabit] = useState('');
@@ -111,16 +113,16 @@ export function HabitTracker() {
     <div className="max-w-2xl mx-auto space-y-4">
       <Card>
         <CardHeader>
-          <CardTitle className="text-base font-bold">Habit Tracker</CardTitle>
+          <CardTitle className="text-base font-bold">{t('habitTracker.title')}</CardTitle>
           <p className="text-sm text-muted-foreground">
-            Build consistent daily habits. Check off each day to see your weekly progress.
+            {t('habitTracker.description')}
           </p>
         </CardHeader>
         <CardContent className="space-y-4">
           {/* Add habit */}
           <div className="flex gap-2">
             <Input
-              placeholder="e.g., Take medication, Walk 15 min..."
+              placeholder={t('habitTracker.addPlaceholder')}
               value={newHabit}
               onChange={e => setNewHabit(e.target.value)}
               onKeyDown={e => e.key === 'Enter' && addHabit()}
@@ -133,14 +135,14 @@ export function HabitTracker() {
 
           {habits.length === 0 ? (
             <p className="text-sm text-muted-foreground text-center py-6">
-              Add your first habit above to start tracking
+              {t('habitTracker.emptyState')}
             </p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
                   <tr>
-                    <th className="text-left text-xs text-muted-foreground font-medium pb-2 pr-2 min-w-[120px]">Habit</th>
+                    <th className="text-left text-xs text-muted-foreground font-medium pb-2 pr-2 min-w-[120px]">{t('habitTracker.habitColumn')}</th>
                     {weekDays.map(d => (
                       <th key={d.toISOString()} className={`text-center text-xs font-medium pb-2 px-1 ${isSameDay(d, new Date()) ? 'text-primary' : 'text-muted-foreground'}`}>
                         {format(d, 'EEE')}

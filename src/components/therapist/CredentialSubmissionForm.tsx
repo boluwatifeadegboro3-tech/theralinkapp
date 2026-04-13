@@ -6,6 +6,7 @@ import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useTherapistCredentials, CredentialFormData } from '@/hooks/useTherapistCredentials';
+import { useTranslation } from 'react-i18next';
 
 const LICENSE_TYPES = [
   'LMFT (Licensed Marriage and Family Therapist)',
@@ -37,6 +38,7 @@ interface CredentialSubmissionFormProps {
 }
 
 export function CredentialSubmissionForm({ onSubmitSuccess }: CredentialSubmissionFormProps) {
+  const { t } = useTranslation('therapist');
   const {
     credential,
     loading,

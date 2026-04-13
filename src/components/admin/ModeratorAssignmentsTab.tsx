@@ -13,6 +13,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { format } from 'date-fns';
+import { useTranslation } from 'react-i18next';
 
 interface Circle {
   id: string;
@@ -72,6 +73,7 @@ interface Payout {
 }
 
 export function ModeratorAssignmentsTab() {
+  const { t } = useTranslation('admin');
   const { toast } = useToast();
   const [assignments, setAssignments] = useState<Assignment[]>([]);
   const [sessions, setSessions] = useState<ModeratorSession[]>([]);

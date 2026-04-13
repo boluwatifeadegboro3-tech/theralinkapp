@@ -5,8 +5,10 @@ import { FeatureInfo } from '@/components/ui/feature-info';
 import { Gift, X, Share2 } from 'lucide-react';
 import { useReferral } from '@/hooks/useReferral';
 import { useToast } from '@/hooks/use-toast';
+import { useTranslation } from 'react-i18next';
 
 export function ReferralBanner() {
+  const { t } = useTranslation('dashboard');
   const { referralCode, generateReferralCode, getShareUrl, stats } = useReferral();
   const { toast } = useToast();
   const [dismissed, setDismissed] = useState(false);

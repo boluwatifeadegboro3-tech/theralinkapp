@@ -11,6 +11,7 @@ import { useAuth } from '@/lib/auth';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from '@/hooks/use-toast';
 import { format } from 'date-fns';
+import { useTranslation } from 'react-i18next';
 
 type WorryEntry = {
   id: string;
@@ -21,6 +22,7 @@ type WorryEntry = {
 };
 
 export function WorryTimeScheduler() {
+  const { t } = useTranslation('tools');
   const { user } = useAuth();
   const queryClient = useQueryClient();
   const [newWorry, setNewWorry] = useState('');
@@ -77,7 +79,7 @@ export function WorryTimeScheduler() {
       queryClient.invalidateQueries({ queryKey: ['worry-entries'] });
       setNewWorry('');
       setIsAddingWorry(false);
-      toast({ title: "Worry parked!", description: "You can process it during your scheduled worry time." });
+      toast({ title: t('worryTimeScheduler.worryParked'), description: t('worryTimeScheduler.worryParkedDesc') });
     }
   });
 
@@ -106,7 +108,7 @@ export function WorryTimeScheduler() {
       queryClient.invalidateQueries({ queryKey: ['worry-entries'] });
       setProcessingWorry(null);
       setResolution('');
-      toast({ title: "Worry processed!", description: "Great job working through it." });
+      toast({ title: t('worryTimeScheduler.worryProcessed'), description: t('worryTimeScheduler.worryProcessedDesc') });
     }
   });
 
@@ -144,7 +146,7 @@ export function WorryTimeScheduler() {
         {isAddingWorry ? (
           <div className="space-y-2">
             <Textarea
-              placeholder="What's worrying you?"
+              placeholder={t('worryTimeScheduler.worryPlaceholder')}
               value={newWorry}
               onChange={(e) => setNewWorry(e.target.value)}
               className="resize-none"
@@ -262,7 +264,7 @@ export function WorryTimeScheduler() {
                 <Textarea
                   value={resolution}
                   onChange={(e) => setResolution(e.target.value)}
-                  placeholder="Is this worry actionable? What can you do about it?"
+                  placeholder={t('worryTimeScheduler.processPlaceholder')}
                   rows={3}
                 />
               </div>
