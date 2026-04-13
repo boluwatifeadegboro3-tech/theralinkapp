@@ -370,7 +370,7 @@ export default function Landing() {
         {audience === 'therapist' && (
           <>
             {/* ── BENEFIT BLOCKS (therapist only) ── */}
-            <section className="w-full max-w-5xl mx-auto px-4 py-12 md:py-16">
+            <FadeSection className="w-full max-w-5xl mx-auto px-4 py-12 md:py-16">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 {[
                   { icon: ClipboardList, title: 'Reduce admin load', desc: 'Spend less time on notes and organisation.' },
@@ -387,7 +387,7 @@ export default function Landing() {
               <p className="text-center text-sm text-muted-foreground mt-8">
                 Built for private therapists, student therapists, and growing practices.
               </p>
-            </section>
+            </FadeSection>
 
             <ProblemSection
               title="Between sessions, clients struggle without support."
@@ -409,8 +409,7 @@ export default function Landing() {
               benefits={therapistBenefits}
             />
 
-            {/* Therapist CTA */}
-            <section className="py-16 md:py-20 px-4 bg-muted/40">
+            <FadeSection className="py-16 md:py-20 px-4 bg-muted/40">
               <div className="max-w-2xl mx-auto text-center">
                 <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
                   Make therapy more effective between sessions.
@@ -428,7 +427,7 @@ export default function Landing() {
                 </div>
                 <p className="text-sm text-muted-foreground">For therapists supporting real change.</p>
               </div>
-            </section>
+            </FadeSection>
           </>
         )}
 
@@ -454,8 +453,7 @@ export default function Landing() {
               benefits={clientBenefits}
             />
 
-            {/* Client CTA */}
-            <section className="py-16 md:py-20 px-4 bg-muted/40">
+            <FadeSection className="py-16 md:py-20 px-4 bg-muted/40">
               <div className="max-w-2xl mx-auto text-center">
                 <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
                   Stay connected to your therapeutic work.
@@ -470,7 +468,7 @@ export default function Landing() {
                 </div>
                 <p className="text-sm text-muted-foreground">A complement to therapy, not a replacement for it.</p>
               </div>
-            </section>
+            </FadeSection>
           </>
         )}
 
