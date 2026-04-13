@@ -26,6 +26,8 @@ export function RiskFlagCard({
   onSetResolvingId,
   onSetResolveNotes,
 }: RiskFlagCardProps) {
+  const { t } = useTranslation('moderator');
+
   return (
     <Card className="border-destructive/30">
       <CardContent className="pt-4">
