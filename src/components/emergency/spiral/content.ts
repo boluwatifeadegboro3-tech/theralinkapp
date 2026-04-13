@@ -1,45 +1,57 @@
 import type { SpiralFeeling, MatchedContent } from './types';
+import i18n from '@/i18n';
 
-export const CONTAINMENT_MESSAGES = [
-  "I've got you.",
-  "Let's slow this down together.",
-  "You're safe here.",
-];
+const t = (key: string) => i18n.t(key, { ns: 'emergency' });
 
-export const MATCHED_SUPPORT: Record<SpiralFeeling, MatchedContent> = {
-  'racing-thoughts': {
-    title: "Let's slow your thoughts down.",
-    regulation: "Right now, just notice where you are. Feel your hands. The air around you. Your thoughts are moving fast, but you don't have to follow them.",
-    duration: 12,
-  },
-  'emotionally-overwhelmed': {
-    title: "It's okay to feel this much.",
-    regulation: "You don't have to understand it all right now. You just have to let it be here. Breathe. This wave will crest and pass.",
-    duration: 12,
-  },
-  'panicky-body': {
-    title: "Your body is speaking loudly.",
-    regulation: "Press your feet into the ground. Push down. Feel the pressure. Now, one long exhale. Let your body know you're safe.",
-    cue: "Exhale slowly now...",
-    duration: 14,
-  },
-  'numb-detached': {
-    title: "You're still here.",
-    regulation: "Touch something near you. Notice the texture. The temperature. You're coming back. Slowly. There's no rush.",
-    duration: 12,
-  },
-  'everything-wrong': {
-    title: "That's okay.",
-    regulation: "When everything feels wrong, start here: one breath in, one breath out. That's enough for this moment.",
-    cue: "Breathe with me...",
-    duration: 12,
-  },
+export const getContainmentMessage = (): string => {
+  const messages = i18n.t('containment.messages', { ns: 'emergency', returnObjects: true }) as string[];
+  return messages[Math.floor(Math.random() * messages.length)];
 };
 
+export const getMatchedSupport = (feeling: SpiralFeeling): MatchedContent => {
+  const durations: Record<SpiralFeeling, number> = {
+    'racing-thoughts': 12,
+    'emotionally-overwhelmed': 12,
+    'panicky-body': 14,
+    'numb-detached': 12,
+    'everything-wrong': 12,
+  };
+
+  return {
+    title: t(`matched.${feeling}.title`),
+    regulation: t(`matched.${feeling}.regulation`),
+    cue: i18n.exists(`emergency:matched.${feeling}.cue`) ? t(`matched.${feeling}.cue`) : undefined,
+    duration: durations[feeling],
+  };
+};
+
+export const getFeelingOptions = (): { value: SpiralFeeling; label: string }[] => {
+  const feelings: SpiralFeeling[] = [
+    'racing-thoughts',
+    'emotionally-overwhelmed',
+    'panicky-body',
+    'numb-detached',
+    'everything-wrong',
+  ];
+  return feelings.map(f => ({
+    value: f,
+    label: t(`feelings.${f}`),
+  }));
+};
+
+// Keep backward-compatible exports for components that import these directly
+export const CONTAINMENT_MESSAGES = ["I've got you.", "Let's slow this down together.", "You're safe here."];
+export const MATCHED_SUPPORT: Record<SpiralFeeling, MatchedContent> = {
+  'racing-thoughts': { title: '', regulation: '', duration: 12 },
+  'emotionally-overwhelmed': { title: '', regulation: '', duration: 12 },
+  'panicky-body': { title: '', regulation: '', cue: '', duration: 14 },
+  'numb-detached': { title: '', regulation: '', duration: 12 },
+  'everything-wrong': { title: '', regulation: '', cue: '', duration: 12 },
+};
 export const FEELING_OPTIONS: { value: SpiralFeeling; label: string }[] = [
-  { value: 'racing-thoughts', label: "My thoughts won't stop" },
-  { value: 'emotionally-overwhelmed', label: "I feel emotionally overwhelmed" },
-  { value: 'panicky-body', label: "I feel panicky in my body" },
-  { value: 'numb-detached', label: "I feel numb or detached" },
-  { value: 'everything-wrong', label: "I'm not sure — everything feels wrong" },
+  { value: 'racing-thoughts', label: '' },
+  { value: 'emotionally-overwhelmed', label: '' },
+  { value: 'panicky-body', label: '' },
+  { value: 'numb-detached', label: '' },
+  { value: 'everything-wrong', label: '' },
 ];
