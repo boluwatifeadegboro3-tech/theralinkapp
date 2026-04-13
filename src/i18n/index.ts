@@ -30,7 +30,7 @@ i18n
     resources,
     fallbackLng: 'en',
     supportedLngs: supportedLanguageCodes,
-    ns: ['common', 'landing', 'auth', 'dashboard', 'settings', 'tracks', 'circles', 'skills', 'help', 'therapist', 'admin', 'moderator', 'enterprise', 'subscription', 'achievements', 'assessments', 'support'],
+    ns: ['common', 'landing', 'auth', 'dashboard', 'settings', 'tracks', 'circles', 'skills', 'help', 'therapist', 'admin', 'moderator', 'enterprise', 'subscription', 'achievements', 'assessments', 'support', 'emergency'],
     defaultNS: 'common',
     detection: {
       order: ['localStorage', 'navigator'],
