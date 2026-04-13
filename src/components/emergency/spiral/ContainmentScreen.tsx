@@ -1,17 +1,17 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
-import { CONTAINMENT_MESSAGES } from './content';
+import { getContainmentMessage } from './content';
 import { haptics } from '@/utils/haptics';
+import { useTranslation } from 'react-i18next';
 
 interface ContainmentScreenProps {
   onContinue: () => void;
 }
 
 export function ContainmentScreen({ onContinue }: ContainmentScreenProps) {
-  const [message] = useState(() => 
-    CONTAINMENT_MESSAGES[Math.floor(Math.random() * CONTAINMENT_MESSAGES.length)]
-  );
+  const { t } = useTranslation('common');
+  const [message] = useState(() => getContainmentMessage());
 
   useEffect(() => {
     haptics.interrupt();
@@ -43,7 +43,7 @@ export function ContainmentScreen({ onContinue }: ContainmentScreenProps) {
           size="lg"
           className="min-h-[56px] px-8 text-lg"
         >
-          Continue
+          {t('actions.continue')}
         </Button>
       </motion.div>
     </motion.div>

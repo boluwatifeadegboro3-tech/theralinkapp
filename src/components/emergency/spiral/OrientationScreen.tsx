@@ -1,13 +1,17 @@
 import { motion } from 'framer-motion';
-import { FEELING_OPTIONS } from './content';
+import { getFeelingOptions } from './content';
 import type { SpiralFeeling } from './types';
 import { haptics } from '@/utils/haptics';
+import { useTranslation } from 'react-i18next';
 
 interface OrientationScreenProps {
   onSelect: (feeling: SpiralFeeling) => void;
 }
 
 export function OrientationScreen({ onSelect }: OrientationScreenProps) {
+  const { t } = useTranslation('emergency');
+  const feelingOptions = getFeelingOptions();
+
   const handleSelect = (feeling: SpiralFeeling) => {
     haptics.tap();
     onSelect(feeling);
@@ -26,11 +30,11 @@ export function OrientationScreen({ onSelect }: OrientationScreenProps) {
         transition={{ delay: 0.2, duration: 0.6 }}
         className="text-xl sm:text-2xl font-medium text-foreground text-center mb-8"
       >
-        What does the spiral feel like right now?
+        {t('orientation.title')}
       </motion.p>
 
       <div className="w-full max-w-sm space-y-3">
-        {FEELING_OPTIONS.map((option, index) => (
+        {feelingOptions.map((option, index) => (
           <motion.button
             key={option.value}
             initial={{ opacity: 0, x: -20 }}

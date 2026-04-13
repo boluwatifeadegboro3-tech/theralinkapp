@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Heart } from 'lucide-react';
 import { haptics } from '@/utils/haptics';
+import { useTranslation } from 'react-i18next';
 
 interface StabilizationScreenProps {
   onTalk: () => void;
@@ -9,6 +10,8 @@ interface StabilizationScreenProps {
 }
 
 export function StabilizationScreen({ onTalk, onComplete }: StabilizationScreenProps) {
+  const { t } = useTranslation('emergency');
+
   const handleTalk = () => {
     haptics.tap();
     onTalk();
@@ -41,7 +44,7 @@ export function StabilizationScreen({ onTalk, onComplete }: StabilizationScreenP
         transition={{ delay: 0.5, duration: 0.8 }}
         className="text-2xl sm:text-3xl font-medium text-foreground mb-4"
       >
-        This moment will pass.
+        {t('stabilization.title')}
       </motion.h2>
 
       <motion.p
@@ -50,7 +53,7 @@ export function StabilizationScreen({ onTalk, onComplete }: StabilizationScreenP
         transition={{ delay: 1, duration: 0.8 }}
         className="text-muted-foreground text-lg mb-10 max-w-xs"
       >
-        You don't need to solve everything right now.
+        {t('stabilization.message')}
       </motion.p>
 
       <motion.div
@@ -64,7 +67,7 @@ export function StabilizationScreen({ onTalk, onComplete }: StabilizationScreenP
           size="lg"
           className="min-h-[56px] text-lg"
         >
-          I'd like to talk
+          {t('stabilization.talkToThera')}
         </Button>
         <Button
           onClick={handleComplete}
@@ -72,7 +75,7 @@ export function StabilizationScreen({ onTalk, onComplete }: StabilizationScreenP
           size="lg"
           className="min-h-[56px] text-lg text-muted-foreground"
         >
-          I'm okay for now
+          {t('stabilization.returnToDashboard')}
         </Button>
       </motion.div>
     </motion.div>
