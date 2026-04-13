@@ -41,7 +41,6 @@ const isAddictionTrack = (trackName: string) => {
 };
 
 export function TrackDetailView({
-  const { t } = useTranslation('tracks');
   track,
   modules,
   trackProgress,
@@ -61,6 +60,8 @@ export function TrackDetailView({
   };
 
   const outcomePosition = getOutcomePosition();
+
+  const { t } = useTranslation('tracks');
 
   return (
     <div className="min-h-screen flex flex-col bg-background">

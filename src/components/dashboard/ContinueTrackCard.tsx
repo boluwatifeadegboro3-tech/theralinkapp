@@ -35,7 +35,7 @@ export function ContinueTrackCard({
             <div className="flex items-center gap-2 mb-2">
               <BookOpen className="h-4 w-4 text-primary" />
               <span className="text-sm font-medium text-primary">Continue Your Journey</span>
-              <FeatureInfo info=t('continueTrack.info') />
+              <FeatureInfo info={t('continueTrack.info')} />
             </div>
             <h3 className="font-semibold text-foreground mb-1 truncate">{trackName}</h3>
             <p className="text-sm text-muted-foreground mb-3">
