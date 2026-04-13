@@ -7,6 +7,7 @@ import { Progress } from '@/components/ui/progress';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
+import { useTranslation } from 'react-i18next';
 
 interface MicroTask {
   id: string;
@@ -24,6 +25,7 @@ interface Goal {
 export function MicroTaskGoals() {
   const { user } = useAuth();
   const { toast } = useToast();
+  const { t } = useTranslation('tools');
   const [goals, setGoals] = useState<Goal[]>([]);
   const [newGoal, setNewGoal] = useState('');
   const [newTask, setNewTask] = useState<Record<string, string>>({});
@@ -103,7 +105,7 @@ export function MicroTaskGoals() {
 
     const goal = updated.find(g => g.id === goalId);
     if (goal && goal.tasks.every(t => t.completed) && goal.tasks.length > 0) {
-      toast({ title: '🎉 Goal completed!', description: goal.title });
+      toast({ title: t('microTaskGoals.goalCompleted'), description: goal.title });
     }
   }
 
@@ -117,16 +119,16 @@ export function MicroTaskGoals() {
         <CardHeader>
           <CardTitle className="text-base font-bold flex items-center gap-2">
             <Target className="h-4 w-4 text-primary" />
-            Micro-Task Goals
+            {t('microTaskGoals.title')}
           </CardTitle>
           <p className="text-sm text-muted-foreground">
-            Set a goal, break it into small steps. Small wins build momentum.
+            {t('microTaskGoals.description')}
           </p>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="flex gap-2">
             <Input
-              placeholder="e.g., Improve sleep routine"
+              placeholder={t('microTaskGoals.goalPlaceholder')}
               value={newGoal}
               onChange={e => setNewGoal(e.target.value)}
               onKeyDown={e => e.key === 'Enter' && addGoal()}
@@ -139,7 +141,7 @@ export function MicroTaskGoals() {
 
           {goals.length === 0 ? (
             <p className="text-sm text-muted-foreground text-center py-6">
-              Create your first goal to get started
+              {t('microTaskGoals.emptyState')}
             </p>
           ) : (
             <div className="space-y-4">
@@ -186,7 +188,7 @@ export function MicroTaskGoals() {
                     {goal.tasks.length < 5 && (
                       <div className="flex gap-2">
                         <Input
-                          placeholder="Add a micro-task..."
+                          placeholder={t('microTaskGoals.taskPlaceholder')}
                           value={newTask[goal.id] || ''}
                           onChange={e => setNewTask(prev => ({ ...prev, [goal.id]: e.target.value }))}
                           onKeyDown={e => e.key === 'Enter' && addTask(goal.id)}
