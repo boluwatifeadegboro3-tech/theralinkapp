@@ -1,0 +1,57 @@
+{
+  "containment": {
+    "messages": [
+      "Ti ho preso.",
+      "Rallentiamo insieme.",
+      "Qui sei al sicuro."
+    ]
+  },
+  "feelings": {
+    "racing-thoughts": "I miei pensieri non si fermano",
+    "emotionally-overwhelmed": "Mi sento sopraffatto emotivamente",
+    "panicky-body": "Mi sento in preda al panico nel mio corpo",
+    "numb-detached": "Mi sento intorpidito o distaccato",
+    "everything-wrong": "Non sono sicuro: tutto sembra sbagliato"
+  },
+  "matched": {
+    "racing-thoughts": {
+      "title": "Rallentiamo i tuoi pensieri.",
+      "regulation": "Per ora, nota solo dove sei. Senti le tue mani. L'aria intorno a te. I tuoi pensieri si muovono velocemente, ma non devi seguirli."
+    },
+    "emotionally-overwhelmed": {
+      "title": "Va bene sentirsi così tanto.",
+      "regulation": "Non devi capire tutto subito. Devi solo lasciarlo essere qui. Respira. Quest'onda raggiungerà il culmine e passerà."
+    },
+    "panicky-body": {
+      "title": "Il tuo corpo sta parlando forte.",
+      "regulation": "Premi i piedi a terra. Spingi verso il basso. Senti la pressione. Ora, un lungo respiro profondo. Fai sapere al tuo corpo che sei al sicuro.",
+      "cue": "Espira lentamente ora..."
+    },
+    "numb-detached": {
+      "title": "Sei ancora qui.",
+      "regulation": "Tocca qualcosa vicino a te. Nota la texture. La temperatura. Stai tornando indietro. Lentamente. Non c'è fretta."
+    },
+    "everything-wrong": {
+      "title": "Va bene così.",
+      "regulation": "Quando tutto sembra sbagliato, inizia qui: un respiro dentro, un respiro fuori. Questo è abbastanza per questo momento.",
+      "cue": "Respira con me..."
+    }
+  },
+  "orientation": {
+    "title": "Cosa sta succedendo adesso?",
+    "subtitle": "Non devi spiegare tutto. Scegli solo ciò che ti sembra più vicino."
+  },
+  "deceleration": {
+    "breatheIn": "Respira dentro...",
+    "holdBreath": "Tieni...",
+    "breatheOut": "Lascia andare...",
+    "instruction": "Segui il respiro. Nient'altro conta in questo momento."
+  },
+  "stabilization": {
+    "title": "Ce l'hai fatta.",
+    "message": "Ci è voluto coraggio. Qualunque cosa stessi provando era reale, e sei rimasto con essa.",
+    "talkToThera": "Parla con Thera",
+    "returnToDashboard": "Torna alla Dashboard",
+    "practiceSkill": "Pratica un'abilità"
+  }
+}

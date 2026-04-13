@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
-import { MATCHED_SUPPORT } from './content';
+import { getMatchedSupport } from './content';
 import type { SpiralFeeling } from './types';
+import { useTranslation } from 'react-i18next';
 
 interface MatchedSupportScreenProps {
   feeling: SpiralFeeling;
@@ -10,7 +11,8 @@ interface MatchedSupportScreenProps {
 }
 
 export function MatchedSupportScreen({ feeling, onContinue }: MatchedSupportScreenProps) {
-  const content = MATCHED_SUPPORT[feeling];
+  const { t } = useTranslation('common');
+  const content = getMatchedSupport(feeling);
   const [showButton, setShowButton] = useState(false);
 
   useEffect(() => {
@@ -68,7 +70,7 @@ export function MatchedSupportScreen({ feeling, onContinue }: MatchedSupportScre
             size="lg"
             className="min-h-[56px] px-8 text-lg"
           >
-            Continue
+            {t('actions.continue')}
           </Button>
         </motion.div>
       )}

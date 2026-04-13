@@ -1,0 +1,57 @@
+{
+  "containment": {
+    "messages": [
+      "제가 있어요.",
+      "함께 천천히 해봐요.",
+      "여기서는 안전해요."
+    ]
+  },
+  "feelings": {
+    "racing-thoughts": "생각이 멈추질 않아요",
+    "emotionally-overwhelmed": "감정적으로 압도당하는 것 같아요",
+    "panicky-body": "몸이 불안해요",
+    "numb-detached": "무감각하거나 분리된 느낌이에요",
+    "everything-wrong": "잘 모르겠어요—모든 것이 잘못된 것 같아요"
+  },
+  "matched": {
+    "racing-thoughts": {
+      "title": "생각을 천천히 해봐요.",
+      "regulation": "지금은, 당신이 어디에 있는지 알아차리세요. 당신의 손을 느껴보세요. 당신 주위의 공기를. 당신의 생각은 빠르게 움직이지만, 그걸 따라갈 필요는 없어요."
+    },
+    "emotionally-overwhelmed": {
+      "title": "이렇게 많이 느끼는 것은 괜찮아요.",
+      "regulation": "지금 당장 모든 것을 이해할 필요는 없어요. 그냥 여기에 있도록 두기만 하면 돼요. 숨을 쉬세요. 이 파도는 최고조에 달했다가 지나갈 거예요."
+    },
+    "panicky-body": {
+      "title": "당신의 몸이 크게 말하고 있어요.",
+      "regulation": "발을 땅에 누르세요. 아래로 밀어내세요. 압력을 느껴보세요. 이제, 길게 한 번 내쉬세요. 당신의 몸에게 안전하다고 알려주세요.",
+      "cue": "천천히 내쉬세요..."
+    },
+    "numb-detached": {
+      "title": "당신은 아직 여기 있어요.",
+      "regulation": "가까이에 있는 무언가를 만져보세요. 질감을 느껴보세요. 온도를 느껴보세요. 돌아오고 있어요. 천천히. 서두를 필요는 없어요."
+    },
+    "everything-wrong": {
+      "title": "괜찮아요.",
+      "regulation": "모든 것이 잘못된 것처럼 느껴질 때, 여기서 시작하세요: 한 번 숨을 들이쉬고, 한 번 숨을 내쉬세요. 이 순간에는 그것으로 충분해요.",
+      "cue": "저와 함께 숨 쉬세요..."
+    }
+  },
+  "orientation": {
+    "title": "지금 무슨 일이 일어나고 있나요?",
+    "subtitle": "모든 것을 설명할 필요는 없어요. 가장 가까운 것을 선택하세요."
+  },
+  "deceleration": {
+    "breatheIn": "숨을 들이쉬세요...",
+    "holdBreath": "참으세요...",
+    "breatheOut": "내쉬세요...",
+    "instruction": "숨을 따라가세요. 지금은 다른 어떤 것도 중요하지 않아요."
+  },
+  "stabilization": {
+    "title": "해냈어요.",
+    "message": "용기가 필요한 일이었어요. 당신이 느끼는 것이 무엇이든 그것은 진짜였고, 당신은 그것과 함께 머물렀어요.",
+    "talkToThera": "Thera와 대화하기",
+    "returnToDashboard": "대시보드로 돌아가기",
+    "practiceSkill": "기술 연습하기"
+  }
+}

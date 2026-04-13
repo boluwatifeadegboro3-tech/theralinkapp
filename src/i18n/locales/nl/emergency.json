@@ -1,0 +1,57 @@
+{
+  "containment": {
+    "messages": [
+      "Ik heb je.",
+      "Laten we dit samen vertragen.",
+      "Je bent hier veilig."
+    ]
+  },
+  "feelings": {
+    "racing-thoughts": "Mijn gedachten stoppen niet",
+    "emotionally-overwhelmed": "Ik voel me emotioneel overweldigd",
+    "panicky-body": "Ik voel paniek in mijn lichaam",
+    "numb-detached": "Ik voel me verdoofd of losgekoppeld",
+    "everything-wrong": "Ik weet het niet zeker - alles voelt verkeerd"
+  },
+  "matched": {
+    "racing-thoughts": {
+      "title": "Laten we je gedachten vertragen.",
+      "regulation": "Merk op waar je nu bent. Voel je handen. De lucht om je heen. Je gedachten bewegen snel, maar je hoeft ze niet te volgen."
+    },
+    "emotionally-overwhelmed": {
+      "title": "Het is oké om zoveel te voelen.",
+      "regulation": "Je hoeft niet alles nu te begrijpen. Je moet het gewoon laten zijn. Adem. Deze golf zal pieken en voorbijgaan."
+    },
+    "panicky-body": {
+      "title": "Je lichaam spreekt luid.",
+      "regulation": "Druk je voeten in de grond. Duw naar beneden. Voel de druk. Nu, één lange uitademing. Laat je lichaam weten dat je veilig bent.",
+      "cue": "Adem nu langzaam uit..."
+    },
+    "numb-detached": {
+      "title": "Je bent er nog.",
+      "regulation": "Raak iets in de buurt aan. Merk de textuur op. De temperatuur. Je komt terug. Langzaam. Er is geen haast."
+    },
+    "everything-wrong": {
+      "title": "Dat is oké.",
+      "regulation": "Als alles verkeerd voelt, begin hier: één adem in, één adem uit. Dat is genoeg voor dit moment.",
+      "cue": "Adem met me mee..."
+    }
+  },
+  "orientation": {
+    "title": "Wat gebeurt er nu?",
+    "subtitle": "Je hoeft niet alles uit te leggen. Kies gewoon wat het dichtstbij voelt."
+  },
+  "deceleration": {
+    "breatheIn": "Adem in...",
+    "holdBreath": "Houd vast...",
+    "breatheOut": "Laat los...",
+    "instruction": "Volg de ademhaling. Niets anders doet er nu toe."
+  },
+  "stabilization": {
+    "title": "Je hebt het gered.",
+    "message": "Dat vergde moed. Wat je ook voelde, was echt, en je bleef erbij.",
+    "talkToThera": "Praat met Thera",
+    "returnToDashboard": "Terug naar Dashboard",
+    "practiceSkill": "Oefen een vaardigheid"
+  }
+}

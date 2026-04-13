@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
+import { useTranslation } from 'react-i18next';
 
 interface DecelerationScreenProps {
   onContinue: () => void;
@@ -9,6 +10,7 @@ interface DecelerationScreenProps {
 const DELAY_SECONDS = 5;
 
 export function DecelerationScreen({ onContinue }: DecelerationScreenProps) {
+  const { t } = useTranslation('emergency');
   const [showButton, setShowButton] = useState(false);
 
   useEffect(() => {
@@ -26,32 +28,16 @@ export function DecelerationScreen({ onContinue }: DecelerationScreenProps) {
       transition={{ duration: 1 }}
       className="flex flex-col items-center justify-center min-h-[400px] px-8 text-center"
     >
-      {/* Gentle pulsing circle */}
       <div className="relative w-32 h-32 mb-10">
         <motion.div
           className="absolute inset-0 rounded-full bg-primary/5"
-          animate={{
-            opacity: [0.3, 0.6, 0.3],
-            scale: [1, 1.08, 1],
-          }}
-          transition={{
-            duration: 5,
-            repeat: Infinity,
-            ease: 'easeInOut',
-          }}
+          animate={{ opacity: [0.3, 0.6, 0.3], scale: [1, 1.08, 1] }}
+          transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
         />
         <motion.div
           className="absolute inset-4 rounded-full bg-primary/10"
-          animate={{
-            opacity: [0.4, 0.7, 0.4],
-            scale: [1, 1.05, 1],
-          }}
-          transition={{
-            duration: 5,
-            repeat: Infinity,
-            ease: 'easeInOut',
-            delay: 0.5,
-          }}
+          animate={{ opacity: [0.4, 0.7, 0.4], scale: [1, 1.05, 1] }}
+          transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
         />
       </div>
 
@@ -61,7 +47,7 @@ export function DecelerationScreen({ onContinue }: DecelerationScreenProps) {
         transition={{ delay: 2, duration: 1.5 }}
         className="text-muted-foreground text-lg mb-12"
       >
-        You don't need to fix anything right now.
+        {t('deceleration.instruction')}
       </motion.p>
 
       {showButton && (
@@ -75,7 +61,7 @@ export function DecelerationScreen({ onContinue }: DecelerationScreenProps) {
             size="lg"
             className="min-h-[56px] px-8 text-lg"
           >
-            Continue
+            {t('actions.continue', { ns: 'common' })}
           </Button>
         </motion.div>
       )}

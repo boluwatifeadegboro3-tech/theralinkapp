@@ -1,0 +1,57 @@
+{
+  "containment": {
+    "messages": [
+      "我明白了。",
+      "我们一起慢慢来。",
+      "你在这里是安全的。"
+    ]
+  },
+  "feelings": {
+    "racing-thoughts": "我的思绪停不下来",
+    "emotionally-overwhelmed": "我感到情绪失控",
+    "panicky-body": "我身体感到恐慌",
+    "numb-detached": "我感到麻木或抽离",
+    "everything-wrong": "我不确定——一切都感觉不对"
+  },
+  "matched": {
+    "racing-thoughts": {
+      "title": "让我们放慢你的思绪。",
+      "regulation": "现在，注意你所在的地方。感受你的双手。你周围的空气。你的思绪转很快，但你不必跟着它们走。"
+    },
+    "emotionally-overwhelmed": {
+      "title": "感到这么多情绪是可以的。",
+      "regulation": "你现在不必理解所有事情。你只需要允许它们存在。呼吸。这个情绪的浪潮会到达顶峰然后过去。"
+    },
+    "panicky-body": {
+      "title": "你的身体在大声说话。",
+      "regulation": "把你的脚踩在地上。向下用力。感受压力。现在，慢慢呼气。让你的身体知道你是安全的。",
+      "cue": "现在慢慢呼气..."
+    },
+    "numb-detached": {
+      "title": "你还在。",
+      "regulation": "触摸你身边的事物。注意它的质地。温度。你正在回来。慢慢地。不着急。"
+    },
+    "everything-wrong": {
+      "title": "没关系。",
+      "regulation": "当一切感觉不对时，从这里开始：吸气，呼气。这一刻，这样就足够了。",
+      "cue": "和我一起呼吸..."
+    }
+  },
+  "orientation": {
+    "title": "现在发生了什么？",
+    "subtitle": "你不必解释一切。选择最贴近你感受的即可。"
+  },
+  "deceleration": {
+    "breatheIn": "吸气...",
+    "holdBreath": "屏住...",
+    "breatheOut": "呼出...",
+    "instruction": "跟着呼吸。此刻，没有其他事重要。"
+  },
+  "stabilization": {
+    "title": "你做到了。",
+    "message": "这需要勇气。无论你当时感受到什么都是真实的，而你坚持了下来。",
+    "talkToThera": "与Thera交谈",
+    "returnToDashboard": "返回仪表盘",
+    "practiceSkill": "练习一项技能"
+  }
+}

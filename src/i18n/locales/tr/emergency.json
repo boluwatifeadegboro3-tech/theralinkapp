@@ -1,0 +1,57 @@
+{
+  "containment": {
+    "messages": [
+      "Seni anladım.",
+      "Hadi bunu birlikte yavaşlatalım.",
+      "Burada güvendesin."
+    ]
+  },
+  "feelings": {
+    "racing-thoughts": "Aklım durmuyor",
+    "emotionally-overwhelmed": "Duygusal olarak bunalmış hissediyorum",
+    "panicky-body": "Vücudumda panik hissediyorum",
+    "numb-detached": "Uyuşmuş veya kopuk hissediyorum",
+    "everything-wrong": "Emin değilim — her şey ters gidiyor gibi hissettiriyor"
+  },
+  "matched": {
+    "racing-thoughts": {
+      "title": "Düşüncelerini yavaşlatalım.",
+      "regulation": "Şu anda nerede olduğunu fark et. Ellerini hisset. Etrafındaki havayı. Düşüncelerin hızlı hareket ediyor, ama onları takip etmek zorunda değilsin."
+    },
+    "emotionally-overwhelmed": {
+      "title": "Bu kadar çok hissetmek normal.",
+      "regulation": "Şimdi her şeyi anlamak zorunda değilsin. Sadece burada olmasına izin vermen yeterli. Nefes al. Bu dalga yükselecek ve geçecek."
+    },
+    "panicky-body": {
+      "title": "Vücudun yüksek sesle konuşuyor.",
+      "regulation": "Ayaklarını yere bas. Aşağı doğru it. Basıncı hisset. Şimdi, bir uzun nefes ver. Vücuduna güvende olduğunu söyle.",
+      "cue": "Şimdi yavaşça nefes ver..."
+    },
+    "numb-detached": {
+      "title": "Hala buradasın.",
+      "regulation": "Yakınındaki bir şeye dokun. Dokuya dikkat et. Sıcaklığa. Geri geliyorsun. Yavaşça. Acele etmene gerek yok."
+    },
+    "everything-wrong": {
+      "title": "Sorun değil.",
+      "regulation": "Her şey ters gittiğinde, buradan başla: bir nefes al, bir nefes ver. Bu an için yeterli.",
+      "cue": "Benimle nefes al..."
+    }
+  },
+  "orientation": {
+    "title": "Şu anda neler oluyor?",
+    "subtitle": "Her şeyi açıklamak zorunda değilsin. Sadece en yakın hissettiğini seç."
+  },
+  "deceleration": {
+    "breatheIn": "Nefes al...",
+    "holdBreath": "Tut...",
+    "breatheOut": "Bırak...",
+    "instruction": "Nefesini takip et. Şu anda başka hiçbir şey önemli değil."
+  },
+  "stabilization": {
+    "title": "Atlatmayı başardın.",
+    "message": "Bu cesaret gerektirdi. Ne hissediyorsan gerçekti ve onunla kaldın.",
+    "talkToThera": "Thera ile konuş",
+    "returnToDashboard": "Gösterge paneline dön",
+    "practiceSkill": "Bir beceri pratiği yap"
+  }
+}
