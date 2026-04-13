@@ -11,6 +11,7 @@ import { OfflineIndicator } from "@/components/OfflineIndicator";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { SkipLink } from "@/components/SkipLink";
 import { TheraMomentProvider } from "@/components/feedback/TheraMoment";
+import { SplashScreen } from "@/components/SplashScreen";
 
 
 // Lazy load pages for code splitting - reduces initial bundle size
@@ -62,12 +63,7 @@ const AcceptableUsePolicy = lazy(() => import("./pages/AcceptableUsePolicy"));
 const queryClient = new QueryClient();
 
 // Loading fallback component
-const PageLoader = () => (
-  <div className="min-h-screen flex items-center justify-center bg-background">
-    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
-  </div>
-);
-
+const PageLoader = () => <SplashScreen />;
 // Root layout component with providers
 const RootLayout = () => (
   <AuthProvider>
