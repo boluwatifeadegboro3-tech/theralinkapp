@@ -1,0 +1,57 @@
+{
+  "containment": {
+    "messages": [
+      "Eu te peguei.",
+      "Vamos desacelerar isso juntos.",
+      "Você está seguro(a) aqui."
+    ]
+  },
+  "feelings": {
+    "racing-thoughts": "Meus pensamentos não param",
+    "emotionally-overwhelmed": "Eu me sinto sobrecarregado(a) emocionalmente",
+    "panicky-body": "Eu me sinto em pânico no meu corpo",
+    "numb-detached": "Eu me sinto entorpecido(a) ou desapegado(a)",
+    "everything-wrong": "Não tenho certeza - tudo parece errado"
+  },
+  "matched": {
+    "racing-thoughts": {
+      "title": "Vamos desacelerar seus pensamentos.",
+      "regulation": "Agora mesmo, apenas note onde você está. Sinta suas mãos. O ar ao seu redor. Seus pensamentos estão se movendo rápido, mas você não precisa segui-los."
+    },
+    "emotionally-overwhelmed": {
+      "title": "Tudo bem sentir tanto assim.",
+      "regulation": "Você não precisa entender tudo agora. Você só precisa deixar estar aqui. Respire. Esta onda vai atingir o pico e passar."
+    },
+    "panicky-body": {
+      "title": "Seu corpo está falando alto.",
+      "regulation": "Pressione seus pés no chão. Empurre para baixo. Sinta a pressão. Agora, uma longa expiração. Deixe seu corpo saber que você está seguro(a).",
+      "cue": "Expire lentamente agora..."
+    },
+    "numb-detached": {
+      "title": "Você ainda está aqui.",
+      "regulation": "Toque em algo perto de você. Note a textura. A temperatura. Você está voltando. Lentamente. Não há pressa."
+    },
+    "everything-wrong": {
+      "title": "Tudo bem.",
+      "regulation": "Quando tudo parece errado, comece aqui: uma inspiração, uma expiração. Isso é o suficiente por este momento.",
+      "cue": "Respire comigo..."
+    }
+  },
+  "orientation": {
+    "title": "O que está acontecendo agora?",
+    "subtitle": "Você não precisa explicar tudo. Apenas escolha o que parece mais próximo."
+  },
+  "deceleration": {
+    "breatheIn": "Inspire...",
+    "holdBreath": "Segure...",
+    "breatheOut": "Solte...",
+    "instruction": "Siga a respiração. Nada mais importa agora."
+  },
+  "stabilization": {
+    "title": "Você conseguiu.",
+    "message": "Isso exigiu coragem. O que quer que você estivesse sentindo era real, e você permaneceu com isso.",
+    "talkToThera": "Falar com Thera",
+    "returnToDashboard": "Voltar para o Painel",
+    "practiceSkill": "Praticar uma Habilidade"
+  }
+}

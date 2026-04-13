@@ -1,0 +1,57 @@
+{
+  "containment": {
+    "messages": [
+      "Aku bersamamu.",
+      "Mari kita perlambat ini bersama-sama.",
+      "Kamu aman di sini."
+    ]
+  },
+  "feelings": {
+    "racing-thoughts": "Pikiranku tidak berhenti",
+    "emotionally-overwhelmed": "Aku merasa kewalahan secara emosional",
+    "panicky-body": "Aku merasa panik di tubuhku",
+    "numb-detached": "Aku merasa mati rasa atau terlepas",
+    "everything-wrong": "Aku tidak yakin — segalanya terasa salah"
+  },
+  "matched": {
+    "racing-thoughts": {
+      "title": "Mari kita perlambat pikiranmu.",
+      "regulation": "Saat ini, perhatikan saja di mana kamu berada. Rasakan tanganmu. Udara di sekitarmu. Pikiranmu bergerak cepat, tetapi kamu tidak harus mengikutinya."
+    },
+    "emotionally-overwhelmed": {
+      "title": "Tidak apa-apa merasakan sebanyak ini.",
+      "regulation": "Kamu tidak harus memahami semuanya sekarang. Kamu hanya harus membiarkannya ada di sini. Bernapas. Gelombang ini akan mencapai puncaknya dan berlalu."
+    },
+    "panicky-body": {
+      "title": "Tubuhmu berbicara keras.",
+      "regulation": "Tekan kakimu ke tanah. Tekan ke bawah. Rasakan tekanannya. Sekarang, satu hembusan napas panjang. Biarkan tubuhmu tahu kamu aman.",
+      "cue": "Hembuskan napas perlahan sekarang..."
+    },
+    "numb-detached": {
+      "title": "Kamu masih di sini.",
+      "regulation": "Sentuh sesuatu di dekatmu. Perhatikan teksturnya. Suhu. Kamu kembali. Perlahan. Tidak perlu terburu-buru."
+    },
+    "everything-wrong": {
+      "title": "Tidak apa-apa.",
+      "regulation": "Ketika segalanya terasa salah, mulailah di sini: satu tarikan napas, satu hembusan napas. Itu sudah cukup untuk saat ini.",
+      "cue": "Bernapas bersamaku..."
+    }
+  },
+  "orientation": {
+    "title": "Apa yang terjadi sekarang?",
+    "subtitle": "Kamu tidak harus menjelaskan semuanya. Pilih saja yang terasa paling dekat."
+  },
+  "deceleration": {
+    "breatheIn": "Tarik napas...",
+    "holdBreath": "Tahan...",
+    "breatheOut": "Lepaskan...",
+    "instruction": "Ikuti napas. Tidak ada yang lain yang penting saat ini."
+  },
+  "stabilization": {
+    "title": "Kamu berhasil melewatinya.",
+    "message": "Itu membutuhkan keberanian. Apa pun yang kamu rasakan itu nyata, dan kamu tetap bertahan.",
+    "talkToThera": "Bicara dengan Thera",
+    "returnToDashboard": "Kembali ke Dasbor",
+    "practiceSkill": "Latih Keterampilan"
+  }
+}

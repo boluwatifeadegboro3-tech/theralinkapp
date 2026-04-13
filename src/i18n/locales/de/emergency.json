@@ -1,0 +1,57 @@
+{
+  "containment": {
+    "messages": [
+      "Ich habe dich.",
+      "Lass uns das zusammen verlangsamen.",
+      "Du bist hier sicher."
+    ]
+  },
+  "feelings": {
+    "racing-thoughts": "Meine Gedanken hören nicht auf",
+    "emotionally-overwhelmed": "Ich fühle mich emotional überwältigt",
+    "panicky-body": "Ich fühle Panik in meinem Körper",
+    "numb-detached": "Ich fühle mich taub oder losgelöst",
+    "everything-wrong": "Ich bin mir nicht sicher – alles fühlt sich falsch an"
+  },
+  "matched": {
+    "racing-thoughts": {
+      "title": "Lass uns deine Gedanken verlangsamen.",
+      "regulation": "Bemerke jetzt einfach, wo du bist. Spüre deine Hände. Die Luft um dich herum. Deine Gedanken rasen, aber du musst ihnen nicht folgen."
+    },
+    "emotionally-overwhelmed": {
+      "title": "Es ist in Ordnung, so viel zu fühlen.",
+      "regulation": "Du musst es jetzt nicht alles verstehen. Du musst es einfach da sein lassen. Atme. Diese Welle wird sich aufschaukeln und abklingen."
+    },
+    "panicky-body": {
+      "title": "Dein Körper spricht laut.",
+      "regulation": "Drücke deine Füße auf den Boden. Drücke nach unten. Spüre den Druck. Jetzt, ein langer Ausatem. Lass deinen Körper wissen, dass du sicher bist.",
+      "cue": "Atme jetzt langsam aus..."
+    },
+    "numb-detached": {
+      "title": "Du bist noch da.",
+      "regulation": "Berühre etwas in deiner Nähe. Bemerke die Textur. Die Temperatur. Du kommst zurück. Langsam. Es gibt keine Eile."
+    },
+    "everything-wrong": {
+      "title": "Das ist in Ordnung.",
+      "regulation": "Wenn sich alles falsch anfühlt, beginne hier: ein Atemzug rein, ein Atemzug raus. Das reicht für diesen Moment.",
+      "cue": "Atme mit mir..."
+    }
+  },
+  "orientation": {
+    "title": "Was passiert gerade?",
+    "subtitle": "Du musst nicht alles erklären. Wähle einfach das, was sich am ehesten anfühlt."
+  },
+  "deceleration": {
+    "breatheIn": "Atme ein...",
+    "holdBreath": "Halte an...",
+    "breatheOut": "Lass los...",
+    "instruction": "Folge dem Atem. Nichts anderes zählt gerade."
+  },
+  "stabilization": {
+    "title": "Du hast es geschafft.",
+    "message": "Das hat Mut gekostet. Was auch immer du gefühlt hast, war real, und du bist dabei geblieben.",
+    "talkToThera": "Sprich mit Thera",
+    "returnToDashboard": "Zurück zum Dashboard",
+    "practiceSkill": "Übe eine Fähigkeit"
+  }
+}
