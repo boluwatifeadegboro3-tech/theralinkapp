@@ -31,6 +31,11 @@ export function WelcomeBackModal({ lastCheckInDaysAgo, todayCheckedIn }: Welcome
     const key = 'welcome_back_dismissed';
     if (sessionStorage.getItem(key)) return;
 
+    // Don't show if the onboarding tour / getting-started checklist is still active
+    const tourDone = Number(localStorage.getItem('theralink_tour_show_count') || '0') >= 3;
+    const welcomeDismissed = localStorage.getItem('theralink_welcome_dismissed') === 'true';
+    if (!tourDone && !welcomeDismissed) return;
+
     // Small delay so the dashboard has time to render first
     const timer = setTimeout(() => setOpen(true), 800);
     return () => clearTimeout(timer);
