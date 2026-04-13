@@ -10,6 +10,7 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { useAnalytics } from '@/hooks/useAnalytics';
 import { cn } from '@/lib/utils';
+import { useFadeInOnScroll } from '@/hooks/useFadeInOnScroll';
 
 const REFERRAL_CODE_KEY = 'theralink_referral_code';
 
@@ -149,8 +150,9 @@ function AudienceToggle({ audience, onChange }: { audience: Audience; onChange: 
 function ProblemSection({ title, subtitle, points, closing }: {
   title: string; subtitle: string; points: string[]; closing: string;
 }) {
+  const fadeRef = useFadeInOnScroll<HTMLElement>();
   return (
-    <section className="py-16 md:py-20 px-4 bg-muted/40">
+    <section ref={fadeRef} className="fade-section py-16 md:py-20 px-4 bg-muted/40">
       <div className="max-w-2xl mx-auto">
         <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4 text-center">{title}</h2>
         <p className="text-muted-foreground text-center mb-10">{subtitle}</p>
@@ -172,8 +174,9 @@ function SolutionSection({ title, blocks }: {
   title: string;
   blocks: { icon: React.ElementType; title: string; description: string }[];
 }) {
+  const fadeRef = useFadeInOnScroll<HTMLElement>();
   return (
-    <section className="py-16 md:py-20 px-4">
+    <section ref={fadeRef} className="fade-section py-16 md:py-20 px-4">
       <div className="max-w-3xl mx-auto">
         <h2 className="text-2xl md:text-3xl font-bold text-foreground text-center mb-12">{title}</h2>
         <div className="grid md:grid-cols-3 gap-8">
@@ -196,8 +199,9 @@ function HowItWorksSection({ title, steps }: {
   title: string;
   steps: { n: string; title: string; description: string }[];
 }) {
+  const fadeRef = useFadeInOnScroll<HTMLElement>();
   return (
-    <section id="how-it-works" className="py-16 md:py-20 px-4 bg-muted/40">
+    <section ref={fadeRef} id="how-it-works" className="fade-section py-16 md:py-20 px-4 bg-muted/40">
       <div className="max-w-2xl mx-auto">
         <h2 className="text-2xl md:text-3xl font-bold text-foreground text-center mb-12">{title}</h2>
         <div className="space-y-10">
@@ -221,8 +225,9 @@ function HowItWorksSection({ title, steps }: {
 function BenefitsSection({ title, subtitle, benefits }: {
   title: string; subtitle: string; benefits: string[];
 }) {
+  const fadeRef = useFadeInOnScroll<HTMLElement>();
   return (
-    <section className="py-16 md:py-20 px-4">
+    <section ref={fadeRef} className="fade-section py-16 md:py-20 px-4">
       <div className="max-w-2xl mx-auto">
         <h2 className="text-2xl md:text-3xl font-bold text-foreground text-center mb-4">{title}</h2>
         <p className="text-muted-foreground text-center mb-10">{subtitle}</p>
@@ -235,6 +240,15 @@ function BenefitsSection({ title, subtitle, benefits }: {
           ))}
         </ul>
       </div>
+    </section>
+  );
+}
+
+function FadeSection({ children, className, id }: { children: React.ReactNode; className?: string; id?: string }) {
+  const fadeRef = useFadeInOnScroll<HTMLElement>();
+  return (
+    <section ref={fadeRef} id={id} className={cn('fade-section', className)}>
+      {children}
     </section>
   );
 }
@@ -356,7 +370,7 @@ export default function Landing() {
         {audience === 'therapist' && (
           <>
             {/* ── BENEFIT BLOCKS (therapist only) ── */}
-            <section className="w-full max-w-5xl mx-auto px-4 py-12 md:py-16">
+            <FadeSection className="w-full max-w-5xl mx-auto px-4 py-12 md:py-16">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 {[
                   { icon: ClipboardList, title: 'Reduce admin load', desc: 'Spend less time on notes and organisation.' },
@@ -373,7 +387,7 @@ export default function Landing() {
               <p className="text-center text-sm text-muted-foreground mt-8">
                 Built for private therapists, student therapists, and growing practices.
               </p>
-            </section>
+            </FadeSection>
 
             <ProblemSection
               title="Between sessions, clients struggle without support."
@@ -395,8 +409,7 @@ export default function Landing() {
               benefits={therapistBenefits}
             />
 
-            {/* Therapist CTA */}
-            <section className="py-16 md:py-20 px-4 bg-muted/40">
+            <FadeSection className="py-16 md:py-20 px-4 bg-muted/40">
               <div className="max-w-2xl mx-auto text-center">
                 <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
                   Make therapy more effective between sessions.
@@ -414,7 +427,7 @@ export default function Landing() {
                 </div>
                 <p className="text-sm text-muted-foreground">For therapists supporting real change.</p>
               </div>
-            </section>
+            </FadeSection>
           </>
         )}
 
@@ -440,8 +453,7 @@ export default function Landing() {
               benefits={clientBenefits}
             />
 
-            {/* Client CTA */}
-            <section className="py-16 md:py-20 px-4 bg-muted/40">
+            <FadeSection className="py-16 md:py-20 px-4 bg-muted/40">
               <div className="max-w-2xl mx-auto text-center">
                 <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
                   Stay connected to your therapeutic work.
@@ -456,12 +468,12 @@ export default function Landing() {
                 </div>
                 <p className="text-sm text-muted-foreground">A complement to therapy, not a replacement for it.</p>
               </div>
-            </section>
+            </FadeSection>
           </>
         )}
 
         {/* ── TRUST & SAFETY (always shown) ── */}
-        <section className="py-16 md:py-20 px-4 bg-muted/40">
+        <FadeSection className="py-16 md:py-20 px-4 bg-muted/40">
           <div className="max-w-2xl mx-auto text-center">
             <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
               Designed with clinical responsibility in mind
@@ -475,10 +487,10 @@ export default function Landing() {
               ))}
             </ul>
           </div>
-        </section>
+        </FadeSection>
 
         {/* ── SOCIAL PROOF (always shown) ── */}
-        <section className="py-16 md:py-20 px-4">
+        <FadeSection className="py-16 md:py-20 px-4">
           <div className="max-w-2xl mx-auto">
             <h2 className="text-2xl md:text-3xl font-bold text-foreground text-center mb-12">
               Early therapist feedback
@@ -492,11 +504,11 @@ export default function Landing() {
               ))}
             </div>
           </div>
-        </section>
+        </FadeSection>
 
         {/* ── DEFAULT CTA (no audience selected) ── */}
         {!audience && (
-          <section className="py-16 md:py-20 px-4 bg-muted/40">
+          <FadeSection className="py-16 md:py-20 px-4 bg-muted/40">
             <div className="max-w-2xl mx-auto text-center">
               <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
                 Ready to get started?
@@ -511,11 +523,11 @@ export default function Landing() {
               </div>
               <p className="text-sm text-muted-foreground">Built with therapist feedback. Designed for clients.</p>
             </div>
-          </section>
+          </FadeSection>
         )}
 
         {/* ── FOUNDER (always shown) ── */}
-        <section className="py-16 md:py-20 px-4">
+        <FadeSection className="py-16 md:py-20 px-4">
           <div className="max-w-xl mx-auto">
             <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-6">
               Why I built Theralink
@@ -527,7 +539,7 @@ export default function Landing() {
             </p>
             <p className="text-muted-foreground italic">— Sam Tife, Founder</p>
           </div>
-        </section>
+        </FadeSection>
 
       </main>
 
