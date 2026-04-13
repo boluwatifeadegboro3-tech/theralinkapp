@@ -1,0 +1,65 @@
+{
+  "header": {
+    "title": "Moderatie Dashboard",
+    "backToDashboard": "Dashboard"
+  },
+  "tabs": {
+    "flags": "Risicovensters",
+    "circles": "Mijn Cirkels",
+    "strikes": "Waarschuwingen",
+    "logs": "Logs"
+  },
+  "stats": {
+    "openFlags": "Openstaande Vensters",
+    "assignedCircles": "Toegewezen Cirkels",
+    "totalStrikes": "Totaal Aantal Waarschuwingen",
+    "resolvedToday": "Vandaag Opgelost"
+  },
+  "flags": {
+    "title": "Risicovenster Wachtrij",
+    "noFlags": "Geen openstaande vensters",
+    "priority": "Prioriteit",
+    "high": "Hoog",
+    "medium": "Medium",
+    "low": "Laag",
+    "review": "Beoordelen",
+    "resolve": "Oplossen",
+    "escalate": "Escaleren naar Beheerder",
+    "user": "Gebruiker",
+    "reason": "Reden",
+    "createdAt": "Gemarkeerd op"
+  },
+  "circles": {
+    "title": "Toegewezen Cirkels",
+    "noCircles": "Geen toegewezen cirkels",
+    "nextSession": "Volgende Sessie",
+    "members": "Leden",
+    "observe": "Observeren",
+    "notes": "Sessienotities"
+  },
+  "strikes": {
+    "title": "Gebruikers Waarschuwingen",
+    "issueStrike": "Geef Waarschuwing",
+    "reason": "Reden",
+    "violationType": "Schendingstype",
+    "user": "Gebruiker",
+    "issuedBy": "Uitgegeven Door",
+    "issuedAt": "Uitgegeven Op",
+    "noStrikes": "Geen waarschuwingen uitgegeven"
+  },
+  "logs": {
+    "title": "Moderatie Logs",
+    "noLogs": "Geen logs",
+    "action": "Actie",
+    "moderator": "Moderator",
+    "timestamp": "Tijdstempel",
+    "details": "Details"
+  },
+  "violations": {
+    "harassment": "Pesterijen",
+    "spam": "Spam",
+    "inappropriateContent": "Ongepaste Inhoud",
+    "privacyViolation": "Privacy Schending",
+    "other": "Anders"
+  }
+}

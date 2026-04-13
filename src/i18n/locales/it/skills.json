@@ -1,0 +1,82 @@
+{
+  "description": "Il tuo toolkit personale di {{count}} abilità terapeutiche. Ogni abilità è un esercizio pratico che puoi usare in qualsiasi momento per gestire lo stress, regolare le emozioni e costruire la resilienza. Tocca ogni abilità per saperne di più e iniziare a praticare.",
+  "header": {
+    "title": "La tua libreria di abilità",
+    "backToDashboard": "Dashboard"
+  },
+  "search": {
+    "placeholder": "Cerca per nome abilità, categoria o per cosa hai bisogno di aiuto...",
+    "noResults": "Non abbiamo trovato abilità che corrispondano alla tua ricerca. Prova una parola chiave diversa o naviga per categoria qui sopra.",
+    "clearSearch": "Cancella ricerca"
+  },
+  "list": {
+    "allSkills": "Tutte le abilità",
+    "favorites": "Preferiti",
+    "practiced": "Praticato di recente",
+    "recommended": "Consigliato"
+  },
+  "card": {
+    "practice": "Inizia a praticare",
+    "duration": "{{minutes}} min",
+    "practiced": "Hai praticato questo {{count}} volte",
+    "lastPracticed": "Ultima pratica {{date}}",
+    "confidence": "Fiducia: {{level}}/5"
+  },
+  "practice": {
+    "start": "Inizia la pratica",
+    "pause": "Pausa",
+    "resume": "Riprendi",
+    "complete": "Completa",
+    "skip": "Salta",
+    "instructions": "Istruzioni passo passo",
+    "listenAloud": "Ascolta ad alta voce",
+    "stopAudio": "Interrompi audio",
+    "beginPractice": "Sono pronto — Inizia la pratica",
+    "quickReference": "Guida passo passo (segui)",
+    "donePracticing": "Ho finito — Termina la pratica",
+    "niceWork": "Ottimo lavoro nel completare la tua pratica!",
+    "practicedFor": "Hai dedicato {{time}} a questa abilità — ogni momento conta per costruire la resilienza.",
+    "confidenceQuestion": "Su una scala da 1 a 5, quanto ti senti sicuro di usare questa abilità da solo la prossima volta?",
+    "reflectionsQuestion": "Prenditi un momento per riflettere — cosa hai notato durante questa pratica?",
+    "reflectionsPlaceholder": "Ad esempio: Come si sentiva il tuo corpo? Sono emersi pensieri? C'è stato qualcosa di sorprendente o difficile?",
+    "logPractice": "Salva e registra questa pratica",
+    "introHint": "Leggi le istruzioni qui sotto, quindi tocca Inizia quando sei pronto. Non c'è fretta — vai al tuo ritmo.",
+    "timerHint": "Il timer serve solo per il tracciamento — prenditi tutto il tempo necessario. Pausa in qualsiasi momento."
+  },
+  "confidence": {
+    "title": "Quanto ti senti sicuro?",
+    "notConfident": "Non sicuro",
+    "somewhat": "Abbastanza",
+    "confident": "Sicuro",
+    "veryConfident": "Molto sicuro"
+  },
+  "streak": {
+    "title": "Serie di pratiche",
+    "days": "{{count}} giorni",
+    "day": "serie di giorni",
+    "keepGoing": "Sei inarrestabile — continua la tua serie!",
+    "startStreak": "Pratica un'abilità oggi per iniziare la tua serie!"
+  },
+  "categories": {
+    "breathing": "Respirazione",
+    "grounding": "Radicamento",
+    "mindfulness": "Consapevolezza",
+    "relaxation": "Rilassamento",
+    "cognitive": "Cognitivo",
+    "emotional": "Regolazione emotiva",
+    "behavioral": "Comportamentale",
+    "social": "Sociale",
+    "all": "Tutte le categorie",
+    "description": "Filtra le abilità per categoria per trovare ciò che funziona meglio per le tue esigenze attuali"
+  },
+  "difficulty": {
+    "beginner": "Principiante",
+    "intermediate": "Intermedio",
+    "advanced": "Avanzato"
+  },
+  "daily": {
+    "title": "Abilità suggerita per oggi",
+    "basedOn": "Basato sui tuoi check-in recenti",
+    "tryThis": "Prova questo"
+  }
+}

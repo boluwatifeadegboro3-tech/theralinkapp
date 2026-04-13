@@ -1,0 +1,85 @@
+{
+  "header": {
+    "title": "Portale Aziendale",
+    "backToDashboard": "Cruscotto"
+  },
+  "tabs": {
+    "dashboard": "Cruscotto",
+    "members": "Membri",
+    "departments": "Dipartimenti",
+    "invite": "Invita",
+    "analytics": "Analisi",
+    "billing": "Fatturazione",
+    "settings": "Impostazioni"
+  },
+  "stats": {
+    "totalMembers": "Membri Totali",
+    "activeThisWeek": "Attivi Questa Settimana",
+    "avgEngagement": "Coinvolgimento Medio",
+    "seatsUsed": "Posti Utilizzati"
+  },
+  "dashboard": {
+    "title": "Panoramica Organizzazione",
+    "welcome": "Benvenuto in {{orgName}}",
+    "quickStats": "Statistiche Rapide",
+    "recentActivity": "Attività Recente"
+  },
+  "members": {
+    "title": "Gestione Membri",
+    "search": "Cerca membri...",
+    "viewProfile": "Visualizza Profilo",
+    "remove": "Rimuovi Membro",
+    "changeDepartment": "Cambia Dipartimento",
+    "lastActive": "Ultima Attività",
+    "joined": "Iscritto",
+    "department": "Dipartimento"
+  },
+  "departments": {
+    "title": "Gestione Dipartimenti",
+    "create": "Crea Dipartimento",
+    "edit": "Modifica Dipartimento",
+    "delete": "Elimina Dipartimento",
+    "name": "Nome Dipartimento",
+    "description": "Descrizione",
+    "members": "Membri",
+    "noDepartments": "Nessun dipartimento creato"
+  },
+  "invite": {
+    "title": "Invita Membri",
+    "email": "Invita via Email",
+    "code": "Codice Invito",
+    "generateCode": "Genera Codice",
+    "copyCode": "Copia Codice",
+    "codeCopied": "Codice Copiato!",
+    "send": "Invia Invito",
+    "seatsAvailable": "{{count}} posti disponibili"
+  },
+  "analytics": {
+    "title": "Analisi Organizzazione",
+    "engagement": "Metriche di Coinvolgimento",
+    "usage": "Utilizzo Piattaforma",
+    "trends": "Tendenze",
+    "export": "Esporta Report"
+  },
+  "billing": {
+    "title": "Fatturazione e Abbonamento",
+    "currentPlan": "Piano Attuale",
+    "seats": "Posti",
+    "renewalDate": "Data di Rinnovo",
+    "managePayment": "Gestisci Pagamento",
+    "addSeats": "Aggiungi Posti",
+    "viewInvoices": "Visualizza Fatture"
+  },
+  "settings": {
+    "title": "Impostazioni Organizzazione",
+    "name": "Nome Organizzazione",
+    "logo": "Logo Organizzazione",
+    "type": "Tipo Organizzazione",
+    "save": "Salva Modifiche"
+  },
+  "license": {
+    "standard": "Standard",
+    "premium": "Premium",
+    "enterprise": "Enterprise"
+  }
+}

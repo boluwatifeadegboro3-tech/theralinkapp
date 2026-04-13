@@ -1,0 +1,82 @@
+{
+  "description": "Uw persoonlijke gereedschapskist met {{count}} therapeutische vaardigheden. Elke vaardigheid is een praktische oefening die u altijd kunt gebruiken om stress te beheersen, emoties te reguleren en veerkracht op te bouwen. Tik op een vaardigheid om meer te leren en te beginnen met oefenen.",
+  "header": {
+    "title": "Uw Vaardighedenbibliotheek",
+    "backToDashboard": "Dashboard"
+  },
+  "search": {
+    "placeholder": "Zoek op vaardigheidsnaam, categorie of waar u hulp bij nodig heeft...",
+    "noResults": "We konden geen vaardigheden vinden die overeenkomen met uw zoekopdracht. Probeer een ander trefwoord of blader door de categorieën hierboven.",
+    "clearSearch": "Zoekopdracht wissen"
+  },
+  "list": {
+    "allSkills": "Alle vaardigheden",
+    "favorites": "Favorieten",
+    "practiced": "Recent geoefend",
+    "recommended": "Aanbevolen"
+  },
+  "card": {
+    "practice": "Beginnen met oefenen",
+    "duration": "{{minutes}} min",
+    "practiced": "U heeft dit {{count}} keer geoefend",
+    "lastPracticed": "Laatst geoefend {{date}}",
+    "confidence": "Zelfvertrouwen: {{level}}/5"
+  },
+  "practice": {
+    "start": "Start oefening",
+    "pause": "Pauzeren",
+    "resume": "Hervatten",
+    "complete": "Voltooien",
+    "skip": "Overslaan",
+    "instructions": "Stapsgewijze instructies",
+    "listenAloud": "Luister hardop",
+    "stopAudio": "Audio stoppen",
+    "beginPractice": "Ik ben er klaar voor — Beginnen met oefenen",
+    "quickReference": "Stapsgewijze handleiding (volg mee)",
+    "donePracticing": "Ik ben klaar — Oefening afronden",
+    "niceWork": "Goed gedaan met het voltooien van uw oefening!",
+    "practicedFor": "U heeft {{time}} besteed aan deze vaardigheid — elk moment telt mee voor het opbouwen van veerkracht.",
+    "confidenceQuestion": "Op een schaal van 1 tot 5, hoe zelfverzekerd voelt u zich om deze vaardigheid de volgende keer zelfstandig te gebruiken?",
+    "reflectionsQuestion": "Neem een moment om na te denken — wat viel u op tijdens deze oefening?",
+    "reflectionsPlaceholder": "Bijvoorbeeld: Hoe voelde uw lichaam? Kwamen er gedachten op? Was er iets verrassends of uitdagends?",
+    "logPractice": "Opslaan en loggen van deze oefening",
+    "introHint": "Lees de onderstaande instructies door en tik vervolgens op 'begin' als u er klaar voor bent. Haast u niet — doe het op uw eigen tempo.",
+    "timerHint": "De timer is alleen om bij te houden — neem zo lang als u nodig heeft. Pauzeer op elk moment."
+  },
+  "confidence": {
+    "title": "Hoe zelfverzekerd voelt u zich?",
+    "notConfident": "Niet zelfverzekerd",
+    "somewhat": "Redelijk",
+    "confident": "Zelfverzekerd",
+    "veryConfident": "Zeer zelfverzekerd"
+  },
+  "streak": {
+    "title": "Oefenreeks",
+    "days": "{{count}} dagen",
+    "day": "dag reeks",
+    "keepGoing": "U bent goed bezig — houd uw reeks gaande!",
+    "startStreak": "Oefen vandaag een vaardigheid om uw reeks te starten!"
+  },
+  "categories": {
+    "breathing": "Ademhaling",
+    "grounding": "Gronden",
+    "mindfulness": "Mindfulness",
+    "relaxation": "Ontspanning",
+    "cognitive": "Cognitieve",
+    "emotional": "Emotionele Regulatie",
+    "behavioral": "Gedragsmatig",
+    "social": "Sociaal",
+    "all": "Alle categorieën",
+    "description": "Filter vaardigheden op categorie om te vinden wat het beste werkt voor uw huidige behoeften"
+  },
+  "difficulty": {
+    "beginner": "Beginner",
+    "intermediate": "Gemiddeld",
+    "advanced": "Gevorderd"
+  },
+  "daily": {
+    "title": "Voorgestelde Vaardigheid van Vandaag",
+    "basedOn": "Gebaseerd op uw recente check-ins",
+    "tryThis": "Probeer dit"
+  }
+}

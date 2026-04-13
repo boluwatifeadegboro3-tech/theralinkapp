@@ -1,0 +1,54 @@
+{
+  "title": "Klinik Değerlendirmeler",
+  "subtitle": "Kanıta Dayalı Ruh Sağlığı Taramaları",
+  "backToDashboard": "Kontrol Paneli",
+  "types": {
+    "phq9": "PHQ-9 Depresyon",
+    "gad7": "GAD-7 Kaygı",
+    "burnout": "Tükenmişlik Değerlendirmesi"
+  },
+  "start": "Değerlendirmeyi Başlat",
+  "continue": "Değerlendirmeye Devam Et",
+  "retake": "Değerlendirmeyi Tekrar Al",
+  "lastTaken": "{{date}} tarihinde son alındı",
+  "questions": {
+    "instructions": "Son 2 haftada, aşağıdaki sorunlardan ne sıklıkla rahatsız oldunuz?",
+    "previous": "Önceki",
+    "next": "Sonraki",
+    "submit": "Gönder",
+    "questionOf": "{{current}}. Soru / {{total}}"
+  },
+  "options": {
+    "notAtAll": "Hiç",
+    "severalDays": "Birkaç gün",
+    "moreThanHalf": "Günlerin yarısından fazlasında",
+    "nearlyEveryDay": "Neredeyse her gün"
+  },
+  "results": {
+    "title": "Sonuçlarınız",
+    "score": "Puan",
+    "severity": "Şiddet Seviyesi",
+    "minimal": "Minimal",
+    "mild": "Hafif",
+    "moderate": "Orta Derece",
+    "moderatelySevere": "Orta Derecede Şiddetli",
+    "severe": "Şiddetli",
+    "recommendations": "Öneriler",
+    "history": "Değerlendirme Geçmişi",
+    "trends": "Zaman İçindeki Eğilim",
+    "improvement": "İyileşme",
+    "decline": "Düşüş",
+    "noChange": "Değişiklik Yok"
+  },
+  "reminder": {
+    "title": "Değerlendirme Hatırlatıcısı",
+    "message": "Son değerlendirmenizden bu yana {{days}} gün geçti",
+    "takeNow": "Şimdi Al",
+    "later": "Daha Sonra Hatırlat",
+    "disable": "Hatırlatıcıları Devre Dışı Bırak"
+  },
+  "disclaimer": {
+    "title": "Önemli Not",
+    "text": "Bu değerlendirmeler yalnızca tarama amaçlıdır ve tıbbi teşhis teşkil etmez. Lütfen uygun bir değerlendirme için bir sağlık profesyoneline danışın."
+  }
+}

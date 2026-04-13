@@ -1,0 +1,49 @@
+{
+  "title": "Pencapaian",
+  "subtitle": "Lacak kemajuan Anda dan dapatkan lencana",
+  "unlocked": "Terbuka!",
+  "locked": "Terkunci",
+  "unlockedAt": "Terbuka pada {{date}}",
+  "progress": "{{current}}/{{total}}",
+  "modal": {
+    "title": "Pencapaian Terbuka!",
+    "congratulations": "Selamat!",
+    "youEarned": "Anda telah mendapatkan",
+    "badge": "lencana",
+    "continue": "Lanjutkan"
+  },
+  "categories": {
+    "checkins": "Check-in",
+    "tracks": "Jalur",
+    "circles": "Lingkaran",
+    "skills": "Keterampilan",
+    "streaks": "Rentetan",
+    "special": "Khusus"
+  },
+  "badges": {
+    "first_checkin": "Check-in Pertama",
+    "checkin_streak_7": "Pejuang Mingguan",
+    "checkin_streak_30": "Master Bulanan",
+    "morning_checkin": "Peserta Pagi",
+    "evening_checkin": "Peserta Malam",
+    "first_track": "Mulai Jalur",
+    "track_complete": "Selesaikan Jalur",
+    "all_tracks": "Juara Jalur",
+    "first_circle": "Bergabung dengan Lingkaran",
+    "skill_master": "Master Keterampilan",
+    "first_skill": "Latihan Pertama"
+  },
+  "descriptions": {
+    "first_checkin": "Selesaikan check-in harian pertama Anda",
+    "checkin_streak_7": "Check-in 7 hari berturut-turut",
+    "checkin_streak_30": "Check-in 30 hari berturut-turut",
+    "morning_checkin": "Check-in sebelum jam 9 pagi",
+    "evening_checkin": "Check-in setelah jam 8 malam",
+    "first_track": "Mulai jalur terpandu pertama Anda",
+    "track_complete": "Selesaikan jalur terpandu",
+    "all_tracks": "Selesaikan semua jalur terpandu",
+    "first_circle": "Bergabung dengan lingkaran sebaya pertama Anda",
+    "skill_master": "Latih 10 keterampilan berbeda",
+    "first_skill": "Latih keterampilan pertama Anda"
+  }
+}

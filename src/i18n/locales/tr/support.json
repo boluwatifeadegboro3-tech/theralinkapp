@@ -1,0 +1,45 @@
+{
+  "header": {
+    "title": "Thera ile Sohbet Et",
+    "backToDashboard": "Kontrol Paneli"
+  },
+  "chat": {
+    "placeholder": "Thera'ya mesaj gönder...",
+    "limitReachedPlaceholder": "Günlük limit aşıldı - devam etmek için yükseltin",
+    "send": "Gönder",
+    "typing": "Thera yazıyor...",
+    "newConversation": "Yeni Sohbet",
+    "conversations": "Sohbetler",
+    "noConversations": "Henüz sohbet yok",
+    "startChat": "Sohbeti Başlat",
+    "welcomeTitle": "Bugün size nasıl yardımcı olabilirim?"
+  },
+  "messages": {
+    "welcome": "Merhaba! Ben Thera ve sizin için buradayım. Bugün nasıl hissediyorsunuz?",
+    "error": "Üzgünüm, bir şeyler ters gitti. Lütfen tekrar deneyin.",
+    "limit": "Günlük mesaj limitinize ulaştınız.",
+    "limitReached": "Günlük limit aşıldı",
+    "upgradePrompt": "Benimle sınırsız sohbet için Premium'a yükseltin."
+  },
+  "suggestions": {
+    "title": "Önerilen Konular",
+    "anxiety": "Yaklaşan bir durum hakkında endişeliyim",
+    "moodPatterns": "Ruh hali örüntülerimi anlamama yardım et",
+    "groundingTechniques": "Topraklama teknikleri nelerdir?",
+    "stressManagement": "Stresi daha iyi nasıl yönetebilirim?",
+    "stress": "İşle ilgili stresliyim",
+    "sleep": "İyi uyuyamıyorum",
+    "mood": "Ruh halim düşük",
+    "relationships": "İlişki sorunları yaşıyorum"
+  },
+  "disclaimer": {
+    "title": "Yapay Zeka Destek Bildirimi",
+    "text": "Thera destekleyici bir sohbet sunar ancak profesyonel ruh sağlığı bakımının yerini almaz. Kriz durumundaysanız, lütfen bir ruh sağlığı uzmanı veya acil servislerle iletişime geçin."
+  },
+  "feedback": {
+    "helpful": "Bu yardımcı oldu mu?",
+    "yes": "Evet",
+    "no": "Hayır",
+    "thankYou": "Geri bildiriminiz için teşekkürler"
+  }
+}

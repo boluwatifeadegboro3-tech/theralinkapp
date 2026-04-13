@@ -1,0 +1,69 @@
+{
+  "header": {
+    "title": "Lingkaran Dukungan Sebaya",
+    "backToDashboard": "Dasbor"
+  },
+  "list": {
+    "myCircles": "Lingkaran Saya",
+    "availableCircles": "Lingkaran Tersedia",
+    "noCircles": "Tidak ada lingkaran yang tersedia",
+    "joinWaitlist": "Gabung Daftar Tunggu"
+  },
+  "card": {
+    "members": "{{count}} anggota",
+    "maxSize": "Maks {{count}}",
+    "spotsLeft": "{{count}} tempat tersisa",
+    "full": "Penuh",
+    "join": "Gabung Lingkaran",
+    "leave": "Tinggalkan Lingkaran",
+    "joined": "Bergabung",
+    "waitlisted": "Di Daftar Tunggu",
+    "nextSession": "Sesi Berikutnya",
+    "schedule": "Jadwal"
+  },
+  "session": {
+    "notes": "Catatan Sesi",
+    "keyTakeaways": "Poin Penting",
+    "actionItems": "Tindakan",
+    "saveNotes": "Simpan Catatan",
+    "noNotes": "Belum ada catatan"
+  },
+  "agenda": {
+    "title": "Agenda Sesi",
+    "objective": "Tujuan",
+    "steps": "Langkah Diskusi",
+    "exercise": "Latihan Terpandu"
+  },
+  "rules": {
+    "title": "Pedoman Komunitas",
+    "respectful": "Bersikap hormat dan suportif",
+    "confidential": "Jaga kerahasiaan diskusi",
+    "noAdvice": "Bagikan pengalaman, bukan nasihat",
+    "safeSpace": "Ini adalah ruang aman"
+  },
+  "waitlist": {
+    "invited": "Anda Diundang!",
+    "spotAvailable": "Ada tempat tersedia",
+    "acceptInvite": "Terima Undangan",
+    "declineInvite": "Tolak",
+    "expiresIn": "Kedaluwarsa dalam {{hours}} jam"
+  },
+  "topics": {
+    "anxiety": "Kecemasan",
+    "depression": "Depresi",
+    "burnout": "Keletihan",
+    "relationships": "Hubungan",
+    "self-worth": "Harga Diri",
+    "overthinking": "Berpikir Berlebihan",
+    "general": "Dukungan Umum"
+  },
+  "days": {
+    "sunday": "Minggu",
+    "monday": "Senin",
+    "tuesday": "Selasa",
+    "wednesday": "Rabu",
+    "thursday": "Kamis",
+    "friday": "Jumat",
+    "saturday": "Sabtu"
+  }
+}

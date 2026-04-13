@@ -1,0 +1,54 @@
+{
+  "title": "Penilaian Klinis",
+  "subtitle": "Skrining kesehatan mental berbasis bukti",
+  "backToDashboard": "Dasbor",
+  "types": {
+    "phq9": "Depresi PHQ-9",
+    "gad7": "Kecemasan GAD-7",
+    "burnout": "Penilaian Kelelahan"
+  },
+  "start": "Mulai Penilaian",
+  "continue": "Lanjutkan Penilaian",
+  "retake": "Ulangi Penilaian",
+  "lastTaken": "Terakhir diambil {{date}}",
+  "questions": {
+    "instructions": "Selama 2 minggu terakhir, seberapa sering Anda mengalami gangguan karena hal berikut?",
+    "previous": "Sebelumnya",
+    "next": "Selanjutnya",
+    "submit": "Kirim",
+    "questionOf": "Pertanyaan {{current}} dari {{total}}"
+  },
+  "options": {
+    "notAtAll": "Sama sekali tidak",
+    "severalDays": "Beberapa hari",
+    "moreThanHalf": "Lebih dari setengah hari",
+    "nearlyEveryDay": "Hampir setiap hari"
+  },
+  "results": {
+    "title": "Hasil Anda",
+    "score": "Skor",
+    "severity": "Tingkat Keparahan",
+    "minimal": "Minimal",
+    "mild": "Ringan",
+    "moderate": "Sedang",
+    "moderatelySevere": "Cukup Parah",
+    "severe": "Parah",
+    "recommendations": "Rekomendasi",
+    "history": "Riwayat Penilaian",
+    "trends": "Tren dari Waktu ke Waktu",
+    "improvement": "Peningkatan",
+    "decline": "Penurunan",
+    "noChange": "Tidak Ada Perubahan"
+  },
+  "reminder": {
+    "title": "Pengingat Penilaian",
+    "message": "Sudah {{days}} hari sejak penilaian terakhir Anda",
+    "takeNow": "Lakukan Sekarang",
+    "later": "Ingatkan Saya Nanti",
+    "disable": "Nonaktifkan Pengingat"
+  },
+  "disclaimer": {
+    "title": "Pemberitahuan Penting",
+    "text": "Penilaian ini hanya untuk tujuan skrining dan bukan merupakan diagnosis medis. Silakan konsultasikan dengan profesional kesehatan untuk evaluasi yang tepat."
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "title": "Klinische Beoordelingen",
+  "subtitle": "Evidence-based screenings voor de geestelijke gezondheid",
+  "backToDashboard": "Dashboard",
+  "types": {
+    "phq9": "PHQ-9 Depressie",
+    "gad7": "GAD-7 Angst",
+    "burnout": "Burnout Beoordeling"
+  },
+  "start": "Beoordeling Starten",
+  "continue": "Beoordeling Vervolgen",
+  "retake": "Beoordeling Opnieuw Doen",
+  "lastTaken": "Laatst gedaan op {{date}}",
+  "questions": {
+    "instructions": "Hoe vaak heb je de afgelopen 2 weken last gehad van het volgende?",
+    "previous": "Vorige",
+    "next": "Volgende",
+    "submit": "Verzenden",
+    "questionOf": "Vraag {{current}} van {{total}}"
+  },
+  "options": {
+    "notAtAll": "Helemaal niet",
+    "severalDays": "Een paar dagen",
+    "moreThanHalf": "Meer dan de helft van de dagen",
+    "nearlyEveryDay": "Bijna elke dag"
+  },
+  "results": {
+    "title": "Uw Resultaten",
+    "score": "Score",
+    "severity": "Ernst Niveau",
+    "minimal": "Minimaal",
+    "mild": "Mild",
+    "moderate": "Matig",
+    "moderatelySevere": "Matig Ernstig",
+    "severe": "Ernstig",
+    "recommendations": "Aanbevelingen",
+    "history": "Beoordelingsgeschiedenis",
+    "trends": "Trend Over Tijd",
+    "improvement": "Verbetering",
+    "decline": "Achteruitgang",
+    "noChange": "Geen Verandering"
+  },
+  "reminder": {
+    "title": "Herinnering Beoordeling",
+    "message": "Het is {{days}} dagen geleden sinds uw laatste beoordeling",
+    "takeNow": "Nu Doen",
+    "later": "Herinner Me Later",
+    "disable": "Herinneringen Uitschakelen"
+  },
+  "disclaimer": {
+    "title": "Belangrijke Mededeling",
+    "text": "Deze beoordelingen zijn alleen voor screeningdoeleinden en vormen geen medische diagnose. Raadpleeg een zorgprofessional voor een juiste evaluatie."
+  }
+}

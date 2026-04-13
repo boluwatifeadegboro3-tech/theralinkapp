@@ -1,0 +1,86 @@
+{
+  "header": {
+    "title": "Admin Console",
+    "backToDashboard": "Dashboard"
+  },
+  "tabs": {
+    "users": "Gebruikers",
+    "circles": "Cirkels",
+    "tracks": "Tracks",
+    "agendas": "Agenda's",
+    "riskFlags": "Risicovlaggen",
+    "moderators": "Moderators",
+    "verifications": "Verificaties",
+    "analytics": "Analytics"
+  },
+  "stats": {
+    "totalUsers": "Totaal aantal gebruikers",
+    "activeToday": "Vandaag actief",
+    "premiumUsers": "Premium gebruikers",
+    "openRiskFlags": "Open risicovlaggen",
+    "pendingVerifications": "In afwachting van verificaties"
+  },
+  "users": {
+    "title": "Gebruikersbeheer",
+    "search": "Zoek gebruikers...",
+    "filter": "Filter op rol",
+    "allRoles": "Alle rollen",
+    "viewProfile": "Profiel bekijken",
+    "editRole": "Rol bewerken",
+    "suspend": "Gebruiker schorsen",
+    "delete": "Gebruiker verwijderen",
+    "lastActive": "Laatst actief",
+    "joined": "Lid geworden",
+    "role": "Rol"
+  },
+  "roles": {
+    "user": "Gebruiker",
+    "therapist": "Therapeut",
+    "moderator": "Moderator",
+    "admin": "Beheerder",
+    "enterprise_admin": "Enterprise Beheerder"
+  },
+  "circles": {
+    "title": "Circle Management",
+    "create": "Circle aanmaken",
+    "edit": "Circle bewerken",
+    "delete": "Circle verwijderen",
+    "assignModerator": "Moderator toewijzen",
+    "viewMembers": "Leden bekijken"
+  },
+  "tracks": {
+    "title": "Track Management",
+    "create": "Track aanmaken",
+    "edit": "Track bewerken",
+    "publish": "Publiceren",
+    "unpublish": "Publicatie intrekken",
+    "modules": "Modules"
+  },
+  "riskFlags": {
+    "title": "Risk Flag Management",
+    "open": "Open",
+    "resolved": "Opgelost",
+    "review": "Beoordelen",
+    "resolve": "Markeren als opgelost",
+    "escalate": "Escaleren",
+    "reason": "Reden",
+    "createdAt": "Aangemaakt"
+  },
+  "verifications": {
+    "title": "Credential Verifications",
+    "pending": "In afwachting",
+    "approved": "Goedgekeurd",
+    "rejected": "Afgekeurd",
+    "review": "Credentials beoordelen",
+    "approve": "Goedkeuren",
+    "reject": "Afkeuren"
+  },
+  "analytics": {
+    "title": "Platform Analytics",
+    "userGrowth": "Gebruikersgroei",
+    "engagement": "Betrokkenheidsstatistieken",
+    "circleAnalytics": "Circle Analytics",
+    "trackPopularity": "Track Populariteit",
+    "funnelAnalysis": "Trechteranalyse"
+  }
+}

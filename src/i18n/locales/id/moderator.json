@@ -1,0 +1,65 @@
+{
+  "header": {
+    "title": "Dasbor Moderasi",
+    "backToDashboard": "Dasbor"
+  },
+  "tabs": {
+    "flags": "Bendera Risiko",
+    "circles": "Lingkaran Saya",
+    "strikes": "Skors",
+    "logs": "Log"
+  },
+  "stats": {
+    "openFlags": "Bendera Terbuka",
+    "assignedCircles": "Lingkaran yang Ditugaskan",
+    "totalStrikes": "Total Skors",
+    "resolvedToday": "Terselesaikan Hari Ini"
+  },
+  "flags": {
+    "title": "Antrean Bendera Risiko",
+    "noFlags": "Tidak ada bendera terbuka",
+    "priority": "Prioritas",
+    "high": "Tinggi",
+    "medium": "Sedang",
+    "low": "Rendah",
+    "review": "Tinjau",
+    "resolve": "Selesaikan",
+    "escalate": "Eskalasi ke Admin",
+    "user": "Pengguna",
+    "reason": "Alasan",
+    "createdAt": "Ditandai Pada"
+  },
+  "circles": {
+    "title": "Lingkaran yang Ditugaskan",
+    "noCircles": "Tidak ada lingkaran yang ditugaskan",
+    "nextSession": "Sesi Berikutnya",
+    "members": "Anggota",
+    "observe": "Amati",
+    "notes": "Catatan Sesi"
+  },
+  "strikes": {
+    "title": "Skors Pengguna",
+    "issueStrike": "Terbitkan Skors",
+    "reason": "Alasan",
+    "violationType": "Jenis Pelanggaran",
+    "user": "Pengguna",
+    "issuedBy": "Diterbitkan Oleh",
+    "issuedAt": "Diterbitkan Pada",
+    "noStrikes": "Tidak ada skors yang diterbitkan"
+  },
+  "logs": {
+    "title": "Log Moderasi",
+    "noLogs": "Tidak ada log",
+    "action": "Tindakan",
+    "moderator": "Moderator",
+    "timestamp": "Stempel Waktu",
+    "details": "Rincian"
+  },
+  "violations": {
+    "harassment": "Pelecehan",
+    "spam": "Spam",
+    "inappropriateContent": "Konten Tidak Pantas",
+    "privacyViolation": "Pelanggaran Privasi",
+    "other": "Lain-lain"
+  }
+}

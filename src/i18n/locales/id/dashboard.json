@@ -1,0 +1,221 @@
+{
+  "featureInfo": {
+    "checkIn": "Luangkan waktu 30 detik untuk mencatat perasaan Anda. Ini membantu melacak pola dari waktu ke waktu dan mempersonalisasi pengalaman Anda.",
+    "thera": "Bicaralah dengan pendamping AI Anda kapan saja. Thera mendengarkan tanpa menghakimi dan menawarkan bimbingan lembut saat Anda membutuhkannya.",
+    "tracks": "Jalur pembelajaran terstruktur yang dirancang oleh para ahli kesehatan mental. Kerjakan topik seperti kecemasan, kelelahan, atau hubungan sesuai kecepatan Anda sendiri.",
+    "circles": "Bergabunglah dengan sesi kelompok yang dimoderasi dengan orang lain yang menghadapi tantangan serupa. Bagikan pengalaman dan belajarlah dari satu sama lain dalam ruang yang aman.",
+    "assessments": "Kuesioner berbasis bukti (PHQ-9, GAD-7, WHO-5) untuk mengukur depresi, kecemasan, dan kesejahteraan dari waktu ke waktu.",
+    "skillPractice": "Latihan singkat seperti teknik pernapasan dan grounding. Latihan membangun perangkat kesehatan mental Anda.",
+    "trends": "Lihat bagaimana suasana hati dan stres Anda berubah dari waktu ke waktu. Pola membantu Anda memahami apa yang memengaruhi kesejahteraan Anda.",
+    "focusAreas": "Wawasan yang dihasilkan AI tentang kemajuan Anda dan area yang harus diprioritaskan berdasarkan tujuan dan check-in Anda.",
+    "dailyQuote": "Konten motivasi yang dipersonalisasi berdasarkan apa yang sedang Anda kerjakan.",
+    "favorites": "Akses cepat ke keterampilan, modul, atau alat yang telah Anda tandai sebagai favorit.",
+    "upcomingSession": "Sesi lingkaran sebaya terjadwal Anda berikutnya. Bergabunglah langsung untuk dukungan kelompok.",
+    "weeklyProgress": "Cuplikan minggu Anda: rata-rata suasana hati, tingkat stres, dan modul yang diselesaikan dibandingkan dengan minggu lalu.",
+    "continueTrack": "Lanjutkan dari tempat Anda berhenti di jalur pembelajaran Anda saat ini.",
+    "referral": "Bagikan kode referral Anda dengan teman-teman. Anda berdua mendapatkan hari premium gratis.",
+    "therapistConnection": "Hubungi terapis berlisensi untuk bimbingan profesional di samping perjalanan swadaya Anda.",
+    "therapistAssignments": "Tugas dan latihan yang diberikan oleh terapis Anda untuk latihan di antara sesi.",
+    "therapistChat": "Kirim pesan aman ke terapis Anda yang terhubung.",
+    "spiral": "Alat dukungan krisis segera. Membimbing Anda melalui pernapasan, penahanan pikiran, dan grounding di bawah 7 menit.",
+    "insights": "Pola yang dihasilkan AI dari check-in Anda, mengidentifikasi tren dan menyarankan area fokus."
+  },
+  "greeting": {
+    "morning": "Selamat pagi",
+    "afternoon": "Selamat siang",
+    "evening": "Selamat malam",
+    "hello": "Halo"
+  },
+  "status": {
+    "checkedIn": "Anda sudah check-in hari ini. Ini kemajuan Anda.",
+    "notCheckedIn": "Mulailah hari Anda dengan check-in singkat."
+  },
+  "riskWarning": {
+    "title": "Kami Peduli Padamu",
+    "message": "Berdasarkan tanggapan terbaru Anda, kami ingin memastikan Anda mendapatkan dukungan. Silakan periksa sumber daya kami atau bicaralah dengan seseorang yang Anda percayai."
+  },
+  "checkIn": {
+    "title": "Check-In Harian",
+    "description": "Bagaimana perasaan Anda hari ini?",
+    "button": "Check In Sekarang",
+    "complete": "Selesaikan Check-in",
+    "saving": "Menyimpan...",
+    "moodQuestion": "Bagaimana suasana hati Anda?",
+    "stressQuestion": "Seberapa stres Anda?",
+    "feelingsQuestion": "Perasaan apa yang hadir?",
+    "feelingsOptional": "(opsional)",
+    "reflectionPlaceholder": "Luangkan waktu sejenak untuk merenung...",
+    "characters": "{{current}}/{{max}} karakter",
+    "privacyNotice": "Harap jangan sertakan nama, alamat, atau detail pengidentifikasi.",
+    "alreadyCheckedIn": "Anda sudah check-in hari ini",
+    "alreadyCheckedInDesc": "Bagus sekali meluangkan waktu untuk diri sendiri! Kembali besok untuk check-in Anda berikutnya.",
+    "nextCheckIn": "Check-in berikutnya tersedia dalam {{time}}",
+    "checkInComplete": "Check-in Selesai!",
+    "checkInCompleteDesc": "Bagus sekali meluangkan waktu untuk merenung hari ini. Konsistensi membangun kesadaran diri.",
+    "toastComplete": "Check-in selesai",
+    "toastCompleteDesc": "Bagus sekali meluangkan waktu untuk merenung hari ini."
+  },
+  "prompts": {
+    "morning": "Bagaimana perasaan Anda saat memulai hari?",
+    "evening": "Bagaimana harimu secara keseluruhan?",
+    "default": "Bagaimana perasaan Anda sekarang?",
+    "sunday": "Satu hal apa yang ingin Anda lepaskan sebelum minggu baru?",
+    "monday": "Satu hal kecil apa yang ingin Anda capai minggu ini?",
+    "tuesday": "Apa yang ada di pikiran Anda baru-baru ini?",
+    "wednesday": "Sesuatu apa yang membawa momen kedamaian bagi Anda baru-baru ini?",
+    "thursday": "Bagaimana perasaan Anda tentang minggu sejauh ini?",
+    "friday": "Satu hal apa yang Anda nantikan?",
+    "saturday": "Bagaimana Anda merawat diri sendiri minggu ini?"
+  },
+  "mood": {
+    "veryLow": "Sangat rendah",
+    "low": "Rendah",
+    "neutral": "Netral",
+    "good": "Baik",
+    "great": "Hebat"
+  },
+  "stress": {
+    "veryCalm": "Sangat tenang",
+    "calm": "Tenang",
+    "neutral": "Netral",
+    "stressed": "Stres",
+    "veryStressed": "Sangat stres"
+  },
+  "feelings": {
+    "anxious": "Cemas",
+    "tired": "Lelah",
+    "hopeful": "Penuh harapan",
+    "overwhelmed": "Kewalahan",
+    "grateful": "Bersyukur",
+    "frustrated": "Frustrasi",
+    "calm": "Tenang",
+    "lonely": "Kesepian",
+    "sad": "Sedih",
+    "focused": "Fokus"
+  },
+  "quickActions": {
+    "title": "Apa yang Anda butuhkan sekarang?",
+    "anxious": "Saya cemas",
+    "anxiousDesc": "Grounding & menenangkan",
+    "stressed": "Saya stres",
+    "stressedDesc": "Reset napas",
+    "sad": "Saya sedih",
+    "sadDesc": "Bicara dengan Thera",
+    "spiraling": "Saya mulai kalut",
+    "spiralingDesc": "Dukungan segera",
+    "exploreAll": "Jelajahi semua fitur",
+    "dismiss": "Saya baik-baik saja"
+  },
+  "walkthrough": {
+    "step1Title": "Mulai dengan Check-In",
+    "step1Desc": "Luangkan waktu 30 detik untuk mencatat perasaan Anda. Ini membantu melacak pola dan mempersonalisasi pengalaman Anda.",
+    "step2Title": "Dapatkan Dukungan Kapan Saja",
+    "step2Desc": "Mengobrol dengan Thera untuk bimbingan langsung, atau coba keterampilan dari perpustakaan saat Anda membutuhkan reset cepat.",
+    "step3Title": "Lebih Dalam dengan Jalur",
+    "step3Desc": "Mulai jalur terpandu untuk membangun keterampilan abadi. Setiap jalur memiliki modul pendek yang dirancang ahli yang dapat Anda lakukan sesuai kecepatan Anda sendiri.",
+    "next": "Selanjutnya",
+    "getStarted": "Mulai"
+  },
+  "suggestions": {
+    "title": "Berdasarkan perasaan Anda",
+    "talkToThera": {
+      "title": "Bicara dengan Thera",
+      "description": "Terkadang membantu untuk berbagi perasaan Anda dengan seseorang yang mendengarkan tanpa menghakimi.",
+      "whyHelps": "Mengekspresikan emosi mengurangi intensitasnya.",
+      "action": "Mulai percakapan"
+    },
+    "breathing": {
+      "title": "Latihan Pernapasan Cepat",
+      "description": "Stres Anda meningkat. Reset napas 60 detik dapat membantu mengaktifkan respons tenang Anda.",
+      "whyHelps": "Pernapasan lambat mengaktifkan sistem saraf parasimpatik Anda.",
+      "action": "Coba Sekarang"
+    },
+    "bodyScan": {
+      "title": "Pemindaian Tubuh Lembut",
+      "description": "Ketika suasana hati rendah, terhubung kembali dengan tubuh Anda dapat membantu. Ini memakan waktu kurang dari 2 menit.",
+      "whyHelps": "Kesadaran tubuh mengganggu lingkaran ruminasi.",
+      "action": "Mulai Pemindaian"
+    },
+    "grounding": {
+      "title": "Grounding 5-4-3-2-1",
+      "description": "Pikiran Anda tampak sibuk. Latihan sensorik ini menginterupsi pola pikir cemas.",
+      "whyHelps": "Melibatkan indra Anda mengalihkan fokus dari kekhawatiran.",
+      "action": "Grounding Diri"
+    },
+    "thoughtReset": {
+      "title": "Reset Pikiran",
+      "description": "Ketika pikiran berputar-putar, latihan pernapasan terstruktur dapat membantu menciptakan ruang mental.",
+      "whyHelps": "Menciptakan ruang di antara pikiran mengurangi kewalahan.",
+      "action": "Atur Ulang"
+    },
+    "peerCircle": {
+      "title": "Terhubung dengan Orang Lain",
+      "description": "Anda tidak harus melalui ini sendirian. Bergabunglah dengan kelompok yang dimoderasi dengan orang lain yang mengerti.",
+      "whyHelps": "Koneksi sosial adalah penyangga yang kuat terhadap kesepian.",
+      "action": "Lihat Lingkaran"
+    },
+    "guidedTrack": {
+      "title": "Mulai Jalur Terpandu",
+      "description": "Bangun keterampilan abadi dengan modul terstruktur yang dirancang ahli sesuai kecepatan Anda sendiri.",
+      "whyHelps": "Latihan yang konsisten membangun ketahanan emosional dari waktu ke waktu.",
+      "action": "Jelajahi Jalur"
+    },
+    "exploreTracks": "Jelajahi Jalur Terpandu",
+    "continueDashboard": "Lanjutkan ke Dasbor"
+  },
+  "supportModal": {
+    "title": "Kami melihat Anda sedang mengalami masa sulit",
+    "description": "Stres tinggi dan suasana hati rendah adalah sinyal yang patut diperhatikan. Berikut adalah beberapa cara kami dapat membantu:",
+    "talkToThera": "Bicara dengan Thera",
+    "talkToTheraDesc": "Bagikan perasaan Anda dengan seseorang yang mendengarkan tanpa menghakimi",
+    "exploreTracks": "Jelajahi Jalur Terpandu",
+    "exploreTracksDesc": "Pelajari keterampilan praktis untuk mengelola stres dan suasana hati",
+    "talkToSomeone": "Bicara dengan Seseorang – Dapatkan Bantuan",
+    "talkToSomeoneDesc": "Hubungi dukungan krisis jika Anda membutuhkannya",
+    "continueDashboard": "Lanjutkan ke Dasbor"
+  },
+  "crisisModal": {
+    "title": "Kami Ada Untukmu",
+    "description": "Kami memperhatikan bahwa beberapa yang Anda bagikan tampaknya sangat sulit. Keselamatan Anda adalah yang terpenting.",
+    "recommendation": "Kami mendorong Anda untuk menghubungi seseorang yang dapat membantu saat ini:",
+    "crisisResources": "Sumber Daya Krisis",
+    "close": "Saya mengerti"
+  },
+  "continueTrack": {
+    "title": "Lanjutkan Perjalanan Anda",
+    "progress": "{{percent}}% selesai",
+    "nextModule": "Berikutnya: {{title}}",
+    "button": "Lanjutkan"
+  },
+  "aiSupport": {
+    "title": "Chat dengan Thera",
+    "description": "Dapatkan panduan yang dipersonalisasi kapan saja",
+    "button": "Chat Sekarang"
+  },
+  "weeklyProgress": {
+    "title": "Kemajuan Mingguan",
+    "checkIns": "Check-in",
+    "modules": "Modul",
+    "skills": "Keterampilan"
+  },
+  "trends": {
+    "title": "Tren Anda",
+    "mood": "Suasana Hati",
+    "stress": "Stres",
+    "noData": "Selesaikan check-in untuk melihat tren Anda"
+  },
+  "tracks": {
+    "title": "Jalur Terpandu",
+    "viewAll": "Lihat Semua",
+    "recommended": "Direkomendasikan untuk Anda"
+  },
+  "circles": {
+    "title": "Lingkaran Sebaya",
+    "description": "Terhubung dengan komunitas yang suportif",
+    "viewAll": "Lihat Lingkaran"
+  },
+  "achievements": {
+    "title": "Pencapaian Anda",
+    "viewAll": "Lihat Semua"
+  }
+}

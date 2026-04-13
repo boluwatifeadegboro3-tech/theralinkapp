@@ -1,0 +1,89 @@
+{
+  "title": "Instellingen",
+  "save": "Wijzigingen Opslaan",
+  "saving": "Opslaan...",
+  "saved": "Wijzigingen succesvol opgeslagen",
+  "profile": {
+    "title": "Uw Profiel",
+    "description": "Beheer uw account en voorkeuren.",
+    "email": "E-mail",
+    "nickname": "Bijnaam",
+    "nicknamePlaceholder": "Hoe mogen we u begroeten?",
+    "memberSince": "Lid sinds {{date}}",
+    "stats": {
+      "checkIns": "Check-ins",
+      "modules": "Modules",
+      "circles": "Cirkels"
+    }
+  },
+  "subscription": {
+    "title": "Abonnement",
+    "description": "Beheer uw Theralink-abonnement"
+  },
+  "goals": {
+    "title": "Doelinstellingen",
+    "description": "Werk uw focusgebieden en doelen bij"
+  },
+  "location": {
+    "title": "Locatie & Tijdzone",
+    "country": "Land",
+    "timezone": "Tijdzone"
+  },
+  "notifications": {
+    "title": "Meldingen",
+    "description": "Beheer hoe en wanneer u meldingen ontvangt",
+    "checkInReminder": "Dagelijkse check-in herinnering",
+    "checkInTime": "Herinneringstijd",
+    "circleReminders": "Herinneringen voor cirkelsessies",
+    "weeklySummary": "Wekelijkse voortgangssamenvatting",
+    "milestones": "Meldingsmeldingen"
+  },
+  "appearance": {
+    "title": "Uiterlijk",
+    "description": "Pas aan hoe THERALINK eruitziet",
+    "theme": "Thema",
+    "themeLight": "Licht",
+    "themeDark": "Donker",
+    "themeSystem": "Systeem",
+    "voice": "Stem",
+    "voiceDescription": "Kies een stem voor voorleesinhoud"
+  },
+  "language": {
+    "title": "Taal",
+    "description": "Kies uw voorkeurstaal",
+    "current": "Huidige taal",
+    "select": "Taal selecteren"
+  },
+  "circles": {
+    "title": "Mijn Cirkels",
+    "description": "Beheer uw cirkellidmaatschappen"
+  },
+  "privacy": {
+    "title": "Privacy & Gegevens",
+    "description": "Beheer uw gegevens en privacyinstellingen"
+  },
+  "security": {
+    "title": "Beveiliging",
+    "description": "Wachtwoord en accountbeveiliging",
+    "changePassword": "Wachtwoord Wijzigen"
+  },
+  "moreFeatures": {
+    "title": "Meer Functies",
+    "description": "Ontdek aanvullende ondersteuningsopties",
+    "findTherapist": "Vind een Therapeut",
+    "enterprisePortal": "Zakelijk Portaal"
+  },
+  "consoleAccess": {
+    "title": "Console Toegang",
+    "description": "U heeft professionele toegang op dit platform.",
+    "therapistPortal": "Therapeut Portaal",
+    "moderatorConsole": "Moderator Console",
+    "adminConsole": "Admin Console"
+  },
+  "dangerZone": {
+    "title": "Gevaarzone",
+    "description": "Onomkeerbare accountacties",
+    "deleteAccount": "Account Verwijderen",
+    "deleteWarning": "Deze actie kan niet ongedaan worden gemaakt. Al uw gegevens worden permanent verwijderd."
+  }
+}

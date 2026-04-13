@@ -1,0 +1,80 @@
+{
+  "header": {
+    "title": "Krijg nu hulp",
+    "backToDashboard": "Dashboard"
+  },
+  "emergency": {
+    "title": "Nooddiensten",
+    "description": "Bel uw lokale noodnummer voor onmiddellijke hulp in levensbedreigende situaties.",
+    "call": "Bellen",
+    "police": "Politie",
+    "ambulance": "Ambulance",
+    "fire": "Brandweer",
+    "crisis": "Hulpdienst",
+    "international": "Internationaal",
+    "usCanada": "Verenigde Staten & Canada",
+    "uk": "Verenigd Koninkrijk",
+    "australia": "Australië",
+    "worksInEU": "Werkt in de EU, veel andere landen",
+    "policeFireMedical": "Politie, Brandweer, Medisch",
+    "emergencyServices": "Nooddiensten",
+    "tapToCall": "Tik op een nummer om te bellen. Als u niet zeker weet welke u moet gebruiken, probeer dan 112 (werkt in veel landen)."
+  },
+  "crisis": {
+    "title": "Crisisondersteuning",
+    "subtitle": "Als u in direct gevaar bent, bel dan de hulpdiensten",
+    "hotlines": "Crisis Hulpdiensten",
+    "text": "Tekst Ondersteuning",
+    "chat": "Online Chat",
+    "emergencyNotice": "Als u zich onveilig voelt, aan zelfbeschadiging denkt, of iemand anders zou kunnen schaden, neem dan onmiddellijk contact op met uw lokale noodnummer. THERALINK kan geen noodhulpdiensten verlenen."
+  },
+  "grounding": {
+    "title": "Grounding Technieken",
+    "subtitle": "Probeer deze eenvoudige technieken om uw zenuwstelsel nu te kalmeren.",
+    "tip1": "Adem langzaam: inhaleer 4 seconden, exhaleer 6 seconden (herhaal 5 keer).",
+    "tip2": "Benoem 5 dingen die je ziet, 4 die je voelt, 3 die je hoort.",
+    "tip3": "Ga indien mogelijk naar een veiligere, helderdere plek.",
+    "breathing": "Box Ademhaling",
+    "breathingDesc": "Inademen 4s, vasthouden 4s, uitademen 4s, vasthouden 4s",
+    "fiveSenses": "5-4-3-2-1 Techniek",
+    "fiveSensesDesc": "Merk 5 dingen op die je ziet, 4 die je hoort, 3 die je voelt, 2 die je ruikt, 1 die je proeft",
+    "coldWater": "Koud Water",
+    "coldWaterDesc": "Spat koud water op je gezicht of houd ijs vast"
+  },
+  "resources": {
+    "title": "Handige Bronnen",
+    "articles": "Artikelen",
+    "videos": "Video's",
+    "apps": "Aanbevolen Apps",
+    "inCountry": "Bronnen in {{country}}",
+    "globalResources": "Wereldwijde Bronnen",
+    "byCountry": "Bronnen per Land",
+    "visitWebsite": "Bezoek Website",
+    "varyByCountry": "Nooddiensten verschillen per land.",
+    "noResourcesNotice": "Als u in direct gevaar bent, neem dan contact op met uw lokale noodnummer. We hebben nog geen specifieke crisisbronnen voor {{country}} vermeld.",
+    "howToFind": "Hoe lokale hulp te vinden:",
+    "searchTip": "Zoek \"[uw land] crisis hulplijn\" of \"mentale gezondheid hulplijn\"",
+    "hospitalTip": "Neem contact op met lokale ziekenhuizen of gezondheidsdiensten voor noodhulp op het gebied van geestelijke gezondheid",
+    "generalEmergencyTip": "In veel landen kunnen algemene noodhulpdiensten (zoals 911, 999 of 112) helpen",
+    "findHelpline": "Vind een Hulplijn (findahelpline.com)"
+  },
+  "calm": {
+    "title": "Kalmeer Nu",
+    "subtitle": "Tools voor noodregulatie",
+    "startExercise": "Oefening Starten",
+    "breathe": "Adem met mij mee",
+    "youAreSafe": "Je bent veilig"
+  },
+  "professional": {
+    "title": "Professionele Hulp",
+    "findTherapist": "Vind een Therapeut",
+    "talkToSomeone": "Praat met Iemand",
+    "scheduleSession": "Afspraak Plannen"
+  },
+  "safety": {
+    "title": "Veiligheidsplan",
+    "warningSigns": "Waarschuwingssignalen",
+    "copingStrategies": "Coping Strategieën",
+    "supportContacts": "Ondersteuningscontacten"
+  }
+}

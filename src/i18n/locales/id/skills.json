@@ -1,0 +1,82 @@
+{
+  "description": "Perangkat pribadi Anda berisi {{count}} keterampilan terapeutik. Setiap keterampilan adalah latihan praktis yang dapat Anda gunakan kapan saja untuk mengelola stres, mengatur emosi, dan membangun ketahanan. Ketuk keterampilan apa pun untuk mempelajari lebih lanjut dan mulai berlatih.",
+  "header": {
+    "title": "Pustaka Keterampilan Anda",
+    "backToDashboard": "Dasbor"
+  },
+  "search": {
+    "placeholder": "Cari berdasarkan nama keterampilan, kategori, atau apa yang Anda butuhkan bantuannya...",
+    "noResults": "Kami tidak dapat menemukan keterampilan yang cocok dengan pencarian Anda. Coba kata kunci yang berbeda atau jelajahi berdasarkan kategori di atas.",
+    "clearSearch": "Hapus pencarian"
+  },
+  "list": {
+    "allSkills": "Semua Keterampilan",
+    "favorites": "Favorit",
+    "practiced": "Baru Saja Dipraktikkan",
+    "recommended": "Rekomendasi"
+  },
+  "card": {
+    "practice": "Mulai Berlatih",
+    "duration": "{{minutes}} mnt",
+    "practiced": "Anda telah mempraktikkan ini {{count}} kali",
+    "lastPracticed": "Terakhir dipraktikkan {{date}}",
+    "confidence": "Keyakinan: {{level}}/5"
+  },
+  "practice": {
+    "start": "Mulai Latihan",
+    "pause": "Jeda",
+    "resume": "Lanjutkan",
+    "complete": "Selesai",
+    "skip": "Lewati",
+    "instructions": "Petunjuk Langkah demi Langkah",
+    "listenAloud": "Dengarkan Keras",
+    "stopAudio": "Hentikan Audio",
+    "beginPractice": "Saya Siap — Mulai Latihan",
+    "quickReference": "Panduan Langkah demi Langkah (ikuti)",
+    "donePracticing": "Saya Selesai — Akhiri Latihan",
+    "niceWork": "Bagus sekali telah menyelesaikan latihan Anda!",
+    "practicedFor": "Anda menghabiskan {{time}} untuk keterampilan ini — setiap momen berarti dalam membangun ketahanan.",
+    "confidenceQuestion": "Dalam skala 1 hingga 5, seberapa yakin Anda dapat menggunakan keterampilan ini sendiri di lain waktu?",
+    "reflectionsQuestion": "Luangkan waktu sejenak untuk merenung — apa yang Anda perhatikan selama latihan ini?",
+    "reflectionsPlaceholder": "Misalnya: Bagaimana perasaan tubuh Anda? Adakah pikiran yang muncul? Adakah yang mengejutkan atau menantang?",
+    "logPractice": "Simpan dan Catat Latihan Ini",
+    "introHint": "Baca petunjuk di bawah ini, lalu ketuk mulai saat Anda siap. Jangan terburu-buru — lakukan sesuai kecepatan Anda sendiri.",
+    "timerHint": "Pengatur waktu hanya untuk melacak — luangkan waktu yang Anda butuhkan. Jeda kapan saja."
+  },
+  "confidence": {
+    "title": "Seberapa yakin Anda?",
+    "notConfident": "Tidak yakin",
+    "somewhat": "Agak",
+    "confident": "Yakin",
+    "veryConfident": "Sangat Yakin"
+  },
+  "streak": {
+    "title": "Rentetan Latihan",
+    "days": "{{count}} hari",
+    "day": "rentetan hari",
+    "keepGoing": "Anda sedang dalam performa bagus — pertahankan rentetan Anda!",
+    "startStreak": "Latih keterampilan hari ini untuk memulai rentetan Anda!"
+  },
+  "categories": {
+    "breathing": "Pernapasan",
+    "grounding": "Pembumian",
+    "mindfulness": "Kesadaran Penuh",
+    "relaxation": "Relaksasi",
+    "cognitive": "Kognitif",
+    "emotional": "Regulasi Emosi",
+    "behavioral": "Perilaku",
+    "social": "Sosial",
+    "all": "Semua Kategori",
+    "description": "Saring keterampilan berdasarkan kategori untuk menemukan apa yang paling sesuai dengan kebutuhan Anda saat ini"
+  },
+  "difficulty": {
+    "beginner": "Pemula",
+    "intermediate": "Menengah",
+    "advanced": "Mahir"
+  },
+  "daily": {
+    "title": "Keterampilan yang Disarankan Hari Ini",
+    "basedOn": "Berdasarkan pemeriksaan rutin Anda",
+    "tryThis": "Coba Ini"
+  }
+}

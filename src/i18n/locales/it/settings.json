@@ -1,0 +1,89 @@
+{
+  "title": "Impostazioni",
+  "save": "Salva modifiche",
+  "saving": "Salvataggio...",
+  "saved": "Modifiche salvate correttamente",
+  "profile": {
+    "title": "Il tuo profilo",
+    "description": "Gestisci il tuo account e le preferenze.",
+    "email": "Email",
+    "nickname": "Nickname",
+    "nicknamePlaceholder": "Come dovremmo salutarti?",
+    "memberSince": "Membro da {{date}}",
+    "stats": {
+      "checkIns": "Check-in",
+      "modules": "Moduli",
+      "circles": "Circoli"
+    }
+  },
+  "subscription": {
+    "title": "Abbonamento",
+    "description": "Gestisci il tuo abbonamento Theralink"
+  },
+  "goals": {
+    "title": "Impostazioni obiettivi",
+    "description": "Aggiorna le tue aree di interesse e i tuoi obiettivi"
+  },
+  "location": {
+    "title": "Posizione e fuso orario",
+    "country": "Paese",
+    "timezone": "Fuso orario"
+  },
+  "notifications": {
+    "title": "Notifiche",
+    "description": "Gestisci come e quando ricevi le notifiche",
+    "checkInReminder": "Promemoria giornaliero per il check-in",
+    "checkInTime": "Ora del promemoria",
+    "circleReminders": "Promemoria per le sessioni dei circoli",
+    "weeklySummary": "Riepilogo progressi settimanale",
+    "milestones": "Notifiche sui traguardi raggiunti"
+  },
+  "appearance": {
+    "title": "Aspetto",
+    "description": "Personalizza l'aspetto di THERALINK",
+    "theme": "Tema",
+    "themeLight": "Chiaro",
+    "themeDark": "Scuro",
+    "themeSystem": "Di sistema",
+    "voice": "Voce",
+    "voiceDescription": "Scegli una voce per i contenuti letti ad alta voce"
+  },
+  "language": {
+    "title": "Lingua",
+    "description": "Scegli la tua lingua preferita",
+    "current": "Lingua attuale",
+    "select": "Seleziona lingua"
+  },
+  "circles": {
+    "title": "I miei circoli",
+    "description": "Gestisci le tue iscrizioni ai circoli"
+  },
+  "privacy": {
+    "title": "Privacy e dati",
+    "description": "Controlla le impostazioni di privacy e dati"
+  },
+  "security": {
+    "title": "Sicurezza",
+    "description": "Password e sicurezza dell'account",
+    "changePassword": "Cambia password"
+  },
+  "moreFeatures": {
+    "title": "Altre funzionalità",
+    "description": "Esplora opzioni di supporto aggiuntive",
+    "findTherapist": "Trova un terapista",
+    "enterprisePortal": "Portale aziendale"
+  },
+  "consoleAccess": {
+    "title": "Accesso alla console",
+    "description": "Hai accesso professionale su questa piattaforma.",
+    "therapistPortal": "Portale terapista",
+    "moderatorConsole": "Console moderatore",
+    "adminConsole": "Console amministratore"
+  },
+  "dangerZone": {
+    "title": "Area pericolosa",
+    "description": "Azioni irreversibili sull'account",
+    "deleteAccount": "Elimina account",
+    "deleteWarning": "Questa azione non può essere annullata. Tutti i tuoi dati verranno eliminati permanentemente."
+  }
+}

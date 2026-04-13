@@ -1,0 +1,89 @@
+{
+  "title": "Pengaturan",
+  "save": "Simpan Perubahan",
+  "saving": "Menyimpan...",
+  "saved": "Perubahan berhasil disimpan",
+  "profile": {
+    "title": "Profil Anda",
+    "description": "Kelola akun dan preferensi Anda.",
+    "email": "Email",
+    "nickname": "Nama Panggilan",
+    "nicknamePlaceholder": "Dengan apa kami harus menyapa Anda?",
+    "memberSince": "Anggota sejak {{date}}",
+    "stats": {
+      "checkIns": "Check-in",
+      "modules": "Modul",
+      "circles": "Lingkaran"
+    }
+  },
+  "subscription": {
+    "title": "Langganan",
+    "description": "Kelola langganan Theralink Anda"
+  },
+  "goals": {
+    "title": "Pengaturan Tujuan",
+    "description": "Perbarui area fokus dan tujuan Anda"
+  },
+  "location": {
+    "title": "Lokasi & Zona Waktu",
+    "country": "Negara",
+    "timezone": "Zona Waktu"
+  },
+  "notifications": {
+    "title": "Notifikasi",
+    "description": "Kelola cara dan kapan Anda menerima notifikasi",
+    "checkInReminder": "Pengingat check-in harian",
+    "checkInTime": "Waktu pengingat",
+    "circleReminders": "Pengingat sesi Lingkaran",
+    "weeklySummary": "Ringkasan kemajuan mingguan",
+    "milestones": "Notifikasi pencapaian"
+  },
+  "appearance": {
+    "title": "Tampilan",
+    "description": "Sesuaikan tampilan THERALINK",
+    "theme": "Tema",
+    "themeLight": "Terang",
+    "themeDark": "Gelap",
+    "themeSystem": "Sistem",
+    "voice": "Suara",
+    "voiceDescription": "Pilih suara untuk konten yang dibacakan"
+  },
+  "language": {
+    "title": "Bahasa",
+    "description": "Pilih bahasa pilihan Anda",
+    "current": "Bahasa saat ini",
+    "select": "Pilih bahasa"
+  },
+  "circles": {
+    "title": "Lingkaran Saya",
+    "description": "Kelola keanggotaan lingkaran Anda"
+  },
+  "privacy": {
+    "title": "Privasi & Data",
+    "description": "Kontrol pengaturan data dan privasi Anda"
+  },
+  "security": {
+    "title": "Keamanan",
+    "description": "Keamanan kata sandi dan akun",
+    "changePassword": "Ubah Kata Sandi"
+  },
+  "moreFeatures": {
+    "title": "Fitur Lainnya",
+    "description": "Jelajahi opsi dukungan tambahan",
+    "findTherapist": "Cari Terapis",
+    "enterprisePortal": "Portal Perusahaan"
+  },
+  "consoleAccess": {
+    "title": "Akses Konsol",
+    "description": "Anda memiliki akses profesional di platform ini.",
+    "therapistPortal": "Portal Terapis",
+    "moderatorConsole": "Konsol Moderator",
+    "adminConsole": "Konsol Admin"
+  },
+  "dangerZone": {
+    "title": "Zona Berbahaya",
+    "description": "Tindakan akun yang tidak dapat diubah",
+    "deleteAccount": "Hapus Akun",
+    "deleteWarning": "Tindakan ini tidak dapat dibatalkan. Semua data Anda akan dihapus secara permanen."
+  }
+}

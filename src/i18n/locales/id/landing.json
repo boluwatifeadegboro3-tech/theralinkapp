@@ -1,0 +1,92 @@
+{
+  "hero": {
+    "tagline": "THERALINK",
+    "headline": "Sistem operasi untuk perawatan kesehatan mental modern",
+    "subheadline": "Kurangi administrasi, kelola beban kerja Anda, dukung klien di antara sesi, dan kembangkan praktik Anda — semuanya dalam satu platform.",
+    "cta": "Mulai gunakan Theralink",
+    "loginCta": "Masuk",
+    "trustLine": "Dibangun dengan masukan terapis."
+  },
+  "problem": {
+    "title": "Terapi tidak berhenti saat sesi berakhir.",
+    "subtitle": "Sebagian besar tantangan terapeutik terjadi di antara sesi:",
+    "painPoints": {
+      "regulation": "Klien kesulitan mengatur emosi",
+      "insights": "Wawasan penting terlupakan di antara sesi",
+      "homework": "Pekerjaan rumah tidak selalu diikuti",
+      "context": "Sesi dimulai tanpa konteks",
+      "visibility": "Terapis kurang pandangan di antara janji"
+    },
+    "closing": "Theralink membantu menjembatani kesenjangan ini."
+  },
+  "solution": {
+    "title": "Dirancang untuk mendukung pekerjaan terapeutik yang sebenarnya",
+    "blocks": {
+      "emotional": {
+        "title": "Dukungan pengaturan emosi",
+        "description": "Klien mengakses alat terstruktur untuk membantu mereka mengelola momen sulit di antara sesi."
+      },
+      "insights": {
+        "title": "Alat wawasan terapis",
+        "description": "Terapis dapat melihat pola keterlibatan dan refleksi untuk lebih memahami kemajuan."
+      },
+      "sessions": {
+        "title": "Sesi yang lebih siap",
+        "description": "Klien datang lebih sadar dan terlibat, memungkinkan pekerjaan terapeutik yang lebih dalam."
+      }
+    }
+  },
+  "howItWorks": {
+    "title": "Bagaimana terapis menggunakan Theralink",
+    "steps": {
+      "invite": {
+        "title": "Undang klien",
+        "description": "Terapis memilih klien yang cocok yang mungkin mendapat manfaat dari dukungan antar-sesi."
+      },
+      "engage": {
+        "title": "Klien terlibat di antara sesi",
+        "description": "Klien menggunakan alat pengaturan emosi dan refleksi terpandu."
+      },
+      "prepare": {
+        "title": "Bersiap lebih efektif",
+        "description": "Terapis meninjau wawasan sederhana sebelum sesi."
+      }
+    }
+  },
+  "benefits": {
+    "title": "Dibangun untuk mendukung pekerjaan klinis Anda",
+    "subtitle": "Theralink membantu terapis:",
+    "items": [
+      "Meningkatkan keterlibatan klien di antara sesi",
+      "Mendukung pengaturan emosi di antara sesi",
+      "Mengurangi waktu pengejaran sesi",
+      "Memperkuat kesinambungan terapi",
+      "Mendukung kemajuan terapeutik di luar sesi"
+    ]
+  },
+  "trust": {
+    "title": "Dirancang dengan mempertimbangkan tanggung jawab klinis",
+    "items": [
+      "Klien mengontrol apa yang mereka bagikan",
+      "Tidak ada rekaman sesi terapi",
+      "Bukan pengganti terapi",
+      "Desain yang berfokus pada privasi",
+      "Pengembangan yang sadar GDPR"
+    ]
+  },
+  "socialProof": {
+    "title": "Umpan balik awal dari terapis"
+  },
+  "finalCta": {
+    "title": "Jadikan terapi lebih efektif di antara sesi.",
+    "subtitle": "Theralink dibangun untuk membantu terapis memperluas dampak mereka di luar ruang terapi.",
+    "button": "Mulai dengan Theralink",
+    "secondary": "Jelajahi alat terapis",
+    "trustLine": "Untuk terapis yang mendukung perubahan nyata."
+  },
+  "founder": {
+    "title": "Mengapa saya membangun Theralink",
+    "text": "Saya membangun Theralink setelah melihat betapa banyaknya pekerjaan terapeutik yang terjadi di luar ruang terapi. Tujuan saya sederhana: membantu terapis mendukung klien di antara sesi tanpa menambah beban kerja.",
+    "attribution": "Sam Tife, Pendiri"
+  }
+}

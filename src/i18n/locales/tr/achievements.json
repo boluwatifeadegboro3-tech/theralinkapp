@@ -1,0 +1,49 @@
+{
+  "title": "Başarılar",
+  "subtitle": "İlerlemenizi takip edin ve rozetler kazanın",
+  "unlocked": "Kilidi Açıldı!",
+  "locked": "Kilitli",
+  "unlockedAt": "{{date}} tarihinde kilidi açıldı",
+  "progress": "{{current}}/{{total}}",
+  "modal": {
+    "title": "Başarı Kilidi Açıldı!",
+    "congratulations": "Tebrikler!",
+    "youEarned": "Kazandınız",
+    "badge": "rozet",
+    "continue": "Devam et"
+  },
+  "categories": {
+    "checkins": "Girişler",
+    "tracks": "Takip",
+    "circles": "Gruplar",
+    "skills": "Beceriler",
+    "streaks": "Seriler",
+    "special": "Özel"
+  },
+  "badges": {
+    "first_checkin": "İlk Giriş",
+    "checkin_streak_7": "Hafta Savaşçısı",
+    "checkin_streak_30": "Ay Ustası",
+    "morning_checkin": "Erken Kalkan",
+    "evening_checkin": "Gece Kuşu",
+    "first_track": "Takip Başlatıcı",
+    "track_complete": "Takip Bitirici",
+    "all_tracks": "Takip Şampiyonu",
+    "first_circle": "Grup Katılımcısı",
+    "skill_master": "Beceri Ustası",
+    "first_skill": "İlk Pratik"
+  },
+  "descriptions": {
+    "first_checkin": "İlk günlük girişinizi tamamlayın",
+    "checkin_streak_7": "7 gün üst üste giriş yapın",
+    "checkin_streak_30": "30 gün üst üste giriş yapın",
+    "morning_checkin": "Saat 9'dan önce giriş yapın",
+    "evening_checkin": "Saat 8'den sonra giriş yapın",
+    "first_track": "İlk rehberli takibinizi başlatın",
+    "track_complete": "Rehberli bir takip tamamlayın",
+    "all_tracks": "Tüm rehberli takipleri tamamlayın",
+    "first_circle": "İlk akran grubunuza katılın",
+    "skill_master": "10 farklı beceri pratiği yapın",
+    "first_skill": "İlk beceri pratiğinizi yapın"
+  }
+}

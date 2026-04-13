@@ -1,0 +1,49 @@
+{
+  "title": "Prestaties",
+  "subtitle": "Houd je voortgang bij en verdien badges",
+  "unlocked": "Ontgrendeld!",
+  "locked": "Vergrendeld",
+  "unlockedAt": "Ontgrendeld op {{date}}",
+  "progress": "{{current}}/{{total}}",
+  "modal": {
+    "title": "Prestatie Ontgrendeld!",
+    "congratulations": "Gefeliciteerd!",
+    "youEarned": "Je hebt de",
+    "badge": "badge",
+    "continue": "Doorgaan"
+  },
+  "categories": {
+    "checkins": "Incheckingen",
+    "tracks": "Tracks",
+    "circles": "Kringen",
+    "skills": "Vaardigheden",
+    "streaks": "Reeksen",
+    "special": "Speciaal"
+  },
+  "badges": {
+    "first_checkin": "Eerste Incheck",
+    "checkin_streak_7": "Weekkrijger",
+    "checkin_streak_30": "Maandelijkse Meester",
+    "morning_checkin": "Ochtendmens",
+    "evening_checkin": "Avondmens",
+    "first_track": "Track Starter",
+    "track_complete": "Track Afmaker",
+    "all_tracks": "Track Kampioen",
+    "first_circle": "Kring Lid",
+    "skill_master": "Vaardigheidsmeester",
+    "first_skill": "Eerste Oefening"
+  },
+  "descriptions": {
+    "first_checkin": "Voltooi je eerste dagelijkse incheck",
+    "checkin_streak_7": "Check 7 dagen achter elkaar in",
+    "checkin_streak_30": "Check 30 dagen achter elkaar in",
+    "morning_checkin": "Check in voor 9 uur 's ochtends",
+    "evening_checkin": "Check in na 20:00 uur",
+    "first_track": "Start je eerste begeleide track",
+    "track_complete": "Voltooi een begeleide track",
+    "all_tracks": "Voltooi alle begeleide tracks",
+    "first_circle": "Voeg je bij je eerste peer circle",
+    "skill_master": "Oefen 10 verschillende vaardigheden",
+    "first_skill": "Oefen je eerste vaardigheid"
+  }
+}

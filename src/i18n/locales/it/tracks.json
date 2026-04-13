@@ -1,0 +1,67 @@
+{
+  "header": {
+    "title": "Percorsi Guidati",
+    "backToDashboard": "Dashboard"
+  },
+  "list": {
+    "recommended": "Consigliato per te",
+    "allTracks": "Tutti i Percorsi",
+    "progress": "{{percent}}% completato",
+    "modules": "{{count}} moduli",
+    "estimatedTime": "{{minutes}} min"
+  },
+  "module": {
+    "complete": "Completa Modulo",
+    "markComplete": "Segna come Completato",
+    "next": "Modulo Successivo",
+    "previous": "Precedente",
+    "practice": "Esercitati Ora",
+    "exercise": "Esercizio",
+    "content": "Contenuto",
+    "bookmark": "Segnalibro",
+    "bookmarked": "Segnalibro Aggiunto",
+    "silentMode": "Modalità Silenziosa",
+    "lowEnergy": "Opzione a Bassa Energia",
+    "minimumAction": "Azione Minima Fattibile"
+  },
+  "premium": {
+    "locked": "Contenuto Premium",
+    "upgrade": "Aggiorna per Accedere",
+    "unlockAll": "Sblocca Tutti i Percorsi"
+  },
+  "completion": {
+    "congratulations": "Congratulazioni!",
+    "trackComplete": "Hai completato questo percorso",
+    "nextSteps": "Prossimi Passi?",
+    "exploreMore": "Esplora Altri Percorsi",
+    "returnToDashboard": "Ritorna alla Dashboard"
+  },
+  "intro": {
+    "startTrack": "Inizia Percorso",
+    "continueTrack": "Continua Percorso",
+    "about": "Informazioni su Questo Percorso",
+    "whatYouWillLearn": "Cosa Imparerai",
+    "duration": "Durata",
+    "difficulty": "Difficoltà"
+  },
+  "feedback": {
+    "howWasIt": "Come è stato questo modulo?",
+    "helpful": "Utile",
+    "notHelpful": "Non Utile",
+    "neutral": "Neutro",
+    "thankYou": "Grazie per il tuo feedback!"
+  },
+  "pacing": {
+    "adaptive": "Ritmo Adattivo",
+    "adjustedForYou": "Regolato in base al tuo livello di energia",
+    "capacity": "Capacità Attuale"
+  },
+  "names": {
+    "managing-anxiety": "Gestire l'Ansia",
+    "overcoming-depression": "Superare la Depressione",
+    "building-self-worth": "Costruire l'Autostima",
+    "healing-relationships": "Guarire le Relazioni",
+    "beating-burnout": "Sconfiggere il Burnout",
+    "stopping-overthinking": "Smettere di Pensare Troppo"
+  }
+}

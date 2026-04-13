@@ -1,0 +1,69 @@
+{
+  "header": {
+    "title": "Cerchie di Supporto tra Pari",
+    "backToDashboard": "Dashboard"
+  },
+  "list": {
+    "myCircles": "Le mie Cerchie",
+    "availableCircles": "Cerchie Disponibili",
+    "noCircles": "Nessuna cerchia disponibile",
+    "joinWaitlist": "Unisciti alla lista d'attesa"
+  },
+  "card": {
+    "members": "{{count}} membri",
+    "maxSize": "Max {{count}}",
+    "spotsLeft": "{{count}} posti rimasti",
+    "full": "Pieno",
+    "join": "Unisciti alla Cerchia",
+    "leave": "Lascia la Cerchia",
+    "joined": "Unito/a",
+    "waitlisted": "In Lista d'attesa",
+    "nextSession": "Prossima Sessione",
+    "schedule": "Programma"
+  },
+  "session": {
+    "notes": "Note della Sessione",
+    "keyTakeaways": "Punti Chiave",
+    "actionItems": "Azioni da intraprendere",
+    "saveNotes": "Salva Note",
+    "noNotes": "Nessuna nota ancora"
+  },
+  "agenda": {
+    "title": "Ordine del Giorno della Sessione",
+    "objective": "Obiettivo",
+    "steps": "Passaggi di Discussione",
+    "exercise": "Esercizio Guidato"
+  },
+  "rules": {
+    "title": "Linee Guida della Comunità",
+    "respectful": "Sii rispettoso/a e di supporto",
+    "confidential": "Mantieni confidenziali le discussioni",
+    "noAdvice": "Condividi esperienze, non consigli",
+    "safeSpace": "Questo è uno spazio sicuro"
+  },
+  "waitlist": {
+    "invited": "Sei Invitato/a!",
+    "spotAvailable": "Un posto è disponibile",
+    "acceptInvite": "Accetta Invito",
+    "declineInvite": "Rifiuta",
+    "expiresIn": "Scade tra {{hours}} ore"
+  },
+  "topics": {
+    "anxiety": "Ansia",
+    "depression": "Depressione",
+    "burnout": "Burnout",
+    "relationships": "Relazioni",
+    "self-worth": "Autostima",
+    "overthinking": "Pensieri eccessivi",
+    "general": "Supporto Generale"
+  },
+  "days": {
+    "sunday": "Domenica",
+    "monday": "Lunedì",
+    "tuesday": "Martedì",
+    "wednesday": "Mercoledì",
+    "thursday": "Giovedì",
+    "friday": "Venerdì",
+    "saturday": "Sabato"
+  }
+}

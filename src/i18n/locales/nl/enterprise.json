@@ -1,0 +1,85 @@
+{
+  "header": {
+    "title": "Enterprise Portal",
+    "backToDashboard": "Dashboard"
+  },
+  "tabs": {
+    "dashboard": "Dashboard",
+    "members": "Leden",
+    "departments": "Afdelingen",
+    "invite": "Uitnodigen",
+    "analytics": "Analyses",
+    "billing": "Facturering",
+    "settings": "Instellingen"
+  },
+  "stats": {
+    "totalMembers": "Totaal Leden",
+    "activeThisWeek": "Actief Deze Week",
+    "avgEngagement": "Gem. Betrokkenheid",
+    "seatsUsed": "Plekken Gebruikt"
+  },
+  "dashboard": {
+    "title": "Organisatie Overzicht",
+    "welcome": "Welkom bij {{orgName}}",
+    "quickStats": "Snelle Statistieken",
+    "recentActivity": "Recente Activiteit"
+  },
+  "members": {
+    "title": "Ledenbeheer",
+    "search": "Zoek leden...",
+    "viewProfile": "Profiel Bekijken",
+    "remove": "Lid Verwijderen",
+    "changeDepartment": "Afdeling Wijzigen",
+    "lastActive": "Laatst Actief",
+    "joined": "Aangesloten",
+    "department": "Afdeling"
+  },
+  "departments": {
+    "title": "Afdelingsbeheer",
+    "create": "Afdeling Maken",
+    "edit": "Afdeling Bewerken",
+    "delete": "Afdeling Verwijderen",
+    "name": "Afdelingsnaam",
+    "description": "Beschrijving",
+    "members": "Leden",
+    "noDepartments": "Geen afdelingen aangemaakt"
+  },
+  "invite": {
+    "title": "Nodig Leden uit",
+    "email": "Uitnodigen per E-mail",
+    "code": "Uitnodigingscode",
+    "generateCode": "Code Genereren",
+    "copyCode": "Code Kopiëren",
+    "codeCopied": "Code Gekopieerd!",
+    "send": "Uitnodiging Verzenden",
+    "seatsAvailable": "{{count}} plekken beschikbaar"
+  },
+  "analytics": {
+    "title": "Organisatie Analyses",
+    "engagement": "Betrokkenheidsstatistieken",
+    "usage": "Platform Gebruik",
+    "trends": "Trends",
+    "export": "Rapport Exporteren"
+  },
+  "billing": {
+    "title": "Facturering & Abonnement",
+    "currentPlan": "Huidig Abonnement",
+    "seats": "Plekken",
+    "renewalDate": "Vervaldatum",
+    "managePayment": "Betaling Beheren",
+    "addSeats": "Plekken Toevoegen",
+    "viewInvoices": "Facturen Bekijken"
+  },
+  "settings": {
+    "title": "Organisatie Instellingen",
+    "name": "Organisatienaam",
+    "logo": "Organisatielogo",
+    "type": "Organisatietype",
+    "save": "Wijzigingen Opslaan"
+  },
+  "license": {
+    "standard": "Standaard",
+    "premium": "Premium",
+    "enterprise": "Enterprise"
+  }
+}

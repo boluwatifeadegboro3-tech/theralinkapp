@@ -1,0 +1,49 @@
+{
+  "title": "Obiettivi",
+  "subtitle": "Tieni traccia dei tuoi progressi e guadagna distintivi",
+  "unlocked": "Sbloccato!",
+  "locked": "Bloccato",
+  "unlockedAt": "Sbloccato il {{date}}",
+  "progress": "{{current}}/{{total}}",
+  "modal": {
+    "title": "Obiettivo sbloccato!",
+    "congratulations": "Congratulazioni!",
+    "youEarned": "Hai guadagnato il",
+    "badge": "distintivo",
+    "continue": "Continua"
+  },
+  "categories": {
+    "checkins": "Check-in",
+    "tracks": "Percorsi",
+    "circles": "Gruppi",
+    "skills": "Abilità",
+    "streaks": "Serie",
+    "special": "Speciali"
+  },
+  "badges": {
+    "first_checkin": "Primo Check-in",
+    "checkin_streak_7": "Guerriero della Settimana",
+    "checkin_streak_30": "Maestro del Mese",
+    "morning_checkin": "Mattiniero",
+    "evening_checkin": "Notturno",
+    "first_track": "Inizio Percorso",
+    "track_complete": "Fine Percorso",
+    "all_tracks": "Campione di Percorsi",
+    "first_circle": "Adesione al Gruppo",
+    "skill_master": "Maestro di Abilità",
+    "first_skill": "Prima Pratica"
+  },
+  "descriptions": {
+    "first_checkin": "Completa il tuo primo check-in giornaliero",
+    "checkin_streak_7": "Fai il check-in per 7 giorni di fila",
+    "checkin_streak_30": "Fai il check-in per 30 giorni di fila",
+    "morning_checkin": "Fai il check-in prima delle 9:00",
+    "evening_checkin": "Fai il check-in dopo le 20:00",
+    "first_track": "Inizia il tuo primo percorso guidato",
+    "track_complete": "Completa un percorso guidato",
+    "all_tracks": "Completa tutti i percorsi guidati",
+    "first_circle": "Unisciti al tuo primo gruppo di pari",
+    "skill_master": "Pratica 10 abilità diverse",
+    "first_skill": "Pratica la tua prima abilità"
+  }
+}

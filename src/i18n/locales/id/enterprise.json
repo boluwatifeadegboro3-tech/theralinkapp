@@ -1,0 +1,85 @@
+{
+  "header": {
+    "title": "Portal Perusahaan",
+    "backToDashboard": "Dasbor"
+  },
+  "tabs": {
+    "dashboard": "Dasbor",
+    "members": "Anggota",
+    "departments": "Departemen",
+    "invite": "Undang",
+    "analytics": "Analitik",
+    "billing": "Penagihan",
+    "settings": "Pengaturan"
+  },
+  "stats": {
+    "totalMembers": "Total Anggota",
+    "activeThisWeek": "Aktif Minggu Ini",
+    "avgEngagement": "Rata-rata Keterlibatan",
+    "seatsUsed": "Kursi Digunakan"
+  },
+  "dashboard": {
+    "title": "Tinjauan Organisasi",
+    "welcome": "Selamat Datang di {{orgName}}",
+    "quickStats": "Statistik Cepat",
+    "recentActivity": "Aktivitas Terkini"
+  },
+  "members": {
+    "title": "Manajemen Anggota",
+    "search": "Cari anggota...",
+    "viewProfile": "Lihat Profil",
+    "remove": "Hapus Anggota",
+    "changeDepartment": "Ubah Departemen",
+    "lastActive": "Terakhir Aktif",
+    "joined": "Bergabung",
+    "department": "Departemen"
+  },
+  "departments": {
+    "title": "Manajemen Departemen",
+    "create": "Buat Departemen",
+    "edit": "Edit Departemen",
+    "delete": "Hapus Departemen",
+    "name": "Nama Departemen",
+    "description": "Deskripsi",
+    "members": "Anggota",
+    "noDepartments": "Belum ada departemen yang dibuat"
+  },
+  "invite": {
+    "title": "Undang Anggota",
+    "email": "Undang via Email",
+    "code": "Kode Undangan",
+    "generateCode": "Buat Kode",
+    "copyCode": "Salin Kode",
+    "codeCopied": "Kode Disalin!",
+    "send": "Kirim Undangan",
+    "seatsAvailable": "{{count}} kursi tersedia"
+  },
+  "analytics": {
+    "title": "Analitik Organisasi",
+    "engagement": "Metrik Keterlibatan",
+    "usage": "Penggunaan Platform",
+    "trends": "Tren",
+    "export": "Ekspor Laporan"
+  },
+  "billing": {
+    "title": "Penagihan & Langganan",
+    "currentPlan": "Paket Saat Ini",
+    "seats": "Kursi",
+    "renewalDate": "Tanggal Perpanjangan",
+    "managePayment": "Kelola Pembayaran",
+    "addSeats": "Tambah Kursi",
+    "viewInvoices": "Lihat Faktur"
+  },
+  "settings": {
+    "title": "Pengaturan Organisasi",
+    "name": "Nama Organisasi",
+    "logo": "Logo Organisasi",
+    "type": "Tipe Organisasi",
+    "save": "Simpan Perubahan"
+  },
+  "license": {
+    "standard": "Standar",
+    "premium": "Premium",
+    "enterprise": "Enterprise"
+  }
+}

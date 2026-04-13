@@ -1,0 +1,65 @@
+{
+  "header": {
+    "title": "Dashboard di Moderazione",
+    "backToDashboard": "Dashboard"
+  },
+  "tabs": {
+    "flags": "Flag di Rischio",
+    "circles": "Miei Cerchi",
+    "strikes": "Avvertimenti",
+    "logs": "Log"
+  },
+  "stats": {
+    "openFlags": "Flag Aperti",
+    "assignedCircles": "Cerchi Assegnati",
+    "totalStrikes": "Avvertimenti Totali",
+    "resolvedToday": "Risolti Oggi"
+  },
+  "flags": {
+    "title": "Coda Flag di Rischio",
+    "noFlags": "Nessun flag aperto",
+    "priority": "Priorità",
+    "high": "Alta",
+    "medium": "Media",
+    "low": "Bassa",
+    "review": "Revisione",
+    "resolve": "Risolvere",
+    "escalate": "Segnala all'Amministratore",
+    "user": "Utente",
+    "reason": "Motivo",
+    "createdAt": "Flagged At"
+  },
+  "circles": {
+    "title": "Cerchi Assegnati",
+    "noCircles": "Nessun cerchio assegnato",
+    "nextSession": "Prossima Sessione",
+    "members": "Membri",
+    "observe": "Osserva",
+    "notes": "Note Sessione"
+  },
+  "strikes": {
+    "title": "Avvertimenti Utente",
+    "issueStrike": "Emetti Avvertimento",
+    "reason": "Motivo",
+    "violationType": "Tipo di Violazione",
+    "user": "Utente",
+    "issuedBy": "Emeso da",
+    "issuedAt": "Emeso At",
+    "noStrikes": "Nessun avvertimento emesso"
+  },
+  "logs": {
+    "title": "Log di Moderazione",
+    "noLogs": "Nessun log",
+    "action": "Azione",
+    "moderator": "Moderatore",
+    "timestamp": "Timestamp",
+    "details": "Dettagli"
+  },
+  "violations": {
+    "harassment": "Molestie",
+    "spam": "Spam",
+    "inappropriateContent": "Contenuto Inappropriato",
+    "privacyViolation": "Violazione della Privacy",
+    "other": "Altro"
+  }
+}
