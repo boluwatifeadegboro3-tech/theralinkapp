@@ -473,7 +473,7 @@ export default function Landing() {
         )}
 
         {/* ── TRUST & SAFETY (always shown) ── */}
-        <section className="py-16 md:py-20 px-4 bg-muted/40">
+        <FadeSection className="py-16 md:py-20 px-4 bg-muted/40">
           <div className="max-w-2xl mx-auto text-center">
             <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
               Designed with clinical responsibility in mind
@@ -487,10 +487,10 @@ export default function Landing() {
               ))}
             </ul>
           </div>
-        </section>
+        </FadeSection>
 
         {/* ── SOCIAL PROOF (always shown) ── */}
-        <section className="py-16 md:py-20 px-4">
+        <FadeSection className="py-16 md:py-20 px-4">
           <div className="max-w-2xl mx-auto">
             <h2 className="text-2xl md:text-3xl font-bold text-foreground text-center mb-12">
               Early therapist feedback
@@ -504,11 +504,11 @@ export default function Landing() {
               ))}
             </div>
           </div>
-        </section>
+        </FadeSection>
 
         {/* ── DEFAULT CTA (no audience selected) ── */}
         {!audience && (
-          <section className="py-16 md:py-20 px-4 bg-muted/40">
+          <FadeSection className="py-16 md:py-20 px-4 bg-muted/40">
             <div className="max-w-2xl mx-auto text-center">
               <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
                 Ready to get started?
@@ -523,11 +523,11 @@ export default function Landing() {
               </div>
               <p className="text-sm text-muted-foreground">Built with therapist feedback. Designed for clients.</p>
             </div>
-          </section>
+          </FadeSection>
         )}
 
         {/* ── FOUNDER (always shown) ── */}
-        <section className="py-16 md:py-20 px-4">
+        <FadeSection className="py-16 md:py-20 px-4">
           <div className="max-w-xl mx-auto">
             <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-6">
               Why I built Theralink
@@ -539,7 +539,7 @@ export default function Landing() {
             </p>
             <p className="text-muted-foreground italic">— Sam Tife, Founder</p>
           </div>
-        </section>
+        </FadeSection>
 
       </main>
 
