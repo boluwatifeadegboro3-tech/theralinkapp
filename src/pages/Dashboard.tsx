@@ -212,6 +212,38 @@ export default function Dashboard() {
   const lastMood = latestCheckIn?.mood_int ?? null;
   const lastStress = latestCheckIn?.stress_int ?? null;
 
+  // Centralized mood tier
+  type MoodTier = 'low' | 'stressed' | 'good' | 'neutral';
+  const moodTier: MoodTier =
+    (lastMood !== null && lastMood <= 4) ? 'low' :
+    (lastStress !== null && lastStress >= 7) ? 'stressed' :
+    (lastMood !== null && lastMood >= 7 && (lastStress === null || lastStress <= 3)) ? 'good' :
+    'neutral';
+
+  // Mood-aware focus icon
+  const moodIcon: Record<MoodTier, string> = { low: '🫂', stressed: '🌊', good: '🌱', neutral: '💡' };
+
+  // Mood-aware hero gradient
+  const heroGradient: Record<MoodTier, string> = {
+    low: 'from-blue-500/20 via-blue-400/10 to-sky-300/15',
+    stressed: 'from-blue-500/20 via-blue-400/10 to-sky-300/15',
+    good: 'from-emerald-500/20 via-green-400/10 to-teal-300/15',
+    neutral: 'from-primary/25 via-primary/15 to-accent/20',
+  };
+
+  // Mood-aware support tile ordering
+  const orderedSupportTiles = useMemo(() => {
+    if (moodTier === 'low' || moodTier === 'stressed') {
+      const order = ['regulate', 'crisis', 'thera', 'journal', 'tools'];
+      return [...SUPPORT_TILES].sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+    }
+    if (moodTier === 'good') {
+      const order = ['journal', 'tools', 'thera', 'regulate', 'crisis'];
+      return [...SUPPORT_TILES].sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+    }
+    return SUPPORT_TILES;
+  }, [moodTier]);
+
   // Check if user has used a tool today
   const hasUsedToolToday = useMemo(() => {
     const lastToolDate = localStorage.getItem('last_tool_date');
