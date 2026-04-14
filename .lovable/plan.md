@@ -1,77 +1,107 @@
 
 
-# TheraLink — Comprehensive Scan Results & Fix Plan
+# External Clients — Let Therapists Manage All Their Clients
 
-## Scan Summary
+## Overview
 
-- **Database linter**: Clean (no issues)
-- **Security scan**: 5 findings (2 error, 3 warn)
-- **Console logs**: 2 forwardRef warnings, 1 React Router deprecation warning
+Currently, therapists can only work with clients who have a TheraLink account. This plan adds support for **external clients** — people the therapist works with who may or may not be on the platform. Therapists get the full clinical toolkit (notes, assignments, scheduling) for all clients, with an optional invite to join TheraLink.
 
----
+## Architecture
 
-## Findings & Fixes
+```text
+┌─────────────────────┐
+│  external_clients    │  ← New table: name, email, phone, notes
+│  (therapist-owned)   │     Therapist can CRUD their own records
+└────────┬────────────┘
+         │ external_client_id (nullable FK)
+         ▼
+┌─────────────────────┐
+│  therapist_clients   │  ← Existing table
+│  client_user_id      │     Now NULLABLE (was required)
+│  external_client_id  │     New nullable FK
+│  is_external         │     Computed: external_client_id IS NOT NULL
+└─────────────────────┘
+         │
+    therapist_client_id (existing FK)
+         ▼
+┌──────────────────────────────────┐
+│ session_notes, assignments,      │  ← No changes needed
+│ messages, video_sessions, etc.   │     They already reference
+└──────────────────────────────────┘     therapist_client_id
+```
 
-### 1. CRITICAL — Users can join any organization without invite validation
+## Database Changes (1 migration)
 
-**Problem:** The `organization_members` INSERT policy allows any authenticated user to insert themselves as a member of any org if they know/guess the org UUID. The invite code validation happens only in client-side code (`EnterpriseSetup.tsx`), not enforced at the database level.
+### 1. Create `external_clients` table
+- `id` UUID PK
+- `therapist_user_id` UUID NOT NULL (FK to auth.users)
+- `display_name` TEXT NOT NULL
+- `email` TEXT (nullable — for optional invite)
+- `phone` TEXT (nullable)
+- `notes` TEXT (nullable — private therapist notes)
+- `created_at` TIMESTAMPTZ
+- RLS: therapist can only CRUD their own records
 
-**Fix:** Replace the open INSERT policy with a secure RPC `join_organization_via_invite(p_code text)` that:
-- Validates the invite code
-- Checks seat availability
-- Inserts the member row
-- Decrements `uses_remaining`
-- Updates the user's `profiles.organization_id`
+### 2. Alter `therapist_clients`
+- Make `client_user_id` NULLABLE
+- Add `external_client_id` UUID nullable FK → `external_clients.id`
+- Add CHECK: exactly one of `client_user_id` or `external_client_id` must be set
+- Update `therapist_can_view_client()` — no change needed (only used for internal clients)
 
-Then drop the permissive INSERT policy on `organization_members` and update `EnterpriseSetup.tsx` to call the new RPC instead of doing direct inserts.
+### 3. Update `get_client_profile_for_therapist` RPC
+- When `client_user_id` is NULL, return data from `external_clients` instead of `profiles`
 
-### 2. WARN — message_notifications INSERT allows self-spoofing
+### 4. Add `convert_external_to_internal` RPC
+- When an external client signs up and accepts an invite, link the `therapist_clients` row to the real user ID and clear `external_client_id`
 
-**Problem:** The INSERT policy lets any authenticated user insert notifications for themselves with arbitrary `message_type` and `reference_id`, potentially spoofing system messages.
+### 5. Update `get_therapist_client_count` to count both types
 
-**Fix:** Replace the INSERT policy to only allow `service_role` (all inserts come from triggers which run as `SECURITY DEFINER`). Remove the `auth.uid() = user_id` path.
+## Code Changes
 
-### 3. WARN — moderator_can_view_profile shows non-active members
+### 1. Update `Client` type (`src/components/therapist/types.ts`)
+- Make `client_user_id` optional
+- Add `external_client_id?: string`, `is_external?: boolean`
 
-**Problem:** The function joins `circles` and `circle_members` without filtering on `cm.status = 'active'`, so moderators can see profiles of users who left or are waitlisted.
+### 2. Update `InviteClientDialog` → `AddClientDialog`
+- Add tabs: "Invite existing user" (current flow) and "Add external client" (new: name + optional email)
+- External client creation: insert into `external_clients`, then insert into `therapist_clients`
 
-**Fix:** Add `AND cm.status = 'active'` to the function's WHERE clause.
+### 3. Update `Therapist.tsx` fetch logic
+- Fetch external clients alongside internal ones
+- Merge into unified client list with `is_external` flag
 
-### 4. Console — SplashScreen forwardRef warning
+### 4. Update `ClientsTab`, `ClientListTable`, `ClientCard`
+- Show external badge for non-platform clients
+- For external clients: hide chat/messaging (no account), show "Invite to TheraLink" button
+- Session notes, assignments, scheduling all work the same (via `therapist_client_id`)
 
-**Problem:** `SplashScreen` is passed as a ref target via `Suspense fallback` but doesn't use `forwardRef`. React warns about this.
+### 5. Update `TherapistClient.tsx` (client detail page)
+- Handle external client profile display (from `external_clients` table instead of `profiles`)
+- Disable features that require a platform account (in-app messaging, check-in data viewing)
+- Keep session notes, SOAP notes, assignments, video scheduling functional
 
-**Fix:** Wrap `SplashScreen` with `forwardRef`.
+### 6. Update subscription client count
+- `get_therapist_client_count` counts both internal and external active clients against the tier limit
 
-### 5. Console — TheraMomentProvider AnimatePresence ref warning
+## What Works for External Clients
+- Session notes & SOAP notes
+- Homework assignments (therapist tracks completion manually)
+- Video session scheduling
+- Session prep AI summaries (based on notes)
+- Clinical timeline
 
-**Problem:** `motion.div` inside `AnimatePresence` triggers a ref warning on the provider's child component.
-
-**Fix:** This is a known framer-motion issue with React 18. No action needed — it's cosmetic and doesn't affect functionality.
-
-### 6. Realtime channel authorization (existing — dismiss)
-
-**Problem:** `realtime.messages` has no RLS. Already dismissed in prior audit — source tables have RLS, and `realtime` is a Supabase-managed schema we cannot modify.
-
-### 7. Therapist applications admin access (existing — dismiss)
-
-**Problem:** Admin can see all therapist applications. This is by design — admins review applications.
-
----
-
-## Changes
-
-| # | Action | Type |
-|---|--------|------|
-| 1 | Create `join_organization_via_invite` RPC, drop open INSERT policy | Migration |
-| 1 | Update `EnterpriseSetup.tsx` to use new RPC | Code |
-| 2 | Restrict `message_notifications` INSERT to service_role only | Migration |
-| 3 | Fix `moderator_can_view_profile` to filter active members | Migration |
-| 4 | Wrap `SplashScreen` with `forwardRef` | Code |
-| 5-7 | Dismiss remaining findings | Security tool |
+## What's Disabled for External Clients
+- In-app messaging (no account to receive)
+- Viewing check-ins, mood data, risk flags (client not using the app)
+- Push notifications to client
 
 ## Files Modified
-- **New migration**: `join_organization_via_invite` RPC + policy changes + function fix
-- **`src/pages/EnterpriseSetup.tsx`**: Replace direct insert with RPC call
-- **`src/components/SplashScreen.tsx`**: Add `forwardRef`
+- **New migration**: `external_clients` table, `therapist_clients` alterations, RPC updates
+- `src/components/therapist/types.ts` — updated Client interface
+- `src/components/therapist/InviteClientDialog.tsx` → renamed to `AddClientDialog.tsx`
+- `src/pages/Therapist.tsx` — fetch + merge logic
+- `src/components/therapist/ClientsTab.tsx` — external client badge + invite CTA
+- `src/components/therapist/ClientListTable.tsx` — external indicator
+- `src/components/therapist/ClientCard.tsx` — conditional feature buttons
+- `src/pages/TherapistClient.tsx` — external client profile handling
 
