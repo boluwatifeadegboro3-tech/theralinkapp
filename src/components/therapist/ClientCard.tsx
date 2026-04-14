@@ -62,6 +62,7 @@ export const ClientCard = memo(function ClientCard({
 
   const clientName = displayName ?? client.profile.nickname ?? 'Client';
   const therapistClientId = client.therapistClientId || client.id;
+  const isExternal = !!client.is_external;
 
   const moodDotClass = !client.lastCheckIn
     ? 'bg-muted'
