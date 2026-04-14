@@ -145,29 +145,49 @@ function getTodaysFocus(goals: string[]): string {
   return prompts[dayOfYear % prompts.length];
 }
 
-// ─── Daily motivation prompts ────────────────────────────────────────────────
-const DAILY_MOTIVATIONS = [
-  "Every check-in is evidence that you're choosing yourself.",
-  "Progress in therapy is rarely linear — and that's completely normal.",
-  "Showing up, even on hard days, is the work.",
-  "Awareness is the first step. You're already doing it.",
-  "You don't have to feel ready. You just have to begin.",
-  "Small, consistent steps create lasting change.",
-  "Your emotions are data, not verdicts.",
-  "Reaching out for support is a sign of strength, not weakness.",
-  "Growth happens between sessions too.",
-  "You are more than your hardest days.",
-  "Naming what you feel is a clinical skill. You're practising it.",
-  "Every honest reflection moves you forward.",
-  "Healing is not a straight line — trust the process.",
-  "You're building emotional resilience one day at a time.",
-];
+// ─── Daily motivation prompts (mood-tiered) ─────────────────────────────────
+const MOOD_MOTIVATIONS: Record<string, string[]> = {
+  low: [
+    "It's okay to not be okay. You showed up — that matters.",
+    "Be gentle with yourself. You're doing the best you can.",
+    "You don't have to fix everything today. Just breathe.",
+    "Healing is not linear. Every small step matters.",
+    "You've survived 100% of your worst days. You're stronger than you think.",
+  ],
+  stressed: [
+    "Pause. Breathe. You don't have to solve everything right now.",
+    "Tension is who you think you should be. Relaxation is who you are.",
+    "One thing at a time. That's enough.",
+    "Your body is asking for a moment. Give it one.",
+    "Stress is a signal, not a sentence. Listen to what it's telling you.",
+  ],
+  good: [
+    "Great energy today — channel it into something meaningful.",
+    "Growth happens between sessions too. Keep building.",
+    "This momentum is proof your work is paying off.",
+    "Your consistency is creating real change. Keep going.",
+    "Use this clarity to explore something new today.",
+  ],
+  neutral: [
+    "Every check-in is evidence that you're choosing yourself.",
+    "Progress in therapy is rarely linear — and that's completely normal.",
+    "Showing up, even on hard days, is the work.",
+    "Awareness is the first step. You're already doing it.",
+    "Small, consistent steps create lasting change.",
+    "Your emotions are data, not verdicts.",
+    "Reaching out for support is a sign of strength, not weakness.",
+    "Naming what you feel is a clinical skill. You're practising it.",
+    "Every honest reflection moves you forward.",
+    "You're building emotional resilience one day at a time.",
+  ],
+};
 
-function getDailyMotivation(): string {
+function getDailyMotivation(tier: string = 'neutral'): string {
   const dayOfYear = Math.floor(
     (Date.now() - new Date(new Date().getFullYear(), 0, 0).getTime()) / 86400000
   );
-  return DAILY_MOTIVATIONS[dayOfYear % DAILY_MOTIVATIONS.length];
+  const pool = MOOD_MOTIVATIONS[tier] || MOOD_MOTIVATIONS.neutral;
+  return pool[dayOfYear % pool.length];
 }
 
 // ─── Main ──────────────────────────────────────────────────────────────────
@@ -200,7 +220,7 @@ export default function Dashboard() {
 
   const { streak: currentStreak } = calculateStreakWithShield(checkIns);
   const milestone = getStreakMilestone(currentStreak);
-  const dailyMotivation = useMemo(() => getDailyMotivation(), []);
+  
 
   const todaysFocus = useMemo(
     () => getTodaysFocus(profile?.onboarding_goals || []),
@@ -212,7 +232,39 @@ export default function Dashboard() {
   const lastMood = latestCheckIn?.mood_int ?? null;
   const lastStress = latestCheckIn?.stress_int ?? null;
 
-  // Check if user has used a tool today
+  // Centralized mood tier
+  type MoodTier = 'low' | 'stressed' | 'good' | 'neutral';
+  const moodTier: MoodTier =
+    (lastMood !== null && lastMood <= 4) ? 'low' :
+    (lastStress !== null && lastStress >= 7) ? 'stressed' :
+    (lastMood !== null && lastMood >= 7 && (lastStress === null || lastStress <= 3)) ? 'good' :
+    'neutral';
+
+  // Mood-aware focus icon
+  const moodIcon: Record<MoodTier, string> = { low: '🫂', stressed: '🌊', good: '🌱', neutral: '💡' };
+
+  // Mood-aware hero gradient
+  const heroGradient: Record<MoodTier, string> = {
+    low: 'from-blue-500/20 via-blue-400/10 to-sky-300/15',
+    stressed: 'from-blue-500/20 via-blue-400/10 to-sky-300/15',
+    good: 'from-emerald-500/20 via-green-400/10 to-teal-300/15',
+    neutral: 'from-primary/25 via-primary/15 to-accent/20',
+  };
+
+  // Mood-aware support tile ordering
+  const orderedSupportTiles = useMemo(() => {
+    if (moodTier === 'low' || moodTier === 'stressed') {
+      const order = ['regulate', 'crisis', 'thera', 'journal', 'tools'];
+      return [...SUPPORT_TILES].sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+    }
+    if (moodTier === 'good') {
+      const order = ['journal', 'tools', 'thera', 'regulate', 'crisis'];
+      return [...SUPPORT_TILES].sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+    }
+    return SUPPORT_TILES;
+  }, [moodTier]);
+
+  const dailyMotivation = useMemo(() => getDailyMotivation(moodTier), [moodTier]);
   const hasUsedToolToday = useMemo(() => {
     const lastToolDate = localStorage.getItem('last_tool_date');
     return lastToolDate === new Date().toDateString();
@@ -270,6 +322,9 @@ export default function Dashboard() {
   const displayName = profile?.nickname || null;
 
   const getSubtitle = () => {
+    if (moodTier === 'low') return "It's okay to take things slowly today.";
+    if (moodTier === 'stressed') return "Let's start with something calming.";
+    if (moodTier === 'good') return "Great energy today — let's build on it.";
     if (todayCheckedIn) return "You've checked in today.";
     if (currentStreak >= 7) return 'A week of consistent care. Keep going.';
     if (currentStreak >= 3) return "You're building real momentum.";
@@ -298,7 +353,7 @@ export default function Dashboard() {
 
         {/* ── LAYER 1: HERO ARCH ──────────────────────────────────────────── */}
         <div
-          className="relative w-full bg-gradient-to-br from-primary/25 via-primary/15 to-accent/20 pt-8 pb-6 px-5 md:pl-12 mb-0 text-left"
+          className={`relative w-full bg-gradient-to-br ${heroGradient[moodTier]} pt-8 pb-6 px-5 md:pl-12 mb-0 text-left`}
           style={{ borderRadius: '0 0 50% 50% / 0 0 40% 40%' }}
         >
           <div className="w-full max-w-lg md:mx-0">
@@ -350,7 +405,7 @@ export default function Dashboard() {
             <div className="bg-card rounded-2xl shadow-sm border border-border/40 p-4">
               <div className="flex items-center gap-3">
                 <div className="w-9 h-9 rounded-lg bg-primary/15 flex items-center justify-center shrink-0">
-                  <span className="text-base">💡</span>
+                  <span className="text-base">{moodIcon[moodTier]}</span>
                 </div>
                 <div className="flex-1 min-w-0">
                   <p className="font-semibold text-foreground text-sm leading-tight">
@@ -437,7 +492,7 @@ export default function Dashboard() {
             </div>
 
             <div className="grid grid-cols-2 gap-3">
-              {SUPPORT_TILES.map((tile) => {
+              {orderedSupportTiles.map((tile) => {
                 const isEmphasized = emphasizeRegulate && tile.id === 'regulate';
                 const tileClass = `group bg-card rounded-xl border p-4 flex flex-col gap-2 hover:border-primary/40 hover:bg-primary/5 transition-colors text-left ${
                   tile.id === 'journal' ? 'col-span-2' : ''
