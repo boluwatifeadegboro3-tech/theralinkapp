@@ -3,6 +3,8 @@
 export interface Client {
   id: string;
   client_user_id: string;
+  external_client_id?: string | null;
+  is_external?: boolean;
   status: string;
   connected_at: string | null;
   invited_at: string;

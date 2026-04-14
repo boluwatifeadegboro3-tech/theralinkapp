@@ -11,7 +11,7 @@ import {
   TherapistLayout,
   TherapistStatsGrid,
   SubscriptionStatusBanner,
-  InviteClientDialog,
+  AddClientDialog,
   CreateAssignmentDialog,
   TherapistOnboardingTour,
   ClientListTable,
@@ -136,7 +136,7 @@ export default function Therapist() {
 
     const { data: clientsData } = await supabase
       .from('therapist_clients')
-      .select('id, client_user_id, status, connected_at, invited_at, settings')
+      .select('id, client_user_id, external_client_id, status, connected_at, invited_at, settings')
       .eq('therapist_user_id', user.id)
       .order('connected_at', { ascending: false, nullsFirst: false });
 
@@ -159,9 +159,12 @@ export default function Therapist() {
 
       const enrichedClients: Client[] = (await Promise.all(
         clientsData.map(async (client, idx) => {
+          const isExternal = !!client.external_client_id && !client.client_user_id;
+          const lookupId = isExternal ? client.external_client_id! : client.client_user_id!;
+
           const { data: profileData } = await supabase.rpc('get_client_profile_for_therapist', {
             p_therapist_id: user.id,
-            p_client_id: client.client_user_id
+            p_client_id: lookupId
           });
 
           const fallbackName = `Client ${idx + 1}`;
@@ -170,23 +173,37 @@ export default function Therapist() {
           const clientProfile = { nickname: resolvedNickname };
 
           if (client.status !== 'active') {
-            return { ...client, profile: clientProfile, therapistClientId: client.id };
+            return { ...client, client_user_id: lookupId, external_client_id: client.external_client_id, is_external: isExternal, profile: clientProfile, therapistClientId: client.id };
+          }
+
+          // External clients don't have platform data — skip clinical fetches
+          if (isExternal) {
+            return {
+              ...client,
+              client_user_id: lookupId,
+              external_client_id: client.external_client_id,
+              is_external: true,
+              profile: clientProfile,
+              therapistClientId: client.id,
+              engagementLevel: 'medium' as const,
+              unreadMessages: 0,
+            };
           }
 
           const [checkInsResult, flagsResult, assignmentsResult] = await Promise.all([
             supabase.rpc('get_client_checkins_for_therapist', {
               p_therapist_id: user.id,
-              p_client_id: client.client_user_id,
+              p_client_id: lookupId,
               p_limit: 7
             }),
             supabase.rpc('get_client_risk_flags_for_therapist', {
               p_therapist_id: user.id,
-              p_client_id: client.client_user_id
+              p_client_id: lookupId
             }),
             supabase
               .from('therapist_assignments')
               .select('id, status')
-              .eq('client_id', client.client_user_id)
+              .eq('client_id', lookupId)
               .eq('therapist_id', user.id),
           ]);
 
@@ -226,6 +243,9 @@ export default function Therapist() {
 
           return {
             ...client,
+            client_user_id: lookupId,
+            external_client_id: client.external_client_id,
+            is_external: isExternal,
             profile: clientProfile,
             lastCheckIn,
             moodTrend,
@@ -327,6 +347,46 @@ export default function Therapist() {
       toast({ title: "Invitation sent", description: "The client will see your invitation in their app." });
       setInviteOpen(false);
       fetchData();
+    }
+    setInviting(false);
+  };
+
+  const handleAddExternal = async (data: { displayName: string; email?: string; phone?: string; notes?: string }) => {
+    if (!canAddClient) {
+      setUpgradeReason('limit_reached');
+      setUpgradeModalOpen(true);
+      return;
+    }
+    setInviting(true);
+    try {
+      const { data: extClient, error: extError } = await supabase
+        .from('external_clients')
+        .insert({
+          therapist_user_id: user!.id,
+          display_name: data.displayName,
+          email: data.email || null,
+          phone: data.phone || null,
+          notes: data.notes || null,
+        })
+        .select('id')
+        .single();
+      if (extError) throw extError;
+
+      const { error: tcError } = await supabase
+        .from('therapist_clients')
+        .insert({
+          therapist_user_id: user!.id,
+          external_client_id: extClient.id,
+          status: 'active',
+          connected_at: new Date().toISOString(),
+        } as any);
+      if (tcError) throw tcError;
+
+      toast({ title: "Client added", description: `${data.displayName} has been added to your client list.` });
+      setInviteOpen(false);
+      fetchData();
+    } catch (err: any) {
+      toast({ title: "Error", description: err.message || "Failed to add external client.", variant: "destructive" });
     }
     setInviting(false);
   };
@@ -492,7 +552,7 @@ export default function Therapist() {
               onPrepClientSelect={handleSessionPrepClientSelect}
               onGenerateSessionPrep={handleGenerateSessionPrep}
             />
-            <InviteClientDialog open={inviteOpen} onOpenChange={setInviteOpen} onInvite={handleInviteClient} isInviting={inviting} />
+            <AddClientDialog open={inviteOpen} onOpenChange={setInviteOpen} onInvite={handleInviteClient} onAddExternal={handleAddExternal} isInviting={inviting} />
           </div>
         );
 

@@ -62,6 +62,7 @@ export const ClientCard = memo(function ClientCard({
 
   const clientName = displayName ?? client.profile.nickname ?? 'Client';
   const therapistClientId = client.therapistClientId || client.id;
+  const isExternal = !!client.is_external;
 
   const moodDotClass = !client.lastCheckIn
     ? 'bg-muted'
@@ -219,9 +220,12 @@ export const ClientCard = memo(function ClientCard({
                     </>
                   )}
                   {hasHighRisk && (
-                    <Badge variant="destructive" className="text-[10px] px-1.5 py-0 shrink-0">{t('clients.riskFlag')}</Badge>
+<Badge variant="destructive" className="text-[10px] px-1.5 py-0 shrink-0">{t('clients.riskFlag')}</Badge>
                   )}
-                  {engagementLevel && client.status === 'active' && (
+                  {isExternal && (
+                    <Badge variant="secondary" className="text-[10px] px-1.5 py-0 shrink-0">External</Badge>
+                  )}
+                  {engagementLevel && client.status === 'active' && !isExternal && (
                     <span
                       className={`inline-flex items-center text-[10px] font-semibold px-1.5 py-0 rounded-full border shrink-0 ${engagementConfig[engagementLevel].className}`}
                       title={t('clients.engagementTitle')}
@@ -250,29 +254,33 @@ export const ClientCard = memo(function ClientCard({
             </div>
 
             <div className="flex items-center gap-1.5 shrink-0 group">
-              <Button
-                variant="ghost"
-                size="icon"
-                className="h-8 w-8 relative"
-                onClick={() => onChat({ therapistClientId, name: clientName })}
-                title={t('clients.chat')}
-              >
-                <MessageCircle className="h-4 w-4" />
-                {(client.unreadMessages ?? 0) > 0 && (
-                  <span className="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-0.5 rounded-full bg-destructive text-destructive-foreground text-[10px] font-bold flex items-center justify-center leading-none">
-                    {client.unreadMessages! > 9 ? '9+' : client.unreadMessages}
-                  </span>
-                )}
-              </Button>
-              <Button
-                variant="ghost"
-                size="icon"
-                className="h-8 w-8"
-                onClick={() => onVideo({ therapistClientId, name: clientName })}
-                title={t('clients.scheduleVideo')}
-              >
-                <Video className="h-4 w-4" />
-              </Button>
+              {!isExternal && (
+                <>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="h-8 w-8 relative"
+                    onClick={() => onChat({ therapistClientId, name: clientName })}
+                    title={t('clients.chat')}
+                  >
+                    <MessageCircle className="h-4 w-4" />
+                    {(client.unreadMessages ?? 0) > 0 && (
+                      <span className="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-0.5 rounded-full bg-destructive text-destructive-foreground text-[10px] font-bold flex items-center justify-center leading-none">
+                        {client.unreadMessages! > 9 ? '9+' : client.unreadMessages}
+                      </span>
+                    )}
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="h-8 w-8"
+                    onClick={() => onVideo({ therapistClientId, name: clientName })}
+                    title={t('clients.scheduleVideo')}
+                  >
+                    <Video className="h-4 w-4" />
+                  </Button>
+                </>
+              )}
               <Button
                 variant="ghost"
                 size="sm"
