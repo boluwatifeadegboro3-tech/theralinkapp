@@ -281,7 +281,7 @@ export const ClientCard = memo(function ClientCard({
                 variant="ghost"
                 size="sm"
                 className="h-8 px-2"
-                onClick={() => onGeneratePrep(client.client_user_id)}
+                onClick={() => onGeneratePrep(client.client_user_id || client.external_client_id || client.id)}
               >
                 <Brain className="h-3.5 w-3.5 mr-1" />
                 {t('clients.prep')}
