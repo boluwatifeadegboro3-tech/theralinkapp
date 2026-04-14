@@ -269,25 +269,14 @@ export default function EnterpriseSetup() {
 
     setLoading(true);
     try {
-      // Find invite code
-      const { data: invite, error: inviteError } = await supabase
-        .from('org_invite_codes')
-        .select('organization_id, uses_remaining, expires_at')
-        .eq('code', inviteCode.trim().toUpperCase())
-        .single();
+      // Validate invite code via secure RPC (no direct table access)
+      const { data: inviteRows, error: inviteError } = await supabase
+        .rpc('validate_invite_code', { p_code: inviteCode.trim().toUpperCase() });
+
+      const invite = inviteRows?.[0];
 
       if (inviteError || !invite) {
-        throw new Error('Invalid invite code');
-      }
-
-      // Check if expired
-      if (invite.expires_at && new Date(invite.expires_at) < new Date()) {
-        throw new Error('This invite code has expired');
-      }
-
-      // Check uses remaining
-      if (invite.uses_remaining !== null && invite.uses_remaining <= 0) {
-        throw new Error('This invite code has no uses remaining');
+        throw new Error('Invalid or expired invite code');
       }
 
       // Check seat availability BEFORE joining
