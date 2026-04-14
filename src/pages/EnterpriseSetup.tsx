@@ -269,62 +269,15 @@ export default function EnterpriseSetup() {
 
     setLoading(true);
     try {
-      // Validate invite code via secure RPC (no direct table access)
-      const { data: inviteRows, error: inviteError } = await supabase
-        .rpc('validate_invite_code', { p_code: inviteCode.trim().toUpperCase() });
+      // Use secure server-side RPC that validates code, checks seats, and joins atomically
+      const { data, error } = await supabase
+        .rpc('join_organization_via_invite', { p_code: inviteCode.trim().toUpperCase() });
 
-      const invite = inviteRows?.[0];
-
-      if (inviteError || !invite) {
-        throw new Error('Invalid or expired invite code');
+      if (error) {
+        // Extract readable message from Postgres RPC error
+        const msg = error.message?.replace(/^.*RAISE EXCEPTION:\s*/, '') || 'Failed to join organization.';
+        throw new Error(msg);
       }
-
-      // Check seat availability BEFORE joining
-      const { data: seatData, error: seatError } = await supabase
-        .rpc('check_org_seat_availability', { p_organization_id: invite.organization_id });
-
-      if (seatError) throw seatError;
-
-      const license = seatData?.[0];
-
-      if (!license) {
-        throw new Error('This organization does not have a valid license');
-      }
-
-      if (!license.has_seats) {
-        throw new Error('This organization has no available seats. Please contact the administrator.');
-      }
-
-      // Add user as member
-      const { error: memberError } = await supabase
-        .from('organization_members')
-        .insert({
-          organization_id: invite.organization_id,
-          user_id: user.id,
-          role: 'member',
-        });
-
-      if (memberError) throw memberError;
-
-      // Update profile
-      await supabase
-        .from('profiles')
-        .update({ organization_id: invite.organization_id })
-        .eq('id', user.id);
-
-      // Decrement uses if applicable
-      if (invite.uses_remaining !== null) {
-        await supabase
-          .from('org_invite_codes')
-          .update({ uses_remaining: invite.uses_remaining - 1 })
-          .eq('code', inviteCode.trim().toUpperCase());
-      }
-
-      // Increment used_seats on the license
-      await supabase
-        .from('organization_licenses')
-        .update({ used_seats: license.used_seats + 1 })
-        .eq('id', license.license_id);
 
       toast({
         title: 'Welcome!',

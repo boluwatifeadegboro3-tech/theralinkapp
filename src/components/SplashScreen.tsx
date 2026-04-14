@@ -1,8 +1,9 @@
+import { forwardRef } from "react";
 import { TheralinkLogo } from "@/components/TheralinkLogo";
 
-export function SplashScreen() {
+export const SplashScreen = forwardRef<HTMLDivElement>(function SplashScreen(_props, ref) {
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-background gap-6">
+    <div ref={ref} className="min-h-screen flex flex-col items-center justify-center bg-background gap-6">
       <div className="animate-scale-in">
         <TheralinkLogo size="xl" />
       </div>
@@ -17,4 +18,4 @@ export function SplashScreen() {
       </div>
     </div>
   );
-}
+});

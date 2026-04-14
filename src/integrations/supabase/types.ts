@@ -3953,6 +3953,7 @@ export type Database = {
         Args: { check_org_id: string; check_user_id: string }
         Returns: boolean
       }
+      join_organization_via_invite: { Args: { p_code: string }; Returns: Json }
       lookup_invite_token: {
         Args: { p_token: string }
         Returns: {
