@@ -254,8 +254,6 @@ export const ClientCard = memo(function ClientCard({
             </div>
 
             <div className="flex items-center gap-1.5 shrink-0 group">
-              {!isExternal && (
-                <>
                   <Button
                     variant="ghost"
                     size="icon"
@@ -279,13 +277,11 @@ export const ClientCard = memo(function ClientCard({
                   >
                     <Video className="h-4 w-4" />
                   </Button>
-                </>
-              )}
               <Button
                 variant="ghost"
                 size="sm"
                 className="h-8 px-2"
-                onClick={() => onGeneratePrep(client.client_user_id)}
+                onClick={() => onGeneratePrep(client.client_user_id || client.external_client_id || client.id)}
               >
                 <Brain className="h-3.5 w-3.5 mr-1" />
                 {t('clients.prep')}
