@@ -97,15 +97,17 @@ export function ClientDetailPanel({
             )}
           </div>
         </div>
-        <Button
-          size="sm"
-          variant="outline"
-          className="gap-1.5 text-xs h-8 shrink-0"
-          onClick={() => onChat({ therapistClientId: client.therapistClientId || client.id, name: clientName })}
-        >
-          <MessageCircle className="h-3.5 w-3.5" />
-          Chat
-        </Button>
+        {!isExternal && (
+          <Button
+            size="sm"
+            variant="outline"
+            className="gap-1.5 text-xs h-8 shrink-0"
+            onClick={() => onChat({ therapistClientId: client.therapistClientId || client.id, name: clientName })}
+          >
+            <MessageCircle className="h-3.5 w-3.5" />
+            Chat
+          </Button>
+        )}
       </div>
 
       {/* Tabs */}

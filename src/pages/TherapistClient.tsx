@@ -724,10 +724,12 @@ export default function TherapistClient() {
                 Assessments
               </TabsTrigger>
             )}
-            <TabsTrigger value="communication" className="flex items-center gap-1">
-              <MessageCircle className="h-3.5 w-3.5" />
-              Chat
-            </TabsTrigger>
+            {!client.is_external && (
+              <TabsTrigger value="communication" className="flex items-center gap-1">
+                <MessageCircle className="h-3.5 w-3.5" />
+                Chat
+              </TabsTrigger>
+            )}
             {!client.is_external && <TabsTrigger value="checkins">Check-ins</TabsTrigger>}
             <TabsTrigger value="assignments">Assignments</TabsTrigger>
             <TabsTrigger value="notes">Session Notes</TabsTrigger>
