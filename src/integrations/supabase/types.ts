@@ -3872,6 +3872,19 @@ export type Database = {
           therapist_verified: boolean
         }[]
       }
+      get_org_license_safe: {
+        Args: { p_org_id: string }
+        Returns: {
+          billing_period: string
+          expires_at: string
+          id: string
+          license_type: string
+          organization_id: string
+          seat_count: number
+          started_at: string
+          used_seats: number
+        }[]
+      }
       get_profile_for_moderator: {
         Args: { p_moderator_id: string; p_user_id: string }
         Returns: {
