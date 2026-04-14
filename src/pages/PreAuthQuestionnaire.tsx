@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { PreSignupQuestionnaire } from '@/components/onboarding/PreSignupQuestionnaire';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
@@ -16,6 +17,7 @@ const QUESTIONNAIRE_KEY = 'theralink_presignup_responses';
 export default function PreAuthQuestionnaire() {
   usePageMeta(PAGE_META.questionnaire);
   const navigate = useNavigate();
+  const { t } = useTranslation('common');
 
   const handleQuestionnaireComplete = (
     responses: QuestionnaireResponses,
@@ -24,7 +26,6 @@ export default function PreAuthQuestionnaire() {
     localStorage.setItem(QUESTIONNAIRE_KEY, JSON.stringify(responses));
 
     if (isTherapistIntent) {
-      // Route professional users to the therapist application flow
       navigate('/become-therapist');
     } else {
       navigate('/auth?mode=signup');
@@ -42,7 +43,7 @@ export default function PreAuthQuestionnaire() {
           onClick={() => navigate('/auth')}
           className="text-sm text-muted-foreground hover:text-primary transition-colors"
         >
-          Already have an account? Log in
+          {t('questionnaire.alreadyHaveAccount')}
         </button>
       </div>
     </div>

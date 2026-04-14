@@ -26,7 +26,7 @@ interface PreSignupQuestionnaireProps {
 }
 
 export function PreSignupQuestionnaire({ onComplete }: PreSignupQuestionnaireProps) {
-  const { t } = useTranslation('auth');
+  const { t } = useTranslation('common');
   const [currentStep, setCurrentStep] = useState(0);
   const [showCustomInput, setShowCustomInput] = useState<Record<string, boolean>>({});
   const [responses, setResponses] = useState<QuestionnaireResponses>({
@@ -38,7 +38,6 @@ export function PreSignupQuestionnaire({ onComplete }: PreSignupQuestionnairePro
   });
   const { track } = useAnalytics();
 
-  // Determine question set based on intent selected in Q1
   const selectedIntent = Array.isArray(responses.intentReasons)
     ? responses.intentReasons[0]
     : responses.intentReasons;
@@ -48,7 +47,6 @@ export function PreSignupQuestionnaire({ onComplete }: PreSignupQuestionnairePro
     : false;
 
   const QUESTIONS = currentStep === 0
-    // Always show intent question as Q1 (same in both sets)
     ? CLIENT_QUESTIONS
     : isTherapistIntent
       ? THERAPIST_QUESTIONS
@@ -142,12 +140,11 @@ export function PreSignupQuestionnaire({ onComplete }: PreSignupQuestionnairePro
     return current !== '';
   };
 
-  // Label for the Continue button
   const continueLabel = isLastQuestion
     ? isTherapistIntent
-      ? 'Apply as a Therapist'
-      : 'Continue to Sign Up'
-    : 'Continue';
+      ? t('questionnaire.applyAsTherapist')
+      : t('questionnaire.continueToSignUp')
+    : t('questionnaire.continue');
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
@@ -158,7 +155,7 @@ export function PreSignupQuestionnaire({ onComplete }: PreSignupQuestionnairePro
         </div>
         <Button variant="ghost" size="sm" onClick={handleSkip} className="text-muted-foreground absolute right-4">
           <SkipForward className="h-4 w-4 mr-1" />
-          Skip
+          {t('questionnaire.skip')}
         </Button>
       </div>
 
@@ -173,7 +170,7 @@ export function PreSignupQuestionnaire({ onComplete }: PreSignupQuestionnairePro
           />
         </div>
         <p className="text-xs text-muted-foreground mt-2 text-center">
-          {currentStep + 1} of {QUESTIONS.length}
+          {t('questionnaire.stepOf', { current: currentStep + 1, total: QUESTIONS.length })}
         </p>
       </div>
 
@@ -187,7 +184,7 @@ export function PreSignupQuestionnaire({ onComplete }: PreSignupQuestionnairePro
             className="mx-4 mb-2 px-4 py-2 rounded-lg bg-primary/10 border border-primary/20 text-center"
           >
             <p className="text-xs text-primary font-medium">
-              🌿 You're on the professional path — we'll set you up as a therapist
+              {t('questionnaire.professionalPath')}
             </p>
           </motion.div>
         )}
@@ -217,7 +214,7 @@ export function PreSignupQuestionnaire({ onComplete }: PreSignupQuestionnairePro
                   className="min-h-[120px] resize-none"
                 />
                 <p className="text-xs text-muted-foreground text-right">
-                  {responses.additionalContext.length}/300
+                  {t('questionnaire.charCount', { current: responses.additionalContext.length, max: 300 })}
                 </p>
               </div>
             ) : (
@@ -245,7 +242,7 @@ export function PreSignupQuestionnaire({ onComplete }: PreSignupQuestionnairePro
                       : 'border-border hover:border-primary/50 text-muted-foreground'
                   }`}
                 >
-                  <span className="text-sm md:text-base">Something else...</span>
+                  <span className="text-sm md:text-base">{t('questionnaire.somethingElse')}</span>
                 </button>
 
                 {showCustomInput[currentQuestion.id] && (
@@ -253,11 +250,11 @@ export function PreSignupQuestionnaire({ onComplete }: PreSignupQuestionnairePro
                     <Textarea
                       value={responses.customResponses[currentQuestion.id] || ''}
                       onChange={(e) => handleCustomTextChange(currentQuestion.id, e.target.value)}
-                      placeholder="Tell us more..."
+                      placeholder={t('questionnaire.tellUsMore')}
                       className="min-h-[80px] resize-none"
                     />
                     <p className="text-xs text-muted-foreground text-right">
-                      {(responses.customResponses[currentQuestion.id] || '').length}/150
+                      {t('questionnaire.charCount', { current: (responses.customResponses[currentQuestion.id] || '').length, max: 150 })}
                     </p>
                   </div>
                 )}
@@ -265,7 +262,7 @@ export function PreSignupQuestionnaire({ onComplete }: PreSignupQuestionnairePro
             )}
 
             {currentQuestion.multiSelect && (
-              <p className="text-xs text-muted-foreground text-center">Select all that apply</p>
+              <p className="text-xs text-muted-foreground text-center">{t('questionnaire.selectAllThatApply')}</p>
             )}
           </motion.div>
         </AnimatePresence>
