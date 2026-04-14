@@ -472,7 +472,7 @@ export default function Dashboard() {
             </div>
 
             <div className="grid grid-cols-2 gap-3">
-              {SUPPORT_TILES.map((tile) => {
+              {orderedSupportTiles.map((tile) => {
                 const isEmphasized = emphasizeRegulate && tile.id === 'regulate';
                 const tileClass = `group bg-card rounded-xl border p-4 flex flex-col gap-2 hover:border-primary/40 hover:bg-primary/5 transition-colors text-left ${
                   tile.id === 'journal' ? 'col-span-2' : ''
