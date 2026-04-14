@@ -1,107 +1,58 @@
 
 
-# External Clients — Let Therapists Manage All Their Clients
+# External Clients — Session Prep & Check-in Compatibility
 
-## Overview
+## Problem
 
-Currently, therapists can only work with clients who have a TheraLink account. This plan adds support for **external clients** — people the therapist works with who may or may not be on the platform. Therapists get the full clinical toolkit (notes, assignments, scheduling) for all clients, with an optional invite to join TheraLink.
+External clients have no `client_user_id` (it's null). The frontend passes this null value everywhere — to the session prep edge function, snapshot strip, overview tab, and client selector — causing 403 errors and broken UI.
 
-## Architecture
+External clients also have no check-in data, mood tracking, or risk flags since they don't use TheraLink. The UI needs graceful empty states for these features.
 
-```text
-┌─────────────────────┐
-│  external_clients    │  ← New table: name, email, phone, notes
-│  (therapist-owned)   │     Therapist can CRUD their own records
-└────────┬────────────┘
-         │ external_client_id (nullable FK)
-         ▼
-┌─────────────────────┐
-│  therapist_clients   │  ← Existing table
-│  client_user_id      │     Now NULLABLE (was required)
-│  external_client_id  │     New nullable FK
-│  is_external         │     Computed: external_client_id IS NOT NULL
-└─────────────────────┘
-         │
-    therapist_client_id (existing FK)
-         ▼
-┌──────────────────────────────────┐
-│ session_notes, assignments,      │  ← No changes needed
-│ messages, video_sessions, etc.   │     They already reference
-└──────────────────────────────────┘     therapist_client_id
-```
+## Changes
 
-## Database Changes (1 migration)
+### 1. Use a unified client identifier
 
-### 1. Create `external_clients` table
-- `id` UUID PK
-- `therapist_user_id` UUID NOT NULL (FK to auth.users)
-- `display_name` TEXT NOT NULL
-- `email` TEXT (nullable — for optional invite)
-- `phone` TEXT (nullable)
-- `notes` TEXT (nullable — private therapist notes)
-- `created_at` TIMESTAMPTZ
-- RLS: therapist can only CRUD their own records
+Throughout the therapist components, use a computed `effectiveClientId` that returns `client_user_id` for internal clients and `external_client_id` for external clients. This ensures the correct ID is passed to the edge function and all queries.
 
-### 2. Alter `therapist_clients`
-- Make `client_user_id` NULLABLE
-- Add `external_client_id` UUID nullable FK → `external_clients.id`
-- Add CHECK: exactly one of `client_user_id` or `external_client_id` must be set
-- Update `therapist_can_view_client()` — no change needed (only used for internal clients)
+**Files:** `SessionPrepTab.tsx`, `ClientDetailPanel.tsx`, `ClientDetailOverview.tsx`
 
-### 3. Update `get_client_profile_for_therapist` RPC
-- When `client_user_id` is NULL, return data from `external_clients` instead of `profiles`
+### 2. Update SessionPrepTab client selector
 
-### 4. Add `convert_external_to_internal` RPC
-- When an external client signs up and accepts an invite, link the `therapist_clients` row to the real user ID and clear `external_client_id`
+The `<Select>` dropdown uses `client.client_user_id` as the value — this is null for external clients. Change to use `client.client_user_id || client.external_client_id` as the key/value.
 
-### 5. Update `get_therapist_client_count` to count both types
+**File:** `SessionPrepTab.tsx` (lines 189, 131)
 
-## Code Changes
+### 3. Add external client empty states in ClientDetailOverview
 
-### 1. Update `Client` type (`src/components/therapist/types.ts`)
-- Make `client_user_id` optional
-- Add `external_client_id?: string`, `is_external?: boolean`
+For external clients (`client.is_external`), skip the RPC calls for check-ins and risk flags (they'll always fail/return empty). Show a clean informational message: "This client is not on TheraLink — check-in data and mood tracking are not available."
 
-### 2. Update `InviteClientDialog` → `AddClientDialog`
-- Add tabs: "Invite existing user" (current flow) and "Add external client" (new: name + optional email)
-- External client creation: insert into `external_clients`, then insert into `therapist_clients`
+**File:** `ClientDetailOverview.tsx`
 
-### 3. Update `Therapist.tsx` fetch logic
-- Fetch external clients alongside internal ones
-- Merge into unified client list with `is_external` flag
+### 4. Guard SessionSnapshotStrip for external clients
 
-### 4. Update `ClientsTab`, `ClientListTable`, `ClientCard`
-- Show external badge for non-platform clients
-- For external clients: hide chat/messaging (no account), show "Invite to TheraLink" button
-- Session notes, assignments, scheduling all work the same (via `therapist_client_id`)
+Skip rendering the snapshot strip when the client is external (no check-in data exists to display).
 
-### 5. Update `TherapistClient.tsx` (client detail page)
-- Handle external client profile display (from `external_clients` table instead of `profiles`)
-- Disable features that require a platform account (in-app messaging, check-in data viewing)
-- Keep session notes, SOAP notes, assignments, video scheduling functional
+**Files:** `SessionPrepTab.tsx`, `ClientDetailPanel.tsx`
 
-### 6. Update subscription client count
-- `get_therapist_client_count` counts both internal and external active clients against the tier limit
+### 5. Guard SessionNotesEditor/History for external clients
 
-## What Works for External Clients
-- Session notes & SOAP notes
-- Homework assignments (therapist tracks completion manually)
-- Video session scheduling
-- Session prep AI summaries (based on notes)
-- Clinical timeline
+Session notes use `client.client_user_id` as `clientId`. For external clients, pass the `external_client_id` or `therapistClientId` instead so notes can still be written.
 
-## What's Disabled for External Clients
-- In-app messaging (no account to receive)
-- Viewing check-ins, mood data, risk flags (client not using the app)
-- Push notifications to client
+**File:** `ClientDetailPanel.tsx`
+
+## Summary
+
+| Component | Internal Client | External Client |
+|-----------|----------------|-----------------|
+| Session Prep AI | ✅ Works (uses `client_user_id`) | ✅ Fix: pass `external_client_id` |
+| Snapshot Strip | ✅ Shows mood/stress | ⬜ Hidden (no data) |
+| Overview check-ins | ✅ Shows history | ⬜ Empty state message |
+| Session Notes | ✅ Works | ✅ Fix: use correct ID |
+| Assignments | ✅ Works | ✅ Works (via `therapist_client_id`) |
 
 ## Files Modified
-- **New migration**: `external_clients` table, `therapist_clients` alterations, RPC updates
-- `src/components/therapist/types.ts` — updated Client interface
-- `src/components/therapist/InviteClientDialog.tsx` → renamed to `AddClientDialog.tsx`
-- `src/pages/Therapist.tsx` — fetch + merge logic
-- `src/components/therapist/ClientsTab.tsx` — external client badge + invite CTA
-- `src/components/therapist/ClientListTable.tsx` — external indicator
-- `src/components/therapist/ClientCard.tsx` — conditional feature buttons
-- `src/pages/TherapistClient.tsx` — external client profile handling
+- `src/components/therapist/SessionPrepTab.tsx` — unified client ID in selector and snapshot guard
+- `src/components/therapist/ClientDetailPanel.tsx` — pass correct IDs, guard snapshot
+- `src/components/therapist/ClientDetailOverview.tsx` — external client empty states
+- `src/components/therapist/types.ts` — no changes needed (already has `external_client_id`, `is_external`)
 
