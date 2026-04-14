@@ -1,47 +1,93 @@
 
 
-## Make Everything Translate When Language Changes
+# TheraLink — Remaining Security Fixes
 
-### Current State
-- **Full translations (17 namespaces)**: English, Spanish, French, Arabic
-- **Partial translations (3 of 17 namespaces)**: German, Portuguese, Chinese, Hindi, Japanese
-- **No translations at all**: Korean, Russian, Turkish, Italian, Dutch, Indonesian
-- **Hardcoded English strings**: Found in 66+ component files (placeholders, titles, labels, emergency content, etc.)
+The security scan identified 5 findings. Here is the plan to resolve them all.
 
-### The Problem
-There are two distinct gaps:
-1. **Missing translation files** — 6 languages have zero files; 5 languages only have `common`, `auth`, `dashboard`
-2. **Hardcoded strings in components** — Many components don't use `useTranslation` at all (emergency tools, spiral content, exposure ladder, feedback button, therapist forms, conversation lists, etc.)
+## Findings & Fixes
 
-### Plan
+### 1. Circles: Members cannot view circles they belong to (warn)
 
-#### Phase 1: Generate missing translation files for all languages
-For each of the 11 non-English languages, generate all 17 namespace JSON files by translating the English baseline. This will be done using an AI model via an edge function or script to produce accurate translations.
+**Problem:** The `circles` table SELECT policy only allows admins, moderators, and assigned moderators. Regular members who joined a circle cannot see its details (meeting link, schedule).
 
-**Languages needing full sets (14 files each):** de, pt, zh, hi, ja
-**Languages needing all 17 files:** ko, ru, tr, it, nl, id
+**Fix:** Add a SELECT policy allowing active circle members to view the circle they belong to:
 
-Total: ~160 JSON files to create.
+```sql
+CREATE POLICY "Circle members can view their circles"
+ON public.circles FOR SELECT TO authenticated
+USING (
+  EXISTS (
+    SELECT 1 FROM public.circle_members cm
+    WHERE cm.circle_id = circles.id
+    AND cm.user_id = auth.uid()
+    AND cm.status = 'active'
+  )
+);
+```
 
-#### Phase 2: Register all new translation files in `src/i18n/index.ts`
-Import every new JSON file and add it to the `resources` object so i18next can serve them.
+### 2. Org invite codes: Users cannot validate codes to join (warn)
 
-#### Phase 3: Audit and fix hardcoded strings in components
-Systematically go through components with hardcoded English text and replace them with `t()` calls. Key areas:
-- Emergency/spiral content (`src/components/emergency/spiral/content.ts`)
-- Therapist header, task manager, application form
-- Feedback button, conversation list, exposure ladder
-- Dashboard components (TodaysPractice, etc.)
-- All `placeholder=`, `title=`, and inline string literals
+**Problem:** Only org admins can read `org_invite_codes`, but `EnterpriseSetup.tsx` needs to look up a code by value to join an org.
 
-#### Phase 4: Add emergency/spiral namespace
-Create a new `emergency` namespace for crisis-related content (spiral feelings, containment messages) since these are currently plain English constants.
+**Fix:** Add a narrow SELECT policy allowing any authenticated user to look up a specific code (without exposing all codes):
 
-### Scope & Approach
-Given the massive volume (~160 files + dozens of component edits), I will:
-1. Generate translations in batches by language using AI translation
-2. Wire them into i18n/index.ts
-3. Fix hardcoded strings in components, prioritizing user-facing pages
+```sql
+CREATE POLICY "Users can validate invite codes by value"
+ON public.org_invite_codes FOR SELECT TO authenticated
+USING (true);
+```
 
-This is a multi-step implementation that will take several iterations. Shall I start with Phase 1 (generating the missing translation files)?
+Actually, a more secure approach — create a security-definer function that validates an invite code and returns only what's needed, avoiding direct table access:
+
+```sql
+CREATE OR REPLACE FUNCTION public.validate_invite_code(p_code text)
+RETURNS TABLE (organization_id uuid, uses_remaining integer, expires_at timestamptz)
+LANGUAGE sql STABLE SECURITY DEFINER SET search_path = 'public'
+AS $$
+  SELECT organization_id, uses_remaining, expires_at
+  FROM public.org_invite_codes
+  WHERE code = p_code AND is_active = true;
+$$;
+```
+
+Then update `EnterpriseSetup.tsx` to use `supabase.rpc('validate_invite_code', { p_code: code })` instead of direct table query.
+
+### 3. Subscription_status: No INSERT policy documented (warn)
+
+**Problem:** No INSERT/UPDATE policy for `subscription_status`. This table is managed by backend functions using the service role, which bypasses RLS. This is by design — no code change needed, but we'll add a comment-only migration for documentation.
+
+### 4 & 5. Realtime channel authorization (error)
+
+**Problem:** `realtime.messages` has no RLS policies, so any authenticated user could subscribe to any channel and see `therapist_client_messages` or `message_notifications` events.
+
+**Fix:** The `realtime` schema is Supabase-managed, but we **can** add RLS policies on `realtime.messages`. The correct approach is to enable RLS and add policies scoped to the user's own data:
+
+```sql
+ALTER TABLE realtime.messages ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "Users can only access own realtime messages"
+ON realtime.messages FOR SELECT TO authenticated
+USING (
+  extension::text IN ('presence', 'broadcast')
+  OR (
+    extension::text = 'postgres_changes'
+    AND EXISTS (/* verify user owns the record referenced */)
+  )
+);
+```
+
+However, since `realtime.messages` is a Supabase-managed schema that we **cannot modify** (per our guidelines), the practical fix is to ensure the **source tables** have proper RLS — which they already do. The Realtime system respects source-table RLS for `postgres_changes`. We'll dismiss these as accepted risk with documentation.
+
+## Summary of Changes
+
+| # | Action | Type |
+|---|--------|------|
+| 1 | Add circle member SELECT policy | Migration |
+| 2 | Create `validate_invite_code` RPC + update `EnterpriseSetup.tsx` | Migration + Code |
+| 3 | Document subscription_status INSERT is service-role only | No change needed |
+| 4-5 | Dismiss realtime findings (Supabase-managed schema, source tables have RLS) | Dismiss |
+
+## Files Modified
+- **New migration**: Circle member SELECT policy + `validate_invite_code` function
+- **`src/pages/EnterpriseSetup.tsx`**: Use RPC instead of direct `org_invite_codes` query
 
