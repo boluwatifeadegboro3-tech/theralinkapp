@@ -145,29 +145,49 @@ function getTodaysFocus(goals: string[]): string {
   return prompts[dayOfYear % prompts.length];
 }
 
-// ─── Daily motivation prompts ────────────────────────────────────────────────
-const DAILY_MOTIVATIONS = [
-  "Every check-in is evidence that you're choosing yourself.",
-  "Progress in therapy is rarely linear — and that's completely normal.",
-  "Showing up, even on hard days, is the work.",
-  "Awareness is the first step. You're already doing it.",
-  "You don't have to feel ready. You just have to begin.",
-  "Small, consistent steps create lasting change.",
-  "Your emotions are data, not verdicts.",
-  "Reaching out for support is a sign of strength, not weakness.",
-  "Growth happens between sessions too.",
-  "You are more than your hardest days.",
-  "Naming what you feel is a clinical skill. You're practising it.",
-  "Every honest reflection moves you forward.",
-  "Healing is not a straight line — trust the process.",
-  "You're building emotional resilience one day at a time.",
-];
+// ─── Daily motivation prompts (mood-tiered) ─────────────────────────────────
+const MOOD_MOTIVATIONS: Record<string, string[]> = {
+  low: [
+    "It's okay to not be okay. You showed up — that matters.",
+    "Be gentle with yourself. You're doing the best you can.",
+    "You don't have to fix everything today. Just breathe.",
+    "Healing is not linear. Every small step matters.",
+    "You've survived 100% of your worst days. You're stronger than you think.",
+  ],
+  stressed: [
+    "Pause. Breathe. You don't have to solve everything right now.",
+    "Tension is who you think you should be. Relaxation is who you are.",
+    "One thing at a time. That's enough.",
+    "Your body is asking for a moment. Give it one.",
+    "Stress is a signal, not a sentence. Listen to what it's telling you.",
+  ],
+  good: [
+    "Great energy today — channel it into something meaningful.",
+    "Growth happens between sessions too. Keep building.",
+    "This momentum is proof your work is paying off.",
+    "Your consistency is creating real change. Keep going.",
+    "Use this clarity to explore something new today.",
+  ],
+  neutral: [
+    "Every check-in is evidence that you're choosing yourself.",
+    "Progress in therapy is rarely linear — and that's completely normal.",
+    "Showing up, even on hard days, is the work.",
+    "Awareness is the first step. You're already doing it.",
+    "Small, consistent steps create lasting change.",
+    "Your emotions are data, not verdicts.",
+    "Reaching out for support is a sign of strength, not weakness.",
+    "Naming what you feel is a clinical skill. You're practising it.",
+    "Every honest reflection moves you forward.",
+    "You're building emotional resilience one day at a time.",
+  ],
+};
 
-function getDailyMotivation(): string {
+function getDailyMotivation(tier: string = 'neutral'): string {
   const dayOfYear = Math.floor(
     (Date.now() - new Date(new Date().getFullYear(), 0, 0).getTime()) / 86400000
   );
-  return DAILY_MOTIVATIONS[dayOfYear % DAILY_MOTIVATIONS.length];
+  const pool = MOOD_MOTIVATIONS[tier] || MOOD_MOTIVATIONS.neutral;
+  return pool[dayOfYear % pool.length];
 }
 
 // ─── Main ──────────────────────────────────────────────────────────────────
