@@ -351,6 +351,46 @@ export default function Therapist() {
     setInviting(false);
   };
 
+  const handleAddExternal = async (data: { displayName: string; email?: string; phone?: string; notes?: string }) => {
+    if (!canAddClient) {
+      setUpgradeReason('limit_reached');
+      setUpgradeModalOpen(true);
+      return;
+    }
+    setInviting(true);
+    try {
+      const { data: extClient, error: extError } = await supabase
+        .from('external_clients')
+        .insert({
+          therapist_user_id: user!.id,
+          display_name: data.displayName,
+          email: data.email || null,
+          phone: data.phone || null,
+          notes: data.notes || null,
+        })
+        .select('id')
+        .single();
+      if (extError) throw extError;
+
+      const { error: tcError } = await supabase
+        .from('therapist_clients')
+        .insert({
+          therapist_user_id: user!.id,
+          external_client_id: extClient.id,
+          status: 'active',
+          connected_at: new Date().toISOString(),
+        } as any);
+      if (tcError) throw tcError;
+
+      toast({ title: "Client added", description: `${data.displayName} has been added to your client list.` });
+      setInviteOpen(false);
+      fetchData();
+    } catch (err: any) {
+      toast({ title: "Error", description: err.message || "Failed to add external client.", variant: "destructive" });
+    }
+    setInviting(false);
+  };
+
   const handleCreateAssignment = async (data: { clientIds: string[]; type: string; itemId: string; title: string; instructions: string; dueDate: string }) => {
     setAssigning(true);
     try {
