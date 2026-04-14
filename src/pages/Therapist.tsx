@@ -11,7 +11,7 @@ import {
   TherapistLayout,
   TherapistStatsGrid,
   SubscriptionStatusBanner,
-  InviteClientDialog,
+  AddClientDialog,
   CreateAssignmentDialog,
   TherapistOnboardingTour,
   ClientListTable,
