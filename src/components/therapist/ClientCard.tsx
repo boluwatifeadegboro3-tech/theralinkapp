@@ -220,7 +220,7 @@ export const ClientCard = memo(function ClientCard({
                     </>
                   )}
                   {hasHighRisk && (
-222:                     <Badge variant="destructive" className="text-[10px] px-1.5 py-0 shrink-0">{t('clients.riskFlag')}</Badge>
+<Badge variant="destructive" className="text-[10px] px-1.5 py-0 shrink-0">{t('clients.riskFlag')}</Badge>
                   )}
                   {isExternal && (
                     <Badge variant="secondary" className="text-[10px] px-1.5 py-0 shrink-0">External</Badge>
