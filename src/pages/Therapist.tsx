@@ -552,7 +552,7 @@ export default function Therapist() {
               onPrepClientSelect={handleSessionPrepClientSelect}
               onGenerateSessionPrep={handleGenerateSessionPrep}
             />
-            <InviteClientDialog open={inviteOpen} onOpenChange={setInviteOpen} onInvite={handleInviteClient} isInviting={inviting} />
+            <AddClientDialog open={inviteOpen} onOpenChange={setInviteOpen} onInvite={handleInviteClient} onAddExternal={handleAddExternal} isInviting={inviting} />
           </div>
         );
 
