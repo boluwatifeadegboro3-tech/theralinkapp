@@ -49,21 +49,43 @@ Deno.serve(async (req) => {
       });
     }
 
-    // Verify therapist-client relationship
-    const { data: relationship, error: relError } = await supabase
+    // Verify therapist-client relationship (supports both internal and external clients)
+    let relationship: any = null;
+    
+    // Try internal client first
+    const { data: internalRel } = await supabase
       .from('therapist_clients')
-      .select('id, settings')
+      .select('id, settings, client_user_id, external_client_id')
       .eq('therapist_user_id', userId)
       .eq('client_user_id', clientId)
       .eq('status', 'active')
-      .single();
+      .maybeSingle();
 
-    if (relError || !relationship) {
+    if (internalRel) {
+      relationship = internalRel;
+    } else {
+      // Try external client (clientId might be external_client_id)
+      const { data: externalRel } = await supabase
+        .from('therapist_clients')
+        .select('id, settings, client_user_id, external_client_id')
+        .eq('therapist_user_id', userId)
+        .eq('external_client_id', clientId)
+        .eq('status', 'active')
+        .maybeSingle();
+      
+      if (externalRel) {
+        relationship = externalRel;
+      }
+    }
+
+    if (!relationship) {
       return new Response(JSON.stringify({ error: 'Access denied' }), {
         status: 403,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
     }
+
+    const isExternalClient = !!relationship.external_client_id;
 
     // Fetch client data in parallel
     const [
