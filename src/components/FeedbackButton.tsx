@@ -106,6 +106,7 @@ function FeedbackDialog({ open, onOpenChange, type, setType, message, setMessage
 }
 
 export function FeedbackButton() {
+  const { t } = useTranslation('common');
   const { user, open, setOpen, type, setType, message, setMessage, submitting, handleSubmit } = useFeedback();
   if (!user) return null;
 
