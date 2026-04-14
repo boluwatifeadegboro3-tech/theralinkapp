@@ -302,6 +302,9 @@ export default function Dashboard() {
   const displayName = profile?.nickname || null;
 
   const getSubtitle = () => {
+    if (moodTier === 'low') return "It's okay to take things slowly today.";
+    if (moodTier === 'stressed') return "Let's start with something calming.";
+    if (moodTier === 'good') return "Great energy today — let's build on it.";
     if (todayCheckedIn) return "You've checked in today.";
     if (currentStreak >= 7) return 'A week of consistent care. Keep going.';
     if (currentStreak >= 3) return "You're building real momentum.";
