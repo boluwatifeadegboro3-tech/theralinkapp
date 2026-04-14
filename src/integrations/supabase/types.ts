@@ -904,6 +904,36 @@ export type Database = {
         }
         Relationships: []
       }
+      external_clients: {
+        Row: {
+          created_at: string
+          display_name: string
+          email: string | null
+          id: string
+          notes: string | null
+          phone: string | null
+          therapist_user_id: string
+        }
+        Insert: {
+          created_at?: string
+          display_name: string
+          email?: string | null
+          id?: string
+          notes?: string | null
+          phone?: string | null
+          therapist_user_id: string
+        }
+        Update: {
+          created_at?: string
+          display_name?: string
+          email?: string | null
+          id?: string
+          notes?: string | null
+          phone?: string | null
+          therapist_user_id?: string
+        }
+        Relationships: []
+      }
       message_notifications: {
         Row: {
           created_at: string | null
@@ -2604,9 +2634,10 @@ export type Database = {
       }
       therapist_clients: {
         Row: {
-          client_user_id: string
+          client_user_id: string | null
           connected_at: string | null
           created_at: string | null
+          external_client_id: string | null
           id: string
           invited_at: string | null
           settings: Json | null
@@ -2614,9 +2645,10 @@ export type Database = {
           therapist_user_id: string
         }
         Insert: {
-          client_user_id: string
+          client_user_id?: string | null
           connected_at?: string | null
           created_at?: string | null
+          external_client_id?: string | null
           id?: string
           invited_at?: string | null
           settings?: Json | null
@@ -2624,9 +2656,10 @@ export type Database = {
           therapist_user_id: string
         }
         Update: {
-          client_user_id?: string
+          client_user_id?: string | null
           connected_at?: string | null
           created_at?: string | null
+          external_client_id?: string | null
           id?: string
           invited_at?: string | null
           settings?: Json | null
@@ -2653,6 +2686,13 @@ export type Database = {
             columns: ["client_user_id"]
             isOneToOne: false
             referencedRelation: "therapist_profiles_public"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "therapist_clients_external_client_id_fkey"
+            columns: ["external_client_id"]
+            isOneToOne: false
+            referencedRelation: "external_clients"
             referencedColumns: ["id"]
           },
           {
@@ -3795,6 +3835,10 @@ export type Database = {
       }
       cleanup_user_data: {
         Args: { target_user_id: string }
+        Returns: undefined
+      }
+      convert_external_to_internal: {
+        Args: { p_external_client_id: string; p_user_id: string }
         Returns: undefined
       }
       generate_video_room_name: { Args: never; Returns: string }
