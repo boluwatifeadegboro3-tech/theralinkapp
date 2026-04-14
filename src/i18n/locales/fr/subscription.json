@@ -30,7 +30,8 @@
     "perMonth": "/mois",
     "perYear": "/an",
     "subscribe": "S'abonner",
-    "currentPlan": "Plan Actuel"
+    "currentPlan": "Plan Actuel",
+    "earlyBird": "Early bird price"
   },
   "gate": {
     "title": "Fonctionnalité Premium",

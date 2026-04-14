@@ -75,7 +75,9 @@
     "engagementTitle": "Score d'engagement",
     "engagementHigh": "Élevé",
     "engagementMedium": "Moyen",
-    "engagementLow": "Faible"
+    "engagementLow": "Faible",
+    "saveNameError": "Error",
+    "saveNameErrorDesc": "Could not save name."
   },
   "clientDetail": {
     "openWorkspace": "Espace de Travail"
@@ -375,7 +377,11 @@
     "currentPlan": "Plan Actuel",
     "clientLimit": "Limite de Clients",
     "upgrade": "Passer au Niveau Supérieur",
-    "manage": "Gérer l'Abonnement"
+    "manage": "Gérer l'Abonnement",
+    "activatedTitle": "Subscription activated!",
+    "activatedDesc": "Your therapist subscription is now active.",
+    "cancelledTitle": "Subscription cancelled",
+    "cancelledDesc": "You can subscribe anytime from the Subscription tab."
   },
   "scheduling": {
     "proposeTitle": "Proposer des Créneaux de Séance",

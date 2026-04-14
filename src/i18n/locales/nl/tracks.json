@@ -54,7 +54,8 @@
   "pacing": {
     "adaptive": "Adaptieve Pacing",
     "adjustedForYou": "Aangepast op basis van je energieniveau",
-    "currentCapacity": "Huidige Capaciteit"
+    "currentCapacity": "Huidige Capaciteit",
+    "capacity": "Current Capacity"
   },
   "names": {
     "managing-anxiety": "Angst Beheersen",

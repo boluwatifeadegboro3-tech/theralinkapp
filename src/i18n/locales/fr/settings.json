@@ -13,7 +13,8 @@
       "checkIns": "Bilans",
       "modules": "Modules",
       "circles": "Cercles"
-    }
+    },
+    "description": "Manage your account and preferences."
   },
   "goals": {
     "title": "Paramètres des Objectifs",
@@ -67,5 +68,22 @@
     "description": "Actions de compte irréversibles",
     "deleteAccount": "Supprimer le Compte",
     "deleteWarning": "Cette action ne peut pas être annulée. Toutes vos données seront définitivement supprimées."
+  },
+  "subscription": {
+    "title": "Subscription",
+    "description": "Manage your Theralink subscription"
+  },
+  "moreFeatures": {
+    "title": "More Features",
+    "description": "Explore additional support options",
+    "findTherapist": "Find a Therapist",
+    "enterprisePortal": "Enterprise Portal"
+  },
+  "consoleAccess": {
+    "title": "Console Access",
+    "description": "You have professional access on this platform.",
+    "therapistPortal": "Therapist Portal",
+    "moderatorConsole": "Moderator Console",
+    "adminConsole": "Admin Console"
   }
 }

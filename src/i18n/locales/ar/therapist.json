@@ -67,7 +67,17 @@
     "engagementTitle": "درجة التفاعل",
     "engagementHigh": "مرتفع",
     "engagementMedium": "متوسط",
-    "engagementLow": "منخفض"
+    "engagementLow": "منخفض",
+    "searchPlaceholder": "Search clients…",
+    "filterAll": "All",
+    "filterRisk": "Risk",
+    "filterUp": "Trending up",
+    "filterDown": "Trending down",
+    "filterStable": "Stable",
+    "filtered": "Filtered",
+    "noSearchResults": "No clients match your search or filter.",
+    "noClientsHint": "Invite your first client to get started with the therapist portal.",
+    "checkedIn": "Checked in {{time}}"
   },
   "invite": {
     "title": "دعوة عميل",
@@ -77,7 +87,12 @@
     "sent": "تم إرسال الدعوة",
     "pending": "معلق",
     "accepted": "مقبول",
-    "expired": "منتهي"
+    "expired": "منتهي",
+    "cancelled": "Invitation cancelled",
+    "cancelFailed": "Failed to cancel invitation",
+    "cancelInvitation": "Cancel invitation",
+    "invitedOn": "Invited {{date}}",
+    "pendingClient": "Pending Client"
   },
   "assignments": {
     "title": "مهام العميل",
@@ -102,7 +117,14 @@
     "clientsSelected": "{{count}} عميل محدد",
     "assignToCount": "تعيين لـ {{count}} عميل",
     "bulkAssignSuccess": "تم إرسال المهمة إلى {{count}} عميل",
-    "bulkAssignError": "فشل في إرسال بعض المهام"
+    "bulkAssignError": "فشل في إرسال بعض المهام",
+    "createHint": "Create homework assignments for your clients to work on between sessions.",
+    "started": "Started",
+    "filterAll": "All",
+    "filterActive": "Active",
+    "markComplete": "Complete",
+    "for": "For",
+    "noFilterResults": "No {{filter}} assignments."
   },
   "sessionNotes": {
     "title": "ملاحظات الجلسة",
@@ -113,7 +135,49 @@
     "crisis": "تدخل أزمات",
     "content": "الملاحظات",
     "save": "حفظ الملاحظات",
-    "history": "سجل الملاحظات"
+    "history": "سجل الملاحظات",
+    "newTitle": "New Session Notes",
+    "checkIn": "Brief Check-in",
+    "review": "Progress Review",
+    "sessionDate": "Session Date",
+    "pickDate": "Pick a date",
+    "notesPlaceholder": "Document key observations, client's state, topics discussed, interventions used…",
+    "keyThemes": "Key Themes",
+    "actionItems": "Action Items for Client",
+    "actionItemPlaceholder": "Add action item…",
+    "nextFocus": "Next Session Focus",
+    "nextFocusPlaceholder": "What to prioritize in the next session…",
+    "saving": "Saving…",
+    "saved": "Session notes saved!",
+    "saveFailed": "Failed to save session notes",
+    "errorEmpty": "Please add session notes",
+    "historyTitle": "Session Notes History",
+    "noNotes": "No session notes yet. Add your first notes above.",
+    "notesCount": "notes",
+    "more": "more",
+    "deleteNote": "Delete note",
+    "noteDeleted": "Note deleted",
+    "deleteNoteFailed": "Failed to delete note",
+    "deleteConfirmTitle": "Delete Session Note?",
+    "deleteConfirmDesc": "This cannot be undone. The session note will be permanently removed.",
+    "deleteConfirmBtn": "Delete",
+    "deleting": "Deleting…",
+    "themes": {
+      "anxiety": "Anxiety",
+      "depression": "Depression",
+      "stress": "Stress",
+      "relationships": "Relationships",
+      "selfWorth": "Self-worth",
+      "copingSkills": "Coping skills",
+      "progress": "Progress",
+      "setback": "Setback",
+      "insight": "Insight",
+      "goalSetting": "Goal-setting",
+      "boundaryWork": "Boundary work",
+      "mindfulness": "Mindfulness",
+      "sleepIssues": "Sleep issues",
+      "workStress": "Work stress"
+    }
   },
   "sessionPrep": {
     "title": "تحضير الجلسة بالذكاء الاصطناعي",
@@ -163,7 +227,11 @@
     "markReviewed": "تعيين كمراجَع",
     "markReviewedError": "تعذّر التعيين كمراجَع.",
     "triggerCheckIn": "التسجيل المُشغِّل",
-    "completionRate": "معدل الإنجاز"
+    "completionRate": "معدل الإنجاز",
+    "reportExported": "Report exported",
+    "reportExportedDesc": "Monthly progress report downloaded.",
+    "exportFailed": "Export failed",
+    "exportFailedDesc": "Could not generate report."
   },
   "workspace": {
     "title": "مساحة العمل الخاصة",
@@ -189,7 +257,8 @@
     "milestones": {
       "title": "معالم العلاج",
       "placeholder": "تسجيل معلم محقق...",
-      "noMilestones": "لا توجد معالم مسجلة."
+      "noMilestones": "لا توجد معالم مسجلة.",
+      "delete": "Delete milestone"
     },
     "observations": {
       "title": "الملاحظات السريرية",
@@ -207,7 +276,11 @@
       "past": "الجلسات السابقة",
       "markComplete": "تحديد كمكتملة",
       "completeAndNotes": "إكمال وإضافة ملاحظات"
-    }
+    },
+    "pdfExported": "PDF exported",
+    "pdfExportedDesc": "Summary for {{name}} downloaded.",
+    "exportFailed": "Export failed",
+    "exportFailedDesc": "Could not generate PDF."
   },
   "availability": {
     "title": "التوفر الأسبوعي",
@@ -294,5 +367,50 @@
     "pending": "قيد المراجعة",
     "notVerified": "غير موثق",
     "submitCredentials": "تقديم الشهادات"
+  },
+  "clientDetail": {
+    "openWorkspace": "Workspace"
+  },
+  "moderation": {
+    "loading": "Loading moderation assignments…",
+    "noAssignmentsTitle": "No Circle Assignments",
+    "noAssignmentsDesc": "You haven't been assigned to moderate any peer support circles yet. Contact the admin if you're interested in becoming a paid moderator.",
+    "myCircles": "My Circles",
+    "myCirclesDesc": "Peer support circles you're assigned to moderate.",
+    "unknownCircle": "Unknown Circle",
+    "perSession": "session",
+    "joinMeeting": "Join Meeting",
+    "logSession": "Log Session",
+    "sessionHistory": "Session History",
+    "sessionHistoryDesc": "Sessions you've logged and their payment status.",
+    "noSessionsLogged": "No sessions logged yet. Log your first session after moderating a circle.",
+    "circleSession": "Circle Session",
+    "min": "min",
+    "attendees": "attendees",
+    "statusPending": "Pending Review",
+    "statusApproved": "Approved",
+    "statusPaid": "Paid",
+    "statusRejected": "Rejected",
+    "earningsPending": "pending",
+    "earningsApproved": "approved",
+    "earningsPaid": "paid",
+    "totalEarned": "Total Earned",
+    "logDialogTitle": "Log Moderation Session",
+    "logDialogDesc": "Record details of your completed session for {{circle}}.",
+    "sessionDate": "Session Date",
+    "duration": "Duration (minutes)",
+    "minutes": "minutes",
+    "attendeesLabel": "Number of Attendees (optional)",
+    "attendeesPlaceholder": "How many participants?",
+    "sessionNotesLabel": "Session Notes (optional)",
+    "sessionNotesPlaceholder": "Any notes about the session…",
+    "rateForSession": "Rate for this session:",
+    "submitting": "Submitting…",
+    "submitApproval": "Submit for Approval",
+    "sessionLogged": "Session logged",
+    "scheduleNotSet": "Schedule not set",
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "at": "at"
   }
 }

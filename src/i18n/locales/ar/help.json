@@ -9,14 +9,24 @@
     "police": "الشرطة",
     "ambulance": "الإسعاف",
     "fire": "الإطفاء",
-    "crisis": "خط الأزمات"
+    "crisis": "خط الأزمات",
+    "description": "Call your local emergency number for immediate help with life-threatening situations.",
+    "international": "International",
+    "usCanada": "United States & Canada",
+    "uk": "United Kingdom",
+    "australia": "Australia",
+    "worksInEU": "Works in EU, many other countries",
+    "policeFireMedical": "Police, Fire, Medical",
+    "emergencyServices": "Emergency services",
+    "tapToCall": "Tap a number to call. If you're unsure which to use, try 112 (works in many countries)."
   },
   "crisis": {
     "title": "دعم الأزمات",
     "subtitle": "إذا كنت في خطر فوري، اتصل بخدمات الطوارئ",
     "hotlines": "خطوط المساعدة",
     "text": "دعم نصي",
-    "chat": "محادثة عبر الإنترنت"
+    "chat": "محادثة عبر الإنترنت",
+    "emergencyNotice": "If you feel unsafe, are thinking about self-harm, or might hurt someone else, contact your local emergency number immediately. THERALINK cannot provide emergency services."
   },
   "grounding": {
     "title": "تقنيات التأريض",
@@ -26,13 +36,27 @@
     "fiveSenses": "تقنية 5-4-3-2-1",
     "fiveSensesDesc": "لاحظ 5 أشياء تراها، 4 تسمعها، 3 تلمسها، 2 تشمها، 1 تتذوقها",
     "coldWater": "ماء بارد",
-    "coldWaterDesc": "رش ماء بارد على وجهك أو امسك ثلجاً"
+    "coldWaterDesc": "رش ماء بارد على وجهك أو امسك ثلجاً",
+    "tip1": "Breathe slowly: inhale 4 seconds, exhale 6 seconds (repeat 5 times).",
+    "tip2": "Name 5 things you see, 4 you feel, 3 you hear.",
+    "tip3": "Move to a safer, brighter place if possible."
   },
   "resources": {
     "title": "موارد مفيدة",
     "articles": "مقالات",
     "videos": "فيديوهات",
-    "apps": "تطبيقات موصى بها"
+    "apps": "تطبيقات موصى بها",
+    "inCountry": "Resources in {{country}}",
+    "globalResources": "Global Resources",
+    "byCountry": "Resources by Country",
+    "visitWebsite": "Visit Website",
+    "varyByCountry": "Emergency services vary by country.",
+    "noResourcesNotice": "If you are in immediate danger, contact your local emergency number. We don't have specific crisis resources for {{country}} listed yet.",
+    "howToFind": "How to find local help:",
+    "searchTip": "Search \"[your country] crisis hotline\" or \"mental health helpline\"",
+    "hospitalTip": "Contact local hospitals or health services for emergency mental health support",
+    "generalEmergencyTip": "In many countries, general emergency services (like 911, 999, or 112) can help",
+    "findHelpline": "Find a Helpline (findahelpline.com)"
   },
   "calm": {
     "title": "هدوء الآن",

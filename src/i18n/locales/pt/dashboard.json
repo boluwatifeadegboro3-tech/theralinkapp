@@ -39,30 +39,47 @@
     "talkToThera": {
       "title": "Falar com Thera",
       "description": "Às vezes ajuda compartilhar o que você está sentindo com alguém que ouve sem julgamento.",
-      "action": "Iniciar conversa"
+      "action": "Iniciar conversa",
+      "whyHelps": "Expressing emotions reduces their intensity."
     },
     "breathing": {
       "title": "Exercício de Respiração",
       "description": "Seu estresse está elevado. Uma reinicialização de respiração de 60 segundos pode ajudar.",
-      "action": "Tentar Agora"
+      "action": "Tentar Agora",
+      "whyHelps": "Slow breathing activates your parasympathetic nervous system."
     },
     "bodyScan": {
       "title": "Escaneamento Corporal",
       "description": "Quando o humor está baixo, reconectar-se com seu corpo pode ajudar.",
-      "action": "Iniciar Escaneamento"
+      "action": "Iniciar Escaneamento",
+      "whyHelps": "Body awareness interrupts rumination loops."
     },
     "grounding": {
       "title": "Técnica 5-4-3-2-1",
       "description": "Sua mente parece ocupada. Este exercício sensorial interrompe padrões ansiosos.",
-      "action": "Aterrar-se"
+      "action": "Aterrar-se",
+      "whyHelps": "Engaging your senses pulls focus away from worry."
     },
     "thoughtReset": {
       "title": "Reinício de Pensamentos",
       "description": "Quando os pensamentos espiralam, um exercício de respiração estruturado pode ajudar.",
-      "action": "Reiniciar"
+      "action": "Reiniciar",
+      "whyHelps": "Creating space between thoughts reduces overwhelm."
     },
     "exploreTracks": "Explorar Trilhas Guiadas",
-    "continueDashboard": "Continuar para o Painel"
+    "continueDashboard": "Continuar para o Painel",
+    "peerCircle": {
+      "title": "Connect with Others",
+      "description": "You don't have to go through this alone. Join a moderated group with others who understand.",
+      "whyHelps": "Social connection is a powerful buffer against loneliness.",
+      "action": "View Circles"
+    },
+    "guidedTrack": {
+      "title": "Start a Guided Track",
+      "description": "Build lasting skills with structured, expert-designed modules at your own pace.",
+      "whyHelps": "Consistent practice builds emotional resilience over time.",
+      "action": "Browse Tracks"
+    }
   },
   "supportModal": {
     "title": "Notamos que você está passando por um momento difícil",
@@ -231,6 +248,173 @@
   "feedback.thankYou": "Obrigado!",
   "feedback.shareFeedback": "Compartilhe seu feedback",
   "continueTrack": {
-    "info": "Pick up where you left off in your current learning track."
-  }
+    "info": "Pick up where you left off in your current learning track.",
+    "title": "Continue Your Journey",
+    "progress": "{{percent}}% complete",
+    "nextModule": "Next: {{title}}",
+    "button": "Continue"
+  },
+  "featureInfo": {
+    "checkIn": "Take 30 seconds to log how you're feeling. This helps track patterns over time and personalizes your experience.",
+    "thera": "Talk to your AI companion anytime. Thera listens without judgment and offers gentle guidance when you need it.",
+    "tracks": "Structured learning paths designed by mental health experts. Work through topics like anxiety, burnout, or relationships at your own pace.",
+    "circles": "Join moderated group sessions with others facing similar challenges. Share experiences and learn from each other in a safe space.",
+    "assessments": "Evidence-based questionnaires (PHQ-9, GAD-7, WHO-5) to measure depression, anxiety, and well-being over time.",
+    "skillPractice": "Short exercises like breathing techniques and grounding. Practice builds your mental health toolkit.",
+    "trends": "See how your mood and stress change over time. Patterns help you understand what affects your well-being.",
+    "focusAreas": "AI-generated insights about your progress and areas to prioritize based on your goals and check-ins.",
+    "dailyQuote": "Personalized motivational content based on what you're working through.",
+    "favorites": "Quick access to skills, modules, or tools you've marked as favorites.",
+    "upcomingSession": "Your next scheduled peer circle session. Join live for group support.",
+    "weeklyProgress": "A snapshot of your week: mood averages, stress levels, and modules completed compared to last week.",
+    "continueTrack": "Pick up where you left off in your current learning track.",
+    "referral": "Share your referral code with friends. Both of you get free premium days.",
+    "therapistConnection": "Connect with a licensed therapist for professional guidance alongside your self-help journey.",
+    "therapistAssignments": "Tasks and exercises assigned by your therapist for between-session practice.",
+    "therapistChat": "Send secure messages to your connected therapist.",
+    "spiral": "Immediate crisis support tool. Guides you through breathing, thought containment, and grounding in under 7 minutes.",
+    "insights": "AI-generated patterns from your check-ins, identifying trends and suggesting focus areas."
+  },
+  "prompts": {
+    "morning": "How are you feeling as you start your day?",
+    "evening": "How was your day overall?",
+    "default": "How are you feeling right now?",
+    "sunday": "What's one thing you'd like to let go of before the new week?",
+    "monday": "What's one small thing you'd like to accomplish this week?",
+    "tuesday": "What's been on your mind lately?",
+    "wednesday": "What's something that brought you a moment of peace recently?",
+    "thursday": "How are you feeling about the week so far?",
+    "friday": "What's one thing you're looking forward to?",
+    "saturday": "How did you take care of yourself this week?"
+  },
+  "mood": {
+    "veryLow": "Very low",
+    "low": "Low",
+    "neutral": "Neutral",
+    "good": "Good",
+    "great": "Great"
+  },
+  "stress": {
+    "veryCalm": "Very calm",
+    "calm": "Calm",
+    "neutral": "Neutral",
+    "stressed": "Stressed",
+    "veryStressed": "Very stressed"
+  },
+  "feelings": {
+    "anxious": "Anxious",
+    "tired": "Tired",
+    "hopeful": "Hopeful",
+    "overwhelmed": "Overwhelmed",
+    "grateful": "Grateful",
+    "frustrated": "Frustrated",
+    "calm": "Calm",
+    "lonely": "Lonely",
+    "sad": "Sad",
+    "focused": "Focused"
+  },
+  "quickActions": {
+    "title": "What do you need right now?",
+    "anxious": "I'm anxious",
+    "anxiousDesc": "Grounding & calming",
+    "stressed": "I'm stressed",
+    "stressedDesc": "Breathing reset",
+    "sad": "I'm sad",
+    "sadDesc": "Talk to Thera",
+    "spiraling": "I'm spiraling",
+    "spiralingDesc": "Immediate support",
+    "exploreAll": "Explore all features",
+    "dismiss": "I'm okay"
+  },
+  "walkthrough": {
+    "step1Title": "Start with a Check-In",
+    "step1Desc": "Take 30 seconds to log how you're feeling. This helps track patterns and personalizes your experience.",
+    "step2Title": "Get Support Anytime",
+    "step2Desc": "Chat with Thera for immediate guidance, or try a skill from the library when you need a quick reset.",
+    "step3Title": "Go Deeper with Tracks",
+    "step3Desc": "Start a guided track to build lasting skills. Each track has short, expert-designed modules you can do at your own pace.",
+    "next": "Next",
+    "getStarted": "Get Started"
+  },
+  "crisisModal": {
+    "title": "We're Here for You",
+    "description": "We noticed some of what you shared seems really difficult. Your safety matters most.",
+    "recommendation": "We encourage you to reach out to someone who can help right now:",
+    "crisisResources": "Crisis Resources",
+    "close": "I understand"
+  },
+  "aiSupport": {
+    "title": "Chat with Thera",
+    "description": "Get personalized guidance anytime",
+    "button": "Chat Now"
+  },
+  "weeklyProgress": {
+    "title": "Weekly Progress",
+    "checkIns": "Check-ins",
+    "modules": "Modules",
+    "skills": "Skills"
+  },
+  "trends": {
+    "title": "Your Trends",
+    "mood": "Mood",
+    "stress": "Stress",
+    "noData": "Complete check-ins to see your trends"
+  },
+  "tracks": {
+    "title": "Guided Tracks",
+    "viewAll": "View All",
+    "recommended": "Recommended for you"
+  },
+  "circles": {
+    "title": "Peer Circles",
+    "description": "Connect with supportive communities",
+    "viewAll": "View Circles"
+  },
+  "achievements": {
+    "title": "Your Achievements",
+    "viewAll": "View All"
+  },
+  "moodGoal.hitDescription": "Your average was <strong>{{avgMood}}</strong> this week — that's at or above your target of {{goalTarget}}.",
+  "moodGoal.raiseGoal": "Raise it to {{value}}",
+  "moodGoal.progressSubtitle": "And that's okay — every week is different.",
+  "moodGoal.averaged": "You averaged <strong>{{avgMood}}</strong>",
+  "moodGoal.awayFromTarget": ", just <strong>{{gap}}</strong> away from your target of {{goalTarget}}",
+  "moodGoal.checkInsThisWeek": "{{count}} check-in(s) this week",
+  "moodGoal.startBreaths": "Start 3 breaths",
+  "moodGoal.breathOf": "Breath {{current}} of {{total}}",
+  "moodGoal.whatFeltHard": "What felt hard this week?",
+  "moodGoal.optional": "(optional)",
+  "moodGoal.noJudgment": "No judgment — just notice...",
+  "moodGoal.whatHelped": "What's one small thing that helped?",
+  "moodGoal.smallestThing": "Even the smallest thing counts...",
+  "moodGoal.adjustTo": "Adjust to {{value}}",
+  "reflection.description": "Take a moment to reflect on your day. What's on your mind?",
+  "reflection.loading": "Loading...",
+  "reflection.needCheckIn": "You need to complete a check-in before writing a reflection.",
+  "reflection.goToCheckIn": "Go to check-in",
+  "reflection.placeholder": "How are you feeling? What happened today? What are you grateful for?",
+  "reflection.words": "{{count}} words",
+  "reflection.startWriting": "Start writing...",
+  "reflection.saved": "Reflection saved",
+  "reflection.viewAll": "View all",
+  "reflection.saveFailed": "Failed to save reflection",
+  "promo.premiumDescription": "Access guided tracks, peer circles, AI insights & more.",
+  "promo.viewPlans": "View Plans",
+  "promo.theraDescription": "Your AI support companion is ready to listen anytime.",
+  "promo.startChat": "Start Chat",
+  "promo.inviteDescription": "Share Theralink and earn free Premium days together.",
+  "promo.shareLink": "Share Link",
+  "therapistBanner.description": "Manage clients, prepare sessions, and track progress — all in one place.",
+  "weekly.checkIns": "{{count}} check-in(s)",
+  "weekly.highestMood": "highest mood",
+  "feedback.helpImprove": "Help us improve TheraLink",
+  "feedback.bugReport": "🐛 Bug Report",
+  "feedback.featureSuggestion": "💡 Feature Suggestion",
+  "feedback.other": "💬 Other",
+  "feedback.yourMessage": "Your message",
+  "feedback.placeholder": "Tell us what's on your mind...",
+  "feedback.submitting": "Submitting...",
+  "feedback.submitted": "Your feedback has been submitted.",
+  "feedback.error": "Error",
+  "feedback.errorDescription": "Could not submit feedback."
 }

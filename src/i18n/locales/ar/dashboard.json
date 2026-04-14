@@ -10,7 +10,15 @@
     "focusAreas": "رؤى ذكية عن تقدمك ومجالات التركيز بناءً على أهدافك.",
     "dailyQuote": "محتوى تحفيزي مخصص بناءً على ما تعمل عليه.",
     "favorites": "وصول سريع للمهارات والوحدات المفضلة.",
-    "upcomingSession": "جلستك القادمة في دائرة الأقران. انضم للدعم الجماعي."
+    "upcomingSession": "جلستك القادمة في دائرة الأقران. انضم للدعم الجماعي.",
+    "weeklyProgress": "A snapshot of your week: mood averages, stress levels, and modules completed compared to last week.",
+    "continueTrack": "Pick up where you left off in your current learning track.",
+    "referral": "Share your referral code with friends. Both of you get free premium days.",
+    "therapistConnection": "Connect with a licensed therapist for professional guidance alongside your self-help journey.",
+    "therapistAssignments": "Tasks and exercises assigned by your therapist for between-session practice.",
+    "therapistChat": "Send secure messages to your connected therapist.",
+    "spiral": "Immediate crisis support tool. Guides you through breathing, thought containment, and grounding in under 7 minutes.",
+    "insights": "AI-generated patterns from your check-ins, identifying trends and suggesting focus areas."
   },
   "greeting": {
     "morning": "صباح الخير",
@@ -29,7 +37,23 @@
   "checkIn": {
     "title": "التسجيل اليومي",
     "description": "كيف تشعر اليوم؟",
-    "button": "سجل الآن"
+    "button": "سجل الآن",
+    "complete": "Complete Check-in",
+    "saving": "Saving...",
+    "moodQuestion": "How is your mood?",
+    "stressQuestion": "How stressed are you?",
+    "feelingsQuestion": "What feelings are present?",
+    "feelingsOptional": "(optional)",
+    "reflectionPlaceholder": "Take a moment to reflect...",
+    "characters": "{{current}}/{{max}} characters",
+    "privacyNotice": "Please do not include names, addresses, or identifying details.",
+    "alreadyCheckedIn": "You've already checked in today",
+    "alreadyCheckedInDesc": "Great job taking time for yourself! Come back tomorrow for your next check-in.",
+    "nextCheckIn": "Next check-in available in {{time}}",
+    "checkInComplete": "Check-in Complete!",
+    "checkInCompleteDesc": "Great job taking time to reflect today. Consistency builds self-awareness.",
+    "toastComplete": "Check-in complete",
+    "toastCompleteDesc": "Great job taking time to reflect today."
   },
   "continueTrack": {
     "title": "تابع رحلتك",
@@ -237,5 +261,159 @@
   "feedback.helpImprove": "ساعدنا في تحسين TheraLink",
   "feedback.submitFeedback": "إرسال",
   "feedback.thankYou": "شكراً!",
-  "feedback.shareFeedback": "شارك رأيك"
+  "feedback.shareFeedback": "شارك رأيك",
+  "prompts": {
+    "morning": "How are you feeling as you start your day?",
+    "evening": "How was your day overall?",
+    "default": "How are you feeling right now?",
+    "sunday": "What's one thing you'd like to let go of before the new week?",
+    "monday": "What's one small thing you'd like to accomplish this week?",
+    "tuesday": "What's been on your mind lately?",
+    "wednesday": "What's something that brought you a moment of peace recently?",
+    "thursday": "How are you feeling about the week so far?",
+    "friday": "What's one thing you're looking forward to?",
+    "saturday": "How did you take care of yourself this week?"
+  },
+  "mood": {
+    "veryLow": "Very low",
+    "low": "Low",
+    "neutral": "Neutral",
+    "good": "Good",
+    "great": "Great"
+  },
+  "stress": {
+    "veryCalm": "Very calm",
+    "calm": "Calm",
+    "neutral": "Neutral",
+    "stressed": "Stressed",
+    "veryStressed": "Very stressed"
+  },
+  "feelings": {
+    "anxious": "Anxious",
+    "tired": "Tired",
+    "hopeful": "Hopeful",
+    "overwhelmed": "Overwhelmed",
+    "grateful": "Grateful",
+    "frustrated": "Frustrated",
+    "calm": "Calm",
+    "lonely": "Lonely",
+    "sad": "Sad",
+    "focused": "Focused"
+  },
+  "quickActions": {
+    "title": "What do you need right now?",
+    "anxious": "I'm anxious",
+    "anxiousDesc": "Grounding & calming",
+    "stressed": "I'm stressed",
+    "stressedDesc": "Breathing reset",
+    "sad": "I'm sad",
+    "sadDesc": "Talk to Thera",
+    "spiraling": "I'm spiraling",
+    "spiralingDesc": "Immediate support",
+    "exploreAll": "Explore all features",
+    "dismiss": "I'm okay"
+  },
+  "walkthrough": {
+    "step1Title": "Start with a Check-In",
+    "step1Desc": "Take 30 seconds to log how you're feeling. This helps track patterns and personalizes your experience.",
+    "step2Title": "Get Support Anytime",
+    "step2Desc": "Chat with Thera for immediate guidance, or try a skill from the library when you need a quick reset.",
+    "step3Title": "Go Deeper with Tracks",
+    "step3Desc": "Start a guided track to build lasting skills. Each track has short, expert-designed modules you can do at your own pace.",
+    "next": "Next",
+    "getStarted": "Get Started"
+  },
+  "suggestions": {
+    "title": "Based on how you're feeling",
+    "talkToThera": {
+      "title": "Talk to Thera",
+      "description": "Sometimes it helps to share what you're feeling with someone who listens without judgment.",
+      "whyHelps": "Expressing emotions reduces their intensity.",
+      "action": "Start a conversation"
+    },
+    "breathing": {
+      "title": "Quick Breathing Exercise",
+      "description": "Your stress is elevated. A 60-second breathing reset can help activate your calm response.",
+      "whyHelps": "Slow breathing activates your parasympathetic nervous system.",
+      "action": "Try Now"
+    },
+    "bodyScan": {
+      "title": "Gentle Body Scan",
+      "description": "When mood is low, reconnecting with your body can help. This takes less than 2 minutes.",
+      "whyHelps": "Body awareness interrupts rumination loops.",
+      "action": "Start Scan"
+    },
+    "grounding": {
+      "title": "5-4-3-2-1 Grounding",
+      "description": "Your mind seems busy. This sensory exercise interrupts anxious thought patterns.",
+      "whyHelps": "Engaging your senses pulls focus away from worry.",
+      "action": "Ground Yourself"
+    },
+    "thoughtReset": {
+      "title": "Thought Reset",
+      "description": "When thoughts spiral, a structured breathing exercise can help create mental space.",
+      "whyHelps": "Creating space between thoughts reduces overwhelm.",
+      "action": "Reset"
+    },
+    "peerCircle": {
+      "title": "Connect with Others",
+      "description": "You don't have to go through this alone. Join a moderated group with others who understand.",
+      "whyHelps": "Social connection is a powerful buffer against loneliness.",
+      "action": "View Circles"
+    },
+    "guidedTrack": {
+      "title": "Start a Guided Track",
+      "description": "Build lasting skills with structured, expert-designed modules at your own pace.",
+      "whyHelps": "Consistent practice builds emotional resilience over time.",
+      "action": "Browse Tracks"
+    },
+    "exploreTracks": "Explore Guided Tracks",
+    "continueDashboard": "Continue to Dashboard"
+  },
+  "crisisModal": {
+    "title": "We're Here for You",
+    "description": "We noticed some of what you shared seems really difficult. Your safety matters most.",
+    "recommendation": "We encourage you to reach out to someone who can help right now:",
+    "crisisResources": "Crisis Resources",
+    "close": "I understand"
+  },
+  "moodGoal.hitDescription": "Your average was <strong>{{avgMood}}</strong> this week — that's at or above your target of {{goalTarget}}.",
+  "moodGoal.averaged": "You averaged <strong>{{avgMood}}</strong>",
+  "moodGoal.awayFromTarget": ", just <strong>{{gap}}</strong> away from your target of {{goalTarget}}",
+  "moodGoal.checkInsThisWeek": "{{count}} check-in(s) this week",
+  "moodGoal.breathOf": "Breath {{current}} of {{total}}",
+  "moodGoal.whatFeltHard": "What felt hard this week?",
+  "moodGoal.optional": "(optional)",
+  "moodGoal.noJudgment": "No judgment — just notice...",
+  "moodGoal.whatHelped": "What's one small thing that helped?",
+  "moodGoal.smallestThing": "Even the smallest thing counts...",
+  "moodGoal.adjustTo": "Adjust to {{value}}",
+  "reflection.description": "Take a moment to reflect on your day. What's on your mind?",
+  "reflection.loading": "Loading...",
+  "reflection.needCheckIn": "You need to complete a check-in before writing a reflection.",
+  "reflection.goToCheckIn": "Go to check-in",
+  "reflection.placeholder": "How are you feeling? What happened today? What are you grateful for?",
+  "reflection.words": "{{count}} words",
+  "reflection.startWriting": "Start writing...",
+  "reflection.saved": "Reflection saved",
+  "reflection.viewAll": "View all",
+  "reflection.saveFailed": "Failed to save reflection",
+  "promo.premiumDescription": "Access guided tracks, peer circles, AI insights & more.",
+  "promo.viewPlans": "View Plans",
+  "promo.theraDescription": "Your AI support companion is ready to listen anytime.",
+  "promo.startChat": "Start Chat",
+  "promo.inviteDescription": "Share Theralink and earn free Premium days together.",
+  "promo.shareLink": "Share Link",
+  "therapistBanner.description": "Manage clients, prepare sessions, and track progress — all in one place.",
+  "weekly.checkIns": "{{count}} check-in(s)",
+  "weekly.highestMood": "highest mood",
+  "feedback.bugReport": "🐛 Bug Report",
+  "feedback.featureSuggestion": "💡 Feature Suggestion",
+  "feedback.other": "💬 Other",
+  "feedback.yourMessage": "Your message",
+  "feedback.placeholder": "Tell us what's on your mind...",
+  "feedback.submitting": "Submitting...",
+  "feedback.submitted": "Your feedback has been submitted.",
+  "feedback.error": "Error",
+  "feedback.errorDescription": "Could not submit feedback."
 }

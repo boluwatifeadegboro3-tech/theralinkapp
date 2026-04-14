@@ -13,7 +13,8 @@
       "checkIns": "التسجيلات",
       "modules": "الوحدات",
       "circles": "الدوائر"
-    }
+    },
+    "description": "Manage your account and preferences."
   },
   "goals": {
     "title": "إعدادات الأهداف",
@@ -67,5 +68,22 @@
     "description": "إجراءات الحساب التي لا يمكن التراجع عنها",
     "deleteAccount": "حذف الحساب",
     "deleteWarning": "لا يمكن التراجع عن هذا الإجراء. سيتم حذف جميع بياناتك نهائياً."
+  },
+  "subscription": {
+    "title": "Subscription",
+    "description": "Manage your Theralink subscription"
+  },
+  "moreFeatures": {
+    "title": "More Features",
+    "description": "Explore additional support options",
+    "findTherapist": "Find a Therapist",
+    "enterprisePortal": "Enterprise Portal"
+  },
+  "consoleAccess": {
+    "title": "Console Access",
+    "description": "You have professional access on this platform.",
+    "therapistPortal": "Therapist Portal",
+    "moderatorConsole": "Moderator Console",
+    "adminConsole": "Admin Console"
   }
 }
