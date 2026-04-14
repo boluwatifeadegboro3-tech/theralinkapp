@@ -385,7 +385,7 @@ export default function Dashboard() {
             <div className="bg-card rounded-2xl shadow-sm border border-border/40 p-4">
               <div className="flex items-center gap-3">
                 <div className="w-9 h-9 rounded-lg bg-primary/15 flex items-center justify-center shrink-0">
-                  <span className="text-base">💡</span>
+                  <span className="text-base">{moodIcon[moodTier]}</span>
                 </div>
                 <div className="flex-1 min-w-0">
                   <p className="font-semibold text-foreground text-sm leading-tight">
