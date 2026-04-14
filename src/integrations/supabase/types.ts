@@ -3981,6 +3981,14 @@ export type Database = {
         Args: { _circle_id: string; _user_id: string }
         Returns: boolean
       }
+      validate_invite_code: {
+        Args: { p_code: string }
+        Returns: {
+          expires_at: string
+          organization_id: string
+          uses_remaining: number
+        }[]
+      }
     }
     Enums: {
       app_role:
