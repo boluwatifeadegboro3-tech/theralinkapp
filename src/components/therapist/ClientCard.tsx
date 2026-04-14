@@ -254,8 +254,6 @@ export const ClientCard = memo(function ClientCard({
             </div>
 
             <div className="flex items-center gap-1.5 shrink-0 group">
-              {!isExternal && (
-                <>
                   <Button
                     variant="ghost"
                     size="icon"
@@ -279,8 +277,6 @@ export const ClientCard = memo(function ClientCard({
                   >
                     <Video className="h-4 w-4" />
                   </Button>
-                </>
-              )}
               <Button
                 variant="ghost"
                 size="sm"
