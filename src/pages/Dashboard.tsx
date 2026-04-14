@@ -16,7 +16,10 @@ import {
   DashboardHeader,
   WelcomeBackModal,
   FirstVisitWalkthrough,
+  TrendChart,
+  TrendChartSkeleton,
 } from '@/components/dashboard';
+import { MoodSparkline } from '@/components/dashboard/MoodSparkline';
 import { AppTour } from '@/components/onboarding/AppTour';
 import { GettingStartedChecklist } from '@/components/onboarding/GettingStartedChecklist';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
@@ -33,6 +36,7 @@ import { ProgressReportGenerator } from '@/components/reports';
 
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { AllToolsHub } from '@/components/tools/AllToolsHub';
 import {
   BookOpen,
@@ -40,6 +44,7 @@ import {
   Wrench,
   AlertTriangle,
   ChevronRight,
+  ChevronDown,
   MessageCircle,
   Sparkles,
 } from 'lucide-react';
@@ -175,10 +180,12 @@ export default function Dashboard() {
   const [spiralOpen, setSpiralOpen] = useState(false);
   const [toolsOpen, setToolsOpen] = useState(false);
   const [reportOpen, setReportOpen] = useState(false);
+  const [trendOpen, setTrendOpen] = useState(true);
 
   const { data: dashboardData, isLoading: dataLoading } = useDashboardData();
 
   const checkIns = dashboardData?.checkIns || [];
+  const previousWeekCheckIns = dashboardData?.previousWeekCheckIns || [];
   const hasRiskFlag = dashboardData?.hasRiskFlag || false;
   const todayCheckedIn = useMemo(() => calculateTodayCheckedIn(checkIns), [checkIns]);
   const lastCheckInDaysAgo = useMemo(
@@ -200,24 +207,40 @@ export default function Dashboard() {
     [profile?.onboarding_goals]
   );
 
+  // Latest check-in mood/stress for mood-aware logic
+  const latestCheckIn = checkIns.length > 0 ? checkIns[checkIns.length - 1] : null;
+  const lastMood = latestCheckIn?.mood_int ?? null;
+  const lastStress = latestCheckIn?.stress_int ?? null;
+
   // Check if user has used a tool today
   const hasUsedToolToday = useMemo(() => {
     const lastToolDate = localStorage.getItem('last_tool_date');
     return lastToolDate === new Date().toDateString();
   }, []);
 
-  // Smart next step
+  // Mood-aware next step
   const getNextStep = () => {
     if (!todayCheckedIn) {
       return { label: "Complete today's check-in", sub: 'Takes 2 minutes', to: '/check-in', action: null };
     }
+    if (lastMood !== null && lastMood <= 4 || lastStress !== null && lastStress >= 7) {
+      return { label: 'Try a 2-minute reset', sub: 'Breathing exercise · calming', to: '/emergency-calm', action: null };
+    }
     if (!hasUsedToolToday) {
       return { label: 'Thought challenge exercise', sub: 'Recommended · 3 min', to: null, action: () => setToolsOpen(true) };
+    }
+    if (lastMood !== null && lastMood >= 7) {
+      return { label: 'Explore a new skill', sub: 'Build on your momentum', to: '/tools', action: null };
     }
     return { label: 'Open your journal', sub: 'Reflect on today', to: '/journal', action: null };
   };
 
   const nextStep = getNextStep();
+
+  // Determine if "regulate" tile should be emphasized
+  const emphasizeRegulate = todayCheckedIn && (
+    (lastMood !== null && lastMood <= 4) || (lastStress !== null && lastStress >= 7)
+  );
 
   // Thera streak milestones
   const firedStreakRef = useRef(0);
@@ -303,6 +326,11 @@ export default function Dashboard() {
                   )}
                 </p>
               )}
+
+              {/* Mood sparkline + weekly count */}
+              <div className="mt-2">
+                <MoodSparkline checkIns={checkIns} />
+              </div>
             </div>
 
             {/* Today's focus */}
@@ -318,7 +346,7 @@ export default function Dashboard() {
               </p>
             </div>
 
-            {/* Recommended next step — always visible */}
+            {/* Recommended next step — mood-aware */}
             <div className="bg-card rounded-2xl shadow-sm border border-border/40 p-4">
               <div className="flex items-center gap-3">
                 <div className="w-9 h-9 rounded-lg bg-primary/15 flex items-center justify-center shrink-0">
@@ -356,10 +384,8 @@ export default function Dashboard() {
 
         <div className="container max-w-lg md:ml-0 md:mr-auto px-5 md:pl-12">
 
-          {/* ── LAYER 2: DAILY MOTIVATION + CHAT WITH THERA ──────────────── */}
+          {/* ── LAYER 2: DAILY MOTIVATION ────────────────────────────────── */}
           <section className="mt-5 mb-6 flex flex-col gap-3" aria-label="Your daily support">
-
-            {/* Daily motivation card */}
             <div className="bg-primary/12 border border-primary/25 rounded-2xl px-4 py-4">
               <div className="flex items-center gap-1.5 mb-1.5">
                 <p className="text-[10px] font-semibold text-primary uppercase tracking-widest">
@@ -371,9 +397,35 @@ export default function Dashboard() {
                 "{dailyMotivation}"
               </p>
             </div>
-
-
           </section>
+
+          {/* ── LAYER 2.5: THERAPIST ASSIGNMENTS (moved up) ──────────────── */}
+          {user && (
+            <PageErrorBoundary>
+              <div className="mb-6">
+                <TherapistAssignmentsCard userId={user.id} />
+              </div>
+            </PageErrorBoundary>
+          )}
+
+          {/* ── LAYER 2.75: 7-DAY TREND CHART (collapsible) ──────────────── */}
+          {checkIns.length > 0 && (
+            <Collapsible open={trendOpen} onOpenChange={setTrendOpen} className="mb-6">
+              <CollapsibleTrigger className="flex items-center justify-between w-full group">
+                <h2 className="text-sm font-bold text-primary uppercase tracking-wide">
+                  7-day trend
+                </h2>
+                <ChevronDown className={`h-4 w-4 text-muted-foreground transition-transform ${trendOpen ? 'rotate-180' : ''}`} />
+              </CollapsibleTrigger>
+              <CollapsibleContent className="pt-3">
+                {dataLoading ? (
+                  <TrendChartSkeleton />
+                ) : (
+                  <TrendChart checkIns={checkIns} previousWeekCheckIns={previousWeekCheckIns} />
+                )}
+              </CollapsibleContent>
+            </Collapsible>
+          )}
 
           {/* ── LAYER 3: BETWEEN-SESSION SUPPORT ─────────────────────────── */}
           <section className="mb-8" aria-label="Between-session support">
@@ -386,12 +438,15 @@ export default function Dashboard() {
 
             <div className="grid grid-cols-2 gap-3">
               {SUPPORT_TILES.map((tile) => {
-                const tileClass = `group bg-card rounded-xl border border-border/40 p-4 flex flex-col gap-2 hover:border-primary/40 hover:bg-primary/5 transition-colors text-left ${
+                const isEmphasized = emphasizeRegulate && tile.id === 'regulate';
+                const tileClass = `group bg-card rounded-xl border p-4 flex flex-col gap-2 hover:border-primary/40 hover:bg-primary/5 transition-colors text-left ${
                   tile.id === 'journal' ? 'col-span-2' : ''
-                }`;
+                } ${isEmphasized ? 'border-primary/50 bg-primary/8 ring-1 ring-primary/20' : 'border-border/40'}`;
                 const inner = (
                   <>
-                    <div className="w-9 h-9 rounded-lg bg-primary/15 flex items-center justify-center text-primary group-hover:bg-primary/25 transition-colors">
+                    <div className={`w-9 h-9 rounded-lg flex items-center justify-center transition-colors ${
+                      isEmphasized ? 'bg-primary/25 text-primary' : 'bg-primary/15 text-primary group-hover:bg-primary/25'
+                    }`}>
                       {tile.icon}
                     </div>
                     <div>
@@ -423,14 +478,6 @@ export default function Dashboard() {
           <div className="mb-4">
             <MyTherapistCard />
           </div>
-
-          {user && (
-            <PageErrorBoundary>
-              <div className="mb-6">
-                <TherapistAssignmentsCard userId={user.id} />
-              </div>
-            </PageErrorBoundary>
-          )}
 
         </div>
 
