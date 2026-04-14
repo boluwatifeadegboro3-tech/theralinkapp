@@ -95,11 +95,13 @@ export function SubscriptionProvider({ children }: { children: ReactNode }) {
       }
 
       const { data } = await supabase
-        .from('organization_licenses')
-        .select('expires_at')
-        .eq('organization_id', profile.organization_id)
-        .gt('expires_at', new Date().toISOString())
+        .rpc('get_org_license_safe', { p_org_id: profile.organization_id })
         .maybeSingle();
+
+      // Check if license is still valid
+      const validLicense = data && data.expires_at && new Date(data.expires_at) > new Date()
+        ? data
+        : null;
 
       const orgMember = !!data;
       setIsOrgMember(orgMember);
