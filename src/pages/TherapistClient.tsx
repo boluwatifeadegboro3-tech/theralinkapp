@@ -31,6 +31,7 @@ interface ClientProfile {
   support_goals?: string[] | null;
   coping_patterns?: string[] | null;
   country?: string | null;
+  is_external?: boolean;
 }
 
 interface CheckIn {
