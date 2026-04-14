@@ -1,49 +1,60 @@
 
 
-# Dashboard Improvements — All Four Enhancements
+# Mood-Responsive Dashboard Content
 
-## What changes
+## What's already in place
+- `getNextStep()` branches on mood/stress (lines 222-236)
+- `emphasizeRegulate` highlights the regulation tile when mood is low (lines 241-243)
 
-### 1. Weekly mood sparkline + check-in count in the hero
-Add a compact sparkline (last 7 days mood dots connected by a line) and a "X/7 check-ins this week" counter directly below the streak line in the hero section. Uses existing `checkIns` data — no new queries needed. Renders as a tiny inline SVG (120×28px) with the week's mood values.
+## What to add
 
-### 2. Move therapist assignments above between-session support
-Currently Layer 4 (bottom). Move `TherapistAssignmentsCard` into a new section between the daily motivation (Layer 2) and between-session support (Layer 3). Only renders when assignments exist. Add a subtle "Homework from your therapist" label.
+### 1. Mood-aware hero gradient
+Shift the hero background tone based on latest check-in:
+- **Low mood (≤4) or high stress (≥7)**: Softer, calming gradient (blue-tinted)
+- **Good mood (≥7, stress ≤3)**: Warm, growth-oriented gradient (green-tinted)
+- **Default/no check-in**: Current neutral gradient
 
-### 3. Mood-responsive dashboard content
-Use the latest check-in's `mood_int` and `stress_int` to adjust what's shown:
-- **Low mood (≤4) or high stress (≥7)**: Show a calming CTA ("Try a 2-minute reset") in the hero instead of the generic next step, and visually emphasize the "Regulate emotions" tile.
-- **Good mood (≥7, stress ≤3)**: Show a growth-oriented next step ("Explore a new skill" or "Write a reflection").
-- Already partially implemented in `TodayFocusCard.tsx` logic — reuse that pattern inline.
+### 2. Mood-aware greeting subtitle
+Replace the generic subtitle with mood-responsive text:
+- Low mood: "It's okay to take things slowly today."
+- High stress: "Let's start with something calming."
+- Good mood: "Great energy today — let's build on it."
+- Neutral: Keep existing streak-based subtitles
 
-### 4. Add the 7-day trend chart back
-Insert the existing `TrendChart` component as a new section between assignments and between-session support. It's already built and imported — just not rendered. Wrap in a collapsible section (default expanded) to keep the page scannable.
+### 3. Mood-aware daily motivation filtering
+Filter the motivation quotes by mood tier:
+- Low mood → compassionate, gentle quotes
+- Good mood → growth-oriented, momentum quotes
+- Default → general quotes (current behavior)
+
+### 4. Mood-aware support tile reordering
+Dynamically reorder support tiles based on state:
+- **Low mood/high stress**: "Regulate emotions" first, "Crisis support" second
+- **Good mood**: "Journal" first, "Therapeutic Tools" second
+- **Default**: Current order
+
+### 5. Mood-aware focus prompt icon
+Change the next-step card icon based on mood tier:
+- Low mood: 🫂 (comfort)
+- High stress: 🌊 (calm)
+- Good mood: 🌱 (growth)
+- Default: 💡 (current)
 
 ## Technical details
 
-**File modified:** `src/pages/Dashboard.tsx`
+**File modified:** `src/pages/Dashboard.tsx` only
 
-### Sparkline component
-Create `src/components/dashboard/MoodSparkline.tsx` — a small inline SVG component that takes the last 7 check-ins and draws connected dots. No external chart library needed for this size.
+All changes use the existing `lastMood` and `lastStress` variables (lines 212-213). No new queries or components needed.
 
-### Layout order (top to bottom)
-1. Hero (greeting, streak, sparkline + count, focus prompt, mood-aware next step)
-2. Daily motivation
-3. Therapist assignments (if any — moved up)
-4. 7-day trend chart (collapsible)
-5. Between-session support tiles
-
-### Mood-aware next step logic
-Replace the current `getNextStep()` with mood-aware branching:
-```
-if (!todayCheckedIn) → check-in CTA
-if (lastMood ≤ 4 || lastStress ≥ 7) → emergency calm / breathing
-if (!hasUsedToolToday) → thought challenge
-if (lastMood ≥ 7) → journal / explore skills
-default → journal
+### Mood tier helper
+```typescript
+type MoodTier = 'low' | 'stressed' | 'good' | 'neutral';
+const moodTier: MoodTier = 
+  (lastMood !== null && lastMood <= 4) ? 'low' :
+  (lastStress !== null && lastStress >= 7) ? 'stressed' :
+  (lastMood !== null && lastMood >= 7 && (lastStress === null || lastStress <= 3)) ? 'good' :
+  'neutral';
 ```
 
-### Files
-- **New:** `src/components/dashboard/MoodSparkline.tsx`
-- **Modified:** `src/pages/Dashboard.tsx` — reorder sections, add sparkline, mood-aware logic, trend chart
+This single variable drives all five changes above — clean, centralized logic.
 
