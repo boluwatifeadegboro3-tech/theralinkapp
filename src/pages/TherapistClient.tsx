@@ -632,90 +632,108 @@ export default function TherapistClient() {
           </Card>
         )}
 
-        {/* Quick Stats */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-          <Card>
+        {/* Quick Stats — only for internal clients */}
+        {!client.is_external && (
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+            <Card>
+              <CardContent className="p-4">
+                <div className="flex items-center gap-3">
+                  <div className={`w-10 h-10 rounded-full flex items-center justify-center ${
+                    moodTrend === 'up' ? 'bg-success/10' :
+                    moodTrend === 'down' ? 'bg-destructive/10' : 'bg-muted'
+                  }`}>
+                    {moodTrend === 'up' && <TrendingUp className="h-5 w-5 text-success" />}
+                    {moodTrend === 'down' && <TrendingDown className="h-5 w-5 text-destructive" />}
+                    {moodTrend === 'stable' && <Minus className="h-5 w-5 text-muted-foreground" />}
+                  </div>
+                  <div>
+                    <p className="text-2xl font-bold">
+                      {checkIns.length > 0 ? (checkIns[checkIns.length - 1].mood_int).toFixed(0) : '-'}
+                    </p>
+                    <p className="text-xs text-muted-foreground">Latest Mood</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+            
+            <Card>
+              <CardContent className="p-4">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+                    <Calendar className="h-5 w-5 text-primary" />
+                  </div>
+                  <div>
+                    <p className="text-2xl font-bold">{checkIns.length}</p>
+                    <p className="text-xs text-muted-foreground">Check-ins (30d)</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+            
+            <Card>
+              <CardContent className="p-4">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center">
+                    <BookOpen className="h-5 w-5 text-accent-foreground" />
+                  </div>
+                  <div>
+                    <p className="text-2xl font-bold">{completions.length}</p>
+                    <p className="text-xs text-muted-foreground">Modules Done</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+            
+            <Card>
+              <CardContent className="p-4">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-full bg-warning/10 flex items-center justify-center">
+                    <FileText className="h-5 w-5 text-warning" />
+                  </div>
+                  <div>
+                    <p className="text-2xl font-bold">
+                      {assignments.filter(a => a.status !== 'completed').length}
+                    </p>
+                    <p className="text-xs text-muted-foreground">Pending Tasks</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        )}
+
+        {/* External client info banner */}
+        {client.is_external && (
+          <Card className="mb-8 border-primary/20 bg-primary/5">
             <CardContent className="p-4">
-              <div className="flex items-center gap-3">
-                <div className={`w-10 h-10 rounded-full flex items-center justify-center ${
-                  moodTrend === 'up' ? 'bg-success/10' :
-                  moodTrend === 'down' ? 'bg-destructive/10' : 'bg-muted'
-                }`}>
-                  {moodTrend === 'up' && <TrendingUp className="h-5 w-5 text-success" />}
-                  {moodTrend === 'down' && <TrendingDown className="h-5 w-5 text-destructive" />}
-                  {moodTrend === 'stable' && <Minus className="h-5 w-5 text-muted-foreground" />}
-                </div>
-                <div>
-                  <p className="text-2xl font-bold">
-                    {checkIns.length > 0 ? (checkIns[checkIns.length - 1].mood_int).toFixed(0) : '-'}
-                  </p>
-                  <p className="text-xs text-muted-foreground">Latest Mood</p>
-                </div>
-              </div>
+              <p className="text-sm text-muted-foreground">
+                This is an external client not registered on TheraLink. Session notes, assignments, and scheduling are fully available. 
+                Check-in data, mood tracking, and in-app messaging require a TheraLink account.
+              </p>
             </CardContent>
           </Card>
-          
-          <Card>
-            <CardContent className="p-4">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
-                  <Calendar className="h-5 w-5 text-primary" />
-                </div>
-                <div>
-                  <p className="text-2xl font-bold">{checkIns.length}</p>
-                  <p className="text-xs text-muted-foreground">Check-ins (30d)</p>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-          
-          <Card>
-            <CardContent className="p-4">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center">
-                  <BookOpen className="h-5 w-5 text-accent-foreground" />
-                </div>
-                <div>
-                  <p className="text-2xl font-bold">{completions.length}</p>
-                  <p className="text-xs text-muted-foreground">Modules Done</p>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-          
-          <Card>
-            <CardContent className="p-4">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-warning/10 flex items-center justify-center">
-                  <FileText className="h-5 w-5 text-warning" />
-                </div>
-                <div>
-                  <p className="text-2xl font-bold">
-                    {assignments.filter(a => a.status !== 'completed').length}
-                  </p>
-                  <p className="text-xs text-muted-foreground">Pending Tasks</p>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
+        )}
 
         {/* Main Content Tabs */}
-        <Tabs defaultValue="overview" className="space-y-6">
+        <Tabs defaultValue={client.is_external ? 'notes' : 'overview'} className="space-y-6">
           <TabsList className="flex-wrap">
-            <TabsTrigger value="overview">Overview</TabsTrigger>
-            <TabsTrigger value="assessments" className="flex items-center gap-1">
-              <Brain className="h-3.5 w-3.5" />
-              Assessments
-            </TabsTrigger>
-            <TabsTrigger value="communication" className="flex items-center gap-1">
-              <MessageCircle className="h-3.5 w-3.5" />
-              Chat
-            </TabsTrigger>
-            <TabsTrigger value="checkins">Check-ins</TabsTrigger>
+            {!client.is_external && <TabsTrigger value="overview">Overview</TabsTrigger>}
+            {!client.is_external && (
+              <TabsTrigger value="assessments" className="flex items-center gap-1">
+                <Brain className="h-3.5 w-3.5" />
+                Assessments
+              </TabsTrigger>
+            )}
+            {!client.is_external && (
+              <TabsTrigger value="communication" className="flex items-center gap-1">
+                <MessageCircle className="h-3.5 w-3.5" />
+                Chat
+              </TabsTrigger>
+            )}
+            {!client.is_external && <TabsTrigger value="checkins">Check-ins</TabsTrigger>}
             <TabsTrigger value="assignments">Assignments</TabsTrigger>
             <TabsTrigger value="notes">Session Notes</TabsTrigger>
-            <TabsTrigger value="progress">Progress</TabsTrigger>
+            {!client.is_external && <TabsTrigger value="progress">Progress</TabsTrigger>}
           </TabsList>
 
           {/* Overview Tab */}
