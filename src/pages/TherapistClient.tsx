@@ -325,14 +325,34 @@ export default function TherapistClient() {
     
     setLoading(true);
 
-    // Verify therapist-client relationship
-    const { data: relationship } = await supabase
+    // Verify therapist-client relationship — check both client_user_id and external_client_id
+    let relationship = null;
+    let isExternal = false;
+
+    const { data: internalRel } = await supabase
       .from('therapist_clients')
       .select('*')
       .eq('therapist_user_id', user!.id)
       .eq('client_user_id', clientId)
       .eq('status', 'active')
       .single();
+
+    if (internalRel) {
+      relationship = internalRel;
+    } else {
+      // Try external client
+      const { data: externalRel } = await supabase
+        .from('therapist_clients')
+        .select('*')
+        .eq('therapist_user_id', user!.id)
+        .eq('external_client_id', clientId)
+        .eq('status', 'active')
+        .single();
+      if (externalRel) {
+        relationship = externalRel;
+        isExternal = true;
+      }
+    }
 
     if (!relationship) {
       toast({
@@ -347,7 +367,7 @@ export default function TherapistClient() {
     // Store therapist_client_id for chat/video
     setTherapistClientId(relationship.id);
 
-    // Fetch client profile using secure RPC function (excludes email for privacy)
+    // Fetch client profile using secure RPC function
     const { data: profileData, error: profileError } = await supabase
       .rpc('get_client_profile_for_therapist', {
         p_therapist_id: user!.id,
@@ -355,9 +375,15 @@ export default function TherapistClient() {
       });
 
     if (profileData && profileData.length > 0) {
-      setClient(profileData[0]);
+      setClient({ ...profileData[0], is_external: isExternal });
     } else if (profileError) {
       console.error('Error fetching client profile:', profileError);
+    }
+
+    // External clients don't have platform data — skip clinical fetches
+    if (isExternal) {
+      setLoading(false);
+      return;
     }
 
     // Fetch check-ins (last 30 days)
@@ -392,7 +418,6 @@ export default function TherapistClient() {
       .eq('user_id', clientId);
 
     if (progressData) {
-      // Enrich with track names
       const enriched: TrackProgress[] = [];
       for (const p of progressData) {
         const { data: trackData } = await supabase
@@ -414,7 +439,6 @@ export default function TherapistClient() {
       .limit(20);
 
     if (completionsData) {
-      // Enrich with module titles
       const enriched: ModuleCompletion[] = [];
       for (const c of completionsData) {
         const { data: moduleData } = await supabase
