@@ -46,7 +46,7 @@ export function TherapistConsoleBanner() {
 
       <button
         onClick={handleDismiss}
-        aria-label="Dismiss therapist console banner"
+        aria-label={t('aria.dismissBanner')}
         className="shrink-0 rounded-md p-1 text-muted-foreground hover:bg-accent hover:text-accent-foreground transition-colors"
       >
         <X className="h-4 w-4" />

@@ -123,7 +123,7 @@ export function DashboardHeader({ userRole, hasOrganization, onSignOut }: Dashbo
           )}
 
           <MessageNotificationBell />
-          <Link to="/profile" aria-label="Settings" className="hidden md:flex">
+          <Link to="/profile" aria-label={t('aria.settings')} className="hidden md:flex">
             <button className="flex items-center justify-center h-8 w-8 rounded-md hover:bg-accent text-muted-foreground hover:text-foreground transition-colors">
               <Settings className="h-4 w-4" />
             </button>

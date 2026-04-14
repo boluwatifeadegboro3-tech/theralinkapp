@@ -54,7 +54,7 @@ export function DashboardInsightsRow({
   }
 
   return (
-    <div className="grid md:grid-cols-3 gap-4 mb-6" aria-label="Dashboard insights">
+    <div className="grid md:grid-cols-3 gap-4 mb-6" aria-label={t('aria.dashboardInsights')}>
       <WeeklyProgressSummary 
         checkIns={checkIns}
         previousWeekCheckIns={previousWeekCheckIns}
