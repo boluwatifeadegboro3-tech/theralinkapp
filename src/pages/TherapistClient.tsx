@@ -589,6 +589,9 @@ export default function TherapistClient() {
               <span className="font-semibold text-foreground">
                 {client.nickname || 'Client'}
               </span>
+              {client.is_external && (
+                <Badge variant="secondary" className="text-xs">External</Badge>
+              )}
             </div>
           </div>
           <Button onClick={handleGenerateSessionPrep} disabled={prepLoading}>
