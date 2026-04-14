@@ -29,13 +29,13 @@ export function DashboardHeader({ userRole, hasOrganization, onSignOut }: Dashbo
         <Link
           to="/dashboard"
           className="flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-md"
-          aria-label="Theralink home"
+          aria-label={t('aria.theralinkHome')}
         >
           <TheralinkLogo size="lg" />
           <span className="text-sm font-bold text-primary tracking-widest" aria-hidden="true">THERALINK</span>
         </Link>
 
-        <div className="flex items-center gap-1" role="group" aria-label="User actions">
+        <div className="flex items-center gap-1" role="group" aria-label={t('aria.userActions')}>
           {/* Resources Dropdown */}
           <DropdownMenu>
             <DropdownMenuTrigger className="flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors focus:outline-none px-2.5 py-1.5 rounded-md hover:bg-accent">
