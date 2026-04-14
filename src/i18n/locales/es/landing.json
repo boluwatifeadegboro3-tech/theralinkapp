@@ -4,7 +4,8 @@
     "headline": "Recupera Tu Vida",
     "subheadline": "Herramientas basadas en evidencia para superar la ansiedad, depresión y agotamiento.",
     "cta": "Comienza Gratis",
-    "loginCta": "Tengo una Cuenta"
+    "loginCta": "Tengo una Cuenta",
+    "trustLine": "Built with therapist feedback."
   },
   "problem": {
     "title": "No Estás Roto",
@@ -16,8 +17,14 @@
       "burnout": "Agotado pero sin poder descansar",
       "relationships": "Dificultad para conectar con otros",
       "selfWorth": "Nunca sentirse suficiente",
-      "overthinking": "Mente acelerada con '¿y si...?'"
-    }
+      "overthinking": "Mente acelerada con '¿y si...?'",
+      "regulation": "Clients struggle with emotional regulation",
+      "insights": "Important insights are forgotten between sessions",
+      "homework": "Homework isn't always followed through",
+      "context": "Sessions start without context",
+      "visibility": "Therapists lack visibility between appointments"
+    },
+    "closing": "Theralink helps bridge this gap."
   },
   "triedMethods": {
     "title": "Ya Has Intentado...",
@@ -60,6 +67,18 @@
       "circles": {
         "title": "Apoyo Entre Pares",
         "description": "Conecta con otros que entienden"
+      },
+      "invite": {
+        "title": "Invite clients",
+        "description": "Therapists choose suitable clients who may benefit from between-session support."
+      },
+      "engage": {
+        "title": "Clients engage between sessions",
+        "description": "Clients use emotional regulation tools and guided reflections."
+      },
+      "prepare": {
+        "title": "Prepare more effectively",
+        "description": "Therapists review simple insights before sessions."
       }
     }
   },
@@ -83,7 +102,8 @@
       "Seguimiento de progreso para ver tu crecimiento",
       "Apoyo comunitario de personas en viajes similares",
       "Herramientas para momentos de crisis cuando más las necesitas"
-    ]
+    ],
+    "subtitle": "Theralink helps therapists:"
   },
   "whoItsFor": {
     "title": "¿Para Quién Es Esto?",
@@ -116,6 +136,43 @@
   "finalCta": {
     "title": "¿Listo Para Empezar?",
     "subtitle": "Da el primer paso hoy.",
-    "button": "Comienza Tu Viaje"
+    "button": "Comienza Tu Viaje",
+    "secondary": "Explore therapist tools",
+    "trustLine": "For therapists supporting real change."
+  },
+  "solution": {
+    "title": "Designed to support real therapeutic work",
+    "blocks": {
+      "emotional": {
+        "title": "Emotional regulation support",
+        "description": "Clients access structured tools to help them manage difficult moments between sessions."
+      },
+      "insights": {
+        "title": "Therapist insight tools",
+        "description": "Therapists can see engagement patterns and reflections to better understand progress."
+      },
+      "sessions": {
+        "title": "Better prepared sessions",
+        "description": "Clients arrive more aware and engaged, allowing deeper therapeutic work."
+      }
+    }
+  },
+  "trust": {
+    "title": "Designed with clinical responsibility in mind",
+    "items": [
+      "Clients control what they share",
+      "No therapy session recordings",
+      "Not a replacement for therapy",
+      "Privacy-focused design",
+      "GDPR aware development"
+    ]
+  },
+  "socialProof": {
+    "title": "Early therapist feedback"
+  },
+  "founder": {
+    "title": "Why I built Theralink",
+    "text": "I built Theralink after seeing how much therapeutic work happens outside the therapy room. My goal is simple: help therapists support clients between sessions without increasing workload.",
+    "attribution": "Sam Tife, Founder"
   }
 }

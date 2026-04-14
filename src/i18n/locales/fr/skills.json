@@ -13,7 +13,8 @@
     "practice": "Pratiquer",
     "duration": "{{minutes}} min",
     "practiced": "Pratiquée {{count}} fois",
-    "lastPracticed": "Dernière pratique {{date}}"
+    "lastPracticed": "Dernière pratique {{date}}",
+    "confidence": "Confidence: {{level}}/5"
   },
   "practice": {
     "start": "Commencer la Pratique",
@@ -23,7 +24,18 @@
     "skip": "Passer",
     "instructions": "Instructions",
     "listenAloud": "Écouter à Voix Haute",
-    "stopAudio": "Arrêter l'Audio"
+    "stopAudio": "Arrêter l'Audio",
+    "beginPractice": "I'm Ready — Begin Practice",
+    "quickReference": "Step-by-Step Guide (follow along)",
+    "donePracticing": "I'm Done — Finish Practice",
+    "niceWork": "Great job completing your practice!",
+    "practicedFor": "You spent {{time}} on this skill — every moment counts toward building resilience.",
+    "confidenceQuestion": "On a scale of 1 to 5, how confident do you feel about using this skill on your own next time?",
+    "reflectionsQuestion": "Take a moment to reflect — what did you notice during this practice?",
+    "reflectionsPlaceholder": "For example: How did your body feel? Did any thoughts come up? Was anything surprising or challenging?",
+    "logPractice": "Save and Log This Practice",
+    "introHint": "Read through the instructions below, then tap begin when you're ready. There's no rush — go at your own pace.",
+    "timerHint": "The timer is just for tracking — take as long as you need. Pause anytime."
   },
   "confidence": {
     "title": "Quel est votre niveau de confiance ?",
@@ -35,7 +47,9 @@
   "streak": {
     "title": "Série de Pratique",
     "days": "{{count}} jours",
-    "keepGoing": "Continuez comme ça !"
+    "keepGoing": "Continuez comme ça !",
+    "day": "day streak",
+    "startStreak": "Practice a skill today to start your streak!"
   },
   "categories": {
     "breathing": "Respiration",
@@ -44,11 +58,25 @@
     "relaxation": "Relaxation",
     "cognitive": "Cognitif",
     "emotional": "Régulation Émotionnelle",
-    "all": "Toutes les Catégories"
+    "all": "Toutes les Catégories",
+    "behavioral": "Behavioral",
+    "social": "Social",
+    "description": "Filter skills by category to find what works best for your current needs"
   },
   "daily": {
     "title": "Compétence Suggérée du Jour",
     "basedOn": "Basé sur vos check-ins récents",
     "tryThis": "Essayez Ceci"
+  },
+  "description": "Your personal toolkit of {{count}} therapeutic skills. Each skill is a practical exercise you can use anytime to manage stress, regulate emotions, and build resilience. Tap any skill to learn more and start practicing.",
+  "search": {
+    "placeholder": "Search by skill name, category, or what you need help with...",
+    "noResults": "We couldn't find any skills matching your search. Try a different keyword or browse by category above.",
+    "clearSearch": "Clear search"
+  },
+  "difficulty": {
+    "beginner": "Beginner",
+    "intermediate": "Intermediate",
+    "advanced": "Advanced"
   }
 }

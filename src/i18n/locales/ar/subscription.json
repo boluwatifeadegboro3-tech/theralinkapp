@@ -2,7 +2,8 @@
   "plans": {
     "free": "مجاني",
     "premium": "مميز",
-    "professional": "احترافي"
+    "professional": "احترافي",
+    "premiumAnnual": "Premium Annual"
   },
   "features": {
     "basicCheckins": "تسجيلات أساسية",
@@ -11,7 +12,20 @@
     "allCircles": "جميع الدوائر",
     "prioritySupport": "دعم أولوي",
     "advancedInsights": "رؤى ذكاء اصطناعي متقدمة",
-    "noAds": "بدون إعلانات"
+    "noAds": "بدون إعلانات",
+    "basicGrounding": "Core grounding & breathing tools",
+    "breathPacing": "Breath pacing exercises",
+    "readOnlyContent": "Mental health resource library",
+    "limitedSpiral": "1 Spiral Interruption per day",
+    "limitedCalmNow": "2 Calm-Now sessions per day",
+    "unlimitedAI": "Unlimited Thera — your AI companion remembers you",
+    "fullSpiral": "Instant Spiral Interruption — anytime, unlimited",
+    "unlimitedCalmNow": "Calm-Now on demand — no daily limits",
+    "personalizedRegulation": "Personalised regulation — tailored to what works for you",
+    "contextAware": "Context-aware responses that learn from you",
+    "nightMode": "Night-time support — always there when it's hardest",
+    "humanCoaching": "1-on-1 human coaching access",
+    "fourMonthsFree": "4 months free — best value"
   },
   "trial": {
     "title": "فترة تجريبية مميزة",
@@ -29,7 +43,8 @@
     "perMonth": "/شهر",
     "perYear": "/سنة",
     "subscribe": "اشترك",
-    "currentPlan": "الخطة الحالية"
+    "currentPlan": "الخطة الحالية",
+    "earlyBird": "Early bird price"
   },
   "gate": {
     "title": "ميزة مميزة",
@@ -41,7 +56,10 @@
     "title": "تم الوصول لحد الاستخدام",
     "aiMessages": "استخدمت جميع رسائل الذكاء الاصطناعي اليوم",
     "tracks": "افتح المزيد من المسارات مع المميز",
-    "circles": "انضم لمزيد من الدوائر مع المميز"
+    "circles": "انضم لمزيد من الدوائر مع المميز",
+    "spiral": "You've reached your daily Spiral Interruption limit",
+    "calmNow": "You've reached your daily Calm-Now limit",
+    "upgradePrompt": "Upgrade for unlimited access"
   },
   "manage": {
     "title": "إدارة الاشتراك",

@@ -9,14 +9,24 @@
     "police": "Policía",
     "ambulance": "Ambulancia",
     "fire": "Bomberos",
-    "crisis": "Línea de Crisis"
+    "crisis": "Línea de Crisis",
+    "description": "Call your local emergency number for immediate help with life-threatening situations.",
+    "international": "International",
+    "usCanada": "United States & Canada",
+    "uk": "United Kingdom",
+    "australia": "Australia",
+    "worksInEU": "Works in EU, many other countries",
+    "policeFireMedical": "Police, Fire, Medical",
+    "emergencyServices": "Emergency services",
+    "tapToCall": "Tap a number to call. If you're unsure which to use, try 112 (works in many countries)."
   },
   "crisis": {
     "title": "Apoyo en Crisis",
     "subtitle": "Si estás en peligro inmediato, llama a servicios de emergencia",
     "hotlines": "Líneas de Ayuda",
     "text": "Soporte por Texto",
-    "chat": "Chat en Línea"
+    "chat": "Chat en Línea",
+    "emergencyNotice": "If you feel unsafe, are thinking about self-harm, or might hurt someone else, contact your local emergency number immediately. THERALINK cannot provide emergency services."
   },
   "grounding": {
     "title": "Técnicas de Conexión a Tierra",
@@ -26,13 +36,27 @@
     "fiveSenses": "Técnica 5-4-3-2-1",
     "fiveSensesDesc": "Nota 5 cosas que ves, 4 que oyes, 3 que sientes, 2 que hueles, 1 que saboreas",
     "coldWater": "Agua Fría",
-    "coldWaterDesc": "Salpica agua fría en tu cara o sostén hielo"
+    "coldWaterDesc": "Salpica agua fría en tu cara o sostén hielo",
+    "tip1": "Breathe slowly: inhale 4 seconds, exhale 6 seconds (repeat 5 times).",
+    "tip2": "Name 5 things you see, 4 you feel, 3 you hear.",
+    "tip3": "Move to a safer, brighter place if possible."
   },
   "resources": {
     "title": "Recursos Útiles",
     "articles": "Artículos",
     "videos": "Videos",
-    "apps": "Aplicaciones Recomendadas"
+    "apps": "Aplicaciones Recomendadas",
+    "inCountry": "Resources in {{country}}",
+    "globalResources": "Global Resources",
+    "byCountry": "Resources by Country",
+    "visitWebsite": "Visit Website",
+    "varyByCountry": "Emergency services vary by country.",
+    "noResourcesNotice": "If you are in immediate danger, contact your local emergency number. We don't have specific crisis resources for {{country}} listed yet.",
+    "howToFind": "How to find local help:",
+    "searchTip": "Search \"[your country] crisis hotline\" or \"mental health helpline\"",
+    "hospitalTip": "Contact local hospitals or health services for emergency mental health support",
+    "generalEmergencyTip": "In many countries, general emergency services (like 911, 999, or 112) can help",
+    "findHelpline": "Find a Helpline (findahelpline.com)"
   },
   "calm": {
     "title": "Calma Ahora",

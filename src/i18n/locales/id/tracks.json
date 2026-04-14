@@ -54,7 +54,8 @@
   "pacing": {
     "adaptive": "Penyesuaian Tempo Adaptif",
     "adjustedForYou": "Disesuaikan berdasarkan tingkat energi Anda",
-    "currentCapacity": "Kapasitas Saat Ini"
+    "currentCapacity": "Kapasitas Saat Ini",
+    "capacity": "Current Capacity"
   },
   "names": {
     "managing-anxiety": "Mengelola Kecemasan",

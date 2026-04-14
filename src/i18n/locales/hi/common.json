@@ -12,7 +12,21 @@
     "signup": "साइन अप",
     "back": "वापस",
     "growth": "मेरी प्रगति",
-    "progress": "प्रगति"
+    "progress": "प्रगति",
+    "findTherapist": "Find a Therapist",
+    "therapistPortal": "Therapist Portal",
+    "moderation": "Moderation",
+    "admin": "Admin",
+    "enterprise": "Enterprise",
+    "checkIn": "Check-in",
+    "clients": "Clients",
+    "org": "Org",
+    "moderate": "Moderate",
+    "crisis": "Crisis",
+    "resources": "Resources",
+    "console": "Console",
+    "applyTherapist": "Apply to be a Therapist",
+    "reflections": "Reflections"
   },
   "actions": {
     "save": "सहेजें",
@@ -22,11 +36,15 @@
     "next": "अगला",
     "submit": "जमा करें",
     "close": "बंद करें",
-    "loading": "लोड हो रहा है..."
+    "loading": "लोड हो रहा है...",
+    "edit": "Edit",
+    "delete": "Delete",
+    "tryAgain": "Try Again"
   },
   "errors": {
     "generic": "कुछ गलत हो गया",
-    "networkError": "नेटवर्क त्रुटि। अपना कनेक्शन जांचें।"
+    "networkError": "नेटवर्क त्रुटि। अपना कनेक्शन जांचें।",
+    "unauthorized": "You are not authorized to perform this action."
   },
   "disclaimer": {
     "title": "महत्वपूर्ण सूचना",
@@ -202,5 +220,42 @@
       "placeholder": "Optional — share anything that would help us personalise your experience.",
       "therapistPlaceholder": "Optional — tell us about your practice, client base, or goals."
     }
+  },
+  "myTherapist": {
+    "title": "My Therapist",
+    "connected": "Connected",
+    "invitePending": "Invite Pending",
+    "connectionRequest": "Therapist Connection Request",
+    "wantsToConnect": "{{name}} wants to connect with you",
+    "aTherapist": "A therapist",
+    "accept": "Accept",
+    "decline": "Decline",
+    "acceptInvite": "Accept Invite",
+    "connectionAccepted": "Therapist connection accepted!",
+    "inviteDeclined": "Invitation declined",
+    "inviteReceived": "Therapist invite received",
+    "inviteDesc": "{{name}} has invited you to connect. Accept to start your therapy journey.",
+    "viewDashboard": "View Therapist Dashboard",
+    "messageBtn": "Message Therapist",
+    "exercises": "My Exercises",
+    "sessions": "Sessions",
+    "noExercises": "No exercises assigned yet",
+    "noSessions": "No video sessions scheduled",
+    "backToDashboard": "Back to Dashboard",
+    "noConnection": "No Therapist Connected",
+    "noConnectionDesc": "You don't have an active therapist connection. Accept an invite from your dashboard.",
+    "defaultName": "Your Therapist",
+    "connectedSince": "Connected since {{date}}",
+    "dueDate": "Due {{date}}",
+    "statusCompleted": "Completed",
+    "statusInProgress": "In Progress",
+    "statusPending": "Pending"
+  },
+  "time": {
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "daysAgo": "{{count}} days ago",
+    "weeksAgo": "{{count}} weeks ago",
+    "monthsAgo": "{{count}} months ago"
   }
 }

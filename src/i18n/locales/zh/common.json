@@ -24,7 +24,9 @@
     "resources": "资源",
     "console": "控制台",
     "growth": "我的进步",
-    "progress": "进展"
+    "progress": "进展",
+    "applyTherapist": "Apply to be a Therapist",
+    "reflections": "Reflections"
   },
   "actions": {
     "save": "保存",
@@ -225,5 +227,35 @@
       "placeholder": "Optional — share anything that would help us personalise your experience.",
       "therapistPlaceholder": "Optional — tell us about your practice, client base, or goals."
     }
+  },
+  "myTherapist": {
+    "title": "My Therapist",
+    "connected": "Connected",
+    "invitePending": "Invite Pending",
+    "connectionRequest": "Therapist Connection Request",
+    "wantsToConnect": "{{name}} wants to connect with you",
+    "aTherapist": "A therapist",
+    "accept": "Accept",
+    "decline": "Decline",
+    "acceptInvite": "Accept Invite",
+    "connectionAccepted": "Therapist connection accepted!",
+    "inviteDeclined": "Invitation declined",
+    "inviteReceived": "Therapist invite received",
+    "inviteDesc": "{{name}} has invited you to connect. Accept to start your therapy journey.",
+    "viewDashboard": "View Therapist Dashboard",
+    "messageBtn": "Message Therapist",
+    "exercises": "My Exercises",
+    "sessions": "Sessions",
+    "noExercises": "No exercises assigned yet",
+    "noSessions": "No video sessions scheduled",
+    "backToDashboard": "Back to Dashboard",
+    "noConnection": "No Therapist Connected",
+    "noConnectionDesc": "You don't have an active therapist connection. Accept an invite from your dashboard.",
+    "defaultName": "Your Therapist",
+    "connectedSince": "Connected since {{date}}",
+    "dueDate": "Due {{date}}",
+    "statusCompleted": "Completed",
+    "statusInProgress": "In Progress",
+    "statusPending": "Pending"
   }
 }

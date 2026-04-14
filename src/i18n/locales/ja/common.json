@@ -12,7 +12,21 @@
     "signup": "サインアップ",
     "back": "戻る",
     "growth": "マイ進捗",
-    "progress": "進捗"
+    "progress": "進捗",
+    "findTherapist": "Find a Therapist",
+    "therapistPortal": "Therapist Portal",
+    "moderation": "Moderation",
+    "admin": "Admin",
+    "enterprise": "Enterprise",
+    "checkIn": "Check-in",
+    "clients": "Clients",
+    "org": "Org",
+    "moderate": "Moderate",
+    "crisis": "Crisis",
+    "resources": "Resources",
+    "console": "Console",
+    "applyTherapist": "Apply to be a Therapist",
+    "reflections": "Reflections"
   },
   "actions": {
     "save": "保存",
@@ -22,11 +36,15 @@
     "next": "次へ",
     "submit": "送信",
     "close": "閉じる",
-    "loading": "読み込み中..."
+    "loading": "読み込み中...",
+    "edit": "Edit",
+    "delete": "Delete",
+    "tryAgain": "Try Again"
   },
   "errors": {
     "generic": "問題が発生しました",
-    "networkError": "ネットワークエラー。接続を確認してください。"
+    "networkError": "ネットワークエラー。接続を確認してください。",
+    "unauthorized": "You are not authorized to perform this action."
   },
   "disclaimer": {
     "title": "重要なお知らせ",
@@ -202,5 +220,42 @@
       "placeholder": "Optional — share anything that would help us personalise your experience.",
       "therapistPlaceholder": "Optional — tell us about your practice, client base, or goals."
     }
+  },
+  "myTherapist": {
+    "title": "My Therapist",
+    "connected": "Connected",
+    "invitePending": "Invite Pending",
+    "connectionRequest": "Therapist Connection Request",
+    "wantsToConnect": "{{name}} wants to connect with you",
+    "aTherapist": "A therapist",
+    "accept": "Accept",
+    "decline": "Decline",
+    "acceptInvite": "Accept Invite",
+    "connectionAccepted": "Therapist connection accepted!",
+    "inviteDeclined": "Invitation declined",
+    "inviteReceived": "Therapist invite received",
+    "inviteDesc": "{{name}} has invited you to connect. Accept to start your therapy journey.",
+    "viewDashboard": "View Therapist Dashboard",
+    "messageBtn": "Message Therapist",
+    "exercises": "My Exercises",
+    "sessions": "Sessions",
+    "noExercises": "No exercises assigned yet",
+    "noSessions": "No video sessions scheduled",
+    "backToDashboard": "Back to Dashboard",
+    "noConnection": "No Therapist Connected",
+    "noConnectionDesc": "You don't have an active therapist connection. Accept an invite from your dashboard.",
+    "defaultName": "Your Therapist",
+    "connectedSince": "Connected since {{date}}",
+    "dueDate": "Due {{date}}",
+    "statusCompleted": "Completed",
+    "statusInProgress": "In Progress",
+    "statusPending": "Pending"
+  },
+  "time": {
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "daysAgo": "{{count}} days ago",
+    "weeksAgo": "{{count}} weeks ago",
+    "monthsAgo": "{{count}} months ago"
   }
 }

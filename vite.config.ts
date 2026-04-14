@@ -128,6 +128,6 @@ export default defineConfig(({ mode }) => ({
       },
     },
     // Reduce chunk size warnings threshold
-    chunkSizeWarningLimit: 600,
+    chunkSizeWarningLimit: 700,
   },
 }));
