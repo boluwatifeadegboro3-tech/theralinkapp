@@ -142,7 +142,7 @@ export function RotatingPromoBanner({ isPremium }: RotatingPromoBannerProps) {
                 <button
                   onClick={() => dismissBanner(banner.id)}
                   className="p-1 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors"
-                  aria-label="Dismiss"
+                  aria-label={t('aria.dismiss', { ns: 'common' })}
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>

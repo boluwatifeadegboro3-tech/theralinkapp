@@ -84,7 +84,7 @@ export const MobileBottomNav = forwardRef<HTMLElement>(function MobileBottomNav(
       className={`fixed bottom-0 left-0 right-0 z-50 bg-card/95 backdrop-blur-sm border-t border-border transition-transform duration-300 ${
         isVisible ? 'translate-y-0' : 'translate-y-full'
       }`}
-      aria-label="Main navigation"
+      aria-label={t('aria.mainNavigation')}
       role="navigation"
     >
       <div className="flex items-center justify-around py-3" role="menubar">

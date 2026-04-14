@@ -106,6 +106,7 @@ function FeedbackDialog({ open, onOpenChange, type, setType, message, setMessage
 }
 
 export function FeedbackButton() {
+  const { t } = useTranslation('common');
   const { user, open, setOpen, type, setType, message, setMessage, submitting, handleSubmit } = useFeedback();
   if (!user) return null;
 
@@ -114,7 +115,7 @@ export function FeedbackButton() {
       <button
         onClick={() => setOpen(true)}
         className="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-40 h-10 w-10 rounded-full bg-primary text-primary-foreground shadow-lg flex items-center justify-center hover:opacity-90 transition-opacity"
-        aria-label="Send feedback"
+        aria-label={t('aria.sendFeedback')}
       >
         <MessageSquarePlus className="h-5 w-5" />
       </button>
