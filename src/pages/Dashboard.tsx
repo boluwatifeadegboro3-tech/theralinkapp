@@ -333,7 +333,7 @@ export default function Dashboard() {
 
         {/* ── LAYER 1: HERO ARCH ──────────────────────────────────────────── */}
         <div
-          className="relative w-full bg-gradient-to-br from-primary/25 via-primary/15 to-accent/20 pt-8 pb-6 px-5 md:pl-12 mb-0 text-left"
+          className={`relative w-full bg-gradient-to-br ${heroGradient[moodTier]} pt-8 pb-6 px-5 md:pl-12 mb-0 text-left`}
           style={{ borderRadius: '0 0 50% 50% / 0 0 40% 40%' }}
         >
           <div className="w-full max-w-lg md:mx-0">
