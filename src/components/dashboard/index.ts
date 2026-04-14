@@ -42,3 +42,4 @@ export { MoodGoalReflection } from './MoodGoalReflection';
 export { WeeklyChallengeCard } from './WeeklyChallengeCard';
 export { WeeklySummaryCard } from './WeeklySummaryCard';
 export { TherapistConsoleBanner } from './TherapistConsoleBanner';
+export { MoodSparkline } from './MoodSparkline';
