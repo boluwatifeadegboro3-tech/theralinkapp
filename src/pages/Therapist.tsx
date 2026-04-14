@@ -193,17 +193,17 @@ export default function Therapist() {
           const [checkInsResult, flagsResult, assignmentsResult] = await Promise.all([
             supabase.rpc('get_client_checkins_for_therapist', {
               p_therapist_id: user.id,
-              p_client_id: client.client_user_id,
+              p_client_id: lookupId,
               p_limit: 7
             }),
             supabase.rpc('get_client_risk_flags_for_therapist', {
               p_therapist_id: user.id,
-              p_client_id: client.client_user_id
+              p_client_id: lookupId
             }),
             supabase
               .from('therapist_assignments')
               .select('id, status')
-              .eq('client_id', client.client_user_id)
+              .eq('client_id', lookupId)
               .eq('therapist_id', user.id),
           ]);
 
@@ -243,6 +243,9 @@ export default function Therapist() {
 
           return {
             ...client,
+            client_user_id: lookupId,
+            external_client_id: client.external_client_id,
+            is_external: isExternal,
             profile: clientProfile,
             lastCheckIn,
             moodTrend,
