@@ -1,58 +1,49 @@
 
 
-# External Clients — Session Prep & Check-in Compatibility
+# Dashboard Improvements — All Four Enhancements
 
-## Problem
+## What changes
 
-External clients have no `client_user_id` (it's null). The frontend passes this null value everywhere — to the session prep edge function, snapshot strip, overview tab, and client selector — causing 403 errors and broken UI.
+### 1. Weekly mood sparkline + check-in count in the hero
+Add a compact sparkline (last 7 days mood dots connected by a line) and a "X/7 check-ins this week" counter directly below the streak line in the hero section. Uses existing `checkIns` data — no new queries needed. Renders as a tiny inline SVG (120×28px) with the week's mood values.
 
-External clients also have no check-in data, mood tracking, or risk flags since they don't use TheraLink. The UI needs graceful empty states for these features.
+### 2. Move therapist assignments above between-session support
+Currently Layer 4 (bottom). Move `TherapistAssignmentsCard` into a new section between the daily motivation (Layer 2) and between-session support (Layer 3). Only renders when assignments exist. Add a subtle "Homework from your therapist" label.
 
-## Changes
+### 3. Mood-responsive dashboard content
+Use the latest check-in's `mood_int` and `stress_int` to adjust what's shown:
+- **Low mood (≤4) or high stress (≥7)**: Show a calming CTA ("Try a 2-minute reset") in the hero instead of the generic next step, and visually emphasize the "Regulate emotions" tile.
+- **Good mood (≥7, stress ≤3)**: Show a growth-oriented next step ("Explore a new skill" or "Write a reflection").
+- Already partially implemented in `TodayFocusCard.tsx` logic — reuse that pattern inline.
 
-### 1. Use a unified client identifier
+### 4. Add the 7-day trend chart back
+Insert the existing `TrendChart` component as a new section between assignments and between-session support. It's already built and imported — just not rendered. Wrap in a collapsible section (default expanded) to keep the page scannable.
 
-Throughout the therapist components, use a computed `effectiveClientId` that returns `client_user_id` for internal clients and `external_client_id` for external clients. This ensures the correct ID is passed to the edge function and all queries.
+## Technical details
 
-**Files:** `SessionPrepTab.tsx`, `ClientDetailPanel.tsx`, `ClientDetailOverview.tsx`
+**File modified:** `src/pages/Dashboard.tsx`
 
-### 2. Update SessionPrepTab client selector
+### Sparkline component
+Create `src/components/dashboard/MoodSparkline.tsx` — a small inline SVG component that takes the last 7 check-ins and draws connected dots. No external chart library needed for this size.
 
-The `<Select>` dropdown uses `client.client_user_id` as the value — this is null for external clients. Change to use `client.client_user_id || client.external_client_id` as the key/value.
+### Layout order (top to bottom)
+1. Hero (greeting, streak, sparkline + count, focus prompt, mood-aware next step)
+2. Daily motivation
+3. Therapist assignments (if any — moved up)
+4. 7-day trend chart (collapsible)
+5. Between-session support tiles
 
-**File:** `SessionPrepTab.tsx` (lines 189, 131)
+### Mood-aware next step logic
+Replace the current `getNextStep()` with mood-aware branching:
+```
+if (!todayCheckedIn) → check-in CTA
+if (lastMood ≤ 4 || lastStress ≥ 7) → emergency calm / breathing
+if (!hasUsedToolToday) → thought challenge
+if (lastMood ≥ 7) → journal / explore skills
+default → journal
+```
 
-### 3. Add external client empty states in ClientDetailOverview
-
-For external clients (`client.is_external`), skip the RPC calls for check-ins and risk flags (they'll always fail/return empty). Show a clean informational message: "This client is not on TheraLink — check-in data and mood tracking are not available."
-
-**File:** `ClientDetailOverview.tsx`
-
-### 4. Guard SessionSnapshotStrip for external clients
-
-Skip rendering the snapshot strip when the client is external (no check-in data exists to display).
-
-**Files:** `SessionPrepTab.tsx`, `ClientDetailPanel.tsx`
-
-### 5. Guard SessionNotesEditor/History for external clients
-
-Session notes use `client.client_user_id` as `clientId`. For external clients, pass the `external_client_id` or `therapistClientId` instead so notes can still be written.
-
-**File:** `ClientDetailPanel.tsx`
-
-## Summary
-
-| Component | Internal Client | External Client |
-|-----------|----------------|-----------------|
-| Session Prep AI | ✅ Works (uses `client_user_id`) | ✅ Fix: pass `external_client_id` |
-| Snapshot Strip | ✅ Shows mood/stress | ⬜ Hidden (no data) |
-| Overview check-ins | ✅ Shows history | ⬜ Empty state message |
-| Session Notes | ✅ Works | ✅ Fix: use correct ID |
-| Assignments | ✅ Works | ✅ Works (via `therapist_client_id`) |
-
-## Files Modified
-- `src/components/therapist/SessionPrepTab.tsx` — unified client ID in selector and snapshot guard
-- `src/components/therapist/ClientDetailPanel.tsx` — pass correct IDs, guard snapshot
-- `src/components/therapist/ClientDetailOverview.tsx` — external client empty states
-- `src/components/therapist/types.ts` — no changes needed (already has `external_client_id`, `is_external`)
+### Files
+- **New:** `src/components/dashboard/MoodSparkline.tsx`
+- **Modified:** `src/pages/Dashboard.tsx` — reorder sections, add sparkline, mood-aware logic, trend chart
 
