@@ -103,7 +103,7 @@ export function SubscriptionProvider({ children }: { children: ReactNode }) {
         ? data
         : null;
 
-      const orgMember = !!data;
+      const orgMember = !!validLicense;
       setIsOrgMember(orgMember);
 
       // If org membership is confirmed, force a subscription re-check so isPremium is updated immediately
