@@ -264,7 +264,7 @@ export default function Dashboard() {
     return SUPPORT_TILES;
   }, [moodTier]);
 
-  // Check if user has used a tool today
+  const dailyMotivation = useMemo(() => getDailyMotivation(moodTier), [moodTier]);
   const hasUsedToolToday = useMemo(() => {
     const lastToolDate = localStorage.getItem('last_tool_date');
     return lastToolDate === new Date().toDateString();
