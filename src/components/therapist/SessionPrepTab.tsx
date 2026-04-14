@@ -128,7 +128,8 @@ export function SessionPrepTab({
 
   const parsedSections = sessionPrep ? parseSessionPrep(sessionPrep) : [];
 
-  const selectedClient = activeClients.find(c => c.client_user_id === selectedClientId);
+  const selectedClient = activeClients.find(c => (c.client_user_id || c.external_client_id) === selectedClientId);
+  const isExternalClient = selectedClient?.is_external;
   const clientName = selectedClient?.profile.nickname || 'Client';
 
   const handleCopy = useCallback(async () => {
@@ -172,7 +173,7 @@ export function SessionPrepTab({
       <CardContent>
           <div className="space-y-4">
             {/* Session Snapshot Strip */}
-            {selectedClientId && (
+            {selectedClientId && !isExternalClient && (
               <div className="space-y-1.5">
                 <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Session Snapshot — Last 7 Days</p>
                 <SessionSnapshotStrip clientId={selectedClientId} />
@@ -185,11 +186,15 @@ export function SessionPrepTab({
                 <SelectValue placeholder={t('sessionPrep.selectClient')} />
               </SelectTrigger>
               <SelectContent>
-                {activeClients.map((client) => (
-                  <SelectItem key={client.client_user_id} value={client.client_user_id}>
-                    {client.profile.nickname || 'Client'}
-                  </SelectItem>
-                ))}
+                {activeClients.map((client) => {
+                  const cid = client.client_user_id || client.external_client_id || client.id;
+                  return (
+                    <SelectItem key={cid} value={cid}>
+                      {client.profile.nickname || 'Client'}
+                      {client.is_external && ' (External)'}
+                    </SelectItem>
+                  );
+                })}
               </SelectContent>
             </Select>
             <Button

@@ -54,42 +54,60 @@ export function ClientDetailOverview({ client }: ClientDetailOverviewProps) {
   const [loading, setLoading] = useState(true);
   const [markingFlagId, setMarkingFlagId] = useState<string | null>(null);
 
+  const effectiveClientId = client.client_user_id || client.external_client_id || client.id;
+  const isExternal = client.is_external;
+
   useEffect(() => {
     if (!user) return;
     setLoading(true);
 
     const fetchAll = async () => {
+      // For external clients, skip check-ins and risk flags (they have no platform data)
+      const checkInsPromise = isExternal
+        ? Promise.resolve({ data: [] })
+        : supabase.rpc('get_client_checkins_for_therapist', {
+            p_therapist_id: user.id,
+            p_client_id: effectiveClientId,
+            p_limit: 14,
+          });
+
+      const assignmentsPromise = supabase
+        .from('therapist_assignments' as any)
+        .select('id, title, status, due_date, assignment_type')
+        .eq('therapist_id', user.id)
+        .eq('client_id', effectiveClientId)
+        .neq('status', 'completed')
+        .order('created_at', { ascending: false })
+        .limit(5);
+
+      const allAssignmentsPromise = supabase
+        .from('therapist_assignments' as any)
+        .select('id, status')
+        .eq('therapist_id', user.id)
+        .eq('client_id', effectiveClientId);
+
+      const sessionsPromise = (supabase as any)
+        .from('therapist_client_video_sessions')
+        .select('id, scheduled_at, status')
+        .eq('therapist_client_id', client.therapistClientId)
+        .eq('status', 'scheduled')
+        .gte('scheduled_at', new Date().toISOString())
+        .order('scheduled_at', { ascending: true })
+        .limit(1);
+
+      const flagsPromise = isExternal
+        ? Promise.resolve({ data: [] })
+        : supabase.rpc('get_client_risk_flags_for_therapist', {
+            p_therapist_id: user.id,
+            p_client_id: effectiveClientId,
+          });
+
       const [checkInsRes, assignmentsRes, allAssignmentsRes, sessionsRes, flagsRes] = await Promise.all([
-        supabase.rpc('get_client_checkins_for_therapist', {
-          p_therapist_id: user.id,
-          p_client_id: client.client_user_id,
-          p_limit: 14,
-        }),
-        supabase
-          .from('therapist_assignments' as any)
-          .select('id, title, status, due_date, assignment_type')
-          .eq('therapist_id', user.id)
-          .eq('client_id', client.client_user_id)
-          .neq('status', 'completed')
-          .order('created_at', { ascending: false })
-          .limit(5),
-        supabase
-          .from('therapist_assignments' as any)
-          .select('id, status')
-          .eq('therapist_id', user.id)
-          .eq('client_id', client.client_user_id),
-        (supabase as any)
-          .from('therapist_client_video_sessions')
-          .select('id, scheduled_at, status')
-          .eq('therapist_client_id', client.therapistClientId)
-          .eq('status', 'scheduled')
-          .gte('scheduled_at', new Date().toISOString())
-          .order('scheduled_at', { ascending: true })
-          .limit(1),
-        supabase.rpc('get_client_risk_flags_for_therapist', {
-          p_therapist_id: user.id,
-          p_client_id: client.client_user_id,
-        }),
+        checkInsPromise,
+        assignmentsPromise,
+        allAssignmentsPromise,
+        sessionsPromise,
+        flagsPromise,
       ]);
 
       setCheckIns((checkInsRes.data as CheckIn[]) || []);
@@ -101,7 +119,7 @@ export function ClientDetailOverview({ client }: ClientDetailOverviewProps) {
     };
 
     fetchAll();
-  }, [user, client]);
+  }, [user, client, effectiveClientId, isExternal]);
 
   const handleMarkReviewed = async (flagId: string) => {
     setMarkingFlagId(flagId);
@@ -191,44 +209,55 @@ export function ClientDetailOverview({ client }: ClientDetailOverviewProps) {
       )}
 
       {/* Recent check-ins */}
-      <Card>
-        <CardHeader className="pb-2 pt-4 px-4">
-          <CardTitle className="text-sm flex items-center gap-2">
-            <Activity className="h-4 w-4 text-primary" />
-            Recent Check-ins
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="px-4 pb-4">
-          {loading ? (
-            <div className="space-y-2">{[1,2,3].map(i => <Skeleton key={i} className="h-8 w-full" />)}</div>
-          ) : checkIns.length === 0 ? (
-            <p className="text-sm text-muted-foreground">No check-in data yet.</p>
-          ) : (
-            <div className="space-y-1.5">
-              {checkIns.slice(0, 7).map(ci => (
-                <div key={ci.id} className="flex items-center gap-3 py-1.5 border-b border-border last:border-0">
-                  <span className="text-xs text-muted-foreground w-14 shrink-0">
-                    {format(new Date(ci.created_at), 'MMM d')}
-                  </span>
-                  <div className="flex gap-3 text-xs flex-1">
-                    <span className={`font-medium ${ci.mood_int >= 7 ? 'text-[hsl(var(--success,142_70%_45%))]' : ci.mood_int <= 3 ? 'text-destructive' : 'text-foreground'}`}>
-                      Mood {ci.mood_int}/10
-                    </span>
-                    <span className={`font-medium ${ci.stress_int >= 8 ? 'text-destructive' : 'text-foreground'}`}>
-                      Stress {ci.stress_int}/10
-                    </span>
-                  </div>
-                  {ci.feeling_tags && ci.feeling_tags.length > 0 && (
-                    <Badge variant="secondary" className="text-[10px] px-1.5 py-0 shrink-0">
-                      {ci.feeling_tags[0]}
-                    </Badge>
-                  )}
-                </div>
-              ))}
+      {isExternal ? (
+        <Card>
+          <CardContent className="p-4">
+            <div className="flex items-center gap-2 text-muted-foreground">
+              <Activity className="h-4 w-4" />
+              <p className="text-sm">This client is not on TheraLink — check-in data and mood tracking are not available.</p>
             </div>
-          )}
-        </CardContent>
-      </Card>
+          </CardContent>
+        </Card>
+      ) : (
+        <Card>
+          <CardHeader className="pb-2 pt-4 px-4">
+            <CardTitle className="text-sm flex items-center gap-2">
+              <Activity className="h-4 w-4 text-primary" />
+              Recent Check-ins
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="px-4 pb-4">
+            {loading ? (
+              <div className="space-y-2">{[1,2,3].map(i => <Skeleton key={i} className="h-8 w-full" />)}</div>
+            ) : checkIns.length === 0 ? (
+              <p className="text-sm text-muted-foreground">No check-in data yet.</p>
+            ) : (
+              <div className="space-y-1.5">
+                {checkIns.slice(0, 7).map(ci => (
+                  <div key={ci.id} className="flex items-center gap-3 py-1.5 border-b border-border last:border-0">
+                    <span className="text-xs text-muted-foreground w-14 shrink-0">
+                      {format(new Date(ci.created_at), 'MMM d')}
+                    </span>
+                    <div className="flex gap-3 text-xs flex-1">
+                      <span className={`font-medium ${ci.mood_int >= 7 ? 'text-[hsl(var(--success,142_70%_45%))]' : ci.mood_int <= 3 ? 'text-destructive' : 'text-foreground'}`}>
+                        Mood {ci.mood_int}/10
+                      </span>
+                      <span className={`font-medium ${ci.stress_int >= 8 ? 'text-destructive' : 'text-foreground'}`}>
+                        Stress {ci.stress_int}/10
+                      </span>
+                    </div>
+                    {ci.feeling_tags && ci.feeling_tags.length > 0 && (
+                      <Badge variant="secondary" className="text-[10px] px-1.5 py-0 shrink-0">
+                        {ci.feeling_tags[0]}
+                      </Badge>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+          </CardContent>
+        </Card>
+      )}
 
       {/* Assignment completion */}
       <Card>

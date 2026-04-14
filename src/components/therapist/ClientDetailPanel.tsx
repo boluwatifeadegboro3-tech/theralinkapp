@@ -49,6 +49,8 @@ export function ClientDetailPanel({
   const [notesKey, setNotesKey] = useState(0);
 
   const clientName = client.profile.nickname || 'Client';
+  const effectiveClientId = client.client_user_id || client.external_client_id || client.id;
+  const isExternal = client.is_external;
 
   const moodIcon = client.moodTrend === 'up'
     ? <TrendingUp className="h-3.5 w-3.5 text-[hsl(var(--success,142_70%_45%))]" />
@@ -56,13 +58,13 @@ export function ClientDetailPanel({
     ? <TrendingDown className="h-3.5 w-3.5 text-destructive" />
     : <Minus className="h-3.5 w-3.5 text-muted-foreground" />;
 
-  const clientAssignments = assignments.filter(a => a.client_id === client.client_user_id);
+  const clientAssignments = assignments.filter(a => a.client_id === effectiveClientId);
 
   // Auto-select this client for prep when switching to prep tab
   const handleTabChange = (tab: string) => {
     setActiveTab(tab);
-    if (tab === 'prep' && prepClientId !== client.client_user_id) {
-      onPrepClientSelect(client.client_user_id);
+    if (tab === 'prep' && prepClientId !== effectiveClientId) {
+      onPrepClientSelect(effectiveClientId);
     }
   };
 
@@ -134,12 +136,12 @@ export function ClientDetailPanel({
         <TabsContent value="prep" className="mt-4">
           <SessionPrepTab
             activeClients={allClients}
-            selectedClientId={client.client_user_id}
+            selectedClientId={effectiveClientId}
             onClientSelect={onPrepClientSelect}
-            onGenerate={() => onGeneratePrep(client.client_user_id)}
-            sessionPrep={prepClientId === client.client_user_id ? sessionPrep : null}
-            isLoading={prepClientId === client.client_user_id ? prepLoading : false}
-            generatedAt={prepClientId === client.client_user_id ? prepGeneratedAt : null}
+            onGenerate={() => onGeneratePrep(effectiveClientId)}
+            sessionPrep={prepClientId === effectiveClientId ? sessionPrep : null}
+            isLoading={prepClientId === effectiveClientId ? prepLoading : false}
+            generatedAt={prepClientId === effectiveClientId ? prepGeneratedAt : null}
           />
         </TabsContent>
 
@@ -148,13 +150,13 @@ export function ClientDetailPanel({
             <>
               <SessionNotesEditor
                 therapistId={user.id}
-                clientId={client.client_user_id}
+                clientId={effectiveClientId}
                 onSave={() => setNotesKey(k => k + 1)}
               />
               <SessionNotesHistory
                 key={notesKey}
                 therapistId={user.id}
-                clientId={client.client_user_id}
+                clientId={effectiveClientId}
               />
             </>
           )}
