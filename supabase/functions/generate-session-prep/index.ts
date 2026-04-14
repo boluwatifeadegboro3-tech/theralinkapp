@@ -49,48 +49,87 @@ Deno.serve(async (req) => {
       });
     }
 
-    // Verify therapist-client relationship
-    const { data: relationship, error: relError } = await supabase
+    // Verify therapist-client relationship (supports both internal and external clients)
+    let relationship: any = null;
+    
+    // Try internal client first
+    const { data: internalRel } = await supabase
       .from('therapist_clients')
-      .select('id, settings')
+      .select('id, settings, client_user_id, external_client_id')
       .eq('therapist_user_id', userId)
       .eq('client_user_id', clientId)
       .eq('status', 'active')
-      .single();
+      .maybeSingle();
 
-    if (relError || !relationship) {
+    if (internalRel) {
+      relationship = internalRel;
+    } else {
+      // Try external client (clientId might be external_client_id)
+      const { data: externalRel } = await supabase
+        .from('therapist_clients')
+        .select('id, settings, client_user_id, external_client_id')
+        .eq('therapist_user_id', userId)
+        .eq('external_client_id', clientId)
+        .eq('status', 'active')
+        .maybeSingle();
+      
+      if (externalRel) {
+        relationship = externalRel;
+      }
+    }
+
+    if (!relationship) {
       return new Response(JSON.stringify({ error: 'Access denied' }), {
         status: 403,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
     }
 
-    // Fetch client data in parallel
-    const [
-      profileResult,
-      checkInsResult,
-      assignmentsResult,
-      progressResult,
-      completionsResult,
-      riskFlagsResult,
-      sessionNotesResult,
-    ] = await Promise.all([
-      supabase.from('profiles').select('nickname, onboarding_goals, support_goals, coping_patterns').eq('id', clientId).single(),
-      supabase.from('check_ins').select('mood_int, stress_int, feeling_tags, reflection_text, created_at').eq('user_id', clientId).order('created_at', { ascending: false }).limit(14),
-      supabase.from('therapist_assignments').select('title, status, assignment_type, created_at').eq('therapist_id', userId).eq('client_id', clientId).order('created_at', { ascending: false }).limit(10),
-      supabase.from('user_track_progress').select('track_id, is_active, pacing_mode').eq('user_id', clientId),
-      supabase.from('module_completions').select('module_id, completed_at').eq('user_id', clientId).order('completed_at', { ascending: false }).limit(10),
-      supabase.from('risk_flags').select('reason, created_at').eq('user_id', clientId).eq('resolved', false),
-      supabase.from('therapist_session_notes' as any).select('note_type, content, session_date').eq('therapist_id', userId).eq('client_id', clientId).order('session_date', { ascending: false }).limit(3),
-    ]);
+    const isExternalClient = !!relationship.external_client_id;
 
-    const profile = profileResult.data;
-    const checkIns = checkInsResult.data || [];
-    const assignments = assignmentsResult.data || [];
-    const progress = progressResult.data || [];
-    const completions = completionsResult.data || [];
-    const riskFlags = riskFlagsResult.data || [];
-    const sessionNotes = sessionNotesResult.data || [];
+    // Fetch client data in parallel — skip user-specific tables for external clients
+    let profile: any = null;
+    let checkIns: any[] = [];
+    let assignments: any[] = [];
+    let progress: any[] = [];
+    let completions: any[] = [];
+    let riskFlags: any[] = [];
+    let sessionNotes: any[] = [];
+
+    if (isExternalClient) {
+      // External client: only fetch external_clients record and session notes
+      const [externalProfileResult, sessionNotesResult] = await Promise.all([
+        supabase.from('external_clients').select('display_name, notes').eq('id', clientId).single(),
+        supabase.from('therapist_session_notes' as any).select('note_type, content, session_date').eq('therapist_id', userId).eq('client_id', relationship.id).order('session_date', { ascending: false }).limit(3),
+      ]);
+      profile = externalProfileResult.data ? { nickname: externalProfileResult.data.display_name, notes: externalProfileResult.data.notes } : null;
+      sessionNotes = sessionNotesResult.data || [];
+    } else {
+      const [
+        profileResult,
+        checkInsResult,
+        assignmentsResult,
+        progressResult,
+        completionsResult,
+        riskFlagsResult,
+        sessionNotesResult,
+      ] = await Promise.all([
+        supabase.from('profiles').select('nickname, onboarding_goals, support_goals, coping_patterns').eq('id', clientId).single(),
+        supabase.from('check_ins').select('mood_int, stress_int, feeling_tags, reflection_text, created_at').eq('user_id', clientId).order('created_at', { ascending: false }).limit(14),
+        supabase.from('therapist_assignments').select('title, status, assignment_type, created_at').eq('therapist_id', userId).eq('client_id', clientId).order('created_at', { ascending: false }).limit(10),
+        supabase.from('user_track_progress').select('track_id, is_active, pacing_mode').eq('user_id', clientId),
+        supabase.from('module_completions').select('module_id, completed_at').eq('user_id', clientId).order('completed_at', { ascending: false }).limit(10),
+        supabase.from('risk_flags').select('reason, created_at').eq('user_id', clientId).eq('resolved', false),
+        supabase.from('therapist_session_notes' as any).select('note_type, content, session_date').eq('therapist_id', userId).eq('client_id', clientId).order('session_date', { ascending: false }).limit(3),
+      ]);
+      profile = profileResult.data;
+      checkIns = checkInsResult.data || [];
+      assignments = assignmentsResult.data || [];
+      progress = progressResult.data || [];
+      completions = completionsResult.data || [];
+      riskFlags = riskFlagsResult.data || [];
+      sessionNotes = sessionNotesResult.data || [];
+    }
 
     // Get custom label from therapist's settings
     const customLabel = (relationship.settings as any)?.custom_label;
