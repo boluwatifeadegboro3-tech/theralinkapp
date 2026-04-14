@@ -220,9 +220,12 @@ export const ClientCard = memo(function ClientCard({
                     </>
                   )}
                   {hasHighRisk && (
-                    <Badge variant="destructive" className="text-[10px] px-1.5 py-0 shrink-0">{t('clients.riskFlag')}</Badge>
+222:                     <Badge variant="destructive" className="text-[10px] px-1.5 py-0 shrink-0">{t('clients.riskFlag')}</Badge>
                   )}
-                  {engagementLevel && client.status === 'active' && (
+                  {isExternal && (
+                    <Badge variant="secondary" className="text-[10px] px-1.5 py-0 shrink-0">External</Badge>
+                  )}
+                  {engagementLevel && client.status === 'active' && !isExternal && (
                     <span
                       className={`inline-flex items-center text-[10px] font-semibold px-1.5 py-0 rounded-full border shrink-0 ${engagementConfig[engagementLevel].className}`}
                       title={t('clients.engagementTitle')}
