@@ -136,7 +136,7 @@ export default function Therapist() {
 
     const { data: clientsData } = await supabase
       .from('therapist_clients')
-      .select('id, client_user_id, status, connected_at, invited_at, settings')
+      .select('id, client_user_id, external_client_id, status, connected_at, invited_at, settings')
       .eq('therapist_user_id', user.id)
       .order('connected_at', { ascending: false, nullsFirst: false });
 
@@ -159,9 +159,12 @@ export default function Therapist() {
 
       const enrichedClients: Client[] = (await Promise.all(
         clientsData.map(async (client, idx) => {
+          const isExternal = !!client.external_client_id && !client.client_user_id;
+          const lookupId = isExternal ? client.external_client_id! : client.client_user_id!;
+
           const { data: profileData } = await supabase.rpc('get_client_profile_for_therapist', {
             p_therapist_id: user.id,
-            p_client_id: client.client_user_id
+            p_client_id: lookupId
           });
 
           const fallbackName = `Client ${idx + 1}`;
