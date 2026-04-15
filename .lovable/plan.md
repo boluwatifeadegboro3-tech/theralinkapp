@@ -1,30 +1,24 @@
 
 
-# Show Welcome Modals Only Once
+# Eliminate Loading Between Sections
 
-## Current behavior
-- **GettingStartedChecklist** (client welcome): Shows for new users (< 14 days), dismisses to a pill, then the pill can be dismissed permanently. But the modal itself re-shows on every visit until the pill is dismissed — it effectively shows twice (modal → pill).
-- **TherapistOnboardingTour**: Shows up to 3 times (`MAX_SHOWS = 3`) via a counter in localStorage.
+## Problem
+All pages use `React.lazy()` which triggers a `Suspense` fallback (SplashScreen) on every navigation. Even with `requestIdleCallback` preloading, there's a race — if the user navigates before idle preload completes, they see the splash screen.
 
-## Desired behavior
-Both modals should show exactly **once** per user, then never again.
+## Solution
+Convert the core navigation pages from lazy imports to **eager imports**. Pages that users switch between frequently should load with the initial bundle. Keep lazy loading only for infrequently visited pages (admin, enterprise, legal, etc.).
 
-## Changes
+## Changes in `src/App.tsx`
 
-### 1. `GettingStartedChecklist.tsx`
-- When the modal is shown for the first time, immediately set `WELCOME_DISMISSED_KEY` to `'true'` so it never appears again
-- Remove the pill fallback entirely — no second chance floating button
-- Dismissing the modal (via X or backdrop) also permanently dismisses it
-- Remove `showPill` state and the pill UI block
+**Eagerly import these pages** (remove `lazy()` wrapper):
+- Dashboard, CheckIn, Progress, GetHelp, Profile, Journal, TherapeuticTools, SupportChat, Growth, Activity, Reflections, EmergencyCalm, SkillLibrary, Tracks
 
-### 2. `TherapistOnboardingTour.tsx`
-- Change `MAX_SHOWS` from `3` to `1`
-- After the tour is shown once, the counter hits 1 and it never shows again
+**Keep lazy** (rarely visited):
+- Landing, Auth, Onboarding, PreAuthQuestionnaire, Moderator, Admin, NotFound, Therapist, TherapistClient, Enterprise, EnterpriseSetup, TherapistMarketplace, TherapistProfilePage, BecomeTherapist, TherapistSignup, AppGuide, PrivacyPolicy, StabilitySprint, Assessment, Unsubscribe, Terms, MyTherapist, JournalNewEntry, Contact, JoinTherapist, and all legal pages
 
-## Files to update
+**Remove** the `requestIdleCallback` preload block (no longer needed for eagerly loaded pages).
 
-| File | Change |
-|------|--------|
-| `src/components/onboarding/GettingStartedChecklist.tsx` | Remove pill, auto-dismiss permanently after first show |
-| `src/components/therapist/TherapistOnboardingTour.tsx` | Set `MAX_SHOWS = 1` |
+**Keep** the `Suspense` boundary for the remaining lazy pages — it just won't trigger for the core ones.
+
+This increases the initial bundle slightly but eliminates all loading screens when switching between the main app sections.
 
