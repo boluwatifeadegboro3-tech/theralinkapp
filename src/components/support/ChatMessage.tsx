@@ -32,15 +32,14 @@ export function ChatMessage({ message, analysis }: ChatMessageProps) {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3 }}
       className={cn(
-        "group py-4 px-4 -mx-4 hover:bg-muted/30 transition-colors rounded-lg",
-        isUser ? "bg-transparent" : "bg-transparent"
+        "group py-4 px-4 -mx-4 rounded-lg"
       )}
     >
       <div className="flex gap-3 max-w-2xl mx-auto">
         {/* Avatar */}
         <div 
           className={cn(
-            "flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center mt-0.5",
+            "flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center mt-0.5",
             isUser 
               ? "bg-primary text-primary-foreground" 
               : "bg-gradient-to-br from-primary/20 to-accent/20 border border-primary/20"
@@ -107,7 +106,7 @@ export function ChatMessage({ message, analysis }: ChatMessageProps) {
 
           {/* Copy button for AI messages */}
           {!isUser && (
-            <div className="mt-2 opacity-0 group-hover:opacity-100 transition-opacity">
+            <div className="mt-2 opacity-60 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
               <Button
                 variant="ghost"
                 size="sm"

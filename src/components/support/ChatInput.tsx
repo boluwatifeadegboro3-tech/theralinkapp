@@ -153,7 +153,7 @@ export function ChatInput({ onSend, isLoading, placeholder }: ChatInputProps) {
           )}
         >
           {/* Voice button with enhanced states */}
-          {supportsVoice ? (
+          {supportsVoice && (
             <div className="relative flex-shrink-0">
               <Button
                 type="button"
@@ -172,29 +172,10 @@ export function ChatInput({ onSend, isLoading, placeholder }: ChatInputProps) {
                   <Mic className="w-4 h-4 text-muted-foreground" />
                 )}
               </Button>
-              {/* Pulse animation ring when listening */}
               {isListening && (
                 <span className="absolute inset-0 rounded-full border-2 border-primary animate-ping pointer-events-none" />
               )}
             </div>
-          ) : (
-            <TooltipProvider>
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <Button 
-                    variant="ghost" 
-                    size="icon" 
-                    disabled 
-                    className="h-8 w-8 rounded-full flex-shrink-0"
-                  >
-                    <Mic className="w-4 h-4 text-muted-foreground/50" />
-                  </Button>
-                </TooltipTrigger>
-                <TooltipContent side="top">
-                  <p>Voice input not supported. Try Chrome or Edge.</p>
-                </TooltipContent>
-              </Tooltip>
-            </TooltipProvider>
           )}
 
           {/* Textarea */}
@@ -241,8 +222,7 @@ export function ChatInput({ onSend, isLoading, placeholder }: ChatInputProps) {
           </div>
         )}
 
-        {/* Disclaimer */}
-        <p className="text-[11px] text-muted-foreground text-center mt-2">
+        <p className="text-[10px] text-muted-foreground text-center mt-1.5 leading-tight">
           TheraLink can make mistakes. Not a substitute for professional care.
         </p>
       </div>
