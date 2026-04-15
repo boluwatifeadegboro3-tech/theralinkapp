@@ -187,7 +187,7 @@ function SolutionSection({ title, blocks }: {
             <div
               key={block.title}
               className={cn(
-                'flex flex-col gap-4 rounded-2xl border border-border/50 bg-card p-7 transition-all duration-300 hover:shadow-lg hover:-translate-y-1',
+                'flex flex-col gap-4 rounded-2xl border border-border/50 bg-card p-5 md:p-7 transition-all duration-300 hover:shadow-lg hover:-translate-y-1',
                 `stagger-${i + 1}`
               )}
             >
@@ -216,13 +216,13 @@ function HowItWorksSection({ title, steps }: {
         <div className="relative">
           {/* Connecting vertical line */}
           <div className="absolute left-6 top-6 bottom-6 w-px bg-gradient-to-b from-primary/30 via-primary/15 to-transparent" />
-          <div className="space-y-12">
+          <div className="space-y-16">
             {steps.map((step, i) => (
               <div key={step.n} className={cn("flex items-start gap-6 relative", `stagger-${i + 1}`)}>
                 <div className="w-12 h-12 rounded-full bg-primary/10 border-2 border-primary/20 flex items-center justify-center shrink-0 relative z-10">
                   <span className="text-sm font-bold text-primary">{step.n}</span>
                 </div>
-                <div className="pt-1">
+                <div className="pt-2">
                   <h3 className="font-semibold text-foreground mb-1.5 text-lg">{step.title}</h3>
                   <p className="text-muted-foreground leading-relaxed">{step.description}</p>
                 </div>
@@ -398,7 +398,7 @@ export default function Landing() {
         <section className="py-24 md:py-32 px-4 relative overflow-hidden">
           {/* Soft gradient background */}
           <div className="absolute inset-0 bg-gradient-to-b from-background via-background to-muted/30" />
-          <div className="absolute inset-0 opacity-[0.03]" style={{
+          <div className="absolute inset-0 opacity-[0.08]" style={{
             backgroundImage: 'radial-gradient(circle at 1px 1px, hsl(var(--primary)) 1px, transparent 0)',
             backgroundSize: '32px 32px'
           }} />
