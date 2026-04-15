@@ -312,7 +312,7 @@ serve(async (req) => {
     let userContext = "";
     try {
       // Parallelize all database queries for speed
-      const [profileResult, checkInsResult, trackResult] = await Promise.all([
+      const [profileResult, checkInsResult, trackResult, thoughtsResult, assessmentsResult, spiralsResult, toolUsageResult, recentConvosResult] = await Promise.all([
         // Extended profile with coping patterns, support preferences, energy level
         supabase
         .from("profiles")
@@ -344,6 +344,47 @@ serve(async (req) => {
         .select("module_id, completed_at, modules(title, track_id, tracks(name))")
         .eq("user_id", authenticatedUserId)
         .order("completed_at", { ascending: false })
+        .limit(5),
+
+        // Thought challenges — inner patterns
+        supabase
+        .from("user_tool_entries")
+        .select("tool_type, entry_data, created_at")
+        .eq("user_id", authenticatedUserId)
+        .eq("tool_type", "thought_challenge")
+        .order("created_at", { ascending: false })
+        .limit(5),
+
+        // Clinical assessments — latest per type
+        supabase
+        .from("clinical_assessments")
+        .select("assessment_type, total_score, severity, created_at")
+        .eq("user_id", authenticatedUserId)
+        .order("created_at", { ascending: false })
+        .limit(10),
+
+        // Spiral sessions — triggers and what helped
+        supabase
+        .from("spiral_sessions")
+        .select("trigger_tags, selected_action, situation_type, reflection_learning, reflection_most_helpful, created_at")
+        .eq("user_id", authenticatedUserId)
+        .order("created_at", { ascending: false })
+        .limit(5),
+
+        // Tool usage history — frequency by type
+        supabase
+        .from("user_tool_entries")
+        .select("tool_type, created_at")
+        .eq("user_id", authenticatedUserId)
+        .order("created_at", { ascending: false })
+        .limit(30),
+
+        // Recent chat conversations — recurring themes
+        supabase
+        .from("chat_conversations")
+        .select("title, updated_at")
+        .eq("user_id", authenticatedUserId)
+        .order("updated_at", { ascending: false })
         .limit(5)
       ]);
 
@@ -416,9 +457,125 @@ Their name is "${profile.nickname}". Use their name occasionally to make things 
       if (profile?.additional_context) {
         userContext += `\n- Additional context they shared: ${profile.additional_context}`;
       }
-      
+
+      // --- NEW: Deep personalization from therapeutic data ---
+
+      // Thought challenges — inner patterns
+      const thoughtChallenges = thoughtsResult.data;
+      if (thoughtChallenges && thoughtChallenges.length > 0) {
+        userContext += `\n\n## Their Inner Patterns (Reference When Relevant)`;
+        const thoughts: string[] = [];
+        const emotions: Set<string> = new Set();
+        let hasReframed = false;
+
+        thoughtChallenges.forEach((tc: any) => {
+          const data = tc.entry_data || {};
+          if (data.automatic_thought) thoughts.push(data.automatic_thought);
+          if (data.emotion) emotions.add(data.emotion);
+          if (data.balanced_thought) hasReframed = true;
+        });
+
+        if (thoughts.length > 0) {
+          userContext += `\n- Recurring thoughts: "${thoughts.slice(0, 3).join('", "')}"`;
+        }
+        if (emotions.size > 0) {
+          userContext += `\n- Common emotions in challenges: ${[...emotions].slice(0, 4).join(', ')}`;
+        }
+        if (hasReframed) {
+          userContext += `\n- They've successfully reframed thoughts before — reference this as a strength`;
+        }
+      }
+
+      // Clinical assessments — severity awareness
+      const assessments = assessmentsResult.data;
+      if (assessments && assessments.length > 0) {
+        // Deduplicate to latest per type
+        const latestByType: Record<string, any> = {};
+        assessments.forEach((a: any) => {
+          if (!latestByType[a.assessment_type]) {
+            latestByType[a.assessment_type] = a;
+          }
+        });
+
+        const assessmentParts: string[] = [];
+        Object.values(latestByType).forEach((a: any) => {
+          const daysAgo = Math.round((Date.now() - new Date(a.created_at).getTime()) / (1000 * 60 * 60 * 24));
+          assessmentParts.push(`${a.assessment_type}: ${a.severity} (${daysAgo}d ago)`);
+        });
+
+        if (assessmentParts.length > 0) {
+          userContext += `\n\n## Clinical Picture (Be Aware, Don't Cite Scores)
+- ${assessmentParts.join('\n- ')}`;
+        }
+      }
+
+      // Spiral sessions — triggers and what helped
+      const spirals = spiralsResult.data;
+      if (spirals && spirals.length > 0) {
+        userContext += `\n\n## What Triggers Spirals`;
+        
+        const triggerCounts: Record<string, number> = {};
+        const helpfulActions: string[] = [];
+        
+        spirals.forEach((s: any) => {
+          (s.trigger_tags || []).forEach((t: string) => {
+            triggerCounts[t] = (triggerCounts[t] || 0) + 1;
+          });
+          if (s.selected_action) helpfulActions.push(s.selected_action);
+          if (s.reflection_most_helpful) helpfulActions.push(s.reflection_most_helpful);
+        });
+
+        const topTriggers = Object.entries(triggerCounts).sort((a, b) => b[1] - a[1]).slice(0, 4);
+        if (topTriggers.length > 0) {
+          userContext += `\n- Common triggers: ${topTriggers.map(([t]) => t).join(', ')}`;
+        }
+        
+        const uniqueHelpful = [...new Set(helpfulActions)].slice(0, 3);
+        if (uniqueHelpful.length > 0) {
+          userContext += `\n- What has helped: ${uniqueHelpful.join(', ')}`;
+        }
+
+        const lastLearning = spirals.find((s: any) => s.reflection_learning);
+        if (lastLearning) {
+          userContext += `\n- Their own insight: "${(lastLearning as any).reflection_learning}"`;
+        }
+      }
+
+      // Tool usage — what they've tried
+      const toolEntries = toolUsageResult.data;
+      if (toolEntries && toolEntries.length > 0) {
+        const toolCounts: Record<string, number> = {};
+        toolEntries.forEach((e: any) => {
+          toolCounts[e.tool_type] = (toolCounts[e.tool_type] || 0) + 1;
+        });
+
+        const sorted = Object.entries(toolCounts).sort((a, b) => b[1] - a[1]);
+        if (sorted.length > 0) {
+          userContext += `\n\n## Tools They Use
+- Most used: ${sorted.slice(0, 4).map(([t, c]) => `${t} (${c}x)`).join(', ')}`;
+          
+          // Suggest awareness of tools they haven't tried
+          const allTools = ['breathing', 'grounding', 'thought_challenge', 'body_scan', 'journaling', 'exposure_ladder'];
+          const unused = allTools.filter(t => !toolCounts[t]);
+          if (unused.length > 0 && unused.length < allTools.length) {
+            userContext += `\n- Haven't tried yet: ${unused.slice(0, 3).join(', ')} — suggest when appropriate`;
+          }
+        }
+      }
+
+      // Recent conversation themes
+      const recentConvos = recentConvosResult.data;
+      if (recentConvos && recentConvos.length > 0) {
+        const titles = recentConvos.map((c: any) => c.title).filter(Boolean);
+        if (titles.length > 0) {
+          userContext += `\n\n## Recurring Themes From Past Conversations
+- Recent topics: ${titles.slice(0, 4).join(', ')}
+- Notice if their current concern echoes past themes`;
+        }
+      }
+
       if (userContext) {
-        userContext += `\n\n**Important**: Reference this naturally in conversation. Don't list these facts or say "I see from your profile...". Instead, weave in awareness like a friend who knows them: "I know things have been heavy lately" or "Given what you've been working through...".`;
+        userContext += `\n\n**Important**: Reference this naturally in conversation. Don't list these facts or say "I see from your profile...". Instead, weave in awareness like a friend who knows them. If they mention anxiety, connect it to their patterns. Reference tools they've used successfully. Acknowledge their spiral triggers when relevant. Notice if their current concern echoes past thought challenges.`;
       }
     } catch (e) {
       console.error("Error fetching user context:", e);
