@@ -60,7 +60,22 @@ const SafeguardingPolicy = lazy(() => import("./pages/SafeguardingPolicy"));
 const TherapistAgreement = lazy(() => import("./pages/TherapistAgreement"));
 const AcceptableUsePolicy = lazy(() => import("./pages/AcceptableUsePolicy"));
 
-const queryClient = new QueryClient();
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 30_000,
+      refetchOnWindowFocus: false,
+      retry: 1,
+    },
+  },
+});
+
+// Preload Dashboard chunk during idle time
+if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
+  window.requestIdleCallback(() => {
+    import('./pages/Dashboard');
+  });
+}
 
 // Loading fallback component
 const PageLoader = () => <SplashScreen />;
