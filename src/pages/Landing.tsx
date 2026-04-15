@@ -413,8 +413,8 @@ export default function Landing() {
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-xl mx-auto">
               {audience === 'client'
-                ? 'Tools and reflections to support you between therapy sessions — so you arrive more prepared and get more from every visit.'
-                : 'Help clients stay engaged and supported between sessions, with tools designed to extend your clinical impact.'}
+                ? 'Stay supported between sessions, track how you feel, reflect, and stay connected to your care.'
+                : 'The system behind your therapy practice.'}
             </p>
 
             {/* Audience toggle */}
