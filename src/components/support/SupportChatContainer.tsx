@@ -64,6 +64,7 @@ export function SupportChatContainer() {
   const { greeting, isLoading: greetingLoading } = usePersonalizedGreeting();
   const { toast } = useToast();
   const scrollRef = useRef<HTMLDivElement>(null);
+  const bottomRef = useRef<HTMLDivElement>(null);
   const isMobile = useIsMobile();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [crisisDialogOpen, setCrisisDialogOpen] = useState(false);
@@ -72,15 +73,17 @@ export function SupportChatContainer() {
 
   const displayGreeting = greetingLoading ? "Hey. How can I help you today?" : greeting;
 
-  // Auto-scroll: bottom for new messages, top for history loads
+  // Auto-scroll: smooth scroll to bottom for new messages, jump to top for history
   useEffect(() => {
-    if (scrollRef.current) {
-      if (isHistoryLoad) {
+    if (isHistoryLoad) {
+      // For history loads, scroll to top to show beginning of conversation
+      if (scrollRef.current) {
         scrollRef.current.scrollTop = 0;
-        setIsHistoryLoad(false);
-      } else {
-        scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
       }
+      setIsHistoryLoad(false);
+    } else {
+      // For new messages, smooth scroll to the bottom anchor
+      bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
     }
   }, [messages, isHistoryLoad]);
 
@@ -232,38 +235,38 @@ export function SupportChatContainer() {
           {/* Usage limit banner */}
           <UsageLimitBanner />
 
-          {/* Messages area — native scrollable div */}
-          <div className="flex-1 min-h-0 overflow-y-auto" ref={scrollRef}>
-            <AnimatePresence mode="popLayout">
-              {messages.length === 0 ? (
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  className="flex flex-col items-center justify-center h-full min-h-[400px] text-center px-4"
-                >
-                  <div className="mb-6">
-                    <div className="w-14 h-14 rounded-full bg-gradient-to-br from-primary/10 to-accent/10 flex items-center justify-center mx-auto">
-                      <img src={theralinkLogo} alt="Thera" className="w-9 h-9 object-contain" />
-                    </div>
+          {/* Messages area — ChatGPT-style: flex-col with bottom anchor */}
+          <div className="flex-1 min-h-0 overflow-y-auto scroll-smooth" ref={scrollRef}>
+            {messages.length === 0 ? (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                className="flex flex-col items-center justify-center h-full min-h-[400px] text-center px-4"
+              >
+                <div className="mb-6">
+                  <div className="w-14 h-14 rounded-full bg-gradient-to-br from-primary/10 to-accent/10 flex items-center justify-center mx-auto">
+                    <img src={theralinkLogo} alt="Thera" className="w-9 h-9 object-contain" />
                   </div>
-                  
-                  <h2 className="text-xl font-medium mb-6 text-foreground">
-                    {displayGreeting}
-                  </h2>
+                </div>
+                
+                <h2 className="text-xl font-medium mb-6 text-foreground">
+                  {displayGreeting}
+                </h2>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl w-full">
-                    {WELCOME_SUGGESTIONS.map((suggestion) => (
-                      <button
-                        key={suggestion}
-                        onClick={() => handleSuggestionClick(suggestion)}
-                        className="text-left p-4 rounded-xl border border-border bg-card hover:bg-accent/50 transition-colors text-sm text-foreground"
-                      >
-                        {suggestion}
-                      </button>
-                    ))}
-                  </div>
-                </motion.div>
-              ) : (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl w-full">
+                  {WELCOME_SUGGESTIONS.map((suggestion) => (
+                    <button
+                      key={suggestion}
+                      onClick={() => handleSuggestionClick(suggestion)}
+                      className="text-left p-4 rounded-xl border border-border bg-card hover:bg-accent/50 transition-colors text-sm text-foreground"
+                    >
+                      {suggestion}
+                    </button>
+                  ))}
+                </div>
+              </motion.div>
+            ) : (
+              <div className="flex flex-col min-h-full justify-end">
                 <div className="py-4">
                   {messages.map((message, index) => {
                     const isLastAssistant = message.role === 'assistant' && index === messages.length - 1;
@@ -280,8 +283,9 @@ export function SupportChatContainer() {
                     <TypingIndicator />
                   )}
                 </div>
-              )}
-            </AnimatePresence>
+                <div ref={bottomRef} />
+              </div>
+            )}
           </div>
 
           {/* Input area — pinned to bottom */}
