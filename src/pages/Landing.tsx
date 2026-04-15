@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { CheckCircle2, Shield, Brain, HeartHandshake, BookOpen, Calendar, Users, ClipboardList, TrendingUp, ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
+import therapistWorkspaceHero from '@/assets/therapist-workspace-hero.jpg';
 import { Button } from '@/components/ui/button';
 import { Footer } from '@/components/Footer';
 import { LanguageSelector } from '@/components/LanguageSelector';
@@ -396,9 +397,12 @@ export default function Landing() {
 
         {/* ── HERO ── */}
         <section className="py-24 md:py-32 px-4 relative overflow-hidden">
-          {/* Soft gradient background */}
-          <div className="absolute inset-0 bg-gradient-to-b from-background via-background to-muted/30" />
-          <div className="absolute inset-0 opacity-[0.08]" style={{
+          {/* Hero background image */}
+          <div className="absolute inset-0">
+            <img src={therapistWorkspaceHero} alt="" className="w-full h-full object-cover" width={1920} height={1080} />
+            <div className="absolute inset-0 bg-background/80 backdrop-blur-sm" />
+          </div>
+          <div className="absolute inset-0 opacity-[0.06]" style={{
             backgroundImage: 'radial-gradient(circle at 1px 1px, hsl(var(--primary)) 1px, transparent 0)',
             backgroundSize: '32px 32px'
           }} />
