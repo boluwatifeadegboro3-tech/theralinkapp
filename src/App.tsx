@@ -70,15 +70,26 @@ const queryClient = new QueryClient({
   },
 });
 
-// Preload Dashboard chunk during idle time
+// Preload core navigation pages during idle time
 if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
   window.requestIdleCallback(() => {
     import('./pages/Dashboard');
+    import('./pages/CheckIn');
+    import('./pages/Progress');
+    import('./pages/GetHelp');
+    import('./pages/Profile');
+    import('./pages/Journal');
+    import('./pages/TherapeuticTools');
+    import('./pages/SupportChat');
   });
 }
 
-// Loading fallback component
-const PageLoader = () => <SplashScreen />;
+// Lightweight fallback — no heavy splash screen between sections
+const PageLoader = () => (
+  <div className="min-h-screen flex items-center justify-center bg-background">
+    <div className="h-6 w-6 border-2 border-primary border-t-transparent rounded-full animate-spin" />
+  </div>
+);
 // Root layout component with providers
 const RootLayout = () => (
   <AuthProvider>
