@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
+import { useTranslation, Trans } from 'react-i18next';
 import {
   Dialog,
   DialogContent,
@@ -58,7 +58,12 @@ export function WelcomeBackModal({ lastCheckInDaysAgo, todayCheckedIn }: Welcome
           <DialogDescription className="text-base pt-1">{body}</DialogDescription>
         </DialogHeader>
         <p className="text-sm text-muted-foreground">
-          {t('welcomeBack.daysSince', { days: lastCheckInDaysAgo })}
+          <Trans
+            ns="dashboard"
+            i18nKey="welcomeBack.daysSince"
+            values={{ days: lastCheckInDaysAgo }}
+            components={{ 1: <strong /> }}
+          />
         </p>
         <div className="grid gap-2 pt-2">
           {actions.map(({ label, icon: Icon, onClick }) => (
