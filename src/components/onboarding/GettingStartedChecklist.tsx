@@ -6,7 +6,6 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '@/lib/auth';
 import { Button } from '@/components/ui/button';
 
-const WELCOME_SHOWN_KEY = 'theralink_welcome_shown';
 const WELCOME_DISMISSED_KEY = 'theralink_welcome_dismissed';
 
 export function GettingStartedChecklist() {
@@ -15,7 +14,6 @@ export function GettingStartedChecklist() {
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const [showModal, setShowModal] = useState(false);
-  const [showPill, setShowPill] = useState(false);
   const [dismissed, setDismissed] = useState(false);
 
   const isNewUser = useMemo(() => {
@@ -27,64 +25,46 @@ export function GettingStartedChecklist() {
 
   useEffect(() => {
     if (localStorage.getItem(WELCOME_DISMISSED_KEY) === 'true') { setDismissed(true); return; }
-    if (localStorage.getItem(WELCOME_SHOWN_KEY) === 'true') { setShowPill(true); return; }
     if (!user || !isNewUser) return;
     if (pathname === '/onboarding') return;
-    const timer = setTimeout(() => { setShowModal(true); localStorage.setItem(WELCOME_SHOWN_KEY, 'true'); }, 2000);
+    const timer = setTimeout(() => { setShowModal(true); localStorage.setItem(WELCOME_DISMISSED_KEY, 'true'); }, 2000);
     return () => clearTimeout(timer);
   }, [user, isNewUser, pathname]);
 
-  const handleExplore = () => { setShowModal(false); setShowPill(false); localStorage.setItem(WELCOME_DISMISSED_KEY, 'true'); setDismissed(true); navigate('/guide'); };
-  const handleDismissModal = () => { setShowModal(false); setTimeout(() => setShowPill(true), 300); };
-  const handleDismissPill = () => { setShowPill(false); localStorage.setItem(WELCOME_DISMISSED_KEY, 'true'); setDismissed(true); };
+  const handleExplore = () => { setShowModal(false); setDismissed(true); navigate('/guide'); };
+  const handleDismissModal = () => { setShowModal(false); setDismissed(true); };
 
   if (!user || !isNewUser || dismissed) return null;
 
   return (
-    <>
-      <AnimatePresence>
-        {showModal && (
-          <>
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4" onClick={handleDismissModal} />
-            <motion.div initial={{ opacity: 0, scale: 0.9, y: 20 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.9, y: 20 }} transition={{ type: 'spring', damping: 25, stiffness: 300 }} className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
-              <div className="relative w-full max-w-sm bg-card border border-border rounded-2xl shadow-2xl p-6 pointer-events-auto" onClick={(e) => e.stopPropagation()}>
-                <button onClick={handleDismissModal} className="absolute top-3 right-3 text-muted-foreground hover:text-foreground p-1.5 rounded-lg hover:bg-muted transition-colors">
-                  <X className="h-4 w-4" />
-                </button>
-                <div className="flex items-center justify-center w-14 h-14 rounded-2xl bg-primary/10 mb-4 mx-auto">
-                  <Sparkles className="h-7 w-7 text-primary" />
-                </div>
-                <div className="text-center mb-6">
-                  <h2 className="text-xl font-bold text-foreground mb-2">{t('gettingStarted.welcomeTitle')}</h2>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{t('gettingStarted.welcomeBody')}</p>
-                </div>
-                <Button onClick={handleExplore} className="w-full gap-2" size="lg">
-                  <Compass className="h-4 w-4" />
-                  {t('gettingStarted.exploreFeatures')}
-                  <ArrowRight className="h-4 w-4" />
-                </Button>
-                <button onClick={handleDismissModal} className="w-full mt-3 text-xs text-muted-foreground hover:text-foreground transition-colors py-1">
-                  {t('gettingStarted.exploreLater')}
-                </button>
+    <AnimatePresence>
+      {showModal && (
+        <>
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4" onClick={handleDismissModal} />
+          <motion.div initial={{ opacity: 0, scale: 0.9, y: 20 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.9, y: 20 }} transition={{ type: 'spring', damping: 25, stiffness: 300 }} className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
+            <div className="relative w-full max-w-sm bg-card border border-border rounded-2xl shadow-2xl p-6 pointer-events-auto" onClick={(e) => e.stopPropagation()}>
+              <button onClick={handleDismissModal} className="absolute top-3 right-3 text-muted-foreground hover:text-foreground p-1.5 rounded-lg hover:bg-muted transition-colors">
+                <X className="h-4 w-4" />
+              </button>
+              <div className="flex items-center justify-center w-14 h-14 rounded-2xl bg-primary/10 mb-4 mx-auto">
+                <Sparkles className="h-7 w-7 text-primary" />
               </div>
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
-
-      <AnimatePresence>
-        {showPill && !showModal && (
-          <motion.div initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 20, opacity: 0 }} className="fixed bottom-48 md:bottom-8 left-1/2 -translate-x-1/2 z-40 flex items-center gap-1 bg-card border border-border rounded-full shadow-lg overflow-hidden">
-            <button onClick={handleExplore} className="flex items-center gap-2 px-4 py-2 text-sm font-semibold text-foreground hover:bg-muted transition-colors">
-              <Compass className="h-3.5 w-3.5 text-primary" />
-              {t('gettingStarted.exploreTheralink')}
-            </button>
-            <button onClick={handleDismissPill} className="p-2 text-muted-foreground hover:text-foreground hover:bg-muted transition-colors border-l border-border">
-              <X className="h-3.5 w-3.5" />
-            </button>
+              <div className="text-center mb-6">
+                <h2 className="text-xl font-bold text-foreground mb-2">{t('gettingStarted.welcomeTitle')}</h2>
+                <p className="text-sm text-muted-foreground leading-relaxed">{t('gettingStarted.welcomeBody')}</p>
+              </div>
+              <Button onClick={handleExplore} className="w-full gap-2" size="lg">
+                <Compass className="h-4 w-4" />
+                {t('gettingStarted.exploreFeatures')}
+                <ArrowRight className="h-4 w-4" />
+              </Button>
+              <button onClick={handleDismissModal} className="w-full mt-3 text-xs text-muted-foreground hover:text-foreground transition-colors py-1">
+                {t('gettingStarted.exploreLater')}
+              </button>
+            </div>
           </motion.div>
-        )}
-      </AnimatePresence>
-    </>
+        </>
+      )}
+    </AnimatePresence>
   );
 }
