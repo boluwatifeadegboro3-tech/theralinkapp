@@ -1,21 +1,28 @@
 
 
-## Update Hero Subheadlines
+## Fix Three Landing Page Sections
 
-Update the two audience-specific subheadlines in the hero section of the landing page.
+### 1. Solution Cards — Fit properly on mobile (IMG_3801)
+The `SolutionSection` grid uses `md:grid-cols-3` which stacks to single column on mobile. The cards have `p-7` padding and `gap-6`. On a 393px viewport, the cards may feel cramped or have inconsistent spacing.
 
-### Changes
+**Changes in `SolutionSection` (lines 182-203):**
+- Reduce card padding from `p-7` to `p-6` on mobile
+- Tighten the gap between icon and title/description
+- Ensure the card content flows cleanly within mobile width
 
-**1. Client subheadline** (Landing.tsx line 416)
-- **Current:** "Tools and reflections to support you between therapy sessions — so you arrive more prepared and get more from every visit."
-- **New:** "Stay supported between sessions, track how you feel, reflect, and stay connected to your care."
+### 2. How It Works — More vertical space (IMG_3802)
+The steps currently use `space-y-12`. The numbered circles and text need more breathing room.
 
-**2. Therapist subheadline** (Landing.tsx line 417)
-- **Current:** "Help clients stay engaged and supported between sessions, with tools designed to extend your clinical impact."
-- **New:** "The system behind your therapy practice."
+**Changes in `HowItWorksSection` (lines 212-235):**
+- Increase step spacing from `space-y-12` to `space-y-16`
+- Add more padding to the description text (`pt-2` instead of `pt-1`)
 
-### Files to modify
-| File | Lines | Change |
-|------|-------|--------|
-| `src/pages/Landing.tsx` | 416-417 | Update both audience toggle subheadlines |
+### 3. Hero — Restore visible dot pattern background (IMG_3803)
+The dot pattern exists (lines 401-404) but at `opacity-[0.03]` it's nearly invisible. The screenshot shows it should be clearly visible.
+
+**Changes in hero section (lines 401-404):**
+- Increase dot pattern opacity from `opacity-[0.03]` to `opacity-[0.08]` or similar to make dots clearly visible like in the reference image
+
+### File modified
+- `src/pages/Landing.tsx`
 
