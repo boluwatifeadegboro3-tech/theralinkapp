@@ -1,11 +1,10 @@
 import { useRef, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
-import { History, X, PhoneCall, AlertTriangle } from 'lucide-react';
+import { History, PhoneCall, AlertTriangle } from 'lucide-react';
 import theralinkLogo from '@/assets/theralink-logo.webp';
 import { Button } from '@/components/ui/button';
-import { ScrollArea } from '@/components/ui/scroll-area';
-import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetTrigger, SheetTitle } from '@/components/ui/sheet';
 import {
   Dialog,
   DialogContent,
@@ -69,15 +68,21 @@ export function SupportChatContainer() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [crisisDialogOpen, setCrisisDialogOpen] = useState(false);
   const [pendingMessage, setPendingMessage] = useState<string | null>(null);
-  
+  const [isHistoryLoad, setIsHistoryLoad] = useState(false);
 
   const displayGreeting = greetingLoading ? "Hey. How can I help you today?" : greeting;
 
+  // Auto-scroll: bottom for new messages, top for history loads
   useEffect(() => {
     if (scrollRef.current) {
-      scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
+      if (isHistoryLoad) {
+        scrollRef.current.scrollTop = 0;
+        setIsHistoryLoad(false);
+      } else {
+        scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
+      }
     }
-  }, [messages]);
+  }, [messages, isHistoryLoad]);
 
   const doSend = async (message: string) => {
     const allowed = await incrementUsage();
@@ -93,7 +98,6 @@ export function SupportChatContainer() {
   };
 
   const handleSendMessage = async (message: string) => {
-    // Client-side crisis detection before sending
     if (containsCrisisKeyword(message)) {
       setPendingMessage(message);
       setCrisisDialogOpen(true);
@@ -121,6 +125,7 @@ export function SupportChatContainer() {
   };
 
   const handleSelectConversation = (id: string) => {
+    setIsHistoryLoad(true);
     loadConversation(id);
     setSidebarOpen(false);
   };
@@ -194,9 +199,9 @@ export function SupportChatContainer() {
         )}
 
         {/* Main chat area */}
-        <div className="flex-1 flex flex-col">
+        <div className="flex-1 flex flex-col min-h-0">
           {/* Minimal header */}
-          <div className="flex items-center justify-between px-4 py-2 border-b border-border/50">
+          <div className="flex items-center justify-between px-4 py-2 border-b border-border/50 shrink-0">
             <div className="flex items-center gap-2">
               {isMobile && (
                 <Sheet open={sidebarOpen} onOpenChange={setSidebarOpen}>
@@ -206,12 +211,7 @@ export function SupportChatContainer() {
                     </Button>
                   </SheetTrigger>
                   <SheetContent side="left" className="w-72 p-0">
-                    <div className="flex items-center justify-between p-3 border-b border-border">
-                      <h3 className="font-medium text-sm">{t('support:chat.conversations')}</h3>
-                      <Button variant="ghost" size="icon" onClick={() => setSidebarOpen(false)}>
-                        <X className="w-4 h-4" />
-                      </Button>
-                    </div>
+                    <SheetTitle className="sr-only">Chat History</SheetTitle>
                     {conversationSidebar}
                   </SheetContent>
                 </Sheet>
@@ -219,7 +219,6 @@ export function SupportChatContainer() {
               <span className="text-sm font-medium">Thera</span>
             </div>
             <div className="flex items-center gap-2">
-              {/* Persistent crisis link */}
               <button
                 onClick={() => navigate('/get-help')}
                 className="text-xs text-destructive/70 hover:text-destructive transition-colors hidden sm:flex items-center gap-1"
@@ -233,8 +232,8 @@ export function SupportChatContainer() {
           {/* Usage limit banner */}
           <UsageLimitBanner />
 
-          {/* Messages area */}
-          <ScrollArea className="flex-1" ref={scrollRef}>
+          {/* Messages area — native scrollable div */}
+          <div className="flex-1 min-h-0 overflow-y-auto" ref={scrollRef}>
             <AnimatePresence mode="popLayout">
               {messages.length === 0 ? (
                 <motion.div
@@ -283,14 +282,16 @@ export function SupportChatContainer() {
                 </div>
               )}
             </AnimatePresence>
-          </ScrollArea>
+          </div>
 
-          {/* Input area */}
-          <ChatInput 
-            onSend={handleSendMessage} 
-            isLoading={isLoading}
-            placeholder={t('support:chat.placeholder', 'Message TheraLink...')}
-          />
+          {/* Input area — pinned to bottom */}
+          <div className="shrink-0">
+            <ChatInput 
+              onSend={handleSendMessage} 
+              isLoading={isLoading}
+              placeholder={t('support:chat.placeholder', 'Message TheraLink...')}
+            />
+          </div>
         </div>
       </div>
     </>
