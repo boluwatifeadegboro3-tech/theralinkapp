@@ -1,10 +1,10 @@
-import { useRef, useEffect, useState } from 'react';
+import { useRef, useEffect, useState, useLayoutEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { History, PhoneCall, AlertTriangle } from 'lucide-react';
 import theralinkLogo from '@/assets/theralink-logo.webp';
 import { Button } from '@/components/ui/button';
-import { Sheet, SheetContent, SheetTrigger, SheetTitle } from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetTitle } from '@/components/ui/sheet';
 import {
   Dialog,
   DialogContent,
@@ -69,23 +69,26 @@ export function SupportChatContainer() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [crisisDialogOpen, setCrisisDialogOpen] = useState(false);
   const [pendingMessage, setPendingMessage] = useState<string | null>(null);
-  const [isHistoryLoad, setIsHistoryLoad] = useState(false);
+
+  // Ref-based scroll mode: "bottom" for new messages, "top" for history loads
+  const scrollModeRef = useRef<'bottom' | 'top'>('bottom');
 
   const displayGreeting = greetingLoading ? "Hey. How can I help you today?" : greeting;
 
-  // Auto-scroll: smooth scroll to bottom for new messages, jump to top for history
-  useEffect(() => {
-    if (isHistoryLoad) {
-      // For history loads, scroll to top to show beginning of conversation
-      if (scrollRef.current) {
-        scrollRef.current.scrollTop = 0;
-      }
-      setIsHistoryLoad(false);
-    } else {
-      // For new messages, smooth scroll to the bottom anchor
+  // After messages render, apply the pending scroll mode
+  useLayoutEffect(() => {
+    if (scrollModeRef.current === 'top' && scrollRef.current) {
+      // Use rAF to ensure DOM has painted
+      requestAnimationFrame(() => {
+        if (scrollRef.current) {
+          scrollRef.current.scrollTop = 0;
+        }
+      });
+      scrollModeRef.current = 'bottom'; // reset for future new messages
+    } else if (scrollModeRef.current === 'bottom') {
       bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
     }
-  }, [messages, isHistoryLoad]);
+  }, [messages]);
 
   const doSend = async (message: string) => {
     const allowed = await incrementUsage();
@@ -97,6 +100,7 @@ export function SupportChatContainer() {
       });
       return;
     }
+    scrollModeRef.current = 'bottom';
     sendMessage(message);
   };
 
@@ -127,10 +131,10 @@ export function SupportChatContainer() {
     handleSendMessage(suggestion);
   };
 
-  const handleSelectConversation = (id: string) => {
-    setIsHistoryLoad(true);
-    loadConversation(id);
+  const handleSelectConversation = async (id: string) => {
+    scrollModeRef.current = 'top';
     setSidebarOpen(false);
+    await loadConversation(id);
   };
 
   const handleNewChat = () => {
@@ -193,7 +197,7 @@ export function SupportChatContainer() {
         </DialogContent>
       </Dialog>
 
-      <div className="flex h-full max-h-[calc(100vh-56px)] bg-background overflow-hidden">
+      <div className="flex h-full min-h-0 bg-background overflow-hidden">
         {/* Desktop sidebar */}
         {!isMobile && (
           <div className="w-64 border-r border-border bg-card/50 hidden md:block">
@@ -207,17 +211,22 @@ export function SupportChatContainer() {
           <div className="flex items-center justify-between px-4 py-2 border-b border-border/50 shrink-0">
             <div className="flex items-center gap-2">
               {isMobile && (
-                <Sheet open={sidebarOpen} onOpenChange={setSidebarOpen}>
-                  <SheetTrigger asChild>
-                    <Button variant="ghost" size="icon" className="md:hidden h-8 w-8">
-                      <History className="w-4 h-4" />
-                    </Button>
-                  </SheetTrigger>
-                  <SheetContent side="left" className="w-72 p-0">
-                    <SheetTitle className="sr-only">Chat History</SheetTitle>
-                    {conversationSidebar}
-                  </SheetContent>
-                </Sheet>
+                <>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="md:hidden h-9 w-9"
+                    onClick={() => setSidebarOpen(true)}
+                  >
+                    <History className="w-4 h-4" />
+                  </Button>
+                  <Sheet open={sidebarOpen} onOpenChange={setSidebarOpen}>
+                    <SheetContent side="left" className="w-72 p-0">
+                      <SheetTitle className="sr-only">Chat History</SheetTitle>
+                      {conversationSidebar}
+                    </SheetContent>
+                  </Sheet>
+                </>
               )}
               <span className="text-sm font-medium">Thera</span>
             </div>
@@ -235,7 +244,7 @@ export function SupportChatContainer() {
           {/* Usage limit banner */}
           <UsageLimitBanner />
 
-          {/* Messages area — ChatGPT-style: flex-col with bottom anchor */}
+          {/* Messages area — ChatGPT-style */}
           <div className="flex-1 min-h-0 overflow-y-auto scroll-smooth" ref={scrollRef}>
             {messages.length === 0 ? (
               <motion.div
