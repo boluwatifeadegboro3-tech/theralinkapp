@@ -13,25 +13,31 @@ import { SkipLink } from "@/components/SkipLink";
 import { TheraMomentProvider } from "@/components/feedback/TheraMoment";
 import { SplashScreen } from "@/components/SplashScreen";
 
+// Eagerly imported core pages — no loading screen when switching between these
+import Dashboard from "./pages/Dashboard";
+import CheckIn from "./pages/CheckIn";
+import Progress from "./pages/Progress";
+import GetHelp from "./pages/GetHelp";
+import Profile from "./pages/Profile";
+import Journal from "./pages/Journal";
+import TherapeuticTools from "./pages/TherapeuticTools";
+import SupportChat from "./pages/SupportChat";
+import Growth from "./pages/Growth";
+import Activity from "./pages/Activity";
+import Reflections from "./pages/Reflections";
+import EmergencyCalm from "./pages/EmergencyCalm";
+import SkillLibrary from "./pages/SkillLibrary";
+import Tracks from "./pages/Tracks";
 
-// Lazy load pages for code splitting - reduces initial bundle size
+// Lazy load infrequently visited pages
 const Landing = lazy(() => import("./pages/Landing"));
 const Auth = lazy(() => import("./pages/Auth"));
 const Onboarding = lazy(() => import("./pages/Onboarding"));
 const PreAuthQuestionnaire = lazy(() => import("./pages/PreAuthQuestionnaire"));
-const Dashboard = lazy(() => import("./pages/Dashboard"));
-const CheckIn = lazy(() => import("./pages/CheckIn"));
-const Tracks = lazy(() => import("./pages/Tracks"));
 const Circles = lazy(() => import("./pages/Circles"));
-const GetHelp = lazy(() => import("./pages/GetHelp"));
-const Profile = lazy(() => import("./pages/Profile"));
 const Moderator = lazy(() => import("./pages/Moderator"));
 const Admin = lazy(() => import("./pages/Admin"));
 const NotFound = lazy(() => import("./pages/NotFound"));
-const Journal = lazy(() => import("./pages/Journal"));
-const EmergencyCalm = lazy(() => import("./pages/EmergencyCalm"));
-const SupportChat = lazy(() => import("./pages/SupportChat"));
-const SkillLibrary = lazy(() => import("./pages/SkillLibrary"));
 const Therapist = lazy(() => import("./pages/Therapist"));
 const Assessment = lazy(() => import("./pages/Assessment"));
 const TherapistClient = lazy(() => import("./pages/TherapistClient"));
@@ -42,14 +48,9 @@ const TherapistProfilePage = lazy(() => import("./pages/TherapistProfilePage"));
 const BecomeTherapist = lazy(() => import("./pages/BecomeTherapist"));
 const TherapistSignup = lazy(() => import("./pages/TherapistSignup"));
 const AppGuide = lazy(() => import("./pages/AppGuide"));
-const TherapeuticTools = lazy(() => import("./pages/TherapeuticTools"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const StabilitySprint = lazy(() => import("./pages/StabilitySprint"));
-const Growth = lazy(() => import("./pages/Growth"));
-const Reflections = lazy(() => import("./pages/Reflections"));
-const Activity = lazy(() => import("./pages/Activity"));
 const Unsubscribe = lazy(() => import("./pages/Unsubscribe"));
-const Progress = lazy(() => import("./pages/Progress"));
 const Terms = lazy(() => import("./pages/Terms"));
 const MyTherapist = lazy(() => import("./pages/MyTherapist"));
 const JournalNewEntry = lazy(() => import("./pages/JournalNewEntry"));
@@ -59,30 +60,6 @@ const DataProcessingAgreement = lazy(() => import("./pages/DataProcessingAgreeme
 const SafeguardingPolicy = lazy(() => import("./pages/SafeguardingPolicy"));
 const TherapistAgreement = lazy(() => import("./pages/TherapistAgreement"));
 const AcceptableUsePolicy = lazy(() => import("./pages/AcceptableUsePolicy"));
-
-const queryClient = new QueryClient({
-  defaultOptions: {
-    queries: {
-      staleTime: 30_000,
-      refetchOnWindowFocus: false,
-      retry: 1,
-    },
-  },
-});
-
-// Preload core navigation pages during idle time
-if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
-  window.requestIdleCallback(() => {
-    import('./pages/Dashboard');
-    import('./pages/CheckIn');
-    import('./pages/Progress');
-    import('./pages/GetHelp');
-    import('./pages/Profile');
-    import('./pages/Journal');
-    import('./pages/TherapeuticTools');
-    import('./pages/SupportChat');
-  });
-}
 
 // Lightweight fallback — no heavy splash screen between sections
 const PageLoader = () => <SplashScreen />;
