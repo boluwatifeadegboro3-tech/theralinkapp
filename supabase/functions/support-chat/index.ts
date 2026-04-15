@@ -312,7 +312,7 @@ serve(async (req) => {
     let userContext = "";
     try {
       // Parallelize all database queries for speed
-      const [profileResult, checkInsResult, trackResult] = await Promise.all([
+      const [profileResult, checkInsResult, trackResult, thoughtsResult, assessmentsResult, spiralsResult, toolUsageResult, recentConvosResult] = await Promise.all([
         // Extended profile with coping patterns, support preferences, energy level
         supabase
         .from("profiles")
@@ -344,6 +344,47 @@ serve(async (req) => {
         .select("module_id, completed_at, modules(title, track_id, tracks(name))")
         .eq("user_id", authenticatedUserId)
         .order("completed_at", { ascending: false })
+        .limit(5),
+
+        // Thought challenges — inner patterns
+        supabase
+        .from("user_tool_entries")
+        .select("tool_type, entry_data, created_at")
+        .eq("user_id", authenticatedUserId)
+        .eq("tool_type", "thought_challenge")
+        .order("created_at", { ascending: false })
+        .limit(5),
+
+        // Clinical assessments — latest per type
+        supabase
+        .from("clinical_assessments")
+        .select("assessment_type, total_score, severity, created_at")
+        .eq("user_id", authenticatedUserId)
+        .order("created_at", { ascending: false })
+        .limit(10),
+
+        // Spiral sessions — triggers and what helped
+        supabase
+        .from("spiral_sessions")
+        .select("trigger_tags, selected_action, situation_type, reflection_learning, reflection_most_helpful, created_at")
+        .eq("user_id", authenticatedUserId)
+        .order("created_at", { ascending: false })
+        .limit(5),
+
+        // Tool usage history — frequency by type
+        supabase
+        .from("user_tool_entries")
+        .select("tool_type, created_at")
+        .eq("user_id", authenticatedUserId)
+        .order("created_at", { ascending: false })
+        .limit(30),
+
+        // Recent chat conversations — recurring themes
+        supabase
+        .from("chat_conversations")
+        .select("title, updated_at")
+        .eq("user_id", authenticatedUserId)
+        .order("updated_at", { ascending: false })
         .limit(5)
       ]);
 
