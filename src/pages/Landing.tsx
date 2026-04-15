@@ -404,9 +404,9 @@ export default function Landing() {
           }} />
 
           <div className="max-w-2xl mx-auto text-center relative z-10">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/8 border border-primary/15 mb-8">
-              <Sparkles className="h-3.5 w-3.5 text-primary" />
-              <span className="text-xs font-medium text-primary uppercase tracking-widest">Theralink</span>
+            <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-background border border-border mb-8">
+              <TheralinkLogo size="sm" />
+              <span className="text-sm font-semibold text-primary uppercase tracking-widest">THERALINK</span>
             </div>
 
             <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold text-foreground leading-[1.15] mb-6 text-balance">
