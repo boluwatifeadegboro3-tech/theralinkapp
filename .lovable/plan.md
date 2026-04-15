@@ -1,24 +1,21 @@
 
 
-# Eliminate Loading Between Sections
+## Update Hero Subheadlines
 
-## Problem
-All pages use `React.lazy()` which triggers a `Suspense` fallback (SplashScreen) on every navigation. Even with `requestIdleCallback` preloading, there's a race — if the user navigates before idle preload completes, they see the splash screen.
+Update the two audience-specific subheadlines in the hero section of the landing page.
 
-## Solution
-Convert the core navigation pages from lazy imports to **eager imports**. Pages that users switch between frequently should load with the initial bundle. Keep lazy loading only for infrequently visited pages (admin, enterprise, legal, etc.).
+### Changes
 
-## Changes in `src/App.tsx`
+**1. Client subheadline** (Landing.tsx line 416)
+- **Current:** "Tools and reflections to support you between therapy sessions — so you arrive more prepared and get more from every visit."
+- **New:** "Stay supported between sessions, track how you feel, reflect, and stay connected to your care."
 
-**Eagerly import these pages** (remove `lazy()` wrapper):
-- Dashboard, CheckIn, Progress, GetHelp, Profile, Journal, TherapeuticTools, SupportChat, Growth, Activity, Reflections, EmergencyCalm, SkillLibrary, Tracks
+**2. Therapist subheadline** (Landing.tsx line 417)
+- **Current:** "Help clients stay engaged and supported between sessions, with tools designed to extend your clinical impact."
+- **New:** "The system behind your therapy practice."
 
-**Keep lazy** (rarely visited):
-- Landing, Auth, Onboarding, PreAuthQuestionnaire, Moderator, Admin, NotFound, Therapist, TherapistClient, Enterprise, EnterpriseSetup, TherapistMarketplace, TherapistProfilePage, BecomeTherapist, TherapistSignup, AppGuide, PrivacyPolicy, StabilitySprint, Assessment, Unsubscribe, Terms, MyTherapist, JournalNewEntry, Contact, JoinTherapist, and all legal pages
-
-**Remove** the `requestIdleCallback` preload block (no longer needed for eagerly loaded pages).
-
-**Keep** the `Suspense` boundary for the remaining lazy pages — it just won't trigger for the core ones.
-
-This increases the initial bundle slightly but eliminates all loading screens when switching between the main app sections.
+### Files to modify
+| File | Lines | Change |
+|------|-------|--------|
+| `src/pages/Landing.tsx` | 416-417 | Update both audience toggle subheadlines |
 
