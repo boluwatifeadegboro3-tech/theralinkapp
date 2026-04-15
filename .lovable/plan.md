@@ -1,73 +1,47 @@
 
 
-# Deeper AI Personalization for Thera Chat
+# Faster Load + Cleaner AI Chat
 
-## The Feedback
-A real user says: "The ideas like chat and journal are great but the responses felt basic. Today any AI chatbot is giving such responses. I would recommend the output to be more customised, which might need more data from the user."
+## Performance improvements
 
-## What's Already Sent
-The `support-chat` edge function already fetches: nickname, goals, support preference, energy level, coping patterns, mood trends, recent check-in reflections, and active tracks.
+### 1. Prefetch the landing page critical path
+The `QueryClient` is created with defaults. Add `staleTime` and smarter defaults to reduce redundant requests on mount.
 
-## What's Missing
-The system has rich user data it's **not** sending to the AI:
+### 2. Eagerly preload the Dashboard chunk
+After the Landing page renders, use `requestIdleCallback` to preload the Dashboard chunk since most users navigate there. Add a preload hint in the Landing page component.
 
-1. **Thought challenges** — automatic thoughts, situations, emotions, balanced thoughts
-2. **Clinical assessments** — PHQ-9/GAD-7/WHO-5 scores and severity levels
-3. **Spiral sessions** — trigger tags, thought dumps, what helped
-4. **Tool usage history** — which therapeutic tools they've used and how often
-5. **Previous chat conversations** — recurring themes across sessions
+### 3. Reduce duplicate network calls
+The network logs show **triple** `check-subscription`, **triple** `ai_chat_usage`, and **double** `chat_conversations` calls on page load. The `SubscriptionProvider` and `useAIChatUsage` are likely called from multiple mount points. Fix by:
+- Adding `staleTime: 30_000` and `refetchOnWindowFocus: false` to the QueryClient defaults
+- Deduplicating subscription checks with a shared query key
 
-## Plan
+### 4. Optimize the SplashScreen
+Currently imports `TheralinkLogo` component. Inline a simple SVG or use CSS-only loading to avoid any JS dependency for the initial paint.
 
-### 1. Add 5 new data queries to the edge function
-Fetch in parallel (alongside existing queries):
-- Last 5 `thought_challenges` (situation, emotion, automatic_thought, balanced_thought)
-- Latest `clinical_assessments` per type (PHQ-9, GAD-7, WHO-5 scores + severity)
-- Last 3 `spiral_sessions` (trigger_tags, thought_dump, what helped)
-- Last 10 `user_tool_entries` grouped by tool_type (usage counts)
-- Summary from last 3 `chat_conversations` (to detect recurring themes)
+## AI Chat UI cleanup
 
-### 2. Build richer context sections
-Inject into the system prompt:
+### 5. Streamline SupportChatContainer welcome screen
+- Remove the `PremiumGate` + collapsible `AIInsightsPanel` from the welcome — it adds visual clutter before the user has even started chatting
+- Simplify the welcome to: logo, greeting, 4 suggestion pills in a cleaner layout
+- Reduce vertical spacing and remove the oversized gradient blur effect
 
-- **"Their Inner Patterns"** — recurring automatic thoughts and emotions from thought challenges
-- **"Clinical Picture"** — latest assessment severity levels (e.g., "moderate anxiety, mild depression")
-- **"What Triggers Them"** — spiral trigger tags and themes
-- **"Tools They've Tried"** — which exercises they use most, so Thera can reference them
-- **"Recurring Themes"** — patterns from past conversations
+### 6. Clean up ChatMessage layout
+- Reduce avatar size consistency (currently 6x6 in messages, 8x8 in typing indicator — normalize to 7x7)
+- Remove the `hover:bg-muted/30` row highlight — it's distracting in a chat interface
+- Make the copy button always subtly visible (not just on hover) on mobile, since hover doesn't work on touch
 
-### 3. Strengthen the prompt instruction
-Add a section telling the AI to actively reference this data:
-- "If they mention anxiety, connect it to their GAD-7 trend"
-- "Reference tools they've already used successfully"
-- "Acknowledge their spiral triggers when relevant"
-- "Notice if their current concern echoes past thought challenges"
+### 7. Simplify the input area
+- Remove the voice button when not supported (currently shows a disabled tooltip button — just hide it)
+- Tighten the bottom disclaimer text spacing
 
-## Technical details
+### 8. Typing indicator alignment
+- Match the avatar size and gap to ChatMessage for visual consistency
 
-**File modified:** `supabase/functions/support-chat/index.ts`
+## Files to modify
 
-All 5 new queries run in the existing `Promise.all` block (lines 315-348). Context is appended to the existing `userContext` string. No new tables, no client-side changes.
-
-### Example context output
-```
-## Their Inner Patterns
-- They often struggle with thoughts like: "I'm not good enough" (work situations)
-- Common emotions: anxious, overwhelmed
-- They've successfully reframed thoughts before — reference this as a strength
-
-## Clinical Picture  
-- GAD-7: moderate anxiety (score 12, 3 days ago)
-- PHQ-9: mild depression (score 7, 1 week ago)
-- Don't cite scores — just be aware of severity
-
-## What Triggers Spirals
-- Common triggers: work deadlines, social situations
-- What helped: breathing exercises, grounding
-- Reference these when they seem to be spiraling
-
-## Tools They Use
-- Most used: breathing (8x), grounding (5x), thought challenge (3x)
-- Suggest tools they haven't tried yet when appropriate
-```
+- `src/App.tsx` — QueryClient defaults + Dashboard preload
+- `src/components/support/SupportChatContainer.tsx` — Remove insights panel from welcome, simplify layout
+- `src/components/support/ChatMessage.tsx` — Normalize avatars, remove hover highlight, mobile copy button
+- `src/components/support/ChatInput.tsx` — Hide unsupported voice button, tighten spacing
+- `src/components/support/TypingIndicator.tsx` — Match avatar size to ChatMessage
 
