@@ -1,28 +1,32 @@
 
 
-## Fix Three Landing Page Sections
+## Replace Hero Tagline Badge with Logo Image
 
-### 1. Solution Cards — Fit properly on mobile (IMG_3801)
-The `SolutionSection` grid uses `md:grid-cols-3` which stacks to single column on mobile. The cards have `p-7` padding and `gap-6`. On a 393px viewport, the cards may feel cramped or have inconsistent spacing.
+### What changes
 
-**Changes in `SolutionSection` (lines 182-203):**
-- Reduce card padding from `p-7` to `p-6` on mobile
-- Tighten the gap between icon and title/description
-- Ensure the card content flows cleanly within mobile width
+**1. Hero tagline badge (lines 407-410)** — Replace the Sparkles icon + "THERALINK" text with the `TheralinkLogo` component inside the rounded pill badge. This matches the first screenshot (IMG_3804) showing the logo image inside the badge instead of text.
 
-### 2. How It Works — More vertical space (IMG_3802)
-The steps currently use `space-y-12`. The numbered circles and text need more breathing room.
+**2. Background dot pattern** — Already restored at `opacity-[0.08]` from the previous fix. No changes needed; it's visible as shown in IMG_3803-2.
 
-**Changes in `HowItWorksSection` (lines 212-235):**
-- Increase step spacing from `space-y-12` to `space-y-16`
-- Add more padding to the description text (`pt-2` instead of `pt-1`)
+### File to modify
+| File | Lines | Change |
+|------|-------|--------|
+| `src/pages/Landing.tsx` | 407-410 | Replace `Sparkles` icon + text span with `<TheralinkLogo size="sm" />` + "THERALINK" text inside the pill badge |
 
-### 3. Hero — Restore visible dot pattern background (IMG_3803)
-The dot pattern exists (lines 401-404) but at `opacity-[0.03]` it's nearly invisible. The screenshot shows it should be clearly visible.
+### Technical detail
+```tsx
+// Current (lines 407-410):
+<div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/8 border border-primary/15 mb-8">
+  <Sparkles className="h-3.5 w-3.5 text-primary" />
+  <span className="text-xs font-medium text-primary uppercase tracking-widest">Theralink</span>
+</div>
 
-**Changes in hero section (lines 401-404):**
-- Increase dot pattern opacity from `opacity-[0.03]` to `opacity-[0.08]` or similar to make dots clearly visible like in the reference image
+// New:
+<div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-background border border-border mb-8">
+  <TheralinkLogo size="sm" />
+  <span className="text-sm font-semibold text-primary uppercase tracking-widest">THERALINK</span>
+</div>
+```
 
-### File modified
-- `src/pages/Landing.tsx`
+The `Sparkles` icon import can be removed if unused elsewhere; otherwise it stays.
 
