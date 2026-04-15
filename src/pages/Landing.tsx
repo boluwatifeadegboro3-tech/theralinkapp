@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { CheckCircle2, Shield, Brain, HeartHandshake, BookOpen, Calendar, Users, ClipboardList, TrendingUp, ChevronLeft, ChevronRight } from 'lucide-react';
+import { CheckCircle2, Shield, Brain, HeartHandshake, BookOpen, Calendar, Users, ClipboardList, TrendingUp, ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Button } from '@/components/ui/button';
 import { Footer } from '@/components/Footer';
@@ -12,7 +12,6 @@ import { useAnalytics } from '@/hooks/useAnalytics';
 import { cn } from '@/lib/utils';
 import { useFadeInOnScroll } from '@/hooks/useFadeInOnScroll';
 import { useScrollProgress } from '@/hooks/useScrollProgress';
-import { useParallax } from '@/hooks/useParallax';
 
 const REFERRAL_CODE_KEY = 'theralink_referral_code';
 
@@ -122,14 +121,14 @@ const quotes = [
 
 function AudienceToggle({ audience, onChange }: { audience: Audience; onChange: (a: Audience) => void }) {
   return (
-    <div className="flex items-center justify-center gap-1 p-1 rounded-full bg-muted border border-border w-fit mx-auto">
+    <div className="flex items-center justify-center gap-1.5 p-1.5 rounded-full bg-muted/60 border border-border/50 w-fit mx-auto backdrop-blur-sm">
       <button
         onClick={() => onChange('therapist')}
         className={cn(
-          'px-5 py-2 rounded-full text-sm font-medium transition-all duration-200',
+          'px-6 py-2.5 rounded-full text-sm font-medium transition-all duration-300',
           audience === 'therapist'
-            ? 'bg-primary text-primary-foreground shadow-sm'
-            : 'text-muted-foreground hover:text-foreground',
+            ? 'bg-primary text-primary-foreground shadow-md'
+            : 'text-muted-foreground hover:text-foreground hover:bg-background/50',
         )}
       >
         I'm a Therapist
@@ -137,10 +136,10 @@ function AudienceToggle({ audience, onChange }: { audience: Audience; onChange: 
       <button
         onClick={() => onChange('client')}
         className={cn(
-          'px-5 py-2 rounded-full text-sm font-medium transition-all duration-200',
+          'px-6 py-2.5 rounded-full text-sm font-medium transition-all duration-300',
           audience === 'client'
-            ? 'bg-primary text-primary-foreground shadow-sm'
-            : 'text-muted-foreground hover:text-foreground',
+            ? 'bg-primary text-primary-foreground shadow-md'
+            : 'text-muted-foreground hover:text-foreground hover:bg-background/50',
         )}
       >
         I'm a Client
@@ -154,15 +153,17 @@ function ProblemSection({ title, subtitle, points, closing }: {
 }) {
   const fadeRef = useFadeInOnScroll<HTMLElement>();
   return (
-    <section ref={fadeRef} className="fade-section py-16 md:py-20 px-4 bg-muted/40">
+    <section ref={fadeRef} className="fade-section py-20 md:py-28 px-4 bg-muted/25">
       <div className="max-w-2xl mx-auto">
-        <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4 text-center">{title}</h2>
-        <p className="text-muted-foreground text-center mb-10">{subtitle}</p>
-        <ul className="space-y-4 mb-10">
+        <h2 className="text-2xl md:text-3xl font-semibold text-foreground mb-3 text-center leading-snug">{title}</h2>
+        <p className="text-muted-foreground text-center mb-12 text-lg">{subtitle}</p>
+        <ul className="space-y-5 mb-12">
           {points.map((p) => (
-            <li key={p} className="flex items-start gap-3">
-              <CheckCircle2 className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-              <span className="text-foreground">{p}</span>
+            <li key={p} className="flex items-start gap-4">
+              <div className="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center shrink-0 mt-0.5">
+                <CheckCircle2 className="h-4 w-4 text-primary" />
+              </div>
+              <span className="text-foreground leading-relaxed">{p}</span>
             </li>
           ))}
         </ul>
@@ -178,22 +179,22 @@ function SolutionSection({ title, blocks }: {
 }) {
   const fadeRef = useFadeInOnScroll<HTMLElement>();
   return (
-    <section ref={fadeRef} className="fade-section py-16 md:py-20 px-4">
+    <section ref={fadeRef} className="fade-section py-20 md:py-28 px-4">
       <div className="max-w-3xl mx-auto">
-        <h2 className="text-2xl md:text-3xl font-bold text-foreground text-center mb-12">{title}</h2>
-        <div className="grid md:grid-cols-3 gap-8">
+        <h2 className="text-2xl md:text-3xl font-semibold text-foreground text-center mb-14 leading-snug">{title}</h2>
+        <div className="grid md:grid-cols-3 gap-6">
           {blocks.map((block, i) => (
             <div
               key={block.title}
               className={cn(
-                'flex flex-col gap-3 rounded-xl border border-border bg-card p-6 hover-lift',
+                'flex flex-col gap-4 rounded-2xl border border-border/50 bg-card p-7 transition-all duration-300 hover:shadow-lg hover:-translate-y-1',
                 `stagger-${i + 1}`
               )}
             >
-              <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
-                <block.icon className="h-5 w-5 text-primary" />
+              <div className="w-12 h-12 rounded-xl bg-primary/8 flex items-center justify-center">
+                <block.icon className="h-6 w-6 text-primary" />
               </div>
-              <h3 className="font-semibold text-foreground">{block.title}</h3>
+              <h3 className="font-semibold text-foreground text-lg">{block.title}</h3>
               <p className="text-sm text-muted-foreground leading-relaxed">{block.description}</p>
             </div>
           ))}
@@ -209,21 +210,21 @@ function HowItWorksSection({ title, steps }: {
 }) {
   const fadeRef = useFadeInOnScroll<HTMLElement>();
   return (
-    <section ref={fadeRef} id="how-it-works" className="fade-section py-16 md:py-20 px-4 bg-muted/40">
+    <section ref={fadeRef} id="how-it-works" className="fade-section py-20 md:py-28 px-4 bg-muted/25">
       <div className="max-w-2xl mx-auto">
-        <h2 className="text-2xl md:text-3xl font-bold text-foreground text-center mb-12">{title}</h2>
+        <h2 className="text-2xl md:text-3xl font-semibold text-foreground text-center mb-14 leading-snug">{title}</h2>
         <div className="relative">
           {/* Connecting vertical line */}
-          <div className="absolute left-5 top-5 bottom-5 w-px bg-border" />
-          <div className="space-y-10">
+          <div className="absolute left-6 top-6 bottom-6 w-px bg-gradient-to-b from-primary/30 via-primary/15 to-transparent" />
+          <div className="space-y-12">
             {steps.map((step, i) => (
-              <div key={step.n} className={cn("flex items-start gap-5 relative", `stagger-${i + 1}`)}>
-                <div className="w-10 h-10 rounded-full gradient-calm flex items-center justify-center shrink-0 shadow-sm relative z-10">
-                  <span className="text-sm font-bold text-primary-foreground">{step.n}</span>
+              <div key={step.n} className={cn("flex items-start gap-6 relative", `stagger-${i + 1}`)}>
+                <div className="w-12 h-12 rounded-full bg-primary/10 border-2 border-primary/20 flex items-center justify-center shrink-0 relative z-10">
+                  <span className="text-sm font-bold text-primary">{step.n}</span>
                 </div>
-                <div>
-                  <h3 className="font-semibold text-foreground mb-1">{step.title}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{step.description}</p>
+                <div className="pt-1">
+                  <h3 className="font-semibold text-foreground mb-1.5 text-lg">{step.title}</h3>
+                  <p className="text-muted-foreground leading-relaxed">{step.description}</p>
                 </div>
               </div>
             ))}
@@ -239,15 +240,17 @@ function BenefitsSection({ title, subtitle, benefits }: {
 }) {
   const fadeRef = useFadeInOnScroll<HTMLElement>();
   return (
-    <section ref={fadeRef} className="fade-section py-16 md:py-20 px-4">
+    <section ref={fadeRef} className="fade-section py-20 md:py-28 px-4">
       <div className="max-w-2xl mx-auto">
-        <h2 className="text-2xl md:text-3xl font-bold text-foreground text-center mb-4">{title}</h2>
-        <p className="text-muted-foreground text-center mb-10">{subtitle}</p>
-        <ul className="space-y-4 max-w-md mx-auto">
+        <h2 className="text-2xl md:text-3xl font-semibold text-foreground text-center mb-3 leading-snug">{title}</h2>
+        <p className="text-muted-foreground text-center mb-12 text-lg">{subtitle}</p>
+        <ul className="space-y-5 max-w-lg mx-auto">
           {benefits.map((b, i) => (
-            <li key={b} className={cn("flex items-start gap-3", `stagger-${i + 1}`)}>
-              <CheckCircle2 className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-              <span className="text-foreground">{b}</span>
+            <li key={b} className={cn("flex items-start gap-4", `stagger-${i + 1}`)}>
+              <div className="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center shrink-0 mt-0.5">
+                <CheckCircle2 className="h-4 w-4 text-primary" />
+              </div>
+              <span className="text-foreground leading-relaxed">{b}</span>
             </li>
           ))}
         </ul>
@@ -291,11 +294,11 @@ function TestimonialCarousel({ quotes }: { quotes: { text: string; attr: string 
           {quotes.map((q) => (
             <blockquote
               key={q.text}
-              className="min-w-full px-2"
+              className="min-w-full px-3"
             >
-              <div className="border border-border rounded-xl bg-card p-6 hover-glow">
-                <p className="text-foreground italic mb-3 text-lg">"{q.text}"</p>
-                <cite className="text-sm text-muted-foreground not-italic">— {q.attr}</cite>
+              <div className="rounded-2xl bg-card border border-border/50 p-8 shadow-sm">
+                <p className="text-foreground italic mb-4 text-lg leading-relaxed">"{q.text}"</p>
+                <cite className="text-sm text-muted-foreground not-italic font-medium">— {q.attr}</cite>
               </div>
             </blockquote>
           ))}
@@ -304,27 +307,27 @@ function TestimonialCarousel({ quotes }: { quotes: { text: string; attr: string 
       {/* Nav arrows */}
       <button
         onClick={() => go(-1)}
-        className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 w-8 h-8 rounded-full bg-card border border-border flex items-center justify-center hover:bg-accent transition-colors"
+        className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-5 w-9 h-9 rounded-full bg-card border border-border/50 flex items-center justify-center hover:bg-accent transition-all shadow-sm"
         aria-label="Previous quote"
       >
-        <ChevronLeft className="h-4 w-4 text-foreground" />
+        <ChevronLeft className="h-4 w-4 text-muted-foreground" />
       </button>
       <button
         onClick={() => go(1)}
-        className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 w-8 h-8 rounded-full bg-card border border-border flex items-center justify-center hover:bg-accent transition-colors"
+        className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-5 w-9 h-9 rounded-full bg-card border border-border/50 flex items-center justify-center hover:bg-accent transition-all shadow-sm"
         aria-label="Next quote"
       >
-        <ChevronRight className="h-4 w-4 text-foreground" />
+        <ChevronRight className="h-4 w-4 text-muted-foreground" />
       </button>
       {/* Dot indicators */}
-      <div className="flex items-center justify-center gap-2 mt-6">
+      <div className="flex items-center justify-center gap-2.5 mt-8">
         {quotes.map((_, i) => (
           <button
             key={i}
             onClick={() => { clearInterval(timerRef.current); setCurrent(i); }}
             className={cn(
-              'w-2 h-2 rounded-full transition-all duration-300',
-              i === current ? 'bg-primary w-6' : 'bg-border hover:bg-muted-foreground/40'
+              'h-2 rounded-full transition-all duration-300',
+              i === current ? 'bg-primary w-7' : 'bg-border w-2 hover:bg-muted-foreground/40'
             )}
             aria-label={`Go to quote ${i + 1}`}
           />
@@ -344,7 +347,6 @@ export default function Landing() {
   const { trackPageView } = useAnalytics();
   const [audience, setAudience] = useState<Audience>('therapist');
   const scrollProgress = useScrollProgress();
-  const parallaxOffset = useParallax(0.3);
 
   useEffect(() => { trackPageView('landing', {}); }, []);
 
@@ -369,82 +371,83 @@ export default function Landing() {
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
-      {/* ── Header with scroll progress ── */}
-      <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur-sm">
-        <div className="container mx-auto px-4 h-14 flex items-center justify-between">
-          <div className="flex items-center gap-2">
+      {/* ── Header ── */}
+      <header className="sticky top-0 z-50 border-b border-border/50 bg-background/80 backdrop-blur-md">
+        <div className="container mx-auto px-4 h-16 flex items-center justify-between">
+          <div className="flex items-center gap-2.5">
             <TheralinkLogo size="sm" />
             <span className="font-semibold text-sm text-foreground tracking-wide">THERALINK</span>
           </div>
           <div className="flex items-center gap-3">
             <LanguageSelector />
-            <Button variant="ghost" size="sm" asChild>
+            <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-foreground" asChild>
               <Link to="/auth">Sign in</Link>
             </Button>
           </div>
         </div>
         {/* Scroll progress bar */}
         <div
-          className="scroll-progress-bar bg-primary"
+          className="scroll-progress-bar bg-primary/80"
           style={{ transform: `scaleX(${scrollProgress})` }}
         />
       </header>
 
       <main className="flex-1">
 
-        {/* ── HERO with parallax ── */}
-        <section
-          className="py-20 md:py-28 px-4 relative overflow-hidden"
-        >
-          <div
-            className="absolute inset-0 bg-cover bg-center will-change-transform"
-            style={{
-              backgroundImage: "url('/therapy-room-bg.jpg')",
-              transform: `translateY(${parallaxOffset}px)`,
-            }}
-          />
-          <div className="absolute inset-0 bg-background/60" />
+        {/* ── HERO ── */}
+        <section className="py-24 md:py-32 px-4 relative overflow-hidden">
+          {/* Soft gradient background */}
+          <div className="absolute inset-0 bg-gradient-to-b from-background via-background to-muted/30" />
+          <div className="absolute inset-0 opacity-[0.03]" style={{
+            backgroundImage: 'radial-gradient(circle at 1px 1px, hsl(var(--primary)) 1px, transparent 0)',
+            backgroundSize: '32px 32px'
+          }} />
+
           <div className="max-w-2xl mx-auto text-center relative z-10">
-            <p className="text-sm font-medium text-primary uppercase tracking-widest mb-6">
-              Theralink
-            </p>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight mb-6 text-balance">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/8 border border-primary/15 mb-8">
+              <Sparkles className="h-3.5 w-3.5 text-primary" />
+              <span className="text-xs font-medium text-primary uppercase tracking-widest">Theralink</span>
+            </div>
+
+            <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold text-foreground leading-[1.15] mb-6 text-balance">
               The operating system for modern mental healthcare
             </h1>
-            <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-xl mx-auto">
+
+            <p className="text-lg md:text-xl text-muted-foreground mb-12 max-w-xl mx-auto leading-relaxed font-light text-balance">
               {audience === 'client'
                 ? 'Stay supported between sessions, track how you feel, reflect, and stay connected to your care.'
                 : 'The system behind your therapy practice.'}
             </p>
 
             {/* Audience toggle */}
-            <div className="mb-8">
-              <p className="text-sm text-muted-foreground mb-3">Who are you?</p>
+            <div className="mb-10">
+              <p className="text-sm text-muted-foreground/70 mb-3 font-medium">Who are you?</p>
               <AudienceToggle audience={audience} onChange={setAudience} />
             </div>
 
             {/* CTAs */}
             {audience === 'therapist' && (
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-6">
-                <Button variant="hero" size="xl" className="hover:shadow-lg hover:-translate-y-0.5 transition-all" asChild>
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-8">
+                <Button variant="hero" size="xl" className="hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 rounded-xl" asChild>
                   <Link to="/questionnaire">Start using Theralink</Link>
                 </Button>
-                <Button variant="outline" size="xl" asChild>
+                <Button variant="outline" size="xl" className="rounded-xl border-border/60" asChild>
                   <a href="#how-it-works">See how it works</a>
                 </Button>
               </div>
             )}
             {audience === 'client' && (
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-6">
-                <Button variant="hero" size="xl" className="hover:shadow-lg hover:-translate-y-0.5 transition-all" asChild>
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-8">
+                <Button variant="hero" size="xl" className="hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 rounded-xl" asChild>
                   <Link to="/questionnaire">Get started with Theralink</Link>
                 </Button>
-                <Button variant="outline" size="xl" asChild>
+                <Button variant="outline" size="xl" className="rounded-xl border-border/60" asChild>
                   <a href="#how-it-works">See how it works</a>
                 </Button>
               </div>
             )}
-            <p className="text-sm text-muted-foreground">Built with therapist feedback.</p>
+
+            <p className="text-sm text-muted-foreground/60">Built with therapist feedback.</p>
           </div>
         </section>
 
@@ -452,21 +455,26 @@ export default function Landing() {
         {audience === 'therapist' && (
           <>
             {/* ── BENEFIT BLOCKS (therapist only) ── */}
-            <FadeSection className="w-full max-w-5xl mx-auto px-4 py-12 md:py-16">
+            <FadeSection className="w-full max-w-5xl mx-auto px-4 py-16 md:py-20">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 {[
                   { icon: ClipboardList, title: 'Reduce admin load', desc: 'Spend less time on notes and organisation.' },
                   { icon: HeartHandshake, title: 'Support clients between sessions', desc: 'Track mood, reflections, and progress easily.' },
                   { icon: TrendingUp, title: 'Grow your practice', desc: 'Get discovered and manage your caseload in one place.' },
                 ].map(({ icon: Icon, title, desc }, i) => (
-                  <div key={title} className={cn("rounded-xl border border-border bg-card p-6 text-center hover-lift", `stagger-${i + 1}`)}>
-                    <Icon className="mx-auto h-8 w-8 text-primary mb-4" />
+                  <div key={title} className={cn(
+                    "rounded-2xl border border-border/50 bg-card p-7 text-center transition-all duration-300 hover:shadow-lg hover:-translate-y-1",
+                    `stagger-${i + 1}`
+                  )}>
+                    <div className="w-14 h-14 rounded-xl bg-primary/8 flex items-center justify-center mx-auto mb-5">
+                      <Icon className="h-7 w-7 text-primary" />
+                    </div>
                     <h3 className="text-lg font-semibold text-foreground mb-2">{title}</h3>
-                    <p className="text-sm text-muted-foreground">{desc}</p>
+                    <p className="text-sm text-muted-foreground leading-relaxed">{desc}</p>
                   </div>
                 ))}
               </div>
-              <p className="text-center text-sm text-muted-foreground mt-8">
+              <p className="text-center text-sm text-muted-foreground/70 mt-10">
                 Built for private therapists, student therapists, and growing practices.
               </p>
             </FadeSection>
@@ -491,23 +499,23 @@ export default function Landing() {
               benefits={therapistBenefits}
             />
 
-            <FadeSection className="py-16 md:py-20 px-4 bg-muted/40">
+            <FadeSection className="py-20 md:py-28 px-4 bg-muted/25">
               <div className="max-w-2xl mx-auto text-center">
-                <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
+                <h2 className="text-2xl md:text-3xl font-semibold text-foreground mb-4 leading-snug">
                   Make therapy more effective between sessions.
                 </h2>
-                <p className="text-muted-foreground mb-10">
+                <p className="text-muted-foreground mb-12 text-lg leading-relaxed">
                   Theralink is built to help therapists extend their impact beyond the therapy room.
                 </p>
-                <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-6">
-                  <Button variant="hero" size="xl" className="hover:shadow-lg hover:-translate-y-0.5 transition-all" asChild>
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-8">
+                  <Button variant="hero" size="xl" className="hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 rounded-xl" asChild>
                     <Link to="/questionnaire">Start using Theralink</Link>
                   </Button>
-                  <Button variant="outline" size="xl" asChild>
+                  <Button variant="outline" size="xl" className="rounded-xl border-border/60" asChild>
                     <Link to="/become-therapist">Explore therapist tools</Link>
                   </Button>
                 </div>
-                <p className="text-sm text-muted-foreground">For therapists supporting real change.</p>
+                <p className="text-sm text-muted-foreground/60">For therapists supporting real change.</p>
               </div>
             </FadeSection>
           </>
@@ -535,36 +543,38 @@ export default function Landing() {
               benefits={clientBenefits}
             />
 
-            <FadeSection className="py-16 md:py-20 px-4 bg-muted/40">
+            <FadeSection className="py-20 md:py-28 px-4 bg-muted/25">
               <div className="max-w-2xl mx-auto text-center">
-                <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
+                <h2 className="text-2xl md:text-3xl font-semibold text-foreground mb-4 leading-snug">
                   Stay connected to your therapeutic work.
                 </h2>
-                <p className="text-muted-foreground mb-10">
+                <p className="text-muted-foreground mb-12 text-lg leading-relaxed">
                   Theralink is designed to support you in the moments between — with tools that are calm, structured, and built around therapy.
                 </p>
-                <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-6">
-                  <Button variant="hero" size="xl" className="hover:shadow-lg hover:-translate-y-0.5 transition-all" asChild>
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-8">
+                  <Button variant="hero" size="xl" className="hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 rounded-xl" asChild>
                     <Link to="/questionnaire">Get started with Theralink</Link>
                   </Button>
                 </div>
-                <p className="text-sm text-muted-foreground">A complement to therapy, not a replacement for it.</p>
+                <p className="text-sm text-muted-foreground/60">A complement to therapy, not a replacement for it.</p>
               </div>
             </FadeSection>
           </>
         )}
 
         {/* ── TRUST & SAFETY (always shown) ── */}
-        <FadeSection className="py-16 md:py-20 px-4 bg-muted/40">
+        <FadeSection className="py-20 md:py-28 px-4 bg-muted/25">
           <div className="max-w-2xl mx-auto text-center">
-            <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
+            <h2 className="text-2xl md:text-3xl font-semibold text-foreground mb-4 leading-snug">
               Designed with clinical responsibility in mind
             </h2>
-            <ul className="mt-10 space-y-4 text-left max-w-md mx-auto">
+            <ul className="mt-12 space-y-4 text-left max-w-md mx-auto">
               {trustPoints.map((point) => (
-                <li key={point} className="flex items-start gap-3 hover-glow rounded-lg p-2 -m-2 border border-transparent transition-all">
-                  <Shield className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                  <span className="text-foreground">{point}</span>
+                <li key={point} className="flex items-start gap-4 rounded-xl p-3 -m-3 transition-all hover:bg-accent/40">
+                  <div className="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center shrink-0 mt-0.5">
+                    <Shield className="h-3.5 w-3.5 text-primary" />
+                  </div>
+                  <span className="text-foreground leading-relaxed">{point}</span>
                 </li>
               ))}
             </ul>
@@ -572,9 +582,9 @@ export default function Landing() {
         </FadeSection>
 
         {/* ── SOCIAL PROOF — Carousel (always shown) ── */}
-        <FadeSection className="py-16 md:py-20 px-4">
+        <FadeSection className="py-20 md:py-28 px-4">
           <div className="max-w-2xl mx-auto">
-            <h2 className="text-2xl md:text-3xl font-bold text-foreground text-center mb-12">
+            <h2 className="text-2xl md:text-3xl font-semibold text-foreground text-center mb-14 leading-snug">
               Early therapist feedback
             </h2>
             <TestimonialCarousel quotes={quotes} />
@@ -582,18 +592,26 @@ export default function Landing() {
         </FadeSection>
 
         {/* ── FOUNDER (always shown) ── */}
-        <FadeSection className="py-16 md:py-20 px-4">
+        <FadeSection className="py-20 md:py-28 px-4">
           <div className="max-w-xl mx-auto">
-            <div className="rounded-xl border border-border bg-card p-8 border-l-4 border-l-primary">
-              <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-6">
+            <div className="rounded-2xl bg-muted/30 border border-border/50 p-8 md:p-10">
+              <h2 className="text-2xl md:text-3xl font-semibold text-foreground mb-6 leading-snug">
                 Why I built Theralink
               </h2>
-              <p className="text-foreground leading-relaxed mb-6">
+              <p className="text-foreground/80 leading-relaxed mb-6 text-lg">
                 I built Theralink after seeing how much therapeutic work happens outside the therapy
                 room. My goal is simple: help therapists support clients between sessions without
                 increasing workload.
               </p>
-              <p className="text-muted-foreground italic">— Sam Tife, Founder</p>
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+                  <span className="text-sm font-bold text-primary">ST</span>
+                </div>
+                <div>
+                  <p className="text-foreground font-medium text-sm">Sam Tife</p>
+                  <p className="text-muted-foreground text-sm">Founder</p>
+                </div>
+              </div>
             </div>
           </div>
         </FadeSection>
