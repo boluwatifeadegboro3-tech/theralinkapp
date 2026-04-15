@@ -64,6 +64,7 @@ export function SupportChatContainer() {
   const { greeting, isLoading: greetingLoading } = usePersonalizedGreeting();
   const { toast } = useToast();
   const scrollRef = useRef<HTMLDivElement>(null);
+  const bottomRef = useRef<HTMLDivElement>(null);
   const isMobile = useIsMobile();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [crisisDialogOpen, setCrisisDialogOpen] = useState(false);
@@ -72,15 +73,17 @@ export function SupportChatContainer() {
 
   const displayGreeting = greetingLoading ? "Hey. How can I help you today?" : greeting;
 
-  // Auto-scroll: bottom for new messages, top for history loads
+  // Auto-scroll: smooth scroll to bottom for new messages, jump to top for history
   useEffect(() => {
-    if (scrollRef.current) {
-      if (isHistoryLoad) {
+    if (isHistoryLoad) {
+      // For history loads, scroll to top to show beginning of conversation
+      if (scrollRef.current) {
         scrollRef.current.scrollTop = 0;
-        setIsHistoryLoad(false);
-      } else {
-        scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
       }
+      setIsHistoryLoad(false);
+    } else {
+      // For new messages, smooth scroll to the bottom anchor
+      bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
     }
   }, [messages, isHistoryLoad]);
 
