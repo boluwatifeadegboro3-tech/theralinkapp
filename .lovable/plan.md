@@ -1,70 +1,32 @@
 
-# Fix Thera chat layout + one-tap history behavior
 
-## What’s actually broken
-1. The composer is still not pinned like ChatGPT because the chat shell never gets a true full-height mobile viewport. `SupportChatContainer` uses `h-full max-h-[calc(100vh-56px)]`, but that only caps height — it does not force the chat to fill the available screen on mobile.
-2. History scroll-to-top is racing incorrectly. `isHistoryLoad` is set before `loadConversation()` finishes, so the effect scrolls the old view to top, clears the flag, then the newly loaded conversation arrives and gets auto-scrolled back to the bottom.
-3. The mobile history drawer is currently opened through `SheetTrigger`, which can feel unreliable on a tiny icon hit target. A direct open button will make it respond on the first tap consistently.
+# Faster Section Switching
 
-## Implementation plan
+## Problem
+Every page is lazy-loaded with `React.lazy()`. When you tap between sections (Dashboard, Check-in, Progress, Profile, Get Help), the browser has to download each page's JavaScript chunk before it can render. During that download, the full SplashScreen (logo + pulsing dots) flashes — making transitions feel slow and jarring.
 
-### 1. Give the support chat a real full-height mobile shell
-**Files:** `src/pages/SupportChat.tsx`, `src/components/support/SupportChatContainer.tsx`
+## Solution
 
-- Make the page use a strict vertical flex layout with a real viewport height:
-  - page wrapper: `min-h-[100dvh] flex flex-col`
-  - main area: `flex-1 min-h-0`
-- Remove the fragile `max-h-[calc(100vh-56px)]` sizing from `SupportChatContainer`
-- Make the chat shell itself `flex h-full min-h-0 overflow-hidden`
-- Keep the message list as the only scrollable region: `flex-1 min-h-0 overflow-y-auto`
-- Keep the input in a non-scrolling footer (`shrink-0`) so it stays pinned to the bottom like ChatGPT
+Two changes that together eliminate the perceived delay:
 
-### 2. Make history open on the first tap
-**File:** `src/components/support/SupportChatContainer.tsx`
+### 1. Preload all core navigation pages at idle time
+Right now only Dashboard is preloaded during idle. Extend this to preload **all 5 bottom-nav pages** (Dashboard, Check-in, Progress, Get Help, Profile) plus the frequently visited Tools and Journal pages. This means by the time the user taps a nav item, the chunk is already cached.
 
-- Replace the mobile `SheetTrigger` wrapper with a normal button:
-  - `onClick={() => setSidebarOpen(true)}`
-- Keep the sheet controlled with `open={sidebarOpen}` / `onOpenChange={setSidebarOpen}`
-- Slightly enlarge the tap target if needed, but keep the clean minimal look
+```
+requestIdleCallback → preload Dashboard, CheckIn, Progress, GetHelp, Profile, Journal, TherapeuticTools
+```
 
-This removes trigger indirection and makes the drawer behavior deterministic on mobile.
+### 2. Replace the heavy SplashScreen fallback with a lightweight shimmer
+Instead of the full-screen logo animation while a chunk loads, show a minimal skeleton placeholder (a simple centered spinner or fade). This way, even if a chunk hasn't finished preloading, the transition feels instant rather than showing a branded loading screen.
 
-### 3. Fix history so selected chats open from the very first message
-**Files:** `src/components/support/SupportChatContainer.tsx`, optionally `src/hooks/useSupportChat.ts`
+## Files to change
 
-- Remove the current `isHistoryLoad` state-based scroll logic
-- Replace it with a ref-based “pending scroll mode” so it only applies after the selected conversation has actually loaded
-- Update `handleSelectConversation` to:
-  1. mark next scroll mode as `"top"`
-  2. close the drawer
-  3. await `loadConversation(id)`
-- After the new messages render, run a top scroll once
-- For normal sending/streaming, keep the existing bottom-anchor auto-scroll behavior
-
-Recommended approach:
-- use `useLayoutEffect` or `requestAnimationFrame` after the loaded messages commit
-- only scroll to bottom for active/new chat updates
-- only scroll to top for history selections
-
-This will make old conversations open at message #1 every time.
-
-### 4. Preserve ChatGPT-style behavior for active chats
-**File:** `src/components/support/SupportChatContainer.tsx`
-
-- Keep the bottom anchor pattern for live chatting
-- Keep `justify-end` only for active short conversations
-- Ensure history loads bypass smooth bottom scrolling
-- If needed, use:
-  - top scroll for history: instant
-  - bottom scroll for new messages: smooth
-
-## Files to update
-- `src/pages/SupportChat.tsx`
-- `src/components/support/SupportChatContainer.tsx`
-- `src/hooks/useSupportChat.ts` (only if returning a clearer completion signal from `loadConversation` helps)
+| File | Change |
+|------|--------|
+| `src/App.tsx` | Expand the `requestIdleCallback` block to preload all core pages; replace `PageLoader` with a lightweight spinner instead of `SplashScreen` |
 
 ## Expected result
-- The message box stays pinned at the bottom on mobile
-- The history drawer opens on the first tap
-- Selecting any past conversation opens it from the very first message, not the latest one
-- Live chat still behaves like ChatGPT with smooth bottom anchoring for new messages
+- Tapping between bottom-nav sections is near-instant (chunks already cached)
+- If a chunk isn't ready yet, a subtle spinner shows instead of the full splash screen
+- No changes to page content or functionality
+
