@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
 const TOUR_COUNT_KEY = 'therapist_tour_show_count';
-const MAX_SHOWS = 3;
+const MAX_SHOWS = 1;
 
 const STEP_KEYS = [
   { icon: '👋', titleKey: 'therapistTour.welcomeTitle', bodyKey: 'therapistTour.welcomeBody', ctaKey: 'therapistTour.letsGo', bg: 'bg-primary/10', isLast: false },
