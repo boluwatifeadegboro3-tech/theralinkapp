@@ -85,11 +85,7 @@ if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
 }
 
 // Lightweight fallback — no heavy splash screen between sections
-const PageLoader = () => (
-  <div className="min-h-screen flex items-center justify-center bg-background">
-    <div className="h-6 w-6 border-2 border-primary border-t-transparent rounded-full animate-spin" />
-  </div>
-);
+const PageLoader = () => <SplashScreen />;
 // Root layout component with providers
 const RootLayout = () => (
   <AuthProvider>
