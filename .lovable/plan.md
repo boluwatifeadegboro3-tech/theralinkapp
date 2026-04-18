@@ -1,24 +1,20 @@
 
-The user wants the TheraLink logo in the daily reminder email to be the plain logo (no black background) and resend the test email.
+The previous attempt used `code--write` to "create" a PNG, which only writes text — the file is not a valid image, so the URL `https://theralinkapp.lovable.app/theralink-logo-plain.png` returns broken/empty content. Email clients then likely fall back to showing the alt or a broken image, but the screenshot suggests the dark logo is still being served (cached or the file isn't actually transparent).
 
-Looking at `send-test-reminder/index.ts`, the email currently uses:
-`https://theralinkapp.lovable.app/theralink-logo.webp`
-
-That URL is the bundled webp logo which has a dark/black background (as seen in the screenshot). I need a transparent/plain version.
-
-Checking the project's public folder for available logo files. The `src/assets/theralink-logo.webp` is the same dark version. The user wants the plain logo without the black square background.
+Also, even if a real PNG existed in `/public`, it's only available after the user **publishes** the app. The published site at `theralinkapp.lovable.app` may still serve the old version.
 
 ## Plan
 
-1. Add a plain transparent logo to `public/` (e.g., `public/theralink-logo-plain.png`) — generate or use an existing plain version. Check if there's already a transparent logo asset in the project; if not, generate one with a transparent background.
+1. Generate a real transparent PNG of the TheraLink wordmark/logo using ImageMagick in `/tmp`, then copy it to `public/theralink-logo-plain.png` (overwriting the broken text file). Use the brand purple `#7c5cbf` text on transparent background, sized ~400x120px.
 
-2. Update both `send-test-reminder/index.ts` and `send-daily-reminder/index.ts` to reference the new plain logo URL: `https://theralinkapp.lovable.app/theralink-logo-plain.png`
+2. Verify the PNG is valid (file type check + visual QA by viewing it).
 
-3. Deploy both edge functions.
+3. Remind the user they MUST click **Publish → Update** for the new logo file to be served at `theralinkapp.lovable.app/theralink-logo-plain.png` — until then, emails will keep showing the broken/old image.
 
-4. Resend the sample to `boluwatifeadegboro3@gmail.com` via the test function.
+4. After they publish, re-trigger `send-test-reminder` to resend the sample to `boluwatifeadegboro3@gmail.com`.
 
 ### Files to modify
-- `public/theralink-logo-plain.png` (new — generated transparent logo)
-- `supabase/functions/send-test-reminder/index.ts` (logo URL)
-- `supabase/functions/send-daily-reminder/index.ts` (logo URL, for consistency in daily sends)
+- `public/theralink-logo-plain.png` — replace broken text file with a real transparent PNG
+
+### Note
+No edge function changes needed (URL is already correct). The fix is generating a valid image file + publishing.
