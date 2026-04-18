@@ -1,0 +1,55 @@
+import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+
+const corsHeaders = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+};
+
+serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
+
+  try {
+    const { email, name = "there", variantIndex } = await req.json();
+    const resendApiKey = Deno.env.get("RESEND_API_KEY");
+    if (!resendApiKey) throw new Error("RESEND_API_KEY not configured");
+    if (!email) throw new Error("email required");
+
+    // Same 14 variants as send-daily-reminder
+    const DAILY_VARIANTS = [
+      { subject: (n: string) => `${n}, a small moment for you today 🌿`, eyebrow: "TODAY'S INVITATION", heading: (n: string) => `Hey ${n}, how are you really doing?`, body: "Not the polite version. The honest one. Take 60 seconds to check in with yourself — no one's watching, no judgement.", highlight: { title: "A 60-second check-in", lines: ["🌡️ Log your mood", "💭 Notice what you're feeling", "🌱 See your week unfold"] }, cta: "Check in now", closing: "Small moments compound. You've got this." },
+      { subject: (n: string) => `${n}, your mind deserves a pause 💜`, eyebrow: "REMINDER", heading: (n: string) => `${n}, when did you last breathe — really breathe?`, body: "Between meetings, messages and to-dos, your nervous system rarely gets a break. Two minutes of grounding can shift your whole day.", highlight: { title: "Quick reset tools", lines: ["🌬️ Box breathing (2 min)", "🧊 5-4-3-2-1 grounding", "🚶 Sensory walk"] }, cta: "Try a tool", closing: "Calm is a skill. Practice it gently." },
+      { subject: () => `Tiny progress is still progress 🌱`, eyebrow: "TODAY", heading: (n: string) => `Hi ${n} — one small step today?`, body: "Healing isn't linear and it isn't loud. Often it looks like a single check-in, a moment of honesty, or asking for help.", highlight: { title: "What feels doable today?", lines: ["✍️ Write one sentence in your journal", "📚 Read one lesson", "💬 Talk to Thera AI for 5 minutes"] }, cta: "Open Theralink", closing: "Whatever you choose is enough." },
+    ];
+
+    const now = new Date();
+    const dayOfYear = Math.floor((now.getTime() - new Date(now.getFullYear(), 0, 0).getTime()) / 86400000);
+    const idx = typeof variantIndex === "number" ? variantIndex % DAILY_VARIANTS.length : dayOfYear % DAILY_VARIANTS.length;
+    const variant = DAILY_VARIANTS[idx];
+
+    const heading = variant.heading(name);
+    const lines = variant.highlight.lines.map((l) => `<tr><td style="padding-bottom:8px;"><p style="margin:0;font-size:14px;color:#4a4a6a;line-height:1.6;">${l}</p></td></tr>`).join("");
+
+    const html = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /></head><body style="margin:0;padding:0;background-color:#f4f0f9;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;"><table width="100%" cellpadding="0" cellspacing="0" style="background-color:#f4f0f9;padding:40px 20px;"><tr><td align="center"><table width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;"><tr><td align="center" style="padding-bottom:24px;"><img src="https://theralinkapp.lovable.app/theralink-logo.webp" alt="Theralink" style="height:48px;width:auto;display:block;" /></td></tr><tr><td style="background-color:#ffffff;border-radius:16px;padding:40px 36px;box-shadow:0 2px 12px rgba(124,92,191,0.08);"><p style="margin:0 0 12px;font-size:12px;font-weight:700;color:#7c5cbf;text-transform:uppercase;letter-spacing:1px;">${variant.eyebrow}</p><h1 style="margin:0 0 20px;font-size:22px;font-weight:700;color:#1a1a2e;line-height:1.3;">${heading}</h1><p style="margin:0 0 24px;font-size:15px;line-height:1.7;color:#4a4a6a;">${variant.body}</p><table width="100%" cellpadding="0" cellspacing="0" style="background-color:#f4f0f9;border-radius:12px;padding:20px;margin-bottom:28px;"><tr><td style="padding-bottom:12px;"><p style="margin:0;font-size:13px;font-weight:600;color:#7c5cbf;text-transform:uppercase;letter-spacing:0.5px;">${variant.highlight.title}</p></td></tr>${lines}</table><table width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding-bottom:24px;"><a href="https://theralinkapp.lovable.app" style="display:inline-block;background-color:#7c5cbf;color:#ffffff;padding:14px 36px;border-radius:12px;text-decoration:none;font-weight:600;font-size:15px;">${variant.cta} →</a></td></tr></table><p style="margin:0;font-size:14px;line-height:1.7;color:#888;text-align:center;">${variant.closing} 🌿</p></td></tr><tr><td style="padding-top:24px;"><p style="margin:0;font-size:12px;color:#aaa;text-align:center;line-height:1.6;">You're receiving this as a Theralink test email.</p></td></tr></table></td></tr></table></body></html>`;
+
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${resendApiKey}` },
+      body: JSON.stringify({
+        from: "Theralink <info@theralinkapp.me>",
+        to: [email],
+        subject: `[Sample] ${variant.subject(name)}`,
+        html,
+      }),
+    });
+
+    const text = await res.text();
+    return new Response(JSON.stringify({ ok: res.ok, status: res.status, response: text, variantIndex: idx }), {
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
+  } catch (e) {
+    return new Response(JSON.stringify({ error: e instanceof Error ? e.message : "Unknown" }), {
+      status: 500,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
+  }
+});
