@@ -177,7 +177,7 @@ function buildEmailHtml(opts: {
 <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#f4f0f9;padding:40px 20px;"><tr><td align="center">
 <table width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;">
   <tr><td align="center" style="padding-bottom:24px;">
-    <img src="https://theralinkapp.lovable.app/theralink-logo.webp" alt="Theralink" style="height:48px;width:auto;display:block;" />
+    <img src="https://theralinkapp.lovable.app/theralink-logo-plain.png" alt="Theralink" style="height:56px;width:auto;display:block;" />
   </td></tr>
   <tr><td style="background-color:#ffffff;border-radius:16px;padding:40px 36px;box-shadow:0 2px 12px rgba(124,92,191,0.08);">
     <p style="margin:0 0 12px;font-size:12px;font-weight:700;color:#7c5cbf;text-transform:uppercase;letter-spacing:1px;">${variant.eyebrow}</p>
