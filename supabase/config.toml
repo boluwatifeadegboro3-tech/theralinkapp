@@ -116,3 +116,6 @@ verify_jwt = false
 
 [functions.handle-email-suppression]
 verify_jwt = false
+
+[functions.send-unread-message-emails]
+verify_jwt = true
