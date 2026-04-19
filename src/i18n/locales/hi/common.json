@@ -86,12 +86,12 @@
   },
   "seo": {
     "landing": {
-      "title": "TheraLink – The operating system for modern therapy practices",
+      "title": "Theralink – The operating system for modern therapy practices",
       "description": "Manage clients, reduce admin, support clients between sessions, and grow your practice — all in one platform."
     },
     "auth": {
       "title": "Sign In or Create Account",
-      "description": "Sign in to your TheraLink account or create a new one to start your journey toward emotional regulation and mental clarity."
+      "description": "Sign in to your Theralink account or create a new one to start your journey toward emotional regulation and mental clarity."
     },
     "dashboard": {
       "title": "Your Dashboard",
@@ -131,10 +131,10 @@
     },
     "questionnaire": {
       "title": "Getting to Know You",
-      "description": "Answer a few questions to help us personalize your TheraLink experience."
+      "description": "Answer a few questions to help us personalize your Theralink experience."
     },
     "onboarding": {
-      "title": "Welcome to TheraLink",
+      "title": "Welcome to Theralink",
       "description": "Complete your setup to start your personalized emotional wellness journey."
     },
     "journal": {
@@ -155,19 +155,19 @@
     },
     "dpa": {
       "title": "Data Processing Agreement",
-      "description": "How TheraLink processes personal data on behalf of therapists, in compliance with UK GDPR and the Data Protection Act 2018."
+      "description": "How Theralink processes personal data on behalf of therapists, in compliance with UK GDPR and the Data Protection Act 2018."
     },
     "safeguarding": {
       "title": "Safeguarding Policy",
-      "description": "TheraLink approach to safeguarding users at risk of harm, including crisis detection, escalation procedures, and duty of care."
+      "description": "Theralink approach to safeguarding users at risk of harm, including crisis detection, escalation procedures, and duty of care."
     },
     "therapistAgreement": {
       "title": "Therapist Agreement",
-      "description": "Terms governing the professional relationship between therapists and the TheraLink platform."
+      "description": "Terms governing the professional relationship between therapists and the Theralink platform."
     },
     "acceptableUse": {
       "title": "Acceptable Use Policy",
-      "description": "Platform rules and expectations for all TheraLink users, including prohibited conduct and enforcement."
+      "description": "Platform rules and expectations for all Theralink users, including prohibited conduct and enforcement."
     }
   },
   "questionnaireQuestions": {
