@@ -1,45 +1,41 @@
 
 
 ## Goal
-Send an email notification when a Theralink message (therapist ↔ client) hasn't been opened within 1 hour of being sent.
+On the pre-signup questionnaire, make the therapist version of Q2 ("What brings you to Theralink"), Q3 ("What kind of support…"), and Q4 ("Anything you'd like us to know") visibly distinct and clearly therapist-oriented — different from the client-facing wording.
 
-## Approach
+## Current state
+The code already swaps to `THERAPIST_QUESTIONS` after the user picks a therapist intent in Q1. But the wording of Q2/Q3/Q4 isn't distinctly professional enough, so therapists may feel they're answering client questions.
 
-**Trigger source**: `therapist_client_messages` table — messages where `read_at IS NULL` and `created_at < now() - 1 hour`. We also need to avoid sending duplicate emails for the same message.
+## Changes (single file: `src/config/questionnaireConfig.ts`)
 
-**Architecture** (use Lovable's built-in email infrastructure — already partially in place via Resend, but we'll add the proper transactional email pipeline):
+Rewrite `THERAPIST_QUESTIONS` so each step is unmistakably for a clinician:
 
-1. **DB column**: Add `unread_email_sent_at timestamptz` to `therapist_client_messages` so we never email twice per message.
+**Q2 — "What describes your practice today?"** (multi-select)
+- Independent / private practice
+- Part of a clinic or group practice
+- Early career — building my caseload
+- Established — looking to grow or modernise
+- Running group or workshop programs
+- Exploring tools for my clients
 
-2. **Cron-driven Edge Function** `send-unread-message-emails` (runs every 10 min via pg_cron):
-   - Query messages where `read_at IS NULL`, `created_at < now() - interval '1 hour'`, and `unread_email_sent_at IS NULL`.
-   - For each, look up recipient (therapist or client) via `therapist_clients` join → fetch `profiles.email` + `profiles.nickname`.
-   - Skip if recipient has `notifications_email = false` in profile preferences (respect existing settings).
-   - Send a transactional email via `send-transactional-email` with template `unread-message-notification`.
-   - Mark `unread_email_sent_at = now()` on the message.
+**Q3 — "What would Theralink ideally do for your practice?"** (single-select)
+- Save me time on session prep & notes
+- Give clients structured support between sessions
+- Help me track client progress with clinical data
+- Bring me new client referrals via the marketplace
+- Help me run group/circle programs
+- Just exploring — I'm not sure yet
 
-3. **React Email template** `unread-message-notification.tsx`:
-   - "You have an unread message on Theralink"
-   - Body: "[Sender nickname] sent you a message 1 hour ago. Open Theralink to read it."
-   - CTA button → `https://theralinkapp.me/dashboard` (clients) or `/therapist` (therapists). Pass via `templateData.url`.
-   - Brand: Forest Green primary, Theralink wordmark.
+**Q4 — Open context** (kept, but reword placeholder)
+- Question text: *"Anything about your practice we should know?"*
+- Placeholder: *"Optional — your modality, client focus, or what you're hoping to improve."*
 
-4. **Email infrastructure setup**: Run `setup_email_infra` + `scaffold_transactional_email` (one-time) so we use the proper queue + suppression + unsubscribe pipeline. Domain `theralinkapp.me` is already verified per memory.
+Client questions remain unchanged.
 
-5. **Cron schedule**: pg_cron job hitting `send-unread-message-emails` every 10 minutes.
+## Files to modify
+- `src/config/questionnaireConfig.ts` — rewrite the three therapist question objects only.
 
-## Files to add / change
-
-- **New migration**: `ALTER TABLE therapist_client_messages ADD COLUMN unread_email_sent_at timestamptz;` + index on `(read_at, created_at, unread_email_sent_at) WHERE read_at IS NULL`.
-- **New edge function**: `supabase/functions/send-unread-message-emails/index.ts`.
-- **New template**: `supabase/functions/_shared/transactional-email-templates/unread-message-notification.tsx` + register in `registry.ts`.
-- **pg_cron job**: scheduled every 10 minutes.
-- **Config**: `supabase/config.toml` add `[functions.send-unread-message-emails] verify_jwt = false`.
-
-## Notes / decisions
-- 1-hour threshold is enforced in SQL (`created_at < now() - interval '1 hour'`).
-- We email **only the recipient** (the user who is NOT the sender).
-- Idempotency key: `unread-msg-{message.id}` — guarantees no double-send even if cron retries.
-- Respect `profiles` notification preferences if present (graceful skip).
-- Recipient route is role-aware (mirrors `MessageNotificationBell` logic).
+## Notes
+- Logic, routing, and the existing therapist→`/become-therapist` redirect already work; no component changes needed.
+- No i18n keys to update (these strings live directly in the config).
 
