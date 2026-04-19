@@ -51,6 +51,7 @@ const AppGuide = lazy(() => import("./pages/AppGuide"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const StabilitySprint = lazy(() => import("./pages/StabilitySprint"));
 const Unsubscribe = lazy(() => import("./pages/Unsubscribe"));
+const EmailUnsubscribe = lazy(() => import("./pages/EmailUnsubscribe"));
 const Terms = lazy(() => import("./pages/Terms"));
 const MyTherapist = lazy(() => import("./pages/MyTherapist"));
 const JournalNewEntry = lazy(() => import("./pages/JournalNewEntry"));
@@ -133,6 +134,7 @@ const router = createBrowserRouter(
         { path: "/activity", element: <Activity /> },
         { path: "/progress", element: <Progress /> },
         { path: "/unsubscribe", element: <Unsubscribe /> },
+        { path: "/email-unsubscribe", element: <EmailUnsubscribe /> },
         { path: "/terms", element: <Terms /> },
         { path: "/my-therapist", element: <MyTherapist /> },
         { path: "/journal/new", element: <JournalNewEntry /> },
