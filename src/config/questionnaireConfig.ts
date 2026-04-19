@@ -78,29 +78,35 @@ export const THERAPIST_QUESTIONS: Question[] = [
   INTENT_QUESTION,
   {
     id: 'goals',
-    question: 'What are you hoping Theralink helps with?',
+    question: 'What describes your practice today?',
     multiSelect: true,
     options: [
-      { value: 'client_engagement',  label: 'Improving client engagement & outcomes' },
-      { value: 'session_prep',       label: 'Faster session preparation & notes' },
-      { value: 'emotional_support',  label: 'Providing emotional regulation tools for clients' },
-      { value: 'between_sessions',   label: 'Supporting clients between sessions' },
-      { value: 'group_work',         label: 'Running group therapy or circles' },
-      { value: 'marketplace',        label: 'Reaching new clients through the marketplace' },
+      { value: 'private_practice',  label: 'Independent / private practice' },
+      { value: 'clinic_group',      label: 'Part of a clinic or group practice' },
+      { value: 'early_career',      label: 'Early career — building my caseload' },
+      { value: 'established',       label: 'Established — looking to grow or modernise' },
+      { value: 'group_programs',    label: 'Running group or workshop programs' },
+      { value: 'exploring_tools',   label: 'Exploring tools for my clients' },
     ],
   },
   {
     id: 'preference',
-    question: 'How do you primarily work?',
+    question: 'What would Theralink ideally do for your practice?',
     multiSelect: false,
     options: [
-      { value: 'solo',          label: 'Solo private practice' },
-      { value: 'clinic',        label: 'Clinic or group practice' },
-      { value: 'organisation',  label: 'Organisation or employee wellness' },
-      { value: 'remote',        label: 'Fully remote / telehealth' },
+      { value: 'session_prep',      label: 'Save me time on session prep & notes' },
+      { value: 'between_sessions',  label: 'Give clients structured support between sessions' },
+      { value: 'clinical_tracking', label: 'Help me track client progress with clinical data' },
+      { value: 'marketplace',       label: 'Bring me new client referrals via the marketplace' },
+      { value: 'group_programs',    label: 'Help me run group/circle programs' },
+      { value: 'exploring',         label: "Just exploring — I'm not sure yet" },
     ],
   },
-  { ...CONTEXT_QUESTION, placeholder: 'Optional — tell us about your practice, client base, or goals.' },
+  {
+    ...CONTEXT_QUESTION,
+    question: 'Anything about your practice we should know?',
+    placeholder: "Optional — your modality, client focus, or what you're hoping to improve.",
+  },
 ];
 
 // ─── CLIENT QUESTION SET ──────────────────────────────────────────────────────
