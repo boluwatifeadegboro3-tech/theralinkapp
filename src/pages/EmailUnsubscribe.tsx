@@ -1,0 +1,122 @@
+import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import { supabase } from "@/integrations/supabase/client";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Loader2, CheckCircle2, AlertCircle } from "lucide-react";
+
+const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL as string;
+const SUPABASE_ANON = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string;
+
+type State =
+  | { kind: "validating" }
+  | { kind: "valid" }
+  | { kind: "already" }
+  | { kind: "invalid"; message: string }
+  | { kind: "submitting" }
+  | { kind: "success" }
+  | { kind: "error"; message: string };
+
+const EmailUnsubscribe = () => {
+  const [params] = useSearchParams();
+  const token = params.get("token") ?? "";
+  const [state, setState] = useState<State>({ kind: "validating" });
+
+  useEffect(() => {
+    if (!token) {
+      setState({ kind: "invalid", message: "No unsubscribe token provided." });
+      return;
+    }
+    (async () => {
+      try {
+        const res = await fetch(
+          `${SUPABASE_URL}/functions/v1/handle-email-unsubscribe?token=${encodeURIComponent(token)}`,
+          { headers: { apikey: SUPABASE_ANON } }
+        );
+        const data = await res.json();
+        if (!res.ok) {
+          setState({ kind: "invalid", message: data.error ?? "Invalid token." });
+          return;
+        }
+        if (data.valid === false && data.reason === "already_unsubscribed") {
+          setState({ kind: "already" });
+        } else if (data.valid) {
+          setState({ kind: "valid" });
+        } else {
+          setState({ kind: "invalid", message: "Invalid or expired link." });
+        }
+      } catch (e) {
+        setState({ kind: "invalid", message: "Could not validate link." });
+      }
+    })();
+  }, [token]);
+
+  const confirm = async () => {
+    setState({ kind: "submitting" });
+    const { data, error } = await supabase.functions.invoke("handle-email-unsubscribe", {
+      body: { token },
+    });
+    if (error) {
+      setState({ kind: "error", message: error.message });
+      return;
+    }
+    if (data?.success || data?.reason === "already_unsubscribed") {
+      setState({ kind: "success" });
+    } else {
+      setState({ kind: "error", message: data?.error ?? "Something went wrong." });
+    }
+  };
+
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-background p-4">
+      <Card className="w-full max-w-md">
+        <CardHeader>
+          <CardTitle>Unsubscribe from Theralink emails</CardTitle>
+          <CardDescription>Manage your email preferences</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          {state.kind === "validating" && (
+            <div className="flex items-center gap-2 text-muted-foreground">
+              <Loader2 className="h-4 w-4 animate-spin" /> Validating link…
+            </div>
+          )}
+          {state.kind === "valid" && (
+            <>
+              <p className="text-sm text-muted-foreground">
+                Click below to confirm you no longer want to receive these emails.
+              </p>
+              <Button onClick={confirm} className="w-full">
+                Confirm unsubscribe
+              </Button>
+            </>
+          )}
+          {state.kind === "submitting" && (
+            <div className="flex items-center gap-2 text-muted-foreground">
+              <Loader2 className="h-4 w-4 animate-spin" /> Processing…
+            </div>
+          )}
+          {state.kind === "success" && (
+            <div className="flex items-start gap-2 text-foreground">
+              <CheckCircle2 className="h-5 w-5 text-primary mt-0.5" />
+              <p className="text-sm">You've been unsubscribed. We won't email you again.</p>
+            </div>
+          )}
+          {state.kind === "already" && (
+            <div className="flex items-start gap-2 text-foreground">
+              <CheckCircle2 className="h-5 w-5 text-primary mt-0.5" />
+              <p className="text-sm">You're already unsubscribed.</p>
+            </div>
+          )}
+          {(state.kind === "invalid" || state.kind === "error") && (
+            <div className="flex items-start gap-2 text-destructive">
+              <AlertCircle className="h-5 w-5 mt-0.5" />
+              <p className="text-sm">{state.message}</p>
+            </div>
+          )}
+        </CardContent>
+      </Card>
+    </div>
+  );
+};
+
+export default EmailUnsubscribe;
