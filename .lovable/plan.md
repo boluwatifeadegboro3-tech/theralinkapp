@@ -1,85 +1,44 @@
 
 
 ## Goal
-1. Expand the **License Type** dropdown across all therapist forms to cover the full range of mental-health professional credentials (US + UK + EU + Canada + Australia + global).
-2. Answer the account question clearly in the response/UI.
+Therapist applicants should NOT have to complete the client onboarding flow (mood baseline, eligibility consent, focus areas, etc.) just to access the dashboard while waiting for approval. They should land somewhere appropriate immediately after signup.
 
-## Answer to the account question
-Yes — when a therapist starts the application at `/therapist-signup`, **Step 1 creates a real user account** (email + password via Supabase Auth). They:
-- Can sign in at `/auth` like any normal user while their application is `pending`.
-- Land on `/dashboard` (the standard client dashboard) until approved.
-- After approval, the **Therapist Console** (`/therapist`) becomes available, and they keep the same login.
-There is **no separate "applicant-only" account** — it's one unified account whose capabilities expand once approved. (No code change needed here unless you want a dedicated "Application Pending" landing screen instead of the client dashboard — say the word and I'll add that.)
+## Current state
+After Step 1 of `/therapist-signup` creates their account, applicants who later log in at `/auth` get pushed through `/onboarding` (the client wellness intake) because `profiles.onboarding_completed = false`. That's the wrong flow for clinicians.
 
-## License list — new unified set
-Replace the current 9-item US-only list with a comprehensive, regionally grouped list. Same constant in 3 files.
+## Approach
+Mark therapist applicants so the client onboarding is bypassed, and route them to a dedicated **"Application Pending"** screen instead of the standard client dashboard.
 
-```
-— United States —
-LMFT — Licensed Marriage and Family Therapist
-LCSW — Licensed Clinical Social Worker
-LPC  — Licensed Professional Counselor
-LPCC — Licensed Professional Clinical Counselor
-LMHC — Licensed Mental Health Counselor
-LCPC — Licensed Clinical Professional Counselor
-LMSW — Licensed Master Social Worker
-LCAT — Licensed Creative Arts Therapist
-LCDC — Licensed Chemical Dependency Counselor
-PhD  — Doctor of Philosophy in Psychology
-PsyD — Doctor of Psychology
-EdD  — Doctor of Education (Counseling Psychology)
-MD   — Psychiatrist (Medical Doctor)
-DO   — Psychiatrist (Doctor of Osteopathic Medicine)
-PMHNP — Psychiatric Mental Health Nurse Practitioner
-BCBA — Board Certified Behavior Analyst
+### Changes
 
-— United Kingdom & Ireland —
-BACP Registered / Accredited Counsellor or Psychotherapist
-UKCP Registered Psychotherapist
-BABCP Accredited CBT Therapist
-HCPC Registered Practitioner Psychologist
-BPS Chartered Psychologist
-NCPS Accredited Counsellor
-ACP Registered Child Psychotherapist
-IACP Accredited Counsellor / Psychotherapist (Ireland)
+**1. Detect therapist applicants**
+- After Step 1 of `/therapist-signup` creates the auth user + `therapist_applications` row, also set `profiles.onboarding_completed = true` and add a flag (reuse `profiles.is_therapist_applicant boolean` — add via migration if not present) so we can identify them post-login.
 
-— Canada —
-RP   — Registered Psychotherapist (Canada)
-RSW  — Registered Social Worker (Canada)
-RCC  — Registered Clinical Counsellor (Canada)
-CCC  — Canadian Certified Counsellor
-R.Psych — Registered Psychologist (Canada)
+**2. New page: `/therapist-pending`**
+- Clean status screen showing: "Application received — under review", their submitted credentials summary, expected review time, link to contact support, sign-out button.
+- If application status flips to `approved` → auto-redirects to `/therapist`.
+- If `rejected` → shows reason + re-apply CTA.
 
-— Australia & New Zealand —
-AHPRA Registered Psychologist
-PACFA Registered Counsellor / Psychotherapist
-ACA Registered Counsellor
-NZAC Member Counsellor (New Zealand)
+**3. Route guard in `App.tsx` / auth redirect logic**
+- On login, check: does this user have a `therapist_applications` row with status `pending` or `rejected`?
+  - Yes → redirect to `/therapist-pending` instead of `/onboarding` or `/dashboard`.
+  - Approved → `/therapist`.
+  - No application at all → existing client flow.
 
-— Europe & International —
-EuroPsy Registered Psychologist
-Registered Psychotherapist (EU national body)
-Registered Clinical Psychologist (other)
+**4. Skip client onboarding redirect**
+- In whichever component currently checks `onboarding_completed` and pushes users to `/onboarding`, add an early-exit when the user has a pending/rejected therapist application.
 
-— Allied & Adjacent —
-Art Therapist (registered)
-Music Therapist (registered)
-Drama Therapist (registered)
-Occupational Therapist — Mental Health (registered)
-Pastoral Counselor (certified)
-ICF Accredited Coach (PCC / MCC) — non-clinical
-Other (please specify in bio)
-```
+### Files to modify
+- `src/pages/TherapistSignup.tsx` — after Step 1 success, mark profile as therapist applicant and skip client onboarding flag.
+- `src/pages/TherapistPending.tsx` *(new)* — status screen with live application status.
+- `src/App.tsx` — register `/therapist-pending` route.
+- `src/pages/Auth.tsx` (or wherever post-login redirect lives) — branch on therapist application status.
+- `src/pages/Onboarding.tsx` — early redirect to `/therapist-pending` if user is an applicant.
+- Migration: add `is_therapist_applicant boolean default false` to `profiles` (only if a simpler check via `therapist_applications` table isn't sufficient — I'll prefer querying `therapist_applications` directly to avoid a migration).
 
-## Files to modify
-1. `src/pages/TherapistSignup.tsx` — replace `LICENSE_TYPES` (line 29).
-2. `src/components/therapist/TherapistApplicationForm.tsx` — replace `LICENSE_TYPES` (line 36).
-3. `src/components/therapist/CredentialSubmissionForm.tsx` — replace `LICENSE_TYPES` (line 11).
+### DB note
+No schema change needed — we can derive applicant status from the existing `therapist_applications` table (`status in ('pending','rejected','approved')`). One small `select` on login is enough.
 
-To avoid drift, I'll also extract the array into a single shared module: `src/config/therapistLicenseTypes.ts`, and import it in all three files.
-
-## Notes
-- Values stored in the DB are the display strings, so existing approved therapists keep their current value. New optional headers (e.g. `— United States —`) will be rendered as **disabled section labels** in the dropdown, never selectable.
-- No DB migration needed — `license_type` is a free-text column.
-- No i18n changes needed (values are professional credential names, not translated).
+### UX note
+The pending screen explicitly tells therapists: "You don't need to fill out the client wellness intake — that's only for people seeking support." This avoids confusion.
 
