@@ -1,4 +1,4 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -13,27 +13,29 @@ import { SkipLink } from "@/components/SkipLink";
 import { TheraMomentProvider } from "@/components/feedback/TheraMoment";
 import { SplashScreen } from "@/components/SplashScreen";
 
-// Eagerly imported core pages — no loading screen when switching between these
-import Dashboard from "./pages/Dashboard";
-import CheckIn from "./pages/CheckIn";
-import Progress from "./pages/Progress";
-import GetHelp from "./pages/GetHelp";
-import Profile from "./pages/Profile";
-import Journal from "./pages/Journal";
-import TherapeuticTools from "./pages/TherapeuticTools";
-import SupportChat from "./pages/SupportChat";
-import Growth from "./pages/Growth";
-import Activity from "./pages/Activity";
-import Reflections from "./pages/Reflections";
-import EmergencyCalm from "./pages/EmergencyCalm";
-import SkillLibrary from "./pages/SkillLibrary";
-import Tracks from "./pages/Tracks";
-
-// Lazy load infrequently visited pages
+// Eagerly load only the landing page — everything else is route-split
 const Landing = lazy(() => import("./pages/Landing"));
 const Auth = lazy(() => import("./pages/Auth"));
 const Onboarding = lazy(() => import("./pages/Onboarding"));
 const PreAuthQuestionnaire = lazy(() => import("./pages/PreAuthQuestionnaire"));
+
+// Core authenticated pages — lazy with idle prefetch for warm experience
+const Dashboard = lazy(() => import("./pages/Dashboard"));
+const CheckIn = lazy(() => import("./pages/CheckIn"));
+const Progress = lazy(() => import("./pages/Progress"));
+const GetHelp = lazy(() => import("./pages/GetHelp"));
+const Profile = lazy(() => import("./pages/Profile"));
+const Journal = lazy(() => import("./pages/Journal"));
+const TherapeuticTools = lazy(() => import("./pages/TherapeuticTools"));
+const SupportChat = lazy(() => import("./pages/SupportChat"));
+const Growth = lazy(() => import("./pages/Growth"));
+const Activity = lazy(() => import("./pages/Activity"));
+const Reflections = lazy(() => import("./pages/Reflections"));
+const EmergencyCalm = lazy(() => import("./pages/EmergencyCalm"));
+const SkillLibrary = lazy(() => import("./pages/SkillLibrary"));
+const Tracks = lazy(() => import("./pages/Tracks"));
+
+// Lazy load infrequently visited pages
 const Circles = lazy(() => import("./pages/Circles"));
 const Moderator = lazy(() => import("./pages/Moderator"));
 const Admin = lazy(() => import("./pages/Admin"));
@@ -73,26 +75,47 @@ const queryClient = new QueryClient({
   },
 });
 
-// Lightweight fallback — no heavy splash screen between sections
 const PageLoader = () => <SplashScreen />;
+
+// Warm up the most likely next routes during browser idle time so logged-in
+// users still get an instant feel even though everything is lazy.
+const useIdlePrefetch = () => {
+  useEffect(() => {
+    const prefetch = () => {
+      import("./pages/Dashboard");
+      import("./pages/Auth");
+    };
+    const w = window as any;
+    if (typeof w.requestIdleCallback === "function") {
+      const handle = w.requestIdleCallback(prefetch, { timeout: 3000 });
+      return () => w.cancelIdleCallback?.(handle);
+    }
+    const t = setTimeout(prefetch, 2000);
+    return () => clearTimeout(t);
+  }, []);
+};
+
 // Root layout component with providers
-const RootLayout = () => (
-  <AuthProvider>
-    <SubscriptionProvider>
-      <TheraMomentProvider>
-        <TooltipProvider>
-          <SkipLink />
-          <Toaster />
-          <Sonner />
-          <OfflineIndicator />
-          <Suspense fallback={<PageLoader />}>
-            <Outlet />
-          </Suspense>
-        </TooltipProvider>
-      </TheraMomentProvider>
-    </SubscriptionProvider>
-  </AuthProvider>
-);
+const RootLayout = () => {
+  useIdlePrefetch();
+  return (
+    <AuthProvider>
+      <SubscriptionProvider>
+        <TheraMomentProvider>
+          <TooltipProvider>
+            <SkipLink />
+            <Toaster />
+            <Sonner />
+            <OfflineIndicator />
+            <Suspense fallback={<PageLoader />}>
+              <Outlet />
+            </Suspense>
+          </TooltipProvider>
+        </TheraMomentProvider>
+      </SubscriptionProvider>
+    </AuthProvider>
+  );
+};
 
 // Create router with v7 future flags enabled
 const router = createBrowserRouter(

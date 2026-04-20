@@ -399,7 +399,16 @@ export default function Landing() {
         <section className="py-24 md:py-32 px-4 relative overflow-hidden">
           {/* Hero background image */}
           <div className="absolute inset-0">
-            <img src={therapistWorkspaceHero} alt="" className="w-full h-full object-cover" width={1920} height={1080} />
+            <img
+              src={therapistWorkspaceHero}
+              alt=""
+              role="presentation"
+              className="w-full h-full object-cover"
+              width={1920}
+              height={1080}
+              fetchPriority="high"
+              decoding="async"
+            />
             <div className="absolute inset-0 bg-background/80 backdrop-blur-sm" />
           </div>
           <div className="absolute inset-0 opacity-[0.06]" style={{

@@ -14,9 +14,9 @@ export function CirclesHeader() {
           <TheralinkLogo size="lg" />
           <span className="text-base font-bold text-foreground">THERALINK</span>
         </Link>
-        <Link to="/dashboard">
+        <Link to="/dashboard" aria-label={t('nav.dashboard')}>
           <Button variant="ghost" size="sm">
-            <ArrowLeft className="h-4 w-4 mr-2" />
+            <ArrowLeft className="h-4 w-4 mr-2" aria-hidden="true" />
             {t('nav.dashboard')}
           </Button>
         </Link>
