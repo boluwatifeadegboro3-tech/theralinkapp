@@ -15,11 +15,11 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/theralink-logo.png" />
     <link rel="manifest" href="/manifest.json" />
     
-    <!-- Preconnect to Google Fonts origins - establish early connections -->
+    <!-- Non-blocking Google Fonts: preconnect + preload-as-style + swap-in via media trick -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- Trim font weights to the two we actually render above the fold (400, 600) -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600&family=Crimson+Pro:wght@400;600&display=swap" media="print" onload="this.media='all'" fetchpriority="low" />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600&family=Crimson+Pro:wght@400;600&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600&family=Crimson+Pro:wght@400;600&display=swap" media="print" onload="this.media='all'" />
     <noscript>
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600&family=Crimson+Pro:wght@400;600&display=swap" />
     </noscript>
