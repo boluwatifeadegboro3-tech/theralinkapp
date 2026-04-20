@@ -24,8 +24,18 @@ export function useFadeInOnScroll<T extends HTMLElement = HTMLElement>() {
       { threshold: 0.15, rootMargin: '0px 0px -60px 0px' }
     );
 
-    // Small delay so elements above the fold on initial load appear instantly
-    requestAnimationFrame(() => {
+    // Defer observer setup to idle time so it never blocks hydration
+    const w = window as any;
+    const schedule = (cb: () => void) =>
+      typeof w.requestIdleCallback === 'function'
+        ? w.requestIdleCallback(cb, { timeout: 1500 })
+        : setTimeout(cb, 200);
+    const cancel = (h: any) =>
+      typeof w.cancelIdleCallback === 'function'
+        ? w.cancelIdleCallback(h)
+        : clearTimeout(h);
+
+    const handle = schedule(() => {
       const rect = el.getBoundingClientRect();
       if (rect.top < window.innerHeight * 0.85) {
         el.classList.add('is-visible');
@@ -34,7 +44,10 @@ export function useFadeInOnScroll<T extends HTMLElement = HTMLElement>() {
       }
     });
 
-    return () => observer.disconnect();
+    return () => {
+      cancel(handle);
+      observer.disconnect();
+    };
   }, []);
 
   return ref;

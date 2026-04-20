@@ -194,9 +194,9 @@ export default function Landing() {
 
       </main>
 
-      <Suspense fallback={null}>
+      <LazySection minHeight={240} rootMargin="400px 0px">
         <Footer />
-      </Suspense>
+      </LazySection>
     </div>
   );
 }

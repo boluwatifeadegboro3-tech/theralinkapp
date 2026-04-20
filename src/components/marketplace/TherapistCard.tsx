@@ -39,6 +39,11 @@ export function TherapistCard({ therapist, onClick }: TherapistCardProps) {
               <img
                 src={therapist.therapist_avatar_url}
                 alt={displayName}
+                width={64}
+                height={64}
+                loading="lazy"
+                decoding="async"
+                referrerPolicy="no-referrer"
                 className="w-16 h-16 rounded-full object-cover"
               />
             ) : (

@@ -48,7 +48,7 @@ export function ChatMessage({ message, analysis }: ChatMessageProps) {
           {isUser ? (
             <User className="w-3 h-3" />
           ) : (
-            <img src={theralinkLogo} alt="Theralink" className="w-4 h-4 object-contain" />
+            <img src={theralinkLogo} alt="Theralink" width={16} height={16} decoding="async" loading="lazy" className="w-4 h-4 object-contain" />
           )}
         </div>
 

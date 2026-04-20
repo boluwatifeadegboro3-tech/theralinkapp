@@ -106,6 +106,11 @@ export default function Enterprise() {
               <img 
                 src={organization.logo_url} 
                 alt={organization.name} 
+                width={48}
+                height={48}
+                loading="lazy"
+                decoding="async"
+                referrerPolicy="no-referrer"
                 className="w-12 h-12 rounded-lg object-cover"
               />
             ) : (

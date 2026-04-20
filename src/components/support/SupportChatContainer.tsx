@@ -254,7 +254,7 @@ export function SupportChatContainer() {
               >
                 <div className="mb-6">
                   <div className="w-14 h-14 rounded-full bg-gradient-to-br from-primary/10 to-accent/10 flex items-center justify-center mx-auto">
-                    <img src={theralinkLogo} alt="Thera" className="w-9 h-9 object-contain" />
+                    <img src={theralinkLogo} alt="Thera" width={36} height={36} decoding="async" loading="lazy" className="w-9 h-9 object-contain" />
                   </div>
                 </div>
                 
