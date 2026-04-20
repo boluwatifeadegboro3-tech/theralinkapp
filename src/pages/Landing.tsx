@@ -3,7 +3,7 @@ import { TheralinkLogo } from '@/components/TheralinkLogo';
 import therapistWorkspaceHero from '@/assets/therapist-workspace-hero.webp';
 import { Button } from '@/components/ui/button';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { useAuth } from '@/lib/auth';
+import { useAuthSafe } from '@/lib/auth';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { cn } from '@/lib/utils';
@@ -50,7 +50,9 @@ function AudienceToggle({ audience, onChange }: { audience: Audience; onChange: 
 
 export default function Landing() {
   usePageMeta(PAGE_META.landing);
-  const { user, loading } = useAuth();
+  const auth = useAuthSafe();
+  const user = auth?.user ?? null;
+  const loading = auth?.loading ?? false;
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const [audience, setAudience] = useState<Audience>('therapist');
