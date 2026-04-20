@@ -1,75 +1,48 @@
 
 
 ## Goal
-Permanently fix the recurring `useAuth must be used within an AuthProvider` crashes by always mounting `AuthProvider` — but keep the bundle wins by lazy-mounting only the *heavy adornments* inside the shell.
+Close the 3 unconfirmed audit items from the screenshot: OG tags, CTAs, and mobile responsiveness.
 
-## Root cause (real one)
-`App.tsx` defers mounting `<AppShell>` (which holds `AuthProvider`) on `/` until `requestIdleCallback` fires. Any component rendered before that — landing children today, or a future contributor adding a hook to `Footer`, `Header`, `LanguageSelector`, `TheralinkLogo`, etc. — that calls `useAuth()` will crash. We've now hit this twice. With 139 files using `useAuth`, this will keep happening.
+## Findings
 
-The current `/index` crash is the same class of bug: the URL doesn't match any route, so React Router renders `*` → `NotFound` *with no shell*, and something in the SkipLink/Outlet/error path touches `useAuth`.
+### 1. OG Tags — broken in practice
+`index.html` points `og:image` and `twitter:image` at `theralinkapp.lovable.app/og-image.png`, which 302-redirects to `theralinkapp.me/og-image.png`. iMessage, WhatsApp, Slack, and X do **not** follow redirects on `og:image`, so no preview card renders. The canonical apex serves the file directly with a 200.
 
-## Fix — always mount the lightweight providers, defer only the heavy adornments
+### 2. CTAs — wired correctly in code
+Verified in `Landing.tsx`:
+- Therapist + client primary CTA → `/questionnaire` (route exists)
+- Secondary CTA → `#how-it-works` anchor (rendered in `LandingSections`)
+- Header "Sign in" → `/auth` (route exists)
 
-### 1. `src/components/AppShell.tsx` — split into two layers
-- **Always-mounted** (cheap): `AuthProvider`, `SubscriptionProvider`, `TooltipProvider`. These are pure context — kilobytes, not 120 KiB.
-- **Lazy-mounted on idle** (heavy): `Toaster`, `Sonner`, `OfflineIndicator`, `TheraMomentProvider`. Wrap them in a child component (`AppShellAdornments`) that's `lazy()`-imported and only mounts after `requestIdleCallback` (the same trick we use today, just one level deeper).
+The earlier `useAuth` crash *was* breaking these at runtime, but the layered AppShell shipped last round fixes that. No code change needed — only visual confirmation.
 
-```tsx
-// AppShell.tsx (always mounted)
-export default function AppShell({ children }) {
-  return (
-    <AuthProvider>
-      <SubscriptionProvider>
-        <TooltipProvider>
-          {children}
-          <Suspense fallback={null}>
-            <AppShellAdornments />  {/* lazy + idle-mounted */}
-          </Suspense>
-        </TooltipProvider>
-      </SubscriptionProvider>
-    </AuthProvider>
-  );
-}
-```
+### 3. Mobile responsiveness — needs visual check
+`Landing.tsx` and `LandingSections` use responsive Tailwind throughout (`text-3xl md:text-5xl lg:text-6xl`, `flex-col sm:flex-row`, `container mx-auto px-4`). No fixed widths or overflow risks visible in code. Confirm at 375 / 414 / 768 after deploy.
 
-`AppShellAdornments` is a separate file that imports `Toaster`, `Sonner`, `OfflineIndicator`, `TheraMomentProvider` and renders them. It mounts inside an `useIdleMount()` hook so it doesn't add work to LCP.
+## Fix
 
-### 2. `src/App.tsx` — mount AppShell unconditionally
-- Remove the `isLanding` / `shellReady` branching.
-- Always wrap `<Outlet />` in `<AppShell>`.
-- Keep the `useIdlePrefetch` for warming Dashboard/Auth chunks.
+### Phase 1 — OG/Twitter image to canonical domain (only code change)
+In `index.html`:
+- `og:image` → `https://theralinkapp.me/og-image.png`
+- `twitter:image` → `https://theralinkapp.me/og-image.png`
+- Add `og:locale`, `og:image:type`, `og:image:alt`, `twitter:image:alt` for completeness.
 
-This guarantees `AuthProvider` exists for **every** route — landing, NotFound, future routes, error boundaries, everything.
+### Phase 2 — CTAs
+No code change. Already correct.
 
-### 3. `src/pages/Landing.tsx` — restore `useAuth`
-- Switch back from `useAuthSafe` to the standard `useAuth`. The provider is now always present, so the safe variant is no longer needed here. (Leaving `useAuthSafe` exported for future edge cases is fine.)
-
-## Why this is safe for performance
-
-| Before (broken) | After (this plan) |
-|---|---|
-| AppShell deferred on `/` → ~120 KiB saved but provider missing → crashes | AuthProvider/SubscriptionProvider/TooltipProvider always mount (~5–8 KiB combined) — zero crash surface |
-| Heavy `Toaster`+`Sonner`+`TheraMoment`+`OfflineIndicator` shipped in initial bundle | Those (~110 KiB combined, the actual bulk) stay lazy + idle-mounted via `AppShellAdornments` |
-
-Net JS regression vs current state: **~5–8 KiB**. Net stability win: **eliminates an entire class of crashes**, including the one in the screenshot.
-
-The other landing wins from the recent rounds stay intact: route splitting, WebP hero, image dimensions, vendor-icons/vendor-radix-shell chunks, LazySection-wrapped Footer + below-the-fold sections, non-blocking fonts, CDN cache headers.
+### Phase 3 — Mobile responsiveness
+No speculative change. Verify visually after deploy. Fix only if a real issue appears.
 
 ## Files to change
-- `src/components/AppShell.tsx` — always mount providers, defer adornments via lazy child
-- `src/components/AppShellAdornments.tsx` *(new)* — lazy-loaded Toaster/Sonner/TheraMoment/OfflineIndicator
-- `src/App.tsx` — remove `isLanding`/`shellReady` branching, mount AppShell unconditionally
-- `src/pages/Landing.tsx` — switch `useAuthSafe` → `useAuth` (provider now always present)
+- `index.html` — 2 URL swaps + 4 new meta tags
 
 ## Verification
-- Hard reload `/` → no error, hero renders.
-- Visit `/index` (the URL in the screenshot) → renders the NotFound page, no error.
-- Log in then visit `/` → still auto-redirects to `/dashboard`.
-- Lighthouse mobile on `theralinkapp.me`: Performance still ≥ 90, LCP unchanged (providers add no DOM work).
-- Manually open `/circles`, `/dashboard`, `/profile` → toaster/offline-indicator work as before within ~1 s.
+- Paste `https://theralinkapp.me` into https://www.opengraph.xyz and the X card validator → preview card renders with the image.
+- Share link in iMessage/WhatsApp/Slack → tile appears.
+- Mobile (375px): tap each landing CTA → lands on `/questionnaire` and `/auth`, no console errors, no horizontal scroll.
 
 ## Out of scope
-- No changes to any of the 139 `useAuth` consumers.
-- No copy, design, or routing changes.
-- No backend or RLS changes.
+- No design, copy, or routing changes
+- No backend or RLS changes
+- No further perf work
 
