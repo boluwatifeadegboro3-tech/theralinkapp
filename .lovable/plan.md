@@ -1,100 +1,88 @@
 
 
 ## Goal
-Push Performance from **~58 → 90+** by attacking the four diagnostics still hurting us:
-- 585 KiB unused JS in the landing-page critical path
-- 9 long main-thread tasks
-- Render-blocking CSS + late LCP discovery
-- Missing explicit `width`/`height` on images (CLS)
+Address the four remaining items from the audit screenshots that aren't already covered by the optimizations we just shipped:
 
-Accessibility work from the previous round stays in place; this round is pure performance.
+1. **Cache lifetimes (1,412 KiB re-downloaded each visit)** — needs CDN cache headers
+2. **Tailwind unused CSS (17 KiB)** — verify content paths
+3. **Render-blocking Google Fonts** — switch to non-blocking load
+4. **DOM size on landing** — lazy-load below-the-fold sections
 
-## What's actually in the initial bundle today (root cause)
-Even though all routes are `lazy()`, the **root layout** (`RootLayout` in `App.tsx`) eagerly imports:
-- `AuthProvider`, `SubscriptionProvider`, `TheraMomentProvider`
-- `Toaster` (radix), `Sonner`, `OfflineIndicator`, `TooltipProvider`
-- `ErrorBoundary`, `SplashScreen`, `ThemeProvider` (next-themes)
-- `QueryClientProvider` + `@tanstack/react-query`
-- Full `react-router-dom` route table
+Items already shipped in the previous round (code splitting, WebP hero, image dimensions, long tasks via lazy AppShell) are NOT repeated here.
 
-Plus `Landing.tsx` itself pulls in `framer-motion`-style hooks (`useFadeInOnScroll`, `useScrollProgress`), `useAnalytics`, the full `Footer` (heavy), and `LanguageSelector` (drags the `i18n` detector + 15 namespace keys).
+## Phase 1 — CDN cache headers (biggest repeat-visit win)
 
-That's where the 585 KiB lives.
+Lovable's deployment serves through a static CDN that respects a `public/_headers` file (Netlify-style). Add one:
 
-## Phase 1 — Trim the landing critical path (biggest win)
-
-### 1. Defer everything a logged-out landing visitor doesn't need
-- Move `AuthProvider`, `SubscriptionProvider`, `TheraMomentProvider`, `OfflineIndicator`, `Sonner`, `Toaster` into a **lazy "AppShell"** that loads only after first paint OR when the user navigates off `/`.
-- Landing page renders with a minimal shell: `ThemeProvider` + `ErrorBoundary` + router only.
-- Auth/subscription contexts are needed by `/auth`, `/dashboard`, `/therapist` etc. — those routes are already lazy, so wrapping them in a lazy shell is safe.
-
-### 2. Lazy-load the landing `Footer` and `LanguageSelector`
-- `Footer` is below the fold — wrap in `lazy()` + `Suspense fallback={null}`.
-- `LanguageSelector` pulls i18n detector — lazy-load it; render a static "EN" placeholder until idle.
-
-### 3. Drop `framer-motion`-style hooks from above-the-fold landing
-- `useFadeInOnScroll` and `useScrollProgress` add IntersectionObserver/listeners that block hydration. Replace the hero's fade-in with a pure CSS `@keyframes` (no JS). Keep observer-based fades only for sections below the fold, gated behind `requestIdleCallback`.
-
-### 4. Defer `useAnalytics` initialization
-- Currently runs synchronously on Landing mount. Wrap in `requestIdleCallback` so it doesn't contribute to long tasks during LCP.
-
-## Phase 2 — Eliminate render-blocking + speed up LCP
-
-### 1. Preload the LCP image
-Add to `index.html`:
-```html
-<link rel="preload" as="image" href="/assets/therapist-workspace-hero-[hash].jpg" fetchpriority="high" />
 ```
-Use Vite's `import.meta.glob` or a manifest-based approach so the hashed filename stays correct. Fallback: emit the hero as a static asset under `/public/hero.jpg` with a stable filename and preload that.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
 
-### 2. Inline critical CSS for the hero
-Use `vite-plugin-critical` or hand-extract the ~3 KB of CSS used above the fold (hero typography, button, badge) and inline it in `<style>` inside `<head>`. The main Tailwind sheet then loads non-blocking via `media="print" onload="this.media='all'"`.
+/*.html
+  Cache-Control: no-cache
 
-### 3. Reduce the hero JPG further
-The hero is currently a JPG covered by an 80 % opaque overlay — the user never sees fine detail. Re-export at **70 % quality, 1600 px wide WebP** (`therapist-workspace-hero.webp`). Expected drop: 200 KB → ~60 KB.
+/favicon.ico
+  Cache-Control: public, max-age=86400
 
-### 4. Add explicit dimensions to every remaining `<img>`
-Audit `TheralinkLogo`, `Footer`, marketplace cards, therapist profile cards. Add `width` + `height` attributes (CSS still controls display size). This kills the orange CLS warning.
+/theralink-logo.png
+  Cache-Control: public, max-age=86400
+```
 
-## Phase 3 — Cut long main-thread tasks
+This makes hashed `/assets/*` files cache for one year on repeat visits while ensuring the HTML shell is always fresh — eliminating the 1.4 MB re-download.
 
-### 1. Split the Tailwind CSS bundle
-Enable `build.cssCodeSplit: true` in `vite.config.ts` so per-route CSS only loads with its chunk.
+## Phase 2 — Render-blocking Google Fonts
 
-### 2. Tighten `manualChunks`
-- Move `next-themes`, `sonner`, `@tanstack/react-query` into a `vendor-app-shell` chunk that only loads with the lazy AppShell — not on landing.
-- Keep `vendor-react` minimal (react, react-dom only). Move `react-router-dom` into its own `vendor-router` chunk so we can pre-cache it more aggressively.
+Current `index.html` loads fonts via a synchronous `<link rel="stylesheet">`. Replace with the non-blocking pattern:
 
-### 3. Stagger provider mounting
-Mount `QueryClientProvider` immediately, but wrap `TheraMomentProvider` (which subscribes to events) in a `lazy()` boundary that only resolves after the first user interaction or `requestIdleCallback`.
+```html
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  rel="preload"
+  as="style"
+  href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
+/>
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
+  media="print"
+  onload="this.media='all'"
+/>
+<noscript>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" />
+</noscript>
+```
 
-### 4. Stop importing `i18n` synchronously in `main.tsx`
-`import "./i18n"` runs at module-eval time. Move it to a lazy import that resolves before the first non-landing route renders, and synchronously expose only the English bundle for the landing page (already partially done — finish the job by removing the eager `import "./i18n"` from `main.tsx`).
+Drops the font request from the critical path entirely.
 
-## Phase 4 — Cache lifetimes (1.4 MB potential)
-Most of this is on Lovable's CDN headers and we can't change response headers from app code, BUT we can:
-- Ensure all hashed assets get the long-cache treatment by keeping filenames content-hashed (Vite default — verify).
-- Extend the PWA Workbox runtime cache to include `/assets/*` with `CacheFirst` + 1-year expiration so repeat visits hit the SW cache instead of the network.
-- Add `?v=hash` to `/theralink-logo.png` references so we can opt into long cache without breaking updates.
+## Phase 3 — Tailwind content paths audit
+
+Verify `tailwind.config.ts` `content` array covers exactly `./index.html` and `./src/**/*.{ts,tsx}` and nothing extra (no stray `node_modules` globs). If anything is missing or over-broad, tighten it. Expected savings: the 17 KiB unused CSS shown in the audit.
+
+## Phase 4 — Lazy-load below-the-fold landing sections
+
+`Landing.tsx` renders the entire page tree on first paint, inflating DOM size and main-thread time. Split it:
+
+- Hero + first CTA stay eager (above the fold).
+- Wrap each below-the-fold section (features, "How it works", testimonials, pricing teaser, FAQ) into individual `lazy()` chunks with `<Suspense fallback={<div className="min-h-[400px]" />}>` to reserve space and avoid CLS.
+- Mount each lazily once it scrolls within ~600 px of the viewport using a tiny IntersectionObserver wrapper (`<LazySection>`).
 
 ## Files to change
-- `src/App.tsx` — split into minimal landing shell + lazy AppShell
-- `src/main.tsx` — remove eager `i18n` import; defer it
-- `src/pages/Landing.tsx` — lazy `Footer`/`LanguageSelector`, replace fade hooks with CSS, defer analytics
-- `index.html` — preload LCP image, inline critical CSS, link to deferred main CSS
-- `vite.config.ts` — `cssCodeSplit: true`, refined `manualChunks`, extend Workbox runtime cache
-- `src/assets/therapist-workspace-hero.jpg` → re-export as `.webp` at lower quality (one-off script)
-- Audit pass on `<img>` tags missing `width`/`height` (Footer, TheralinkLogo, marketplace cards)
+- `public/_headers` *(new)* — CDN cache rules
+- `index.html` — non-blocking font load
+- `tailwind.config.ts` — verify/tighten `content` paths
+- `src/pages/Landing.tsx` — split into eager hero + lazy sections
+- `src/components/LazySection.tsx` *(new)* — IntersectionObserver-based lazy wrapper
 
 ## Verification
 Re-run Lighthouse mobile on `theralinkapp.me` after deploy. Acceptance:
-- Performance ≥ 90
-- LCP < 2.5 s, TBT < 200 ms, CLS < 0.05
-- "Reduce unused JavaScript" diagnostic under 100 KiB
-- No long tasks > 50 ms during initial render
+- Performance ≥ 90 on first visit, ≥ 95 on repeat visit
+- "Serve static assets with an efficient cache policy" diagnostic resolved (≤ 0 KiB)
+- "Eliminate render-blocking resources" diagnostic gone
+- DOM size on landing < 800 nodes
 
 ## Out of scope
 - No design or copy changes
-- No new pages or features
-- Backend, auth, RLS untouched
+- No backend, auth, or RLS changes
+- No further provider/AppShell restructuring (already done)
 
