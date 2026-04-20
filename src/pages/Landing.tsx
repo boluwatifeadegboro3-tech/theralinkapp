@@ -1,18 +1,19 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import { CheckCircle2, Shield, Brain, HeartHandshake, BookOpen, Calendar, Users, ClipboardList, TrendingUp, ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
-import therapistWorkspaceHero from '@/assets/therapist-workspace-hero.jpg';
+import therapistWorkspaceHero from '@/assets/therapist-workspace-hero.webp';
 import { Button } from '@/components/ui/button';
-import { Footer } from '@/components/Footer';
-import { LanguageSelector } from '@/components/LanguageSelector';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '@/lib/auth';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
-import { useAnalytics } from '@/hooks/useAnalytics';
 import { cn } from '@/lib/utils';
 import { useFadeInOnScroll } from '@/hooks/useFadeInOnScroll';
 import { useScrollProgress } from '@/hooks/useScrollProgress';
+
+// Lazy below-the-fold / non-critical chunks to keep landing JS minimal
+const Footer = lazy(() => import('@/components/Footer').then(m => ({ default: m.Footer })));
+const LanguageSelector = lazy(() => import('@/components/LanguageSelector').then(m => ({ default: m.LanguageSelector })));
 
 const REFERRAL_CODE_KEY = 'theralink_referral_code';
 
@@ -345,11 +346,24 @@ export default function Landing() {
   const { user, loading } = useAuth();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const { trackPageView } = useAnalytics();
   const [audience, setAudience] = useState<Audience>('therapist');
   const scrollProgress = useScrollProgress();
 
-  useEffect(() => { trackPageView('landing', {}); }, []);
+  // Defer analytics to idle so it never blocks LCP
+  useEffect(() => {
+    const w = window as any;
+    const fire = () => {
+      import('@/hooks/useAnalytics').then(({ trackEvent }) => {
+        trackEvent({ eventName: 'page_view', eventData: { page_name: 'landing' } });
+      }).catch(() => {});
+    };
+    if (typeof w.requestIdleCallback === 'function') {
+      const h = w.requestIdleCallback(fire, { timeout: 4000 });
+      return () => w.cancelIdleCallback?.(h);
+    }
+    const t = setTimeout(fire, 2000);
+    return () => clearTimeout(t);
+  }, []);
 
   useEffect(() => {
     const refCode = searchParams.get('ref');
@@ -380,7 +394,9 @@ export default function Landing() {
             <span className="font-semibold text-sm text-foreground tracking-wide">THERALINK</span>
           </div>
           <div className="flex items-center gap-3">
-            <LanguageSelector />
+            <Suspense fallback={<div className="w-9 h-9" aria-hidden="true" />}>
+              <LanguageSelector />
+            </Suspense>
             <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-foreground" asChild>
               <Link to="/auth">Sign in</Link>
             </Button>
@@ -631,7 +647,9 @@ export default function Landing() {
 
       </main>
 
-      <Footer />
+      <Suspense fallback={null}>
+        <Footer />
+      </Suspense>
     </div>
   );
 }
