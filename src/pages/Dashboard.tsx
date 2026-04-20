@@ -215,7 +215,27 @@ export default function Dashboard() {
 
   useEffect(() => {
     if (!authLoading && !user) { navigate('/auth'); return; }
-    if (!authLoading && profile && !profile.onboarding_completed) { navigate('/onboarding'); return; }
+    if (!authLoading && profile && !profile.onboarding_completed) {
+      // Therapist applicants must skip the client onboarding flow
+      let cancelled = false;
+      (async () => {
+        const { data } = await supabase
+          .from('therapist_applications')
+          .select('status')
+          .eq('user_id', user!.id)
+          .order('submitted_at', { ascending: false })
+          .limit(1)
+          .maybeSingle();
+        if (cancelled) return;
+        if (data) {
+          if (data.status === 'approved') navigate('/therapist');
+          else navigate('/therapist-pending');
+        } else {
+          navigate('/onboarding');
+        }
+      })();
+      return () => { cancelled = true; };
+    }
   }, [user, profile, authLoading, navigate]);
 
   const { streak: currentStreak } = calculateStreakWithShield(checkIns);
