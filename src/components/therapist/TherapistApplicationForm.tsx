@@ -32,18 +32,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { CURRENCY_OPTIONS } from '@/lib/currencyUtils';
 import { useTranslation } from 'react-i18next';
-
-const LICENSE_TYPES = [
-  'LMFT - Licensed Marriage and Family Therapist',
-  'LCSW - Licensed Clinical Social Worker',
-  'LPC - Licensed Professional Counselor',
-  'LPCC - Licensed Professional Clinical Counselor',
-  'PhD - Doctor of Philosophy in Psychology',
-  'PsyD - Doctor of Psychology',
-  'MD - Medical Doctor (Psychiatrist)',
-  'LMHC - Licensed Mental Health Counselor',
-  'Other',
-];
+import { LICENSE_OPTIONS } from '@/config/therapistLicenseTypes';
 
 const SPECIALTIES = [
   'Anxiety',
@@ -374,11 +363,20 @@ export function TherapistApplicationForm({ userId, userEmail, onSuccess }: Thera
                       <SelectValue placeholder="Select your license type" />
                     </SelectTrigger>
                     <SelectContent>
-                      {LICENSE_TYPES.map((type) => (
-                        <SelectItem key={type} value={type}>
-                          {type}
-                        </SelectItem>
-                      ))}
+                      {LICENSE_OPTIONS.map((opt) =>
+                        opt.isHeader ? (
+                          <div
+                            key={opt.value}
+                            className="px-2 pt-2 pb-1 text-xs font-semibold text-muted-foreground select-none"
+                          >
+                            {opt.value}
+                          </div>
+                        ) : (
+                          <SelectItem key={opt.value} value={opt.value}>
+                            {opt.value}
+                          </SelectItem>
+                        )
+                      )}
                     </SelectContent>
                   </Select>
                   {errors.licenseType && (

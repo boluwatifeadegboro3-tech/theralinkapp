@@ -23,20 +23,9 @@ import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/lib/auth';
 import { CURRENCY_OPTIONS } from '@/lib/currencyUtils';
+import { LICENSE_OPTIONS } from '@/config/therapistLicenseTypes';
 
 // ─── Constants ────────────────────────────────────────────────────────────────
-
-const LICENSE_TYPES = [
-  'LMFT - Licensed Marriage and Family Therapist',
-  'LCSW - Licensed Clinical Social Worker',
-  'LPC - Licensed Professional Counselor',
-  'LPCC - Licensed Professional Clinical Counselor',
-  'PhD - Doctor of Philosophy in Psychology',
-  'PsyD - Doctor of Psychology',
-  'MD - Medical Doctor (Psychiatrist)',
-  'LMHC - Licensed Mental Health Counselor',
-  'Other',
-];
 
 const SPECIALTIES = [
   'Anxiety', 'Depression', 'Trauma & PTSD', 'Relationship Issues',
@@ -547,7 +536,15 @@ export default function TherapistSignup() {
                         <Select onValueChange={(v) => aboutForm.setValue('licenseType', v)}>
                           <SelectTrigger><SelectValue placeholder="Select licence type" /></SelectTrigger>
                           <SelectContent>
-                            {LICENSE_TYPES.map(t => <SelectItem key={t} value={t}>{t}</SelectItem>)}
+                            {LICENSE_OPTIONS.map((opt) =>
+                              opt.isHeader ? (
+                                <div key={opt.value} className="px-2 pt-2 pb-1 text-xs font-semibold text-muted-foreground select-none">
+                                  {opt.value}
+                                </div>
+                              ) : (
+                                <SelectItem key={opt.value} value={opt.value}>{opt.value}</SelectItem>
+                              )
+                            )}
                           </SelectContent>
                         </Select>
                         {aboutForm.formState.errors.licenseType && <p className="text-sm text-destructive">{aboutForm.formState.errors.licenseType.message}</p>}

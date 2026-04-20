@@ -7,18 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useTherapistCredentials, CredentialFormData } from '@/hooks/useTherapistCredentials';
 import { useTranslation } from 'react-i18next';
-
-const LICENSE_TYPES = [
-  'LMFT (Licensed Marriage and Family Therapist)',
-  'LCSW (Licensed Clinical Social Worker)',
-  'LPC (Licensed Professional Counselor)',
-  'LPCC (Licensed Professional Clinical Counselor)',
-  'PhD (Doctor of Philosophy in Psychology)',
-  'PsyD (Doctor of Psychology)',
-  'MD (Psychiatrist)',
-  'LMHC (Licensed Mental Health Counselor)',
-  'Other',
-];
+import { LICENSE_OPTIONS } from '@/config/therapistLicenseTypes';
 
 const US_STATES = [
   'Alabama', 'Alaska', 'Arizona', 'Arkansas', 'California', 'Colorado', 'Connecticut',
@@ -156,9 +145,20 @@ export function CredentialSubmissionForm({ onSubmitSuccess }: CredentialSubmissi
                   <SelectValue placeholder="Select license type" />
                 </SelectTrigger>
                 <SelectContent>
-                  {LICENSE_TYPES.map((type) => (
-                    <SelectItem key={type} value={type}>{type}</SelectItem>
-                  ))}
+                  {LICENSE_OPTIONS.map((opt) =>
+                    opt.isHeader ? (
+                      <div
+                        key={opt.value}
+                        className="px-2 pt-2 pb-1 text-xs font-semibold text-muted-foreground select-none"
+                      >
+                        {opt.value}
+                      </div>
+                    ) : (
+                      <SelectItem key={opt.value} value={opt.value}>
+                        {opt.value}
+                      </SelectItem>
+                    )
+                  )}
                 </SelectContent>
               </Select>
             </div>
