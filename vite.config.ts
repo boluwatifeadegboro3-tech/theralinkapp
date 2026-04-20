@@ -57,6 +57,19 @@ export default defineConfig(({ mode }) => ({
             },
           },
           {
+            // Long-cache hashed assets (Vite emits content-hashed filenames)
+            urlPattern: /\/assets\/.*\.(?:js|css|woff2?|png|jpe?g|webp|svg|gif|ico)$/i,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'static-assets-cache',
+              expiration: {
+                maxEntries: 200,
+                maxAgeSeconds: 60 * 60 * 24 * 365, // 1 year
+              },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
+          {
             urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
             handler: "CacheFirst",
             options: {
