@@ -6,22 +6,29 @@ interface TheralinkLogoProps {
   className?: string;
 }
 
+// Intrinsic logo aspect: ~1:1 (square). Providing explicit width/height
+// reserves layout space and eliminates CLS.
+const sizeDimensions: Record<string, { h: number; w: number; cls: string }> = {
+  sm: { h: 32, w: 32, cls: "h-8 w-auto" },
+  md: { h: 40, w: 40, cls: "h-10 w-auto" },
+  lg: { h: 48, w: 48, cls: "h-12 w-auto" },
+  xl: { h: 56, w: 56, cls: "h-14 w-auto" },
+  "2xl": { h: 72, w: 72, cls: "h-18 w-auto" },
+};
+
 export const TheralinkLogo = forwardRef<HTMLImageElement, TheralinkLogoProps>(
   ({ size = "md", className = "" }, ref) => {
-    const sizeClasses = {
-      sm: "h-8 w-auto",
-      md: "h-10 w-auto",
-      lg: "h-12 w-auto",
-      xl: "h-14 w-auto",
-      "2xl": "h-18 w-auto"
-    };
-
+    const dim = sizeDimensions[size];
     return (
       <img
         ref={ref}
         src={theralinkLogo}
         alt="Theralink"
-        className={`${sizeClasses[size]} object-contain ${className}`}
+        width={dim.w}
+        height={dim.h}
+        decoding="async"
+        loading="eager"
+        className={`${dim.cls} object-contain ${className}`}
       />
     );
   }
