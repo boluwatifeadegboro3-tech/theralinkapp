@@ -50,7 +50,9 @@ function AudienceToggle({ audience, onChange }: { audience: Audience; onChange: 
 
 export default function Landing() {
   usePageMeta(PAGE_META.landing);
-  const { user, loading } = useAuth();
+  const auth = useAuthSafe();
+  const user = auth?.user ?? null;
+  const loading = auth?.loading ?? false;
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const [audience, setAudience] = useState<Audience>('therapist');
