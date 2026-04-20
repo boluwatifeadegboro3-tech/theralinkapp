@@ -1,75 +1,100 @@
 
 
 ## Goal
-Raise the live site Lighthouse scores from **Performance 58 / Accessibility 87** to **Performance 85+ / Accessibility 95+** without changing visual design or functionality.
+Push Performance from **~58 → 90+** by attacking the four diagnostics still hurting us:
+- 585 KiB unused JS in the landing-page critical path
+- 9 long main-thread tasks
+- Render-blocking CSS + late LCP discovery
+- Missing explicit `width`/`height` on images (CLS)
 
-## Phase 1 — Performance (target: 58 → 85+)
+Accessibility work from the previous round stays in place; this round is pure performance.
 
-### 1. Aggressive route-level code splitting
-Currently `Dashboard`, `CheckIn`, `Progress`, `GetHelp`, `Profile`, `Journal`, `TherapeuticTools`, `SupportChat`, `Growth`, `Activity`, `Reflections`, `EmergencyCalm`, `SkillLibrary`, `Tracks` are all eagerly imported in `App.tsx` — they ship in the initial bundle even for visitors who only see the landing page.
-- Convert ALL of them to `lazy()` imports. Only `Landing` should be effectively immediate.
-- Add `<link rel="prefetch">` hints (or `import()` warm-up on idle) for `Dashboard` + `Auth` so logged-in users still feel instant.
+## What's actually in the initial bundle today (root cause)
+Even though all routes are `lazy()`, the **root layout** (`RootLayout` in `App.tsx`) eagerly imports:
+- `AuthProvider`, `SubscriptionProvider`, `TheraMomentProvider`
+- `Toaster` (radix), `Sonner`, `OfflineIndicator`, `TooltipProvider`
+- `ErrorBoundary`, `SplashScreen`, `ThemeProvider` (next-themes)
+- `QueryClientProvider` + `@tanstack/react-query`
+- Full `react-router-dom` route table
 
-### 2. Defer non-critical scripts on the landing page
-- Move PWA service worker registration to `requestIdleCallback` (runs after first paint).
-- Defer push-notification setup, analytics initialization, and `i18n` resource loading for non-default languages until after `load`.
-- Lazy-init `Supabase` realtime channels — only connect when a component actually subscribes.
+Plus `Landing.tsx` itself pulls in `framer-motion`-style hooks (`useFadeInOnScroll`, `useScrollProgress`), `useAnalytics`, the full `Footer` (heavy), and `LanguageSelector` (drags the `i18n` detector + 15 namespace keys).
 
-### 3. Image optimization
-- Add `loading="lazy"` and `decoding="async"` to every `<img>` below the fold (landing testimonials, feature illustrations, therapist marketplace cards).
-- Add explicit `width` / `height` attributes to prevent CLS.
-- Convert the 2–3 largest hero PNGs to WebP via a one-off script and update references.
+That's where the 585 KiB lives.
 
-### 4. Reduce render-blocking work
-- Inline only critical CSS for the landing hero; defer the rest.
-- Audit `framer-motion` usage on the landing page — replace decorative motion with CSS where possible so `vendor-motion` can stay lazy.
-- Trim `vendor-radix` chunk: only the Radix primitives actually used on the landing page should load with it.
+## Phase 1 — Trim the landing critical path (biggest win)
 
-### 5. Skeleton loading states
-- Add lightweight skeletons to Dashboard sections (already partially done) and to the landing page hero so the LCP element appears instantly.
+### 1. Defer everything a logged-out landing visitor doesn't need
+- Move `AuthProvider`, `SubscriptionProvider`, `TheraMomentProvider`, `OfflineIndicator`, `Sonner`, `Toaster` into a **lazy "AppShell"** that loads only after first paint OR when the user navigates off `/`.
+- Landing page renders with a minimal shell: `ThemeProvider` + `ErrorBoundary` + router only.
+- Auth/subscription contexts are needed by `/auth`, `/dashboard`, `/therapist` etc. — those routes are already lazy, so wrapping them in a lazy shell is safe.
 
-### 6. Font loading
-- Add `font-display: swap` and preload the single most-used weight; drop unused weights from the Google Fonts request.
+### 2. Lazy-load the landing `Footer` and `LanguageSelector`
+- `Footer` is below the fold — wrap in `lazy()` + `Suspense fallback={null}`.
+- `LanguageSelector` pulls i18n detector — lazy-load it; render a static "EN" placeholder until idle.
 
-## Phase 2 — Accessibility (target: 87 → 95+)
+### 3. Drop `framer-motion`-style hooks from above-the-fold landing
+- `useFadeInOnScroll` and `useScrollProgress` add IntersectionObserver/listeners that block hydration. Replace the hero's fade-in with a pure CSS `@keyframes` (no JS). Keep observer-based fades only for sections below the fold, gated behind `requestIdleCallback`.
 
-### 1. Icon-only buttons missing labels
-Audit all `<Button variant="ghost" size="icon">` usages and ensure every one has `aria-label`. Known offenders: header nav icons, close buttons in modals, mobile menu trigger, emergency button.
+### 4. Defer `useAnalytics` initialization
+- Currently runs synchronously on Landing mount. Wrap in `requestIdleCallback` so it doesn't contribute to long tasks during LCP.
 
-### 2. Image alt text
-- Every `<img>` must have `alt=""` (decorative) or descriptive `alt`. Audit landing page, marketplace cards, therapist profiles, blog/illustrations.
+## Phase 2 — Eliminate render-blocking + speed up LCP
 
-### 3. Color contrast
-- Audit muted-foreground text on muted backgrounds (e.g. footer links, secondary captions). Bump to meet 4.5:1 where it fails.
-- Check the forest-green primary on white CTAs and on dark backgrounds.
+### 1. Preload the LCP image
+Add to `index.html`:
+```html
+<link rel="preload" as="image" href="/assets/therapist-workspace-hero-[hash].jpg" fetchpriority="high" />
+```
+Use Vite's `import.meta.glob` or a manifest-based approach so the hashed filename stays correct. Fallback: emit the hero as a static asset under `/public/hero.jpg` with a stable filename and preload that.
 
-### 4. Form labels & landmarks
-- Ensure every input has an associated `<label>` (questionnaire, auth, signup wizard).
-- Add `<main>`, `<nav>`, `<footer>` landmarks where missing; ensure only one `<h1>` per page.
+### 2. Inline critical CSS for the hero
+Use `vite-plugin-critical` or hand-extract the ~3 KB of CSS used above the fold (hero typography, button, badge) and inline it in `<style>` inside `<head>`. The main Tailwind sheet then loads non-blocking via `media="print" onload="this.media='all'"`.
 
-### 5. Focus states & skip link
-- Verify the existing `SkipLink` is the first focusable element and visible on focus.
-- Ensure all interactive elements have visible focus rings (Tailwind `focus-visible:ring-*`).
+### 3. Reduce the hero JPG further
+The hero is currently a JPG covered by an 80 % opaque overlay — the user never sees fine detail. Re-export at **70 % quality, 1600 px wide WebP** (`therapist-workspace-hero.webp`). Expected drop: 200 KB → ~60 KB.
 
-### 6. ARIA on dynamic content
-- Add `aria-live="polite"` to toast container and offline indicator.
-- Mark loading skeletons with `aria-busy="true"`.
+### 4. Add explicit dimensions to every remaining `<img>`
+Audit `TheralinkLogo`, `Footer`, marketplace cards, therapist profile cards. Add `width` + `height` attributes (CSS still controls display size). This kills the orange CLS warning.
 
-## Files likely to change
-- `src/App.tsx` — convert remaining eager imports to `lazy()`, add prefetch.
-- `src/main.tsx` — defer PWA + analytics init.
-- `src/pages/Landing.tsx` and landing components — image attrs, alt text, contrast.
-- `index.html` — font preload + display swap, critical CSS inline.
-- `src/components/ui/button.tsx` consumers — add missing `aria-label`s.
-- A small `vite` tweak to enable `build.cssCodeSplit` and tighter `manualChunks`.
-- One-off image conversion script (run once, output WebP into `public/`).
+## Phase 3 — Cut long main-thread tasks
+
+### 1. Split the Tailwind CSS bundle
+Enable `build.cssCodeSplit: true` in `vite.config.ts` so per-route CSS only loads with its chunk.
+
+### 2. Tighten `manualChunks`
+- Move `next-themes`, `sonner`, `@tanstack/react-query` into a `vendor-app-shell` chunk that only loads with the lazy AppShell — not on landing.
+- Keep `vendor-react` minimal (react, react-dom only). Move `react-router-dom` into its own `vendor-router` chunk so we can pre-cache it more aggressively.
+
+### 3. Stagger provider mounting
+Mount `QueryClientProvider` immediately, but wrap `TheraMomentProvider` (which subscribes to events) in a `lazy()` boundary that only resolves after the first user interaction or `requestIdleCallback`.
+
+### 4. Stop importing `i18n` synchronously in `main.tsx`
+`import "./i18n"` runs at module-eval time. Move it to a lazy import that resolves before the first non-landing route renders, and synchronously expose only the English bundle for the landing page (already partially done — finish the job by removing the eager `import "./i18n"` from `main.tsx`).
+
+## Phase 4 — Cache lifetimes (1.4 MB potential)
+Most of this is on Lovable's CDN headers and we can't change response headers from app code, BUT we can:
+- Ensure all hashed assets get the long-cache treatment by keeping filenames content-hashed (Vite default — verify).
+- Extend the PWA Workbox runtime cache to include `/assets/*` with `CacheFirst` + 1-year expiration so repeat visits hit the SW cache instead of the network.
+- Add `?v=hash` to `/theralink-logo.png` references so we can opt into long cache without breaking updates.
+
+## Files to change
+- `src/App.tsx` — split into minimal landing shell + lazy AppShell
+- `src/main.tsx` — remove eager `i18n` import; defer it
+- `src/pages/Landing.tsx` — lazy `Footer`/`LanguageSelector`, replace fade hooks with CSS, defer analytics
+- `index.html` — preload LCP image, inline critical CSS, link to deferred main CSS
+- `vite.config.ts` — `cssCodeSplit: true`, refined `manualChunks`, extend Workbox runtime cache
+- `src/assets/therapist-workspace-hero.jpg` → re-export as `.webp` at lower quality (one-off script)
+- Audit pass on `<img>` tags missing `width`/`height` (Footer, TheralinkLogo, marketplace cards)
 
 ## Verification
-After implementation, re-run Lighthouse on `theralinkapp.me` (mobile, throttled). Acceptance: Performance ≥ 85, Accessibility ≥ 95, no visual regressions on landing, dashboard, signup, therapist console.
+Re-run Lighthouse mobile on `theralinkapp.me` after deploy. Acceptance:
+- Performance ≥ 90
+- LCP < 2.5 s, TBT < 200 ms, CLS < 0.05
+- "Reduce unused JavaScript" diagnostic under 100 KiB
+- No long tasks > 50 ms during initial render
 
 ## Out of scope
-- No design changes.
-- No content/copy changes.
-- No backend changes.
-- SEO/Best Practices scores untouched (already strong).
+- No design or copy changes
+- No new pages or features
+- Backend, auth, RLS untouched
 
