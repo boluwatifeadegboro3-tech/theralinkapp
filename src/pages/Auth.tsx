@@ -105,13 +105,35 @@ export default function Auth() {
 
         const redirectParam = searchParams.get('redirect');
         const safeRedirect = redirectParam && redirectParam.startsWith('/') && !redirectParam.startsWith('//') ? redirectParam : null;
-        
-        if (profile.onboarding_completed) {
-          navigate(safeRedirect || '/dashboard');
-        } else {
-          if (safeRedirect) sessionStorage.setItem('theralink_post_onboarding_redirect', safeRedirect);
-          navigate('/onboarding');
-        }
+
+        // Check therapist application status — applicants bypass client onboarding
+        (async () => {
+          const { data: app } = await supabase
+            .from('therapist_applications')
+            .select('status')
+            .eq('user_id', user.id)
+            .order('submitted_at', { ascending: false })
+            .limit(1)
+            .maybeSingle();
+
+          if (app) {
+            if (app.status === 'approved') {
+              navigate(safeRedirect || '/therapist');
+              return;
+            }
+            // pending or rejected → status screen, skip client onboarding
+            navigate('/therapist-pending');
+            return;
+          }
+
+          // No therapist application — standard client flow
+          if (profile.onboarding_completed) {
+            navigate(safeRedirect || '/dashboard');
+          } else {
+            if (safeRedirect) sessionStorage.setItem('theralink_post_onboarding_redirect', safeRedirect);
+            navigate('/onboarding');
+          }
+        })();
       }
     }
   }, [user, profile, authLoading, navigate, mode, searchParams]);

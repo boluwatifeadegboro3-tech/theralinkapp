@@ -186,6 +186,16 @@ export default function TherapistSignup() {
       if (error) throw error;
       const uid = signUpData.user?.id;
       if (!uid) throw new Error('Sign up succeeded but no user ID returned.');
+
+      // Mark profile so the client onboarding flow is bypassed for this applicant.
+      // The handle_new_user trigger creates the row; we update it to skip /onboarding.
+      try {
+        await supabase
+          .from('profiles')
+          .update({ onboarding_completed: true })
+          .eq('id', uid);
+      } catch (_) { /* non-blocking — pending screen still works via app-status check */ }
+
       setUserId(uid);
       setUserEmail(data.email);
       setStep(2);
@@ -336,7 +346,7 @@ export default function TherapistSignup() {
               <p className="text-muted-foreground max-w-sm mx-auto">
                 Our team will review your credentials within 2–3 business days. Keep an eye on your inbox — we'll notify you as soon as a decision is made.
               </p>
-              <Button onClick={() => navigate('/dashboard')}>Continue to Dashboard</Button>
+              <Button onClick={() => navigate('/therapist-pending')}>View application status</Button>
             </CardContent>
           </Card>
         ) : (
