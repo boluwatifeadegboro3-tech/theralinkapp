@@ -94,12 +94,17 @@ export default defineConfig(({ mode }) => ({
     },
   },
   build: {
+    cssCodeSplit: true,
     rollupOptions: {
       output: {
         // Manual chunking for better code splitting - reduces initial bundle size
         manualChunks: {
-          // Core React dependencies
-          'vendor-react': ['react', 'react-dom', 'react-router-dom'],
+          // Core React only — keep this chunk minimal for landing
+          'vendor-react': ['react', 'react-dom'],
+          // Router isolated so it can be cached separately
+          'vendor-router': ['react-router-dom'],
+          // Heavy app-shell-only deps (NOT loaded on landing)
+          'vendor-app-shell': ['next-themes', 'sonner', '@tanstack/react-query'],
           // UI framework chunks
           'vendor-radix': [
             '@radix-ui/react-accordion',
@@ -113,8 +118,6 @@ export default defineConfig(({ mode }) => ({
           // Heavy libraries that should be lazy-loaded
           'vendor-charts': ['recharts'],
           'vendor-motion': ['framer-motion'],
-          // Data fetching
-          'vendor-query': ['@tanstack/react-query'],
           // Supabase
           'vendor-supabase': ['@supabase/supabase-js'],
           // i18n bundle
