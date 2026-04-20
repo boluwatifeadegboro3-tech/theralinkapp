@@ -1,88 +1,84 @@
 
 
 ## Goal
-Address the four remaining items from the audit screenshots that aren't already covered by the optimizations we just shipped:
+Re-do the 4 Quick Wins thoroughly — audit what's already there, fix anything weak, and close remaining gaps. No regressions to design or behaviour.
 
-1. **Cache lifetimes (1,412 KiB re-downloaded each visit)** — needs CDN cache headers
-2. **Tailwind unused CSS (17 KiB)** — verify content paths
-3. **Render-blocking Google Fonts** — switch to non-blocking load
-4. **DOM size on landing** — lazy-load below-the-fold sections
+## Current state (audit results)
 
-Items already shipped in the previous round (code splitting, WebP hero, image dimensions, long tasks via lazy AppShell) are NOT repeated here.
+| # | Quick Win | Status | What's still off |
+|---|-----------|--------|------------------|
+| 1 | `_headers` cache file | ✅ Exists | Missing rules for `.js/.css/.woff2` outside `/assets/`, no header for `og-image.png`, no `/sw.js` no-cache rule (PWA needs fresh SW) |
+| 2 | Vite code splitting | ✅ Configured | Landing still pulls `vendor-radix` (Tooltip + Dialog used by `Button asChild`/Sonner indirectly), `useFadeInOnScroll` runs on hero in `LandingSections`, `TestimonialCarousel` ships `lucide-react` icons unminified |
+| 3 | WebP + width/height | ⚠️ Partial | Hero ✅. **Missing dimensions on**: `TherapistCard` avatar, `TherapistProfile` avatar, `TherapistProfilePage` avatar, `OrgSettingsTab` logo, `Enterprise` logo, `AppTour` logo, `SupportChat` avatars, `ChatMessage`, `TypingIndicator`, `EmergencyRegulationButton`. None use `loading="lazy"`/`decoding="async"` either |
+| 4 | Tailwind content paths | ✅ Tight | Already `./index.html` + `./src/**/*.{ts,tsx}`. Nothing to fix here |
 
-## Phase 1 — CDN cache headers (biggest repeat-visit win)
-
-Lovable's deployment serves through a static CDN that respects a `public/_headers` file (Netlify-style). Add one:
-
+## Phase 1 — Harden `_headers`
+Add rules so every static asset gets a long cache, HTML/SW stay fresh:
 ```
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 
-/*.html
+/*.js
+  Cache-Control: public, max-age=31536000, immutable
+/*.css
+  Cache-Control: public, max-age=31536000, immutable
+/*.woff2
+  Cache-Control: public, max-age=31536000, immutable
+
+/sw.js
+  Cache-Control: no-cache
+/registerSW.js
+  Cache-Control: no-cache
+/manifest.webmanifest
   Cache-Control: no-cache
 
+/*.html
+  Cache-Control: no-cache
+/index.html
+  Cache-Control: no-cache
+
+/og-image.png
+  Cache-Control: public, max-age=86400
 /favicon.ico
   Cache-Control: public, max-age=86400
-
 /theralink-logo.png
   Cache-Control: public, max-age=86400
 ```
 
-This makes hashed `/assets/*` files cache for one year on repeat visits while ensuring the HTML shell is always fresh — eliminating the 1.4 MB re-download.
+## Phase 2 — Tighten code splitting
+- **Move `useFadeInOnScroll` out of the lazy chunk's first paint**: in `LandingSections.tsx`, gate the IntersectionObserver behind `requestIdleCallback` so it never blocks hydration of the lazy chunk.
+- **Split `vendor-radix` further**: separate `@radix-ui/react-tooltip` + `@radix-ui/react-dialog` (used by AppShell only) from the rest, so landing's tiny radix usage doesn't drag the whole bundle.
+- **Add a `vendor-icons` chunk** for `lucide-react` so icon trees are cached independently (icons appear in nearly every chunk today).
+- **Verify** the `Footer` lazy boundary actually defers — currently it renders unconditionally inside `<Suspense>` at mount; wrap it in a `LazySection` so it only hydrates when scrolled into view.
 
-## Phase 2 — Render-blocking Google Fonts
+## Phase 3 — Image audit pass (no design change)
+For every `<img>` listed above:
+- Add explicit `width` + `height` attributes (use the rendered CSS px size; CSS continues to control display).
+- Add `loading="lazy"` (except above-the-fold hero/logo).
+- Add `decoding="async"`.
+- Therapist avatars: also add `referrerPolicy="no-referrer"` if loaded from external Supabase storage URLs (prevents 3rd-party cookie warnings).
 
-Current `index.html` loads fonts via a synchronous `<link rel="stylesheet">`. Replace with the non-blocking pattern:
+Files touched: `TheralinkLogo.tsx` (already done — verify), `marketplace/TherapistCard.tsx`, `marketplace/TherapistProfile.tsx`, `pages/TherapistProfilePage.tsx`, `enterprise/OrgSettingsTab.tsx`, `pages/Enterprise.tsx`, `onboarding/AppTour.tsx`, `support/SupportChatContainer.tsx`, `support/ChatMessage.tsx`, `support/TypingIndicator.tsx`, `emergency/EmergencyRegulationButton.tsx`.
 
-```html
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link
-  rel="preload"
-  as="style"
-  href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
-/>
-<link
-  rel="stylesheet"
-  href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
-  media="print"
-  onload="this.media='all'"
-/>
-<noscript>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" />
-</noscript>
-```
-
-Drops the font request from the critical path entirely.
-
-## Phase 3 — Tailwind content paths audit
-
-Verify `tailwind.config.ts` `content` array covers exactly `./index.html` and `./src/**/*.{ts,tsx}` and nothing extra (no stray `node_modules` globs). If anything is missing or over-broad, tighten it. Expected savings: the 17 KiB unused CSS shown in the audit.
-
-## Phase 4 — Lazy-load below-the-fold landing sections
-
-`Landing.tsx` renders the entire page tree on first paint, inflating DOM size and main-thread time. Split it:
-
-- Hero + first CTA stay eager (above the fold).
-- Wrap each below-the-fold section (features, "How it works", testimonials, pricing teaser, FAQ) into individual `lazy()` chunks with `<Suspense fallback={<div className="min-h-[400px]" />}>` to reserve space and avoid CLS.
-- Mount each lazily once it scrolls within ~600 px of the viewport using a tiny IntersectionObserver wrapper (`<LazySection>`).
+## Phase 4 — Tailwind content paths
+Already correct in `tailwind.config.ts`. **No change needed** — confirmed `content: ["./index.html", "./src/**/*.{ts,tsx}"]`.
 
 ## Files to change
-- `public/_headers` *(new)* — CDN cache rules
-- `index.html` — non-blocking font load
-- `tailwind.config.ts` — verify/tighten `content` paths
-- `src/pages/Landing.tsx` — split into eager hero + lazy sections
-- `src/components/LazySection.tsx` *(new)* — IntersectionObserver-based lazy wrapper
+- `public/_headers` — expanded ruleset (Phase 1)
+- `vite.config.ts` — refined `manualChunks` split (Phase 2)
+- `src/components/landing/LandingSections.tsx` — defer fade observer (Phase 2)
+- `src/pages/Landing.tsx` — wrap `Footer` in `LazySection` (Phase 2)
+- 10 image files listed in Phase 3 — dimensions + `loading="lazy"` + `decoding="async"`
 
 ## Verification
-Re-run Lighthouse mobile on `theralinkapp.me` after deploy. Acceptance:
-- Performance ≥ 90 on first visit, ≥ 95 on repeat visit
-- "Serve static assets with an efficient cache policy" diagnostic resolved (≤ 0 KiB)
-- "Eliminate render-blocking resources" diagnostic gone
-- DOM size on landing < 800 nodes
+After deploy, re-run Lighthouse mobile on theralinkapp.me. Acceptance:
+- Cache-policy diagnostic = 0 KiB savings remaining
+- "Properly size images" / "Image elements have explicit width and height" = pass
+- Performance ≥ 90 first visit, ≥ 95 repeat visit
+- No visual regression on landing, marketplace, dashboard
 
 ## Out of scope
-- No design or copy changes
-- No backend, auth, or RLS changes
-- No further provider/AppShell restructuring (already done)
+- No new features, copy, or design changes
+- No backend or RLS changes
+- No further provider restructuring
 
