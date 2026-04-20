@@ -363,11 +363,20 @@ export function TherapistApplicationForm({ userId, userEmail, onSuccess }: Thera
                       <SelectValue placeholder="Select your license type" />
                     </SelectTrigger>
                     <SelectContent>
-                      {LICENSE_TYPES.map((type) => (
-                        <SelectItem key={type} value={type}>
-                          {type}
-                        </SelectItem>
-                      ))}
+                      {LICENSE_OPTIONS.map((opt) =>
+                        opt.isHeader ? (
+                          <div
+                            key={opt.value}
+                            className="px-2 pt-2 pb-1 text-xs font-semibold text-muted-foreground select-none"
+                          >
+                            {opt.value}
+                          </div>
+                        ) : (
+                          <SelectItem key={opt.value} value={opt.value}>
+                            {opt.value}
+                          </SelectItem>
+                        )
+                      )}
                     </SelectContent>
                   </Select>
                   {errors.licenseType && (

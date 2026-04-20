@@ -536,7 +536,15 @@ export default function TherapistSignup() {
                         <Select onValueChange={(v) => aboutForm.setValue('licenseType', v)}>
                           <SelectTrigger><SelectValue placeholder="Select licence type" /></SelectTrigger>
                           <SelectContent>
-                            {LICENSE_TYPES.map(t => <SelectItem key={t} value={t}>{t}</SelectItem>)}
+                            {LICENSE_OPTIONS.map((opt) =>
+                              opt.isHeader ? (
+                                <div key={opt.value} className="px-2 pt-2 pb-1 text-xs font-semibold text-muted-foreground select-none">
+                                  {opt.value}
+                                </div>
+                              ) : (
+                                <SelectItem key={opt.value} value={opt.value}>{opt.value}</SelectItem>
+                              )
+                            )}
                           </SelectContent>
                         </Select>
                         {aboutForm.formState.errors.licenseType && <p className="text-sm text-destructive">{aboutForm.formState.errors.licenseType.message}</p>}
