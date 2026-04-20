@@ -1,84 +1,38 @@
 
 
 ## Goal
-Re-do the 4 Quick Wins thoroughly — audit what's already there, fix anything weak, and close remaining gaps. No regressions to design or behaviour.
+Fix the runtime crash `useAuth must be used within an AuthProvider` on the landing page, caused by the lazy AppShell deferral we shipped last round. Keep the performance win.
 
-## Current state (audit results)
+## Root cause
+`src/App.tsx` defers mounting `AppShell` (which contains `AuthProvider`) on `/` until `requestIdleCallback` fires. But `src/pages/Landing.tsx` calls `useAuth()` synchronously on first render → throws because the provider isn't mounted yet.
 
-| # | Quick Win | Status | What's still off |
-|---|-----------|--------|------------------|
-| 1 | `_headers` cache file | ✅ Exists | Missing rules for `.js/.css/.woff2` outside `/assets/`, no header for `og-image.png`, no `/sw.js` no-cache rule (PWA needs fresh SW) |
-| 2 | Vite code splitting | ✅ Configured | Landing still pulls `vendor-radix` (Tooltip + Dialog used by `Button asChild`/Sonner indirectly), `useFadeInOnScroll` runs on hero in `LandingSections`, `TestimonialCarousel` ships `lucide-react` icons unminified |
-| 3 | WebP + width/height | ⚠️ Partial | Hero ✅. **Missing dimensions on**: `TherapistCard` avatar, `TherapistProfile` avatar, `TherapistProfilePage` avatar, `OrgSettingsTab` logo, `Enterprise` logo, `AppTour` logo, `SupportChat` avatars, `ChatMessage`, `TypingIndicator`, `EmergencyRegulationButton`. None use `loading="lazy"`/`decoding="async"` either |
-| 4 | Tailwind content paths | ✅ Tight | Already `./index.html` + `./src/**/*.{ts,tsx}`. Nothing to fix here |
+## Fix — make Landing provider-agnostic
+Switch `Landing.tsx` to use the existing `useAuthSafe()` helper (already exported from `src/lib/auth.tsx`) and treat "no provider yet" as "not logged in".
 
-## Phase 1 — Harden `_headers`
-Add rules so every static asset gets a long cache, HTML/SW stay fresh:
-```
-/assets/*
-  Cache-Control: public, max-age=31536000, immutable
+### Change in `src/pages/Landing.tsx`
+- Replace `import { useAuth } from '@/lib/auth'` with `import { useAuthSafe } from '@/lib/auth'`.
+- Replace `const { user, loading } = useAuth();` with:
+  ```ts
+  const auth = useAuthSafe();
+  const user = auth?.user ?? null;
+  const loading = auth?.loading ?? false; // no provider yet = definitely not signed in
+  ```
+- Behaviour stays identical once the shell hydrates (auth state then flows in and the `useEffect` redirect to `/dashboard` still runs for logged-in users).
 
-/*.js
-  Cache-Control: public, max-age=31536000, immutable
-/*.css
-  Cache-Control: public, max-age=31536000, immutable
-/*.woff2
-  Cache-Control: public, max-age=31536000, immutable
-
-/sw.js
-  Cache-Control: no-cache
-/registerSW.js
-  Cache-Control: no-cache
-/manifest.webmanifest
-  Cache-Control: no-cache
-
-/*.html
-  Cache-Control: no-cache
-/index.html
-  Cache-Control: no-cache
-
-/og-image.png
-  Cache-Control: public, max-age=86400
-/favicon.ico
-  Cache-Control: public, max-age=86400
-/theralink-logo.png
-  Cache-Control: public, max-age=86400
-```
-
-## Phase 2 — Tighten code splitting
-- **Move `useFadeInOnScroll` out of the lazy chunk's first paint**: in `LandingSections.tsx`, gate the IntersectionObserver behind `requestIdleCallback` so it never blocks hydration of the lazy chunk.
-- **Split `vendor-radix` further**: separate `@radix-ui/react-tooltip` + `@radix-ui/react-dialog` (used by AppShell only) from the rest, so landing's tiny radix usage doesn't drag the whole bundle.
-- **Add a `vendor-icons` chunk** for `lucide-react` so icon trees are cached independently (icons appear in nearly every chunk today).
-- **Verify** the `Footer` lazy boundary actually defers — currently it renders unconditionally inside `<Suspense>` at mount; wrap it in a `LazySection` so it only hydrates when scrolled into view.
-
-## Phase 3 — Image audit pass (no design change)
-For every `<img>` listed above:
-- Add explicit `width` + `height` attributes (use the rendered CSS px size; CSS continues to control display).
-- Add `loading="lazy"` (except above-the-fold hero/logo).
-- Add `decoding="async"`.
-- Therapist avatars: also add `referrerPolicy="no-referrer"` if loaded from external Supabase storage URLs (prevents 3rd-party cookie warnings).
-
-Files touched: `TheralinkLogo.tsx` (already done — verify), `marketplace/TherapistCard.tsx`, `marketplace/TherapistProfile.tsx`, `pages/TherapistProfilePage.tsx`, `enterprise/OrgSettingsTab.tsx`, `pages/Enterprise.tsx`, `onboarding/AppTour.tsx`, `support/SupportChatContainer.tsx`, `support/ChatMessage.tsx`, `support/TypingIndicator.tsx`, `emergency/EmergencyRegulationButton.tsx`.
-
-## Phase 4 — Tailwind content paths
-Already correct in `tailwind.config.ts`. **No change needed** — confirmed `content: ["./index.html", "./src/**/*.{ts,tsx}"]`.
+## Why this is the right fix (not "mount AppShell eagerly on /")
+- Eagerly mounting AppShell on landing would undo the ~120 KiB JS savings from the previous round and re-introduce the long-task / unused-JS regressions we just fixed.
+- `useAuthSafe` was added for exactly this case — the only consumer that needs to render before the provider exists is the public landing page.
+- For a logged-in returning visitor, AppShell still mounts within ~1.5 s (idle timeout) and the redirect-to-dashboard `useEffect` fires immediately after, so UX is unchanged.
 
 ## Files to change
-- `public/_headers` — expanded ruleset (Phase 1)
-- `vite.config.ts` — refined `manualChunks` split (Phase 2)
-- `src/components/landing/LandingSections.tsx` — defer fade observer (Phase 2)
-- `src/pages/Landing.tsx` — wrap `Footer` in `LazySection` (Phase 2)
-- 10 image files listed in Phase 3 — dimensions + `loading="lazy"` + `decoding="async"`
+- `src/pages/Landing.tsx` — swap `useAuth` → `useAuthSafe` and derive `user`/`loading` defensively (≈3 lines).
 
 ## Verification
-After deploy, re-run Lighthouse mobile on theralinkapp.me. Acceptance:
-- Cache-policy diagnostic = 0 KiB savings remaining
-- "Properly size images" / "Image elements have explicit width and height" = pass
-- Performance ≥ 90 first visit, ≥ 95 repeat visit
-- No visual regression on landing, marketplace, dashboard
+- Reload `/` → no error, hero renders.
+- Log in, then visit `/` → still auto-redirects to `/dashboard` once the shell hydrates.
+- Lighthouse score on `/` unchanged from the previous round.
 
 ## Out of scope
-- No new features, copy, or design changes
-- No backend or RLS changes
-- No further provider restructuring
+- No changes to AppShell, App.tsx routing, or any other page (they all live inside AppShell already).
+- No design or copy changes.
 
