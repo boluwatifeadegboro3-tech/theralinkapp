@@ -11,7 +11,7 @@ export function TypingIndicator() {
       <div className="flex gap-3 max-w-2xl mx-auto">
         {/* Avatar — matches ChatMessage */}
         <div className="flex-shrink-0 w-7 h-7 rounded-full bg-gradient-to-br from-primary/20 to-accent/20 border border-primary/20 flex items-center justify-center mt-0.5">
-          <img src={theralinkLogo} alt="Thera" className="w-4 h-4 object-contain" />
+          <img src={theralinkLogo} alt="Thera" width={16} height={16} decoding="async" loading="lazy" className="w-4 h-4 object-contain" />
         </div>
 
         {/* Thinking indicator */}

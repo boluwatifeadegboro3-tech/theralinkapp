@@ -118,16 +118,21 @@ export default defineConfig(({ mode }) => ({
           'vendor-router': ['react-router-dom'],
           // Heavy app-shell-only deps (NOT loaded on landing)
           'vendor-app-shell': ['next-themes', 'sonner', '@tanstack/react-query'],
-          // UI framework chunks
+          // App-shell-only Radix primitives (Tooltip + Dialog used by Sonner/Toast/AppShell)
+          'vendor-radix-shell': [
+            '@radix-ui/react-tooltip',
+            '@radix-ui/react-dialog',
+          ],
+          // Heavier Radix primitives used in deep app pages only
           'vendor-radix': [
             '@radix-ui/react-accordion',
-            '@radix-ui/react-dialog',
             '@radix-ui/react-dropdown-menu',
             '@radix-ui/react-popover',
             '@radix-ui/react-select',
             '@radix-ui/react-tabs',
-            '@radix-ui/react-tooltip',
           ],
+          // Lucide icons isolated so they cache independently of feature code
+          'vendor-icons': ['lucide-react'],
           // Heavy libraries that should be lazy-loaded
           'vendor-charts': ['recharts'],
           'vendor-motion': ['framer-motion'],

@@ -161,7 +161,16 @@ export default function TherapistProfilePage() {
           <CardContent className="p-6">
             <div className="flex items-start gap-5">
               {therapist.therapist_avatar_url ? (
-                <img src={therapist.therapist_avatar_url} alt={displayName} className="w-24 h-24 rounded-full object-cover shrink-0" />
+                <img
+                  src={therapist.therapist_avatar_url}
+                  alt={displayName}
+                  width={96}
+                  height={96}
+                  loading="lazy"
+                  decoding="async"
+                  referrerPolicy="no-referrer"
+                  className="w-24 h-24 rounded-full object-cover shrink-0"
+                />
               ) : (
                 <div className="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
                   <span className="text-3xl font-bold text-primary">{displayName[0].toUpperCase()}</span>

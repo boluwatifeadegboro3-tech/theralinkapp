@@ -142,6 +142,11 @@ export function TherapistProfile({ therapistId, onClose, onRefresh }: TherapistP
               <img
                 src={therapist.therapist_avatar_url}
                 alt={displayName}
+                width={80}
+                height={80}
+                loading="lazy"
+                decoding="async"
+                referrerPolicy="no-referrer"
                 className="w-20 h-20 rounded-full object-cover"
               />
             ) : (

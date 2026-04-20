@@ -48,7 +48,7 @@ export function EmergencyRegulationButton() {
         ].join(' ')}
         aria-label={t('spiraling.button')}
       >
-        <img src={theralinkLogo} alt="" className={`w-auto shrink-0 brightness-0 invert drop-shadow-lg transition-all duration-300 ${isCollapsed ? 'h-10' : 'h-6'}`} aria-hidden="true" />
+        <img src={theralinkLogo} alt="" width={40} height={40} decoding="async" loading="lazy" className={`w-auto shrink-0 brightness-0 invert drop-shadow-lg transition-all duration-300 ${isCollapsed ? 'h-10' : 'h-6'}`} aria-hidden="true" />
         <span
           className={[
             'text-sm font-semibold overflow-hidden whitespace-nowrap transition-all duration-300',
