@@ -93,6 +93,27 @@ export default function Onboarding() {
     }
   }, [user, profile, authLoading, navigate]);
 
+  // Bounce therapist applicants — they don't need the client wellness intake
+  useEffect(() => {
+    if (authLoading || !user) return;
+    let cancelled = false;
+    (async () => {
+      const { data } = await supabase
+        .from('therapist_applications')
+        .select('status')
+        .eq('user_id', user.id)
+        .order('submitted_at', { ascending: false })
+        .limit(1)
+        .maybeSingle();
+      if (cancelled) return;
+      if (data) {
+        if (data.status === 'approved') navigate('/therapist');
+        else navigate('/therapist-pending');
+      }
+    })();
+    return () => { cancelled = true; };
+  }, [user, authLoading, navigate]);
+
   const canProceedStep1 = eligibilityConfirmed;
   const canProceedStep2 = !!country;
   const canProceedStep3 = selectedGoals.length > 0;
