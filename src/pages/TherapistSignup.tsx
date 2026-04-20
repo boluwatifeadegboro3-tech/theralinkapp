@@ -23,20 +23,9 @@ import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/lib/auth';
 import { CURRENCY_OPTIONS } from '@/lib/currencyUtils';
+import { LICENSE_OPTIONS } from '@/config/therapistLicenseTypes';
 
 // ─── Constants ────────────────────────────────────────────────────────────────
-
-const LICENSE_TYPES = [
-  'LMFT - Licensed Marriage and Family Therapist',
-  'LCSW - Licensed Clinical Social Worker',
-  'LPC - Licensed Professional Counselor',
-  'LPCC - Licensed Professional Clinical Counselor',
-  'PhD - Doctor of Philosophy in Psychology',
-  'PsyD - Doctor of Psychology',
-  'MD - Medical Doctor (Psychiatrist)',
-  'LMHC - Licensed Mental Health Counselor',
-  'Other',
-];
 
 const SPECIALTIES = [
   'Anxiety', 'Depression', 'Trauma & PTSD', 'Relationship Issues',
