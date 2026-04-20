@@ -1,6 +1,6 @@
-import { lazy, Suspense, useEffect, useState } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { createBrowserRouter, RouterProvider, Outlet, useLocation } from "react-router-dom";
+import { createBrowserRouter, RouterProvider, Outlet } from "react-router-dom";
 import { ThemeProvider } from "next-themes";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { SkipLink } from "@/components/SkipLink";
@@ -93,48 +93,19 @@ const useIdlePrefetch = () => {
   }, []);
 };
 
-// Root layout: minimal for "/" (landing-only). For every other route OR after
-// idle on landing, the heavy AppShell mounts and provides Auth, Subscription,
-// TheraMoment, Toasts, OfflineIndicator, Tooltip context, etc.
+// Root layout: AppShell is always mounted so Auth/Subscription/Tooltip
+// providers are available on every route. Heavy adornments inside AppShell
+// (toasters, offline indicator, TheraMoment) are lazy + idle-mounted.
 const RootLayout = () => {
   useIdlePrefetch();
-  const location = useLocation();
-  const [shellReady, setShellReady] = useState(false);
-
-  // For non-landing routes, AppShell is required immediately.
-  // For landing, defer until idle so it never blocks LCP.
-  const isLanding = location.pathname === "/";
-
-  useEffect(() => {
-    if (!isLanding) {
-      setShellReady(true);
-      return;
-    }
-    const w = window as any;
-    const fire = () => setShellReady(true);
-    if (typeof w.requestIdleCallback === "function") {
-      const h = w.requestIdleCallback(fire, { timeout: 4000 });
-      return () => w.cancelIdleCallback?.(h);
-    }
-    const t = setTimeout(fire, 1500);
-    return () => clearTimeout(t);
-  }, [isLanding]);
-
-  const outlet = (
-    <Suspense fallback={<PageLoader />}>
-      <SkipLink />
-      <Outlet />
-    </Suspense>
-  );
-
-  if (!shellReady && isLanding) {
-    // Landing page renders WITHOUT the heavy shell to keep critical JS minimal.
-    return outlet;
-  }
-
   return (
-    <Suspense fallback={outlet}>
-      <AppShell>{outlet}</AppShell>
+    <Suspense fallback={<PageLoader />}>
+      <AppShell>
+        <SkipLink />
+        <Suspense fallback={<PageLoader />}>
+          <Outlet />
+        </Suspense>
+      </AppShell>
     </Suspense>
   );
 };

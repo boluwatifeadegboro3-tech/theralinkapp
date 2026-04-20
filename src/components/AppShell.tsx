@@ -1,30 +1,26 @@
-import { ReactNode } from "react";
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
+import { lazy, ReactNode, Suspense } from "react";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { AuthProvider } from "@/lib/auth";
 import { SubscriptionProvider } from "@/lib/subscription-context";
-import { OfflineIndicator } from "@/components/OfflineIndicator";
-import { TheraMomentProvider } from "@/components/feedback/TheraMoment";
+
+const AppShellAdornments = lazy(() => import("./AppShellAdornments"));
 
 /**
- * Heavy app shell — auth, subscription, tooltip, toast and offline UI.
- *
- * This is loaded lazily by `RootLayout` so the landing page stays free of
- * ~120 KiB of provider/runtime JS that logged-out visitors don't need.
+ * App shell. Lightweight providers (Auth, Subscription, Tooltip) are always
+ * mounted so any route — including the landing page and NotFound — can safely
+ * call `useAuth()`. The heavy adornments (toasters, offline indicator,
+ * TheraMoment) are lazy-loaded and idle-mounted to keep LCP fast.
  */
 export default function AppShell({ children }: { children: ReactNode }) {
   return (
     <AuthProvider>
       <SubscriptionProvider>
-        <TheraMomentProvider>
-          <TooltipProvider>
-            <Toaster />
-            <Sonner />
-            <OfflineIndicator />
-            {children}
-          </TooltipProvider>
-        </TheraMomentProvider>
+        <TooltipProvider>
+          {children}
+          <Suspense fallback={null}>
+            <AppShellAdornments />
+          </Suspense>
+        </TooltipProvider>
       </SubscriptionProvider>
     </AuthProvider>
   );
