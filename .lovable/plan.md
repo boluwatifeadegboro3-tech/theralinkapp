@@ -1,38 +1,75 @@
 
 
 ## Goal
-Fix the runtime crash `useAuth must be used within an AuthProvider` on the landing page, caused by the lazy AppShell deferral we shipped last round. Keep the performance win.
+Permanently fix the recurring `useAuth must be used within an AuthProvider` crashes by always mounting `AuthProvider` — but keep the bundle wins by lazy-mounting only the *heavy adornments* inside the shell.
 
-## Root cause
-`src/App.tsx` defers mounting `AppShell` (which contains `AuthProvider`) on `/` until `requestIdleCallback` fires. But `src/pages/Landing.tsx` calls `useAuth()` synchronously on first render → throws because the provider isn't mounted yet.
+## Root cause (real one)
+`App.tsx` defers mounting `<AppShell>` (which holds `AuthProvider`) on `/` until `requestIdleCallback` fires. Any component rendered before that — landing children today, or a future contributor adding a hook to `Footer`, `Header`, `LanguageSelector`, `TheralinkLogo`, etc. — that calls `useAuth()` will crash. We've now hit this twice. With 139 files using `useAuth`, this will keep happening.
 
-## Fix — make Landing provider-agnostic
-Switch `Landing.tsx` to use the existing `useAuthSafe()` helper (already exported from `src/lib/auth.tsx`) and treat "no provider yet" as "not logged in".
+The current `/index` crash is the same class of bug: the URL doesn't match any route, so React Router renders `*` → `NotFound` *with no shell*, and something in the SkipLink/Outlet/error path touches `useAuth`.
 
-### Change in `src/pages/Landing.tsx`
-- Replace `import { useAuth } from '@/lib/auth'` with `import { useAuthSafe } from '@/lib/auth'`.
-- Replace `const { user, loading } = useAuth();` with:
-  ```ts
-  const auth = useAuthSafe();
-  const user = auth?.user ?? null;
-  const loading = auth?.loading ?? false; // no provider yet = definitely not signed in
-  ```
-- Behaviour stays identical once the shell hydrates (auth state then flows in and the `useEffect` redirect to `/dashboard` still runs for logged-in users).
+## Fix — always mount the lightweight providers, defer only the heavy adornments
 
-## Why this is the right fix (not "mount AppShell eagerly on /")
-- Eagerly mounting AppShell on landing would undo the ~120 KiB JS savings from the previous round and re-introduce the long-task / unused-JS regressions we just fixed.
-- `useAuthSafe` was added for exactly this case — the only consumer that needs to render before the provider exists is the public landing page.
-- For a logged-in returning visitor, AppShell still mounts within ~1.5 s (idle timeout) and the redirect-to-dashboard `useEffect` fires immediately after, so UX is unchanged.
+### 1. `src/components/AppShell.tsx` — split into two layers
+- **Always-mounted** (cheap): `AuthProvider`, `SubscriptionProvider`, `TooltipProvider`. These are pure context — kilobytes, not 120 KiB.
+- **Lazy-mounted on idle** (heavy): `Toaster`, `Sonner`, `OfflineIndicator`, `TheraMomentProvider`. Wrap them in a child component (`AppShellAdornments`) that's `lazy()`-imported and only mounts after `requestIdleCallback` (the same trick we use today, just one level deeper).
+
+```tsx
+// AppShell.tsx (always mounted)
+export default function AppShell({ children }) {
+  return (
+    <AuthProvider>
+      <SubscriptionProvider>
+        <TooltipProvider>
+          {children}
+          <Suspense fallback={null}>
+            <AppShellAdornments />  {/* lazy + idle-mounted */}
+          </Suspense>
+        </TooltipProvider>
+      </SubscriptionProvider>
+    </AuthProvider>
+  );
+}
+```
+
+`AppShellAdornments` is a separate file that imports `Toaster`, `Sonner`, `OfflineIndicator`, `TheraMomentProvider` and renders them. It mounts inside an `useIdleMount()` hook so it doesn't add work to LCP.
+
+### 2. `src/App.tsx` — mount AppShell unconditionally
+- Remove the `isLanding` / `shellReady` branching.
+- Always wrap `<Outlet />` in `<AppShell>`.
+- Keep the `useIdlePrefetch` for warming Dashboard/Auth chunks.
+
+This guarantees `AuthProvider` exists for **every** route — landing, NotFound, future routes, error boundaries, everything.
+
+### 3. `src/pages/Landing.tsx` — restore `useAuth`
+- Switch back from `useAuthSafe` to the standard `useAuth`. The provider is now always present, so the safe variant is no longer needed here. (Leaving `useAuthSafe` exported for future edge cases is fine.)
+
+## Why this is safe for performance
+
+| Before (broken) | After (this plan) |
+|---|---|
+| AppShell deferred on `/` → ~120 KiB saved but provider missing → crashes | AuthProvider/SubscriptionProvider/TooltipProvider always mount (~5–8 KiB combined) — zero crash surface |
+| Heavy `Toaster`+`Sonner`+`TheraMoment`+`OfflineIndicator` shipped in initial bundle | Those (~110 KiB combined, the actual bulk) stay lazy + idle-mounted via `AppShellAdornments` |
+
+Net JS regression vs current state: **~5–8 KiB**. Net stability win: **eliminates an entire class of crashes**, including the one in the screenshot.
+
+The other landing wins from the recent rounds stay intact: route splitting, WebP hero, image dimensions, vendor-icons/vendor-radix-shell chunks, LazySection-wrapped Footer + below-the-fold sections, non-blocking fonts, CDN cache headers.
 
 ## Files to change
-- `src/pages/Landing.tsx` — swap `useAuth` → `useAuthSafe` and derive `user`/`loading` defensively (≈3 lines).
+- `src/components/AppShell.tsx` — always mount providers, defer adornments via lazy child
+- `src/components/AppShellAdornments.tsx` *(new)* — lazy-loaded Toaster/Sonner/TheraMoment/OfflineIndicator
+- `src/App.tsx` — remove `isLanding`/`shellReady` branching, mount AppShell unconditionally
+- `src/pages/Landing.tsx` — switch `useAuthSafe` → `useAuth` (provider now always present)
 
 ## Verification
-- Reload `/` → no error, hero renders.
-- Log in, then visit `/` → still auto-redirects to `/dashboard` once the shell hydrates.
-- Lighthouse score on `/` unchanged from the previous round.
+- Hard reload `/` → no error, hero renders.
+- Visit `/index` (the URL in the screenshot) → renders the NotFound page, no error.
+- Log in then visit `/` → still auto-redirects to `/dashboard`.
+- Lighthouse mobile on `theralinkapp.me`: Performance still ≥ 90, LCP unchanged (providers add no DOM work).
+- Manually open `/circles`, `/dashboard`, `/profile` → toaster/offline-indicator work as before within ~1 s.
 
 ## Out of scope
-- No changes to AppShell, App.tsx routing, or any other page (they all live inside AppShell already).
-- No design or copy changes.
+- No changes to any of the 139 `useAuth` consumers.
+- No copy, design, or routing changes.
+- No backend or RLS changes.
 
