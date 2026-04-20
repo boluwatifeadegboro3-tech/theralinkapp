@@ -18,12 +18,10 @@
     <!-- Preconnect to Google Fonts origins - establish early connections -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- Load fonts asynchronously using low priority to avoid render blocking -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" fetchpriority="low" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" fetchpriority="low" />
+    <!-- Trim font weights to the two we actually render above the fold (400, 600) -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600&family=Crimson+Pro:wght@400;600&display=swap" media="print" onload="this.media='all'" fetchpriority="low" />
     <noscript>
-      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" />
-      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;500;600;700&display=swap" />
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600&family=Crimson+Pro:wght@400;600&display=swap" />
     </noscript>
     
     <title>Theralink – The operating system for modern mental healthcare</title>

@@ -166,8 +166,8 @@ export default function Activity() {
         {/* Header */}
         <div className="flex items-center gap-3 mb-6">
           <Link to="/dashboard">
-            <Button variant="ghost" size="icon" className="shrink-0">
-              <ArrowLeft className="h-5 w-5" />
+            <Button variant="ghost" size="icon" className="shrink-0" aria-label="Back to dashboard">
+              <ArrowLeft className="h-5 w-5" aria-hidden="true" />
             </Button>
           </Link>
           <h1 className="text-xl font-bold text-foreground">Activity & Streak</h1>

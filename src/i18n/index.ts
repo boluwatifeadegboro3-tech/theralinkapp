@@ -3,34 +3,61 @@ import { initReactI18next } from 'react-i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
 import { supportedLanguageCodes, isRtlLanguage } from '@/lib/languages';
 
+// Eagerly bundle English only — it's the fallback and default for most users.
+// All other locales are dynamically imported on demand to keep the initial
+// JS payload small (massive landing-page perf win).
 import en from './resources/en';
-import es from './resources/es';
-import fr from './resources/fr';
-import ar from './resources/ar';
-import de from './resources/de';
-import pt from './resources/pt';
-import zh from './resources/zh';
-import hi from './resources/hi';
-import ja from './resources/ja';
-import ko from './resources/ko';
-import ru from './resources/ru';
-import tr from './resources/tr';
-import it from './resources/it';
-import nl from './resources/nl';
-import id from './resources/id';
 
-export const resources = {
-  en, es, fr, ar, de, pt, zh, hi, ja, ko, ru, tr, it, nl, id,
-} as const;
+const namespaces = [
+  'common', 'landing', 'auth', 'dashboard', 'settings', 'tracks', 'circles',
+  'skills', 'help', 'therapist', 'admin', 'moderator', 'enterprise',
+  'subscription', 'achievements', 'assessments', 'support', 'emergency', 'tools',
+];
+
+// Map of code -> dynamic loader. Keep keys in sync with supportedLanguageCodes.
+const lazyLocaleLoaders: Record<string, () => Promise<{ default: any }>> = {
+  es: () => import('./resources/es'),
+  fr: () => import('./resources/fr'),
+  ar: () => import('./resources/ar'),
+  de: () => import('./resources/de'),
+  pt: () => import('./resources/pt'),
+  zh: () => import('./resources/zh'),
+  hi: () => import('./resources/hi'),
+  ja: () => import('./resources/ja'),
+  ko: () => import('./resources/ko'),
+  ru: () => import('./resources/ru'),
+  tr: () => import('./resources/tr'),
+  it: () => import('./resources/it'),
+  nl: () => import('./resources/nl'),
+  id: () => import('./resources/id'),
+};
+
+const loadedLocales = new Set<string>(['en']);
+
+async function ensureLocaleLoaded(lng: string) {
+  if (!lng || loadedLocales.has(lng)) return;
+  const loader = lazyLocaleLoaders[lng];
+  if (!loader) return;
+  try {
+    const mod = await loader();
+    const bundle = mod.default || mod;
+    Object.entries(bundle).forEach(([ns, value]) => {
+      i18n.addResourceBundle(lng, ns, value as any, true, true);
+    });
+    loadedLocales.add(lng);
+  } catch {
+    // Fallback silently to English on load failure
+  }
+}
 
 i18n
   .use(LanguageDetector)
   .use(initReactI18next)
   .init({
-    resources,
+    resources: { en },
     fallbackLng: 'en',
     supportedLngs: supportedLanguageCodes,
-    ns: ['common', 'landing', 'auth', 'dashboard', 'settings', 'tracks', 'circles', 'skills', 'help', 'therapist', 'admin', 'moderator', 'enterprise', 'subscription', 'achievements', 'assessments', 'support', 'emergency', 'tools'],
+    ns: namespaces,
     defaultNS: 'common',
     detection: {
       order: ['localStorage', 'navigator'],
@@ -42,11 +69,18 @@ i18n
     },
   });
 
-// Update document direction when language changes
+// Load the detected language (if not English) right after init so the UI
+// settles into the correct locale without blocking the initial bundle.
+if (i18n.language && i18n.language !== 'en') {
+  ensureLocaleLoaded(i18n.language.split('-')[0]);
+}
+
+// Update document direction + lazy-load locale on language changes
 i18n.on('languageChanged', (lng) => {
   const isRtl = isRtlLanguage(lng);
   document.documentElement.dir = isRtl ? 'rtl' : 'ltr';
   document.documentElement.lang = lng;
+  ensureLocaleLoaded(lng.split('-')[0]);
 });
 
 // Set initial direction
