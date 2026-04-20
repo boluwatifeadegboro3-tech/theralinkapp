@@ -1,44 +1,75 @@
 
 
 ## Goal
-Therapist applicants should NOT have to complete the client onboarding flow (mood baseline, eligibility consent, focus areas, etc.) just to access the dashboard while waiting for approval. They should land somewhere appropriate immediately after signup.
+Raise the live site Lighthouse scores from **Performance 58 / Accessibility 87** to **Performance 85+ / Accessibility 95+** without changing visual design or functionality.
 
-## Current state
-After Step 1 of `/therapist-signup` creates their account, applicants who later log in at `/auth` get pushed through `/onboarding` (the client wellness intake) because `profiles.onboarding_completed = false`. That's the wrong flow for clinicians.
+## Phase 1 — Performance (target: 58 → 85+)
 
-## Approach
-Mark therapist applicants so the client onboarding is bypassed, and route them to a dedicated **"Application Pending"** screen instead of the standard client dashboard.
+### 1. Aggressive route-level code splitting
+Currently `Dashboard`, `CheckIn`, `Progress`, `GetHelp`, `Profile`, `Journal`, `TherapeuticTools`, `SupportChat`, `Growth`, `Activity`, `Reflections`, `EmergencyCalm`, `SkillLibrary`, `Tracks` are all eagerly imported in `App.tsx` — they ship in the initial bundle even for visitors who only see the landing page.
+- Convert ALL of them to `lazy()` imports. Only `Landing` should be effectively immediate.
+- Add `<link rel="prefetch">` hints (or `import()` warm-up on idle) for `Dashboard` + `Auth` so logged-in users still feel instant.
 
-### Changes
+### 2. Defer non-critical scripts on the landing page
+- Move PWA service worker registration to `requestIdleCallback` (runs after first paint).
+- Defer push-notification setup, analytics initialization, and `i18n` resource loading for non-default languages until after `load`.
+- Lazy-init `Supabase` realtime channels — only connect when a component actually subscribes.
 
-**1. Detect therapist applicants**
-- After Step 1 of `/therapist-signup` creates the auth user + `therapist_applications` row, also set `profiles.onboarding_completed = true` and add a flag (reuse `profiles.is_therapist_applicant boolean` — add via migration if not present) so we can identify them post-login.
+### 3. Image optimization
+- Add `loading="lazy"` and `decoding="async"` to every `<img>` below the fold (landing testimonials, feature illustrations, therapist marketplace cards).
+- Add explicit `width` / `height` attributes to prevent CLS.
+- Convert the 2–3 largest hero PNGs to WebP via a one-off script and update references.
 
-**2. New page: `/therapist-pending`**
-- Clean status screen showing: "Application received — under review", their submitted credentials summary, expected review time, link to contact support, sign-out button.
-- If application status flips to `approved` → auto-redirects to `/therapist`.
-- If `rejected` → shows reason + re-apply CTA.
+### 4. Reduce render-blocking work
+- Inline only critical CSS for the landing hero; defer the rest.
+- Audit `framer-motion` usage on the landing page — replace decorative motion with CSS where possible so `vendor-motion` can stay lazy.
+- Trim `vendor-radix` chunk: only the Radix primitives actually used on the landing page should load with it.
 
-**3. Route guard in `App.tsx` / auth redirect logic**
-- On login, check: does this user have a `therapist_applications` row with status `pending` or `rejected`?
-  - Yes → redirect to `/therapist-pending` instead of `/onboarding` or `/dashboard`.
-  - Approved → `/therapist`.
-  - No application at all → existing client flow.
+### 5. Skeleton loading states
+- Add lightweight skeletons to Dashboard sections (already partially done) and to the landing page hero so the LCP element appears instantly.
 
-**4. Skip client onboarding redirect**
-- In whichever component currently checks `onboarding_completed` and pushes users to `/onboarding`, add an early-exit when the user has a pending/rejected therapist application.
+### 6. Font loading
+- Add `font-display: swap` and preload the single most-used weight; drop unused weights from the Google Fonts request.
 
-### Files to modify
-- `src/pages/TherapistSignup.tsx` — after Step 1 success, mark profile as therapist applicant and skip client onboarding flag.
-- `src/pages/TherapistPending.tsx` *(new)* — status screen with live application status.
-- `src/App.tsx` — register `/therapist-pending` route.
-- `src/pages/Auth.tsx` (or wherever post-login redirect lives) — branch on therapist application status.
-- `src/pages/Onboarding.tsx` — early redirect to `/therapist-pending` if user is an applicant.
-- Migration: add `is_therapist_applicant boolean default false` to `profiles` (only if a simpler check via `therapist_applications` table isn't sufficient — I'll prefer querying `therapist_applications` directly to avoid a migration).
+## Phase 2 — Accessibility (target: 87 → 95+)
 
-### DB note
-No schema change needed — we can derive applicant status from the existing `therapist_applications` table (`status in ('pending','rejected','approved')`). One small `select` on login is enough.
+### 1. Icon-only buttons missing labels
+Audit all `<Button variant="ghost" size="icon">` usages and ensure every one has `aria-label`. Known offenders: header nav icons, close buttons in modals, mobile menu trigger, emergency button.
 
-### UX note
-The pending screen explicitly tells therapists: "You don't need to fill out the client wellness intake — that's only for people seeking support." This avoids confusion.
+### 2. Image alt text
+- Every `<img>` must have `alt=""` (decorative) or descriptive `alt`. Audit landing page, marketplace cards, therapist profiles, blog/illustrations.
+
+### 3. Color contrast
+- Audit muted-foreground text on muted backgrounds (e.g. footer links, secondary captions). Bump to meet 4.5:1 where it fails.
+- Check the forest-green primary on white CTAs and on dark backgrounds.
+
+### 4. Form labels & landmarks
+- Ensure every input has an associated `<label>` (questionnaire, auth, signup wizard).
+- Add `<main>`, `<nav>`, `<footer>` landmarks where missing; ensure only one `<h1>` per page.
+
+### 5. Focus states & skip link
+- Verify the existing `SkipLink` is the first focusable element and visible on focus.
+- Ensure all interactive elements have visible focus rings (Tailwind `focus-visible:ring-*`).
+
+### 6. ARIA on dynamic content
+- Add `aria-live="polite"` to toast container and offline indicator.
+- Mark loading skeletons with `aria-busy="true"`.
+
+## Files likely to change
+- `src/App.tsx` — convert remaining eager imports to `lazy()`, add prefetch.
+- `src/main.tsx` — defer PWA + analytics init.
+- `src/pages/Landing.tsx` and landing components — image attrs, alt text, contrast.
+- `index.html` — font preload + display swap, critical CSS inline.
+- `src/components/ui/button.tsx` consumers — add missing `aria-label`s.
+- A small `vite` tweak to enable `build.cssCodeSplit` and tighter `manualChunks`.
+- One-off image conversion script (run once, output WebP into `public/`).
+
+## Verification
+After implementation, re-run Lighthouse on `theralinkapp.me` (mobile, throttled). Acceptance: Performance ≥ 85, Accessibility ≥ 95, no visual regressions on landing, dashboard, signup, therapist console.
+
+## Out of scope
+- No design changes.
+- No content/copy changes.
+- No backend changes.
+- SEO/Best Practices scores untouched (already strong).
 
