@@ -3,6 +3,37 @@
     "title": "Therapist Portal",
     "backToDashboard": "Dashboard"
   },
+  "dashboard": {
+    "greeting": {
+      "morning": "Good morning",
+      "afternoon": "Good afternoon",
+      "evening": "Good evening"
+    },
+    "sessionToday": "session today",
+    "sessionsToday": "sessions today",
+    "alertsPill": "alerts",
+    "newClient": "New Client",
+    "allClients": "All Clients",
+    "noMatchingClients": "No clients match this filter.",
+    "filters": {
+      "all": "All",
+      "alerts": "Alerts",
+      "today": "Today"
+    },
+    "stats": {
+      "activeClients": "Active Clients",
+      "allEngaged": "all engaged",
+      "sessionsThisWeek": "Sessions This Week",
+      "todayRemaining": "today",
+      "checkInsToday": "Check-ins Today",
+      "acrossAllClients": "across all clients",
+      "avgClientMood": "Avg Client Mood",
+      "noMoodYet": "No data yet",
+      "last7Days": "Last 7 days",
+      "stableVsPrior": "Stable vs prior week",
+      "vsPrevWeek": "vs prev week"
+    }
+  },
   "tabs": {
     "clients": "Clients",
     "assignments": "Exercises & Assignments",
