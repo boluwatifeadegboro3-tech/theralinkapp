@@ -131,11 +131,33 @@ export function SessionSnapshotStrip({ clientId }: SessionSnapshotStripProps) {
       color: snapshot.spikeCount > 0 ? 'text-red-500' : 'text-green-600',
       bg: snapshot.spikeCount > 0 ? 'bg-red-500/5' : 'bg-green-500/5',
     },
+    {
+      icon: Moon,
+      label: 'Avg Sleep',
+      value: snapshot.avgSleep !== null ? `${snapshot.avgSleep}/5` : '—',
+      sub: 'Last 7 days',
+      color: snapshot.avgSleep === null ? 'text-muted-foreground'
+        : snapshot.avgSleep >= 4 ? 'text-green-600'
+        : snapshot.avgSleep >= 2.5 ? 'text-amber-500'
+        : 'text-red-500',
+      bg: 'bg-indigo-500/5',
+    },
+    {
+      icon: Battery,
+      label: 'Avg Energy',
+      value: snapshot.avgEnergy !== null ? `${snapshot.avgEnergy}/5` : '—',
+      sub: 'Last 7 days',
+      color: snapshot.avgEnergy === null ? 'text-muted-foreground'
+        : snapshot.avgEnergy >= 4 ? 'text-green-600'
+        : snapshot.avgEnergy >= 2.5 ? 'text-amber-500'
+        : 'text-red-500',
+      bg: 'bg-emerald-500/5',
+    },
   ];
 
   return (
     <div className="space-y-3">
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
         {cards.map((card) => (
           <div key={card.label} className={`rounded-xl border border-border/60 ${card.bg} p-3`}>
             <div className="flex items-center gap-1.5 mb-1">
