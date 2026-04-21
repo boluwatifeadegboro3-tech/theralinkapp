@@ -56,6 +56,11 @@ export function SessionSnapshotStrip({ clientId }: SessionSnapshotStripProps) {
         : null;
       const spikeCount = thisWeek.filter(c => c.mood_int <= 2 || c.stress_int >= 8).length;
 
+      const sleeps = thisWeek.map(c => c.sleep_quality_int).filter((v): v is number => v != null);
+      const energies = thisWeek.map(c => c.energy_level_int).filter((v): v is number => v != null);
+      const avgSleep = sleeps.length ? +(sleeps.reduce((s, n) => s + n, 0) / sleeps.length).toFixed(1) : null;
+      const avgEnergy = energies.length ? +(energies.reduce((s, n) => s + n, 0) / energies.length).toFixed(1) : null;
+
       const tagCounts: Record<string, number> = {};
       checkIns.forEach(ci =>
         (ci.feeling_tags || []).forEach(t => { tagCounts[t] = (tagCounts[t] || 0) + 1; })
@@ -65,7 +70,7 @@ export function SessionSnapshotStrip({ clientId }: SessionSnapshotStripProps) {
         .slice(0, 4)
         .map(([tag]) => tag);
 
-      setSnapshot({ avgMood, avgStress, checkInsThisWeek: thisWeek.length, spikeCount, topTags });
+      setSnapshot({ avgMood, avgStress, avgSleep, avgEnergy, checkInsThisWeek: thisWeek.length, spikeCount, topTags });
       setLoading(false);
     };
     fetch();
