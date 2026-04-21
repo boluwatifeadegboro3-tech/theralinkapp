@@ -402,28 +402,34 @@ export type Database = {
       check_ins: {
         Row: {
           created_at: string | null
+          energy_level_int: number | null
           feeling_tags: string[] | null
           id: string
           mood_int: number
           reflection_text: string | null
+          sleep_quality_int: number | null
           stress_int: number
           user_id: string
         }
         Insert: {
           created_at?: string | null
+          energy_level_int?: number | null
           feeling_tags?: string[] | null
           id?: string
           mood_int: number
           reflection_text?: string | null
+          sleep_quality_int?: number | null
           stress_int: number
           user_id: string
         }
         Update: {
           created_at?: string | null
+          energy_level_int?: number | null
           feeling_tags?: string[] | null
           id?: string
           mood_int?: number
           reflection_text?: string | null
+          sleep_quality_int?: number | null
           stress_int?: number
           user_id?: string
         }
@@ -3920,10 +3926,12 @@ export type Database = {
         Args: { _reason: string; _user_id: string }
         Returns: {
           created_at: string | null
+          energy_level_int: number | null
           feeling_tags: string[] | null
           id: string
           mood_int: number
           reflection_text: string | null
+          sleep_quality_int: number | null
           stress_int: number
           user_id: string
         }[]
@@ -3987,11 +3995,28 @@ export type Database = {
         Args: { p_client_id: string; p_limit?: number; p_therapist_id: string }
         Returns: {
           created_at: string
+          energy_level_int: number
           feeling_tags: string[]
           id: string
           mood_int: number
           reflection_text: string
+          sleep_quality_int: number
           stress_int: number
+        }[]
+      }
+      get_client_checkins_since_last_session: {
+        Args: { p_client_id: string; p_therapist_id: string }
+        Returns: {
+          created_at: string
+          energy_level_int: number
+          feeling_tags: string[]
+          has_prior_session: boolean
+          id: string
+          mood_int: number
+          reflection_text: string
+          sleep_quality_int: number
+          stress_int: number
+          window_start: string
         }[]
       }
       get_client_profile_for_therapist: {
