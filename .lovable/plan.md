@@ -1,81 +1,81 @@
 
 
 ## Goal
-Strengthen check-ins with the two highest-value clinical variables (sleep + energy) and make the therapist view session-aware, so each client's pre-session digest answers "what happened since we last met?"
+Apply the visual design from the prototype (sidebar nav, stat cards, two-column layout, mood/stress bars, tag chips, alert badges, fade-up animation) to the existing therapist Command Center, while keeping all current data sources, RLS, routing, and feature wiring intact.
 
-## Scope — three additive changes
+## What this is
+A **visual refresh** of the therapist console, not a rebuild. The prototype is a static mockup with hardcoded data — we keep all real data flows and apply its layout, typography, spacing, and color treatments.
 
-### 1. Capture sleep + energy on every check-in
-Add two optional 1–5 fields to `check_ins`:
-- `sleep_quality_int` (1 = very poor → 5 = excellent)
-- `energy_level_int` (1 = depleted → 5 = energised)
+## Scope
 
-Both nullable so historical rows stay valid and clients can skip on busy days.
+### 1. Layout shift — sidebar + main grid (desktop only)
+- Add a left sidebar at `md+` (240px wide, sticky) holding the 5 primary views (Dashboard, Clients, Sessions, Notes, Insights) — these map 1:1 to existing `view` URL params already handled by the console.
+- Main column becomes a `max-w-[1280px]` content area with the existing top bar.
+- Mobile: keep current bottom-nav / single-column flow unchanged. Sidebar is hidden below `md`.
+- Therapist profile mini-card pinned at the bottom of the sidebar (avatar + name + active client count, all from existing profile data).
 
-**UI** — extend the existing conversational stepper in `CheckIn.tsx`:
-- After Stress, two new compact 5-bucket emoji selectors (mirroring `EmojiMoodSelector` pattern): Sleep (😴 → 🌟) and Energy (🔋 empty → 🔋 full).
-- Each step has a "Skip" link so the check-in stays under ~30 seconds.
-- New components: `SleepQualitySelector.tsx`, `EnergyLevelSelector.tsx` in `src/components/checkin/`.
+### 2. Top bar refresh
+- Greeting line: "Good morning/afternoon/evening, {therapist nickname or first name}" (use existing `useAuth` profile).
+- Subline: "{Day}, {Date} · {N} sessions today" computed from existing `therapist_client_video_sessions` query.
+- Alert pill on the right showing live count of clients with active risk flags (existing data) — clicking jumps to the Insights tab filtered to flagged clients.
+- "+ New Client" button reuses existing invite-client modal.
 
-**Therapist surfaces** — extend (do not rebuild):
-- `SessionSnapshotStrip` gains two cards: Avg Sleep, Avg Energy (last 7 days, color-coded same as mood/stress).
-- `ClientDetailOverview` recent check-ins row appends `Sleep x/5 · Energy x/5` chips when present.
-- `get_client_checkins_for_therapist` RPC returns the two new columns (signature change only).
+### 3. Stat cards row (4 cards)
+Reuse existing aggregations, restyled to match prototype (rounded 18px, 1.5px border `#ece9e4`, subtle icon top-right, sub-label below value):
+- Active Clients · "{N} all engaged"
+- Sessions This Week · "{N} remaining"
+- Check-ins Today · "across all clients" (sum from existing check-in queries)
+- Avg Client Mood · 7-day rolling avg with delta vs prior 7-day window (already computed in `SessionSnapshotStrip` logic — extract helper)
 
-### 2. Session linkage — tag every check-in with its "since last session" window
-No new column on `check_ins` needed. Linkage is **derived at read time** from existing `therapist_client_video_sessions` (status `completed`, scheduled_at < check-in created_at).
+### 4. Two-column body
+**Left (≈60%) — All Clients list**
+- Replace current client card style with the prototype's row: avatar circle (initials, generated color from existing `customColor` or hash), name + alert inline, "Next: {session} · {N} check-ins" subline, up to 2 feeling-tag chips, two compact mood/stress bars, chevron.
+- Filter chips at top: All / Alerts / Today (Today = clients with a session scheduled in next 24h).
+- Alert variant: light pink background `#fffaf9`, border `#fad4d0`, inline warning text from existing risk_flags reason.
+- Click row → existing `ClientDetailOverview` opens (no behavior change).
 
-New SQL helper `get_client_checkins_since_last_session(p_therapist_id, p_client_id)`:
-- Finds the most recent completed session for that therapist↔client pair.
-- Returns all check-ins with `created_at >= that session.scheduled_at` (or all check-ins if no prior session).
-- Same audit-log write as the existing RPC.
+**Right (≈40%) — three stacked cards**
+- **Today's Sessions** — list of today's `therapist_client_video_sessions` with mood/stress mini-badges + "View Digest" (opens existing `PreSessionDigest`) + "Start Session" (existing video-call link).
+- **Alerts** — clients with active risk flags, "Review Check-ins →" deep-links to client detail with check-ins tab.
+- **Quick Note** — free-text textarea + Save, persists to existing `therapist_quick_notes` table (no schema change; uses existing `QuickNote` component logic).
 
-Falls back gracefully for external clients and clients with no completed session yet ("Since you connected" instead of "Since last session").
+### 5. Visual tokens (apply via Tailwind, no new design system)
+- Tag chips: 10 existing feeling tags get pastel bg/text/border via a single `tagColors` map in `src/lib/tagColors.ts`.
+- Mood bars: horizontal 6px bar, width = `value*10%`, color via existing `moodColor()` helper (already in repo).
+- Fade-up entrance animation on stat cards + client rows (staggered 50ms) — use existing `animate-fade-up` if present, otherwise add one keyframe to `index.css`.
+- Fonts: use existing project fonts. **Do not add Outfit/Playfair from Google** — keeps bundle and CSP unchanged.
 
-### 3. Pre-Session Digest panel
-New component `PreSessionDigest.tsx` mounted at the top of `ClientDetailOverview` (above the existing "Next Session" card, only shown when a next session exists OR when ≥3 check-ins have happened since last session).
-
-Renders, derived purely from the new RPC + existing data:
-- Header: **"Since last session — {N} days, {M} check-ins"**
-- Avg Mood and Avg Stress (delta vs prior window, ▲/▼ arrow)
-- Avg Sleep and Avg Energy (when data present)
-- Top 3 feeling tags with counts (e.g. `anxious ×4 · tired ×3 · hopeful ×2`)
-- "Notable reflections" — up to 3 reflection_text snippets from check-ins flagged as notable: mood ≤ 3, stress ≥ 8, OR reflection length ≥ 80 chars. Truncated to 140 chars with timestamp.
-- Mini sparkline of mood across the window (reuse existing `MoodSparkline` from `src/components/dashboard`).
-- One-line trend summary: "Mood improving · stress stable · sleep declining" computed from simple linear slope.
-
-### Out of scope (explicitly)
-- No copy-to-clipboard / PDF export of the digest yet — surface the data first, ship export later if therapists ask.
-- No changes to client-facing reflection viewer.
-- No new feeling tags, no severity-weighted scoring, no AI summarisation.
-- No notification when a new digest is "ready" — therapist sees it the next time they open the client.
+### 6. Out of scope (explicitly)
+- No backend, RLS, RPC, or schema changes.
+- No new routes — sidebar items map to existing `view` URL params.
+- No mobile redesign — current mobile layout is preserved as-is.
+- No changes to the Pre-Session Digest, Check-in flow, or any client-facing screen.
+- Prototype's hardcoded clients/sessions are reference only — all data continues to come from existing hooks.
 
 ## Files to change
 
 **New**
-- `supabase/migrations/<ts>_checkin_sleep_energy_and_session_window.sql` — adds 2 columns + new RPC + updates existing RPC return signature
-- `src/components/checkin/SleepQualitySelector.tsx`
-- `src/components/checkin/EnergyLevelSelector.tsx`
-- `src/components/therapist/PreSessionDigest.tsx`
+- `src/components/therapist/dashboard/TherapistSidebar.tsx` — desktop-only sidebar with nav items + therapist mini-profile
+- `src/components/therapist/dashboard/StatCard.tsx` — reusable styled stat card
+- `src/components/therapist/dashboard/ClientListRow.tsx` — restyled client row with mood/stress bars + tag chips
+- `src/components/therapist/dashboard/TodaysSessionsCard.tsx`
+- `src/components/therapist/dashboard/AlertsPanelCard.tsx`
+- `src/components/therapist/dashboard/QuickNoteCard.tsx`
+- `src/components/ui/MoodBar.tsx` — small reusable mood/stress bar
+- `src/lib/tagColors.ts` — pastel color map for the 10 feeling tags
 
 **Edited**
-- `src/pages/CheckIn.tsx` — two new stepper steps + skip handling + insert payload
-- `src/components/checkin/index.ts` — export new selectors
-- `src/components/therapist/SessionSnapshotStrip.tsx` — 2 extra cards
-- `src/components/therapist/ClientDetailOverview.tsx` — mount `PreSessionDigest`, append sleep/energy to check-in rows
-- `src/components/therapist/types.ts` — extend `CheckIn` type with the two new fields
-- `src/i18n/locales/en/therapist.json` + `checkin.json` — new strings (other languages: English fallback for now, follow project's existing i18n pattern)
+- `src/pages/Therapist.tsx` (or current console entry) — wrap dashboard view in new sidebar + 2-column layout at `md+`
+- `src/components/therapist/SessionSnapshotStrip.tsx` — extract 7-day mood-delta helper for reuse in stat card
+- `src/index.css` — add `fade-up` keyframe + `.fade-up-{1..5}` delay utilities (only if not already present)
+- `src/i18n/locales/en/therapist.json` — new strings: `dashboard.greeting.morning/afternoon/evening`, `dashboard.stats.*`, `dashboard.filters.all/alerts/today`, `dashboard.quickNote.placeholder`, `dashboard.alerts.reviewCheckins` (other 14 locales fall back to English per project's existing i18n pattern)
 
 ## Verification
-- Submit a check-in → both new fields persist, stepper still finishes in <30s, skipping leaves them null.
-- Old check-ins (null sleep/energy) render gracefully — no "NaN/5" badges.
-- Open a client with ≥1 completed session → digest shows "Since last session — N days".
-- Open a client with no completed session → digest shows "Since you connected".
-- External client → digest hidden (existing "not on TheraLink" notice still shown).
-- RLS unchanged: only the connected therapist sees the new fields, every read still hits `audit_logs`.
-
-## Out of scope
-- No design system changes, no new colors.
-- No backend integrations (Apple Health / Oura / wearables) — manual self-report only, in line with the current "no biometrics" stance.
-- No retroactive backfill — historical check-ins simply lack the two new fields.
+- Desktop ≥ `md`: sidebar visible, 2-column layout, stat cards animate in, all clicks land on existing screens.
+- Mobile (< `md`): identical to today — no sidebar, no layout change, no regressions.
+- Greeting reflects current time and therapist's nickname.
+- Alert pill count matches Insights tab risk-flag count.
+- Tag chips render for all 10 known feelings; unknown tags fall back to neutral grey.
+- Quick Note save round-trips to `therapist_quick_notes` and persists across reload.
+- Lighthouse on `/therapist`: no regression in LCP/CLS; no new fonts loaded over network.
 
