@@ -556,6 +556,22 @@ export default function CheckIn() {
             {currentStep === 'stress' && (
               <StressStep selected={stress} onSelect={handleStressSelect} />
             )}
+            {currentStep === 'sleep' && (
+              <div className="space-y-3">
+                <SleepQualitySelector value={sleep} onChange={handleSleepSelect} />
+                <button type="button" onClick={skipSleep} className="block mx-auto text-xs text-muted-foreground hover:text-foreground transition-colors underline-offset-2 hover:underline">
+                  Skip — I'd rather not say
+                </button>
+              </div>
+            )}
+            {currentStep === 'energy' && (
+              <div className="space-y-3">
+                <EnergyLevelSelector value={energy} onChange={handleEnergySelect} />
+                <button type="button" onClick={skipEnergy} className="block mx-auto text-xs text-muted-foreground hover:text-foreground transition-colors underline-offset-2 hover:underline">
+                  Skip — I'd rather not say
+                </button>
+              </div>
+            )}
             {currentStep === 'tags' && (
               <TagsStep selected={feelingTags} onChange={setFeelingTags} onNext={next} />
             )}
