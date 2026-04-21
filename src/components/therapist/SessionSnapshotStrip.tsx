@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { subDays, format } from 'date-fns';
-import { Activity, Brain, TrendingDown, Tag, Zap } from 'lucide-react';
+import { Activity, Brain, TrendingDown, Tag, Zap, Moon, Battery } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { Badge } from '@/components/ui/badge';
@@ -9,6 +9,8 @@ interface CheckIn {
   id: string;
   mood_int: number;
   stress_int: number;
+  sleep_quality_int?: number | null;
+  energy_level_int?: number | null;
   created_at: string;
   feeling_tags?: string[] | null;
 }
@@ -20,6 +22,8 @@ interface SessionSnapshotStripProps {
 interface SnapshotData {
   avgMood: number | null;
   avgStress: number | null;
+  avgSleep: number | null;
+  avgEnergy: number | null;
   checkInsThisWeek: number;
   spikeCount: number;
   topTags: string[];
