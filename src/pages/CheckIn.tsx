@@ -11,7 +11,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
-import { PostCheckinSuggestion } from '@/components/checkin';
+import { PostCheckinSuggestion, SleepQualitySelector, EnergyLevelSelector } from '@/components/checkin';
 import { ConsistencyNudge } from '@/components/dashboard';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -32,7 +32,7 @@ const CRISIS_KEYWORDS = ['self-harm', 'suicide', 'kill myself', 'end it', "can't
 
 const TRAUMA_TAGS = ['triggered', 'flashback', 'dissociated'];
 
-const STEPS = ['mood', 'stress', 'tags', 'ground', 'reflect'] as const;
+const STEPS = ['mood', 'stress', 'sleep', 'energy', 'tags', 'ground', 'reflect'] as const;
 type Step = typeof STEPS[number];
 
 const getTimeUntilNextCheckIn = (): string => {
@@ -98,6 +98,14 @@ const getTheraPrompt = (step: Step, mood?: number, isTrauma?: boolean): string =
     return 'Thanks for sharing. And how stressed are you feeling?';
   }
 
+  if (step === 'sleep') {
+    return 'How well did you sleep last night?';
+  }
+
+  if (step === 'energy') {
+    return 'And your energy right now — where is it?';
+  }
+
   if (step === 'tags') {
     return 'Anything else you\'d like to name? Pick what resonates.';
   }
@@ -139,6 +147,8 @@ export default function CheckIn() {
   const [mood, setMood] = useState<number | null>(null);
   const [stress, setStress] = useState<number | null>(null);
   const [feelingTags, setFeelingTags] = useState<string[]>([]);
+  const [sleep, setSleep] = useState<number | null>(null);
+  const [energy, setEnergy] = useState<number | null>(null);
   const [reflection, setReflection] = useState('');
   const [loading, setLoading] = useState(false);
   const [showCrisisModal, setShowCrisisModal] = useState(false);
@@ -233,8 +243,21 @@ export default function CheckIn() {
 
   const handleStressSelect = (value: number) => {
     setStress(value);
-    setTimeout(() => { setDirection(1); setStepIndex(2); }, 300);
+    setTimeout(() => { setDirection(1); setStepIndex(STEPS.indexOf('sleep')); }, 300);
   };
+
+  const handleSleepSelect = (value: number) => {
+    setSleep(value);
+    setTimeout(() => { setDirection(1); setStepIndex(STEPS.indexOf('energy')); }, 300);
+  };
+
+  const handleEnergySelect = (value: number) => {
+    setEnergy(value);
+    setTimeout(() => { setDirection(1); setStepIndex(STEPS.indexOf('tags')); }, 300);
+  };
+
+  const skipSleep = () => { setSleep(null); goTo(STEPS.indexOf('energy')); };
+  const skipEnergy = () => { setEnergy(null); goTo(STEPS.indexOf('tags')); };
 
   const handleSubmit = async () => {
     if (!user || mood === null || stress === null) return;
@@ -253,9 +276,11 @@ export default function CheckIn() {
           user_id: user.id,
           mood_int: Math.min(10, Math.max(1, Math.round(mood))),
           stress_int: Math.min(10, Math.max(1, Math.round(stress))),
+          sleep_quality_int: sleep,
+          energy_level_int: energy,
           reflection_text: sanitizedReflection,
           feeling_tags: feelingTags.slice(0, 10),
-        })
+        } as any)
         .select().single();
 
       if (checkInError) throw checkInError;
@@ -530,6 +555,22 @@ export default function CheckIn() {
             )}
             {currentStep === 'stress' && (
               <StressStep selected={stress} onSelect={handleStressSelect} />
+            )}
+            {currentStep === 'sleep' && (
+              <div className="space-y-3">
+                <SleepQualitySelector value={sleep} onChange={handleSleepSelect} />
+                <button type="button" onClick={skipSleep} className="block mx-auto text-xs text-muted-foreground hover:text-foreground transition-colors underline-offset-2 hover:underline">
+                  Skip — I'd rather not say
+                </button>
+              </div>
+            )}
+            {currentStep === 'energy' && (
+              <div className="space-y-3">
+                <EnergyLevelSelector value={energy} onChange={handleEnergySelect} />
+                <button type="button" onClick={skipEnergy} className="block mx-auto text-xs text-muted-foreground hover:text-foreground transition-colors underline-offset-2 hover:underline">
+                  Skip — I'd rather not say
+                </button>
+              </div>
             )}
             {currentStep === 'tags' && (
               <TagsStep selected={feelingTags} onChange={setFeelingTags} onNext={next} />

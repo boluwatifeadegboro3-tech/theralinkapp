@@ -1,5 +1,16 @@
 // Shared types for Therapist Portal components
 
+export interface CheckIn {
+  id: string;
+  mood_int: number;
+  stress_int: number;
+  sleep_quality_int?: number | null;
+  energy_level_int?: number | null;
+  feeling_tags?: string[] | null;
+  reflection_text?: string | null;
+  created_at: string;
+}
+
 export interface Client {
   id: string;
   client_user_id: string;

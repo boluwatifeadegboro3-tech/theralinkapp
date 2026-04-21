@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { subDays, format } from 'date-fns';
-import { Activity, Brain, TrendingDown, Tag, Zap } from 'lucide-react';
+import { Activity, Brain, TrendingDown, Tag, Zap, Moon, Battery } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { Badge } from '@/components/ui/badge';
@@ -9,6 +9,8 @@ interface CheckIn {
   id: string;
   mood_int: number;
   stress_int: number;
+  sleep_quality_int?: number | null;
+  energy_level_int?: number | null;
   created_at: string;
   feeling_tags?: string[] | null;
 }
@@ -20,6 +22,8 @@ interface SessionSnapshotStripProps {
 interface SnapshotData {
   avgMood: number | null;
   avgStress: number | null;
+  avgSleep: number | null;
+  avgEnergy: number | null;
   checkInsThisWeek: number;
   spikeCount: number;
   topTags: string[];
@@ -52,6 +56,11 @@ export function SessionSnapshotStrip({ clientId }: SessionSnapshotStripProps) {
         : null;
       const spikeCount = thisWeek.filter(c => c.mood_int <= 2 || c.stress_int >= 8).length;
 
+      const sleeps = thisWeek.map(c => c.sleep_quality_int).filter((v): v is number => v != null);
+      const energies = thisWeek.map(c => c.energy_level_int).filter((v): v is number => v != null);
+      const avgSleep = sleeps.length ? +(sleeps.reduce((s, n) => s + n, 0) / sleeps.length).toFixed(1) : null;
+      const avgEnergy = energies.length ? +(energies.reduce((s, n) => s + n, 0) / energies.length).toFixed(1) : null;
+
       const tagCounts: Record<string, number> = {};
       checkIns.forEach(ci =>
         (ci.feeling_tags || []).forEach(t => { tagCounts[t] = (tagCounts[t] || 0) + 1; })
@@ -61,7 +70,7 @@ export function SessionSnapshotStrip({ clientId }: SessionSnapshotStripProps) {
         .slice(0, 4)
         .map(([tag]) => tag);
 
-      setSnapshot({ avgMood, avgStress, checkInsThisWeek: thisWeek.length, spikeCount, topTags });
+      setSnapshot({ avgMood, avgStress, avgSleep, avgEnergy, checkInsThisWeek: thisWeek.length, spikeCount, topTags });
       setLoading(false);
     };
     fetch();
@@ -122,11 +131,33 @@ export function SessionSnapshotStrip({ clientId }: SessionSnapshotStripProps) {
       color: snapshot.spikeCount > 0 ? 'text-red-500' : 'text-green-600',
       bg: snapshot.spikeCount > 0 ? 'bg-red-500/5' : 'bg-green-500/5',
     },
+    {
+      icon: Moon,
+      label: 'Avg Sleep',
+      value: snapshot.avgSleep !== null ? `${snapshot.avgSleep}/5` : '—',
+      sub: 'Last 7 days',
+      color: snapshot.avgSleep === null ? 'text-muted-foreground'
+        : snapshot.avgSleep >= 4 ? 'text-green-600'
+        : snapshot.avgSleep >= 2.5 ? 'text-amber-500'
+        : 'text-red-500',
+      bg: 'bg-indigo-500/5',
+    },
+    {
+      icon: Battery,
+      label: 'Avg Energy',
+      value: snapshot.avgEnergy !== null ? `${snapshot.avgEnergy}/5` : '—',
+      sub: 'Last 7 days',
+      color: snapshot.avgEnergy === null ? 'text-muted-foreground'
+        : snapshot.avgEnergy >= 4 ? 'text-green-600'
+        : snapshot.avgEnergy >= 2.5 ? 'text-amber-500'
+        : 'text-red-500',
+      bg: 'bg-emerald-500/5',
+    },
   ];
 
   return (
     <div className="space-y-3">
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
         {cards.map((card) => (
           <div key={card.label} className={`rounded-xl border border-border/60 ${card.bg} p-3`}>
             <div className="flex items-center gap-1.5 mb-1">
