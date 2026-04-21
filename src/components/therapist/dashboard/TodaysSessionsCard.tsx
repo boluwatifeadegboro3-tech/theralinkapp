@@ -59,7 +59,7 @@ export function TodaysSessionsCard({ clients, onSelectClient }: TodaysSessionsCa
       ) : (
         <div className="space-y-2">
           {sessions.map((s) => {
-            const c = lookupClient(s.therapistClientId);
+            const c = lookupClient(s.therapist_client_id);
             const name = c?.profile.nickname || 'Client';
             const mood = c?.lastCheckIn?.mood_int;
             const stress = c?.lastCheckIn?.stress_int;
