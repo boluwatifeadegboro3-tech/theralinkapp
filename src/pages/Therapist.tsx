@@ -24,6 +24,7 @@ import {
   ClientDetailSheet,
 } from '@/components/therapist';
 import { PracticeInsightsGrid } from '@/components/therapist/PracticeInsightsGrid';
+import { TherapistDashboardView } from '@/components/therapist/dashboard';
 import { TherapistSettingsView } from '@/components/therapist/TherapistSettingsView';
 import type { Client, Assignment, Track, Skill } from '@/components/therapist';
 import type { TherapistView } from '@/components/therapist/TherapistSidebar';
@@ -496,38 +497,14 @@ export default function Therapist() {
     switch (activeView) {
       case 'dashboard':
         return (
-          <div className="p-4 sm:p-6 space-y-6">
-            <div>
-              <h1 className="text-xl font-semibold text-foreground">{greeting}</h1>
-              <p className="text-sm text-muted-foreground mt-0.5">Here's what needs your attention today.</p>
-            </div>
-
-            <TherapistStatsGrid activeClients={activeClients} assignments={assignments} sessionsThisWeek={sessionsThisWeek} />
-
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-              <div className="lg:col-span-8 space-y-4">
-                <ClientListTable
-                  clients={activeClients}
-                  onSelectClient={(client) => setSelectedClient(client)}
-                  onChat={(client) => handleOpenChat({
-                    therapistClientId: client.therapistClientId || client.id,
-                    name: client.profile.nickname || 'Client',
-                  })}
-                />
-              </div>
-              <aside className="lg:col-span-4 space-y-4">
-                <TodaysFocusPanel clients={activeClients} onSelectClient={setSelectedClient} />
-                <CaseloadHealth clients={activeClients} />
-              </aside>
-            </div>
-
-            {/* Practice Insights — consolidated from old Insights view */}
-            <PracticeInsightsGrid
-              clients={activeClients}
-              assignments={assignments}
-              onViewClients={() => setActiveView('clients')}
-            />
-          </div>
+          <TherapistDashboardView
+            activeClients={activeClients}
+            assignments={assignments}
+            sessionsThisWeek={sessionsThisWeek}
+            onSelectClient={(client) => setSelectedClient(client)}
+            onInviteClick={() => setInviteOpen(true)}
+            onJumpToInsights={() => setActiveView('clients')}
+          />
         );
 
       case 'clients':
@@ -578,6 +555,7 @@ export default function Therapist() {
 
       <TherapistOnboardingTour />
       <TherapistUpgradeModal open={upgradeModalOpen} onOpenChange={setUpgradeModalOpen} reason={upgradeReason} />
+      <AddClientDialog open={inviteOpen} onOpenChange={setInviteOpen} onInvite={handleInviteClient} onAddExternal={handleAddExternal} isInviting={inviting} />
 
       {chatClient && (
         <ChatDrawer open={chatOpen} onOpenChange={setChatOpen} therapistClientId={chatClient.therapistClientId} otherPartyName={chatClient.name} />
