@@ -11,12 +11,15 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 
 import { useToast } from '@/hooks/use-toast';
+import { PreSessionDigest } from './PreSessionDigest';
 import type { Client } from './types';
 
 interface CheckIn {
   id: string;
   mood_int: number;
   stress_int: number;
+  sleep_quality_int?: number | null;
+  energy_level_int?: number | null;
   feeling_tags: string[] | null;
   created_at: string;
   reflection_text?: string | null;
@@ -250,6 +253,13 @@ export function ClientDetailOverview({ client }: ClientDetailOverviewProps) {
                       <Badge variant="secondary" className="text-[10px] px-1.5 py-0 shrink-0">
                         {ci.feeling_tags[0]}
                       </Badge>
+                    )}
+                    {(ci.sleep_quality_int != null || ci.energy_level_int != null) && (
+                      <span className="text-[10px] text-muted-foreground shrink-0 hidden sm:inline">
+                        {ci.sleep_quality_int != null && `Sleep ${ci.sleep_quality_int}/5`}
+                        {ci.sleep_quality_int != null && ci.energy_level_int != null && ' · '}
+                        {ci.energy_level_int != null && `Energy ${ci.energy_level_int}/5`}
+                      </span>
                     )}
                   </div>
                 ))}
