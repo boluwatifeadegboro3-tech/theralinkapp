@@ -66,6 +66,18 @@ export function DashboardHeader({
         <div className="flex items-center gap-2" role="group" aria-label={t('aria.userActions')}>
           <MessageNotificationBell />
 
+          {/* Therapist Console pill — therapists only */}
+          {userRole === 'therapist' && (
+            <Link
+              to="/therapist"
+              aria-label="Therapist console"
+              className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-foreground text-background text-xs font-medium font-sans hover:bg-foreground/90 transition-colors"
+            >
+              <Stethoscope className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Console</span>
+            </Link>
+          )}
+
           {/* Admin pill — admins only */}
           {userRole === 'admin' && (
             <Link

@@ -4,10 +4,11 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { X, ChevronRight, CheckCircle2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import { useAuth } from '@/lib/auth';
 import theralinkLogo from '@/assets/theralink-logo.webp';
 
 const TOUR_COUNT_KEY = 'theralink_tour_show_count';
-const MAX_SHOWS = 3;
+const MAX_SHOWS = 1;
 
 const STEP_KEYS = [
   { emoji: null, useLogo: true, titleKey: 'tour.welcome', bodyKey: 'tour.welcomeBody', ctaKey: 'tour.letsGo', isLast: false },
@@ -21,18 +22,26 @@ const STEP_KEYS = [
 
 export function AppTour() {
   const { t } = useTranslation('dashboard');
+  const { profile } = useAuth();
   const [visible, setVisible] = useState(false);
   const [step, setStep] = useState(0);
 
   useEffect(() => {
     const count = parseInt(localStorage.getItem(TOUR_COUNT_KEY) || '0', 10);
     if (count >= MAX_SHOWS) return;
+    if (!profile?.created_at) return;
+    // New users only: account created within the last 24 hours
+    const ageMs = Date.now() - new Date(profile.created_at).getTime();
+    if (ageMs > 24 * 60 * 60 * 1000) {
+      localStorage.setItem(TOUR_COUNT_KEY, String(MAX_SHOWS));
+      return;
+    }
     const timer = setTimeout(() => {
       setVisible(true);
-      localStorage.setItem(TOUR_COUNT_KEY, String(count + 1));
+      localStorage.setItem(TOUR_COUNT_KEY, String(MAX_SHOWS));
     }, 800);
     return () => clearTimeout(timer);
-  }, []);
+  }, [profile?.created_at]);
 
   const dismiss = () => setVisible(false);
   const next = () => {

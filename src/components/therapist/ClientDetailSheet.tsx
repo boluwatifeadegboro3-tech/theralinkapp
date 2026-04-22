@@ -211,11 +211,10 @@ export function ClientDetailSheet({ client, open, onOpenChange, onChat }: Client
               </Badge>
             )}
             {/* Quick action bar */}
-            <div className="flex items-center gap-2 mt-3 pt-3 border-t border-border flex-wrap">
+            <div className="flex items-center gap-3 mt-3 pt-3 border-t border-border overflow-x-auto pb-1 -mx-1 px-1">
               <Button
-                size="sm"
                 variant="outline"
-                className="flex-1 gap-1.5 text-xs h-8 min-w-[70px]"
+                className="h-11 px-5 rounded-pill bg-card border-[1.5px] border-card-border text-foreground font-sans font-semibold text-sm gap-2 hover:border-primary/40 hover:bg-card shrink-0"
                 onClick={() => {
                   if (onChat) {
                     onChat({ therapistClientId: client.therapistClientId || client.id, name: clientName });
@@ -225,40 +224,37 @@ export function ClientDetailSheet({ client, open, onOpenChange, onChat }: Client
                   }
                 }}
               >
-                <MessageCircle className="h-3.5 w-3.5" />
+                <MessageCircle className="h-4 w-4 stroke-[2.25]" />
                 {t('clients.chat')}
               </Button>
               <Button
-                size="sm"
                 variant="outline"
-                className="flex-1 gap-1.5 text-xs h-8 min-w-[70px]"
+                className="h-11 px-5 rounded-pill bg-card border-[1.5px] border-card-border text-foreground font-sans font-semibold text-sm gap-2 hover:border-primary/40 hover:bg-card shrink-0"
                 onClick={() => {
                   onOpenChange(false);
                   navigate(`/therapist?tab=sessionPrep&client=${client.client_user_id}`);
                 }}
               >
-                <Brain className="h-3.5 w-3.5" />
+                <Brain className="h-4 w-4 stroke-[2.25]" />
                 {t('clients.prep')}
               </Button>
               <Button
-                size="sm"
                 variant="outline"
-                className="flex-1 gap-1.5 text-xs h-8 min-w-[70px]"
+                className="h-11 px-5 rounded-pill bg-card border-[1.5px] border-card-border text-foreground font-sans font-semibold text-sm gap-2 hover:border-primary/40 hover:bg-card shrink-0"
                 onClick={() => setProposeOpen(true)}
               >
-                <Calendar className="h-3.5 w-3.5" />
+                <Calendar className="h-4 w-4 stroke-[2.25]" />
                 {t('scheduling.scheduleBtn')}
               </Button>
               <Button
-                size="sm"
                 variant="outline"
-                className="flex-1 gap-1.5 text-xs h-8 min-w-[70px]"
+                className="h-11 px-5 rounded-pill bg-card border-[1.5px] border-card-border text-foreground font-sans font-semibold text-sm gap-2 hover:border-primary/40 hover:bg-card shrink-0"
                 onClick={() => {
                   onOpenChange(false);
                   navigate(`/therapist?tab=workspace&client=${client.client_user_id}`);
                 }}
               >
-                <ClipboardEdit className="h-3.5 w-3.5" />
+                <ClipboardEdit className="h-4 w-4 stroke-[2.25]" />
                 {t('clientDetail.openWorkspace')}
               </Button>
             </div>
