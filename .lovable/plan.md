@@ -1,84 +1,69 @@
 
 
 ## Goal
-Make the client `/dashboard` and therapist `/therapist` Home view match the two PDFs **exactly** (header, hero, cards, colours, spacing, typography). Keep these untouched per prior instruction:
-- "I'm Spiraling" floating button + `SpiralSessionModal` (unchanged)
-- Admin pill button in client header (already added, keep)
-- All existing data hooks, RLS, edge functions
+Three small, surgical edits to the client dashboard area:
 
-## Client Dashboard — `/dashboard`
+1. Restyle the **Chat / Prep / Schedule / Workspace** quick-action pills in the therapist's `ClientDetailSheet` to match the reference image (pill-shaped, white, soft 1.5px sage border, bold dark icon + bold dark `Outfit` label, no shrunken buttons).
+2. Make the **AppTour welcome modal** (image #2) appear **only once for brand-new first-time users** (right after they finish onboarding) and **never again**.
+3. Make the **Therapist Console** reachable from the **client dashboard** as a prominent shortcut for users whose role is `therapist` (currently only buried inside the avatar dropdown — they have no obvious way back into their console).
 
-### Header (`DashboardHeader.tsx`) — slim down to match PDF
-The PDF header has only: **Theralink wordmark** (sage "link") · spacer · **notification bell** · **avatar gradient circle** (initials, `linear-gradient(135deg, #4a7c6a, #c47ec4)`). No Resources or Console dropdowns.
+Nothing else changes — Spiraling button, Admin pill, hero, check-in card, recent check-ins, between-session grid, daily quote all stay exactly as they are.
 
-Replace current header markup with:
-- Sticky cream-blurred bar (`bg-background/85 backdrop-blur-xl`, `border-b border-card-border`).
-- Left: Cormorant `Theralink` wordmark, "link" in sage.
-- Right: `MessageNotificationBell` · **Admin pill** (Shield icon, dark-ink, `userRole === 'admin'` only — kept) · circular **avatar** linking to `/profile` showing initials from `profile.nickname` over the sage→pink gradient.
-- Move the Resources / Console / Settings entries into the avatar's dropdown menu (so power-user navigation isn't lost) — Resources items, Console (role-gated), Settings, Sign out. This keeps the bar visually clean while preserving every existing destination.
+## 1. Quick-action pills — `ClientDetailSheet.tsx`
 
-### Page body composition
-Remove the leftover "You've checked in today ✓" pill card. Hero already shows weekly count. Re-order to PDF exact order:
-1. **HeroGreeting** (cream→sage gradient band, weekday eyebrow, Cormorant 32px greeting, italic sage nickname, body line, 7-day streak strip) — already correct.
-2. **CheckInPromptCard** (dark-ink panel, 5 emoji tiles, sage "Start check-in" pill) — already correct, but render **always** (PDF shows it regardless of today's check-in state). After today's check-in, label flips to *"Add another reflection"* with the same dark-ink card so the dashboard never collapses to an empty surface.
-3. **NextSessionCard** — already correct.
-4. **RecentCheckinsCard** — rewrite tag colour mapping. PDF uses per-feeling palette:
-   - `anxious/frustrated` → red `#fef3f2/#c0392b`
-   - `overwhelmed` → amber `#fff5e6/#c07000`
-   - `hopeful/calm` → green `#f0faf4/#1e7c4c`
-   - `grateful` → blue `#f0f9ff/#0369a1`
-   - `lonely` → purple `#fdf4ff/#7e22ce`
-   - `sad` → indigo `#eff6ff/#1d4ed8`
-   - `focused` → teal `#f0fdfa/#0f766e`
-   - `tired` → violet `#f3f0fc/#6c3fc7`
-   - fallback → neutral grey
-   Add this `TAG_COLOURS` map (inline literals are intentional — the spec is explicit and these stay scoped to one component, not the global token system). Reflection moves below the tag row, italic muted, indented to align under the text column (`paddingLeft: 46`).
-5. **BetweenSessionGrid** — already correct.
-6. **Daily quote band** — already correct.
+The current bar uses thin `variant="outline"` buttons that render small with muted icons. The reference image shows generously sized white pill buttons with a soft 1.5px hairline border and bold dark icon+label.
 
-### Spiral button + bottom nav + overlays
-Untouched.
+Change in `src/components/therapist/ClientDetailSheet.tsx` (lines ~213-264):
+- Wrap buttons in a horizontally scrollable row on mobile (`flex gap-3 overflow-x-auto pb-1 -mx-1 px-1`) so all four are fully readable at 393px without squishing.
+- Each button: `h-11 px-5 rounded-pill bg-card border-[1.5px] border-card-border text-foreground font-sans font-semibold text-sm gap-2 hover:border-primary/40 hover:bg-card shrink-0`.
+- Icons: `h-4 w-4 stroke-[2.25]` (bolder stroke, current `text-foreground`, not muted).
+- Drop `flex-1` and `min-w-[70px]` — pills size to content like the reference.
+- Keep all `onClick` handlers and navigation targets unchanged.
 
-## Therapist Dashboard — `/therapist` Home view
+Result matches image #1 exactly: four equal-height white pills, bold black icon + label, sage hover hint.
 
-### Header (`TherapistHeader.tsx`) — match PDF
-Strip to: Theralink wordmark · `{N} alerts` rust pill (only when alerts exist, derived via a small `useTherapistAlertsCount` query — counts active risk flags across this therapist's clients) · circular **`DR` avatar** (sage gradient) linking to `/therapist?view=settings`. Drop the Search toggle, the standalone Settings icon, and the Therapist badge from this bar (search lives on the Clients view already).
+## 2. AppTour shown only once for new users — `src/components/onboarding/AppTour.tsx`
 
-### `HomeView.tsx` composition (already very close — small fixes)
-- Remove the duplicated alerts pill at the top of the body (now lives in `TherapistHeader`).
-- Stats grid: tighten to 2×2 with stat number first (Cormorant 30px), then label, then sub line — drop the icon chip + arrow row at the top of each card so it matches the cleaner PDF stat tile.
-- Today's sessions: already correct; ensure the `M {n}` / `S {n}` chips render on mobile too (PDF shows them inline always — drop the `hidden sm:flex`).
-- Alerts section: title eyebrow `⚠ Needs attention` already correct. Adjust each alert tile bg to soft cream `#fffaf9` with `1.5px solid #fad4d0`, message text rust, "Reach out" rust pill — already implemented, swap the inline gradient bg literal for `bg-[#fffaf9]` to match the PDF exactly.
-- Quick note panel: change gradient to PDF spec `linear-gradient(135deg, #f0ecff 0%, #e8f6f2 100%)` (lavender → mint) to differentiate from the hero band; everything else stays.
+Currently `MAX_SHOWS = 3` and the tour fires for every signed-in user on every dashboard visit until the local counter hits 3.
 
-### Other therapist views (Clients/Sessions/Notes/Settings/Admin)
-Not touched — out of scope, the PDF only shows Home.
+Changes:
+- Set `MAX_SHOWS = 1`.
+- Gate the tour on **new users only**: in the same `useEffect`, skip if `profile.onboarding_completed_at` is missing OR older than 24 hours. Use `useAuth()` to read profile. This makes the modal appear exactly once, the first time a freshly onboarded user lands on `/dashboard`. Existing users who have already completed onboarding more than a day ago will not see it (clears any leftover from previous logic).
+- Persist `theralink_tour_show_count = 1` after the single show so it can never re-fire even if profile timestamps change.
+- Keep the dismiss/skip behaviour identical.
+
+Acceptance: a brand-new account that just finished `/onboarding` sees the welcome modal once on their first dashboard visit. On every subsequent visit (including refreshes, sign-outs, returning days later), it never appears again. Existing users see nothing.
+
+## 3. Therapist Console shortcut on the client dashboard — `DashboardHeader.tsx`
+
+Therapists currently have to open the avatar dropdown to find their console. Add a prominent header pill next to the existing Admin pill, visible **only when `userRole === 'therapist'`** (admins already have their Admin pill; moderators get the existing dropdown link).
+
+Change in `src/components/dashboard/DashboardHeader.tsx`:
+- Right of `MessageNotificationBell`, before the Admin pill, insert:
+  ```
+  {userRole === 'therapist' && (
+    <Link to="/therapist" aria-label="Therapist console"
+      className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-foreground text-background text-xs font-medium font-sans hover:bg-foreground/90 transition-colors">
+      <Stethoscope className="h-3.5 w-3.5" />
+      <span className="hidden sm:inline">Console</span>
+    </Link>
+  )}
+  ```
+- Mobile collapses to icon-only (matches the existing Admin pill pattern).
+- The avatar-dropdown "Therapist Console" entry stays as a secondary entry point.
 
 ## Files
-
 **Edited**
-- `src/components/dashboard/DashboardHeader.tsx` — slim to wordmark + bell + Admin pill + avatar dropdown housing Resources/Console/Settings/Sign-out.
-- `src/components/dashboard/RecentCheckinsCard.tsx` — per-feeling tag colour map + reflection moves under the tag row with `pl-[46px]`.
-- `src/components/dashboard/CheckInPromptCard.tsx` — accept `todayCheckedIn` prop to flip headline + button label after a check-in instead of collapsing.
-- `src/pages/Dashboard.tsx` — drop "checked in today" pill, always render `CheckInPromptCard` (with `todayCheckedIn` prop).
-- `src/components/therapist/TherapistHeader.tsx` — minimal Theralink + alerts pill + DR avatar; drop search toggle + Therapist badge + standalone settings.
-- `src/components/therapist/dashboard/HomeView.tsx` — remove top alerts pill, simplify stat tiles (number-first), always-show mood/stress chips, swap alert-tile bg literal, swap quick-note gradient to lavender→mint.
-
-**New**
-- `src/hooks/useTherapistAlertsCount.ts` — small hook returning `{ count }` of active alerts across the therapist's clients (drives the new header pill).
+- `src/components/therapist/ClientDetailSheet.tsx` — restyle the 4-button quick-action bar to match the reference pills.
+- `src/components/onboarding/AppTour.tsx` — `MAX_SHOWS = 1`, gate to new users via `profile.onboarding_completed_at`, keep persisted counter.
+- `src/components/dashboard/DashboardHeader.tsx` — add therapist-role "Console" pill (Stethoscope icon, dark-ink, links to `/therapist`).
 
 **Not touched**
-- `src/components/dashboard/HeroGreeting.tsx`, `NextSessionCard.tsx`, `BetweenSessionGrid.tsx` — already match the PDF.
-- `EmergencyRegulationButton`, `SpiralSessionModal`, `MobileBottomNav` — preserved as-is.
-- `src/pages/Therapist.tsx` view-switching, data fetching, RLS, edge functions, i18n.
+- I'm Spiraling button + modal, Admin pill, hero, check-in card, recent check-ins, between-session grid, daily quote, Mobile bottom nav.
+- Therapist HomeView, TherapistHeader, alerts hook, RLS, edge functions, i18n keys, routing.
 
 ## Verification
-- `/dashboard` header shows only Theralink · bell · (Admin pill if admin) · gradient avatar; clicking avatar opens dropdown with Resources/Console/Settings/Sign-out.
-- Hero, check-in CTA, next session, recent check-ins, between-session grid, daily quote render in PDF order; no "You've checked in today" pill remains.
-- Recent check-ins use the per-feeling palette (anxious red, hopeful green, lonely purple, etc.); reflection sits beneath tags, italic muted, indented under the text column.
-- Check-in CTA card persists all day; after today's check-in, headline + button reflect a follow-up state.
-- "I'm Spiraling" button still floats with original pulse + behaviour.
-- `/therapist` header shows Theralink · `⚠ N alerts` rust pill (only when alerts exist) · DR avatar.
-- HomeView body: hero gradient → 2×2 stats (number-first) → today's sessions with mood/stress chips visible on mobile → alerts list (cream `#fffaf9`, rust border) → quick-note panel with lavender→mint gradient and Save Note → "✓ Saved" toggle.
-- Mobile (393×587): both screens stack cleanly, no horizontal scroll, bottom nav respects safe-area; tablet/desktop remains centred at ≤640px container.
+- The Chat / Prep / Schedule / Workspace bar in the therapist client sheet renders as four white rounded pills with bold black icons + labels, matching the reference image; horizontally scrolls cleanly at 393px; all four navigation targets unchanged.
+- A brand-new user who just completed `/onboarding` sees the "Welcome to Theralink 👋" tour exactly once on their first `/dashboard` visit, and never again on subsequent visits, refreshes, or sign-ins. Existing accounts (onboarded >24h ago) never see it.
+- A signed-in **therapist** lands on `/dashboard` and sees a dark-ink **Console** pill (stethoscope icon) in the header that takes them straight to `/therapist`. Clients (non-therapists) see no such pill. Admins continue to see the Admin pill.
 
