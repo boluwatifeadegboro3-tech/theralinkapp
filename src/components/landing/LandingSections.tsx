@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
 import { cn } from '@/lib/utils';
 import { useFadeInOnScroll } from '@/hooks/useFadeInOnScroll';
-import { EmailCaptureForm } from '@/components/landing/EmailCaptureForm';
+
 
 // ── Content (kept in lazy chunk to shrink landing critical JS) ──
 
