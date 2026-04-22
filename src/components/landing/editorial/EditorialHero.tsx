@@ -162,11 +162,11 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
           </p>
 
           {/* Mobile preview */}
-          <HeroPreviewCards variant="stacked" />
+          <HeroPreviewCards variant="stacked" audience={audience} />
         </div>
 
         {/* Desktop floating preview */}
-        <HeroPreviewCards variant="floating" />
+        <HeroPreviewCards variant="floating" audience={audience} />
       </div>
     </section>
   );

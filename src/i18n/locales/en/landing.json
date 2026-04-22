@@ -10,6 +10,28 @@
     "loginCta": "Sign in",
     "trustLine": "Built with therapist feedback."
   },
+  "heroCards": {
+    "therapist": {
+      "todayEyebrow": "Today · 4 sessions",
+      "row1Name": "Amara O.",
+      "row1Time": "2:00pm",
+      "row2Name": "James K.",
+      "row2Time": "3:30pm",
+      "row3Name": "Priya S.",
+      "row3Time": "5:00pm",
+      "prepEyebrow": "Session prep · Amara O.",
+      "checkinsLabel": "check-ins since last session",
+      "reflectionsLine": "Reflections logged · 3 mood entries",
+      "flag": "High stress flagged Tuesday"
+    },
+    "client": {
+      "heading": "How are you feeling right now?",
+      "tag1": "anxious",
+      "tag2": "tired",
+      "tag3": "hopeful",
+      "note": "Saved privately. Your therapist sees this before your next session."
+    }
+  },
   "problem": {
     "title": "Therapy doesn't stop when the session ends.",
     "subtitle": "Most therapeutic challenges happen between sessions:",
