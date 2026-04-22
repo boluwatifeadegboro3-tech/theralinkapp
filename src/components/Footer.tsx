@@ -1,93 +1,146 @@
-import { Lock, Calendar, ThumbsUp, Smile, Mail, Linkedin, Twitter } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { useTranslation } from 'react-i18next';
-import { socialLinks } from '@/config/landing';
 
 export function Footer() {
   const { t } = useTranslation('common');
-  const reassurances = [
-    { icon: Lock, text: "Private and secure" },
-    { icon: Calendar, text: "Cancel anytime" },
-    { icon: ThumbsUp, text: "No judgment" },
-    { icon: Smile, text: "No pressure" }
-  ];
+  const year = new Date().getFullYear();
+
+  const linkClass = 'text-[15px] transition-colors hover:text-[var(--ll-sage)]';
+  const labelStyle: React.CSSProperties = {
+    color: 'var(--ll-sage)',
+    fontSize: '12px',
+    letterSpacing: '0.08em',
+    textTransform: 'uppercase',
+    fontWeight: 600,
+  };
+  const linkStyle: React.CSSProperties = { color: 'rgba(247,244,239,0.8)' };
+  const mutedStyle: React.CSSProperties = { color: 'rgba(247,244,239,0.55)' };
 
   return (
-    <footer className="border-t border-border bg-card/50 py-10 mt-auto">
-      <div className="container mx-auto px-4">
-        <div className="flex flex-col items-center gap-6 text-center">
-          {/* Brand — centered with tagline */}
-          <div className="flex flex-col items-center gap-2">
-            <div className="flex items-center justify-center gap-2">
-              <TheralinkLogo size="sm" className="h-6 w-auto" />
-              <span className="font-semibold text-foreground tracking-wide text-base leading-none">THERALINK</span>
+    <footer
+      className="mt-auto py-16 px-6 md:px-12"
+      style={{ background: 'var(--ll-ink)' }}
+    >
+      <div className="max-w-[1200px] mx-auto">
+        {/* Top: brand + columns */}
+        <div className="grid grid-cols-1 md:grid-cols-[1.2fr_1fr_1fr_1fr] gap-12 md:gap-10 mb-12">
+          {/* Brand */}
+          <div>
+            <div
+              className="font-display font-semibold leading-none mb-3"
+              style={{ fontSize: '32px', color: '#f7f4ef' }}
+            >
+              Thera<span style={{ color: 'var(--ll-sage)' }}>link</span>
             </div>
-            <p className="text-sm text-muted-foreground italic">
-              {t('footer.tagline', 'The OS for modern mental healthcare.')}
+            <p style={{ ...mutedStyle, fontSize: '14px' }}>
+              {t('footer.brandTagline', 'Support between sessions')}
             </p>
           </div>
 
-          {/* Reassurances */}
-          <div className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm text-muted-foreground">
-            {reassurances.map((item, index) => (
-              <div key={index} className="flex items-center justify-center gap-1.5">
-                <item.icon className="h-4 w-4 shrink-0" />
-                <span>{item.text}</span>
-              </div>
-            ))}
+          {/* For Clients */}
+          <div>
+            <div style={labelStyle} className="mb-4">
+              {t('footer.colClients', 'For Clients')}
+            </div>
+            <ul className="space-y-3">
+              <li>
+                <a href="#how-it-works" className={linkClass} style={linkStyle}>
+                  {t('footer.linkHowItWorks', 'How it works')}
+                </a>
+              </li>
+              <li>
+                <Link to="/privacy-policy" className={linkClass} style={linkStyle}>
+                  {t('footer.linkPrivacy', 'Privacy')}
+                </Link>
+              </li>
+              <li>
+                <Link to="/questionnaire" className={linkClass} style={linkStyle}>
+                  {t('footer.linkGetStarted', 'Get started')}
+                </Link>
+              </li>
+            </ul>
           </div>
 
-          {/* Contact + social */}
-          <div className="flex flex-wrap items-center justify-center gap-4 text-sm text-muted-foreground">
-            <a
-              href="mailto:info@theralinkapp.me"
-              className="inline-flex items-center gap-1.5 hover:text-primary transition-colors"
+          {/* For Therapists */}
+          <div>
+            <div style={labelStyle} className="mb-4">
+              {t('footer.colTherapists', 'For Therapists')}
+            </div>
+            <ul className="space-y-3">
+              <li>
+                <Link to="/become-therapist" className={linkClass} style={linkStyle}>
+                  {t('footer.linkTherapistPage', 'Therapist page')}
+                </Link>
+              </li>
+              <li>
+                <Link to="/auth" className={linkClass} style={linkStyle}>
+                  {t('footer.linkEarlyAccess', 'Early access')}
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Legal */}
+          <div>
+            <div style={labelStyle} className="mb-4">
+              {t('footer.colLegal', 'Legal')}
+            </div>
+            <ul className="space-y-3">
+              <li>
+                <Link to="/privacy-policy" className={linkClass} style={linkStyle}>
+                  {t('footer.linkPrivacyPolicy', 'Privacy Policy')}
+                </Link>
+              </li>
+              <li>
+                <Link to="/terms" className={linkClass} style={linkStyle}>
+                  {t('footer.linkTerms', 'Terms of Use')}
+                </Link>
+              </li>
+              <li>
+                <Link to="/dpa" className={linkClass} style={linkStyle}>
+                  {t('footer.linkGdpr', 'GDPR Statement')}
+                </Link>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        {/* Divider */}
+        <div
+          className="w-full h-px mb-8"
+          style={{ background: 'rgba(247,244,239,0.1)' }}
+        />
+
+        {/* Bottom row */}
+        <div className="flex flex-col items-center gap-4 text-center">
+          <p style={{ ...mutedStyle, fontSize: '13px' }}>
+            © {year} Theralink ·{' '}
+            {t(
+              'footer.builtFor',
+              'Built for therapists and their clients · United Kingdom',
+            )}
+          </p>
+          <div className="flex items-center justify-center gap-3">
+            <span
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full"
+              style={{
+                border: '1px solid rgba(247,244,239,0.18)',
+                color: 'rgba(247,244,239,0.75)',
+                fontSize: '13px',
+              }}
             >
-              <Mail className="h-4 w-4" />
-              info@theralinkapp.me
-            </a>
-            {socialLinks.linkedin && (
-              <a
-                href={socialLinks.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Theralink on LinkedIn"
-                className="hover:text-primary transition-colors"
-              >
-                <Linkedin className="h-4 w-4" />
-              </a>
-            )}
-            {socialLinks.x && (
-              <a
-                href={socialLinks.x}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Theralink on X"
-                className="hover:text-primary transition-colors"
-              >
-                <Twitter className="h-4 w-4" />
-              </a>
-            )}
-          </div>
-
-          {/* Links */}
-          <div className="flex flex-col items-center gap-2 text-sm text-muted-foreground">
-            <div className="flex items-center justify-center gap-4">
-              <Link to="/become-therapist" className="hover:text-primary transition-colors">For Therapists</Link>
-              <Link to="/get-help" className="hover:text-primary transition-colors">Get Help</Link>
-              <Link to="/privacy-policy" className="hover:text-primary transition-colors">Privacy Policy</Link>
-            </div>
-            <div className="flex items-center justify-center gap-4">
-              <Link to="/terms" className="hover:text-primary transition-colors">Terms</Link>
-              <Link to="/contact" className="hover:text-primary transition-colors">Contact</Link>
-              <Link to="/dpa" className="hover:text-primary transition-colors">DPA</Link>
-            </div>
-            <div className="flex items-center justify-center gap-4">
-              <Link to="/safeguarding" className="hover:text-primary transition-colors">Safeguarding</Link>
-              <Link to="/acceptable-use" className="hover:text-primary transition-colors">Acceptable Use</Link>
-              <span>© {new Date().getFullYear()}</span>
-            </div>
+              🔒 {t('footer.badgeGdpr', 'GDPR')}
+            </span>
+            <span
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full"
+              style={{
+                border: '1px solid rgba(247,244,239,0.18)',
+                color: 'rgba(247,244,239,0.75)',
+                fontSize: '13px',
+              }}
+            >
+              🇬🇧 {t('footer.badgeUk', 'UK')}
+            </span>
           </div>
         </div>
       </div>
