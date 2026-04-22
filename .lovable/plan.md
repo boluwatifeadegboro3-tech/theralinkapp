@@ -1,62 +1,63 @@
 
 
 ## Goal
-Remove the "Get early access" email-capture flow from the landing page, restore the simpler pre-editorial top section (logo + headline + button CTAs), and keep all the editorial sections from "The gap no one talks about" downward intact.
+Build a dedicated client-view editorial layout for the landing page (when the audience toggle is set to "I'm a client"). Same cream/sage palette and editorial typography as the therapist page, but fully client-rewritten copy and a client-specific section order. All CTAs go to `/questionnaire`.
 
 ## Scope
 
-### 1. Remove email capture everywhere on the landing page
-- Remove the `EmailCaptureForm` from `EditorialHero.tsx` and replace with the original-style CTA pair:
-  - **Therapist** view → primary button "Start using Theralink" → `/auth`, secondary text-link "Sign in" → `/auth?mode=signin`.
-  - **Client** view → keeps existing "Get started with Theralink" → `/questionnaire` button (already there).
-- Remove the `EmailCaptureForm` from `FinalCtaDark.tsx` and replace with a single primary cream pill button "Start using Theralink" → `/auth` (therapist) — keeps the dark band design, just swaps the form for a button.
-- Remove the **"Get early access"** nav pill button in `Landing.tsx` (the one anchored to `#hero-cta`).
-- Remove the mid-page email capture in `LandingSections.tsx` therapist final-CTA block (line 285) — replace with the existing `Link to="/become-therapist"` button it already has alongside.
+### 1. Section order (client view only)
+When `audience === 'client'`, render this stack instead of the therapist editorial sections:
 
-### 2. Restore the simpler "top of Theralink" feel
-Edit `EditorialHero.tsx` to drop the editorial-prototype trust line and email form, but keep the editorial typography and layout. Specifically:
-- Keep: serif headline, sage eyebrow, audience toggle, sub-paragraph, mobile + desktop preview cards, cream background.
-- Replace the email-capture block with two stacked CTAs (button + tiny "Already have an account? Sign in" link).
-- Keep the trust micro-line "Free to start · No credit card · UK-based platform" — it's valid without the form.
-- Keep `EditorialSocialProofBar` (the "47 therapists on the early access list" strip) **but** soften the wording to "47 therapists exploring Theralink" so it no longer references "early access list" (the i18n key `socialBar.counter` gets a new English value; other locales fall back).
+1. **EditorialHero (client)** — already exists, just refine copy. Eyebrow: "For anyone in or seeking therapy". Headline: *"You don't have to wait until next week"* (with "wait" italicised in sage). Sub: "Theralink is a gentle space to check in, reflect and feel supported between sessions — whether or not you have a therapist right now." Single primary CTA "Get started" → `/questionnaire`. No "Sign in" link. Existing preview cards stay.
+2. **WhatItIs** *(new)* — warm-white band. Eyebrow "What Theralink is". Display H2: *"A quiet companion between sessions."* Three short paragraphs, no grid: (a) what it is, (b) what it isn't (not a crisis service, not a replacement for therapy), (c) reassurance that it works with or without a therapist invite.
+3. **HowItWorksClient** *(new)* — cream band, 3-step horizontal grid (1·2·3). Steps:
+   - **01 · Check in when you need to** — "Two-minute mood and feeling check-ins, whenever something comes up."
+   - **02 · Reflect in your own words** — "A private space to put down what's hard, what's helped, what you noticed."
+   - **03 · Carry it into your next session** — "If you have a therapist on Theralink, what you share gives them gentle context. If not, it's still yours to keep."
+4. **PrivacySection** *(new)* — dark `--ll-ink` band, gold accents (mirrors the therapist `ProblemSection` look so it feels cohesive). Eyebrow "Private by design". Headline: *"What you write stays yours."* Three short reassurance items in a row: "Encrypted and stored in the UK", "You choose what (if anything) to share with a therapist", "Delete anything, anytime — including your whole account".
+5. **FeelingsPreview** *(new)* — warm-white band. Eyebrow "A look inside". Display heading "How a check-in feels". Single centred preview card (reusing the mood-emoji + tag-chip style from `HeroPreviewCards`) with placeholder timestamp + emoji row + tags ("anxious · tired · overwhelmed") + a one-line reflection quote. Static, decorative.
+6. **QuoteBand (client variant)** — reuse existing `QuoteBand` component but pass override copy via i18n: *"Somewhere to put it down — even when no one's there to listen yet."* Attribution: "What clients tell us".
+7. **FinalCtaClient** *(new)* — dark `--ll-ink` band with sage radial glow (same shell as `FinalCtaDark`). Headline: *"You don't have to hold it all on your own."* Sub: "Start your private space — it takes under two minutes." Cream pill button "Get started" → `/questionnaire`. Trust line: "Free for clients · No credit card · UK-based".
+8. **Footer** — keep existing `<Footer />`. Unchanged.
 
-### 3. Keep editorial sections from "The gap no one talks about" downward — unchanged
-These render exactly as today, in this order:
-- `ProblemSection` (the dark "A lot happens between Tuesday and next week" block)
-- `HowItWorksDual` (therapist + client side cards)
-- `QuoteBand` ("Better support for the client between sessions…")
-- `FeaturesGrid` (6 feature cards)
-- `TestimonialsGrid` (early therapist quotes)
-- `LandingFAQ` (the existing 6-question accordion)
-- `FinalCtaDark` (now button-based, no email form)
-- `Footer` (unchanged)
+### 2. What gets removed from the client view
+- The current `LandingSections` block that renders under the client branch (FeaturesSection, BenefitsSection, etc.) is no longer used for the client toggle. Component file stays; just no longer imported by the client branch in `Landing.tsx`.
+- No `EditorialSocialProofBar` on the client view (the "47 therapists exploring Theralink" copy is therapist-focused). Replaced visually by the warm WhatItIs section directly under the hero.
+- No `ProblemSection` (therapist pain points), no `HowItWorksDual` (therapist/client split — already covered by client-only `HowItWorksClient`), no `FeaturesGrid` (therapist tools), no `TestimonialsGrid` (therapist quotes), no `LandingFAQ` on client view (FAQ is therapist-objection focused; can be added later if needed).
 
-### 4. Don't touch (out of scope)
-- `EmailCaptureForm.tsx` — file stays in the codebase for any other future use; just no longer imported by the landing page.
-- The `early_access_signups` table and welcome email edge function — left in place; harmless without callers.
-- Other routes (`/become-therapist`, `/auth`, `/questionnaire`, `/dashboard`) — unchanged.
-- Footer content, FAQ data, and feature copy — unchanged.
+### 3. Therapist view — unchanged
+The therapist branch keeps everything exactly as it is today (hero → social bar → problem → how-it-works dual → quote → features → testimonials → FAQ → final CTA → footer). No regressions.
 
-## Files to change
+### 4. Files
+
+**New**
+- `src/components/landing/editorial/client/WhatItIs.tsx`
+- `src/components/landing/editorial/client/HowItWorksClient.tsx`
+- `src/components/landing/editorial/client/PrivacySection.tsx`
+- `src/components/landing/editorial/client/FeelingsPreview.tsx`
+- `src/components/landing/editorial/client/FinalCtaClient.tsx`
 
 **Edited**
-- `src/pages/Landing.tsx` — remove the "Get early access" nav button (line ~91-97).
-- `src/components/landing/editorial/EditorialHero.tsx` — replace the `EmailCaptureForm` block with the two-button CTA pair; keep everything else.
-- `src/components/landing/editorial/FinalCtaDark.tsx` — replace `EmailCaptureForm` with a single cream pill button → `/auth`.
-- `src/components/landing/editorial/EditorialSocialProofBar.tsx` — soften copy from "early access list" to "exploring Theralink".
-- `src/components/landing/LandingSections.tsx` — in the therapist mid-page final-CTA block, swap `EmailCaptureForm` for the existing `/become-therapist` button (keeps the section, removes the email form).
-- `src/i18n/locales/en/landing.json` — update copy keys: `nav.getEarlyAccess` removed from use, `hero.editorialCtaPrimary` ("Start using Theralink"), `hero.editorialCtaSignIn` ("Already have an account? Sign in"), `socialBar.counter` ("{{count}} therapists exploring Theralink"), `finalCta.editorialCtaPrimary` ("Start using Theralink"). Other locales fall back to English (existing project convention).
+- `src/pages/Landing.tsx` — replace the current client branch (`LandingSections`) with the new client-only stack.
+- `src/components/landing/editorial/EditorialHero.tsx` — soften client copy (new headline + sub), drop the "Sign in" link in client mode, single primary "Get started" CTA.
+- `src/components/landing/editorial/QuoteBand.tsx` — accept optional `text` / `attribution` props so the client view can pass a different quote without forking the component.
+- `src/i18n/locales/en/landing.json` — add new client-namespaced keys: `clientHero.{eyebrow, headline, headlineEm, sub, cta}`, `whatItIs.{eyebrow, headline, body1, body2, body3}`, `howItWorksClient.{eyebrow, headline, steps[1..3].{title, body}}`, `privacy.{eyebrow, headline, items[1..3]}`, `feelingsPreview.{eyebrow, headline, time, reflection}`, `quoteBandClient.{text, attr}`, `finalCtaClient.{headline, sub, cta, trustLine}`. Other locales fall back to English.
 
-**Not edited**
-- `EmailCaptureForm.tsx`, `early_access_signups` migration, `early-access-welcome.tsx` email template — left as-is.
+**Not touched**
+- `EmailCaptureForm`, all therapist-view components, Footer, FAQ, routes, backend, RLS.
+
+### 5. Visual style
+- Same `.landing-theme` tokens (cream / sage / rust / ink / gold).
+- Cormorant Garamond for display headings, Outfit for body — already loaded.
+- Tone: warm, gentle, reassuring. No clinical or sales language. Sentence-case body, no exclamation marks.
+- Section rhythm alternates warm-white → cream → dark → warm-white → cream → sage → dark, so the page breathes the same way the therapist view does.
 
 ## Verification
-- Landing page `/`: no "Get early access" wording or email input anywhere on the page (hero, mid-page CTA, final CTA, nav).
-- Hero shows: eyebrow, audience toggle, serif headline, sub-paragraph, primary "Start using Theralink" button + Sign in link, trust line, preview cards.
-- Sections from "The gap no one talks about" through final dark CTA + footer render unchanged in order and styling.
-- Final dark CTA shows a cream pill button instead of an email form.
-- Nav (desktop) shows only "How it works · Features · FAQ · Sign in" — no pill button on the right.
-- Mobile (393×587): hero stacks, preview cards visible inline, no horizontal scroll.
-- Audience toggle still swaps client copy and routes the CTA to `/questionnaire`.
+- `/` with toggle on **I'm a client**: renders Hero → WhatItIs → HowItWorksClient → Privacy → FeelingsPreview → QuoteBand → FinalCtaClient → Footer in that order.
+- All CTAs (hero + final) navigate to `/questionnaire`.
+- No "Sign in", no "early access", no email form, no therapist-only copy anywhere on the client view.
+- Toggle back to **I'm a therapist** → identical to today, no regressions.
+- Mobile (393×587): each section stacks cleanly, no horizontal scroll, preview card readable.
+- Desktop ≥ md: 3-step grid, dark Privacy band full-bleed, FeelingsPreview centred at max ~520px.
 - Other routes unchanged.
 
