@@ -90,26 +90,32 @@ export default function Landing() {
   return (
     <div className="landing-theme min-h-screen flex flex-col">
       {/* ── Sticky Nav ── */}
-      <nav className="fixed top-0 left-0 right-0 z-50 px-6 md:px-12 py-4 flex items-center justify-between backdrop-blur-xl bg-background/80 border-b border-white/[0.08]">
-        <Link to="/" className="font-display text-[22px] font-semibold tracking-tight text-foreground">
-          Thera<span className="text-primary">link</span>
+      <nav
+        className="fixed top-0 left-0 right-0 z-50 px-6 md:px-12 py-4 flex items-center justify-between backdrop-blur-md"
+        style={{
+          background: 'rgba(247,244,239,0.92)',
+          borderBottom: '1px solid var(--ll-border)',
+        }}
+      >
+        <Link to="/" className="font-display text-[22px] font-semibold tracking-tight" style={{ color: 'var(--ll-ink)' }}>
+          Thera<span style={{ color: 'var(--ll-sage)' }}>link</span>
         </Link>
         <div className="hidden md:flex items-center gap-9">
-          <a href="#how-it-works" className="text-[13px] font-display uppercase tracking-[0.14em] text-muted-foreground hover:text-primary transition-colors">
+          <a href="#how-it-works" className="text-[14px] transition-colors hover:opacity-100" style={{ color: 'var(--ll-ink-light)' }}>
             How it works
           </a>
-          <a href="#features" className="text-[13px] font-display uppercase tracking-[0.14em] text-muted-foreground hover:text-primary transition-colors">
+          <a href="#features" className="text-[14px] transition-colors hover:opacity-100" style={{ color: 'var(--ll-ink-light)' }}>
             Features
           </a>
-          <a href="#faq" className="text-[13px] font-display uppercase tracking-[0.14em] text-muted-foreground hover:text-primary transition-colors">
+          <a href="#faq" className="text-[14px] transition-colors hover:opacity-100" style={{ color: 'var(--ll-ink-light)' }}>
             FAQ
           </a>
-          <Link to="/auth" className="text-[13px] font-display uppercase tracking-[0.14em] text-muted-foreground hover:text-primary transition-colors">
+          <Link to="/auth" className="text-[14px] transition-colors" style={{ color: 'var(--ll-ink-light)' }}>
             Sign in
           </Link>
         </div>
         <div className="md:hidden flex items-center gap-3">
-          <Link to="/auth" className="text-[13px] font-display text-muted-foreground hover:text-primary">
+          <Link to="/auth" className="text-[13px]" style={{ color: 'var(--ll-ink-light)' }}>
             Sign in
           </Link>
         </div>
