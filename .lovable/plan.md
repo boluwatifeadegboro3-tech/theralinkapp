@@ -1,174 +1,88 @@
 
 
 ## Goal
-Adopt a single warm, editorial design system across every screen — landing, auth, onboarding, client dashboard, therapist console, tools, tracks, settings, modals, toasts. Cream backgrounds, Cormorant Garamond + Outfit, sage green primary, rust secondary, gold for italic accents. No dark surfaces anywhere.
+Propagate the cream/sage editorial design system (already live on the landing page) to every other surface in TheraLink — auth, onboarding, client dashboard, therapist console, tools, tracks, circles, progress, profile, settings, modals, toasts. Same Cormorant Garamond + Outfit, cream background, sage primary, gold italic accents, rust alerts.
 
-## Design tokens (single source of truth)
+## What's already done (from prior work)
+- Global tokens in `src/index.css` are cream/sage/gold/rust.
+- `tailwind.config.ts` fonts: `sans = Outfit`, `display = Cormorant Garamond`.
+- Core primitives updated: `Button`, `Card`, `Input`, `Textarea`, `Badge`, `Footer`.
+- Landing page fully converted.
 
-### Fonts (`index.html` + `tailwind.config.ts`)
-- Replace current font imports with Cormorant Garamond (300/400/500, italic 300/400) + Outfit (300/400/500/600).
-- Tailwind `fontFamily`:
-  - `sans` → `['Outfit', system-ui, …]` (default body)
-  - `display` → `['Cormorant Garamond', 'Georgia', serif]` (headings)
-- Drop Syne, DM Sans, Crimson Pro, Cormorant alt — single source.
+## What's still inconsistent
+Internal app screens still carry leftover styling from the previous "minimal clinical" system: hard-coded colours (forest green `152 45% 38%`, `bg-card` light grey, `bg-black`, `text-white` defaults), 0.75rem radii, sans-only headings, and missing eyebrow/italic-gold treatments. They inherit the new tokens but don't yet use the editorial typography or the warm surface stack.
 
-### Colour tokens (`src/index.css`)
-Rewrite `:root` (and mirror in `.dark` so dark mode is neutralised — app is light/cream only):
+## Scope of this pass
 
-```
---background: 36 35% 95%        /* #f7f4ef cream */
---surface-warm: 36 50% 98%      /* #fdfcfa warm white */
---card: 0 0% 100%               /* #ffffff */
---card-border: 33 18% 87%       /* #e8e4de */
---foreground: 28 11% 9%         /* #1a1714 ink */
---muted-foreground: 30 5% 33%   /* #5a5550 */
---faint-foreground: 30 4% 58%   /* #9a9390 */
---primary: 156 27% 39%          /* #4a7c6a sage */
---primary-foreground: 0 0% 100%
---secondary: 16 53% 49%         /* #c4623a rust */
---secondary-foreground: 0 0% 100%
---gold: 36 36% 54%              /* #b8975a */
---warning: 16 53% 49%
---destructive: 16 53% 49%
---ink: 28 11% 9%                /* dark button bg */
---border: 33 18% 87%
---input: 36 50% 98%
---ring: 156 27% 39%
---radius: 1.25rem               /* 20px cards; pill buttons override */
-```
+### 1. Sweep remaining UI primitives
+Bring the rest of the Radix wrappers into the system so every modal/menu/popover inherits cream surfaces and sage focus rings:
+- `src/components/ui/`: `select.tsx`, `dialog.tsx`, `sheet.tsx`, `popover.tsx`, `dropdown-menu.tsx`, `tabs.tsx`, `toast.tsx`, `sonner.tsx`, `alert.tsx`, `tooltip.tsx`, `command.tsx`, `accordion.tsx`, `checkbox.tsx`, `radio-group.tsx`, `switch.tsx`, `progress.tsx`, `slider.tsx`, `separator.tsx`, `avatar.tsx`, `skeleton.tsx`.
+- Surfaces → `bg-card`, borders → `border-card-border` (1.5px), radius → `rounded-[20px]` for content panels, `rounded-pill` for chips.
+- Focus rings → `ring-primary/20`, focus border → `border-primary`.
+- Toasts: default cream/white, success sage tint, destructive rust tint. Drop any dark variants.
 
-### Tailwind extensions
-- `borderRadius.pill = 100px`, `borderRadius.lg = 20px`, `borderRadius.xl = 24px`.
-- `colors.gold`, `colors.ink`, `colors.surface-warm`, `colors.card-border` aliases.
-- `boxShadow.soft = 0 1px 2px rgba(26,23,20,0.04), 0 8px 24px -12px rgba(26,23,20,0.08)`.
+### 2. Typography sweep across all pages
+Apply the editorial typography utilities (`.h-display`, `.h-section`, `.h-italic-gold`, `.eyebrow`, `.body-lg`, `.body`) everywhere headings/labels appear:
+- Page headers across `src/pages/**` (Dashboard, Progress, Profile, TherapeuticTools, Tracks pages, Circles, Auth, Questionnaire, TherapistSignup, GetHelp, Contact, Privacy/Terms, etc.) → `<h1>`/`<h2>` get `.h-display` / `.h-section`; emphasis word wrapped in `<em class="h-italic-gold">`.
+- Section labels / kicker text → `.eyebrow`.
+- Body copy → Outfit weights 300–400 via the new utilities.
+- Replace any `font-bold` on display headings with `font-light` (Cormorant Garamond reads light).
 
-## Shared primitives (drives the cascade)
+### 3. Client app shell
+- `src/pages/Dashboard.tsx`, `src/components/dashboard/**` (hero, recommended-next-step, mood card, stat cards, streak, focus card): swap `bg-card` light-grey usage for the new white Card primitive; convert headings to `.h-section`; keep dark-ink CTA pill (already correct via Button primitive).
+- `src/components/MobileBottomNav.tsx`: `bg-background/85 backdrop-blur-xl`, top border `border-card-border`, active item `text-primary` with sage 2px indicator.
+- `src/components/tracks/TracksHeader.tsx`, `src/components/circles/CirclesHeader.tsx`, any `TopBar` used in client pages: cream blurred background, sage logo text, eyebrow nav labels.
+- AI chat / Spiral / journaling steppers: white card surface, sage send button, gold italic prompts, rust only for alert state.
+- Charts (Progress, mood trends): stroke `hsl(var(--primary))` (sage), secondary series `hsl(var(--gold))`, alert series `hsl(var(--secondary))` (rust). Drop forest-green hex literals.
 
-### `src/components/ui/button.tsx`
-- `default`: `bg-ink text-white rounded-pill font-sans font-semibold tracking-tight hover:bg-primary transition-colors` (dark → sage on hover).
-- `secondary` / `ghost`: transparent, 1.5px `border-card-border`, `text-muted-foreground`, hover `text-foreground border-primary/40`.
-- `destructive`: `bg-secondary text-white` (rust).
-- `link`: sage underline.
-- Sizes: `sm h-9 px-4`, `default h-11 px-6`, `lg h-12 px-7`. All Outfit 500/600.
+### 4. Therapist console
+- `src/components/therapist/TopBar.tsx`, `Sidebar.tsx`: cream blurred shell, sage active state with left-border indicator, Outfit nav labels sentence-case.
+- All cards under `src/components/therapist/dashboard/**`, `clients/**`, `sessions/**`, `clinical/**`, `tasks/**`, `homework/**`, `settings/**` use the shared Card primitive — no per-section glass/dark styles.
+- Risk severity badges: sage = stable, gold = mixed, rust = high. Replace red/amber/green hex usages.
+- "How It Works" guide card on the console: white surface, gold italic emphasis on the headline.
 
-### `src/components/ui/card.tsx`
-- `bg-card border-[1.5px] border-card-border rounded-[20px] shadow-soft`.
-- Title: `font-display font-light text-2xl tracking-tight`.
-- Description: `font-sans text-muted-foreground`.
+### 5. Auth + onboarding
+- `src/pages/Auth.tsx` split panel: warm-white left brand panel with sage "Theralink" wordmark + gold radial wash; cream right form panel using new Input primitive. No dark gradients.
+- Pre-signup questionnaire (`src/pages/Questionnaire.tsx` + config-driven steps): cream surface, sage progress bar, `.eyebrow` step labels, Cormorant question headings with gold italic emphasis on the key word.
+- Therapist signup wizard (`/therapist-signup`): same treatment, dark-ink pill primary, sage progress.
+- App tour overlays + WelcomeBackModal: white card, sage highlight ring, dark-ink dismiss pill.
 
-### `src/components/ui/input.tsx`, `textarea.tsx`, `select.tsx`
-- `bg-surface-warm border-[1.5px] border-card-border rounded-xl text-foreground placeholder:text-faint-foreground font-sans`.
-- Focus: `focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/20 outline-none`.
+### 6. Settings / Profile / static pages
+- `src/pages/Profile.tsx`, settings sub-sections: every card → Card primitive, section dividers `border-card-border`, toggles use the new Switch styling.
+- Hide the dark-mode toggle in Settings (app is cream-only). Clear any persisted `theme = 'dark'` on next load via a small effect on app boot.
+- Static legal pages (Privacy, Terms, DPA, Contact, GetHelp): apply `.h-display` / `.h-section`, body copy in Outfit, sage links.
 
-### Badge / chip
-- Sage variant: `bg-primary/10 text-primary border border-primary/20 rounded-pill text-xs px-3 py-1 font-sans font-medium`.
-- Rust variant: same with `secondary`.
-- Gold variant for editorial accents.
-
-### Navigation shells
-- Landing nav, app `Sidebar`, `MobileBottomNav`, therapist `TopBar`, `TracksHeader`, `CirclesHeader`:
-  - `bg-background/85 backdrop-blur-xl`, border `border-b border-transparent`, on scroll → `border-card-border` (reuse existing `scrolled` pattern; add `useScrolled()` hook for app shells that lack it).
-  - Active nav item: `text-primary` with 2px sage underline; inactive: `text-muted-foreground hover:text-foreground`.
-  - Labels: Outfit, sentence-case in app, uppercase tracking-wide on landing section labels.
-
-## Typography conventions (utility classes added to `index.css`)
-
-```
-.h-display   → font-display font-light text-5xl md:text-6xl leading-[1.05] tracking-tight
-.h-section   → font-display font-light text-3xl md:text-4xl leading-tight
-.h-italic-gold → font-display italic text-gold (used inside headings for emphasis)
-.eyebrow     → font-sans uppercase text-[11px] tracking-[0.12em] text-primary
-.body-lg     → font-sans font-light text-base md:text-lg text-muted-foreground leading-relaxed
-.body        → font-sans font-normal text-sm md:text-base text-muted-foreground
-```
-
-All headings across pages migrate to `.h-display` / `.h-section`; all eyebrows to `.eyebrow`. Italic emphasis in headings uses `<em class="h-italic-gold">…</em>`.
-
-## Landing page rework
-
-### `.landing-theme` in `src/index.css`
-Delete the previous cream/sage editorial overrides and the dark variant — `.landing-theme` simply re-exports the global tokens (no fork). Landing-only flourish: a soft gold radial wash behind the hero (`bg-[radial-gradient(ellipse_at_top,_rgba(184,151,90,0.08),_transparent_60%)]`).
-
-### `EditorialHero.tsx`
-- Background: `bg-background` + radial gold wash.
-- Tagline: `.eyebrow` ("THE OS FOR MODERN MENTAL HEALTHCARE") + italic gold subline beneath.
-- Audience toggle: pill container `bg-card border-[1.5px] border-card-border rounded-pill p-1`; active `bg-ink text-white rounded-pill`; inactive `text-muted-foreground hover:text-foreground`. Both audiences use the same colours (no green/blue swap — kept consistent).
-- Headline uses `.h-display`; emphasis word wrapped in `.h-italic-gold`.
-- Primary CTA → new pill button (dark→sage on hover).
-
-### `HeroPreviewCards.tsx`
-- Therapist cards: white surfaces, sage dots for steady, gold for mixed, rust for flagged. Eyebrows `.eyebrow`.
-- Client card: white surface, selected emoji tile = `bg-primary/10 ring-1 ring-primary`, sage feeling chips, lock note in muted serif italic. No blue anywhere.
-
-### Editorial sections
-Recolour every editorial section (`WhatItIs`, `HowItWorksClient`, `PrivacySection`, `FeelingsPreview`, `FinalCtaClient`, `ProblemSection`, `HowItWorksDual`, `FeaturesGrid`, `TestimonialsGrid`, `LandingFAQ`, `FinalCtaDark`, `QuoteBand`):
-- Section backgrounds alternate `--background` ↔ `--surface-warm` ↔ `--card`. Drop all dark-ink / black sections — replace `FinalCtaDark` and `PrivacySection` dark backgrounds with cream + sage radial accent.
-- Eyebrows → `.eyebrow`. Display headings → `.h-display` / `.h-section`. Italic emphasis → `.h-italic-gold`.
-- Cards inside sections use the shared Card primitive.
-
-### `Footer.tsx`
-- Background `bg-surface-warm`, top border `border-card-border`.
-- "Theralink" wordmark: Cormorant Garamond 400, "Thera" in `text-foreground`, "link" in `text-primary`.
-- Column labels: `.eyebrow`. Links: `text-muted-foreground hover:text-primary`.
-- Bottom badges: rounded-pill, 1.5px border, `text-muted-foreground`.
-
-## App-shell rework
-
-### Client surfaces (Dashboard, Tools, Tracks, Progress, Profile, Check-ins, Journal, Spiral, AI chat)
-- Page containers: `bg-background`. Section backgrounds alternate cream ↔ warm-white.
-- All cards inherit the new Card primitive automatically.
-- Mood/risk indicators: sage = steady, gold = mixed, rust = flagged. No blue.
-- Charts: stroke `hsl(var(--primary))` (sage); secondary series `hsl(var(--gold))`; alert series `hsl(var(--secondary))`.
-- "Recommended next step" cards keep dark-ink CTA pill (hover sage).
-
-### Therapist console (`/therapist` and children)
-- Same Card/Button cascade.
-- Risk severity: green (sage) = stable, gold = mixed, rust = high. Replaces the previous red/amber/green mix.
-- Sidebar active item: sage left-border + `text-primary`. TopBar uses cream backdrop blur.
-
-### Auth + onboarding
-- `AuthPage` split panel: warm-white left brand panel with sage wordmark + gold radial wash; cream right form panel using new Input primitive.
-- Questionnaire / therapist signup wizard: cream surfaces, progress bar `bg-primary`, step labels `.eyebrow`. Buttons use the dark-ink → sage pill.
-
-### Modals, dialogs, popovers, toasts (Radix wrappers)
-- Overlays: `bg-ink/30 backdrop-blur-sm`.
-- Content panels: white surface, 20px radius, 1.5px `border-card-border`, `shadow-soft`.
-- Toast variants: default = white, success = sage tint, warning/destructive = rust tint. Drop dark surfaces.
-
-## Removals / cleanup
-- Delete the previous dark / Syne / neon-green design tokens.
-- Remove Syne, DM Sans, Crimson Pro, alt-Cormorant font imports and Tailwind references.
-- Remove `bg-black`, `bg-[#0a0c0b]`, `text-white`-as-default classes from app components (white text now reserved for dark-ink buttons only).
-- Hide the dark-mode toggle in Settings; clear stored theme preference on next load.
-- Remove the legacy `safety` / `success` / `warning` HSL aliases that conflict — map usages to `--primary` (sage) for success, `--gold` for caution, `--secondary` (rust) for alert.
+### 7. Cleanup
+- Search-and-replace remaining hard-coded colour literals across the codebase: `bg-black`, `bg-[#0a0c0b]`, `text-white` (only allowed inside dark-ink button/badge contexts), `forest`/`#3dffa0`/`#65a8ff`, neon green/blue tokens. Replace with semantic tokens (`bg-background`, `bg-card`, `text-foreground`, `text-primary`, `text-secondary`).
+- Remove any `font-serif` references that pointed at the old Crimson Pro stack — `font-display` already maps to Cormorant Garamond.
+- Drop any leftover `0.75rem` border-radius literals on cards/buttons in favour of `rounded-[20px]` / `rounded-pill`.
+- Audit `tailwind.config.ts` for stale colour aliases (`safety`, neon green/blue) and remove.
 
 ## Files
 
-**Edited (high-impact, drives the cascade)**
-- `index.html` — swap font imports to Cormorant Garamond + Outfit only.
-- `tailwind.config.ts` — fonts, radius (`pill`, `lg=20px`, `xl=24px`), colour aliases (`gold`, `ink`, `surface-warm`, `card-border`), `shadow-soft`.
-- `src/index.css` — full token rewrite, delete dark `.landing-theme`, add typography utilities (`.h-display`, `.h-section`, `.h-italic-gold`, `.eyebrow`, `.body-lg`, `.body`).
-- `src/components/ui/button.tsx`, `card.tsx`, `input.tsx`, `textarea.tsx`, `select.tsx`, `dialog.tsx`, `sheet.tsx`, `popover.tsx`, `dropdown-menu.tsx`, `tabs.tsx`, `badge.tsx`, `toast.tsx`, `sonner.tsx`, `alert.tsx`.
-- `src/components/Footer.tsx`, `src/components/MobileBottomNav.tsx`, `src/components/TheralinkLogo.tsx` (sage glyph).
-- `src/pages/Landing.tsx` + every component under `src/components/landing/editorial/**` — recolour to cream/sage/gold/rust, reuse new primitives, drop dark sections.
-- Therapist shell: `src/components/therapist/TopBar.tsx`, `Sidebar.tsx`, dashboard cards in `src/components/therapist/dashboard/**`.
-- Auth: `src/pages/Auth.tsx` and `AuthLayout` (if present).
-- Client surfaces: `src/pages/Dashboard.tsx`, `src/pages/TherapeuticTools.tsx`, `src/pages/Profile.tsx`, `src/pages/Progress.tsx`, `src/components/tracks/TracksHeader.tsx`, `src/components/circles/CirclesHeader.tsx`, `src/components/dashboard/**`, AI chat surfaces.
+**Edited (high-impact)**
+- `src/components/ui/`: `select.tsx`, `dialog.tsx`, `sheet.tsx`, `popover.tsx`, `dropdown-menu.tsx`, `tabs.tsx`, `toast.tsx`, `sonner.tsx`, `alert.tsx`, `tooltip.tsx`, `command.tsx`, `accordion.tsx`, `checkbox.tsx`, `radio-group.tsx`, `switch.tsx`, `progress.tsx`, `slider.tsx`, `separator.tsx`, `avatar.tsx`, `skeleton.tsx`.
+- Client pages: `src/pages/Dashboard.tsx`, `Progress.tsx`, `Profile.tsx`, `TherapeuticTools.tsx`, `GetHelp.tsx`, `Contact.tsx`, `PrivacyPolicy.tsx`, `Terms.tsx`, `Dpa.tsx`, `Questionnaire.tsx`, `Auth.tsx`, `TherapistSignup.tsx`.
+- Client components: `src/components/dashboard/**`, `src/components/MobileBottomNav.tsx`, `src/components/tracks/TracksHeader.tsx`, `src/components/circles/CirclesHeader.tsx`, AI chat surfaces, Spiral surfaces, journaling steppers.
+- Therapist components: `src/components/therapist/TopBar.tsx`, `Sidebar.tsx`, `dashboard/**`, `clients/**`, `sessions/**`, `clinical/**`, `tasks/**`, `homework/**`, `settings/**`.
+- `tailwind.config.ts` — prune stale colour aliases.
 
 **Not touched**
 - Backend, RLS, edge functions, i18n keys, routing, auth flows, data fetching.
-- `src/integrations/supabase/**`, `.env`.
+- `src/integrations/supabase/**`, `.env`, `package.json`.
+- Landing page (already converted).
+- Core primitives already done: `Button`, `Card`, `Input`, `Textarea`, `Badge`, `Footer`, `index.css`, `index.html`.
 
 ## Verification
-- Every page loads on `#f7f4ef` cream; no dark or harsh-white surfaces remain.
-- Headings render in Cormorant Garamond (light/300–400); body in Outfit. Italic emphasis inside headings shows in gold (#b8975a).
-- Eyebrows: 11px Outfit uppercase, 0.12em tracking, sage.
-- Primary buttons: dark-ink #1a1714 background, white text, 100px radius; hover transitions to sage. Visible across landing, dashboard, therapist console, modals, auth.
-- Cards: white, 1.5px #e8e4de border, 20px radius, soft shadow.
-- Inputs: warm-white, 1.5px border, sage focus ring.
-- Navigation: fixed, cream + blur, border fades in on scroll on landing and app shells.
-- Mood/risk indicators use sage / gold / rust only — no blue, no neon green, no red.
-- Toggle therapist ↔ client on landing: same warm palette, no accent colour swap; section content still switches.
-- Mobile (393×587): all screens readable, 4.5:1 contrast on body text against cream, no horizontal scroll, bottom nav respects safe-area.
-- Toasts, dialogs, popovers all inherit the cream/white surface system with sage focus ring.
+- Every internal screen loads on `#f7f4ef` cream — no dark or hard-grey surfaces.
+- Headings render in Cormorant Garamond (light, 300–400) across dashboard, therapist console, auth, onboarding, settings, modals.
+- Body text in Outfit; eyebrows in 11px uppercase sage; italic emphasis in gold.
+- Primary buttons everywhere are dark-ink pills that hover sage.
+- Cards everywhere: white, 1.5px `#e8e4de` border, 20px radius, soft shadow.
+- Inputs everywhere: warm-white, sage focus ring.
+- Therapist risk indicators: sage / gold / rust only — no red/amber/green hex literals remain.
+- Toasts, dialogs, popovers, dropdowns, tooltips all inherit cream surface + sage focus ring.
+- Mobile bottom nav and all sticky headers: cream blurred background, sage active indicator.
+- Mobile (393×587): 4.5:1 contrast on body text, no horizontal scroll, bottom nav respects safe-area.
+- Dark-mode toggle is hidden in Settings; any stored `theme=dark` is neutralised on boot.
 
