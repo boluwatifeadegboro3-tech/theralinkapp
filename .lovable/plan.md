@@ -1,63 +1,83 @@
 
 
 ## Goal
-Build a dedicated client-view editorial layout for the landing page (when the audience toggle is set to "I'm a client"). Same cream/sage palette and editorial typography as the therapist page, but fully client-rewritten copy and a client-specific section order. All CTAs go to `/questionnaire`.
+Polish the landing page hero (logo, tagline, audience toggle) and rebuild the footer to match the dark editorial layout in the attachment.
 
-## Scope
+## Changes
 
-### 1. Section order (client view only)
-When `audience === 'client'`, render this stack instead of the therapist editorial sections:
+### 1. Logo wordmark — "Theralink" as one word
+Two places use the dotted "Thera·link" lockup. Replace both with a clean two-tone wordmark: **Thera** in ink + **link** in sage, no dot, no separator, rendered as one continuous word.
+- `src/pages/Landing.tsx` (sticky nav, line 100–102)
+- New footer (see #4)
 
-1. **EditorialHero (client)** — already exists, just refine copy. Eyebrow: "For anyone in or seeking therapy". Headline: *"You don't have to wait until next week"* (with "wait" italicised in sage). Sub: "Theralink is a gentle space to check in, reflect and feel supported between sessions — whether or not you have a therapist right now." Single primary CTA "Get started" → `/questionnaire`. No "Sign in" link. Existing preview cards stay.
-2. **WhatItIs** *(new)* — warm-white band. Eyebrow "What Theralink is". Display H2: *"A quiet companion between sessions."* Three short paragraphs, no grid: (a) what it is, (b) what it isn't (not a crisis service, not a replacement for therapy), (c) reassurance that it works with or without a therapist invite.
-3. **HowItWorksClient** *(new)* — cream band, 3-step horizontal grid (1·2·3). Steps:
-   - **01 · Check in when you need to** — "Two-minute mood and feeling check-ins, whenever something comes up."
-   - **02 · Reflect in your own words** — "A private space to put down what's hard, what's helped, what you noticed."
-   - **03 · Carry it into your next session** — "If you have a therapist on Theralink, what you share gives them gentle context. If not, it's still yours to keep."
-4. **PrivacySection** *(new)* — dark `--ll-ink` band, gold accents (mirrors the therapist `ProblemSection` look so it feels cohesive). Eyebrow "Private by design". Headline: *"What you write stays yours."* Three short reassurance items in a row: "Encrypted and stored in the UK", "You choose what (if anything) to share with a therapist", "Delete anything, anytime — including your whole account".
-5. **FeelingsPreview** *(new)* — warm-white band. Eyebrow "A look inside". Display heading "How a check-in feels". Single centred preview card (reusing the mood-emoji + tag-chip style from `HeroPreviewCards`) with placeholder timestamp + emoji row + tags ("anxious · tired · overwhelmed") + a one-line reflection quote. Static, decorative.
-6. **QuoteBand (client variant)** — reuse existing `QuoteBand` component but pass override copy via i18n: *"Somewhere to put it down — even when no one's there to listen yet."* Attribution: "What clients tell us".
-7. **FinalCtaClient** *(new)* — dark `--ll-ink` band with sage radial glow (same shell as `FinalCtaDark`). Headline: *"You don't have to hold it all on your own."* Sub: "Start your private space — it takes under two minutes." Cream pill button "Get started" → `/questionnaire`. Trust line: "Free for clients · No credit card · UK-based".
-8. **Footer** — keep existing `<Footer />`. Unchanged.
+### 2. Add tagline under the hero logo area
+In `EditorialHero.tsx`, add a small italic serif tagline directly under the eyebrow pill (or replace the eyebrow):
+- Copy: *"The OS for modern mental healthcare"*
+- Style: Cormorant Garamond italic, ~16px, `--ll-ink-light`, sits between the eyebrow and the audience toggle.
+- i18n key: `hero.osTagline`.
 
-### 2. What gets removed from the client view
-- The current `LandingSections` block that renders under the client branch (FeaturesSection, BenefitsSection, etc.) is no longer used for the client toggle. Component file stays; just no longer imported by the client branch in `Landing.tsx`.
-- No `EditorialSocialProofBar` on the client view (the "47 therapists exploring Theralink" copy is therapist-focused). Replaced visually by the warm WhatItIs section directly under the hero.
-- No `ProblemSection` (therapist pain points), no `HowItWorksDual` (therapist/client split — already covered by client-only `HowItWorksClient`), no `FeaturesGrid` (therapist tools), no `TestimonialsGrid` (therapist quotes), no `LandingFAQ` on client view (FAQ is therapist-objection focused; can be added later if needed).
+### 3. Remove the "FOR THERAPISTS & THEIR CLIENTS" eyebrow pill
+Delete the entire eyebrow pill block in `EditorialHero.tsx` (lines 27–41). The new tagline from #2 takes its visual slot, so the hero starts with: tagline → audience toggle → headline.
 
-### 3. Therapist view — unchanged
-The therapist branch keeps everything exactly as it is today (hero → social bar → problem → how-it-works dual → quote → features → testimonials → FAQ → final CTA → footer). No regressions.
+### 4. Bigger, bolder audience toggle
+Replace the current text-link pair (lines 43–73) with a **large segmented pill toggle** — two side-by-side pill buttons in a single rounded container:
+- Container: cream/white background, 1px sage border, full rounded-full, `inline-flex` so it sits left-aligned on desktop and centers nicely on mobile, `mb-8`.
+- Each button: `~h-12`, `px-7`, font-size `15–16px`, `font-medium`, `tracking-tight`.
+- **Active** state: solid sage (`var(--ll-sage)`) background, white text, subtle shadow.
+- **Inactive** state: transparent background, `--ll-ink-muted` text, hover lifts to `--ll-ink`.
+- Smooth 200ms transition between states.
+- Both buttons fully accessible (`aria-pressed`, role="tab"-style semantics).
+- Labels: "I'm a therapist" · "I'm a client" (unchanged copy).
 
-### 4. Files
+### 5. New footer — match attachment exactly
+Rewrite `src/components/Footer.tsx` to a dark editorial layout:
 
-**New**
-- `src/components/landing/editorial/client/WhatItIs.tsx`
-- `src/components/landing/editorial/client/HowItWorksClient.tsx`
-- `src/components/landing/editorial/client/PrivacySection.tsx`
-- `src/components/landing/editorial/client/FeelingsPreview.tsx`
-- `src/components/landing/editorial/client/FinalCtaClient.tsx`
+**Layout (top → bottom)**
+- Background: `var(--ll-ink)` (dark), generous padding (`py-16 px-6 md:px-12`).
+- **Brand block (top-left)**: 
+  - Wordmark "Thera**link**" — Cormorant Garamond, ~32px, "Thera" in cream `#f7f4ef`, "link" in sage `var(--ll-sage)`, no dot.
+  - Tagline below: "Support between sessions" — Outfit, 14px, muted cream (`rgba(247,244,239,0.55)`).
+- **Three-column link grid** (stacks to single column on mobile, 2 cols ≥sm, 3 cols ≥md):
+  - **FOR CLIENTS** — uppercase 12px sage label, then links: *How it works* (`#how-it-works`), *Privacy* (`/privacy-policy`), *Get started* (`/questionnaire`).
+  - **FOR THERAPISTS** — *Therapist page* (`/become-therapist`), *Early access* (`/auth`).
+  - **LEGAL** — *Privacy Policy* (`/privacy-policy`), *Terms of Use* (`/terms`), *GDPR Statement* (`/dpa`).
+  - Link style: 15px Outfit, light cream, hover → sage, generous `space-y-3` between links.
+- **Divider**: thin `rgba(247,244,239,0.1)` line, full width.
+- **Bottom row**:
+  - Centered text: "© 2026 Theralink · Built for therapists and their clients · United Kingdom" — 13px, muted cream.
+  - Two pill badges centered below: "🔒 GDPR" and "🇬🇧 UK" — small rounded pills with 1px translucent border, transparent background, 13px cream text, `gap-3`.
+
+**What's removed from the old footer**: reassurance grid (Lock/Cancel/etc), email mailto, social icons, redundant link rows. Keeps the page clean and matches the screenshot.
+
+### 6. i18n keys (English source, others fall back)
+Add to `src/i18n/locales/en/landing.json`:
+- `hero.osTagline`: "The OS for modern mental healthcare"
+- `hero.toggleTherapist`: "I'm a therapist"
+- `hero.toggleClient`: "I'm a client"
+
+Add to `src/i18n/locales/en/common.json`:
+- `footer.brandTagline`: "Support between sessions"
+- `footer.colClients`, `footer.colTherapists`, `footer.colLegal` and the link labels under each (howItWorks, privacy, getStarted, therapistPage, earlyAccess, privacyPolicy, terms, gdprStatement)
+- `footer.builtFor`: "Built for therapists and their clients · United Kingdom"
+- `footer.badgeGdpr`: "GDPR", `footer.badgeUk`: "UK"
+
+## Files
 
 **Edited**
-- `src/pages/Landing.tsx` — replace the current client branch (`LandingSections`) with the new client-only stack.
-- `src/components/landing/editorial/EditorialHero.tsx` — soften client copy (new headline + sub), drop the "Sign in" link in client mode, single primary "Get started" CTA.
-- `src/components/landing/editorial/QuoteBand.tsx` — accept optional `text` / `attribution` props so the client view can pass a different quote without forking the component.
-- `src/i18n/locales/en/landing.json` — add new client-namespaced keys: `clientHero.{eyebrow, headline, headlineEm, sub, cta}`, `whatItIs.{eyebrow, headline, body1, body2, body3}`, `howItWorksClient.{eyebrow, headline, steps[1..3].{title, body}}`, `privacy.{eyebrow, headline, items[1..3]}`, `feelingsPreview.{eyebrow, headline, time, reflection}`, `quoteBandClient.{text, attr}`, `finalCtaClient.{headline, sub, cta, trustLine}`. Other locales fall back to English.
+- `src/pages/Landing.tsx` — fix nav wordmark to one-word "Theralink".
+- `src/components/landing/editorial/EditorialHero.tsx` — remove eyebrow pill, add OS tagline, replace audience toggle with prominent segmented pill.
+- `src/components/Footer.tsx` — full rewrite to dark three-column editorial footer.
+- `src/i18n/locales/en/landing.json` — new keys.
+- `src/i18n/locales/en/common.json` — new footer keys.
 
 **Not touched**
-- `EmailCaptureForm`, all therapist-view components, Footer, FAQ, routes, backend, RLS.
-
-### 5. Visual style
-- Same `.landing-theme` tokens (cream / sage / rust / ink / gold).
-- Cormorant Garamond for display headings, Outfit for body — already loaded.
-- Tone: warm, gentle, reassuring. No clinical or sales language. Sentence-case body, no exclamation marks.
-- Section rhythm alternates warm-white → cream → dark → warm-white → cream → sage → dark, so the page breathes the same way the therapist view does.
+- All editorial sections (Problem, HowItWorks, Privacy, FeelingsPreview, Quote, FinalCta), `TheralinkLogo` component, routes, backend, other locales (fall back to English).
 
 ## Verification
-- `/` with toggle on **I'm a client**: renders Hero → WhatItIs → HowItWorksClient → Privacy → FeelingsPreview → QuoteBand → FinalCtaClient → Footer in that order.
-- All CTAs (hero + final) navigate to `/questionnaire`.
-- No "Sign in", no "early access", no email form, no therapist-only copy anywhere on the client view.
-- Toggle back to **I'm a therapist** → identical to today, no regressions.
-- Mobile (393×587): each section stacks cleanly, no horizontal scroll, preview card readable.
-- Desktop ≥ md: 3-step grid, dark Privacy band full-bleed, FeelingsPreview centred at max ~520px.
-- Other routes unchanged.
+- Nav and footer both show **Theralink** as one word, "Thera" dark + "link" sage, no dot.
+- Hero shows: italic serif tagline "The OS for modern mental healthcare" → big segmented audience toggle → headline. The old "FOR THERAPISTS & THEIR CLIENTS" pill is gone.
+- Toggle: two ~48px-tall pill buttons, active one is solid sage with white text, inactive is muted. Tapping each instantly switches the hero copy and downstream sections.
+- Footer matches attachment: dark background, Theralink wordmark + "Support between sessions", three labelled columns (FOR CLIENTS / FOR THERAPISTS / LEGAL), divider, centered © line, GDPR + UK pill badges below.
+- Mobile (393×587): toggle stays full-width and tappable, footer columns stack to one column, badges remain centered, no horizontal scroll.
+- Therapist ↔ client toggle still controls section rendering exactly as today.
 
