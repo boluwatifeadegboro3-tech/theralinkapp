@@ -1,83 +1,75 @@
 
 
 ## Goal
-Polish the landing page hero (logo, tagline, audience toggle) and rebuild the footer to match the dark editorial layout in the attachment.
+1. Make the hero preview cards audience-specific (organised/in-control for therapists; safe/quiet/personal for clients).
+2. Remove the social-proof strip in the screenshot (avatars + "25 therapists exploring Theralink" + UK / GDPR / Free during early access).
+3. Strip self-facing analytics (avg mood, avg stress) from the client card.
 
 ## Changes
 
-### 1. Logo wordmark — "Theralink" as one word
-Two places use the dotted "Thera·link" lockup. Replace both with a clean two-tone wordmark: **Thera** in ink + **link** in sage, no dot, no separator, rendered as one continuous word.
-- `src/pages/Landing.tsx` (sticky nav, line 100–102)
-- New footer (see #4)
+### 1. Split `HeroPreviewCards` by audience
+Refactor `src/components/landing/editorial/HeroPreviewCards.tsx` to accept an `audience` prop (`'therapist' | 'client'`) and render two completely different mockups. Both keep the existing `variant` prop (`floating` desktop / `stacked` mobile) and the same shell styling (rounded-[20px], cream/sage palette, soft shadow).
 
-### 2. Add tagline under the hero logo area
-In `EditorialHero.tsx`, add a small italic serif tagline directly under the eyebrow pill (or replace the eyebrow):
-- Copy: *"The OS for modern mental healthcare"*
-- Style: Cormorant Garamond italic, ~16px, `--ll-ink-light`, sits between the eyebrow and the audience toggle.
-- i18n key: `hero.osTagline`.
+**Therapist preview — "organised, in control"**
+- **Card A · Mini client roster** (top)
+  - Eyebrow: `TODAY · 4 SESSIONS`
+  - Three compact rows, each: tinted circle avatar (initials) → name + "Next: 2:00pm" sub-line → small mood dot (sage = steady, gold = mixed, rust = flagged) on the right.
+  - Rows: *Amara O. · 2:00pm · sage*, *James K. · 3:30pm · gold*, *Priya S. · 5:00pm · rust*.
+- **Card B · Session prep alert** (bottom, slightly overlapping/staggered like today)
+  - Eyebrow: `SESSION PREP · AMARA O.`
+  - Big sage number `6` + "check-ins since last session".
+  - One muted line: "Reflections logged · 3 mood entries".
+  - Single rust pill at the bottom: `⚠ High stress flagged Tuesday`.
+  - **Removed:** the "Avg mood 3.8 · Avg stress 7.2" line.
 
-### 3. Remove the "FOR THERAPISTS & THEIR CLIENTS" eyebrow pill
-Delete the entire eyebrow pill block in `EditorialHero.tsx` (lines 27–41). The new tagline from #2 takes its visual slot, so the hero starts with: tagline → audience toggle → headline.
+**Client preview — "safe, personal, quiet"**
+- A single, taller, soft check-in card (no second card stacked).
+  - Background: warm-white with a faint sage radial wash; 1px sage-tinted border; same soft shadow.
+  - Heading (Cormorant Garamond italic, ~18px, ink-light): *"How are you feeling right now?"*
+  - Emoji mood row: 5 large emojis (😔 😕 😐 🙂 😊) in soft tinted tiles, the middle one highlighted as "selected" (solid sage tile, white-ish glow).
+  - Three feeling tag chips beneath: `anxious`, `tired`, `hopeful` — sage-tinted pills.
+  - Footer note in small, muted serif italic: *"Saved privately. Your therapist sees this before your next session."* with a tiny 🔒 glyph.
+  - **No** numbers, percentages, averages, or stats anywhere.
 
-### 4. Bigger, bolder audience toggle
-Replace the current text-link pair (lines 43–73) with a **large segmented pill toggle** — two side-by-side pill buttons in a single rounded container:
-- Container: cream/white background, 1px sage border, full rounded-full, `inline-flex` so it sits left-aligned on desktop and centers nicely on mobile, `mb-8`.
-- Each button: `~h-12`, `px-7`, font-size `15–16px`, `font-medium`, `tracking-tight`.
-- **Active** state: solid sage (`var(--ll-sage)`) background, white text, subtle shadow.
-- **Inactive** state: transparent background, `--ll-ink-muted` text, hover lifts to `--ll-ink`.
-- Smooth 200ms transition between states.
-- Both buttons fully accessible (`aria-pressed`, role="tab"-style semantics).
-- Labels: "I'm a therapist" · "I'm a client" (unchanged copy).
+### 2. Remove the social-proof strip
+Stop rendering `EditorialSocialProofBar` on the landing page entirely (it's only used for the therapist branch today). In `src/pages/Landing.tsx`:
+- Remove the `import { EditorialSocialProofBar } …` line.
+- Remove `{audience === 'therapist' && <EditorialSocialProofBar />}` (line 127).
 
-### 5. New footer — match attachment exactly
-Rewrite `src/components/Footer.tsx` to a dark editorial layout:
+The component file stays on disk (no other imports), but is no longer mounted. This deletes the avatars row, the "25 therapists exploring Theralink" counter, and the UK / GDPR / Free-during-early-access badges — exactly what's circled in the attachment.
 
-**Layout (top → bottom)**
-- Background: `var(--ll-ink)` (dark), generous padding (`py-16 px-6 md:px-12`).
-- **Brand block (top-left)**: 
-  - Wordmark "Thera**link**" — Cormorant Garamond, ~32px, "Thera" in cream `#f7f4ef`, "link" in sage `var(--ll-sage)`, no dot.
-  - Tagline below: "Support between sessions" — Outfit, 14px, muted cream (`rgba(247,244,239,0.55)`).
-- **Three-column link grid** (stacks to single column on mobile, 2 cols ≥sm, 3 cols ≥md):
-  - **FOR CLIENTS** — uppercase 12px sage label, then links: *How it works* (`#how-it-works`), *Privacy* (`/privacy-policy`), *Get started* (`/questionnaire`).
-  - **FOR THERAPISTS** — *Therapist page* (`/become-therapist`), *Early access* (`/auth`).
-  - **LEGAL** — *Privacy Policy* (`/privacy-policy`), *Terms of Use* (`/terms`), *GDPR Statement* (`/dpa`).
-  - Link style: 15px Outfit, light cream, hover → sage, generous `space-y-3` between links.
-- **Divider**: thin `rgba(247,244,239,0.1)` line, full width.
-- **Bottom row**:
-  - Centered text: "© 2026 Theralink · Built for therapists and their clients · United Kingdom" — 13px, muted cream.
-  - Two pill badges centered below: "🔒 GDPR" and "🇬🇧 UK" — small rounded pills with 1px translucent border, transparent background, 13px cream text, `gap-3`.
+### 3. Wire audience through to the hero cards
+- `EditorialHero.tsx` already receives `audience`. Pass it down: `<HeroPreviewCards variant="floating" audience={audience} />` and the same for the mobile `stacked` instance.
+- `HeroPreviewCards` switches its inner JSX based on `audience`. No layout/positioning changes — same floating slot on desktop, same stacked slot on mobile, same fade-in animation.
 
-**What's removed from the old footer**: reassurance grid (Lock/Cancel/etc), email mailto, social icons, redundant link rows. Keeps the page clean and matches the screenshot.
-
-### 6. i18n keys (English source, others fall back)
-Add to `src/i18n/locales/en/landing.json`:
-- `hero.osTagline`: "The OS for modern mental healthcare"
-- `hero.toggleTherapist`: "I'm a therapist"
-- `hero.toggleClient`: "I'm a client"
-
-Add to `src/i18n/locales/en/common.json`:
-- `footer.brandTagline`: "Support between sessions"
-- `footer.colClients`, `footer.colTherapists`, `footer.colLegal` and the link labels under each (howItWorks, privacy, getStarted, therapistPage, earlyAccess, privacyPolicy, terms, gdprStatement)
-- `footer.builtFor`: "Built for therapists and their clients · United Kingdom"
-- `footer.badgeGdpr`: "GDPR", `footer.badgeUk`: "UK"
+### 4. i18n
+Add to `src/i18n/locales/en/landing.json` (other locales fall back to English):
+- `heroCards.therapist.todayEyebrow`: "Today · 4 sessions"
+- `heroCards.therapist.row1Name`, `row1Time`, `row2Name`, `row2Time`, `row3Name`, `row3Time`
+- `heroCards.therapist.prepEyebrow`: "Session prep · Amara O."
+- `heroCards.therapist.checkinsLabel`: "check-ins since last session"
+- `heroCards.therapist.reflectionsLine`: "Reflections logged · 3 mood entries"
+- `heroCards.therapist.flag`: "High stress flagged Tuesday"
+- `heroCards.client.heading`: "How are you feeling right now?"
+- `heroCards.client.tag1`: "anxious", `tag2`: "tired", `tag3`: "hopeful"
+- `heroCards.client.note`: "Saved privately. Your therapist sees this before your next session."
 
 ## Files
 
 **Edited**
-- `src/pages/Landing.tsx` — fix nav wordmark to one-word "Theralink".
-- `src/components/landing/editorial/EditorialHero.tsx` — remove eyebrow pill, add OS tagline, replace audience toggle with prominent segmented pill.
-- `src/components/Footer.tsx` — full rewrite to dark three-column editorial footer.
-- `src/i18n/locales/en/landing.json` — new keys.
-- `src/i18n/locales/en/common.json` — new footer keys.
+- `src/components/landing/editorial/HeroPreviewCards.tsx` — accept `audience` prop, render two distinct mockups, remove avg mood/stress numbers.
+- `src/components/landing/editorial/EditorialHero.tsx` — pass `audience` to both `HeroPreviewCards` instances.
+- `src/pages/Landing.tsx` — remove `EditorialSocialProofBar` import + render.
+- `src/i18n/locales/en/landing.json` — new `heroCards.*` keys.
 
 **Not touched**
-- All editorial sections (Problem, HowItWorks, Privacy, FeelingsPreview, Quote, FinalCta), `TheralinkLogo` component, routes, backend, other locales (fall back to English).
+- `EditorialSocialProofBar.tsx` (kept on disk, just unmounted), Footer, all editorial sections, routes, backend, other locales.
 
 ## Verification
-- Nav and footer both show **Theralink** as one word, "Thera" dark + "link" sage, no dot.
-- Hero shows: italic serif tagline "The OS for modern mental healthcare" → big segmented audience toggle → headline. The old "FOR THERAPISTS & THEIR CLIENTS" pill is gone.
-- Toggle: two ~48px-tall pill buttons, active one is solid sage with white text, inactive is muted. Tapping each instantly switches the hero copy and downstream sections.
-- Footer matches attachment: dark background, Theralink wordmark + "Support between sessions", three labelled columns (FOR CLIENTS / FOR THERAPISTS / LEGAL), divider, centered © line, GDPR + UK pill badges below.
-- Mobile (393×587): toggle stays full-width and tappable, footer columns stack to one column, badges remain centered, no horizontal scroll.
-- Therapist ↔ client toggle still controls section rendering exactly as today.
+- Therapist toggle: hero shows the roster card (3 client rows with mood dots) on top + the session-prep alert card below. No avg mood / avg stress numbers anywhere. Feels like a calm operations view.
+- Client toggle: hero shows one soft check-in card with the question, emoji row (middle one selected), 3 feeling chips, and the private-save note. No numbers, no analytics, no second card.
+- The avatars + "25 therapists exploring Theralink" + UK / GDPR / Free during early access strip is gone on both views.
+- Mobile (393×587): the audience-specific card still appears stacked under the hero copy with no horizontal scroll.
+- Toggling audience instantly swaps the card content without layout shift in the surrounding hero.
+- Therapist editorial sections below the hero (Problem, How it works, Quote, Features, Testimonials, FAQ, Final CTA) still render in order. Client sections (WhatItIs → HowItWorksClient → Privacy → FeelingsPreview → Quote → FinalCtaClient) still render in order. Footer unchanged.
 
