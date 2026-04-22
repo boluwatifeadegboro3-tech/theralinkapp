@@ -10,7 +10,9 @@ export interface TemplateEntry {
 }
 
 import { template as unreadMessageNotification } from './unread-message-notification.tsx'
+import { template as earlyAccessWelcome } from './early-access-welcome.tsx'
 
 export const TEMPLATES: Record<string, TemplateEntry> = {
   'unread-message-notification': unreadMessageNotification,
+  'early-access-welcome': earlyAccessWelcome,
 }

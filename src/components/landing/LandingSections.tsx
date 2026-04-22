@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
 import { cn } from '@/lib/utils';
 import { useFadeInOnScroll } from '@/hooks/useFadeInOnScroll';
+import { EmailCaptureForm } from '@/components/landing/EmailCaptureForm';
 
 // ── Content (kept in lazy chunk to shrink landing critical JS) ──
 
@@ -280,13 +281,11 @@ export default function LandingSections({ audience }: { audience: 'therapist' | 
             <div className="max-w-2xl mx-auto text-center">
               <h2 className="text-2xl md:text-3xl font-semibold text-foreground mb-4 leading-snug">Make therapy more effective between sessions.</h2>
               <p className="text-muted-foreground mb-12 text-lg leading-relaxed">Theralink is built to help therapists extend their impact beyond the therapy room.</p>
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-8">
-                <Button variant="hero" size="xl" className="hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 rounded-xl" asChild>
-                  <Link to="/questionnaire">Start using Theralink</Link>
-                </Button>
-                <Button variant="outline" size="xl" className="rounded-xl border-border/60" asChild>
-                  <Link to="/become-therapist">Explore therapist tools</Link>
-                </Button>
+              <div className="flex flex-col items-center justify-center gap-4 mb-8">
+                <EmailCaptureForm source="landing_final_cta" role="therapist" />
+                <Link to="/become-therapist" className="text-sm text-muted-foreground hover:text-foreground underline-offset-4 hover:underline transition-colors">
+                  Explore therapist tools →
+                </Link>
               </div>
               <p className="text-sm text-muted-foreground/60">For therapists supporting real change.</p>
             </div>

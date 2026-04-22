@@ -88,5 +88,47 @@
     "title": "Why I built Theralink",
     "text": "I built Theralink after seeing how much therapeutic work happens outside the therapy room. My goal is simple: help therapists support clients between sessions without increasing workload.",
     "attribution": "Sam Tife, Founder"
+  },
+  "emailCapture": {
+    "placeholder": "Your email address",
+    "button": "Get early access",
+    "success": "You're on the list — we'll be in touch.",
+    "duplicate": "You're already on the list — thanks!",
+    "error": "Something went wrong. Please try again."
+  },
+  "socialProof": {
+    "counter": "Join {{count}}+ therapists exploring Theralink",
+    "quotesHeading": "What early testers are saying"
+  },
+  "faq": {
+    "heading": "Frequently asked questions",
+    "subheading": "Everything therapists ask before getting started.",
+    "q1": {
+      "question": "Is Theralink GDPR and UK-DPA compliant?",
+      "answer": "Yes. All client data is encrypted at rest (AES-256) and in transit (TLS 1.3), stored in the EU/UK, and we never use therapy content to train AI models. Read our full <privacy>privacy policy</privacy>."
+    },
+    "q2": {
+      "question": "Is Theralink HIPAA-aligned?",
+      "answer": "Theralink is designed to HIPAA-aligned standards (encryption, access controls, audit logging). We don't currently sign Business Associate Agreements, so US covered entities should review their own compliance needs before clinical use."
+    },
+    "q3": {
+      "question": "How do I invite my clients?",
+      "answer": "From your therapist console you send a personal email invite. Your client signs up in under a minute and joins your caseload — completely free for them."
+    },
+    "q4": {
+      "question": "Is it really free for my clients?",
+      "answer": "Yes. Theralink uses a therapist-pays model — your clients never pay a penny. See <pricing>therapist pricing</pricing>."
+    },
+    "q5": {
+      "question": "What happens to client data if I cancel?",
+      "answer": "Your clients keep their personal account and history. You lose access to the therapist dashboard. Data retention follows our DPA — clients can export or delete their data at any time."
+    },
+    "q6": {
+      "question": "Is Theralink a crisis service?",
+      "answer": "No. Theralink supports clients between sessions but is not a replacement for therapy or emergency care. If you or a client is in crisis, please use <help>local emergency resources</help>."
+    }
+  },
+  "footer": {
+    "tagline": "The OS for modern mental healthcare."
   }
 }

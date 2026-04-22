@@ -14,6 +14,10 @@ import { LazySection } from '@/components/LazySection';
 const Footer = lazy(() => import('@/components/Footer').then(m => ({ default: m.Footer })));
 const LanguageSelector = lazy(() => import('@/components/LanguageSelector').then(m => ({ default: m.LanguageSelector })));
 const LandingSections = lazy(() => import('@/components/landing/LandingSections'));
+const LandingFAQ = lazy(() => import('@/components/landing/LandingFAQ').then(m => ({ default: m.LandingFAQ })));
+import { EmailCaptureForm } from '@/components/landing/EmailCaptureForm';
+import { SocialProofStrip } from '@/components/landing/SocialProofStrip';
+import { MobileHeroVisual } from '@/components/landing/MobileHeroVisual';
 
 const REFERRAL_CODE_KEY = 'theralink_referral_code';
 
@@ -161,15 +165,19 @@ export default function Landing() {
               <AudienceToggle audience={audience} onChange={setAudience} />
             </div>
 
-            {/* CTAs */}
+            {/* Mobile-only product visual */}
+            <MobileHeroVisual />
+
+            {/* CTAs — email capture for therapists, signup for clients */}
             {audience === 'therapist' && (
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-8">
-                <Button variant="hero" size="xl" className="hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 rounded-xl" asChild>
-                  <Link to="/questionnaire">Start using Theralink</Link>
-                </Button>
-                <Button variant="outline" size="xl" className="rounded-xl border-border/60" asChild>
-                  <a href="#how-it-works">See how it works</a>
-                </Button>
+              <div className="flex flex-col items-center justify-center gap-4 mb-6">
+                <EmailCaptureForm source="landing_hero" role="therapist" />
+                <a
+                  href="#how-it-works"
+                  className="text-sm text-muted-foreground hover:text-foreground underline-offset-4 hover:underline transition-colors"
+                >
+                  See how it works →
+                </a>
               </div>
             )}
             {audience === 'client' && (
@@ -187,10 +195,22 @@ export default function Landing() {
           </div>
         </section>
 
+        {/* ── SOCIAL PROOF — under hero (therapist audience only) ── */}
+        {audience === 'therapist' && <SocialProofStrip />}
+
         {/* ── BELOW-THE-FOLD: lazy-mounted via IntersectionObserver ── */}
         <LazySection minHeight={1200}>
           <LandingSections audience={audience} />
         </LazySection>
+
+        {/* ── FAQ — therapist audience only, before footer ── */}
+        {audience === 'therapist' && (
+          <LazySection minHeight={400}>
+            <Suspense fallback={<div className="h-96" aria-hidden="true" />}>
+              <LandingFAQ />
+            </Suspense>
+          </LazySection>
+        )}
 
       </main>
 
