@@ -433,3 +433,49 @@
     scroll-behavior: auto !important;
   }
 }
+/* ============================================================
+   LANDING THEME — editorial cream/sage palette, scoped to .landing-theme
+   ============================================================ */
+.landing-theme {
+  --ll-cream: #f7f4ef;
+  --ll-warm-white: #fdfcfa;
+  --ll-ink: #1a1714;
+  --ll-ink-light: #5a5550;
+  --ll-ink-muted: #9a9390;
+  --ll-sage: #4a7c6a;
+  --ll-sage-light: #e8f0ec;
+  --ll-rust: #c4623a;
+  --ll-rust-light: #f5ede8;
+  --ll-gold: #b8975a;
+  --ll-border: #e8e4de;
+
+  background: var(--ll-cream);
+  color: var(--ll-ink);
+  font-family: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+  font-weight: 300;
+}
+.landing-theme .font-display {
+  font-family: 'Cormorant Garamond', ui-serif, Georgia, serif;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+.landing-theme .font-body {
+  font-family: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+}
+.landing-theme em {
+  font-style: italic;
+  color: var(--ll-sage);
+}
+.landing-theme .ll-dark em { color: var(--ll-gold); }
+.landing-theme .ll-sage-band em { color: #fff; font-style: italic; }
+
+@keyframes ll-fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes ll-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.landing-theme .ll-fade-up { opacity: 0; animation: ll-fade-up 0.7s ease forwards; }
+.landing-theme .ll-fade-in { opacity: 0; animation: ll-fade-in 1s ease forwards; }
