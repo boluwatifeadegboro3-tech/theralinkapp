@@ -73,18 +73,29 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
           </div>
 
           {/* Headline */}
-          <h1
-            className="font-display text-[44px] md:text-[60px] lg:text-[68px] leading-[1.05] mb-6 ll-fade-up"
-            style={{
-              color: 'var(--ll-ink)',
-              animationDelay: '0.2s',
-            }}
-          >
-            {t('hero.editorialHeadlineA', "Therapy doesn't")}
-            <br />
-            <em>{t('hero.editorialHeadlineEm', 'stop')}</em>{' '}
-            {t('hero.editorialHeadlineB', 'when the session ends')}
-          </h1>
+          {audience === 'client' ? (
+            <h1
+              className="font-display text-[44px] md:text-[60px] lg:text-[68px] leading-[1.05] mb-6 ll-fade-up"
+              style={{ color: 'var(--ll-ink)', animationDelay: '0.2s' }}
+            >
+              {t('clientHero.headlineA', "You don't have to")}
+              <br />
+              <em style={{ color: 'var(--ll-sage)' }}>
+                {t('clientHero.headlineEm', 'wait')}
+              </em>{' '}
+              {t('clientHero.headlineB', 'until next week')}
+            </h1>
+          ) : (
+            <h1
+              className="font-display text-[44px] md:text-[60px] lg:text-[68px] leading-[1.05] mb-6 ll-fade-up"
+              style={{ color: 'var(--ll-ink)', animationDelay: '0.2s' }}
+            >
+              {t('hero.editorialHeadlineA', "Therapy doesn't")}
+              <br />
+              <em>{t('hero.editorialHeadlineEm', 'stop')}</em>{' '}
+              {t('hero.editorialHeadlineB', 'when the session ends')}
+            </h1>
+          )}
 
           {/* Sub */}
           <p
@@ -93,8 +104,8 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
           >
             {audience === 'client'
               ? t(
-                  'hero.editorialSubClient',
-                  'Stay supported between sessions — log how you feel, reflect, and walk into every appointment ready to go deeper.',
+                  'clientHero.sub',
+                  'Theralink is a gentle space to check in, reflect and feel supported between sessions — whether or not you have a therapist right now.',
                 )
               : t(
                   'hero.editorialSub',
@@ -134,7 +145,7 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
                 style={{ background: 'var(--ll-ink)', color: '#fff' }}
               >
                 <Link to="/questionnaire">
-                  {t('hero.editorialClientCta', 'Get started with Theralink →')}
+                  {t('clientHero.cta', 'Get started →')}
                 </Link>
               </Button>
             )}

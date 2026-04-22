@@ -12,9 +12,14 @@ import { QuoteBand } from '@/components/landing/editorial/QuoteBand';
 import { FeaturesGrid } from '@/components/landing/editorial/FeaturesGrid';
 import { TestimonialsGrid } from '@/components/landing/editorial/TestimonialsGrid';
 import { FinalCtaDark } from '@/components/landing/editorial/FinalCtaDark';
+import { WhatItIs } from '@/components/landing/editorial/client/WhatItIs';
+import { HowItWorksClient } from '@/components/landing/editorial/client/HowItWorksClient';
+import { PrivacySection } from '@/components/landing/editorial/client/PrivacySection';
+import { FeelingsPreview } from '@/components/landing/editorial/client/FeelingsPreview';
+import { FinalCtaClient } from '@/components/landing/editorial/client/FinalCtaClient';
+import { useTranslation } from 'react-i18next';
 
 const Footer = lazy(() => import('@/components/Footer').then(m => ({ default: m.Footer })));
-const LandingSections = lazy(() => import('@/components/landing/LandingSections'));
 const LandingFAQ = lazy(() => import('@/components/landing/LandingFAQ').then(m => ({ default: m.LandingFAQ })));
 
 const REFERRAL_CODE_KEY = 'theralink_referral_code';
@@ -120,9 +125,7 @@ export default function Landing() {
             <FinalCtaDark />
           </>
         ) : (
-          <LazySection minHeight={1200}>
-            <LandingSections audience={audience} />
-          </LazySection>
+          <ClientView />
         )}
       </main>
 
