@@ -1,7 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
-import { EmailCaptureForm } from '@/components/landing/EmailCaptureForm';
 import { HeroPreviewCards } from './HeroPreviewCards';
 import { cn } from '@/lib/utils';
 
