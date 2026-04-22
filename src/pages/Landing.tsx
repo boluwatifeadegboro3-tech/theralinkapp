@@ -98,7 +98,7 @@ export default function Landing() {
         }}
       >
         <Link to="/" className="font-display text-[22px] font-semibold tracking-tight" style={{ color: 'var(--ll-ink)' }}>
-          Thera<span style={{ color: 'var(--ll-sage)' }}>·</span>link
+          Thera<span style={{ color: 'var(--ll-sage)' }}>link</span>
         </Link>
         <div className="hidden md:flex items-center gap-9">
           <a href="#how-it-works" className="text-[14px] transition-colors hover:opacity-100" style={{ color: 'var(--ll-ink-light)' }}>

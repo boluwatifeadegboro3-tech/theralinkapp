@@ -87,6 +87,23 @@
     "title": "Important Notice",
     "text": "THERALINK is not a replacement for professional mental health treatment. If you're in crisis, please seek immediate help."
   },
+  "footer": {
+    "brandTagline": "Support between sessions",
+    "colClients": "For Clients",
+    "colTherapists": "For Therapists",
+    "colLegal": "Legal",
+    "linkHowItWorks": "How it works",
+    "linkPrivacy": "Privacy",
+    "linkGetStarted": "Get started",
+    "linkTherapistPage": "Therapist page",
+    "linkEarlyAccess": "Early access",
+    "linkPrivacyPolicy": "Privacy Policy",
+    "linkTerms": "Terms of Use",
+    "linkGdpr": "GDPR Statement",
+    "builtFor": "Built for therapists and their clients · United Kingdom",
+    "badgeGdpr": "GDPR",
+    "badgeUk": "UK"
+  },
   "questionnaire": {
     "somethingElse": "Something else...",
     "tellUsMore": "Tell us more...",

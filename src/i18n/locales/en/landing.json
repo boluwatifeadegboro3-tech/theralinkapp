@@ -1,6 +1,9 @@
 {
   "hero": {
     "tagline": "THERALINK",
+    "osTagline": "The OS for modern mental healthcare",
+    "toggleTherapist": "I'm a therapist",
+    "toggleClient": "I'm a client",
     "headline": "The operating system for modern mental healthcare",
     "subheadline": "Reduce admin, manage your caseload, support clients between sessions, and grow your practice — all in one platform.",
     "cta": "Start using Theralink",
