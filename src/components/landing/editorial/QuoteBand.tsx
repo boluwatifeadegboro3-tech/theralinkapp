@@ -1,6 +1,11 @@
 import { useTranslation } from 'react-i18next';
 
-export function QuoteBand() {
+interface Props {
+  text?: string;
+  attribution?: string;
+}
+
+export function QuoteBand({ text, attribution }: Props) {
   const { t } = useTranslation('landing');
   return (
     <section
@@ -11,13 +16,14 @@ export function QuoteBand() {
         className="font-display italic text-[28px] md:text-[44px] leading-[1.3] max-w-[820px] mx-auto mb-5"
         style={{ color: '#fff', fontWeight: 300 }}
       >
-        {t(
-          'quoteBand.text',
-          '"Better support for the client between sessions. Less mental load for the therapist."',
-        )}
+        {text ??
+          t(
+            'quoteBand.text',
+            '"Better support for the client between sessions. Less mental load for the therapist."',
+          )}
       </p>
       <div className="text-[13px]" style={{ color: 'rgba(255,255,255,0.6)' }}>
-        {t('quoteBand.attr', 'The Theralink promise')}
+        {attribution ?? t('quoteBand.attr', 'The Theralink promise')}
       </div>
     </section>
   );
