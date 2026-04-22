@@ -81,13 +81,14 @@ export const MobileBottomNav = forwardRef<HTMLElement>(function MobileBottomNav(
 
   return (
     <nav 
-      className={`fixed bottom-0 left-0 right-0 z-50 bg-card/95 backdrop-blur-sm border-t border-border transition-transform duration-300 ${
+      className={`fixed bottom-0 left-0 right-0 z-50 bg-background/85 backdrop-blur-xl border-t border-card-border transition-transform duration-300 ${
         isVisible ? 'translate-y-0' : 'translate-y-full'
       }`}
+      style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
       aria-label={t('aria.mainNavigation')}
       role="navigation"
     >
-      <div className="flex items-center justify-around py-3" role="menubar">
+      <div className="flex items-center justify-around py-2.5" role="menubar">
         {navItems.map(({ to, icon: Icon, labelKey, navId }) => (
           <NavLink
             key={to}
@@ -96,7 +97,7 @@ export const MobileBottomNav = forwardRef<HTMLElement>(function MobileBottomNav(
             aria-label={`Navigate to ${t(labelKey)}`}
             role="menuitem"
             className={({ isActive }) =>
-              `flex flex-col items-center gap-1 min-w-[64px] min-h-[48px] px-3 py-2 rounded-lg transition-all active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
+              `relative flex flex-col items-center gap-0.5 min-w-[64px] min-h-[48px] px-3 py-1.5 transition-all active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:ring-offset-2 rounded-lg ${
                 isActive
                   ? 'text-primary'
                   : 'text-muted-foreground hover:text-foreground'
@@ -105,10 +106,11 @@ export const MobileBottomNav = forwardRef<HTMLElement>(function MobileBottomNav(
           >
             {({ isActive }) => (
               <>
-                <div className={`p-2 rounded-full transition-colors ${isActive ? 'bg-primary/10' : ''}`} aria-hidden="true">
-                  <Icon className="h-5 w-5" aria-hidden="true" />
-                </div>
-                <span className="text-[11px] font-medium">{t(labelKey)}</span>
+                <Icon className="h-5 w-5" aria-hidden="true" strokeWidth={isActive ? 2 : 1.6} />
+                <span className="text-[10px] font-sans font-medium tracking-wide">{t(labelKey)}</span>
+                {isActive && (
+                  <span className="absolute -top-0.5 left-1/2 -translate-x-1/2 h-0.5 w-8 rounded-full bg-primary" aria-hidden="true" />
+                )}
               </>
             )}
           </NavLink>
