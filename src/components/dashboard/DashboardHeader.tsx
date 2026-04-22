@@ -123,6 +123,19 @@ export function DashboardHeader({ userRole, hasOrganization, onSignOut }: Dashbo
           )}
 
           <MessageNotificationBell />
+
+          {/* Admin quick-access pill — admins only */}
+          {userRole === 'admin' && (
+            <Link
+              to="/admin"
+              aria-label="Admin console"
+              className="ml-1 inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-foreground text-background text-xs font-medium font-sans hover:bg-foreground/90 transition-colors"
+            >
+              <Shield className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Admin</span>
+            </Link>
+          )}
+
           <Link to="/profile" aria-label={t('aria.settings')} className="hidden md:flex">
             <button className="flex items-center justify-center h-8 w-8 rounded-md hover:bg-accent text-muted-foreground hover:text-foreground transition-colors">
               <Settings className="h-4 w-4" />

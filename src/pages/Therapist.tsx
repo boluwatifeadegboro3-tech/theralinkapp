@@ -24,7 +24,7 @@ import {
   ClientDetailSheet,
 } from '@/components/therapist';
 import { PracticeInsightsGrid } from '@/components/therapist/PracticeInsightsGrid';
-import { TherapistDashboardView } from '@/components/therapist/dashboard';
+import { HomeView } from '@/components/therapist/dashboard';
 import { TherapistSettingsView } from '@/components/therapist/TherapistSettingsView';
 import type { Client, Assignment, Track, Skill } from '@/components/therapist';
 import type { TherapistView } from '@/components/therapist/TherapistSidebar';
@@ -497,7 +497,7 @@ export default function Therapist() {
     switch (activeView) {
       case 'dashboard':
         return (
-          <TherapistDashboardView
+          <HomeView
             activeClients={activeClients}
             assignments={assignments}
             sessionsThisWeek={sessionsThisWeek}
