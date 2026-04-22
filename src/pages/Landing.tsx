@@ -26,6 +26,26 @@ const REFERRAL_CODE_KEY = 'theralink_referral_code';
 
 type Audience = 'therapist' | 'client';
 
+function ClientView() {
+  const { t } = useTranslation('landing');
+  return (
+    <>
+      <WhatItIs />
+      <HowItWorksClient />
+      <PrivacySection />
+      <FeelingsPreview />
+      <QuoteBand
+        text={t(
+          'quoteBandClient.text',
+          '“Somewhere to put it down — even when no one’s there to listen yet.”',
+        )}
+        attribution={t('quoteBandClient.attr', 'What clients tell us')}
+      />
+      <FinalCtaClient />
+    </>
+  );
+}
+
 export default function Landing() {
   usePageMeta(PAGE_META.landing);
   const { user, loading } = useAuth();
