@@ -14,6 +14,10 @@ import { LazySection } from '@/components/LazySection';
 const Footer = lazy(() => import('@/components/Footer').then(m => ({ default: m.Footer })));
 const LanguageSelector = lazy(() => import('@/components/LanguageSelector').then(m => ({ default: m.LanguageSelector })));
 const LandingSections = lazy(() => import('@/components/landing/LandingSections'));
+const LandingFAQ = lazy(() => import('@/components/landing/LandingFAQ').then(m => ({ default: m.LandingFAQ })));
+import { EmailCaptureForm } from '@/components/landing/EmailCaptureForm';
+import { SocialProofStrip } from '@/components/landing/SocialProofStrip';
+import { MobileHeroVisual } from '@/components/landing/MobileHeroVisual';
 
 const REFERRAL_CODE_KEY = 'theralink_referral_code';
 
