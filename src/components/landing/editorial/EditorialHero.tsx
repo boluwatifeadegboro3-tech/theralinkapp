@@ -104,16 +104,29 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
 
           {/* CTA */}
           <div
-            className="ll-fade-up mb-3.5"
+            className="ll-fade-up mb-3.5 flex flex-col items-start gap-3"
             style={{ animationDelay: '0.45s' }}
             id="hero-cta"
           >
             {audience === 'therapist' ? (
-              <EmailCaptureForm
-                source="landing_hero"
-                role="therapist"
-                variant="editorial"
-              />
+              <>
+                <Button
+                  asChild
+                  className="h-12 rounded-full px-7 text-[14px] font-medium hover:-translate-y-0.5 transition-all"
+                  style={{ background: 'var(--ll-ink)', color: '#fff' }}
+                >
+                  <Link to="/auth">
+                    {t('hero.editorialCtaPrimary', 'Start using Theralink →')}
+                  </Link>
+                </Button>
+                <Link
+                  to="/auth?mode=signin"
+                  className="text-[13px] underline-offset-4 hover:underline"
+                  style={{ color: 'var(--ll-ink-muted)' }}
+                >
+                  {t('hero.editorialCtaSignIn', 'Already have an account? Sign in')}
+                </Link>
+              </>
             ) : (
               <Button
                 asChild
