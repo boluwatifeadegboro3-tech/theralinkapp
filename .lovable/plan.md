@@ -1,95 +1,87 @@
 
 
 ## Goal
-Close the 5 landing-page conversion gaps: lead capture, social proof, mobile visual, FAQ, and footer credibility. All additive, no rework of existing hero/sections.
+Replace the current landing page visuals with the editorial cream-and-sage design from the prototype: serif Cormorant Garamond display headings, Outfit body, warm cream background, sage/rust accents, dark "problem" section, quote band, and editorial product preview cards. **All existing logic — email capture, FAQ data, footer routes, audience toggle, i18n, signup flow — is reused unchanged.**
 
-## Findings
-- "Get early access" CTAs currently route to `/auth` — no email captured before signup intent is lost.
-- No `early_access_signups` table exists; profiles only get rows post-auth.
-- Footer (`src/components/Footer.tsx`) already has Privacy, Terms, Contact, DPA, Safeguarding, Acceptable Use links — the user's "footer is bare" critique is partially out of date. Real gaps: no email contact line, no LinkedIn/X social link, no logo+tagline anchor.
-- Mobile hero (< md) hides the floating UI cards — confirmed in code.
-- No FAQ component exists on the landing page.
-- Existing i18n: 15 languages, 100% key parity required.
+## What this is
+A skinning + restructuring of the landing page only (`/`). No backend, schema, or auth changes. No other route is touched.
 
 ## Scope
 
-### 1. Email capture — primary fix
-**New table** `early_access_signups`:
-- `id uuid pk`, `email citext unique not null`, `role text check in ('therapist','client','other')`, `source text` (e.g. `landing_hero`, `landing_final_cta`), `locale text`, `user_agent text`, `created_at timestamptz default now()`, `notified boolean default false`.
-- RLS: enable; policy `INSERT` allowed for `anon` + `authenticated` (public lead form); no `SELECT` for non-admins; admins (`has_role(auth.uid(),'admin')`) can `SELECT` all.
-- Email validated client-side with zod (trim, lowercase, max 255, valid format).
+### 1. Design tokens (landing-scoped, not global)
+Add a `landing-theme` CSS class scoped to the landing page only, defining the prototype's palette as CSS vars:
+- `--ll-cream #f7f4ef`, `--ll-warm-white #fdfcfa`, `--ll-ink #1a1714`, `--ll-ink-light #5a5550`, `--ll-ink-muted #9a9390`, `--ll-sage #4a7c6a`, `--ll-sage-light #e8f0ec`, `--ll-rust #c4623a`, `--ll-rust-light #f5ede8`, `--ll-gold #b8975a`, `--ll-border #e8e4de`.
+- Two utility font classes: `.font-display` (Cormorant Garamond) and `.font-body` (Outfit).
+- Fonts loaded via existing `index.html` async-font pattern (add Cormorant Garamond + Outfit alongside DM Sans/Crimson Pro). Falls back to system serif/sans before load — does not block LCP.
+- Lives in `src/index.css` under a new `@layer components` block, gated by the `.landing-theme` parent selector so the rest of the app is untouched.
 
-**New component** `src/components/landing/EmailCaptureForm.tsx`:
-- Inline horizontal form: `[email input] [Get early access →]`.
-- Replaces the current `Get early access` button in **two places**: hero CTA row and final CTA section.
-- On submit: insert row, show success state ("You're on the list — we'll be in touch."), fire welcome email via existing `send-transactional-email` queue (template `early_access_welcome`, scaffolded under Lovable Emails).
-- Errors: duplicate email → friendly "You're already on the list."; network → retry inline.
-- Honeypot field + 800ms min-time-to-submit to deter bots.
+### 2. New page shell — `src/pages/Landing.tsx` rewrite
+Keep the file's data hooks (`useAuth`, redirect to `/dashboard`, referral param capture, analytics, `usePageMeta`) and audience toggle state. Replace the JSX with the editorial layout. Sections, top→bottom:
 
-**Welcome email** — scaffold a transactional template `early_access_welcome` (subject: "You're on the Theralink early-access list 🌿"; body: short thanks, what to expect, link to `/become-therapist` for therapists). Sent only if Lovable email domain is `active` or `awaiting_dns` — otherwise the row is still saved and email queued.
+1. **Sticky nav** — left: serif "Thera·link" wordmark (sage dot). Right (desktop only): "How it works · Features · FAQ · Sign in", plus a pill "Get early access" CTA that scrolls to the hero email form. Mobile: logo + Sign in only (no hamburger — matches prototype).
+2. **Hero** (cream bg, soft radial sage/rust glows):
+   - Eyebrow pill "For therapists & their clients" (sage-light bg, sage dot).
+   - Display headline: *"Therapy doesn't stop when the session ends"* — with the word "stop" italicised in sage (via existing `<em>`).
+   - Subheading paragraph (single sentence, mirrors prototype copy).
+   - **Existing `<EmailCaptureForm source="landing_hero" />`** — restyled via a new `variant="editorial"` prop (rounded-full input + dark pill button). All submission logic unchanged.
+   - Trust line: "Free to start · No credit card · UK-based platform".
+   - Right side (md+ only, absolute-positioned): two stacked floating preview cards — "Client check-in · Today 9:14pm" with mood emoji row + tag chips, and "Session prep · Amara Osei" digest card with sage/cream gradient, "6 check-ins since last session", avg mood/stress, and "⚠ High stress flagged" line. Static JSX, no real data.
+   - Mobile-only product preview block (replaces the existing `MobileHeroVisual`): the same two preview cards, stacked, full width.
+   - Audience toggle preserved but moved to a small text-link pair above the hero email ("I'm a therapist · I'm a client") so it doesn't fight the editorial feel. Selecting "client" swaps subheading copy and the hero CTA target to `/questionnaire` (existing logic).
+3. **Social proof bar** — full-width warm-white strip directly under hero: stacked initials avatars (sage, rust, gold, ink), "{N} therapists on the early access list" (uses existing `EARLY_ACCESS_DISPLAY_COUNT`), divider, "🇬🇧 Built for UK private practice", divider, "🔒 GDPR compliant · Encrypted data", divider, "✦ Free during early access". Replaces the current `<SocialProofStrip />` block on the landing page (component file kept for now in case of reuse; not deleted).
+4. **Problem — dark section** (`--ll-ink` bg, gold accents):
+   - Eyebrow "The gap no one talks about", display H2 "A lot happens between Tuesday and next week".
+   - 2×2 grid of 4 problem items (numbered 01–04) using prototype copy: between-session silence / first 10 minutes / progress lost / admin takes over.
+5. **How it works — therapist + client side-by-side**:
+   - Two cream cards on warm-white bg. Sage badge "◎ For therapists" with display heading "Walk into every session already knowing", paragraph, then a check-list of 5 items (existing therapist benefit copy, lightly edited to match prototype). Rust badge "◇ For clients" mirror with 5 client items.
+   - Replaces the current `HowItWorksSection`/`BenefitsSection` for the therapist branch. The client-only branch keeps its existing sub-sections under the toggle (no rewrite needed there).
+6. **Quote band** — full-width sage section, large italic serif: *"Better support for the client between sessions. Less mental load for the therapist."* — attribution "The Theralink promise".
+7. **Features grid** — cream bg, "Everything in one place" / "The tools therapists actually need", 3×2 grid of 6 feature cards: Session Digest, Mood & Stress Tracking, Session Notes, Alerts, Private & Secure, Progress Records (sage-light icon tile + title + 1–2 sentence body). Static — no new data wiring.
+8. **Testimonials** — warm-white bg, "Early feedback / What therapists are saying", 3-card grid using **existing `therapistQuotes` from `src/config/landing.ts`** (still labelled "Early tester" so we don't fabricate). Gold star row, italic body, initials chip + name + role.
+9. **FAQ** — keep `<LandingFAQ />` component as-is for data, but wrap it in a new `landing-theme` styled section so the borders/typography match the prototype's stripped-down divider style. No new questions; existing 6 stay.
+10. **Final CTA — dark band** (`--ll-ink` bg with sage radial glow): display H2 "Ready to strengthen therapy between sessions?" + subline + **same `<EmailCaptureForm source="landing_final_cta" />`** in a dark `variant="editorial-dark"` (translucent input on dark bg, cream button). Trust line beneath.
+11. **Footer** — keep existing `<Footer />` component (already has tagline, contact line, social icons, all legal links). No changes needed.
 
-### 2. Social proof strip
-**New component** `src/components/landing/SocialProofStrip.tsx`, mounted directly under the hero:
-- One-line counter: **"Join {N}+ therapists exploring Theralink"** — N pulled at build time from a single env-tunable constant in `src/config/landing.ts` (`EARLY_ACCESS_DISPLAY_COUNT`, default `25`). Avoids exposing a live count to anonymous visitors (privacy + sandbagging risk).
-- Three short therapist quotes in a horizontal scroller (md+) / stacked (mobile). Quotes stored in `src/config/landing.ts` as a typed array `therapistQuotes: { quote, author, credential, locale }[]`. Two seed quotes provided as **placeholders explicitly labelled "Early tester"** — clearly marked so we don't fabricate testimonials. Real quotes drop in via the same array as they arrive.
-- No avatars unless a real photo exists — initials chip + credential line (e.g. "Integrative therapist · UK").
+### 3. EmailCaptureForm — additive variant
+Add an optional `variant?: 'default' | 'editorial' | 'editorial-dark'` prop to `EmailCaptureForm.tsx`. Only the wrapper/input/button class names change per variant; **submission, validation, honeypot, success state, edge function call all unchanged**. Default variant stays identical for any other consumer.
 
-### 3. Mobile hero visual
-**New component** `src/components/landing/MobileHeroVisual.tsx`:
-- A single, lightweight mock of the client check-in card (mood emoji row + "Today's reflection" line + small mood sparkline) rendered as static SVG/JSX — no real data.
-- Shown only `< md` (the desktop floating cards already cover larger screens).
-- Sits below the hero copy, above the CTA. Max height 280px, no animation beyond a 400ms fade-in to keep LCP unaffected.
-
-### 4. FAQ section
-**New component** `src/components/landing/LandingFAQ.tsx` using the existing shadcn `Accordion`:
-- 6 questions, each answer ≤ 60 words:
-  1. Is Theralink GDPR/UK-DPA compliant? (yes — link to `/privacy-policy`, AES-256, TLS 1.3, no AI training on therapy data)
-  2. Is it HIPAA-aligned? (designed to HIPAA-aligned standards; not a covered-entity BAA — clarify honestly)
-  3. How do I invite clients? (email invite from the therapist console, client signs up free)
-  4. Is it really free for clients? (yes — therapist-pays model, link to `/become-therapist#pricing`)
-  5. What happens to client data if I cancel? (clients keep their account; therapist loses dashboard access; data retention follows DPA)
-  6. Is Theralink a crisis service? (no — clear safeguarding stance, link to `/get-help`)
-- Mounted between the existing solution/benefits section and the final CTA.
-- All copy added to `src/i18n/locales/en/landing.json` under `faq.{q1..q6}.{question, answer}`. Other 14 locales fall back to English (existing project pattern); follow-up translation pass out of scope.
-
-### 5. Footer credibility additions
-Edit `src/components/Footer.tsx`:
-- Add a single contact line under reassurances: **"info@theralinkapp.me"** (mailto link, existing contact constant).
-- Add two social icons (LinkedIn, X) to the right of the contact line — `lucide-react` icons, `aria-label`s, `rel="noopener noreferrer"`. URLs in `src/config/landing.ts` (`socialLinks`); empty string hides the icon (so we don't ship dead links if a profile doesn't exist yet).
-- Anchor logo + one-line tagline ("The OS for modern mental healthcare") above the existing reassurances grid for stronger brand recall.
-- No layout/copy changes to the existing link rows — they already cover Privacy, Terms, Contact, DPA, Safeguarding, Acceptable Use.
-
-### Out of scope
-- No redesign of hero, problem, solution, benefits, founder, or trust sections.
-- No new tracking/analytics events (existing analytics already covers landing CTAs).
-- No translation of new strings into the 14 non-English locales (English fallback per project convention).
-- No live "real signup count" on the page — fixed display constant only.
-- No A/B testing infrastructure.
-
-## Files to change
+### 4. Files
 
 **New**
-- `supabase/migrations/<ts>_early_access_signups.sql` — table + RLS + admin select policy + citext extension if absent
-- `src/config/landing.ts` — `EARLY_ACCESS_DISPLAY_COUNT`, `therapistQuotes`, `socialLinks`, `faqItems`
-- `src/components/landing/EmailCaptureForm.tsx`
-- `src/components/landing/SocialProofStrip.tsx`
-- `src/components/landing/MobileHeroVisual.tsx`
-- `src/components/landing/LandingFAQ.tsx`
-- Transactional email template `early_access_welcome` (scaffolded via the standard tool, brand-styled, white body bg)
+- `src/components/landing/editorial/EditorialHero.tsx`
+- `src/components/landing/editorial/HeroPreviewCards.tsx` (desktop floating + mobile stacked variants)
+- `src/components/landing/editorial/EditorialSocialProofBar.tsx`
+- `src/components/landing/editorial/ProblemSection.tsx` (dark, 4-item grid)
+- `src/components/landing/editorial/HowItWorksDual.tsx` (therapist + client side cards)
+- `src/components/landing/editorial/QuoteBand.tsx`
+- `src/components/landing/editorial/FeaturesGrid.tsx`
+- `src/components/landing/editorial/TestimonialsGrid.tsx`
+- `src/components/landing/editorial/FinalCtaDark.tsx`
 
 **Edited**
-- `src/pages/Index.tsx` (or current landing entry) — swap two CTA buttons for `EmailCaptureForm`, mount `SocialProofStrip` under hero, `MobileHeroVisual` in mobile hero slot, `LandingFAQ` before final CTA
-- `src/components/Footer.tsx` — logo+tagline anchor, contact line, social icons
-- `src/i18n/locales/en/landing.json` — new keys: `emailCapture.{placeholder, button, success, duplicate, error}`, `socialProof.{counter, quotesHeading}`, `faq.heading`, `faq.q1..q6.{question, answer}`, `footer.tagline`
-- `src/i18n/locales/en/common.json` (only if shared keys land there)
+- `src/pages/Landing.tsx` — full JSX rewrite around existing hooks; wraps everything in `<div className="landing-theme">`.
+- `src/components/landing/EmailCaptureForm.tsx` — add `variant` prop.
+- `src/index.css` — add `.landing-theme` token block, `.font-display` / `.font-body` utilities, dark-section helpers, fade-up reveal classes (reuses existing `useFadeInOnScroll` hook for scroll reveals).
+- `index.html` — add async preload for Cormorant Garamond + Outfit (matches existing async font pattern).
+- `src/i18n/locales/en/landing.json` — add new keys: `nav.{howItWorks, features, faq, signIn, getEarlyAccess}`, `hero.{eyebrow, headline, headlineEm, sub, trustLine}`, `socialBar.{counter, uk, gdpr, freeAccess}`, `problem.{eyebrow, headlineA, headlineB, items[1..4].{title, desc}}`, `how.{eyebrow, headline, therapist.{badge, title, body, items[1..5]}, client.{...}}`, `quoteBand.{text, attr}`, `features.{eyebrow, headline, items[1..6].{title, body}}`, `testimonials.{eyebrow, headline}`, `faq.{eyebrow}` (heading exists), `finalCta.{headline, headlineEm, sub, trustLine}`. Other 14 locales fall back to English (existing project pattern).
+
+**Deleted / deprecated**
+- None. Old components (`LandingSections.tsx`, `SocialProofStrip.tsx`, `MobileHeroVisual.tsx`) are left in place and simply no longer imported by the new `Landing.tsx`. Removable in a follow-up once the redesign is confirmed.
+
+### 5. Out of scope (explicitly)
+- No changes to `/become-therapist`, `/auth`, `/questionnaire`, `/dashboard`, or any other route.
+- No backend, schema, RLS, RPC, or edge-function changes.
+- No new translations for the 14 non-English locales (English fallback per project convention).
+- No real testimonial fabrication — testimonials grid uses the existing config-backed quotes (kept as `Early tester` labels).
+- No global font swap — the new serif/sans only applies inside `.landing-theme`. The rest of the app keeps DM Sans / Crimson Pro.
+- No removal of the audience toggle — it stays, just visually demoted to a quiet text-link pair.
+- No new analytics events (existing `page_view` retained).
 
 ## Verification
-- Submit valid email → row appears in `early_access_signups`; success state shows; welcome email enqueued (visible in `email_send_log` once Lovable Emails is configured; otherwise gracefully skipped).
-- Submit duplicate → friendly "already on the list" message, no second insert (unique constraint).
-- Submit obviously bad email → zod rejects client-side, no network call.
-- Honeypot field filled by bot → silent success, no insert.
-- Mobile (< md): hero visual renders, FAQ accordion opens/closes, no horizontal scroll, LCP unchanged ±5%.
-- Desktop ≥ md: existing floating cards untouched, new social proof strip renders, footer shows logo + tagline + contact + social icons.
-- RLS: anon user can `INSERT` only; cannot `SELECT` from `early_access_signups`. Admin can `SELECT` all.
-- All 5 audited gaps now closeable in a re-audit pass.
+- Mobile (393×587): hero stacks, preview cards visible inline, no horizontal scroll, FAQ accordion still works, email submit succeeds, footer unchanged.
+- Desktop ≥ md: floating preview cards appear on the hero right, dark problem/CTA bands render full-bleed, sage quote band spans full width.
+- Email submit (hero + final CTA) inserts into `early_access_signups` and shows success state — same code path as today.
+- Switching audience toggle → client: subheading updates, hero CTA button changes to "Get started with Theralink" linking to `/questionnaire`. Therapist sections collapse, existing client sub-sections render under the editorial shell.
+- LCP: no regression — fonts async-loaded, hero image still `fetchPriority=high`.
+- App routes other than `/` are visually unchanged.
 
