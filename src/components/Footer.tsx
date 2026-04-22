@@ -1,7 +1,8 @@
-import { Lock, Calendar, ThumbsUp, Smile } from 'lucide-react';
+import { Lock, Calendar, ThumbsUp, Smile, Mail, Linkedin, Twitter } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { useTranslation } from 'react-i18next';
+import { socialLinks } from '@/config/landing';
 
 export function Footer() {
   const { t } = useTranslation('common');
@@ -16,10 +17,15 @@ export function Footer() {
     <footer className="border-t border-border bg-card/50 py-10 mt-auto">
       <div className="container mx-auto px-4">
         <div className="flex flex-col items-center gap-6 text-center">
-          {/* Brand — centered */}
-          <div className="flex items-center justify-center gap-2">
-            <TheralinkLogo size="sm" className="h-6 w-auto" />
-            <span className="font-semibold text-foreground tracking-wide text-base leading-none">THERALINK</span>
+          {/* Brand — centered with tagline */}
+          <div className="flex flex-col items-center gap-2">
+            <div className="flex items-center justify-center gap-2">
+              <TheralinkLogo size="sm" className="h-6 w-auto" />
+              <span className="font-semibold text-foreground tracking-wide text-base leading-none">THERALINK</span>
+            </div>
+            <p className="text-sm text-muted-foreground italic">
+              {t('footer.tagline', 'The OS for modern mental healthcare.')}
+            </p>
           </div>
 
           {/* Reassurances */}
@@ -30,6 +36,39 @@ export function Footer() {
                 <span>{item.text}</span>
               </div>
             ))}
+          </div>
+
+          {/* Contact + social */}
+          <div className="flex flex-wrap items-center justify-center gap-4 text-sm text-muted-foreground">
+            <a
+              href="mailto:info@theralinkapp.me"
+              className="inline-flex items-center gap-1.5 hover:text-primary transition-colors"
+            >
+              <Mail className="h-4 w-4" />
+              info@theralinkapp.me
+            </a>
+            {socialLinks.linkedin && (
+              <a
+                href={socialLinks.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Theralink on LinkedIn"
+                className="hover:text-primary transition-colors"
+              >
+                <Linkedin className="h-4 w-4" />
+              </a>
+            )}
+            {socialLinks.x && (
+              <a
+                href={socialLinks.x}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Theralink on X"
+                className="hover:text-primary transition-colors"
+              >
+                <Twitter className="h-4 w-4" />
+              </a>
+            )}
           </div>
 
           {/* Links */}
