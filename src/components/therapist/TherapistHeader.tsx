@@ -25,13 +25,16 @@ export function TherapistHeader({ onSearch }: TherapistHeaderProps) {
   };
 
   return (
-    <header className="border-b border-border/60 bg-background/80 backdrop-blur-md sticky top-0 z-40">
+    <header className="border-b border-card-border bg-background/85 backdrop-blur-xl sticky top-0 z-40">
       <div className="container mx-auto px-3 py-2.5 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2.5 min-w-0">
-          <Link to="/therapist" className="flex items-center shrink-0">
+          <Link to="/therapist" className="flex items-center gap-2 shrink-0">
             <TheralinkLogo size="lg" />
+            <span className="font-display font-light text-xl tracking-tight text-foreground hidden sm:inline">
+              Thera<span className="text-primary">link</span>
+            </span>
           </Link>
-          <Badge variant="secondary" className="bg-primary/8 text-primary border-primary/15 text-[11px] font-medium tracking-wide uppercase shrink-0">
+          <Badge variant="secondary" className="bg-primary/10 text-primary border-primary/20 text-[10px] font-sans font-medium tracking-[0.12em] uppercase shrink-0 rounded-pill">
             <span className="hidden sm:inline">{t('header.title')}</span>
             <span className="sm:hidden">Therapist</span>
           </Badge>

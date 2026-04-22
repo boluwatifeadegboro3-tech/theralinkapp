@@ -21,7 +21,7 @@ export default function TherapeuticTools() {
           >
             <ArrowLeft className="h-4 w-4" />
           </Button>
-          <h1 className="text-base font-semibold text-foreground">Therapeutic Tools</h1>
+          <h1 className="font-display font-light text-xl tracking-tight text-foreground">Therapeutic <em className="text-gold not-italic italic font-light">tools</em></h1>
         </div>
       </header>
 

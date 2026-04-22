@@ -275,14 +275,14 @@ export default function Auth() {
           <div className="w-full max-w-md">
             <Link to="/" className="flex items-center justify-center gap-2 mb-8">
               <TheralinkLogo size="lg" />
-              <span className="text-2xl font-bold text-foreground">THERALINK</span>
+              <span className="font-display font-light text-2xl tracking-tight text-foreground">Thera<span className="text-primary">link</span></span>
             </Link>
             <Card className="border-border shadow-medium animate-scale-in">
               <CardHeader className="text-center">
                 <div className="w-16 h-16 rounded-full bg-success/10 flex items-center justify-center mx-auto mb-4">
                   <CheckCircle className="h-8 w-8 text-success" />
                 </div>
-                <CardTitle className="text-2xl">{t('updatePassword.success.title')}</CardTitle>
+                <CardTitle className="font-display font-light text-2xl">{t('updatePassword.success.title')}</CardTitle>
                 <CardDescription>{t('updatePassword.success.message')}</CardDescription>
               </CardHeader>
               <CardContent>
@@ -305,14 +305,14 @@ export default function Auth() {
           <div className="w-full max-w-md">
             <Link to="/" className="flex items-center justify-center gap-2 mb-8">
               <TheralinkLogo size="lg" />
-              <span className="text-2xl font-bold text-foreground">THERALINK</span>
+              <span className="font-display font-light text-2xl tracking-tight text-foreground">Thera<span className="text-primary">link</span></span>
             </Link>
             <Card className="border-border shadow-medium animate-scale-in">
               <CardHeader className="text-center">
                 <div className="w-16 h-16 rounded-full bg-success/10 flex items-center justify-center mx-auto mb-4">
                   <Mail className="h-8 w-8 text-success" />
                 </div>
-                <CardTitle className="text-2xl">{t('reset.success.title')}</CardTitle>
+                <CardTitle className="font-display font-light text-2xl">{t('reset.success.title')}</CardTitle>
                 <CardDescription>{t('reset.success.message')}</CardDescription>
               </CardHeader>
               <CardContent>
@@ -338,22 +338,23 @@ export default function Auth() {
       </div>
 
       {/* Left brand panel — hidden on mobile */}
-      <div className="hidden lg:flex lg:w-1/2 bg-primary/5 border-r border-border flex-col justify-between p-12">
-        <Link to="/" className="flex items-center gap-3">
+      <div className="hidden lg:flex lg:w-1/2 bg-surface-warm border-r border-card-border flex-col justify-between p-12 relative overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,_rgba(184,151,90,0.10),_transparent_60%)] pointer-events-none" aria-hidden="true" />
+        <Link to="/" className="flex items-center gap-3 relative">
           <TheralinkLogo size="md" />
-          <span className="text-xl font-bold text-foreground">THERALINK</span>
+          <span className="font-display font-light text-2xl tracking-tight text-foreground">Thera<span className="text-primary">link</span></span>
         </Link>
 
-        <div className="space-y-8">
+        <div className="space-y-8 relative">
           <div className="space-y-3">
-            <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-3 py-1.5 rounded-full text-sm font-medium">
-              <Sparkles className="h-3.5 w-3.5" />
+            <div className="eyebrow">
+              <Sparkles className="h-3.5 w-3.5 inline-block mr-1.5 -mt-0.5" />
               Emotional wellbeing, reimagined
             </div>
-            <h1 className="text-4xl font-bold text-foreground leading-tight">
-              Your private space to regulate, reflect & grow.
+            <h1 className="font-display font-light text-4xl md:text-5xl text-foreground leading-[1.05] tracking-tight">
+              Your private space to <em className="text-gold not-italic italic font-light">regulate</em>, reflect & grow.
             </h1>
-            <p className="text-muted-foreground text-lg leading-relaxed">
+            <p className="font-sans font-light text-muted-foreground text-lg leading-relaxed">
               Evidence-based tools for emotional regulation — available between sessions, on tough days, and whenever you need them.
             </p>
           </div>
@@ -383,16 +384,16 @@ export default function Auth() {
         {/* Mobile-only logo */}
         <Link to="/" className="flex items-center gap-2 mb-8 lg:hidden">
           <TheralinkLogo size="lg" />
-          <span className="text-2xl font-bold text-foreground">THERALINK</span>
+          <span className="font-display font-light text-2xl tracking-tight text-foreground">Thera<span className="text-primary">link</span></span>
         </Link>
 
         <div className="w-full max-w-md">
           <div className="mb-8">
-            <h2 className="text-2xl font-bold text-foreground">
+            <h2 className="font-display font-light text-3xl md:text-4xl text-foreground tracking-tight leading-tight">
               {mode === 'update-password' ? t('updatePassword.title')
                 : mode === 'reset' ? t('reset.title')
-                : mode === 'signup' ? 'Create your account'
-                : 'Welcome back'}
+                : mode === 'signup' ? <>Create your <em className="text-gold not-italic italic font-light">account</em></>
+                : <>Welcome <em className="text-gold not-italic italic font-light">back</em></>}
             </h2>
             <p className="text-muted-foreground mt-1 text-sm">
               {mode === 'update-password' ? t('updatePassword.subtitle')
