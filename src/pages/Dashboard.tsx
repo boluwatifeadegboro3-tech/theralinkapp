@@ -388,10 +388,10 @@ export default function Dashboard() {
 
             {/* Greeting */}
             <div className="mt-1 mb-6 text-left w-full">
-              <h1 className="text-2xl md:text-3xl font-bold text-foreground leading-tight">
-                {getGreeting()}{displayName ? `, ${displayName}` : ''}
+              <h1 className="font-display font-light text-3xl md:text-4xl text-foreground leading-[1.1] tracking-tight">
+                {getGreeting()}{displayName ? <>, <em className="not-italic text-primary font-normal">{displayName}</em></> : ''}
               </h1>
-              <p className="mt-1 text-sm text-muted-foreground">{getSubtitle()}</p>
+              <p className="mt-2 text-sm font-sans text-muted-foreground">{getSubtitle()}</p>
 
               {/* Streak — professional, not gamified */}
               {currentStreak > 0 && (

@@ -55,7 +55,7 @@ function Section({ icon, title, info, children }: { icon: React.ReactNode; title
     <section className="mb-6">
       <div className="flex items-center gap-2 mb-3">
         <div className="text-primary">{icon}</div>
-        <h2 className="text-sm font-bold text-primary uppercase tracking-wide">{title}</h2>
+        <h2 className="eyebrow">{title}</h2>
         {info && <FeatureInfo info={info} />}
       </div>
       {children}
@@ -152,12 +152,12 @@ export default function Progress() {
   return (
     <div className="min-h-screen flex flex-col bg-background pb-28 md:pb-0">
       {/* Lightweight header */}
-      <header className="sticky top-0 z-20 bg-background/80 backdrop-blur border-b border-border/50">
+      <header className="sticky top-0 z-20 bg-background/85 backdrop-blur-xl border-b border-card-border">
         <div className="container mx-auto px-4 h-14 flex items-center gap-3">
           <Button variant="ghost" size="icon" onClick={() => navigate('/dashboard')} className="shrink-0">
             <ArrowLeft className="h-4 w-4" />
           </Button>
-          <h1 className="text-base font-bold text-primary">Progress Insights</h1>
+          <h1 className="font-display font-light text-xl tracking-tight text-foreground">Progress <em className="text-gold not-italic font-light italic">insights</em></h1>
         </div>
       </header>
 
