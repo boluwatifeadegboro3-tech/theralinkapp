@@ -37,7 +37,7 @@ export function EditorialSocialProofBar() {
           ))}
         </div>
         <span>
-          {t('socialBar.counter', '{{count}} therapists on the early access list', {
+          {t('socialBar.counter', '{{count}} therapists exploring Theralink', {
             count: EARLY_ACCESS_DISPLAY_COUNT,
           })}
         </span>

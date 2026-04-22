@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import { EmailCaptureForm } from '@/components/landing/EmailCaptureForm';
+import { Link } from 'react-router-dom';
+import { Button } from '@/components/ui/button';
 
 export function FinalCtaDark() {
   const { t } = useTranslation('landing');
@@ -30,14 +31,22 @@ export function FinalCtaDark() {
         >
           {t(
             'finalCta.editorialSub',
-            'Join therapists across the UK getting early access. Free to start. No commitment.',
+            'Join therapists across the UK using Theralink to support clients between sessions.',
           )}
         </p>
-        <EmailCaptureForm source="landing_final_cta" role="therapist" variant="editorial-dark" />
+        <Button
+          asChild
+          className="h-12 rounded-full px-8 text-[14px] font-medium hover:-translate-y-0.5 transition-all"
+          style={{ background: 'var(--ll-cream)', color: 'var(--ll-ink)' }}
+        >
+          <Link to="/auth">
+            {t('finalCta.editorialCtaPrimary', 'Start using Theralink →')}
+          </Link>
+        </Button>
         <p className="mt-4 text-[12px]" style={{ color: 'rgba(247,244,239,0.3)' }}>
           {t(
             'finalCta.editorialTrust',
-            'Free during early access · No credit card · Unsubscribe anytime',
+            'Free to start · No credit card · UK-based platform',
           )}
         </p>
       </div>
