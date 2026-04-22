@@ -112,6 +112,7 @@ export default function Dashboard() {
         userRole={userRole}
         hasOrganization={!!profile?.organization_id}
         onSignOut={handleSignOut}
+        nickname={profile?.nickname}
       />
 
       <main id="main-content" className="flex-1" role="main" aria-label="Dashboard content">
@@ -130,16 +131,8 @@ export default function Dashboard() {
 
         {/* Body — cream */}
         <div className="px-5 md:px-8 mt-5 max-w-xl mx-auto md:mx-0 space-y-5">
-          {/* 2. Dark-ink check-in CTA */}
-          {!todayCheckedIn && <CheckInPromptCard />}
-          {todayCheckedIn && (
-            <div className="rounded-[20px] bg-primary/8 border-[1.5px] border-primary/25 p-5 text-center">
-              <p className="font-display text-xl text-primary">
-                You've checked in today <em className="not-italic">✓</em>
-              </p>
-              <p className="text-xs text-muted-foreground mt-1">Come back tomorrow to keep your streak.</p>
-            </div>
-          )}
+          {/* 2. Dark-ink check-in CTA — always visible; flips copy after today's check-in */}
+          <CheckInPromptCard todayCheckedIn={todayCheckedIn} />
 
           {/* 3. Next session card (renders nothing if no upcoming session) */}
           <NextSessionCard />
