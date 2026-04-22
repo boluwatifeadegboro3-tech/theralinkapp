@@ -1,0 +1,24 @@
+import { useTranslation } from 'react-i18next';
+
+export function QuoteBand() {
+  const { t } = useTranslation('landing');
+  return (
+    <section
+      className="ll-sage-band px-6 md:px-12 py-20 md:py-24 text-center"
+      style={{ background: 'var(--ll-sage)' }}
+    >
+      <p
+        className="font-display italic text-[28px] md:text-[44px] leading-[1.3] max-w-[820px] mx-auto mb-5"
+        style={{ color: '#fff', fontWeight: 300 }}
+      >
+        {t(
+          'quoteBand.text',
+          '"Better support for the client between sessions. Less mental load for the therapist."',
+        )}
+      </p>
+      <div className="text-[13px]" style={{ color: 'rgba(255,255,255,0.6)' }}>
+        {t('quoteBand.attr', 'The Theralink promise')}
+      </div>
+    </section>
+  );
+}
