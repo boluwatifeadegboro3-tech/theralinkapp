@@ -12,8 +12,6 @@ interface RecentCheckinsCardProps {
   checkIns: CheckInItem[];
 }
 
-const MOOD_EMOJI = ['😢', '😟', '😕', '😐', '🙂', '😊', '😄'];
-
 function moodInfo(mood: number) {
   if (mood <= 2) return { emoji: '😢', bg: 'bg-destructive/15', text: 'text-destructive' };
   if (mood <= 4) return { emoji: '😕', bg: 'bg-secondary/15', text: 'text-secondary' };
@@ -22,13 +20,30 @@ function moodInfo(mood: number) {
   return { emoji: '😄', bg: 'bg-primary/25', text: 'text-primary' };
 }
 
-function tagVariant(idx: number): string {
-  const variants = [
-    'bg-primary/12 text-primary',
-    'bg-[hsl(var(--gold))]/15 text-[hsl(var(--gold))]',
-    'bg-secondary/12 text-secondary',
-  ];
-  return variants[idx % variants.length];
+// Per-feeling colour map — palette is intentionally specific per design spec.
+const TAG_COLOURS: Record<string, { bg: string; fg: string }> = {
+  anxious:     { bg: '#fef3f2', fg: '#c0392b' },
+  frustrated:  { bg: '#fef3f2', fg: '#c0392b' },
+  angry:       { bg: '#fef3f2', fg: '#c0392b' },
+  overwhelmed: { bg: '#fff5e6', fg: '#c07000' },
+  stressed:    { bg: '#fff5e6', fg: '#c07000' },
+  hopeful:     { bg: '#f0faf4', fg: '#1e7c4c' },
+  calm:        { bg: '#f0faf4', fg: '#1e7c4c' },
+  content:     { bg: '#f0faf4', fg: '#1e7c4c' },
+  grateful:    { bg: '#f0f9ff', fg: '#0369a1' },
+  lonely:      { bg: '#fdf4ff', fg: '#7e22ce' },
+  sad:         { bg: '#eff6ff', fg: '#1d4ed8' },
+  focused:     { bg: '#f0fdfa', fg: '#0f766e' },
+  motivated:   { bg: '#f0fdfa', fg: '#0f766e' },
+  tired:       { bg: '#f3f0fc', fg: '#6c3fc7' },
+  exhausted:   { bg: '#f3f0fc', fg: '#6c3fc7' },
+};
+
+const TAG_FALLBACK = { bg: '#f1f1ee', fg: '#5a5a55' };
+
+function tagStyle(tag: string) {
+  const key = tag.trim().toLowerCase();
+  return TAG_COLOURS[key] ?? TAG_FALLBACK;
 }
 
 export function RecentCheckinsCard({ checkIns }: RecentCheckinsCardProps) {
@@ -65,23 +80,30 @@ export function RecentCheckinsCard({ checkIns }: RecentCheckinsCardProps) {
                     </div>
                     {c.feeling_tags && c.feeling_tags.length > 0 && (
                       <div className="mt-1.5 flex flex-wrap gap-1.5">
-                        {c.feeling_tags.slice(0, 4).map((tag, i) => (
-                          <span
-                            key={tag}
-                            className={`text-[10px] px-2 py-0.5 rounded-full font-medium ${tagVariant(i)}`}
-                          >
-                            {tag}
-                          </span>
-                        ))}
+                        {c.feeling_tags.slice(0, 4).map((tag) => {
+                          const s = tagStyle(tag);
+                          return (
+                            <span
+                              key={tag}
+                              className="text-[10px] px-2 py-0.5 rounded-full font-medium"
+                              style={{ backgroundColor: s.bg, color: s.fg }}
+                            >
+                              {tag}
+                            </span>
+                          );
+                        })}
                       </div>
-                    )}
-                    {c.reflection_text && (
-                      <p className="mt-1.5 text-xs italic text-muted-foreground line-clamp-2 leading-relaxed">
-                        "{c.reflection_text}"
-                      </p>
                     )}
                   </div>
                 </div>
+                {c.reflection_text && (
+                  <p
+                    className="mt-2 text-xs italic text-muted-foreground line-clamp-2 leading-relaxed"
+                    style={{ paddingLeft: 46 }}
+                  >
+                    "{c.reflection_text}"
+                  </p>
+                )}
               </li>
             );
           })}

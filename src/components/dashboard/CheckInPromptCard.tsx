@@ -9,12 +9,20 @@ const MOODS = [
   { emoji: '😊', value: 10, label: 'Great' },
 ];
 
-export function CheckInPromptCard() {
+interface CheckInPromptCardProps {
+  todayCheckedIn?: boolean;
+}
+
+export function CheckInPromptCard({ todayCheckedIn = false }: CheckInPromptCardProps) {
   const navigate = useNavigate();
 
   const handleMood = (value: number) => {
     navigate(`/check-in?mood=${value}`);
   };
+
+  const headlineLead = todayCheckedIn ? 'Add another' : 'How are you feeling';
+  const headlineItalic = todayCheckedIn ? 'reflection?' : 'right now?';
+  const ctaLabel = todayCheckedIn ? 'Add a reflection' : 'Start check-in';
 
   return (
     <div
@@ -22,9 +30,9 @@ export function CheckInPromptCard() {
       style={{ background: '#1a1714' }}
     >
       <h2 className="font-display font-light text-[26px] md:text-[28px] leading-[1.15] tracking-tight">
-        How are you feeling{' '}
+        {headlineLead}{' '}
         <em className="font-display italic" style={{ color: '#b8975a' }}>
-          right now?
+          {headlineItalic}
         </em>
       </h2>
 
@@ -45,7 +53,7 @@ export function CheckInPromptCard() {
         onClick={() => navigate('/check-in')}
         className="mt-5 w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-primary text-primary-foreground text-sm font-medium font-sans hover:bg-primary/90 transition-colors"
       >
-        Start check-in
+        {ctaLabel}
         <ArrowRight className="h-4 w-4" />
       </button>
     </div>

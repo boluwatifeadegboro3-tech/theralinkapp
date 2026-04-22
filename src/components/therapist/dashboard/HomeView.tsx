@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { format, parseISO, startOfDay, endOfDay, subDays } from 'date-fns';
-import { Users, Calendar, CheckSquare, Heart, AlertTriangle, ArrowUp, ArrowDown, Video, FileText } from 'lucide-react';
+import { AlertTriangle, Video, FileText } from 'lucide-react';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
@@ -176,19 +176,16 @@ export function HomeView({
       label: 'Active Clients',
       value: activeClients.length,
       sub: 'all engaged',
-      icon: Users,
     },
     {
       label: 'Sessions Today',
       value: todaySessions.length,
       sub: nextSessionTime ? `next at ${nextSessionTime}` : 'none scheduled',
-      icon: Calendar,
     },
     {
       label: 'Check-ins Today',
       value: checkInsToday,
       sub: 'across all clients',
-      icon: CheckSquare,
     },
     {
       label: 'Avg Client Mood',
@@ -200,27 +197,14 @@ export function HomeView({
           : moodTrendDown
             ? `↓ ${Math.abs(moodDelta)} from last week`
             : 'stable vs last week',
-      icon: Heart,
-      warn: moodTrendDown,
-      good: moodTrendUp,
     },
   ];
 
+  // suppress unused-warning for prop reserved for future jump action
+  void onJumpToInsights;
+
   return (
     <div className="px-5 md:px-8 py-6 max-w-3xl mx-auto md:mx-0 space-y-6">
-      {/* Top alert pill */}
-      {alerts.length > 0 && (
-        <div className="flex justify-end">
-          <button
-            onClick={onJumpToInsights}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-secondary/12 text-secondary text-xs font-medium hover:bg-secondary/20 transition-colors"
-          >
-            <AlertTriangle className="h-3.5 w-3.5" />
-            {alerts.length} alert{alerts.length === 1 ? '' : 's'}
-          </button>
-        </div>
-      )}
-
       {/* Hero greeting band */}
       <section
         className="rounded-[24px] px-6 py-7 md:px-8"
@@ -238,24 +222,17 @@ export function HomeView({
         </p>
       </section>
 
-      {/* Stats grid */}
+      {/* Stats grid — number-first */}
       <div className="grid grid-cols-2 gap-3">
         {stats.map((s) => (
           <div key={s.label} className="rounded-[18px] bg-card border-[1.5px] border-card-border p-4">
-            <div className="flex items-center gap-2 mb-3">
-              <div className="w-8 h-8 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
-                <s.icon className="h-3.5 w-3.5" />
-              </div>
-              {s.warn && <ArrowDown className="h-3.5 w-3.5 text-secondary" />}
-              {s.good && <ArrowUp className="h-3.5 w-3.5 text-primary" />}
-            </div>
-            <p className="font-display text-3xl font-light leading-none text-foreground tabular-nums">
+            <p className="font-display text-[30px] font-light leading-none text-foreground tabular-nums">
               {s.value}
             </p>
-            <p className="text-[11px] uppercase tracking-wider text-muted-foreground mt-2 font-medium">
+            <p className="text-[11px] uppercase tracking-wider text-muted-foreground mt-3 font-medium">
               {s.label}
             </p>
-            <p className="text-[11px] text-muted-foreground mt-0.5">{s.sub}</p>
+            <p className="text-[11px] text-muted-foreground mt-1">{s.sub}</p>
           </div>
         ))}
       </div>
@@ -298,7 +275,7 @@ export function HomeView({
                   </div>
 
                   {(mood !== undefined || stress !== undefined) && (
-                    <div className="hidden sm:flex items-center gap-1.5 shrink-0">
+                    <div className="flex items-center gap-1.5 shrink-0">
                       {mood !== undefined && (
                         <span className={`text-[10px] px-2 py-0.5 rounded-full font-medium tabular-nums ${moodChipColor(mood)}`}>
                           M {mood}
@@ -347,8 +324,8 @@ export function HomeView({
             {alerts.slice(0, 5).map((c) => (
               <div
                 key={c.id}
-                className="rounded-[18px] p-4 flex items-center gap-3 border-[1.5px]"
-                style={{ background: '#f5ede8', borderColor: 'hsl(var(--secondary) / 0.3)' }}
+                className="rounded-[18px] p-4 flex items-center gap-3 border-[1.5px] bg-[#fffaf9]"
+                style={{ borderColor: '#fad4d0' }}
               >
                 <div className="w-10 h-10 rounded-xl bg-secondary/15 text-secondary flex items-center justify-center shrink-0">
                   <AlertTriangle className="h-4 w-4" />
@@ -376,7 +353,7 @@ export function HomeView({
       {/* Quick note */}
       <section
         className="rounded-[20px] p-5"
-        style={{ background: 'linear-gradient(135deg, #e8f0ec 0%, #f0ece0 100%)' }}
+        style={{ background: 'linear-gradient(135deg, #f0ecff 0%, #e8f6f2 100%)' }}
       >
         <p className="eyebrow mb-3">Quick note</p>
 

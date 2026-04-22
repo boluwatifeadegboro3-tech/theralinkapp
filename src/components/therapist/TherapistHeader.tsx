@@ -1,12 +1,7 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Search, User, X } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
-import { TheralinkLogo } from '@/components/TheralinkLogo';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { Input } from '@/components/ui/input';
-import { MessageNotificationBell } from '@/components/notifications/MessageNotificationBell';
+import { AlertTriangle } from 'lucide-react';
+import { useAuth } from '@/lib/auth';
+import { useTherapistAlertsCount } from '@/hooks/useTherapistAlertsCount';
 
 interface TherapistHeaderProps {
   onInviteClient?: () => void;
@@ -14,70 +9,47 @@ interface TherapistHeaderProps {
   onSearch?: (query: string) => void;
 }
 
-export function TherapistHeader({ onSearch }: TherapistHeaderProps) {
-  const { t } = useTranslation('therapist');
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState('');
+function initialsFor(name?: string | null): string {
+  if (!name) return 'DR';
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return 'DR';
+  if (parts.length === 1) return ('D' + parts[0]![0]!).toUpperCase();
+  return (parts[0]![0]! + parts[parts.length - 1]![0]!).toUpperCase();
+}
 
-  const handleSearchChange = (value: string) => {
-    setSearchQuery(value);
-    onSearch?.(value);
-  };
+export function TherapistHeader(_props: TherapistHeaderProps) {
+  const { profile } = useAuth();
+  const { count: alertsCount } = useTherapistAlertsCount();
+  const initials = initialsFor(profile?.nickname);
 
   return (
     <header className="border-b border-card-border bg-background/85 backdrop-blur-xl sticky top-0 z-40">
-      <div className="container mx-auto px-3 py-2.5 flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2.5 min-w-0">
-          <Link to="/therapist" className="flex items-center gap-2 shrink-0">
-            <TheralinkLogo size="lg" />
-            <span className="font-display font-light text-xl tracking-tight text-foreground hidden sm:inline">
-              Thera<span className="text-primary">link</span>
-            </span>
-          </Link>
-          <Badge variant="secondary" className="bg-primary/10 text-primary border-primary/20 text-[10px] font-sans font-medium tracking-[0.12em] uppercase shrink-0 rounded-pill">
-            <span className="hidden sm:inline">{t('header.title')}</span>
-            <span className="sm:hidden">Therapist</span>
-          </Badge>
-        </div>
+      <div className="container mx-auto px-5 py-3 flex items-center justify-between gap-3">
+        <Link to="/therapist" className="flex items-center gap-2 shrink-0">
+          <span className="font-display font-light text-2xl tracking-tight text-foreground">
+            Thera<span className="text-primary">link</span>
+          </span>
+        </Link>
 
-        <div className="flex items-center gap-1 shrink-0">
-          {/* Search — expanded on desktop, icon toggle on mobile */}
-          {searchOpen ? (
-            <div className="flex items-center gap-1">
-              <Input
-                placeholder="Search clients..."
-                value={searchQuery}
-                onChange={(e) => handleSearchChange(e.target.value)}
-                className="h-8 w-40 sm:w-56 text-xs rounded-full"
-                autoFocus
-              />
-              <Button
-                variant="ghost"
-                size="sm"
-                className="h-8 w-8 p-0 rounded-full"
-                onClick={() => { setSearchOpen(false); handleSearchChange(''); }}
-              >
-                <X className="h-3.5 w-3.5" />
-              </Button>
-            </div>
-          ) : (
-            <Button
-              variant="ghost"
-              size="sm"
-              className="h-8 w-8 p-0 rounded-full hover:bg-muted"
-              onClick={() => setSearchOpen(true)}
-              title="Search clients"
+        <div className="flex items-center gap-2 shrink-0">
+          {alertsCount > 0 && (
+            <Link
+              to="/therapist?view=clients"
+              aria-label={`${alertsCount} alerts`}
+              className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-secondary/15 text-secondary text-xs font-medium font-sans hover:bg-secondary/25 transition-colors"
             >
-              <Search className="h-4 w-4" />
-            </Button>
+              <AlertTriangle className="h-3.5 w-3.5" />
+              {alertsCount} alert{alertsCount === 1 ? '' : 's'}
+            </Link>
           )}
 
-          <MessageNotificationBell />
-
-          <Link to="/settings">
-            <Button variant="ghost" size="sm" className="h-8 w-8 p-0 rounded-full hover:bg-muted" title="Profile settings">
-              <User className="h-4 w-4" />
-            </Button>
+          <Link
+            to="/therapist?view=settings"
+            aria-label="Profile settings"
+            className="w-9 h-9 rounded-full flex items-center justify-center text-white text-xs font-semibold font-sans"
+            style={{ background: 'linear-gradient(135deg, #4a7c6a, #6a9c8a)' }}
+          >
+            {initials}
           </Link>
         </div>
       </div>
