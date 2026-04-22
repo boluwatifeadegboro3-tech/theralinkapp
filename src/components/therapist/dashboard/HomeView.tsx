@@ -1,0 +1,428 @@
+import { useEffect, useMemo, useState } from 'react';
+import { format, parseISO, startOfDay, endOfDay, subDays } from 'date-fns';
+import { Users, Calendar, CheckSquare, Heart, AlertTriangle, ArrowUp, ArrowDown, Video, FileText } from 'lucide-react';
+import { useAuth } from '@/lib/auth';
+import { supabase } from '@/integrations/supabase/client';
+import { useToast } from '@/hooks/use-toast';
+import { Textarea } from '@/components/ui/textarea';
+import type { Client, Assignment } from '../types';
+
+interface HomeViewProps {
+  activeClients: Client[];
+  assignments: Assignment[];
+  sessionsThisWeek: number;
+  onSelectClient: (client: Client) => void;
+  onInviteClick: () => void;
+  onJumpToInsights?: () => void;
+}
+
+interface SessionRow {
+  id: string;
+  scheduled_for: string;
+  duration_minutes: number;
+  therapist_client_id: string;
+}
+
+function greetingFor(): string {
+  const h = new Date().getHours();
+  if (h < 12) return 'Good morning';
+  if (h < 18) return 'Good afternoon';
+  return 'Good evening';
+}
+
+function lastNameFromNickname(name: string | null | undefined): string {
+  if (!name) return 'there';
+  const parts = name.trim().split(/\s+/);
+  return parts[parts.length - 1] || name;
+}
+
+function moodChipColor(mood: number): string {
+  if (mood <= 4) return 'bg-secondary/15 text-secondary';
+  if (mood <= 6) return 'bg-[hsl(var(--gold))]/15 text-[hsl(var(--gold))]';
+  return 'bg-primary/15 text-primary';
+}
+
+export function HomeView({
+  activeClients,
+  sessionsThisWeek,
+  onSelectClient,
+  onInviteClick,
+  onJumpToInsights,
+}: HomeViewProps) {
+  const { user, profile } = useAuth();
+  const { toast } = useToast();
+
+  const [todaySessions, setTodaySessions] = useState<SessionRow[]>([]);
+  const [loadingSessions, setLoadingSessions] = useState(true);
+  const [checkInsToday, setCheckInsToday] = useState(0);
+  const [moodAvg, setMoodAvg] = useState<{ current: number | null; prev: number | null }>({ current: null, prev: null });
+
+  // Quick note state
+  const [noteClientId, setNoteClientId] = useState('');
+  const [noteText, setNoteText] = useState('');
+  const [noteSaving, setNoteSaving] = useState(false);
+  const [noteSaved, setNoteSaved] = useState(false);
+
+  // Today's sessions
+  useEffect(() => {
+    if (!user) return;
+    let cancelled = false;
+    (async () => {
+      const dayStart = startOfDay(new Date());
+      const dayEnd = endOfDay(new Date());
+      const { data } = await (supabase as any)
+        .from('therapist_client_video_sessions')
+        .select('id, scheduled_for, duration_minutes, therapist_client_id')
+        .eq('status', 'scheduled')
+        .gte('scheduled_for', dayStart.toISOString())
+        .lte('scheduled_for', dayEnd.toISOString())
+        .order('scheduled_for');
+      if (!cancelled) {
+        setTodaySessions((data as SessionRow[]) || []);
+        setLoadingSessions(false);
+      }
+    })();
+    return () => { cancelled = true; };
+  }, [user]);
+
+  // Aggregate check-ins today + mood-week-over-week
+  useEffect(() => {
+    if (!user || activeClients.length === 0) return;
+    let cancelled = false;
+    (async () => {
+      const internalIds = activeClients.filter(c => !c.is_external && c.client_user_id).map(c => c.client_user_id!);
+      if (internalIds.length === 0) return;
+
+      const todayStart = startOfDay(new Date());
+      const sevenAgo = subDays(new Date(), 7);
+      const fourteenAgo = subDays(new Date(), 14);
+
+      const results = await Promise.all(
+        internalIds.slice(0, 30).map((cid) =>
+          supabase.rpc('get_client_checkins_for_therapist', {
+            p_therapist_id: user.id,
+            p_client_id: cid,
+            p_limit: 14,
+          }).then(r => ({ data: (r.data as any[]) || [] }))
+        )
+      );
+      if (cancelled) return;
+
+      let todayCount = 0;
+      const moodsCurrent: number[] = [];
+      const moodsPrev: number[] = [];
+
+      results.forEach(({ data }) => {
+        data.forEach((ci) => {
+          const created = new Date(ci.created_at);
+          if (created >= todayStart) todayCount += 1;
+          if (created >= sevenAgo) moodsCurrent.push(ci.mood_int);
+          else if (created >= fourteenAgo) moodsPrev.push(ci.mood_int);
+        });
+      });
+
+      const avg = (arr: number[]) => arr.length ? +(arr.reduce((s, n) => s + n, 0) / arr.length).toFixed(1) : null;
+      setCheckInsToday(todayCount);
+      setMoodAvg({ current: avg(moodsCurrent), prev: avg(moodsPrev) });
+    })();
+    return () => { cancelled = true; };
+  }, [user, activeClients]);
+
+  const alerts = useMemo(
+    () => activeClients.filter((c) => c.hasRiskFlag || c.moodTrend === 'down'),
+    [activeClients]
+  );
+
+  const internalClients = useMemo(
+    () => activeClients.filter((c) => !c.is_external && c.client_user_id),
+    [activeClients]
+  );
+
+  const nextSessionTime = todaySessions[0]
+    ? format(parseISO(todaySessions[0].scheduled_for), 'h:mm a')
+    : null;
+
+  const moodDelta = (moodAvg.current != null && moodAvg.prev != null)
+    ? +(moodAvg.current - moodAvg.prev).toFixed(1)
+    : null;
+  const moodTrendUp = moodDelta != null && moodDelta > 0.1;
+  const moodTrendDown = moodDelta != null && moodDelta < -0.1;
+
+  const saveQuickNote = async () => {
+    const trimmed = noteText.trim().slice(0, 500);
+    if (!trimmed || !user || !noteClientId) return;
+    setNoteSaving(true);
+    try {
+      const { error } = await (supabase as any).from('therapist_quick_notes').insert({
+        therapist_id: user.id,
+        client_id: noteClientId,
+        note_type: 'observation',
+        session_date: format(new Date(), 'yyyy-MM-dd'),
+        note_content: trimmed,
+      });
+      if (error) throw error;
+      setNoteSaved(true);
+      setNoteText('');
+      setTimeout(() => setNoteSaved(false), 2000);
+    } catch {
+      toast({ title: 'Failed to save note', variant: 'destructive' });
+    } finally {
+      setNoteSaving(false);
+    }
+  };
+
+  const stats = [
+    {
+      label: 'Active Clients',
+      value: activeClients.length,
+      sub: 'all engaged',
+      icon: Users,
+    },
+    {
+      label: 'Sessions Today',
+      value: todaySessions.length,
+      sub: nextSessionTime ? `next at ${nextSessionTime}` : 'none scheduled',
+      icon: Calendar,
+    },
+    {
+      label: 'Check-ins Today',
+      value: checkInsToday,
+      sub: 'across all clients',
+      icon: CheckSquare,
+    },
+    {
+      label: 'Avg Client Mood',
+      value: moodAvg.current != null ? moodAvg.current : '—',
+      sub: moodDelta == null
+        ? 'last 7 days'
+        : moodTrendUp
+          ? `↑ ${Math.abs(moodDelta)} from last week`
+          : moodTrendDown
+            ? `↓ ${Math.abs(moodDelta)} from last week`
+            : 'stable vs last week',
+      icon: Heart,
+      warn: moodTrendDown,
+      good: moodTrendUp,
+    },
+  ];
+
+  return (
+    <div className="px-5 md:px-8 py-6 max-w-3xl mx-auto md:mx-0 space-y-6">
+      {/* Top alert pill */}
+      {alerts.length > 0 && (
+        <div className="flex justify-end">
+          <button
+            onClick={onJumpToInsights}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-secondary/12 text-secondary text-xs font-medium hover:bg-secondary/20 transition-colors"
+          >
+            <AlertTriangle className="h-3.5 w-3.5" />
+            {alerts.length} alert{alerts.length === 1 ? '' : 's'}
+          </button>
+        </div>
+      )}
+
+      {/* Hero greeting band */}
+      <section
+        className="rounded-[24px] px-6 py-7 md:px-8"
+        style={{ background: 'linear-gradient(135deg, #e8f0ec 0%, #f0ece0 100%)' }}
+      >
+        <p className="eyebrow mb-3">{format(new Date(), 'EEEE · MMMM d')}</p>
+        <h1 className="font-display font-light text-3xl md:text-[30px] leading-[1.15] tracking-tight text-foreground">
+          {greetingFor()},{' '}
+          <em className="font-display italic text-primary not-italic font-normal">
+            Dr. {lastNameFromNickname(profile?.nickname)}
+          </em>
+        </h1>
+        <p className="mt-3 text-sm text-muted-foreground font-sans">
+          {todaySessions.length} session{todaySessions.length === 1 ? '' : 's'} today · {activeClients.length} active client{activeClients.length === 1 ? '' : 's'}
+        </p>
+      </section>
+
+      {/* Stats grid */}
+      <div className="grid grid-cols-2 gap-3">
+        {stats.map((s) => (
+          <div key={s.label} className="rounded-[18px] bg-card border-[1.5px] border-card-border p-4">
+            <div className="flex items-center gap-2 mb-3">
+              <div className="w-8 h-8 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
+                <s.icon className="h-3.5 w-3.5" />
+              </div>
+              {s.warn && <ArrowDown className="h-3.5 w-3.5 text-secondary" />}
+              {s.good && <ArrowUp className="h-3.5 w-3.5 text-primary" />}
+            </div>
+            <p className="font-display text-3xl font-light leading-none text-foreground tabular-nums">
+              {s.value}
+            </p>
+            <p className="text-[11px] uppercase tracking-wider text-muted-foreground mt-2 font-medium">
+              {s.label}
+            </p>
+            <p className="text-[11px] text-muted-foreground mt-0.5">{s.sub}</p>
+          </div>
+        ))}
+      </div>
+
+      {/* Today's sessions */}
+      <section>
+        <p className="eyebrow mb-3">Today's sessions</p>
+        {loadingSessions ? (
+          <div className="rounded-[18px] bg-card border-[1.5px] border-card-border h-20 animate-pulse" />
+        ) : todaySessions.length === 0 ? (
+          <div className="rounded-[18px] bg-card border-[1.5px] border-card-border p-5 text-center">
+            <p className="text-sm text-muted-foreground">No sessions scheduled today.</p>
+          </div>
+        ) : (
+          <div className="space-y-2.5">
+            {todaySessions.map((s) => {
+              const c = activeClients.find((cl) => cl.therapistClientId === s.therapist_client_id);
+              const name = c?.profile.nickname || 'Client';
+              const mood = c?.lastCheckIn?.mood_int;
+              const stress = c?.lastCheckIn?.stress_int;
+              const checkInsCount = c?.checkInCount14Days ?? 0;
+              return (
+                <div
+                  key={s.id}
+                  className="rounded-[18px] bg-card border-[1.5px] border-card-border p-4 flex items-center gap-3"
+                >
+                  <div
+                    className="w-11 h-11 rounded-2xl flex items-center justify-center text-white text-sm font-medium shrink-0"
+                    style={{ background: 'linear-gradient(135deg, #4a7c6a 0%, #6a9c8a 100%)' }}
+                  >
+                    {(name[0] || 'C').toUpperCase()}
+                  </div>
+
+                  <div className="min-w-0 flex-1">
+                    <p className="text-sm font-medium text-foreground truncate">{name}</p>
+                    <p className="text-[11px] text-muted-foreground mt-0.5 flex items-center gap-1.5">
+                      <Video className="h-3 w-3" />
+                      {format(parseISO(s.scheduled_for), 'h:mm a')} · Video · {checkInsCount} check-in{checkInsCount === 1 ? '' : 's'}
+                    </p>
+                  </div>
+
+                  {(mood !== undefined || stress !== undefined) && (
+                    <div className="hidden sm:flex items-center gap-1.5 shrink-0">
+                      {mood !== undefined && (
+                        <span className={`text-[10px] px-2 py-0.5 rounded-full font-medium tabular-nums ${moodChipColor(mood)}`}>
+                          M {mood}
+                        </span>
+                      )}
+                      {stress !== undefined && (
+                        <span className="text-[10px] px-2 py-0.5 rounded-full font-medium tabular-nums bg-muted text-muted-foreground">
+                          S {stress}
+                        </span>
+                      )}
+                    </div>
+                  )}
+
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <button
+                      onClick={() => c && onSelectClient(c)}
+                      disabled={!c}
+                      className="px-3 h-8 rounded-full bg-foreground text-background text-xs font-medium hover:bg-foreground/90 transition-colors disabled:opacity-50"
+                    >
+                      Open
+                    </button>
+                    <button
+                      onClick={() => c && onSelectClient(c)}
+                      disabled={!c}
+                      className="px-3 h-8 rounded-full bg-card border-[1.5px] border-card-border text-foreground text-xs font-medium hover:border-primary/40 transition-colors disabled:opacity-50 inline-flex items-center gap-1"
+                    >
+                      <FileText className="h-3 w-3" />
+                      Notes
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </section>
+
+      {/* Alerts — needs attention */}
+      {alerts.length > 0 && (
+        <section>
+          <p className="eyebrow mb-3 inline-flex items-center gap-1.5" style={{ color: 'hsl(var(--secondary))' }}>
+            <AlertTriangle className="h-3.5 w-3.5" />
+            Needs attention
+          </p>
+          <div className="space-y-2.5">
+            {alerts.slice(0, 5).map((c) => (
+              <div
+                key={c.id}
+                className="rounded-[18px] p-4 flex items-center gap-3 border-[1.5px]"
+                style={{ background: '#f5ede8', borderColor: 'hsl(var(--secondary) / 0.3)' }}
+              >
+                <div className="w-10 h-10 rounded-xl bg-secondary/15 text-secondary flex items-center justify-center shrink-0">
+                  <AlertTriangle className="h-4 w-4" />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="text-sm font-medium text-foreground truncate">
+                    {c.profile.nickname || 'Client'}
+                  </p>
+                  <p className="text-xs text-secondary/90 mt-0.5">
+                    {c.hasRiskFlag ? 'Risk flag active' : 'Mood trending down'}
+                  </p>
+                </div>
+                <button
+                  onClick={() => onSelectClient(c)}
+                  className="px-3 h-8 rounded-full bg-secondary text-secondary-foreground text-xs font-medium hover:bg-secondary/90 transition-colors shrink-0"
+                >
+                  Reach out
+                </button>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Quick note */}
+      <section
+        className="rounded-[20px] p-5"
+        style={{ background: 'linear-gradient(135deg, #e8f0ec 0%, #f0ece0 100%)' }}
+      >
+        <p className="eyebrow mb-3">Quick note</p>
+
+        {internalClients.length === 0 ? (
+          <div className="text-sm text-muted-foreground py-2">
+            <button onClick={onInviteClick} className="text-primary font-medium underline-offset-4 hover:underline">
+              Add a client
+            </button>{' '}
+            to start writing observations.
+          </div>
+        ) : (
+          <div className="space-y-3">
+            <select
+              value={noteClientId}
+              onChange={(e) => setNoteClientId(e.target.value)}
+              className="w-full text-sm rounded-xl border-[1.5px] border-card-border bg-[hsl(var(--surface-warm))] px-3 py-2.5 focus:outline-none focus:border-primary transition-colors"
+            >
+              <option value="">Select a client…</option>
+              {internalClients.map((c) => (
+                <option key={c.id} value={c.client_user_id!}>
+                  {c.profile.nickname || 'Client'}
+                </option>
+              ))}
+            </select>
+
+            <Textarea
+              value={noteText}
+              onChange={(e) => setNoteText(e.target.value)}
+              placeholder="Capture an observation, theme, or follow-up…"
+              rows={3}
+              maxLength={500}
+              className="text-sm resize-none bg-[hsl(var(--surface-warm))] border-[1.5px]"
+            />
+
+            <div className="flex justify-end">
+              <button
+                onClick={saveQuickNote}
+                disabled={!noteText.trim() || !noteClientId || noteSaving}
+                className="px-4 h-9 rounded-full bg-foreground text-background text-xs font-medium hover:bg-foreground/90 transition-colors disabled:opacity-50"
+              >
+                {noteSaved ? '✓ Saved' : noteSaving ? 'Saving…' : 'Save Note'}
+              </button>
+            </div>
+          </div>
+        )}
+      </section>
+    </div>
+  );
+}

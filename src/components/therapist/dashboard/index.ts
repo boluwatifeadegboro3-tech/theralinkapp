@@ -4,3 +4,4 @@ export { TodaysSessionsCard } from './TodaysSessionsCard';
 export { AlertsPanelCard } from './AlertsPanelCard';
 export { QuickNoteCard } from './QuickNoteCard';
 export { TherapistDashboardView } from './TherapistDashboardView';
+export { HomeView } from './HomeView';
