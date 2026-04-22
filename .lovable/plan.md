@@ -1,94 +1,84 @@
 
 
 ## Goal
-Rebuild the **client Dashboard** (`/dashboard`) and the **therapist Dashboard home view** (`/therapist`, Home tab) to match the editorial designs in the two PDFs. Keep the existing "I'm Spiraling" floating button and modal exactly as they are. Add an **Admin** quick-access button in the dashboard header for users whose role is `admin`.
+Make the client `/dashboard` and therapist `/therapist` Home view match the two PDFs **exactly** (header, hero, cards, colours, spacing, typography). Keep these untouched per prior instruction:
+- "I'm Spiraling" floating button + `SpiralSessionModal` (unchanged)
+- Admin pill button in client header (already added, keep)
+- All existing data hooks, RLS, edge functions
 
 ## Client Dashboard — `/dashboard`
 
-Replace the current Dashboard page with the structure from `theralink-client-dashboard.pdf`. All existing data hooks (`useDashboardData`, check-in counts, streak, therapist connection, risk flags, sign-out) stay; only the layout and visual composition change.
+### Header (`DashboardHeader.tsx`) — slim down to match PDF
+The PDF header has only: **Theralink wordmark** (sage "link") · spacer · **notification bell** · **avatar gradient circle** (initials, `linear-gradient(135deg, #4a7c6a, #c47ec4)`). No Resources or Console dropdowns.
 
-**Header (sticky, cream blurred)** — Theralink wordmark left (sage "link"), notification bell + circular avatar (initials `AO`-style gradient) right. **Admin role only**: insert a small dark-ink pill button **"Admin"** (Shield icon) immediately before the avatar that links to `/admin`. Render only if `userRole === 'admin'`.
+Replace current header markup with:
+- Sticky cream-blurred bar (`bg-background/85 backdrop-blur-xl`, `border-b border-card-border`).
+- Left: Cormorant `Theralink` wordmark, "link" in sage.
+- Right: `MessageNotificationBell` · **Admin pill** (Shield icon, dark-ink, `userRole === 'admin'` only — kept) · circular **avatar** linking to `/profile` showing initials from `profile.nickname` over the sage→pink gradient.
+- Move the Resources / Console / Settings entries into the avatar's dropdown menu (so power-user navigation isn't lost) — Resources items, Console (role-gated), Settings, Sign out. This keeps the bar visually clean while preserving every existing destination.
 
-**Hero greeting band** — soft sage→cream linear gradient (`#e8f0ec → #f0ece0`), 28px top padding:
-- Eyebrow: weekday + date in sage uppercase tracked.
-- Cormorant 32px headline: `Good {evening/morning/afternoon},` line-break, italic sage nickname.
-- Body line: `You've checked in {N} times this week`.
-- 7-day streak strip (M T W T F S S) — small rounded squares, sage filled with ✓ for completed days, faint cream for upcoming.
+### Page body composition
+Remove the leftover "You've checked in today ✓" pill card. Hero already shows weekly count. Re-order to PDF exact order:
+1. **HeroGreeting** (cream→sage gradient band, weekday eyebrow, Cormorant 32px greeting, italic sage nickname, body line, 7-day streak strip) — already correct.
+2. **CheckInPromptCard** (dark-ink panel, 5 emoji tiles, sage "Start check-in" pill) — already correct, but render **always** (PDF shows it regardless of today's check-in state). After today's check-in, label flips to *"Add another reflection"* with the same dark-ink card so the dashboard never collapses to an empty surface.
+3. **NextSessionCard** — already correct.
+4. **RecentCheckinsCard** — rewrite tag colour mapping. PDF uses per-feeling palette:
+   - `anxious/frustrated` → red `#fef3f2/#c0392b`
+   - `overwhelmed` → amber `#fff5e6/#c07000`
+   - `hopeful/calm` → green `#f0faf4/#1e7c4c`
+   - `grateful` → blue `#f0f9ff/#0369a1`
+   - `lonely` → purple `#fdf4ff/#7e22ce`
+   - `sad` → indigo `#eff6ff/#1d4ed8`
+   - `focused` → teal `#f0fdfa/#0f766e`
+   - `tired` → violet `#f3f0fc/#6c3fc7`
+   - fallback → neutral grey
+   Add this `TAG_COLOURS` map (inline literals are intentional — the spec is explicit and these stay scoped to one component, not the global token system). Reflection moves below the tag row, italic muted, indented to align under the text column (`paddingLeft: 46`).
+5. **BetweenSessionGrid** — already correct.
+6. **Daily quote band** — already correct.
 
-**Body (cream `#f7f4ef`, 20px gutter)**:
-1. **Check-in CTA card** — dark-ink (`#1a1714`) rounded-[20px] card. White Cormorant headline "How are you feeling *right now?*" (italic word in muted gold), then 5 emoji tiles row (😔 😕 😐 🙂 😊) on translucent surfaces, then a sage primary button "Start check-in →" routes to `/check-in`.
-2. **Next session card** — white, 1.5px border, 18px radius. Eyebrow "NEXT SESSION", therapist avatar tile (sage gradient initials), name, weekday · time, and a sage chip "{N} days" on the right. If no therapist connected, falls back to the existing connect-therapist banner.
-3. **Recent check-ins card** — white card listing last 4 check-ins. Each row: small mood-emoji circle (colour-coded: red ≤2, rust ≤4, gold ≤6, sage ≤8, deep sage 9–10), date · time, feeling-tag chips (sage/rust/gold variants), and an italic muted reflection line below if present. Pulled from `recent_checkins` data already available.
-4. **Between-session support** section eyebrow + 2×2 grid of `support-card` tiles (white, 1.5px border, hover lifts with sage border): Journal · Regulate emotions · Chat with Thera · Therapeutic Tools. Reuses the existing `SUPPORT_TILES` routes.
-5. **Daily quote band** — soft cream-warm panel, gold italic Cormorant pull-quote sourced from the existing daily quote hook.
-
-**"I'm Spiraling" floating button + modal** — UNCHANGED. Keep `EmergencyRegulationButton` + `SpiralSessionModal` exactly as they currently render (position, pulse animation, behaviour). Continues to show only when relevant (current logic preserved).
-
-**Bottom nav** — keep `MobileBottomNav` as-is.
-
-### Things removed from the current Dashboard
-- Any leftover analytics/metric cards on the home view that aren't in the PDF (mood averages, weekly summary tile) — they stay reachable via `/progress`.
-- `TherapistConsoleBanner` is replaced by the header Admin pill (for admins) and the existing console dropdown remains in the global header for therapists/moderators.
-- The existing `AppTour`, `WelcomeBackModal`, `FirstVisitWalkthrough`, `InstallPrompt`, `SubscriptionSuccessModal`, `RiskFlagWarning`, `GettingStartedChecklist` continue to mount (they're overlays/banners, not page chrome).
+### Spiral button + bottom nav + overlays
+Untouched.
 
 ## Therapist Dashboard — `/therapist` Home view
 
-Rebuild the Home tab content (left intact: sidebar, deep-link routing, other tabs). Matches `theralink-therapist-dashboard.pdf`. All existing therapist data (clients list, today's sessions, alerts, quick note save) stays.
+### Header (`TherapistHeader.tsx`) — match PDF
+Strip to: Theralink wordmark · `{N} alerts` rust pill (only when alerts exist, derived via a small `useTherapistAlertsCount` query — counts active risk flags across this therapist's clients) · circular **`DR` avatar** (sage gradient) linking to `/therapist?view=settings`. Drop the Search toggle, the standalone Settings icon, and the Therapist badge from this bar (search lives on the Clients view already).
 
-**Header strip** — Theralink wordmark, on the right: alerts pill `⚠ {N} alerts` (rust) when alert count > 0, and the therapist avatar (sage gradient initials).
+### `HomeView.tsx` composition (already very close — small fixes)
+- Remove the duplicated alerts pill at the top of the body (now lives in `TherapistHeader`).
+- Stats grid: tighten to 2×2 with stat number first (Cormorant 30px), then label, then sub line — drop the icon chip + arrow row at the top of each card so it matches the cleaner PDF stat tile.
+- Today's sessions: already correct; ensure the `M {n}` / `S {n}` chips render on mobile too (PDF shows them inline always — drop the `hidden sm:flex`).
+- Alerts section: title eyebrow `⚠ Needs attention` already correct. Adjust each alert tile bg to soft cream `#fffaf9` with `1.5px solid #fad4d0`, message text rust, "Reach out" rust pill — already implemented, swap the inline gradient bg literal for `bg-[#fffaf9]` to match the PDF exactly.
+- Quick note panel: change gradient to PDF spec `linear-gradient(135deg, #f0ecff 0%, #e8f6f2 100%)` (lavender → mint) to differentiate from the hero band; everything else stays.
 
-**Hero greeting band** — same sage→cream gradient as the client. Eyebrow date, Cormorant 30px `Good {time-of-day},` italic `Dr. {LastName}`, sub-line `{N} sessions today · {N} active clients`.
-
-**Stats grid (2×2)** — white cards, 1.5px border, 18px radius:
-- Active Clients · "all engaged"
-- Sessions Today · "next at {time}"
-- Check-ins Today · "across all clients"
-- Avg Client Mood · "{trend arrow} from last week" (rust if down, sage if up)
-
-**Today's sessions** — eyebrow + list of session cards (white, 1.5px border): client avatar tile, name, "{time} · {Video/In-person} · {N} check-ins", small mood + stress score chips on the right, and two small action buttons "Open" (dark ink) + "Notes" (cream).
-
-**Alerts section** (only if any exist) — eyebrow `⚠ NEEDS ATTENTION`, list of warm-cream cards with rust border for clients flagged (alert badge, message, "Reach out" rust pill button).
-
-**Quick note card** — sage→cream gradient panel, eyebrow "QUICK NOTE", client `<select>` (warm-white, sage focus), `<textarea>` for the observation, right-aligned dark-ink "Save Note" button that flips to "✓ Saved" on success. Persists via existing therapist-notes path.
-
-**Sidebar/other tabs** — Clients, Sessions, Notes, Settings, Admin tabs all retain their current routing and content (not in scope for this pass beyond inheriting the global cream/sage tokens already applied). The therapist `Admin` tab is already gated by role; no header change needed there.
-
-## Admin button rule (applies to client dashboard header only)
-
-In `DashboardHeader.tsx` (used by `/dashboard`): when `userRole === 'admin'`, render an extra pill button between the notification bell and the avatar:
-- Label: **Admin**, Shield icon, dark-ink background, white text, `rounded-pill`, links to `/admin`.
-- Hidden for all other roles (the existing console dropdown still surfaces `/admin` for admins via the Console menu — this pill is the new prominent shortcut).
-- Mobile (≤sm): collapses to icon-only.
-
-Therapist console keeps its existing Admin sidebar tab; not duplicated.
+### Other therapist views (Clients/Sessions/Notes/Settings/Admin)
+Not touched — out of scope, the PDF only shows Home.
 
 ## Files
 
 **Edited**
-- `src/pages/Dashboard.tsx` — full layout rewrite to the editorial 5-section structure above; preserves data hooks, modals, spiraling button, mobile bottom nav.
-- `src/components/dashboard/DashboardHeader.tsx` — add admin pill (role-gated), align with cream/sage editorial header.
-- `src/pages/Therapist.tsx` (Home view section only) — replace current home content with hero band + stats grid + today's sessions + alerts + quick note; keep tab routing, sidebar, other views untouched.
-- `src/components/therapist/GreetingHero.tsx`, `TherapistStatsGrid.tsx`, `TodaysAppointments.tsx`, `OnYourRadar.tsx` — reused/refactored to fit the new home composition (white cards, 1.5px borders, Cormorant headings, sage/rust/gold mood colours).
+- `src/components/dashboard/DashboardHeader.tsx` — slim to wordmark + bell + Admin pill + avatar dropdown housing Resources/Console/Settings/Sign-out.
+- `src/components/dashboard/RecentCheckinsCard.tsx` — per-feeling tag colour map + reflection moves under the tag row with `pl-[46px]`.
+- `src/components/dashboard/CheckInPromptCard.tsx` — accept `todayCheckedIn` prop to flip headline + button label after a check-in instead of collapsing.
+- `src/pages/Dashboard.tsx` — drop "checked in today" pill, always render `CheckInPromptCard` (with `todayCheckedIn` prop).
+- `src/components/therapist/TherapistHeader.tsx` — minimal Theralink + alerts pill + DR avatar; drop search toggle + Therapist badge + standalone settings.
+- `src/components/therapist/dashboard/HomeView.tsx` — remove top alerts pill, simplify stat tiles (number-first), always-show mood/stress chips, swap alert-tile bg literal, swap quick-note gradient to lavender→mint.
 
-**New (small)**
-- `src/components/dashboard/HeroGreeting.tsx` — sage→cream gradient hero used by client home (eyebrow date, Cormorant greeting, streak strip).
-- `src/components/dashboard/CheckInPromptCard.tsx` — dark-ink check-in CTA with emoji row.
-- `src/components/dashboard/NextSessionCard.tsx` — white card with therapist avatar + countdown chip.
-- `src/components/dashboard/RecentCheckinsCard.tsx` — list of last 4 check-ins with mood dot + tags + reflection.
-- `src/components/dashboard/BetweenSessionGrid.tsx` — 2×2 support tile grid.
-- `src/components/therapist/dashboard/HomeView.tsx` — composes the new therapist home (greeting + stats + today + alerts + quick note).
+**New**
+- `src/hooks/useTherapistAlertsCount.ts` — small hook returning `{ count }` of active alerts across the therapist's clients (drives the new header pill).
 
 **Not touched**
-- `EmergencyRegulationButton`, `SpiralSessionModal`, and all `/spiral` flows.
-- Routing, auth, data hooks, RLS, edge functions, i18n keys.
-- Other client pages (Progress, Profile, Tools, Tracks, Circles, Auth) — already use the editorial system from earlier passes.
-- Therapist tabs other than Home (Clients, Sessions, Notes, Settings, Admin).
+- `src/components/dashboard/HeroGreeting.tsx`, `NextSessionCard.tsx`, `BetweenSessionGrid.tsx` — already match the PDF.
+- `EmergencyRegulationButton`, `SpiralSessionModal`, `MobileBottomNav` — preserved as-is.
+- `src/pages/Therapist.tsx` view-switching, data fetching, RLS, edge functions, i18n.
 
 ## Verification
-- `/dashboard` renders the 5-section editorial layout exactly as in the client PDF: gradient hero with weekday + Cormorant greeting + streak strip → dark-ink check-in CTA → next session card → recent check-ins → between-session 2×2 → daily quote band.
-- "I'm Spiraling" floating button still appears in its current position with the same pulse animation; opening it still launches the existing spiral session modal — visually unchanged.
-- Admin pill button appears in the dashboard header **only** when the signed-in user is `admin`, links to `/admin`, hidden for client/therapist/moderator.
-- `/therapist` Home tab renders gradient hero with Dr. {Name}, 2×2 stats grid, today's sessions list with mood/stress chips, alerts strip (rust) when present, and the quick-note composer with Save Note → "✓ Saved" feedback. Other therapist tabs unaffected.
-- All surfaces use the cream/sage editorial tokens (Cormorant headings, Outfit body, sage primary, rust alerts, gold accents).
-- Mobile (393×587): both dashboards stack cleanly, no horizontal scroll, bottom nav respects safe-area; tablet/desktop centred container at 390–640px.
+- `/dashboard` header shows only Theralink · bell · (Admin pill if admin) · gradient avatar; clicking avatar opens dropdown with Resources/Console/Settings/Sign-out.
+- Hero, check-in CTA, next session, recent check-ins, between-session grid, daily quote render in PDF order; no "You've checked in today" pill remains.
+- Recent check-ins use the per-feeling palette (anxious red, hopeful green, lonely purple, etc.); reflection sits beneath tags, italic muted, indented under the text column.
+- Check-in CTA card persists all day; after today's check-in, headline + button reflect a follow-up state.
+- "I'm Spiraling" button still floats with original pulse + behaviour.
+- `/therapist` header shows Theralink · `⚠ N alerts` rust pill (only when alerts exist) · DR avatar.
+- HomeView body: hero gradient → 2×2 stats (number-first) → today's sessions with mood/stress chips visible on mobile → alerts list (cream `#fffaf9`, rust border) → quick-note panel with lavender→mint gradient and Save Note → "✓ Saved" toggle.
+- Mobile (393×587): both screens stack cleanly, no horizontal scroll, bottom nav respects safe-area; tablet/desktop remains centred at ≤640px container.
 
