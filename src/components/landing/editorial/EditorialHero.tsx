@@ -24,51 +24,51 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
     >
       <div className="max-w-[1200px] mx-auto relative">
         <div className="max-w-[560px] relative z-10">
-          {/* Eyebrow */}
-          <div
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[12px] font-medium uppercase tracking-[0.06em] mb-7 ll-fade-up"
-            style={{
-              background: 'var(--ll-sage-light)',
-              color: 'var(--ll-sage)',
-              animationDelay: '0.1s',
-            }}
+          {/* OS tagline */}
+          <p
+            className="font-display italic text-[16px] md:text-[17px] mb-6 ll-fade-up"
+            style={{ color: 'var(--ll-ink-light)', animationDelay: '0.1s' }}
           >
-            <span
-              className="w-1.5 h-1.5 rounded-full"
-              style={{ background: 'var(--ll-sage)' }}
-            />
-            {t('hero.editorialEyebrow', 'For therapists & their clients')}
-          </div>
+            {t('hero.osTagline', 'The OS for modern mental healthcare')}
+          </p>
 
-          {/* Audience toggle — quiet text-link pair */}
+          {/* Audience toggle — prominent segmented pill */}
           <div
-            className="flex items-center gap-3 text-[13px] mb-5 ll-fade-up"
-            style={{ animationDelay: '0.15s' }}
+            className="inline-flex items-center p-1 rounded-full mb-8 ll-fade-up bg-white"
+            style={{
+              border: '1px solid var(--ll-sage)',
+              animationDelay: '0.15s',
+            }}
+            role="tablist"
+            aria-label="Choose audience"
           >
             <button
               onClick={() => onAudienceChange('therapist')}
-              className={cn(
-                'transition-colors underline-offset-4',
-                audience === 'therapist' ? 'underline font-medium' : 'hover:underline',
-              )}
+              role="tab"
+              aria-pressed={audience === 'therapist'}
+              aria-selected={audience === 'therapist'}
+              className="h-12 px-7 rounded-full text-[15px] md:text-[16px] font-medium tracking-tight transition-all duration-200"
               style={{
-                color: audience === 'therapist' ? 'var(--ll-ink)' : 'var(--ll-ink-muted)',
+                background: audience === 'therapist' ? 'var(--ll-sage)' : 'transparent',
+                color: audience === 'therapist' ? '#fff' : 'var(--ll-ink-muted)',
+                boxShadow: audience === 'therapist' ? '0 2px 8px rgba(74,124,106,0.25)' : 'none',
               }}
             >
-              I'm a therapist
+              {t('hero.toggleTherapist', "I'm a therapist")}
             </button>
-            <span style={{ color: 'var(--ll-ink-muted)' }}>·</span>
             <button
               onClick={() => onAudienceChange('client')}
-              className={cn(
-                'transition-colors underline-offset-4',
-                audience === 'client' ? 'underline font-medium' : 'hover:underline',
-              )}
+              role="tab"
+              aria-pressed={audience === 'client'}
+              aria-selected={audience === 'client'}
+              className="h-12 px-7 rounded-full text-[15px] md:text-[16px] font-medium tracking-tight transition-all duration-200"
               style={{
-                color: audience === 'client' ? 'var(--ll-ink)' : 'var(--ll-ink-muted)',
+                background: audience === 'client' ? 'var(--ll-sage)' : 'transparent',
+                color: audience === 'client' ? '#fff' : 'var(--ll-ink-muted)',
+                boxShadow: audience === 'client' ? '0 2px 8px rgba(74,124,106,0.25)' : 'none',
               }}
             >
-              I'm a client
+              {t('hero.toggleClient', "I'm a client")}
             </button>
           </div>
 
