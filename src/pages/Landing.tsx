@@ -5,7 +5,7 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { LazySection } from '@/components/LazySection';
 import { EditorialHero } from '@/components/landing/editorial/EditorialHero';
-import { EditorialSocialProofBar } from '@/components/landing/editorial/EditorialSocialProofBar';
+
 import { ProblemSection } from '@/components/landing/editorial/ProblemSection';
 import { HowItWorksDual } from '@/components/landing/editorial/HowItWorksDual';
 import { QuoteBand } from '@/components/landing/editorial/QuoteBand';
@@ -123,8 +123,6 @@ export default function Landing() {
 
       <main className="flex-1 pt-[68px]">
         <EditorialHero audience={audience} onAudienceChange={setAudience} />
-
-        {audience === 'therapist' && <EditorialSocialProofBar />}
 
         {audience === 'therapist' ? (
           <>
