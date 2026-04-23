@@ -126,12 +126,15 @@ export default function Auth() {
             return;
           }
 
-          // No therapist application — standard client flow
+          // No therapist application — branch on role intent
           if (profile.onboarding_completed) {
             navigate(safeRedirect || '/dashboard');
           } else {
             if (safeRedirect) sessionStorage.setItem('theralink_post_onboarding_redirect', safeRedirect);
-            navigate('/onboarding');
+            const intent = (profile as any).intent_role || localStorage.getItem('theralink_role_intent');
+            if (!intent) navigate('/role-select');
+            else if (intent === 'therapist') navigate('/therapist-intake');
+            else navigate('/onboarding');
           }
         })();
       }
