@@ -125,7 +125,7 @@ function StepBar({ current }: { current: number }) {
 export default function TherapistSignup() {
   const navigate = useNavigate();
   const { toast } = useToast();
-  const { user, loading: authLoading } = useAuth();
+  const { user, profile, loading: authLoading } = useAuth();
 
   // Wizard state
   const [step, setStep] = useState(1);
@@ -142,6 +142,13 @@ export default function TherapistSignup() {
   const [showConfirm, setShowConfirm] = useState(false);
   const [aboutSubStep, setAboutSubStep] = useState(1); // 1=PersonalInfo, 2=License, 3=Education, 4=Profile, 5=Documents
   const [customSpecialtyInput, setCustomSpecialtyInput] = useState('');
+
+  // Loop guard: if therapist already has a bio (credentialed), send to console
+  useEffect(() => {
+    if (!authLoading && user && profile && (profile as any)?.therapist_bio) {
+      navigate('/therapist', { replace: true });
+    }
+  }, [user, profile, authLoading, navigate]);
 
   // If user is already logged in, skip step 1
   useEffect(() => {
