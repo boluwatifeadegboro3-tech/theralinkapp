@@ -125,7 +125,7 @@ function StepBar({ current }: { current: number }) {
 export default function TherapistSignup() {
   const navigate = useNavigate();
   const { toast } = useToast();
-  const { user, loading: authLoading } = useAuth();
+  const { user, profile, loading: authLoading } = useAuth();
 
   // Wizard state
   const [step, setStep] = useState(1);
@@ -142,6 +142,13 @@ export default function TherapistSignup() {
   const [showConfirm, setShowConfirm] = useState(false);
   const [aboutSubStep, setAboutSubStep] = useState(1); // 1=PersonalInfo, 2=License, 3=Education, 4=Profile, 5=Documents
   const [customSpecialtyInput, setCustomSpecialtyInput] = useState('');
+
+  // Loop guard: if therapist already has a bio (credentialed), send to console
+  useEffect(() => {
+    if (!authLoading && user && profile && (profile as any)?.therapist_bio) {
+      navigate('/therapist', { replace: true });
+    }
+  }, [user, profile, authLoading, navigate]);
 
   // If user is already logged in, skip step 1
   useEffect(() => {
@@ -161,6 +168,22 @@ export default function TherapistSignup() {
   });
 
   const selectedSpecialties = aboutForm.watch('specialties') || [];
+
+  // Pre-fill from intake answers stored on profile
+  useEffect(() => {
+    if (!profile) return;
+    const p = profile as any;
+    const fullName = p.nickname ? `${p.professional_title ? p.professional_title + ' ' : ''}${p.nickname}`.trim() : '';
+    if (fullName && !aboutForm.getValues('fullName')) aboutForm.setValue('fullName', fullName);
+    if (p.professional_title && !aboutForm.getValues('professionalTitle')) {
+      aboutForm.setValue('professionalTitle', p.professional_title);
+    }
+    if (p.practice_modality && (aboutForm.getValues('specialties') || []).length === 0) {
+      aboutForm.setValue('specialties', [p.practice_modality]);
+    }
+    if (p.therapist_currency) setSelectedCurrency(p.therapist_currency);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [profile]);
 
   const toggleSpecialty = (s: string) => {
     const cur = selectedSpecialties;

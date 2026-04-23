@@ -85,7 +85,7 @@ export default function TherapistIntake() {
       const colors = ['#4a7c6a', '#b8975a', '#1e3a2f'];
       confetti({ particleCount: 80, spread: 70, origin: { y: 0.4 }, colors });
 
-      setTimeout(() => navigate('/therapist'), 2400);
+      setTimeout(() => navigate('/therapist-signup'), 2400);
     } catch (e: any) {
       toast({ title: 'Could not save', description: e.message ?? 'Please try again.', variant: 'destructive' });
     } finally {
@@ -283,7 +283,7 @@ export default function TherapistIntake() {
         </div>
 
         <p className="text-xs text-muted-foreground text-center mt-6">
-          You'll complete clinical credentials inside the console for marketplace listing.
+          Next: complete your professional credentials so clients can find you.
         </p>
       </div>
     </div>
