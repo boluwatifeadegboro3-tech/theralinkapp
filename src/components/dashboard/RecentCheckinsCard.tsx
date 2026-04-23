@@ -70,14 +70,9 @@ export function RecentCheckinsCard({ checkIns }: RecentCheckinsCardProps) {
                     {m.emoji}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <div className="flex items-center justify-between gap-2">
-                      <p className="text-xs text-muted-foreground font-sans">
-                        {format(date, 'MMM d')} · {format(date, 'h:mm a')}
-                      </p>
-                      <span className={`text-[11px] font-medium tabular-nums ${m.text}`}>
-                        {c.mood_int}/10
-                      </span>
-                    </div>
+                    <p className="text-xs text-muted-foreground font-sans">
+                      {format(date, 'MMM d')} · {format(date, 'h:mm a')}
+                    </p>
                     {c.feeling_tags && c.feeling_tags.length > 0 && (
                       <div className="mt-1.5 flex flex-wrap gap-1.5">
                         {c.feeling_tags.slice(0, 4).map((tag) => {
@@ -96,7 +91,7 @@ export function RecentCheckinsCard({ checkIns }: RecentCheckinsCardProps) {
                     )}
                   </div>
                 </div>
-                {c.reflection_text && (
+                {c.reflection_text && c.reflection_text.trim().length > 10 && (
                   <p
                     className="mt-2 text-xs italic text-muted-foreground line-clamp-2 leading-relaxed"
                     style={{ paddingLeft: 46 }}
