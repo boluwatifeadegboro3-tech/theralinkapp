@@ -10,6 +10,8 @@ import { SplashScreen } from "@/components/SplashScreen";
 const Landing = lazy(() => import("./pages/Landing"));
 const Auth = lazy(() => import("./pages/Auth"));
 const Onboarding = lazy(() => import("./pages/Onboarding"));
+const RoleSelect = lazy(() => import("./pages/RoleSelect"));
+const TherapistIntake = lazy(() => import("./pages/TherapistIntake"));
 const PreAuthQuestionnaire = lazy(() => import("./pages/PreAuthQuestionnaire"));
 
 // Core authenticated pages
@@ -119,6 +121,8 @@ const router = createBrowserRouter(
         { path: "/", element: <Landing /> },
         { path: "/auth", element: <Auth /> },
         { path: "/onboarding", element: <Onboarding /> },
+        { path: "/role-select", element: <RoleSelect /> },
+        { path: "/therapist-intake", element: <TherapistIntake /> },
         { path: "/questionnaire", element: <PreAuthQuestionnaire /> },
         { path: "/dashboard", element: <Dashboard /> },
         { path: "/check-in", element: <CheckIn /> },

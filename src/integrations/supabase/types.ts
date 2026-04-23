@@ -1704,9 +1704,11 @@ export type Database = {
           additional_context: string | null
           assessment_reminder_enabled: boolean | null
           baseline_assessment_completed: boolean | null
+          between_session_challenges: string[] | null
           coping_patterns: string[] | null
           country: string | null
           created_at: string | null
+          current_client_count: number | null
           daily_quote_enabled: boolean | null
           eligibility_confirmed: boolean | null
           email: string
@@ -1714,6 +1716,7 @@ export type Database = {
           id: string
           intensity_level: string | null
           intent_reasons: string[] | null
+          intent_role: string | null
           last_active_at: string | null
           last_assessment_reminder: string | null
           last_quote_notification: string | null
@@ -1725,8 +1728,11 @@ export type Database = {
           onboarding_completed: boolean | null
           onboarding_goals: string[] | null
           organization_id: string | null
+          practice_modality: string | null
+          professional_title: string | null
           reengagement_email_unsubscribed: boolean | null
           referral_code: string | null
+          referral_source: string | null
           stability_sprint_completed: boolean | null
           stability_sprint_started_at: string | null
           strikes_count: number | null
@@ -1745,9 +1751,11 @@ export type Database = {
           additional_context?: string | null
           assessment_reminder_enabled?: boolean | null
           baseline_assessment_completed?: boolean | null
+          between_session_challenges?: string[] | null
           coping_patterns?: string[] | null
           country?: string | null
           created_at?: string | null
+          current_client_count?: number | null
           daily_quote_enabled?: boolean | null
           eligibility_confirmed?: boolean | null
           email: string
@@ -1755,6 +1763,7 @@ export type Database = {
           id: string
           intensity_level?: string | null
           intent_reasons?: string[] | null
+          intent_role?: string | null
           last_active_at?: string | null
           last_assessment_reminder?: string | null
           last_quote_notification?: string | null
@@ -1766,8 +1775,11 @@ export type Database = {
           onboarding_completed?: boolean | null
           onboarding_goals?: string[] | null
           organization_id?: string | null
+          practice_modality?: string | null
+          professional_title?: string | null
           reengagement_email_unsubscribed?: boolean | null
           referral_code?: string | null
+          referral_source?: string | null
           stability_sprint_completed?: boolean | null
           stability_sprint_started_at?: string | null
           strikes_count?: number | null
@@ -1786,9 +1798,11 @@ export type Database = {
           additional_context?: string | null
           assessment_reminder_enabled?: boolean | null
           baseline_assessment_completed?: boolean | null
+          between_session_challenges?: string[] | null
           coping_patterns?: string[] | null
           country?: string | null
           created_at?: string | null
+          current_client_count?: number | null
           daily_quote_enabled?: boolean | null
           eligibility_confirmed?: boolean | null
           email?: string
@@ -1796,6 +1810,7 @@ export type Database = {
           id?: string
           intensity_level?: string | null
           intent_reasons?: string[] | null
+          intent_role?: string | null
           last_active_at?: string | null
           last_assessment_reminder?: string | null
           last_quote_notification?: string | null
@@ -1807,8 +1822,11 @@ export type Database = {
           onboarding_completed?: boolean | null
           onboarding_goals?: string[] | null
           organization_id?: string | null
+          practice_modality?: string | null
+          professional_title?: string | null
           reengagement_email_unsubscribed?: boolean | null
           referral_code?: string | null
+          referral_source?: string | null
           stability_sprint_completed?: boolean | null
           stability_sprint_started_at?: string | null
           strikes_count?: number | null

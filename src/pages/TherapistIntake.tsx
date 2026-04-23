@@ -1,0 +1,291 @@
+import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { motion, AnimatePresence } from 'framer-motion';
+import confetti from 'canvas-confetti';
+import { ArrowRight, ArrowLeft, Stethoscope, Sparkles, Check } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { useAuth } from '@/lib/auth';
+import { supabase } from '@/integrations/supabase/client';
+import { useToast } from '@/hooks/use-toast';
+import { TheralinkLogo } from '@/components/TheralinkLogo';
+import { cn } from '@/lib/utils';
+import { usePageMeta } from '@/hooks/usePageMeta';
+
+const TITLES = ['Dr', 'Mr', 'Ms', 'Mx', 'Other'];
+const MODALITIES = ['CBT', 'Psychotherapy', 'Counselling', 'Coaching', 'Other'];
+const CHALLENGES = ['Admin & notes', 'Tracking client progress', 'Client engagement', 'Session prep'];
+const REFERRAL_SOURCES = ['Search', 'Social media', 'Colleague', 'Conference', 'Other'];
+
+const ROLE_KEY = 'theralink_role_intent';
+const TOTAL = 5;
+
+export default function TherapistIntake() {
+  usePageMeta({ title: 'Therapist setup · Theralink', description: 'Quick setup for your Theralink therapist console.' });
+  const { user, profile, loading: authLoading, refreshProfile } = useAuth();
+  const navigate = useNavigate();
+  const { toast } = useToast();
+
+  const [step, setStep] = useState(1);
+  const [title, setTitle] = useState('');
+  const [name, setName] = useState('');
+  const [modality, setModality] = useState('');
+  const [modalityOther, setModalityOther] = useState('');
+  const [clientCount, setClientCount] = useState<string>('');
+  const [challenges, setChallenges] = useState<string[]>([]);
+  const [referral, setReferral] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [done, setDone] = useState(false);
+
+  // Strict gate — only therapist intent allowed here
+  useEffect(() => {
+    if (authLoading) return;
+    if (!user) { navigate('/auth'); return; }
+    const stored = (profile as any)?.intent_role || localStorage.getItem(ROLE_KEY);
+    if (!stored) navigate('/role-select', { replace: true });
+    else if (stored === 'client') navigate('/onboarding', { replace: true });
+    else if (profile?.onboarding_completed) navigate('/therapist', { replace: true });
+  }, [user, profile, authLoading, navigate]);
+
+  const toggleChallenge = (c: string) => {
+    setChallenges((prev) => prev.includes(c) ? prev.filter((x) => x !== c) : [...prev, c]);
+  };
+
+  const canNext =
+    (step === 1 && !!title && name.trim().length > 0) ||
+    (step === 2 && !!modality && (modality !== 'Other' || modalityOther.trim().length > 0)) ||
+    (step === 3 && clientCount !== '' && Number(clientCount) >= 0 && Number(clientCount) <= 200) ||
+    (step === 4 && challenges.length > 0) ||
+    (step === 5 && !!referral);
+
+  const handleSubmit = async () => {
+    if (!user) return;
+    setSubmitting(true);
+    try {
+      const finalModality = modality === 'Other' ? modalityOther.trim() : modality;
+      const { error } = await supabase
+        .from('profiles')
+        .update({
+          intent_role: 'therapist',
+          nickname: name.trim(),
+          professional_title: title,
+          practice_modality: finalModality,
+          current_client_count: Number(clientCount),
+          between_session_challenges: challenges,
+          referral_source: referral,
+          onboarding_completed: true,
+        } as any)
+        .eq('id', user.id);
+      if (error) throw error;
+      await refreshProfile();
+      setDone(true);
+
+      const colors = ['#4a7c6a', '#b8975a', '#1e3a2f'];
+      confetti({ particleCount: 80, spread: 70, origin: { y: 0.4 }, colors });
+
+      setTimeout(() => navigate('/therapist'), 2400);
+    } catch (e: any) {
+      toast({ title: 'Could not save', description: e.message ?? 'Please try again.', variant: 'destructive' });
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  if (done) {
+    return (
+      <div className="min-h-screen flex flex-col items-center justify-center bg-background p-6 text-center">
+        <div className="w-20 h-20 rounded-full bg-primary/15 flex items-center justify-center mb-6">
+          <Sparkles className="h-9 w-9 text-primary" />
+        </div>
+        <h1 className="font-display font-light text-3xl text-foreground tracking-tight">
+          Welcome, <em className="text-gold not-italic italic">{title} {name.split(' ')[0]}</em>
+        </h1>
+        <p className="text-muted-foreground mt-3 max-w-sm">
+          Your console is ready. Taking you in now…
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-background py-8 px-5">
+      <div className="max-w-md mx-auto">
+        <div className="flex items-center justify-center gap-2 mb-8">
+          <TheralinkLogo size="lg" />
+          <span className="font-display font-light text-2xl tracking-tight text-foreground">
+            Thera<span className="text-primary">link</span>
+          </span>
+        </div>
+
+        {/* Progress */}
+        <div className="mb-8 space-y-2">
+          <div className="flex gap-1">
+            {Array.from({ length: TOTAL }).map((_, i) => (
+              <div
+                key={i}
+                className={cn(
+                  'flex-1 h-1.5 rounded-full transition-all duration-500',
+                  i < step ? 'bg-primary' : 'bg-muted'
+                )}
+              />
+            ))}
+          </div>
+          <p className="text-[11px] text-muted-foreground text-center">Step {step} of {TOTAL}</p>
+        </div>
+
+        <div className="rounded-3xl bg-card border-[1.5px] border-card-border p-6 md:p-7">
+          <div className="flex items-center gap-3 mb-5">
+            <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
+              <Stethoscope className="h-5 w-5 text-primary" />
+            </div>
+            <p className="eyebrow">Therapist setup</p>
+          </div>
+
+          <AnimatePresence mode="wait">
+            {step === 1 && (
+              <motion.div key="s1" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} className="space-y-5">
+                <h2 className="font-display font-light text-2xl text-foreground leading-tight">
+                  What's your <em className="text-gold not-italic italic">name</em> and title?
+                </h2>
+                <div className="space-y-2">
+                  <Label>Title</Label>
+                  <Select value={title} onValueChange={setTitle}>
+                    <SelectTrigger className="h-11"><SelectValue placeholder="Select" /></SelectTrigger>
+                    <SelectContent>
+                      {TITLES.map((t) => <SelectItem key={t} value={t}>{t}</SelectItem>)}
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="space-y-2">
+                  <Label>Full name</Label>
+                  <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Sarah Johnson" maxLength={80} />
+                </div>
+              </motion.div>
+            )}
+
+            {step === 2 && (
+              <motion.div key="s2" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} className="space-y-5">
+                <h2 className="font-display font-light text-2xl text-foreground leading-tight">
+                  What type of <em className="text-gold not-italic italic">therapy</em> do you practise?
+                </h2>
+                <div className="grid grid-cols-1 gap-2">
+                  {MODALITIES.map((m) => (
+                    <button
+                      key={m}
+                      type="button"
+                      onClick={() => setModality(m)}
+                      className={cn(
+                        'h-12 rounded-2xl border-[1.5px] text-sm font-medium font-sans text-left px-4 transition-colors',
+                        modality === m ? 'border-primary bg-primary/5 text-foreground' : 'border-card-border bg-card text-foreground hover:border-primary/40'
+                      )}
+                    >
+                      {m}
+                    </button>
+                  ))}
+                </div>
+                {modality === 'Other' && (
+                  <div className="space-y-2">
+                    <Label>Tell us more</Label>
+                    <Input value={modalityOther} onChange={(e) => setModalityOther(e.target.value)} placeholder="e.g. EMDR, Gestalt…" maxLength={60} />
+                  </div>
+                )}
+              </motion.div>
+            )}
+
+            {step === 3 && (
+              <motion.div key="s3" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} className="space-y-5">
+                <h2 className="font-display font-light text-2xl text-foreground leading-tight">
+                  How many <em className="text-gold not-italic italic">clients</em> are you currently seeing?
+                </h2>
+                <Input
+                  type="number"
+                  inputMode="numeric"
+                  min={0}
+                  max={200}
+                  value={clientCount}
+                  onChange={(e) => setClientCount(e.target.value)}
+                  placeholder="e.g. 12"
+                />
+                <p className="text-xs text-muted-foreground">Helps us tailor your dashboard.</p>
+              </motion.div>
+            )}
+
+            {step === 4 && (
+              <motion.div key="s4" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} className="space-y-5">
+                <h2 className="font-display font-light text-2xl text-foreground leading-tight">
+                  Biggest <em className="text-gold not-italic italic">challenge</em> between sessions?
+                </h2>
+                <p className="text-xs text-muted-foreground">Pick one or more.</p>
+                <div className="flex flex-wrap gap-2">
+                  {CHALLENGES.map((c) => {
+                    const active = challenges.includes(c);
+                    return (
+                      <button
+                        key={c}
+                        type="button"
+                        onClick={() => toggleChallenge(c)}
+                        className={cn(
+                          'inline-flex items-center gap-1.5 h-10 px-4 rounded-full border-[1.5px] text-sm font-medium font-sans transition-colors',
+                          active ? 'border-primary bg-primary/10 text-foreground' : 'border-card-border bg-card text-foreground hover:border-primary/40'
+                        )}
+                      >
+                        {active && <Check className="h-3.5 w-3.5 text-primary" />}
+                        {c}
+                      </button>
+                    );
+                  })}
+                </div>
+              </motion.div>
+            )}
+
+            {step === 5 && (
+              <motion.div key="s5" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} className="space-y-5">
+                <h2 className="font-display font-light text-2xl text-foreground leading-tight">
+                  How did you <em className="text-gold not-italic italic">hear</em> about Theralink?
+                </h2>
+                <div className="grid grid-cols-1 gap-2">
+                  {REFERRAL_SOURCES.map((r) => (
+                    <button
+                      key={r}
+                      type="button"
+                      onClick={() => setReferral(r)}
+                      className={cn(
+                        'h-12 rounded-2xl border-[1.5px] text-sm font-medium font-sans text-left px-4 transition-colors',
+                        referral === r ? 'border-primary bg-primary/5 text-foreground' : 'border-card-border bg-card text-foreground hover:border-primary/40'
+                      )}
+                    >
+                      {r}
+                    </button>
+                  ))}
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          <div className="flex items-center gap-3 mt-7">
+            {step > 1 && (
+              <Button variant="outline" onClick={() => setStep(step - 1)} className="flex-1">
+                <ArrowLeft className="h-4 w-4" /> Back
+              </Button>
+            )}
+            {step < TOTAL ? (
+              <Button variant="hero" onClick={() => setStep(step + 1)} disabled={!canNext} className="flex-1">
+                Continue <ArrowRight className="h-4 w-4" />
+              </Button>
+            ) : (
+              <Button variant="hero" onClick={handleSubmit} disabled={!canNext || submitting} className="flex-1">
+                {submitting ? 'Setting up…' : 'Enter console'} <ArrowRight className="h-4 w-4" />
+              </Button>
+            )}
+          </div>
+        </div>
+
+        <p className="text-xs text-muted-foreground text-center mt-6">
+          You'll complete clinical credentials inside the console for marketplace listing.
+        </p>
+      </div>
+    </div>
+  );
+}
