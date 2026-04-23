@@ -169,6 +169,22 @@ export default function TherapistSignup() {
 
   const selectedSpecialties = aboutForm.watch('specialties') || [];
 
+  // Pre-fill from intake answers stored on profile
+  useEffect(() => {
+    if (!profile) return;
+    const p = profile as any;
+    const fullName = p.nickname ? `${p.professional_title ? p.professional_title + ' ' : ''}${p.nickname}`.trim() : '';
+    if (fullName && !aboutForm.getValues('fullName')) aboutForm.setValue('fullName', fullName);
+    if (p.professional_title && !aboutForm.getValues('professionalTitle')) {
+      aboutForm.setValue('professionalTitle', p.professional_title);
+    }
+    if (p.practice_modality && (aboutForm.getValues('specialties') || []).length === 0) {
+      aboutForm.setValue('specialties', [p.practice_modality]);
+    }
+    if (p.therapist_currency) setSelectedCurrency(p.therapist_currency);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [profile]);
+
   const toggleSpecialty = (s: string) => {
     const cur = selectedSpecialties;
     aboutForm.setValue('specialties', cur.includes(s) ? cur.filter(x => x !== s) : [...cur, s]);
