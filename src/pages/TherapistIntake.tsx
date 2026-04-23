@@ -283,7 +283,7 @@ export default function TherapistIntake() {
         </div>
 
         <p className="text-xs text-muted-foreground text-center mt-6">
-          You'll complete clinical credentials inside the console for marketplace listing.
+          Next: complete your professional credentials so clients can find you.
         </p>
       </div>
     </div>
