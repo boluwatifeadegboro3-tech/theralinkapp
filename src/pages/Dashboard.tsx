@@ -148,7 +148,7 @@ export default function Dashboard() {
             className="rounded-[20px] p-6 text-center"
             style={{ background: 'linear-gradient(135deg, #f5ede8 0%, #f0ece0 100%)' }}
           >
-            <p className="eyebrow mb-3" style={{ color: 'hsl(var(--gold))' }}>Daily reflection</p>
+            <p className="eyebrow mb-3" style={{ color: '#4a7c6a' }}>Daily reflection</p>
             <p className="font-display italic text-xl md:text-2xl leading-snug" style={{ color: '#b8975a' }}>
               "{quote.text}"
             </p>
