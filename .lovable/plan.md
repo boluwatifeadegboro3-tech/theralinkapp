@@ -1,69 +1,85 @@
 
 
 ## Goal
-Three small, surgical edits to the client dashboard area:
+Three small dashboard polish fixes + a new branching role-picker onboarding entry.
 
-1. Restyle the **Chat / Prep / Schedule / Workspace** quick-action pills in the therapist's `ClientDetailSheet` to match the reference image (pill-shaped, white, soft 1.5px sage border, bold dark icon + bold dark `Outfit` label, no shrunken buttons).
-2. Make the **AppTour welcome modal** (image #2) appear **only once for brand-new first-time users** (right after they finish onboarding) and **never again**.
-3. Make the **Therapist Console** reachable from the **client dashboard** as a prominent shortcut for users whose role is `therapist` (currently only buried inside the avatar dropdown — they have no obvious way back into their console).
+## 1. Recent check-ins polish — `RecentCheckinsCard.tsx`
+- Remove the `{c.mood_int}/10` chip on the right of each row. Show emoji circle + tags only.
+- Change the date row layout from `justify-between` to a simple line (date · time, left-aligned).
+- Only render reflection text if `reflection_text.trim().length > 10` (drops noisy short answers like "no", "ok", "yes").
 
-Nothing else changes — Spiraling button, Admin pill, hero, check-in card, recent check-ins, between-session grid, daily quote all stay exactly as they are.
+## 2. Check-in CTA copy — `CheckInPromptCard.tsx`
+- Headline when **not** checked in today: **"How are you feeling *right now?*"** (already correct — verify).
+- Headline when checked in today: **"Add another *reflection?*"** (already correct).
+- The user's note flags they're seeing the wrong headline state — likely `todayCheckedIn` is computing true incorrectly OR the labels were swapped. Plan: re-verify the prop wiring in `Dashboard.tsx` (`calculateTodayCheckedIn`) and ensure the **default / not-checked-in** state shows "How are you feeling right now?" — keep current copy mapping; no swap needed, just confirm during implementation that the live preview matches.
 
-## 1. Quick-action pills — `ClientDetailSheet.tsx`
+## 3. Colour tweaks
+- `CheckInPromptCard.tsx`: change card background from `#1a1714` → **`#1e3a2f`** (deep warm forest green). Keep gold italic accent + sage primary CTA.
+- `Dashboard.tsx` daily-quote band: change the `Daily reflection` eyebrow colour from gold → **`#4a7c6a`** (sage) so it matches the other section eyebrows. The italic quote body stays gold.
 
-The current bar uses thin `variant="outline"` buttons that render small with muted icons. The reference image shows generously sized white pill buttons with a soft 1.5px hairline border and bold dark icon+label.
+## 4. Branching onboarding flow — new entry screen + therapist intake
 
-Change in `src/components/therapist/ClientDetailSheet.tsx` (lines ~213-264):
-- Wrap buttons in a horizontally scrollable row on mobile (`flex gap-3 overflow-x-auto pb-1 -mx-1 px-1`) so all four are fully readable at 393px without squishing.
-- Each button: `h-11 px-5 rounded-pill bg-card border-[1.5px] border-card-border text-foreground font-sans font-semibold text-sm gap-2 hover:border-primary/40 hover:bg-card shrink-0`.
-- Icons: `h-4 w-4 stroke-[2.25]` (bolder stroke, current `text-foreground`, not muted).
-- Drop `flex-1` and `min-w-[70px]` — pills size to content like the reference.
-- Keep all `onClick` handlers and navigation targets unchanged.
+### New entry: "I am joining as…"
+Add a new first step before any onboarding content. Implementation: a small new page `src/pages/RoleSelect.tsx` shown right after signup (and reachable at `/role-select`).
+- Two large cards: **Therapist** (stethoscope icon, sage) and **Client** (heart icon, warm cream).
+- Selecting **Therapist** → navigates to `/therapist-intake` (new lightweight 5-question wizard, see below).
+- Selecting **Client** → navigates to `/onboarding` (existing client flow, restructured to match the 5 questions specified).
+- Selection is persisted to `profiles.intent_role` (existing column already used) and to localStorage (`theralink_role_intent`) so refresh / back-button never crosses streams.
 
-Result matches image #1 exactly: four equal-height white pills, bold black icon + label, sage hover hint.
+### Therapist intake — new `src/pages/TherapistIntake.tsx`
+Lightweight 5-question wizard (separate from the rigorous `/therapist-signup` credentialing flow, which still runs after intake to gate marketplace visibility). Questions:
+1. Name + professional title (`Dr / Mr / Ms / Mx / Other` select + name input).
+2. Type of therapy practiced (CBT, Psychotherapy, Counselling, Coaching, Other — single-select, "Other" reveals input).
+3. How many clients currently seeing? (numeric input, `0-200`).
+4. Biggest challenge between sessions (multi-select chips: Admin & notes, Tracking client progress, Client engagement, Session prep).
+5. How did you hear about Theralink? (single-select: Search, Social, Colleague, Conference, Other).
 
-## 2. AppTour shown only once for new users — `src/components/onboarding/AppTour.tsx`
+On submit, persist to `profiles` (nickname = first name, `professional_title`, `practice_modality`, `current_client_count`, `between_session_challenges` jsonb, `referral_source`) and mark `onboarding_completed = true`. Show the warm welcome screen → route to `/therapist`.
 
-Currently `MAX_SHOWS = 3` and the tour fires for every signed-in user on every dashboard visit until the local counter hits 3.
+### Client intake — restructure existing `src/pages/Onboarding.tsx`
+Replace the current 6-step flow with the requested 5 questions, in this order:
+1. First name (text input, saved to `profile.nickname`).
+2. Currently working with a therapist? (Yes / Not yet — radio cards).
+3. If "Yes" → optional therapist invite code field (skippable). Uses existing invite-code lookup.
+4. What brings you to Theralink? (multi-select: Support between sessions, Track how I'm feeling, Feel less alone, Prepare for sessions — saved to `onboarding_goals`).
+5. Privacy reassurance screen — "Your space is private. Only you and your therapist can see your check-ins." with a Lock icon, sage-cream gradient, single "Enter Theralink" CTA.
 
-Changes:
-- Set `MAX_SHOWS = 1`.
-- Gate the tour on **new users only**: in the same `useEffect`, skip if `profile.onboarding_completed_at` is missing OR older than 24 hours. Use `useAuth()` to read profile. This makes the modal appear exactly once, the first time a freshly onboarded user lands on `/dashboard`. Existing users who have already completed onboarding more than a day ago will not see it (clears any leftover from previous logic).
-- Persist `theralink_tour_show_count = 1` after the single show so it can never re-fire even if profile timestamps change.
-- Keep the dismiss/skip behaviour identical.
+Existing safety/eligibility consent is preserved as a small required checkbox on screen 5 (legal requirement remembered from `mem://safety/onboarding-eligibility-consent`) so we don't drop the BACP/GDPR-aligned consent gate. All other current onboarding steps (country, baseline assessment) move to a *post-onboarding* optional setup card on the dashboard rather than blocking entry.
 
-Acceptance: a brand-new account that just finished `/onboarding` sees the welcome modal once on their first dashboard visit. On every subsequent visit (including refreshes, sign-outs, returning days later), it never appears again. Existing users see nothing.
+On submit → existing `/dashboard`.
 
-## 3. Therapist Console shortcut on the client dashboard — `DashboardHeader.tsx`
+### Routing & strict separation
+- `Auth.tsx` post-signup branch: when `profile.onboarding_completed === false` AND no `intent_role` set → redirect to `/role-select` instead of `/onboarding`.
+- `Dashboard.tsx` and `Therapist.tsx` redirect logic stay unchanged — they already gate on `onboarding_completed`.
+- Therapist users can never see the client onboarding (gated by `intent_role === 'therapist'` check at the top of `Onboarding.tsx`, which redirects to `/therapist-intake`). Same protection in reverse on `TherapistIntake.tsx`.
 
-Therapists currently have to open the avatar dropdown to find their console. Add a prominent header pill next to the existing Admin pill, visible **only when `userRole === 'therapist'`** (admins already have their Admin pill; moderators get the existing dropdown link).
-
-Change in `src/components/dashboard/DashboardHeader.tsx`:
-- Right of `MessageNotificationBell`, before the Admin pill, insert:
-  ```
-  {userRole === 'therapist' && (
-    <Link to="/therapist" aria-label="Therapist console"
-      className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-foreground text-background text-xs font-medium font-sans hover:bg-foreground/90 transition-colors">
-      <Stethoscope className="h-3.5 w-3.5" />
-      <span className="hidden sm:inline">Console</span>
-    </Link>
-  )}
-  ```
-- Mobile collapses to icon-only (matches the existing Admin pill pattern).
-- The avatar-dropdown "Therapist Console" entry stays as a secondary entry point.
+### Note on the existing `/therapist-signup` credentialing wizard
+The rigorous 5-step credential application (`TherapistSignup.tsx`) is **kept intact** and still required for marketplace visibility & verified badge. The new `/therapist-intake` is the *first-touch* welcome wizard that gets a therapist into their console quickly; the credentialing wizard is surfaced inside the therapist console as a "Complete your professional profile" call-to-action, and is what unlocks the public marketplace listing. (If you'd rather *replace* the credentialing wizard entirely with this 5-question intake, say the word and I'll fold them together — but you'd lose license verification.)
 
 ## Files
+
 **Edited**
-- `src/components/therapist/ClientDetailSheet.tsx` — restyle the 4-button quick-action bar to match the reference pills.
-- `src/components/onboarding/AppTour.tsx` — `MAX_SHOWS = 1`, gate to new users via `profile.onboarding_completed_at`, keep persisted counter.
-- `src/components/dashboard/DashboardHeader.tsx` — add therapist-role "Console" pill (Stethoscope icon, dark-ink, links to `/therapist`).
+- `src/components/dashboard/RecentCheckinsCard.tsx` — drop `/10` chip, simplify date row, gate reflection on >10 chars.
+- `src/components/dashboard/CheckInPromptCard.tsx` — bg → `#1e3a2f`; verify headline copy.
+- `src/pages/Dashboard.tsx` — daily-reflection eyebrow colour → `#4a7c6a`.
+- `src/pages/Onboarding.tsx` — restructure to client-only 5-step flow + intent gate.
+- `src/pages/Auth.tsx` — post-auth branching to `/role-select` when intent unset.
+
+**New**
+- `src/pages/RoleSelect.tsx` — two-card "I am joining as…" picker.
+- `src/pages/TherapistIntake.tsx` — 5-question therapist quickstart wizard + warm welcome.
+- Routes added in `src/App.tsx`: `/role-select`, `/therapist-intake`.
+
+**Migration**
+- Add nullable columns to `profiles`: `intent_role` (text), `professional_title` (text), `practice_modality` (text), `current_client_count` (int), `between_session_challenges` (text[]), `referral_source` (text). All optional; RLS is already per-user on profiles.
 
 **Not touched**
-- I'm Spiraling button + modal, Admin pill, hero, check-in card, recent check-ins, between-session grid, daily quote, Mobile bottom nav.
-- Therapist HomeView, TherapistHeader, alerts hook, RLS, edge functions, i18n keys, routing.
+- I'm Spiraling button + modal · Admin pill · Console pill · existing therapist credentialing wizard · client dashboard layout (besides the two visual fixes above) · therapist dashboard.
 
 ## Verification
-- The Chat / Prep / Schedule / Workspace bar in the therapist client sheet renders as four white rounded pills with bold black icons + labels, matching the reference image; horizontally scrolls cleanly at 393px; all four navigation targets unchanged.
-- A brand-new user who just completed `/onboarding` sees the "Welcome to Theralink 👋" tour exactly once on their first `/dashboard` visit, and never again on subsequent visits, refreshes, or sign-ins. Existing accounts (onboarded >24h ago) never see it.
-- A signed-in **therapist** lands on `/dashboard` and sees a dark-ink **Console** pill (stethoscope icon) in the header that takes them straight to `/therapist`. Clients (non-therapists) see no such pill. Admins continue to see the Admin pill.
+- Recent check-ins: no `5/10` chip anywhere; emoji + tags + (only if >10 chars) italic reflection.
+- Check-in card: deep forest-green `#1e3a2f` background, gold italic accent, sage CTA. Default headline reads "How are you feeling *right now?*" before any check-in today.
+- Daily reflection eyebrow renders sage `#4a7c6a`, matching other eyebrows; italic quote stays gold.
+- A brand-new signup lands on `/role-select`, picks Therapist → 5-question therapist intake → welcome → `/therapist`. Picks Client → 5-question client intake → welcome → `/dashboard`. Therapist can never reach client questions and vice versa, even via direct URL.
+- Mobile (393×587): role picker, both intakes stack cleanly; no horizontal scroll.
 
