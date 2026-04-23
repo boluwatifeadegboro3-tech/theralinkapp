@@ -121,6 +121,8 @@ const router = createBrowserRouter(
         { path: "/", element: <Landing /> },
         { path: "/auth", element: <Auth /> },
         { path: "/onboarding", element: <Onboarding /> },
+        { path: "/role-select", element: <RoleSelect /> },
+        { path: "/therapist-intake", element: <TherapistIntake /> },
         { path: "/questionnaire", element: <PreAuthQuestionnaire /> },
         { path: "/dashboard", element: <Dashboard /> },
         { path: "/check-in", element: <CheckIn /> },
