@@ -240,7 +240,7 @@ export default function Auth() {
           if (redirectParam && redirectParam.startsWith('/') && !redirectParam.startsWith('//')) {
             sessionStorage.setItem('theralink_post_onboarding_redirect', redirectParam);
           }
-          navigate('/onboarding');
+          navigate('/role-select');
         }
       } else {
         const { error } = await signIn(email, password);
