@@ -16,7 +16,7 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 
 const TITLES = ['Dr', 'Mr', 'Ms', 'Mx', 'Other'];
 const MODALITIES = ['CBT', 'Psychotherapy', 'Counselling', 'Coaching', 'Other'];
-const CHALLENGES = ['Admin & notes', 'Tracking client progress', 'Client engagement', 'Session prep'];
+const CHALLENGES = ['Admin & notes', 'Tracking client progress', 'Client engagement', 'Session prep', 'Other'];
 const REFERRAL_SOURCES = ['Search', 'Social media', 'Colleague', 'Conference', 'Other'];
 
 const ROLE_KEY = 'theralink_role_intent';
