@@ -1,44 +1,40 @@
 
 
 ## Goal
-After a therapist finishes the new 5-question `/therapist-intake` quickstart, route them into the existing rigorous credentialing wizard (`/therapist-signup`) so they complete the professional verification step exactly as before — instead of dropping them straight into `/therapist`.
+Two small adjustments to the therapist intake → credentialing flow:
+
+1. **Confirm/preserve** the redirect from `/therapist-intake` to the full `/therapist-signup` wizard after the 5 quickstart questions (already in place — keep as-is and verify the "Welcome, Dr {Name}" beat hands off cleanly into the Safety → About You → Agreement → Submit screens shown in the reference images).
+2. **Add a customisable "Other" option** to the **Biggest challenge between sessions?** step (step 4) of `/therapist-intake` so therapists can type their own answer instead of being limited to the four preset chips.
+
+Nothing else changes — the credentialing wizard, RoleSelect, client onboarding, dashboard, and Spiraling button stay exactly as they are.
 
 ## Change
 
-### `src/pages/TherapistIntake.tsx`
-- On successful submit (after `profiles.update` + `refreshProfile`), replace the redirect target.
-  - Current: `setTimeout(() => navigate('/therapist'), 2400);`
-  - New: `setTimeout(() => navigate('/therapist-signup'), 2400);`
-- Keep the warm welcome screen + confetti exactly as-is (2.4s pause so the "Welcome, Dr {Name}" beat still plays).
-- Update the small footer line from "You'll complete clinical credentials inside the console for marketplace listing." to "Next: complete your professional credentials so clients can find you." so the user knows what the next screen is.
+### `src/pages/TherapistIntake.tsx` — step 4 only
 
-### `src/pages/TherapistSignup.tsx` — pre-fill from intake
-Read the freshly saved intake fields off `profile` on mount and seed the wizard's initial state so the therapist doesn't re-type what they just answered:
-- `professional_title` → title field
-- `nickname` → name field
-- `practice_modality` → modality / specialties seed
-- `email` → already known from auth
-Skip step 1 (Account) entirely if the user is already authenticated (they will be, coming from intake) — start the wizard at the Safety / credentials step. This keeps the original 5-step credentialing flow intact for direct `/therapist-signup` visitors but trims the redundant first step for intake-completers.
+Add a fifth "Other" chip to the `CHALLENGES` row that, when selected, reveals a single-line input below the chip cluster for the therapist's custom answer. Mirrors the pattern already used on step 2 ("Other" modality reveals `modalityOther` input).
 
-### Gate to prevent loops
-- `TherapistSignup.tsx`: if `profile.therapist_application_status === 'approved'` OR `profile.onboarding_completed && profile.therapist_bio` exist, redirect straight to `/therapist` (returning therapists who already credentialed don't get sent through the wizard again).
-- `TherapistIntake.tsx`: existing gate already redirects to `/therapist` when `profile.onboarding_completed`, so re-visits won't replay the intake. Keep as-is.
-- `Therapist.tsx` console page: no change — it already lets unverified therapists in and shows the "Complete your professional profile" CTA inside.
+- Add an `Other` chip after `Session prep`.
+- Add state `challengeOther: string` (already conventional for this file).
+- When `challenges.includes('Other')`, render an `<Input>` under the chips: placeholder `"Tell us more…"`, `maxLength={80}`.
+- Update `canNext` for step 4: require `challenges.length > 0` AND, if `Other` is selected, `challengeOther.trim().length > 0`.
+- On submit, replace the literal `'Other'` entry in the `between_session_challenges` array with the typed text, e.g. `challenges.map(c => c === 'Other' ? challengeOther.trim() : c)` — so the database stores the meaningful custom string, not the placeholder word.
+
+### Redirect already correct
+- `handleSubmit` already does `setTimeout(() => navigate('/therapist-signup'), 2400)` after the warm welcome. Keep as-is. The reference images (About You licence → education & specialties → public profile → documents → platform agreement → review & submit) are exactly the `/therapist-signup` wizard the user is now landing in. No changes needed there.
 
 ## Files
 **Edited**
-- `src/pages/TherapistIntake.tsx` — redirect to `/therapist-signup` on completion; tweak footer copy.
-- `src/pages/TherapistSignup.tsx` — pre-fill from intake values; skip the Account step when already authenticated; redirect already-approved therapists to `/therapist`.
+- `src/pages/TherapistIntake.tsx` — add "Other" custom chip + revealing input on step 4; persist the typed string instead of the literal "Other".
 
 **Not touched**
-- `RoleSelect.tsx`, client `Onboarding.tsx`, `Auth.tsx` routing, dashboard, Spiraling button, Admin pill, Console pill, RLS, edge functions.
+- `TherapistSignup.tsx`, `RoleSelect.tsx`, `Onboarding.tsx`, `Auth.tsx`, dashboard, Spiraling button, Admin/Console pills, RLS, edge functions, migrations.
 
 ## Verification
-- New therapist signup flow end-to-end:
-  1. `/auth` signup → `/role-select` → pick **Therapist** → `/therapist-intake` (5 questions) → "Welcome, Dr {Name}" beat → **`/therapist-signup`** (credentialing wizard, starting at the Safety/credentials step, with title/name/modality pre-filled).
-  2. Finishing the credentialing wizard lands on `/therapist-pending` (existing behaviour) until verified, then `/therapist`.
-- A therapist who already completed credentialing and revisits `/therapist-signup` is redirected to `/therapist` (no loop).
-- A therapist who already finished intake (`onboarding_completed = true`) revisiting `/therapist-intake` is redirected to `/therapist` (existing gate).
-- Direct visitors to `/therapist-signup` (e.g. from the marketing "Become a therapist" CTA) still see the full original 5-step wizard including the Account step.
-- Mobile (393×587): warm welcome and credentialing wizard render cleanly, no horizontal scroll.
+- Step 4 of `/therapist-intake` shows five chips: Admin & notes · Tracking client progress · Client engagement · Session prep · **Other**.
+- Selecting **Other** reveals an input; Continue stays disabled until the input has content.
+- Multi-select still works (Other + any preset can both be active).
+- Submitting persists the typed value (e.g. "Insurance paperwork") into `profiles.between_session_challenges` instead of the literal string `"Other"`.
+- After the warm "Welcome, Dr {Name}" beat, the therapist lands on `/therapist-signup` and proceeds through the full credentialing wizard exactly as shown in the reference screenshots (Safety → About You → Agreement → Review & Submit).
+- Mobile (393×587): the new chip wraps cleanly to a second row, no horizontal scroll.
 
