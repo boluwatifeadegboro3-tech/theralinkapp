@@ -16,7 +16,7 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 
 const TITLES = ['Dr', 'Mr', 'Ms', 'Mx', 'Other'];
 const MODALITIES = ['CBT', 'Psychotherapy', 'Counselling', 'Coaching', 'Other'];
-const CHALLENGES = ['Admin & notes', 'Tracking client progress', 'Client engagement', 'Session prep'];
+const CHALLENGES = ['Admin & notes', 'Tracking client progress', 'Client engagement', 'Session prep', 'Other'];
 const REFERRAL_SOURCES = ['Search', 'Social media', 'Colleague', 'Conference', 'Other'];
 
 const ROLE_KEY = 'theralink_role_intent';
@@ -35,6 +35,7 @@ export default function TherapistIntake() {
   const [modalityOther, setModalityOther] = useState('');
   const [clientCount, setClientCount] = useState<string>('');
   const [challenges, setChallenges] = useState<string[]>([]);
+  const [challengeOther, setChallengeOther] = useState('');
   const [referral, setReferral] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
@@ -57,7 +58,7 @@ export default function TherapistIntake() {
     (step === 1 && !!title && name.trim().length > 0) ||
     (step === 2 && !!modality && (modality !== 'Other' || modalityOther.trim().length > 0)) ||
     (step === 3 && clientCount !== '' && Number(clientCount) >= 0 && Number(clientCount) <= 200) ||
-    (step === 4 && challenges.length > 0) ||
+    (step === 4 && challenges.length > 0 && (!challenges.includes('Other') || challengeOther.trim().length > 0)) ||
     (step === 5 && !!referral);
 
   const handleSubmit = async () => {
@@ -73,7 +74,7 @@ export default function TherapistIntake() {
           professional_title: title,
           practice_modality: finalModality,
           current_client_count: Number(clientCount),
-          between_session_challenges: challenges,
+          between_session_challenges: challenges.map((c) => (c === 'Other' ? challengeOther.trim() : c)),
           referral_source: referral,
           onboarding_completed: true,
         } as any)
@@ -237,6 +238,17 @@ export default function TherapistIntake() {
                     );
                   })}
                 </div>
+                {challenges.includes('Other') && (
+                  <div className="space-y-2">
+                    <Label>Tell us more</Label>
+                    <Input
+                      value={challengeOther}
+                      onChange={(e) => setChallengeOther(e.target.value)}
+                      placeholder="e.g. Insurance paperwork…"
+                      maxLength={80}
+                    />
+                  </div>
+                )}
               </motion.div>
             )}
 
