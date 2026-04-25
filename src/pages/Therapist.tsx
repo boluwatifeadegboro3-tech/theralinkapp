@@ -19,6 +19,7 @@ import {
   CaseloadHealth,
   TodaysFocusPanel,
   TherapistTaskManager,
+  TherapistWorkspace,
   TherapistAdminView,
   TherapistUpgradeModal,
   ClientDetailSheet,
