@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { BookOpen, Wind, MessageCircle, Wrench } from 'lucide-react';
+import { BookOpen, Wind, MessageCircle, Wrench, Search, Users, Book, Layers } from 'lucide-react';
 
 const TILES = [
   {
@@ -26,9 +26,37 @@ const TILES = [
   {
     id: 'tools',
     icon: Wrench,
-    label: 'Therapeutic Tools',
+    label: 'Toolkit · Tools',
     description: 'Evidence-based exercises',
     to: '/tools',
+  },
+  {
+    id: 'find-therapist',
+    icon: Search,
+    label: 'Find a Therapist',
+    description: 'Browse vetted professionals',
+    to: '/therapists',
+  },
+  {
+    id: 'circles',
+    icon: Users,
+    label: 'Support Circles',
+    description: 'Connect with others going through the same thing',
+    to: '/circles',
+  },
+  {
+    id: 'skills',
+    icon: Book,
+    label: 'Toolkit · Skills',
+    description: 'Bite-sized coping skills',
+    to: '/skill-library',
+  },
+  {
+    id: 'tracks',
+    icon: Layers,
+    label: 'Tracks',
+    description: 'Structured programmes for anxiety, stress, grief, and more.',
+    to: '/tracks',
   },
 ];
 
