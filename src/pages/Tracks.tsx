@@ -6,7 +6,7 @@ import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useSubscription } from '@/hooks/useSubscription';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
-import { EmergencyRegulationButton } from '@/components/emergency';
+
 import {
   ModuleFeedback,
   GuidedPracticeTimer,
@@ -641,7 +641,6 @@ export default function Tracks() {
         </div>
       </main>
 
-      <EmergencyRegulationButton />
       <MobileBottomNav />
 
       {/* Achievement Unlock Modal */}

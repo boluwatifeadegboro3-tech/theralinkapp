@@ -1,22 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import {
-  Shield,
-  Stethoscope,
-  UserPlus,
-  Settings,
-  LogOut,
-  Menu,
-} from 'lucide-react';
+import { Shield, Stethoscope } from 'lucide-react';
 import { MessageNotificationBell } from '@/components/notifications';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
 
 interface DashboardHeaderProps {
   userRole: string | null;
@@ -35,13 +20,9 @@ function initialsFor(name?: string | null): string {
 
 export function DashboardHeader({
   userRole,
-  hasOrganization,
-  onSignOut,
   nickname,
 }: DashboardHeaderProps) {
   const { t } = useTranslation('common');
-  const hasConsoleAccess =
-    userRole === 'therapist' || userRole === 'moderator' || userRole === 'admin';
   const initials = initialsFor(nickname);
 
   return (
@@ -63,7 +44,6 @@ export function DashboardHeader({
         <div className="flex items-center gap-2" role="group" aria-label={t('aria.userActions')}>
           <MessageNotificationBell />
 
-          {/* Therapist Console pill — therapists only */}
           {userRole === 'therapist' && (
             <Link
               to="/therapist"
@@ -75,7 +55,6 @@ export function DashboardHeader({
             </Link>
           )}
 
-          {/* Admin pill — admins only */}
           {userRole === 'admin' && (
             <Link
               to="/admin"
@@ -87,7 +66,6 @@ export function DashboardHeader({
             </Link>
           )}
 
-          {/* Initials avatar — links to profile */}
           <Link
             to="/profile"
             aria-label="Open profile"
@@ -100,74 +78,6 @@ export function DashboardHeader({
           >
             {initials}
           </Link>
-
-          {/* Menu icon — opens dropdown */}
-          <DropdownMenu>
-            <DropdownMenuTrigger
-              aria-label="Open menu"
-              className="w-9 h-9 rounded-full flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-              style={{
-                backgroundColor: '#f0ede8',
-                border: '1.5px solid #e8e4de',
-                color: '#4a7c6a',
-              }}
-            >
-              <Menu className="h-[18px] w-[18px]" strokeWidth={2} />
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="min-w-[220px] bg-popover border border-border shadow-lg">
-              <DropdownMenuItem asChild>
-                <Link to="/become-therapist" className="flex items-center gap-2 cursor-pointer">
-                  <UserPlus className="h-4 w-4" />
-                  {t('nav.applyTherapist')}
-                </Link>
-              </DropdownMenuItem>
-
-              {hasConsoleAccess && (
-                <>
-                  <DropdownMenuSeparator />
-                  <DropdownMenuLabel className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium">
-                    {t('nav.console')}
-                  </DropdownMenuLabel>
-                  {(userRole === 'therapist' || userRole === 'admin') && (
-                    <DropdownMenuItem asChild>
-                      <Link to="/therapist" className="flex items-center gap-2 cursor-pointer">
-                        <Stethoscope className="h-4 w-4" />
-                        {t('nav.therapistPortal')}
-                      </Link>
-                    </DropdownMenuItem>
-                  )}
-                  {(userRole === 'moderator' || userRole === 'admin') && (
-                    <DropdownMenuItem asChild>
-                      <Link to="/moderator" className="flex items-center gap-2 cursor-pointer">
-                        <Shield className="h-4 w-4" />
-                        {t('nav.moderation')}
-                      </Link>
-                    </DropdownMenuItem>
-                  )}
-                  {userRole === 'admin' && (
-                    <DropdownMenuItem asChild>
-                      <Link to="/admin" className="flex items-center gap-2 cursor-pointer">
-                        <Shield className="h-4 w-4" />
-                        {t('nav.admin')}
-                      </Link>
-                    </DropdownMenuItem>
-                  )}
-                </>
-              )}
-
-              <DropdownMenuSeparator />
-              <DropdownMenuItem asChild>
-                <Link to="/profile" className="flex items-center gap-2 cursor-pointer">
-                  <Settings className="h-4 w-4" />
-                  {t('aria.settings')}
-                </Link>
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={onSignOut} className="flex items-center gap-2 cursor-pointer">
-                <LogOut className="h-4 w-4" />
-                Sign out
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
         </div>
       </div>
     </header>
