@@ -140,7 +140,13 @@ export default function Dashboard() {
           {/* 4. Recent check-ins */}
           <RecentCheckinsCard checkIns={checkIns} />
 
-          {/* 5. Between-session support 2x2 */}
+          {/* 5. If you need support right now — inline spiraling CTA */}
+          <div className="space-y-2">
+            <p className="eyebrow" style={{ color: '#4a7c6a' }}>If you need support right now</p>
+            <EmergencyRegulationButton variant="inline" />
+          </div>
+
+          {/* 6. Between-session support 2x2 */}
           <BetweenSessionGrid />
 
           {/* 6. Daily quote band — gold italic Cormorant */}
@@ -165,7 +171,7 @@ export default function Dashboard() {
       <AppTour />
       <GettingStartedChecklist />
       <MobileBottomNav />
-      <EmergencyRegulationButton />
+      
       <SpiralSessionModal open={spiralOpen} onOpenChange={setSpiralOpen} />
       <InstallPrompt />
     </div>
