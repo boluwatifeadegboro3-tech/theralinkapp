@@ -104,6 +104,11 @@ export default function Therapist() {
       newParams.delete('tab');
       newParams.delete('client');
       navigate(`/therapist${newParams.toString() ? `?${newParams.toString()}` : ''}`, { replace: true });
+    } else if (tabParam === 'workspace') {
+      setActiveView('workspace');
+      const newParams = new URLSearchParams(searchParams);
+      newParams.delete('tab');
+      navigate(`/therapist${newParams.toString() ? `?${newParams.toString()}` : ''}`, { replace: true });
     }
   }, [searchParams, navigate]);
 
@@ -535,6 +540,13 @@ export default function Therapist() {
 
       case 'tasks':
         return <TherapistTaskManager clients={activeClients} />;
+
+      case 'workspace':
+        return (
+          <div className="p-4 sm:p-6">
+            <TherapistWorkspace activeClients={activeClients} />
+          </div>
+        );
 
       case 'admin':
         return <TherapistAdminView />;
