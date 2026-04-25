@@ -8,7 +8,7 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { PageErrorBoundary } from '@/components/PageErrorBoundary';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
-import { EmergencyRegulationButton } from '@/components/emergency';
+
 import { TrendChart } from '@/components/dashboard/TrendChart';
 import { PatternInsights } from '@/components/dashboard/PatternInsights';
 import { FeelingTagBreakdown } from '@/components/growth/FeelingTagBreakdown';
@@ -356,7 +356,6 @@ export default function Progress() {
       </main>
 
       <MobileBottomNav />
-      <EmergencyRegulationButton />
     </div>
   );
 }

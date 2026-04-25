@@ -3,7 +3,6 @@ import { ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { AllToolsHub } from '@/components/tools/AllToolsHub';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
-import { EmergencyRegulationButton } from '@/components/emergency';
 
 export default function TherapeuticTools() {
   const navigate = useNavigate();
@@ -30,7 +29,6 @@ export default function TherapeuticTools() {
       </main>
 
       <MobileBottomNav />
-      <EmergencyRegulationButton />
     </div>
   );
 }
