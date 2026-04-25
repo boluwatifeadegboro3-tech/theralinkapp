@@ -1,7 +1,14 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Shield, Stethoscope } from 'lucide-react';
+import { Menu, Settings, LogOut, UserPlus, Shield, Stethoscope, User as UserIcon } from 'lucide-react';
 import { MessageNotificationBell } from '@/components/notifications';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 
 interface DashboardHeaderProps {
   userRole: string | null;
@@ -10,20 +17,11 @@ interface DashboardHeaderProps {
   nickname?: string | null;
 }
 
-function initialsFor(name?: string | null): string {
-  if (!name) return 'U';
-  const parts = name.trim().split(/\s+/).filter(Boolean);
-  if (parts.length === 0) return 'U';
-  if (parts.length === 1) return parts[0]![0]!.toUpperCase();
-  return (parts[0]![0]! + parts[parts.length - 1]![0]!).toUpperCase();
-}
-
 export function DashboardHeader({
   userRole,
-  nickname,
+  onSignOut,
 }: DashboardHeaderProps) {
   const { t } = useTranslation('common');
-  const initials = initialsFor(nickname);
 
   return (
     <header
@@ -66,18 +64,46 @@ export function DashboardHeader({
             </Link>
           )}
 
-          <Link
-            to="/profile"
-            aria-label="Open profile"
-            className="w-9 h-9 rounded-full flex items-center justify-center text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-            style={{
-              background: 'linear-gradient(135deg, #4a7c6a, #2d6b5a)',
-              fontWeight: 600,
-              fontSize: '13px',
-            }}
-          >
-            {initials}
-          </Link>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <button
+                aria-label="Open menu"
+                className="w-9 h-9 rounded-full flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                style={{
+                  background: '#f0ede8',
+                  border: '1px solid #e8e4de',
+                  color: '#4a7c6a',
+                }}
+              >
+                <Menu className="h-4 w-4" />
+              </button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-56">
+              <DropdownMenuItem asChild>
+                <Link to="/profile" className="cursor-pointer">
+                  <UserIcon className="mr-2 h-4 w-4" />
+                  Profile
+                </Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild>
+                <Link to="/profile" className="cursor-pointer">
+                  <Settings className="mr-2 h-4 w-4" />
+                  Settings
+                </Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild>
+                <Link to="/therapists" className="cursor-pointer">
+                  <UserPlus className="mr-2 h-4 w-4" />
+                  Find a therapist
+                </Link>
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem onClick={onSignOut} className="cursor-pointer">
+                <LogOut className="mr-2 h-4 w-4" />
+                Sign out
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
         </div>
       </div>
     </header>
