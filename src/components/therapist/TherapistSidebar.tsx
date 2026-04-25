@@ -1,4 +1,4 @@
-import { LayoutDashboard, Users, CheckSquare, Settings, Shield } from 'lucide-react';
+import { LayoutDashboard, Users, CheckSquare, Settings, Shield, ClipboardEdit } from 'lucide-react';
 import {
   Sidebar,
   SidebarContent,
@@ -12,7 +12,7 @@ import {
   useSidebar,
 } from '@/components/ui/sidebar';
 
-export type TherapistView = 'dashboard' | 'clients' | 'tasks' | 'admin' | 'settings';
+export type TherapistView = 'dashboard' | 'clients' | 'tasks' | 'workspace' | 'admin' | 'settings';
 
 interface TherapistSidebarProps {
   activeView: TherapistView;
@@ -22,6 +22,7 @@ interface TherapistSidebarProps {
 const mainItems: { key: TherapistView; label: string; icon: typeof LayoutDashboard }[] = [
   { key: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { key: 'clients', label: 'Clients', icon: Users },
+  { key: 'workspace', label: 'Workspace', icon: ClipboardEdit },
   { key: 'tasks', label: 'Tasks', icon: CheckSquare },
 ];
 

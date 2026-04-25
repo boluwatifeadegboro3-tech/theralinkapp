@@ -1,40 +1,75 @@
-
-
 ## Goal
-Two small adjustments to the therapist intake → credentialing flow:
+Four targeted fixes:
+1. Make the **Workspace** pill in the client detail sheet actually open the therapist workspace.
+2. Stop the floating **I'm Spiraling** button from covering the daily-quote text.
+3. Restructure the client dashboard's **Between-session support** grid to absorb the items currently buried in the avatar dropdown's "Resources" section, with new labels and subtitles.
+4. Split the dashboard header right side into **two** elements: a clean menu icon button (opens the existing dropdown) and a separate initials avatar that links to `/profile`.
 
-1. **Confirm/preserve** the redirect from `/therapist-intake` to the full `/therapist-signup` wizard after the 5 quickstart questions (already in place — keep as-is and verify the "Welcome, Dr {Name}" beat hands off cleanly into the Safety → About You → Agreement → Submit screens shown in the reference images).
-2. **Add a customisable "Other" option** to the **Biggest challenge between sessions?** step (step 4) of `/therapist-intake` so therapists can type their own answer instead of being limited to the four preset chips.
+---
 
-Nothing else changes — the credentialing wizard, RoleSelect, client onboarding, dashboard, and Spiraling button stay exactly as they are.
+## Changes
 
-## Change
+### 1. Workspace pill works (`src/pages/Therapist.tsx` + sidebar)
 
-### `src/pages/TherapistIntake.tsx` — step 4 only
+Currently `ClientDetailSheet` navigates to `/therapist?tab=workspace&client=…` but `Therapist.tsx` only handles `tab=sessionPrep`, so the click silently does nothing.
 
-Add a fifth "Other" chip to the `CHALLENGES` row that, when selected, reveals a single-line input below the chip cluster for the therapist's custom answer. Mirrors the pattern already used on step 2 ("Other" modality reveals `modalityOther` input).
+- `src/components/therapist/TherapistSidebar.tsx`: add a new `'workspace'` entry to `TherapistView` and to `mainItems` (icon: `ClipboardEdit`, label: "Workspace").
+- `src/pages/Therapist.tsx`:
+  - In the `useEffect` that reads `tabParam`, also handle `tab === 'workspace'`: `setActiveView('workspace')` and clear the param (keep `client` available if needed for future deep-link).
+  - In `renderView()`, add `case 'workspace': return <TherapistWorkspace activeClients={activeClients} />;` (already exported from `@/components/therapist`).
 
-- Add an `Other` chip after `Session prep`.
-- Add state `challengeOther: string` (already conventional for this file).
-- When `challenges.includes('Other')`, render an `<Input>` under the chips: placeholder `"Tell us more…"`, `maxLength={80}`.
-- Update `canNext` for step 4: require `challenges.length > 0` AND, if `Other` is selected, `challengeOther.trim().length > 0`.
-- On submit, replace the literal `'Other'` entry in the `between_session_challenges` array with the typed text, e.g. `challenges.map(c => c === 'Other' ? challengeOther.trim() : c)` — so the database stores the meaningful custom string, not the placeholder word.
+### 2. I'm Spiraling button stops covering content
 
-### Redirect already correct
-- `handleSubmit` already does `setTimeout(() => navigate('/therapist-signup'), 2400)` after the warm welcome. Keep as-is. The reference images (About You licence → education & specialties → public profile → documents → platform agreement → review & submit) are exactly the `/therapist-signup` wizard the user is now landing in. No changes needed there.
+`src/components/emergency/EmergencyRegulationButton.tsx`: the button is `fixed bottom-[8rem] right-4` on mobile, which sits exactly over the daily-quote band.
 
-## Files
-**Edited**
-- `src/pages/TherapistIntake.tsx` — add "Other" custom chip + revealing input on step 4; persist the typed string instead of the literal "Other".
+- Move the collapsed/idle button to the **bottom-left** on mobile (`left-4` instead of `right-4`), keeping the desktop position. Also add a small top offset adjustment so it never sits over text.
+- Add bottom padding to the dashboard scroll area only if needed (already `pb-28`); confirm clearance below the daily-quote block by bumping the `<main>` `pb-32` on mobile so the floating pill never overlaps the quote even at end-of-scroll.
 
-**Not touched**
-- `TherapistSignup.tsx`, `RoleSelect.tsx`, `Onboarding.tsx`, `Auth.tsx`, dashboard, Spiraling button, Admin/Console pills, RLS, edge functions, migrations.
+(If the user later prefers right-side, only one CSS line needs changing.)
 
-## Verification
-- Step 4 of `/therapist-intake` shows five chips: Admin & notes · Tracking client progress · Client engagement · Session prep · **Other**.
-- Selecting **Other** reveals an input; Continue stays disabled until the input has content.
-- Multi-select still works (Other + any preset can both be active).
-- Submitting persists the typed value (e.g. "Insurance paperwork") into `profiles.between_session_challenges` instead of the literal string `"Other"`.
-- After the warm "Welcome, Dr {Name}" beat, the therapist lands on `/therapist-signup` and proceeds through the full credentialing wizard exactly as shown in the reference screenshots (Safety → About You → Agreement → Review & Submit).
-- Mobile (393×587): the new chip wraps cleanly to a second row, no horizontal scroll.
+### 3. Restructure Between-session support grid (`src/components/dashboard/BetweenSessionGrid.tsx`)
 
+Move the "Resources" items out of the `DashboardHeader` dropdown and into the dashboard grid. New tile set (kept as a 2-col grid that wraps cleanly on 393px):
+
+| Tile | Label | Subtitle | Route | Icon |
+|---|---|---|---|---|
+| Existing | Journal | Reflect & view past entries | `/journal` | BookOpen |
+| Existing | Regulate emotions | Breathing & grounding | `/emergency-calm` | Wind |
+| Existing | Chat with Thera | 24/7 AI companion | `/support-chat` | MessageCircle |
+| Existing | Toolkit (renamed from "Therapeutic Tools") | Evidence-based exercises | `/tools` | Wrench |
+| **New** | Find a Therapist | Browse vetted professionals | `/therapists` | Search |
+| **New** | Support Circles (renamed from "Circles") | Connect with others going through the same thing | `/circles` | Users |
+| **New** | Toolkit *(replaces "Skills")* | Bite-sized coping skills | `/skill-library` | Book |
+| **New** | Tracks | Structured programmes for anxiety, stress, grief, and more. | `/tracks` | Book |
+
+Note: there are now two "Toolkit" entries in the user's wording — one is the existing "Therapeutic Tools" (renamed) and one is the renamed "Skills". To avoid duplicate labels, we'll label them **"Toolkit · Tools"** (`/tools`) and **"Toolkit · Skills"** (`/skill-library`). I'll confirm with the user only if they push back; the chosen approach keeps both destinations reachable.
+
+Subtitle styling matches existing tile copy (text-xs muted-foreground).
+
+### 4. Header dropdown cleanup (`src/components/dashboard/DashboardHeader.tsx`)
+
+- **Remove** the "Resources" group from the dropdown (Find a Therapist, Circles, Skills, Tracks, Apply to be a Therapist, Enterprise) — they now live in the dashboard grid. Keep "Apply to be a Therapist" and "Enterprise" only when relevant — actually, per the screenshot, move all "Resources" entries to the grid; keep "Apply to be a Therapist" inside the menu (it's an action, not a between-session resource).
+- Keep the "Console" group (Therapist Portal, Moderation, Admin) and the bottom Settings + Sign out items unchanged.
+- **Split the trigger into two separate buttons** in the header right cluster, in this order: notifications bell → console pill (existing) → admin pill (existing) → **initials avatar (links to `/profile`)** → **menu icon button (opens DropdownMenu)**.
+
+Initials avatar:
+- 36×36 round, gradient background `linear-gradient(135deg, #4a7c6a, #2d6b5a)`, white text, `font-weight: 600`, `font-size: 13px`.
+- Renders `initialsFor(nickname)`.
+- Wrapped in `<Link to="/profile">`, with `aria-label="Open profile"`.
+
+Menu icon button:
+- 36×36 round, background `#f0ede8`, border `1.5px solid #e8e4de`, icon colour `#4a7c6a`.
+- Icon: `Menu` (hamburger, three lines) from lucide-react, size 18.
+- Acts as the `DropdownMenuTrigger` (replaces the current `U` circle trigger).
+- `aria-label="Open menu"`.
+
+---
+
+## Acceptance
+
+- Clicking **Workspace** in the client detail sheet opens the Therapist Workspace view (no silent no-op, no stale URL param).
+- The **I'm Spiraling** button never visually overlaps the daily-quote band on mobile (393×587).
+- Dashboard's Between-session support grid shows 8 tiles including Find a Therapist, Support Circles (with descriptor), Tracks (with the specified subtitle), and renamed Toolkit entries.
+- Header right side shows a clean menu icon (hamburger, cream circle, green icon) **and** a separate initials avatar (gradient circle, white initials) that navigates to `/profile`.
+- Tapping the menu icon opens the same dropdown (minus the moved Resources items); tapping the avatar goes straight to Profile and does **not** open the dropdown.
+- No horizontal scroll at 393px; tile labels wrap cleanly.

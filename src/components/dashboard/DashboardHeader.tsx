@@ -1,15 +1,12 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
-  Book,
-  Users,
   Shield,
   Stethoscope,
-  Building2,
   UserPlus,
-  Search,
   Settings,
   LogOut,
+  Menu,
 } from 'lucide-react';
 import { MessageNotificationBell } from '@/components/notifications';
 import {
@@ -90,57 +87,40 @@ export function DashboardHeader({
             </Link>
           )}
 
-          {/* Avatar dropdown */}
+          {/* Initials avatar — links to profile */}
+          <Link
+            to="/profile"
+            aria-label="Open profile"
+            className="w-9 h-9 rounded-full flex items-center justify-center text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            style={{
+              background: 'linear-gradient(135deg, #4a7c6a, #2d6b5a)',
+              fontWeight: 600,
+              fontSize: '13px',
+            }}
+          >
+            {initials}
+          </Link>
+
+          {/* Menu icon — opens dropdown */}
           <DropdownMenu>
             <DropdownMenuTrigger
-              aria-label="Profile and navigation"
-              className="w-9 h-9 rounded-full flex items-center justify-center text-white text-xs font-semibold font-sans focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-              style={{ background: 'linear-gradient(135deg, #4a7c6a, #c47ec4)' }}
+              aria-label="Open menu"
+              className="w-9 h-9 rounded-full flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+              style={{
+                backgroundColor: '#f0ede8',
+                border: '1.5px solid #e8e4de',
+                color: '#4a7c6a',
+              }}
             >
-              {initials}
+              <Menu className="h-[18px] w-[18px]" strokeWidth={2} />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="min-w-[220px] bg-popover border border-border shadow-lg">
-              <DropdownMenuLabel className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium">
-                {t('nav.resources')}
-              </DropdownMenuLabel>
-              <DropdownMenuItem asChild>
-                <Link to="/therapists" className="flex items-center gap-2 cursor-pointer">
-                  <Search className="h-4 w-4" />
-                  {t('nav.findTherapist')}
-                </Link>
-              </DropdownMenuItem>
-              <DropdownMenuItem asChild>
-                <Link to="/circles" className="flex items-center gap-2 cursor-pointer">
-                  <Users className="h-4 w-4" />
-                  {t('nav.circles')}
-                </Link>
-              </DropdownMenuItem>
-              <DropdownMenuItem asChild>
-                <Link to="/skill-library" className="flex items-center gap-2 cursor-pointer">
-                  <Book className="h-4 w-4" />
-                  {t('nav.skills')}
-                </Link>
-              </DropdownMenuItem>
-              <DropdownMenuItem asChild>
-                <Link to="/tracks" className="flex items-center gap-2 cursor-pointer">
-                  <Book className="h-4 w-4" />
-                  {t('nav.tracks')}
-                </Link>
-              </DropdownMenuItem>
               <DropdownMenuItem asChild>
                 <Link to="/become-therapist" className="flex items-center gap-2 cursor-pointer">
                   <UserPlus className="h-4 w-4" />
                   {t('nav.applyTherapist')}
                 </Link>
               </DropdownMenuItem>
-              {!hasOrganization && (
-                <DropdownMenuItem asChild>
-                  <Link to="/enterprise" className="flex items-center gap-2 cursor-pointer">
-                    <Building2 className="h-4 w-4" />
-                    {t('nav.enterprise')}
-                  </Link>
-                </DropdownMenuItem>
-              )}
 
               {hasConsoleAccess && (
                 <>
