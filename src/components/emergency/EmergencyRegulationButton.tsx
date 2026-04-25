@@ -3,7 +3,11 @@ import theralinkLogo from "@/assets/theralink-logo.webp";
 import { SpiralSessionModal } from './spiral-v2';
 import { useTranslation } from 'react-i18next';
 
-export function EmergencyRegulationButton() {
+interface EmergencyRegulationButtonProps {
+  variant?: 'floating' | 'inline';
+}
+
+export function EmergencyRegulationButton({ variant = 'floating' }: EmergencyRegulationButtonProps) {
   const { t } = useTranslation('emergency');
   const [open, setOpen] = useState(false);
   const [isCollapsed, setIsCollapsed] = useState(false);
@@ -18,6 +22,7 @@ export function EmergencyRegulationButton() {
   };
 
   useEffect(() => {
+    if (variant !== 'floating') return;
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
       setIsCollapsed(currentScrollY > lastScrollY.current && currentScrollY > 50);
@@ -32,7 +37,32 @@ export function EmergencyRegulationButton() {
       if (idleTimer.current) clearTimeout(idleTimer.current);
     };
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [variant]);
+
+  if (variant === 'inline') {
+    return (
+      <>
+        <button
+          onClick={() => setOpen(true)}
+          className="w-full flex items-center justify-center gap-2 rounded-full bg-primary text-primary-foreground py-3 px-5 text-sm font-semibold shadow-md hover:bg-primary/90 hover:shadow-lg transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          aria-label={t('spiraling.button')}
+        >
+          <img
+            src={theralinkLogo}
+            alt=""
+            width={24}
+            height={24}
+            decoding="async"
+            loading="lazy"
+            className="h-6 w-auto shrink-0 brightness-0 invert"
+            aria-hidden="true"
+          />
+          <span>{t('spiraling.button')}</span>
+        </button>
+        <SpiralSessionModal open={open} onOpenChange={setOpen} />
+      </>
+    );
+  }
 
   return (
     <>
