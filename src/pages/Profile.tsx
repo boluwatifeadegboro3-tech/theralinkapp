@@ -187,7 +187,13 @@ export default function Profile() {
     try {
       const { error: profileError } = await supabase
         .from('profiles')
-        .update({ nickname: sanitizedNickname, country, timezone })
+        .update({
+          nickname: sanitizedNickname,
+          country,
+          timezone,
+          age_range: ageRange || null,
+          support_preference: therapyType || null,
+        } as any)
         .eq('id', user.id);
 
       if (profileError) throw profileError;
