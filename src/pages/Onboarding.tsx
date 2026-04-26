@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import confetti from 'canvas-confetti';
-import { ArrowRight, ArrowLeft, Lock, Heart, Sparkles, Check } from 'lucide-react';
+import { ArrowRight, ArrowLeft, Lock, Heart, Sparkles, Check, Shield } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -16,7 +16,7 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 
 const ROLE_KEY = 'theralink_role_intent';
-const TOTAL = 5;
+const TOTAL = 6;
 
 const GOAL_OPTIONS = [
   { id: 'support_between_sessions', label: 'Support between sessions' },
@@ -38,6 +38,9 @@ export default function Onboarding() {
   const [inviteCode, setInviteCode] = useState('');
   const [goals, setGoals] = useState<string[]>([]);
   const [eligibility, setEligibility] = useState(false);
+  const [demoAge, setDemoAge] = useState('');
+  const [demoTherapyType, setDemoTherapyType] = useState('');
+  const [demoRegion, setDemoRegion] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
 
@@ -72,7 +75,8 @@ export default function Onboarding() {
     (step === 2 && hasTherapist !== null) ||
     (step === 3) || // invite code optional
     (step === 4 && goals.length > 0) ||
-    (step === 5 && eligibility);
+    (step === 5) || // demographics optional
+    (step === 6 && eligibility);
 
   const fireConfetti = () => {
     const colors = ['#4a7c6a', '#b8975a', '#1e3a2f', '#f5ede8'];
@@ -83,15 +87,20 @@ export default function Onboarding() {
     if (!user) return;
     setSubmitting(true);
     try {
+      const profileUpdate: Record<string, unknown> = {
+        intent_role: 'client',
+        nickname: firstName.trim(),
+        onboarding_goals: goals,
+        eligibility_confirmed: true,
+        onboarding_completed: true,
+      };
+      if (demoAge) profileUpdate.age_range = demoAge;
+      if (demoTherapyType) profileUpdate.support_preference = demoTherapyType;
+      if (demoRegion) profileUpdate.country = demoRegion;
+
       const { error } = await supabase
         .from('profiles')
-        .update({
-          intent_role: 'client',
-          nickname: firstName.trim(),
-          onboarding_goals: goals,
-          eligibility_confirmed: true,
-          onboarding_completed: true,
-        } as any)
+        .update(profileUpdate as any)
         .eq('id', user.id);
       if (error) throw error;
 
@@ -263,7 +272,70 @@ export default function Onboarding() {
             )}
 
             {step === 5 && (
-              <motion.div key="s5" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} className="space-y-5">
+              <motion.div key="s5demo" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} className="space-y-5">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
+                    <Shield className="h-5 w-5 text-primary" />
+                  </div>
+                  <h2 className="font-display font-light text-2xl text-foreground leading-tight">
+                    A few <em className="text-gold not-italic italic">optional</em> details
+                  </h2>
+                </div>
+                <p className="text-xs text-muted-foreground">
+                  Used only for anonymized insights. Never shown with your name or linked to your identity outside your account.
+                </p>
+                <div className="space-y-2">
+                  <Label>Age range</Label>
+                  <select
+                    value={demoAge}
+                    onChange={(e) => setDemoAge(e.target.value)}
+                    className="w-full h-11 rounded-2xl border-[1.5px] border-card-border bg-card px-4 text-sm"
+                  >
+                    <option value="">Prefer not to say</option>
+                    <option value="under_18">Under 18</option>
+                    <option value="18_24">18–24</option>
+                    <option value="25_34">25–34</option>
+                    <option value="35_44">35–44</option>
+                    <option value="45_54">45–54</option>
+                    <option value="55_plus">55+</option>
+                  </select>
+                </div>
+                <div className="space-y-2">
+                  <Label>Therapy type</Label>
+                  <select
+                    value={demoTherapyType}
+                    onChange={(e) => setDemoTherapyType(e.target.value)}
+                    className="w-full h-11 rounded-2xl border-[1.5px] border-card-border bg-card px-4 text-sm"
+                  >
+                    <option value="">Prefer not to say</option>
+                    <option value="self_guided">Self-guided</option>
+                    <option value="with_therapist">Working with a therapist</option>
+                    <option value="both">Both</option>
+                  </select>
+                </div>
+                <div className="space-y-2">
+                  <Label>Region</Label>
+                  <select
+                    value={demoRegion}
+                    onChange={(e) => setDemoRegion(e.target.value)}
+                    className="w-full h-11 rounded-2xl border-[1.5px] border-card-border bg-card px-4 text-sm"
+                  >
+                    <option value="">Prefer not to say</option>
+                    <option value="UK_IE">United Kingdom &amp; Ireland</option>
+                    <option value="US_CA">United States &amp; Canada</option>
+                    <option value="EU">Europe (other)</option>
+                    <option value="AF">Africa</option>
+                    <option value="ME">Middle East</option>
+                    <option value="AS">Asia</option>
+                    <option value="OC">Oceania</option>
+                    <option value="LATAM">Latin America</option>
+                  </select>
+                </div>
+              </motion.div>
+            )}
+
+            {step === 6 && (
+              <motion.div key="s6" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} className="space-y-5">
                 <div
                   className="rounded-2xl p-6 text-center"
                   style={{ background: 'linear-gradient(135deg, #f0faf4 0%, #f5ede8 100%)' }}
@@ -304,7 +376,7 @@ export default function Onboarding() {
             )}
             {step < TOTAL ? (
               <Button variant="hero" onClick={goNext} disabled={!canNext} className="flex-1">
-                {step === 3 && inviteCode.trim().length === 0 ? 'Skip' : 'Continue'} <ArrowRight className="h-4 w-4" />
+                {(step === 3 && inviteCode.trim().length === 0) || (step === 5 && !demoAge && !demoTherapyType && !demoRegion) ? 'Skip' : 'Continue'} <ArrowRight className="h-4 w-4" />
               </Button>
             ) : (
               <Button variant="hero" onClick={handleComplete} disabled={!canNext || submitting} className="flex-1">
