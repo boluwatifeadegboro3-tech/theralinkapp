@@ -23,6 +23,8 @@ export function DashboardHeader({
   onSignOut,
 }: DashboardHeaderProps) {
   const { t } = useTranslation('common');
+  const hasConsoleAccess =
+    userRole === 'therapist' || userRole === 'moderator' || userRole === 'admin';
 
   return (
     <header
