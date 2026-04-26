@@ -312,7 +312,7 @@ export default function Profile() {
             {/* Demographics (optional, anonymized) */}
             <CollapsibleSection
               title="Demographics (optional)"
-              icon={<span className="h-5 w-5 text-primary">📊</span>}
+              icon={<Shield className="h-5 w-5 text-primary" />}
             >
               <div className="space-y-4">
                 <p className="text-xs text-muted-foreground">
@@ -345,6 +345,24 @@ export default function Profile() {
                     <option value="self_guided">Self-guided</option>
                     <option value="with_therapist">Working with a therapist</option>
                     <option value="both">Both</option>
+                  </select>
+                </div>
+                <div className="space-y-2">
+                  <label className="text-sm font-medium">Region</label>
+                  <select
+                    value={country}
+                    onChange={(e) => { setCountry(e.target.value); setHasChanges(true); }}
+                    className="w-full h-10 rounded-md border border-input bg-background px-3 text-sm"
+                  >
+                    <option value="">Prefer not to say</option>
+                    <option value="UK_IE">United Kingdom &amp; Ireland</option>
+                    <option value="US_CA">United States &amp; Canada</option>
+                    <option value="EU">Europe (other)</option>
+                    <option value="AF">Africa</option>
+                    <option value="ME">Middle East</option>
+                    <option value="AS">Asia</option>
+                    <option value="OC">Oceania</option>
+                    <option value="LATAM">Latin America</option>
                   </select>
                 </div>
               </div>
