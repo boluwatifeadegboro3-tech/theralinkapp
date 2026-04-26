@@ -597,14 +597,34 @@ export default function TherapistSignup() {
                       <div className="grid grid-cols-2 gap-4">
                         <div className="space-y-2">
                           <Label>Licence Expiry</Label>
-                          <Input type="date" {...aboutForm.register('licenseExpiry')} />
+                          <Input
+                            type="date"
+                            className="h-11 rounded-full px-4 text-base text-center"
+                            {...aboutForm.register('licenseExpiry')}
+                          />
                         </div>
                         <div className="space-y-2">
                           <Label>Years Experience *</Label>
-                          <Input type="number" min="0" max="60" placeholder="5" {...aboutForm.register('yearsExperience')} />
+                          <Input
+                            type="number"
+                            inputMode="numeric"
+                            min="0"
+                            max="60"
+                            placeholder="5"
+                            className="h-11 rounded-full px-4 text-base text-center"
+                            {...aboutForm.register('yearsExperience', {
+                              setValueAs: (v) => {
+                                if (v === '' || v === null || v === undefined) return undefined;
+                                const cleaned = String(v).replace(/^0+(?=\d)/, '');
+                                const n = Number(cleaned);
+                                return Number.isFinite(n) ? n : undefined;
+                              },
+                            })}
+                          />
                           {aboutForm.formState.errors.yearsExperience && <p className="text-sm text-destructive">{aboutForm.formState.errors.yearsExperience.message}</p>}
                         </div>
                       </div>
+                      <p className="text-xs text-muted-foreground -mt-2">Years of professional practice since licensure.</p>
                     </>
                   )}
 

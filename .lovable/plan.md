@@ -1,35 +1,90 @@
-## Goal
-Three small fixes to the dashboard chrome:
+## 1. Restore the previous menu options
 
-1. Remove the menu (hamburger) icon from the dashboard header.
-2. Restrict the "I'm Spiraling" floating button to the dashboard only (remove from other pages).
-3. Reposition the "I'm Spiraling" button so it never covers content. If a clean floating spot isn't viable on mobile, place it as a dedicated row inside the Between-Session Support area instead.
+Update `src/components/dashboard/DashboardHeader.tsx` to bring back the richer dropdown that existed before the recent simplification. The hamburger menu trigger stays as-is, but the `DropdownMenuContent` will include:
 
-## Changes
+- **Apply as a therapist** → `/become-therapist` (with `UserPlus` icon)
+- **Console section** (only when role grants access):
+  - **Therapist portal** → `/therapist` (therapist or admin)
+  - **Moderation** → `/moderator` (moderator or admin)
+  - **Admin** → `/admin` (admin)
+- Separator
+- **Profile** → `/profile`
+- **Settings** → `/profile`
+- **Find a therapist** → `/therapists`
+- Separator
+- **Sign out** action
 
-### 1. `src/components/dashboard/DashboardHeader.tsx`
-- Remove the entire `<DropdownMenu>…</DropdownMenu>` block (the trigger + all items).
-- Remove the now-unused imports: `Menu`, `Settings`, `LogOut`, `UserPlus`, `DropdownMenu*`, and the `useTranslation` parts only used by the menu (keep `t` if still referenced elsewhere — it isn't, so drop it).
-- Keep the initials avatar (links to `/profile`), Console pill, Admin pill, and `MessageNotificationBell`.
-- Note: `onSignOut` becomes unused. Keep the prop for now (Dashboard still passes it) to avoid touching `Dashboard.tsx`'s sign-out wiring; sign-out remains accessible via the `/profile` page.
+The avatar/initials circle stays removed (per the most recent change). Only the menu icon button remains on the right side of the header.
 
-### 2. Restrict "I'm Spiraling" to the dashboard
-Remove `<EmergencyRegulationButton />` (and the unused `import`) from:
-- `src/pages/Tracks.tsx`
-- `src/pages/Progress.tsx`
-- `src/pages/TherapeuticTools.tsx`
+## 2. Thera AI — structured programs on demand
 
-Leave it mounted only in `src/pages/Dashboard.tsx`.
+When a user expresses they want to "tackle", "work on", "build a program for", or "follow a plan for" a specific issue (anxiety, sleep, overthinking, burnout, etc.), Thera should be able to respond with a structured multi-week mini-program rather than only conversational support.
 
-### 3. Reposition the "I'm Spiraling" button
-The current `bottom-[8rem] left-4` placement on mobile sits directly on top of the "Add another reflection" card (visible in the screenshot). Fix by moving it **inline into the dashboard, immediately above the Between-Session Support grid**, instead of floating.
+Update `supabase/functions/support-chat/index.ts` system prompt with a new section:
 
-- `src/components/emergency/EmergencyRegulationButton.tsx`: add an optional `variant?: 'floating' | 'inline'` prop (default `'floating'` to preserve any other usage). When `variant === 'inline'`, render a full-width pill button (no `fixed` positioning, no scroll-collapse logic, no idle pulse) styled to match the dashboard's dark-ink CTA: rounded-full, `bg-primary text-primary-foreground`, padded `py-3`, with the Theralink mark + label "I'm Spiraling".
-- `src/pages/Dashboard.tsx`: remove the floating `<EmergencyRegulationButton />` mount and instead render `<EmergencyRegulationButton variant="inline" />` inside the body stack, placed **just above** `<BetweenSessionGrid />` with a small section eyebrow ("If you need support right now").
-- This guarantees it never overlaps the daily quote, reflection card, or the mobile bottom nav, and keeps the spiral modal trigger one tap away on the page where users land.
+> **Structured programs (when asked)**
+> If the user explicitly asks for a plan, program, structure, "help me tackle X", "where do I start with Y", or wants a step-by-step path, respond with a clear structured program. Format:
+> - **Program title** (e.g. "4-week anxiety reset")
+> - **Goal** — one sentence
+> - **Week 1 / Week 2 / …** — each with 2–3 concrete daily practices, the relevant TheraLink tool or track to use, and a brief check-in question
+> - **How to know it's working** — 1–2 simple signals
+> Keep it grounded, never clinical-diagnostic. Always close by asking if they want to adjust the pace or focus.
+> Default to conversational mode otherwise — only switch to program mode when clearly requested.
 
-## Acceptance
-- Dashboard header on mobile (393×587) shows: logo · bell · (admin/console pills if applicable) · initials avatar. No hamburger.
-- `/tracks`, `/progress`, `/tools` no longer render the floating "I'm Spiraling" button.
-- On `/dashboard`, "I'm Spiraling" appears as a clear inline CTA above the Between-Session Support grid; tapping it opens the existing `SpiralSessionModal`. Nothing floats over the reflection card or daily quote.
-- Sign-out still reachable via `/profile`.
+No schema or model change needed — this is a prompt-only update so structured programs surface naturally inside the existing chat.
+
+## 3. Timestamped, anonymizable check-in metadata
+
+Goal: every check-in is stored with timestamp + anonymized demographic context (no names, no user-identifying free text) so aggregate patterns can be analyzed safely.
+
+**Database migration:**
+
+Add a new table `check_in_metadata` keyed to `check_ins.id`:
+
+| Column | Type | Notes |
+|---|---|---|
+| `id` | uuid pk | |
+| `checkin_id` | uuid → check_ins(id) on delete cascade, unique | |
+| `created_at` | timestamptz default now() | timestamp of check-in event |
+| `region` | text | derived from `profiles.country` at insert time |
+| `age_range` | text | bucketed: `under_18`, `18_24`, `25_34`, `35_44`, `45_54`, `55_plus`, `unknown` |
+| `therapy_type` | text | derived from `profiles.support_preference` / `intent_role` (e.g. `self_guided`, `with_therapist`, `unknown`) |
+| `track_focus` | text | optional — current track or `support_goals[0]` if available |
+
+- Add `date_of_birth` (date) **or** `age_range` (text) column to `profiles` if not already present, so age bucket can be computed. Inspection shows `profiles` has no age column — add `age_range text` (user can set during onboarding/profile; nullable).
+- Enable RLS on `check_in_metadata`. Policies:
+  - Users can SELECT only their own rows (via join on `check_ins.user_id = auth.uid()`)
+  - INSERT allowed for the row owner only
+  - No name, email, or nickname is ever copied into this table
+
+**Trigger:**
+
+Create an `AFTER INSERT` trigger on `check_ins` that populates `check_in_metadata` automatically using the user's `profiles` row. This guarantees every check-in is timestamped and anonymously tagged, with no client-side code change required.
+
+**Profile UI:**
+
+Add a small "Demographics (optional, used for anonymous insights only)" section to `/profile` letting users set:
+- Age range (select)
+- Region (already collected as country)
+- Therapy type (select: self-guided / working with a therapist / both)
+
+Copy clearly states this data is anonymized and never linked to identity outside their own account.
+
+## 4. Adjust the licence/experience fields (second screenshot)
+
+In `src/pages/TherapistSignup.tsx` around lines 597–607:
+
+- **Years Experience** input: switch to a controlled value that strips leading zeros (so "02" displays as "2"). Add `inputMode="numeric"` and remove leading zeros on blur.
+- Match both inputs visually: same height, padding, and rounded pill style so the date and number fields look like a matched pair (currently the number input renders narrower with different vertical alignment in mobile webkit). Apply `className="h-11 rounded-full px-4 text-base"` to both, plus `text-center` for consistency with the date display.
+- Add a small helper line under the row: "Years of professional practice since licensure."
+
+## Technical summary
+
+| Area | Files |
+|---|---|
+| Menu restore | `src/components/dashboard/DashboardHeader.tsx` |
+| Thera programs | `supabase/functions/support-chat/index.ts` (prompt only) |
+| Anonymized metadata | New migration: `check_in_metadata` table + RLS + trigger; `profiles.age_range` column; `src/pages/Profile` (or settings section) for demographics inputs |
+| Licence/experience UI | `src/pages/TherapistSignup.tsx` |
+
+No new secrets required. No breaking changes to existing check-in flow — the trigger handles metadata insertion server-side.

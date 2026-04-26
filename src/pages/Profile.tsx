@@ -107,6 +107,8 @@ export default function Profile() {
   const [nickname, setNickname] = useState('');
   const [country, setCountry] = useState('');
   const [timezone, setTimezone] = useState('');
+  const [ageRange, setAgeRange] = useState<string>('');
+  const [therapyType, setTherapyType] = useState<string>('');
   const [currentGoals, setCurrentGoals] = useState<string[]>([]);
   const [preferences, setPreferences] = useState<UserPreferences>(defaultPreferences);
   const [loading, setLoading] = useState(false);
@@ -128,6 +130,8 @@ export default function Profile() {
       setCountry(profile.country || '');
       setTimezone(profile.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone);
       setCurrentGoals(profile.onboarding_goals || []);
+      setAgeRange(((profile as any).age_range as string) || '');
+      setTherapyType(((profile as any).support_preference as string) || '');
     }
   }, [profile]);
 
@@ -183,7 +187,13 @@ export default function Profile() {
     try {
       const { error: profileError } = await supabase
         .from('profiles')
-        .update({ nickname: sanitizedNickname, country, timezone })
+        .update({
+          nickname: sanitizedNickname,
+          country,
+          timezone,
+          age_range: ageRange || null,
+          support_preference: therapyType || null,
+        } as any)
         .eq('id', user.id);
 
       if (profileError) throw profileError;
@@ -299,7 +309,47 @@ export default function Profile() {
               />
             </CollapsibleSection>
 
-            {/* Notifications — collapsible */}
+            {/* Demographics (optional, anonymized) */}
+            <CollapsibleSection
+              title="Demographics (optional)"
+              icon={<span className="h-5 w-5 text-primary">📊</span>}
+            >
+              <div className="space-y-4">
+                <p className="text-xs text-muted-foreground">
+                  Used only for anonymized insights. Never shown with your name or linked to your identity outside your account.
+                </p>
+                <div className="space-y-2">
+                  <label className="text-sm font-medium">Age range</label>
+                  <select
+                    value={ageRange}
+                    onChange={(e) => { setAgeRange(e.target.value); setHasChanges(true); }}
+                    className="w-full h-10 rounded-md border border-input bg-background px-3 text-sm"
+                  >
+                    <option value="">Prefer not to say</option>
+                    <option value="under_18">Under 18</option>
+                    <option value="18_24">18–24</option>
+                    <option value="25_34">25–34</option>
+                    <option value="35_44">35–44</option>
+                    <option value="45_54">45–54</option>
+                    <option value="55_plus">55+</option>
+                  </select>
+                </div>
+                <div className="space-y-2">
+                  <label className="text-sm font-medium">Therapy type</label>
+                  <select
+                    value={therapyType}
+                    onChange={(e) => { setTherapyType(e.target.value); setHasChanges(true); }}
+                    className="w-full h-10 rounded-md border border-input bg-background px-3 text-sm"
+                  >
+                    <option value="">Prefer not to say</option>
+                    <option value="self_guided">Self-guided</option>
+                    <option value="with_therapist">Working with a therapist</option>
+                    <option value="both">Both</option>
+                  </select>
+                </div>
+              </div>
+            </CollapsibleSection>
+
             <CollapsibleSection
               title={t('settings:notifications.title', 'Notifications')}
               icon={<span className="h-5 w-5 text-primary">🔔</span>}
