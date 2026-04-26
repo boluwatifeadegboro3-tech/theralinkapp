@@ -83,6 +83,47 @@ export function DashboardHeader({
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-56">
               <DropdownMenuItem asChild>
+                <Link to="/become-therapist" className="cursor-pointer">
+                  <UserPlus className="mr-2 h-4 w-4" />
+                  Apply as a therapist
+                </Link>
+              </DropdownMenuItem>
+
+              {hasConsoleAccess && (
+                <>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuLabel className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium">
+                    Console
+                  </DropdownMenuLabel>
+                  {(userRole === 'therapist' || userRole === 'admin') && (
+                    <DropdownMenuItem asChild>
+                      <Link to="/therapist" className="cursor-pointer">
+                        <Stethoscope className="mr-2 h-4 w-4" />
+                        Therapist portal
+                      </Link>
+                    </DropdownMenuItem>
+                  )}
+                  {(userRole === 'moderator' || userRole === 'admin') && (
+                    <DropdownMenuItem asChild>
+                      <Link to="/moderator" className="cursor-pointer">
+                        <Shield className="mr-2 h-4 w-4" />
+                        Moderation
+                      </Link>
+                    </DropdownMenuItem>
+                  )}
+                  {userRole === 'admin' && (
+                    <DropdownMenuItem asChild>
+                      <Link to="/admin" className="cursor-pointer">
+                        <Shield className="mr-2 h-4 w-4" />
+                        Admin
+                      </Link>
+                    </DropdownMenuItem>
+                  )}
+                </>
+              )}
+
+              <DropdownMenuSeparator />
+              <DropdownMenuItem asChild>
                 <Link to="/profile" className="cursor-pointer">
                   <UserIcon className="mr-2 h-4 w-4" />
                   Profile
