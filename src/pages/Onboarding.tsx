@@ -87,15 +87,20 @@ export default function Onboarding() {
     if (!user) return;
     setSubmitting(true);
     try {
+      const profileUpdate: Record<string, unknown> = {
+        intent_role: 'client',
+        nickname: firstName.trim(),
+        onboarding_goals: goals,
+        eligibility_confirmed: true,
+        onboarding_completed: true,
+      };
+      if (demoAge) profileUpdate.age_range = demoAge;
+      if (demoTherapyType) profileUpdate.support_preference = demoTherapyType;
+      if (demoRegion) profileUpdate.country = demoRegion;
+
       const { error } = await supabase
         .from('profiles')
-        .update({
-          intent_role: 'client',
-          nickname: firstName.trim(),
-          onboarding_goals: goals,
-          eligibility_confirmed: true,
-          onboarding_completed: true,
-        } as any)
+        .update(profileUpdate as any)
         .eq('id', user.id);
       if (error) throw error;
 
