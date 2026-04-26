@@ -75,7 +75,8 @@ export default function Onboarding() {
     (step === 2 && hasTherapist !== null) ||
     (step === 3) || // invite code optional
     (step === 4 && goals.length > 0) ||
-    (step === 5 && eligibility);
+    (step === 5) || // demographics optional
+    (step === 6 && eligibility);
 
   const fireConfetti = () => {
     const colors = ['#4a7c6a', '#b8975a', '#1e3a2f', '#f5ede8'];
