@@ -16,7 +16,7 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 
 const ROLE_KEY = 'theralink_role_intent';
-const TOTAL = 5;
+const TOTAL = 6;
 
 const GOAL_OPTIONS = [
   { id: 'support_between_sessions', label: 'Support between sessions' },
