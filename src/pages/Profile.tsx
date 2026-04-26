@@ -107,6 +107,8 @@ export default function Profile() {
   const [nickname, setNickname] = useState('');
   const [country, setCountry] = useState('');
   const [timezone, setTimezone] = useState('');
+  const [ageRange, setAgeRange] = useState<string>('');
+  const [therapyType, setTherapyType] = useState<string>('');
   const [currentGoals, setCurrentGoals] = useState<string[]>([]);
   const [preferences, setPreferences] = useState<UserPreferences>(defaultPreferences);
   const [loading, setLoading] = useState(false);
