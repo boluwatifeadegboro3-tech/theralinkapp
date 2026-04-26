@@ -1,90 +1,36 @@
-## 1. Restore the previous menu options
+# Demographics — warmer icon, add Region, show once during onboarding
 
-Update `src/components/dashboard/DashboardHeader.tsx` to bring back the richer dropdown that existed before the recent simplification. The hamburger menu trigger stays as-is, but the `DropdownMenuContent` will include:
+The Demographics block currently lives in `src/pages/Profile.tsx` (collapsed section). It uses a 📊 emoji and has two fields (Age range, Therapy type). Region currently piggybacks on the Location section's `country` field. We'll align the UI to the user's spec and also surface it once at onboarding so clients see it during setup and never again.
 
-- **Apply as a therapist** → `/become-therapist` (with `UserPlus` icon)
-- **Console section** (only when role grants access):
-  - **Therapist portal** → `/therapist` (therapist or admin)
-  - **Moderation** → `/moderator` (moderator or admin)
-  - **Admin** → `/admin` (admin)
-- Separator
-- **Profile** → `/profile`
-- **Settings** → `/profile`
-- **Find a therapist** → `/therapists`
-- Separator
-- **Sign out** action
+## Changes
 
-The avatar/initials circle stays removed (per the most recent change). Only the menu icon button remains on the right side of the header.
+### 1. `src/pages/Profile.tsx` — Demographics section
+- Replace the `📊` emoji with a **`Shield`** icon from `lucide-react` (warmer, signals safety not data collection), styled `h-5 w-5 text-primary`.
+- Keep the privacy copy exactly as-is: *"Used only for anonymized insights. Never shown with your name or linked to your identity outside your account."*
+- Add a third optional field **"Region"** below Therapy type, same dropdown styling. Options grouped by major region (writes to `profiles.country` so the existing `check_in_metadata` trigger keeps working — no migration needed):
+  - Prefer not to say (default)
+  - United Kingdom, Ireland
+  - United States, Canada
+  - Europe (other)
+  - Africa
+  - Middle East
+  - Asia
+  - Oceania
+  - Latin America
+- Wire the dropdown to the existing `country` state (already saved on submit). This keeps a single source of truth and avoids duplicate columns.
 
-## 2. Thera AI — structured programs on demand
+### 2. `src/pages/Onboarding.tsx` — show demographics once during setup
+- Insert a new **optional** step between current Step 4 (goals) and Step 5 (privacy/eligibility), bumping `TOTAL` from 5 to 6.
+- Step content: Shield icon header, the same privacy copy, and the three dropdowns (Age range, Therapy type, Region) — all optional, all default to "Prefer not to say".
+- `canNext` for this step is always `true` (fully optional, per spec).
+- On `handleComplete`, include `age_range`, `therapy_type`, and `country` (only when non-empty) in the `profiles` update alongside existing fields.
+- Clients never see this screen again after onboarding completes — the Profile section remains available for those who want to update later, but it stays collapsed and out of the way.
 
-When a user expresses they want to "tackle", "work on", "build a program for", or "follow a plan for" a specific issue (anxiety, sleep, overthinking, burnout, etc.), Thera should be able to respond with a structured multi-week mini-program rather than only conversational support.
+### 3. Therapist visibility — confirm none
+- No change needed. Demographics are not surfaced in any therapist view today, and `check_in_metadata` RLS only allows the owning client to read their own rows. Therapists do not see individual demographics. Aggregated admin analytics can be built later from `check_in_metadata` without exposing identities.
 
-Update `supabase/functions/support-chat/index.ts` system prompt with a new section:
-
-> **Structured programs (when asked)**
-> If the user explicitly asks for a plan, program, structure, "help me tackle X", "where do I start with Y", or wants a step-by-step path, respond with a clear structured program. Format:
-> - **Program title** (e.g. "4-week anxiety reset")
-> - **Goal** — one sentence
-> - **Week 1 / Week 2 / …** — each with 2–3 concrete daily practices, the relevant TheraLink tool or track to use, and a brief check-in question
-> - **How to know it's working** — 1–2 simple signals
-> Keep it grounded, never clinical-diagnostic. Always close by asking if they want to adjust the pace or focus.
-> Default to conversational mode otherwise — only switch to program mode when clearly requested.
-
-No schema or model change needed — this is a prompt-only update so structured programs surface naturally inside the existing chat.
-
-## 3. Timestamped, anonymizable check-in metadata
-
-Goal: every check-in is stored with timestamp + anonymized demographic context (no names, no user-identifying free text) so aggregate patterns can be analyzed safely.
-
-**Database migration:**
-
-Add a new table `check_in_metadata` keyed to `check_ins.id`:
-
-| Column | Type | Notes |
-|---|---|---|
-| `id` | uuid pk | |
-| `checkin_id` | uuid → check_ins(id) on delete cascade, unique | |
-| `created_at` | timestamptz default now() | timestamp of check-in event |
-| `region` | text | derived from `profiles.country` at insert time |
-| `age_range` | text | bucketed: `under_18`, `18_24`, `25_34`, `35_44`, `45_54`, `55_plus`, `unknown` |
-| `therapy_type` | text | derived from `profiles.support_preference` / `intent_role` (e.g. `self_guided`, `with_therapist`, `unknown`) |
-| `track_focus` | text | optional — current track or `support_goals[0]` if available |
-
-- Add `date_of_birth` (date) **or** `age_range` (text) column to `profiles` if not already present, so age bucket can be computed. Inspection shows `profiles` has no age column — add `age_range text` (user can set during onboarding/profile; nullable).
-- Enable RLS on `check_in_metadata`. Policies:
-  - Users can SELECT only their own rows (via join on `check_ins.user_id = auth.uid()`)
-  - INSERT allowed for the row owner only
-  - No name, email, or nickname is ever copied into this table
-
-**Trigger:**
-
-Create an `AFTER INSERT` trigger on `check_ins` that populates `check_in_metadata` automatically using the user's `profiles` row. This guarantees every check-in is timestamped and anonymously tagged, with no client-side code change required.
-
-**Profile UI:**
-
-Add a small "Demographics (optional, used for anonymous insights only)" section to `/profile` letting users set:
-- Age range (select)
-- Region (already collected as country)
-- Therapy type (select: self-guided / working with a therapist / both)
-
-Copy clearly states this data is anonymized and never linked to identity outside their own account.
-
-## 4. Adjust the licence/experience fields (second screenshot)
-
-In `src/pages/TherapistSignup.tsx` around lines 597–607:
-
-- **Years Experience** input: switch to a controlled value that strips leading zeros (so "02" displays as "2"). Add `inputMode="numeric"` and remove leading zeros on blur.
-- Match both inputs visually: same height, padding, and rounded pill style so the date and number fields look like a matched pair (currently the number input renders narrower with different vertical alignment in mobile webkit). Apply `className="h-11 rounded-full px-4 text-base"` to both, plus `text-center` for consistency with the date display.
-- Add a small helper line under the row: "Years of professional practice since licensure."
-
-## Technical summary
-
-| Area | Files |
-|---|---|
-| Menu restore | `src/components/dashboard/DashboardHeader.tsx` |
-| Thera programs | `supabase/functions/support-chat/index.ts` (prompt only) |
-| Anonymized metadata | New migration: `check_in_metadata` table + RLS + trigger; `profiles.age_range` column; `src/pages/Profile` (or settings section) for demographics inputs |
-| Licence/experience UI | `src/pages/TherapistSignup.tsx` |
-
-No new secrets required. No breaking changes to existing check-in flow — the trigger handles metadata insertion server-side.
+## Out of scope (per your message)
+- No changes to the privacy copy.
+- No new database columns or migrations — we reuse `profiles.age_range`, `profiles.therapy_type`, and `profiles.country`.
+- No therapist-facing UI changes.
+- No admin aggregate dashboard in this pass (foundation already exists via `check_in_metadata`).
