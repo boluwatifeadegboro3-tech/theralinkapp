@@ -272,7 +272,70 @@ export default function Onboarding() {
             )}
 
             {step === 5 && (
-              <motion.div key="s5" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} className="space-y-5">
+              <motion.div key="s5demo" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} className="space-y-5">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
+                    <Shield className="h-5 w-5 text-primary" />
+                  </div>
+                  <h2 className="font-display font-light text-2xl text-foreground leading-tight">
+                    A few <em className="text-gold not-italic italic">optional</em> details
+                  </h2>
+                </div>
+                <p className="text-xs text-muted-foreground">
+                  Used only for anonymized insights. Never shown with your name or linked to your identity outside your account.
+                </p>
+                <div className="space-y-2">
+                  <Label>Age range</Label>
+                  <select
+                    value={demoAge}
+                    onChange={(e) => setDemoAge(e.target.value)}
+                    className="w-full h-11 rounded-2xl border-[1.5px] border-card-border bg-card px-4 text-sm"
+                  >
+                    <option value="">Prefer not to say</option>
+                    <option value="under_18">Under 18</option>
+                    <option value="18_24">18–24</option>
+                    <option value="25_34">25–34</option>
+                    <option value="35_44">35–44</option>
+                    <option value="45_54">45–54</option>
+                    <option value="55_plus">55+</option>
+                  </select>
+                </div>
+                <div className="space-y-2">
+                  <Label>Therapy type</Label>
+                  <select
+                    value={demoTherapyType}
+                    onChange={(e) => setDemoTherapyType(e.target.value)}
+                    className="w-full h-11 rounded-2xl border-[1.5px] border-card-border bg-card px-4 text-sm"
+                  >
+                    <option value="">Prefer not to say</option>
+                    <option value="self_guided">Self-guided</option>
+                    <option value="with_therapist">Working with a therapist</option>
+                    <option value="both">Both</option>
+                  </select>
+                </div>
+                <div className="space-y-2">
+                  <Label>Region</Label>
+                  <select
+                    value={demoRegion}
+                    onChange={(e) => setDemoRegion(e.target.value)}
+                    className="w-full h-11 rounded-2xl border-[1.5px] border-card-border bg-card px-4 text-sm"
+                  >
+                    <option value="">Prefer not to say</option>
+                    <option value="UK_IE">United Kingdom &amp; Ireland</option>
+                    <option value="US_CA">United States &amp; Canada</option>
+                    <option value="EU">Europe (other)</option>
+                    <option value="AF">Africa</option>
+                    <option value="ME">Middle East</option>
+                    <option value="AS">Asia</option>
+                    <option value="OC">Oceania</option>
+                    <option value="LATAM">Latin America</option>
+                  </select>
+                </div>
+              </motion.div>
+            )}
+
+            {step === 6 && (
+              <motion.div key="s6" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} className="space-y-5">
                 <div
                   className="rounded-2xl p-6 text-center"
                   style={{ background: 'linear-gradient(135deg, #f0faf4 0%, #f5ede8 100%)' }}
