@@ -130,6 +130,8 @@ export default function Profile() {
       setCountry(profile.country || '');
       setTimezone(profile.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone);
       setCurrentGoals(profile.onboarding_goals || []);
+      setAgeRange(((profile as any).age_range as string) || '');
+      setTherapyType(((profile as any).support_preference as string) || '');
     }
   }, [profile]);
 
