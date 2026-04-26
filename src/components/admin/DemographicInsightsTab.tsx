@@ -1,0 +1,175 @@
+import { useEffect, useState } from 'react';
+import { Shield, Info } from 'lucide-react';
+import { supabase } from '@/integrations/supabase/client';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+
+type Bucket = { key: string | null; count: number | null; suppressed: boolean };
+type MoodBucket = { region: string | null; avg_mood: number | null; n: number | null; suppressed: boolean };
+
+interface Aggregates {
+  range_start: string;
+  range_end: string;
+  total_checkins: number;
+  by_region: Bucket[];
+  by_age_range: Bucket[];
+  by_therapy_type: Bucket[];
+  by_track_focus: Bucket[];
+  avg_mood_by_region: MoodBucket[];
+  onboarding_demographics: {
+    by_age_range: Bucket[];
+    by_region: Bucket[];
+    by_therapy_type: Bucket[];
+  };
+}
+
+const RANGE_OPTIONS = [
+  { label: 'Last 7 days', days: 7 },
+  { label: 'Last 30 days', days: 30 },
+  { label: 'Last 90 days', days: 90 },
+  { label: 'Last 12 months', days: 365 },
+];
+
+function BreakdownCard({ title, buckets }: { title: string; buckets: Bucket[] }) {
+  const visible = (buckets || []).filter((b) => b.key);
+  const max = Math.max(1, ...visible.map((b) => b.count || 0));
+  const total = visible.reduce((sum, b) => sum + (b.count || 0), 0);
+
+  return (
+    <Card>
+      <CardHeader className="pb-3">
+        <CardTitle className="text-sm font-medium text-foreground">{title}</CardTitle>
+      </CardHeader>
+      <CardContent className="space-y-2">
+        {visible.length === 0 && (
+          <p className="text-xs text-muted-foreground">No data in this range.</p>
+        )}
+        {visible.map((b) => {
+          const pct = b.count && total > 0 ? Math.round((b.count / total) * 100) : 0;
+          return (
+            <div key={b.key} className="space-y-1">
+              <div className="flex items-center justify-between text-xs">
+                <span className="text-foreground capitalize">{b.key?.replace(/_/g, ' ')}</span>
+                <span className="text-muted-foreground">
+                  {b.suppressed ? '<5 (hidden)' : `${b.count} · ${pct}%`}
+                </span>
+              </div>
+              <div className="h-2 rounded-full bg-muted overflow-hidden">
+                <div
+                  className="h-full bg-primary"
+                  style={{ width: b.suppressed ? '4%' : `${((b.count || 0) / max) * 100}%`, opacity: b.suppressed ? 0.3 : 1 }}
+                />
+              </div>
+            </div>
+          );
+        })}
+      </CardContent>
+    </Card>
+  );
+}
+
+export function DemographicInsightsTab() {
+  const [days, setDays] = useState(90);
+  const [data, setData] = useState<Aggregates | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const load = async () => {
+      setLoading(true);
+      setError(null);
+      const end = new Date();
+      const start = new Date(Date.now() - days * 24 * 60 * 60 * 1000);
+      const { data: rpc, error: err } = await supabase.rpc('get_demographic_aggregates' as any, {
+        p_start: start.toISOString(),
+        p_end: end.toISOString(),
+      });
+      if (err) {
+        setError(err.message);
+        setData(null);
+      } else {
+        setData(rpc as unknown as Aggregates);
+      }
+      setLoading(false);
+    };
+    load();
+  }, [days]);
+
+  return (
+    <div className="space-y-4">
+      <div className="rounded-lg border border-primary/20 bg-primary/5 p-3 flex gap-3">
+        <Shield className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+        <div className="text-xs text-foreground">
+          <p className="font-medium mb-1">Aggregated, anonymized data only.</p>
+          <p className="text-muted-foreground">
+            No individual client records are accessible from this view. Groups with fewer than 5 entries are hidden to prevent re-identification.
+          </p>
+        </div>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-2">
+        {RANGE_OPTIONS.map((opt) => (
+          <Button
+            key={opt.days}
+            size="sm"
+            variant={days === opt.days ? 'default' : 'outline'}
+            onClick={() => setDays(opt.days)}
+          >
+            {opt.label}
+          </Button>
+        ))}
+        {data && (
+          <span className="ml-auto text-xs text-muted-foreground inline-flex items-center gap-1">
+            <Info className="h-3 w-3" />
+            {data.total_checkins} check-ins in range
+          </span>
+        )}
+      </div>
+
+      {loading && <p className="text-sm text-muted-foreground">Loading aggregates…</p>}
+      {error && <p className="text-sm text-destructive">{error}</p>}
+
+      {data && (
+        <>
+          <div>
+            <h3 className="text-sm font-semibold text-foreground mb-2">Check-in activity</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <BreakdownCard title="By region" buckets={data.by_region} />
+              <BreakdownCard title="By age range" buckets={data.by_age_range} />
+              <BreakdownCard title="By therapy type" buckets={data.by_therapy_type} />
+              <BreakdownCard title="By track focus" buckets={data.by_track_focus} />
+            </div>
+          </div>
+
+          <div>
+            <h3 className="text-sm font-semibold text-foreground mb-2">Average mood by region</h3>
+            <Card>
+              <CardContent className="pt-4 space-y-2">
+                {(data.avg_mood_by_region || []).filter((r) => r.region).length === 0 && (
+                  <p className="text-xs text-muted-foreground">No data.</p>
+                )}
+                {(data.avg_mood_by_region || []).filter((r) => r.region).map((r) => (
+                  <div key={r.region} className="flex items-center justify-between text-xs">
+                    <span className="capitalize">{r.region?.replace(/_/g, ' ')}</span>
+                    <span className="text-muted-foreground">
+                      {r.suppressed ? '<5 (hidden)' : `mood ${r.avg_mood} · n=${r.n}`}
+                    </span>
+                  </div>
+                ))}
+              </CardContent>
+            </Card>
+          </div>
+
+          <div>
+            <h3 className="text-sm font-semibold text-foreground mb-2">Onboarding demographics (all-time)</h3>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <BreakdownCard title="Age range" buckets={data.onboarding_demographics.by_age_range} />
+              <BreakdownCard title="Region" buckets={data.onboarding_demographics.by_region} />
+              <BreakdownCard title="Therapy type" buckets={data.onboarding_demographics.by_therapy_type} />
+            </div>
+          </div>
+        </>
+      )}
+    </div>
+  );
+}

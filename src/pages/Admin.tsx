@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { BarChart3, UserCheck, MessageSquare } from 'lucide-react';
+import { BarChart3, UserCheck, MessageSquare, Shield } from 'lucide-react';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useAuth } from '@/lib/auth';
@@ -9,6 +9,7 @@ import { useToast } from '@/hooks/use-toast';
 import { 
   AnalyticsDashboard, 
   FunnelAnalyticsDashboard, 
+  DemographicInsightsTab,
   ModeratorAssignmentsTab, 
   VerificationRequestsTab,
   TherapistApplicationsTab,
@@ -330,6 +331,10 @@ export default function Admin() {
                   <span className="sm:hidden">Stats</span>
                 </TabsTrigger>
                 <TabsTrigger value="funnel" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">Funnel</TabsTrigger>
+                <TabsTrigger value="insights" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
+                  <Shield className="h-3 w-3 sm:h-4 sm:w-4 mr-1" />
+                  Insights
+                </TabsTrigger>
                 <TabsTrigger value="users" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">Users</TabsTrigger>
                 <TabsTrigger value="verification" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
                   <span className="hidden sm:inline">Verification</span>
@@ -361,6 +366,7 @@ export default function Admin() {
 
             <TabsContent value="analytics"><AnalyticsDashboard /></TabsContent>
             <TabsContent value="funnel"><FunnelAnalyticsDashboard /></TabsContent>
+            <TabsContent value="insights"><DemographicInsightsTab /></TabsContent>
             <TabsContent value="verification"><VerificationRequestsTab /></TabsContent>
             <TabsContent value="users" className="space-y-4">
               <UsersTab

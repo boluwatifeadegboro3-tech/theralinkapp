@@ -4142,6 +4142,10 @@ export type Database = {
         }[]
       }
       get_dashboard_data: { Args: { p_user_id: string }; Returns: Json }
+      get_demographic_aggregates: {
+        Args: { p_end?: string; p_start?: string }
+        Returns: Json
+      }
       get_marketplace_therapists: {
         Args: never
         Returns: {
