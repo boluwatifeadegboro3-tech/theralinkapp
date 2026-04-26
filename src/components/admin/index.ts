@@ -1,5 +1,6 @@
 export { AnalyticsDashboard } from './AnalyticsDashboard';
 export { FunnelAnalyticsDashboard } from './FunnelAnalyticsDashboard';
+export { DemographicInsightsTab } from './DemographicInsightsTab';
 export { ModeratorAssignmentsTab } from './ModeratorAssignmentsTab';
 export { VerificationRequestsTab } from './VerificationRequestsTab';
 export { CredentialReviewModal } from './CredentialReviewModal';
