@@ -399,6 +399,44 @@ export type Database = {
           },
         ]
       }
+      check_in_metadata: {
+        Row: {
+          age_range: string | null
+          checkin_id: string
+          created_at: string
+          id: string
+          region: string | null
+          therapy_type: string | null
+          track_focus: string | null
+        }
+        Insert: {
+          age_range?: string | null
+          checkin_id: string
+          created_at?: string
+          id?: string
+          region?: string | null
+          therapy_type?: string | null
+          track_focus?: string | null
+        }
+        Update: {
+          age_range?: string | null
+          checkin_id?: string
+          created_at?: string
+          id?: string
+          region?: string | null
+          therapy_type?: string | null
+          track_focus?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "check_in_metadata_checkin_id_fkey"
+            columns: ["checkin_id"]
+            isOneToOne: true
+            referencedRelation: "check_ins"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       check_ins: {
         Row: {
           created_at: string | null
@@ -1702,6 +1740,7 @@ export type Database = {
       profiles: {
         Row: {
           additional_context: string | null
+          age_range: string | null
           assessment_reminder_enabled: boolean | null
           baseline_assessment_completed: boolean | null
           between_session_challenges: string[] | null
@@ -1749,6 +1788,7 @@ export type Database = {
         }
         Insert: {
           additional_context?: string | null
+          age_range?: string | null
           assessment_reminder_enabled?: boolean | null
           baseline_assessment_completed?: boolean | null
           between_session_challenges?: string[] | null
@@ -1796,6 +1836,7 @@ export type Database = {
         }
         Update: {
           additional_context?: string | null
+          age_range?: string | null
           assessment_reminder_enabled?: boolean | null
           baseline_assessment_completed?: boolean | null
           between_session_challenges?: string[] | null
