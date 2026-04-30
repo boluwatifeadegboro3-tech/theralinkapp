@@ -299,19 +299,34 @@ export function SessionPrepTab({
               </div>
 
               {parsedSections.length > 0 ? (
-                parsedSections.map((section, i) => (
-                  <Card key={i} className="bg-muted/40 border-border/60">
-                    <CardContent className="p-4">
-                      <div className="flex items-center gap-2 mb-2">
-                        <section.icon className={`h-4 w-4 ${section.color}`} />
-                        <span className="font-medium text-sm">{section.title}</span>
-                      </div>
-                      <p className="text-sm text-muted-foreground leading-relaxed whitespace-pre-wrap">
-                        {section.content}
-                      </p>
-                    </CardContent>
-                  </Card>
-                ))
+                parsedSections.map((section, i) => {
+                  const lines = section.content.split('\n').map(l => l.trim()).filter(Boolean);
+                  const bulletLines = lines.filter(l => /^-\s+/.test(l)).map(l => l.replace(/^-\s+/, ''));
+                  const proseLines = lines.filter(l => !/^-\s+/.test(l));
+                  const hasBullets = bulletLines.length > 0;
+                  return (
+                    <Card key={i} className="bg-muted/40 border-border/60">
+                      <CardContent className="p-4">
+                        <div className="flex items-center gap-2 mb-2">
+                          <section.icon className={`h-4 w-4 ${section.color}`} />
+                          <span className="font-medium text-sm">{section.title}</span>
+                        </div>
+                        {proseLines.length > 0 && (
+                          <p className="text-sm text-muted-foreground leading-relaxed mb-2 whitespace-pre-wrap">
+                            {proseLines.join('\n')}
+                          </p>
+                        )}
+                        {hasBullets && (
+                          <ul className="list-disc pl-5 space-y-1.5 text-sm text-muted-foreground leading-relaxed">
+                            {bulletLines.map((b, bi) => (
+                              <li key={bi}>{b}</li>
+                            ))}
+                          </ul>
+                        )}
+                      </CardContent>
+                    </Card>
+                  );
+                })
               ) : (
                 <div className="p-4 bg-muted/50 rounded-lg border">
                   <p className="text-sm text-muted-foreground whitespace-pre-wrap">{sessionPrep}</p>
