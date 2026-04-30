@@ -96,16 +96,26 @@ function parseSessionPrep(rawInput: string): PrepSection[] {
   if (structuredSections.length > 1) {
     structuredSections.forEach((sec) => {
       if (!sec.lines.length && !sec.heading) return;
-      const combined = (sec.heading + ' ' + sec.lines.join(' ')).toLowerCase();
+      const content = sec.lines.join('\n').trim();
+      // Drop trivial stub sections (e.g. just "Here's a session prep note for Ella:")
+      if (!content || content.length < 12) return;
+      const combined = (sec.heading + ' ' + content).toLowerCase();
       const matched = patterns.find(p => p.keywords.some(k => combined.includes(k)));
       sections.push({
         title: sec.heading || (matched?.title ?? 'Notes'),
         icon: matched?.icon ?? Brain,
         color: matched?.color ?? 'text-muted-foreground',
-        content: sec.lines.join('\n'),
+        content,
       });
     });
-    return sections.filter(s => s.content.trim());
+    // Stable clinical order: known sections first (in SECTION_ORDER), then any extras
+    const indexOf = (title: string) => {
+      const i = SECTION_ORDER.findIndex(t => title.toLowerCase().includes(t.toLowerCase()));
+      return i === -1 ? 999 : i;
+    };
+    return sections
+      .filter(s => s.content.trim())
+      .sort((a, b) => indexOf(a.title) - indexOf(b.title));
   }
 
   // Fallback: semantic chunking
