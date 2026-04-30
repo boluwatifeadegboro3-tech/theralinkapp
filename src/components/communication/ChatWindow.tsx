@@ -80,18 +80,32 @@ export function ChatWindow({ therapistClientId, otherPartyName }: ChatWindowProp
               No messages yet. Start the conversation!
             </div>
           ) : (
-            messages.map((message) => (
-              <ChatBubble
-                key={message.id}
-                content={message.content}
-                timestamp={message.created_at}
-                isOwn={message.sender_id === user?.id}
-                isRead={!!message.read_at}
-                senderName={
-                  message.sender_id !== user?.id ? otherPartyName : undefined
-                }
-              />
-            ))
+            messages.map((message, idx) => {
+              const prev = idx > 0 ? messages[idx - 1] : null;
+              const currentDate = new Date(message.created_at);
+              const showSeparator =
+                !prev || !isSameDay(new Date(prev.created_at), currentDate);
+              return (
+                <div key={message.id}>
+                  {showSeparator && (
+                    <div className="flex justify-center my-3">
+                      <span className="text-xs text-muted-foreground bg-muted/60 rounded-full px-3 py-1">
+                        {formatDateSeparator(currentDate)}
+                      </span>
+                    </div>
+                  )}
+                  <ChatBubble
+                    content={message.content}
+                    timestamp={message.created_at}
+                    isOwn={message.sender_id === user?.id}
+                    isRead={!!message.read_at}
+                    senderName={
+                      message.sender_id !== user?.id ? otherPartyName : undefined
+                    }
+                  />
+                </div>
+              );
+            })
           )}
         </div>
       </ScrollArea>
