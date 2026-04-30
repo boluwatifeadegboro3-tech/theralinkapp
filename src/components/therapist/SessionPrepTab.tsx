@@ -257,9 +257,9 @@ export function SessionPrepTab({
 
           {!isLoading && sessionPrep && (
             <div className="space-y-3">
-              {/* Header row with client name + timestamp + action buttons */}
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
+              {/* Header strip with client name + meta + action buttons */}
+              <div className="rounded-lg border border-border/60 bg-card px-3 py-2.5 flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2 flex-wrap">
                   <h4 className="font-semibold text-sm">{t('sessionPrep.summaryTitle')} — {clientName}</h4>
                   <Badge variant="secondary" className="text-[10px]">AI</Badge>
                   {generatedAt && (
@@ -268,14 +268,14 @@ export function SessionPrepTab({
                       {t('sessionPrep.cached')}
                     </Badge>
                   )}
-                </div>
-                <div className="flex items-center gap-1.5 flex-wrap">
                   {generatedAt && (
                     <span className="flex items-center gap-1 text-[11px] text-muted-foreground">
                       <Clock className="h-3 w-3" />
                       {formatDistanceToNow(generatedAt, { addSuffix: true })}
                     </span>
                   )}
+                </div>
+                <div className="flex items-center gap-1.5 flex-wrap">
                   <Button
                     variant="ghost"
                     size="sm"
