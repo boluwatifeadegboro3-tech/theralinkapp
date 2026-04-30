@@ -1,83 +1,57 @@
-## Goal
+# Cleaner Session Prep + Dated Chat Messages
 
-Two changes:
-1. **Privacy guarantee** — clients can never see their own demographic fields (age range, therapy type, region) anywhere in the app after onboarding completes.
-2. **Admin Insights tab** — a new admin/moderation page showing only **aggregated, anonymized** demographic + check-in data (counts and percentages), never individual records.
+Two small, focused fixes that address exactly what the screenshots show.
 
-## Part 1 — Hide demographics from clients post-onboarding
+---
 
-**`src/pages/Profile.tsx`**
-- Remove the entire "Demographics (optional)" `CollapsibleSection` (the Age range, Therapy type, Region selects).
-- Remove the related state (`ageRange`, `therapyType`) and the `age_range` / `support_preference` fields from the profile-update payload, so the client UI never reads or writes them.
-- Keep `country` only inside the existing Location & Timezone section (it is also used for timezone). To honor "never displayed back," remove the Region dropdown from Profile entirely; if `country` is needed for region, it stays internal and is set during onboarding only.
+## 1. Session Prep — neat, organised summary
 
-**Onboarding (`src/pages/Onboarding.tsx`)** — unchanged. Demographics are still collected once on Step 5 with the existing privacy copy.
+**Problem visible in attachment 1:**
+- Headings show raw markdown asterisks: `Quick Overview**`, `Key Patterns & Trends**`, `Suggested Discussion Points**`.
+- The intro line *"Here's a session prep note for Ella:"* gets put inside its own card titled "Suggested Session Topics" because the parser keyword-matches the word "session".
+- Bullet points render as literal `-` dashes flush with the text instead of clean bullets.
+- No clear visual separation between the meta row (timestamp + Copy + Save to Notes) and the content cards.
 
-**Result:** after onboarding, demographics live silently in the database. No screen surfaces them back to the client.
+**Fix — all in `src/components/therapist/SessionPrepTab.tsx`:**
 
-## Part 2 — Admin "Insights" tab (anonymized aggregates only)
+1. **Strip markdown noise before parsing.** Pre-process the raw AI text to:
+   - Remove trailing/leading `**` and `*` from heading lines.
+   - Strip leading `- `, `* `, `• ` from bullet lines (we'll re-render bullets ourselves).
+   - Collapse stray `**word**` mid-sentence to plain `word`.
+2. **Skip the intro/preamble.** Detect a leading line that looks like *"Here's a session prep note for {name}:"* (regex: `/^here'?s a (session prep|prep) note/i` or any single line ending with `:` before the first heading) and drop it — it's filler, not a section.
+3. **Render bullets properly.** When a section's content has lines starting with `-`, render them as a real `<ul className="list-disc pl-5 space-y-1.5">` instead of `whitespace-pre-wrap` text. Falls back to a paragraph when there are no bullets.
+4. **Stable section order.** After parsing, sort sections into a fixed clinical order: Quick Overview → Key Patterns → Triggers & Stressors → Suggested Session Topics → Progress & Strengths → Areas of Concern → anything else. This way every client's prep looks the same.
+5. **Tighter header layout.** Put the meta row (AI badge, Cached badge, "1 minute ago", Copy, Save to Notes) into a single bordered strip above the cards with a subtle divider, so it doesn't feel detached from the content.
 
-### Database
+No backend changes — purely a presentation cleanup.
 
-New SECURITY DEFINER function, callable only by `admin` or `moderator`, that returns aggregate rows (no user_id, no row-level data). Small buckets (<5) are suppressed and reported as "<5" to prevent re-identification.
+---
 
-```sql
-create or replace function public.get_demographic_aggregates(
-  p_start timestamptz default now() - interval '90 days',
-  p_end   timestamptz default now()
-) returns jsonb
-language plpgsql security definer set search_path = public as $$
-declare
-  result jsonb;
-begin
-  if not (has_role(auth.uid(), 'admin') or has_role(auth.uid(), 'moderator')) then
-    raise exception 'Unauthorized';
-  end if;
+## 2. Chat — show the date each message was sent
 
-  select jsonb_build_object(
-    'total_checkins', (select count(*) from check_in_metadata where created_at between p_start and p_end),
-    'by_region',       (select jsonb_agg(jsonb_build_object('key', region,       'count', case when c<5 then null else c end, 'suppressed', c<5)) from (select region,       count(*) c from check_in_metadata where created_at between p_start and p_end group by region) s),
-    'by_age_range',    (select jsonb_agg(jsonb_build_object('key', age_range,    'count', case when c<5 then null else c end, 'suppressed', c<5)) from (select age_range,    count(*) c from check_in_metadata where created_at between p_start and p_end group by age_range) s),
-    'by_therapy_type', (select jsonb_agg(jsonb_build_object('key', therapy_type, 'count', case when c<5 then null else c end, 'suppressed', c<5)) from (select therapy_type, count(*) c from check_in_metadata where created_at between p_start and p_end group by therapy_type) s),
-    'by_track_focus',  (select jsonb_agg(jsonb_build_object('key', track_focus,  'count', case when c<5 then null else c end, 'suppressed', c<5)) from (select track_focus,  count(*) c from check_in_metadata where created_at between p_start and p_end group by track_focus) s),
-    'avg_mood_by_region',   (select jsonb_agg(jsonb_build_object('region', region, 'avg_mood', round(avg(ci.mood_int)::numeric, 2), 'n', case when count(*)<5 then null else count(*) end)) from check_in_metadata m join check_ins ci on ci.id=m.checkin_id where m.created_at between p_start and p_end group by region),
-    'onboarding_demographics', jsonb_build_object(
-      'by_age_range',    (select jsonb_agg(jsonb_build_object('key', age_range,           'count', case when c<5 then null else c end, 'suppressed', c<5)) from (select age_range, count(*) c from profiles where age_range is not null group by age_range) s),
-      'by_region',       (select jsonb_agg(jsonb_build_object('key', country,             'count', case when c<5 then null else c end, 'suppressed', c<5)) from (select country, count(*) c from profiles where country is not null group by country) s),
-      'by_therapy_type', (select jsonb_agg(jsonb_build_object('key', support_preference,  'count', case when c<5 then null else c end, 'suppressed', c<5)) from (select support_preference, count(*) c from profiles where support_preference is not null group by support_preference) s)
-    )
-  ) into result;
+**Problem visible in attachment 2:** Messages from different days (03:05, 22:26) sit next to each other with no indication they're from different days.
 
-  return result;
-end; $$;
-```
+**Fix — in `src/components/communication/ChatWindow.tsx`:**
 
-### Frontend
+- Group messages by calendar day (using `date-fns` `startOfDay` / `isSameDay`, already in the project).
+- Between groups, render a centered date separator chip:
+  - **Today** (if same day as now)
+  - **Yesterday**
+  - **This week** → weekday name (e.g. *Monday*)
+  - **Older** → full date (e.g. *24 Apr 2026*)
+- Separator styling: small pill, `text-xs text-muted-foreground bg-muted/60 rounded-full px-3 py-1`, centered with `flex justify-center my-3`.
+- The existing `ChatBubble` keeps showing just the time — the date now lives on the separator above the group.
 
-**New file** `src/components/admin/DemographicInsightsTab.tsx`
-- Date-range picker (default last 90 days).
-- Calls `supabase.rpc('get_demographic_aggregates', { p_start, p_end })`.
-- Renders breakdown cards (region, age range, therapy type, track focus) as horizontal bar lists with counts + percentages.
-- Renders avg mood by region as a small bar chart (reuses existing chart components).
-- Suppressed buckets (<5) display "<5 — hidden for privacy".
-- Top of the page: clear notice "Aggregated data only. No individual client records are accessible from this view."
+No DB or hook changes; `created_at` is already on each message.
 
-**`src/pages/Admin.tsx`** — add a new `<TabsTrigger value="insights">Insights</TabsTrigger>` and `<TabsContent value="insights"><DemographicInsightsTab /></TabsContent>`. Visible to admins (existing tab gating already restricts the page).
-
-**Moderator access:** the function permits moderator role, so the Moderator console gets the same component embedded as a small "Community Insights" card (`src/pages/Moderator.tsx`) — read-only, same aggregates.
+---
 
 ## Files touched
 
-- `src/pages/Profile.tsx` — remove demographics section + related state/payload fields
-- `supabase/migrations/<new>.sql` — `get_demographic_aggregates` function
-- `src/components/admin/DemographicInsightsTab.tsx` — new
-- `src/components/admin/index.ts` — export new tab
-- `src/pages/Admin.tsx` — add Insights tab
-- `src/pages/Moderator.tsx` — embed insights card
+- `src/components/therapist/SessionPrepTab.tsx` — parser cleanup, section ordering, bullet rendering, tightened header strip.
+- `src/components/communication/ChatWindow.tsx` — group-by-day with date separator chips.
 
-## Privacy guarantees
+## Out of scope
 
-- No client-facing screen reads `age_range`, `support_preference`, or displays `country` as "Region".
-- Admin/moderator view never queries individual rows — only the aggregate RPC.
-- Bucket counts <5 are suppressed in SQL before leaving the database.
-- Function is SECURITY DEFINER with explicit role check.
+- No changes to the AI prompt in `generate-session-prep` (the markdown comes through fine; we just render it cleanly).
+- No changes to message storage, realtime, or read receipts.

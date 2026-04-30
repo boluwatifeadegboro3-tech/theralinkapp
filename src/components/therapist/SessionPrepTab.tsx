@@ -35,16 +35,37 @@ interface PrepSection {
   content: string;
 }
 
-function parseSessionPrep(raw: string): PrepSection[] {
+const SECTION_ORDER = [
+  'Quick Overview',
+  'Key Patterns',
+  'Key Triggers & Stressors',
+  'Suggested Session Topics',
+  'Progress & Strengths',
+  'Areas of Concern',
+];
+
+function cleanMarkdown(raw: string): string {
+  return raw
+    // Drop preamble lines like "Here's a session prep note for Ella:"
+    .replace(/^\s*here'?s? (a |the )?(session )?prep( note)? (for|on)[^\n]*\n+/i, '')
+    // Strip bold markers
+    .replace(/\*\*/g, '')
+    // Normalize bullets: "- ", "* ", "• " -> "- "
+    .replace(/^[ \t]*[*•][ \t]+/gm, '- ')
+    .trim();
+}
+
+function parseSessionPrep(rawInput: string): PrepSection[] {
+  const raw = cleanMarkdown(rawInput);
   const sections: PrepSection[] = [];
 
   const patterns = [
     { keywords: ['overview', 'mood', 'emotional state', 'feeling', 'affect', 'state'], title: 'Quick Overview', icon: TrendingDown, color: 'text-blue-500' },
     { keywords: ['pattern', 'trend', 'behavior', 'behaviour', 'key pattern'], title: 'Key Patterns', icon: Brain, color: 'text-purple-500' },
-    { keywords: ['trigger', 'stressor', 'stress', 'anxiety', 'concern'], title: 'Key Triggers & Stressors', icon: AlertTriangle, color: 'text-amber-500' },
-    { keywords: ['suggest', 'topic', 'discuss', 'explore', 'session', 'focus', 'agenda', 'discussion point'], title: 'Suggested Session Topics', icon: MessageSquare, color: 'text-primary' },
+    { keywords: ['trigger', 'stressor', 'stress', 'anxiety'], title: 'Key Triggers & Stressors', icon: AlertTriangle, color: 'text-amber-500' },
+    { keywords: ['suggest', 'topic', 'discuss', 'explore', 'agenda', 'discussion point'], title: 'Suggested Session Topics', icon: MessageSquare, color: 'text-primary' },
     { keywords: ['progress', 'strength', 'win', 'positive', 'improve', 'achieve', 'milestone', 'accomplish'], title: 'Progress & Strengths', icon: Lightbulb, color: 'text-green-500' },
-    { keywords: ['concern', 'risk', 'flag', 'area', 'attention', 'monitor'], title: 'Areas of Concern', icon: AlertTriangle, color: 'text-red-500' },
+    { keywords: ['concern', 'risk', 'flag', 'attention', 'monitor', 'area of'], title: 'Areas of Concern', icon: AlertTriangle, color: 'text-red-500' },
   ];
 
   const lines = raw.split(/\n/).map(l => l.trim()).filter(Boolean);
