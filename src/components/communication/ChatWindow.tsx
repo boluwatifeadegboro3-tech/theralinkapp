@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useMemo } from 'react';
 import { Send, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
@@ -8,6 +8,14 @@ import { useTherapistClientChat, ChatMessage } from '@/hooks/useTherapistClientC
 import { useAuth } from '@/lib/auth';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useTranslation } from 'react-i18next';
+import { isSameDay, isToday, isYesterday, format, differenceInDays } from 'date-fns';
+
+function formatDateSeparator(date: Date): string {
+  if (isToday(date)) return 'Today';
+  if (isYesterday(date)) return 'Yesterday';
+  if (differenceInDays(new Date(), date) < 7) return format(date, 'EEEE');
+  return format(date, 'd MMM yyyy');
+}
 
 interface ChatWindowProps {
   therapistClientId: string;
@@ -72,18 +80,32 @@ export function ChatWindow({ therapistClientId, otherPartyName }: ChatWindowProp
               No messages yet. Start the conversation!
             </div>
           ) : (
-            messages.map((message) => (
-              <ChatBubble
-                key={message.id}
-                content={message.content}
-                timestamp={message.created_at}
-                isOwn={message.sender_id === user?.id}
-                isRead={!!message.read_at}
-                senderName={
-                  message.sender_id !== user?.id ? otherPartyName : undefined
-                }
-              />
-            ))
+            messages.map((message, idx) => {
+              const prev = idx > 0 ? messages[idx - 1] : null;
+              const currentDate = new Date(message.created_at);
+              const showSeparator =
+                !prev || !isSameDay(new Date(prev.created_at), currentDate);
+              return (
+                <div key={message.id}>
+                  {showSeparator && (
+                    <div className="flex justify-center my-3">
+                      <span className="text-xs text-muted-foreground bg-muted/60 rounded-full px-3 py-1">
+                        {formatDateSeparator(currentDate)}
+                      </span>
+                    </div>
+                  )}
+                  <ChatBubble
+                    content={message.content}
+                    timestamp={message.created_at}
+                    isOwn={message.sender_id === user?.id}
+                    isRead={!!message.read_at}
+                    senderName={
+                      message.sender_id !== user?.id ? otherPartyName : undefined
+                    }
+                  />
+                </div>
+              );
+            })
           )}
         </div>
       </ScrollArea>

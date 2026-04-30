@@ -35,16 +35,37 @@ interface PrepSection {
   content: string;
 }
 
-function parseSessionPrep(raw: string): PrepSection[] {
+const SECTION_ORDER = [
+  'Quick Overview',
+  'Key Patterns',
+  'Key Triggers & Stressors',
+  'Suggested Session Topics',
+  'Progress & Strengths',
+  'Areas of Concern',
+];
+
+function cleanMarkdown(raw: string): string {
+  return raw
+    // Drop preamble lines like "Here's a session prep note for Ella:"
+    .replace(/^\s*here'?s? (a |the )?(session )?prep( note)? (for|on)[^\n]*\n+/i, '')
+    // Strip bold markers
+    .replace(/\*\*/g, '')
+    // Normalize bullets: "- ", "* ", "• " -> "- "
+    .replace(/^[ \t]*[*•][ \t]+/gm, '- ')
+    .trim();
+}
+
+function parseSessionPrep(rawInput: string): PrepSection[] {
+  const raw = cleanMarkdown(rawInput);
   const sections: PrepSection[] = [];
 
   const patterns = [
     { keywords: ['overview', 'mood', 'emotional state', 'feeling', 'affect', 'state'], title: 'Quick Overview', icon: TrendingDown, color: 'text-blue-500' },
     { keywords: ['pattern', 'trend', 'behavior', 'behaviour', 'key pattern'], title: 'Key Patterns', icon: Brain, color: 'text-purple-500' },
-    { keywords: ['trigger', 'stressor', 'stress', 'anxiety', 'concern'], title: 'Key Triggers & Stressors', icon: AlertTriangle, color: 'text-amber-500' },
-    { keywords: ['suggest', 'topic', 'discuss', 'explore', 'session', 'focus', 'agenda', 'discussion point'], title: 'Suggested Session Topics', icon: MessageSquare, color: 'text-primary' },
+    { keywords: ['trigger', 'stressor', 'stress', 'anxiety'], title: 'Key Triggers & Stressors', icon: AlertTriangle, color: 'text-amber-500' },
+    { keywords: ['suggest', 'topic', 'discuss', 'explore', 'agenda', 'discussion point'], title: 'Suggested Session Topics', icon: MessageSquare, color: 'text-primary' },
     { keywords: ['progress', 'strength', 'win', 'positive', 'improve', 'achieve', 'milestone', 'accomplish'], title: 'Progress & Strengths', icon: Lightbulb, color: 'text-green-500' },
-    { keywords: ['concern', 'risk', 'flag', 'area', 'attention', 'monitor'], title: 'Areas of Concern', icon: AlertTriangle, color: 'text-red-500' },
+    { keywords: ['concern', 'risk', 'flag', 'attention', 'monitor', 'area of'], title: 'Areas of Concern', icon: AlertTriangle, color: 'text-red-500' },
   ];
 
   const lines = raw.split(/\n/).map(l => l.trim()).filter(Boolean);
@@ -75,16 +96,26 @@ function parseSessionPrep(raw: string): PrepSection[] {
   if (structuredSections.length > 1) {
     structuredSections.forEach((sec) => {
       if (!sec.lines.length && !sec.heading) return;
-      const combined = (sec.heading + ' ' + sec.lines.join(' ')).toLowerCase();
+      const content = sec.lines.join('\n').trim();
+      // Drop trivial stub sections (e.g. just "Here's a session prep note for Ella:")
+      if (!content || content.length < 12) return;
+      const combined = (sec.heading + ' ' + content).toLowerCase();
       const matched = patterns.find(p => p.keywords.some(k => combined.includes(k)));
       sections.push({
         title: sec.heading || (matched?.title ?? 'Notes'),
         icon: matched?.icon ?? Brain,
         color: matched?.color ?? 'text-muted-foreground',
-        content: sec.lines.join('\n'),
+        content,
       });
     });
-    return sections.filter(s => s.content.trim());
+    // Stable clinical order: known sections first (in SECTION_ORDER), then any extras
+    const indexOf = (title: string) => {
+      const i = SECTION_ORDER.findIndex(t => title.toLowerCase().includes(t.toLowerCase()));
+      return i === -1 ? 999 : i;
+    };
+    return sections
+      .filter(s => s.content.trim())
+      .sort((a, b) => indexOf(a.title) - indexOf(b.title));
   }
 
   // Fallback: semantic chunking
@@ -226,9 +257,9 @@ export function SessionPrepTab({
 
           {!isLoading && sessionPrep && (
             <div className="space-y-3">
-              {/* Header row with client name + timestamp + action buttons */}
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
+              {/* Header strip with client name + meta + action buttons */}
+              <div className="rounded-lg border border-border/60 bg-card px-3 py-2.5 flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2 flex-wrap">
                   <h4 className="font-semibold text-sm">{t('sessionPrep.summaryTitle')} — {clientName}</h4>
                   <Badge variant="secondary" className="text-[10px]">AI</Badge>
                   {generatedAt && (
@@ -237,14 +268,14 @@ export function SessionPrepTab({
                       {t('sessionPrep.cached')}
                     </Badge>
                   )}
-                </div>
-                <div className="flex items-center gap-1.5 flex-wrap">
                   {generatedAt && (
                     <span className="flex items-center gap-1 text-[11px] text-muted-foreground">
                       <Clock className="h-3 w-3" />
                       {formatDistanceToNow(generatedAt, { addSuffix: true })}
                     </span>
                   )}
+                </div>
+                <div className="flex items-center gap-1.5 flex-wrap">
                   <Button
                     variant="ghost"
                     size="sm"
@@ -268,19 +299,34 @@ export function SessionPrepTab({
               </div>
 
               {parsedSections.length > 0 ? (
-                parsedSections.map((section, i) => (
-                  <Card key={i} className="bg-muted/40 border-border/60">
-                    <CardContent className="p-4">
-                      <div className="flex items-center gap-2 mb-2">
-                        <section.icon className={`h-4 w-4 ${section.color}`} />
-                        <span className="font-medium text-sm">{section.title}</span>
-                      </div>
-                      <p className="text-sm text-muted-foreground leading-relaxed whitespace-pre-wrap">
-                        {section.content}
-                      </p>
-                    </CardContent>
-                  </Card>
-                ))
+                parsedSections.map((section, i) => {
+                  const lines = section.content.split('\n').map(l => l.trim()).filter(Boolean);
+                  const bulletLines = lines.filter(l => /^-\s+/.test(l)).map(l => l.replace(/^-\s+/, ''));
+                  const proseLines = lines.filter(l => !/^-\s+/.test(l));
+                  const hasBullets = bulletLines.length > 0;
+                  return (
+                    <Card key={i} className="bg-muted/40 border-border/60">
+                      <CardContent className="p-4">
+                        <div className="flex items-center gap-2 mb-2">
+                          <section.icon className={`h-4 w-4 ${section.color}`} />
+                          <span className="font-medium text-sm">{section.title}</span>
+                        </div>
+                        {proseLines.length > 0 && (
+                          <p className="text-sm text-muted-foreground leading-relaxed mb-2 whitespace-pre-wrap">
+                            {proseLines.join('\n')}
+                          </p>
+                        )}
+                        {hasBullets && (
+                          <ul className="list-disc pl-5 space-y-1.5 text-sm text-muted-foreground leading-relaxed">
+                            {bulletLines.map((b, bi) => (
+                              <li key={bi}>{b}</li>
+                            ))}
+                          </ul>
+                        )}
+                      </CardContent>
+                    </Card>
+                  );
+                })
               ) : (
                 <div className="p-4 bg-muted/50 rounded-lg border">
                   <p className="text-sm text-muted-foreground whitespace-pre-wrap">{sessionPrep}</p>
