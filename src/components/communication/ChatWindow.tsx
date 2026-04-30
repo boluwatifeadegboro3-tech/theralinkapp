@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useMemo } from 'react';
 import { Send, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
@@ -8,6 +8,14 @@ import { useTherapistClientChat, ChatMessage } from '@/hooks/useTherapistClientC
 import { useAuth } from '@/lib/auth';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useTranslation } from 'react-i18next';
+import { isSameDay, isToday, isYesterday, format, differenceInDays } from 'date-fns';
+
+function formatDateSeparator(date: Date): string {
+  if (isToday(date)) return 'Today';
+  if (isYesterday(date)) return 'Yesterday';
+  if (differenceInDays(new Date(), date) < 7) return format(date, 'EEEE');
+  return format(date, 'd MMM yyyy');
+}
 
 interface ChatWindowProps {
   therapistClientId: string;
