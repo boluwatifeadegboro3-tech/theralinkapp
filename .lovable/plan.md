@@ -1,57 +1,29 @@
-# Cleaner Session Prep + Dated Chat Messages
+## Add a journaling mode picker (Guided vs Free)
 
-Two small, focused fixes that address exactly what the screenshots show.
+When a user taps "New entry" in the Journal, instead of dropping straight into the 3-prompt guided flow, show a brief mode picker. They choose:
 
----
+1. **Guided journaling** — the existing 3-prompt + free-write Thera flow (unchanged).
+2. **Plain journaling** — a single open page where they just write whatever they want and save.
 
-## 1. Session Prep — neat, organised summary
+### Changes
 
-**Problem visible in attachment 1:**
-- Headings show raw markdown asterisks: `Quick Overview**`, `Key Patterns & Trends**`, `Suggested Discussion Points**`.
-- The intro line *"Here's a session prep note for Ella:"* gets put inside its own card titled "Suggested Session Topics" because the parser keyword-matches the word "session".
-- Bullet points render as literal `-` dashes flush with the text instead of clean bullets.
-- No clear visual separation between the meta row (timestamp + Copy + Save to Notes) and the content cards.
+**`src/pages/JournalNewEntry.tsx`**
 
-**Fix — all in `src/components/therapist/SessionPrepTab.tsx`:**
+- Add a new initial step `mode` to the `STEPS` flow, before `intro`. New flow:
+  `mode → (guided: intro → prompt1 → prompt2 → prompt3 → freewrite → done) | (plain: plain → done)`
+- Implement as a `mode` state (`'guided' | 'plain' | null`) plus conditional step arrays so progress bar and Back behavior stay correct in each mode.
+- **Mode picker screen**: Two large tappable cards under a short Thera bubble ("How would you like to journal today?"):
+  - **Guided** card — Sparkles icon, title "Guided journaling", subtitle "Three gentle prompts to help you reflect."
+  - **Plain** card — BookOpen/PenLine icon, title "Plain journaling", subtitle "An empty page. Write whatever's on your mind."
+- **Plain step**: One large `Textarea` (rows ~12), placeholder "Write whatever's on your mind…", a Save button, and a Back button to return to the picker. Reuses `handleSave` logic but persists only the plain text (no prompt headings prefixed).
+- **Save logic update**: Branch in `handleSave` — if mode is `plain`, save `freeWrite` (or a new `plainText` state) directly as `reflection_text` (capped at 1000 chars). If mode is `guided`, keep current combined behavior.
+- **Header Back**: From the picker, Back returns to `/journal`. From any sub-step, Back returns to the picker (not the previous step beyond the picker).
+- **Progress bar**: Hide on the picker screen; show normally inside each chosen flow.
 
-1. **Strip markdown noise before parsing.** Pre-process the raw AI text to:
-   - Remove trailing/leading `**` and `*` from heading lines.
-   - Strip leading `- `, `* `, `• ` from bullet lines (we'll re-render bullets ourselves).
-   - Collapse stray `**word**` mid-sentence to plain `word`.
-2. **Skip the intro/preamble.** Detect a leading line that looks like *"Here's a session prep note for {name}:"* (regex: `/^here'?s a (session prep|prep) note/i` or any single line ending with `:` before the first heading) and drop it — it's filler, not a section.
-3. **Render bullets properly.** When a section's content has lines starting with `-`, render them as a real `<ul className="list-disc pl-5 space-y-1.5">` instead of `whitespace-pre-wrap` text. Falls back to a paragraph when there are no bullets.
-4. **Stable section order.** After parsing, sort sections into a fixed clinical order: Quick Overview → Key Patterns → Triggers & Stressors → Suggested Session Topics → Progress & Strengths → Areas of Concern → anything else. This way every client's prep looks the same.
-5. **Tighter header layout.** Put the meta row (AI badge, Cached badge, "1 minute ago", Copy, Save to Notes) into a single bordered strip above the cards with a subtle divider, so it doesn't feel detached from the content.
+No database, route, or other page changes needed — the journal list already renders any `check_ins` row with `reflection_text` regardless of how it was authored.
 
-No backend changes — purely a presentation cleanup.
+### Technical notes
 
----
-
-## 2. Chat — show the date each message was sent
-
-**Problem visible in attachment 2:** Messages from different days (03:05, 22:26) sit next to each other with no indication they're from different days.
-
-**Fix — in `src/components/communication/ChatWindow.tsx`:**
-
-- Group messages by calendar day (using `date-fns` `startOfDay` / `isSameDay`, already in the project).
-- Between groups, render a centered date separator chip:
-  - **Today** (if same day as now)
-  - **Yesterday**
-  - **This week** → weekday name (e.g. *Monday*)
-  - **Older** → full date (e.g. *24 Apr 2026*)
-- Separator styling: small pill, `text-xs text-muted-foreground bg-muted/60 rounded-full px-3 py-1`, centered with `flex justify-center my-3`.
-- The existing `ChatBubble` keeps showing just the time — the date now lives on the separator above the group.
-
-No DB or hook changes; `created_at` is already on each message.
-
----
-
-## Files touched
-
-- `src/components/therapist/SessionPrepTab.tsx` — parser cleanup, section ordering, bullet rendering, tightened header strip.
-- `src/components/communication/ChatWindow.tsx` — group-by-day with date separator chips.
-
-## Out of scope
-
-- No changes to the AI prompt in `generate-session-prep` (the markdown comes through fine; we just render it cleanly).
-- No changes to message storage, realtime, or read receipts.
+- Keep the existing `STEPS` const for guided mode; add a parallel `PLAIN_STEPS = ['mode', 'plain', 'done']` and select which array drives `stepIndex`/progress based on `mode`.
+- Cap plain text at 1000 chars to match the current schema usage; show a small char counter under the textarea.
+- Reuse `TheraBubble`, existing `done` screen, and toast handling — no new components required.

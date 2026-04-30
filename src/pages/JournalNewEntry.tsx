@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronLeft, Sparkles, CheckCircle2, ArrowRight, BookOpen } from 'lucide-react';
+import { ChevronLeft, Sparkles, CheckCircle2, ArrowRight, BookOpen, PenLine } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { useAuth } from '@/lib/auth';
@@ -11,8 +11,12 @@ import { useToast } from '@/hooks/use-toast';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
 // ── Types ─────────────────────────────────────────────────────────────────────
-const STEPS = ['intro', 'prompt1', 'prompt2', 'prompt3', 'freewrite', 'done'] as const;
-type Step = typeof STEPS[number];
+const GUIDED_STEPS = ['mode', 'intro', 'prompt1', 'prompt2', 'prompt3', 'freewrite', 'done'] as const;
+const PLAIN_STEPS = ['mode', 'plain', 'done'] as const;
+type Step = (typeof GUIDED_STEPS)[number] | (typeof PLAIN_STEPS)[number];
+type Mode = 'guided' | 'plain' | null;
+
+const MAX_LEN = 1000;
 
 const stepVariants = {
   enter: (dir: number) => ({ opacity: 0, x: dir * 40 }),
@@ -56,22 +60,28 @@ export default function JournalNewEntry() {
   const { toast } = useToast();
   const textRef = useRef<HTMLTextAreaElement>(null);
 
+  const [mode, setMode] = useState<Mode>(null);
   const [stepIndex, setStepIndex] = useState(0);
   const [direction, setDirection] = useState(1);
   const [answers, setAnswers] = useState<string[]>(['', '', '']);
   const [freeWrite, setFreeWrite] = useState('');
+  const [plainText, setPlainText] = useState('');
   const [saving, setSaving] = useState(false);
 
   const prompts = getPrompts();
-  const currentStep = STEPS[stepIndex];
-  const promptIndex = stepIndex - 1; // steps 1-3 = prompts 0-2
+  const steps = mode === 'plain' ? PLAIN_STEPS : GUIDED_STEPS;
+  const currentStep: Step = steps[stepIndex] as Step;
+  const promptIndex = stepIndex - 2; // in guided: prompt1 is at index 2
 
   useEffect(() => {
     if (!authLoading && !user) navigate('/auth');
   }, [user, authLoading, navigate]);
 
   useEffect(() => {
-    if (currentStep !== 'intro' && currentStep !== 'done' && currentStep !== 'freewrite') {
+    if (currentStep === 'prompt1' || currentStep === 'prompt2' || currentStep === 'prompt3') {
+      setTimeout(() => textRef.current?.focus(), 350);
+    }
+    if (currentStep === 'plain') {
       setTimeout(() => textRef.current?.focus(), 350);
     }
   }, [currentStep]);
@@ -81,32 +91,49 @@ export default function JournalNewEntry() {
     setStepIndex(idx);
   };
 
-  const canNext = () => {
-    if (currentStep === 'intro') return true;
-    if (currentStep === 'done') return false;
-    return answers[promptIndex]?.trim().length > 0;
+  const handleSelectMode = (m: 'guided' | 'plain') => {
+    setMode(m);
+    setDirection(1);
+    setStepIndex(1); // first non-mode step in either flow
+  };
+
+  const handleBack = () => {
+    if (currentStep === 'mode') {
+      navigate('/journal');
+      return;
+    }
+    if (currentStep === 'done') return;
+    // From any sub-step, go back to picker
+    setMode(null);
+    setDirection(-1);
+    setStepIndex(0);
   };
 
   const handleNext = () => {
-    if (stepIndex < STEPS.length - 1) goTo(stepIndex + 1);
+    if (stepIndex < steps.length - 1) goTo(stepIndex + 1);
   };
 
   const handleSkip = () => {
-    if (stepIndex < STEPS.length - 1) goTo(stepIndex + 1);
+    if (stepIndex < steps.length - 1) goTo(stepIndex + 1);
   };
 
   const handleSave = async () => {
     if (!user) return;
     setSaving(true);
     try {
-      const promptEntries = prompts
-        .map((p, i) => answers[i]?.trim() ? `${p}\n${answers[i].trim()}` : null)
-        .filter(Boolean)
-        .join('\n\n');
+      let combined = '';
 
-      const freeWriteEntry = freeWrite.trim() ? `Your thoughts:\n${freeWrite.trim()}` : null;
+      if (mode === 'plain') {
+        combined = plainText.trim();
+      } else {
+        const promptEntries = prompts
+          .map((p, i) => answers[i]?.trim() ? `${p}\n${answers[i].trim()}` : null)
+          .filter(Boolean)
+          .join('\n\n');
 
-      const combined = [promptEntries, freeWriteEntry].filter(Boolean).join('\n\n');
+        const freeWriteEntry = freeWrite.trim() ? `Your thoughts:\n${freeWrite.trim()}` : null;
+        combined = [promptEntries, freeWriteEntry].filter(Boolean).join('\n\n');
+      }
 
       if (!combined.trim()) {
         toast({ title: 'Nothing to save', description: 'Write something first.', variant: 'destructive' });
@@ -114,17 +141,16 @@ export default function JournalNewEntry() {
         return;
       }
 
-      // Save as a check-in reflection (no mood/stress — pure journal entry)
       const { error } = await supabase.from('check_ins').insert({
         user_id: user.id,
         mood_int: 5,
         stress_int: 5,
-        reflection_text: combined.slice(0, 1000),
+        reflection_text: combined.slice(0, MAX_LEN),
         feeling_tags: [],
       });
 
       if (error) throw error;
-      goTo(STEPS.indexOf('done'));
+      goTo(steps.indexOf('done' as any));
     } catch (err: any) {
       toast({ title: 'Could not save', description: err.message, variant: 'destructive' });
     } finally {
@@ -132,18 +158,19 @@ export default function JournalNewEntry() {
     }
   };
 
-  const progressPct = (stepIndex / (STEPS.length - 1)) * 100;
+  const showProgress = currentStep !== 'mode' && currentStep !== 'done';
+  const progressPct = showProgress ? (stepIndex / (steps.length - 1)) * 100 : 0;
 
   return (
     <div className="min-h-screen bg-background flex flex-col pb-24 md:pb-8">
       {/* Header */}
       <div className="container max-w-lg mx-auto px-4 pt-6 flex items-center justify-between">
         <button
-          onClick={() => stepIndex > 0 ? goTo(stepIndex - 1) : navigate('/journal')}
+          onClick={handleBack}
           className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
         >
           <ChevronLeft className="h-4 w-4" />
-          {stepIndex > 0 ? 'Back' : 'Journal'}
+          {currentStep === 'mode' ? 'Journal' : 'Back'}
         </button>
         <Link to="/dashboard" className="flex items-center gap-1.5">
           <TheralinkLogo size="sm" />
@@ -153,7 +180,7 @@ export default function JournalNewEntry() {
       </div>
 
       {/* Progress */}
-      {currentStep !== 'done' && (
+      {showProgress && (
         <div className="container max-w-lg mx-auto px-4 mt-4">
           <div className="h-1 w-full bg-muted rounded-full overflow-hidden">
             <motion.div
@@ -169,7 +196,7 @@ export default function JournalNewEntry() {
       <div className="container max-w-lg mx-auto px-4 mt-8 flex-1">
         <AnimatePresence mode="wait" custom={direction}>
           <motion.div
-            key={currentStep}
+            key={`${mode ?? 'pick'}-${currentStep}`}
             custom={direction}
             variants={stepVariants}
             initial="enter"
@@ -178,6 +205,52 @@ export default function JournalNewEntry() {
             transition={{ duration: 0.28, ease: 'easeOut' }}
             className="space-y-4"
           >
+            {currentStep === 'mode' && (
+              <div className="space-y-5">
+                <TheraBubble text="How would you like to journal today?" />
+
+                <button
+                  onClick={() => handleSelectMode('guided')}
+                  className="w-full text-left p-5 rounded-2xl border border-border bg-card hover:border-primary/40 hover:bg-card/80 transition-colors group"
+                >
+                  <div className="flex items-start gap-4">
+                    <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
+                      <Sparkles className="h-5 w-5 text-primary" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center justify-between gap-2">
+                        <h3 className="font-semibold text-foreground">Guided journaling</h3>
+                        <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors shrink-0" />
+                      </div>
+                      <p className="text-sm text-muted-foreground mt-1 leading-snug">
+                        Three gentle prompts to help you reflect.
+                      </p>
+                    </div>
+                  </div>
+                </button>
+
+                <button
+                  onClick={() => handleSelectMode('plain')}
+                  className="w-full text-left p-5 rounded-2xl border border-border bg-card hover:border-primary/40 hover:bg-card/80 transition-colors group"
+                >
+                  <div className="flex items-start gap-4">
+                    <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
+                      <PenLine className="h-5 w-5 text-primary" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center justify-between gap-2">
+                        <h3 className="font-semibold text-foreground">Plain journaling</h3>
+                        <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors shrink-0" />
+                      </div>
+                      <p className="text-sm text-muted-foreground mt-1 leading-snug">
+                        An empty page. Write whatever's on your mind.
+                      </p>
+                    </div>
+                  </div>
+                </button>
+              </div>
+            )}
+
             {currentStep === 'intro' && (
               <div className="space-y-6">
                 <TheraBubble text="I'll ask you three gentle questions. You can skip any, or just write freely." />
@@ -207,19 +280,10 @@ export default function JournalNewEntry() {
                   className="resize-none text-base leading-relaxed border-primary/20 focus:border-primary/50"
                 />
                 <div className="flex gap-2">
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={handleSkip}
-                    className="text-muted-foreground"
-                  >
+                  <Button variant="ghost" size="sm" onClick={handleSkip} className="text-muted-foreground">
                     Skip
                   </Button>
-                  <Button
-                    className="flex-1"
-                    onClick={handleNext}
-                    disabled={saving}
-                  >
+                  <Button className="flex-1" onClick={handleNext} disabled={saving}>
                     Next →
                   </Button>
                 </div>
@@ -237,21 +301,38 @@ export default function JournalNewEntry() {
                   className="resize-none text-base leading-relaxed border-primary/20 focus:border-primary/50"
                 />
                 <div className="flex gap-2">
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={handleSave}
-                    className="text-muted-foreground"
-                    disabled={saving}
-                  >
+                  <Button variant="ghost" size="sm" onClick={handleSave} className="text-muted-foreground" disabled={saving}>
                     Skip
                   </Button>
-                  <Button
-                    className="flex-1"
-                    onClick={handleSave}
-                    disabled={saving}
-                  >
+                  <Button className="flex-1" onClick={handleSave} disabled={saving}>
                     {saving ? 'Saving…' : 'Save reflection'}
+                  </Button>
+                </div>
+              </div>
+            )}
+
+            {currentStep === 'plain' && (
+              <div className="space-y-4">
+                <TheraBubble text="An empty page. Write whatever's on your mind." />
+                <Textarea
+                  ref={textRef}
+                  value={plainText}
+                  onChange={(e) => setPlainText(e.target.value.slice(0, MAX_LEN))}
+                  placeholder="Start writing…"
+                  rows={12}
+                  className="resize-none text-base leading-relaxed border-primary/20 focus:border-primary/50"
+                />
+                <div className="flex items-center justify-between">
+                  <span className="text-xs text-muted-foreground">
+                    {plainText.length}/{MAX_LEN}
+                  </span>
+                </div>
+                <div className="flex gap-2">
+                  <Button variant="ghost" size="sm" onClick={handleBack} className="text-muted-foreground" disabled={saving}>
+                    Back
+                  </Button>
+                  <Button className="flex-1" onClick={handleSave} disabled={saving || !plainText.trim()}>
+                    {saving ? 'Saving…' : 'Save entry'}
                   </Button>
                 </div>
               </div>
@@ -268,7 +349,7 @@ export default function JournalNewEntry() {
                   <CheckCircle2 className="h-8 w-8 text-primary" />
                 </motion.div>
                 <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }}>
-                  <h2 className="text-xl font-bold text-foreground">Reflection saved 📖</h2>
+                  <h2 className="text-xl font-bold text-foreground">Entry saved 📖</h2>
                   <p className="text-sm text-muted-foreground mt-1">Writing things down matters more than you think.</p>
                 </motion.div>
                 <motion.div
