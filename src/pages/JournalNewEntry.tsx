@@ -317,14 +317,14 @@ export default function JournalNewEntry() {
                 <Textarea
                   ref={textRef}
                   value={plainText}
-                  onChange={(e) => setPlainText(e.target.value.slice(0, MAX_LEN))}
+                  onChange={(e) => setPlainText(e.target.value)}
                   placeholder="Start writing…"
                   rows={12}
                   className="resize-none text-base leading-relaxed border-primary/20 focus:border-primary/50"
                 />
                 <div className="flex items-center justify-between">
                   <span className="text-xs text-muted-foreground">
-                    {plainText.length}/{MAX_LEN}
+                    {plainText.length} {plainText.length === 1 ? 'character' : 'characters'}
                   </span>
                 </div>
                 <div className="flex gap-2">
