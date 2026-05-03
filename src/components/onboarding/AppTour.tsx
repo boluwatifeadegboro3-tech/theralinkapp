@@ -77,9 +77,13 @@ export function AppTour() {
               <div className="p-6 space-y-5">
                 <AnimatePresence mode="wait">
                   <motion.div key={step} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.18 }} className="space-y-4">
-                    <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto">
-                      {current.useLogo ? <img src={theralinkLogo} alt="Theralink" width={40} height={40} decoding="async" loading="lazy" className="w-10 h-10 object-contain" /> : <span className="text-3xl leading-none">{current.emoji}</span>}
-                    </div>
+                    {current.useLogo ? (
+                      <img src={theralinkLogo} alt="Theralink" width={80} height={80} decoding="async" loading="lazy" className="w-20 h-20 object-contain mx-auto" />
+                    ) : (
+                      <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto">
+                        <span className="text-3xl leading-none">{current.emoji}</span>
+                      </div>
+                    )}
                     <div className="text-center space-y-2">
                       <h2 className="text-lg font-bold text-foreground leading-snug">{t(current.titleKey)}</h2>
                       <p className="text-sm text-muted-foreground leading-relaxed">{t(current.bodyKey)}</p>
