@@ -295,7 +295,7 @@ export default function TherapistSignup() {
     setIsSubmitting(true);
     try {
       const data = aboutForm.getValues();
-      const { error } = await supabase.from('therapist_applications').insert({
+      const { data: inserted, error } = await supabase.from('therapist_applications').insert({
         user_id: userId,
         full_name: data.fullName,
         professional_title: data.professionalTitle,
@@ -314,7 +314,7 @@ export default function TherapistSignup() {
         hourly_rate: data.hourlyRate ? Number(data.hourlyRate) : null,
         currency: selectedCurrency,
         attachment_urls: uploadedFiles.map(f => f.path),
-      });
+      }).select('id').single();
       if (error) throw error;
 
       // Send therapist welcome email
@@ -322,6 +322,15 @@ export default function TherapistSignup() {
         await supabase.functions.invoke('send-welcome-email', {
           body: { userId, email: userEmail, role: 'therapist' },
         });
+      } catch (_) { /* non-blocking */ }
+
+      // Notify admins of new application
+      try {
+        if (inserted?.id) {
+          await supabase.functions.invoke('notify-admins-therapist-application', {
+            body: { applicationId: inserted.id },
+          });
+        }
       } catch (_) { /* non-blocking */ }
 
       setSubmitted(true);
