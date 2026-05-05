@@ -204,7 +204,7 @@ export function TherapistApplicationForm({ userId, userEmail, onSuccess }: Thera
   const onSubmit = async (data: ApplicationFormData) => {
     setIsSubmitting(true);
     try {
-      const { error } = await supabase
+      const { data: inserted, error } = await supabase
         .from('therapist_applications')
         .insert({
           user_id: userId,
@@ -225,9 +225,20 @@ export function TherapistApplicationForm({ userId, userEmail, onSuccess }: Thera
           hourly_rate: data.hourlyRate ? Number(data.hourlyRate) : null,
           currency: selectedCurrency,
           attachment_urls: uploadedFiles.map(f => f.path),
-        });
+        })
+        .select('id')
+        .single();
 
       if (error) throw error;
+
+      // Notify admins (non-blocking)
+      try {
+        if (inserted?.id) {
+          await supabase.functions.invoke('notify-admins-therapist-application', {
+            body: { applicationId: inserted.id },
+          });
+        }
+      } catch (_) { /* non-blocking */ }
 
       toast({
         title: 'Application Submitted!',

@@ -119,3 +119,6 @@ verify_jwt = false
 
 [functions.send-unread-message-emails]
 verify_jwt = true
+
+[functions.notify-admins-therapist-application]
+verify_jwt = false
