@@ -85,8 +85,12 @@ export default function TherapistHome() {
 
       // Hydrate client nicknames
       const clientUserIds = Array.from(
-        new Set((rawSessions || []).map((r: any) => r.therapist_clients?.client_user_id).filter(Boolean))
-      );
+        new Set(
+          (rawSessions || [])
+            .map((r: any) => r.therapist_clients?.client_user_id)
+            .filter((v: any): v is string => typeof v === 'string')
+        )
+      ) as string[];
       let nameMap = new Map<string, string>();
       if (clientUserIds.length > 0) {
         const { data: profiles } = await supabase
