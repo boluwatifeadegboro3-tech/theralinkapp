@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Settings, User, Bell, Clock } from 'lucide-react';
+import { Settings, User, Clock } from 'lucide-react';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
@@ -8,6 +8,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
+import { QuietModeCard } from './QuietModeCard';
 
 const NOTIF_KEY = 'therapist_notification_prefs';
 
