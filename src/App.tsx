@@ -36,6 +36,7 @@ const Moderator = lazy(() => import("./pages/Moderator"));
 const Admin = lazy(() => import("./pages/Admin"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const Therapist = lazy(() => import("./pages/Therapist"));
+const TherapistHome = lazy(() => import("./pages/TherapistHome"));
 const Assessment = lazy(() => import("./pages/Assessment"));
 const TherapistClient = lazy(() => import("./pages/TherapistClient"));
 const Enterprise = lazy(() => import("./pages/Enterprise"));
@@ -136,6 +137,7 @@ const router = createBrowserRouter(
         { path: "/support-chat", element: <SupportChat /> },
         { path: "/skill-library", element: <SkillLibrary /> },
         { path: "/therapist", element: <Therapist /> },
+        { path: "/therapist-home", element: <TherapistHome /> },
         { path: "/therapist/client/:clientId", element: <TherapistClient /> },
         { path: "/therapists", element: <TherapistMarketplace /> },
         { path: "/therapists/:id", element: <TherapistProfilePage /> },

@@ -118,7 +118,7 @@ export default function Auth() {
 
           if (app) {
             if (app.status === 'approved') {
-              navigate(safeRedirect || '/therapist');
+              navigate(safeRedirect || '/therapist-home');
               return;
             }
             // pending or rejected → status screen, skip client onboarding
