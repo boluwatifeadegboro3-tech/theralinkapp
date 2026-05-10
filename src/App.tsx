@@ -60,6 +60,7 @@ const DataProcessingAgreement = lazy(() => import("./pages/DataProcessingAgreeme
 const SafeguardingPolicy = lazy(() => import("./pages/SafeguardingPolicy"));
 const TherapistAgreement = lazy(() => import("./pages/TherapistAgreement"));
 const AcceptableUsePolicy = lazy(() => import("./pages/AcceptableUsePolicy"));
+const Founder = lazy(() => import("./pages/Founder"));
 
 // Heavy AppShell — auth/subscription/toaster providers and adornments.
 // Loaded lazily so the landing page doesn't ship them in the initial bundle.
