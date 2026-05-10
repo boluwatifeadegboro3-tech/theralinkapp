@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { format, parseISO, startOfDay, endOfDay, subDays } from 'date-fns';
-import { AlertTriangle, Video, FileText } from 'lucide-react';
+import { format, parseISO, startOfDay, endOfDay, subDays, differenceInMinutes } from 'date-fns';
+import { AlertTriangle, Video, FileText, Clock } from 'lucide-react';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
@@ -142,6 +142,25 @@ export function HomeView({
     ? format(parseISO(todaySessions[0].scheduled_for), 'h:mm a')
     : null;
 
+  // 60s ticker so the imminent banner counts down live
+  const [now, setNow] = useState<Date>(() => new Date());
+  useEffect(() => {
+    const t = setInterval(() => setNow(new Date()), 60_000);
+    return () => clearInterval(t);
+  }, []);
+
+  // Imminent session: next scheduled session within the next 15 minutes (and not already past)
+  const imminent = useMemo(() => {
+    for (const s of todaySessions) {
+      const diff = differenceInMinutes(parseISO(s.scheduled_for), now);
+      if (diff >= 0 && diff <= 15) {
+        const c = activeClients.find((cl) => cl.therapistClientId === s.therapist_client_id);
+        if (c) return { session: s, client: c, minutesUntil: diff };
+      }
+    }
+    return null;
+  }, [todaySessions, activeClients, now]);
+
   const moodDelta = (moodAvg.current != null && moodAvg.prev != null)
     ? +(moodAvg.current - moodAvg.prev).toFixed(1)
     : null;
@@ -236,6 +255,42 @@ export function HomeView({
           </div>
         ))}
       </div>
+
+      {/* Imminent session prep — auto-surfaces within 15 min of next session */}
+      {imminent && (
+        <section
+          className="rounded-[20px] p-5 border-[1.5px] flex items-center gap-4"
+          style={{ background: 'linear-gradient(135deg, #fff8e6 0%, #f0ece0 100%)', borderColor: 'hsl(var(--gold) / 0.35)' }}
+        >
+          <div className="w-11 h-11 rounded-2xl bg-[hsl(var(--gold))]/15 text-[hsl(var(--gold))] flex items-center justify-center shrink-0">
+            <Clock className="h-5 w-5" />
+          </div>
+          <div className="min-w-0 flex-1">
+            <p className="eyebrow mb-1">
+              {imminent.minutesUntil <= 0 ? 'Starting now' : `In ${imminent.minutesUntil} min`}
+            </p>
+            <p className="text-sm font-medium text-foreground truncate">
+              Prep for {imminent.client.profile.nickname || 'Client'} · {format(parseISO(imminent.session.scheduled_for), 'h:mm a')}
+            </p>
+            <p className="text-[11px] text-muted-foreground mt-0.5">
+              {imminent.client.hasRiskFlag
+                ? 'Safety check & crisis assessment'
+                : imminent.client.moodTrend === 'down'
+                ? 'Mood trending down — check coping'
+                : imminent.client.moodTrend === 'up'
+                ? 'Progress review & reinforcement'
+                : 'General check-in'}
+            </p>
+          </div>
+          <button
+            onClick={() => onSelectClient(imminent.client)}
+            className="px-4 h-9 rounded-full bg-foreground text-background text-xs font-medium hover:bg-foreground/90 transition-colors shrink-0 inline-flex items-center gap-1.5"
+          >
+            <FileText className="h-3.5 w-3.5" />
+            Open prep
+          </button>
+        </section>
+      )}
 
       {/* Today's sessions */}
       <section>
