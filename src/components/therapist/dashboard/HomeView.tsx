@@ -142,6 +142,25 @@ export function HomeView({
     ? format(parseISO(todaySessions[0].scheduled_for), 'h:mm a')
     : null;
 
+  // 60s ticker so the imminent banner counts down live
+  const [now, setNow] = useState<Date>(() => new Date());
+  useEffect(() => {
+    const t = setInterval(() => setNow(new Date()), 60_000);
+    return () => clearInterval(t);
+  }, []);
+
+  // Imminent session: next scheduled session within the next 15 minutes (and not already past)
+  const imminent = useMemo(() => {
+    for (const s of todaySessions) {
+      const diff = differenceInMinutes(parseISO(s.scheduled_for), now);
+      if (diff >= 0 && diff <= 15) {
+        const c = activeClients.find((cl) => cl.therapistClientId === s.therapist_client_id);
+        if (c) return { session: s, client: c, minutesUntil: diff };
+      }
+    }
+    return null;
+  }, [todaySessions, activeClients, now]);
+
   const moodDelta = (moodAvg.current != null && moodAvg.prev != null)
     ? +(moodAvg.current - moodAvg.prev).toFixed(1)
     : null;
