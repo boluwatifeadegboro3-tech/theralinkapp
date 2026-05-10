@@ -169,6 +169,7 @@ const router = createBrowserRouter(
         { path: "/safeguarding", element: <SafeguardingPolicy /> },
         { path: "/therapist-agreement", element: <TherapistAgreement /> },
         { path: "/acceptable-use", element: <AcceptableUsePolicy /> },
+        { path: "/founder", element: <Founder /> },
         { path: "*", element: <NotFound /> },
       ],
     },
