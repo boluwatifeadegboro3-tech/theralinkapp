@@ -1,46 +1,81 @@
+
+# Private Founder Dashboard at `/founder`
+
 ## Goal
+A no-frills internal page only you (boluwatifeadegboro3@gmail.com) can see, summarising platform state in 10 seconds. Numbers shown in Part 1 above are reproduced live, refreshable on demand.
 
-Approved therapists should not be dropped straight into the full Therapist Console after login. Instead, they land on a calm overview ("Therapist Home") that respects boundaries — today's sessions, a single safety-flag indicator, and one CTA into the console.
+## Access control
+- Route `/founder` added to `src/App.tsx` (lazy import).
+- Page reads `useAuth()`. While loading → spinner. If no user, or `user.email !== 'boluwatifeadegboro3@gmail.com'` → `<Navigate to="/" replace />`.
+- Not added to any nav, sidebar, or sitemap. `robots` meta = noindex on the page.
+- No new DB tables, no RLS changes. All data fetched via existing client-side Supabase queries; page is gated client-side AND every query already runs under your own session — RLS will return what your account can see, which for you (a therapist) is limited. **See "Backend RPC" below — required for full visibility.**
 
-## What changes
+## Backend: one new SECURITY DEFINER RPC
+Because RLS would otherwise hide other users' rows from your therapist account, we add a single read-only RPC that returns aggregated + per-row data, gated to your email inside the function.
 
-### 1. New page: `/therapist-home`
+```sql
+create or replace function public.founder_dashboard_data()
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_email text;
+  result jsonb;
+begin
+  select email into v_email from auth.users where id = auth.uid();
+  if v_email is null or lower(v_email) <> 'boluwatifeadegboro3@gmail.com' then
+    raise exception 'Unauthorized';
+  end if;
 
-A minimal, Notion-clinical landing tailored for therapists:
+  -- builds: { stats: {...9 numbers...}, therapists: [...], clients: [...] }
+  -- using the exact SQL already validated in Part 1
+end;
+$$;
+```
 
-- Greeting band: "Good morning, {nickname}" + today's date.
-- **Today's sessions** card — list of sessions scheduled for today (client first name + time + "Open prep" link). Empty state: "No sessions today."
-- **Needs your attention** strip — single line, only renders if any active red-flag client exists (count + "Review in console"). Hidden by default if zero.
-- **Quick actions** row: "Open Console", "Add session note", "Messages" — three quiet buttons.
-- **Quiet Mode status pill** — shows current Quiet Mode state (e.g. "Quiet Mode on · session-prep only") with a link to settings.
-- No caseload list, no analytics, no alerts feed. Anything heavier lives one click away in `/therapist`.
+Single round-trip, no RLS leaks, no client-side joins.
 
-Reuses existing data hooks (`useTherapistData` / today's sessions, alerts count) — no new business logic.
+## Page structure (`src/pages/Founder.tsx`)
 
-### 2. Redirect approved therapists to `/therapist-home`
+```
++-----------------------------------------------------------+
+| TheraLink — Founder view        Last refreshed: 14:02:11  |
+|                                            [ Refresh ]    |
++-----------------------------------------------------------+
+| 9-stat grid (3 cols × 3 rows on desktop, 2 cols mobile)   |
+|  Big number (text-4xl) + small label, plain bg-white card |
++-----------------------------------------------------------+
+| Therapists (5)                                            |
+|  Email | Name | Signed up | Onboarded | Clients | Last act|
+|  sortable column headers (click to toggle asc/desc)       |
+|  default sort: last_active_at desc                        |
++-----------------------------------------------------------+
+| Clients (27)                                              |
+|  Email | Name | Therapist | Signed up | Onboarded |       |
+|  Check-ins | Last check-in | Last active                  |
+|  default sort: last_checkin desc nulls last               |
++-----------------------------------------------------------+
+```
 
-Update `src/pages/Auth.tsx` post-login branching: when `therapist_applications.status === 'approved'`, navigate to `/therapist-home` (still honoring `?redirect=` deep links).
+- Plain Tailwind, no design tokens, no animations, system font, `bg-white text-black`. Tables use `<table>` with `border-collapse`, sticky header.
+- Sorting is client-side state — clicking a header re-sorts the in-memory array.
+- Refresh button re-invokes the RPC and updates `lastRefreshed = new Date()`.
+- Auto-refresh on mount only; no polling.
 
-Update `src/pages/Dashboard.tsx` therapist guard (lines that currently send approved applicants to `/therapist`) to send them to `/therapist-home` instead.
+## Field clarifications (matching Part 1 caveats)
+- "Full name" = `therapist_applications.full_name` for therapists, `profiles.nickname` for clients (no `full_name` column on profiles).
+- "Last login" labelled **"Last active"** — uses `profiles.last_active_at`. Auth doesn't expose true last_login client-side.
+- "Onboarded" for therapists = approved application; for clients = `profiles.onboarding_completed = true`.
+- "Session digests viewed this week" = count of `audit_logs` rows with `operation = 'THERAPIST_VIEW_SESSION_WINDOW'` in the last 7 days.
 
-### 3. Console entry remains intact
-
-`/therapist` keeps working exactly as today. The "Open Console" button on the new home routes there. Any existing deep links (e.g. message bell, session reminders) keep going directly to `/therapist?...` and bypass the home — only the cold post-login landing changes.
-
-### 4. Router
-
-Add `{ path: "/therapist-home", element: <TherapistHome /> }` in `src/App.tsx` with lazy import.
-
-## Technical details
-
-- New file: `src/pages/TherapistHome.tsx`.
-- New file: `src/components/therapist/home/TodaySessionsCard.tsx` (small, presentational, fed from existing hook).
-- Reuse: `useTherapistAlertsCount`, existing video-sessions hook for "today's sessions", `QuietModeCard` data shape (read-only badge, not the full editor).
-- Styling: same tokens as Dashboard hero (forest green primary, cream surfaces, `md:ml-0 md:pl-12` left-pinned layout per app standard).
-- No DB changes, no edge function changes.
+## Files
+- `supabase/migrations/<ts>_founder_dashboard_rpc.sql` — the RPC above.
+- `src/pages/Founder.tsx` — the page (≈250 lines, self-contained, no shared components).
+- `src/App.tsx` — add lazy route `{ path: "/founder", element: <Founder /> }`.
 
 ## Out of scope
-
-- No changes to the Therapist Console (`/therapist`) itself.
-- No new notifications, no new Quiet Mode logic — just surface the existing state.
-- Caseload-wide search (Phase 3 full) stays queued for later.
+- No nav links, no menu entry, no email digest, no charts.
+- No CSV export (can add later if you want).
+- No editing/admin actions — read-only.
