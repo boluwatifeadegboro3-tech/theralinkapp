@@ -122,30 +122,8 @@ export function TherapistSettingsView() {
         </div>
       </div>
 
-      {/* Notifications */}
-      <div className="rounded-2xl border border-border bg-card p-5 space-y-4">
-        <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
-          <Bell className="h-4 w-4 text-primary" /> Notifications
-        </h3>
-        <div className="space-y-3">
-          {([
-            { key: 'missedCheckIns' as const, label: 'Missed check-in alerts', desc: 'Get notified when a client misses their check-in' },
-            { key: 'newReflections' as const, label: 'New reflection alerts', desc: 'Get notified when a client submits a reflection' },
-            { key: 'sessionReminders' as const, label: 'Session reminders', desc: 'Reminder before upcoming sessions' },
-          ]).map(item => (
-            <div key={item.key} className="flex items-center justify-between">
-              <div>
-                <Label className="text-sm">{item.label}</Label>
-                <p className="text-xs text-muted-foreground">{item.desc}</p>
-              </div>
-              <Switch
-                checked={notifs[item.key]}
-                onCheckedChange={(v) => setNotifs(prev => ({ ...prev, [item.key]: v }))}
-              />
-            </div>
-          ))}
-        </div>
-      </div>
+      {/* Quiet Mode (replaces legacy notification toggles) */}
+      <QuietModeCard />
     </div>
   );
 }
