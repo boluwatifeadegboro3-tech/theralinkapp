@@ -21,6 +21,8 @@ import {
   CirclesTab,
   TracksTab,
   FeedbackTab,
+  EarlyAccessTab,
+  CircleWaitlistTab,
 } from '@/components/admin';
 import type { 
   Profile, 
@@ -356,6 +358,14 @@ export default function Admin() {
                   <span className="hidden sm:inline">Applications</span>
                   <span className="sm:hidden">Apps</span>
                 </TabsTrigger>
+                <TabsTrigger value="waitlist" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
+                  <span className="hidden sm:inline">Waitlist</span>
+                  <span className="sm:hidden">List</span>
+                </TabsTrigger>
+                <TabsTrigger value="earlyaccess" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
+                  <span className="hidden sm:inline">Early Access</span>
+                  <span className="sm:hidden">Early</span>
+                </TabsTrigger>
                 <TabsTrigger value="feedback" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
                   <MessageSquare className="h-3 w-3 sm:h-4 sm:w-4 mr-1" />
                   <span className="hidden sm:inline">Feedback</span>
@@ -414,6 +424,12 @@ export default function Admin() {
             </TabsContent>
             <TabsContent value="applications" className="space-y-4">
               <TherapistApplicationsTab />
+            </TabsContent>
+            <TabsContent value="waitlist" className="space-y-4">
+              <CircleWaitlistTab />
+            </TabsContent>
+            <TabsContent value="earlyaccess" className="space-y-4">
+              <EarlyAccessTab />
             </TabsContent>
             <TabsContent value="feedback" className="space-y-4">
               <FeedbackTab profiles={profiles} />

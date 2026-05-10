@@ -18,6 +18,8 @@ export { AgendasTab } from './AgendasTab';
 export { CirclesTab } from './CirclesTab';
 export { TracksTab } from './TracksTab';
 export { FeedbackTab } from './FeedbackTab';
+export { EarlyAccessTab } from './EarlyAccessTab';
+export { CircleWaitlistTab } from './CircleWaitlistTab';
 
 // Types
 export type {
