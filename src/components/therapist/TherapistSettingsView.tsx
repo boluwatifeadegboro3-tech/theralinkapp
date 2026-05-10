@@ -10,14 +10,6 @@ import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { QuietModeCard } from './QuietModeCard';
 
-const NOTIF_KEY = 'therapist_notification_prefs';
-
-interface NotifPrefs {
-  missedCheckIns: boolean;
-  newReflections: boolean;
-  sessionReminders: boolean;
-}
-
 export function TherapistSettingsView() {
   const { user } = useAuth();
   const { toast } = useToast();
@@ -26,6 +18,7 @@ export function TherapistSettingsView() {
   const [bio, setBio] = useState('');
   const [specialties, setSpecialties] = useState('');
   const [loaded, setLoaded] = useState(false);
+  const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     if (!user) return;
@@ -38,20 +31,6 @@ export function TherapistSettingsView() {
       setLoaded(true);
     });
   }, [user]);
-  const [saving, setSaving] = useState(false);
-
-  const [notifs, setNotifs] = useState<NotifPrefs>(() => {
-    try {
-      const stored = localStorage.getItem(NOTIF_KEY);
-      return stored ? JSON.parse(stored) : { missedCheckIns: true, newReflections: true, sessionReminders: true };
-    } catch {
-      return { missedCheckIns: true, newReflections: true, sessionReminders: true };
-    }
-  });
-
-  useEffect(() => {
-    localStorage.setItem(NOTIF_KEY, JSON.stringify(notifs));
-  }, [notifs]);
 
   const handleToggleAvailability = async (value: boolean) => {
     setAvailable(value);
