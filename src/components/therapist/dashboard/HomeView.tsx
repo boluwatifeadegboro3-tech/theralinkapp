@@ -256,6 +256,44 @@ export function HomeView({
         ))}
       </div>
 
+      </section>
+
+      {/* Imminent session prep — auto-surfaces within 15 min of next session */}
+      {imminent && (
+        <section
+          className="rounded-[20px] p-5 border-[1.5px] flex items-center gap-4"
+          style={{ background: 'linear-gradient(135deg, #fff8e6 0%, #f0ece0 100%)', borderColor: 'hsl(var(--gold) / 0.35)' }}
+        >
+          <div className="w-11 h-11 rounded-2xl bg-[hsl(var(--gold))]/15 text-[hsl(var(--gold))] flex items-center justify-center shrink-0">
+            <Clock className="h-5 w-5" />
+          </div>
+          <div className="min-w-0 flex-1">
+            <p className="eyebrow mb-1">
+              {imminent.minutesUntil <= 0 ? 'Starting now' : `In ${imminent.minutesUntil} min`}
+            </p>
+            <p className="text-sm font-medium text-foreground truncate">
+              Prep for {imminent.client.profile.nickname || 'Client'} · {format(parseISO(imminent.session.scheduled_for), 'h:mm a')}
+            </p>
+            <p className="text-[11px] text-muted-foreground mt-0.5">
+              {imminent.client.hasRiskFlag
+                ? 'Safety check & crisis assessment'
+                : imminent.client.moodTrend === 'down'
+                ? 'Mood trending down — check coping'
+                : imminent.client.moodTrend === 'up'
+                ? 'Progress review & reinforcement'
+                : 'General check-in'}
+            </p>
+          </div>
+          <button
+            onClick={() => onSelectClient(imminent.client)}
+            className="px-4 h-9 rounded-full bg-foreground text-background text-xs font-medium hover:bg-foreground/90 transition-colors shrink-0 inline-flex items-center gap-1.5"
+          >
+            <FileText className="h-3.5 w-3.5" />
+            Open prep
+          </button>
+        </section>
+      )}
+
       {/* Today's sessions */}
       <section>
         <p className="eyebrow mb-3">Today's sessions</p>
