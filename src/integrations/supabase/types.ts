@@ -1782,6 +1782,7 @@ export type Database = {
           therapist_bio: string | null
           therapist_currency: string | null
           therapist_hourly_rate: number | null
+          therapist_quiet_mode: Json
           therapist_specialties: string[] | null
           therapist_verified: boolean | null
           timezone: string | null
@@ -1830,6 +1831,7 @@ export type Database = {
           therapist_bio?: string | null
           therapist_currency?: string | null
           therapist_hourly_rate?: number | null
+          therapist_quiet_mode?: Json
           therapist_specialties?: string[] | null
           therapist_verified?: boolean | null
           timezone?: string | null
@@ -1878,6 +1880,7 @@ export type Database = {
           therapist_bio?: string | null
           therapist_currency?: string | null
           therapist_hourly_rate?: number | null
+          therapist_quiet_mode?: Json
           therapist_specialties?: string[] | null
           therapist_verified?: boolean | null
           timezone?: string | null
@@ -4269,6 +4272,10 @@ export type Database = {
           source_queue: string
         }
         Returns: number
+      }
+      promote_circle_waitlist_member: {
+        Args: { p_circle_id: string; p_user_id: string }
+        Returns: undefined
       }
       read_email_batch: {
         Args: { batch_size: number; queue_name: string; vt: number }
