@@ -137,6 +137,7 @@ const router = createBrowserRouter(
         { path: "/support-chat", element: <SupportChat /> },
         { path: "/skill-library", element: <SkillLibrary /> },
         { path: "/therapist", element: <Therapist /> },
+        { path: "/therapist-home", element: <TherapistHome /> },
         { path: "/therapist/client/:clientId", element: <TherapistClient /> },
         { path: "/therapists", element: <TherapistMarketplace /> },
         { path: "/therapists/:id", element: <TherapistProfilePage /> },
