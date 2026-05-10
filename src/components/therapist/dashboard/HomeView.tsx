@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { format, parseISO, startOfDay, endOfDay, subDays } from 'date-fns';
-import { AlertTriangle, Video, FileText } from 'lucide-react';
+import { format, parseISO, startOfDay, endOfDay, subDays, differenceInMinutes } from 'date-fns';
+import { AlertTriangle, Video, FileText, Clock } from 'lucide-react';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
