@@ -36,6 +36,7 @@ const Moderator = lazy(() => import("./pages/Moderator"));
 const Admin = lazy(() => import("./pages/Admin"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const Therapist = lazy(() => import("./pages/Therapist"));
+const TherapistHome = lazy(() => import("./pages/TherapistHome"));
 const Assessment = lazy(() => import("./pages/Assessment"));
 const TherapistClient = lazy(() => import("./pages/TherapistClient"));
 const Enterprise = lazy(() => import("./pages/Enterprise"));
