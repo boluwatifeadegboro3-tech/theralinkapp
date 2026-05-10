@@ -4066,6 +4066,7 @@ export type Database = {
         Args: { payload: Json; queue_name: string }
         Returns: number
       }
+      founder_dashboard_data: { Args: never; Returns: Json }
       generate_video_room_name: { Args: never; Returns: string }
       get_circle_meeting_link: { Args: { _circle_id: string }; Returns: string }
       get_circle_member_counts: {
