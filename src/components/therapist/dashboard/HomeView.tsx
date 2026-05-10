@@ -256,8 +256,6 @@ export function HomeView({
         ))}
       </div>
 
-      </section>
-
       {/* Imminent session prep — auto-surfaces within 15 min of next session */}
       {imminent && (
         <section
