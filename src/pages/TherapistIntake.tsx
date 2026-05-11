@@ -37,6 +37,8 @@ export default function TherapistIntake() {
   const [challenges, setChallenges] = useState<string[]>([]);
   const [challengeOther, setChallengeOther] = useState('');
   const [referral, setReferral] = useState('');
+  const [inviteEmail, setInviteEmail] = useState('');
+  const [inviteName, setInviteName] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
 
@@ -59,7 +61,8 @@ export default function TherapistIntake() {
     (step === 2 && !!modality && (modality !== 'Other' || modalityOther.trim().length > 0)) ||
     (step === 3 && clientCount !== '' && Number(clientCount) >= 0 && Number(clientCount) <= 200) ||
     (step === 4 && challenges.length > 0 && (!challenges.includes('Other') || challengeOther.trim().length > 0)) ||
-    (step === 5 && !!referral);
+    (step === 5 && !!referral) ||
+    (step === 6); // invite step — skip is always allowed
 
   const handleSubmit = async () => {
     if (!user) return;
