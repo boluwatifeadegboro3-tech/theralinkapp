@@ -82,6 +82,9 @@ export default function Therapist() {
   // Client detail sheet (for dashboard quick-peek)
   const [selectedClient, setSelectedClient] = useState<Client | null>(null);
 
+  // First-client guided flow (one-screen modal after onboarding)
+  const [firstClientGuideOpen, setFirstClientGuideOpen] = useState(false);
+  const [emptyStateBypassed, setEmptyStateBypassed] = useState(false);
   // URL param handlers
   useEffect(() => {
     const chatId = searchParams.get('chat');
