@@ -27,6 +27,8 @@ import {
 import { PracticeInsightsGrid } from '@/components/therapist/PracticeInsightsGrid';
 import { HomeView } from '@/components/therapist/dashboard';
 import { TherapistSettingsView } from '@/components/therapist/TherapistSettingsView';
+import { FirstClientGuide } from '@/components/therapist/FirstClientGuide';
+import { TherapistEmptyState } from '@/components/therapist/TherapistEmptyState';
 import type { Client, Assignment, Track, Skill } from '@/components/therapist';
 import type { TherapistView } from '@/components/therapist/TherapistSidebar';
 import { useTherapistSubscription } from '@/hooks/useTherapistSubscription';
