@@ -313,10 +313,51 @@ export default function TherapistIntake() {
                 </div>
               </motion.div>
             )}
+
+            {step === 6 && (
+              <motion.div key="s6" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} className="space-y-5">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
+                    <UserPlus className="h-5 w-5 text-primary" />
+                  </div>
+                  <h2 className="font-display font-light text-2xl text-foreground leading-tight">
+                    Add your <em className="text-gold not-italic italic">first client</em>
+                  </h2>
+                </div>
+                <p className="text-sm text-muted-foreground">
+                  Takes 30 seconds. They'll see your invite in their app — you can change everything later.
+                </p>
+                <div className="space-y-2">
+                  <Label>Client first name <span className="text-muted-foreground font-normal">(optional)</span></Label>
+                  <Input
+                    value={inviteName}
+                    onChange={(e) => setInviteName(e.target.value)}
+                    placeholder="e.g. Sarah"
+                    maxLength={40}
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label>Client email</Label>
+                  <div className="relative">
+                    <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                    <Input
+                      type="email"
+                      value={inviteEmail}
+                      onChange={(e) => setInviteEmail(e.target.value)}
+                      placeholder="client@example.com"
+                      className="pl-9"
+                    />
+                  </div>
+                  <p className="text-[11px] text-muted-foreground">
+                    Don't have one yet? You can skip this and invite from your dashboard anytime.
+                  </p>
+                </div>
+              </motion.div>
+            )}
           </AnimatePresence>
 
           <div className="flex items-center gap-3 mt-7">
-            {step > 1 && (
+            {step > 1 && step < TOTAL && (
               <Button variant="outline" onClick={() => setStep(step - 1)} className="flex-1">
                 <ArrowLeft className="h-4 w-4" /> Back
               </Button>
@@ -326,9 +367,31 @@ export default function TherapistIntake() {
                 Continue <ArrowRight className="h-4 w-4" />
               </Button>
             ) : (
-              <Button variant="hero" onClick={handleSubmit} disabled={!canNext || submitting} className="flex-1">
-                {submitting ? 'Setting up…' : 'Enter console'} <ArrowRight className="h-4 w-4" />
-              </Button>
+              <div className="flex-1 space-y-2">
+                <Button
+                  variant="hero"
+                  onClick={() => handleSubmit({ sendInvite: inviteEmail.trim().length > 0 })}
+                  disabled={submitting}
+                  className="w-full"
+                >
+                  {submitting
+                    ? 'Setting up…'
+                    : inviteEmail.trim().length > 0
+                      ? 'Send invite & enter console'
+                      : 'Enter console'}
+                  <ArrowRight className="h-4 w-4" />
+                </Button>
+                {inviteEmail.trim().length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => handleSubmit({ sendInvite: false })}
+                    disabled={submitting}
+                    className="block mx-auto text-xs text-muted-foreground hover:text-foreground underline-offset-4 hover:underline"
+                  >
+                    Skip for now
+                  </button>
+                )}
+              </div>
             )}
           </div>
         </div>
