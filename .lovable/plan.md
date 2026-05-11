@@ -1,47 +1,53 @@
-## Founder view live data + therapist activation flow
+## Why you're seeing zeros
 
-### 1. Founder view — confirm live data, hide "Find a therapist"
-- `public.founder_dashboard_data()` already returns live records. Add a small "Live data" caption beside "Last refreshed" on `/founder` so it's unambiguous at a glance.
-- Hide all client-facing entry points to the therapist marketplace until further notice:
-  - Remove the "Find a therapist" card/link from `src/pages/Dashboard.tsx` and any client sidebar/nav surface (search: `TherapistMarketplace`, `find-a-therapist`, `/therapist-marketplace`)
-  - Keep the `/therapist-marketplace` route mounted so existing invite/profile links don't break — just no UI surfaces it
-- No layout change to the founder PDF design. No outreach section.
+The `/founder` page IS running on live data — the RPC call is just failing silently with a SQL error, so the UI falls back to zeros.
 
-### 2. Guided "invite your first client" flow after therapist onboarding
-- New component `src/components/therapist/FirstClientGuide.tsx` — a single-screen modal mounted in the therapist console layout.
-- Trigger: therapist lands on `/therapist` AND has an approved application AND has zero rows in `therapist_clients` + `therapist_invite_tokens` AND hasn't dismissed the prompt.
-- One card, no tabs, no progress bar:
-  - Headline: "Add your first client. Takes 30 seconds."
-  - Sub: "We'll send them a private invite. You can change everything later."
-  - Three fields, autofocus on first: **Client first name**, **Client email**, **Optional note** (pre-filled with a warm default the therapist can edit).
-  - Primary button: **"Send invite"** — wires into the existing invite mutation (same one `InviteClientDialog` uses).
-  - Tiny secondary link: "Skip for now" → sets `profiles.dismissed_first_client_prompt = true` so the modal stops auto-opening. The empty-state card in step 3 still shows.
-- On success: toast + close modal + the new pending client appears on the dashboard.
+Network log from your session:
+```
+POST /rpc/founder_dashboard_data → 400
+{"code":"42703","message":"column s.used_by does not exist"}
+```
 
-### 3. Empty-state nudge on the therapist dashboard
-- In `src/components/therapist/dashboard/TherapistDashboardView.tsx`, when `activeClients.length === 0` AND there are no pending invites, replace the entire body (stat grid + two-column layout) with one card:
-  - Title: "Add your first client to see TheraLink work."
-  - Sub: "Your dashboard fills in the moment a client checks in. One step."
-  - Single CTA button: **"Add your first client"** → opens the same `FirstClientGuide` modal from step 2.
-  - One muted link beneath: "Browse the console anyway" → reveals the normal (empty) dashboard.
-- Card disappears the moment a client invite (pending or active) exists.
+Your database actually has **6 therapist accounts**, **5 applications**, **2 connected clients**, and **2 invite tokens** — they just aren't reaching the UI because of this bug.
 
-### Technical details
+## The bug
 
-**Files touched**
-- `src/pages/Founder.tsx` — add "Live data" caption
-- `src/pages/Dashboard.tsx` + client nav components — hide marketplace entry points
-- `src/components/therapist/dashboard/TherapistDashboardView.tsx` — empty-state branch
-- Therapist console page (`src/pages/Therapist*.tsx` — the page that renders `TherapistDashboardView`) — mount `FirstClientGuide`
-- New: `src/components/therapist/FirstClientGuide.tsx`
-- New: `src/components/therapist/TherapistEmptyState.tsx`
+Inside `public.founder_dashboard_data()`, the `clients_invited` sub-query does a `UNION` and then checks two column names on the result:
 
-**Database (single small migration)**
-- Add column `profiles.dismissed_first_client_prompt boolean not null default false`.
-- No other schema changes. Invites continue to use the existing `therapist_invite_tokens` flow.
+```sql
+SELECT COUNT(*)::int FROM (
+  SELECT client_user_id FROM therapist_clients tc WHERE ...
+  UNION
+  SELECT used_by         FROM therapist_invite_tokens tit WHERE ...
+) s
+WHERE s.client_user_id IS NOT NULL OR s.used_by IS NOT NULL
+```
 
-**Out of scope**
-- No personal re-engagement / outreach drawer.
-- No founder-view layout changes beyond the caption.
-- No removal of the marketplace route, only its UI surfaces.
-- No design-system token changes.
+In Postgres, a `UNION` subquery only exposes the column names from the **first** SELECT, so `s.used_by` doesn't exist → the whole function aborts → the page shows zeros everywhere.
+
+## Fix (one migration, no code changes)
+
+Recreate `public.founder_dashboard_data()` with the sub-query rewritten so both branches of the UNION share a single column name, e.g.:
+
+```sql
+SELECT COUNT(*)::int FROM (
+  SELECT client_user_id AS uid FROM therapist_clients tc
+    WHERE tc.therapist_user_id = p.id AND tc.client_user_id IS NOT NULL
+  UNION
+  SELECT used_by AS uid FROM therapist_invite_tokens tit
+    WHERE tit.therapist_user_id = p.id AND tit.used_by IS NOT NULL
+) s
+```
+
+Everything else in the function stays as-is. The founder-only auth gate, all summary counts, the funnel, the therapist/client tables and the "Live data" caption are unchanged.
+
+## Files touched
+
+- New migration: `supabase/migrations/<ts>_fix_founder_dashboard_union.sql` — `CREATE OR REPLACE FUNCTION public.founder_dashboard_data()` with the corrected UNION.
+
+No frontend changes. After the migration runs, the founder view will immediately show the 6 therapists, 5 applications, 2 clients, etc., from your real records.
+
+## Out of scope
+
+- No layout changes to `/founder`.
+- No changes to the empty-state nudge or `FirstClientGuide` (already in place from the previous step).
