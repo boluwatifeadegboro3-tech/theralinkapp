@@ -485,6 +485,18 @@ export default function Profile() {
 
           {/* Danger Zone */}
           <DangerZone userId={user.id} />
+
+          {/* Founder-only private link */}
+          {user.email?.toLowerCase() === 'boluwatifeadegboro3@gmail.com' && (
+            <div className="pt-4 text-center">
+              <Link
+                to="/founder"
+                className="text-xs text-muted-foreground/50 hover:text-muted-foreground transition-colors"
+              >
+                Founder view →
+              </Link>
+            </div>
+          )}
         </div>
       </main>
 
