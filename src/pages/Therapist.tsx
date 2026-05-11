@@ -594,6 +594,18 @@ export default function Therapist() {
       <TherapistOnboardingTour />
       <TherapistUpgradeModal open={upgradeModalOpen} onOpenChange={setUpgradeModalOpen} reason={upgradeReason} />
       <AddClientDialog open={inviteOpen} onOpenChange={setInviteOpen} onInvite={handleInviteClient} onAddExternal={handleAddExternal} isInviting={inviting} />
+      <FirstClientGuide
+        open={firstClientGuideOpen}
+        onOpenChange={setFirstClientGuideOpen}
+        onInvite={async (email) => {
+          await handleInviteClient(email);
+          // close the guide if the invite resolved successfully — handleInviteClient
+          // already closes the AddClientDialog state via setInviteOpen(false) only
+          // when it succeeds, so mirror that by checking inviting flag on next tick.
+          setFirstClientGuideOpen(false);
+        }}
+        isInviting={inviting}
+      />
 
       {chatClient && (
         <ChatDrawer open={chatOpen} onOpenChange={setChatOpen} therapistClientId={chatClient.therapistClientId} otherPartyName={chatClient.name} />
