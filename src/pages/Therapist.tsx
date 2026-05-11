@@ -142,6 +142,16 @@ export default function Therapist() {
     }
   }, [user, userRole, authLoading, navigate]);
 
+  // Seed an interactive demo client once, so the dashboard is never empty.
+  useEffect(() => {
+    if (!user || !profile || (profile as any).has_demo_client) return;
+    (supabase as any).rpc('seed_demo_client', { p_therapist_id: user.id }).then(() => {
+      // Refresh visible client list once seeded.
+      fetchData?.();
+    }).catch(() => {});
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user, profile]);
+
   const fetchData = useCallback(async () => {
     if (!user) return;
     setLoading(true);
