@@ -247,12 +247,21 @@ export default function Founder() {
             Theralink — Founder View
           </h1>
           <div className="text-right text-xs" style={{ color: taupe }}>
-            <div>
-              Last refreshed{" "}
-              {lastRefreshed.toLocaleTimeString("en-GB", {
-                hour: "2-digit",
-                minute: "2-digit",
-              })}
+            <div className="inline-flex items-center gap-2">
+              <span
+                className="inline-block w-1.5 h-1.5 rounded-full"
+                style={{ background: forest }}
+                aria-hidden
+              />
+              <span style={{ color: forest }}>Live data</span>
+              <span>·</span>
+              <span>
+                Last refreshed{" "}
+                {lastRefreshed.toLocaleTimeString("en-GB", {
+                  hour: "2-digit",
+                  minute: "2-digit",
+                })}
+              </span>
             </div>
             <button
               onClick={fetchData}
