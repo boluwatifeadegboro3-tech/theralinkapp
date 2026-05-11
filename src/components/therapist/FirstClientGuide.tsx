@@ -61,7 +61,7 @@ export function FirstClientGuide({
       await (supabase as any)
         .from('profiles')
         .update({ dismissed_first_client_prompt: true })
-        .eq('user_id', user.id);
+        .eq('id', user.id);
     }
     onOpenChange(false);
   };
