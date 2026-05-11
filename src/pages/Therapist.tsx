@@ -519,6 +519,14 @@ export default function Therapist() {
   const renderView = () => {
     switch (activeView) {
       case 'dashboard':
+        if (!hasAnyClient && !emptyStateBypassed) {
+          return (
+            <TherapistEmptyState
+              onAddFirstClient={() => setFirstClientGuideOpen(true)}
+              onBrowseAnyway={() => setEmptyStateBypassed(true)}
+            />
+          );
+        }
         return (
           <HomeView
             activeClients={activeClients}
