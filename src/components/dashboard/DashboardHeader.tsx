@@ -135,12 +135,6 @@ export function DashboardHeader({
                   Settings
                 </Link>
               </DropdownMenuItem>
-              <DropdownMenuItem asChild>
-                <Link to="/therapists" className="cursor-pointer">
-                  <UserPlus className="mr-2 h-4 w-4" />
-                  Find a therapist
-                </Link>
-              </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem onClick={onSignOut} className="cursor-pointer">
                 <LogOut className="mr-2 h-4 w-4" />
