@@ -221,3 +221,40 @@ export function useAuth() {
 export function useAuthSafe() {
   return useContext(AuthContext);
 }
+
+/**
+ * Centralised post-auth routing.
+ *
+ * Used by Auth, RoleSelect, and Dashboard to make sure a freshly-authenticated
+ * user always lands on the right screen on the first paint — no bouncing
+ * through `/dashboard` first.
+ */
+export interface PostAuthInputs {
+  profile: {
+    onboarding_completed?: boolean | null;
+    intent_role?: string | null;
+  } | null;
+  userRole?: string | null;
+  therapistApplicationStatus?: 'approved' | 'pending' | 'rejected' | null;
+}
+
+export function resolvePostAuthRoute({
+  profile,
+  userRole,
+  therapistApplicationStatus,
+}: PostAuthInputs): string {
+  if (!profile) return '/auth';
+
+  const role = (userRole || profile.intent_role || '').toLowerCase();
+
+  // Therapist with a pending or approved application
+  if (therapistApplicationStatus === 'approved' || role === 'therapist' || role === 'admin') {
+    if (therapistApplicationStatus === 'pending') return '/therapist-pending';
+    if (!profile.onboarding_completed) return '/therapist-intake';
+    return '/therapist';
+  }
+
+  // Default: client
+  if (!profile.onboarding_completed) return '/onboarding';
+  return '/dashboard';
+}
