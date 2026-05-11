@@ -1749,6 +1749,7 @@ export type Database = {
           created_at: string | null
           current_client_count: number | null
           daily_quote_enabled: boolean | null
+          dismissed_first_client_prompt: boolean
           eligibility_confirmed: boolean | null
           email: string
           energy_level: string | null
@@ -1798,6 +1799,7 @@ export type Database = {
           created_at?: string | null
           current_client_count?: number | null
           daily_quote_enabled?: boolean | null
+          dismissed_first_client_prompt?: boolean
           eligibility_confirmed?: boolean | null
           email: string
           energy_level?: string | null
@@ -1847,6 +1849,7 @@ export type Database = {
           created_at?: string | null
           current_client_count?: number | null
           daily_quote_enabled?: boolean | null
+          dismissed_first_client_prompt?: boolean
           eligibility_confirmed?: boolean | null
           email?: string
           energy_level?: string | null
