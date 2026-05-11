@@ -496,15 +496,11 @@ export default function Therapist() {
   const pendingClients = clients.filter(c => c.status === 'pending');
   const hasAnyClient = activeClients.length > 0 || pendingClients.length > 0;
 
-  // Auto-open the guided first-client flow once for fresh therapists.
-  useEffect(() => {
-    if (authLoading || loading) return;
-    if (hasAnyClient) return;
-    if (firstClientGuideOpen) return;
-    if ((profile as any)?.dismissed_first_client_prompt) return;
-    setFirstClientGuideOpen(true);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [authLoading, loading, hasAnyClient, profile]);
+  // Note: the first-client invite now lives at the end of the therapist
+  // onboarding flow (TherapistIntake step 6), so we no longer auto-open
+  // the FirstClientGuide modal here. The TherapistEmptyState below still
+  // surfaces a single, clear "Add your first client" CTA for therapists
+  // who skipped onboarding's invite step.
 
   if (authLoading || loading) {
     return (
