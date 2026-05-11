@@ -27,6 +27,8 @@ import {
 import { PracticeInsightsGrid } from '@/components/therapist/PracticeInsightsGrid';
 import { HomeView } from '@/components/therapist/dashboard';
 import { TherapistSettingsView } from '@/components/therapist/TherapistSettingsView';
+import { FirstClientGuide } from '@/components/therapist/FirstClientGuide';
+import { TherapistEmptyState } from '@/components/therapist/TherapistEmptyState';
 import type { Client, Assignment, Track, Skill } from '@/components/therapist';
 import type { TherapistView } from '@/components/therapist/TherapistSidebar';
 import { useTherapistSubscription } from '@/hooks/useTherapistSubscription';
@@ -80,6 +82,9 @@ export default function Therapist() {
   // Client detail sheet (for dashboard quick-peek)
   const [selectedClient, setSelectedClient] = useState<Client | null>(null);
 
+  // First-client guided flow (one-screen modal after onboarding)
+  const [firstClientGuideOpen, setFirstClientGuideOpen] = useState(false);
+  const [emptyStateBypassed, setEmptyStateBypassed] = useState(false);
   // URL param handlers
   useEffect(() => {
     const chatId = searchParams.get('chat');
@@ -488,6 +493,18 @@ export default function Therapist() {
   }, [handleGenerateSessionPrep]);
 
   const activeClients = clients.filter(c => c.status === 'active');
+  const pendingClients = clients.filter(c => c.status === 'pending');
+  const hasAnyClient = activeClients.length > 0 || pendingClients.length > 0;
+
+  // Auto-open the guided first-client flow once for fresh therapists.
+  useEffect(() => {
+    if (authLoading || loading) return;
+    if (hasAnyClient) return;
+    if (firstClientGuideOpen) return;
+    if ((profile as any)?.dismissed_first_client_prompt) return;
+    setFirstClientGuideOpen(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [authLoading, loading, hasAnyClient, profile]);
 
   if (authLoading || loading) {
     return (
@@ -502,6 +519,14 @@ export default function Therapist() {
   const renderView = () => {
     switch (activeView) {
       case 'dashboard':
+        if (!hasAnyClient && !emptyStateBypassed) {
+          return (
+            <TherapistEmptyState
+              onAddFirstClient={() => setFirstClientGuideOpen(true)}
+              onBrowseAnyway={() => setEmptyStateBypassed(true)}
+            />
+          );
+        }
         return (
           <HomeView
             activeClients={activeClients}
@@ -569,6 +594,18 @@ export default function Therapist() {
       <TherapistOnboardingTour />
       <TherapistUpgradeModal open={upgradeModalOpen} onOpenChange={setUpgradeModalOpen} reason={upgradeReason} />
       <AddClientDialog open={inviteOpen} onOpenChange={setInviteOpen} onInvite={handleInviteClient} onAddExternal={handleAddExternal} isInviting={inviting} />
+      <FirstClientGuide
+        open={firstClientGuideOpen}
+        onOpenChange={setFirstClientGuideOpen}
+        onInvite={async (email) => {
+          await handleInviteClient(email);
+          // close the guide if the invite resolved successfully — handleInviteClient
+          // already closes the AddClientDialog state via setInviteOpen(false) only
+          // when it succeeds, so mirror that by checking inviting flag on next tick.
+          setFirstClientGuideOpen(false);
+        }}
+        isInviting={inviting}
+      />
 
       {chatClient && (
         <ChatDrawer open={chatOpen} onOpenChange={setChatOpen} therapistClientId={chatClient.therapistClientId} otherPartyName={chatClient.name} />

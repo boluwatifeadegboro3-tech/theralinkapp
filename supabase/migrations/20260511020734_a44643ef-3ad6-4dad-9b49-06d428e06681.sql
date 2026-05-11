@@ -1,0 +1,1 @@
+ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS dismissed_first_client_prompt boolean NOT NULL DEFAULT false;
