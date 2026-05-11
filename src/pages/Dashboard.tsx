@@ -62,7 +62,7 @@ export default function Dashboard() {
           .maybeSingle();
         if (cancelled) return;
         if (data) {
-          if (data.status === 'approved') navigate('/therapist-home');
+          if (data.status === 'approved') navigate('/therapist');
           else navigate('/therapist-pending');
         } else {
           navigate('/onboarding');
