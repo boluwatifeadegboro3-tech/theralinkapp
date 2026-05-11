@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import confetti from 'canvas-confetti';
-import { ArrowRight, ArrowLeft, Stethoscope, Sparkles, Check } from 'lucide-react';
+import { ArrowRight, ArrowLeft, Stethoscope, Sparkles, Check, UserPlus, Mail } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -20,7 +20,7 @@ const CHALLENGES = ['Admin & notes', 'Tracking client progress', 'Client engagem
 const REFERRAL_SOURCES = ['Search', 'Social media', 'Colleague', 'Conference', 'Other'];
 
 const ROLE_KEY = 'theralink_role_intent';
-const TOTAL = 5;
+const TOTAL = 6;
 
 export default function TherapistIntake() {
   usePageMeta({ title: 'Therapist setup · Theralink', description: 'Quick setup for your Theralink therapist console.' });
