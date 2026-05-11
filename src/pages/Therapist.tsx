@@ -493,6 +493,18 @@ export default function Therapist() {
   }, [handleGenerateSessionPrep]);
 
   const activeClients = clients.filter(c => c.status === 'active');
+  const pendingClients = clients.filter(c => c.status === 'pending');
+  const hasAnyClient = activeClients.length > 0 || pendingClients.length > 0;
+
+  // Auto-open the guided first-client flow once for fresh therapists.
+  useEffect(() => {
+    if (authLoading || loading) return;
+    if (hasAnyClient) return;
+    if (firstClientGuideOpen) return;
+    if ((profile as any)?.dismissed_first_client_prompt) return;
+    setFirstClientGuideOpen(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [authLoading, loading, hasAnyClient, profile]);
 
   if (authLoading || loading) {
     return (
