@@ -311,6 +311,9 @@ export default function Profile() {
                 preferences={preferences}
                 onPreferenceChange={(key, value) => handlePreferenceChange(key, value)}
               />
+              <div className="mt-4">
+                <NudgeTimeCard />
+              </div>
             </CollapsibleSection>
 
             {/* Theme & Voice — collapsible */}
