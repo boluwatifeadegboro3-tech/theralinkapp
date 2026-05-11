@@ -443,6 +443,7 @@ export type Database = {
           energy_level_int: number | null
           feeling_tags: string[] | null
           id: string
+          is_demo: boolean
           mood_int: number
           reflection_text: string | null
           sleep_quality_int: number | null
@@ -454,6 +455,7 @@ export type Database = {
           energy_level_int?: number | null
           feeling_tags?: string[] | null
           id?: string
+          is_demo?: boolean
           mood_int: number
           reflection_text?: string | null
           sleep_quality_int?: number | null
@@ -465,6 +467,7 @@ export type Database = {
           energy_level_int?: number | null
           feeling_tags?: string[] | null
           id?: string
+          is_demo?: boolean
           mood_int?: number
           reflection_text?: string | null
           sleep_quality_int?: number | null
@@ -1074,6 +1077,7 @@ export type Database = {
           display_name: string
           email: string | null
           id: string
+          is_demo: boolean
           notes: string | null
           phone: string | null
           therapist_user_id: string
@@ -1083,6 +1087,7 @@ export type Database = {
           display_name: string
           email?: string | null
           id?: string
+          is_demo?: boolean
           notes?: string | null
           phone?: string | null
           therapist_user_id: string
@@ -1092,6 +1097,7 @@ export type Database = {
           display_name?: string
           email?: string | null
           id?: string
+          is_demo?: boolean
           notes?: string | null
           phone?: string | null
           therapist_user_id?: string
@@ -1753,6 +1759,7 @@ export type Database = {
           eligibility_confirmed: boolean | null
           email: string
           energy_level: string | null
+          has_demo_client: boolean
           id: string
           intensity_level: string | null
           intent_reasons: string[] | null
@@ -1762,6 +1769,7 @@ export type Database = {
           last_quote_notification: string | null
           last_reengagement_email: string | null
           last_streak_reminder: string | null
+          lifecycle_email_state: Json
           mood_goal_set_at: string | null
           mood_goal_target: number | null
           nickname: string | null
@@ -1769,6 +1777,7 @@ export type Database = {
           onboarding_goals: string[] | null
           organization_id: string | null
           practice_modality: string | null
+          preferred_nudge_time: string | null
           professional_title: string | null
           reengagement_email_unsubscribed: boolean | null
           referral_code: string | null
@@ -1803,6 +1812,7 @@ export type Database = {
           eligibility_confirmed?: boolean | null
           email: string
           energy_level?: string | null
+          has_demo_client?: boolean
           id: string
           intensity_level?: string | null
           intent_reasons?: string[] | null
@@ -1812,6 +1822,7 @@ export type Database = {
           last_quote_notification?: string | null
           last_reengagement_email?: string | null
           last_streak_reminder?: string | null
+          lifecycle_email_state?: Json
           mood_goal_set_at?: string | null
           mood_goal_target?: number | null
           nickname?: string | null
@@ -1819,6 +1830,7 @@ export type Database = {
           onboarding_goals?: string[] | null
           organization_id?: string | null
           practice_modality?: string | null
+          preferred_nudge_time?: string | null
           professional_title?: string | null
           reengagement_email_unsubscribed?: boolean | null
           referral_code?: string | null
@@ -1853,6 +1865,7 @@ export type Database = {
           eligibility_confirmed?: boolean | null
           email?: string
           energy_level?: string | null
+          has_demo_client?: boolean
           id?: string
           intensity_level?: string | null
           intent_reasons?: string[] | null
@@ -1862,6 +1875,7 @@ export type Database = {
           last_quote_notification?: string | null
           last_reengagement_email?: string | null
           last_streak_reminder?: string | null
+          lifecycle_email_state?: Json
           mood_goal_set_at?: string | null
           mood_goal_target?: number | null
           nickname?: string | null
@@ -1869,6 +1883,7 @@ export type Database = {
           onboarding_goals?: string[] | null
           organization_id?: string | null
           practice_modality?: string | null
+          preferred_nudge_time?: string | null
           professional_title?: string | null
           reengagement_email_unsubscribed?: boolean | null
           referral_code?: string | null
@@ -2773,6 +2788,7 @@ export type Database = {
           content: string
           created_at: string | null
           id: string
+          is_demo: boolean
           read_at: string | null
           sender_id: string
           therapist_client_id: string
@@ -2782,6 +2798,7 @@ export type Database = {
           content: string
           created_at?: string | null
           id?: string
+          is_demo?: boolean
           read_at?: string | null
           sender_id: string
           therapist_client_id: string
@@ -2791,6 +2808,7 @@ export type Database = {
           content?: string
           created_at?: string | null
           id?: string
+          is_demo?: boolean
           read_at?: string | null
           sender_id?: string
           therapist_client_id?: string
@@ -2812,6 +2830,7 @@ export type Database = {
           created_by: string
           duration_minutes: number | null
           id: string
+          is_demo: boolean
           notes: string | null
           room_name: string
           scheduled_for: string
@@ -2823,6 +2842,7 @@ export type Database = {
           created_by: string
           duration_minutes?: number | null
           id?: string
+          is_demo?: boolean
           notes?: string | null
           room_name: string
           scheduled_for: string
@@ -2834,6 +2854,7 @@ export type Database = {
           created_by?: string
           duration_minutes?: number | null
           id?: string
+          is_demo?: boolean
           notes?: string | null
           room_name?: string
           scheduled_for?: string
@@ -2858,6 +2879,7 @@ export type Database = {
           external_client_id: string | null
           id: string
           invited_at: string | null
+          is_demo: boolean
           settings: Json | null
           status: string
           therapist_user_id: string
@@ -2869,6 +2891,7 @@ export type Database = {
           external_client_id?: string | null
           id?: string
           invited_at?: string | null
+          is_demo?: boolean
           settings?: Json | null
           status?: string
           therapist_user_id: string
@@ -2880,6 +2903,7 @@ export type Database = {
           external_client_id?: string | null
           id?: string
           invited_at?: string | null
+          is_demo?: boolean
           settings?: Json | null
           status?: string
           therapist_user_id?: string
@@ -4027,6 +4051,7 @@ export type Database = {
           energy_level_int: number | null
           feeling_tags: string[] | null
           id: string
+          is_demo: boolean
           mood_int: number
           reflection_text: string | null
           sleep_quality_int: number | null
@@ -4064,6 +4089,10 @@ export type Database = {
       delete_email: {
         Args: { message_id: number; queue_name: string }
         Returns: boolean
+      }
+      dismiss_demo_client: {
+        Args: { p_therapist_id: string }
+        Returns: undefined
       }
       enqueue_email: {
         Args: { payload: Json; queue_name: string }
@@ -4289,6 +4318,7 @@ export type Database = {
           read_ct: number
         }[]
       }
+      seed_demo_client: { Args: { p_therapist_id: string }; Returns: string }
       therapist_can_view_client: {
         Args: { client_uuid: string; therapist_uuid: string }
         Returns: boolean
