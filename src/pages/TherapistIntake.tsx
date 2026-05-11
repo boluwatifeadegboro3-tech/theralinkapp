@@ -64,7 +64,37 @@ export default function TherapistIntake() {
     (step === 5 && !!referral) ||
     (step === 6); // invite step — skip is always allowed
 
-  const handleSubmit = async () => {
+  const sendInviteBestEffort = async (therapistUserId: string) => {
+    const email = inviteEmail.trim().toLowerCase();
+    if (!email) return;
+    try {
+      // Mirror the existing therapist invite flow: look up the email and
+      // create a pending therapist_clients row. If the client doesn't yet
+      // have an account, we silently no-op — the therapist can re-send later.
+      const { data: profileData } = await supabase
+        .rpc('lookup_profile_by_email', { _email: email });
+      if (profileData && profileData.length > 0) {
+        const foundId = (profileData as any)[0].id as string;
+        await supabase.from('therapist_clients').insert({
+          therapist_user_id: therapistUserId,
+          client_user_id: foundId,
+          status: 'pending',
+        } as any);
+      } else {
+        // Stash as an external client so it shows in the dashboard as
+        // "invite pending" once they accept.
+        await supabase.from('external_clients').insert({
+          therapist_user_id: therapistUserId,
+          display_name: inviteName.trim() || email.split('@')[0],
+          email,
+        } as any);
+      }
+    } catch {
+      // Swallow — onboarding completion must not be blocked by invite errors.
+    }
+  };
+
+  const handleSubmit = async (opts: { sendInvite: boolean }) => {
     if (!user) return;
     setSubmitting(true);
     try {
@@ -80,16 +110,22 @@ export default function TherapistIntake() {
           between_session_challenges: challenges.map((c) => (c === 'Other' ? challengeOther.trim() : c)),
           referral_source: referral,
           onboarding_completed: true,
+          dismissed_first_client_prompt: opts.sendInvite,
         } as any)
         .eq('id', user.id);
       if (error) throw error;
+
+      if (opts.sendInvite) {
+        await sendInviteBestEffort(user.id);
+      }
+
       await refreshProfile();
       setDone(true);
 
       const colors = ['#4a7c6a', '#b8975a', '#1e3a2f'];
       confetti({ particleCount: 80, spread: 70, origin: { y: 0.4 }, colors });
 
-      setTimeout(() => navigate('/therapist-signup'), 2400);
+      setTimeout(() => navigate('/therapist-signup'), 2200);
     } catch (e: any) {
       toast({ title: 'Could not save', description: e.message ?? 'Please try again.', variant: 'destructive' });
     } finally {
