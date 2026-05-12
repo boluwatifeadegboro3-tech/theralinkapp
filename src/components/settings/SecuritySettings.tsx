@@ -8,6 +8,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Di
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { useTranslation } from 'react-i18next';
+import { TwoStepVerificationCard } from './TwoStepVerificationCard';
 
 export function SecuritySettings() {
   const { t } = useTranslation('settings');
