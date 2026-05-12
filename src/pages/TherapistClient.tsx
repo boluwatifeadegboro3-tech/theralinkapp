@@ -116,6 +116,7 @@ function CommunicationSection({
             <ChatWindow
               therapistClientId={therapistClientId}
               otherPartyName={clientName}
+              viewerRole="therapist"
             />
           </div>
         </CardContent>
