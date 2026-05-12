@@ -60,8 +60,11 @@ export default function Companions() {
               <span className="text-[10px] uppercase tracking-wider text-muted-foreground/80">
                 {c.sections.length} sections · {c.durationLabel}
               </span>
+              <Badge variant="secondary" className="text-[10px] px-2 py-0 h-5">
+                Part of: {TRACK_META[c.track_slug].name}
+              </Badge>
               {matchedTag && labelByKey[matchedTag] && (
-                <Badge variant="secondary" className="text-[10px] px-2 py-0 h-5">
+                <Badge variant="outline" className="text-[10px] px-2 py-0 h-5">
                   {labelByKey[matchedTag]}
                 </Badge>
               )}
