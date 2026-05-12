@@ -101,11 +101,11 @@ export function TherapistCard({ therapist, onClick }: TherapistCardProps) {
                 <span className="text-sm text-muted-foreground">Contact for pricing</span>
               )}
               
-              <Badge 
+              <Badge
                 variant={therapist.therapist_available ? 'default' : 'secondary'}
-                className={therapist.therapist_available ? 'bg-success text-success-foreground' : ''}
+                className={therapist.therapist_available ? 'bg-success text-success-foreground' : 'text-muted-foreground'}
               >
-                {therapist.therapist_available ? 'Available' : 'Unavailable'}
+                {therapist.therapist_available ? 'Available' : 'Not taking new clients'}
               </Badge>
             </div>
           </div>
