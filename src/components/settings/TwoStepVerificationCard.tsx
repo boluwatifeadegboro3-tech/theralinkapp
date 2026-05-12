@@ -31,6 +31,7 @@ export function TwoStepVerificationCard() {
       setFactors((data?.totp ?? []) as FactorRow[]);
     }
     setLoading(false);
+    window.dispatchEvent(new CustomEvent('security:rechecked'));
   };
 
   useEffect(() => {
