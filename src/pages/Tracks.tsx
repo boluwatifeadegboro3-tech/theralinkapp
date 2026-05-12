@@ -138,6 +138,9 @@ export default function Tracks() {
 
   const checkWeeklyIntegration = async () => {
     if (!user) return;
+    try {
+      if (localStorage.getItem('weekly_reflection_dismissed') === '1') return;
+    } catch {}
     
     const weekStart = getWeekStart();
     const { data } = await supabase
