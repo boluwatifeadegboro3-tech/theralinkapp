@@ -9,7 +9,9 @@ export type LifeExperienceGroup =
   | 'work_and_money'
   | 'trauma_and_past'
   | 'parenthood'
-  | 'big_life_moments';
+  | 'big_life_moments'
+  | 'health_and_body'
+  | 'mind_and_focus';
 
 export interface LifeExperienceItem {
   id: string;
