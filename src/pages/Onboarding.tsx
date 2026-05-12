@@ -98,6 +98,9 @@ export default function Onboarding() {
         eligibility_confirmed: true,
         onboarding_completed: true,
       };
+      if (lifeExperiences.length > 0) {
+        profileUpdate.life_experiences = lifeExperiences as unknown as Record<string, unknown>;
+      }
       if (demoAge) profileUpdate.age_range = demoAge;
       if (demoTherapyType) profileUpdate.support_preference = demoTherapyType;
       if (demoRegion) profileUpdate.country = demoRegion;
