@@ -124,6 +124,7 @@ export default function Dashboard() {
               <TherapistConnectionBanner userId={user.id} />
             </PageErrorBoundary>
           )}
+          <UpdateExperiencesPrompt />
         </div>
 
         {/* 1. Hero greeting band with streak strip */}
