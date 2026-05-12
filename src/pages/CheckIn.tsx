@@ -104,9 +104,11 @@ export default function CheckIn() {
       }
       if (cancelled) return;
 
-      const groups: LifeExperienceGroup[] = Array.isArray(profile?.life_experiences)
-        ? ((profile?.life_experiences as unknown as UserLifeExperience[]) || []).map((e) => e.group)
+      const lifeExpList: UserLifeExperience[] = Array.isArray(profile?.life_experiences)
+        ? ((profile?.life_experiences as unknown as UserLifeExperience[]) || [])
         : [];
+      const groups: LifeExperienceGroup[] = lifeExpList.map((e) => e.group);
+      const experienceKeys: string[] = lifeExpList.flatMap((e) => e.items || []);
 
       // Days since last check-in
       let daysSinceLastCheckIn: number | null = null;
