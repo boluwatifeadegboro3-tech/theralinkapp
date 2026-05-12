@@ -8,7 +8,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
-import { LIFE_EXPERIENCE_GROUPS } from '@/lib/lifeExperiences';
+import { LIFE_EXPERIENCE_GROUPS, flattenItemIds } from '@/lib/lifeExperiences';
 
 interface Reflection {
   id: string;
