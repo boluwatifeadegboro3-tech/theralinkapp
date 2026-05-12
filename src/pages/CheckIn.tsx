@@ -73,7 +73,7 @@ export default function CheckIn() {
     if (!user) return;
     let cancelled = false;
     (async () => {
-      const [{ data: profile }, { data: recent }, { data: session }] = await Promise.all([
+      const [{ data: profile }, { data: recent }, { data: tcRows }] = await Promise.all([
         supabase.from('profiles').select('life_experiences').eq('id', user.id).maybeSingle(),
         supabase
           .from('check_ins')
@@ -82,15 +82,26 @@ export default function CheckIn() {
           .order('created_at', { ascending: false })
           .limit(14),
         supabase
-          .from('therapist_client_session_requests' as any)
-          .select('scheduled_at, status')
+          .from('therapist_clients')
+          .select('id')
           .eq('client_user_id', user.id)
-          .eq('status', 'confirmed')
-          .gt('scheduled_at', new Date().toISOString())
-          .order('scheduled_at', { ascending: true })
-          .limit(1)
-          .maybeSingle(),
+          .eq('status', 'active'),
       ]);
+
+      let nextSession: { scheduled_for: string } | null = null;
+      const tcIds = (tcRows || []).map((r: any) => r.id);
+      if (tcIds.length > 0) {
+        const { data } = await supabase
+          .from('therapist_client_video_sessions')
+          .select('scheduled_for')
+          .in('therapist_client_id', tcIds)
+          .eq('status', 'scheduled')
+          .gt('scheduled_for', new Date().toISOString())
+          .order('scheduled_for', { ascending: true })
+          .limit(1)
+          .maybeSingle();
+        nextSession = (data as any) ?? null;
+      }
       if (cancelled) return;
 
       const groups: LifeExperienceGroup[] = Array.isArray(profile?.life_experiences)
