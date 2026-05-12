@@ -28,7 +28,7 @@ import {
   Sun, Users, BrainCircuit, Zap, Droplets, Circle,
 } from 'lucide-react';
 
-const CRISIS_KEYWORDS = ['self-harm', 'suicide', 'kill myself', 'end it', "can't go on", 'want to die', 'hurt myself'];
+import { CRISIS_KEYWORDS } from '@/lib/riskDetection';
 
 const TRAUMA_TAGS = ['triggered', 'flashback', 'dissociated'];
 
