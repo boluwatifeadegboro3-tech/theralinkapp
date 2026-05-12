@@ -68,7 +68,7 @@ export default function Reflections() {
 
     let query = supabase
       .from('check_ins')
-      .select('id, mood_int, created_at, reflection_text, feeling_tags')
+      .select('id, mood_int, created_at, reflection_text, feeling_tags, is_shared_with_therapist')
       .eq('user_id', user.id)
       .not('reflection_text', 'is', null)
       .order('created_at', { ascending: false });
@@ -82,6 +82,37 @@ export default function Reflections() {
     const { data } = await query;
     if (data) setEntries(data as ReflectionEntry[]);
     setLoading(false);
+  };
+
+  const toggleSharing = async (entry: ReflectionEntry) => {
+    const next = !entry.is_shared_with_therapist;
+    // Optimistic update
+    setEntries((prev) =>
+      prev.map((e) => (e.id === entry.id ? { ...e, is_shared_with_therapist: next } : e))
+    );
+    const { error } = await supabase
+      .from('check_ins')
+      .update({ is_shared_with_therapist: next })
+      .eq('id', entry.id);
+    if (error) {
+      // Revert
+      setEntries((prev) =>
+        prev.map((e) => (e.id === entry.id ? { ...e, is_shared_with_therapist: !next } : e))
+      );
+      toast({ title: 'Could not update sharing', description: error.message, variant: 'destructive' });
+      return;
+    }
+    toast({
+      title: next ? 'Shared with your therapist' : 'Made private',
+      description: next
+        ? 'Your therapist can now see this reflection.'
+        : 'This reflection is private to you again.',
+    });
+  };
+
+  const dismissPrivacyBanner = () => {
+    setShowPrivacyBanner(false);
+    try { localStorage.setItem(PRIVACY_BANNER_KEY, '1'); } catch {}
   };
 
   const filtered = useMemo(() => {
