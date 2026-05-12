@@ -15,6 +15,7 @@ import { TrendingUp, TrendingDown, Minus, AlertTriangle, Activity, ClipboardList
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { ProposeSessionDialog } from './ProposeSessionDialog';
+import { PerClientMessagingToggle } from './PerClientMessagingToggle';
 import { ClientPatternDetection } from './ClientPatternDetection';
 import { useToast } from '@/hooks/use-toast';
 import type { Client } from './types';
@@ -262,6 +263,9 @@ export function ClientDetailSheet({ client, open, onOpenChange, onChat }: Client
 
           <ScrollArea className="flex-1 px-6 py-4">
             <div className="space-y-5">
+              {client.therapistClientId && (
+                <PerClientMessagingToggle therapistClientId={client.therapistClientId} />
+              )}
               {/* Next session */}
               {nextSession && (
                 <Card className="border-primary/20 bg-primary/5">
