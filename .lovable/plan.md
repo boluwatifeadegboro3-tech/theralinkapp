@@ -1,79 +1,82 @@
-# Make the Life Experiences prompt work properly
+## 1. Find a Therapist — show all verified therapists
 
-## What's broken today
+**Problem:** `therapist_profiles_public` view filters `WHERE therapist_available = true`, hiding verified therapists who have toggled themselves off.
 
-The card on the dashboard ("Theralink now understands more of life") looks polished but is essentially non-functional:
+**DB migration** — recreate the view to include any verified therapist (with a bio) regardless of availability:
 
-1. **"Update now" goes nowhere useful.** It navigates to `/profile?section=life_experiences`, but the Profile page has no such section — the user lands on a page with no editor.
-2. **Data shape is inconsistent across the app.** Onboarding saves life experiences as `UserLifeExperience[]` — an array of `{ group, items[] }`. But the dashboard prompt, `Companions.tsx`, and `Memory.tsx` all read it as a flat `string[]` of item ids. Result: a user who filled this in during onboarding still sees the prompt forever, and Companions/Memory show nothing personalised.
-3. **"Not now" dismiss is fragile.** It writes `life_experiences: []` to the profile, which both corrupts the shape and silently marks the user as "no experiences" forever.
-4. **No re-prompt cadence.** The DB column `profiles.life_experiences_prompted_at` already exists but is never written or read, so we have no way to gently re-ask after months.
-5. **Dismiss is local-only** (`localStorage`), so the prompt re-appears on every new device.
+```sql
+DROP VIEW IF EXISTS public.therapist_profiles_public;
 
-## Plan
+CREATE VIEW public.therapist_profiles_public
+WITH (security_barrier = true, security_invoker = on) AS
+SELECT
+  p.id, p.nickname, p.therapist_bio, p.therapist_specialties,
+  p.therapist_available, p.therapist_verified,
+  p.therapist_hourly_rate, p.therapist_avatar_url, p.therapist_currency
+FROM public.profiles p
+WHERE p.therapist_verified = true
+  AND p.therapist_bio IS NOT NULL
+  AND length(trim(p.therapist_bio)) > 0;
 
-### 1. Standardise the data shape app-wide
+REVOKE ALL ON public.therapist_profiles_public FROM PUBLIC, anon;
+GRANT SELECT ON public.therapist_profiles_public TO authenticated;
+```
 
-Pick one canonical shape: `UserLifeExperience[]` (the shape Onboarding and `LifeExperienceStep` already produce). Add two helpers in `src/lib/lifeExperiences.ts`:
+**Frontend:**
+- `useTherapistMarketplace.ts`: stop sorting only by `therapist_verified` (everyone is now verified); sort by `therapist_available DESC`, then average rating, then rate. Keep the existing batched reviews query.
+- `TherapistCard.tsx`: when `therapist_verified` is true, drop the "(Pending)" fallback. Replace the availability `Badge` with two states: green "Available" / muted "Not taking new clients". Disable the "Book session" CTA on the detail page when unavailable but keep "View profile" / "Message" usable.
+- `TherapistMarketplace.tsx`: add a single "Available now" filter chip (default off) so users can narrow if they want.
 
-- `normaliseLifeExperiences(raw): UserLifeExperience[]` — accepts the legacy flat `string[]`, the new grouped shape, or `null`/garbage, and returns the canonical grouped shape. Legacy flat arrays are mapped back to their group via the taxonomy.
-- `flattenItemIds(value): string[]` — for the few places (Companions, Memory) that just want the flat list of selected item ids.
-- `hasAnyExperience(value): boolean` — single source of truth for "has the user told us anything?".
+## 2. "What you're carrying" — comprehensive expansion
 
-Update the three readers (`UpdateExperiencesPrompt`, `Companions`, `Memory`) to use these helpers instead of their current `Array.isArray(...) && length > 0` checks.
+Edit `src/lib/lifeExperiences.ts` only. Keep the 8 existing groups + add 2 new ones, expanding to ~70 items total. New items are plain English, not clinical.
 
-### 2. Replace the broken "Update now" link with an inline editor
+Additions per existing group (representative — final list in code):
+- daily_life_and_self: + "Constant low-level anxiety", "Perfectionism that exhausts me", "Overthinking everything", "Low motivation"
+- relationships: + "Loneliness even around people", "Trust issues", "A relationship I can't leave", "Friendship I'm scared to lose"
+- loss_and_change: + "An estrangement I haven't grieved", "A pet I lost", "A version of life I didn't get"
+- identity_and_meaning: + "Cultural or racial identity", "Returning to (or leaving) faith", "Feeling I don't belong anywhere"
+- work_and_money: + "Studying and the pressure of it", "Debt I can't see past", "Starting over later than I planned"
+- trauma_and_past: + "Sexual trauma", "Domestic abuse — past or present", "Bullying that still echoes", "Medical trauma"
+- parenthood: + "Trying to conceive", "Co-parenting after separation", "Estranged from a child"
+- big_life_moments: + "Getting married", "Becoming a carer", "Retirement"
 
-Rather than navigating off the dashboard, open the existing `LifeExperienceStep` inside a bottom sheet / dialog right there. New small component:
+New groups:
+- **health_and_body** — "A long-term health condition", "Chronic pain or fatigue", "Disordered eating", "Hormonal shifts (peri/menopause, PMDD)", "Recovery after surgery or illness"
+- **mind_and_focus** — "Suspecting I'm neurodivergent (ADHD/autism)", "Recently diagnosed neurodivergent", "Intrusive thoughts", "Panic attacks", "OCD-like loops", "Substance use I'm worried about", "Gambling or compulsive behaviour"
 
-- `LifeExperiencesSheet.tsx` — wraps `LifeExperienceStep` in a `Sheet` (mobile) / `Dialog` (desktop) using the existing shadcn primitives. Loads current value from the profile, lets the user toggle, and saves on "Done" with a single `update({ life_experiences, life_experiences_prompted_at: now })` call.
+`ITEM_TO_GROUP` rebuilds automatically (it's derived). Onboarding `LifeExperienceStep` and `LifeExperiencesSheet` read from this list — both will pick up new items with no further changes. No DB migration (column is `jsonb`).
 
-`UpdateExperiencesPrompt` — "Update now" opens this sheet instead of routing to a non-existent page.
+## 3. Settings → Security — surface account issues with one-click fixes
 
-### 3. Smarter visibility + dismissal
+Replace the static "Password" row in `SecuritySettings.tsx` with a small **Security health** checklist that runs locally on mount and renders one row per check, each with a "Fix" button that opens the relevant flow inline.
 
-Replace the localStorage-only flag with a proper rule using `profile.life_experiences_prompted_at`:
+**Checks (client-side, no new tables):**
+| Check | Signal | Severity | Fix action |
+|---|---|---|---|
+| Two-step verification off | `supabase.auth.mfa.listFactors()` → no verified TOTP | warn | "Turn on 2FA" → opens existing `TwoStepVerificationCard` enroll dialog |
+| Weak password | Open new password dialog: zxcvbn-lite scoring (length ≥12, mixed case, number, symbol) on change | info | "Change password" → opens existing change-password dialog |
+| Email unverified | `user.email_confirmed_at == null` | warn | "Resend verification" → `supabase.auth.resend({ type: 'signup', email })` |
+| Stale session / old sign-in | `last_sign_in_at` > 30 days | info | "Re-authenticate" → sign out, redirect to `/auth?redirect=/settings` |
+| Recovery email missing (placeholder for future) | hidden if not set up | — | — |
 
-- Show the card if `hasAnyExperience(profile.life_experiences) === false` AND (`life_experiences_prompted_at` is null OR older than 60 days).
-- "Not now" writes `life_experiences_prompted_at = now` to the profile (no more bogus empty array). Keep a short-lived localStorage cooldown (24h) so the card doesn't reappear within the same session if they dismiss it.
-- After a successful save inside the sheet, the card hides immediately (state already reflects the new value via `useAuth`'s profile).
+**UI:**
+- New `SecurityHealthCard` component above the existing password row.
+- Each row: icon (green check / amber warn), title, one-line explanation, "Fix" button on the right.
+- "All clear" empty state when nothing fails.
+- Reuses existing `TwoStepVerificationCard` and password dialog (lifted into the parent so the "Fix" button can open them).
 
-### 4. Re-prompt for users who already have experiences
-
-Add a second, lighter affordance — when the user has experiences but `life_experiences_prompted_at` is older than ~120 days, swap the copy to "Anything shifted? Update what you're carrying" with the same inline editor. This keeps the data fresh without nagging.
-
-### 5. Make the editor itself feel "advanced"
-
-Inside `LifeExperiencesSheet`:
-
-- Show selected count in the header ("3 selected").
-- Add a small "Clear all" affordance.
-- Persist on "Done", show a `toast` confirmation, and immediately refresh the profile in `useAuth` so dependent surfaces (Companions "For you", Memory "What you're here for", CheckIn adaptive prompts) update without a page reload.
-- Keep the existing chip styling from `LifeExperienceStep` — no visual redesign, just wire it up properly.
-
-### 6. Fix the downstream readers
-
-- `Companions.tsx`: switch to `flattenItemIds(profile.life_experiences)` so the "For you" section actually populates for grouped-shape users.
-- `Memory.tsx`: same treatment for "What you're here for".
-- `CheckIn.tsx`: already handles the grouped shape — no change.
+**Refactor:**
+- Move the password change `Dialog` and the 2FA enroll dialog state into `SecuritySettings` (or extract a tiny `useSecurityChecks` hook) so the health card can trigger them via callbacks.
+- No DB changes, no edge functions, no new dependencies.
 
 ## Out of scope
-
-- No DB migration: the `life_experiences` (jsonb) and `life_experiences_prompted_at` columns already exist.
-- No redesign of the card visuals — only behaviour.
-- No changes to onboarding flow.
-- No i18n strings added in this pass (component currently uses hardcoded English; matches surrounding components).
+- No changes to onboarding flow (only the data list grows).
+- No new admin/Trust-page security UI.
+- No password-strength meter inside the public Auth page (only Settings).
+- No translation keys added for the new experiences in this pass — English copy only; i18n parity test will need follow-up.
 
 ## Acceptance
-
-- A new user sees the prompt; tapping "Update now" opens an inline editor, saves, and the card disappears.
-- A user who completed life experiences during onboarding does **not** see the prompt anymore.
-- "Not now" hides the card and it stays hidden across devices for 60 days.
-- Companions "For you" and Memory "What you're here for" populate correctly for users who set experiences via either onboarding or the new sheet.
-- After ~120 days, an existing user is gently re-prompted to refresh.
-
-## Technical summary
-
-- New: `src/components/profile/LifeExperiencesSheet.tsx`.
-- Edits: `src/lib/lifeExperiences.ts` (helpers), `src/components/profile/UpdateExperiencesPrompt.tsx` (logic + sheet), `src/pages/Companions.tsx`, `src/pages/Memory.tsx`.
-- No edge functions, no SQL, no auth changes.
+1. Marketplace shows every verified therapist with a bio. Unavailable ones display a "Not taking new clients" badge and their booking CTA is disabled.
+2. Onboarding and the "What you're carrying" sheet show the expanded list, grouped under 10 categories. Existing saved selections still load.
+3. Settings → Security shows a health checklist; each warning has a working "Fix" button that opens the right inline flow. When everything passes, an "All clear" state is shown.
