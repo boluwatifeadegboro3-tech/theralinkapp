@@ -39,6 +39,7 @@ export default function Onboarding() {
   const [hasTherapist, setHasTherapist] = useState<'yes' | 'no' | null>(null);
   const [inviteCode, setInviteCode] = useState('');
   const [goals, setGoals] = useState<string[]>([]);
+  const [lifeExperiences, setLifeExperiences] = useState<UserLifeExperience[]>([]);
   const [eligibility, setEligibility] = useState(false);
   const [demoAge, setDemoAge] = useState('');
   const [demoTherapyType, setDemoTherapyType] = useState('');
