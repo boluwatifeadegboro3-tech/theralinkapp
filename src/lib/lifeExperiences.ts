@@ -130,3 +130,65 @@ export const getGroupDef = (id: LifeExperienceGroup) =>
 
 export const getItemLabel = (groupId: LifeExperienceGroup, itemId: string) =>
   getGroupDef(groupId)?.items.find((i) => i.id === itemId)?.label ?? itemId;
+
+// ----- Cross-app helpers -----
+
+// Reverse lookup: itemId -> group, built once.
+const ITEM_TO_GROUP: Record<string, LifeExperienceGroup> = (() => {
+  const map: Record<string, LifeExperienceGroup> = {};
+  LIFE_EXPERIENCE_GROUPS.forEach((g) =>
+    g.items.forEach((i) => {
+      map[i.id] = g.id;
+    }),
+  );
+  return map;
+})();
+
+/**
+ * Accept any historical shape stored in profiles.life_experiences and return
+ * the canonical grouped shape. Tolerates:
+ *  - null / undefined / non-array
+ *  - legacy flat string[] of item ids
+ *  - canonical UserLifeExperience[]
+ */
+export function normaliseLifeExperiences(raw: unknown): UserLifeExperience[] {
+  if (!Array.isArray(raw) || raw.length === 0) return [];
+
+  // Canonical grouped shape
+  if (typeof raw[0] === 'object' && raw[0] !== null && 'group' in (raw[0] as any)) {
+    return (raw as any[])
+      .filter((e) => e && typeof e.group === 'string' && Array.isArray(e.items))
+      .map((e) => ({
+        group: e.group as LifeExperienceGroup,
+        items: (e.items as string[]).filter(Boolean),
+      }))
+      .filter((e) => e.items.length > 0);
+  }
+
+  // Legacy flat string[] — re-group via taxonomy
+  if (typeof raw[0] === 'string') {
+    const grouped = new Map<LifeExperienceGroup, Set<string>>();
+    (raw as string[]).forEach((itemId) => {
+      const group = ITEM_TO_GROUP[itemId];
+      if (!group) return;
+      if (!grouped.has(group)) grouped.set(group, new Set());
+      grouped.get(group)!.add(itemId);
+    });
+    return Array.from(grouped.entries()).map(([group, items]) => ({
+      group,
+      items: Array.from(items),
+    }));
+  }
+
+  return [];
+}
+
+/** Flat list of selected item ids — for chips, matching, etc. */
+export function flattenItemIds(raw: unknown): string[] {
+  return normaliseLifeExperiences(raw).flatMap((e) => e.items);
+}
+
+/** Single source of truth: has the user told us anything? */
+export function hasAnyExperience(raw: unknown): boolean {
+  return flattenItemIds(raw).length > 0;
+}
