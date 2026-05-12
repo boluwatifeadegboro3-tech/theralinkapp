@@ -1,7 +1,28 @@
 import { Link } from 'react-router-dom';
-import { BookOpen, Wind, MessageCircle, Wrench, Search, Users, Book, Layers } from 'lucide-react';
+import { BookOpen, Wind, MessageCircle, Wrench, Search, Users, Book, Layers, Headphones, Brain, Moon } from 'lucide-react';
 
 const TILES = [
+  {
+    id: 'companions',
+    icon: Headphones,
+    label: 'Companions',
+    description: 'Short pieces for what you\'re carrying',
+    to: '/companions',
+  },
+  {
+    id: 'memory',
+    icon: Brain,
+    label: 'Your memory',
+    description: 'Themes, reflections, where you are',
+    to: '/memory',
+  },
+  {
+    id: 'evening-ritual',
+    icon: Moon,
+    label: 'Close the day',
+    description: '2-minute evening ritual',
+    to: '/ritual/evening',
+  },
   {
     id: 'journal',
     icon: BookOpen,
