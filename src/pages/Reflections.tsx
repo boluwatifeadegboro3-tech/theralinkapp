@@ -40,15 +40,23 @@ export default function Reflections() {
   usePageMeta(PAGE_META.reflections);
   const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
+  const { toast } = useToast();
   const [entries, setEntries] = useState<ReflectionEntry[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [dateRange, setDateRange] = useState<DateRange>('all');
   const [writerOpen, setWriterOpen] = useState(false);
+  const [showPrivacyBanner, setShowPrivacyBanner] = useState(false);
 
   useEffect(() => {
     if (!authLoading && !user) navigate('/auth');
   }, [user, authLoading, navigate]);
+
+  useEffect(() => {
+    try {
+      if (!localStorage.getItem(PRIVACY_BANNER_KEY)) setShowPrivacyBanner(true);
+    } catch {}
+  }, []);
 
   useEffect(() => {
     if (user) fetchReflections();
