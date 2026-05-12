@@ -279,23 +279,36 @@ export default function Auth() {
         track({ eventName: 'signup_started' });
         const { error, data } = await signUp(email, password);
         if (error) {
-          toast({
-            title: error.message.includes('already registered') ? t('errors.emailInUse') : t('errors.generic'),
-            description: error.message,
-            variant: 'destructive',
-          });
+          const { rateLimited, waitSeconds } = parseRateLimitMessage(error.message);
+          if (rateLimited) {
+            // Account likely already created on a prior attempt — show inbox state instead of error
+            setSignupSent({ email });
+            setResendCooldown(waitSeconds || 60);
+            toast({
+              title: t('errors.rateLimited.title', { defaultValue: 'Too many requests' }),
+              description: t('errors.rateLimited.description', {
+                defaultValue:
+                  'Please wait a moment, then try again. The original email may already be in your inbox or spam folder. If it never arrives, contact info@theralinkapp.me.',
+              }),
+              variant: 'destructive',
+            });
+          } else {
+            toast({
+              title: error.message.includes('already registered') ? t('errors.emailInUse') : t('errors.generic'),
+              description: error.message,
+              variant: 'destructive',
+            });
+          }
         } else {
           track({ eventName: 'signup_completed' });
           if (data?.user?.id) await syncQuestionnaireToProfile(data.user.id);
-          supabase.functions.invoke('send-welcome-email', {
-            body: { email, nickname: null },
-          }).catch(() => {});
-          toast({ title: t('signup.title'), description: t('signup.subtitle') });
           const redirectParam = searchParams.get('redirect');
           if (redirectParam && redirectParam.startsWith('/') && !redirectParam.startsWith('//')) {
             sessionStorage.setItem('theralink_post_onboarding_redirect', redirectParam);
           }
-          navigate('/role-select');
+          // Show "Check your inbox" state and start a 60s cooldown to prevent retry spam.
+          setSignupSent({ email });
+          setResendCooldown(60);
         }
       } else {
         const { error } = await signIn(email, password);
