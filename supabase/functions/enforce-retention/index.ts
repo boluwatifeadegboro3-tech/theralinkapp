@@ -98,14 +98,10 @@ serve(async (req) => {
 
     if (toPurge) {
       for (const p of toPurge) {
-        const { error: rpcErr } = await admin.rpc("cleanup_user_data", { p_user_id: p.id });
+        const { error: rpcErr } = await admin.rpc("cleanup_user_data", { target_user_id: p.id });
         if (rpcErr) {
-          // Try other common signatures gracefully
-          const { error: rpc2 } = await admin.rpc("cleanup_user_data", { user_id: p.id });
-          if (rpc2) {
-            errors.push(`cleanup ${p.id}: ${rpcErr.message}`);
-            continue;
-          }
+          errors.push(`cleanup ${p.id}: ${rpcErr.message}`);
+          continue;
         }
         const { error: delErr } = await admin.auth.admin.deleteUser(p.id);
         if (delErr) {
