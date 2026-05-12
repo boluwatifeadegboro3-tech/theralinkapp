@@ -5,6 +5,37 @@
 
 export type CompanionKind = 'read';
 
+export type TrackSlug =
+  | 'anxiety'
+  | 'burnout'
+  | 'conflict'
+  | 'emotional-regulation'
+  | 'focus'
+  | 'life-transitions'
+  | 'loneliness'
+  | 'depression'
+  | 'addiction'
+  | 'overthinking'
+  | 'relationships'
+  | 'self-worth'
+  | 'trauma';
+
+export const TRACK_META: Record<TrackSlug, { id: string; name: string }> = {
+  'anxiety':              { id: '22222222-2222-2222-2222-222222222222', name: 'Anxiety Basics' },
+  'burnout':              { id: '1ffefb4e-ec44-4981-8bc1-f357b61d1a8d', name: 'Burnout & Mental Fatigue' },
+  'conflict':             { id: '82e216d7-57b7-46bd-8bcc-8f325467a1a3', name: 'Emotional Control in Conflict' },
+  'emotional-regulation': { id: '11111111-1111-1111-1111-111111111111', name: 'Emotional Regulation' },
+  'focus':                { id: '6c41b52d-3a26-459d-9927-afb94c04ef0c', name: 'Focus, Discipline & Mental Clarity' },
+  'life-transitions':     { id: '075cb92f-dd58-4029-9d9a-f4d1dc7f7167', name: 'Life Transitions & Uncertainty' },
+  'loneliness':           { id: '33333333-3333-3333-3333-333333333333', name: 'Loneliness & Social Confidence' },
+  'depression':           { id: 'ab839867-0eb7-4a27-91d8-446cb161ea1c', name: 'Low Mood & Depression' },
+  'addiction':            { id: '4f2f198c-1c59-4200-8225-5a880b55fb55', name: 'Overcoming Addiction' },
+  'overthinking':         { id: 'f8186e67-389f-415c-9f7c-140bda0637e0', name: 'Overthinking & Rumination' },
+  'relationships':        { id: '44444444-4444-4444-4444-444444444444', name: 'Relationship Stress' },
+  'self-worth':           { id: '224c36de-6c9a-459c-981e-a7d9179dd26e', name: 'Self-Worth & Confidence' },
+  'trauma':               { id: 'b4b68fd4-1665-4276-badd-a4052f3a23e8', name: 'Trauma & Grounding' },
+};
+
 export interface CompanionSection {
   heading?: string;
   body: string;
@@ -18,6 +49,7 @@ export interface Companion {
   durationLabel: string;
   sections: CompanionSection[];
   category_tags: string[];
+  track_slug: TrackSlug;
 }
 
 const c = (
@@ -26,8 +58,9 @@ const c = (
   description: string,
   durationLabel: string,
   category_tags: string[],
+  track_slug: TrackSlug,
   sections: CompanionSection[],
-): Companion => ({ id, kind: 'read', title, description, durationLabel, category_tags, sections });
+): Companion => ({ id, kind: 'read', title, description, durationLabel, category_tags, track_slug, sections });
 
 export const COMPANIONS: Companion[] = [
   // ── Daily life and self ──────────────────────────────────────────────
