@@ -158,6 +158,21 @@ export default function Reflections() {
           </p>
         </div>
 
+        {showPrivacyBanner && (
+          <div className="mb-5 rounded-lg border border-primary/20 bg-primary/5 p-4 flex items-start gap-3">
+            <Lock className="h-4 w-4 text-primary mt-0.5 shrink-0" />
+            <div className="flex-1 text-sm">
+              <p className="font-medium text-foreground">Your reflections are private by default</p>
+              <p className="text-muted-foreground mt-1">
+                Tap the lock on any entry to share it with your therapist. Locked entries stay only with you.
+              </p>
+            </div>
+            <Button variant="ghost" size="sm" onClick={dismissPrivacyBanner}>
+              Got it
+            </Button>
+          </div>
+        )}
+
         {/* Filters */}
         <div className="flex flex-col sm:flex-row gap-3 mb-6">
           <div className="relative flex-1">
