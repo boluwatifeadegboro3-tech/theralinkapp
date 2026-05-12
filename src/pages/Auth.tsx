@@ -226,26 +226,11 @@ export default function Auth() {
         track({ eventName: 'signup_started' });
         const { error, data } = await signUp(email, password);
         if (error) {
-          const { rateLimited, waitSeconds } = parseRateLimitMessage(error.message);
-          if (rateLimited) {
-            // Account likely already created on a prior attempt — show inbox state instead of error
-            setSignupSent({ email });
-            setResendCooldown(waitSeconds || 60);
-            toast({
-              title: t('errors.rateLimited.title', { defaultValue: 'Too many requests' }),
-              description: t('errors.rateLimited.description', {
-                defaultValue:
-                  'Please wait a moment, then try again. The original email may already be in your inbox or spam folder. If it never arrives, contact info@theralinkapp.me.',
-              }),
-              variant: 'destructive',
-            });
-          } else {
-            toast({
-              title: error.message.includes('already registered') ? t('errors.emailInUse') : t('errors.generic'),
-              description: error.message,
-              variant: 'destructive',
-            });
-          }
+          toast({
+            title: error.message.includes('already registered') ? t('errors.emailInUse') : t('errors.generic'),
+            description: error.message,
+            variant: 'destructive',
+          });
         } else {
           track({ eventName: 'signup_completed' });
           if (data?.user?.id) await syncQuestionnaireToProfile(data.user.id);
@@ -253,9 +238,7 @@ export default function Auth() {
           if (redirectParam && redirectParam.startsWith('/') && !redirectParam.startsWith('//')) {
             sessionStorage.setItem('theralink_post_onboarding_redirect', redirectParam);
           }
-          // Show "Check your inbox" state and start a 60s cooldown to prevent retry spam.
-          setSignupSent({ email });
-          setResendCooldown(60);
+          toast({ title: t('signup.success.title', { defaultValue: 'Account created' }), description: t('signup.success.message', { defaultValue: 'Welcome to TheraLink.' }) });
         }
       } else {
         const { error } = await signIn(email, password);
