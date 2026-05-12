@@ -61,6 +61,7 @@ export function SecuritySettings() {
       setDialogOpen(false);
       setNewPassword('');
       setConfirmPassword('');
+      window.dispatchEvent(new CustomEvent('security:rechecked'));
     } catch (error: any) {
       toast({
         title: 'Error',
