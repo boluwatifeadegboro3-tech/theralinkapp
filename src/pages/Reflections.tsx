@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowLeft, Search, Pencil, BookOpen } from 'lucide-react';
+import { ArrowLeft, Search, Pencil, BookOpen, Lock, Unlock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -12,6 +12,7 @@ import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { ReflectionWriter } from '@/components/dashboard/ReflectionWriter';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
+import { useToast } from '@/hooks/use-toast';
 import { format } from 'date-fns';
 
 interface ReflectionEntry {
@@ -20,7 +21,10 @@ interface ReflectionEntry {
   created_at: string;
   reflection_text: string;
   feeling_tags?: string[] | null;
+  is_shared_with_therapist?: boolean;
 }
+
+const PRIVACY_BANNER_KEY = 'theralink_reflection_privacy_banner_seen';
 
 type DateRange = '7' | '30' | '90' | 'all';
 
