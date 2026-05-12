@@ -9,6 +9,14 @@ const corsHeaders = {
 serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
+  const rl = await checkRateLimit(`test-reminder:${ipPrefixFromRequest(req)}`, 5, 60);
+  if (!rl.allowed) {
+    return new Response(JSON.stringify({ error: "Too many requests" }), {
+      status: 429,
+      headers: { ...corsHeaders, "Content-Type": "application/json", "Retry-After": String(rl.retryAfter) },
+    });
+  }
+
   try {
     const { email, name = "there", variantIndex } = await req.json();
     const resendApiKey = Deno.env.get("RESEND_API_KEY");
