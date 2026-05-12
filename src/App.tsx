@@ -36,6 +36,8 @@ const Moderator = lazy(() => import("./pages/Moderator"));
 const Admin = lazy(() => import("./pages/Admin"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const Companions = lazy(() => import("./pages/Companions"));
+const CompanionLesson = lazy(() => import("./pages/CompanionLesson"));
+const AITransparency = lazy(() => import("./pages/AITransparency"));
 const Memory = lazy(() => import("./pages/Memory"));
 const EveningRitual = lazy(() => import("./pages/EveningRitual"));
 const Therapist = lazy(() => import("./pages/Therapist"));
@@ -178,6 +180,8 @@ const router = createBrowserRouter(
         { path: "/security/incident-response", element: <IncidentResponse /> },
         { path: "/dpia", element: <DPIA /> },
         { path: "/companions", element: <Companions /> },
+        { path: "/companions/:id", element: <CompanionLesson /> },
+        { path: "/ai-transparency", element: <AITransparency /> },
         { path: "/memory", element: <Memory /> },
         { path: "/ritual/evening", element: <EveningRitual /> },
         { path: "*", element: <NotFound /> },
