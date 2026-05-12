@@ -8,7 +8,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
-import { LIFE_EXPERIENCE_GROUPS } from '@/lib/lifeExperiences';
+import { LIFE_EXPERIENCE_GROUPS, flattenItemIds } from '@/lib/lifeExperiences';
 
 interface Reflection {
   id: string;
@@ -67,9 +67,8 @@ export default function Memory() {
   }, []);
 
   const experienceLabels = useMemo(() => {
-    const exp = (profile as any)?.life_experiences;
-    if (!Array.isArray(exp)) return [] as string[];
-    return (exp as string[]).map((k) => labelByKey[k]).filter(Boolean);
+    const ids = flattenItemIds((profile as any)?.life_experiences);
+    return ids.map((k) => labelByKey[k]).filter(Boolean);
   }, [profile, labelByKey]);
 
   const topThemes = useMemo(() => {

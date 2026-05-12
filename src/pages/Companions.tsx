@@ -7,7 +7,7 @@ import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { COMPANIONS, TRACK_META, type Companion } from '@/data/companions';
-import { LIFE_EXPERIENCE_GROUPS } from '@/lib/lifeExperiences';
+import { LIFE_EXPERIENCE_GROUPS, flattenItemIds } from '@/lib/lifeExperiences';
 
 export default function Companions() {
   const navigate = useNavigate();
@@ -20,10 +20,9 @@ export default function Companions() {
       const { data } = await (supabase as any)
         .from('profiles')
         .select('life_experiences')
-        .eq('user_id', user.id)
+        .eq('id', user.id)
         .maybeSingle();
-      const exp = (data as any)?.life_experiences;
-      if (Array.isArray(exp)) setSelected(exp as string[]);
+      setSelected(flattenItemIds((data as any)?.life_experiences));
     })();
   }, [user]);
 
