@@ -100,6 +100,58 @@ export default function Auth() {
     if (storedRef) setReferralCode(storedRef);
   }, []);
 
+  // Resend cooldown countdown
+  useEffect(() => {
+    if (resendCooldown <= 0) return;
+    const id = setInterval(() => setResendCooldown((s) => Math.max(0, s - 1)), 1000);
+    return () => clearInterval(id);
+  }, [resendCooldown]);
+
+  const parseRateLimitMessage = (msg: string): { rateLimited: boolean; waitSeconds: number } => {
+    if (!msg) return { rateLimited: false, waitSeconds: 0 };
+    const lower = msg.toLowerCase();
+    if (lower.includes('over_email_send_rate_limit') || lower.includes('email rate limit')) {
+      return { rateLimited: true, waitSeconds: 60 };
+    }
+    const m = msg.match(/after\s+(\d+)\s*seconds?/i);
+    if (m) return { rateLimited: true, waitSeconds: Math.min(120, parseInt(m[1], 10) || 30) };
+    return { rateLimited: false, waitSeconds: 0 };
+  };
+
+  const handleResendConfirmation = async () => {
+    if (!signupSent || resendCooldown > 0 || resending) return;
+    setResending(true);
+    try {
+      const { error } = await supabase.auth.resend({ type: 'signup', email: signupSent.email });
+      if (error) {
+        const { rateLimited, waitSeconds } = parseRateLimitMessage(error.message);
+        if (rateLimited) {
+          setResendCooldown(waitSeconds);
+          toast({
+            title: t('errors.rateLimited.title', { defaultValue: 'Too many requests' }),
+            description: t('errors.rateLimited.description', {
+              defaultValue:
+                'Please wait a moment, then try again. The original email may already be in your inbox or spam folder. If it never arrives, contact info@theralinkapp.me.',
+            }),
+            variant: 'destructive',
+          });
+        } else {
+          toast({ title: t('errors.generic'), description: error.message, variant: 'destructive' });
+        }
+      } else {
+        setResendCooldown(60);
+        toast({
+          title: t('signup.checkInbox.resentTitle', { defaultValue: 'Email resent' }),
+          description: t('signup.checkInbox.resentDescription', {
+            defaultValue: 'We sent another confirmation link. Check your inbox and spam folder.',
+          }),
+        });
+      }
+    } finally {
+      setResending(false);
+    }
+  };
+
   useEffect(() => {
     if (!authLoading && user && mode !== 'update-password') {
       if (profile !== null) {
