@@ -437,15 +437,52 @@ export type Database = {
           },
         ]
       }
+      check_in_themes: {
+        Row: {
+          check_in_id: string
+          created_at: string
+          id: string
+          theme: string
+          user_id: string
+        }
+        Insert: {
+          check_in_id: string
+          created_at?: string
+          id?: string
+          theme: string
+          user_id: string
+        }
+        Update: {
+          check_in_id?: string
+          created_at?: string
+          id?: string
+          theme?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "check_in_themes_check_in_id_fkey"
+            columns: ["check_in_id"]
+            isOneToOne: false
+            referencedRelation: "check_ins"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       check_ins: {
         Row: {
           created_at: string | null
           energy_level_int: number | null
           feeling_tags: string[] | null
+          free_text: string | null
+          helped_response: string | null
           id: string
           is_demo: boolean
           is_shared_with_therapist: boolean
+          mode: string
           mood_int: number
+          prompt_id: string | null
+          prompt_response: string | null
           reflection_text: string | null
           sleep_quality_int: number | null
           stress_int: number
@@ -455,10 +492,15 @@ export type Database = {
           created_at?: string | null
           energy_level_int?: number | null
           feeling_tags?: string[] | null
+          free_text?: string | null
+          helped_response?: string | null
           id?: string
           is_demo?: boolean
           is_shared_with_therapist?: boolean
+          mode?: string
           mood_int: number
+          prompt_id?: string | null
+          prompt_response?: string | null
           reflection_text?: string | null
           sleep_quality_int?: number | null
           stress_int: number
@@ -468,10 +510,15 @@ export type Database = {
           created_at?: string | null
           energy_level_int?: number | null
           feeling_tags?: string[] | null
+          free_text?: string | null
+          helped_response?: string | null
           id?: string
           is_demo?: boolean
           is_shared_with_therapist?: boolean
+          mode?: string
           mood_int?: number
+          prompt_id?: string | null
+          prompt_response?: string | null
           reflection_text?: string | null
           sleep_quality_int?: number | null
           stress_int?: number
@@ -1776,6 +1823,39 @@ export type Database = {
           },
         ]
       }
+      pre_session_digests: {
+        Row: {
+          client_user_id: string
+          generated_at: string
+          id: string
+          narrative: string
+          risk_summary: string | null
+          session_booking_id: string
+          themes: string[]
+          therapist_user_id: string
+        }
+        Insert: {
+          client_user_id: string
+          generated_at?: string
+          id?: string
+          narrative: string
+          risk_summary?: string | null
+          session_booking_id: string
+          themes?: string[]
+          therapist_user_id: string
+        }
+        Update: {
+          client_user_id?: string
+          generated_at?: string
+          id?: string
+          narrative?: string
+          risk_summary?: string | null
+          session_booking_id?: string
+          themes?: string[]
+          therapist_user_id?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           additional_context: string | null
@@ -1803,6 +1883,8 @@ export type Database = {
           last_quote_notification: string | null
           last_reengagement_email: string | null
           last_streak_reminder: string | null
+          life_experiences: Json
+          life_experiences_prompted_at: string | null
           lifecycle_email_state: Json
           mood_goal_set_at: string | null
           mood_goal_target: number | null
@@ -1858,6 +1940,8 @@ export type Database = {
           last_quote_notification?: string | null
           last_reengagement_email?: string | null
           last_streak_reminder?: string | null
+          life_experiences?: Json
+          life_experiences_prompted_at?: string | null
           lifecycle_email_state?: Json
           mood_goal_set_at?: string | null
           mood_goal_target?: number | null
@@ -1913,6 +1997,8 @@ export type Database = {
           last_quote_notification?: string | null
           last_reengagement_email?: string | null
           last_streak_reminder?: string | null
+          life_experiences?: Json
+          life_experiences_prompted_at?: string | null
           lifecycle_email_state?: Json
           mood_goal_set_at?: string | null
           mood_goal_target?: number | null
@@ -2203,6 +2289,39 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      safeguarding_alerts: {
+        Row: {
+          client_user_id: string
+          created_at: string
+          id: string
+          note: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+          source: string
+          therapist_user_id: string
+        }
+        Insert: {
+          client_user_id: string
+          created_at?: string
+          id?: string
+          note?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          source?: string
+          therapist_user_id: string
+        }
+        Update: {
+          client_user_id?: string
+          created_at?: string
+          id?: string
+          note?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          source?: string
+          therapist_user_id?: string
+        }
+        Relationships: []
       }
       session_requests: {
         Row: {
@@ -3588,6 +3707,24 @@ export type Database = {
           },
         ]
       }
+      user_memory_narratives: {
+        Row: {
+          generated_at: string
+          narrative: string
+          user_id: string
+        }
+        Insert: {
+          generated_at?: string
+          narrative: string
+          user_id: string
+        }
+        Update: {
+          generated_at?: string
+          narrative?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       user_module_bookmarks: {
         Row: {
           created_at: string | null
@@ -4140,10 +4277,15 @@ export type Database = {
           created_at: string | null
           energy_level_int: number | null
           feeling_tags: string[] | null
+          free_text: string | null
+          helped_response: string | null
           id: string
           is_demo: boolean
           is_shared_with_therapist: boolean
+          mode: string
           mood_int: number
+          prompt_id: string | null
+          prompt_response: string | null
           reflection_text: string | null
           sleep_quality_int: number | null
           stress_int: number
