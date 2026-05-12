@@ -68,7 +68,14 @@ export function HeroGreeting({ nickname, checkIns }: HeroGreetingProps) {
           )}
         </h1>
 
-        <p className="mt-3 text-sm text-muted-foreground font-sans">
+        {(() => {
+          const sub = adaptiveSubline(checkIns);
+          return sub ? (
+            <p className="mt-3 text-sm text-foreground/80 font-display italic">{sub}</p>
+          ) : null;
+        })()}
+
+        <p className="mt-2 text-xs text-muted-foreground font-sans">
           You've checked in <span className="text-foreground font-medium">{weekCount}</span>{' '}
           {weekCount === 1 ? 'time' : 'times'} this week
         </p>
