@@ -26,7 +26,7 @@ export default function Companions() {
   useEffect(() => {
     if (!user) return;
     (async () => {
-      const { data } = await supabase
+      const { data } = await (supabase as any)
         .from('profiles')
         .select('life_experiences')
         .eq('user_id', user.id)
