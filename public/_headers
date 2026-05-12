@@ -1,4 +1,4 @@
-# CDN cache rules — eliminate repeat-visit re-downloads.
+### Cache rules — eliminate repeat-visit re-downloads.
 
 # Hashed Vite assets — safe to cache forever.
 /assets/*
@@ -35,3 +35,13 @@
   Cache-Control: public, max-age=86400
 /theralink-logo.png
   Cache-Control: public, max-age=86400
+
+### Security headers — applied to every response.
+/*
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(self), microphone=(self), geolocation=(), payment=(self "https://js.stripe.com" "https://checkout.stripe.com"), interest-cohort=()
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+  X-DNS-Prefetch-Control: on
