@@ -66,7 +66,7 @@ export const COMPANIONS: Companion[] = [
   // ── Daily life and self ──────────────────────────────────────────────
   c('co-stress-soft-landing', 'A soft landing for an overstimulated day',
     'A few minutes to slow your nervous system before bed.', '3 min read',
-    ['stress_wont_switch_off', 'burnout', 'sleep_stopped_working'],
+    ['stress_wont_switch_off', 'burnout', 'sleep_stopped_working'], 'burnout',
     [
       { heading: 'Notice the day in your body', body: "You don't have to think back through the day to know it was a lot. Your shoulders already know. Your jaw already knows. Start there." },
       { heading: 'A longer breath out', body: "For one minute, make your out-breath a little longer than your in-breath. Four in, six out. That's the breath that tells your body it's safe to slow down." },
@@ -76,7 +76,7 @@ export const COMPANIONS: Companion[] = [
 
   c('co-burnout-permission', "When you're burnt out and can't tell anyone",
     'Permission to slow down without the guilt narrative.', '3 min read',
-    ['burnout', 'feeling_stuck_or_numb'],
+    ['burnout', 'feeling_stuck_or_numb'], 'burnout',
     [
       { heading: "It doesn't always look dramatic", body: "Burnout isn't always collapse. Sometimes it's everything taking a little more than it used to. The dishes. The text reply. Standing up. None of that is laziness — it's a body asking for less, not more." },
       { heading: 'Subtract instead of adding', body: "Today, see if you can subtract one thing instead of adding one. The one you'd usually push through. That's the one." },
@@ -85,7 +85,7 @@ export const COMPANIONS: Companion[] = [
 
   c('co-numb', 'Feeling flat is information, not failure',
     'Why numbness shows up — and what gently helps.', '3 min read',
-    ['feeling_stuck_or_numb', 'not_feeling_like_myself'],
+    ['feeling_stuck_or_numb', 'not_feeling_like_myself'], 'depression',
     [
       { heading: 'Numbness is rarely empty', body: "It's usually too much feeling, turned down to a hum so you can keep going. Bodies do this on purpose. It's protective, not broken." },
       { heading: 'Start with one sense', body: "You don't have to chase the feelings back. Start with the texture of your sleeve. The temperature of the room. The shape of your breath. That's enough for now." },
@@ -94,7 +94,7 @@ export const COMPANIONS: Companion[] = [
 
   c('co-anger-where', "Anger you don't know what to do with",
     'A short reflection on where anger sits in the body.', '3 min read',
-    ['anger'],
+    ['anger'], 'emotional-regulation',
     [
       { heading: 'Anger is a messenger', body: "It usually shows up when something matters to you and a line has been crossed — sometimes a line you didn't even know you had." },
       { heading: 'Find it in the body first', body: "Before you decide what the anger means, notice where it lives. Jaw? Chest? Hands? The body knew before the words did." },
@@ -104,7 +104,7 @@ export const COMPANIONS: Companion[] = [
   // ── Relationships ────────────────────────────────────────────────────
   c('co-friendship-fade', 'When a friendship fades quietly',
     'No one announces the end. It just thins.', '3 min read',
-    ['friendship_ending'],
+    ['friendship_ending'], 'loneliness',
     [
       { heading: "Quiet endings are still endings", body: "Friendships don't always end with a fight. Sometimes they just stop showing up — for them, for you, for each other. That kind of ending is harder to grieve because there's nothing to point to." },
       { heading: 'Both things can be true', body: "You're allowed to miss someone who isn't gone. You're allowed to feel relieved about it, too. Both can sit in the same chest." },
@@ -113,7 +113,7 @@ export const COMPANIONS: Companion[] = [
 
   c('co-breakup-not-okay', "It's allowed to still hurt",
     'For a breakup that won\'t soften on schedule.', '4 min read',
-    ['breakup_or_divorce', 'newly_single'],
+    ['breakup_or_divorce', 'newly_single'], 'relationships',
     [
       { heading: 'There is no "should" timeline', body: "There is no number of weeks or months at which you're supposed to be over it. Bodies grieve at their own pace. Yours isn't wrong." },
       { heading: 'The future you also has to be grieved', body: "You're not just missing them. You're missing the version of your life you were already imagining. That's a real loss too." },
@@ -122,7 +122,7 @@ export const COMPANIONS: Companion[] = [
 
   c('co-partner-uncertain', "A partner you're not sure about",
     'How to sit with not-knowing without forcing a decision today.', '3 min read',
-    ['unsure_about_partner'],
+    ['unsure_about_partner'], 'relationships',
     [
       { heading: "You don't have to decide today", body: "The pressure to know is often louder than the question itself. Uncertainty isn't a sign you're failing the relationship — it's information you haven't finished gathering." },
       { heading: 'Notice what your body says after', body: "Pay attention to how you feel after time with them, not just during it. Bodies tell us things minds want to argue with." },
@@ -131,7 +131,7 @@ export const COMPANIONS: Companion[] = [
 
   c('co-family-conflict', 'Old family patterns, present body',
     'When the conversation is now but the feeling is from years ago.', '4 min read',
-    ['family_conflict'],
+    ['family_conflict'], 'conflict',
     [
       { heading: 'The feeling is usually older than the moment', body: "Family arguments rarely take place in the present tense. The words are now. The feelings are usually from when you were much younger and didn't have the words yet." },
       { heading: 'Name what your nervous system is bracing for', body: "Before the next call or visit, name one specific thing your body is bracing for. Naming it doesn't stop it. But it stops it from running the show." },
@@ -140,7 +140,7 @@ export const COMPANIONS: Companion[] = [
 
   c('co-caring', "When you're the one holding it all together",
     'A pause for the carer who never gets to be cared for.', '3 min read',
-    ['caring_for_someone'],
+    ['caring_for_someone'], 'burnout',
     [
       { heading: 'Carrying is heavy. Always carrying is heavier.', body: "If you're the steady one for everyone else, your own tiredness has probably been quiet for a long time." },
       { heading: 'Five minutes that are only yours', body: "Not productive. Not useful to anyone else. Five minutes that exist for no reason except that you're a person too." },
@@ -150,7 +150,7 @@ export const COMPANIONS: Companion[] = [
   // ── Loss and change ──────────────────────────────────────────────────
   c('co-grief-waves', 'Grief comes in waves, not stages',
     'There is no schedule. There is only what arrives today.', '3 min read',
-    ['grief'],
+    ['grief'], 'life-transitions',
     [
       { heading: 'Grief is weather, not a staircase', body: "Some days it sits gently in the corner. Other days it floods the room and you can't see anything else. Neither version means you're doing it wrong." },
       { heading: 'The wave will pass through', body: "When it comes, you don't have to fight it. You can put a hand on your chest and breathe with it. Waves crest and fall, even big ones." },
@@ -159,7 +159,7 @@ export const COMPANIONS: Companion[] = [
 
   c('co-pregnancy-loss', "A loss the world doesn't always see",
     'For a grief that doesn\'t have public rituals.', '3 min read',
-    ['pregnancy_loss'],
+    ['pregnancy_loss'], 'life-transitions',
     [
       { heading: 'What you lost was real', body: "It was real, even if it was early. Even if you didn't tell anyone. Even if no one knew their name." },
       { heading: 'You also lost a future', body: "The names. The next year. The version of you that was about to become someone's parent. You don't have to explain or justify the size of it." },
@@ -168,7 +168,7 @@ export const COMPANIONS: Companion[] = [
 
   c('co-diagnosis', 'After the appointment',
     'For the day a diagnosis lands.', '4 min read',
-    ['a_diagnosis'],
+    ['a_diagnosis'], 'life-transitions',
     [
       { heading: 'Today is for landing, not deciding', body: "You don't have to make a plan today. You don't have to be brave today. You just have to get through today." },
       { heading: 'Two slow breaths, hand on chest', body: "Right where you are, two slow breaths with your hand resting on your chest. That's it. Just two. The rest of the day can wait." },
@@ -178,7 +178,7 @@ export const COMPANIONS: Companion[] = [
   // ── Identity and meaning ─────────────────────────────────────────────
   c('co-who-am-i-now', 'Who am I now?',
     'For seasons of identity-shift after a big change.', '3 min read',
-    ['identity_shift', 'not_feeling_like_myself'],
+    ['identity_shift', 'not_feeling_like_myself'], 'self-worth',
     [
       { heading: "You're not lost. You're between selves.", body: "The old version doesn't fit anymore and the new one hasn't quite arrived. That gap is uncomfortable, but it's the only way new selves get made." },
       { heading: 'Stop interrogating yourself', body: "You don't owe yourself a finished answer about who you are right now. Living the question is enough." },
@@ -187,7 +187,7 @@ export const COMPANIONS: Companion[] = [
 
   c('co-meaning', 'When nothing feels like it matters',
     'On rebuilding meaning, slowly.', '3 min read',
-    ['meaning_loss', 'feeling_stuck_or_numb'],
+    ['meaning_loss', 'feeling_stuck_or_numb'], 'depression',
     [
       { heading: 'Meaning is built, not found', body: "Meaning isn't usually a lightning bolt. It's small things, repeated, until they start to feel like a shape." },
       { heading: 'Start with the body', body: "When everything feels grey, the mind isn't going to argue you out of it. Move first — a short walk, water, daylight — and let the mind catch up." },
@@ -197,7 +197,7 @@ export const COMPANIONS: Companion[] = [
   // ── Work and money ───────────────────────────────────────────────────
   c('co-work-burnout', 'A pause between meetings',
     'A short reset before the next thing.', '2 min read',
-    ['burnout', 'job_stress'],
+    ['burnout', 'job_stress'], 'burnout',
     [
       { heading: 'Drop the shoulders', body: "Right now: drop your shoulders an inch. Unclench your jaw. Notice your feet on the floor. That's the start of the pause." },
       { heading: 'One slow breath', body: "One slow breath in through the nose. Slower out through the mouth. The next meeting doesn't need a sprint into it." },
@@ -206,7 +206,7 @@ export const COMPANIONS: Companion[] = [
 
   c('co-money-tight', 'When money is tight and the body feels it',
     'Financial stress lives in the nervous system. Here\'s how to soften it.', '3 min read',
-    ['money_pressure'],
+    ['money_pressure'], 'anxiety',
     [
       { heading: 'It\'s not just numbers', body: "It's a body bracing, a jaw locked, sleep that won't come. Naming that doesn't fix the numbers, but it stops you blaming yourself for the body's reaction." },
       { heading: 'One thing tonight, not everything', body: "You don't have to solve it all tonight. You can let your shoulders drop. You can drink some water. You can decide to think about it again tomorrow." },
@@ -216,7 +216,7 @@ export const COMPANIONS: Companion[] = [
   // ── Trauma and past ──────────────────────────────────────────────────
   c('co-old-stuff-coming-up', 'When old things start coming up again',
     'Often a sign you have more capacity, not that you\'re going backwards.', '3 min read',
-    ['old_trauma_resurfacing'],
+    ['old_trauma_resurfacing'], 'trauma',
     [
       { heading: 'This is usually the next layer', body: "If something old is surfacing now, it's often because you finally have a bit more capacity to hold it. That doesn't make it pleasant. It does mean you're not going backwards." },
       { heading: 'Go slow on purpose', body: "You don't have to face it all today. Slowness is a skill, not a failure. Pace is part of the work." },
@@ -226,7 +226,7 @@ export const COMPANIONS: Companion[] = [
   // ── Parenthood ───────────────────────────────────────────────────────
   c('co-new-parent', 'A pause for a new parent',
     'For when you can\'t remember the last time you sat down.', '2 min read',
-    ['new_parent'],
+    ['new_parent'], 'life-transitions',
     [
       { heading: 'Sit, even for a minute', body: "Wherever you are, sit. Or lean. Let some weight come off. The pause doesn't have to be long to count." },
       { heading: 'Drink some water', body: "You probably haven't had enough today. This is one of the most boring, useful things you can do for yourself right now." },
@@ -235,7 +235,7 @@ export const COMPANIONS: Companion[] = [
 
   c('co-parenting-hard-day', 'A hard parenting day doesn\'t mean a bad parent',
     'Repair matters more than perfection.', '3 min read',
-    ['parenting_struggles'],
+    ['parenting_struggles'], 'relationships',
     [
       { heading: 'Children don\'t need perfect parents', body: "They need parents who come back. The repair is the relationship — not the avoidance of every hard moment." },
       { heading: 'Tomorrow you can repair', body: "If today went sideways, tomorrow you can sit beside them and say: I didn't get that right. I love you. That's huge to a child." },
@@ -245,7 +245,7 @@ export const COMPANIONS: Companion[] = [
   // ── Big life moments ─────────────────────────────────────────────────
   c('co-big-decision', 'A big decision you can\'t un-make',
     'How to sit with a decision without rushing it shut.', '3 min read',
-    ['big_decision'],
+    ['big_decision'], 'overthinking',
     [
       { heading: 'Thinking harder rarely makes it clearer', body: "Most big decisions get clearer by living the question for a few days at a time, not by spreadsheet." },
       { heading: 'Both lists matter', body: "Notice what each path costs you. Notice what each one frees up. The freeing-up list is usually the one we under-weight." },
@@ -254,7 +254,7 @@ export const COMPANIONS: Companion[] = [
 
   c('co-moving', 'Settling into a new place',
     'For when nothing feels like home yet.', '3 min read',
-    ['moving_relocating'],
+    ['moving_relocating'], 'life-transitions',
     [
       { heading: 'New places take time to soften', body: "It's normal for a new place to feel like a stage set for a few weeks. Familiarity is grown, not given." },
       { heading: 'One ritual that travels with you', body: "Pick one small ritual — morning coffee a certain way, a song before bed, a walk on the same street. Repetition is how new places start to feel like yours." },
