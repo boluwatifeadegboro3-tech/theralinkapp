@@ -130,9 +130,8 @@ export default function CheckIn() {
 
       // Hours to next session
       let hoursToNextSession: number | null = null;
-      const scheduledAt = (session as any)?.scheduled_at as string | undefined;
-      if (scheduledAt) {
-        hoursToNextSession = (new Date(scheduledAt).getTime() - Date.now()) / (1000 * 60 * 60);
+      if (nextSession?.scheduled_for) {
+        hoursToNextSession = (new Date(nextSession.scheduled_for).getTime() - Date.now()) / (1000 * 60 * 60);
       }
 
       // Weekly streak count
