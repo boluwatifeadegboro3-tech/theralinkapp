@@ -60,6 +60,9 @@ const SafeguardingPolicy = lazy(() => import("./pages/SafeguardingPolicy"));
 const TherapistAgreement = lazy(() => import("./pages/TherapistAgreement"));
 const AcceptableUsePolicy = lazy(() => import("./pages/AcceptableUsePolicy"));
 const Founder = lazy(() => import("./pages/Founder"));
+const Trust = lazy(() => import("./pages/Trust"));
+const IncidentResponse = lazy(() => import("./pages/IncidentResponse"));
+const DPIA = lazy(() => import("./pages/DPIA"));
 
 // Heavy AppShell — auth/subscription/toaster providers and adornments.
 // Loaded lazily so the landing page doesn't ship them in the initial bundle.
@@ -168,6 +171,9 @@ const router = createBrowserRouter(
         { path: "/therapist-agreement", element: <TherapistAgreement /> },
         { path: "/acceptable-use", element: <AcceptableUsePolicy /> },
         { path: "/founder", element: <Founder /> },
+        { path: "/trust", element: <Trust /> },
+        { path: "/security/incident-response", element: <IncidentResponse /> },
+        { path: "/dpia", element: <DPIA /> },
         { path: "*", element: <NotFound /> },
       ],
     },

@@ -1,0 +1,14 @@
+Contact: mailto:info@theralinkapp.me
+Expires: 2027-01-01T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://theralinkapp.me/.well-known/security.txt
+Policy: https://theralinkapp.me/security/incident-response
+Encryption: https://theralinkapp.me/trust
+
+# Responsible disclosure
+# Please email info@theralinkapp.me with details of any security
+# vulnerability you discover. We will acknowledge within 72 hours
+# and work with you in good faith to investigate and resolve.
+# Please do not perform testing that could degrade service for
+# real users (no automated scanning of authenticated endpoints,
+# no DoS, no social engineering of staff or therapists).

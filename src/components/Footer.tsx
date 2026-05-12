@@ -77,6 +77,21 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link to="/trust" className={linkClass}>
+                  Trust &amp; Security
+                </Link>
+              </li>
+              <li>
+                <Link to="/dpia" className={linkClass}>
+                  DPIA
+                </Link>
+              </li>
+              <li>
+                <Link to="/security/incident-response" className={linkClass}>
+                  Incident Response
+                </Link>
+              </li>
+              <li>
                 <Link to="/dpa" className={linkClass}>
                   {t('footer.linkGdpr', 'GDPR Statement')}
                 </Link>
