@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowLeft, Search, Pencil, BookOpen } from 'lucide-react';
+import { ArrowLeft, Search, Pencil, BookOpen, Lock, Unlock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -12,6 +12,7 @@ import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { ReflectionWriter } from '@/components/dashboard/ReflectionWriter';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
+import { useToast } from '@/hooks/use-toast';
 import { format } from 'date-fns';
 
 interface ReflectionEntry {
@@ -20,7 +21,10 @@ interface ReflectionEntry {
   created_at: string;
   reflection_text: string;
   feeling_tags?: string[] | null;
+  is_shared_with_therapist?: boolean;
 }
+
+const PRIVACY_BANNER_KEY = 'theralink_reflection_privacy_banner_seen';
 
 type DateRange = '7' | '30' | '90' | 'all';
 
@@ -36,15 +40,23 @@ export default function Reflections() {
   usePageMeta(PAGE_META.reflections);
   const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
+  const { toast } = useToast();
   const [entries, setEntries] = useState<ReflectionEntry[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [dateRange, setDateRange] = useState<DateRange>('all');
   const [writerOpen, setWriterOpen] = useState(false);
+  const [showPrivacyBanner, setShowPrivacyBanner] = useState(false);
 
   useEffect(() => {
     if (!authLoading && !user) navigate('/auth');
   }, [user, authLoading, navigate]);
+
+  useEffect(() => {
+    try {
+      if (!localStorage.getItem(PRIVACY_BANNER_KEY)) setShowPrivacyBanner(true);
+    } catch {}
+  }, []);
 
   useEffect(() => {
     if (user) fetchReflections();
@@ -56,7 +68,7 @@ export default function Reflections() {
 
     let query = supabase
       .from('check_ins')
-      .select('id, mood_int, created_at, reflection_text, feeling_tags')
+      .select('id, mood_int, created_at, reflection_text, feeling_tags, is_shared_with_therapist')
       .eq('user_id', user.id)
       .not('reflection_text', 'is', null)
       .order('created_at', { ascending: false });
@@ -70,6 +82,37 @@ export default function Reflections() {
     const { data } = await query;
     if (data) setEntries(data as ReflectionEntry[]);
     setLoading(false);
+  };
+
+  const toggleSharing = async (entry: ReflectionEntry) => {
+    const next = !entry.is_shared_with_therapist;
+    // Optimistic update
+    setEntries((prev) =>
+      prev.map((e) => (e.id === entry.id ? { ...e, is_shared_with_therapist: next } : e))
+    );
+    const { error } = await supabase
+      .from('check_ins')
+      .update({ is_shared_with_therapist: next })
+      .eq('id', entry.id);
+    if (error) {
+      // Revert
+      setEntries((prev) =>
+        prev.map((e) => (e.id === entry.id ? { ...e, is_shared_with_therapist: !next } : e))
+      );
+      toast({ title: 'Could not update sharing', description: error.message, variant: 'destructive' });
+      return;
+    }
+    toast({
+      title: next ? 'Shared with your therapist' : 'Made private',
+      description: next
+        ? 'Your therapist can now see this reflection.'
+        : 'This reflection is private to you again.',
+    });
+  };
+
+  const dismissPrivacyBanner = () => {
+    setShowPrivacyBanner(false);
+    try { localStorage.setItem(PRIVACY_BANNER_KEY, '1'); } catch {}
   };
 
   const filtered = useMemo(() => {
@@ -114,6 +157,21 @@ export default function Reflections() {
             {entries.length} reflection{entries.length !== 1 ? 's' : ''} written
           </p>
         </div>
+
+        {showPrivacyBanner && (
+          <div className="mb-5 rounded-lg border border-primary/20 bg-primary/5 p-4 flex items-start gap-3">
+            <Lock className="h-4 w-4 text-primary mt-0.5 shrink-0" />
+            <div className="flex-1 text-sm">
+              <p className="font-medium text-foreground">Your reflections are private by default</p>
+              <p className="text-muted-foreground mt-1">
+                Tap the lock on any entry to share it with your therapist. Locked entries stay only with you.
+              </p>
+            </div>
+            <Button variant="ghost" size="sm" onClick={dismissPrivacyBanner}>
+              Got it
+            </Button>
+          </div>
+        )}
 
         {/* Filters */}
         <div className="flex flex-col sm:flex-row gap-3 mb-6">
@@ -189,6 +247,34 @@ export default function Reflections() {
                     <span className="text-xs text-muted-foreground ml-auto">
                       {format(new Date(entry.created_at), 'h:mm a')}
                     </span>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      className="h-7 px-2 gap-1"
+                      onClick={() => toggleSharing(entry)}
+                      aria-label={
+                        entry.is_shared_with_therapist
+                          ? 'Make private'
+                          : 'Share with therapist'
+                      }
+                      title={
+                        entry.is_shared_with_therapist
+                          ? 'Shared with therapist — tap to make private'
+                          : 'Private — tap to share with therapist'
+                      }
+                    >
+                      {entry.is_shared_with_therapist ? (
+                        <>
+                          <Unlock className="h-3.5 w-3.5 text-primary" />
+                          <span className="text-xs text-primary">Shared</span>
+                        </>
+                      ) : (
+                        <>
+                          <Lock className="h-3.5 w-3.5 text-muted-foreground" />
+                          <span className="text-xs text-muted-foreground">Private</span>
+                        </>
+                      )}
+                    </Button>
                   </div>
                   <p className="text-sm text-foreground/90 whitespace-pre-wrap leading-relaxed">
                     {entry.reflection_text}
