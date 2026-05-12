@@ -14,9 +14,11 @@ import { useToast } from '@/hooks/use-toast';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
+import { LifeExperienceStep } from '@/components/onboarding/LifeExperienceStep';
+import type { UserLifeExperience } from '@/lib/lifeExperiences';
 
 const ROLE_KEY = 'theralink_role_intent';
-const TOTAL = 6;
+const TOTAL = 7;
 
 const GOAL_OPTIONS = [
   { id: 'support_between_sessions', label: 'Support between sessions' },
@@ -37,6 +39,7 @@ export default function Onboarding() {
   const [hasTherapist, setHasTherapist] = useState<'yes' | 'no' | null>(null);
   const [inviteCode, setInviteCode] = useState('');
   const [goals, setGoals] = useState<string[]>([]);
+  const [lifeExperiences, setLifeExperiences] = useState<UserLifeExperience[]>([]);
   const [eligibility, setEligibility] = useState(false);
   const [demoAge, setDemoAge] = useState('');
   const [demoTherapyType, setDemoTherapyType] = useState('');
@@ -75,8 +78,9 @@ export default function Onboarding() {
     (step === 2 && hasTherapist !== null) ||
     (step === 3) || // invite code optional
     (step === 4 && goals.length > 0) ||
-    (step === 5) || // demographics optional
-    (step === 6 && eligibility);
+    (step === 5) || // life experiences optional
+    (step === 6) || // demographics optional
+    (step === 7 && eligibility);
 
   const fireConfetti = () => {
     const colors = ['#4a7c6a', '#b8975a', '#1e3a2f', '#f5ede8'];
@@ -94,6 +98,9 @@ export default function Onboarding() {
         eligibility_confirmed: true,
         onboarding_completed: true,
       };
+      if (lifeExperiences.length > 0) {
+        profileUpdate.life_experiences = lifeExperiences as unknown as Record<string, unknown>;
+      }
       if (demoAge) profileUpdate.age_range = demoAge;
       if (demoTherapyType) profileUpdate.support_preference = demoTherapyType;
       if (demoRegion) profileUpdate.country = demoRegion;
@@ -272,7 +279,13 @@ export default function Onboarding() {
             )}
 
             {step === 5 && (
-              <motion.div key="s5demo" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} className="space-y-5">
+              <motion.div key="s5life" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }}>
+                <LifeExperienceStep value={lifeExperiences} onChange={setLifeExperiences} />
+              </motion.div>
+            )}
+
+            {step === 6 && (
+              <motion.div key="s6demo" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} className="space-y-5">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
                     <Shield className="h-5 w-5 text-primary" />
@@ -334,8 +347,8 @@ export default function Onboarding() {
               </motion.div>
             )}
 
-            {step === 6 && (
-              <motion.div key="s6" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} className="space-y-5">
+            {step === 7 && (
+              <motion.div key="s7" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} className="space-y-5">
                 <div
                   className="rounded-2xl p-6 text-center"
                   style={{ background: 'linear-gradient(135deg, #f0faf4 0%, #f5ede8 100%)' }}
@@ -376,7 +389,7 @@ export default function Onboarding() {
             )}
             {step < TOTAL ? (
               <Button variant="hero" onClick={goNext} disabled={!canNext} className="flex-1">
-                {(step === 3 && inviteCode.trim().length === 0) || (step === 5 && !demoAge && !demoTherapyType && !demoRegion) ? 'Skip' : 'Continue'} <ArrowRight className="h-4 w-4" />
+                {(step === 3 && inviteCode.trim().length === 0) || (step === 5 && lifeExperiences.length === 0) || (step === 6 && !demoAge && !demoTherapyType && !demoRegion) ? 'Skip' : 'Continue'} <ArrowRight className="h-4 w-4" />
               </Button>
             ) : (
               <Button variant="hero" onClick={handleComplete} disabled={!canNext || submitting} className="flex-1">

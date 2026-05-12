@@ -64,6 +64,7 @@ export default function CheckIn() {
     daysSinceLastCheckIn: null,
     moodTrend: null,
     groups: [],
+    experienceKeys: [],
   });
   const [weekStreak, setWeekStreak] = useState(0);
   const openRef = useRef<HTMLTextAreaElement>(null);
@@ -104,9 +105,11 @@ export default function CheckIn() {
       }
       if (cancelled) return;
 
-      const groups: LifeExperienceGroup[] = Array.isArray(profile?.life_experiences)
-        ? ((profile?.life_experiences as unknown as UserLifeExperience[]) || []).map((e) => e.group)
+      const lifeExpList: UserLifeExperience[] = Array.isArray(profile?.life_experiences)
+        ? ((profile?.life_experiences as unknown as UserLifeExperience[]) || [])
         : [];
+      const groups: LifeExperienceGroup[] = lifeExpList.map((e) => e.group);
+      const experienceKeys: string[] = lifeExpList.flatMap((e) => e.items || []);
 
       // Days since last check-in
       let daysSinceLastCheckIn: number | null = null;
@@ -138,7 +141,7 @@ export default function CheckIn() {
       const weekAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
       const inWeek = (recent || []).filter((r: any) => new Date(r.created_at).getTime() > weekAgo).length;
 
-      setCtx({ hour: new Date().getHours(), hoursToNextSession, daysSinceLastCheckIn, moodTrend, groups });
+      setCtx({ hour: new Date().getHours(), hoursToNextSession, daysSinceLastCheckIn, moodTrend, groups, experienceKeys });
       setWeekStreak(inWeek);
       setCtxLoaded(true);
     })();

@@ -728,6 +728,7 @@ export type Database = {
           created_at: string | null
           day_of_week: number | null
           description: string | null
+          experience_key: string | null
           id: string
           max_size: number | null
           meeting_link: string | null
@@ -744,6 +745,7 @@ export type Database = {
           created_at?: string | null
           day_of_week?: number | null
           description?: string | null
+          experience_key?: string | null
           id?: string
           max_size?: number | null
           meeting_link?: string | null
@@ -760,6 +762,7 @@ export type Database = {
           created_at?: string | null
           day_of_week?: number | null
           description?: string | null
+          experience_key?: string | null
           id?: string
           max_size?: number | null
           meeting_link?: string | null
@@ -1181,6 +1184,39 @@ export type Database = {
           last_seen_at?: string
           user_agent?: string | null
           user_id?: string
+        }
+        Relationships: []
+      }
+      life_experience_categories: {
+        Row: {
+          created_at: string
+          description: string | null
+          experience_key: string
+          experience_label: string
+          group_key: string
+          group_label: string
+          id: string
+          sort_order: number
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          experience_key: string
+          experience_label: string
+          group_key: string
+          group_label: string
+          id?: string
+          sort_order?: number
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          experience_key?: string
+          experience_label?: string
+          group_key?: string
+          group_label?: string
+          id?: string
+          sort_order?: number
         }
         Relationships: []
       }
@@ -3526,6 +3562,7 @@ export type Database = {
       }
       tracks: {
         Row: {
+          category_tags: string[]
           created_at: string | null
           description: string | null
           icon: string | null
@@ -3534,6 +3571,7 @@ export type Database = {
           track_outcome_statement: string | null
         }
         Insert: {
+          category_tags?: string[]
           created_at?: string | null
           description?: string | null
           icon?: string | null
@@ -3542,6 +3580,7 @@ export type Database = {
           track_outcome_statement?: string | null
         }
         Update: {
+          category_tags?: string[]
           created_at?: string | null
           description?: string | null
           icon?: string | null
