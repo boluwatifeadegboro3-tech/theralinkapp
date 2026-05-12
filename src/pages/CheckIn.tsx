@@ -13,7 +13,7 @@ import { PAGE_META } from '@/config/pageMeta';
 import { CRISIS_KEYWORDS } from '@/lib/riskDetection';
 import { resolveHeavinessPrompt, HELPED_PROMPT, OPEN_PROMPT, type AdaptivePromptContext } from '@/lib/checkin/adaptivePrompts';
 import type { LifeExperienceGroup, UserLifeExperience } from '@/lib/lifeExperiences';
-import { calculateStreak } from '@/lib/streakUtils';
+
 
 const MOOD_WORDS = ['Heavy', 'Low', 'Tender', 'Mixed', 'Okay', 'Steady', 'Light'];
 const MAX_FREE = 2000;
