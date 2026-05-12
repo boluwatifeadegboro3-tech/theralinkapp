@@ -151,5 +151,6 @@ export function SecuritySettings() {
         </div>
       </CardContent>
     </Card>
+    </div>
   );
 }
