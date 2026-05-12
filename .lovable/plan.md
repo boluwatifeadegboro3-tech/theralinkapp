@@ -1,82 +1,70 @@
-## 1. Find a Therapist — show all verified therapists
+## Goal
+Turn each of the 22 companions into its own dedicated guided track that appears in the Tracks section, so users can run them as a multi-step lesson with progress tracking instead of only as a read.
 
-**Problem:** `therapist_profiles_public` view filters `WHERE therapist_available = true`, hiding verified therapists who have toggled themselves off.
+## Companions to convert (22)
+1. A soft landing for an overstimulated day
+2. When you're burnt out and can't tell anyone
+3. Feeling flat is information, not failure
+4. Anger you don't know what to do with
+5. When a friendship fades quietly
+6. It's allowed to still hurt (breakup)
+7. A partner you're not sure about
+8. Old family patterns, present body
+9. When you're the one holding it all together (carer)
+10. Grief comes in waves, not stages
+11. A loss the world doesn't always see (pregnancy loss)
+12. After the appointment (diagnosis)
+13. Who am I now? (identity shift)
+14. When nothing feels like it matters (meaning)
+15. A pause between meetings (work burnout)
+16. When money is tight and the body feels it
+17. When old things start coming up again (trauma resurfacing)
+18. A pause for a new parent
+19. A hard parenting day doesn't mean a bad parent
+20. A big decision you can't un-make
+21. Settling into a new place
 
-**DB migration** — recreate the view to include any verified therapist (with a bio) regardless of availability:
+(plus the 22nd companion currently in `companions.ts`)
 
-```sql
-DROP VIEW IF EXISTS public.therapist_profiles_public;
+## What changes
 
-CREATE VIEW public.therapist_profiles_public
-WITH (security_barrier = true, security_invoker = on) AS
-SELECT
-  p.id, p.nickname, p.therapist_bio, p.therapist_specialties,
-  p.therapist_available, p.therapist_verified,
-  p.therapist_hourly_rate, p.therapist_avatar_url, p.therapist_currency
-FROM public.profiles p
-WHERE p.therapist_verified = true
-  AND p.therapist_bio IS NOT NULL
-  AND length(trim(p.therapist_bio)) > 0;
+### 1. Database — insert 22 new tracks + their modules
+- For each companion in `src/data/companions.ts`, insert one row into `public.tracks`:
+  - `name`: companion title
+  - `description`: companion description
+  - `icon`: a sensible Lucide name based on the parent track_slug (`heart`, `brain`, `users`, etc.)
+  - `category_tags`: companion's existing `category_tags`
+  - `track_outcome_statement`: the third (closing) section's body
+- For each companion section, insert a row into `public.modules`:
+  - `title`: section heading (or "Step N" if missing)
+  - `content_text`: section body
+  - `exercise_text`: a short reflection prompt derived from the section
+  - `order_index`: 1..n
+  - `status`: `'published'`
+  - `time_anchor`: `'anytime'`
+  - `supports_silent_mode`: true
 
-REVOKE ALL ON public.therapist_profiles_public FROM PUBLIC, anon;
-GRANT SELECT ON public.therapist_profiles_public TO authenticated;
-```
+These new tracks will surface automatically in `/tracks` (because `Tracks.tsx` already queries every published track + module) and remain side-by-side with the original 13 thematic tracks.
 
-**Frontend:**
-- `useTherapistMarketplace.ts`: stop sorting only by `therapist_verified` (everyone is now verified); sort by `therapist_available DESC`, then average rating, then rate. Keep the existing batched reviews query.
-- `TherapistCard.tsx`: when `therapist_verified` is true, drop the "(Pending)" fallback. Replace the availability `Badge` with two states: green "Available" / muted "Not taking new clients". Disable the "Book session" CTA on the detail page when unavailable but keep "View profile" / "Message" usable.
-- `TherapistMarketplace.tsx`: add a single "Available now" filter chip (default off) so users can narrow if they want.
+### 2. Wire companion → track
+- Add a `track_id` field on each companion in `src/data/companions.ts` (alongside its existing `track_slug` parent).
+- In `src/pages/CompanionLesson.tsx` and the `Companions` cards, add an "Open as guided track" CTA that deep-links to `/tracks?track={track_id}`.
 
-## 2. "What you're carrying" — comprehensive expansion
-
-Edit `src/lib/lifeExperiences.ts` only. Keep the 8 existing groups + add 2 new ones, expanding to ~70 items total. New items are plain English, not clinical.
-
-Additions per existing group (representative — final list in code):
-- daily_life_and_self: + "Constant low-level anxiety", "Perfectionism that exhausts me", "Overthinking everything", "Low motivation"
-- relationships: + "Loneliness even around people", "Trust issues", "A relationship I can't leave", "Friendship I'm scared to lose"
-- loss_and_change: + "An estrangement I haven't grieved", "A pet I lost", "A version of life I didn't get"
-- identity_and_meaning: + "Cultural or racial identity", "Returning to (or leaving) faith", "Feeling I don't belong anywhere"
-- work_and_money: + "Studying and the pressure of it", "Debt I can't see past", "Starting over later than I planned"
-- trauma_and_past: + "Sexual trauma", "Domestic abuse — past or present", "Bullying that still echoes", "Medical trauma"
-- parenthood: + "Trying to conceive", "Co-parenting after separation", "Estranged from a child"
-- big_life_moments: + "Getting married", "Becoming a carer", "Retirement"
-
-New groups:
-- **health_and_body** — "A long-term health condition", "Chronic pain or fatigue", "Disordered eating", "Hormonal shifts (peri/menopause, PMDD)", "Recovery after surgery or illness"
-- **mind_and_focus** — "Suspecting I'm neurodivergent (ADHD/autism)", "Recently diagnosed neurodivergent", "Intrusive thoughts", "Panic attacks", "OCD-like loops", "Substance use I'm worried about", "Gambling or compulsive behaviour"
-
-`ITEM_TO_GROUP` rebuilds automatically (it's derived). Onboarding `LifeExperienceStep` and `LifeExperiencesSheet` read from this list — both will pick up new items with no further changes. No DB migration (column is `jsonb`).
-
-## 3. Settings → Security — surface account issues with one-click fixes
-
-Replace the static "Password" row in `SecuritySettings.tsx` with a small **Security health** checklist that runs locally on mount and renders one row per check, each with a "Fix" button that opens the relevant flow inline.
-
-**Checks (client-side, no new tables):**
-| Check | Signal | Severity | Fix action |
-|---|---|---|---|
-| Two-step verification off | `supabase.auth.mfa.listFactors()` → no verified TOTP | warn | "Turn on 2FA" → opens existing `TwoStepVerificationCard` enroll dialog |
-| Weak password | Open new password dialog: zxcvbn-lite scoring (length ≥12, mixed case, number, symbol) on change | info | "Change password" → opens existing change-password dialog |
-| Email unverified | `user.email_confirmed_at == null` | warn | "Resend verification" → `supabase.auth.resend({ type: 'signup', email })` |
-| Stale session / old sign-in | `last_sign_in_at` > 30 days | info | "Re-authenticate" → sign out, redirect to `/auth?redirect=/settings` |
-| Recovery email missing (placeholder for future) | hidden if not set up | — | — |
-
-**UI:**
-- New `SecurityHealthCard` component above the existing password row.
-- Each row: icon (green check / amber warn), title, one-line explanation, "Fix" button on the right.
-- "All clear" empty state when nothing fails.
-- Reuses existing `TwoStepVerificationCard` and password dialog (lifted into the parent so the "Fix" button can open them).
-
-**Refactor:**
-- Move the password change `Dialog` and the 2FA enroll dialog state into `SecuritySettings` (or extract a tiny `useSecurityChecks` hook) so the health card can trigger them via callbacks.
-- No DB changes, no edge functions, no new dependencies.
+### 3. Tracks list grouping (light touch)
+- In `src/pages/Tracks.tsx`, group results into two visual sections:
+  - **Core programs** — the original 13 thematic tracks
+  - **Companion tracks** — the 22 new short tracks (filtered by a stable id list from `TRACK_META` vs the companion track ids).
+- No change to track-detail or module-view behavior.
 
 ## Out of scope
-- No changes to onboarding flow (only the data list grows).
-- No new admin/Trust-page security UI.
-- No password-strength meter inside the public Auth page (only Settings).
-- No translation keys added for the new experiences in this pass — English copy only; i18n parity test will need follow-up.
+- No changes to the companion read view itself (still works as today).
+- No new translations in this pass (track names stay in English; matches current track naming).
+- No changes to recommendations, achievements, or progress logic — they pick up the new tracks for free.
 
-## Acceptance
-1. Marketplace shows every verified therapist with a bio. Unavailable ones display a "Not taking new clients" badge and their booking CTA is disabled.
-2. Onboarding and the "What you're carrying" sheet show the expanded list, grouped under 10 categories. Existing saved selections still load.
-3. Settings → Security shows a health checklist; each warning has a working "Fix" button that opens the right inline flow. When everything passes, an "All clear" state is shown.
+## Heads-up / conflict with existing rule
+Existing memory says guided tracks should have **7–10 lessons**. Companion-derived tracks will have only **3–4 modules** each (the companion's sections). Per your instruction ("one dedicated track per companion") I'm proceeding with 3–4 modules. If you'd rather I expand each companion to a full 7-module curriculum, say the word and I'll generate the extra lessons instead.
+
+## Technical notes
+- Inserts use the data tool (no schema changes needed).
+- New track ids are generated via `gen_random_uuid()` and captured into the companion file in the same pass.
+- All new modules are inserted with `status = 'published'` so they show immediately.
