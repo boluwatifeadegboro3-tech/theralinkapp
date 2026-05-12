@@ -1,11 +1,25 @@
 import { useMemo } from 'react';
 import { startOfWeek, addDays, format, isSameDay } from 'date-fns';
 
-interface CheckInLite { created_at: string }
+interface CheckInLite { created_at: string; mood_int?: number | null }
 
 interface HeroGreetingProps {
   nickname: string | null;
   checkIns: CheckInLite[];
+}
+
+function adaptiveSubline(checkIns: CheckInLite[]): string | null {
+  if (!checkIns?.length) return "We'll meet you wherever today is.";
+  const sorted = [...checkIns].sort((a, b) => +new Date(b.created_at) - +new Date(a.created_at));
+  const latest = sorted[0];
+  const ageHrs = (Date.now() - +new Date(latest.created_at)) / 3_600_000;
+  if (ageHrs > 36) return "It's been a few days. No pressure — just glad you're here.";
+  const m = latest.mood_int;
+  if (m == null) return null;
+  if (m <= 3) return "Today sounds heavy. Go gently with yourself.";
+  if (m <= 5) return "A wobblier day. We'll keep things small.";
+  if (m <= 7) return "A steady kind of day.";
+  return "A lighter day — worth noticing.";
 }
 
 function greetingFor(): string {
