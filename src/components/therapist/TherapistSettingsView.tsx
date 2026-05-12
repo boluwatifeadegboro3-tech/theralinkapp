@@ -99,6 +99,22 @@ export function TherapistSettingsView() {
         </div>
       </div>
 
+      {/* Between-session messaging */}
+      <div className="rounded-2xl border border-border bg-card p-5 space-y-4">
+        <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
+          <MessageCircle className="h-4 w-4 text-primary" /> Between-session messaging
+        </h3>
+        <div className="flex items-center justify-between gap-4">
+          <div>
+            <Label className="text-sm">Allow clients to message me between sessions</Label>
+            <p className="text-xs text-muted-foreground">
+              Default off. When off, clients see a notice that you only communicate inside sessions. When on, messages appear when you open TheraLink — no real-time notifications. Crisis-language alerts always break through.
+            </p>
+          </div>
+          <Switch checked={allowMessaging} onCheckedChange={handleToggleMessaging} />
+        </div>
+      </div>
+
       {/* Profile */}
       <div className="rounded-2xl border border-border bg-card p-5 space-y-4">
         <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
