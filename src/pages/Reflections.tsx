@@ -247,6 +247,34 @@ export default function Reflections() {
                     <span className="text-xs text-muted-foreground ml-auto">
                       {format(new Date(entry.created_at), 'h:mm a')}
                     </span>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      className="h-7 px-2 gap-1"
+                      onClick={() => toggleSharing(entry)}
+                      aria-label={
+                        entry.is_shared_with_therapist
+                          ? 'Make private'
+                          : 'Share with therapist'
+                      }
+                      title={
+                        entry.is_shared_with_therapist
+                          ? 'Shared with therapist — tap to make private'
+                          : 'Private — tap to share with therapist'
+                      }
+                    >
+                      {entry.is_shared_with_therapist ? (
+                        <>
+                          <Unlock className="h-3.5 w-3.5 text-primary" />
+                          <span className="text-xs text-primary">Shared</span>
+                        </>
+                      ) : (
+                        <>
+                          <Lock className="h-3.5 w-3.5 text-muted-foreground" />
+                          <span className="text-xs text-muted-foreground">Private</span>
+                        </>
+                      )}
+                    </Button>
                   </div>
                   <p className="text-sm text-foreground/90 whitespace-pre-wrap leading-relaxed">
                     {entry.reflection_text}
