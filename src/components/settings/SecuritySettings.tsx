@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Lock, Eye, EyeOff } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -9,6 +9,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { useTranslation } from 'react-i18next';
 import { TwoStepVerificationCard } from './TwoStepVerificationCard';
+import { SecurityHealthCard } from './SecurityHealthCard';
 
 export function SecuritySettings() {
   const { t } = useTranslation('settings');
@@ -18,6 +19,13 @@ export function SecuritySettings() {
   const [showPassword, setShowPassword] = useState(false);
   const [updating, setUpdating] = useState(false);
   const { toast } = useToast();
+
+  useEffect(() => {
+    const open = () => setDialogOpen(true);
+    window.addEventListener('security:open-password', open);
+    return () => window.removeEventListener('security:open-password', open);
+  }, []);
+
 
   const handleChangePassword = async () => {
     if (newPassword.length < 6) {
