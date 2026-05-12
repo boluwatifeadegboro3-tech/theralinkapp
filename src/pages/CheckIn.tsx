@@ -140,7 +140,7 @@ export default function CheckIn() {
       const weekAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
       const inWeek = (recent || []).filter((r: any) => new Date(r.created_at).getTime() > weekAgo).length;
 
-      setCtx({ hour: new Date().getHours(), hoursToNextSession, daysSinceLastCheckIn, moodTrend, groups });
+      setCtx({ hour: new Date().getHours(), hoursToNextSession, daysSinceLastCheckIn, moodTrend, groups, experienceKeys });
       setWeekStreak(inWeek);
       setCtxLoaded(true);
     })();
