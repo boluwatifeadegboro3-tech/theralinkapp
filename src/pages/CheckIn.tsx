@@ -764,9 +764,50 @@ function TagsStep({
   onChange: (tags: string[]) => void;
   onNext: () => void;
 }) {
+  const STORAGE_KEY = 'checkin_custom_feeling_tags';
+  const MAX_CUSTOM = 5;
+  const MAX_LEN = 24;
+
+  const [customTags, setCustomTags] = useState<string[]>(() => {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? (JSON.parse(raw) as string[]).slice(0, MAX_CUSTOM) : [];
+    } catch { return []; }
+  });
+  const [adding, setAdding] = useState(false);
+  const [draft, setDraft] = useState('');
+
+  const builtInIds = new Set(FEELING_OPTIONS.map(o => o.id));
+
+  const persist = (next: string[]) => {
+    setCustomTags(next);
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(next)); } catch {}
+  };
+
   const toggle = (id: string) => {
     onChange(selected.includes(id) ? selected.filter((t) => t !== id) : [...selected, id]);
   };
+
+  const handleAdd = () => {
+    const cleaned = draft.replace(/[^\p{L}\p{N}\s'-]/gu, '').trim().slice(0, MAX_LEN);
+    if (!cleaned) return;
+    const id = `custom:${cleaned.toLowerCase()}`;
+    if (builtInIds.has(cleaned.toLowerCase())) return;
+    if (customTags.includes(id)) return;
+    if (customTags.length >= MAX_CUSTOM) return;
+    const next = [...customTags, id];
+    persist(next);
+    onChange([...selected, id]);
+    setDraft('');
+    setAdding(false);
+  };
+
+  const removeCustom = (id: string) => {
+    persist(customTags.filter(c => c !== id));
+    onChange(selected.filter(s => s !== id));
+  };
+
+  const labelFor = (id: string) => id.startsWith('custom:') ? id.slice(7).replace(/\b\w/g, c => c.toUpperCase()) : id;
 
   return (
     <div className="space-y-4">
@@ -791,7 +832,67 @@ function TagsStep({
             </motion.button>
           );
         })}
+        {customTags.map((id) => {
+          const isSelected = selected.includes(id);
+          return (
+            <span
+              key={id}
+              className={`inline-flex items-center gap-1.5 pl-3 pr-1.5 py-1 rounded-full text-sm font-medium border transition-colors ${
+                isSelected
+                  ? 'bg-primary text-primary-foreground border-primary'
+                  : 'bg-card text-muted-foreground border-border'
+              }`}
+            >
+              <button
+                type="button"
+                onClick={() => toggle(id)}
+                className="inline-flex items-center gap-1.5"
+              >
+                <Sparkles className="h-3.5 w-3.5" />
+                {labelFor(id)}
+              </button>
+              <button
+                type="button"
+                aria-label={`Remove ${labelFor(id)}`}
+                onClick={(e) => { e.stopPropagation(); removeCustom(id); }}
+                className={`ml-0.5 h-5 w-5 inline-flex items-center justify-center rounded-full hover:bg-background/20 ${isSelected ? 'text-primary-foreground/80' : 'text-muted-foreground'}`}
+              >
+                <span className="text-xs leading-none">×</span>
+              </button>
+            </span>
+          );
+        })}
       </div>
+
+      {adding ? (
+        <div className="flex items-center gap-2">
+          <input
+            autoFocus
+            value={draft}
+            onChange={(e) => setDraft(e.target.value.slice(0, MAX_LEN))}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') { e.preventDefault(); handleAdd(); }
+              if (e.key === 'Escape') { setAdding(false); setDraft(''); }
+            }}
+            placeholder="Name your own feeling…"
+            className="flex-1 px-3 py-2 rounded-full text-sm border border-border bg-card text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30"
+            maxLength={MAX_LEN}
+          />
+          <Button type="button" size="sm" variant="outline" onClick={handleAdd} disabled={!draft.trim()}>Add</Button>
+          <Button type="button" size="sm" variant="ghost" onClick={() => { setAdding(false); setDraft(''); }}>Cancel</Button>
+        </div>
+      ) : (
+        customTags.length < MAX_CUSTOM && (
+          <button
+            type="button"
+            onClick={() => setAdding(true)}
+            className="text-sm text-muted-foreground hover:text-foreground inline-flex items-center gap-1"
+          >
+            <span className="text-base leading-none">+</span> Add your own
+          </button>
+        )
+      )}
+
       <Button
         variant={selected.length > 0 ? 'hero' : 'outline'}
         className="w-full mt-2"

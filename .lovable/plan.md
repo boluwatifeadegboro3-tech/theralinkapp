@@ -1,97 +1,51 @@
-## Goal
-Ship the four deferred items from the previous sprint:
-1. Per-entry sharing toggle (client-controlled visibility to therapist)
-2. Automatic data retention purge (cron)
-3. New-device login alerts (email)
-4. Rate-limiting on auth-adjacent edge functions
 
----
+## 1. How TheraLink protects client & therapist security and confidentiality
 
-## 1. Per-entry sharing toggle
+This is a chat answer, not a code change. The full, public-facing version of this is already on `/trust`. The short version I'll give in the reply:
 
-**DB migration**
-- Add `is_shared_with_therapist boolean not null default false` to `journal_entries`, `reflections`, `check_ins`.
-- Backfill: all existing rows stay `false` (private by default — clients opt in).
-- Amend therapist-side SELECT RLS policies to require `is_shared_with_therapist = true` in addition to the existing connection check.
+- **Encryption** — TLS 1.3 in transit (HSTS preloaded), AES-256 at rest, encrypted backups.
+- **Row-Level Security on every user table** — therapists physically cannot query another therapist's clients, even if app code had a bug. Roles live in a separate table to block privilege-escalation patterns.
+- **Per-entry sharing** — reflections, journals and check-ins are private by default. Clients opt in per entry; there is no all-or-nothing toggle.
+- **Account security** — no anonymous signups, leaked-password check (HIBP), optional TOTP two-step verification, new-device sign-in email alerts, sign-out-of-all-devices control.
+- **Edge functions** — explicit JWT validation, CORS lockdown, rate limiting on sensitive endpoints (account deletion, unsubscribe, referrals, test reminders).
+- **AI** — Lovable AI Gateway (Gemini). Mental-health content is **never** used to train models.
+- **Audit logging** — sensitive therapist actions (viewing a client's check-ins, opening a pre-session digest) are logged.
+- **Data residency** — UK/EU primary; SCCs for any sub-processor outside the UK.
+- **Retention** — accounts inactive 24 months are soft-deleted; 30-day grace then hard-delete. Cascading deletion across 27+ tables on user request.
+- **Storage** — therapist credentials in private buckets with verification-chain RLS.
+- **Incident response** — documented policy at `/security/incident-response`; ICO notified within 72h where required.
+- **What we never do** — sell data, train AI on user content, share with ad/analytics profilers.
 
-**UI**
-- Lock/unlock icon on each entry card in Journal, Reflections, Check-ins lists.
-- Toggle calls a tiny update on the row's `is_shared_with_therapist`.
-- One-time banner on first visit: "Your past entries are private by default. Tap the lock to share specific entries with your therapist."
-- `/profile/privacy` section explaining the model.
+I'll link `/trust`, `/privacy-policy`, `/dpa`, `/dpia`, `/security/incident-response` in the reply.
 
-**Therapist side**
-- No code change needed beyond RLS — therapist hooks will naturally only return shared rows.
-- Add an empty-state line: "Client hasn't shared entries yet."
+## 2. Weekly reflection — never show again
 
-## 2. Automatic data retention purge
+File: `src/components/tracks/WeeklyIntegrationPrompt.tsx` and `src/pages/Tracks.tsx`.
 
-**New edge function** `enforce-retention` (cron daily 03:00 UTC):
-- Find profiles with `last_active_at < now() - interval '24 months'` and not already soft-deleted → set `soft_deleted_at = now()`, send a final "Your account will be deleted in 30 days unless you sign in" email via Resend.
-- Find profiles with `soft_deleted_at < now() - interval '30 days'` → call existing `cleanup_user_data` RPC + delete auth user.
-- All actions logged to a new `retention_log` table for audit.
+Currently the prompt re-appears each week unless the user fills it in. We'll add a permanent dismissal:
 
-**DB**
-- Add `soft_deleted_at timestamptz` to `profiles`.
-- New `retention_log` table (user_id, action, occurred_at).
-- Schedule via `pg_cron` + `pg_net` (insert tool, not migration).
+- In `WeeklyIntegrationPrompt`, change the `X` close button to write `localStorage.setItem('weekly_reflection_dismissed', '1')` before calling `onDismiss`.
+- In `Tracks.tsx` `checkWeeklyIntegration()`, short-circuit early if that key is set, so `setShowWeeklyPrompt(true)` never fires again.
 
-**Privacy Policy** — update retention paragraph: "24 months inactive → soft delete with 30 day grace → permanent deletion."
+Pure frontend, no migration. (We can later expose a "Reset" toggle in Settings if needed — out of scope for now.)
 
-## 3. New-device login email
+## 3. Customisable feelings on the check-in tags step
 
-**DB**
-- New `known_devices` table: `user_id, device_hash, user_agent, ip_prefix, first_seen_at, last_seen_at`. RLS: owner-only.
-- `device_hash` = sha256 of `user_agent + first two octets of IP`.
+File: `src/pages/CheckIn.tsx` — `TagsStep` component (lines 760-805) and `FEELING_OPTIONS` (line 65).
 
-**Edge function** `send-new-device-alert`:
-- Called on each successful sign-in from client (`AuthedShell` mount or auth state change).
-- Receives user_agent, IP comes from request headers.
-- If hash not in `known_devices` for that user → insert it + send Resend email: "New sign-in to your TheraLink account from <browser, approximate location>. If this wasn't you, change your password."
-- Throttle: only one alert per device_hash ever.
+Add an inline "+ Add your own" affordance under the chip grid:
 
-**Client wiring**
-- In `src/lib/auth.tsx`, on `SIGNED_IN` event, fire-and-forget call to the function. Never block sign-in on the result.
+- A small ghost button labeled `+ Add your own` that reveals an `<Input>` + `Add` button.
+- On submit: trim, lowercase-id, cap length at 24 chars, cap total custom tags at 5, dedupe against built-in IDs and existing customs.
+- Custom tag is appended to the `selected` array (which is already a `string[]` and saved to `check_ins.feeling_tags` — no schema change needed).
+- Render custom tags as additional chips alongside the built-ins, using a generic `Sparkles` icon (or no icon) to distinguish them. Tapping toggles them off; long-press / small × on the chip removes it from the local custom list.
+- Persist the user's custom tag library in `localStorage` (`checkin_custom_feeling_tags`) so it pre-populates next time. (No DB change; we can migrate to a `profiles.custom_feeling_tags` column later if the user wants it cross-device.)
 
-## 4. Rate limiting on auth-adjacent edge functions
+### Technical notes
+- Input sanitization rule already in project memory (reflection ≤200, nickname ≤50) — custom tag will follow same pattern: trim, strip non-printable, cap at 24 chars.
+- No backend/RLS changes. No new edge functions. No new migrations.
 
-Per project rule: backend rate-limiting primitives are not in place. Implement an ad-hoc limiter only on these high-risk endpoints, since the user explicitly approved.
-
-**DB**
-- `rate_limit` table: `key text, window_start timestamptz, count int, primary key (key, window_start)`.
-- Cleanup: rows older than 1 hour purged in the same `enforce-retention` cron.
-
-**Shared helper** `supabase/functions/_shared/rate-limit.ts`:
-- `checkRateLimit(key, max, windowSeconds)` → throws 429 with `Retry-After`.
-- Key = `${functionName}:${ipPrefix}`.
-
-**Apply to:**
-- `handle-email-unsubscribe` — 10/min per IP
-- `self-delete-account` — 5/min per IP
-- `send-test-reminder` — 5/min per IP
-- `track-referral` — 10/min per IP
-- Any function that does a public lookup by invite code (5/min per IP)
-
-Disclose limits + ad-hoc nature on `/trust`.
-
----
-
-## Trust page updates
-Add three short lines:
-- "Per-entry sharing — past journal, reflection, and check-in entries are private by default; clients opt in per-entry."
-- "Inactive data retention — accounts inactive for 24 months are soft-deleted with a 30-day grace period before permanent deletion."
-- "New-device sign-in alerts — every new device that signs in to your account triggers an email."
-
-## Order of execution
-1. Per-entry sharing (migration → RLS → UI toggle → banner)
-2. Retention purge (migration → edge function → cron)
-3. New-device alerts (migration → edge function → auth.tsx hook)
-4. Rate-limit helper + apply to the 4 functions
-5. Trust page additions
-
-## Out of scope
-- Reworking already-shared assessments/notes (those follow their own existing share rules).
-- True E2E encryption (still deliberately not implemented — would break therapist + AI).
-- ICO number, pen test, DPO appointment (human actions, already flagged).
-
-Total: ~4 focused PRs.
+## Files touched
+- `src/components/tracks/WeeklyIntegrationPrompt.tsx` — persist dismissal
+- `src/pages/Tracks.tsx` — respect dismissal flag in `checkWeeklyIntegration`
+- `src/pages/CheckIn.tsx` — extend `TagsStep` with custom-tag input + localStorage persistence

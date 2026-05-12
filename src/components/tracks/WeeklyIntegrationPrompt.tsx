@@ -29,7 +29,15 @@ export function WeeklyIntegrationPrompt({ onSubmit, onDismiss }: WeeklyIntegrati
             <Calendar className="h-5 w-5 text-primary" />
             <CardTitle className="text-base font-medium">Weekly reflection</CardTitle>
           </div>
-          <Button variant="ghost" size="icon" className="h-8 w-8" onClick={onDismiss}>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="h-8 w-8"
+            onClick={() => {
+              try { localStorage.setItem('weekly_reflection_dismissed', '1'); } catch {}
+              onDismiss();
+            }}
+          >
             <X className="h-4 w-4" />
           </Button>
         </div>
