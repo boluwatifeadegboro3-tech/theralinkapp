@@ -1,44 +1,49 @@
-# Plan
+## 1. Stop the "Weekly reflection" prompt from appearing
 
-## Part 1 — Plain-English answer about AI handling (for therapists)
+In `src/pages/Tracks.tsx`:
+- Remove the `checkWeeklyIntegration()` call from the mount effect (and delete the function and the related state `showWeeklyPrompt` / `handleWeeklyIntegration`).
+- Remove the `if (showWeeklyPrompt && viewState === 'tracks-list')` early-return block that renders `<WeeklyIntegrationPrompt />`.
+- Drop the now-unused `WeeklyIntegrationPrompt` import.
 
-I'll surface this as a short, copy-pasteable explanation. Based on what's actually wired up in the codebase today:
+This keeps the underlying `weekly_integration` table and the standalone `WeeklyReflection` tool untouched — only the auto-popup on `/tracks` is removed. No localStorage flag is needed because the trigger is gone.
 
-**What the AI does**
-- **Pre-session digest (therapist-facing):** 22–26h before each scheduled session, an automated job (`generate-pre-session-digest`) sends the client's last 14 days of check-ins (mood, stress, sleep, energy, feeling tags, free-text reflections), recurring themes, life-experience tags, and any safeguarding flags to Gemini 2.5 Flash via the **Lovable AI Gateway**. It returns a 4–7 sentence narrative shown to the therapist.
-- **Other AI touches:** post-check-in reflections, regulation recommendations, focus insights, a draft session-note helper, and the in-app "Thera" companion all go through the same gateway when triggered.
-- **Risk screening is NOT done by the AI.** Crisis language detection is a deterministic local keyword scan (`src/lib/riskDetection.ts`) — runs in the browser, never leaves the device. It flags phrases like "want to die", "kill myself", etc. and creates a safeguarding alert for the therapist. The model is not used to judge risk.
+## 2. Classify each companion under a guided track
 
-**Where data goes**
-- Client text is sent to Google's Gemini models **through the Lovable AI Gateway** (a server-side proxy). It does not go to OpenAI or any other provider unless explicitly chosen.
-- Per Lovable AI Gateway + Google's Vertex/Gemini API terms: prompts and responses are **not used to train models** and are not retained beyond what's needed to serve the request (Google's standard enterprise API stance — distinct from consumer Gemini).
-- TheraLink itself stores the original check-in/reflection in our database (encrypted at rest, RLS-restricted) and stores the AI-generated digest in `pre_session_digests` for the therapist.
-- **Direct messages** between client and therapist are *not* sent to the AI. They're stored, screened locally for crisis keywords, and shown to the therapist.
-- **Journal entries / private reflections** are only sent to AI when the user triggers an AI feature on them (e.g. asks Thera, requests a reflection). Otherwise they sit in the database, visible only to the user (and therapist if explicitly shared).
+The 13 existing guided tracks (from the `tracks` table) are:
+Anxiety Basics · Burnout & Mental Fatigue · Emotional Control in Conflict · Emotional Regulation · Focus, Discipline & Mental Clarity · Life Transitions & Uncertainty · Loneliness & Social Confidence · Low Mood & Depression · Overcoming Addiction · Overthinking & Rumination · Relationship Stress · Self-Worth & Confidence · Trauma & Grounding.
 
-I'll add this as a `/ai-transparency` page (or a section on `/trust`) so you can link therapists to it.
+### Data change — `src/data/companions.ts`
+- Add `track_slug: string` (one value, the best-fit track) to the `Companion` interface and the `c()` factory.
+- Add a small `TRACK_META` map of `slug → { id, name }` (the 13 ids above) so we can link to the Tracks page without another DB call.
+- Assign each of the ~22 companions to one track. Mapping:
+  - `co-stress-soft-landing` → burnout
+  - `co-burnout-permission` → burnout
+  - `co-numb` → depression
+  - `co-anger-where` → emotional-regulation
+  - `co-friendship-fade` → loneliness
+  - `co-breakup-not-okay` → relationships
+  - `co-partner-uncertain` → relationships
+  - `co-family-conflict` → conflict
+  - `co-caring` → burnout
+  - `co-grief-waves` → life-transitions
+  - `co-pregnancy-loss` → life-transitions
+  - `co-diagnosis` → life-transitions
+  - `co-who-am-i-now` → self-worth
+  - `co-meaning` → depression
+  - `co-work-burnout` → burnout
+  - `co-money-tight` → anxiety
+  - `co-old-stuff-coming-up` → trauma
+  - `co-new-parent` → life-transitions
+  - `co-parenting-hard-day` → relationships
+  - `co-big-decision` → overthinking
+  - `co-moving` → life-transitions
+  - (anger one already covered)
 
-## Part 2 — Companions become read-only guided tracks
-
-- In `src/data/companions.ts`: convert every entry to `kind: 'read'` with proper `body` content (longer-form, multi-section "lesson" style — ~5–8 short sections per companion, similar in shape to a guided track lesson).
-- In `src/pages/Companions.tsx`:
-  - Remove the kind filter pills (audio/video/read) — everything is read now.
-  - Remove the audio/video icons; use a single book/lesson icon.
-  - Replace the modal with a full-screen reader route `/companions/:id` styled like a guided-track lesson: progress through sections with "Next" buttons, a small progress bar, and a "Mark as complete" action at the end.
-  - Persist completions to a lightweight table (reuse `user_tool_entries` with a `companion_id` tag, or add a tiny `companion_completions` table — I'll use `user_tool_entries` to avoid a migration).
-- Tag-based "For you" filtering by life experiences stays.
-
-## Part 3 — Remove the floating "I'm Spiraling" button
-
-- In `src/components/AppShellAdornments.tsx`: remove the `EmergencyRegulationButton variant="floating"` render (and its lazy import / suppressed-routes list).
-- Keep the **inline** "I'm Spiraling" entry on the Dashboard (`Dashboard.tsx` line 159) and the Get Help / Emergency routes — users still have a clear path, just no persistent floating button.
-- Remove the related memory entry `mem://ui/floating-emergency-button-behavior`.
-
-## Files touched
-- New: `src/pages/AITransparency.tsx`, `src/pages/CompanionLesson.tsx`
-- Edited: `src/data/companions.ts` (rewrite content as long-form reads), `src/pages/Companions.tsx`, `src/components/AppShellAdornments.tsx`, `src/App.tsx` (routes)
-- Memory: update companion + remove floating-button memory
+### UI surfacing
+- `src/pages/Companions.tsx`: on each card, replace the existing `n sections · duration` line with `Part of: {trackName}` as a small muted label so users see which guided track the companion belongs to.
+- `src/pages/CompanionLesson.tsx`: at the bottom of the final section (next to "Mark as complete"), add a secondary link "Continue in the {trackName} track →" that navigates to `/tracks?track={trackId}`. No new routes; uses the existing Tracks page deep-link.
 
 ## Out of scope
-- No changes to risk detection, messaging, digest generation, or RLS.
-- No changes to therapist-side UI in this pass.
+- No DB migrations, no changes to the `weekly_integration` table.
+- No changes to risk detection, AI digests, or therapist views.
+- Companion content stays read-only as already implemented.

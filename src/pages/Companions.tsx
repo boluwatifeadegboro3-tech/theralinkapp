@@ -6,7 +6,7 @@ import { Badge } from '@/components/ui/badge';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
-import { COMPANIONS, type Companion } from '@/data/companions';
+import { COMPANIONS, TRACK_META, type Companion } from '@/data/companions';
 import { LIFE_EXPERIENCE_GROUPS } from '@/lib/lifeExperiences';
 
 export default function Companions() {
@@ -60,8 +60,11 @@ export default function Companions() {
               <span className="text-[10px] uppercase tracking-wider text-muted-foreground/80">
                 {c.sections.length} sections · {c.durationLabel}
               </span>
+              <Badge variant="secondary" className="text-[10px] px-2 py-0 h-5">
+                Part of: {TRACK_META[c.track_slug].name}
+              </Badge>
               {matchedTag && labelByKey[matchedTag] && (
-                <Badge variant="secondary" className="text-[10px] px-2 py-0 h-5">
+                <Badge variant="outline" className="text-[10px] px-2 py-0 h-5">
                   {labelByKey[matchedTag]}
                 </Badge>
               )}
