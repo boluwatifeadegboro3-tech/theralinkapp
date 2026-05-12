@@ -6,7 +6,7 @@ import { Badge } from '@/components/ui/badge';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
-import { COMPANIONS, type Companion } from '@/data/companions';
+import { COMPANIONS, TRACK_META, type Companion } from '@/data/companions';
 import { LIFE_EXPERIENCE_GROUPS } from '@/lib/lifeExperiences';
 
 export default function Companions() {
