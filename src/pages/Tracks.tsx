@@ -135,33 +135,6 @@ export default function Tracks() {
     }
   };
 
-  const checkWeeklyIntegration = async () => {
-    if (!user) return;
-    try {
-      if (localStorage.getItem('weekly_reflection_dismissed') === '1') return;
-    } catch {}
-    
-    const weekStart = getWeekStart();
-    const { data } = await supabase
-      .from('weekly_integration')
-      .select('id')
-      .eq('user_id', user.id)
-      .eq('week_of', weekStart)
-      .limit(1);
-    
-    if (!data || data.length === 0) {
-      const { data: completionsData } = await supabase
-        .from('module_completions')
-        .select('id')
-        .eq('user_id', user.id)
-        .limit(1);
-      
-      if (completionsData && completionsData.length > 0) {
-        setShowWeeklyPrompt(true);
-      }
-    }
-  };
-
   const fetchTrackProgress = async (trackId: string) => {
     if (!user) return;
 
@@ -404,25 +377,6 @@ export default function Tracks() {
     setViewState('module-view');
   };
 
-  const handleWeeklyIntegration = async (
-    source: 'track_action' | 'peer_circle' | 'outside_app',
-    note?: string
-  ) => {
-    if (!user) return;
-
-    const weekStart = getWeekStart();
-    await supabase
-      .from('weekly_integration')
-      .insert({
-        user_id: user.id,
-        source,
-        note,
-        week_of: weekStart,
-      });
-
-    setShowWeeklyPrompt(false);
-  };
-
   const handleTrackCompletionAction = (action: 'repeat' | 'next' | 'circle') => {
     if (action === 'repeat') {
       setViewState('track-detail');
@@ -464,20 +418,6 @@ export default function Tracks() {
     const completedCount = trackModules.filter(m => isModuleCompleted(m.id)).length;
     return { completedModules: completedCount, totalModules: trackModules.length };
   };
-
-  // Weekly Integration Prompt
-  if (showWeeklyPrompt && viewState === 'tracks-list') {
-    return (
-      <div className="min-h-screen bg-background flex items-center justify-center p-4">
-        <div className="max-w-md w-full">
-          <WeeklyIntegrationPrompt
-            onSubmit={handleWeeklyIntegration}
-            onDismiss={() => setShowWeeklyPrompt(false)}
-          />
-        </div>
-      </div>
-    );
-  }
 
   // Track Completion Screen
   if (viewState === 'track-completion' && selectedTrack) {
