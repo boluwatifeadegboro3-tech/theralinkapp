@@ -1,14 +1,17 @@
-import { useState, useRef, useEffect, useMemo } from 'react';
-import { Send, Loader2 } from 'lucide-react';
+import { useState, useRef, useEffect } from 'react';
+import { Send, Loader2, AlertTriangle, ShieldAlert, Phone, MessageSquare } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { ChatBubble } from './ChatBubble';
-import { useTherapistClientChat, ChatMessage } from '@/hooks/useTherapistClientChat';
+import { useTherapistClientChat } from '@/hooks/useTherapistClientChat';
 import { useAuth } from '@/lib/auth';
 import { Skeleton } from '@/components/ui/skeleton';
-import { useTranslation } from 'react-i18next';
 import { isSameDay, isToday, isYesterday, format, differenceInDays } from 'date-fns';
+import {
+  Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter,
+} from '@/components/ui/dialog';
+import { Link } from 'react-router-dom';
 
 function formatDateSeparator(date: Date): string {
   if (isToday(date)) return 'Today';
@@ -20,35 +23,43 @@ function formatDateSeparator(date: Date): string {
 interface ChatWindowProps {
   therapistClientId: string;
   otherPartyName?: string;
+  /**
+   * Pass `true` when the local user is the client and `false` when they are
+   * the therapist. Defaults to client view (the safer one).
+   */
+  viewerRole?: 'client' | 'therapist';
 }
 
-export function ChatWindow({ therapistClientId, otherPartyName }: ChatWindowProps) {
-  const { t } = useTranslation('support');
+export function ChatWindow({ therapistClientId, otherPartyName, viewerRole = 'client' }: ChatWindowProps) {
   const { user } = useAuth();
-  const { messages, loading, sending, sendMessage, markAsRead } =
+  const { messages, loading, sending, sendMessage, markAsRead, status } =
     useTherapistClientChat({ therapistClientId });
   const [newMessage, setNewMessage] = useState('');
+  const [showCrisisModal, setShowCrisisModal] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
-  // Auto-scroll to bottom on new messages
+  const isClient = viewerRole === 'client';
+  const messagingBlocked = isClient && !status.allowed;
+
   useEffect(() => {
     if (scrollRef.current) {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
     }
   }, [messages]);
 
-  // Mark messages as read when window is focused
   useEffect(() => {
     markAsRead();
   }, [messages, markAsRead]);
 
   const handleSend = async () => {
     if (!newMessage.trim() || sending) return;
-
     const messageToSend = newMessage;
     setNewMessage('');
-    await sendMessage(messageToSend);
+    const result = await sendMessage(messageToSend);
+    if (result.ok && result.riskFlagged) {
+      setShowCrisisModal(true);
+    }
     inputRef.current?.focus();
   };
 
@@ -72,12 +83,11 @@ export function ChatWindow({ therapistClientId, otherPartyName }: ChatWindowProp
 
   return (
     <div className="flex flex-col h-full">
-      {/* Messages area */}
       <ScrollArea ref={scrollRef} className="flex-1 p-4">
         <div className="space-y-3">
           {messages.length === 0 ? (
             <div className="flex items-center justify-center h-32 text-muted-foreground text-sm">
-              No messages yet. Start the conversation!
+              No messages yet.
             </div>
           ) : (
             messages.map((message, idx) => {
@@ -91,6 +101,13 @@ export function ChatWindow({ therapistClientId, otherPartyName }: ChatWindowProp
                     <div className="flex justify-center my-3">
                       <span className="text-xs text-muted-foreground bg-muted/60 rounded-full px-3 py-1">
                         {formatDateSeparator(currentDate)}
+                      </span>
+                    </div>
+                  )}
+                  {message.risk_flagged && (
+                    <div className="flex justify-center mb-1">
+                      <span className="inline-flex items-center gap-1 text-[11px] font-medium text-destructive bg-destructive/10 border border-destructive/30 rounded-full px-2 py-0.5">
+                        <ShieldAlert className="h-3 w-3" /> Safeguarding flag
                       </span>
                     </div>
                   )}
@@ -110,32 +127,102 @@ export function ChatWindow({ therapistClientId, otherPartyName }: ChatWindowProp
         </div>
       </ScrollArea>
 
-      {/* Input area */}
-      <div className="border-t p-4">
-        <div className="flex gap-2 items-end">
-          <Textarea
-            ref={inputRef}
-            value={newMessage}
-            onChange={(e) => setNewMessage(e.target.value)}
-            onKeyDown={handleKeyDown}
-            placeholder="Type a message..."
-            className="min-h-[44px] max-h-[120px] resize-none"
-            rows={1}
-          />
-          <Button
-            onClick={handleSend}
-            disabled={!newMessage.trim() || sending}
-            size="icon"
-            className="shrink-0"
-          >
-            {sending ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
-            ) : (
-              <Send className="h-4 w-4" />
-            )}
-          </Button>
+      {/* Client-side crisis warning — persistent, not dismissible */}
+      {isClient && !messagingBlocked && (
+        <div className="border-t border-destructive/30 bg-destructive/5 px-4 py-2.5 text-[12px] leading-snug text-destructive">
+          <div className="flex gap-2">
+            <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
+            <p>
+              TheraLink isn’t for urgent support. If you’re in crisis, contact{' '}
+              <a className="underline font-medium" href="tel:116123">Samaritans 116 123</a>,{' '}
+              <a className="underline font-medium" href="sms:85258&body=SHOUT">Shout (text 85258)</a>, or{' '}
+              <a className="underline font-medium" href="tel:999">999</a>. Your therapist may not see your message until your next session.
+            </p>
+          </div>
         </div>
+      )}
+
+      {/* Input area — disabled when messaging is off */}
+      <div className="border-t p-4">
+        {messagingBlocked ? (
+          <div className="rounded-lg border border-border bg-muted/40 p-4 text-sm text-muted-foreground">
+            <p className="font-medium text-foreground mb-1">
+              {otherPartyName || 'Your therapist'} communicates inside sessions only.
+            </p>
+            <p>
+              For urgent support, see{' '}
+              <Link to="/get-help" className="underline text-primary">
+                Get help
+              </Link>{' '}
+              or contact <a className="underline" href="tel:116123">Samaritans 116 123</a>.
+            </p>
+          </div>
+        ) : (
+          <>
+            <div className="flex gap-2 items-end">
+              <Textarea
+                ref={inputRef}
+                value={newMessage}
+                onChange={(e) => setNewMessage(e.target.value)}
+                onKeyDown={handleKeyDown}
+                placeholder="Type a message..."
+                className="min-h-[44px] max-h-[120px] resize-none"
+                rows={1}
+              />
+              <Button
+                onClick={handleSend}
+                disabled={!newMessage.trim() || sending}
+                size="icon"
+                className="shrink-0"
+              >
+                {sending ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  <Send className="h-4 w-4" />
+                )}
+              </Button>
+            </div>
+            {isClient && (
+              <p className="mt-2 text-[11px] text-muted-foreground">
+                Your therapist will see this when they next open TheraLink, typically before your next session.
+              </p>
+            )}
+          </>
+        )}
       </div>
+
+      <Dialog open={showCrisisModal} onOpenChange={setShowCrisisModal}>
+        <DialogContent className="max-w-sm">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2 text-destructive">
+              <ShieldAlert className="h-5 w-5" /> If you’re in crisis
+            </DialogTitle>
+            <DialogDescription>
+              Your message has been sent, but your therapist may not see it for a while. If you need help now, please reach a crisis service:
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-2">
+            <a href="tel:116123" className="flex items-center gap-3 rounded-md border border-border p-3 hover:bg-muted">
+              <Phone className="h-4 w-4 text-primary" />
+              <div className="text-sm"><strong>Samaritans</strong> · 116 123 · 24/7</div>
+            </a>
+            <a href="sms:85258&body=SHOUT" className="flex items-center gap-3 rounded-md border border-border p-3 hover:bg-muted">
+              <MessageSquare className="h-4 w-4 text-primary" />
+              <div className="text-sm"><strong>Shout</strong> · Text 85258 · 24/7</div>
+            </a>
+            <a href="tel:999" className="flex items-center gap-3 rounded-md border border-destructive/30 bg-destructive/5 p-3 hover:bg-destructive/10">
+              <Phone className="h-4 w-4 text-destructive" />
+              <div className="text-sm"><strong>999</strong> · Immediate emergency</div>
+            </a>
+          </div>
+          <DialogFooter>
+            <Button asChild variant="outline">
+              <Link to="/get-help">More support options</Link>
+            </Button>
+            <Button onClick={() => setShowCrisisModal(false)}>Close</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
