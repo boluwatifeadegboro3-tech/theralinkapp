@@ -1,0 +1,138 @@
+import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
+
+const corsHeaders = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+};
+
+const INACTIVITY_MONTHS = 24;
+const GRACE_DAYS = 30;
+
+serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
+
+  try {
+    // Only callable with the service-role key (cron) or a CRON_SECRET header.
+    const cronSecret = Deno.env.get("CRON_SECRET");
+    const provided = req.headers.get("x-cron-secret");
+    const authHeader = req.headers.get("Authorization") || "";
+    const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+
+    const isCron = cronSecret && provided === cronSecret;
+    const isService = authHeader === `Bearer ${serviceKey}`;
+    if (!isCron && !isService) {
+      return new Response(JSON.stringify({ error: "Forbidden" }), { status: 403, headers: corsHeaders });
+    }
+
+    const url = Deno.env.get("SUPABASE_URL")!;
+    const admin = createClient(url, serviceKey, { auth: { persistSession: false } });
+
+    const now = new Date();
+    const inactiveCutoff = new Date(now);
+    inactiveCutoff.setMonth(inactiveCutoff.getMonth() - INACTIVITY_MONTHS);
+    const purgeCutoff = new Date(now);
+    purgeCutoff.setDate(purgeCutoff.getDate() - GRACE_DAYS);
+
+    let soft = 0;
+    let purged = 0;
+    const errors: string[] = [];
+
+    // 1. Soft-delete profiles inactive for INACTIVITY_MONTHS
+    const { data: toSoftDelete } = await admin
+      .from("profiles")
+      .select("id, email, nickname, last_active_at")
+      .is("soft_deleted_at", null)
+      .not("last_active_at", "is", null)
+      .lt("last_active_at", inactiveCutoff.toISOString())
+      .limit(500);
+
+    if (toSoftDelete) {
+      for (const p of toSoftDelete) {
+        const { error } = await admin
+          .from("profiles")
+          .update({ soft_deleted_at: now.toISOString() })
+          .eq("id", p.id);
+        if (error) {
+          errors.push(`soft-delete ${p.id}: ${error.message}`);
+          continue;
+        }
+        await admin.from("retention_log").insert({
+          user_id: p.id,
+          action: "soft_delete",
+          details: { last_active_at: p.last_active_at },
+        });
+        soft += 1;
+
+        // Final warning email
+        const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
+        if (RESEND_API_KEY && p.email) {
+          try {
+            await fetch("https://api.resend.com/emails", {
+              method: "POST",
+              headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" },
+              body: JSON.stringify({
+                from: "TheraLink <info@theralinkapp.me>",
+                to: [p.email],
+                subject: "Your TheraLink account will be deleted in 30 days",
+                html: `<p>Hi${p.nickname ? " " + p.nickname : ""},</p>
+                <p>Your TheraLink account has been inactive for over ${INACTIVITY_MONTHS} months. To protect your privacy, we will permanently delete it in 30 days.</p>
+                <p>If you'd like to keep it, simply sign in at <a href="https://theralinkapp.me">theralinkapp.me</a> within the next 30 days.</p>
+                <p style="color:#888;font-size:13px;">Questions: info@theralinkapp.me</p>`,
+              }),
+            });
+          } catch (e) {
+            console.warn("retention email failed", e);
+          }
+        }
+      }
+    }
+
+    // 2. Hard-delete profiles past grace period
+    const { data: toPurge } = await admin
+      .from("profiles")
+      .select("id")
+      .not("soft_deleted_at", "is", null)
+      .lt("soft_deleted_at", purgeCutoff.toISOString())
+      .limit(200);
+
+    if (toPurge) {
+      for (const p of toPurge) {
+        const { error: rpcErr } = await admin.rpc("cleanup_user_data", { p_user_id: p.id });
+        if (rpcErr) {
+          // Try other common signatures gracefully
+          const { error: rpc2 } = await admin.rpc("cleanup_user_data", { user_id: p.id });
+          if (rpc2) {
+            errors.push(`cleanup ${p.id}: ${rpcErr.message}`);
+            continue;
+          }
+        }
+        const { error: delErr } = await admin.auth.admin.deleteUser(p.id);
+        if (delErr) {
+          errors.push(`auth delete ${p.id}: ${delErr.message}`);
+          continue;
+        }
+        await admin.from("retention_log").insert({
+          user_id: p.id,
+          action: "hard_purge",
+        });
+        purged += 1;
+      }
+    }
+
+    // 3. Cleanup rate_limit rows older than 1 hour
+    const oneHourAgo = new Date(now.getTime() - 60 * 60 * 1000).toISOString();
+    await admin.from("rate_limit").delete().lt("window_start", oneHourAgo);
+
+    return new Response(
+      JSON.stringify({ ok: true, soft_deleted: soft, purged, errors }),
+      { headers: { ...corsHeaders, "Content-Type": "application/json" } },
+    );
+  } catch (err) {
+    console.error("enforce-retention error:", err);
+    return new Response(JSON.stringify({ error: "Internal error" }), {
+      status: 500,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
+  }
+});
