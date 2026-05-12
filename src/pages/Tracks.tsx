@@ -11,7 +11,7 @@ import {
   ModuleFeedback,
   GuidedPracticeTimer,
   TrackCompletionScreen,
-  WeeklyIntegrationPrompt,
+  
   MilestoneModal,
   TracksHeader,
   TrackListView,
@@ -46,7 +46,7 @@ export default function Tracks() {
   const [hasRiskFlag, setHasRiskFlag] = useState(false);
   const [trackProgress, setTrackProgress] = useState<TrackProgress | null>(null);
   const [helpfulActions, setHelpfulActions] = useState<string[]>([]);
-  const [showWeeklyPrompt, setShowWeeklyPrompt] = useState(false);
+  
   const [bookmarkedModules, setBookmarkedModules] = useState<Set<string>>(new Set());
   const [milestoneToShow, setMilestoneToShow] = useState<25 | 50 | 75 | 100 | null>(null);
   
@@ -70,7 +70,6 @@ export default function Tracks() {
   useEffect(() => {
     if (user) {
       fetchData();
-      checkWeeklyIntegration();
     }
   }, [user]);
 
