@@ -1780,6 +1780,7 @@ export type Database = {
         Row: {
           additional_context: string | null
           age_range: string | null
+          allow_client_messaging: boolean
           assessment_reminder_enabled: boolean | null
           baseline_assessment_completed: boolean | null
           between_session_challenges: string[] | null
@@ -1834,6 +1835,7 @@ export type Database = {
         Insert: {
           additional_context?: string | null
           age_range?: string | null
+          allow_client_messaging?: boolean
           assessment_reminder_enabled?: boolean | null
           baseline_assessment_completed?: boolean | null
           between_session_challenges?: string[] | null
@@ -1888,6 +1890,7 @@ export type Database = {
         Update: {
           additional_context?: string | null
           age_range?: string | null
+          allow_client_messaging?: boolean
           assessment_reminder_enabled?: boolean | null
           baseline_assessment_completed?: boolean | null
           between_session_challenges?: string[] | null
@@ -2868,6 +2871,8 @@ export type Database = {
           id: string
           is_demo: boolean
           read_at: string | null
+          risk_flagged: boolean
+          risk_terms: string[]
           sender_id: string
           therapist_client_id: string
           unread_email_sent_at: string | null
@@ -2878,6 +2883,8 @@ export type Database = {
           id?: string
           is_demo?: boolean
           read_at?: string | null
+          risk_flagged?: boolean
+          risk_terms?: string[]
           sender_id: string
           therapist_client_id: string
           unread_email_sent_at?: string | null
@@ -2888,6 +2895,8 @@ export type Database = {
           id?: string
           is_demo?: boolean
           read_at?: string | null
+          risk_flagged?: boolean
+          risk_terms?: string[]
           sender_id?: string
           therapist_client_id?: string
           unread_email_sent_at?: string | null
@@ -2958,6 +2967,7 @@ export type Database = {
           id: string
           invited_at: string | null
           is_demo: boolean
+          messaging_disabled: boolean
           settings: Json | null
           status: string
           therapist_user_id: string
@@ -2970,6 +2980,7 @@ export type Database = {
           id?: string
           invited_at?: string | null
           is_demo?: boolean
+          messaging_disabled?: boolean
           settings?: Json | null
           status?: string
           therapist_user_id: string
@@ -2982,6 +2993,7 @@ export type Database = {
           id?: string
           invited_at?: string | null
           is_demo?: boolean
+          messaging_disabled?: boolean
           settings?: Json | null
           status?: string
           therapist_user_id?: string
@@ -4161,6 +4173,10 @@ export type Database = {
         Args: { target_user_id: string }
         Returns: undefined
       }
+      client_messaging_status: {
+        Args: { p_therapist_client_id: string }
+        Returns: Json
+      }
       convert_external_to_internal: {
         Args: { p_external_client_id: string; p_user_id: string }
         Returns: undefined
@@ -4176,6 +4192,10 @@ export type Database = {
       enqueue_email: {
         Args: { payload: Json; queue_name: string }
         Returns: number
+      }
+      flag_client_message_risk: {
+        Args: { p_message_id: string; p_terms: string[] }
+        Returns: undefined
       }
       founder_dashboard_data: { Args: never; Returns: Json }
       generate_video_room_name: { Args: never; Returns: string }

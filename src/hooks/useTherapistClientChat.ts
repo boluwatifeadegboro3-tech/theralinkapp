@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
+import { scanForCrisisLanguage } from '@/lib/riskDetection';
 
 export interface ChatMessage {
   id: string;
@@ -10,6 +11,26 @@ export interface ChatMessage {
   content: string;
   read_at: string | null;
   created_at: string;
+  risk_flagged?: boolean;
+  risk_terms?: string[] | null;
+}
+
+export interface MessagingStatus {
+  allowed: boolean;
+  reason:
+    | 'ok'
+    | 'therapist_disabled_global'
+    | 'therapist_disabled_for_client'
+    | 'inactive'
+    | 'not_connected'
+    | 'unauthenticated'
+    | 'unknown';
+}
+
+export interface SendResult {
+  ok: boolean;
+  riskFlagged?: boolean;
+  reason?: MessagingStatus['reason'] | 'send_failed';
 }
 
 interface UseTherapistClientChatProps {
@@ -22,8 +43,31 @@ export function useTherapistClientChat({ therapistClientId }: UseTherapistClient
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [loading, setLoading] = useState(true);
   const [sending, setSending] = useState(false);
+  const [status, setStatus] = useState<MessagingStatus>({ allowed: true, reason: 'ok' });
 
-  // Fetch initial messages
+  // Resolve messaging permission (clients only; therapists are always allowed to send)
+  useEffect(() => {
+    let cancelled = false;
+    if (!therapistClientId || !user) return;
+    (async () => {
+      const { data, error } = await supabase.rpc('client_messaging_status', {
+        p_therapist_client_id: therapistClientId,
+      });
+      if (cancelled) return;
+      if (error || !data) {
+        // Don't block therapists — only clients are gated. If RPC fails we leave it open
+        // and the RLS policy remains the source of truth.
+        setStatus({ allowed: true, reason: 'unknown' });
+        return;
+      }
+      const d = data as { allowed?: boolean; reason?: MessagingStatus['reason'] };
+      setStatus({ allowed: !!d.allowed, reason: d.reason ?? 'unknown' });
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [therapistClientId, user]);
+
   const fetchMessages = useCallback(async () => {
     if (!therapistClientId) return;
 
@@ -35,7 +79,7 @@ export function useTherapistClientChat({ therapistClientId }: UseTherapistClient
         .order('created_at', { ascending: true });
 
       if (error) throw error;
-      setMessages(data || []);
+      setMessages((data as ChatMessage[]) || []);
     } catch (err) {
       console.error('Error fetching messages:', err);
       toast({
@@ -48,7 +92,7 @@ export function useTherapistClientChat({ therapistClientId }: UseTherapistClient
     }
   }, [therapistClientId, toast]);
 
-  // Subscribe to realtime updates
+  // Realtime subscription
   useEffect(() => {
     if (!therapistClientId) return;
 
@@ -67,7 +111,6 @@ export function useTherapistClientChat({ therapistClientId }: UseTherapistClient
         (payload) => {
           const newMessage = payload.new as ChatMessage;
           setMessages((prev) => {
-            // Avoid duplicates
             if (prev.some((m) => m.id === newMessage.id)) return prev;
             return [...prev, newMessage];
           });
@@ -95,61 +138,68 @@ export function useTherapistClientChat({ therapistClientId }: UseTherapistClient
     };
   }, [therapistClientId, fetchMessages]);
 
-  // Send a message and trigger push notification to the other party
+  // Send a message. Runs crisis-language detection before persisting.
+  // - No push notification is fired for regular messages: the therapist sees
+  //   them when they next open TheraLink (matches the boundaries model).
+  // - If risk language is detected, the message is inserted, then flagged
+  //   via `flag_client_message_risk` which raises a safeguarding risk_flag
+  //   that breaks through Quiet Mode on the therapist's dashboard.
   const sendMessage = useCallback(
-    async (content: string) => {
-      if (!user || !therapistClientId || !content.trim()) return;
+    async (content: string): Promise<SendResult> => {
+      if (!user || !therapistClientId || !content.trim()) {
+        return { ok: false, reason: 'send_failed' };
+      }
+
+      const trimmed = content.trim();
+      const risk = scanForCrisisLanguage(trimmed);
 
       setSending(true);
       try {
-        const { error } = await supabase
+        const { data: inserted, error } = await supabase
           .from('therapist_client_messages')
           .insert({
             therapist_client_id: therapistClientId,
             sender_id: user.id,
-            content: content.trim(),
-          });
+            content: trimmed,
+          })
+          .select('id')
+          .single();
 
-        if (error) throw error;
-
-        // Send push notification to the other party (fire-and-forget)
-        try {
-          // Look up the therapist_clients record to find the recipient
-          const { data: tc } = await supabase
-            .from('therapist_clients')
-            .select('therapist_user_id, client_user_id')
-            .eq('id', therapistClientId)
-            .single();
-
-          if (tc) {
-            const recipientId = tc.therapist_user_id === user.id
-              ? tc.client_user_id
-              : tc.therapist_user_id;
-
-            const { data: sessionData } = await supabase.auth.getSession();
-            const token = sessionData?.session?.access_token;
-
-            if (token && recipientId) {
-              supabase.functions.invoke('send-therapist-reply-push', {
-                body: {
-                  user_id: recipientId,
-                  title: '💬 New Message',
-                  body: 'You have a new message. Tap to read.',
-                  url: '/dashboard',
-                },
-              }).catch(() => { /* ignore push errors */ });
-            }
+        if (error) {
+          // Most likely RLS rejection because the therapist has messaging off.
+          const message = (error.message || '').toLowerCase();
+          if (message.includes('row-level') || error.code === '42501') {
+            toast({
+              title: 'Messaging is off',
+              description: 'Your therapist communicates inside sessions only.',
+              variant: 'destructive',
+            });
+            return { ok: false, reason: 'therapist_disabled_global' };
           }
-        } catch {
-          // Push notification is best-effort, don't fail the message send
+          throw error;
         }
-      } catch (err) {
+
+        if (risk.flagged && inserted?.id) {
+          // Best-effort safeguarding flag; do not fail the message if this errors.
+          await supabase
+            .rpc('flag_client_message_risk', {
+              p_message_id: inserted.id,
+              p_terms: risk.terms,
+            })
+            .then(({ error: e }) => {
+              if (e) console.warn('flag_client_message_risk failed:', e.message);
+            });
+        }
+
+        return { ok: true, riskFlagged: risk.flagged };
+      } catch (err: any) {
         console.error('Error sending message:', err);
         toast({
           title: 'Error',
           description: 'Failed to send message',
           variant: 'destructive',
         });
+        return { ok: false, reason: 'send_failed' };
       } finally {
         setSending(false);
       }
@@ -157,7 +207,6 @@ export function useTherapistClientChat({ therapistClientId }: UseTherapistClient
     [user, therapistClientId, toast]
   );
 
-  // Mark messages as read
   const markAsRead = useCallback(async () => {
     if (!user || !therapistClientId) return;
 
@@ -182,7 +231,6 @@ export function useTherapistClientChat({ therapistClientId }: UseTherapistClient
     }
   }, [user, therapistClientId, messages]);
 
-  // Get unread count
   const unreadCount = user
     ? messages.filter((m) => m.sender_id !== user.id && !m.read_at).length
     : 0;
@@ -194,6 +242,7 @@ export function useTherapistClientChat({ therapistClientId }: UseTherapistClient
     sendMessage,
     markAsRead,
     unreadCount,
+    status,
     refetch: fetchMessages,
   };
 }

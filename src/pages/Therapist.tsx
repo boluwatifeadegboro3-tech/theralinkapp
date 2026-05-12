@@ -614,7 +614,7 @@ export default function Therapist() {
       />
 
       {chatClient && (
-        <ChatDrawer open={chatOpen} onOpenChange={setChatOpen} therapistClientId={chatClient.therapistClientId} otherPartyName={chatClient.name} />
+        <ChatDrawer open={chatOpen} onOpenChange={setChatOpen} therapistClientId={chatClient.therapistClientId} otherPartyName={chatClient.name} viewerRole="therapist" />
       )}
 
       {videoClient && (

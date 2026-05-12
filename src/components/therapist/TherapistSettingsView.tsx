@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Settings, User, Clock } from 'lucide-react';
+import { Settings, User, Clock, MessageCircle } from 'lucide-react';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
@@ -15,6 +15,7 @@ export function TherapistSettingsView() {
   const { toast } = useToast();
 
   const [available, setAvailable] = useState(true);
+  const [allowMessaging, setAllowMessaging] = useState(false);
   const [bio, setBio] = useState('');
   const [specialties, setSpecialties] = useState('');
   const [loaded, setLoaded] = useState(false);
@@ -22,15 +23,33 @@ export function TherapistSettingsView() {
 
   useEffect(() => {
     if (!user) return;
-    supabase.from('profiles').select('therapist_available, therapist_bio, therapist_specialties').eq('id', user.id).single().then(({ data }) => {
+    supabase.from('profiles').select('therapist_available, therapist_bio, therapist_specialties, allow_client_messaging').eq('id', user.id).single().then(({ data }) => {
       if (data) {
         setAvailable((data as any).therapist_available ?? true);
+        setAllowMessaging((data as any).allow_client_messaging ?? false);
         setBio((data as any).therapist_bio ?? '');
         setSpecialties(((data as any).therapist_specialties ?? []).join(', '));
       }
       setLoaded(true);
     });
   }, [user]);
+
+  const handleToggleMessaging = async (value: boolean) => {
+    setAllowMessaging(value);
+    if (!user) return;
+    const { error } = await supabase.from('profiles').update({ allow_client_messaging: value } as any).eq('id', user.id);
+    if (error) {
+      toast({ title: 'Error', description: 'Failed to update messaging setting.', variant: 'destructive' });
+      setAllowMessaging(!value);
+    } else {
+      toast({
+        title: value ? 'Between-session messaging on' : 'Between-session messaging off',
+        description: value
+          ? 'Clients can now message you between sessions. Messages appear when you open TheraLink — no real-time notifications.'
+          : 'Clients see a notice that you communicate inside sessions only.',
+      });
+    }
+  };
 
   const handleToggleAvailability = async (value: boolean) => {
     setAvailable(value);
@@ -77,6 +96,22 @@ export function TherapistSettingsView() {
             <p className="text-xs text-muted-foreground">When off, you won't appear in the therapist directory.</p>
           </div>
           <Switch checked={available} onCheckedChange={handleToggleAvailability} />
+        </div>
+      </div>
+
+      {/* Between-session messaging */}
+      <div className="rounded-2xl border border-border bg-card p-5 space-y-4">
+        <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
+          <MessageCircle className="h-4 w-4 text-primary" /> Between-session messaging
+        </h3>
+        <div className="flex items-center justify-between gap-4">
+          <div>
+            <Label className="text-sm">Allow clients to message me between sessions</Label>
+            <p className="text-xs text-muted-foreground">
+              Default off. When off, clients see a notice that you only communicate inside sessions. When on, messages appear when you open TheraLink — no real-time notifications. Crisis-language alerts always break through.
+            </p>
+          </div>
+          <Switch checked={allowMessaging} onCheckedChange={handleToggleMessaging} />
         </div>
       </div>
 
