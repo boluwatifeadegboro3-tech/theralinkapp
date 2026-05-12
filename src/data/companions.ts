@@ -261,3 +261,29 @@ export const COMPANIONS: Companion[] = [
       { heading: 'Loneliness now isn\'t forever', body: "It's part of a move. Notice it without making it mean anything about you. It tends to ease once a few faces start to repeat." },
     ]),
 ];
+
+// Each companion now has a dedicated guided track in the Tracks section.
+// This map links companion id -> track id so we can deep-link from the lesson view.
+export const COMPANION_TRACK_IDS: Record<string, string> = {
+  'co-stress-soft-landing': '9f6d8bae-0e73-4793-98cb-6a8af3e871a0',
+  'co-burnout-permission': 'b44e55ec-b3bd-429a-817d-1afa82fa78bf',
+  'co-numb': '06ca9ecf-d778-45f8-9dea-dee5211af9f2',
+  'co-anger-where': '508b4b8b-a9cc-4e31-b032-0e8e8bc389ae',
+  'co-friendship-fade': '3ee5b5e8-3ccb-4ada-80ec-af2f144f33eb',
+  'co-breakup-not-okay': 'd3b7b1d6-7284-4304-8653-91c99c487905',
+  'co-partner-uncertain': '4835b791-578f-40c5-8963-ccfba3cdf21f',
+  'co-family-conflict': '0c653609-565c-406a-b717-91eb58a71248',
+  'co-caring': '70fce877-3cb4-43d4-b7d6-7ec13b9bac3f',
+  'co-grief-waves': 'f823c0d1-2ddc-47e8-b30f-86dbb5081d66',
+  'co-pregnancy-loss': '22767c94-9b23-4ab8-a7e9-13bda8a6222a',
+  'co-diagnosis': 'd297be7d-e4ec-4251-a110-13aaea374e4f',
+  'co-who-am-i-now': 'feae43bc-e9bc-4c49-80cf-3cc627c95723',
+  'co-meaning': 'badd5083-f8c4-4589-bb62-eed8a2bbcd69',
+  'co-work-burnout': '0118dc66-00f0-4bb5-8d24-5d416cb2d172',
+  'co-money-tight': 'd56b1acc-8da3-4607-8ba0-dec31fcf29ad',
+  'co-old-stuff-coming-up': '0ee60a56-4302-4c45-9714-a1dd64120a5e',
+  'co-new-parent': '34984360-1369-4886-a104-84bf42952063',
+  'co-parenting-hard-day': '266ae7a7-2072-470c-9a19-56ef1bae1d29',
+  'co-big-decision': '5edaf5bd-00e8-4c1c-8a63-d02c75f13391',
+  'co-moving': 'b21b4289-fd10-4f86-a05d-cc61d817a6fb',
+};
