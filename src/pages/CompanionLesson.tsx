@@ -125,17 +125,28 @@ export default function CompanionLesson() {
         </div>
 
         {isLast && (
-          <div className="mt-6 pt-5 border-t border-border/40 text-center">
-            <p className="text-xs text-muted-foreground mb-2">
-              This companion is part of a guided track
+          <div className="mt-6 pt-5 border-t border-border/40 text-center space-y-2">
+            <p className="text-xs text-muted-foreground">
+              Want to run this as a guided track with progress?
             </p>
-            <button
-              onClick={() => navigate(`/tracks?trackId=${TRACK_META[companion.track_slug].id}`)}
-              className="text-sm font-medium text-primary hover:underline inline-flex items-center"
-            >
-              Continue with the {TRACK_META[companion.track_slug].name} track
-              <ArrowRight className="h-3.5 w-3.5 ml-1" />
-            </button>
+            {COMPANION_TRACK_IDS[companion.id] && (
+              <button
+                onClick={() => navigate(`/tracks?trackId=${COMPANION_TRACK_IDS[companion.id]}`)}
+                className="text-sm font-medium text-primary hover:underline inline-flex items-center"
+              >
+                Open "{companion.title}" as a guided track
+                <ArrowRight className="h-3.5 w-3.5 ml-1" />
+              </button>
+            )}
+            <div>
+              <button
+                onClick={() => navigate(`/tracks?trackId=${TRACK_META[companion.track_slug].id}`)}
+                className="text-xs text-muted-foreground hover:text-foreground inline-flex items-center"
+              >
+                Or explore the {TRACK_META[companion.track_slug].name} track
+                <ArrowRight className="h-3 w-3 ml-1" />
+              </button>
+            </div>
           </div>
         )}
       </main>
