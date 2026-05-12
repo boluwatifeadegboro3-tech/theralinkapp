@@ -511,10 +511,8 @@ export default function Auth() {
               </div>
             )}
 
-            <Button type="submit" variant="hero" className="w-full" disabled={loading || (mode === 'signup' && resendCooldown > 0)}>
-              {mode === 'signup' && resendCooldown > 0 && !loading
-                ? t('signup.cooldown', { defaultValue: 'Please wait {{seconds}}s', seconds: resendCooldown })
-                : loading
+            <Button type="submit" variant="hero" className="w-full" disabled={loading}>
+              {loading
                 ? t('loading', { ns: 'common', defaultValue: 'Please wait...' })
                 : mode === 'update-password' ? t('updatePassword.submit')
                 : mode === 'reset' ? t('reset.submit')
