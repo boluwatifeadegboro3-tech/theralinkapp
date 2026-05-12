@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Settings, User, Clock } from 'lucide-react';
+import { Settings, User, Clock, MessageCircle } from 'lucide-react';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
@@ -15,6 +15,7 @@ export function TherapistSettingsView() {
   const { toast } = useToast();
 
   const [available, setAvailable] = useState(true);
+  const [allowMessaging, setAllowMessaging] = useState(false);
   const [bio, setBio] = useState('');
   const [specialties, setSpecialties] = useState('');
   const [loaded, setLoaded] = useState(false);
