@@ -14,9 +14,11 @@ import { useToast } from '@/hooks/use-toast';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
+import { LifeExperienceStep } from '@/components/onboarding/LifeExperienceStep';
+import type { UserLifeExperience } from '@/lib/lifeExperiences';
 
 const ROLE_KEY = 'theralink_role_intent';
-const TOTAL = 6;
+const TOTAL = 7;
 
 const GOAL_OPTIONS = [
   { id: 'support_between_sessions', label: 'Support between sessions' },
