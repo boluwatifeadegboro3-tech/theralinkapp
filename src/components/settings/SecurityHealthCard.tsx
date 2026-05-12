@@ -202,18 +202,23 @@ export function SecurityHealthCard() {
               );
             })}
             {/* Always-on row */}
-            <div className="flex items-start justify-between gap-3 rounded-lg bg-muted/30 p-3">
-              <div className="flex items-start gap-3 min-w-0">
-                <changePasswordRow.icon className="h-4 w-4 mt-0.5 shrink-0 text-muted-foreground" />
-                <div className="min-w-0">
-                  <p className="text-sm font-medium text-foreground">{changePasswordRow.title}</p>
-                  <p className="text-xs text-muted-foreground">{changePasswordRow.detail}</p>
+            {(() => {
+              const Icon = changePasswordRow.icon;
+              return (
+                <div className="flex items-start justify-between gap-3 rounded-lg bg-muted/30 p-3">
+                  <div className="flex items-start gap-3 min-w-0">
+                    <Icon className="h-4 w-4 mt-0.5 shrink-0 text-muted-foreground" />
+                    <div className="min-w-0">
+                      <p className="text-sm font-medium text-foreground">{changePasswordRow.title}</p>
+                      <p className="text-xs text-muted-foreground">{changePasswordRow.detail}</p>
+                    </div>
+                  </div>
+                  <Button size="sm" variant="outline" onClick={() => changePasswordRow.onFix()} className="shrink-0">
+                    {changePasswordRow.fixLabel}
+                  </Button>
                 </div>
-              </div>
-              <Button size="sm" variant="outline" onClick={() => changePasswordRow.onFix()} className="shrink-0">
-                {changePasswordRow.fixLabel}
-              </Button>
-            </div>
+              );
+            })()}
           </>
         )}
       </CardContent>
