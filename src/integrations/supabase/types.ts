@@ -444,6 +444,7 @@ export type Database = {
           feeling_tags: string[] | null
           id: string
           is_demo: boolean
+          is_shared_with_therapist: boolean
           mood_int: number
           reflection_text: string | null
           sleep_quality_int: number | null
@@ -456,6 +457,7 @@ export type Database = {
           feeling_tags?: string[] | null
           id?: string
           is_demo?: boolean
+          is_shared_with_therapist?: boolean
           mood_int: number
           reflection_text?: string | null
           sleep_quality_int?: number | null
@@ -468,6 +470,7 @@ export type Database = {
           feeling_tags?: string[] | null
           id?: string
           is_demo?: boolean
+          is_shared_with_therapist?: boolean
           mood_int?: number
           reflection_text?: string | null
           sleep_quality_int?: number | null
@@ -1101,6 +1104,36 @@ export type Database = {
           notes?: string | null
           phone?: string | null
           therapist_user_id?: string
+        }
+        Relationships: []
+      }
+      known_devices: {
+        Row: {
+          device_hash: string
+          first_seen_at: string
+          id: string
+          ip_prefix: string | null
+          last_seen_at: string
+          user_agent: string | null
+          user_id: string
+        }
+        Insert: {
+          device_hash: string
+          first_seen_at?: string
+          id?: string
+          ip_prefix?: string | null
+          last_seen_at?: string
+          user_agent?: string | null
+          user_id: string
+        }
+        Update: {
+          device_hash?: string
+          first_seen_at?: string
+          id?: string
+          ip_prefix?: string | null
+          last_seen_at?: string
+          user_agent?: string | null
+          user_id?: string
         }
         Relationships: []
       }
@@ -1782,6 +1815,7 @@ export type Database = {
           reengagement_email_unsubscribed: boolean | null
           referral_code: string | null
           referral_source: string | null
+          soft_deleted_at: string | null
           stability_sprint_completed: boolean | null
           stability_sprint_started_at: string | null
           strikes_count: number | null
@@ -1835,6 +1869,7 @@ export type Database = {
           reengagement_email_unsubscribed?: boolean | null
           referral_code?: string | null
           referral_source?: string | null
+          soft_deleted_at?: string | null
           stability_sprint_completed?: boolean | null
           stability_sprint_started_at?: string | null
           strikes_count?: number | null
@@ -1888,6 +1923,7 @@ export type Database = {
           reengagement_email_unsubscribed?: boolean | null
           referral_code?: string | null
           referral_source?: string | null
+          soft_deleted_at?: string | null
           stability_sprint_completed?: boolean | null
           stability_sprint_started_at?: string | null
           strikes_count?: number | null
@@ -1995,6 +2031,24 @@ export type Database = {
         }
         Relationships: []
       }
+      rate_limit: {
+        Row: {
+          count: number
+          key: string
+          window_start: string
+        }
+        Insert: {
+          count?: number
+          key: string
+          window_start: string
+        }
+        Update: {
+          count?: number
+          key?: string
+          window_start?: string
+        }
+        Relationships: []
+      }
       referral_rewards: {
         Row: {
           created_at: string | null
@@ -2085,6 +2139,30 @@ export type Database = {
           phone?: string | null
           title?: string
           url?: string | null
+        }
+        Relationships: []
+      }
+      retention_log: {
+        Row: {
+          action: string
+          details: Json | null
+          id: string
+          occurred_at: string
+          user_id: string | null
+        }
+        Insert: {
+          action: string
+          details?: Json | null
+          id?: string
+          occurred_at?: string
+          user_id?: string | null
+        }
+        Update: {
+          action?: string
+          details?: Json | null
+          id?: string
+          occurred_at?: string
+          user_id?: string | null
         }
         Relationships: []
       }
@@ -4052,6 +4130,7 @@ export type Database = {
           feeling_tags: string[] | null
           id: string
           is_demo: boolean
+          is_shared_with_therapist: boolean
           mood_int: number
           reflection_text: string | null
           sleep_quality_int: number | null
