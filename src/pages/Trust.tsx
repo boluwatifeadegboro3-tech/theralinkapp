@@ -116,6 +116,16 @@ export default function Trust() {
                   password, or Google sign-in.</li>
                 <li><strong className="text-foreground">Session control:</strong> You can sign out
                   of other devices at any time from your account settings.</li>
+                <li><strong className="text-foreground">New-device sign-in alerts:</strong> Every
+                  new browser or device that signs in to your account triggers an email so you can
+                  catch unauthorised access immediately.</li>
+                <li><strong className="text-foreground">Per-entry sharing:</strong> Reflections,
+                  journal entries and check-ins are private by default. Clients explicitly opt in
+                  to share specific entries with their therapist — there is no all-or-nothing
+                  switch.</li>
+                <li><strong className="text-foreground">Inactive-account retention:</strong>
+                  Accounts that are inactive for 24 months are soft-deleted, with a 30-day grace
+                  period before permanent removal. Clients are emailed before either step.</li>
               </ul>
             </Section>
 
