@@ -64,6 +64,7 @@ export default function CheckIn() {
     daysSinceLastCheckIn: null,
     moodTrend: null,
     groups: [],
+    experienceKeys: [],
   });
   const [weekStreak, setWeekStreak] = useState(0);
   const openRef = useRef<HTMLTextAreaElement>(null);
