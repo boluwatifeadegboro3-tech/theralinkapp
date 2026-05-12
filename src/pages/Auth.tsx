@@ -73,9 +73,6 @@ export default function Auth() {
   const [errors, setErrors] = useState<{ email?: string; password?: string; confirmPassword?: string }>({});
   const [rememberMe, setRememberMe] = useState(true);
   const [referralCode, setReferralCode] = useState('');
-  const [signupSent, setSignupSent] = useState<{ email: string } | null>(null);
-  const [resendCooldown, setResendCooldown] = useState(0);
-  const [resending, setResending] = useState(false);
 
   const { signIn, signUp, user, profile, loading: authLoading } = useAuth();
   const navigate = useNavigate();
@@ -100,57 +97,7 @@ export default function Auth() {
     if (storedRef) setReferralCode(storedRef);
   }, []);
 
-  // Resend cooldown countdown
-  useEffect(() => {
-    if (resendCooldown <= 0) return;
-    const id = setInterval(() => setResendCooldown((s) => Math.max(0, s - 1)), 1000);
-    return () => clearInterval(id);
-  }, [resendCooldown]);
-
-  const parseRateLimitMessage = (msg: string): { rateLimited: boolean; waitSeconds: number } => {
-    if (!msg) return { rateLimited: false, waitSeconds: 0 };
-    const lower = msg.toLowerCase();
-    if (lower.includes('over_email_send_rate_limit') || lower.includes('email rate limit')) {
-      return { rateLimited: true, waitSeconds: 60 };
-    }
-    const m = msg.match(/after\s+(\d+)\s*seconds?/i);
-    if (m) return { rateLimited: true, waitSeconds: Math.min(120, parseInt(m[1], 10) || 30) };
-    return { rateLimited: false, waitSeconds: 0 };
-  };
-
-  const handleResendConfirmation = async () => {
-    if (!signupSent || resendCooldown > 0 || resending) return;
-    setResending(true);
-    try {
-      const { error } = await supabase.auth.resend({ type: 'signup', email: signupSent.email });
-      if (error) {
-        const { rateLimited, waitSeconds } = parseRateLimitMessage(error.message);
-        if (rateLimited) {
-          setResendCooldown(waitSeconds);
-          toast({
-            title: t('errors.rateLimited.title', { defaultValue: 'Too many requests' }),
-            description: t('errors.rateLimited.description', {
-              defaultValue:
-                'Please wait a moment, then try again. The original email may already be in your inbox or spam folder. If it never arrives, contact info@theralinkapp.me.',
-            }),
-            variant: 'destructive',
-          });
-        } else {
-          toast({ title: t('errors.generic'), description: error.message, variant: 'destructive' });
-        }
-      } else {
-        setResendCooldown(60);
-        toast({
-          title: t('signup.checkInbox.resentTitle', { defaultValue: 'Email resent' }),
-          description: t('signup.checkInbox.resentDescription', {
-            defaultValue: 'We sent another confirmation link. Check your inbox and spam folder.',
-          }),
-        });
-      }
-    } finally {
-      setResending(false);
-    }
-  };
+  // (signup guardrails removed — normal signup flow)
 
   useEffect(() => {
     if (!authLoading && user && mode !== 'update-password') {
@@ -279,26 +226,11 @@ export default function Auth() {
         track({ eventName: 'signup_started' });
         const { error, data } = await signUp(email, password);
         if (error) {
-          const { rateLimited, waitSeconds } = parseRateLimitMessage(error.message);
-          if (rateLimited) {
-            // Account likely already created on a prior attempt — show inbox state instead of error
-            setSignupSent({ email });
-            setResendCooldown(waitSeconds || 60);
-            toast({
-              title: t('errors.rateLimited.title', { defaultValue: 'Too many requests' }),
-              description: t('errors.rateLimited.description', {
-                defaultValue:
-                  'Please wait a moment, then try again. The original email may already be in your inbox or spam folder. If it never arrives, contact info@theralinkapp.me.',
-              }),
-              variant: 'destructive',
-            });
-          } else {
-            toast({
-              title: error.message.includes('already registered') ? t('errors.emailInUse') : t('errors.generic'),
-              description: error.message,
-              variant: 'destructive',
-            });
-          }
+          toast({
+            title: error.message.includes('already registered') ? t('errors.emailInUse') : t('errors.generic'),
+            description: error.message,
+            variant: 'destructive',
+          });
         } else {
           track({ eventName: 'signup_completed' });
           if (data?.user?.id) await syncQuestionnaireToProfile(data.user.id);
@@ -306,9 +238,7 @@ export default function Auth() {
           if (redirectParam && redirectParam.startsWith('/') && !redirectParam.startsWith('//')) {
             sessionStorage.setItem('theralink_post_onboarding_redirect', redirectParam);
           }
-          // Show "Check your inbox" state and start a 60s cooldown to prevent retry spam.
-          setSignupSent({ email });
-          setResendCooldown(60);
+          toast({ title: t('signup.success.title', { defaultValue: 'Account created' }), description: t('signup.success.message', { defaultValue: 'Welcome to TheraLink.' }) });
         }
       } else {
         const { error } = await signIn(email, password);
@@ -392,80 +322,6 @@ export default function Auth() {
                   <ArrowLeft className="h-4 w-4 mr-2" />
                   {t('reset.backToLogin')}
                 </Button>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  if (signupSent) {
-    return (
-      <div className="min-h-screen flex flex-col bg-background">
-        <div className="absolute top-4 right-4 z-50">
-          <LanguageSelector />
-        </div>
-        <div className="flex-1 flex items-center justify-center p-4">
-          <div className="w-full max-w-md">
-            <Link to="/" className="flex items-center justify-center gap-2 mb-8">
-              <TheralinkLogo size="lg" />
-              <span className="font-display font-light text-2xl tracking-tight text-foreground">Thera<span className="text-primary">link</span></span>
-            </Link>
-            <Card className="border-border shadow-medium animate-scale-in">
-              <CardHeader className="text-center">
-                <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
-                  <Mail className="h-8 w-8 text-primary" />
-                </div>
-                <CardTitle className="font-display font-light text-2xl">
-                  {t('signup.checkInbox.title', { defaultValue: 'Check your inbox' })}
-                </CardTitle>
-                <CardDescription className="mt-2">
-                  {t('signup.checkInbox.description', {
-                    defaultValue: "We sent a confirmation link to {{email}}. Click it to activate your account. It can take a minute to arrive — also check your spam or promotions folder.",
-                    email: signupSent.email,
-                  })}
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-3">
-                <Button
-                  variant="outline"
-                  className="w-full"
-                  onClick={handleResendConfirmation}
-                  disabled={resendCooldown > 0 || resending}
-                >
-                  {resending
-                    ? t('signup.checkInbox.resending', { defaultValue: 'Resending…' })
-                    : resendCooldown > 0
-                    ? t('signup.checkInbox.cooldown', { defaultValue: 'Resend available in {{seconds}}s', seconds: resendCooldown })
-                    : t('signup.checkInbox.resend', { defaultValue: 'Resend confirmation email' })}
-                </Button>
-                <Button
-                  variant="ghost"
-                  className="w-full"
-                  onClick={() => {
-                    setSignupSent(null);
-                    setResendCooldown(0);
-                    setMode('login');
-                  }}
-                >
-                  {t('signup.checkInbox.continueLogin', { defaultValue: 'I confirmed — continue to sign in' })}
-                </Button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSignupSent(null);
-                    setResendCooldown(0);
-                    setEmail('');
-                    setPassword('');
-                  }}
-                  className="w-full text-xs text-muted-foreground hover:text-primary transition-colors pt-1"
-                >
-                  {t('signup.checkInbox.different', { defaultValue: 'Use a different email address' })}
-                </button>
-                <p className="text-xs text-muted-foreground text-center pt-2 border-t border-border">
-                  {t('signup.checkInbox.support', { defaultValue: 'Still no email? Contact info@theralinkapp.me' })}
-                </p>
               </CardContent>
             </Card>
           </div>
@@ -655,10 +511,8 @@ export default function Auth() {
               </div>
             )}
 
-            <Button type="submit" variant="hero" className="w-full" disabled={loading || (mode === 'signup' && resendCooldown > 0)}>
-              {mode === 'signup' && resendCooldown > 0 && !loading
-                ? t('signup.cooldown', { defaultValue: 'Please wait {{seconds}}s', seconds: resendCooldown })
-                : loading
+            <Button type="submit" variant="hero" className="w-full" disabled={loading}>
+              {loading
                 ? t('loading', { ns: 'common', defaultValue: 'Please wait...' })
                 : mode === 'update-password' ? t('updatePassword.submit')
                 : mode === 'reset' ? t('reset.submit')
