@@ -19,6 +19,7 @@ interface ChatDrawerProps {
   onOpenChange: (open: boolean) => void;
   therapistClientId: string;
   otherPartyName: string;
+  viewerRole?: 'client' | 'therapist';
 }
 
 export function ChatDrawer({
@@ -26,6 +27,7 @@ export function ChatDrawer({
   onOpenChange,
   therapistClientId,
   otherPartyName,
+  viewerRole = 'client',
 }: ChatDrawerProps) {
   const isMobile = useIsMobile();
 
@@ -43,6 +45,7 @@ export function ChatDrawer({
             <ChatWindow
               therapistClientId={therapistClientId}
               otherPartyName={otherPartyName}
+              viewerRole={viewerRole}
             />
           </div>
         </DrawerContent>
@@ -63,6 +66,7 @@ export function ChatDrawer({
           <ChatWindow
             therapistClientId={therapistClientId}
             otherPartyName={otherPartyName}
+            viewerRole={viewerRole}
           />
         </div>
       </SheetContent>
