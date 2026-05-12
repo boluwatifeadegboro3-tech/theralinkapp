@@ -59,10 +59,8 @@ export function TherapistCard({ therapist, onClick }: TherapistCardProps) {
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 mb-1">
               <h3 className="font-semibold text-foreground truncate">{displayName}</h3>
-              {therapist.therapist_verified ? (
-                <Check className="w-4 h-4 text-success shrink-0" />
-              ) : (
-                <span className="text-xs text-muted-foreground">(Pending)</span>
+              {therapist.therapist_verified && (
+                <Check className="w-4 h-4 text-success shrink-0" aria-label="Verified therapist" />
               )}
             </div>
 
@@ -103,11 +101,11 @@ export function TherapistCard({ therapist, onClick }: TherapistCardProps) {
                 <span className="text-sm text-muted-foreground">Contact for pricing</span>
               )}
               
-              <Badge 
+              <Badge
                 variant={therapist.therapist_available ? 'default' : 'secondary'}
-                className={therapist.therapist_available ? 'bg-success text-success-foreground' : ''}
+                className={therapist.therapist_available ? 'bg-success text-success-foreground' : 'text-muted-foreground'}
               >
-                {therapist.therapist_available ? 'Available' : 'Unavailable'}
+                {therapist.therapist_available ? 'Available' : 'Not taking new clients'}
               </Badge>
             </div>
           </div>

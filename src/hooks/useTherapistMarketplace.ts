@@ -109,10 +109,13 @@ export function useTherapistMarketplace(options: UseTherapistMarketplaceOptions 
         });
 
         enrichedTherapists.sort((a, b) => {
-          if (a.therapist_verified !== b.therapist_verified) {
-            return b.therapist_verified ? 1 : -1;
+          if (a.therapist_available !== b.therapist_available) {
+            return a.therapist_available ? -1 : 1;
           }
-          return (b.averageRating || 0) - (a.averageRating || 0);
+          if ((b.averageRating || 0) !== (a.averageRating || 0)) {
+            return (b.averageRating || 0) - (a.averageRating || 0);
+          }
+          return (a.therapist_hourly_rate ?? Number.MAX_SAFE_INTEGER) - (b.therapist_hourly_rate ?? Number.MAX_SAFE_INTEGER);
         });
 
         setTherapists(enrichedTherapists);
