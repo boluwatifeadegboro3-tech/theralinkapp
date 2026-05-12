@@ -37,6 +37,17 @@ export function TwoStepVerificationCard() {
     loadFactors();
   }, []);
 
+  useEffect(() => {
+    const onEnroll = () => {
+      if (!factors.some((f) => f.status === 'verified')) {
+        startEnroll();
+      }
+    };
+    window.addEventListener('security:enroll-2fa', onEnroll);
+    return () => window.removeEventListener('security:enroll-2fa', onEnroll);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [factors]);
+
   const verified = factors.some((f) => f.status === 'verified');
 
   const startEnroll = async () => {
