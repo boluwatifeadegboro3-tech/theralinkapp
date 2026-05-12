@@ -73,7 +73,10 @@ export default function Auth() {
   const [errors, setErrors] = useState<{ email?: string; password?: string; confirmPassword?: string }>({});
   const [rememberMe, setRememberMe] = useState(true);
   const [referralCode, setReferralCode] = useState('');
-  
+  const [signupSent, setSignupSent] = useState<{ email: string } | null>(null);
+  const [resendCooldown, setResendCooldown] = useState(0);
+  const [resending, setResending] = useState(false);
+
   const { signIn, signUp, user, profile, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
