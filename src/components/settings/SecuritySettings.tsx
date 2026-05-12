@@ -65,6 +65,8 @@ export function SecuritySettings() {
   };
 
   return (
+    <div className="space-y-4">
+    <TwoStepVerificationCard />
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
