@@ -123,6 +123,21 @@ export default function CompanionLesson() {
             </Button>
           )}
         </div>
+
+        {isLast && (
+          <div className="mt-6 pt-5 border-t border-border/40 text-center">
+            <p className="text-xs text-muted-foreground mb-2">
+              This companion is part of a guided track
+            </p>
+            <button
+              onClick={() => navigate(`/tracks?trackId=${TRACK_META[companion.track_slug].id}`)}
+              className="text-sm font-medium text-primary hover:underline inline-flex items-center"
+            >
+              Continue with the {TRACK_META[companion.track_slug].name} track
+              <ArrowRight className="h-3.5 w-3.5 ml-1" />
+            </button>
+          </div>
+        )}
       </main>
     </div>
   );
