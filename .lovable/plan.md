@@ -1,51 +1,89 @@
 
-## 1. How TheraLink protects client & therapist security and confidentiality
+## Current behaviour (audit)
 
-This is a chat answer, not a code change. The full, public-facing version of this is already on `/trust`. The short version I'll give in the reply:
+- **Messaging table:** `therapist_client_messages`, accessed via `useTherapistClientChat` (`src/hooks/useTherapistClientChat.ts`) and rendered in `ChatWindow` / `ChatDrawer`. Clients open it from `TherapistChatWidget` (dashboard card "Therapist Connection"), therapists from their command-center inbox.
+- **Send flow:** `sendMessage()` does a direct `insert` into `therapist_client_messages` with no gating, no risk scan, and no warning UI.
+- **Notifications:** On every send the hook fires `supabase.functions.invoke('send-therapist-reply-push', …)` — this is a **real-time web push** to the recipient (therapist included). There is no Quiet Mode check on the push path; Quiet Mode (`profiles.therapist_quiet_mode`) currently only governs insights/digests UI, not message pushes.
+- **Risk detection:** Already exists for check-ins (`CRISIS_KEYWORDS` in `src/pages/CheckIn.tsx`) and AI chat (`support-chat` edge function). **Not** wired into messaging.
+- **Therapist controls:** `TherapistSettingsView` exposes availability + bio + Quiet Mode. No "allow client messaging" toggle, no per-client override.
+- **Client-side expectations:** No warning, no time-expectation copy.
 
-- **Encryption** — TLS 1.3 in transit (HSTS preloaded), AES-256 at rest, encrypted backups.
-- **Row-Level Security on every user table** — therapists physically cannot query another therapist's clients, even if app code had a bug. Roles live in a separate table to block privilege-escalation patterns.
-- **Per-entry sharing** — reflections, journals and check-ins are private by default. Clients opt in per entry; there is no all-or-nothing toggle.
-- **Account security** — no anonymous signups, leaked-password check (HIBP), optional TOTP two-step verification, new-device sign-in email alerts, sign-out-of-all-devices control.
-- **Edge functions** — explicit JWT validation, CORS lockdown, rate limiting on sensitive endpoints (account deletion, unsubscribe, referrals, test reminders).
-- **AI** — Lovable AI Gateway (Gemini). Mental-health content is **never** used to train models.
-- **Audit logging** — sensitive therapist actions (viewing a client's check-ins, opening a pre-session digest) are logged.
-- **Data residency** — UK/EU primary; SCCs for any sub-processor outside the UK.
-- **Retention** — accounts inactive 24 months are soft-deleted; 30-day grace then hard-delete. Cascading deletion across 27+ tables on user request.
-- **Storage** — therapist credentials in private buckets with verification-chain RLS.
-- **Incident response** — documented policy at `/security/incident-response`; ICO notified within 72h where required.
-- **What we never do** — sell data, train AI on user content, share with ad/analytics profilers.
+So today: any connected client can message any therapist, instantly, with a push notification, and no safety net. That's what we're fixing.
 
-I'll link `/trust`, `/privacy-policy`, `/dpa`, `/dpia`, `/security/incident-response` in the reply.
+## What we'll ship (six behaviours)
 
-## 2. Weekly reflection — never show again
+### 1. Therapist global toggle — default OFF
+- New `profiles.allow_client_messaging boolean not null default false`.
+- New section in `TherapistSettingsView` → "Between-session messaging" card with switch + helper copy: *"When off, clients see a notice that you only communicate inside sessions."*
 
-File: `src/components/tracks/WeeklyIntegrationPrompt.tsx` and `src/pages/Tracks.tsx`.
+### 2. Per-client override
+- New `therapist_clients.messaging_disabled boolean not null default false`.
+- In the therapist's client detail panel (command center), add a "Allow messaging from this client" switch. Even if the global toggle is on, flipping this off blocks this specific client.
+- Effective rule: `messaging_allowed = profiles.allow_client_messaging AND NOT therapist_clients.messaging_disabled`.
 
-Currently the prompt re-appears each week unless the user fills it in. We'll add a permanent dismissal:
+### 3. Persistent crisis warning before sending (client side)
+- In `ChatWindow` (client variant), above the input, a non-dismissible banner:
+  > *TheraLink isn't for urgent support. If you're in crisis, contact **Samaritans 116 123**, **Shout text 85258**, or **999**. Your therapist may not see your message until your next session.*
+- Styled with `bg-destructive/10 border-destructive/30`, with tel:/sms: links.
 
-- In `WeeklyIntegrationPrompt`, change the `X` close button to write `localStorage.setItem('weekly_reflection_dismissed', '1')` before calling `onDismiss`.
-- In `Tracks.tsx` `checkWeeklyIntegration()`, short-circuit early if that key is set, so `setShowWeeklyPrompt(true)` never fires again.
+### 4. Time-expectation helper
+- Directly under the textarea:
+  > *Your therapist will see this when they next open TheraLink, typically before your next session.*
 
-Pure frontend, no migration. (We can later expose a "Reset" toggle in Settings if needed — out of scope for now.)
+### 5. Risk detection on every message
+- Extract the existing `CRISIS_KEYWORDS` from `CheckIn.tsx` into `src/lib/riskDetection.ts` (single source of truth shared with check-ins).
+- On `sendMessage` in `useTherapistClientChat`:
+  - If risk language detected on the **client** sending: show an inline `GetHelpModal` (red, with Samaritans/Shout/999/ /get-help) *before* the insert, and tag the inserted row `risk_flagged=true`, `risk_terms=[…]`.
+  - On insert, a DB trigger writes a row into `safeguarding_alerts` (new table: `therapist_user_id, client_user_id, source='message', message_id, terms, created_at, acknowledged_at`).
+- On the therapist side, `safeguarding_alerts` surfaces as a red banner on the dashboard *regardless of Quiet Mode* and as an entry in their alerts list.
 
-## 3. Customisable feelings on the check-in tags step
+### 6. No real-time push for messages
+- Remove the `send-therapist-reply-push` call from `useTherapistClientChat.sendMessage`.
+- Messages become "pull on dashboard open" — therapists see them via the existing unread badge + chat list when they sign in / open the dashboard.
+- **Exception:** safeguarding alerts (risk-flagged messages) still fire a push, gated by `therapist_quiet_mode.risk_flag_override` (default true). This is the only break-through.
 
-File: `src/pages/CheckIn.tsx` — `TagsStep` component (lines 760-805) and `FEELING_OPTIONS` (line 65).
+## Gating logic (defense-in-depth)
 
-Add an inline "+ Add your own" affordance under the chip grid:
+- **UI:** Client's `ChatWindow` checks the resolved `messaging_allowed` flag (via a new RPC `client_messaging_status(therapist_client_id)` returning `{ allowed, reason }`). When disallowed, show a friendly empty state: *"Your therapist communicates inside sessions only. For urgent support, see /get-help."*
+- **DB:** RLS on `therapist_client_messages` INSERT for the **client** sender path tightened to require:
+  ```sql
+  EXISTS (
+    SELECT 1 FROM therapist_clients tc
+    JOIN profiles p ON p.id = tc.therapist_user_id
+    WHERE tc.id = therapist_client_id
+      AND tc.client_user_id = auth.uid()
+      AND tc.status = 'active'
+      AND p.allow_client_messaging = true
+      AND tc.messaging_disabled = false
+  )
+  ```
+  Therapist→client direction stays open (therapists always initiate freely).
 
-- A small ghost button labeled `+ Add your own` that reveals an `<Input>` + `Add` button.
-- On submit: trim, lowercase-id, cap length at 24 chars, cap total custom tags at 5, dedupe against built-in IDs and existing customs.
-- Custom tag is appended to the `selected` array (which is already a `string[]` and saved to `check_ins.feeling_tags` — no schema change needed).
-- Render custom tags as additional chips alongside the built-ins, using a generic `Sparkles` icon (or no icon) to distinguish them. Tapping toggles them off; long-press / small × on the chip removes it from the local custom list.
-- Persist the user's custom tag library in `localStorage` (`checkin_custom_feeling_tags`) so it pre-populates next time. (No DB change; we can migrate to a `profiles.custom_feeling_tags` column later if the user wants it cross-device.)
+## Files
 
-### Technical notes
-- Input sanitization rule already in project memory (reflection ≤200, nickname ≤50) — custom tag will follow same pattern: trim, strip non-printable, cap at 24 chars.
-- No backend/RLS changes. No new edge functions. No new migrations.
+**Migration** (new):
+- Add `profiles.allow_client_messaging`, `therapist_clients.messaging_disabled`.
+- Add `therapist_client_messages.risk_flagged`, `risk_terms text[]`.
+- Create `safeguarding_alerts` table + RLS (therapist sees own; admins).
+- Update INSERT policy on `therapist_client_messages`.
+- Trigger: on insert if `risk_flagged`, create `safeguarding_alerts` row.
+- RPC `client_messaging_status(uuid)`.
 
-## Files touched
-- `src/components/tracks/WeeklyIntegrationPrompt.tsx` — persist dismissal
-- `src/pages/Tracks.tsx` — respect dismissal flag in `checkWeeklyIntegration`
-- `src/pages/CheckIn.tsx` — extend `TagsStep` with custom-tag input + localStorage persistence
+**Code:**
+- `src/lib/riskDetection.ts` (new, extracted).
+- `src/pages/CheckIn.tsx` (use new helper).
+- `src/hooks/useTherapistClientChat.ts` — pre-send risk scan, drop push call, surface `messaging_allowed`.
+- `src/components/communication/ChatWindow.tsx` — crisis banner, helper text, disabled state, risk modal.
+- `src/components/therapist/TherapistSettingsView.tsx` — global messaging toggle card.
+- Therapist client detail panel — per-client toggle (locate exact file during implementation; likely `src/components/therapist/clients/ClientDetail*.tsx`).
+- Therapist dashboard — `SafeguardingAlertsBanner` (new) reading `safeguarding_alerts where acknowledged_at is null`.
+- `supabase/functions/send-therapist-reply-push/index.ts` — restrict to safeguarding-alert path only; called from the trigger handler or from the client immediately after a risk-flagged insert.
+
+## How to test (after ship)
+
+1. **Default off:** Sign in as a brand new therapist. As their connected client, open the chat — input is replaced by *"Your therapist communicates inside sessions only…"*. No send possible. RLS rejects direct insert attempts (verify via Network tab).
+2. **Global on:** Therapist flips Settings → Between-session messaging ON. Client refreshes — input is now active, crisis banner above and time-expectation line below are visible and not dismissible.
+3. **Per-client off:** Therapist opens that client's panel, toggles "Allow messaging from this client" OFF. Client refreshes — back to the disabled state. Other clients of the same therapist remain unaffected.
+4. **Risk detection:** Client types "I want to kill myself." On submit: red modal with Samaritans/Shout/999 appears immediately. Message is still saved with `risk_flagged=true`. Therapist dashboard shows a red `SafeguardingAlertsBanner` regardless of Quiet Mode and receives one push (the only push allowed).
+5. **No real-time push for benign messages:** Client sends "thanks for last session." Therapist receives **no** push, no email. On next dashboard open, unread badge increments and message is visible.
+6. **Quiet Mode interaction:** Therapist enables "Suppress all notifications" + leaves "Always show safety flags" on. Repeat steps 4 and 5 — benign message still silent (already silent), risk-flagged message still pushes. Turn "Always show safety flags" OFF — risk push is suppressed but the in-app red banner still shows on dashboard open (it's not a notification, it's UI state).
