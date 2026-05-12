@@ -23,15 +23,33 @@ export function TherapistSettingsView() {
 
   useEffect(() => {
     if (!user) return;
-    supabase.from('profiles').select('therapist_available, therapist_bio, therapist_specialties').eq('id', user.id).single().then(({ data }) => {
+    supabase.from('profiles').select('therapist_available, therapist_bio, therapist_specialties, allow_client_messaging').eq('id', user.id).single().then(({ data }) => {
       if (data) {
         setAvailable((data as any).therapist_available ?? true);
+        setAllowMessaging((data as any).allow_client_messaging ?? false);
         setBio((data as any).therapist_bio ?? '');
         setSpecialties(((data as any).therapist_specialties ?? []).join(', '));
       }
       setLoaded(true);
     });
   }, [user]);
+
+  const handleToggleMessaging = async (value: boolean) => {
+    setAllowMessaging(value);
+    if (!user) return;
+    const { error } = await supabase.from('profiles').update({ allow_client_messaging: value } as any).eq('id', user.id);
+    if (error) {
+      toast({ title: 'Error', description: 'Failed to update messaging setting.', variant: 'destructive' });
+      setAllowMessaging(!value);
+    } else {
+      toast({
+        title: value ? 'Between-session messaging on' : 'Between-session messaging off',
+        description: value
+          ? 'Clients can now message you between sessions. Messages appear when you open TheraLink — no real-time notifications.'
+          : 'Clients see a notice that you communicate inside sessions only.',
+      });
+    }
+  };
 
   const handleToggleAvailability = async (value: boolean) => {
     setAvailable(value);
