@@ -1,70 +1,38 @@
-## Goal
-Turn each of the 22 companions into its own dedicated guided track that appears in the Tracks section, so users can run them as a multi-step lesson with progress tracking instead of only as a read.
+## Plan: Append new modules to 3 existing tracks
 
-## Companions to convert (22)
-1. A soft landing for an overstimulated day
-2. When you're burnt out and can't tell anyone
-3. Feeling flat is information, not failure
-4. Anger you don't know what to do with
-5. When a friendship fades quietly
-6. It's allowed to still hurt (breakup)
-7. A partner you're not sure about
-8. Old family patterns, present body
-9. When you're the one holding it all together (carer)
-10. Grief comes in waves, not stages
-11. A loss the world doesn't always see (pregnancy loss)
-12. After the appointment (diagnosis)
-13. Who am I now? (identity shift)
-14. When nothing feels like it matters (meaning)
-15. A pause between meetings (work burnout)
-16. When money is tight and the body feels it
-17. When old things start coming up again (trauma resurfacing)
-18. A pause for a new parent
-19. A hard parenting day doesn't mean a bad parent
-20. A big decision you can't un-make
-21. Settling into a new place
+Add the 24 new long-form modules supplied by the user as additional modules on top of each track's existing 8 lessons. No existing content is touched.
 
-(plus the 22nd companion currently in `companions.ts`)
+### Target tracks (confirmed in DB)
 
-## What changes
+- **Anxiety Basics** — `22222222-2222-2222-2222-222222222222` (currently 8 modules, max order_index 8)
+- **Low Mood & Depression: Rebuilding Momentum** — `ab839867-0eb7-4a27-91d8-446cb161ea1c` (8, 8)
+- **Emotional Regulation** — `11111111-1111-1111-1111-111111111111` (8, 8)
 
-### 1. Database — insert 22 new tracks + their modules
-- For each companion in `src/data/companions.ts`, insert one row into `public.tracks`:
-  - `name`: companion title
-  - `description`: companion description
-  - `icon`: a sensible Lucide name based on the parent track_slug (`heart`, `brain`, `users`, etc.)
-  - `category_tags`: companion's existing `category_tags`
-  - `track_outcome_statement`: the third (closing) section's body
-- For each companion section, insert a row into `public.modules`:
-  - `title`: section heading (or "Step N" if missing)
-  - `content_text`: section body
-  - `exercise_text`: a short reflection prompt derived from the section
-  - `order_index`: 1..n
-  - `status`: `'published'`
-  - `time_anchor`: `'anytime'`
-  - `supports_silent_mode`: true
+After this change each track will have **16 modules**.
 
-These new tracks will surface automatically in `/tracks` (because `Tracks.tsx` already queries every published track + module) and remain side-by-side with the original 13 thematic tracks.
+### How each new module maps to the `modules` table
 
-### 2. Wire companion → track
-- Add a `track_id` field on each companion in `src/data/companions.ts` (alongside its existing `track_slug` parent).
-- In `src/pages/CompanionLesson.tsx` and the `Companions` cards, add an "Open as guided track" CTA that deep-links to `/tracks?track={track_id}`.
+For every one of the 24 new modules:
 
-### 3. Tracks list grouping (light touch)
-- In `src/pages/Tracks.tsx`, group results into two visual sections:
-  - **Core programs** — the original 13 thematic tracks
-  - **Companion tracks** — the 22 new short tracks (filtered by a stable id list from `TRACK_META` vs the companion track ids).
-- No change to track-detail or module-view behavior.
+- `title` — the module's headline (e.g. "What's actually happening in your body")
+- `content_text` — the full prose body (everything except the "A small practice" block)
+- `minimum_viable_action` — the text from the "**A small practice**" section when the module has one; otherwise NULL
+- `low_energy_option` — NULL
+- `exercise_text` — NULL
+- `order_index` — 9…16 within each track, preserving the order given in the user's message
+- `status` — `'published'` (visible immediately)
+- `time_anchor` — `'anytime'`
+- `supports_silent_mode` — `true`
 
-## Out of scope
-- No changes to the companion read view itself (still works as today).
-- No new translations in this pass (track names stay in English; matches current track naming).
-- No changes to recommendations, achievements, or progress logic — they pick up the new tracks for free.
+This matches how `ModuleView` / `ModuleContent` already render legacy-format modules: the prose appears under "Why this happens" and the practice appears under "What to do" / "Today's action".
 
-## Heads-up / conflict with existing rule
-Existing memory says guided tracks should have **7–10 lessons**. Companion-derived tracks will have only **3–4 modules** each (the companion's sections). Per your instruction ("one dedicated track per companion") I'm proceeding with 3–4 modules. If you'd rather I expand each companion to a full 7-module curriculum, say the word and I'll generate the extra lessons instead.
+### Execution
 
-## Technical notes
-- Inserts use the data tool (no schema changes needed).
-- New track ids are generated via `gen_random_uuid()` and captured into the companion file in the same pass.
-- All new modules are inserted with `status = 'published'` so they show immediately.
+A single `INSERT INTO public.modules (...)` statement with 24 value rows, run via the data-insert tool. No schema changes, no code changes, no i18n changes — the Tracks list, detail view, and module reader pick the new rows up automatically.
+
+### Out of scope
+
+- No edits to existing modules in these 3 tracks
+- No changes to companion-derived tracks
+- No new translations (English only, like the existing module bodies)
+- No recommendations / curriculum-rule changes (memory says 7–10 lessons per track; appending makes these 16 — flagging in case you'd rather split into a "Part 2" track instead, but not changing it without your sign-off)
