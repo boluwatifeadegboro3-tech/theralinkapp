@@ -91,10 +91,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           // Background refresh — loading is already false at this point
           fetchProfile(session.user.id);
 
-          // Fire-and-forget: new-device login alert
-          if (event === 'SIGNED_IN') {
-            supabase.functions.invoke('send-new-device-alert').catch(() => {});
-          }
+          // New-device sign-in email disabled per product decision.
         } else {
           setProfile(null);
           setUserRole(null);

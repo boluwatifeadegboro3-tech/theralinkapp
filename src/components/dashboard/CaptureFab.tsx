@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Plus, X } from 'lucide-react';
+import { Plus } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
@@ -79,16 +79,8 @@ export function CaptureFab() {
       <Dialog open={open} onOpenChange={(v) => (v ? setOpen(true) : close())}>
         <DialogContent className="sm:max-w-md p-0 overflow-hidden">
           <DialogTitle className="sr-only">Capture this</DialogTitle>
-          <div className="flex items-center justify-between px-5 pt-4 pb-2">
+          <div className="px-5 pt-5 pb-3 border-b border-border/40">
             <p className="eyebrow" style={{ color: '#4a7c6a' }}>Capture this</p>
-            <button
-              type="button"
-              aria-label="Close"
-              onClick={close}
-              className="text-muted-foreground hover:text-foreground"
-            >
-              <X className="h-4 w-4" />
-            </button>
           </div>
           <div className="px-5 pb-5">
             <p className="text-xs text-muted-foreground mb-3">
