@@ -10,7 +10,7 @@ const LAST_REVIEWED = 'May 12, 2026';
 export default function DPIA() {
   usePageMeta({
     title: 'Data Protection Impact Assessment',
-    description: 'TheraLink DPIA — data inventory, lawful basis, risks, and mitigations for processing mental-health support data under UK GDPR.',
+    description: 'Theralink DPIA — data inventory, lawful basis, risks, and mitigations for processing mental-health support data under UK GDPR.',
   });
 
   useEffect(() => {
@@ -38,7 +38,7 @@ export default function DPIA() {
               </div>
               <p className="text-sm text-muted-foreground">Last reviewed: {LAST_REVIEWED}</p>
               <p className="text-muted-foreground leading-relaxed">
-                Because TheraLink processes information related to mental-health support, we
+                Because Theralink processes information related to mental-health support, we
                 maintain a Data Protection Impact Assessment in line with UK GDPR Article 35
                 guidance from the ICO. This page is a public-facing summary; the full internal
                 document is reviewed at least annually.
@@ -48,7 +48,7 @@ export default function DPIA() {
             <section className="space-y-3">
               <h2 className="text-xl font-semibold text-foreground">1. Scope of processing</h2>
               <p className="text-muted-foreground leading-relaxed">
-                TheraLink is a structured self-regulation and between-session support platform
+                Theralink is a structured self-regulation and between-session support platform
                 used by clients alongside, and with the consent of, their therapist. It is not a
                 medical service. Clinical responsibility remains with the licensed therapist.
               </p>
@@ -143,7 +143,7 @@ export default function DPIA() {
                     likelihood: 'Medium',
                     impact: 'High',
                     mitigations: [
-                      'Persistent disclaimer that TheraLink is not a crisis service',
+                      'Persistent disclaimer that Theralink is not a crisis service',
                       'Keyword detection routes users to local emergency resources at /get-help',
                       'Mandatory safety-consent gate during onboarding',
                     ],

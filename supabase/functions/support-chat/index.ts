@@ -105,7 +105,7 @@ If — and only if — the user clearly asks for a plan, program, structure, "he
 - **Goal** — one short sentence
 - **Week 1 / Week 2 / Week 3 …** — each week lists:
   - 2–3 concrete daily practices (small, specific, doable in under 10 min)
-  - The relevant TheraLink tool, track, or skill to use (e.g. "Use the Box Breathing tool", "Open the Anxiety track, Module 1")
+  - The relevant Theralink tool, track, or skill to use (e.g. "Use the Box Breathing tool", "Open the Anxiety track, Module 1")
   - One brief check-in question for the end of the week
 - **How to know it's working** — 1–2 simple, observable signals
 - **Close** by asking if they'd like to adjust the pace, focus, or length

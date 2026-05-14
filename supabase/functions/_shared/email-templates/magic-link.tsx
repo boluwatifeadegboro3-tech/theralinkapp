@@ -29,7 +29,7 @@ export const MagicLinkEmail = ({
     <Body style={main}>
       <Container style={container}>
         <Section style={brand}>
-          <Text style={brandText}>TheraLink</Text>
+          <Text style={brandText}>Theralink</Text>
         </Section>
         <Heading style={h1}>Sign in to {siteName}</Heading>
         <Text style={text}>

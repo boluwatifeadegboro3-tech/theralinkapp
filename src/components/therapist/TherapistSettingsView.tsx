@@ -45,7 +45,7 @@ export function TherapistSettingsView() {
       toast({
         title: value ? 'Between-session messaging on' : 'Between-session messaging off',
         description: value
-          ? 'Clients can now message you between sessions. Messages appear when you open TheraLink — no real-time notifications.'
+          ? 'Clients can now message you between sessions. Messages appear when you open Theralink — no real-time notifications.'
           : 'Clients see a notice that you communicate inside sessions only.',
       });
     }
@@ -108,7 +108,7 @@ export function TherapistSettingsView() {
           <div>
             <Label className="text-sm">Allow clients to message me between sessions</Label>
             <p className="text-xs text-muted-foreground">
-              Default off. When off, clients see a notice that you only communicate inside sessions. When on, messages appear when you open TheraLink — no real-time notifications. Crisis-language alerts always break through.
+              Default off. When off, clients see a notice that you only communicate inside sessions. When on, messages appear when you open Theralink — no real-time notifications. Crisis-language alerts always break through.
             </p>
           </div>
           <Switch checked={allowMessaging} onCheckedChange={handleToggleMessaging} />

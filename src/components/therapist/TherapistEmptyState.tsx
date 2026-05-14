@@ -30,7 +30,7 @@ export function TherapistEmptyState({
         <h2 className="font-display font-light text-2xl sm:text-[28px] leading-tight text-foreground">
           Add your first client to see{' '}
           <em className="font-display italic text-primary not-italic font-normal">
-            TheraLink
+            Theralink
           </em>{' '}
           work.
         </h2>

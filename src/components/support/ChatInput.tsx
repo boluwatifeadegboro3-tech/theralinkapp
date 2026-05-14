@@ -186,7 +186,7 @@ export function ChatInput({ onSend, isLoading, placeholder }: ChatInputProps) {
             onKeyDown={handleKeyDown}
             onFocus={() => setIsFocused(true)}
             onBlur={() => setIsFocused(false)}
-            placeholder={placeholder || "Message TheraLink..."}
+            placeholder={placeholder || "Message Theralink..."}
             className={cn(
               "flex-1 min-h-[24px] max-h-[200px] resize-none border-0 bg-transparent p-0 text-sm",
               "focus-visible:ring-0 focus-visible:ring-offset-0 placeholder:text-muted-foreground/70",
@@ -223,7 +223,7 @@ export function ChatInput({ onSend, isLoading, placeholder }: ChatInputProps) {
         )}
 
         <p className="text-[10px] text-muted-foreground text-center mt-1.5 leading-tight">
-          TheraLink can make mistakes. Not a substitute for professional care.
+          Theralink can make mistakes. Not a substitute for professional care.
         </p>
       </div>
     </div>

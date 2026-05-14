@@ -71,7 +71,7 @@ export function AddClientDialog({ open, onOpenChange, onInvite, onAddExternal, i
         <DialogHeader>
           <DialogTitle>Add a Client</DialogTitle>
           <DialogDescription>
-            Invite an existing TheraLink user or add an external client to manage offline.
+            Invite an existing Theralink user or add an external client to manage offline.
           </DialogDescription>
         </DialogHeader>
 
@@ -98,7 +98,7 @@ export function AddClientDialog({ open, onOpenChange, onInvite, onAddExternal, i
                 onChange={(e) => setEmail(e.target.value)}
               />
               <p className="text-xs text-muted-foreground">
-                They must have a TheraLink account. A connection request will be sent.
+                They must have a Theralink account. A connection request will be sent.
               </p>
             </div>
             <DialogFooter>
@@ -149,7 +149,7 @@ export function AddClientDialog({ open, onOpenChange, onInvite, onAddExternal, i
               />
             </div>
             <p className="text-xs text-muted-foreground">
-              External clients don't need a TheraLink account. You can invite them later.
+              External clients don't need a Theralink account. You can invite them later.
             </p>
             <DialogFooter>
               <Button variant="outline" onClick={() => onOpenChange(false)}>Cancel</Button>

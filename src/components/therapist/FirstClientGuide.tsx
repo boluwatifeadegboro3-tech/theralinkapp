@@ -41,7 +41,7 @@ export function FirstClientGuide({
   const [firstName, setFirstName] = useState('');
   const [email, setEmail] = useState('');
   const [note, setNote] = useState(
-    "Hi — I'd love to invite you onto TheraLink so we can stay connected between sessions.",
+    "Hi — I'd love to invite you onto Theralink so we can stay connected between sessions.",
   );
 
   useEffect(() => {
@@ -104,7 +104,7 @@ export function FirstClientGuide({
               onChange={(e) => setEmail(e.target.value)}
             />
             <p className="text-[11px] text-muted-foreground">
-              They'll need a TheraLink account on this email to accept.
+              They'll need a Theralink account on this email to accept.
             </p>
           </div>
 

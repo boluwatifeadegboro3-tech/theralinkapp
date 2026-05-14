@@ -53,6 +53,6 @@ describe("InviteClientDialog", () => {
         isInviting={false}
       />
     );
-    expect(screen.getByText(/must have a TheraLink account/i)).toBeInTheDocument();
+    expect(screen.getByText(/must have a Theralink account/i)).toBeInTheDocument();
   });
 });

@@ -42,7 +42,7 @@ function generatePDF() {
   write(`Effective Date: ${EFFECTIVE_DATE}`, 9); y += 6;
 
   heading('1. Purpose');
-  write('This Acceptable Use Policy ("AUP") defines the rules and expectations for all users of the TheraLink platform. It exists to maintain a safe, supportive, and professional environment for everyone.', 9);
+  write('This Acceptable Use Policy ("AUP") defines the rules and expectations for all users of the Theralink platform. It exists to maintain a safe, supportive, and professional environment for everyone.', 9);
   y += 4;
 
   heading('2. Scope');
@@ -50,7 +50,7 @@ function generatePDF() {
   y += 4;
 
   heading('3. Acceptable Use');
-  write('You may use TheraLink to:', 9);
+  write('You may use Theralink to:', 9);
   write('• Complete check-ins, reflections, and journal entries for personal emotional regulation', 9);
   write('• Participate in Peer Support Circles in a respectful manner', 9);
   write('• Use guided tracks and skill library resources for self-development', 9);
@@ -94,7 +94,7 @@ function generatePDF() {
   write('• Removal from Peer Support Circles', 9);
   write('• Permanent account termination', 9);
   write('• Reporting to relevant authorities where legally required', 9);
-  write('TheraLink operates a three-strike system for non-critical violations. Serious violations (e.g. threats of violence, credential fraud) may result in immediate termination.', 9);
+  write('Theralink operates a three-strike system for non-critical violations. Serious violations (e.g. threats of violence, credential fraud) may result in immediate termination.', 9);
   y += 4;
 
   heading('8. Reporting Violations');
@@ -113,9 +113,9 @@ function generatePDF() {
   for (let i = 1; i <= totalPages; i++) {
     doc.setPage(i);
     doc.setFontSize(8); doc.setFont('helvetica', 'normal'); doc.setTextColor(150, 150, 150);
-    doc.text(`TheraLink — Acceptable Use Policy — Page ${i} of ${totalPages}`, pageW / 2, doc.internal.pageSize.getHeight() - 8, { align: 'center' });
+    doc.text(`Theralink — Acceptable Use Policy — Page ${i} of ${totalPages}`, pageW / 2, doc.internal.pageSize.getHeight() - 8, { align: 'center' });
   }
-  doc.save('TheraLink_Acceptable_Use_Policy.pdf');
+  doc.save('Theralink_Acceptable_Use_Policy.pdf');
 }
 
 export default function AcceptableUsePolicy() {
@@ -146,7 +146,7 @@ export default function AcceptableUsePolicy() {
 
             <section className="space-y-3">
               <h2 className="text-xl font-semibold text-foreground">1. Purpose</h2>
-              <p className="text-muted-foreground leading-relaxed">This Acceptable Use Policy ("AUP") defines the rules and expectations for all users of the TheraLink platform. It exists to maintain a safe, supportive, and professional environment for everyone.</p>
+              <p className="text-muted-foreground leading-relaxed">This Acceptable Use Policy ("AUP") defines the rules and expectations for all users of the Theralink platform. It exists to maintain a safe, supportive, and professional environment for everyone.</p>
             </section>
 
             <section className="space-y-3">
@@ -156,7 +156,7 @@ export default function AcceptableUsePolicy() {
 
             <section className="space-y-3">
               <h2 className="text-xl font-semibold text-foreground">3. Acceptable Use</h2>
-              <p className="text-muted-foreground leading-relaxed">You may use TheraLink to:</p>
+              <p className="text-muted-foreground leading-relaxed">You may use Theralink to:</p>
               <ul className="list-disc pl-6 space-y-1.5 text-muted-foreground">
                 <li>Complete check-ins, reflections, and journal entries for personal emotional regulation</li>
                 <li>Participate in Peer Support Circles in a respectful manner</li>
@@ -214,7 +214,7 @@ export default function AcceptableUsePolicy() {
                 <li>Permanent account termination</li>
                 <li>Reporting to relevant authorities where legally required</li>
               </ul>
-              <p className="text-muted-foreground leading-relaxed">TheraLink operates a <strong>three-strike system</strong> for non-critical violations. Serious violations (e.g. threats of violence, credential fraud) may result in immediate termination.</p>
+              <p className="text-muted-foreground leading-relaxed">Theralink operates a <strong>three-strike system</strong> for non-critical violations. Serious violations (e.g. threats of violence, credential fraud) may result in immediate termination.</p>
             </section>
 
             <section className="space-y-3">

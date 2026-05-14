@@ -127,10 +127,10 @@ serve(async (req) => {
     <tr><td align="center">
       <table width="560" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:12px;max-width:560px;width:100%;">
         <tr><td style="padding:36px 40px 28px;">
-          <h1 style="margin:0 0 18px;color:#1a1a1a;font-size:20px;font-weight:600;">New sign-in to TheraLink</h1>
+          <h1 style="margin:0 0 18px;color:#1a1a1a;font-size:20px;font-weight:600;">New sign-in to Theralink</h1>
           <p style="margin:0 0 14px;color:#444;font-size:15px;line-height:1.6;">${greeting}</p>
           <p style="margin:0 0 14px;color:#444;font-size:15px;line-height:1.6;">
-            We noticed a new sign-in to your TheraLink account from <strong>${device}</strong>.
+            We noticed a new sign-in to your Theralink account from <strong>${device}</strong>.
           </p>
           <p style="margin:0 0 14px;color:#444;font-size:15px;line-height:1.6;">
             If this was you, no action is needed.
@@ -154,9 +154,9 @@ serve(async (req) => {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        from: "TheraLink Security <info@theralinkapp.me>",
+        from: "Theralink Security <info@theralinkapp.me>",
         to: [email],
-        subject: "New sign-in to your TheraLink account",
+        subject: "New sign-in to your Theralink account",
         html,
       }),
     });

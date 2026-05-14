@@ -10,7 +10,7 @@ const corsHeaders = {
 };
 
 const RESEND_API_KEY = Deno.env.get('RESEND_API_KEY');
-const FROM = 'TheraLink <info@theralinkapp.me>';
+const FROM = 'Theralink <info@theralinkapp.me>';
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
@@ -91,14 +91,14 @@ Deno.serve(async (req) => {
 
       const html = `
         <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;max-width:560px;margin:0 auto;padding:32px 24px;color:#1a1a1a;line-height:1.55;">
-          <p style="font-size:13px;color:#7a7a7a;text-transform:uppercase;letter-spacing:0.08em;margin:0 0 20px;">Sunday morning · TheraLink</p>
+          <p style="font-size:13px;color:#7a7a7a;text-transform:uppercase;letter-spacing:0.08em;margin:0 0 20px;">Sunday morning · Theralink</p>
           <h1 style="font-family:Georgia,serif;font-weight:300;font-size:26px;margin:0 0 18px;line-height:1.25;">Good morning, ${tName}.</h1>
           <p style="font-size:15px;margin:0 0 14px;">Here's how your week is shaping up.</p>
           <p style="font-size:15px;margin:0 0 14px;">You have <strong>${sessionCount} session${sessionCount === 1 ? '' : 's'}</strong> on the calendar this week, across ${clientIds.length} client${clientIds.length === 1 ? '' : 's'}.</p>
           <p style="font-size:15px;margin:0 0 22px;">${heavyLine}</p>
           <p style="font-size:14px;color:#5a5a5a;margin:0 0 22px;">No need to do anything now. When you next log in, the people who'd most appreciate a closer look will be at the top of your client list.</p>
           <a href="https://theralinkapp.me/therapist" style="display:inline-block;background:#3a7563;color:#fff;text-decoration:none;padding:11px 22px;border-radius:999px;font-size:14px;font-weight:500;">Open Monday's view</a>
-          <p style="font-size:11px;color:#9a9a9a;margin:32px 0 0;">You're receiving this because you have active clients on TheraLink. <a href="https://theralinkapp.me/email-unsubscribe" style="color:#9a9a9a;">Unsubscribe</a>.</p>
+          <p style="font-size:11px;color:#9a9a9a;margin:32px 0 0;">You're receiving this because you have active clients on Theralink. <a href="https://theralinkapp.me/email-unsubscribe" style="color:#9a9a9a;">Unsubscribe</a>.</p>
         </div>
       `;
 

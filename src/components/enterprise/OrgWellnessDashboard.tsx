@@ -266,7 +266,7 @@ export function OrgWellnessDashboard({ analytics, memberCount, organizationName 
             <Activity className="w-4 h-4 text-primary" />
             Platform Adoption
           </CardTitle>
-          <CardDescription>How your team is using TheraLink features</CardDescription>
+          <CardDescription>How your team is using Theralink features</CardDescription>
         </CardHeader>
         <CardContent className="space-y-5">
           <div className="space-y-2">

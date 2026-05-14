@@ -13,7 +13,7 @@ export default function AITransparency() {
             <ArrowLeft className="h-4 w-4" />
           </Button>
           <h1 className="font-display font-light text-xl tracking-tight text-foreground">
-            How TheraLink uses AI
+            How Theralink uses AI
           </h1>
         </div>
       </header>
@@ -22,7 +22,7 @@ export default function AITransparency() {
         <div className="flex items-start gap-3 p-4 rounded-2xl bg-primary/5 border-[1.5px] border-primary/20">
           <ShieldCheck className="h-5 w-5 text-primary mt-0.5 shrink-0" />
           <p className="text-sm text-foreground/90 leading-relaxed">
-            Plain-English summary of where AI sits in TheraLink, what it does, what it doesn't do, and where client text actually goes.
+            Plain-English summary of where AI sits in Theralink, what it does, what it doesn't do, and where client text actually goes.
           </p>
         </div>
 
@@ -41,10 +41,10 @@ export default function AITransparency() {
         <section className="space-y-3">
           <h2 className="font-display text-lg text-foreground">Risk screening is not done by AI</h2>
           <p className="text-sm text-foreground/90 leading-relaxed">
-            Crisis-language detection is a deterministic keyword scan that runs locally in the browser (e.g. "want to die", "kill myself", "hurt myself"). It never sends content to an AI model to make that judgement. When it matches, TheraLink shows the client the get-help resources and creates a safeguarding alert visible to the therapist.
+            Crisis-language detection is a deterministic keyword scan that runs locally in the browser (e.g. "want to die", "kill myself", "hurt myself"). It never sends content to an AI model to make that judgement. When it matches, Theralink shows the client the get-help resources and creates a safeguarding alert visible to the therapist.
           </p>
           <p className="text-sm text-foreground/90 leading-relaxed">
-            Clinical responsibility for risk always remains with the therapist. TheraLink is not an emergency or crisis service.
+            Clinical responsibility for risk always remains with the therapist. Theralink is not an emergency or crisis service.
           </p>
         </section>
 
@@ -58,7 +58,7 @@ export default function AITransparency() {
               Per Google's enterprise Gemini API terms, prompts and responses are <strong>not used to train models</strong> and are not retained beyond what's needed to serve the request. This is distinct from the consumer Gemini app.
             </li>
             <li>
-              The original check-in, journal, and reflection content is stored in TheraLink's database, encrypted at rest, with row-level security so only the user (and their therapist where explicitly connected) can read it.
+              The original check-in, journal, and reflection content is stored in Theralink's database, encrypted at rest, with row-level security so only the user (and their therapist where explicitly connected) can read it.
             </li>
             <li>
               <strong>Direct messages</strong> between client and therapist are <strong>not sent to the AI</strong>. They are stored, scanned locally for crisis keywords, and shown to the therapist.

@@ -36,7 +36,7 @@ const Section = ({
 export default function Trust() {
   usePageMeta({
     title: 'Trust & Security',
-    description: 'How TheraLink protects confidentiality, encrypts data, controls access, and meets UK GDPR. Sub-processor list, breach response, and security controls.',
+    description: 'How Theralink protects confidentiality, encrypts data, controls access, and meets UK GDPR. Sub-processor list, breach response, and security controls.',
   });
 
   useEffect(() => {
@@ -65,7 +65,7 @@ export default function Trust() {
               <p className="text-sm text-muted-foreground">Last reviewed: {LAST_REVIEWED}</p>
               <p className="text-muted-foreground leading-relaxed">
                 Clients share highly sensitive material in therapy. Therapists carry the duty to keep
-                that material safe. TheraLink is the tooling that sits between sessions — so we hold
+                that material safe. Theralink is the tooling that sits between sessions — so we hold
                 ourselves to the same standard. This page is a plain-English summary of how we do that.
               </p>
             </div>

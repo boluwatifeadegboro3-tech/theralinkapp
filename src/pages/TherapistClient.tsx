@@ -708,8 +708,8 @@ export default function TherapistClient() {
           <Card className="mb-8 border-primary/20 bg-primary/5">
             <CardContent className="p-4">
               <p className="text-sm text-muted-foreground">
-                This is an external client not registered on TheraLink. Session notes, assignments, and scheduling are fully available. 
-                Check-in data, mood tracking, and in-app messaging require a TheraLink account.
+                This is an external client not registered on Theralink. Session notes, assignments, and scheduling are fully available. 
+                Check-in data, mood tracking, and in-app messaging require a Theralink account.
               </p>
             </CardContent>
           </Card>

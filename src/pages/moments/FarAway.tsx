@@ -5,7 +5,7 @@ import { MomentReflection } from '@/components/moments/MomentReflection';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
 export default function FarAway() {
-  usePageMeta({ title: 'Find your way back, slowly — TheraLink', description: '' });
+  usePageMeta({ title: 'Find your way back, slowly — Theralink', description: '' });
   const navigate = useNavigate();
   const [where, setWhere] = useState('');
   const [truth, setTruth] = useState('');

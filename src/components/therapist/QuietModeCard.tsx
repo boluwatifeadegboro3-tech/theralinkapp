@@ -105,7 +105,7 @@ export function QuietModeCard() {
           {saving && <span className="text-[11px] text-muted-foreground font-normal">Saving…</span>}
         </h3>
         <p className="text-xs text-muted-foreground mt-1">
-          Control exactly when and how TheraLink surfaces client information. Defaults to the most private settings.
+          Control exactly when and how Theralink surfaces client information. Defaults to the most private settings.
         </p>
       </div>
 
@@ -155,7 +155,7 @@ export function QuietModeCard() {
 
         {config.availability_windows.length === 0 ? (
           <p className="text-[11px] text-muted-foreground italic">
-            No windows set — when notifications are off, all signals stay quiet until you open TheraLink.
+            No windows set — when notifications are off, all signals stay quiet until you open Theralink.
           </p>
         ) : (
           <div className="space-y-2">

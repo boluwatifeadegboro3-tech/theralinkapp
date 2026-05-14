@@ -74,11 +74,11 @@ serve(async (req) => {
               method: "POST",
               headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" },
               body: JSON.stringify({
-                from: "TheraLink <info@theralinkapp.me>",
+                from: "Theralink <info@theralinkapp.me>",
                 to: [p.email],
-                subject: "Your TheraLink account will be deleted in 30 days",
+                subject: "Your Theralink account will be deleted in 30 days",
                 html: `<p>Hi${p.nickname ? " " + p.nickname : ""},</p>
-                <p>Your TheraLink account has been inactive for over ${INACTIVITY_MONTHS} months. To protect your privacy, we will permanently delete it in 30 days.</p>
+                <p>Your Theralink account has been inactive for over ${INACTIVITY_MONTHS} months. To protect your privacy, we will permanently delete it in 30 days.</p>
                 <p>If you'd like to keep it, simply sign in at <a href="https://theralinkapp.me">theralinkapp.me</a> within the next 30 days.</p>
                 <p style="color:#888;font-size:13px;">Questions: info@theralinkapp.me</p>`,
               }),

@@ -140,7 +140,7 @@ export function useTherapistClientChat({ therapistClientId }: UseTherapistClient
 
   // Send a message. Runs crisis-language detection before persisting.
   // - No push notification is fired for regular messages: the therapist sees
-  //   them when they next open TheraLink (matches the boundaries model).
+  //   them when they next open Theralink (matches the boundaries model).
   // - If risk language is detected, the message is inserted, then flagged
   //   via `flag_client_message_risk` which raises a safeguarding risk_flag
   //   that breaks through Quiet Mode on the therapist's dashboard.
