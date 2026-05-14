@@ -22,6 +22,7 @@ import {
 } from '@/components/settings';
 import { LanguageSettings } from '@/components/settings/LanguageSettings';
 import { NudgeTimeCard } from '@/components/settings/NudgeTimeCard';
+import { DiscoverabilitySection } from '@/components/settings/DiscoverabilitySection';
 import { AchievementsList } from '@/components/achievements/AchievementsList';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
