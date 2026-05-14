@@ -343,6 +343,45 @@ export type Database = {
         }
         Relationships: []
       }
+      captured_moments: {
+        Row: {
+          audio_path: string | null
+          audio_transcript: string | null
+          created_at: string
+          id: string
+          is_shared_with_therapist: boolean
+          keep_audio_forever: boolean
+          kind: string
+          source: string | null
+          text: string | null
+          user_id: string
+        }
+        Insert: {
+          audio_path?: string | null
+          audio_transcript?: string | null
+          created_at?: string
+          id?: string
+          is_shared_with_therapist?: boolean
+          keep_audio_forever?: boolean
+          kind?: string
+          source?: string | null
+          text?: string | null
+          user_id: string
+        }
+        Update: {
+          audio_path?: string | null
+          audio_transcript?: string | null
+          created_at?: string
+          id?: string
+          is_shared_with_therapist?: boolean
+          keep_audio_forever?: boolean
+          kind?: string
+          source?: string | null
+          text?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       chat_conversations: {
         Row: {
           created_at: string
@@ -471,6 +510,9 @@ export type Database = {
       }
       check_ins: {
         Row: {
+          audio_path: string | null
+          audio_transcript: string | null
+          body_location: string[] | null
           created_at: string | null
           energy_level_int: number | null
           feeling_tags: string[] | null
@@ -479,6 +521,7 @@ export type Database = {
           id: string
           is_demo: boolean
           is_shared_with_therapist: boolean
+          keep_audio_forever: boolean
           mode: string
           mood_int: number
           prompt_id: string | null
@@ -489,6 +532,9 @@ export type Database = {
           user_id: string
         }
         Insert: {
+          audio_path?: string | null
+          audio_transcript?: string | null
+          body_location?: string[] | null
           created_at?: string | null
           energy_level_int?: number | null
           feeling_tags?: string[] | null
@@ -497,6 +543,7 @@ export type Database = {
           id?: string
           is_demo?: boolean
           is_shared_with_therapist?: boolean
+          keep_audio_forever?: boolean
           mode?: string
           mood_int: number
           prompt_id?: string | null
@@ -507,6 +554,9 @@ export type Database = {
           user_id: string
         }
         Update: {
+          audio_path?: string | null
+          audio_transcript?: string | null
+          body_location?: string[] | null
           created_at?: string | null
           energy_level_int?: number | null
           feeling_tags?: string[] | null
@@ -515,6 +565,7 @@ export type Database = {
           id?: string
           is_demo?: boolean
           is_shared_with_therapist?: boolean
+          keep_audio_forever?: boolean
           mode?: string
           mood_int?: number
           prompt_id?: string | null
@@ -1859,6 +1910,39 @@ export type Database = {
           },
         ]
       }
+      pattern_reflections: {
+        Row: {
+          body: string
+          created_at: string
+          dismissed_at: string | null
+          id: string
+          kind: string
+          source_window_end: string | null
+          source_window_start: string | null
+          user_id: string
+        }
+        Insert: {
+          body: string
+          created_at?: string
+          dismissed_at?: string | null
+          id?: string
+          kind: string
+          source_window_end?: string | null
+          source_window_start?: string | null
+          user_id: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          dismissed_at?: string | null
+          id?: string
+          kind?: string
+          source_window_end?: string | null
+          source_window_start?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       pre_session_digests: {
         Row: {
           client_user_id: string
@@ -1904,6 +1988,7 @@ export type Database = {
           country: string | null
           created_at: string | null
           current_client_count: number | null
+          daily_anchor_ritual: string | null
           daily_quote_enabled: boolean | null
           dismissed_first_client_prompt: boolean
           eligibility_confirmed: boolean | null
@@ -1961,6 +2046,7 @@ export type Database = {
           country?: string | null
           created_at?: string | null
           current_client_count?: number | null
+          daily_anchor_ritual?: string | null
           daily_quote_enabled?: boolean | null
           dismissed_first_client_prompt?: boolean
           eligibility_confirmed?: boolean | null
@@ -2018,6 +2104,7 @@ export type Database = {
           country?: string | null
           created_at?: string | null
           current_client_count?: number | null
+          daily_anchor_ritual?: string | null
           daily_quote_enabled?: boolean | null
           dismissed_first_client_prompt?: boolean
           eligibility_confirmed?: boolean | null
@@ -4313,6 +4400,9 @@ export type Database = {
       admin_view_user_checkins: {
         Args: { _reason: string; _user_id: string }
         Returns: {
+          audio_path: string | null
+          audio_transcript: string | null
+          body_location: string[] | null
           created_at: string | null
           energy_level_int: number | null
           feeling_tags: string[] | null
@@ -4321,6 +4411,7 @@ export type Database = {
           id: string
           is_demo: boolean
           is_shared_with_therapist: boolean
+          keep_audio_forever: boolean
           mode: string
           mood_int: number
           prompt_id: string | null
