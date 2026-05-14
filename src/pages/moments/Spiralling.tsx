@@ -10,6 +10,8 @@ const PHASES = [
   { name: 'breathe out', secs: 8, scale: 0.7 },
 ] as const;
 
+const CYCLE_SECS = PHASES.reduce((s, p) => s + p.secs, 0); // 19s
+
 export default function Spiralling() {
   usePageMeta({ title: 'A moment to slow down — TheraLink', description: '' });
   const navigate = useNavigate();
@@ -18,33 +20,58 @@ export default function Spiralling() {
   const [round, setRound] = useState(1);
   const [target, setTarget] = useState(4);
   const [done, setDone] = useState(false);
-  const tickRef = useRef<number | null>(null);
+
+  // Drive everything from a single animation frame loop anchored to performance.now().
+  // setInterval/setTimeout drift on iOS Safari (especially when backgrounded) — rAF
+  // recovers because we recompute phase from elapsed time on every tick.
+  const startRef = useRef<number>(performance.now());
+  const targetRef = useRef(target);
+  const doneRef = useRef(false);
 
   useEffect(() => {
-    if (done) return;
-    let remaining = PHASES[phaseIdx].secs;
-    setCount(remaining);
-    tickRef.current = window.setInterval(() => {
-      remaining -= 1;
-      if (remaining <= 0) {
-        window.clearInterval(tickRef.current!);
-        const nextPhase = (phaseIdx + 1) % PHASES.length;
-        if (nextPhase === 0) {
-          if (round >= target) {
-            setDone(true);
-            return;
-          }
-          setRound((r) => r + 1);
+    targetRef.current = target;
+  }, [target]);
+
+  useEffect(() => {
+    doneRef.current = done;
+  }, [done]);
+
+  useEffect(() => {
+    let raf = 0;
+    const tick = () => {
+      if (doneRef.current) return;
+      const elapsed = (performance.now() - startRef.current) / 1000;
+      const totalCycles = Math.floor(elapsed / CYCLE_SECS);
+      const inCycle = elapsed - totalCycles * CYCLE_SECS;
+
+      // Find current phase within the cycle
+      let acc = 0;
+      let pIdx = 0;
+      for (let i = 0; i < PHASES.length; i++) {
+        if (inCycle < acc + PHASES[i].secs) {
+          pIdx = i;
+          break;
         }
-        setPhaseIdx(nextPhase);
-      } else {
-        setCount(remaining);
+        acc += PHASES[i].secs;
       }
-    }, 1000);
-    return () => {
-      if (tickRef.current) window.clearInterval(tickRef.current);
+      const phaseElapsed = inCycle - acc;
+      const remaining = Math.max(1, Math.ceil(PHASES[pIdx].secs - phaseElapsed));
+
+      const currentRound = totalCycles + 1;
+      if (currentRound > targetRef.current) {
+        setDone(true);
+        return;
+      }
+
+      setPhaseIdx(pIdx);
+      setCount(remaining);
+      setRound(currentRound);
+
+      raf = requestAnimationFrame(tick);
     };
-  }, [phaseIdx, round, target, done]);
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, []);
 
   const phase = PHASES[phaseIdx];
   const transitionDur = `${phase.secs}s`;
