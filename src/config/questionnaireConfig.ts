@@ -19,6 +19,13 @@ export const GOAL_OPTIONS: GoalOption[] = [
   { id: 'focus',            label: 'Focus & Productivity',      icon: '🎯' },
   { id: 'life_transitions', label: 'Life Transitions',          icon: '🦋' },
   { id: 'trauma',           label: 'Trauma & Past Events',      icon: '🛡️' },
+  { id: 'grief',            label: 'Grief & Loss',              icon: '🕊️' },
+  { id: 'sleep',            label: 'Sleep Difficulties',        icon: '🌙' },
+  { id: 'anger',            label: 'Anger & Irritability',      icon: '🌋' },
+  { id: 'body_image',       label: 'Body Image & Eating',       icon: '🍃' },
+  { id: 'identity',         label: 'Identity & Belonging',      icon: '🪞' },
+  { id: 'parenting',        label: 'Parenting & Caregiving',    icon: '🫶' },
+  { id: 'addiction',        label: 'Addiction & Habits',        icon: '🌱' },
 ];
 // ─────────────────────────────────────────────────────────────────────────────
 
