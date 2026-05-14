@@ -23,21 +23,17 @@ interface Moment {
 }
 
 const MOMENTS: Moment[] = [
-  // The four "calming" moments all land on /emergency-calm so the user always
-  // sees the same "You're safe here" chooser and picks what feels right.
-  { id: 'spiralling', icon: Waves, label: "I'm spiralling", to: '/emergency-calm', focusAffinity: ['anxiety', 'overthinking'] },
-  { id: 'overwhelmed', icon: Cloud, label: "I'm overwhelmed", to: '/emergency-calm', focusAffinity: ['stress', 'parenting'] },
-  { id: 'ground', icon: Anchor, label: 'I need to ground myself', to: '/emergency-calm', focusAffinity: ['trauma'] },
-  { id: 'far-away', icon: Wind, label: 'I feel far away', to: '/emergency-calm', focusAffinity: ['depression', 'identity'] },
-  // Anger goes to the therapeutic tools library for active regulation.
-  { id: 'angry', icon: Flame, label: "I'm angry", to: '/tools', focusAffinity: ['anger'] },
-  // Grief lands in the held-space "Sit with this" screen.
-  { id: 'grieving', icon: HeartCrack, label: "I'm grieving", to: '/sit', focusAffinity: ['grief'] },
+  { id: 'spiralling', icon: Waves, label: "I'm spiralling", to: '/moments/spiralling', focusAffinity: ['anxiety', 'overthinking'] },
+  { id: 'overwhelmed', icon: Cloud, label: "I'm overwhelmed", to: '/moments/overwhelmed', focusAffinity: ['stress', 'parenting'] },
+  { id: 'ground', icon: Anchor, label: 'I need to ground myself', to: '/moments/ground', focusAffinity: ['trauma'] },
+  { id: 'far-away', icon: Wind, label: 'I feel far away', to: '/moments/faraway', focusAffinity: ['depression', 'identity'] },
+  { id: 'angry', icon: Flame, label: "I'm angry", to: '/moments/anger', focusAffinity: ['anger'] },
+  { id: 'grieving', icon: HeartCrack, label: "I'm grieving", to: '/moments/grief', focusAffinity: ['grief'] },
 ];
 
 /** Optional swap-in moments triggered by specific focus areas. */
 const ADAPTIVE_MOMENTS: Record<string, Moment> = {
-  sleep: { id: 'sleepless', icon: Moon, label: "I can't sleep", to: '/emergency-calm' },
+  sleep: { id: 'sleepless', icon: Moon, label: "I can't sleep", to: '/moments/spiralling' },
   addiction: { id: 'urge', icon: Sparkles, label: "I'm having an urge", to: '/tools' },
 };
 

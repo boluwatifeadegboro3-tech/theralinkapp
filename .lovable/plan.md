@@ -1,101 +1,116 @@
-# Plan — Make TheraLink feel intelligent
+## The Six Moments — six fully distinct screens
 
-Five distinct changes. All are scoped, no scope creep.
+Replace the current behaviour where every Moment tile dumps the user into `/emergency-calm`. Build six standalone routes under `/moments/*`, each with its own palette, layout, primary tool, motion, and voice — exactly per the attached `theralink-six-moments.html` reference.
 
----
-
-## 1. Captured moments → live in Memory
-
-Currently `CaptureFab` writes to `captured_moments` but they're not surfaced anywhere. Move them into the user-visible Memory page so "capture this" actually means something.
-
-- **`src/pages/Memory.tsx`**: add a new top section "Things you captured" that lists the most recent ~20 rows from `captured_moments` (newest first), each with its short text, optional mood/tag, and timestamp. Allow inline delete.
-- **`src/components/dashboard/CaptureFab.tsx`**: after a successful save, toast with a "View in Memory" action that links to `/memory#captured`.
-- No schema changes — table already exists with RLS.
-
-## 2. Add new focus areas + actually use them
-
-The screenshot's grid is missing several states. Add them, and make the rest of the app read from them.
-
-- **`src/config/questionnaireConfig.ts`**: extend `GOAL_OPTIONS` with the new entries:
-  - `grief` — "Grief & Loss" 🕊️
-  - `sleep` — "Sleep Difficulties" 🌙
-  - `anger` — "Anger & Irritability" 🔥
-  - `body_image` — "Body Image & Eating" 🍃
-  - `identity` — "Identity & Belonging" 🪞
-  - `parenting` — "Parenting & Caregiving" 🫶
-  - `addiction` — "Addiction & Habits" 🌱
-- Keep existing 9. New options appear automatically in `FocusAreas.tsx` (Profile) and onboarding `GoalSelector.tsx` because both read from `GOAL_OPTIONS`.
-- **Make TheraLink act on focus areas** (the "feel intelligent" part):
-  - **Dashboard `MomentsGrid`**: re-order/swap moments based on the user's top focus areas. e.g. user with `sleep` focus sees "I can't sleep" replace one slot; `anger` user gets "I'm angry" pinned; `grief` user gets "I'm grieving" first.
-  - **Adaptive prompts (`src/lib/checkin/adaptivePrompts.ts`)**: weight prompt selection by focus areas in addition to time-of-day/mood.
-  - **Today's Focus card** (`usePersonalizedGreeting` / dashboard greeting): when no urgent signal, surface a line tied to the user's top focus area ("You marked Sleep as a focus — your last 3 Sundays have been rough").
-  - **Companions/Tracks library ordering**: in `src/pages/Library.tsx`, sort track and companion cards so items matching focus areas appear first (use existing `trackCircleMapping.ts` style id mapping).
-
-No new tables — focus areas already store on `profiles`.
-
-## 3. Today's action on every guided-track lesson
-
-Track modules already render `minimum_viable_action` as "Today's action" (`ModuleContent.tsx`). The recent appends to Tracks 1/2/3 don't all populate it.
-
-- **Migration**: audit `track_modules` rows where `minimum_viable_action IS NULL OR ''` and backfill a one-line, track-specific action for each (Anxiety: "Name 3 sensations in your body right now"; Grief: "Light a candle for one minute and notice"; etc.). Done as a single SQL `UPDATE … CASE` per track.
-- Confirm `ModuleContent.tsx` always shows the block (it currently conditionally hides it when empty — keep that).
-
-## 4. Fix moment-button routing
-
-Update `src/components/dashboard/MomentsGrid.tsx` so the four "calming" moments share one destination, anger goes to tools, and grieving goes to a "just here" screen.
-
-- **Spiralling / overwhelmed / ground / far-away** → all navigate to `/emergency-calm` which renders the "You're safe here" chooser (3rd attachment). Verify `EmergencyCalm.tsx` matches that visual: cream background, serif "You're safe here", three cards (Breathing Reset / 5-4-3-2-1 Grounding / Quick Body Scan). Adjust copy/styling if it diverges.
-- **I'm angry** → `/tools` (TherapeuticTools page).
-- **I'm grieving** → `/sit` which already exists; tweak copy to exactly: heading "You don't have to do anything." and subline "I'm just here." Remove other extra elements; keep the soft pulse + close button only.
-
-## 5. Redesign Thera chat to match the spec (with TheraLink logo)
-
-Apply the uploaded HTML's clean two-screen pattern to the existing `SupportChat.tsx` flow.
-
-- **`src/pages/SupportChat.tsx` / `SupportChatContainer.tsx`**:
-  - Strip the right-side Insights/Context/system cards from the chat view. Chat is just messages, time dividers, and an input.
-  - New header: hamburger (opens history overlay) on the left, small TheraLink heart logo + "Thera" centered, overflow `⋯` on the right.
-  - Use the design tokens from the spec: cream background, sage accents, Cormorant serif italic for Thera's opener line, Outfit for body. Add CSS vars locally or extend `index.css`.
-  - User bubbles: forest-green bg, cream text, bottom-right small radius.
-  - Thera bubbles: white, soft shadow, bottom-left small radius. First line in italic Cormorant serif when it's a greeting/opener.
-  - Input bar: pill with mic + send, "In crisis — get help now" link below in rust color.
-- **History view**: new component `ConversationHistoryOverlay.tsx` that renders as a full-screen overlay (not a sidebar):
-  - Header: ← Back, "Your conversations" (Cormorant), "Private to you, always.", "+ New chat" pill.
-  - Search bar.
-  - Conversations grouped by `This week / Last week / Earlier` from `chat_conversations.updated_at`.
-  - Each card: italic Cormorant title (use existing auto-title), preview (first user msg), tag chip (derived from `lastAnalysis.primaryEmotion` or stored on conversation), message count.
-  - Active conversation highlighted in sage-pale.
-- **TheraLink logo**: import the existing app heart logo (`src/assets/...` already used in header) and render it next to "Thera" in the chat header — small (24px), inline with the orb pulse animation as a fallback when no avatar.
-- Keep all backend logic (`useSupportChat`, edge function, streaming, persistence) untouched.
-
-## Out of scope
-- Voice notes, pattern reflections cron, anniversary cards (Phase 2/3 from prior plan) — not requested here.
-- Renaming "Theralink" → "TheraLink" across the app.
-
----
-
-## Technical notes
-
-- All DB changes are additive: one migration for backfilling `track_modules.minimum_viable_action`. No new tables.
-- `captured_moments` already has the columns needed for the Memory list.
-- `MomentsGrid` route changes are pure frontend.
-- The Thera redesign is a CSS/markup overhaul of existing components; the message stream, history fetch, and conversation CRUD in `useSupportChat` stay as-is.
-- Focus-area-driven personalization reads `profiles.focus_areas` (already populated) — no schema work, just reading it in 3-4 more places.
+### Routes & file layout
 
 ```text
-Memory page
- ├─ Things you captured  ← new section (captured_moments)
- ├─ Patterns
- └─ Reflections
+src/pages/moments/
+  Spiralling.tsx     -> /moments/spiralling   (4-7-8 breath)
+  Overwhelmed.tsx    -> /moments/overwhelmed  (worry list)
+  Ground.tsx         -> /moments/ground       (5-4-3-2-1 senses)
+  FarAway.tsx        -> /moments/faraway      (3 anchor cards)
+  Anger.tsx          -> /moments/anger        (3 tool cards, movement primary)
+  Grief.tsx          -> /moments/grief        (candle companion)
 
-Dashboard
- ├─ MomentsGrid (re-ordered by focus_areas)
- │   ├─ spiralling/overwhelmed/ground/far-away → /emergency-calm
- │   ├─ angry                                  → /tools
- │   └─ grieving                               → /sit (minimal copy)
- ├─ CaptureFab → captured_moments → toast → /memory#captured
-
-Thera (/support-chat)
- ├─ Chat view (clean, logo + "Thera")
- └─ History overlay (grouped, searchable)
+src/components/moments/
+  MomentChrome.tsx   (× close, "Moment" centre label, bottom crisis link, optional reflection footer)
+  MomentReflection.tsx ("How are you now?" — better / same / worse, skippable, writes to user_tool_entries)
 ```
+
+Wire all six into `src/App.tsx` as lazy routes. Update `src/components/dashboard/MomentsGrid.tsx` so each tile routes to its own `/moments/*` URL instead of `/emergency-calm`, `/tools`, or `/sit`. Keep the focus-area adaptive ordering.
+
+### Shared chrome (MomentChrome)
+
+- **Top-left** × close button → `navigate('/dashboard')`.
+- **Top-centre** small caps label `MOMENT`.
+- **Bottom** soft link `In crisis — get help now` → `/get-help`.
+- Optional **reflection footer** rendered after the primary tool completes: italic Cormorant "How are you now?" with three pill taps (better / same / worse). Skippable. Logs to `user_tool_entries` with `tool_id = 'moment_<id>'` and `mood_after`.
+- No notifications, badges, streaks, or gamification anywhere.
+
+### Type & font registration
+
+- Add a one-time Google Fonts `<link>` in `index.html` for `Cormorant Garamond` (400/500/600 + italic), `Outfit` (300/400/500/600), `DM Mono` (400/500).
+- Extend `tailwind.config.ts` font families: `serif: 'Cormorant Garamond'`, `sans: 'Outfit'`, `mono: 'DM Mono'` scoped via `font-serif`, `font-sans`, `font-mono` utilities — applied locally inside `/moments/*` only so the rest of the app is untouched.
+- Local CSS vars per screen (no global theme change). Each Moment file declares its own palette inline via a wrapping `<div style={{ ... }}>` using the reference hex values.
+
+### Per-screen specs (brief — full copy/colors mirror the HTML)
+
+**1. Spiralling — `/moments/spiralling`**
+- Background: `linear-gradient(180deg,#1e3a2f,#2d5142,#1e3a2f)`. Cream text.
+- Title (italic Cormorant): "Let's slow this down together".
+- Centre: 4-7-8 breath circle. Real-time animation driven by `requestAnimationFrame` + state machine (4s inhale → 7s hold → 8s exhale = 19s round). Circle scales 0.7 → 1.15 → 1.15 → 0.7. Two concentric rings echo with 600ms / 1200ms delay using CSS `transform` + `opacity` (iOS Safari safe — no `backdrop-filter` dependency).
+- Inside circle: phase + DM Mono count: `breathe in / 4`, `hold / 7`, `breathe out / 8`.
+- Below: `round 2 of 4` faint. Default 4 rounds; tap circle to extend +4.
+- Bottom pills: "Try grounding instead" → `/moments/ground`, "Talk to Thera" → `/thera`.
+- Then reflection footer.
+
+**2. Overwhelmed — `/moments/overwhelmed`**
+- Background: `#f7f4ef` cream, ink text.
+- Header: "Put some _things_ down here". Sub: "you don't have to carry all of it right now."
+- Italic sage prompt: "What's been heaviest today?"
+- Vertical list of single-line inputs styled as cards (sage bullet + input). State-managed array, "Add another…" dashed placeholder appends a row.
+- Bottom: forest button "Pick one to look at →" (navigates to `/journal/new?prompt=<picked>`), text link "Or just leave it here and be done" → returns to dashboard. Listing alone is the medicine; nothing is required.
+- Persists list to `captured_moments` with `kind = 'overwhelm_list'` so it surfaces in Memory.
+
+**3. Ground — `/moments/ground`**
+- Background: `linear-gradient(180deg,#e8d8c4,#d4b87a)` + soft radial glow top.
+- Header: "Come back to your _body_". Sub: "5 — 4 — 3 — 2 — 1. slow as you need."
+- Stack of 5 cards. Active card cream with shadow + hint ("name them out loud if you can"). Inactive cards muted. Completed cards fade + strikethrough numeral.
+- Large rust Cormorant numeral left, sense name right.
+- Tap active card to advance.
+- Bottom pills: "Cold water" → `/tools?focus=cold_water`, "Talk to Thera" → `/thera`.
+
+**4. Far Away — `/moments/faraway`**
+- Background: `linear-gradient(180deg,#6b5f7a,#c9c0d4)` + soft glow top.
+- Header (italic): "Let's find your way back, slowly". Sub: "no rush. you're here. one anchor at a time."
+- Three glass-effect cards (`bg-white/15 backdrop-blur-md` with `-webkit-backdrop-filter` fallback for iOS).
+  - Anchor 01: "Name where you are." + input `I am in…`
+  - Anchor 02: "Find a strong sensation." + descriptor "Cold water. Strong taste. Press your feet into the floor."
+  - Anchor 03: "One sentence that's true right now." + input `I am here. This is now.`
+- Plain-language only — never the word "dissociation".
+- Bottom: "Slow body scan" → `/tools?focus=body_scan`, "Talk to Thera" → `/thera`.
+
+**5. Anger — `/moments/anger`**
+- Background: `linear-gradient(180deg,#c4623a,#a85a3e)` + inline SVG noise overlay (40% opacity, `mix-blend-mode: overlay`).
+- Header: "Anger is **information**. Let's move it." Sub: "you don't have to be calm. you have to be safe."
+- Italic Cormorant validation: "Something crossed a line. Your body is telling you it mattered."
+- Three stacked cards:
+  - PRIMARY (cream bg, terracotta text, big shadow): "Move it through your body — 90 seconds. fists, breath, motion." → tap = inline 90s DM Mono countdown timer with motion prompts.
+  - "Write what you can't say — private. nobody sees this." → in-page `<textarea>`, never persisted (`localStorage` ephemeral, cleared on close).
+  - "What's underneath? — after the heat. hurt, fear, helplessness." → reveals reflective prompt panel.
+- Movement is default; insight only after.
+- Bottom: "Talk to Thera", "I just need space" (close to dashboard).
+- Copy must never tell the user to calm down — enforced by code review of strings.
+
+**6. Grief — `/moments/grief`**
+- Background: `linear-gradient(180deg,#f7f4ef,#d8e2dc)` + gold radial glow upper-right.
+- **Candle component** top-right: 3×22px pale candle body, 9×14px flame above with radial gold→rust gradient. Pure CSS keyframe `flicker 2.8s infinite` animating `transform: scaleY() translateX()` + `opacity` + `filter: blur()`. Only moving element. iOS Safari safe (no JS, no `backdrop-filter`).
+- Header (italic): "Grief comes in waves, not stages". Sub: "today might be heavier, or lighter, or strange. all of it is allowed."
+- Witness line (italic): "You don't have to do anything here. But if you want, there are three small things waiting."
+- Three soft white cards: Be with a memory / Write something to them / Breathe through this wave (links to inline 90s breath sub-view).
+- Single full-width sage button "Talk to Thera" at bottom.
+- User can sit on this screen and do nothing — the candle is the experience.
+
+### Data & persistence
+
+- Reflection answers + Overwhelmed lists write to existing `user_tool_entries` and `captured_moments` tables. **No new migrations.**
+- Anger "Write what you can't say" intentionally never leaves the device.
+
+### iOS Safari verification
+
+Test in iOS Safari live preview after build:
+1. **Breath circle** — confirm `transform: scale()` runs smoothly at 60fps, no layout jank from concentric rings, count text re-renders cleanly without flicker.
+2. **Candle flicker** — confirm CSS keyframes animate (some `filter` properties stutter on older iOS; fall back to `opacity + scaleY` only if needed).
+3. **Glass cards on Far Away** — confirm `-webkit-backdrop-filter` renders; if not supported, fall back to translucent solid.
+4. **× close** — returns to `/dashboard` from each route, no history pollution.
+
+### How to test (walkthrough you'll get after build)
+
+For each route, I'll give you a one-line preview-deep-link and the specific thing to look at (breath sync, candle flicker, list persistence, etc.).
+
+### Out of scope (explicitly)
+
+- No changes to `/emergency-calm`, `/sit`, `/tools`, or `/thera` — those stay as deeper destinations.
+- No new database migrations.
+- No global font/theme swap — Moment fonts are scoped locally so the rest of TheraLink's clinical minimal system is untouched.

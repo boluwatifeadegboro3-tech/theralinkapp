@@ -27,6 +27,12 @@ const Growth = lazy(() => import("./pages/Growth"));
 const Activity = lazy(() => import("./pages/Activity"));
 const Reflections = lazy(() => import("./pages/Reflections"));
 const EmergencyCalm = lazy(() => import("./pages/EmergencyCalm"));
+const MomentSpiralling = lazy(() => import("./pages/moments/Spiralling"));
+const MomentOverwhelmed = lazy(() => import("./pages/moments/Overwhelmed"));
+const MomentGround = lazy(() => import("./pages/moments/Ground"));
+const MomentFarAway = lazy(() => import("./pages/moments/FarAway"));
+const MomentAnger = lazy(() => import("./pages/moments/Anger"));
+const MomentGrief = lazy(() => import("./pages/moments/Grief"));
 const SkillLibrary = lazy(() => import("./pages/SkillLibrary"));
 const Tracks = lazy(() => import("./pages/Tracks"));
 
@@ -144,6 +150,12 @@ const router = createBrowserRouter(
         { path: "/moderator", element: <Moderator /> },
         { path: "/admin", element: <Admin /> },
         { path: "/emergency-calm", element: <EmergencyCalm /> },
+        { path: "/moments/spiralling", element: <MomentSpiralling /> },
+        { path: "/moments/overwhelmed", element: <MomentOverwhelmed /> },
+        { path: "/moments/ground", element: <MomentGround /> },
+        { path: "/moments/faraway", element: <MomentFarAway /> },
+        { path: "/moments/anger", element: <MomentAnger /> },
+        { path: "/moments/grief", element: <MomentGrief /> },
         { path: "/support-chat", element: <SupportChat /> },
         { path: "/thera", element: <SupportChat /> },
         { path: "/chat", element: <SupportChat /> },
