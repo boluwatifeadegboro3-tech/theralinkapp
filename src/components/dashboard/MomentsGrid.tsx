@@ -17,11 +17,15 @@ interface Moment {
 }
 
 const MOMENTS: Moment[] = [
-  { id: 'spiralling', icon: Waves, label: "I'm spiralling", to: '/emergency-calm?start=spiral' },
-  { id: 'overwhelmed', icon: Cloud, label: "I'm overwhelmed", to: '/emergency-calm?start=breathing' },
-  { id: 'ground', icon: Anchor, label: 'I need to ground myself', to: '/emergency-calm?start=grounding' },
-  { id: 'far-away', icon: Wind, label: 'I feel far away', to: '/emergency-calm?start=grounding' },
-  { id: 'angry', icon: Flame, label: "I'm angry", to: '/tools?category=emotional-regulation' },
+  // The four "calming" moments all land on /emergency-calm so the user always
+  // sees the same "You're safe here" chooser and picks what feels right.
+  { id: 'spiralling', icon: Waves, label: "I'm spiralling", to: '/emergency-calm' },
+  { id: 'overwhelmed', icon: Cloud, label: "I'm overwhelmed", to: '/emergency-calm' },
+  { id: 'ground', icon: Anchor, label: 'I need to ground myself', to: '/emergency-calm' },
+  { id: 'far-away', icon: Wind, label: 'I feel far away', to: '/emergency-calm' },
+  // Anger goes to the therapeutic tools library for active regulation.
+  { id: 'angry', icon: Flame, label: "I'm angry", to: '/tools' },
+  // Grief lands in the held-space "Sit with this" screen.
   { id: 'grieving', icon: HeartCrack, label: "I'm grieving", to: '/sit' },
 ];
 
