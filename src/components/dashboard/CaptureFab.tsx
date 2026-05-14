@@ -1,10 +1,12 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Plus, X } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
+import { ToastAction } from '@/components/ui/toast';
 import { cn } from '@/lib/utils';
 
 /**
@@ -18,6 +20,7 @@ import { cn } from '@/lib/utils';
 export function CaptureFab() {
   const { user } = useAuth();
   const { toast } = useToast();
+  const navigate = useNavigate();
   const [open, setOpen] = useState(false);
   const [text, setText] = useState('');
   const [saving, setSaving] = useState(false);
@@ -47,7 +50,15 @@ export function CaptureFab() {
     }
     setText('');
     setOpen(false);
-    toast({ title: 'Caught it.', description: "It's safe with you." });
+    toast({
+      title: 'Caught it.',
+      description: "It's safe in your Memory.",
+      action: (
+        <ToastAction altText="View in Memory" onClick={() => navigate('/memory#captured')}>
+          View
+        </ToastAction>
+      ),
+    });
   };
 
   return (

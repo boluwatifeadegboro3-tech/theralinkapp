@@ -1,13 +1,14 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowLeft, Sparkles } from 'lucide-react';
-import { format, subDays } from 'date-fns';
+import { ArrowLeft, Sparkles, Trash2, Bookmark } from 'lucide-react';
+import { format, formatDistanceToNow, subDays } from 'date-fns';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
+import { useToast } from '@/hooks/use-toast';
 import { LIFE_EXPERIENCE_GROUPS, flattenItemIds } from '@/lib/lifeExperiences';
 
 interface Reflection {
@@ -19,21 +20,29 @@ interface Reflection {
 }
 
 interface ThemeRow { theme: string; created_at: string }
+interface CapturedMoment {
+  id: string;
+  text: string | null;
+  kind: string | null;
+  created_at: string;
+}
 
 export default function Memory() {
   const navigate = useNavigate();
   const { user, profile } = useAuth();
+  const { toast } = useToast();
   const [loading, setLoading] = useState(true);
   const [reflections, setReflections] = useState<Reflection[]>([]);
   const [themes, setThemes] = useState<ThemeRow[]>([]);
   const [narrative, setNarrative] = useState<string | null>(null);
+  const [captured, setCaptured] = useState<CapturedMoment[]>([]);
 
   useEffect(() => {
     if (!user) return;
     (async () => {
       setLoading(true);
       const since = subDays(new Date(), 60).toISOString();
-      const [rRes, tRes, nRes] = await Promise.all([
+      const [rRes, tRes, nRes, cRes] = await Promise.all([
         (supabase as any)
           .from('check_ins')
           .select('id, created_at, reflection_text, mood_int, feeling_tags')
@@ -52,13 +61,30 @@ export default function Memory() {
           .select('narrative, generated_at')
           .eq('user_id', user.id)
           .maybeSingle(),
+        (supabase as any)
+          .from('captured_moments')
+          .select('id, text, kind, created_at')
+          .eq('user_id', user.id)
+          .order('created_at', { ascending: false })
+          .limit(30),
       ]);
       setReflections(rRes.data || []);
       setThemes(tRes.data || []);
       setNarrative(nRes.data?.narrative || null);
+      setCaptured(cRes.data || []);
       setLoading(false);
     })();
   }, [user]);
+
+  const deleteCaptured = async (id: string) => {
+    const prev = captured;
+    setCaptured(captured.filter((c) => c.id !== id));
+    const { error } = await (supabase as any).from('captured_moments').delete().eq('id', id);
+    if (error) {
+      setCaptured(prev);
+      toast({ title: 'Could not delete', description: error.message, variant: 'destructive' });
+    }
+  };
 
   const labelByKey = useMemo(() => {
     const m: Record<string, string> = {};
@@ -108,7 +134,48 @@ export default function Memory() {
           </section>
         )}
 
-        {/* What you're here for */}
+        {/* Things you captured — anchor target for CaptureFab toast */}
+        <section id="captured" className="scroll-mt-20">
+          <div className="flex items-center gap-2 mb-3">
+            <Bookmark className="h-3.5 w-3.5 text-primary" />
+            <p className="eyebrow" style={{ color: '#4a7c6a' }}>Things you captured</p>
+          </div>
+          {loading ? (
+            <Skeleton className="h-24 w-full" />
+          ) : captured.length === 0 ? (
+            <p className="text-sm text-muted-foreground italic">
+              Anything you tap "capture" on from the dashboard will land here. No pressure to write a lot.
+            </p>
+          ) : (
+            <div className="space-y-2">
+              {captured.map((c) => (
+                <div
+                  key={c.id}
+                  className="group rounded-xl border border-card-border bg-card p-3.5 flex items-start gap-3"
+                >
+                  <div className="flex-1 min-w-0">
+                    <p className="text-sm text-foreground/90 leading-relaxed whitespace-pre-wrap break-words">
+                      {c.text || <em className="text-muted-foreground">(empty)</em>}
+                    </p>
+                    <p className="mt-1.5 text-[11px] text-muted-foreground">
+                      {formatDistanceToNow(new Date(c.created_at), { addSuffix: true })}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => deleteCaptured(c.id)}
+                    aria-label="Delete"
+                    className="opacity-0 group-hover:opacity-100 transition-opacity text-muted-foreground hover:text-destructive p-1 -mr-1"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+
+
         {experienceLabels.length > 0 && (
           <section>
             <p className="eyebrow mb-3">What you're here for</p>
