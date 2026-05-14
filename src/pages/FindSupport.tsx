@@ -196,13 +196,13 @@ function RequestDialog({
       return;
     }
     setSubmitting(true);
-    const { error } = await supabase.from('public_session_requests').insert({
+    const { data: inserted, error } = await supabase.from('public_session_requests').insert({
       therapist_user_id: therapist.id,
       requester_name: parsed.data.requester_name,
       requester_email: parsed.data.requester_email,
       context: parsed.data.context || null,
       preferred_times: parsed.data.preferred_times || null,
-    });
+    }).select('id').single();
     setSubmitting(false);
     if (error) {
       toast({
@@ -211,6 +211,12 @@ function RequestDialog({
         variant: 'destructive',
       });
       return;
+    }
+    // Fire-and-forget therapist + admin notification
+    if (inserted?.id) {
+      supabase.functions.invoke('notify-therapist-session-request', {
+        body: { requestId: inserted.id },
+      }).catch(() => {});
     }
     toast({
       title: 'Request sent',
