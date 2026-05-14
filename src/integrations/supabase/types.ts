@@ -1990,6 +1990,8 @@ export type Database = {
           current_client_count: number | null
           daily_anchor_ritual: string | null
           daily_quote_enabled: boolean | null
+          discoverable: boolean
+          discoverable_status: string
           dismissed_first_client_prompt: boolean
           eligibility_confirmed: boolean | null
           email: string
@@ -2016,6 +2018,10 @@ export type Database = {
           practice_modality: string | null
           preferred_nudge_time: string | null
           professional_title: string | null
+          public_bio: string | null
+          public_languages: string[]
+          public_modality: string | null
+          public_region: string | null
           reengagement_email_unsubscribed: boolean | null
           referral_code: string | null
           referral_source: string | null
@@ -2048,6 +2054,8 @@ export type Database = {
           current_client_count?: number | null
           daily_anchor_ritual?: string | null
           daily_quote_enabled?: boolean | null
+          discoverable?: boolean
+          discoverable_status?: string
           dismissed_first_client_prompt?: boolean
           eligibility_confirmed?: boolean | null
           email: string
@@ -2074,6 +2082,10 @@ export type Database = {
           practice_modality?: string | null
           preferred_nudge_time?: string | null
           professional_title?: string | null
+          public_bio?: string | null
+          public_languages?: string[]
+          public_modality?: string | null
+          public_region?: string | null
           reengagement_email_unsubscribed?: boolean | null
           referral_code?: string | null
           referral_source?: string | null
@@ -2106,6 +2118,8 @@ export type Database = {
           current_client_count?: number | null
           daily_anchor_ritual?: string | null
           daily_quote_enabled?: boolean | null
+          discoverable?: boolean
+          discoverable_status?: string
           dismissed_first_client_prompt?: boolean
           eligibility_confirmed?: boolean | null
           email?: string
@@ -2132,6 +2146,10 @@ export type Database = {
           practice_modality?: string | null
           preferred_nudge_time?: string | null
           professional_title?: string | null
+          public_bio?: string | null
+          public_languages?: string[]
+          public_modality?: string | null
+          public_region?: string | null
           reengagement_email_unsubscribed?: boolean | null
           referral_code?: string | null
           referral_source?: string | null
@@ -2210,6 +2228,64 @@ export type Database = {
           {
             foreignKeyName: "progress_cards_user_id_fkey"
             columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "therapist_profiles_public"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      public_session_requests: {
+        Row: {
+          context: string | null
+          created_at: string
+          id: string
+          preferred_times: string | null
+          requester_email: string
+          requester_name: string
+          status: string
+          therapist_user_id: string
+          updated_at: string
+        }
+        Insert: {
+          context?: string | null
+          created_at?: string
+          id?: string
+          preferred_times?: string | null
+          requester_email: string
+          requester_name: string
+          status?: string
+          therapist_user_id: string
+          updated_at?: string
+        }
+        Update: {
+          context?: string | null
+          created_at?: string
+          id?: string
+          preferred_times?: string | null
+          requester_email?: string
+          requester_name?: string
+          status?: string
+          therapist_user_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "public_session_requests_therapist_user_id_fkey"
+            columns: ["therapist_user_id"]
+            isOneToOne: false
+            referencedRelation: "client_profiles_safe"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "public_session_requests_therapist_user_id_fkey"
+            columns: ["therapist_user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "public_session_requests_therapist_user_id_fkey"
+            columns: ["therapist_user_id"]
             isOneToOne: false
             referencedRelation: "therapist_profiles_public"
             referencedColumns: ["id"]
@@ -4552,6 +4628,18 @@ export type Database = {
       get_demographic_aggregates: {
         Args: { p_end?: string; p_start?: string }
         Returns: Json
+      }
+      get_discoverable_therapists: {
+        Args: never
+        Returns: {
+          id: string
+          nickname: string
+          public_bio: string
+          public_languages: string[]
+          public_modality: string
+          public_region: string
+          therapist_avatar_url: string
+        }[]
       }
       get_marketplace_therapists: {
         Args: never
