@@ -73,11 +73,11 @@ const TILES = [
     to: '/skill-library',
   },
   {
-    id: 'tracks',
+    id: 'library',
     icon: Layers,
-    label: 'Tracks',
-    description: 'Structured programmes for anxiety, stress, grief, and more.',
-    to: '/tracks',
+    label: 'Library',
+    description: 'Reads & longer programs, on demand.',
+    to: '/library',
   },
 ];
 

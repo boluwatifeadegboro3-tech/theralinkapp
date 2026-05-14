@@ -18,6 +18,8 @@ import { CheckInPromptCard } from '@/components/dashboard/CheckInPromptCard';
 import { NextSessionCard } from '@/components/dashboard/NextSessionCard';
 import { RecentCheckinsCard } from '@/components/dashboard/RecentCheckinsCard';
 import { BetweenSessionGrid } from '@/components/dashboard/BetweenSessionGrid';
+import { MomentsGrid } from '@/components/dashboard/MomentsGrid';
+import { CaptureFab } from '@/components/dashboard/CaptureFab';
 import { RiskFlagWarning } from '@/components/dashboard/RiskFlagWarning';
 
 import { AppTour } from '@/components/onboarding/AppTour';
@@ -153,13 +155,16 @@ export default function Dashboard() {
               </div>
             );
           })()}
-          {/* 5. If you need support right now — inline spiraling CTA */}
+          {/* 5. Right now — six on-demand moments. Zero friction. */}
+          <MomentsGrid />
+
+          {/* 6. Crisis path — always visible, separate from moments */}
           <div className="space-y-2">
-            <p className="eyebrow" style={{ color: '#4a7c6a' }}>If you need support right now</p>
+            <p className="eyebrow" style={{ color: '#4a7c6a' }}>If you're in crisis</p>
             <EmergencyRegulationButton variant="inline" />
           </div>
 
-          {/* 6. Between-session support 2x2 */}
+          {/* 7. The rest of the toolkit */}
           <BetweenSessionGrid />
 
           {/* 6. Daily quote band — gold italic Cormorant */}
@@ -187,6 +192,7 @@ export default function Dashboard() {
       
       <SpiralSessionModal open={spiralOpen} onOpenChange={setSpiralOpen} />
       <InstallPrompt />
+      <CaptureFab />
     </div>
   );
 }

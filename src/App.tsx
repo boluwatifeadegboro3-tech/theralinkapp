@@ -68,6 +68,8 @@ const Founder = lazy(() => import("./pages/Founder"));
 const Trust = lazy(() => import("./pages/Trust"));
 const IncidentResponse = lazy(() => import("./pages/IncidentResponse"));
 const DPIA = lazy(() => import("./pages/DPIA"));
+const Library = lazy(() => import("./pages/Library"));
+const Sit = lazy(() => import("./pages/Sit"));
 
 // Heavy AppShell — auth/subscription/toaster providers and adornments.
 // Loaded lazily so the landing page doesn't ship them in the initial bundle.
@@ -184,6 +186,8 @@ const router = createBrowserRouter(
         { path: "/ai-transparency", element: <AITransparency /> },
         { path: "/memory", element: <Memory /> },
         { path: "/ritual/evening", element: <EveningRitual /> },
+        { path: "/library", element: <Library /> },
+        { path: "/sit", element: <Sit /> },
         { path: "*", element: <NotFound /> },
       ],
     },
