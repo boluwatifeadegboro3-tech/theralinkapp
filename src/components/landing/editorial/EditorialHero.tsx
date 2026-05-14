@@ -23,16 +23,16 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
       }}
     >
       <div className="max-w-[1200px] mx-auto relative">
-        <div className="max-w-[560px] relative z-10">
-          {/* OS tagline */}
+        <div className="max-w-[620px] relative z-10">
+          {/* Role tagline */}
           <p
-            className="font-display italic text-[16px] md:text-[17px] mb-6 ll-fade-up"
-            style={{ color: 'var(--ll-ink-light)', animationDelay: '0.1s' }}
+            className="text-[11px] md:text-[12px] font-medium tracking-[0.18em] uppercase mb-5 ll-fade-up"
+            style={{ color: 'var(--ll-sage)', animationDelay: '0.1s' }}
           >
-            {t('hero.osTagline', 'The OS for modern mental healthcare')}
+            {audience === 'therapist' ? 'For practitioners' : 'For me'}
           </p>
 
-          {/* Audience toggle — prominent segmented pill */}
+          {/* Audience toggle */}
           <div
             className="inline-flex items-center p-1 rounded-full mb-8 ll-fade-up bg-white"
             style={{
@@ -54,7 +54,7 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
                 boxShadow: audience === 'therapist' ? '0 2px 8px rgba(74,124,106,0.25)' : 'none',
               }}
             >
-              {t('hero.toggleTherapist', "I'm a therapist")}
+              I'm a therapist
             </button>
             <button
               onClick={() => onAudienceChange('client')}
@@ -68,49 +68,47 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
                 boxShadow: audience === 'client' ? '0 2px 8px rgba(74,124,106,0.25)' : 'none',
               }}
             >
-              {t('hero.toggleClient', "I'm a client")}
+              I need support
             </button>
           </div>
 
           {/* Headline */}
           {audience === 'client' ? (
             <h1
-              className="font-display text-[44px] md:text-[60px] lg:text-[68px] leading-[1.05] mb-6 ll-fade-up"
+              className="font-display text-[40px] md:text-[58px] lg:text-[64px] leading-[1.05] mb-6 ll-fade-up"
               style={{ color: 'var(--ll-ink)', animationDelay: '0.2s' }}
             >
-              {t('clientHero.headlineA', "You don't have to")}
-              <br />
-              <em style={{ color: 'var(--ll-sage)' }}>
-                {t('clientHero.headlineEm', 'wait')}
-              </em>{' '}
-              {t('clientHero.headlineB', 'until next week')}
+              A quieter place for the days{' '}
+              <em style={{ color: 'var(--ll-sage)' }}>between</em>.
             </h1>
           ) : (
             <h1
-              className="font-display text-[44px] md:text-[60px] lg:text-[68px] leading-[1.05] mb-6 ll-fade-up"
+              className="font-display text-[40px] md:text-[58px] lg:text-[64px] leading-[1.05] mb-6 ll-fade-up"
               style={{ color: 'var(--ll-ink)', animationDelay: '0.2s' }}
             >
-              {t('hero.editorialHeadlineA', "Therapy doesn't")}
-              <br />
-              <em>{t('hero.editorialHeadlineEm', 'stop')}</em>{' '}
-              {t('hero.editorialHeadlineB', 'when the session ends')}
+              The operating system for{' '}
+              <em style={{ color: 'var(--ll-sage)' }}>modern</em> therapy practices.
             </h1>
           )}
 
-          {/* Sub */}
+          {/* Subline */}
           <p
-            className="text-[17px] md:text-[18px] leading-[1.7] max-w-[460px] mb-9 ll-fade-up font-light"
+            className="text-[18px] md:text-[20px] leading-[1.55] max-w-[520px] mb-5 ll-fade-up"
+            style={{ color: 'var(--ll-ink)', animationDelay: '0.3s' }}
+          >
+            {audience === 'client'
+              ? "Whether you're in therapy or just looking after yourself."
+              : 'Run your practice. Clear the admin desk. Support your clients between sessions.'}
+          </p>
+
+          {/* Body */}
+          <p
+            className="text-[15px] md:text-[16px] leading-[1.75] max-w-[520px] mb-9 ll-fade-up font-light"
             style={{ color: 'var(--ll-ink-light)', animationDelay: '0.35s' }}
           >
             {audience === 'client'
-              ? t(
-                  'clientHero.sub',
-                  'Theralink is a gentle space to check in, reflect and feel supported between sessions — whether or not you have a therapist right now.',
-                )
-              : t(
-                  'hero.editorialSub',
-                  "Theralink keeps clients supported between sessions — and gives therapists everything they need to walk in already knowing.",
-                )}
+              ? "For the days that feel heavy. The thoughts that won't settle. The moments you just need somewhere to land. Theralink is a private space to check in, reflect, and find your way through what you're carrying — one small moment at a time."
+              : 'Theralink handles bookings, notes, and client management end to end — and adds something no other practice tool has: a quiet, secure layer that supports your clients in the days between sessions, so you walk in already knowing.'}
           </p>
 
           {/* CTA */}
@@ -119,46 +117,31 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
             style={{ animationDelay: '0.45s' }}
             id="hero-cta"
           >
-            {audience === 'therapist' ? (
-              <>
-                <Button
-                  asChild
-                  className="h-12 rounded-full px-7 text-[14px] font-medium hover:-translate-y-0.5 transition-all"
-                  style={{ background: 'var(--ll-ink)', color: '#fff' }}
-                >
-                  <Link to="/auth">
-                    {t('hero.editorialCtaPrimary', 'Start using Theralink →')}
-                  </Link>
-                </Button>
-                <Link
-                  to="/auth?mode=signin"
-                  className="text-[13px] underline-offset-4 hover:underline"
-                  style={{ color: 'var(--ll-ink-muted)' }}
-                >
-                  {t('hero.editorialCtaSignIn', 'Already have an account? Sign in')}
-                </Link>
-              </>
-            ) : (
-              <Button
-                asChild
-                className="h-12 rounded-full px-7 text-[14px] font-medium hover:-translate-y-0.5 transition-all"
-                style={{ background: 'var(--ll-ink)', color: '#fff' }}
-              >
-                <Link to="/questionnaire">
-                  {t('clientHero.cta', 'Get started →')}
-                </Link>
-              </Button>
-            )}
+            <Button
+              asChild
+              className="h-12 rounded-full px-7 text-[14px] font-medium hover:-translate-y-0.5 transition-all"
+              style={{ background: 'var(--ll-ink)', color: '#fff' }}
+            >
+              <Link to={audience === 'therapist' ? '/auth' : '/questionnaire'}>
+                {audience === 'therapist' ? 'I’m a therapist →' : 'I need support →'}
+              </Link>
+            </Button>
+            <Link
+              to="/auth?mode=signin"
+              className="text-[13px] underline-offset-4 hover:underline"
+              style={{ color: 'var(--ll-ink-muted)' }}
+            >
+              Already have an account? Sign in
+            </Link>
           </div>
 
           <p
             className="text-[12px] ll-fade-up"
             style={{ color: 'var(--ll-ink-muted)', animationDelay: '0.55s' }}
           >
-            {t(
-              'hero.editorialTrust',
-              'Free to start · No credit card · UK-based platform',
-            )}
+            {audience === 'therapist'
+              ? 'Free to start · No credit card · UK-based platform'
+              : 'Free for clients · No credit card · UK-based'}
           </p>
 
           {/* Mobile preview */}
