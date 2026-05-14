@@ -123,6 +123,27 @@ export type Database = {
         }
         Relationships: []
       }
+      admin_settings: {
+        Row: {
+          admin_email: string
+          cc_admin_on_session_requests: boolean
+          id: boolean
+          updated_at: string
+        }
+        Insert: {
+          admin_email?: string
+          cc_admin_on_session_requests?: boolean
+          id?: boolean
+          updated_at?: string
+        }
+        Update: {
+          admin_email?: string
+          cc_admin_on_session_requests?: boolean
+          id?: boolean
+          updated_at?: string
+        }
+        Relationships: []
+      }
       agenda_templates: {
         Row: {
           agenda_steps: Json
@@ -1978,6 +1999,8 @@ export type Database = {
       }
       profiles: {
         Row: {
+          accreditation_body: string | null
+          accreditation_number: string | null
           additional_context: string | null
           age_range: string | null
           allow_client_messaging: boolean
@@ -1991,7 +2014,10 @@ export type Database = {
           daily_anchor_ritual: string | null
           daily_quote_enabled: boolean | null
           discoverable: boolean
+          discoverable_rejection_reason: string | null
+          discoverable_show_accreditation: boolean
           discoverable_status: string
+          discoverable_submitted_at: string | null
           dismissed_first_client_prompt: boolean
           eligibility_confirmed: boolean | null
           email: string
@@ -2019,8 +2045,10 @@ export type Database = {
           preferred_nudge_time: string | null
           professional_title: string | null
           public_bio: string | null
+          public_display_name: string | null
           public_languages: string[]
           public_modality: string | null
+          public_photo_url: string | null
           public_region: string | null
           reengagement_email_unsubscribed: boolean | null
           referral_code: string | null
@@ -2042,6 +2070,8 @@ export type Database = {
           timezone: string | null
         }
         Insert: {
+          accreditation_body?: string | null
+          accreditation_number?: string | null
           additional_context?: string | null
           age_range?: string | null
           allow_client_messaging?: boolean
@@ -2055,7 +2085,10 @@ export type Database = {
           daily_anchor_ritual?: string | null
           daily_quote_enabled?: boolean | null
           discoverable?: boolean
+          discoverable_rejection_reason?: string | null
+          discoverable_show_accreditation?: boolean
           discoverable_status?: string
+          discoverable_submitted_at?: string | null
           dismissed_first_client_prompt?: boolean
           eligibility_confirmed?: boolean | null
           email: string
@@ -2083,8 +2116,10 @@ export type Database = {
           preferred_nudge_time?: string | null
           professional_title?: string | null
           public_bio?: string | null
+          public_display_name?: string | null
           public_languages?: string[]
           public_modality?: string | null
+          public_photo_url?: string | null
           public_region?: string | null
           reengagement_email_unsubscribed?: boolean | null
           referral_code?: string | null
@@ -2106,6 +2141,8 @@ export type Database = {
           timezone?: string | null
         }
         Update: {
+          accreditation_body?: string | null
+          accreditation_number?: string | null
           additional_context?: string | null
           age_range?: string | null
           allow_client_messaging?: boolean
@@ -2119,7 +2156,10 @@ export type Database = {
           daily_anchor_ritual?: string | null
           daily_quote_enabled?: boolean | null
           discoverable?: boolean
+          discoverable_rejection_reason?: string | null
+          discoverable_show_accreditation?: boolean
           discoverable_status?: string
+          discoverable_submitted_at?: string | null
           dismissed_first_client_prompt?: boolean
           eligibility_confirmed?: boolean | null
           email?: string
@@ -2147,8 +2187,10 @@ export type Database = {
           preferred_nudge_time?: string | null
           professional_title?: string | null
           public_bio?: string | null
+          public_display_name?: string | null
           public_languages?: string[]
           public_modality?: string | null
+          public_photo_url?: string | null
           public_region?: string | null
           reengagement_email_unsubscribed?: boolean | null
           referral_code?: string | null
@@ -2238,10 +2280,12 @@ export type Database = {
         Row: {
           context: string | null
           created_at: string
+          decline_reason: string | null
           id: string
           preferred_times: string | null
           requester_email: string
           requester_name: string
+          responded_at: string | null
           status: string
           therapist_user_id: string
           updated_at: string
@@ -2249,10 +2293,12 @@ export type Database = {
         Insert: {
           context?: string | null
           created_at?: string
+          decline_reason?: string | null
           id?: string
           preferred_times?: string | null
           requester_email: string
           requester_name: string
+          responded_at?: string | null
           status?: string
           therapist_user_id: string
           updated_at?: string
@@ -2260,10 +2306,12 @@ export type Database = {
         Update: {
           context?: string | null
           created_at?: string
+          decline_reason?: string | null
           id?: string
           preferred_times?: string | null
           requester_email?: string
           requester_name?: string
+          responded_at?: string | null
           status?: string
           therapist_user_id?: string
           updated_at?: string
@@ -4632,11 +4680,15 @@ export type Database = {
       get_discoverable_therapists: {
         Args: never
         Returns: {
+          accreditation_body: string
+          accreditation_number: string
           id: string
           nickname: string
           public_bio: string
+          public_display_name: string
           public_languages: string[]
           public_modality: string
+          public_photo_url: string
           public_region: string
           therapist_avatar_url: string
         }[]
