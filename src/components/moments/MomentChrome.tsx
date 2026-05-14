@@ -1,0 +1,84 @@
+import { ReactNode } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { X } from 'lucide-react';
+
+interface MomentChromeProps {
+  children: ReactNode;
+  /** When true, close/crisis text uses cream tone (for dark backgrounds). */
+  darkText?: boolean;
+  /** Background style — either a CSS gradient string or solid color. */
+  background: string;
+  /** Optional ink color override for the moment label. */
+  labelColor?: string;
+  /** Optional crisis-link color override. */
+  crisisColor?: string;
+}
+
+/**
+ * Shared frame for every Moment screen.
+ * - top-left × close → /dashboard
+ * - top-centre "MOMENT" caps label
+ * - bottom soft "In crisis — get help now" link → /get-help
+ *
+ * Each Moment owns its own background, palette and tool. The chrome stays
+ * intentionally minimal so it never competes with the moment itself.
+ */
+export function MomentChrome({
+  children,
+  darkText = false,
+  background,
+  labelColor,
+  crisisColor,
+}: MomentChromeProps) {
+  const navigate = useNavigate();
+  const muted = darkText ? 'rgba(247,244,239,0.55)' : 'rgba(42,38,32,0.45)';
+  const labelTone = labelColor ?? muted;
+  const crisisTone = crisisColor ?? (darkText ? 'rgba(247,244,239,0.5)' : 'rgba(42,38,32,0.45)');
+
+  return (
+    <div
+      style={{
+        background,
+        fontFamily: "'Outfit', system-ui, sans-serif",
+        minHeight: '100dvh',
+      }}
+      className="flex flex-col relative overflow-x-hidden"
+    >
+      {/* Top bar */}
+      <div className="flex items-center justify-between px-5 pt-5 pb-2 shrink-0 relative z-10">
+        <button
+          type="button"
+          onClick={() => navigate('/dashboard')}
+          aria-label="Close"
+          className="w-9 h-9 rounded-full flex items-center justify-center transition-opacity hover:opacity-100"
+          style={{ color: muted, opacity: 0.75 }}
+        >
+          <X className="w-5 h-5" strokeWidth={1.5} />
+        </button>
+        <span
+          className="text-[10px] uppercase font-semibold"
+          style={{ letterSpacing: '2.5px', color: labelTone }}
+        >
+          Moment
+        </span>
+        <span className="w-9 h-9" />
+      </div>
+
+      {/* Body */}
+      <main className="flex-1 flex flex-col w-full max-w-md mx-auto px-5 pb-24 relative z-10">
+        {children}
+      </main>
+
+      {/* Crisis link */}
+      <div className="fixed bottom-4 left-0 right-0 text-center pointer-events-none z-20">
+        <Link
+          to="/get-help"
+          className="pointer-events-auto inline-block text-[11px] tracking-wide underline-offset-4 hover:underline transition-opacity"
+          style={{ color: crisisTone, letterSpacing: '0.5px' }}
+        >
+          In crisis — get help now
+        </Link>
+      </div>
+    </div>
+  );
+}

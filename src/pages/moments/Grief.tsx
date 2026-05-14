@@ -1,0 +1,143 @@
+import { useNavigate } from 'react-router-dom';
+import { MomentChrome } from '@/components/moments/MomentChrome';
+import { usePageMeta } from '@/hooks/usePageMeta';
+
+/**
+ * Grief — the candle is the experience. Three soft cards are optional.
+ * The user is allowed to sit and do nothing.
+ */
+export default function Grief() {
+  usePageMeta({ title: 'Grief comes in waves — TheraLink', description: '' });
+  const navigate = useNavigate();
+
+  return (
+    <MomentChrome
+      background="linear-gradient(180deg, #f7f4ef 0%, #d8e2dc 100%)"
+      labelColor="rgba(74,124,106,0.6)"
+    >
+      {/* Gold radial glow upper-right */}
+      <div
+        className="absolute top-0 right-0 w-[320px] h-[280px] pointer-events-none"
+        style={{
+          background:
+            'radial-gradient(ellipse at top right, rgba(212,184,122,0.45) 0%, rgba(212,184,122,0) 70%)',
+        }}
+      />
+
+      {/* Candle */}
+      <div className="absolute top-20 right-7 z-20 pointer-events-none">
+        <style>{`
+          @keyframes tl-flicker {
+            0%, 100% { transform: scaleY(1) translateX(0); opacity: 0.95; filter: blur(0.4px); }
+            18% { transform: scaleY(1.1) translateX(-0.4px); opacity: 1; filter: blur(0.3px); }
+            35% { transform: scaleY(0.92) translateX(0.5px); opacity: 0.85; filter: blur(0.6px); }
+            52% { transform: scaleY(1.05) translateX(0.2px); opacity: 1; filter: blur(0.4px); }
+            72% { transform: scaleY(0.96) translateX(-0.3px); opacity: 0.9; filter: blur(0.5px); }
+          }
+        `}</style>
+        <div className="flex flex-col items-center">
+          <div
+            style={{
+              width: 9,
+              height: 14,
+              borderRadius: '50% 50% 50% 50% / 60% 60% 40% 40%',
+              background: 'radial-gradient(circle at 50% 65%, #d4b87a 0%, #c4623a 80%)',
+              boxShadow: '0 0 12px 2px rgba(212,184,122,0.5)',
+              transformOrigin: '50% 100%',
+              animation: 'tl-flicker 2.8s ease-in-out infinite',
+            }}
+          />
+          <div
+            style={{
+              width: 1.5,
+              height: 2,
+              background: '#5a544c',
+              opacity: 0.5,
+            }}
+          />
+          <div
+            style={{
+              width: 3,
+              height: 22,
+              background: 'linear-gradient(180deg, #efeae0 0%, #d8d2c4 100%)',
+              borderRadius: 1,
+            }}
+          />
+        </div>
+      </div>
+
+      <div className="pt-4 pb-3 relative z-10 pr-16">
+        <h1
+          className="text-[28px] italic font-medium leading-tight"
+          style={{ fontFamily: "'Cormorant Garamond', serif", color: '#1e3a2f' }}
+        >
+          Grief comes in waves, not stages
+        </h1>
+        <p className="text-[13px] mt-2" style={{ color: '#5a544c' }}>
+          today might be heavier, or lighter, or strange. all of it is allowed.
+        </p>
+        <p
+          className="text-[14px] mt-5 italic"
+          style={{ fontFamily: "'Cormorant Garamond', serif", color: '#4a7c6a' }}
+        >
+          You don't have to do anything here. But if you want, there are three small things waiting.
+        </p>
+      </div>
+
+      <div className="space-y-3 mt-4">
+        {[
+          {
+            t: 'Be with a memory',
+            s: "A photo, a smell, a moment they'd have laughed at.",
+            to: '/journal/new?prompt=A%20memory%20I%20want%20to%20be%20with',
+          },
+          {
+            t: 'Write something to them',
+            s: 'An unsent letter. Stays private to you.',
+            to: '/journal/new?prompt=Unsent%20letter',
+          },
+          {
+            t: 'Breathe through this wave',
+            s: '90 seconds of slow, witnessed breath.',
+            to: '/moments/spiralling',
+          },
+        ].map((c) => (
+          <button
+            key={c.t}
+            type="button"
+            onClick={() => navigate(c.to)}
+            className="w-full text-left rounded-2xl p-4 bg-white"
+            style={{ border: '1px solid rgba(74,124,106,0.18)' }}
+          >
+            <p
+              className="text-[16px] font-medium mb-1"
+              style={{ fontFamily: "'Cormorant Garamond', serif", color: '#1e3a2f' }}
+            >
+              {c.t}
+            </p>
+            <p className="text-[12px]" style={{ color: '#5a544c' }}>
+              {c.s}
+            </p>
+          </button>
+        ))}
+      </div>
+
+      <div className="mt-8">
+        <button
+          type="button"
+          onClick={() => navigate('/thera')}
+          className="w-full px-5 py-3.5 rounded-full text-[14px] font-medium"
+          style={{ background: '#4a7c6a', color: '#f7f4ef' }}
+        >
+          Talk to Thera
+        </button>
+        <p
+          className="text-center text-[12px] italic mt-4"
+          style={{ fontFamily: "'Cormorant Garamond', serif", color: '#8b8478' }}
+        >
+          or sit here. the candle is enough.
+        </p>
+      </div>
+    </MomentChrome>
+  );
+}
