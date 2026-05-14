@@ -9,6 +9,7 @@ import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { QuietModeCard } from './QuietModeCard';
+import { DiscoverabilitySection } from '@/components/settings/DiscoverabilitySection';
 
 export function TherapistSettingsView() {
   const { user } = useAuth();
@@ -138,6 +139,9 @@ export function TherapistSettingsView() {
 
       {/* Quiet Mode (replaces legacy notification toggles) */}
       <QuietModeCard />
+
+      {/* Discoverability — public Find a therapist listing */}
+      <DiscoverabilitySection />
     </div>
   );
 }

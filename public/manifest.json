@@ -1,22 +1,22 @@
 {
-  "name": "THERALINK",
+  "name": "Theralink",
   "short_name": "Theralink",
-  "description": "Calm your mind, regulate emotions, and rebuild stability with structured support.",
-  "theme_color": "#7c3aed",
-  "background_color": "#0c0a09",
+  "description": "A quieter place for the work between therapy sessions. For therapists in private practice and the people they support.",
+  "theme_color": "#1e3a2f",
+  "background_color": "#f7f4ef",
   "display": "standalone",
   "orientation": "portrait",
   "scope": "/",
   "start_url": "/",
   "icons": [
     {
-      "src": "/theralink-logo.png",
-      "sizes": "192x192",
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
-      "src": "/theralink-logo.png",
+      "src": "/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
