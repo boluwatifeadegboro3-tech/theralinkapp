@@ -1,207 +1,101 @@
-# Between-Sessions Rework — TheraLink
+# Plan — Make TheraLink feel intelligent
 
-A staged transformation of the client experience: away from "courses to complete," toward an evidence-aligned, on-demand, adaptive companion. Therapist-side features (digest, alerts, video, notes) are untouched except where they receive new client-side signals.
-
----
-
-## Phase 0 — Strip & re-anchor (foundation)
-
-Goal: remove course-framing without destroying the underlying content.
-
-- **Demote Guided Tracks** from primary navigation. Tracks page stays accessible from a "Library" tab but is no longer surfaced on the dashboard, onboarding, or recommendations.
-- **Detach modules/companions from sequence**. Drop "Module 1 of 8" framing, progress bars, and completion percentages on the client side. Keep the lessons themselves as a searchable, on-demand reading library.
-- **Remove "Focus Areas" from the Profile / Settings page** (the grid in the screenshot). The taxonomy stays in the database — but as adaptive lenses (Phase 2), not a user-managed field.
-- **Keep untouched**: crisis support button, grounding exercises content, mood/check-in spine, pre-session digest, therapist portal.
-- **Permission language pass**: copy sweep across dashboard, check-in, empty states. Replace streak/completion/"keep going" language with permission lines ("It's okay this is still hard," "There's no schedule for this," "You're allowed to skip today").
-
-Out of scope here: deleting any database tables, deleting therapist-side curriculum tools, changing curriculum-rules memory yet (will revise after Phase 1 ships).
+Five distinct changes. All are scoped, no scope creep.
 
 ---
 
-## Phase 1 — Tier 1: the new spine
+## 1. Captured moments → live in Memory
 
-The dashboard's center of gravity moves from "today's lesson" to **Moments + Capture + Adaptive Check-in**.
+Currently `CaptureFab` writes to `captured_moments` but they're not surfaced anywhere. Move them into the user-visible Memory page so "capture this" actually means something.
 
-### 1. Moments library (replaces Tracks on the dashboard)
+- **`src/pages/Memory.tsx`**: add a new top section "Things you captured" that lists the most recent ~20 rows from `captured_moments` (newest first), each with its short text, optional mood/tag, and timestamp. Allow inline delete.
+- **`src/components/dashboard/CaptureFab.tsx`**: after a successful save, toast with a "View in Memory" action that links to `/memory#captured`.
+- No schema changes — table already exists with RLS.
 
-Six entry points, one tap each, immediate tool — no module wrapper:
+## 2. Add new focus areas + actually use them
 
-- I'm spiralling → existing Spiral session flow
-- I can't sleep → short wind-down (breath + body scan, ~3 min)
-- I need to ground myself → 5-4-3-2-1 (already exists, surface here)
-- I'm grieving today → "Sit with this" mode (Phase 2) + gentle prompt
-- I'm overwhelmed → box breathing + permission line
-- I just need to sit with something → Sit with this mode
+The screenshot's grid is missing several states. Add them, and make the rest of the app read from them.
 
-Each Moment ends with: "Would you like to capture anything from this?" → opens Capture.
+- **`src/config/questionnaireConfig.ts`**: extend `GOAL_OPTIONS` with the new entries:
+  - `grief` — "Grief & Loss" 🕊️
+  - `sleep` — "Sleep Difficulties" 🌙
+  - `anger` — "Anger & Irritability" 🔥
+  - `body_image` — "Body Image & Eating" 🍃
+  - `identity` — "Identity & Belonging" 🪞
+  - `parenting` — "Parenting & Caregiving" 🫶
+  - `addiction` — "Addiction & Habits" 🌱
+- Keep existing 9. New options appear automatically in `FocusAreas.tsx` (Profile) and onboarding `GoalSelector.tsx` because both read from `GOAL_OPTIONS`.
+- **Make TheraLink act on focus areas** (the "feel intelligent" part):
+  - **Dashboard `MomentsGrid`**: re-order/swap moments based on the user's top focus areas. e.g. user with `sleep` focus sees "I can't sleep" replace one slot; `anger` user gets "I'm angry" pinned; `grief` user gets "I'm grieving" first.
+  - **Adaptive prompts (`src/lib/checkin/adaptivePrompts.ts`)**: weight prompt selection by focus areas in addition to time-of-day/mood.
+  - **Today's Focus card** (`usePersonalizedGreeting` / dashboard greeting): when no urgent signal, surface a line tied to the user's top focus area ("You marked Sleep as a focus — your last 3 Sundays have been rough").
+  - **Companions/Tracks library ordering**: in `src/pages/Library.tsx`, sort track and companion cards so items matching focus areas appear first (use existing `trackCircleMapping.ts` style id mapping).
 
-### 2. Voice notes for check-ins
+No new tables — focus areas already store on `profiles`.
 
-Add voice input as a first-class alternative to text on:
+## 3. Today's action on every guided-track lesson
 
-- Daily check-in reflection field
-- Capture-this (below)
-- Evening Ritual / pre-session bridge  
-Stored as audio + auto-transcript (Lovable AI / Whisper). Therapist digest reads transcript only.
+Track modules already render `minimum_viable_action` as "Today's action" (`ModuleContent.tsx`). The recent appends to Tracks 1/2/3 don't all populate it.
 
-### 3. Capture-this (one-tap moment recording)
+- **Migration**: audit `track_modules` rows where `minimum_viable_action IS NULL OR ''` and backfill a one-line, track-specific action for each (Anxiety: "Name 3 sensations in your body right now"; Grief: "Light a candle for one minute and notice"; etc.). Done as a single SQL `UPDATE … CASE` per track.
+- Confirm `ModuleContent.tsx` always shows the block (it currently conditionally hides it when empty — keep that).
 
-Floating action button visible on dashboard, check-in, and Moments. Opens a near-blank screen: voice or text, no prompts, no required fields, no tags. Saves to a new `captured_moments` stream visible in Reflections and feeds the pre-session digest.
+## 4. Fix moment-button routing
 
-### 4. Adaptive check-in prompts
+Update `src/components/dashboard/MomentsGrid.tsx` so the four "calming" moments share one destination, anger goes to tools, and grieving goes to a "just here" screen.
 
-Use the existing `life_experiences` taxonomy (already in profile) as a **lens**, not a profile field. Check-in reflection prompt is selected based on the user's lenses + time of day + recent mood:
+- **Spiralling / overwhelmed / ground / far-away** → all navigate to `/emergency-calm` which renders the "You're safe here" chooser (3rd attachment). Verify `EmergencyCalm.tsx` matches that visual: cream background, serif "You're safe here", three cards (Breathing Reset / 5-4-3-2-1 Grounding / Quick Body Scan). Adjust copy/styling if it diverges.
+- **I'm angry** → `/tools` (TherapeuticTools page).
+- **I'm grieving** → `/sit` which already exists; tweak copy to exactly: heading "You don't have to do anything." and subline "I'm just here." Remove other extra elements; keep the soft pulse + close button only.
 
-- grief lens → "Did something today remind you of them?"
-- burnout lens → "Where did your energy go today?"
-- anxiety lens → "What was your body doing today?"  
-Prompt selection lives in `src/lib/checkin/adaptivePrompts.ts` (already exists — extend it).
+## 5. Redesign Thera chat to match the spec (with TheraLink logo)
 
-### 5. Pattern reflections
+Apply the uploaded HTML's clean two-screen pattern to the existing `SupportChat.tsx` flow.
 
-Background job + dashboard card. Surfaces 1 insight at a time when confidence is high:
+- **`src/pages/SupportChat.tsx` / `SupportChatContainer.tsx`**:
+  - Strip the right-side Insights/Context/system cards from the chat view. Chat is just messages, time dividers, and an input.
+  - New header: hamburger (opens history overlay) on the left, small TheraLink heart logo + "Thera" centered, overflow `⋯` on the right.
+  - Use the design tokens from the spec: cream background, sage accents, Cormorant serif italic for Thera's opener line, Outfit for body. Add CSS vars locally or extend `index.css`.
+  - User bubbles: forest-green bg, cream text, bottom-right small radius.
+  - Thera bubbles: white, soft shadow, bottom-left small radius. First line in italic Cormorant serif when it's a greeting/opener.
+  - Input bar: pill with mic + send, "In crisis — get help now" link below in rust color.
+- **History view**: new component `ConversationHistoryOverlay.tsx` that renders as a full-screen overlay (not a sidebar):
+  - Header: ← Back, "Your conversations" (Cormorant), "Private to you, always.", "+ New chat" pill.
+  - Search bar.
+  - Conversations grouped by `This week / Last week / Earlier` from `chat_conversations.updated_at`.
+  - Each card: italic Cormorant title (use existing auto-title), preview (first user msg), tag chip (derived from `lastAnalysis.primaryEmotion` or stored on conversation), message count.
+  - Active conversation highlighted in sage-pale.
+- **TheraLink logo**: import the existing app heart logo (`src/assets/...` already used in header) and render it next to "Thera" in the chat header — small (24px), inline with the orb pulse animation as a fallback when no avatar.
+- Keep all backend logic (`useSupportChat`, edge function, streaming, persistence) untouched.
 
-- "You've mentioned your mother in 5 check-ins this month."
-- "Your sleep tends to dip on Sundays."
-- "Your mood is steadier on days you check in before noon."  
-Sources: `check_ins`, `check_in_themes`, `captured_moments`, reflection text. Generated weekly via edge function, stored in a new `pattern_reflections` table, dismissible.
-
----
-
-## Phase 2 — Tier 2: depth & retention
-
-- **Memory of progress** card: "3 months ago you most often felt anxious. This month it's tired." Computed from check-in history. Shown monthly on dashboard.
-- **Sit-with-this mode**: route `/sit`. Black/cream screen, single line "You don't have to do anything. I'm just here," ambient timer that never nags. Optional capture at the end.
-- **Body-based check-ins**: add "Where in your body?" step to the check-in stepper — a tap-on-figure or chips (chest, throat, stomach, jaw, shoulders, none). New column on `check_ins`.
-- **Anniversary returns**: edge function scans for entries 3/6/12 months old today, surfaces one as a gentle dashboard card. Read-only re-encounter, with optional "write a note to that version of you."
-- **Pre-session bridge**: 48h before a scheduled session, push + in-app prompt: "What do you want to bring into your next session?" Answer flows into `pre_session_digests` as a new field.
-
----
-
-## Phase 3 — Tier 3: language & ritual
-
-- **Emotional vocabulary expansion**: when a check-in reflection is ≤2 words or uses a flat word ("fine," "okay," "bad"), offer 4 more precise alternatives inline.
-- **Letters mode**: new tool under Therapeutic Tools — to younger self, future self, someone lost, a part of self. Saved privately, never shared with therapist unless user explicitly attaches.
-- **User-designed daily anchor**: during onboarding (and editable in Settings), user writes one ritual sentence. Shown on dashboard as a single quiet card. No notifications.
-- **End-of-week reflection**: Sunday morning optional 3-question prompt. Goes into therapist's weekly review only if user toggles "share."
+## Out of scope
+- Voice notes, pattern reflections cron, anniversary cards (Phase 2/3 from prior plan) — not requested here.
+- Renaming "Theralink" → "TheraLink" across the app.
 
 ---
 
 ## Technical notes
 
-**New tables**
+- All DB changes are additive: one migration for backfilling `track_modules.minimum_viable_action`. No new tables.
+- `captured_moments` already has the columns needed for the Memory list.
+- `MomentsGrid` route changes are pure frontend.
+- The Thera redesign is a CSS/markup overhaul of existing components; the message stream, history fetch, and conversation CRUD in `useSupportChat` stay as-is.
+- Focus-area-driven personalization reads `profiles.focus_areas` (already populated) — no schema work, just reading it in 3-4 more places.
 
-- `captured_moments` — `user_id, kind ('voice'|'text'), audio_path, text, transcript, created_at`. RLS: owner only; therapist read via existing `therapist_clients` link if user opts in.
-- `pattern_reflections` — `user_id, kind, body, source_window_start/end, dismissed_at, created_at`. RLS: owner only.
-- `user_anchor_ritual` — single row per user (or column on `profiles`).
-- New columns on `check_ins`: `body_location text[]`, `audio_path text`, `audio_transcript text`.
+```text
+Memory page
+ ├─ Things you captured  ← new section (captured_moments)
+ ├─ Patterns
+ └─ Reflections
 
-**New / changed edge functions**
+Dashboard
+ ├─ MomentsGrid (re-ordered by focus_areas)
+ │   ├─ spiralling/overwhelmed/ground/far-away → /emergency-calm
+ │   ├─ angry                                  → /tools
+ │   └─ grieving                               → /sit (minimal copy)
+ ├─ CaptureFab → captured_moments → toast → /memory#captured
 
-- `generate-pattern-reflections` (weekly cron) — themes + mention frequency + simple time-of-day stats over 30/90 days, summarized by Lovable AI Gateway (Gemini Flash).
-- `generate-anniversary-cards` (daily cron) — finds entries N months old today.
-- Extend `generate-pre-session-digest` to include the 48h "bridge" answer + recent captured moments.
-- New `transcribe-voice-note` (called from client after upload to Storage).
-
-**Storage**
-
-- Private `voice-notes` bucket. RLS: owner read/write; signed URLs for therapist playback only via explicit share.
-
-**Code locations**
-
-- Dashboard rebuild: `src/pages/Dashboard.tsx` + new `src/components/dashboard/MomentsGrid.tsx`, `CaptureFab.tsx`, `PatternReflectionCard.tsx`, `MemoryOfProgressCard.tsx`.
-- Adaptive prompt extension: `src/lib/checkin/adaptivePrompts.ts`.
-- Tracks demotion: remove from primary nav (`src/App.tsx` routes stay; nav components updated). Track list view kept under Library.
-- Settings cleanup: remove `GoalSettings` from `src/pages/Profile.tsx` (or wherever it's mounted). Component file kept until Phase 2 confirms no re-use.
-- Permission-language copy pass: `src/i18n/locales/en/*.json` first, then propagate to other locales via existing parity test.
-
-**Memory updates after Phase 0 ships**
-
-- Replace `Guided Tracks Rules` memory (7-10 lessons / 4 stages) with a "Library, not curriculum" rule.
-- Update `User Profile Standards` to reflect Focus Areas removal.
-- Add a new memory: "Moments-first dashboard model."
-
----
-
-## Out of scope for this plan
-
-- Therapist-side UI changes beyond consuming new digest fields.
-- Deleting existing module/companion rows from the database (kept as Library content).
-- Pricing / billing changes.
-- Localizing new strings beyond English in Phase 0/1 (handled in a follow-up i18n pass).
-
----
-
-## Open questions before build
-
-1. **Tracks visibility**: hide entirely from clients, or keep under a "Library" tab as on-demand reading? Plan assumes the latter.
-2. **Companions**: same question — keep as on-demand reads or hide?
-3. **Voice note retention**: keep audio forever, or auto-delete after transcript (e.g., 30 days)? Affects storage cost + privacy posture.
-4. **Phase 0 scope confirmation**: do you want the Focus Areas grid removed from Settings *now* (Phase 0), or only once adaptive lenses (Phase 1) are live so users aren't left without any way to set context?
-5. **Moments set**: are the six entry points above the right six, or do you want to swap any (e.g., add "I'm angry," "I'm dissociating")?
-
-1. Tracks — keep in a Library tab, but plan to deprecate
-
-Don't hide entirely. Don't waste months of work. Keep all 13 core programs and 21 companion tracks under a single "Library" tab in secondary navigation — not the home screen, not promoted.
-
-But frame it internally as a 3-6 month sunset. Once the Moments library matures and you have data on what clients actually open, deprecate the tracks that don't get touched. Don't maintain dead content forever. Set a review date: 90 days from now, look at the analytics, kill what isn't used.
-
-The Library tab also gives therapists something to point clients to when relevant. That's a small but real use case.
-
-2. Companions — same Library tab, but list these first
-
-Same answer, but prioritise the companions over the core programs inside the Library. The companions are shorter (3 modules), more emotionally specific, and more likely to match a real moment. Programs feel like courses; companions feel like reads.
-
-Order the Library: Companions section on top, Core Programs below.
-
-3. Voice note retention — auto-delete audio after 30 days, keep transcript
-
-This is the right call for three reasons.
-
-Privacy. A voice recording of someone crying or in crisis at 2am is one of the most sensitive data points imaginable. The shorter you hold it, the lower your breach exposure and the stronger your story to therapists like Debs.
-
-GDPR posture. Data minimisation is a GDPR principle. Holding voice indefinitely without a clear necessity is hard to defend. Holding transcripts is easier to justify because they serve the digest function.
-
-Storage cost. Audio files are 100x larger than text. At scale this matters.
-
-One override. Let the client mark individual entries as "keep forever" if they want to preserve a specific voice note. Default to 30 days, manual override per entry to keep. Default to transcript-only after that.
-
-Don't market this loudly. Just bake it in.
-
-4. Phase 0 scope — keep Focus Areas in Settings until Phase 1 ships
-
-Don't remove the existing Focus Areas grid before the adaptive lenses are live. Users need some way to set context, even imperfect. Removing the old UI before the new one exists leaves clients without a way to tell Theralink what they're carrying.
-
-Sequence it: ship adaptive lenses (Phase 1), migrate existing Focus Areas data forward so nobody loses what they've already selected, then deprecate the old grid UI. Hard cutover after Phase 1 is live and tested, not before.
-
-5. Moments — yes, add anger. Replace "I can't sleep" and "sit with something"
-
-Your instinct on anger is right. Anger needs its own entry — it's clinically distinct from anxiety, has its own tools, and most apps ignore it. Add it.
-
-On dissociation — the state matters, the word doesn't. Most clients won't recognise "I'm dissociating" as describing their experience. Use plain language: "I feel far away." Same state, accessible word.
-
-Drop two from the original six:
-
-"I can't sleep" — at 3am, the actual state is usually spiralling, overwhelmed, or activated. Sleeplessness is a symptom, not the entry point. The underlying state is what needs the tool.
-
-"I just need to sit with something" — make this a separate "Sit with this" mode (the blank-space feature), not a Moment. Different shape of feature.
-
-The optimal six:
-
-I'm spiralling — anxiety, rumination, racing thoughts
-
-I'm overwhelmed — stress, too much input, can't cope
-
-I need to ground myself — body activated, panic edges
-
-I feel far away — dissociation, numbness, disconnection
-
-I'm angry — anger needing somewhere to go
-
-I'm grieving — waves of loss
-
-This covers the six clinically distinct acute states between sessions. Anything else is a variant of one of these. Six is the right number — more than that, decision paralysis kicks in when someone's already in distress.
-
-One additional flag for Lovable that wasn't in your questions but should be:
-
-When a client taps any Moment, do not require them to fill in a check-in first. The Moment opens directly into the tool. The friction has to be zero — they're in distress when they tap. Capture data passively (what they tapped, when) but don't make them do anything before getting help.
+Thera (/support-chat)
+ ├─ Chat view (clean, logo + "Thera")
+ └─ History overlay (grouped, searchable)
+```
