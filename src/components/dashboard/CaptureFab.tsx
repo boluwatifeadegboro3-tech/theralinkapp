@@ -50,7 +50,15 @@ export function CaptureFab() {
     }
     setText('');
     setOpen(false);
-    toast({ title: 'Caught it.', description: "It's safe with you." });
+    toast({
+      title: 'Caught it.',
+      description: "It's safe in your Memory.",
+      action: (
+        <ToastAction altText="View in Memory" onClick={() => navigate('/memory#captured')}>
+          View
+        </ToastAction>
+      ),
+    });
   };
 
   return (
