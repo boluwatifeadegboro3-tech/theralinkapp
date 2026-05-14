@@ -203,6 +203,7 @@ const router = createBrowserRouter(
         { path: "/ritual/evening", element: <EveningRitual /> },
         { path: "/library", element: <Library /> },
         { path: "/sit", element: <Sit /> },
+        { path: "/find-support", element: <FindSupport /> },
         { path: "*", element: <NotFound /> },
       ],
     },
