@@ -145,6 +145,8 @@ const router = createBrowserRouter(
         { path: "/admin", element: <Admin /> },
         { path: "/emergency-calm", element: <EmergencyCalm /> },
         { path: "/support-chat", element: <SupportChat /> },
+        { path: "/thera", element: <SupportChat /> },
+        { path: "/chat", element: <SupportChat /> },
         { path: "/skill-library", element: <SkillLibrary /> },
         { path: "/therapist", element: <Therapist /> },
         { path: "/therapist/client/:clientId", element: <TherapistClient /> },

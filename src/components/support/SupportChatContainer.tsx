@@ -1,7 +1,7 @@
-import { useRef, useEffect, useState, useLayoutEffect } from 'react';
+import { useRef, useState, useLayoutEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
-import { History, PhoneCall, AlertTriangle } from 'lucide-react';
+import { History, PenSquare, AlertTriangle, PhoneCall, X } from 'lucide-react';
 import theralinkLogo from '@/assets/theralink-logo.webp';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTitle } from '@/components/ui/sheet';
@@ -17,14 +17,12 @@ import { ChatInput } from './ChatInput';
 import { ConversationList } from './ConversationList';
 import { TypingIndicator } from './TypingIndicator';
 import { useSupportChat } from '@/hooks/useSupportChat';
-import { useIsMobile } from '@/hooks/use-mobile';
 import { useAIChatUsage } from '@/hooks/useAIChatUsage';
 import { usePersonalizedGreeting } from '@/hooks/usePersonalizedGreeting';
 import { UsageLimitBanner } from '@/components/subscription/UsageLimitBanner';
 import { useToast } from '@/hooks/use-toast';
 import { useNavigate } from 'react-router-dom';
 
-/** Crisis keywords that trigger an immediate warning modal */
 const CRISIS_KEYWORDS = [
   'suicid', 'kill myself', 'end my life', 'self-harm', 'self harm',
   'hurt myself', 'cutting', 'overdose', 'not want to live', "don't want to live",
@@ -40,51 +38,37 @@ export function SupportChatContainer() {
   const { t } = useTranslation(['support', 'common']);
   const navigate = useNavigate();
 
-  const WELCOME_SUGGESTIONS = [
-    t('support:suggestions.anxiety', "I'm feeling anxious about an upcoming situation"),
-    t('support:suggestions.moodPatterns', "Help me understand my mood patterns"),
-    t('support:suggestions.groundingTechniques', "What are some grounding techniques?"),
-    t('support:suggestions.stressManagement', "How can I manage stress better?")
-  ];
-
-  const { 
-    messages, 
-    isLoading, 
-    lastAnalysis,
-    sendMessage, 
+  const {
+    messages,
+    isLoading,
+    sendMessage,
     startNewChat,
     conversations,
     currentConversationId,
     isLoadingConversations,
     loadConversation,
-    deleteConversation
+    deleteConversation,
   } = useSupportChat();
-  
-  const { canSend, incrementUsage } = useAIChatUsage();
+
+  const { incrementUsage } = useAIChatUsage();
   const { greeting, isLoading: greetingLoading } = usePersonalizedGreeting();
   const { toast } = useToast();
   const scrollRef = useRef<HTMLDivElement>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
-  const isMobile = useIsMobile();
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [historyOpen, setHistoryOpen] = useState(false);
   const [crisisDialogOpen, setCrisisDialogOpen] = useState(false);
   const [pendingMessage, setPendingMessage] = useState<string | null>(null);
 
-  // Ref-based scroll mode: "bottom" for new messages, "top" for history loads
   const scrollModeRef = useRef<'bottom' | 'top'>('bottom');
 
-  const displayGreeting = greetingLoading ? "Hey. How can I help you today?" : greeting;
+  const displayGreeting = greetingLoading ? "Hey. What's on your mind?" : greeting;
 
-  // After messages render, apply the pending scroll mode
   useLayoutEffect(() => {
     if (scrollModeRef.current === 'top' && scrollRef.current) {
-      // Use rAF to ensure DOM has painted
       requestAnimationFrame(() => {
-        if (scrollRef.current) {
-          scrollRef.current.scrollTop = 0;
-        }
+        if (scrollRef.current) scrollRef.current.scrollTop = 0;
       });
-      scrollModeRef.current = 'bottom'; // reset for future new messages
+      scrollModeRef.current = 'bottom';
     } else if (scrollModeRef.current === 'bottom') {
       bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
     }
@@ -96,7 +80,7 @@ export function SupportChatContainer() {
       toast({
         title: t('support:messages.limitReached', 'Daily limit reached'),
         description: t('support:messages.upgradePrompt', 'Upgrade to Premium for unlimited AI conversations.'),
-        variant: "destructive",
+        variant: 'destructive',
       });
       return;
     }
@@ -115,9 +99,7 @@ export function SupportChatContainer() {
 
   const handleCrisisContinue = async () => {
     setCrisisDialogOpen(false);
-    if (pendingMessage) {
-      await doSend(pendingMessage);
-    }
+    if (pendingMessage) await doSend(pendingMessage);
     setPendingMessage(null);
   };
 
@@ -127,37 +109,22 @@ export function SupportChatContainer() {
     navigate('/get-help');
   };
 
-  const handleSuggestionClick = (suggestion: string) => {
-    handleSendMessage(suggestion);
-  };
-
   const handleSelectConversation = async (id: string) => {
     scrollModeRef.current = 'top';
-    setSidebarOpen(false);
+    setHistoryOpen(false);
     await loadConversation(id);
   };
 
   const handleNewChat = () => {
     startNewChat();
-    setSidebarOpen(false);
+    setHistoryOpen(false);
   };
 
   const lastMessage = messages[messages.length - 1];
 
-  const conversationSidebar = (
-    <ConversationList
-      conversations={conversations}
-      currentConversationId={currentConversationId}
-      isLoading={isLoadingConversations}
-      onSelectConversation={handleSelectConversation}
-      onDeleteConversation={deleteConversation}
-      onNewChat={handleNewChat}
-    />
-  );
-
   return (
     <>
-      {/* Crisis interception dialog */}
+      {/* Crisis dialog */}
       <Dialog open={crisisDialogOpen} onOpenChange={setCrisisDialogOpen}>
         <DialogContent className="max-w-md">
           <DialogHeader>
@@ -166,9 +133,7 @@ export function SupportChatContainer() {
             </div>
             <DialogTitle className="text-center">Your safety matters most</DialogTitle>
             <DialogDescription className="text-center">
-              It sounds like you may be going through something serious. 
-              TheraLink's AI is not equipped for crisis support. 
-              Please consider reaching out for immediate professional help.
+              It sounds like you may be going through something serious. Thera isn't equipped for crisis support — please reach out for immediate professional help.
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-3 pt-2">
@@ -178,11 +143,7 @@ export function SupportChatContainer() {
               <p>📱 Shout: Text HELLO to 85258</p>
               <p>🌍 International: visit /get-help</p>
             </div>
-            <Button
-              variant="destructive"
-              className="w-full gap-2"
-              onClick={handleCrisisGetHelp}
-            >
+            <Button variant="destructive" className="w-full gap-2" onClick={handleCrisisGetHelp}>
               <PhoneCall className="h-4 w-4" />
               View All Crisis Resources
             </Button>
@@ -197,112 +158,116 @@ export function SupportChatContainer() {
         </DialogContent>
       </Dialog>
 
+      {/* Conversation history overlay — full-screen on mobile, side sheet on desktop */}
+      <Sheet open={historyOpen} onOpenChange={setHistoryOpen}>
+        <SheetContent
+          side="left"
+          className="w-full sm:max-w-md p-0 flex flex-col"
+        >
+          <div className="flex items-center justify-between px-5 py-4 border-b border-border/60">
+            <div>
+              <SheetTitle className="text-lg font-serif tracking-tight">Conversations</SheetTitle>
+              <p className="text-xs text-muted-foreground mt-0.5">Here for you, always.</p>
+            </div>
+            <Button variant="ghost" size="icon" onClick={() => setHistoryOpen(false)} className="h-8 w-8">
+              <X className="h-4 w-4" />
+            </Button>
+          </div>
+          <div className="flex-1 min-h-0">
+            <ConversationList
+              conversations={conversations}
+              currentConversationId={currentConversationId}
+              isLoading={isLoadingConversations}
+              onSelectConversation={handleSelectConversation}
+              onDeleteConversation={deleteConversation}
+              onNewChat={handleNewChat}
+            />
+          </div>
+        </SheetContent>
+      </Sheet>
+
       <div className="flex h-full min-h-0 bg-background overflow-hidden">
-        {/* Desktop sidebar */}
-        {!isMobile && (
-          <div className="w-64 border-r border-border bg-card/50 hidden md:block">
-            {conversationSidebar}
-          </div>
-        )}
-
-        {/* Main chat area */}
         <div className="flex-1 flex flex-col min-h-0">
-          {/* Minimal header */}
-          <div className="flex items-center justify-between px-4 py-2 border-b border-border/50 shrink-0">
-            <div className="flex items-center gap-2">
-              {isMobile && (
-                <>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="md:hidden h-9 w-9"
-                    onClick={() => setSidebarOpen(true)}
-                  >
-                    <History className="w-4 h-4" />
-                  </Button>
-                  <Sheet open={sidebarOpen} onOpenChange={setSidebarOpen}>
-                    <SheetContent side="left" className="w-72 p-0">
-                      <SheetTitle className="sr-only">Chat History</SheetTitle>
-                      {conversationSidebar}
-                    </SheetContent>
-                  </Sheet>
-                </>
-              )}
-              <span className="text-sm font-medium">Thera</span>
+          {/* Clean header */}
+          <div className="flex items-center justify-between px-4 py-3 border-b border-border/40 shrink-0">
+            <div className="flex items-center gap-2.5">
+              <img
+                src={theralinkLogo}
+                alt="TheraLink"
+                width={22}
+                height={22}
+                className="w-5 h-5 object-contain opacity-80"
+              />
+              <span className="text-sm font-medium tracking-tight text-foreground">Thera</span>
             </div>
-            <div className="flex items-center gap-2">
-              <button
-                onClick={() => navigate('/get-help')}
-                className="text-xs text-destructive/70 hover:text-destructive transition-colors hidden sm:flex items-center gap-1"
+            <div className="flex items-center gap-1">
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={handleNewChat}
+                className="h-8 px-2.5 text-muted-foreground hover:text-foreground"
+                aria-label="Start new chat"
               >
-                <PhoneCall className="h-3 w-3" />
-                In crisis? Get help
-              </button>
+                <PenSquare className="w-4 h-4" />
+              </Button>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setHistoryOpen(true)}
+                className="h-8 px-2.5 text-muted-foreground hover:text-foreground"
+                aria-label="Open conversation history"
+              >
+                <History className="w-4 h-4" />
+              </Button>
             </div>
           </div>
 
-          {/* Usage limit banner */}
           <UsageLimitBanner />
 
-          {/* Messages area — ChatGPT-style */}
+          {/* Messages */}
           <div className="flex-1 min-h-0 overflow-y-auto scroll-smooth" ref={scrollRef}>
             {messages.length === 0 ? (
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                className="flex flex-col items-center justify-center h-full min-h-[400px] text-center px-4"
+                className="flex flex-col items-center justify-center h-full min-h-[400px] text-center px-6"
               >
-                <div className="mb-6">
-                  <div className="w-14 h-14 rounded-full bg-gradient-to-br from-primary/10 to-accent/10 flex items-center justify-center mx-auto">
-                    <img src={theralinkLogo} alt="Thera" width={36} height={36} decoding="async" loading="lazy" className="w-9 h-9 object-contain" />
-                  </div>
-                </div>
-                
-                <h2 className="text-xl font-medium mb-6 text-foreground">
-                  {displayGreeting}
+                <img
+                  src={theralinkLogo}
+                  alt="TheraLink"
+                  width={48}
+                  height={48}
+                  className="w-12 h-12 object-contain mb-6 opacity-90"
+                />
+                <h2 className="text-2xl font-serif text-foreground mb-2 tracking-tight">
+                  Talk it through. I'll listen.
                 </h2>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl w-full">
-                  {WELCOME_SUGGESTIONS.map((suggestion) => (
-                    <button
-                      key={suggestion}
-                      onClick={() => handleSuggestionClick(suggestion)}
-                      className="text-left p-4 rounded-xl border border-border bg-card hover:bg-accent/50 transition-colors text-sm text-foreground"
-                    >
-                      {suggestion}
-                    </button>
-                  ))}
-                </div>
+                <p className="text-sm text-muted-foreground max-w-sm">
+                  {displayGreeting}
+                </p>
               </motion.div>
             ) : (
               <div className="flex flex-col min-h-full justify-end">
                 <div className="py-4">
-                  {messages.map((message, index) => {
-                    const isLastAssistant = message.role === 'assistant' && index === messages.length - 1;
-                    return (
-                      <ChatMessage 
-                        key={message.id || index} 
-                        message={message} 
-                        analysis={isLastAssistant && !isLoading ? lastAnalysis : null}
-                      />
-                    );
-                  })}
-                  
-                  {isLoading && lastMessage?.role === 'user' && (
-                    <TypingIndicator />
-                  )}
+                  {messages.map((message, index) => (
+                    <ChatMessage
+                      key={message.id || index}
+                      message={message}
+                      analysis={null}
+                    />
+                  ))}
+                  {isLoading && lastMessage?.role === 'user' && <TypingIndicator />}
                 </div>
                 <div ref={bottomRef} />
               </div>
             )}
           </div>
 
-          {/* Input area — pinned to bottom */}
           <div className="shrink-0">
-            <ChatInput 
-              onSend={handleSendMessage} 
+            <ChatInput
+              onSend={handleSendMessage}
               isLoading={isLoading}
-              placeholder={t('support:chat.placeholder', 'Message TheraLink...')}
+              placeholder={t('support:chat.placeholder', 'Message Thera...')}
             />
           </div>
         </div>
