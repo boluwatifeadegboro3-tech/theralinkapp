@@ -20,21 +20,29 @@ interface Reflection {
 }
 
 interface ThemeRow { theme: string; created_at: string }
+interface CapturedMoment {
+  id: string;
+  text: string | null;
+  kind: string | null;
+  created_at: string;
+}
 
 export default function Memory() {
   const navigate = useNavigate();
   const { user, profile } = useAuth();
+  const { toast } = useToast();
   const [loading, setLoading] = useState(true);
   const [reflections, setReflections] = useState<Reflection[]>([]);
   const [themes, setThemes] = useState<ThemeRow[]>([]);
   const [narrative, setNarrative] = useState<string | null>(null);
+  const [captured, setCaptured] = useState<CapturedMoment[]>([]);
 
   useEffect(() => {
     if (!user) return;
     (async () => {
       setLoading(true);
       const since = subDays(new Date(), 60).toISOString();
-      const [rRes, tRes, nRes] = await Promise.all([
+      const [rRes, tRes, nRes, cRes] = await Promise.all([
         (supabase as any)
           .from('check_ins')
           .select('id, created_at, reflection_text, mood_int, feeling_tags')
@@ -53,13 +61,30 @@ export default function Memory() {
           .select('narrative, generated_at')
           .eq('user_id', user.id)
           .maybeSingle(),
+        (supabase as any)
+          .from('captured_moments')
+          .select('id, text, kind, created_at')
+          .eq('user_id', user.id)
+          .order('created_at', { ascending: false })
+          .limit(30),
       ]);
       setReflections(rRes.data || []);
       setThemes(tRes.data || []);
       setNarrative(nRes.data?.narrative || null);
+      setCaptured(cRes.data || []);
       setLoading(false);
     })();
   }, [user]);
+
+  const deleteCaptured = async (id: string) => {
+    const prev = captured;
+    setCaptured(captured.filter((c) => c.id !== id));
+    const { error } = await (supabase as any).from('captured_moments').delete().eq('id', id);
+    if (error) {
+      setCaptured(prev);
+      toast({ title: 'Could not delete', description: error.message, variant: 'destructive' });
+    }
+  };
 
   const labelByKey = useMemo(() => {
     const m: Record<string, string> = {};
