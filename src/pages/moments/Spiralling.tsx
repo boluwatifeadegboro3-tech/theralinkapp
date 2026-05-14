@@ -14,7 +14,7 @@ export default function Spiralling() {
   usePageMeta({ title: 'A moment to slow down — TheraLink', description: '' });
   const navigate = useNavigate();
   const [phaseIdx, setPhaseIdx] = useState(0);
-  const [count, setCount] = useState(PHASES[0].secs);
+  const [count, setCount] = useState<number>(PHASES[0].secs);
   const [round, setRound] = useState(1);
   const [target, setTarget] = useState(4);
   const [done, setDone] = useState(false);
