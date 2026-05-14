@@ -345,6 +345,11 @@ export default function Profile() {
               <PrivacySettings userId={user.id} userEmail={profile.email} />
             </CollapsibleSection>
 
+            {/* Therapist discoverability — only for therapists */}
+            {(userRole === 'therapist' || userRole === 'admin') && (
+              <DiscoverabilitySection />
+            )}
+
             {/* Security — always visible */}
             <SecuritySettings />
           </div>
