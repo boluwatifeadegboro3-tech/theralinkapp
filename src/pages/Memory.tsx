@@ -134,7 +134,48 @@ export default function Memory() {
           </section>
         )}
 
-        {/* What you're here for */}
+        {/* Things you captured — anchor target for CaptureFab toast */}
+        <section id="captured" className="scroll-mt-20">
+          <div className="flex items-center gap-2 mb-3">
+            <Bookmark className="h-3.5 w-3.5 text-primary" />
+            <p className="eyebrow" style={{ color: '#4a7c6a' }}>Things you captured</p>
+          </div>
+          {loading ? (
+            <Skeleton className="h-24 w-full" />
+          ) : captured.length === 0 ? (
+            <p className="text-sm text-muted-foreground italic">
+              Anything you tap "capture" on from the dashboard will land here. No pressure to write a lot.
+            </p>
+          ) : (
+            <div className="space-y-2">
+              {captured.map((c) => (
+                <div
+                  key={c.id}
+                  className="group rounded-xl border border-card-border bg-card p-3.5 flex items-start gap-3"
+                >
+                  <div className="flex-1 min-w-0">
+                    <p className="text-sm text-foreground/90 leading-relaxed whitespace-pre-wrap break-words">
+                      {c.text || <em className="text-muted-foreground">(empty)</em>}
+                    </p>
+                    <p className="mt-1.5 text-[11px] text-muted-foreground">
+                      {formatDistanceToNow(new Date(c.created_at), { addSuffix: true })}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => deleteCaptured(c.id)}
+                    aria-label="Delete"
+                    className="opacity-0 group-hover:opacity-100 transition-opacity text-muted-foreground hover:text-destructive p-1 -mr-1"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+
+
         {experienceLabels.length > 0 && (
           <section>
             <p className="eyebrow mb-3">What you're here for</p>
