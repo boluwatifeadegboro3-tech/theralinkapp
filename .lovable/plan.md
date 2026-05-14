@@ -1,117 +1,88 @@
-## Goal
+## 1. Move Discoverability into the therapist portal only
 
-Make `/find-support` fully functional by enabling therapists to opt in, letting Samuel moderate at speed, and notifying both sides on new session requests. Also normalize the brand to "Theralink" everywhere.
+**Today:** `DiscoverabilitySection` is rendered inside `src/pages/Profile.tsx` (the universal profile page), gated by role. The user wants it to live exclusively inside the **therapist portal**, alongside the rest of the therapist-only tools.
 
----
+**Changes:**
+- Remove the `DiscoverabilitySection` import and render block from `src/pages/Profile.tsx`.
+- Add it to `src/components/therapist/TherapistSettingsView.tsx` — placed after the existing availability / notification cards in the Settings tab of the therapist portal (`/therapist` → Settings).
+- This keeps "everything we've been discussing about therapists" (discoverability, public listing, find-a-therapist surfacing) in one place: the therapist portal Settings view.
 
-## 1. Therapist Discoverability (in `/settings/profile`)
+No behaviour or copy changes inside the section itself — it just moves location.
 
-Add a new "Discoverability" section to the therapist settings view (`src/components/therapist/TherapistSettingsView.tsx`).
+## 2. Theralink favicons & touch icon
 
-- Headline: "Be findable by new clients"
-- Description: "Theralink can list you on our public 'Find a therapist' page, where new clients can discover you and request sessions. You control whether to be listed."
-- Master toggle (default OFF): "List me on Theralink's Find a therapist page"
+**Today:** `index.html` references `/theralink-logo.png` for every favicon size, and there is no real `favicon.ico`, no dedicated `apple-touch-icon.png`, and no sized PNGs. iOS Safari "Add to Home Screen" and most browser tabs do not render the logo crisply at small sizes.
 
-**First-time flow** (modal/sheet stepper) — all required:
-- Public display name
-- Photo upload with crop (new `therapist-public-photos` storage bucket, public-read, owner-write)
-- Modality — free text + chip suggestions (Integrative, CBT, Psychodynamic, Person-centred, Humanistic, EMDR, Schema)
-- Region/city (UK only — text input with simple validation)
-- Public bio — textarea, 280 char max, live counter, helper text "2 sentences"
-- Languages — multi-select chips
-- Accreditation body + registration number (private; for moderation)
-- Optional toggle: "Show my accreditation publicly"
+**Generate from `public/theralink-logo.png` using ImageMagick (via nix):**
+- `public/favicon.ico` — multi-size (16, 32, 48)
+- `public/favicon-16x16.png`
+- `public/favicon-32x32.png`
+- `public/favicon-96x96.png`
+- `public/apple-touch-icon.png` — 180×180
 
-On submit → set `discoverable = true`, `discoverable_status = 'pending'`, store fields on `profiles`, fire `notify-admin-new-listing` edge function (email Samuel + insert in-app notification row).
+**Update `<head>` in `index.html`** to:
+```html
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+```
+Replacing the current 5 lines that all point to `theralink-logo.png`.
 
-**After first setup:**
-- Toggle stays visible. Flipping OFF immediately hides them from `/find-support` regardless of `discoverable_status`.
-- All fields editable via an "Edit public listing" panel. Any edit re-sets status to `pending`.
-- Status badge displayed: Pending review / Approved & live / Changes rejected (with reason).
+## 3. OG image
 
----
+**Today:** `public/og-image.png` already exists and is referenced. I'll spot-check it to confirm it shows the Theralink wordmark + tagline on the deep forest background. If it's the Lovable default or generic, I'll regenerate it via the image generator at 1200×630 with:
+- Background `#1e3a2f`
+- "Theralink" wordmark in cream `#f7f4ef`, Cormorant Garamond italic
+- Tagline "The OS for modern mental healthcare" in smaller Outfit underneath
 
-## 2. Admin Moderation Queue (`/admin/moderation`)
+Meta tags for `og:image` / `twitter:image` are already correct — no change needed there.
 
-New private route, gated to Samuel's email (`info@theralinkapp.me`) via a `RequireAdminEmail` guard reading `auth.user().email`.
+## 4. Title, description, twitter copy
 
-Layout:
-- Pending count header
-- **Pending listings** — card list showing: photo, therapist name, email, public bio, modality, region, languages, accreditation body + reg number, submitted-at timestamp
-  - **Approve** → sets `discoverable_status = 'approved'`; sends confirmation email ("You're now listed — here's your public link: theralinkapp.me/find-support")
-  - **Reject** → modal with free-text reason; sets status to `rejected`, stores `discoverable_rejection_reason`, emails the therapist with the reason, re-opens their setup flow on next visit
-- **Approved listings** — secondary list with "Remove from public page" button (resets status to `pending`)
+**Today:** Existing copy is therapist-focused ("Reduce admin, manage your caseload..."). The user supplied new copy that's broader ("A quieter place for the work between therapy sessions").
 
-New columns on `profiles`: `discoverable_rejection_reason text`, `discoverable_submitted_at timestamptz`, `discoverable_show_accreditation bool`, `accreditation_body text`, `accreditation_number text`, `public_photo_url text`, `public_display_name text`.
+**Update `index.html` to:**
+- `<title>Theralink — The OS for modern mental healthcare</title>`
+- `description`: "A quieter place for the work between therapy sessions. For therapists in private practice and the people they support."
+- `og:title`, `og:description`, `twitter:title`, `twitter:description` to match the user's exact strings.
 
-Update `get_discoverable_therapists()` RPC to only return rows where `discoverable = true AND discoverable_status = 'approved'`.
+Existing canonical, JSON-LD, fonts, and OG image tags stay.
 
----
+## 5. manifest.json
 
-## 3. Session Request Notifications
+**Today:** `public/manifest.json` has `name: "THERALINK"` (all-caps) and uses `/theralink-logo.png` as the only icon. Theme color is `#7c3aed` (purple — leftover Lovable default).
 
-When a client submits the Request a Session form on `/find-support`:
+**Update to:**
+- `name`: "Theralink"
+- `short_name`: "Theralink"
+- `theme_color`: `#1e3a2f` (forest green, matching brand)
+- `background_color`: `#f7f4ef` (cream)
+- `icons`: reference the new `apple-touch-icon.png` (192-equivalent) plus a generated 512×512 from the logo for PWA install.
 
-- Insert into `public_session_requests` (already exists) — add columns: `status` ('new'|'accepted'|'declined'), `responded_at`, `decline_reason`.
-- Trigger edge function `notify-therapist-session-request`:
-  - Email therapist (templated): client name, email, context, preferred times, "Open in Theralink" button → `/therapist?tab=requests&request=<id>`
-  - CC `info@theralinkapp.me` (controlled by a `cc_admin_on_requests` flag in a small `admin_settings` table so it can be turned off later)
-  - Insert in-app notification row → bell badge increments via existing `useMessageNotifications` pattern (extend hook or add `useTherapistRequestNotifications`)
+## 6. Lovable branding sweep
 
-**Therapist dashboard — new "Session requests" section** (in command center, new tab `requests`):
-- List of incoming requests with Accept / Decline buttons
-- **Accept** → triggers existing client-invitation flow (creates connection invite via existing therapist-connections logic), emails client a confirmation with connection link, marks request `accepted`
-- **Decline** → modal optional note; sends client polite template: "Unfortunately I'm not taking new clients right now. You may want to try one of the UK directories at theralinkapp.me/find-support." Marks request `declined`.
+I'll grep the codebase for any "Lovable" / "Made with Lovable" references in user-facing surfaces:
+- Footers, error pages, share cards, page metadata.
+- Skip `src/integrations/lovable/index.ts` (auto-generated SDK file).
+- Skip dev-only files (test mocks, READMEs, agent comments).
 
----
+Anything in user-visible UI gets removed or relabelled to Theralink.
 
-## 4. Brand Casing Fix
+I'll also call `publish_settings--set_badge_visibility` with `hide_badge: true` so the "Edit with Lovable" badge stops appearing on the published site.
 
-Search-replace `TheraLink` → `Theralink` across the entire codebase (UI strings, email templates, JSON-LD, manifest, sitemap notes, i18n locale files, README). Logos/wordmarks left alone if they're SVG. Specifically including the `/find-support` empty state.
+## 7. Verification
 
----
+After shipping I'll confirm:
+- `public/favicon.ico`, `apple-touch-icon.png`, sized PNGs all exist and are non-zero.
+- `index.html` head matches the spec above.
+- `manifest.json` no longer has purple theme or all-caps name.
+- Published badge is hidden.
+- Walk you through the three live checks (incognito tab favicon, iOS Add-to-Home-Screen, LinkedIn DM OG preview).
 
-## Technical Details
+## Technical notes
 
-**Migration** (single SQL):
-- `profiles` add: `public_display_name`, `public_photo_url`, `accreditation_body`, `accreditation_number`, `discoverable_show_accreditation bool default false`, `discoverable_rejection_reason text`, `discoverable_submitted_at timestamptz`
-- `public_session_requests` add: `status text default 'new'`, `responded_at timestamptz`, `decline_reason text`
-- `admin_settings` table (single row): `cc_admin_on_requests bool default true`
-- Storage bucket `therapist-public-photos` (public read; owner-write RLS via `(storage.foldername(name))[1] = auth.uid()::text`)
-- Update `get_discoverable_therapists()` to include new public fields and filter approved+discoverable
-- New `has_admin_email(uid)` security-definer function for moderation route gating
-
-**Edge functions** (new):
-- `notify-admin-new-listing` — email Samuel + insert notification
-- `notify-therapist-session-request` — email therapist (CC admin per setting) + insert notification
-- `respond-session-request` — handles accept (creates invite, emails client) / decline (emails client)
-
-All emails go through existing `send-transactional-email` with new React Email templates added to the registry: `admin-new-listing`, `therapist-listing-approved`, `therapist-listing-rejected`, `therapist-new-session-request`, `client-session-request-accepted`, `client-session-request-declined`.
-
-**Routes:**
-- `/admin/moderation` (lazy, admin-email gated)
-- Therapist dashboard: add `requests` tab + deep link param
-
----
-
-## Test Walkthrough (delivered after build)
-
-1. **Discoverability** — Sign in as test therapist → Settings → toggle ON → fill form → submit → see "Pending review" badge.
-2. **Moderation** — Sign in as Samuel (`info@theralinkapp.me`) → `/admin/moderation` → see pending entry → Approve.
-3. **Public listing** — Open `/find-support` logged out → therapist appears.
-4. **Session request** — Submit form as visitor → therapist receives email + bell badge; Samuel CC'd.
-5. **Accept** — Therapist opens dashboard `requests` tab → Accept → client receives invitation email with connection link.
-6. **Reject path** — Repeat with Reject; therapist setup flow re-opens with Samuel's reason shown.
-
----
-
-## Build Order
-
-1. Migration + storage bucket + brand casing sweep
-2. Email templates + edge functions
-3. Therapist discoverability UI in settings
-4. Admin moderation route
-5. Session-requests tab on therapist dashboard + accept/decline flows
-6. End-to-end smoke test, then walkthrough
-
-Approve and I'll ship.
+- ImageMagick is available via `nix run nixpkgs#imagemagick -- convert ...` for icon generation from the existing `public/theralink-logo.png`.
+- No database migrations or edge function changes in this plan.
+- No behaviour change to Find-a-therapist, session requests, or moderation queue — those already work as built last turn. This plan only relocates the Discoverability UI and refreshes branding assets.
