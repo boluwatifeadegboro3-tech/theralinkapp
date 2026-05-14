@@ -1,0 +1,108 @@
+import { useState } from 'react';
+import { Plus, X } from 'lucide-react';
+import { supabase } from '@/integrations/supabase/client';
+import { useAuth } from '@/lib/auth';
+import { useToast } from '@/hooks/use-toast';
+import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
+import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
+
+/**
+ * CaptureFab — floating "capture this" button.
+ *
+ * One tap → blank capture surface. No prompts, no required fields, no tags.
+ * Catches insights/waves/memories between sessions before they slip.
+ *
+ * Voice capture lands in the next iteration; this ships text only.
+ */
+export function CaptureFab() {
+  const { user } = useAuth();
+  const { toast } = useToast();
+  const [open, setOpen] = useState(false);
+  const [text, setText] = useState('');
+  const [saving, setSaving] = useState(false);
+
+  if (!user) return null;
+
+  const close = () => {
+    if (saving) return;
+    setOpen(false);
+    setText('');
+  };
+
+  const save = async () => {
+    const trimmed = text.trim();
+    if (!trimmed || saving) return;
+    setSaving(true);
+    const { error } = await supabase.from('captured_moments').insert({
+      user_id: user.id,
+      kind: 'text',
+      text: trimmed.slice(0, 4000),
+      source: 'dashboard_fab',
+    });
+    setSaving(false);
+    if (error) {
+      toast({ title: 'Could not save', description: error.message, variant: 'destructive' });
+      return;
+    }
+    setText('');
+    setOpen(false);
+    toast({ title: 'Caught it.', description: "It's safe with you." });
+  };
+
+  return (
+    <>
+      <button
+        type="button"
+        aria-label="Capture this moment"
+        onClick={() => setOpen(true)}
+        className={cn(
+          'fixed z-40 right-5 bottom-24 md:bottom-8 md:right-8',
+          'h-14 w-14 rounded-full bg-primary text-primary-foreground shadow-lg',
+          'flex items-center justify-center transition-transform hover:scale-105 active:scale-95'
+        )}
+      >
+        <Plus className="h-6 w-6" strokeWidth={2.25} />
+      </button>
+
+      <Dialog open={open} onOpenChange={(v) => (v ? setOpen(true) : close())}>
+        <DialogContent className="sm:max-w-md p-0 overflow-hidden">
+          <DialogTitle className="sr-only">Capture this</DialogTitle>
+          <div className="flex items-center justify-between px-5 pt-4 pb-2">
+            <p className="eyebrow" style={{ color: '#4a7c6a' }}>Capture this</p>
+            <button
+              type="button"
+              aria-label="Close"
+              onClick={close}
+              className="text-muted-foreground hover:text-foreground"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+          <div className="px-5 pb-5">
+            <p className="text-xs text-muted-foreground mb-3">
+              Catch the thing before it slips. No prompts. No pressure.
+            </p>
+            <textarea
+              autoFocus
+              value={text}
+              onChange={(e) => setText(e.target.value)}
+              placeholder="A wave, a memory, an insight…"
+              rows={6}
+              maxLength={4000}
+              className="w-full resize-none rounded-xl border border-card-border bg-background px-3 py-2.5 text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-primary/30"
+            />
+            <div className="mt-3 flex justify-end gap-2">
+              <Button variant="ghost" size="sm" onClick={close} disabled={saving}>
+                Not now
+              </Button>
+              <Button size="sm" onClick={save} disabled={!text.trim() || saving}>
+                {saving ? 'Saving…' : 'Keep it'}
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+    </>
+  );
+}
