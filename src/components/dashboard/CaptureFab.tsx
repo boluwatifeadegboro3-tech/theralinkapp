@@ -20,6 +20,7 @@ import { cn } from '@/lib/utils';
 export function CaptureFab() {
   const { user } = useAuth();
   const { toast } = useToast();
+  const navigate = useNavigate();
   const [open, setOpen] = useState(false);
   const [text, setText] = useState('');
   const [saving, setSaving] = useState(false);
