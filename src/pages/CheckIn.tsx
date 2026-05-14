@@ -291,6 +291,70 @@ export default function CheckIn() {
     );
   }
 
+  // ── PICK ─────────────────────────────────────────────────────────────────
+  if (step === 'pick') {
+    return (
+      <div className="min-h-screen bg-background">
+        <div className="container max-w-lg mx-auto px-4 pt-6 pb-32">
+          <button
+            onClick={() => navigate('/dashboard')}
+            className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground mb-8"
+          >
+            <ArrowLeft className="h-4 w-4" /> Dashboard
+          </button>
+          <h1 className="text-2xl md:text-3xl font-medium text-foreground mb-2">How do you want to check in?</h1>
+          <p className="text-sm text-muted-foreground mb-8">Pick whichever fits the moment.</p>
+          <div className="space-y-3">
+            <button
+              onClick={() => { setMode('quick'); setStep('quick'); }}
+              className="w-full text-left p-5 rounded-xl border border-card-border bg-card hover:border-primary/40 hover:shadow-sm transition-all"
+            >
+              <div className="font-medium text-foreground mb-1">Quick check-in</div>
+              <div className="text-sm text-muted-foreground">Just place your mood. Ten seconds.</div>
+            </button>
+            <button
+              onClick={() => { setMode('guided'); setStep('open'); }}
+              className="w-full text-left p-5 rounded-xl border border-card-border bg-card hover:border-primary/40 hover:shadow-sm transition-all"
+            >
+              <div className="font-medium text-foreground mb-1">Full check-in</div>
+              <div className="text-sm text-muted-foreground">A few gentle prompts. Two to three minutes.</div>
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // ── QUICK ────────────────────────────────────────────────────────────────
+  if (step === 'quick') {
+    return (
+      <div className="min-h-screen bg-background">
+        <div className="container max-w-lg mx-auto px-4 pt-6 pb-32">
+          <button
+            onClick={() => setStep('pick')}
+            className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground mb-8"
+          >
+            <ArrowLeft className="h-4 w-4" /> Back
+          </button>
+          <h1 className="text-2xl md:text-3xl font-medium text-foreground mb-8">Where are you right now?</h1>
+          <MoodGradient
+            value={moodGradient}
+            touched={moodSet}
+            onChange={(v) => { setMoodGradient(v); setMoodSet(true); }}
+          />
+          <Button
+            onClick={() => completeAndSave()}
+            disabled={submitting || !moodSet}
+            className="w-full mt-10"
+          >
+            {submitting ? 'Saving…' : 'Save'} <Check className="h-4 w-4 ml-1" />
+          </Button>
+        </div>
+        {renderCrisisModal()}
+      </div>
+    );
+  }
+
   // ── GUIDED ───────────────────────────────────────────────────────────────
   return (
     <div className="min-h-screen bg-background">
