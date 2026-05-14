@@ -456,6 +456,9 @@ export function HomeView({
           </div>
         )}
       </section>
+
+      {/* Public session requests inbox */}
+      <SessionRequestsCard />
     </div>
   );
 }
