@@ -116,7 +116,7 @@ export function ShareableProgressCard({
           />
         </div>
 
-        <p className="text-[10px] text-muted-foreground mt-4 text-center">theralinkapp.lovable.app</p>
+        <p className="text-[10px] text-muted-foreground mt-4 text-center">theralinkapp.me</p>
       </div>
 
       {/* Share/download button */}
