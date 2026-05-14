@@ -205,6 +205,7 @@ const router = createBrowserRouter(
         { path: "/library", element: <Library /> },
         { path: "/sit", element: <Sit /> },
         { path: "/find-support", element: <FindSupport /> },
+        { path: "/admin/moderation", element: <AdminModeration /> },
         { path: "*", element: <NotFound /> },
       ],
     },
