@@ -14,6 +14,12 @@ import { template as earlyAccessWelcome } from './early-access-welcome.tsx'
 import { template as therapistApplicationSubmitted } from './therapist-application-submitted.tsx'
 import { template as therapistWalkthroughOffer } from './therapist-walkthrough-offer.tsx'
 import { template as therapistStuckCheckin } from './therapist-stuck-checkin.tsx'
+import { template as adminNewListing } from './admin-new-listing.tsx'
+import { template as therapistListingApproved } from './therapist-listing-approved.tsx'
+import { template as therapistListingRejected } from './therapist-listing-rejected.tsx'
+import { template as therapistNewSessionRequest } from './therapist-new-session-request.tsx'
+import { template as clientSessionRequestAccepted } from './client-session-request-accepted.tsx'
+import { template as clientSessionRequestDeclined } from './client-session-request-declined.tsx'
 
 export const TEMPLATES: Record<string, TemplateEntry> = {
   'unread-message-notification': unreadMessageNotification,
@@ -21,4 +27,10 @@ export const TEMPLATES: Record<string, TemplateEntry> = {
   'therapist-application-submitted': therapistApplicationSubmitted,
   'therapist-walkthrough-offer': therapistWalkthroughOffer,
   'therapist-stuck-checkin': therapistStuckCheckin,
+  'admin-new-listing': adminNewListing,
+  'therapist-listing-approved': therapistListingApproved,
+  'therapist-listing-rejected': therapistListingRejected,
+  'therapist-new-session-request': therapistNewSessionRequest,
+  'client-session-request-accepted': clientSessionRequestAccepted,
+  'client-session-request-declined': clientSessionRequestDeclined,
 }
