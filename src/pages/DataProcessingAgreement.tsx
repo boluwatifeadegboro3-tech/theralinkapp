@@ -54,8 +54,8 @@ function generatePDF() {
 
   heading('1. Parties');
   write('This Data Processing Agreement ("DPA") is entered into between:', 9);
-  write('• The Therapist ("Data Controller") — the registered professional using TheraLink to manage client relationships.', 9);
-  write('• TheraLink ("Data Processor") — the platform operated from the United Kingdom that processes personal data on the Controller\'s behalf.', 9);
+  write('• The Therapist ("Data Controller") — the registered professional using Theralink to manage client relationships.', 9);
+  write('• Theralink ("Data Processor") — the platform operated from the United Kingdom that processes personal data on the Controller\'s behalf.', 9);
   y += 4;
 
   heading('2. Definitions');
@@ -63,13 +63,13 @@ function generatePDF() {
   y += 4;
 
   heading('3. Scope and Purpose');
-  write('TheraLink processes personal data solely for the purpose of providing the therapist portal, including: client relationship management, session notes, scheduling, outcome tracking, and AI-assisted session preparation.', 9);
-  write('Data subjects include: clients of the therapist who are registered on the TheraLink platform.', 9);
+  write('Theralink processes personal data solely for the purpose of providing the therapist portal, including: client relationship management, session notes, scheduling, outcome tracking, and AI-assisted session preparation.', 9);
+  write('Data subjects include: clients of the therapist who are registered on the Theralink platform.', 9);
   write('Categories of data processed: name, email, mood check-in data, journal entries, session notes, assessment scores, and therapist-client communications.', 9);
   y += 4;
 
   heading('4. Obligations of the Processor');
-  write('TheraLink shall:', 9);
+  write('Theralink shall:', 9);
   write('a) Process personal data only on documented instructions from the Controller, including transfers to third countries.', 9);
   write('b) Ensure persons authorised to process personal data are bound by confidentiality obligations.', 9);
   write('c) Implement appropriate technical and organisational measures per Article 32 UK GDPR, including:', 9);
@@ -83,7 +83,7 @@ function generatePDF() {
   y += 4;
 
   heading('5. Sub-processors');
-  write('TheraLink uses the following categories of sub-processors:', 9);
+  write('Theralink uses the following categories of sub-processors:', 9);
   write('• Cloud hosting infrastructure (data storage and compute)', 9);
   write('• Authentication services (identity verification)', 9);
   write('• AI model providers (session preparation — no data retained by provider)', 9);
@@ -91,7 +91,7 @@ function generatePDF() {
   y += 4;
 
   heading('6. Data Breach Notification');
-  write('TheraLink shall notify the Controller without undue delay (and in any event within 72 hours) after becoming aware of a personal data breach, providing:', 9);
+  write('Theralink shall notify the Controller without undue delay (and in any event within 72 hours) after becoming aware of a personal data breach, providing:', 9);
   write('• Nature of the breach including categories and approximate number of data subjects affected', 9);
   write('• Name and contact details of the data protection point of contact', 9);
   write('• Likely consequences of the breach', 9);
@@ -99,7 +99,7 @@ function generatePDF() {
   y += 4;
 
   heading('7. International Transfers');
-  write('Where personal data is transferred outside the UK, TheraLink ensures adequate safeguards are in place, including UK International Data Transfer Agreements or Standard Contractual Clauses as appropriate.', 9);
+  write('Where personal data is transferred outside the UK, Theralink ensures adequate safeguards are in place, including UK International Data Transfer Agreements or Standard Contractual Clauses as appropriate.', 9);
   y += 4;
 
   heading('8. Data Retention');
@@ -119,10 +119,10 @@ function generatePDF() {
   for (let i = 1; i <= totalPages; i++) {
     doc.setPage(i);
     doc.setFontSize(8); doc.setFont('helvetica', 'normal'); doc.setTextColor(150, 150, 150);
-    doc.text(`TheraLink — Data Processing Agreement — Page ${i} of ${totalPages}`, pageW / 2, doc.internal.pageSize.getHeight() - 8, { align: 'center' });
+    doc.text(`Theralink — Data Processing Agreement — Page ${i} of ${totalPages}`, pageW / 2, doc.internal.pageSize.getHeight() - 8, { align: 'center' });
   }
 
-  doc.save('TheraLink_Data_Processing_Agreement.pdf');
+  doc.save('Theralink_Data_Processing_Agreement.pdf');
 }
 
 export default function DataProcessingAgreement() {
@@ -156,8 +156,8 @@ export default function DataProcessingAgreement() {
               <h2 className="text-xl font-semibold text-foreground">1. Parties</h2>
               <p className="text-muted-foreground leading-relaxed">This Data Processing Agreement ("DPA") is entered into between:</p>
               <ul className="list-disc pl-6 space-y-1.5 text-muted-foreground">
-                <li><strong>The Therapist</strong> ("Data Controller") — the registered professional using TheraLink to manage client relationships.</li>
-                <li><strong>TheraLink</strong> ("Data Processor") — the platform operated from the United Kingdom that processes personal data on the Controller's behalf.</li>
+                <li><strong>The Therapist</strong> ("Data Controller") — the registered professional using Theralink to manage client relationships.</li>
+                <li><strong>Theralink</strong> ("Data Processor") — the platform operated from the United Kingdom that processes personal data on the Controller's behalf.</li>
               </ul>
             </section>
 
@@ -168,14 +168,14 @@ export default function DataProcessingAgreement() {
 
             <section className="space-y-3">
               <h2 className="text-xl font-semibold text-foreground">3. Scope and Purpose</h2>
-              <p className="text-muted-foreground leading-relaxed">TheraLink processes personal data solely for the purpose of providing the therapist portal, including: client relationship management, session notes, scheduling, outcome tracking, and AI-assisted session preparation.</p>
-              <p className="text-muted-foreground leading-relaxed"><strong>Data subjects:</strong> Clients of the therapist registered on the TheraLink platform.</p>
+              <p className="text-muted-foreground leading-relaxed">Theralink processes personal data solely for the purpose of providing the therapist portal, including: client relationship management, session notes, scheduling, outcome tracking, and AI-assisted session preparation.</p>
+              <p className="text-muted-foreground leading-relaxed"><strong>Data subjects:</strong> Clients of the therapist registered on the Theralink platform.</p>
               <p className="text-muted-foreground leading-relaxed"><strong>Categories of data:</strong> Name, email, mood check-in data, journal entries, session notes, assessment scores, and therapist-client communications.</p>
             </section>
 
             <section className="space-y-3">
               <h2 className="text-xl font-semibold text-foreground">4. Obligations of the Processor</h2>
-              <p className="text-muted-foreground leading-relaxed">TheraLink shall:</p>
+              <p className="text-muted-foreground leading-relaxed">Theralink shall:</p>
               <ul className="list-disc pl-6 space-y-1.5 text-muted-foreground">
                 <li>Process personal data only on documented instructions from the Controller.</li>
                 <li>Ensure persons authorised to process personal data are bound by confidentiality obligations.</li>
@@ -195,7 +195,7 @@ export default function DataProcessingAgreement() {
 
             <section className="space-y-3">
               <h2 className="text-xl font-semibold text-foreground">5. Sub-processors</h2>
-              <p className="text-muted-foreground leading-relaxed">TheraLink uses the following categories of sub-processors:</p>
+              <p className="text-muted-foreground leading-relaxed">Theralink uses the following categories of sub-processors:</p>
               <ul className="list-disc pl-6 space-y-1.5 text-muted-foreground">
                 <li>Cloud hosting infrastructure (data storage and compute)</li>
                 <li>Authentication services (identity verification)</li>
@@ -206,7 +206,7 @@ export default function DataProcessingAgreement() {
 
             <section className="space-y-3">
               <h2 className="text-xl font-semibold text-foreground">6. Data Breach Notification</h2>
-              <p className="text-muted-foreground leading-relaxed">TheraLink shall notify the Controller <strong>without undue delay</strong> (and within 72 hours) after becoming aware of a personal data breach, providing:</p>
+              <p className="text-muted-foreground leading-relaxed">Theralink shall notify the Controller <strong>without undue delay</strong> (and within 72 hours) after becoming aware of a personal data breach, providing:</p>
               <ul className="list-disc pl-6 space-y-1.5 text-muted-foreground">
                 <li>Nature of the breach including categories and approximate number of data subjects affected</li>
                 <li>Contact details of the data protection point of contact</li>
@@ -217,7 +217,7 @@ export default function DataProcessingAgreement() {
 
             <section className="space-y-3">
               <h2 className="text-xl font-semibold text-foreground">7. International Transfers</h2>
-              <p className="text-muted-foreground leading-relaxed">Where personal data is transferred outside the UK, TheraLink ensures adequate safeguards are in place, including UK International Data Transfer Agreements or Standard Contractual Clauses as appropriate.</p>
+              <p className="text-muted-foreground leading-relaxed">Where personal data is transferred outside the UK, Theralink ensures adequate safeguards are in place, including UK International Data Transfer Agreements or Standard Contractual Clauses as appropriate.</p>
             </section>
 
             <section className="space-y-3">

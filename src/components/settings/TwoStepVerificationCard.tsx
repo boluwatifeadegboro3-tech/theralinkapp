@@ -54,7 +54,7 @@ export function TwoStepVerificationCard() {
   const startEnroll = async () => {
     setEnrolling(true);
     try {
-      const { data, error } = await supabase.auth.mfa.enroll({ factorType: 'totp', friendlyName: 'TheraLink TOTP' });
+      const { data, error } = await supabase.auth.mfa.enroll({ factorType: 'totp', friendlyName: 'Theralink TOTP' });
       if (error) throw error;
       setFactorId(data.id);
       setQr(data.totp.qr_code);

@@ -85,3 +85,9 @@ project_id = "wkhdtaxhbsfuwvyofesz"
     verify_jwt = false
   [functions.verify-enterprise-payment]
     verify_jwt = false
+  [functions.notify-admin-new-listing]
+    verify_jwt = false
+  [functions.notify-therapist-session-request]
+    verify_jwt = false
+  [functions.respond-session-request]
+    verify_jwt = false

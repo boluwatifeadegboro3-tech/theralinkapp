@@ -12,7 +12,7 @@ import { usePageMeta } from '@/hooks/usePageMeta';
  */
 export default function Library() {
   usePageMeta({
-    title: 'Library · TheraLink',
+    title: 'Library · Theralink',
     description: 'On-demand reads and longer programs. No course pressure. Tap what helps right now.',
   });
   const navigate = useNavigate();

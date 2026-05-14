@@ -4,7 +4,7 @@ import {
 } from 'npm:@react-email/components@0.0.22'
 import type { TemplateEntry } from './registry.ts'
 
-const SITE_NAME = 'TheraLink'
+const SITE_NAME = 'Theralink'
 
 interface Props {
   therapistFirstName?: string
@@ -13,7 +13,7 @@ interface Props {
 const TherapistWalkthroughOfferEmail = ({ therapistFirstName }: Props) => (
   <Html lang="en" dir="ltr">
     <Head />
-    <Preview>A quick offer — 10 minutes to walk you through TheraLink</Preview>
+    <Preview>A quick offer — 10 minutes to walk you through Theralink</Preview>
     <Body style={main}>
       <Container style={container}>
         <Heading style={h1}>

@@ -13,7 +13,7 @@ const PHASES = [
 const CYCLE_SECS = PHASES.reduce((s, p) => s + p.secs, 0); // 19s
 
 export default function Spiralling() {
-  usePageMeta({ title: 'A moment to slow down — TheraLink', description: '' });
+  usePageMeta({ title: 'A moment to slow down — Theralink', description: '' });
   const navigate = useNavigate();
   const [phaseIdx, setPhaseIdx] = useState(0);
   const [count, setCount] = useState<number>(PHASES[0].secs);

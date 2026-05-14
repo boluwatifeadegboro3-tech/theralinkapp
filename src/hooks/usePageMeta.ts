@@ -9,7 +9,7 @@ export function usePageMeta({ title, description }: PageMeta) {
   useEffect(() => {
     // Set document title
     const previousTitle = document.title;
-    document.title = `${title} | TheraLink`;
+    document.title = `${title} | Theralink`;
 
     // Set meta description
     const metaDescription = document.querySelector('meta[name="description"]');

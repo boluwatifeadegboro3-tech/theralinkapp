@@ -29,7 +29,7 @@ export const RecoveryEmail = ({
     <Body style={main}>
       <Container style={container}>
         <Section style={brand}>
-          <Text style={brandText}>TheraLink</Text>
+          <Text style={brandText}>Theralink</Text>
         </Section>
         <Heading style={h1}>Reset your password</Heading>
         <Text style={text}>

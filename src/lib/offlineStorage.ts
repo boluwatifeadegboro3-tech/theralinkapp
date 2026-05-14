@@ -1,6 +1,6 @@
 import { openDB, DBSchema, IDBPDatabase } from 'idb';
 
-interface TheraLinkDB extends DBSchema {
+interface TheralinkDB extends DBSchema {
   'skills': {
     key: string;
     value: {
@@ -59,12 +59,12 @@ interface TheraLinkDB extends DBSchema {
 const DB_NAME = 'theralink-offline';
 const DB_VERSION = 1;
 
-let dbInstance: IDBPDatabase<TheraLinkDB> | null = null;
+let dbInstance: IDBPDatabase<TheralinkDB> | null = null;
 
-async function getDB(): Promise<IDBPDatabase<TheraLinkDB>> {
+async function getDB(): Promise<IDBPDatabase<TheralinkDB>> {
   if (dbInstance) return dbInstance;
 
-  dbInstance = await openDB<TheraLinkDB>(DB_NAME, DB_VERSION, {
+  dbInstance = await openDB<TheralinkDB>(DB_NAME, DB_VERSION, {
     upgrade(db) {
       // Skills store
       if (!db.objectStoreNames.contains('skills')) {
@@ -94,7 +94,7 @@ async function getDB(): Promise<IDBPDatabase<TheraLinkDB>> {
 }
 
 // Skills operations
-export async function cacheSkills(skills: TheraLinkDB['skills']['value'][]) {
+export async function cacheSkills(skills: TheralinkDB['skills']['value'][]) {
   const db = await getDB();
   const tx = db.transaction('skills', 'readwrite');
   const store = tx.objectStore('skills');
@@ -106,19 +106,19 @@ export async function cacheSkills(skills: TheraLinkDB['skills']['value'][]) {
   await tx.done;
 }
 
-export async function getCachedSkills(): Promise<TheraLinkDB['skills']['value'][]> {
+export async function getCachedSkills(): Promise<TheralinkDB['skills']['value'][]> {
   const db = await getDB();
   return db.getAll('skills');
 }
 
-export async function getCachedSkillsByCategory(category: string): Promise<TheraLinkDB['skills']['value'][]> {
+export async function getCachedSkillsByCategory(category: string): Promise<TheralinkDB['skills']['value'][]> {
   const db = await getDB();
   return db.getAllFromIndex('skills', 'by-category', category);
 }
 
 // Emergency exercises operations
 export async function cacheEmergencyExercises(
-  exercises: TheraLinkDB['emergency-exercises']['value'][]
+  exercises: TheralinkDB['emergency-exercises']['value'][]
 ) {
   const db = await getDB();
   const tx = db.transaction('emergency-exercises', 'readwrite');
@@ -133,18 +133,18 @@ export async function cacheEmergencyExercises(
 
 export async function getCachedEmergencyExercise(
   type: 'breathing' | 'grounding' | 'body-scan'
-): Promise<TheraLinkDB['emergency-exercises']['value'] | undefined> {
+): Promise<TheralinkDB['emergency-exercises']['value'] | undefined> {
   const db = await getDB();
   return db.get('emergency-exercises', type);
 }
 
 // Check-in operations (for offline sync)
-export async function savePendingCheckIn(checkIn: Omit<TheraLinkDB['pending-checkins']['value'], 'synced'>) {
+export async function savePendingCheckIn(checkIn: Omit<TheralinkDB['pending-checkins']['value'], 'synced'>) {
   const db = await getDB();
   await db.put('pending-checkins', { ...checkIn, synced: false });
 }
 
-export async function getPendingCheckIns(): Promise<TheraLinkDB['pending-checkins']['value'][]> {
+export async function getPendingCheckIns(): Promise<TheralinkDB['pending-checkins']['value'][]> {
   const db = await getDB();
   const all = await db.getAll('pending-checkins');
   return all.filter(c => !c.synced);
@@ -164,7 +164,7 @@ export async function deletePendingCheckIn(id: string) {
 }
 
 // Cached check-ins (for offline viewing)
-export async function cacheCheckIns(checkIns: TheraLinkDB['cached-checkins']['value'][]) {
+export async function cacheCheckIns(checkIns: TheralinkDB['cached-checkins']['value'][]) {
   const db = await getDB();
   const tx = db.transaction('cached-checkins', 'readwrite');
   const store = tx.objectStore('cached-checkins');
@@ -176,7 +176,7 @@ export async function cacheCheckIns(checkIns: TheraLinkDB['cached-checkins']['va
   await tx.done;
 }
 
-export async function getCachedCheckIns(limit: number = 7): Promise<TheraLinkDB['cached-checkins']['value'][]> {
+export async function getCachedCheckIns(limit: number = 7): Promise<TheralinkDB['cached-checkins']['value'][]> {
   const db = await getDB();
   const all = await db.getAllFromIndex('cached-checkins', 'by-date');
   return all.slice(-limit).reverse();

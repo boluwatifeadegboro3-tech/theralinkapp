@@ -42,17 +42,17 @@ function generatePDF() {
   write(`Effective Date: ${EFFECTIVE_DATE}`, 9); y += 6;
 
   heading('1. Introduction');
-  write('This Therapist Agreement ("Agreement") governs the relationship between TheraLink and therapists ("you", "Therapist") who use the platform to manage client relationships and deliver therapeutic support.', 9);
+  write('This Therapist Agreement ("Agreement") governs the relationship between Theralink and therapists ("you", "Therapist") who use the platform to manage client relationships and deliver therapeutic support.', 9);
   y += 4;
 
   heading('2. Eligibility and Credentials');
-  write('By registering as a Therapist on TheraLink, you confirm that:', 9);
+  write('By registering as a Therapist on Theralink, you confirm that:', 9);
   write('• You hold a recognised qualification in counselling, psychotherapy, or clinical psychology', 9);
   write('• You are a member of a relevant professional body (e.g. BACP, UKCP, BPS, HCPC)', 9);
   write('• You maintain professional indemnity insurance', 9);
   write('• You adhere to the ethical framework of your professional body', 9);
   write('• You are legally permitted to practise in your jurisdiction', 9);
-  write('TheraLink reserves the right to request evidence of credentials and to suspend accounts pending verification.', 9);
+  write('Theralink reserves the right to request evidence of credentials and to suspend accounts pending verification.', 9);
   y += 4;
 
   heading('3. Professional Conduct');
@@ -61,8 +61,8 @@ function generatePDF() {
   write('• Provide services within your scope of competence', 9);
   write('• Respond to risk flags and safeguarding concerns promptly', 9);
   write('• Maintain confidentiality in accordance with your professional code and UK GDPR', 9);
-  write('• Not use TheraLink to solicit clients for services outside the platform in breach of these terms', 9);
-  write('• Comply with TheraLink\'s Safeguarding Policy and Acceptable Use Policy', 9);
+  write('• Not use Theralink to solicit clients for services outside the platform in breach of these terms', 9);
+  write('• Comply with Theralink\'s Safeguarding Policy and Acceptable Use Policy', 9);
   y += 4;
 
   heading('4. Data Responsibilities');
@@ -70,11 +70,11 @@ function generatePDF() {
   write('• You are responsible for obtaining appropriate consent from clients', 9);
   write('• You must maintain your own records as required by your professional body', 9);
   write('• You must not export or store client data in unsecured locations', 9);
-  write('• You must notify TheraLink if you become aware of a data breach affecting your clients', 9);
+  write('• You must notify Theralink if you become aware of a data breach affecting your clients', 9);
   y += 4;
 
   heading('5. Clinical Responsibility');
-  write('TheraLink is a practice management and client support tool. Clinical responsibility for client care rests entirely with you. TheraLink does not:', 9);
+  write('Theralink is a practice management and client support tool. Clinical responsibility for client care rests entirely with you. Theralink does not:', 9);
   write('• Provide clinical supervision', 9);
   write('• Make clinical decisions on your behalf', 9);
   write('• Guarantee the accuracy of AI-generated session preparation content', 9);
@@ -82,7 +82,7 @@ function generatePDF() {
   y += 4;
 
   heading('6. AI-Assisted Features');
-  write('TheraLink offers AI-assisted session preparation and insights. You acknowledge that:', 9);
+  write('Theralink offers AI-assisted session preparation and insights. You acknowledge that:', 9);
   write('• AI outputs are suggestions only and must be reviewed with professional judgment', 9);
   write('• AI-generated content does not constitute clinical advice', 9);
   write('• You are responsible for any clinical decisions made using AI-assisted information', 9);
@@ -97,7 +97,7 @@ function generatePDF() {
   y += 4;
 
   heading('8. Fees and Payments');
-  write('Therapist features on TheraLink may be subject to subscription fees or per-client charges as outlined in the current pricing schedule. TheraLink reserves the right to modify pricing with 30 days\' notice.', 9);
+  write('Therapist features on Theralink may be subject to subscription fees or per-client charges as outlined in the current pricing schedule. Theralink reserves the right to modify pricing with 30 days\' notice.', 9);
   y += 4;
 
   heading('9. Termination');
@@ -108,7 +108,7 @@ function generatePDF() {
   y += 4;
 
   heading('10. Limitation of Liability');
-  write('TheraLink provides the platform "as is" and to the maximum extent permitted by law excludes liability for:', 9);
+  write('Theralink provides the platform "as is" and to the maximum extent permitted by law excludes liability for:', 9);
   write('• Clinical outcomes resulting from your use of the platform', 9);
   write('• Loss of data beyond reasonable technical safeguards', 9);
   write('• Actions or omissions of clients', 9);
@@ -126,9 +126,9 @@ function generatePDF() {
   for (let i = 1; i <= totalPages; i++) {
     doc.setPage(i);
     doc.setFontSize(8); doc.setFont('helvetica', 'normal'); doc.setTextColor(150, 150, 150);
-    doc.text(`TheraLink — Therapist Agreement — Page ${i} of ${totalPages}`, pageW / 2, doc.internal.pageSize.getHeight() - 8, { align: 'center' });
+    doc.text(`Theralink — Therapist Agreement — Page ${i} of ${totalPages}`, pageW / 2, doc.internal.pageSize.getHeight() - 8, { align: 'center' });
   }
-  doc.save('TheraLink_Therapist_Agreement.pdf');
+  doc.save('Theralink_Therapist_Agreement.pdf');
 }
 
 export default function TherapistAgreement() {
@@ -159,12 +159,12 @@ export default function TherapistAgreement() {
 
             <section className="space-y-3">
               <h2 className="text-xl font-semibold text-foreground">1. Introduction</h2>
-              <p className="text-muted-foreground leading-relaxed">This Therapist Agreement ("Agreement") governs the relationship between TheraLink and therapists ("you", "Therapist") who use the platform to manage client relationships and deliver therapeutic support.</p>
+              <p className="text-muted-foreground leading-relaxed">This Therapist Agreement ("Agreement") governs the relationship between Theralink and therapists ("you", "Therapist") who use the platform to manage client relationships and deliver therapeutic support.</p>
             </section>
 
             <section className="space-y-3">
               <h2 className="text-xl font-semibold text-foreground">2. Eligibility and Credentials</h2>
-              <p className="text-muted-foreground leading-relaxed">By registering as a Therapist on TheraLink, you confirm that:</p>
+              <p className="text-muted-foreground leading-relaxed">By registering as a Therapist on Theralink, you confirm that:</p>
               <ul className="list-disc pl-6 space-y-1.5 text-muted-foreground">
                 <li>You hold a recognised qualification in counselling, psychotherapy, or clinical psychology</li>
                 <li>You are a member of a relevant professional body (e.g. BACP, UKCP, BPS, HCPC)</li>
@@ -172,7 +172,7 @@ export default function TherapistAgreement() {
                 <li>You adhere to the ethical framework of your professional body</li>
                 <li>You are legally permitted to practise in your jurisdiction</li>
               </ul>
-              <p className="text-muted-foreground leading-relaxed">TheraLink reserves the right to request evidence of credentials and to suspend accounts pending verification.</p>
+              <p className="text-muted-foreground leading-relaxed">Theralink reserves the right to request evidence of credentials and to suspend accounts pending verification.</p>
             </section>
 
             <section className="space-y-3">
@@ -183,8 +183,8 @@ export default function TherapistAgreement() {
                 <li>Provide services within your scope of competence</li>
                 <li>Respond to risk flags and safeguarding concerns promptly</li>
                 <li>Maintain confidentiality in accordance with your professional code and UK GDPR</li>
-                <li>Not use TheraLink to solicit clients for services outside the platform in breach of these terms</li>
-                <li>Comply with TheraLink's Safeguarding Policy and Acceptable Use Policy</li>
+                <li>Not use Theralink to solicit clients for services outside the platform in breach of these terms</li>
+                <li>Comply with Theralink's Safeguarding Policy and Acceptable Use Policy</li>
               </ul>
             </section>
 
@@ -195,13 +195,13 @@ export default function TherapistAgreement() {
                 <li>You are responsible for obtaining appropriate consent from clients</li>
                 <li>You must maintain your own records as required by your professional body</li>
                 <li>You must not export or store client data in unsecured locations</li>
-                <li>You must notify TheraLink if you become aware of a data breach affecting your clients</li>
+                <li>You must notify Theralink if you become aware of a data breach affecting your clients</li>
               </ul>
             </section>
 
             <section className="space-y-3">
               <h2 className="text-xl font-semibold text-foreground">5. Clinical Responsibility</h2>
-              <p className="text-muted-foreground leading-relaxed">TheraLink is a practice management and client support tool. <strong>Clinical responsibility for client care rests entirely with you.</strong> TheraLink does not:</p>
+              <p className="text-muted-foreground leading-relaxed">Theralink is a practice management and client support tool. <strong>Clinical responsibility for client care rests entirely with you.</strong> Theralink does not:</p>
               <ul className="list-disc pl-6 space-y-1.5 text-muted-foreground">
                 <li>Provide clinical supervision</li>
                 <li>Make clinical decisions on your behalf</li>
@@ -212,7 +212,7 @@ export default function TherapistAgreement() {
 
             <section className="space-y-3">
               <h2 className="text-xl font-semibold text-foreground">6. AI-Assisted Features</h2>
-              <p className="text-muted-foreground leading-relaxed">TheraLink offers AI-assisted session preparation and insights. You acknowledge that:</p>
+              <p className="text-muted-foreground leading-relaxed">Theralink offers AI-assisted session preparation and insights. You acknowledge that:</p>
               <ul className="list-disc pl-6 space-y-1.5 text-muted-foreground">
                 <li>AI outputs are suggestions only and must be reviewed with professional judgment</li>
                 <li>AI-generated content does not constitute clinical advice</li>
@@ -233,7 +233,7 @@ export default function TherapistAgreement() {
 
             <section className="space-y-3">
               <h2 className="text-xl font-semibold text-foreground">8. Fees and Payments</h2>
-              <p className="text-muted-foreground leading-relaxed">Therapist features on TheraLink may be subject to subscription fees or per-client charges as outlined in the current pricing schedule. TheraLink reserves the right to modify pricing with 30 days' notice.</p>
+              <p className="text-muted-foreground leading-relaxed">Therapist features on Theralink may be subject to subscription fees or per-client charges as outlined in the current pricing schedule. Theralink reserves the right to modify pricing with 30 days' notice.</p>
             </section>
 
             <section className="space-y-3">
@@ -248,7 +248,7 @@ export default function TherapistAgreement() {
 
             <section className="space-y-3">
               <h2 className="text-xl font-semibold text-foreground">10. Limitation of Liability</h2>
-              <p className="text-muted-foreground leading-relaxed">TheraLink provides the platform "as is" and to the maximum extent permitted by law excludes liability for:</p>
+              <p className="text-muted-foreground leading-relaxed">Theralink provides the platform "as is" and to the maximum extent permitted by law excludes liability for:</p>
               <ul className="list-disc pl-6 space-y-1.5 text-muted-foreground">
                 <li>Clinical outcomes resulting from your use of the platform</li>
                 <li>Loss of data beyond reasonable technical safeguards</li>

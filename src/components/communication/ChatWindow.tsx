@@ -133,7 +133,7 @@ export function ChatWindow({ therapistClientId, otherPartyName, viewerRole = 'cl
           <div className="flex gap-2">
             <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
             <p>
-              TheraLink isn’t for urgent support. If you’re in crisis, contact{' '}
+              Theralink isn’t for urgent support. If you’re in crisis, contact{' '}
               <a className="underline font-medium" href="tel:116123">Samaritans 116 123</a>,{' '}
               <a className="underline font-medium" href="sms:85258&body=SHOUT">Shout (text 85258)</a>, or{' '}
               <a className="underline font-medium" href="tel:999">999</a>. Your therapist may not see your message until your next session.
@@ -184,7 +184,7 @@ export function ChatWindow({ therapistClientId, otherPartyName, viewerRole = 'cl
             </div>
             {isClient && (
               <p className="mt-2 text-[11px] text-muted-foreground">
-                Your therapist will see this when they next open TheraLink, typically before your next session.
+                Your therapist will see this when they next open Theralink, typically before your next session.
               </p>
             )}
           </>

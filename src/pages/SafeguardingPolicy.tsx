@@ -42,15 +42,15 @@ function generatePDF() {
   write(`Effective Date: ${EFFECTIVE_DATE}`, 9); y += 6;
 
   heading('1. Purpose');
-  write('This policy sets out TheraLink\'s approach to safeguarding users who may be at risk of harm. TheraLink is a structured support tool — not a crisis service — but we take our duty of care seriously.', 9);
+  write('This policy sets out Theralink\'s approach to safeguarding users who may be at risk of harm. Theralink is a structured support tool — not a crisis service — but we take our duty of care seriously.', 9);
   y += 4;
 
   heading('2. Scope');
-  write('This policy applies to all users, therapists, moderators, and staff interacting with the TheraLink platform.', 9);
+  write('This policy applies to all users, therapists, moderators, and staff interacting with the Theralink platform.', 9);
   y += 4;
 
   heading('3. Automated Crisis Detection');
-  write('TheraLink implements automated monitoring to detect indicators of crisis:', 9);
+  write('Theralink implements automated monitoring to detect indicators of crisis:', 9);
   write('• Keywords and phrases associated with self-harm or suicidal ideation in check-ins and journal entries', 9);
   write('• Persistent low mood scores (mood ≤ 2 for 3+ consecutive days)', 9);
   write('• Explicit crisis-related feeling tags selected during check-ins', 9);
@@ -61,7 +61,7 @@ function generatePDF() {
   y += 4;
 
   heading('4. Therapist Responsibilities');
-  write('Therapists using TheraLink retain full clinical responsibility for their clients. Specifically:', 9);
+  write('Therapists using Theralink retain full clinical responsibility for their clients. Specifically:', 9);
   write('• Review risk flags promptly when notified', 9);
   write('• Maintain their own safeguarding procedures in accordance with their professional body (BACP, UKCP, BPS, etc.)', 9);
   write('• Escalate concerns through their own clinical governance framework', 9);
@@ -77,7 +77,7 @@ function generatePDF() {
   y += 4;
 
   heading('6. Platform Limitations');
-  write('TheraLink is not a crisis service. The platform:', 9);
+  write('Theralink is not a crisis service. The platform:', 9);
   write('• Cannot guarantee real-time monitoring of all user content', 9);
   write('• Does not replace professional clinical judgment', 9);
   write('• Cannot make emergency service referrals on behalf of users', 9);
@@ -92,7 +92,7 @@ function generatePDF() {
   y += 4;
 
   heading('8. Children and Young People');
-  write('TheraLink is not intended for users under 18. If we become aware a user is under 18, their account will be suspended and appropriate steps taken in accordance with UK safeguarding legislation.', 9);
+  write('Theralink is not intended for users under 18. If we become aware a user is under 18, their account will be suspended and appropriate steps taken in accordance with UK safeguarding legislation.', 9);
   y += 4;
 
   heading('9. Review');
@@ -107,9 +107,9 @@ function generatePDF() {
   for (let i = 1; i <= totalPages; i++) {
     doc.setPage(i);
     doc.setFontSize(8); doc.setFont('helvetica', 'normal'); doc.setTextColor(150, 150, 150);
-    doc.text(`TheraLink — Safeguarding Policy — Page ${i} of ${totalPages}`, pageW / 2, doc.internal.pageSize.getHeight() - 8, { align: 'center' });
+    doc.text(`Theralink — Safeguarding Policy — Page ${i} of ${totalPages}`, pageW / 2, doc.internal.pageSize.getHeight() - 8, { align: 'center' });
   }
-  doc.save('TheraLink_Safeguarding_Policy.pdf');
+  doc.save('Theralink_Safeguarding_Policy.pdf');
 }
 
 export default function SafeguardingPolicy() {
@@ -140,17 +140,17 @@ export default function SafeguardingPolicy() {
 
             <section className="space-y-3">
               <h2 className="text-xl font-semibold text-foreground">1. Purpose</h2>
-              <p className="text-muted-foreground leading-relaxed">This policy sets out TheraLink's approach to safeguarding users who may be at risk of harm. TheraLink is a structured support tool — <strong>not a crisis service</strong> — but we take our duty of care seriously.</p>
+              <p className="text-muted-foreground leading-relaxed">This policy sets out Theralink's approach to safeguarding users who may be at risk of harm. Theralink is a structured support tool — <strong>not a crisis service</strong> — but we take our duty of care seriously.</p>
             </section>
 
             <section className="space-y-3">
               <h2 className="text-xl font-semibold text-foreground">2. Scope</h2>
-              <p className="text-muted-foreground leading-relaxed">This policy applies to all users, therapists, moderators, and staff interacting with the TheraLink platform.</p>
+              <p className="text-muted-foreground leading-relaxed">This policy applies to all users, therapists, moderators, and staff interacting with the Theralink platform.</p>
             </section>
 
             <section className="space-y-3">
               <h2 className="text-xl font-semibold text-foreground">3. Automated Crisis Detection</h2>
-              <p className="text-muted-foreground leading-relaxed">TheraLink implements automated monitoring to detect indicators of crisis:</p>
+              <p className="text-muted-foreground leading-relaxed">Theralink implements automated monitoring to detect indicators of crisis:</p>
               <ul className="list-disc pl-6 space-y-1.5 text-muted-foreground">
                 <li>Keywords and phrases associated with self-harm or suicidal ideation in check-ins and journal entries</li>
                 <li>Persistent low mood scores (mood ≤ 2 for 3+ consecutive days)</li>
@@ -166,7 +166,7 @@ export default function SafeguardingPolicy() {
 
             <section className="space-y-3">
               <h2 className="text-xl font-semibold text-foreground">4. Therapist Responsibilities</h2>
-              <p className="text-muted-foreground leading-relaxed">Therapists using TheraLink retain <strong>full clinical responsibility</strong> for their clients:</p>
+              <p className="text-muted-foreground leading-relaxed">Therapists using Theralink retain <strong>full clinical responsibility</strong> for their clients:</p>
               <ul className="list-disc pl-6 space-y-1.5 text-muted-foreground">
                 <li>Review risk flags promptly when notified</li>
                 <li>Maintain their own safeguarding procedures in accordance with their professional body (BACP, UKCP, BPS, etc.)</li>
@@ -188,7 +188,7 @@ export default function SafeguardingPolicy() {
 
             <section className="space-y-3">
               <h2 className="text-xl font-semibold text-foreground">6. Platform Limitations</h2>
-              <p className="text-muted-foreground leading-relaxed">TheraLink is <strong>not a crisis service</strong>. The platform:</p>
+              <p className="text-muted-foreground leading-relaxed">Theralink is <strong>not a crisis service</strong>. The platform:</p>
               <ul className="list-disc pl-6 space-y-1.5 text-muted-foreground">
                 <li>Cannot guarantee real-time monitoring of all user content</li>
                 <li>Does not replace professional clinical judgment</li>
@@ -209,7 +209,7 @@ export default function SafeguardingPolicy() {
 
             <section className="space-y-3">
               <h2 className="text-xl font-semibold text-foreground">8. Children and Young People</h2>
-              <p className="text-muted-foreground leading-relaxed">TheraLink is not intended for users under 18. If we become aware a user is under 18, their account will be suspended and appropriate steps taken in accordance with UK safeguarding legislation.</p>
+              <p className="text-muted-foreground leading-relaxed">Theralink is not intended for users under 18. If we become aware a user is under 18, their account will be suspended and appropriate steps taken in accordance with UK safeguarding legislation.</p>
             </section>
 
             <section className="space-y-3">

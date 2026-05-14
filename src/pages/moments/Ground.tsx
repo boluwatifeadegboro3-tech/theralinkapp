@@ -13,7 +13,7 @@ const SENSES = [
 ];
 
 export default function Ground() {
-  usePageMeta({ title: 'Come back to your body — TheraLink', description: '' });
+  usePageMeta({ title: 'Come back to your body — Theralink', description: '' });
   const navigate = useNavigate();
   const [active, setActive] = useState(0);
   const done = active >= SENSES.length;

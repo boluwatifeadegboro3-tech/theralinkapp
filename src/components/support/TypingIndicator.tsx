@@ -17,7 +17,7 @@ export function TypingIndicator() {
         {/* Thinking indicator */}
         <div className="flex-1">
           <div className="flex items-center gap-2 mb-1">
-            <span className="text-sm font-semibold text-foreground">TheraLink</span>
+            <span className="text-sm font-semibold text-foreground">Theralink</span>
           </div>
           <div className="flex items-center gap-1.5">
             {[0, 0.2, 0.4].map((delay, i) => (

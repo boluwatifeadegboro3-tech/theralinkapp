@@ -196,7 +196,11 @@ function RequestDialog({
       return;
     }
     setSubmitting(true);
+    const newId = (typeof crypto !== 'undefined' && 'randomUUID' in crypto)
+      ? crypto.randomUUID()
+      : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
     const { error } = await supabase.from('public_session_requests').insert({
+      id: newId,
       therapist_user_id: therapist.id,
       requester_name: parsed.data.requester_name,
       requester_email: parsed.data.requester_email,
@@ -212,6 +216,10 @@ function RequestDialog({
       });
       return;
     }
+    // Fire-and-forget therapist + admin notification (uses service role inside)
+    supabase.functions.invoke('notify-therapist-session-request', {
+      body: { requestId: newId },
+    }).catch(() => {});
     toast({
       title: 'Request sent',
       description: `${therapist.nickname || 'The therapist'} will get back to you by email.`,
@@ -296,9 +304,9 @@ function RequestDialog({
 
 export default function FindSupport() {
   usePageMeta({
-    title: 'Looking for a therapist? | TheraLink',
+    title: 'Looking for a therapist? | Theralink',
     description:
-      'Find a verified therapist on TheraLink, or use the official UK directories — BACP, UKCP, BABCP, HCPC.',
+      'Find a verified therapist on Theralink, or use the official UK directories — BACP, UKCP, BABCP, HCPC.',
   });
 
   const [therapists, setTherapists] = useState<DiscoverableTherapist[]>([]);
@@ -377,14 +385,14 @@ export default function FindSupport() {
             You don't have to navigate this alone.
           </p>
           <p className="text-[15px] leading-relaxed max-w-2xl mx-auto" style={{ color: INK }}>
-            TheraLink doesn't run a full therapist directory — there are organisations who do that
+            Theralink doesn't run a full therapist directory — there are organisations who do that
             work better than we ever could. What we do is support the work that happens between
-            sessions. Below are the therapists already on TheraLink who're open to new clients,
+            sessions. Below are the therapists already on Theralink who're open to new clients,
             plus the official UK directories where you can find more.
           </p>
         </section>
 
-        {/* 2. Therapists on TheraLink */}
+        {/* 2. Therapists on Theralink */}
         <section className="mb-20">
           <h2
             className="text-center mb-8"
@@ -394,7 +402,7 @@ export default function FindSupport() {
               fontSize: 'clamp(26px, 3.5vw, 32px)',
             }}
           >
-            Therapists on TheraLink
+            Therapists on Theralink
           </h2>
 
           {loading ? (
@@ -416,7 +424,7 @@ export default function FindSupport() {
                 className="text-[16px] italic leading-relaxed"
                 style={{ fontFamily: "'Cormorant Garamond', serif", color: INK_SOFT }}
               >
-                TheraLink is in early access — our network of therapists is growing. In the
+                Theralink is in early access — our network of therapists is growing. In the
                 meantime, please explore the official UK directories below.
               </p>
             </div>
@@ -479,7 +487,7 @@ export default function FindSupport() {
             style={{ fontFamily: "'Cormorant Garamond', serif", color: INK_SOFT }}
           >
             If you find a therapist through one of these directories, you can invite them to
-            TheraLink so they can support you between sessions here too.
+            Theralink so they can support you between sessions here too.
           </p>
         </section>
 
@@ -563,7 +571,7 @@ export default function FindSupport() {
           className="text-center text-[12px] leading-relaxed pb-12 max-w-2xl mx-auto"
           style={{ color: INK_SOFT }}
         >
-          TheraLink does not provide crisis support or emergency intervention. The directories
+          Theralink does not provide crisis support or emergency intervention. The directories
           listed above maintain their own verification standards. We don't accept liability for
           therapists found through external directories.
         </footer>

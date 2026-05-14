@@ -193,7 +193,7 @@ export function SupportChatContainer() {
             <div className="flex items-center gap-2.5">
               <img
                 src={theralinkLogo}
-                alt="TheraLink"
+                alt="Theralink"
                 width={22}
                 height={22}
                 className="w-5 h-5 object-contain opacity-80"
@@ -234,7 +234,7 @@ export function SupportChatContainer() {
               >
                 <img
                   src={theralinkLogo}
-                  alt="TheraLink"
+                  alt="Theralink"
                   width={48}
                   height={48}
                   className="w-12 h-12 object-contain mb-6 opacity-90"

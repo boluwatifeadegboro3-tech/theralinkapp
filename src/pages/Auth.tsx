@@ -238,7 +238,7 @@ export default function Auth() {
           if (redirectParam && redirectParam.startsWith('/') && !redirectParam.startsWith('//')) {
             sessionStorage.setItem('theralink_post_onboarding_redirect', redirectParam);
           }
-          toast({ title: t('signup.success.title', { defaultValue: 'Account created' }), description: t('signup.success.message', { defaultValue: 'Welcome to TheraLink.' }) });
+          toast({ title: t('signup.success.title', { defaultValue: 'Account created' }), description: t('signup.success.message', { defaultValue: 'Welcome to Theralink.' }) });
         }
       } else {
         const { error } = await signIn(email, password);

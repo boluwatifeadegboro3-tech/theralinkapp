@@ -10,7 +10,7 @@ const LAST_REVIEWED = 'May 12, 2026';
 export default function IncidentResponse() {
   usePageMeta({
     title: 'Incident Response Policy',
-    description: 'How TheraLink detects, responds to, and notifies users about security or data incidents, in line with UK GDPR 72-hour notification duty.',
+    description: 'How Theralink detects, responds to, and notifies users about security or data incidents, in line with UK GDPR 72-hour notification duty.',
   });
 
   useEffect(() => {
@@ -42,7 +42,7 @@ export default function IncidentResponse() {
             <section className="space-y-3">
               <h2 className="text-xl font-semibold text-foreground">1. Purpose</h2>
               <p className="text-muted-foreground leading-relaxed">
-                This policy describes how TheraLink detects, contains, investigates, and notifies
+                This policy describes how Theralink detects, contains, investigates, and notifies
                 stakeholders about security or personal-data incidents. It exists so therapists and
                 clients know exactly what to expect if something goes wrong.
               </p>

@@ -24,7 +24,7 @@ export const ReauthenticationEmail = ({ token }: ReauthenticationEmailProps) => 
     <Body style={main}>
       <Container style={container}>
         <Section style={brand}>
-          <Text style={brandText}>TheraLink</Text>
+          <Text style={brandText}>Theralink</Text>
         </Section>
         <Heading style={h1}>Confirm it's you</Heading>
         <Text style={text}>Use the code below to confirm your identity:</Text>

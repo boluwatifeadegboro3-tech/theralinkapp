@@ -77,6 +77,7 @@ const DPIA = lazy(() => import("./pages/DPIA"));
 const Library = lazy(() => import("./pages/Library"));
 const Sit = lazy(() => import("./pages/Sit"));
 const FindSupport = lazy(() => import("./pages/FindSupport"));
+const AdminModeration = lazy(() => import("./pages/AdminModeration"));
 
 // Heavy AppShell — auth/subscription/toaster providers and adornments.
 // Loaded lazily so the landing page doesn't ship them in the initial bundle.
@@ -204,6 +205,7 @@ const router = createBrowserRouter(
         { path: "/library", element: <Library /> },
         { path: "/sit", element: <Sit /> },
         { path: "/find-support", element: <FindSupport /> },
+        { path: "/admin/moderation", element: <AdminModeration /> },
         { path: "*", element: <NotFound /> },
       ],
     },

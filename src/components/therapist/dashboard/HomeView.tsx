@@ -5,6 +5,7 @@ import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { Textarea } from '@/components/ui/textarea';
+import { SessionRequestsCard } from '@/components/therapist/SessionRequestsCard';
 import type { Client, Assignment } from '../types';
 
 interface HomeViewProps {
@@ -455,6 +456,9 @@ export function HomeView({
           </div>
         )}
       </section>
+
+      {/* Public session requests inbox */}
+      <SessionRequestsCard />
     </div>
   );
 }

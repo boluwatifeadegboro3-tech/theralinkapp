@@ -8,7 +8,7 @@ import { useAuth } from '@/lib/auth';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
 export default function Overwhelmed() {
-  usePageMeta({ title: 'Put some things down — TheraLink', description: '' });
+  usePageMeta({ title: 'Put some things down — Theralink', description: '' });
   const navigate = useNavigate();
   const { user } = useAuth();
   const [items, setItems] = useState<string[]>(['']);

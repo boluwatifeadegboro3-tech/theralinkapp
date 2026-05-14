@@ -15,7 +15,7 @@ const MOVE_PROMPTS = [
 ];
 
 export default function Anger() {
-  usePageMeta({ title: 'Anger is information — TheraLink', description: '' });
+  usePageMeta({ title: 'Anger is information — Theralink', description: '' });
   const navigate = useNavigate();
   const [mode, setMode] = useState<Mode>('menu');
   const [seconds, setSeconds] = useState(90);

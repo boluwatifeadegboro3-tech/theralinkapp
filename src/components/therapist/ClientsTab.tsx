@@ -123,7 +123,7 @@ export function ClientsTab({
           <Users className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
           <h3 className="text-lg font-semibold mb-2">Your client workspace</h3>
           <p className="text-muted-foreground mb-4">
-            You can use TheraLink to organise your practice even without connected clients. 
+            You can use Theralink to organise your practice even without connected clients. 
             Notes, session prep templates, tasks, and availability all work standalone. 
             Invite clients when you're ready.
           </p>
