@@ -45,22 +45,22 @@ export default function TherapistMarketplace() {
     <div className="min-h-screen flex flex-col bg-background pb-28 md:pb-0">
       {/* Header */}
       <header className="border-b border-border bg-card/50 backdrop-blur-sm sticky top-0 z-40">
-        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-4">
-            <Link to="/dashboard" className="flex items-center gap-2">
-              <TheralinkLogo size="lg" />
-              <span className="text-xl font-bold text-foreground">THERALINK</span>
-            </Link>
-            <Badge variant="secondary" className="bg-primary/10 text-primary">
-              Find a Therapist
-            </Badge>
-          </div>
-          <Link to="/dashboard">
+        <div className="container mx-auto px-4 py-3 flex items-center justify-between gap-3">
+          <Link to="/dashboard" className="flex items-center gap-2 min-w-0">
+            <TheralinkLogo size="lg" />
+            <span className="text-lg sm:text-xl font-bold text-foreground truncate">THERALINK</span>
+          </Link>
+          <Link to="/dashboard" className="shrink-0">
             <Button variant="ghost" size="sm">
-              <ArrowLeft className="h-4 w-4 mr-2" />
+              <ArrowLeft className="h-4 w-4 mr-1.5" />
               Back
             </Button>
           </Link>
+        </div>
+        <div className="container mx-auto px-4 pb-3">
+          <Badge variant="secondary" className="bg-primary/10 text-primary">
+            Find a Therapist
+          </Badge>
         </div>
       </header>
 

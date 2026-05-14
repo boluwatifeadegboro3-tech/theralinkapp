@@ -1,7 +1,27 @@
-import { useTranslation } from 'react-i18next';
-
 export function WhatItIs() {
-  const { t } = useTranslation('landing');
+  const bullets = [
+    {
+      title: 'A private space to check in',
+      body: 'when something rises — a thought, a wave, a heavy day.',
+    },
+    {
+      title: 'Reflection prompts that meet you where you are',
+      body: 'open, gentle, never demanding.',
+    },
+    {
+      title: 'Six small moments',
+      body: 'for the states that come up — spiralling, overwhelmed, angry, grieving, far away, or needing to ground.',
+    },
+    {
+      title: 'Thera, a quiet AI companion',
+      body: "who remembers what you've been carrying and helps you reflect.",
+    },
+    {
+      title: 'Crisis support always one tap away',
+      body: 'Samaritans, Shout, 999 — there if you ever need it.',
+    },
+  ];
+
   return (
     <section
       className="px-6 md:px-12 py-20 md:py-28"
@@ -9,35 +29,52 @@ export function WhatItIs() {
     >
       <div className="max-w-[760px] mx-auto">
         <div
-          className="text-[11px] font-medium tracking-[0.12em] uppercase mb-4"
+          className="text-[11px] font-medium tracking-[0.18em] uppercase mb-4"
           style={{ color: 'var(--ll-sage)' }}
         >
-          {t('whatItIs.eyebrow', 'What Theralink is')}
+          For me
         </div>
         <h2
-          className="font-display text-[34px] md:text-[48px] leading-[1.15] mb-10"
+          className="font-display text-[32px] md:text-[44px] leading-[1.15] mb-6"
           style={{ color: 'var(--ll-ink)' }}
         >
-          {t('whatItIs.headline', 'A quiet companion between sessions.')}
+          I need <em style={{ color: 'var(--ll-sage)' }}>support</em>.
         </h2>
-        <div className="space-y-6 text-[17px] leading-[1.75] font-light" style={{ color: 'var(--ll-ink-light)' }}>
-          <p>
-            {t(
-              'whatItIs.body1',
-              "Theralink is a small, calm space to check in with yourself — when something's heavy, when you've noticed a shift, or just when you need a moment to land.",
-            )}
-          </p>
-          <p>
-            {t(
-              'whatItIs.body2',
-              "It isn't a crisis service, and it isn't a replacement for therapy. It's the bit in between — the Thursday night, the long weekend, the gap before your next appointment.",
-            )}
-          </p>
-          <p>
-            {t(
-              'whatItIs.body3',
-              'It works whether or not you have a therapist on Theralink. If you do, what you write can give them gentle context. If you don’t, it’s simply yours — a private place to put things down.',
-            )}
+        <p
+          className="text-[17px] leading-[1.75] font-light mb-10"
+          style={{ color: 'var(--ll-ink-light)' }}
+        >
+          You don't have to be in therapy to use Theralink. You just have to be a person carrying something —
+          and want somewhere quieter than your own head to put it down.
+        </p>
+
+        <ul className="space-y-5 mb-12">
+          {bullets.map((b) => (
+            <li key={b.title} className="flex gap-3">
+              <span
+                className="mt-2 h-1.5 w-1.5 rounded-full shrink-0"
+                style={{ background: 'var(--ll-sage)' }}
+              />
+              <p className="text-[16px] leading-[1.7]" style={{ color: 'var(--ll-ink)' }}>
+                <span className="font-medium">{b.title}</span>{' '}
+                <span style={{ color: 'var(--ll-ink-light)' }}>— {b.body}</span>
+              </p>
+            </li>
+          ))}
+        </ul>
+
+        <div
+          className="rounded-[20px] px-7 py-6"
+          style={{
+            background: 'rgba(74,124,106,0.08)',
+            border: '1px solid rgba(74,124,106,0.18)',
+          }}
+        >
+          <p
+            className="font-display italic text-[18px] md:text-[20px] leading-[1.55]"
+            style={{ color: 'var(--ll-ink)' }}
+          >
+            “If you have a therapist, you can connect them. If you don't, that's okay too.”
           </p>
         </div>
       </div>

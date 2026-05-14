@@ -1,59 +1,37 @@
-import { useTranslation } from 'react-i18next';
-
 const FEATURES = [
   {
+    icon: '📅',
+    title: 'Bookings, appointments, and client management',
+    body: 'All in one place — your calendar, your caseload, the whole picture.',
+  },
+  {
+    icon: '✍️',
+    title: 'Quiet notes and tracking',
+    body: 'They handle themselves in the background, organised and findable when you need them.',
+  },
+  {
     icon: '📋',
-    titleKey: 'features.items.1.title',
-    titleFallback: 'Session Digest',
-    bodyKey: 'features.items.1.body',
-    bodyFallback:
-      'An automatic pre-session summary of every client check-in since your last appointment. Walk in briefed, not catching up.',
+    title: 'A short summary before each session',
+    body: 'So the first ten minutes go into the work, not the catching up.',
   },
   {
-    icon: '📈',
-    titleKey: 'features.items.2.title',
-    titleFallback: 'Mood & Stress Tracking',
-    bodyKey: 'features.items.2.body',
-    bodyFallback:
-      'Visual trends over time showing how your clients are really doing — not just what they remember to mention in the room.',
+    icon: '🌙',
+    title: 'Quiet Mode protects your boundaries',
+    body: 'Nothing reaches you outside the window you set.',
   },
   {
-    icon: '✏️',
-    titleKey: 'features.items.3.title',
-    titleFallback: 'Session Notes',
-    bodyKey: 'features.items.3.body',
-    bodyFallback:
-      "Structured, organised notes that don't pile up. Everything linked to the right client and session, always findable.",
+    icon: '🚨',
+    title: 'Safeguarding flags break through when they need to',
+    body: 'Clinical risk never gets missed.',
   },
   {
-    icon: '🔔',
-    titleKey: 'features.items.4.title',
-    titleFallback: 'Alerts',
-    bodyKey: 'features.items.4.body',
-    bodyFallback:
-      'Get notified when a client flags high stress or declining mood — so you can respond with context, not react in the dark.',
-  },
-  {
-    icon: '🔒',
-    titleKey: 'features.items.5.title',
-    titleFallback: 'Private & Secure',
-    bodyKey: 'features.items.5.body',
-    bodyFallback:
-      'Built with privacy at the core. Client data is confidential, encrypted, and never shared. Designed to meet UK GDPR standards.',
-  },
-  {
-    icon: '📁',
-    titleKey: 'features.items.6.title',
-    titleFallback: 'Progress Records',
-    bodyKey: 'features.items.6.body',
-    bodyFallback:
-      'Timestamped, exportable records of client progress over time. Useful for reviews, referrals, and insurance documentation.',
+    icon: '🩺',
+    title: 'Clinical responsibility stays with you',
+    body: 'Always. Theralink supports your work — never replaces it.',
   },
 ];
 
 export function FeaturesGrid() {
-  const { t } = useTranslation('landing');
-
   return (
     <section
       id="features"
@@ -62,24 +40,30 @@ export function FeaturesGrid() {
     >
       <div className="max-w-[1200px] mx-auto">
         <div
-          className="text-[11px] font-medium tracking-[0.12em] uppercase mb-4"
+          className="text-[11px] font-medium tracking-[0.18em] uppercase mb-4"
           style={{ color: 'var(--ll-sage)' }}
         >
-          {t('features.editorialEyebrow', 'Everything in one place')}
+          For practitioners
         </div>
         <h2
-          className="font-display text-[36px] md:text-[52px] leading-[1.15] mb-14"
+          className="font-display text-[36px] md:text-[52px] leading-[1.15] mb-6"
           style={{ color: 'var(--ll-ink)' }}
         >
-          {t('features.editorialHeadlineA', 'The tools therapists')}
-          <br />
-          {t('features.editorialHeadlineB', 'actually need')}
+          A modern practice runs on more than{' '}
+          <em style={{ color: 'var(--ll-sage)' }}>calendars and notes</em>.
         </h2>
+        <p
+          className="text-[17px] leading-[1.75] font-light max-w-[680px] mb-14"
+          style={{ color: 'var(--ll-ink-light)' }}
+        >
+          Theralink brings the whole thing together — and gives you the layer between sessions
+          you've never had.
+        </p>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-14">
           {FEATURES.map((f) => (
             <div
-              key={f.titleFallback}
+              key={f.title}
               className="rounded-[20px] p-8 transition-all duration-200 hover:-translate-y-1"
               style={{
                 background: 'var(--ll-warm-white)',
@@ -92,14 +76,29 @@ export function FeaturesGrid() {
               >
                 {f.icon}
               </div>
-              <h4 className="text-[16px] font-semibold mb-2.5" style={{ color: 'var(--ll-ink)' }}>
-                {t(f.titleKey, f.titleFallback)}
+              <h4 className="text-[16px] font-semibold mb-2.5 leading-snug" style={{ color: 'var(--ll-ink)' }}>
+                {f.title}
               </h4>
               <p className="text-[14px] leading-[1.7]" style={{ color: 'var(--ll-ink-light)' }}>
-                {t(f.bodyKey, f.bodyFallback)}
+                {f.body}
               </p>
             </div>
           ))}
+        </div>
+
+        <div
+          className="rounded-[20px] px-7 py-6 max-w-[760px]"
+          style={{
+            background: 'rgba(74,124,106,0.08)',
+            border: '1px solid rgba(74,124,106,0.18)',
+          }}
+        >
+          <p
+            className="font-display italic text-[18px] md:text-[20px] leading-[1.55]"
+            style={{ color: 'var(--ll-ink)' }}
+          >
+            “Theralink doesn't assess, diagnose, or intervene. It supports your work — never replaces it.”
+          </p>
         </div>
       </div>
     </section>
