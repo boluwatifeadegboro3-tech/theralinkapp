@@ -1,9 +1,7 @@
-import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 
 export function FinalCtaClient() {
-  const { t } = useTranslation('landing');
   return (
     <section
       className="ll-dark relative overflow-hidden px-6 md:px-12 py-24 md:py-32 text-center"
