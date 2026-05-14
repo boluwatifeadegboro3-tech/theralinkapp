@@ -1,77 +1,86 @@
-## Plan
+# Plan: Breath fix + public Find Support page
 
-Six discrete changes. No new tables, no migrations, mostly copy + small UI fixes.
+## 1. Fix Spiralling breath animation
 
-### 1. Quick Check-in option
+**File:** `src/pages/moments/Spiralling.tsx`
 
-On the Check-in entry screen, add a second option above (or alongside) the current full check-in: **"Quick check-in"** — routes to the original short flow (mood + 1 tag, ~10 seconds). The current longer flow stays as **"Full check-in"**.
+Currently the 4-7-8 breath circle starts only after a "begin" tap (or has timing issues). Make it auto-start on mount the moment the route is opened. Use `requestAnimationFrame` driven from a `startedAt` ref so the phase (`inhale 4s → hold 7s → exhale 8s`) is computed from elapsed time — this is reliable on iOS Safari, where `setInterval` drifts when the tab backgrounds. Circle scale and label both derive from the current phase. Tap-to-add-round still works.
 
-- Edit `src/pages/CheckIn.tsx` (or its entry component) to show two cards: Quick / Full.
-- Quick = mood emoji selector + save → straight back to dashboard.
-- Full = existing multi-step (mood → tags → stress → reflection → suggestion).
-- Both write to the same `mood_logs` table; Quick simply skips optional fields.
+## 2. New public route `/find-support`
 
-### 2. Fix header overlap (attachment 1 — `/therapists` page)
+**File:** `src/pages/FindSupport.tsx` (new), registered in `src/App.tsx` as a public route (no auth guard, no MobileBottomNav, lazy-loaded).
 
-The "Find a Therapist" pill is overlapping the THERALINK wordmark and the Back button.
+### Page sections
 
-- Locate the marketplace/therapists header (likely `src/pages/TherapistMarketplace.tsx` or a shared header).
-- Restructure to a clean 3-zone bar: **left** = back arrow + "Back", **center** = THERALINK logo, **right** = page title pill ("Find a Therapist") OR move the pill to a row beneath the header.
-- Add `gap-4`, `flex-nowrap`, and `min-w-0` / `truncate` so nothing collides on 393px viewports.
+**Hero** — Cormorant Garamond 48px forest green headline ("Looking for **a therapist?**" with italic on "a therapist"), italic subhead "You don't have to navigate this alone.", intro paragraph (exact copy provided).
 
-### 3. Fix Capture This sheet (attachment 2)
+**Therapists on Theralink** — 2-col desktop / 1-col mobile grid. Each card:
+- Avatar (or sage gradient initials)
+- Name (Cormorant) · modality · region
+- 2-sentence bio
+- Languages chips (only if non-English present)
+- Primary "Request a session" button (opens request modal)
+- Secondary "View profile" link → `/therapists/:id`
 
-The sheet header shows a doubled-X close icon and the title sits flush to the edge.
+Cream bg, sage borders. Empty state: soft message pointing to UK directories below.
 
-- In `src/components/dashboard/CaptureFab.tsx`, replace the close icon with a single `X` from lucide (the current one is rendering as overlapping glyphs — likely two icons stacked or a custom SVG bug).
-- Add proper padding (`px-5 py-4`) to the sheet header and a thin border-bottom for separation.
+**Other UK directories** — 2x2 grid, four outbound cards (BACP, UKCP, BABCP, HCPC) with `target="_blank" rel="noopener noreferrer"`, exact copy and links provided. Italic footnote about inviting them to Theralink.
 
-### 4. Disable the "new sign-in" email (attachment 3)
+**Crisis block** — sage-pale background, prominent (placed above footer, not buried). Three routes: Samaritans `tel:116123`, Shout `sms:85258&body=SHOUT`, 999 `tel:999`. Tap-to-call buttons on mobile.
 
-User no longer wants the new-device alert email.
+**Footer disclaimer** — exact copy provided.
 
-- Locate the trigger: `supabase/functions/send-new-device-alert/index.ts` and any caller (likely the auth state listener in `src/lib/auth.tsx` or a server-side hook).
-- Remove the call site so the email is never enqueued. Leave the function file in place but unused (safer than deleting; can be re-enabled later).
-- Also remove any UI surface that mentions "we'll email you on new sign-ins" if present in Settings.
+### Request-a-session modal
+Form: name, email, brief context, preferred times. Submits to a new `session_requests` table → triggers email to therapist via existing `send-transactional-email` function + in-app notification row.
 
-### 5. Client landing wording (per PDF)
+## 3. Therapist discoverability
 
-Edit `src/components/landing/editorial/EditorialHero.tsx` and the client view components (`WhatItIs`, `HowItWorksClient`, `FinalCtaClient`, etc.) so the **client side** of the landing page reads:
+**Settings UI:** `src/pages/Settings` (or `/settings/profile`) — add a "Discoverability" card with toggle. When turned ON, inline prompt to confirm/write:
+- 2-sentence public bio (max 280 chars, validated)
+- Region/city
+- Modality (chips from existing list)
+- Languages
 
-- **Hero headline:** "A quieter place for the days *between*."
-- **Hero subline:** "Whether you're in therapy or just looking after yourself."
-- **Hero body:** "For the days that feel heavy. The thoughts that won't settle. The moments you just need somewhere to land. Theralink is a private space to check in, reflect, and find your way through what you're carrying — one small moment at a time."
-- **Role tag:** "FOR ME"
-- **Button:** "I need support" (replaces "I'm a client")
-- **Card description:** "You don't have to be in therapy to use Theralink. You just have to be a person carrying something — and want somewhere quieter than your own head to put it down."
-- **Feature list (5 bullets):** private check-in space / reflection prompts / six small moments / Thera AI companion / crisis support one tap away (exact wording from PDF).
-- **Reassurance callout** (sage-pale bg, italic Cormorant, near bottom): *"If you have a therapist, you can connect them. If you don't, that's okay too."*
-- **CTA:** "Start with Theralink →" + "Already have an account? Sign in"
+On save → set `discoverable_status = 'pending'` (awaits Sam's approval). Banner shows "Pending review — you'll appear in Find Support once approved."
 
-Design unchanged — palette, fonts, layout all stay the same.
+**Admin moderation:** add a small "Discoverability queue" section in `src/pages/admin` (or Moderator page) listing pending therapists with Approve / Reject buttons.
 
-### 6. Therapist landing wording (provided)
+## 4. Database changes (single migration)
 
-Edit the therapist view of the landing page (the components rendered when `audience === 'therapist'` in `src/pages/Landing.tsx`) so they read:
+```text
+profiles (therapists):
+  + discoverable                boolean default false
+  + discoverable_status         text default 'none'  -- none|pending|approved|rejected
+  + public_bio                  text
+  + public_region               text
+  + public_modality             text
+  + public_languages            text[] default '{}'
 
-- **Hero headline:** "The operating system for modern therapy practices."
-- **Hero subline:** "Run your practice. Clear the admin desk. Support your clients between sessions."
-- **Hero body:** "Theralink handles bookings, notes, and client management end to end — and adds something no other practice tool has: a quiet, secure layer that supports your clients in the days between sessions, so you walk in already knowing."
-- **Role tag:** "For practitioners"
-- **Button:** "I'm a therapist"
-- **Card description:** "A modern practice runs on more than calendars and notes. Theralink brings the whole thing together — and gives you the layer between sessions you've never had."
-- **Feature list (6 bullets):** bookings/appointments/clients in one place; quiet notes that handle themselves; pre-session summary; Quiet Mode boundary protection; safeguarding flags break through; clinical responsibility stays with you.
-- **Reassurance callout:** *"Theralink doesn't assess, diagnose, or intervene. It supports your work — never replaces it."*
-- **CTA:** "For therapists →"
+session_requests (new):
+  id, therapist_user_id, requester_name, requester_email,
+  context, preferred_times, status (new|accepted|declined),
+  created_at
+```
 
-### Technical notes
+RLS:
+- `profiles` public-read view exposing **only** discoverable+approved therapists' public fields (name, avatar, bio, region, modality, languages, id) — no email, no PII.
+- `session_requests`: anyone can INSERT (rate-limited via existing limiter); only the target therapist can SELECT/UPDATE their own rows; admins can SELECT all.
 
-- All copy lives in `src/i18n/locales/en/landing.json` (and is referenced via `t()` in components). I'll update **English only**; other locales keep their existing strings until you ask for re-translation.
-- Where a component currently hardcodes English fallbacks (e.g. `t('hero.headline', 'old text')`), I'll update both the JSON value and the inline fallback.
-- No DB changes. No new routes.
+## 5. Tech / SEO
 
-### Out of scope
+- Public route → add `<title>Looking for a therapist? | Theralink</title>`, meta description, canonical.
+- No login wall; no client-only hooks above the fold.
+- Page registered in `sitemap.xml`.
+- Reuse existing forest-green/sage tokens from `index.css` — no new colors.
 
-- No re-translation of the 14 other locales.
-- No deletion of the `send-new-device-alert` edge function file (just unwired).
-- No design/layout changes — only copy + the two small UI bug fixes in items 2 and 3.
+## 6. Testing walkthrough (after build)
+
+As a logged-out visitor:
+1. Open `/find-support` directly — page loads with no auth redirect.
+2. Empty state appears (no therapists approved yet) → seed one approved therapist via admin to verify card render.
+3. Tap "Request a session" → modal opens, submit form → confirmation toast, therapist receives email.
+4. Tap each UK directory card → opens in new tab.
+5. Tap Samaritans / Shout / 999 buttons on mobile → native call/SMS prompt.
+6. Open `/moments/spiralling` → breath circle starts immediately, cycles 4-7-8 smoothly on iOS Safari.
+
+Confirm shipped once all 6 steps pass.
