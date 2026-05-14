@@ -1,86 +1,117 @@
-# Plan: Breath fix + public Find Support page
+## Goal
 
-## 1. Fix Spiralling breath animation
+Make `/find-support` fully functional by enabling therapists to opt in, letting Samuel moderate at speed, and notifying both sides on new session requests. Also normalize the brand to "Theralink" everywhere.
 
-**File:** `src/pages/moments/Spiralling.tsx`
+---
 
-Currently the 4-7-8 breath circle starts only after a "begin" tap (or has timing issues). Make it auto-start on mount the moment the route is opened. Use `requestAnimationFrame` driven from a `startedAt` ref so the phase (`inhale 4s → hold 7s → exhale 8s`) is computed from elapsed time — this is reliable on iOS Safari, where `setInterval` drifts when the tab backgrounds. Circle scale and label both derive from the current phase. Tap-to-add-round still works.
+## 1. Therapist Discoverability (in `/settings/profile`)
 
-## 2. New public route `/find-support`
+Add a new "Discoverability" section to the therapist settings view (`src/components/therapist/TherapistSettingsView.tsx`).
 
-**File:** `src/pages/FindSupport.tsx` (new), registered in `src/App.tsx` as a public route (no auth guard, no MobileBottomNav, lazy-loaded).
+- Headline: "Be findable by new clients"
+- Description: "Theralink can list you on our public 'Find a therapist' page, where new clients can discover you and request sessions. You control whether to be listed."
+- Master toggle (default OFF): "List me on Theralink's Find a therapist page"
 
-### Page sections
+**First-time flow** (modal/sheet stepper) — all required:
+- Public display name
+- Photo upload with crop (new `therapist-public-photos` storage bucket, public-read, owner-write)
+- Modality — free text + chip suggestions (Integrative, CBT, Psychodynamic, Person-centred, Humanistic, EMDR, Schema)
+- Region/city (UK only — text input with simple validation)
+- Public bio — textarea, 280 char max, live counter, helper text "2 sentences"
+- Languages — multi-select chips
+- Accreditation body + registration number (private; for moderation)
+- Optional toggle: "Show my accreditation publicly"
 
-**Hero** — Cormorant Garamond 48px forest green headline ("Looking for **a therapist?**" with italic on "a therapist"), italic subhead "You don't have to navigate this alone.", intro paragraph (exact copy provided).
+On submit → set `discoverable = true`, `discoverable_status = 'pending'`, store fields on `profiles`, fire `notify-admin-new-listing` edge function (email Samuel + insert in-app notification row).
 
-**Therapists on Theralink** — 2-col desktop / 1-col mobile grid. Each card:
-- Avatar (or sage gradient initials)
-- Name (Cormorant) · modality · region
-- 2-sentence bio
-- Languages chips (only if non-English present)
-- Primary "Request a session" button (opens request modal)
-- Secondary "View profile" link → `/therapists/:id`
+**After first setup:**
+- Toggle stays visible. Flipping OFF immediately hides them from `/find-support` regardless of `discoverable_status`.
+- All fields editable via an "Edit public listing" panel. Any edit re-sets status to `pending`.
+- Status badge displayed: Pending review / Approved & live / Changes rejected (with reason).
 
-Cream bg, sage borders. Empty state: soft message pointing to UK directories below.
+---
 
-**Other UK directories** — 2x2 grid, four outbound cards (BACP, UKCP, BABCP, HCPC) with `target="_blank" rel="noopener noreferrer"`, exact copy and links provided. Italic footnote about inviting them to Theralink.
+## 2. Admin Moderation Queue (`/admin/moderation`)
 
-**Crisis block** — sage-pale background, prominent (placed above footer, not buried). Three routes: Samaritans `tel:116123`, Shout `sms:85258&body=SHOUT`, 999 `tel:999`. Tap-to-call buttons on mobile.
+New private route, gated to Samuel's email (`info@theralinkapp.me`) via a `RequireAdminEmail` guard reading `auth.user().email`.
 
-**Footer disclaimer** — exact copy provided.
+Layout:
+- Pending count header
+- **Pending listings** — card list showing: photo, therapist name, email, public bio, modality, region, languages, accreditation body + reg number, submitted-at timestamp
+  - **Approve** → sets `discoverable_status = 'approved'`; sends confirmation email ("You're now listed — here's your public link: theralinkapp.me/find-support")
+  - **Reject** → modal with free-text reason; sets status to `rejected`, stores `discoverable_rejection_reason`, emails the therapist with the reason, re-opens their setup flow on next visit
+- **Approved listings** — secondary list with "Remove from public page" button (resets status to `pending`)
 
-### Request-a-session modal
-Form: name, email, brief context, preferred times. Submits to a new `session_requests` table → triggers email to therapist via existing `send-transactional-email` function + in-app notification row.
+New columns on `profiles`: `discoverable_rejection_reason text`, `discoverable_submitted_at timestamptz`, `discoverable_show_accreditation bool`, `accreditation_body text`, `accreditation_number text`, `public_photo_url text`, `public_display_name text`.
 
-## 3. Therapist discoverability
+Update `get_discoverable_therapists()` RPC to only return rows where `discoverable = true AND discoverable_status = 'approved'`.
 
-**Settings UI:** `src/pages/Settings` (or `/settings/profile`) — add a "Discoverability" card with toggle. When turned ON, inline prompt to confirm/write:
-- 2-sentence public bio (max 280 chars, validated)
-- Region/city
-- Modality (chips from existing list)
-- Languages
+---
 
-On save → set `discoverable_status = 'pending'` (awaits Sam's approval). Banner shows "Pending review — you'll appear in Find Support once approved."
+## 3. Session Request Notifications
 
-**Admin moderation:** add a small "Discoverability queue" section in `src/pages/admin` (or Moderator page) listing pending therapists with Approve / Reject buttons.
+When a client submits the Request a Session form on `/find-support`:
 
-## 4. Database changes (single migration)
+- Insert into `public_session_requests` (already exists) — add columns: `status` ('new'|'accepted'|'declined'), `responded_at`, `decline_reason`.
+- Trigger edge function `notify-therapist-session-request`:
+  - Email therapist (templated): client name, email, context, preferred times, "Open in Theralink" button → `/therapist?tab=requests&request=<id>`
+  - CC `info@theralinkapp.me` (controlled by a `cc_admin_on_requests` flag in a small `admin_settings` table so it can be turned off later)
+  - Insert in-app notification row → bell badge increments via existing `useMessageNotifications` pattern (extend hook or add `useTherapistRequestNotifications`)
 
-```text
-profiles (therapists):
-  + discoverable                boolean default false
-  + discoverable_status         text default 'none'  -- none|pending|approved|rejected
-  + public_bio                  text
-  + public_region               text
-  + public_modality             text
-  + public_languages            text[] default '{}'
+**Therapist dashboard — new "Session requests" section** (in command center, new tab `requests`):
+- List of incoming requests with Accept / Decline buttons
+- **Accept** → triggers existing client-invitation flow (creates connection invite via existing therapist-connections logic), emails client a confirmation with connection link, marks request `accepted`
+- **Decline** → modal optional note; sends client polite template: "Unfortunately I'm not taking new clients right now. You may want to try one of the UK directories at theralinkapp.me/find-support." Marks request `declined`.
 
-session_requests (new):
-  id, therapist_user_id, requester_name, requester_email,
-  context, preferred_times, status (new|accepted|declined),
-  created_at
-```
+---
 
-RLS:
-- `profiles` public-read view exposing **only** discoverable+approved therapists' public fields (name, avatar, bio, region, modality, languages, id) — no email, no PII.
-- `session_requests`: anyone can INSERT (rate-limited via existing limiter); only the target therapist can SELECT/UPDATE their own rows; admins can SELECT all.
+## 4. Brand Casing Fix
 
-## 5. Tech / SEO
+Search-replace `TheraLink` → `Theralink` across the entire codebase (UI strings, email templates, JSON-LD, manifest, sitemap notes, i18n locale files, README). Logos/wordmarks left alone if they're SVG. Specifically including the `/find-support` empty state.
 
-- Public route → add `<title>Looking for a therapist? | Theralink</title>`, meta description, canonical.
-- No login wall; no client-only hooks above the fold.
-- Page registered in `sitemap.xml`.
-- Reuse existing forest-green/sage tokens from `index.css` — no new colors.
+---
 
-## 6. Testing walkthrough (after build)
+## Technical Details
 
-As a logged-out visitor:
-1. Open `/find-support` directly — page loads with no auth redirect.
-2. Empty state appears (no therapists approved yet) → seed one approved therapist via admin to verify card render.
-3. Tap "Request a session" → modal opens, submit form → confirmation toast, therapist receives email.
-4. Tap each UK directory card → opens in new tab.
-5. Tap Samaritans / Shout / 999 buttons on mobile → native call/SMS prompt.
-6. Open `/moments/spiralling` → breath circle starts immediately, cycles 4-7-8 smoothly on iOS Safari.
+**Migration** (single SQL):
+- `profiles` add: `public_display_name`, `public_photo_url`, `accreditation_body`, `accreditation_number`, `discoverable_show_accreditation bool default false`, `discoverable_rejection_reason text`, `discoverable_submitted_at timestamptz`
+- `public_session_requests` add: `status text default 'new'`, `responded_at timestamptz`, `decline_reason text`
+- `admin_settings` table (single row): `cc_admin_on_requests bool default true`
+- Storage bucket `therapist-public-photos` (public read; owner-write RLS via `(storage.foldername(name))[1] = auth.uid()::text`)
+- Update `get_discoverable_therapists()` to include new public fields and filter approved+discoverable
+- New `has_admin_email(uid)` security-definer function for moderation route gating
 
-Confirm shipped once all 6 steps pass.
+**Edge functions** (new):
+- `notify-admin-new-listing` — email Samuel + insert notification
+- `notify-therapist-session-request` — email therapist (CC admin per setting) + insert notification
+- `respond-session-request` — handles accept (creates invite, emails client) / decline (emails client)
+
+All emails go through existing `send-transactional-email` with new React Email templates added to the registry: `admin-new-listing`, `therapist-listing-approved`, `therapist-listing-rejected`, `therapist-new-session-request`, `client-session-request-accepted`, `client-session-request-declined`.
+
+**Routes:**
+- `/admin/moderation` (lazy, admin-email gated)
+- Therapist dashboard: add `requests` tab + deep link param
+
+---
+
+## Test Walkthrough (delivered after build)
+
+1. **Discoverability** — Sign in as test therapist → Settings → toggle ON → fill form → submit → see "Pending review" badge.
+2. **Moderation** — Sign in as Samuel (`info@theralinkapp.me`) → `/admin/moderation` → see pending entry → Approve.
+3. **Public listing** — Open `/find-support` logged out → therapist appears.
+4. **Session request** — Submit form as visitor → therapist receives email + bell badge; Samuel CC'd.
+5. **Accept** — Therapist opens dashboard `requests` tab → Accept → client receives invitation email with connection link.
+6. **Reject path** — Repeat with Reject; therapist setup flow re-opens with Samuel's reason shown.
+
+---
+
+## Build Order
+
+1. Migration + storage bucket + brand casing sweep
+2. Email templates + edge functions
+3. Therapist discoverability UI in settings
+4. Admin moderation route
+5. Session-requests tab on therapist dashboard + accept/decline flows
+6. End-to-end smoke test, then walkthrough
+
+Approve and I'll ship.
