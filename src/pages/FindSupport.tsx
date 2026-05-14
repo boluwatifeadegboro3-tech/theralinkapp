@@ -196,13 +196,17 @@ function RequestDialog({
       return;
     }
     setSubmitting(true);
-    const { data: inserted, error } = await supabase.from('public_session_requests').insert({
+    const newId = (typeof crypto !== 'undefined' && 'randomUUID' in crypto)
+      ? crypto.randomUUID()
+      : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    const { error } = await supabase.from('public_session_requests').insert({
+      id: newId,
       therapist_user_id: therapist.id,
       requester_name: parsed.data.requester_name,
       requester_email: parsed.data.requester_email,
       context: parsed.data.context || null,
       preferred_times: parsed.data.preferred_times || null,
-    }).select('id').single();
+    });
     setSubmitting(false);
     if (error) {
       toast({
@@ -212,12 +216,10 @@ function RequestDialog({
       });
       return;
     }
-    // Fire-and-forget therapist + admin notification
-    if (inserted?.id) {
-      supabase.functions.invoke('notify-therapist-session-request', {
-        body: { requestId: inserted.id },
-      }).catch(() => {});
-    }
+    // Fire-and-forget therapist + admin notification (uses service role inside)
+    supabase.functions.invoke('notify-therapist-session-request', {
+      body: { requestId: newId },
+    }).catch(() => {});
     toast({
       title: 'Request sent',
       description: `${therapist.nickname || 'The therapist'} will get back to you by email.`,
