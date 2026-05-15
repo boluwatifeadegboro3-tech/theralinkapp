@@ -64,8 +64,8 @@ export function SpiralSessionModal({ open, onOpenChange }: SpiralSessionModalPro
       if (!isPremium) {
         incrementUsage('spiral');
       }
-      setPhase('interrupt');
-      setCanClose(false);
+      setPhase('regulate');
+      setCanClose(true);
       sessionRef.current = {
         startedAt: Date.now(),
         situationType: null,
