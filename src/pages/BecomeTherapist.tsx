@@ -82,7 +82,7 @@ export default function BecomeTherapist() {
               <Button variant="ghost" size="sm" onClick={() => navigate('/auth')}>Sign In</Button>
             )}
             {user && existingApplication?.status !== 'approved' && (
-              <Button variant="ghost" size="sm" onClick={() => navigate('/dashboard')}>Dashboard</Button>
+              <Button variant="ghost" size="sm" onClick={() => (window.history.length>1?navigate(-1):navigate('/dashboard'))}>Dashboard</Button>
             )}
           </div>
         </div>
@@ -139,7 +139,7 @@ export default function BecomeTherapist() {
                           </p>
                         </div>
                         {user && (
-                          <Button variant="outline" className="w-full" onClick={() => navigate('/dashboard')}>
+                          <Button variant="outline" className="w-full" onClick={() => (window.history.length>1?navigate(-1):navigate('/dashboard'))}>
                             Continue using Theralink as a user
                           </Button>
                         )}

@@ -285,7 +285,7 @@ export default function MyTherapist() {
           <Button
             variant="ghost"
             size="sm"
-            onClick={() => navigate('/dashboard')}
+            onClick={() => (window.history.length>1?navigate(-1):navigate('/dashboard'))}
             className="gap-2 text-muted-foreground hover:text-foreground"
           >
             <ArrowLeft className="h-4 w-4" />

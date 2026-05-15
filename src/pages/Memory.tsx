@@ -109,7 +109,7 @@ export default function Memory() {
     <div className="min-h-screen flex flex-col bg-background pb-28 md:pb-0">
       <header className="sticky top-0 z-20 bg-background/80 backdrop-blur border-b border-border/50">
         <div className="container mx-auto px-4 h-14 flex items-center gap-3">
-          <Button variant="ghost" size="icon" onClick={() => navigate('/dashboard')} aria-label="Back">
+          <Button variant="ghost" size="icon" onClick={() => (window.history.length>1?navigate(-1):navigate('/dashboard'))} aria-label="Back">
             <ArrowLeft className="h-4 w-4" />
           </Button>
           <h1 className="font-display font-light text-xl tracking-tight text-foreground">

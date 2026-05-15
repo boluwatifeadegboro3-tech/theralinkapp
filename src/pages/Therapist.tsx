@@ -599,7 +599,9 @@ export default function Therapist() {
 
       <TherapistOnboardingTour />
       <TherapistUpgradeModal open={upgradeModalOpen} onOpenChange={setUpgradeModalOpen} reason={upgradeReason} />
-      <AddClientDialog open={inviteOpen} onOpenChange={setInviteOpen} onInvite={handleInviteClient} onAddExternal={handleAddExternal} isInviting={inviting} />
+      <div className="pb-[max(env(safe-area-inset-bottom),5rem)]">
+        <AddClientDialog open={inviteOpen} onOpenChange={setInviteOpen} onInvite={handleInviteClient} onAddExternal={handleAddExternal} isInviting={inviting} />
+      </div>
       <FirstClientGuide
         open={firstClientGuideOpen}
         onOpenChange={setFirstClientGuideOpen}

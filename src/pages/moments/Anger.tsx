@@ -153,7 +153,7 @@ export default function Anger() {
             </button>
             <button
               type="button"
-              onClick={() => navigate('/dashboard')}
+              onClick={() => (window.history.length>1?navigate(-1):navigate('/dashboard'))}
               className="px-4 py-2.5 rounded-full text-[12px]"
               style={{
                 background: 'rgba(247,244,239,0.15)',

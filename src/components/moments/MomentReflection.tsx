@@ -48,7 +48,7 @@ export function MomentReflection({
         // silent — reflection is optional, never block exit
       }
     }
-    setTimeout(() => navigate('/dashboard'), 900);
+    setTimeout(() => (window.history.length>1?navigate(-1):navigate('/dashboard')), 900);
   };
 
   return (
@@ -82,7 +82,7 @@ export function MomentReflection({
       </div>
       <button
         type="button"
-        onClick={() => navigate('/dashboard')}
+        onClick={() => (window.history.length>1?navigate(-1):navigate('/dashboard'))}
         className="text-[11px] underline-offset-4 hover:underline"
         style={{ color: textColor, opacity: 0.6 }}
       >
