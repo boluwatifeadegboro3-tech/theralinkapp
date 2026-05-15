@@ -197,7 +197,7 @@ export default function AppGuide() {
     <div className="min-h-screen flex flex-col bg-background pb-28 md:pb-0">
       <header className="border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 sticky top-0 z-10">
         <div className="container mx-auto px-4 py-3 flex items-center gap-3">
-          <Button variant="ghost" size="icon" onClick={() => navigate('/dashboard')}>
+          <Button variant="ghost" size="icon" onClick={() => (window.history.length>1?navigate(-1):navigate('/dashboard'))}>
             <ArrowLeft className="h-5 w-5" />
           </Button>
           <div>

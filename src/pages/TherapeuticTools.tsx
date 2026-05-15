@@ -14,7 +14,7 @@ export default function TherapeuticTools() {
           <Button
             variant="ghost"
             size="icon"
-            onClick={() => navigate('/dashboard')}
+            onClick={() => (window.history.length>1?navigate(-1):navigate('/dashboard'))}
             className="shrink-0"
             aria-label="Back to dashboard"
           >

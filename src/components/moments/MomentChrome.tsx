@@ -48,7 +48,7 @@ export function MomentChrome({
       <div className="flex items-center justify-between px-5 pt-5 pb-2 shrink-0 relative z-10">
         <button
           type="button"
-          onClick={() => navigate('/dashboard')}
+          onClick={() => (window.history.length>1?navigate(-1):navigate('/dashboard'))}
           aria-label="Close"
           className="w-9 h-9 rounded-full flex items-center justify-center transition-opacity hover:opacity-100"
           style={{ color: muted, opacity: 0.75 }}
