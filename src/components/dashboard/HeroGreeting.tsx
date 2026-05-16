@@ -54,6 +54,7 @@ function greetingFor(): string {
 }
 
 export function HeroGreeting({ nickname, checkIns }: HeroGreetingProps) {
+  const { ids: focusIds } = useFocusAreas();
   const today = new Date();
   const weekStart = startOfWeek(today, { weekStartsOn: 1 }); // Monday
 
