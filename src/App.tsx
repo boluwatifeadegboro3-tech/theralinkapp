@@ -42,6 +42,7 @@ const Moderator = lazy(() => import("./pages/Moderator"));
 const Admin = lazy(() => import("./pages/Admin"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const Companions = lazy(() => import("./pages/Companions"));
+const FocusAreas = lazy(() => import("./pages/FocusAreas"));
 const CompanionLesson = lazy(() => import("./pages/CompanionLesson"));
 const AITransparency = lazy(() => import("./pages/AITransparency"));
 const Memory = lazy(() => import("./pages/Memory"));
@@ -198,6 +199,7 @@ const router = createBrowserRouter(
         { path: "/security/incident-response", element: <IncidentResponse /> },
         { path: "/dpia", element: <DPIA /> },
         { path: "/companions", element: <Companions /> },
+        { path: "/profile/focus-areas", element: <FocusAreas /> },
         { path: "/companions/:id", element: <CompanionLesson /> },
         { path: "/ai-transparency", element: <AITransparency /> },
         { path: "/memory", element: <Memory /> },
