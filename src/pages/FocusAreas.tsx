@@ -129,10 +129,7 @@ export default function FocusAreas({ mode = 'settings', onComplete }: FocusAreas
 
   return (
     <SoftTransition className="min-h-screen bg-background pb-32">
-      <Helmet>
-        <title>Focus Areas — Theralink</title>
-        <meta name="description" content="Tell Theralink what you're carrying right now. This shapes the prompts, content, and tools you see." />
-      </Helmet>
+      {/* head handled at app level */}
 
       <div className="max-w-2xl mx-auto px-5 pt-5">
         {mode === 'settings' && (
