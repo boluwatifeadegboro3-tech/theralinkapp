@@ -94,7 +94,7 @@ export function HeroGreeting({ nickname, checkIns }: HeroGreetingProps) {
         </h1>
 
         {(() => {
-          const sub = adaptiveSubline(checkIns);
+          const sub = adaptiveSubline(checkIns, focusIds);
           return sub ? (
             <p className="mt-3 text-sm text-foreground/80 font-display italic">{sub}</p>
           ) : null;
