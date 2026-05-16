@@ -54,6 +54,22 @@ export function TwoStepVerificationCard() {
   const startEnroll = async () => {
     setEnrolling(true);
     try {
+      // If a previous half-enrolled (unverified) TheraLink factor exists,
+      // Supabase rejects re-enrolment with "friendly name already exists".
+      // Quietly clean it up first, then start a fresh enrolment.
+      const { data: existing } = await supabase.auth.mfa.listFactors();
+      const totpFactors = (existing?.totp ?? []) as FactorRow[];
+      const verifiedFactor = totpFactors.find((f) => f.status === 'verified');
+      if (verifiedFactor) {
+        toast({ title: 'Already enabled', description: 'Two-step verification is already on for this account.' });
+        setEnrolling(false);
+        await loadFactors();
+        return;
+      }
+      const stale = totpFactors.find((f) => f.status !== 'verified');
+      if (stale) {
+        await supabase.auth.mfa.unenroll({ factorId: stale.id });
+      }
       const { data, error } = await supabase.auth.mfa.enroll({ factorType: 'totp', friendlyName: 'Theralink TOTP' });
       if (error) throw error;
       setFactorId(data.id);
