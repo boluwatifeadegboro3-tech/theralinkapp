@@ -23,44 +23,28 @@ interface Moment {
 }
 
 const MOMENTS: Moment[] = [
-  { id: 'spiralling', icon: Waves, label: "I'm spiralling", to: '/moments/spiralling', focusAffinity: ['anxiety', 'overthinking'] },
-  { id: 'overwhelmed', icon: Cloud, label: "I'm overwhelmed", to: '/moments/overwhelmed', focusAffinity: ['stress', 'parenting'] },
-  { id: 'ground', icon: Anchor, label: 'I need to ground myself', to: '/moments/ground', focusAffinity: ['trauma'] },
-  { id: 'far-away', icon: Wind, label: 'I feel far away', to: '/moments/faraway', focusAffinity: ['depression', 'identity'] },
-  { id: 'angry', icon: Flame, label: "I'm angry", to: '/moments/anger', focusAffinity: ['anger'] },
-  { id: 'grieving', icon: HeartCrack, label: "I'm grieving", to: '/moments/grief', focusAffinity: ['grief'] },
+  { id: 'spiralling', icon: Waves, label: "I'm spiralling", to: '/moments/spiralling', focusAffinity: ['mind_wont_switch_off'] },
+  { id: 'overwhelmed', icon: Cloud, label: "I'm overwhelmed", to: '/moments/overwhelmed', focusAffinity: ['everything_heavier', 'burnt_out', 'new_baby', 'caring_for_someone'] },
+  { id: 'ground', icon: Anchor, label: 'I need to ground myself', to: '/moments/ground', focusAffinity: ['specific_event_unhealed', 'childhood_still_affects'] },
+  { id: 'far-away', icon: Wind, label: 'I feel far away', to: '/moments/faraway', focusAffinity: ['not_feeling_like_myself', 'sexuality_or_gender', 'lost_about_direction'] },
+  { id: 'angry', icon: Flame, label: "I'm angry", to: '/moments/anger', focusAffinity: ['anger_dont_know', 'conflict_with_family', 'toxic_workplace'] },
+  { id: 'grieving', icon: HeartCrack, label: "I'm grieving", to: '/moments/grief', focusAffinity: ['grieving_someone', 'pregnancy_loss', 'parent_ageing_or_dying', 'breakup_or_divorce'] },
 ];
 
-/** Optional swap-in moments triggered by specific focus areas. */
-const ADAPTIVE_MOMENTS: Record<string, Moment> = {
-  sleep: { id: 'sleepless', icon: Moon, label: "I can't sleep", to: '/moments/spiralling' },
-  addiction: { id: 'urge', icon: Sparkles, label: "I'm having an urge", to: '/tools' },
-};
-
-function orderForFocus(goals: string[]): Moment[] {
-  const set = new Set(goals);
-  // Start with the static six, then prepend any adaptive moment whose
-  // focus is in the user's goals (e.g. Sleep).
-  let list = [...MOMENTS];
-  for (const goal of goals) {
-    const adaptive = ADAPTIVE_MOMENTS[goal];
-    if (adaptive && !list.some((m) => m.id === adaptive.id)) {
-      list = [adaptive, ...list];
-    }
-  }
+function orderForFocus(ids: string[]): Moment[] {
+  const set = new Set(ids);
   // Stable sort: moments with affinity to a selected focus float up.
-  return list.sort((a, b) => {
+  return [...MOMENTS].sort((a, b) => {
     const aMatch = a.focusAffinity?.some((f) => set.has(f)) ? 1 : 0;
     const bMatch = b.focusAffinity?.some((f) => set.has(f)) ? 1 : 0;
     return bMatch - aMatch;
-  }).slice(0, 6);
+  });
 }
 
 export function MomentsGrid() {
   const navigate = useNavigate();
-  const { profile } = useAuth();
-  const goals: string[] = ((profile as any)?.onboarding_goals as string[] | null) || [];
-  const moments = orderForFocus(goals);
+  const { ids } = useFocusAreas();
+  const moments = orderForFocus(ids);
 
   return (
     <section aria-label="Right now">
