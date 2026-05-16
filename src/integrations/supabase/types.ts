@@ -2011,6 +2011,7 @@ export type Database = {
           country: string | null
           created_at: string | null
           current_client_count: number | null
+          custom_focus_areas: string[]
           daily_anchor_ritual: string | null
           daily_quote_enabled: boolean | null
           discoverable: boolean
@@ -2022,6 +2023,7 @@ export type Database = {
           eligibility_confirmed: boolean | null
           email: string
           energy_level: string | null
+          focus_areas_updated_at: string | null
           has_demo_client: boolean
           id: string
           intensity_level: string | null
@@ -2082,6 +2084,7 @@ export type Database = {
           country?: string | null
           created_at?: string | null
           current_client_count?: number | null
+          custom_focus_areas?: string[]
           daily_anchor_ritual?: string | null
           daily_quote_enabled?: boolean | null
           discoverable?: boolean
@@ -2093,6 +2096,7 @@ export type Database = {
           eligibility_confirmed?: boolean | null
           email: string
           energy_level?: string | null
+          focus_areas_updated_at?: string | null
           has_demo_client?: boolean
           id: string
           intensity_level?: string | null
@@ -2153,6 +2157,7 @@ export type Database = {
           country?: string | null
           created_at?: string | null
           current_client_count?: number | null
+          custom_focus_areas?: string[]
           daily_anchor_ritual?: string | null
           daily_quote_enabled?: boolean | null
           discoverable?: boolean
@@ -2164,6 +2169,7 @@ export type Database = {
           eligibility_confirmed?: boolean | null
           email?: string
           energy_level?: string | null
+          focus_areas_updated_at?: string | null
           has_demo_client?: boolean
           id?: string
           intensity_level?: string | null

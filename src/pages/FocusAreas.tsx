@@ -1,0 +1,265 @@
+import { useEffect, useMemo, useState, useCallback, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { Check, X, ArrowLeft, Plus, Loader2 } from 'lucide-react';
+
+import { supabase } from '@/integrations/supabase/client';
+import { useAuth } from '@/lib/auth';
+import { useToast } from '@/hooks/use-toast';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import { SoftTransition } from '@/components/transitions/SoftTransition';
+import {
+  LIFE_EXPERIENCE_GROUPS,
+  flattenItemIds,
+  type LifeExperienceGroup,
+} from '@/lib/lifeExperiences';
+import { cn } from '@/lib/utils';
+
+interface FocusAreasPageProps {
+  mode?: 'settings' | 'onboarding';
+  onComplete?: () => void;
+}
+
+export default function FocusAreas({ mode = 'settings', onComplete }: FocusAreasPageProps) {
+  const { user } = useAuth();
+  const { toast } = useToast();
+  const navigate = useNavigate();
+  const [selected, setSelected] = useState<Set<string>>(new Set());
+  const [customEntries, setCustomEntries] = useState<string[]>([]);
+  const [customDraft, setCustomDraft] = useState('');
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const saveTimer = useRef<number | null>(null);
+
+  // Load current
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      if (!user?.id) { setLoading(false); return; }
+      const { data } = await supabase
+        .from('profiles')
+        .select('life_experiences, custom_focus_areas')
+        .eq('id', user.id)
+        .maybeSingle();
+      if (cancelled) return;
+      setSelected(new Set(flattenItemIds(data?.life_experiences)));
+      setCustomEntries(((data?.custom_focus_areas as string[] | null) ?? []).filter(Boolean));
+      setLoading(false);
+    })();
+    return () => { cancelled = true; };
+  }, [user?.id]);
+
+  const persist = useCallback(async (next: Set<string>, customs: string[]) => {
+    if (!user?.id) return;
+    // Re-group into UserLifeExperience[] shape
+    const grouped: { group: LifeExperienceGroup; items: string[] }[] = [];
+    LIFE_EXPERIENCE_GROUPS.forEach((g) => {
+      const items = g.items.map((i) => i.id).filter((id) => next.has(id));
+      if (items.length) grouped.push({ group: g.id, items });
+    });
+    setSaving(true);
+    const { error } = await supabase
+      .from('profiles')
+      .update({
+        life_experiences: grouped,
+        custom_focus_areas: customs,
+        focus_areas_updated_at: new Date().toISOString(),
+      } as any)
+      .eq('id', user.id);
+    setSaving(false);
+    if (error) {
+      toast({ title: "Couldn't save", description: error.message, variant: 'destructive' });
+    }
+  }, [user?.id, toast]);
+
+  const scheduleSave = useCallback((next: Set<string>, customs: string[]) => {
+    if (saveTimer.current) window.clearTimeout(saveTimer.current);
+    saveTimer.current = window.setTimeout(() => persist(next, customs), 400);
+  }, [persist]);
+
+  const toggle = (id: string) => {
+    setSelected((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id); else next.add(id);
+      scheduleSave(next, customEntries);
+      return next;
+    });
+  };
+
+  const addCustom = () => {
+    const v = customDraft.trim().slice(0, 80);
+    if (!v) return;
+    if (customEntries.includes(v)) { setCustomDraft(''); return; }
+    const next = [...customEntries, v];
+    setCustomEntries(next);
+    setCustomDraft('');
+    scheduleSave(selected, next);
+  };
+
+  const removeCustom = (v: string) => {
+    const next = customEntries.filter((c) => c !== v);
+    setCustomEntries(next);
+    scheduleSave(selected, next);
+  };
+
+  const clearAll = () => {
+    setSelected(new Set());
+    setCustomEntries([]);
+    scheduleSave(new Set(), []);
+  };
+
+  const totalCount = selected.size + customEntries.length;
+
+  const handleDone = async () => {
+    // Flush any pending debounce
+    if (saveTimer.current) {
+      window.clearTimeout(saveTimer.current);
+      await persist(selected, customEntries);
+    }
+    if (mode === 'onboarding' && onComplete) {
+      onComplete();
+    } else {
+      toast({ title: 'Saved', description: 'Theralink will use this to shape what you see.' });
+      navigate(-1);
+    }
+  };
+
+  const defaultOpen = useMemo(() => LIFE_EXPERIENCE_GROUPS.map((g) => g.id), []);
+
+  return (
+    <SoftTransition className="min-h-screen bg-background pb-32">
+      {/* head handled at app level */}
+
+      <div className="max-w-2xl mx-auto px-5 pt-5">
+        {mode === 'settings' && (
+          <button
+            type="button"
+            onClick={() => navigate(-1)}
+            className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground mb-4"
+          >
+            <ArrowLeft className="h-4 w-4" /> Back
+          </button>
+        )}
+
+        <h1 className="font-display text-2xl md:text-3xl text-foreground mb-2">Focus Areas</h1>
+        <p className="font-display italic text-foreground/75 text-base leading-relaxed mb-6">
+          This isn't a diagnosis. It's just so Theralink knows where you're starting from. You can change this anytime.
+        </p>
+
+        {loading ? (
+          <div className="flex items-center gap-2 text-sm text-muted-foreground py-12">
+            <Loader2 className="h-4 w-4 animate-spin" /> Loading…
+          </div>
+        ) : (
+          <>
+            <Accordion type="multiple" defaultValue={defaultOpen as any} className="space-y-2">
+              {LIFE_EXPERIENCE_GROUPS.map((group) => (
+                <AccordionItem key={group.id} value={group.id} className="border-b border-border/60">
+                  <AccordionTrigger className="hover:no-underline py-4">
+                    <span className="font-display italic text-lg text-foreground text-left">
+                      {group.title}
+                    </span>
+                  </AccordionTrigger>
+                  <AccordionContent className="pb-6">
+                    <div className="grid grid-cols-2 gap-2.5">
+                      {group.items.map((item) => {
+                        const isSelected = selected.has(item.id);
+                        return (
+                          <button
+                            key={item.id}
+                            type="button"
+                            onClick={() => toggle(item.id)}
+                            className={cn(
+                              'relative text-left p-3 rounded-xl border min-h-[52px] transition-all active:scale-[0.98]',
+                              isSelected
+                                ? 'border-primary bg-primary/8'
+                                : 'border-border bg-card hover:border-primary/40',
+                            )}
+                          >
+                            {isSelected && (
+                              <span className="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-primary text-primary-foreground flex items-center justify-center">
+                                <Check className="h-3 w-3" />
+                              </span>
+                            )}
+                            <span className={cn(
+                              'text-sm leading-snug pr-5',
+                              isSelected ? 'text-primary font-medium' : 'text-foreground',
+                            )}>
+                              {item.label}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+
+            {/* Something else */}
+            <section className="mt-8 pt-6 border-t border-border/60">
+              <h2 className="font-display italic text-lg text-foreground mb-3">Something else</h2>
+              <div className="flex gap-2 mb-3">
+                <Input
+                  value={customDraft}
+                  onChange={(e) => setCustomDraft(e.target.value.slice(0, 80))}
+                  onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addCustom(); } }}
+                  placeholder="Type your own…"
+                  maxLength={80}
+                  className="flex-1"
+                />
+                <Button type="button" variant="outline" onClick={addCustom} disabled={!customDraft.trim()}>
+                  <Plus className="h-4 w-4 mr-1" /> Add
+                </Button>
+              </div>
+              {customEntries.length > 0 && (
+                <div className="grid grid-cols-2 gap-2.5">
+                  {customEntries.map((entry) => (
+                    <div
+                      key={entry}
+                      className="relative p-3 pr-8 rounded-xl border border-primary bg-primary/8 text-sm text-primary font-medium min-h-[52px]"
+                    >
+                      {entry}
+                      <button
+                        type="button"
+                        onClick={() => removeCustom(entry)}
+                        aria-label="Remove"
+                        className="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-background border border-border flex items-center justify-center text-muted-foreground hover:text-foreground"
+                      >
+                        <X className="h-3 w-3" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </section>
+          </>
+        )}
+      </div>
+
+      {/* Sticky footer */}
+      {!loading && (
+        <div className="fixed bottom-0 inset-x-0 bg-background/95 backdrop-blur border-t border-border/60 px-5 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+          <div className="max-w-2xl mx-auto">
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-xs text-primary font-medium">
+                {totalCount} selected {saving && <Loader2 className="inline h-3 w-3 animate-spin ml-1" />}
+              </span>
+              <button
+                type="button"
+                onClick={clearAll}
+                className="text-xs text-muted-foreground hover:text-foreground underline-offset-2 hover:underline"
+              >
+                I'd rather not say right now
+              </button>
+            </div>
+            <Button onClick={handleDone} className="w-full" size="lg">
+              {mode === 'onboarding' ? 'Continue' : 'Save changes'}
+            </Button>
+          </div>
+        </div>
+      )}
+    </SoftTransition>
+  );
+}
