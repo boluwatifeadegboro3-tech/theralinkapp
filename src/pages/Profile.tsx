@@ -274,15 +274,19 @@ export default function Profile() {
 
 
           <div className="space-y-4">
-            {/* Focus Areas — always visible, inline editing */}
-            <GoalSettings 
-              userId={user.id}
-              currentGoals={currentGoals}
-              onGoalsUpdate={(goals) => {
-                setCurrentGoals(goals);
-                refreshProfile();
-              }}
-            />
+            {/* Focus Areas — opens dedicated grouped page */}
+            <button
+              type="button"
+              onClick={() => window.location.assign('/profile/focus-areas')}
+              className="w-full text-left rounded-xl border border-border bg-card p-4 hover:border-primary/50 transition-colors"
+            >
+              <div className="font-display italic text-lg text-foreground">Focus Areas</div>
+              <div className="text-sm text-muted-foreground mt-1">
+                {currentGoals && currentGoals.length > 0
+                  ? `${currentGoals.length} selected — tap to update`
+                  : 'Tell Theralink what you\'re carrying right now'}
+              </div>
+            </button>
 
             {/* Profile — always visible */}
             <ProfileSection
