@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router-dom';
-import { Wind, Anchor, Cloud, Flame, HeartCrack, Waves, Moon, Sparkles } from 'lucide-react';
-import { useAuth } from '@/lib/auth';
+import { Wind, Anchor, Cloud, Flame, HeartCrack, Waves } from 'lucide-react';
+import { useFocusAreas } from '@/hooks/useFocusAreas';
 
 /**
  * MomentsGrid — the new spine of the between-sessions experience.
