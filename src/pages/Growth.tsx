@@ -31,7 +31,7 @@ export default function Growth() {
   return (
     <div className="min-h-screen bg-background pb-28 md:pb-0">
       <header className="sticky top-0 z-10 bg-background/95 backdrop-blur-sm border-b border-border px-4 py-3 flex items-center gap-3">
-        <Button variant="ghost" size="sm" onClick={() => (window.history.length>1?navigate(-1):navigate('/dashboard'))} className="gap-1">
+        <Button variant="ghost" size="sm" onClick={() => navigate('/dashboard')} className="gap-1">
           <ArrowLeft className="h-4 w-4" />
         </Button>
         <div className="flex items-center gap-2 flex-1">

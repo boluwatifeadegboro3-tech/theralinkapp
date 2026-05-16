@@ -33,7 +33,7 @@ export function SpiralSessionModal({ open, onOpenChange }: SpiralSessionModalPro
   const { user } = useAuth();
   const { isPremium } = useSubscription();
   const { checkCanUse, incrementUsage } = useFeatureUsage();
-  const [phase, setPhase] = useState<SpiralV2Phase | 'limit' | 'followup'>('regulate');
+  const [phase, setPhase] = useState<SpiralV2Phase | 'limit' | 'followup'>('interrupt');
   const [canClose, setCanClose] = useState(false);
   const sessionRef = useRef<SpiralSessionData>({
     startedAt: Date.now(),
@@ -64,8 +64,8 @@ export function SpiralSessionModal({ open, onOpenChange }: SpiralSessionModalPro
       if (!isPremium) {
         incrementUsage('spiral');
       }
-      setPhase('regulate');
-      setCanClose(true);
+      setPhase('interrupt');
+      setCanClose(false);
       sessionRef.current = {
         startedAt: Date.now(),
         situationType: null,

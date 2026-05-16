@@ -70,10 +70,10 @@ export default function EveningRitual() {
       return;
     }
     setDone(true);
-    setTimeout(() => (window.history.length>1?navigate(-1):navigate('/dashboard')), 2200);
+    setTimeout(() => navigate('/dashboard'), 2200);
   };
 
-  const back = () => (step > 0 ? setStep(step - 1) : (window.history.length>1?navigate(-1):navigate('/dashboard')));
+  const back = () => (step > 0 ? setStep(step - 1) : navigate('/dashboard'));
 
   if (done) {
     return (

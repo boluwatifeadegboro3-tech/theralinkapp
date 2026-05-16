@@ -56,7 +56,7 @@ export default function Sit() {
       <footer className="px-5 pb-8 pt-4 text-center">
         <button
           type="button"
-          onClick={() => (window.history.length>1?navigate(-1):navigate('/dashboard'))}
+          onClick={() => navigate('/dashboard')}
           className="text-xs text-muted-foreground hover:text-foreground underline-offset-4 hover:underline"
         >
           When you're ready, return to the dashboard.

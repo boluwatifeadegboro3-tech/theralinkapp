@@ -23,7 +23,7 @@ export function SprintImpact({ sprintStartedAt, sprintCompleted, sprintMoodDelta
               <p className="text-xs text-muted-foreground">Start your reset to build momentum</p>
             </div>
           </div>
-          <Button size="sm" variant="outline" onClick={() => (window.history.length>1?navigate(-1):navigate('/dashboard'))}>
+          <Button size="sm" variant="outline" onClick={() => navigate('/dashboard')}>
             Start
           </Button>
         </CardContent>
