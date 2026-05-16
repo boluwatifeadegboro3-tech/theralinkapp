@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { startOfWeek, addDays, format, isSameDay } from 'date-fns';
+import { useFocusAreas } from '@/hooks/useFocusAreas';
 
 interface CheckInLite { created_at: string; mood_int?: number | null }
 
@@ -8,7 +9,30 @@ interface HeroGreetingProps {
   checkIns: CheckInLite[];
 }
 
-function adaptiveSubline(checkIns: CheckInLite[]): string | null {
+// Focus-area-aware subline. Soft acknowledgement, no clinical label.
+const FOCUS_SUBLINES: Record<string, string> = {
+  grieving_someone: 'Take this slowly today.',
+  pregnancy_loss: 'Take this slowly today.',
+  parent_ageing_or_dying: 'Take this slowly today.',
+  burnt_out: "We don't have to do much today.",
+  everything_heavier: 'However today lands, just being here counts.',
+  anger_dont_know: "However today lands, you don't have to push.",
+  mind_wont_switch_off: "We can let things slow down here.",
+  not_feeling_like_myself: "Whatever today is, you're allowed to be here.",
+  sleep_stopped_working: 'Go gently — rest counts too.',
+  caring_for_someone: "Even five quiet minutes today is enough.",
+  new_baby: "Even five quiet minutes today is enough.",
+  breakup_or_divorce: 'Take this slowly today.',
+  toxic_workplace: "However work feels today, you can put it down here.",
+  childhood_still_affects: "You're allowed to take this gently.",
+  specific_event_unhealed: "You're allowed to take this gently.",
+};
+
+function adaptiveSubline(checkIns: CheckInLite[], focusIds: string[]): string | null {
+  // Focus-area subline wins when present
+  for (const id of focusIds) {
+    if (FOCUS_SUBLINES[id]) return FOCUS_SUBLINES[id];
+  }
   if (!checkIns?.length) return "We'll meet you wherever today is.";
   const sorted = [...checkIns].sort((a, b) => +new Date(b.created_at) - +new Date(a.created_at));
   const latest = sorted[0];
