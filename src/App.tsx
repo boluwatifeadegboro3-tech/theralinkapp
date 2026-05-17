@@ -1,10 +1,12 @@
 import { lazy, Suspense, useEffect } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { createBrowserRouter, RouterProvider, Outlet } from "react-router-dom";
+import { createBrowserRouter, RouterProvider, Outlet, useLocation } from "react-router-dom";
+import { AnimatePresence } from "framer-motion";
 import { ThemeProvider } from "next-themes";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { SkipLink } from "@/components/SkipLink";
 import { SplashScreen } from "@/components/SplashScreen";
+import { SoftTransition } from "@/components/transitions/SoftTransition";
 
 // Eagerly load only the landing page — everything else is route-split
 const Landing = lazy(() => import("./pages/Landing"));
@@ -118,15 +120,29 @@ const useIdlePrefetch = () => {
 // Root layout: AppShell is always mounted so Auth/Subscription/Tooltip
 // providers are available on every route. Heavy adornments inside AppShell
 // (toasters, offline indicator, TheraMoment) are lazy + idle-mounted.
+const RouteFade = () => {
+  const location = useLocation();
+  const intent = location.pathname.startsWith('/emergency-calm') || location.pathname.startsWith('/moments/spiralling')
+    ? 'crisis'
+    : 'default';
+  return (
+    <AnimatePresence mode="wait" initial={false}>
+      <SoftTransition key={location.pathname} intent={intent}>
+        <Suspense fallback={<PageLoader />}>
+          <Outlet />
+        </Suspense>
+      </SoftTransition>
+    </AnimatePresence>
+  );
+};
+
 const RootLayout = () => {
   useIdlePrefetch();
   return (
     <Suspense fallback={<PageLoader />}>
       <AppShell>
         <SkipLink />
-        <Suspense fallback={<PageLoader />}>
-          <Outlet />
-        </Suspense>
+        <RouteFade />
       </AppShell>
     </Suspense>
   );

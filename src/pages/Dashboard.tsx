@@ -19,7 +19,7 @@ import { NextSessionCard } from '@/components/dashboard/NextSessionCard';
 import { RecentCheckinsCard } from '@/components/dashboard/RecentCheckinsCard';
 import { BetweenSessionGrid } from '@/components/dashboard/BetweenSessionGrid';
 import { MomentsGrid } from '@/components/dashboard/MomentsGrid';
-import { CaptureFab } from '@/components/dashboard/CaptureFab';
+// CaptureFab removed per design — surface capture from explicit entry points instead.
 import { RiskFlagWarning } from '@/components/dashboard/RiskFlagWarning';
 
 import { AppTour } from '@/components/onboarding/AppTour';
@@ -192,7 +192,7 @@ export default function Dashboard() {
       
       <SpiralSessionModal open={spiralOpen} onOpenChange={setSpiralOpen} />
       <InstallPrompt />
-      <CaptureFab />
+      
     </div>
   );
 }
