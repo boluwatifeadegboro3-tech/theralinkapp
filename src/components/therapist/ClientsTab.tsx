@@ -249,6 +249,11 @@ export function ClientsTab({
               />
             ))}
           </div>
+          <div className="pt-6">
+            <Button variant="outline" size="sm" onClick={onInviteClick}>
+              <UserPlus className="h-4 w-4 mr-2" /> Add
+            </Button>
+          </div>
         </div>
       )}
 

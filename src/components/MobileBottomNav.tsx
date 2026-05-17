@@ -1,4 +1,4 @@
-import { useState, useEffect, forwardRef } from 'react';
+import { forwardRef } from 'react';
 import { NavLink } from 'react-router-dom';
 import { Home, CheckCircle2, BarChart2, AlertTriangle, User, Stethoscope, Shield, Building2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -25,41 +25,13 @@ export const MobileBottomNav = forwardRef<HTMLElement>(function MobileBottomNav(
   const isMobile = useIsMobile();
   const { userRole, profile, loading } = useAuth();
   const { t } = useTranslation('common');
-  const [isVisible, setIsVisible] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      const maxScroll = document.body.scrollHeight - window.innerHeight;
-      
-      // Always show at bottom of page
-      if (currentScrollY >= maxScroll - 10) {
-        setIsVisible(true);
-      } 
-      // Hide when scrolling down, show when scrolling up
-      else if (currentScrollY > lastScrollY && currentScrollY > 50) {
-        setIsVisible(false);
-      } else {
-        setIsVisible(true);
-      }
-      setLastScrollY(currentScrollY);
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [lastScrollY]);
-
-  // Wait for auth to fully load before determining nav items
   if (!isMobile || loading) return null;
 
-  // Get role-based or organization-based portal item
   const getPortalItem = (): NavItem | null => {
-    // Admins always get Admin access (takes priority)
     if (userRole === 'admin') {
       return { to: '/admin', icon: Shield, labelKey: 'nav.admin' };
     }
-    // Organization members get Enterprise access
     if (profile?.organization_id) {
       return { to: '/enterprise', icon: Building2, labelKey: 'nav.org' };
     }
@@ -73,17 +45,14 @@ export const MobileBottomNav = forwardRef<HTMLElement>(function MobileBottomNav(
   };
 
   const portalItem = getPortalItem();
-  
-  // If user has a professional role or belongs to an org, replace Help (index 3) with their portal
-  const navItems = portalItem 
+  const navItems = portalItem
     ? [...baseNavItems.slice(0, 3), portalItem, baseNavItems[4]]
     : baseNavItems;
 
   return (
-    <nav 
-      className={`fixed bottom-0 left-0 right-0 z-50 bg-background/85 backdrop-blur-xl border-t border-card-border transition-transform duration-300 ${
-        isVisible ? 'translate-y-0' : 'translate-y-full'
-      }`}
+    <nav
+      ref={ref}
+      className="fixed bottom-0 left-0 right-0 z-50 bg-background/85 backdrop-blur-xl border-t border-card-border"
       style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
       aria-label={t('aria.mainNavigation')}
       role="navigation"
