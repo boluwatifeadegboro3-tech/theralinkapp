@@ -10,6 +10,7 @@ import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { ReflectionWriter } from '@/components/dashboard/ReflectionWriter';
+import { EntryDetailDialog, type JournalEntryRow } from '@/components/journal';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { useToast } from '@/hooks/use-toast';
@@ -47,6 +48,7 @@ export default function Reflections() {
   const [dateRange, setDateRange] = useState<DateRange>('all');
   const [writerOpen, setWriterOpen] = useState(false);
   const [showPrivacyBanner, setShowPrivacyBanner] = useState(false);
+  const [selectedEntry, setSelectedEntry] = useState<JournalEntryRow | null>(null);
 
   useEffect(() => {
     if (!authLoading && !user) navigate('/auth');
@@ -237,7 +239,19 @@ export default function Reflections() {
         ) : (
           <div className="space-y-4">
             {filtered.map((entry) => (
-              <Card key={entry.id} className="overflow-hidden">
+              <Card
+                key={entry.id}
+                role="button"
+                tabIndex={0}
+                onClick={() => setSelectedEntry(entry as JournalEntryRow)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setSelectedEntry(entry as JournalEntryRow);
+                  }
+                }}
+                className="overflow-hidden cursor-pointer transition-colors hover:border-primary/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+              >
                 <CardContent className="p-4">
                   <div className="flex items-center gap-2 mb-2">
                     <span className="text-lg">{moodEmoji(entry.mood_int)}</span>
@@ -251,7 +265,7 @@ export default function Reflections() {
                       variant="ghost"
                       size="sm"
                       className="h-7 px-2 gap-1"
-                      onClick={() => toggleSharing(entry)}
+                      onClick={(e) => { e.stopPropagation(); toggleSharing(entry); }}
                       aria-label={
                         entry.is_shared_with_therapist
                           ? 'Make private'
@@ -276,7 +290,7 @@ export default function Reflections() {
                       )}
                     </Button>
                   </div>
-                  <p className="text-sm text-foreground/90 whitespace-pre-wrap leading-relaxed">
+                  <p className="text-sm text-foreground/90 whitespace-pre-wrap leading-relaxed line-clamp-4">
                     {entry.reflection_text}
                   </p>
                   {entry.feeling_tags && entry.feeling_tags.length > 0 && (
