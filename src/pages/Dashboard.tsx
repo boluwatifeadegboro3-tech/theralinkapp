@@ -192,7 +192,7 @@ export default function Dashboard() {
       
       <SpiralSessionModal open={spiralOpen} onOpenChange={setSpiralOpen} />
       <InstallPrompt />
-      <CaptureFab />
+      
     </div>
   );
 }
