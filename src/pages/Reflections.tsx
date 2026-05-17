@@ -319,6 +319,12 @@ export default function Reflections() {
           if (!open) fetchReflections();
         }}
       />
+      <EntryDetailDialog
+        entry={selectedEntry}
+        open={!!selectedEntry}
+        onOpenChange={(open) => { if (!open) setSelectedEntry(null); }}
+        onToggleShare={(e) => { toggleSharing(e as ReflectionEntry); setSelectedEntry(null); }}
+      />
       <MobileBottomNav />
     </div>
   );
