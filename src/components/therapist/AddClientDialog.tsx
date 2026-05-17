@@ -60,13 +60,6 @@ export function AddClientDialog({ open, onOpenChange, onInvite, onAddExternal, i
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogTrigger asChild>
-        <Button variant="outline" size="sm">
-          <UserPlus className="h-4 w-4 mr-2" />
-          <span className="hidden sm:inline">Add Client</span>
-          <span className="sm:hidden">Add</span>
-        </Button>
-      </DialogTrigger>
       <DialogContent className="max-w-md">
         <DialogHeader>
           <DialogTitle>Add a Client</DialogTitle>
