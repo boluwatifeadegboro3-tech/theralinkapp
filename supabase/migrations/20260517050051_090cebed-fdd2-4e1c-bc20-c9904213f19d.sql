@@ -1,0 +1,2 @@
+ALTER TABLE public.check_ins DROP CONSTRAINT IF EXISTS check_ins_mode_check;
+ALTER TABLE public.check_ins ADD CONSTRAINT check_ins_mode_check CHECK (mode = ANY (ARRAY['guided'::text, 'dump'::text, 'voice'::text, 'quick'::text]));
