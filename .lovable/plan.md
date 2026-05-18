@@ -1,35 +1,18 @@
-# Fix bottom nav + therapist Add button placement
+# Restore scroll-aware bottom nav
 
-## 1. Bottom nav stays visible while scrolling
-`src/components/MobileBottomNav.tsx` currently hides the bar when scrolling down and shows it again when scrolling up. Per the request, the bar should behave "like before" — always visible.
+Bring back the previous behavior on `src/components/MobileBottomNav.tsx`:
 
-- Remove the `isVisible` state, scroll listener, and `translate-y-full` toggle.
-- Keep the fixed positioning, safe-area padding, and active-route styling untouched.
+- Add `isVisible` state (default `true`) and a `lastScrollY` ref.
+- On `window` scroll (passive listener):
+  - If `currentY > lastScrollY` and `currentY > 24` → `setIsVisible(false)` (scrolling down past a small threshold).
+  - If `currentY < lastScrollY` → `setIsVisible(true)` (scrolling up).
+  - Always keep visible when near the top (`currentY < 24`).
+  - Update `lastScrollY` to `currentY`.
+- Apply `translate-y-full` when hidden, with `transition-transform duration-300 ease-out` for a calm slide consistent with the platform tone.
+- Keep fixed positioning, safe-area padding, active-route styling, and role-based items unchanged.
 
-## 2. Remove the stray "Add" pill overlapping Home (screenshot 1)
-`AddClientDialog` ships with its own `<DialogTrigger><Button>Add</Button></DialogTrigger>`. In `src/pages/Therapist.tsx` the dialog is rendered twice (lines 569 and 602) purely as a controlled dialog (opened via `setInviteOpen`), so each instance leaks a stray inline "Add" button into the layout — one of them lands above the bottom nav and overlaps Home.
-
-- In `src/components/therapist/AddClientDialog.tsx`, delete the `DialogTrigger`/`Button` block. The component becomes fully controlled via `open` / `onOpenChange`, which is how every caller already uses it.
-- No call sites change: `setInviteOpen(true)` from `HomeView`, `ClientsView`, `ClientsTab` empty state, and `FirstClientGuide` already drives it.
-
-## 3. Give the Clients "Add" button breathing room (screenshot 2)
-The Add button sitting right under the Active Clients card is the explicit invite CTA inside `ClientsTab.tsx` (rendered via the empty-state / triage area or — after step 2 — needs to be re-added as a clean trailing CTA because removing the trigger removes its only visible affordance on the populated list view).
-
-- In `src/components/therapist/ClientsTab.tsx`, after the Active clients grid (around line 252), add a left-aligned outline button:
-  ```
-  <div className="pt-6">
-    <Button variant="outline" size="sm" onClick={onInviteClick}>
-      <UserPlus className="h-4 w-4 mr-2" /> Add
-    </Button>
-  </div>
-  ```
-  `pt-6` (24px) gives clear separation from the last client card, matching the calm spacing rhythm used elsewhere.
-- The empty-state branch already uses `onInviteClick` with proper spacing — leave it alone.
-
-## Out of scope
-No changes to dashboard transitions, focus areas, journal dialog, or any backend/RLS logic. Pure presentation edits in three files.
+Applies globally (Dashboard and every other page that renders the bottom nav).
 
 ## Test
-- Scroll up/down on Dashboard → bottom nav never hides.
-- Therapist → Clients tab: no Add pill overlaps Home icon; a single "Add" button sits ~24px below the last client card.
-- Tapping that Add still opens the AddClientDialog (invite + external tabs).
+- Dashboard: scroll down → nav slides out; scroll up → nav slides back in; at top → always visible.
+- Active route indicator and role-based portal item still render correctly.

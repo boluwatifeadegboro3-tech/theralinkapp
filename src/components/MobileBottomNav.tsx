@@ -1,4 +1,4 @@
-import { forwardRef } from 'react';
+import { forwardRef, useEffect, useRef, useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import { Home, CheckCircle2, BarChart2, AlertTriangle, User, Stethoscope, Shield, Building2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -25,6 +25,24 @@ export const MobileBottomNav = forwardRef<HTMLElement>(function MobileBottomNav(
   const isMobile = useIsMobile();
   const { userRole, profile, loading } = useAuth();
   const { t } = useTranslation('common');
+  const [isVisible, setIsVisible] = useState(true);
+  const lastScrollY = useRef(0);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentY = window.scrollY;
+      if (currentY < 24) {
+        setIsVisible(true);
+      } else if (currentY > lastScrollY.current) {
+        setIsVisible(false);
+      } else if (currentY < lastScrollY.current) {
+        setIsVisible(true);
+      }
+      lastScrollY.current = currentY;
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   if (!isMobile || loading) return null;
 
@@ -52,7 +70,7 @@ export const MobileBottomNav = forwardRef<HTMLElement>(function MobileBottomNav(
   return (
     <nav
       ref={ref}
-      className="fixed bottom-0 left-0 right-0 z-50 bg-background/85 backdrop-blur-xl border-t border-card-border"
+      className={`fixed bottom-0 left-0 right-0 z-50 bg-background/85 backdrop-blur-xl border-t border-card-border transition-transform duration-300 ease-out ${isVisible ? 'translate-y-0' : 'translate-y-full'}`}
       style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
       aria-label={t('aria.mainNavigation')}
       role="navigation"
