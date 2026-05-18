@@ -29,16 +29,28 @@ export const MobileBottomNav = forwardRef<HTMLElement>(function MobileBottomNav(
   const lastScrollY = useRef(0);
 
   useEffect(() => {
-    const handleScroll = () => {
+    const THRESHOLD = 12;
+    let ticking = false;
+    const update = () => {
       const currentY = window.scrollY;
+      const delta = currentY - lastScrollY.current;
       if (currentY < 24) {
         setIsVisible(true);
-      } else if (currentY > lastScrollY.current) {
+      } else if (delta > THRESHOLD) {
         setIsVisible(false);
-      } else if (currentY < lastScrollY.current) {
+        lastScrollY.current = currentY;
+      } else if (delta < -THRESHOLD) {
         setIsVisible(true);
+        lastScrollY.current = currentY;
       }
-      lastScrollY.current = currentY;
+      if (currentY < 24) lastScrollY.current = currentY;
+      ticking = false;
+    };
+    const handleScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(update);
+        ticking = true;
+      }
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
