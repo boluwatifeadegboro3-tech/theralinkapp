@@ -68,8 +68,16 @@ const EmailUnsubscribe = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background p-4">
-      <Card className="w-full max-w-md">
+    <div
+      className="min-h-screen flex items-center justify-center bg-background px-4 py-8"
+      style={{
+        minHeight: '100dvh',
+        paddingTop: 'max(2rem, env(safe-area-inset-top))',
+        paddingBottom: 'max(2rem, env(safe-area-inset-bottom))',
+      }}
+    >
+      <Card className="w-full max-w-md mx-auto shadow-sm">
+
         <CardHeader>
           <CardTitle>Unsubscribe from Theralink emails</CardTitle>
           <CardDescription>Manage your email preferences</CardDescription>

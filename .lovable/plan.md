@@ -1,18 +1,23 @@
-# Restore scroll-aware bottom nav
+I’ll make two focused fixes only:
 
-Bring back the previous behavior on `src/components/MobileBottomNav.tsx`:
+1. Bottom menu scroll behavior
+- Keep the same icons, labels, routing, colors, and active states.
+- Make the footer match the reference recording:
+  - visible at the top of the page
+  - hides smoothly when scrolling down
+  - appears immediately when scrolling up
+  - stays in its last state when idle
+- Use `visualViewport`/window scroll position safely so mobile browser address-bar movement and momentum scrolling don’t falsely hide/show it.
+- Ensure hidden state is just an offscreen transform, not broken pointer events.
 
-- Add `isVisible` state (default `true`) and a `lastScrollY` ref.
-- On `window` scroll (passive listener):
-  - If `currentY > lastScrollY` and `currentY > 24` → `setIsVisible(false)` (scrolling down past a small threshold).
-  - If `currentY < lastScrollY` → `setIsVisible(true)` (scrolling up).
-  - Always keep visible when near the top (`currentY < 24`).
-  - Update `lastScrollY` to `currentY`.
-- Apply `translate-y-full` when hidden, with `transition-transform duration-300 ease-out` for a calm slide consistent with the platform tone.
-- Keep fixed positioning, safe-area padding, active-route styling, and role-based items unchanged.
+2. Second attachment mobile issue
+- Fix the unsubscribe page shown in the phone screenshot so it is usable on real mobile browsers:
+  - full mobile-height layout using dynamic viewport units
+  - card positioned and sized cleanly instead of appearing tiny/awkward in the middle of a huge blank page
+  - responsive padding with safe-area support
+  - keep the same unsubscribe logic and wording.
 
-Applies globally (Dashboard and every other page that renders the bottom nav).
-
-## Test
-- Dashboard: scroll down → nav slides out; scroll up → nav slides back in; at top → always visible.
-- Active route indicator and role-based portal item still render correctly.
+Technical details
+- Update `src/components/MobileBottomNav.tsx` with a small, stable scroll-direction detector using refs and requestAnimationFrame.
+- Update `src/pages/EmailUnsubscribe.tsx` layout classes only; no backend or unsubscribe logic changes.
+- Verify against the dashboard/mobile viewport and confirm `/email-unsubscribe` renders properly on a narrow mobile screen.
