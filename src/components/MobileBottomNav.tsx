@@ -27,32 +27,18 @@ export const MobileBottomNav = forwardRef<HTMLElement>(function MobileBottomNav(
   const { t } = useTranslation('common');
   const [isVisible, setIsVisible] = useState(true);
   const lastScrollY = useRef(0);
-  const accumulated = useRef(0);
 
   useEffect(() => {
     lastScrollY.current = Math.max(0, window.scrollY);
     let ticking = false;
-    const DELTA = 6; // small buffer so address-bar wobble doesn't flicker the bar
     const update = () => {
       const currentY = Math.max(0, window.scrollY);
-      const diff = currentY - lastScrollY.current;
-
-      if (currentY <= 8) {
+      if (currentY <= 10) {
         setIsVisible(true);
-        accumulated.current = 0;
-      } else {
-        // accumulate small deltas; flip only after exceeding DELTA in one direction
-        if ((diff > 0 && accumulated.current < 0) || (diff < 0 && accumulated.current > 0)) {
-          accumulated.current = 0;
-        }
-        accumulated.current += diff;
-        if (accumulated.current > DELTA) {
-          setIsVisible(false);
-          accumulated.current = 0;
-        } else if (accumulated.current < -DELTA) {
-          setIsVisible(true);
-          accumulated.current = 0;
-        }
+      } else if (currentY > lastScrollY.current) {
+        setIsVisible(false);
+      } else if (currentY < lastScrollY.current) {
+        setIsVisible(true);
       }
       lastScrollY.current = currentY;
       ticking = false;
