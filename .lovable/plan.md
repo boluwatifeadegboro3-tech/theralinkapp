@@ -1,23 +1,49 @@
-I’ll make two focused fixes only:
+# Bottom nav: smooth hide-on-scroll across all pages
 
-1. Bottom menu scroll behavior
-- Keep the same icons, labels, routing, colors, and active states.
-- Make the footer match the reference recording:
-  - visible at the top of the page
-  - hides smoothly when scrolling down
-  - appears immediately when scrolling up
-  - stays in its last state when idle
-- Use `visualViewport`/window scroll position safely so mobile browser address-bar movement and momentum scrolling don’t falsely hide/show it.
-- Ensure hidden state is just an offscreen transform, not broken pointer events.
+## 1. Rewrite scroll logic in `src/components/MobileBottomNav.tsx`
 
-2. Second attachment mobile issue
-- Fix the unsubscribe page shown in the phone screenshot so it is usable on real mobile browsers:
-  - full mobile-height layout using dynamic viewport units
-  - card positioned and sized cleanly instead of appearing tiny/awkward in the middle of a huge blank page
-  - responsive padding with safe-area support
-  - keep the same unsubscribe logic and wording.
+Replace the current accumulated-delta detector with a simpler direction-based one that matches the reference recording:
 
-Technical details
-- Update `src/components/MobileBottomNav.tsx` with a small, stable scroll-direction detector using refs and requestAnimationFrame.
-- Update `src/pages/EmailUnsubscribe.tsx` layout classes only; no backend or unsubscribe logic changes.
-- Verify against the dashboard/mobile viewport and confirm `/email-unsubscribe` renders properly on a narrow mobile screen.
+- `position: fixed`, full width, `z-50`, above page content (already in place).
+- State: `isVisible` boolean.
+- On `scroll` (passive, throttled via `requestAnimationFrame`):
+  - If `window.scrollY <= 10` → always `setIsVisible(true)`.
+  - Else if `currentY > lastY` (scrolling down) → `setIsVisible(false)`.
+  - Else if `currentY < lastY` (scrolling up) → `setIsVisible(true)`.
+  - Update `lastY = currentY`.
+- No accumulator, no DELTA buffer — the reference shows immediate response to direction change.
+- Hidden state = `translate-y-full` with `transition-transform duration-300 ease-out`. Never `display: none`, never break pointer events.
+- Keep `paddingBottom: env(safe-area-inset-bottom)` (already set) so the bar clears the iOS home indicator.
+- Keep all existing icons, labels, routing, active states, role-based portal item logic untouched.
+
+## 2. Ensure 96px bottom content padding on every page that mounts the nav
+
+Audit the pages that render `<MobileBottomNav />` and confirm each has `pb-24 md:pb-0` (≈96px) or equivalent on its outermost scroll container so the last content item isn't hidden behind the fixed bar. Pages to verify and normalize to `pb-24 md:pb-0`:
+
+```
+Dashboard, Therapist, TherapistClient, TherapistMarketplace,
+TherapistProfilePage, Admin, Moderator, Enterprise,
+Profile, Progress, Growth, Journal, Reflections, Memory,
+Companions, Circles, Tracks, Library, Assessment, AppGuide,
+AITransparency, TherapeuticTools, Terms,
+components/tracks/PremiumGateView
+```
+
+Most already use `pb-28 md:pb-0`; standardize any outliers (or pages missing it entirely) to `pb-24 md:pb-0`.
+
+## 3. FAB shares the nav's visibility
+
+The only floating action surface still visible alongside the nav is the inline "I'm Spiraling" entry on the dashboard and the install prompt — both are inline, not fixed FABs. If a fixed FAB is found during the audit (e.g. inside `InstallPrompt` or any page-level floating button), wrap it so it shares the same translate-y / 300ms transition driven by the nav's `isVisible` state.
+
+Approach: expose `isVisible` via a tiny `useBottomNavVisibility` hook (module-level subscribable store inside `MobileBottomNav.tsx`) so any FAB on the page can `translate-y-[120%]` together with the nav using the same 300ms timing. No prop drilling.
+
+## 4. QA checklist after implementation
+
+- iOS Safari / Chrome mobile / Android Chrome: scroll down → nav slides out smoothly; scroll up (even a few px) → slides in; at top (<10px) → always visible; momentum scroll doesn't flicker; home indicator doesn't clip the bar; last content item is fully reachable above the bar on every nav-mounting page.
+
+## Technical notes
+
+- File touched in step 1: `src/components/MobileBottomNav.tsx` only.
+- Step 2 touches the outer `<div>` className of the listed pages (presentation-only).
+- Step 3 adds a small module-level store + hook inside `MobileBottomNav.tsx`; no new files unless a fixed FAB is found that needs the hook.
+- No backend, routing, i18n, or business-logic changes.
