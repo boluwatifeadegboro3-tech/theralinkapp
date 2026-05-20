@@ -40,12 +40,11 @@ export const AppScrollContainer = forwardRef<HTMLElement, AppScrollContainerProp
         }}
         role="main"
         className={cn(
-          'flex-1 w-full overflow-y-auto overscroll-contain',
+          'flex-1 min-h-0 w-full overflow-y-auto overscroll-contain',
           padBottomNav && 'pb-[var(--bottom-nav-height)] md:pb-0',
           className,
         )}
         style={{
-          height: '100dvh',
           WebkitOverflowScrolling: 'touch',
           scrollBehavior: 'smooth',
         }}
