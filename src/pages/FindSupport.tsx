@@ -13,6 +13,7 @@ import { useToast } from '@/hooks/use-toast';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
 import { TherapistDiscoveryPanel, type DiscoverableTherapist } from '@/components/findSupport/TherapistDiscoveryPanel';
+import { UKDirectoriesSection } from '@/components/findSupport/UKDirectoriesSection';
 
 
 const DIRECTORIES = [
