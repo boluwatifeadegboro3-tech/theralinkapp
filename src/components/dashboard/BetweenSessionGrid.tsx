@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { BookOpen, Wind, MessageCircle, Wrench, Search, Users, Book, Layers, Headphones, Brain, Moon } from 'lucide-react';
+import { BookOpen, Wind, MessageCircle, Wrench, Search, Users, Book, Layers, Headphones, Brain, Moon, Snowflake } from 'lucide-react';
 
 const TILES = [
   {
@@ -36,6 +36,13 @@ const TILES = [
     label: 'Regulate emotions',
     description: 'Breathing & grounding',
     to: '/emergency-calm',
+  },
+  {
+    id: 'cold-reset',
+    icon: Snowflake,
+    label: 'Cold reset',
+    description: '30-second physiological reset',
+    to: '/tools/cold-reset',
   },
   {
     id: 'thera',

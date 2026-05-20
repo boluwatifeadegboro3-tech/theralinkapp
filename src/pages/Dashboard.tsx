@@ -20,6 +20,8 @@ import { NextSessionCard } from '@/components/dashboard/NextSessionCard';
 import { RecentCheckinsCard } from '@/components/dashboard/RecentCheckinsCard';
 import { BetweenSessionGrid } from '@/components/dashboard/BetweenSessionGrid';
 import { MomentsGrid } from '@/components/dashboard/MomentsGrid';
+import { SpiralMentionNudge } from '@/components/dashboard/SpiralMentionNudge';
+import { Link } from 'react-router-dom';
 // CaptureFab removed per design — surface capture from explicit entry points instead.
 import { RiskFlagWarning } from '@/components/dashboard/RiskFlagWarning';
 
@@ -142,6 +144,9 @@ export default function Dashboard() {
           {/* 3. Next session card (renders nothing if no upcoming session) */}
           <NextSessionCard />
 
+          {/* Soft pattern nudge — once-per-week, dismissible */}
+          <SpiralMentionNudge />
+
           {/* 4. Recent check-ins */}
           <RecentCheckinsCard checkIns={checkIns} />
 
@@ -156,6 +161,17 @@ export default function Dashboard() {
               </div>
             );
           })()}
+
+          {/* Quiet "somewhere to be" entry — for when nothing else fits */}
+          <Link
+            to="/sit"
+            className="block rounded-2xl border border-card-border bg-card px-4 py-3 text-center hover:border-primary/40 transition-colors"
+          >
+            <p className="font-display italic text-base text-muted-foreground">
+              I just need somewhere to be
+            </p>
+          </Link>
+
           {/* 5. Right now — six on-demand moments. Zero friction. */}
           <MomentsGrid />
 
