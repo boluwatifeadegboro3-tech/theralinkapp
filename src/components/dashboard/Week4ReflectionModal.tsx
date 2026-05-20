@@ -94,9 +94,9 @@ export function Week4ReflectionModal() {
                 I'm using it instead of reaching out
               </Button>
             </div>
-            {answer && answer !== 'instead_of_reaching_out' && (
+            {answer === 'helping' || answer === 'figuring_out' ? (
               <p className="text-sm text-muted-foreground text-center pt-2">Thank you for sharing.</p>
-            )}
+            ) : null}
           </>
         ) : (
           <>
