@@ -23,12 +23,12 @@ interface Moment {
 }
 
 const MOMENTS: Moment[] = [
-  { id: 'spiralling', icon: Waves, label: "I'm spiralling", to: '/moments/spiralling', focusAffinity: ['mind_wont_switch_off'] },
-  { id: 'overwhelmed', icon: Cloud, label: "I'm overwhelmed", to: '/moments/overwhelmed', focusAffinity: ['everything_heavier', 'burnt_out', 'new_baby', 'caring_for_someone'] },
-  { id: 'ground', icon: Anchor, label: 'I need to ground myself', to: '/moments/ground', focusAffinity: ['specific_event_unhealed', 'childhood_still_affects'] },
-  { id: 'far-away', icon: Wind, label: 'I feel far away', to: '/moments/faraway', focusAffinity: ['not_feeling_like_myself', 'sexuality_or_gender', 'lost_about_direction'] },
-  { id: 'angry', icon: Flame, label: "I'm angry", to: '/moments/anger', focusAffinity: ['anger_dont_know', 'conflict_with_family', 'toxic_workplace'] },
-  { id: 'grieving', icon: HeartCrack, label: "I'm grieving", to: '/moments/grief', focusAffinity: ['grieving_someone', 'pregnancy_loss', 'parent_ageing_or_dying', 'breakup_or_divorce'] },
+  { id: 'spiralling', icon: Waves, label: "I'm spiralling", to: '/emergency-calm?start=grounding', focusAffinity: ['mind_wont_switch_off'] },
+  { id: 'overwhelmed', icon: Cloud, label: "I'm overwhelmed", to: '/emergency-calm?start=breathing', focusAffinity: ['everything_heavier', 'burnt_out', 'new_baby', 'caring_for_someone'] },
+  { id: 'ground', icon: Anchor, label: 'I need to ground myself', to: '/emergency-calm?start=grounding', focusAffinity: ['specific_event_unhealed', 'childhood_still_affects'] },
+  { id: 'far-away', icon: Wind, label: 'I feel far away', to: '/emergency-calm?start=body-scan', focusAffinity: ['not_feeling_like_myself', 'sexuality_or_gender', 'lost_about_direction'] },
+  { id: 'angry', icon: Flame, label: "I'm angry", to: '/emergency-calm?start=breathing', focusAffinity: ['anger_dont_know', 'conflict_with_family', 'toxic_workplace'] },
+  { id: 'grieving', icon: HeartCrack, label: "I'm grieving", to: '/companions', focusAffinity: ['grieving_someone', 'pregnancy_loss', 'parent_ageing_or_dying', 'breakup_or_divorce'] },
 ];
 
 function orderForFocus(ids: string[]): Moment[] {
