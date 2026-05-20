@@ -14,24 +14,24 @@ export default defineConfig(({ mode }) => ({
     react(),
     mode === "development" && componentTagger(),
     VitePWA({
-      registerType: "autoUpdate",
-      includeAssets: ["favicon.ico", "placeholder.svg"],
+      registerType: "prompt",
+      injectRegister: null,
+      devOptions: { enabled: false },
+      includeAssets: ["favicon.ico", "placeholder.svg", "apple-touch-icon.png"],
       manifest: {
-        name: "THERALINK",
+        name: "Theralink",
         short_name: "Theralink",
-        description: "Structured self-help and peer support for emotional wellbeing",
-        theme_color: "#0F172A",
-        background_color: "#0F172A",
+        description: "A quieter place for the work between therapy sessions.",
+        theme_color: "#1e3a2f",
+        background_color: "#f7f4ef",
         display: "standalone",
+        display_override: ["standalone", "minimal-ui"],
         orientation: "portrait",
         scope: "/",
-        start_url: "/",
+        start_url: "/?source=pwa",
         icons: [
-          {
-            src: "/favicon.ico",
-            sizes: "64x64 32x32 24x24 16x16",
-            type: "image/x-icon"
-          }
+          { src: "/apple-touch-icon.png", sizes: "180x180", type: "image/png", purpose: "any" },
+          { src: "/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any maskable" }
         ]
       },
       workbox: {
