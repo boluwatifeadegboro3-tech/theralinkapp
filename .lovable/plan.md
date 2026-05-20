@@ -1,70 +1,51 @@
-## 1. Bottom nav: gentle fade
+## What's wrong
 
-`src/components/MobileBottomNav.tsx`
-- Replace `translateY(100%)` slide with **opacity-driven** fade (1 → 0 / 0 → 1) plus a tiny `translateY(0 → 6px)` drift.
-- Transition: `opacity 380ms cubic-bezier(0.22,1,0.36,1), transform 380ms cubic-bezier(0.22,1,0.36,1)`.
-- When hidden: `pointer-events: none`, `visibility: hidden` (toggled after the transition via `transitionend` or a delayed setter so taps don't land on a fading bar; visible again instantly when showing).
-- `will-change: opacity, transform`.
-- Raise scroll threshold from 10 → **24px** and add a small debounce (~80ms) on direction change to stop twitching.
-- `prefers-reduced-motion`: skip the transition; just flip `visibility`/`opacity` instantly.
-- `CaptureFab` (`useBottomNavVisibility`) follows the same fade timing/easing — fade + tiny drift, no slide.
-- No layout shift: nav stays `position: fixed`, content padding unchanged.
+1. The screenshot is the **old** `/therapists` page (`TherapistMarketplace.tsx`). It reads from `therapist_profiles_public` (old marketplace fields: bio, hourly rate, specialties). The new flow you approved writes to the **discoverability** fields (`public_bio`, `public_focus_areas`, `discoverable=true`, `discoverable_status=approved`) and is read via `get_discoverable_therapists()` on `/find-support`. So therapists who set themselves up via Discoverability never appear on `/therapists` — two parallel systems.
 
-## 2. Find Support — searchable, filterable therapist list (Part 1)
+2. The chips in "What I help with" (Discoverability settings + Find Support filters) currently only cover 12 areas. You want more.
 
-`src/pages/FindSupport.tsx` — replace the static "Therapists on Theralink" block with a discovery panel:
+## Plan
 
-**Always visible (lead row):**
-- Search input "What are you looking for?" — matches against `public_bio`, `public_modality`, `public_focus_areas`.
-- Location select — UK regions (London, South East, South West, Midlands, North West, North East, Yorkshire, Wales, Scotland, Northern Ireland) + an **Online / remote** option that filters by `public_session_format` containing `online`.
+### 1. Make "Find a Therapist" use the discoverability listing everywhere
 
-**"More filters" expander (collapsed by default):**
-- What they help with — checkbox chips from the existing client Focus Areas taxonomy (`src/lib/lifeExperiences.ts` / focus-area list): grief, anxiety, relationships, burnout, trauma, identity, parenthood, life transitions, etc.
-- Modality — CBT, EMDR, person-centred, psychodynamic, integrative, humanistic, schema (multi-select chips).
-- Languages spoken — multi-select chips.
-- Session format — In person / Online / Both.
-- Accepting new clients — toggle.
+Replace the old marketplace at `/therapists` with the new discovery experience so there is one source of truth.
 
-**Behavior**
-- Live filtering client-side over the RPC results (debounced 200ms on text).
-- Empty state copy: *"No therapists match that just yet — our network is growing. You can also explore the official UK directories below."* then the existing BACP/UKCP/BABCP/HCPC cards (which already render below).
-- No price, ratings, reviews, or booking calendar.
+- Convert `src/pages/TherapistMarketplace.tsx` into a thin wrapper that renders the same `TherapistDiscoveryPanel` + data-fetch used by `FindSupport.tsx` (calls `get_discoverable_therapists()` RPC), under the existing "Find a Therapist" header/back button.
+- Keep the route `/therapists` working (dashboard tile, AppGuide, Profile, Week4ReflectionModal, ConversationInsightCard all link to it — no need to touch those).
+- Card click still navigates to `/therapists/:id` (TherapistProfilePage already exists).
+- Remove the unused `useTherapistMarketplace` price/specialty filters from this page — the discovery panel handles search, region, focus areas, modality, languages, session format, accepting-clients.
+- Empty state copy matches `/find-support`: soft "our network is growing" message, not "No Therapists Found / Clear Filters".
 
-## 3. Discoverability data model + audit (Part 2)
+Net effect: anyone a therapist makes themselves discoverable for shows up immediately on `/therapists` and `/find-support` alike. Searching "Boluwatife" will match against `public_display_name` / `nickname` / `public_bio`.
 
-`supabase/migrations/*` — add the missing public fields the new filters need:
-- `profiles.public_focus_areas text[] NOT NULL DEFAULT '{}'`
-- `profiles.public_session_format text NOT NULL DEFAULT 'both'` (`in_person` | `online` | `both`)
-- `profiles.public_accepting_clients boolean NOT NULL DEFAULT true`
+### 2. Expand "What I help with" chips
 
-Rewrite `get_discoverable_therapists()` to also return these fields. Visibility rule stays: `discoverable = true AND discoverable_status = 'approved'`.
+Grow the canonical list from 12 → ~32, grouped by theme but rendered as a flat chip wrap (same UI).
 
-**Edit-doesn't-hide guarantee.** Today `DiscoverabilitySection` re-sets `discoverable_status='approved'` on every save, so an edit never knocks a therapist off the page. We'll keep that behavior and document it inline; no snapshot table needed. The only ways to disappear are: discoverability toggled OFF, or a first-time profile that hasn't been completed/saved yet (status stays `none`/`pending`).
+New combined list, used in **both** `DiscoverabilitySection.FOCUS_AREA_OPTIONS` and `TherapistDiscoveryPanel.FOCUS_AREAS`:
 
-**Audit.** Verify end-to-end:
-- Toggle ON → save complete profile → row has `discoverable=true`, `discoverable_status='approved'` → appears in RPC → appears on `/find-support`.
-- Edit profile → status stays `approved` → still appears throughout the save.
-- Toggle OFF → disappears.
+Mood & mind: Anxiety, Depression, Stress, Burnout, Sleep, Low self-esteem, Anger
+Trauma & safety: Trauma, PTSD, Childhood trauma, Abuse & domestic violence
+Relationships & family: Relationships, Family conflict, Parenthood, Divorce & separation, Loneliness
+Identity & life stage: Identity, LGBTQ+, Gender, Race & culture, Faith & spirituality, Life transitions
+Body & health: Chronic illness, Chronic pain, Eating & body image, Addiction & recovery, Neurodivergence (ADHD/autism)
+Work & money: Work & career, Money & finances, Academic stress
+Loss & change: Grief & loss, Perinatal & fertility, Menopause
 
-## 4. Therapist signup awareness (Part 3)
+Extract to a single shared module `src/lib/therapistFocusAreas.ts` exporting `FOCUS_AREAS: string[]` so the discoverability form and the search filter can never drift again.
 
-- New component `src/components/therapist/DiscoverabilityIntroCard.tsx`:
-  - Headline: *"Want new clients to find you?"*
-  - Body copy as specified.
-  - Buttons: **Set up my listing** → `/settings?section=discoverability`. **Maybe later** → dismisses.
-- Persistence: write `profiles.discoverability_intro_dismissed_at` (new nullable timestamptz column) when either button is clicked, so it only ever appears once.
-- Surface point: render the card at the top of the therapist dashboard (above existing content) when `userRole==='therapist'` AND `discoverability_intro_dismissed_at IS NULL` AND `discoverable=false`. The Discoverability section in Settings remains the permanent home.
+### 3. No DB changes
 
-## Files
+The `public_focus_areas` column is already `text[]`, so the expanded labels just get stored as new strings. Existing therapist selections remain valid.
 
-- Edit: `src/components/MobileBottomNav.tsx`, `src/components/dashboard/CaptureFab.tsx`, `src/hooks/useBottomNavVisibility.ts` (no API change, just consumers fade), `src/pages/FindSupport.tsx`, `src/components/settings/DiscoverabilitySection.tsx` (add focus areas / session format / accepting toggle inputs), `src/pages/Therapist.tsx` (mount the intro card).
-- New: `src/components/findSupport/TherapistDiscoveryPanel.tsx`, `src/components/therapist/DiscoverabilityIntroCard.tsx`.
-- Migration: add 4 columns + rewrite `get_discoverable_therapists()`.
+## Files touched
 
-## Testing walkthrough (after ship)
+- `src/pages/TherapistMarketplace.tsx` — replace marketplace UI with discovery panel + RPC fetch (mirror of `FindSupport.tsx` therapist section)
+- `src/lib/therapistFocusAreas.ts` — **new**, shared list
+- `src/components/settings/DiscoverabilitySection.tsx` — import shared list
+- `src/components/findSupport/TherapistDiscoveryPanel.tsx` — import shared list
 
-1. **As a visitor** at `/find-support`: type "anxiety" → list narrows; pick *London* → narrows further; open "More filters", tick *Online* under session format → only online therapists remain; clear all → full list returns; with no matches the soft empty-state message appears above the UK directory cards.
-2. **As an approved discoverable therapist**: open Settings → Discoverability, confirm toggle is ON and status is *Live*. Open `/find-support` in a separate tab → your card appears. Edit your bio → save → refresh `/find-support` → you're still listed.
-3. **As a brand-new therapist**: sign up, complete onboarding, land on the therapist dashboard → the *Want new clients to find you?* card appears once. Click **Maybe later** → reload → card is gone, but Settings → Discoverability still shows the full setup.
+## Out of scope
 
-No business logic outside discoverability is touched.
+- Old `useTherapistMarketplace` hook, `TherapistFilters` and `TherapistCard` components stay in the repo unused (can be cleaned up later); no behavioral risk to remove now if you'd like — say the word.
+- No changes to nav fade, FAB, or PWA behavior.
