@@ -34,11 +34,9 @@ export const MobileBottomNav = forwardRef<HTMLElement>(function MobileBottomNav(
     const THRESHOLD = 2;
     const update = () => {
       const currentY = Math.max(0, window.scrollY);
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const nearTop = currentY <= 10;
-      const nearBottom = docHeight > 0 && currentY >= docHeight - 10;
       const delta = currentY - lastScrollY.current;
-      if (nearTop || nearBottom) {
+      if (nearTop) {
         setIsVisible(true);
       } else if (delta > THRESHOLD) {
         setIsVisible(false);

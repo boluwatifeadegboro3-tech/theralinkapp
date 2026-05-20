@@ -1692,6 +1692,81 @@ export type Database = {
           },
         ]
       }
+      notification_preferences: {
+        Row: {
+          created_at: string
+          push_messages: boolean
+          push_new_connection: boolean
+          push_pre_session_digest: boolean
+          push_self_reminders: boolean
+          push_session_request: boolean
+          push_system_updates: boolean
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          push_messages?: boolean
+          push_new_connection?: boolean
+          push_pre_session_digest?: boolean
+          push_self_reminders?: boolean
+          push_session_request?: boolean
+          push_system_updates?: boolean
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          push_messages?: boolean
+          push_new_connection?: boolean
+          push_pre_session_digest?: boolean
+          push_self_reminders?: boolean
+          push_session_request?: boolean
+          push_system_updates?: boolean
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      notifications: {
+        Row: {
+          body: string | null
+          created_at: string
+          data: Json | null
+          dismissed_at: string | null
+          id: string
+          kind: string
+          read_at: string | null
+          route: string | null
+          title: string
+          user_id: string
+        }
+        Insert: {
+          body?: string | null
+          created_at?: string
+          data?: Json | null
+          dismissed_at?: string | null
+          id?: string
+          kind: string
+          read_at?: string | null
+          route?: string | null
+          title: string
+          user_id: string
+        }
+        Update: {
+          body?: string | null
+          created_at?: string
+          data?: Json | null
+          dismissed_at?: string | null
+          id?: string
+          kind?: string
+          read_at?: string | null
+          route?: string | null
+          title?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       org_invite_codes: {
         Row: {
           code: string
@@ -4550,6 +4625,17 @@ export type Database = {
       }
     }
     Functions: {
+      _create_notification: {
+        Args: {
+          _body: string
+          _data: Json
+          _kind: string
+          _route: string
+          _title: string
+          _user_id: string
+        }
+        Returns: undefined
+      }
       accept_invite_token: { Args: { p_token: string }; Returns: string }
       admin_view_user_checkins: {
         Args: { _reason: string; _user_id: string }

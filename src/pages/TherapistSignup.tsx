@@ -352,9 +352,11 @@ export default function TherapistSignup() {
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background isolate relative">
+      {/* Solid scrim so no previous-route content can bleed during route transition */}
+      <div aria-hidden className="fixed inset-0 bg-background -z-10" />
       {/* Header */}
-      <header className="border-b border-border bg-card/50 backdrop-blur-sm sticky top-0 z-50">
+      <header className="border-b border-border bg-background sticky top-0 z-50">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <button onClick={() => navigate('/')} className="flex items-center gap-2">
             <TheralinkLogo size="sm" />
