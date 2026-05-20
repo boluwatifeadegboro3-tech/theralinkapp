@@ -81,6 +81,8 @@ const Library = lazy(() => import("./pages/Library"));
 const Sit = lazy(() => import("./pages/Sit"));
 const FindSupport = lazy(() => import("./pages/FindSupport"));
 const AdminModeration = lazy(() => import("./pages/AdminModeration"));
+const ColdReset = lazy(() => import("./pages/tools/ColdReset"));
+const TIPP = lazy(() => import("./pages/tools/TIPP"));
 
 // Heavy AppShell — auth/subscription/toaster providers and adornments.
 // Loaded lazily so the landing page doesn't ship them in the initial bundle.
@@ -224,6 +226,8 @@ const router = createBrowserRouter(
         { path: "/sit", element: <Sit /> },
         { path: "/find-support", element: <FindSupport /> },
         { path: "/admin/moderation", element: <AdminModeration /> },
+        { path: "/tools/cold-reset", element: <ColdReset /> },
+        { path: "/tools/tipp", element: <TIPP /> },
         { path: "*", element: <NotFound /> },
       ],
     },
