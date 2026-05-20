@@ -12,6 +12,7 @@ import { calculateStreakWithShield } from '@/lib/streakShield';
 import { useTheraMoment } from '@/components/feedback/TheraMoment';
 
 import { DashboardHeader, WelcomeBackModal, FirstVisitWalkthrough } from '@/components/dashboard';
+import { AppScrollContainer } from '@/components/layout/AppScrollContainer';
 import { Week4ReflectionModal } from '@/components/dashboard/Week4ReflectionModal';
 import { UpdateExperiencesPrompt } from '@/components/profile/UpdateExperiencesPrompt';
 import { HeroGreeting } from '@/components/dashboard/HeroGreeting';
