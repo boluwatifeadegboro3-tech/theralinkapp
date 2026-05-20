@@ -11,6 +11,7 @@ import {
   TherapistDiscoveryPanel,
   type DiscoverableTherapist,
 } from '@/components/findSupport/TherapistDiscoveryPanel';
+import { UKDirectoriesSection } from '@/components/findSupport/UKDirectoriesSection';
 
 // Match Find Support palette so both surfaces feel like one product.
 const FOREST = '#3a5a4a';
