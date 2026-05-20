@@ -13,10 +13,7 @@ import { useAuth } from '@/lib/auth';
 
 const MODALITY_SUGGESTIONS = ['Integrative', 'CBT', 'Psychodynamic', 'Person-centred', 'Humanistic', 'EMDR', 'Schema'];
 const LANGUAGE_OPTIONS = ['English', 'Spanish', 'French', 'German', 'Italian', 'Portuguese', 'Polish', 'Arabic', 'Urdu', 'Hindi', 'Mandarin', 'Cantonese'];
-const FOCUS_AREA_OPTIONS = [
-  'Anxiety', 'Depression', 'Grief & loss', 'Trauma', 'Relationships', 'Burnout',
-  'Identity', 'Parenthood', 'Life transitions', 'Work & money', 'Self-esteem', 'LGBTQ+',
-];
+import { FOCUS_AREAS as FOCUS_AREA_OPTIONS } from '@/lib/therapistFocusAreas';
 const SESSION_FORMATS: { v: 'in_person' | 'online' | 'both'; l: string }[] = [
   { v: 'in_person', l: 'In person' },
   { v: 'online', l: 'Online' },

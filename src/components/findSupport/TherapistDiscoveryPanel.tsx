@@ -1,5 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ChevronDown, Search } from 'lucide-react';
+import { FOCUS_AREAS } from '@/lib/therapistFocusAreas';
+
+export { FOCUS_AREAS };
 
 export interface DiscoverableTherapist {
   id: string;
@@ -18,21 +21,7 @@ export interface DiscoverableTherapist {
   public_accepting_clients?: boolean | null;
 }
 
-// Plain-language focus areas (mirrors client-side taxonomy at a high level)
-export const FOCUS_AREAS = [
-  'Anxiety',
-  'Depression',
-  'Grief & loss',
-  'Trauma',
-  'Relationships',
-  'Burnout',
-  'Identity',
-  'Parenthood',
-  'Life transitions',
-  'Work & money',
-  'Self-esteem',
-  'LGBTQ+',
-];
+// FOCUS_AREAS is imported from the shared module above and re-exported.
 
 export const MODALITIES = [
   'CBT',
