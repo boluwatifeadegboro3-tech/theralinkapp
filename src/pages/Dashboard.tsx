@@ -20,8 +20,6 @@ import { NextSessionCard } from '@/components/dashboard/NextSessionCard';
 import { RecentCheckinsCard } from '@/components/dashboard/RecentCheckinsCard';
 import { BetweenSessionGrid } from '@/components/dashboard/BetweenSessionGrid';
 import { MomentsGrid } from '@/components/dashboard/MomentsGrid';
-import { SpiralMentionNudge } from '@/components/dashboard/SpiralMentionNudge';
-import { Link } from 'react-router-dom';
 // CaptureFab removed per design — surface capture from explicit entry points instead.
 import { RiskFlagWarning } from '@/components/dashboard/RiskFlagWarning';
 
