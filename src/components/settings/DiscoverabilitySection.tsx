@@ -102,8 +102,8 @@ export function DiscoverabilitySection() {
       public_photo_url: null,
       public_languages: [],
       public_focus_areas: [],
-      public_session_format: null,
-      public_accepting_clients: null,
+      public_session_format: 'both',
+      public_accepting_clients: false,
       discoverable_show_accreditation: false,
     } as any).eq('id', user.id);
     setSaving(false);
