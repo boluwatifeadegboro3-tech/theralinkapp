@@ -109,7 +109,7 @@ export default function Dashboard() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-background pb-28 md:pb-0">
+    <div className="min-h-screen flex flex-col bg-background md:pb-0" style={{ paddingBottom: 'calc(var(--bottom-nav-height) + 16px)' }}>
       <SubscriptionSuccessModal />
 
       <DashboardHeader

@@ -76,7 +76,7 @@ export function CaptureFab() {
         )}
         style={{
           bottom: 'calc(var(--bottom-nav-height) + 16px)',
-          transform: navVisible ? 'translateY(0)' : 'translateY(calc(var(--bottom-nav-height) * -1 + 16px))',
+          transform: navVisible ? 'translateY(0)' : 'translateY(var(--bottom-nav-height))',
           transition: 'transform 200ms ease-out',
         }}
       >
