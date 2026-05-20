@@ -221,6 +221,54 @@ export function DiscoverabilitySection() {
               <Switch checked={form.discoverable_show_accreditation} onCheckedChange={v => setForm(f => ({ ...f, discoverable_show_accreditation: v }))} />
             </div>
 
+            <div className="space-y-1.5">
+              <Label>What I help with</Label>
+              <div className="flex flex-wrap gap-1.5">
+                {FOCUS_AREA_OPTIONS.map(fa => {
+                  const on = form.public_focus_areas.includes(fa);
+                  return (
+                    <button
+                      key={fa}
+                      type="button"
+                      onClick={() => setForm(f => ({
+                        ...f,
+                        public_focus_areas: on
+                          ? f.public_focus_areas.filter(x => x !== fa)
+                          : [...f.public_focus_areas, fa],
+                      }))}
+                      className={`text-xs px-2.5 py-1 rounded-full border ${on ? 'bg-primary text-primary-foreground border-primary' : 'bg-background hover:bg-accent'}`}
+                    >{fa}</button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="space-y-1.5">
+              <Label>Session format</Label>
+              <div className="flex gap-1.5">
+                {SESSION_FORMATS.map(({ v, l }) => {
+                  const on = form.public_session_format === v;
+                  return (
+                    <button
+                      key={v}
+                      type="button"
+                      onClick={() => setForm(f => ({ ...f, public_session_format: v }))}
+                      className={`text-xs px-3 py-1 rounded-full border ${on ? 'bg-primary text-primary-foreground border-primary' : 'bg-background hover:bg-accent'}`}
+                    >{l}</button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between gap-3 p-3 rounded-lg border">
+              <Label className="text-sm">Currently accepting new clients</Label>
+              <Switch
+                checked={form.public_accepting_clients}
+                onCheckedChange={v => setForm(f => ({ ...f, public_accepting_clients: v }))}
+              />
+            </div>
+
+
             <Button onClick={saveAndGoLive} disabled={saving} className="w-full">
               {saving ? 'Saving…' : live ? 'Save changes' : 'Save and go live'}
             </Button>
