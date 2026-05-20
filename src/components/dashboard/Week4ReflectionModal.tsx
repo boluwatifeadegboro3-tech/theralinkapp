@@ -38,10 +38,10 @@ export function Week4ReflectionModal() {
     setSubmitting(true);
     setAnswer(choice);
     try {
-      await supabase.from('week4_reflections').insert({ user_id: user.id, answer: choice });
-      await supabase
+      await (supabase as any).from('week4_reflections').insert({ user_id: user.id, answer: choice });
+      await (supabase as any)
         .from('profiles')
-        .update({ week4_reflection_answered_at: new Date().toISOString() } as any)
+        .update({ week4_reflection_answered_at: new Date().toISOString() })
         .eq('user_id', user.id);
     } catch {
       // Non-blocking — UX continues regardless.
