@@ -4,6 +4,7 @@ import { Plus } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
+import { useBottomNavVisibility } from '@/hooks/useBottomNavVisibility';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { ToastAction } from '@/components/ui/toast';
@@ -21,6 +22,7 @@ export function CaptureFab() {
   const { user } = useAuth();
   const { toast } = useToast();
   const navigate = useNavigate();
+  const navVisible = useBottomNavVisibility();
   const [open, setOpen] = useState(false);
   const [text, setText] = useState('');
   const [saving, setSaving] = useState(false);
@@ -68,10 +70,15 @@ export function CaptureFab() {
         aria-label="Capture this moment"
         onClick={() => setOpen(true)}
         className={cn(
-          'fixed z-40 right-5 bottom-24 md:bottom-8 md:right-8',
+          'fixed z-40 right-5 md:right-8',
           'h-14 w-14 rounded-full bg-primary text-primary-foreground shadow-lg',
-          'flex items-center justify-center transition-transform hover:scale-105 active:scale-95'
+          'flex items-center justify-center hover:scale-105 active:scale-95'
         )}
+        style={{
+          bottom: 'calc(var(--bottom-nav-height) + 16px)',
+          transform: navVisible ? 'translateY(0)' : 'translateY(calc(var(--bottom-nav-height) * -1 + 16px))',
+          transition: 'transform 200ms ease-out',
+        }}
       >
         <Plus className="h-6 w-6" strokeWidth={2.25} />
       </button>

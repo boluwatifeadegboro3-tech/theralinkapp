@@ -4,6 +4,7 @@ import { Home, CheckCircle2, BarChart2, AlertTriangle, User, Stethoscope, Shield
 import { useTranslation } from 'react-i18next';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { useAuth } from '@/lib/auth';
+import { setBottomNavVisible } from '@/hooks/useBottomNavVisibility';
 import type { LucideIcon } from 'lucide-react';
 
 interface NavItem {
@@ -21,39 +22,74 @@ const baseNavItems: NavItem[] = [
   { to: '/profile', icon: User, labelKey: 'nav.profile' },
 ];
 
+const THRESHOLD = 10;
+
 export const MobileBottomNav = forwardRef<HTMLElement>(function MobileBottomNav(_, ref) {
   const isMobile = useIsMobile();
   const { userRole, profile, loading } = useAuth();
   const { t } = useTranslation('common');
   const [isVisible, setIsVisible] = useState(true);
   const lastScrollY = useRef(0);
+  const idleTimer = useRef<number | null>(null);
+
+  const show = () => setIsVisible(true);
+
+  useEffect(() => {
+    setBottomNavVisible(isVisible);
+  }, [isVisible]);
 
   useEffect(() => {
     lastScrollY.current = Math.max(0, window.scrollY);
     let ticking = false;
-    const THRESHOLD = 2;
+
     const update = () => {
       const currentY = Math.max(0, window.scrollY);
-      const nearTop = currentY <= 10;
+      const maxY = Math.max(
+        0,
+        document.documentElement.scrollHeight - window.innerHeight
+      );
+      const nearTop = currentY <= THRESHOLD;
+      const nearBottom = maxY > 0 && currentY >= maxY - THRESHOLD;
       const delta = currentY - lastScrollY.current;
-      if (nearTop) {
+
+      if (nearTop || nearBottom) {
         setIsVisible(true);
       } else if (delta > THRESHOLD) {
         setIsVisible(false);
       } else if (delta < -THRESHOLD) {
         setIsVisible(true);
       }
+
       lastScrollY.current = currentY;
       ticking = false;
+
+      // Safety: never let the nav stay hidden if the user has stopped scrolling.
+      if (idleTimer.current) window.clearTimeout(idleTimer.current);
+      idleTimer.current = window.setTimeout(show, 800);
     };
+
     const handleScroll = () => {
       if (!ticking) {
         window.requestAnimationFrame(update);
         ticking = true;
       }
     };
+
+    const handleReset = () => {
+      lastScrollY.current = Math.max(0, window.scrollY);
+      show();
+    };
+
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('resize', handleReset);
+    document.addEventListener('visibilitychange', handleReset);
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleReset);
+      document.removeEventListener('visibilitychange', handleReset);
+      if (idleTimer.current) window.clearTimeout(idleTimer.current);
+    };
   }, []);
 
   if (!isMobile || loading) return null;
@@ -82,8 +118,13 @@ export const MobileBottomNav = forwardRef<HTMLElement>(function MobileBottomNav(
   return (
     <nav
       ref={ref}
-      className={`fixed bottom-0 left-0 right-0 z-50 bg-background/85 backdrop-blur-xl border-t border-card-border transition-transform duration-300 ease-out ${isVisible ? 'translate-y-0' : 'translate-y-full'}`}
-      style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
+      className={`fixed bottom-0 left-0 right-0 z-50 bg-background/85 backdrop-blur-xl border-t border-card-border ${isVisible ? 'translate-y-0' : 'translate-y-full'}`}
+      style={{
+        paddingBottom: 'env(safe-area-inset-bottom)',
+        transform: isVisible ? 'translateY(0)' : 'translateY(100%)',
+        transition: 'transform 200ms ease-out',
+        willChange: 'transform',
+      }}
       aria-label={t('aria.mainNavigation')}
       role="navigation"
     >
