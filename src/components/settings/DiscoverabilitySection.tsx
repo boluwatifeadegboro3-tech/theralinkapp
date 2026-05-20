@@ -40,6 +40,9 @@ export function DiscoverabilitySection() {
     accreditation_body: '',
     accreditation_number: '',
     discoverable_show_accreditation: false,
+    public_focus_areas: [] as string[],
+    public_session_format: 'both' as 'in_person' | 'online' | 'both',
+    public_accepting_clients: true,
   });
 
   useEffect(() => {
