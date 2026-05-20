@@ -5,6 +5,8 @@ import { useTranslation } from 'react-i18next';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { useAuth } from '@/lib/auth';
 import { setBottomNavVisible } from '@/hooks/useBottomNavVisibility';
+import { useAppScroll } from '@/hooks/useAppScroll';
+import { useStandalone } from '@/hooks/useStandalone';
 import type { LucideIcon } from 'lucide-react';
 
 interface NavItem {
@@ -23,71 +25,41 @@ const baseNavItems: NavItem[] = [
 ];
 
 const THRESHOLD = 10;
+const IDLE_MS = 800;
 
 export const MobileBottomNav = forwardRef<HTMLElement>(function MobileBottomNav(_, ref) {
   const isMobile = useIsMobile();
   const { userRole, profile, loading } = useAuth();
   const { t } = useTranslation('common');
+  useStandalone(); // keeps html[data-standalone] in sync
   const [isVisible, setIsVisible] = useState(true);
-  const lastScrollY = useRef(0);
+  const lastScrollTop = useRef(0);
   const idleTimer = useRef<number | null>(null);
-
-  const show = () => setIsVisible(true);
 
   useEffect(() => {
     setBottomNavVisible(isVisible);
   }, [isVisible]);
 
+  useAppScroll(({ scrollTop, maxScroll }) => {
+    const nearTop = scrollTop <= THRESHOLD;
+    const nearBottom = maxScroll > 0 && scrollTop >= maxScroll - THRESHOLD;
+    const delta = scrollTop - lastScrollTop.current;
+
+    if (nearTop || nearBottom) {
+      setIsVisible(true);
+    } else if (delta > THRESHOLD) {
+      setIsVisible(false);
+    } else if (delta < -THRESHOLD) {
+      setIsVisible(true);
+    }
+    lastScrollTop.current = scrollTop;
+
+    if (idleTimer.current) window.clearTimeout(idleTimer.current);
+    idleTimer.current = window.setTimeout(() => setIsVisible(true), IDLE_MS);
+  });
+
   useEffect(() => {
-    lastScrollY.current = Math.max(0, window.scrollY);
-    let ticking = false;
-
-    const update = () => {
-      const currentY = Math.max(0, window.scrollY);
-      const maxY = Math.max(
-        0,
-        document.documentElement.scrollHeight - window.innerHeight
-      );
-      const nearTop = currentY <= THRESHOLD;
-      const nearBottom = maxY > 0 && currentY >= maxY - THRESHOLD;
-      const delta = currentY - lastScrollY.current;
-
-      if (nearTop || nearBottom) {
-        setIsVisible(true);
-      } else if (delta > THRESHOLD) {
-        setIsVisible(false);
-      } else if (delta < -THRESHOLD) {
-        setIsVisible(true);
-      }
-
-      lastScrollY.current = currentY;
-      ticking = false;
-
-      // Safety: never let the nav stay hidden if the user has stopped scrolling.
-      if (idleTimer.current) window.clearTimeout(idleTimer.current);
-      idleTimer.current = window.setTimeout(show, 800);
-    };
-
-    const handleScroll = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(update);
-        ticking = true;
-      }
-    };
-
-    const handleReset = () => {
-      lastScrollY.current = Math.max(0, window.scrollY);
-      show();
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('resize', handleReset);
-    document.addEventListener('visibilitychange', handleReset);
-
     return () => {
-      window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('resize', handleReset);
-      document.removeEventListener('visibilitychange', handleReset);
       if (idleTimer.current) window.clearTimeout(idleTimer.current);
     };
   }, []);
@@ -95,18 +67,10 @@ export const MobileBottomNav = forwardRef<HTMLElement>(function MobileBottomNav(
   if (!isMobile || loading) return null;
 
   const getPortalItem = (): NavItem | null => {
-    if (userRole === 'admin') {
-      return { to: '/admin', icon: Shield, labelKey: 'nav.admin' };
-    }
-    if (profile?.organization_id) {
-      return { to: '/enterprise', icon: Building2, labelKey: 'nav.org' };
-    }
-    if (userRole === 'therapist') {
-      return { to: '/therapist', icon: Stethoscope, labelKey: 'nav.clients' };
-    }
-    if (userRole === 'moderator') {
-      return { to: '/moderator', icon: Shield, labelKey: 'nav.moderate' };
-    }
+    if (userRole === 'admin') return { to: '/admin', icon: Shield, labelKey: 'nav.admin' };
+    if (profile?.organization_id) return { to: '/enterprise', icon: Building2, labelKey: 'nav.org' };
+    if (userRole === 'therapist') return { to: '/therapist', icon: Stethoscope, labelKey: 'nav.clients' };
+    if (userRole === 'moderator') return { to: '/moderator', icon: Shield, labelKey: 'nav.moderate' };
     return null;
   };
 
@@ -118,7 +82,7 @@ export const MobileBottomNav = forwardRef<HTMLElement>(function MobileBottomNav(
   return (
     <nav
       ref={ref}
-      className={`fixed bottom-0 left-0 right-0 z-50 bg-background/85 backdrop-blur-xl border-t border-card-border ${isVisible ? 'translate-y-0' : 'translate-y-full'}`}
+      className="fixed bottom-0 left-0 right-0 z-50 bg-background/85 backdrop-blur-xl border-t border-card-border"
       style={{
         paddingBottom: 'env(safe-area-inset-bottom)',
         transform: isVisible ? 'translateY(0)' : 'translateY(100%)',
@@ -138,9 +102,7 @@ export const MobileBottomNav = forwardRef<HTMLElement>(function MobileBottomNav(
             role="menuitem"
             className={({ isActive }) =>
               `relative flex flex-col items-center gap-0.5 min-w-[64px] min-h-[48px] px-3 py-1.5 transition-all active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:ring-offset-2 rounded-lg ${
-                isActive
-                  ? 'text-primary'
-                  : 'text-muted-foreground hover:text-foreground'
+                isActive ? 'text-primary' : 'text-muted-foreground hover:text-foreground'
               }`
             }
           >
