@@ -53,6 +53,10 @@
 
     --radius: 1.25rem;
 
+    /* Mobile bottom-nav height (incl. iOS safe-area). Other floating UI
+       (FABs, content padding) reads this so nothing sits behind the bar. */
+    --bottom-nav-height: calc(56px + env(safe-area-inset-bottom));
+
     /* Soft warm shadows */
     --shadow-2xs: 0 1px 2px 0px rgba(26,23,20,0.03);
     --shadow-xs: 0 1px 3px 0px rgba(26,23,20,0.04);

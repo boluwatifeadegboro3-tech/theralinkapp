@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Menu, Settings, LogOut, UserPlus, Shield, Stethoscope, User as UserIcon } from 'lucide-react';
-import { MessageNotificationBell, NotificationBell } from '@/components/notifications';
+import { NotificationBell } from '@/components/notifications';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -44,7 +44,6 @@ export function DashboardHeader({
 
         <div className="flex items-center gap-2" role="group" aria-label={t('aria.userActions')}>
           <NotificationBell />
-          <MessageNotificationBell />
 
           {userRole === 'therapist' && (
             <Link

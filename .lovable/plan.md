@@ -1,92 +1,91 @@
-# Plan — Notification centre + cleanup pass
+# Plan
 
-Five things in one ship: the new notification centre (clients + therapists), three small fixes you flagged, and a clear answer on how you approve discoverability listings as an admin.
+## 1. Discoverability — no more "Submit for review"
 
-## 1. Notification centre
+`src/components/settings/DiscoverabilitySection.tsx`:
+- Remove the "Submit for review" / "Pending review" / "Changes requested" / rejection-reason flow entirely.
+- Toggle "List me on Find a therapist" goes live the moment all required fields are present. Required fields are inline-validated (name, modality, region, bio ≤280, photo, accreditation body, accreditation number).
+- Replace the bottom CTA with **Save and go live** that writes `discoverable=true` and `discoverable_status='approved'` so the existing marketplace filters keep working, with `discoverable_submitted_at=now()` and `discoverable_rejection_reason=null`.
+- Drop the `notify-admin-new-listing` invocation and the StatusBadge.
+- Toggling off still flips `discoverable=false` instantly (unchanged).
+- The new red-banner approval notification (`discoverability_decision`) is no longer needed for this user flow, but we leave the trigger in place harmlessly since no row will ever flip to `pending`/`rejected` from this UI.
 
-### Data
+No DB migration required — we just stop using the pending/rejected states.
 
-New table `notifications` (RLS, owned by `user_id`):
+## 2. Header bell cleanup
 
-- `user_id`, `kind` (enum text), `title`, `body`, `route` (deep link path), `data` (jsonb for ids), `read_at` (nullable), `dismissed_at` (nullable), `created_at`.
-- Index on `(user_id, created_at desc)` and `(user_id, read_at)`.
-- RLS: owner can `SELECT`/`UPDATE`/`DELETE` their own rows; inserts come from edge functions (service role) or specific trigger functions.
+`src/components/dashboard/DashboardHeader.tsx`:
+- Remove `<MessageNotificationBell />` and its import. Only `<NotificationBell />` (soft sage dot, no red count) remains. Messages still surface inside `/notifications` and `/messages`.
 
-New table `notification_preferences` (one row per user):
+## 3. Bottom navigation — reliable auto-hide
 
-- `user_id` (pk), one boolean per push category. Clients default all to **false**. Therapists default `push_session_request=true`, `push_new_connection=true`, rest false.
-- RLS: owner only.
+`src/components/MobileBottomNav.tsx`:
+- Keep `position: fixed; bottom: 0; left: 0; right: 0` but anchor against the dynamic viewport: add `bottom: 0` with a wrapper height using `100dvh` semantics — concretely, set inline style `paddingBottom: 'max(env(safe-area-inset-bottom), 0px)'` (already present) and add `bottom: 0` (already). Add CSS custom prop `--bottom-nav-height: calc(56px + env(safe-area-inset-bottom))` on `:root` via `src/index.css` so other components can offset by it.
+- Replace the current scroll logic with this rule set:
+  - Compute `currentY = window.scrollY` and `maxY = document.documentElement.scrollHeight - window.innerHeight`.
+  - Always show if `currentY <= 10` (top) OR `currentY >= maxY - 10` (bottom).
+  - Otherwise: if `delta > 10` hide, if `delta < -10` show. Ignore deltas inside the threshold so micro-scrolls don't toggle.
+  - Reset `lastScrollY` on `resize` and on `visibilitychange` so iOS toolbar collapse never leaves it stuck.
+  - Use `transform: translateY(100%)` (hidden) / `translateY(0)` (shown) with `transition: transform 200ms ease-out`.
+- Add a safety re-show on `scrollend` / 800ms inactivity so it can never get stuck off-screen.
 
-### Triggers (server-side, so no client can fake)
+`src/index.css`:
+- Add the `--bottom-nav-height` token described above.
 
-All as `SECURITY DEFINER` Postgres functions firing on relevant tables, never on absence:
+Dashboard / page bodies:
+- `Dashboard.tsx` currently uses `pb-28 md:pb-0`. Change to `pb-[var(--bottom-nav-height)] md:pb-0` and add an extra `+ 16px` of breathing room via a wrapper class, so last cards aren't hidden behind the bar.
 
-- Therapist side: row inserted in `session_requests` → notify therapist; row inserted in `therapist_clients` (status accepted) → notify therapist; row inserted in `shared_entries` (or equivalent share table) → notify therapist; pre-session digest cron writes a notification 24h before each scheduled session; `therapist_applications.status` change to approved/rejected → notify therapist. Product/system updates inserted manually from an admin tool.
-- Client side: `therapist_clients` accepted → notify client; new row in `messages` from a therapist → notify client; `session_requests.status` change to accepted → notify client; explicit user-set reminders (`user_reminders` rows the client created themselves) fire via existing reminder cron and write a notification.
-- Hard rule baked in: **no trigger ever fires from absence, inactivity, streak loss, or low check-in count**. The only allowed sources are real inbound events.
+Floating "+" button (`CaptureFab.tsx`):
+- Pin it to `bottom: calc(var(--bottom-nav-height) + 16px)` instead of a fixed offset.
+- Subscribe to the same visibility state via a tiny shared store (`src/hooks/useBottomNavVisibility.ts`) so the FAB slides with `translateY(var(--bottom-nav-height))` when the nav hides, never overlapping content or covering the bar. (CaptureFab is currently not mounted on Dashboard, but we wire it once for any page that does mount it.)
 
-### Frontend
+Works in mobile Safari, Chrome, and standalone PWA because we rely only on `window.scroll`, `env(safe-area-inset-bottom)`, and CSS transforms.
 
-- `useNotifications()` hook: `useQuery` of recent 50, plus realtime channel subscription for new inserts.
-- `NotificationBell` component placed in `DashboardHeader` (client) and the therapist console header. Shows a 6px sage dot (`bg-primary/70`) when any `read_at is null`. No red. No count badge. Tapping navigates to `/notifications` with a 400ms soft transition (already in `SoftTransition`).
-- `/notifications` page: Cormorant Garamond heading; "Mark all as read" text link top-right; grouped by **Today / This week / Earlier** (computed client-side from `created_at`); each card shows kind-icon + title + body + relative time (`date-fns formatDistanceToNow`). Unread = `bg-primary/[0.04]`, read = `bg-card`. Each card is a single tap that updates `read_at` and navigates to `route`. Right-edge × dismisses (sets `dismissed_at`); swipe-left also dismisses via `framer-motion drag`. Empty state: italic Cormorant "You're all caught up."
-- Settings → Notifications section: per-category push toggles, off by default for clients, with copy that explains push is opt-in. Therapists see the same panel but with two categories pre-on.
+## 4. Six Moments — bespoke environments (additive, nothing removed)
 
-### Routing per kind (deep links)
+The PDF defines six distinct, single-purpose screens. The current `MomentsGrid` routes all six into the shared `/emergency-calm` flow or `/tools/tipp`. Rewire each tile to its own dedicated screen and build the screens to spec. The existing `/emergency-calm` and `/tools/tipp` routes are preserved as deeper tools — nothing is deleted.
 
-Therapist: `session_request` → `/therapist?tab=requests&request={id}`; `client_connected` → `/therapist/client/{clientId}`; `shared_entry` → `/therapist/client/{clientId}?entry={entryId}`; `pre_session_digest` → `/therapist/client/{clientId}?tab=digest`; `discoverability_decision` → `/therapist?tab=settings#discoverability`; `system_update` → in-app info modal or `route` URL.
+### Routing changes (`MomentsGrid.tsx`)
+| Moment | New route |
+|---|---|
+| I'm spiralling | `/moments/spiralling` |
+| I'm overwhelmed | `/moments/overwhelmed` |
+| I need to ground myself | `/moments/ground` |
+| I feel far away | `/moments/far-away` |
+| I'm angry | `/moments/anger` |
+| I'm grieving | `/moments/grief` |
 
-Client: `connection_accepted` → `/my-therapist`; `therapist_message` → `/messages?thread={id}`; `session_request_accepted` → `/my-therapist`; `self_reminder` → `/check-in`; `system_update` → info screen.
+`from=moment_<id>` query is preserved.
 
-### Crisis stays out
+### Per-screen designs (built into the existing files under `src/pages/moments/`)
 
-Crisis keywords / risk flags continue to route directly to `/get-help` and never insert a row into `notifications`. Documented in the trigger comments.
+Shared chrome: top-left `×` close → `/dashboard`, eyebrow "MOMENT", soft "In crisis — get help now" link at bottom that routes to `/get-help`. Log a row to `user_tool_entries` (`tool_type='moment_<id>'`) on completion.
 
-## 2. Revert the "Right now" section
+1. **Spiralling.tsx** — Deep-forest palette. Auto-starts a 4-7-8 breath circle that expands and contracts in sync with the text ("breathe in 4 / hold 7 / out 8"), 4 rounds, round counter underneath. Two soft exits: "Try grounding instead" → `/moments/ground`, "Talk to Thera" → `/companions`.
+2. **Overwhelmed.tsx** — Soft cream palette. "Put some things down here" — one-line entry rows, add another, no expectation to explain. Two outcomes: "Pick one to look at →" opens a single-item reflection writer; "Or just leave it here and be done" closes with a gentle confirmation.
+3. **Ground.tsx** — Warm earth palette (gold/cream). Stepped 5-4-3-2-1, one step active at a time with hint text ("name them out loud if you can"), completed steps fade. Quick swap to "Cold water" → `/tools/cold-reset`. "Talk to Thera" secondary.
+4. **FarAway.tsx** — Dusk purple palette. Three anchors only — "Name where you are", "Find a strong sensation", "One sentence that's true right now". Open text inputs, no required answers, autosaves locally. Footer: "Slow body scan" → `/emergency-calm?start=body-scan`, "Talk to Thera".
+5. **Anger.tsx** — Rust palette with subtle noise texture. Validation first ("Anger is information. Let's move it."). Three actions: primary somatic "Move it through your body — 90 seconds" (full-screen 90s timer with prompts: fists, breath, motion), secondary "Write what you can't say" (private free-write, never shared), tertiary "What's underneath?" (offered after the timer completes, never before). Footer: "Talk to Thera" / "I just need space" → `/dashboard`.
+6. **Grief.tsx** — Soft sage-cream palette. A small flickering candle SVG in the corner (CSS keyframe). Copy: "Grief comes in waves, not stages." Three soft options: "Be with a memory" (open prompt), "Write something to them" (unsent letter, private), "Breathe through this wave" (90s slow witnessed breath). User can also just sit — the candle is enough.
 
-Remove the two things I added on top of the Dashboard in the last ship:
+### Routing
+`src/App.tsx`:
+- Add lazy routes for `/moments/spiralling`, `/moments/overwhelmed`, `/moments/ground`, `/moments/far-away`, `/moments/anger`, `/moments/grief` pointing to the upgraded files above.
+- Old `/emergency-calm`, `/tools/tipp`, `/tools/cold-reset`, `/companions`, `/get-help` routes untouched.
 
-- The "I just need somewhere to be" link card above `MomentsGrid`.
-- The `SpiralMentionNudge` above `NextSessionCard`.
-
-Leave `MomentsGrid` itself, `BetweenSessionGrid`, and the rest exactly as they were. The cold-reset tile in BetweenSessionGrid and the `/tools/tipp` deep link for "I'm angry" also revert if you want full revert — I'll keep `/tools/cold-reset` and `/tools/tipp` as routes (no harm) but restore the original "I'm angry" → `/emergency-calm?start=breathing` Moment routing. Confirm if you want those reverted too or kept.
-
-## 3. Bottom nav — come back on any upward scroll
-
-In `MobileBottomNav.tsx`, drop the `nearBottom` requirement. Logic becomes: visible when within 10px of the top OR when the latest scroll delta is upward (any amount ≥1px). Hide on downward delta ≥2px. No need to reach the page bottom. iOS safe-area padding stays.
-
-## 4. Therapist signup — kill the flash and the header bleed (attachments 1 & 2)
-
-Attachment 2 shows the dashboard/landing page bleeding through for a frame before `TherapistSignup` mounts (the "Update now / Not now" Theralink-now-understands banner and the cream confetti background). Attachment 1 shows the "Join as a Therapist" heading ghosted behind the sticky THERALINK header on step 2.
-
-Fixes:
-
-- `TherapistSignup.tsx`: render a solid `bg-background` full-screen wrapper from the first paint so the previous page never shows through during the lazy-load. Pair with a tiny `Suspense` fallback that matches the form's background so there is no flash.
-- Add `position: relative; z-index: 50; background: var(--background)` to the THERALINK header inside the signup wizard so the "Join as a Therapist" page title cannot ghost through it. Add `pt-{header-height}` to the content wrapper so the title doesn't collide.
-- Make sure the signup route does not mount the `MobileBottomNav` or dashboard chrome — confirmed by route, but I'll double check.
-
-## 5. How you approve discoverability listings as an admin
-
-Today, therapist applications live in `therapist_applications`. Approval and discoverability are reviewed in **Admin → Therapist Applications** (`/admin`, "Therapist applications" tab). Each pending row has Approve / Reject buttons. Approving sets `status='approved'`, flips the therapist to discoverable in the marketplace (if their bio is filled), and now also writes a `discoverability_decision` notification to that therapist so they see it in their notification centre. Rejecting writes the same notification with the rejection reason in the body. No separate "discoverability review" screen — it is the same review that gates marketplace visibility.
-
-If you want discoverability to become a **second, separate** review (i.e. accept the therapist into the platform first, then a second admin step to make them publicly listed), say so and I'll add a `discoverability_status` column to `therapist_applications` and a second tab in the admin panel.
-
-## QA / how to test
-
-1. **Trigger a therapist notification**: from a separate client account, send a session request via Find Support. Therapist account's bell shows a sage dot within seconds (realtime). Open `/notifications` → newest "New session request" card tappable → lands on the request detail.
-2. **Trigger a client notification**: from the therapist account, accept that request. Client's bell shows a dot → `/notifications` → "Your therapist accepted your request" → lands on `/my-therapist`.
-3. **Mark all as read**: tap the link top-right → all cards lose sage tint, bell dot disappears.
-4. **Swipe-dismiss / ×**: works on individual cards; row gets `dismissed_at` and disappears.
-5. **Empty state**: dismiss everything → "You're all caught up." in italic Cormorant.
-6. **Push opt-in (client)**: Settings → Notifications. All toggles default off. Toggling on requests browser push permission only at that moment.
-7. **No absence notifications**: skip check-ins for 3 days; query `notifications` for your user — zero rows added by inactivity. There is no cron path that can insert one.
-8. **Crisis isolation**: type a crisis keyword in journal/chat → red banner to `/get-help` fires as today, but `notifications` table receives nothing.
-9. **Admin approval**: log in as admin → `/admin` → Therapist applications tab → Approve a pending therapist → that therapist receives a `discoverability_decision` notification.
+### Adaptive ordering
+Keep the existing `focusAffinity` sort in `MomentsGrid` — smarter, not different.
 
 ## Files
 
-New: `supabase/migrations/<timestamp>_notifications.sql`; `src/hooks/useNotifications.ts`; `src/components/notifications/NotificationBell.tsx`; `src/components/notifications/NotificationCard.tsx`; `src/pages/Notifications.tsx`; `src/components/settings/NotificationPreferences.tsx`.
+- Edited: `src/components/settings/DiscoverabilitySection.tsx`, `src/components/dashboard/DashboardHeader.tsx`, `src/components/MobileBottomNav.tsx`, `src/components/dashboard/CaptureFab.tsx`, `src/components/dashboard/MomentsGrid.tsx`, `src/pages/Dashboard.tsx`, `src/pages/moments/Spiralling.tsx`, `src/pages/moments/Overwhelmed.tsx`, `src/pages/moments/Ground.tsx`, `src/pages/moments/FarAway.tsx`, `src/pages/moments/Anger.tsx`, `src/pages/moments/Grief.tsx`, `src/App.tsx`, `src/index.css`.
+- New: `src/hooks/useBottomNavVisibility.ts`.
+- No DB migration.
 
-Edited: `src/App.tsx` (route + lazy import), `src/components/dashboard/DashboardHeader.tsx` and the therapist console header (bell), `src/pages/Settings.tsx` (preferences section), `src/pages/Dashboard.tsx` (revert sit card + nudge), `src/components/MobileBottomNav.tsx` (drop nearBottom), `src/pages/TherapistSignup.tsx` (background + header z-index), `src/components/admin/TherapistApplicationsTab.tsx` (insert decision notification on approve/reject).
+## QA
 
-No client-visible breaking changes outside the items above.
+- Toggle Discoverability with all fields → instantly live on `/therapists`, no review badge anywhere.
+- Header on `/dashboard` shows exactly one bell (sage dot, no red).
+- On a long page: scroll down → nav slides down in ~200ms; nudge up 12px → nav slides back; sit at top → always visible; reach bottom → always visible; nothing stays hidden after `scrollend`.
+- Tap each of the six moments → lands in its bespoke environment matching the PDF; close `×` returns to dashboard; "In crisis" link visible on all six.
+- iOS Safari standalone (PWA): nav clears home indicator; last card not hidden behind nav.
