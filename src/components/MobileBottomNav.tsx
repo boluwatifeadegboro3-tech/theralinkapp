@@ -24,8 +24,10 @@ const baseNavItems: NavItem[] = [
   { to: '/profile', icon: User, labelKey: 'nav.profile' },
 ];
 
-const THRESHOLD = 10;
+const THRESHOLD = 24;
 const IDLE_MS = 800;
+const DIRECTION_DEBOUNCE_MS = 80;
+const FADE_MS = 380;
 
 export const MobileBottomNav = forwardRef<HTMLElement>(function MobileBottomNav(_, ref) {
   const isMobile = useIsMobile();
@@ -33,12 +35,38 @@ export const MobileBottomNav = forwardRef<HTMLElement>(function MobileBottomNav(
   const { t } = useTranslation('common');
   useStandalone(); // keeps html[data-standalone] in sync
   const [isVisible, setIsVisible] = useState(true);
+  const [isMounted, setIsMounted] = useState(true); // controls visibility:hidden after fade
   const lastScrollTop = useRef(0);
   const idleTimer = useRef<number | null>(null);
+  const directionTimer = useRef<number | null>(null);
+  const hideTimer = useRef<number | null>(null);
+  const prefersReducedMotion = useRef(false);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    prefersReducedMotion.current = mq.matches;
+    const onChange = (e: MediaQueryListEvent) => { prefersReducedMotion.current = e.matches; };
+    mq.addEventListener?.('change', onChange);
+    return () => mq.removeEventListener?.('change', onChange);
+  }, []);
 
   useEffect(() => {
     setBottomNavVisible(isVisible);
+    if (hideTimer.current) window.clearTimeout(hideTimer.current);
+    if (isVisible) {
+      setIsMounted(true);
+    } else if (prefersReducedMotion.current) {
+      setIsMounted(false);
+    } else {
+      hideTimer.current = window.setTimeout(() => setIsMounted(false), FADE_MS);
+    }
   }, [isVisible]);
+
+  const scheduleSet = (next: boolean) => {
+    if (directionTimer.current) window.clearTimeout(directionTimer.current);
+    directionTimer.current = window.setTimeout(() => setIsVisible(next), DIRECTION_DEBOUNCE_MS);
+  };
 
   useAppScroll(({ scrollTop, maxScroll }) => {
     const nearTop = scrollTop <= THRESHOLD;
@@ -46,11 +74,11 @@ export const MobileBottomNav = forwardRef<HTMLElement>(function MobileBottomNav(
     const delta = scrollTop - lastScrollTop.current;
 
     if (nearTop || nearBottom) {
-      setIsVisible(true);
+      scheduleSet(true);
     } else if (delta > THRESHOLD) {
-      setIsVisible(false);
+      scheduleSet(false);
     } else if (delta < -THRESHOLD) {
-      setIsVisible(true);
+      scheduleSet(true);
     }
     lastScrollTop.current = scrollTop;
 
@@ -61,6 +89,8 @@ export const MobileBottomNav = forwardRef<HTMLElement>(function MobileBottomNav(
   useEffect(() => {
     return () => {
       if (idleTimer.current) window.clearTimeout(idleTimer.current);
+      if (directionTimer.current) window.clearTimeout(directionTimer.current);
+      if (hideTimer.current) window.clearTimeout(hideTimer.current);
     };
   }, []);
 
