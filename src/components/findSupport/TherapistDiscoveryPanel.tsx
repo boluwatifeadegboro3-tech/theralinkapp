@@ -1,5 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ChevronDown, Search } from 'lucide-react';
+import { FOCUS_AREAS } from '@/lib/therapistFocusAreas';
+
+export { FOCUS_AREAS };
 
 export interface DiscoverableTherapist {
   id: string;
