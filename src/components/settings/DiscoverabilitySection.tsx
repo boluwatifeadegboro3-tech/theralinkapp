@@ -84,6 +84,43 @@ export function DiscoverabilitySection() {
     setDiscoverable(true);
   };
 
+  const deletePublicProfile = async () => {
+    if (!user) return;
+    const ok = window.confirm(
+      'Delete your public profile?\n\nThis removes you from Find a Therapist and clears your public listing details (photo, bio, focus areas, etc.). Your account and private data are not affected. You can re-create your listing any time.'
+    );
+    if (!ok) return;
+    setSaving(true);
+    const { error } = await supabase.from('profiles').update({
+      discoverable: false,
+      discoverable_status: 'none',
+      discoverable_rejection_reason: null,
+      public_display_name: null,
+      public_modality: null,
+      public_region: null,
+      public_bio: null,
+      public_photo_url: null,
+      public_languages: null,
+      public_focus_areas: null,
+      public_session_format: null,
+      public_accepting_clients: null,
+      discoverable_show_accreditation: false,
+    } as any).eq('id', user.id);
+    setSaving(false);
+    if (error) { toast({ title: 'Error', description: error.message, variant: 'destructive' }); return; }
+    setDiscoverable(false);
+    setLive(false);
+    setForm({
+      public_display_name: '', public_modality: '', public_region: '', public_bio: '',
+      public_photo_url: '', public_languages: ['English'],
+      accreditation_body: form.accreditation_body, accreditation_number: form.accreditation_number,
+      discoverable_show_accreditation: false,
+      public_focus_areas: [], public_session_format: 'both', public_accepting_clients: true,
+    });
+    toast({ title: 'Public profile deleted', description: 'You are no longer listed on Find a Therapist.' });
+  };
+
+
   const handlePhoto = async (file: File) => {
     if (!user) return;
     const ext = file.name.split('.').pop() || 'jpg';
@@ -269,6 +306,23 @@ export function DiscoverabilitySection() {
             <Button onClick={saveAndGoLive} disabled={saving} className="w-full">
               {saving ? 'Saving…' : live ? 'Save changes' : 'Save and go live'}
             </Button>
+
+            {live && (
+              <div className="pt-3 border-t">
+                <Button
+                  type="button"
+                  variant="ghost"
+                  onClick={deletePublicProfile}
+                  disabled={saving}
+                  className="w-full text-destructive hover:text-destructive hover:bg-destructive/10"
+                >
+                  Delete my public profile
+                </Button>
+                <p className="text-[11px] text-muted-foreground mt-1 text-center">
+                  Removes you from Find a Therapist and clears your public listing details. Your account stays intact.
+                </p>
+              </div>
+            )}
           </div>
         )}
       </CardContent>

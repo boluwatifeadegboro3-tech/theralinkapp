@@ -133,6 +133,8 @@ export function TherapistDiscoveryPanel({
   const chipOn = { background: forestDeep, color: cream, borderColor: forestDeep };
   const chipOff = { background: cream, color: ink, borderColor: `${sage}88` };
 
+  const QUICK_PICKS = ['Anxiety', 'Depression', 'Trauma', 'Relationships', 'Grief', 'Stress & burnout'];
+
   return (
     <div>
       {/* Lead row: search + location */}
@@ -145,7 +147,7 @@ export function TherapistDiscoveryPanel({
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="What are you looking for?"
+            placeholder="Search by name, issue, therapy type, or language…"
             className="flex-1 bg-transparent outline-none text-[14px] placeholder:opacity-60"
             style={{ color: ink }}
             aria-label="Search therapists"
@@ -162,6 +164,33 @@ export function TherapistDiscoveryPanel({
           <option value="__online">Online / remote</option>
           {UK_REGIONS.map((r) => <option key={r} value={r}>{r}</option>)}
         </select>
+      </div>
+
+      {/* Quick picks */}
+      <div className="flex flex-wrap items-center gap-1.5 mb-3">
+        <span className="text-[12px] mr-1" style={{ color: inkSoft }}>Quick picks:</span>
+        {QUICK_PICKS.map((q) => {
+          const on = focusAreas.includes(q);
+          return (
+            <button
+              key={q}
+              type="button"
+              onClick={() => toggle(focusAreas, setFocusAreas, q)}
+              className="text-xs px-2.5 py-1 rounded-full border transition-colors"
+              style={on
+                ? { background: forestDeep, color: cream, borderColor: forestDeep }
+                : { background: cream, color: ink, borderColor: `${sage}88` }}
+            >{q}</button>
+          );
+        })}
+        <button
+          type="button"
+          onClick={() => setAcceptingOnly(v => !v)}
+          className="text-xs px-2.5 py-1 rounded-full border transition-colors"
+          style={acceptingOnly
+            ? { background: forestDeep, color: cream, borderColor: forestDeep }
+            : { background: cream, color: ink, borderColor: `${sage}88` }}
+        >Accepting clients</button>
       </div>
 
       {/* More filters expander */}
