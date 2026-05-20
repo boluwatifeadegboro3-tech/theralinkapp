@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -57,11 +57,24 @@ const SEQUENCES: Record<SequenceType, SequenceStep[]> = {
 export default function EmergencyCalm() {
   usePageMeta(PAGE_META.emergencyCalm);
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const [selectedSequence, setSelectedSequence] = useState<SequenceType | null>(null);
   const [currentStep, setCurrentStep] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
   const [completed, setCompleted] = useState(false);
   const [timeRemaining, setTimeRemaining] = useState(0);
+
+  // Auto-start sequence if ?start=... is passed (smart-routed from Moments)
+  useEffect(() => {
+    const start = searchParams.get('start');
+    if (start === 'breathing' || start === 'grounding' || start === 'body-scan') {
+      setSelectedSequence(start);
+      setCurrentStep(0);
+      setIsPlaying(true);
+      setCompleted(false);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const sequence = selectedSequence ? SEQUENCES[selectedSequence] : null;
   const step = sequence && currentStep < sequence.length ? sequence[currentStep] : null;

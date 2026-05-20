@@ -2070,6 +2070,7 @@ export type Database = {
           therapist_specialties: string[] | null
           therapist_verified: boolean | null
           timezone: string | null
+          week4_reflection_answered_at: string | null
         }
         Insert: {
           accreditation_body?: string | null
@@ -2143,6 +2144,7 @@ export type Database = {
           therapist_specialties?: string[] | null
           therapist_verified?: boolean | null
           timezone?: string | null
+          week4_reflection_answered_at?: string | null
         }
         Update: {
           accreditation_body?: string | null
@@ -2216,6 +2218,7 @@ export type Database = {
           therapist_specialties?: string[] | null
           therapist_verified?: boolean | null
           timezone?: string | null
+          week4_reflection_answered_at?: string | null
         }
         Relationships: [
           {
@@ -4158,6 +4161,27 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      week4_reflections: {
+        Row: {
+          answer: string
+          created_at: string
+          id: string
+          user_id: string
+        }
+        Insert: {
+          answer: string
+          created_at?: string
+          id?: string
+          user_id: string
+        }
+        Update: {
+          answer?: string
+          created_at?: string
+          id?: string
+          user_id?: string
+        }
+        Relationships: []
       }
       weekly_challenges: {
         Row: {
