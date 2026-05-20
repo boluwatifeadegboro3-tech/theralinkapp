@@ -9,6 +9,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { useToast } from '@/hooks/use-toast';
 import { usePageMeta } from '@/hooks/usePageMeta';
+import { useDraftAutosave } from '@/hooks/useDraftAutosave';
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 const GUIDED_STEPS = ['mode', 'intro', 'prompt1', 'prompt2', 'prompt3', 'freewrite', 'done'] as const;
@@ -67,6 +68,9 @@ export default function JournalNewEntry() {
   const [freeWrite, setFreeWrite] = useState('');
   const [plainText, setPlainText] = useState('');
   const [saving, setSaving] = useState(false);
+
+  const freeDraft = useDraftAutosave('journal_freewrite', freeWrite, setFreeWrite);
+  const plainDraft = useDraftAutosave('journal_plain', plainText, setPlainText);
 
   const prompts = getPrompts();
   const steps = mode === 'plain' ? PLAIN_STEPS : GUIDED_STEPS;
@@ -150,6 +154,8 @@ export default function JournalNewEntry() {
       });
 
       if (error) throw error;
+      freeDraft.clear();
+      plainDraft.clear();
       goTo(steps.indexOf('done' as any));
     } catch (err: any) {
       toast({ title: 'Could not save', description: err.message, variant: 'destructive' });
