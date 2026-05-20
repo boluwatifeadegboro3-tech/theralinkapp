@@ -186,6 +186,7 @@ export default function Dashboard() {
 
       {/* Modals & overlays — preserved exactly */}
       <WelcomeBackModal lastCheckInDaysAgo={lastCheckInDaysAgo} todayCheckedIn={todayCheckedIn} />
+      <Week4ReflectionModal />
       <FirstVisitWalkthrough />
       <AppTour />
       <GettingStartedChecklist />
