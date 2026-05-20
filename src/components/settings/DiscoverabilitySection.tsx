@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Globe, AlertCircle, CheckCircle2, Clock } from 'lucide-react';
+import { Globe, CheckCircle2 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
@@ -20,8 +20,7 @@ export function DiscoverabilitySection() {
   const [loaded, setLoaded] = useState(false);
   const [saving, setSaving] = useState(false);
   const [discoverable, setDiscoverable] = useState(false);
-  const [status, setStatus] = useState<string>('none');
-  const [rejectionReason, setRejectionReason] = useState<string | null>(null);
+  const [live, setLive] = useState(false);
   const [form, setForm] = useState({
     public_display_name: '',
     public_modality: '',
@@ -38,22 +37,22 @@ export function DiscoverabilitySection() {
     if (!user) return;
     (async () => {
       const { data } = await supabase.from('profiles')
-        .select('discoverable, discoverable_status, discoverable_rejection_reason, public_display_name, public_modality, public_region, public_bio, public_photo_url, public_languages, accreditation_body, accreditation_number, discoverable_show_accreditation, nickname')
+        .select('discoverable, discoverable_status, public_display_name, public_modality, public_region, public_bio, public_photo_url, public_languages, accreditation_body, accreditation_number, discoverable_show_accreditation, nickname')
         .eq('id', user.id).single();
       if (data) {
-        setDiscoverable(!!(data as any).discoverable);
-        setStatus((data as any).discoverable_status || 'none');
-        setRejectionReason((data as any).discoverable_rejection_reason || null);
+        const d = data as any;
+        setDiscoverable(!!d.discoverable);
+        setLive(!!d.discoverable && d.discoverable_status === 'approved');
         setForm({
-          public_display_name: (data as any).public_display_name || (data as any).nickname || '',
-          public_modality: (data as any).public_modality || '',
-          public_region: (data as any).public_region || '',
-          public_bio: (data as any).public_bio || '',
-          public_photo_url: (data as any).public_photo_url || '',
-          public_languages: ((data as any).public_languages?.length ? (data as any).public_languages : ['English']),
-          accreditation_body: (data as any).accreditation_body || '',
-          accreditation_number: (data as any).accreditation_number || '',
-          discoverable_show_accreditation: !!(data as any).discoverable_show_accreditation,
+          public_display_name: d.public_display_name || d.nickname || '',
+          public_modality: d.public_modality || '',
+          public_region: d.public_region || '',
+          public_bio: d.public_bio || '',
+          public_photo_url: d.public_photo_url || '',
+          public_languages: (d.public_languages?.length ? d.public_languages : ['English']),
+          accreditation_body: d.accreditation_body || '',
+          accreditation_number: d.accreditation_number || '',
+          discoverable_show_accreditation: !!d.discoverable_show_accreditation,
         });
       }
       setLoaded(true);
@@ -63,15 +62,14 @@ export function DiscoverabilitySection() {
   const toggleDiscoverable = async (next: boolean) => {
     if (!user) return;
     if (!next) {
-      // Turn OFF immediately removes from public
       const { error } = await supabase.from('profiles').update({ discoverable: false } as any).eq('id', user.id);
       if (error) { toast({ title: 'Error', variant: 'destructive' }); return; }
       setDiscoverable(false);
+      setLive(false);
       toast({ title: 'Removed from public page', description: 'You will not appear on Find a therapist.' });
       return;
     }
     setDiscoverable(true);
-    toast({ title: 'Fill in your listing below', description: 'Submit when you\'re ready — Sam will review it.' });
   };
 
   const handlePhoto = async (file: File) => {
@@ -88,17 +86,17 @@ export function DiscoverabilitySection() {
     setForm(f => ({ ...f, public_languages: f.public_languages.includes(lang) ? f.public_languages.filter(l => l !== lang) : [...f.public_languages, lang] }));
   };
 
-  const submitListing = async () => {
+  const saveAndGoLive = async () => {
     if (!user) return;
     if (!form.public_display_name.trim() || !form.public_modality.trim() || !form.public_region.trim() || !form.public_bio.trim() || !form.public_photo_url || !form.accreditation_body.trim() || !form.accreditation_number.trim()) {
-      toast({ title: 'All fields required', description: 'Please complete every field before submitting.', variant: 'destructive' });
+      toast({ title: 'All fields required', description: 'Please complete every field before going live.', variant: 'destructive' });
       return;
     }
     if (form.public_bio.length > 280) { toast({ title: 'Bio too long', description: 'Please keep your bio under 280 characters.', variant: 'destructive' }); return; }
     setSaving(true);
     const { error } = await supabase.from('profiles').update({
       discoverable: true,
-      discoverable_status: 'pending',
+      discoverable_status: 'approved',
       discoverable_submitted_at: new Date().toISOString(),
       discoverable_rejection_reason: null,
       public_display_name: form.public_display_name.trim(),
@@ -113,21 +111,11 @@ export function DiscoverabilitySection() {
     } as any).eq('id', user.id);
     setSaving(false);
     if (error) { toast({ title: 'Error', description: error.message, variant: 'destructive' }); return; }
-    setStatus('pending');
-    setRejectionReason(null);
-    await supabase.functions.invoke('notify-admin-new-listing');
-    toast({ title: 'Submitted for review', description: 'Sam will review your listing shortly. You\'ll get an email once it\'s approved.' });
+    setLive(true);
+    toast({ title: "You're live on Find a therapist", description: 'Clients can now discover and message you.' });
   };
 
   if (!loaded) return null;
-
-  const StatusBadge = () => {
-    if (!discoverable) return null;
-    if (status === 'approved') return <Badge className="bg-emerald-600 text-white"><CheckCircle2 className="h-3 w-3 mr-1" /> Approved & live</Badge>;
-    if (status === 'pending') return <Badge variant="outline"><Clock className="h-3 w-3 mr-1" /> Pending review</Badge>;
-    if (status === 'rejected') return <Badge variant="destructive"><AlertCircle className="h-3 w-3 mr-1" /> Changes requested</Badge>;
-    return null;
-  };
 
   return (
     <Card>
@@ -138,27 +126,25 @@ export function DiscoverabilitySection() {
         <div>
           <h3 className="text-sm font-medium">Be findable by new clients</h3>
           <p className="text-xs text-muted-foreground mt-1">
-            Theralink can list you on our public 'Find a therapist' page, where new clients can discover you and request sessions. You control whether to be listed.
+            Theralink can list you on our public 'Find a therapist' page. You control whether to be listed — changes go live instantly.
           </p>
         </div>
 
         <div className="flex items-center justify-between gap-4 p-3 rounded-lg border">
           <div className="flex-1">
             <Label className="text-sm font-medium">List me on Theralink's Find a therapist page</Label>
-            <div className="mt-1"><StatusBadge /></div>
+            {live && (
+              <div className="mt-1">
+                <Badge className="bg-emerald-600 text-white"><CheckCircle2 className="h-3 w-3 mr-1" /> Live</Badge>
+              </div>
+            )}
           </div>
           <Switch checked={discoverable} onCheckedChange={toggleDiscoverable} />
         </div>
 
-        {status === 'rejected' && rejectionReason && (
-          <div className="p-3 rounded-lg bg-amber-50 border border-amber-200 text-sm">
-            <strong>Sam asked for an update:</strong> {rejectionReason}
-          </div>
-        )}
-
         {discoverable && (
           <div className="space-y-4 pt-2 border-t">
-            <p className="text-xs text-muted-foreground">All fields are required. Any edit re-submits for review.</p>
+            <p className="text-xs text-muted-foreground">All fields are required to go live. Edits save and re-publish instantly.</p>
 
             <div className="space-y-1.5">
               <Label htmlFor="d-name">Public display name</Label>
@@ -217,8 +203,8 @@ export function DiscoverabilitySection() {
               <Switch checked={form.discoverable_show_accreditation} onCheckedChange={v => setForm(f => ({ ...f, discoverable_show_accreditation: v }))} />
             </div>
 
-            <Button onClick={submitListing} disabled={saving} className="w-full">
-              {saving ? 'Submitting…' : status === 'approved' ? 'Save changes (re-submit for review)' : 'Submit for review'}
+            <Button onClick={saveAndGoLive} disabled={saving} className="w-full">
+              {saving ? 'Saving…' : live ? 'Save changes' : 'Save and go live'}
             </Button>
           </div>
         )}
