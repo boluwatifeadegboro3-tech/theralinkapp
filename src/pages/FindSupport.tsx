@@ -12,15 +12,8 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import { useToast } from '@/hooks/use-toast';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
-interface DiscoverableTherapist {
-  id: string;
-  nickname: string | null;
-  public_bio: string | null;
-  public_region: string | null;
-  public_modality: string | null;
-  public_languages: string[] | null;
-  therapist_avatar_url: string | null;
-}
+import { TherapistDiscoveryPanel, type DiscoverableTherapist } from '@/components/findSupport/TherapistDiscoveryPanel';
+
 
 const DIRECTORIES = [
   {
