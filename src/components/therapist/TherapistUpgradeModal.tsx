@@ -134,7 +134,7 @@ export function TherapistUpgradeModal({
                 <CardContent className="pt-6 space-y-4">
                   <div>
                     <h3 className="font-semibold text-lg">Starter</h3>
-                    <p className="text-sm text-muted-foreground">For growing practices</p>
+                    <p className="text-sm text-muted-foreground">More room to grow</p>
                     <div className="mt-2">
                       <span className="text-2xl font-bold">
                         £{billingInterval === 'monthly' 
