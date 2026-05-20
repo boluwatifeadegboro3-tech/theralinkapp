@@ -31,13 +31,18 @@ export const MobileBottomNav = forwardRef<HTMLElement>(function MobileBottomNav(
   useEffect(() => {
     lastScrollY.current = Math.max(0, window.scrollY);
     let ticking = false;
+    const THRESHOLD = 2;
     const update = () => {
       const currentY = Math.max(0, window.scrollY);
-      if (currentY <= 10) {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const nearTop = currentY <= 10;
+      const nearBottom = docHeight > 0 && currentY >= docHeight - 10;
+      const delta = currentY - lastScrollY.current;
+      if (nearTop || nearBottom) {
         setIsVisible(true);
-      } else if (currentY > lastScrollY.current) {
+      } else if (delta > THRESHOLD) {
         setIsVisible(false);
-      } else if (currentY < lastScrollY.current) {
+      } else if (delta < -THRESHOLD) {
         setIsVisible(true);
       }
       lastScrollY.current = currentY;
