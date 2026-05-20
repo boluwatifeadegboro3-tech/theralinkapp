@@ -142,9 +142,6 @@ export default function Dashboard() {
           {/* 3. Next session card (renders nothing if no upcoming session) */}
           <NextSessionCard />
 
-          {/* Soft pattern nudge — once-per-week, dismissible */}
-          <SpiralMentionNudge />
-
           {/* 4. Recent check-ins */}
           <RecentCheckinsCard checkIns={checkIns} />
 
@@ -159,16 +156,6 @@ export default function Dashboard() {
               </div>
             );
           })()}
-
-          {/* Quiet "somewhere to be" entry — for when nothing else fits */}
-          <Link
-            to="/sit"
-            className="block rounded-2xl border border-card-border bg-card px-4 py-3 text-center hover:border-primary/40 transition-colors"
-          >
-            <p className="font-display italic text-base text-muted-foreground">
-              I just need somewhere to be
-            </p>
-          </Link>
 
           {/* 5. Right now — six on-demand moments. Zero friction. */}
           <MomentsGrid />
