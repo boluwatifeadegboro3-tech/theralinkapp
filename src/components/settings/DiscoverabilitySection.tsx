@@ -49,7 +49,7 @@ export function DiscoverabilitySection() {
     if (!user) return;
     (async () => {
       const { data } = await supabase.from('profiles')
-        .select('discoverable, discoverable_status, public_display_name, public_modality, public_region, public_bio, public_photo_url, public_languages, accreditation_body, accreditation_number, discoverable_show_accreditation, nickname')
+        .select('discoverable, discoverable_status, public_display_name, public_modality, public_region, public_bio, public_photo_url, public_languages, accreditation_body, accreditation_number, discoverable_show_accreditation, public_focus_areas, public_session_format, public_accepting_clients, nickname')
         .eq('id', user.id).single();
       if (data) {
         const d = data as any;
@@ -65,6 +65,9 @@ export function DiscoverabilitySection() {
           accreditation_body: d.accreditation_body || '',
           accreditation_number: d.accreditation_number || '',
           discoverable_show_accreditation: !!d.discoverable_show_accreditation,
+          public_focus_areas: d.public_focus_areas || [],
+          public_session_format: (d.public_session_format as any) || 'both',
+          public_accepting_clients: d.public_accepting_clients ?? true,
         });
       }
       setLoaded(true);
