@@ -1,91 +1,136 @@
-# Plan
+# Plan — app-driven bottom nav + real standalone PWA
 
-## 1. Discoverability — no more "Submit for review"
+## Why you can't see the latest updates in preview
 
-`src/components/settings/DiscoverabilitySection.tsx`:
-- Remove the "Submit for review" / "Pending review" / "Changes requested" / rejection-reason flow entirely.
-- Toggle "List me on Find a therapist" goes live the moment all required fields are present. Required fields are inline-validated (name, modality, region, bio ≤280, photo, accreditation body, accreditation number).
-- Replace the bottom CTA with **Save and go live** that writes `discoverable=true` and `discoverable_status='approved'` so the existing marketplace filters keep working, with `discoverable_submitted_at=now()` and `discoverable_rejection_reason=null`.
-- Drop the `notify-admin-new-listing` invocation and the StatusBadge.
-- Toggling off still flips `discoverable=false` instantly (unchanged).
-- The new red-banner approval notification (`discoverability_decision`) is no longer needed for this user flow, but we leave the trigger in place harmlessly since no row will ever flip to `pending`/`rejected` from this UI.
+`vite-plugin-pwa` is already enabled with `registerType: "autoUpdate"`, `skipWaiting`, and a `NetworkFirst` HTML cache. In the Lovable preview iframe the service worker registers, caches the shell, and then serves stale HTML on subsequent loads — which is exactly why your last set of changes don't show up. We'll add an iframe / preview-host guard so the SW only ever activates on the real published domain, and ship a one-time cleanup so devices that already registered it get unstuck.
 
-No DB migration required — we just stop using the pending/rejected states.
+---
 
-## 2. Header bell cleanup
+## 1. App-controlled scroll for the bottom nav
 
-`src/components/dashboard/DashboardHeader.tsx`:
-- Remove `<MessageNotificationBell />` and its import. Only `<NotificationBell />` (soft sage dot, no red count) remains. Messages still surface inside `/notifications` and `/messages`.
+Today `MobileBottomNav` listens to `window` scroll, which on iOS Safari piggybacks on the browser chrome collapsing. In standalone PWA mode there's no chrome to collapse, so the behavior diverges. Fix: scroll happens inside the app's own container, and the nav listens to that.
 
-## 3. Bottom navigation — reliable auto-hide
+### New scroll architecture
 
-`src/components/MobileBottomNav.tsx`:
-- Keep `position: fixed; bottom: 0; left: 0; right: 0` but anchor against the dynamic viewport: add `bottom: 0` with a wrapper height using `100dvh` semantics — concretely, set inline style `paddingBottom: 'max(env(safe-area-inset-bottom), 0px)'` (already present) and add `bottom: 0` (already). Add CSS custom prop `--bottom-nav-height: calc(56px + env(safe-area-inset-bottom))` on `:root` via `src/index.css` so other components can offset by it.
-- Replace the current scroll logic with this rule set:
-  - Compute `currentY = window.scrollY` and `maxY = document.documentElement.scrollHeight - window.innerHeight`.
-  - Always show if `currentY <= 10` (top) OR `currentY >= maxY - 10` (bottom).
-  - Otherwise: if `delta > 10` hide, if `delta < -10` show. Ignore deltas inside the threshold so micro-scrolls don't toggle.
-  - Reset `lastScrollY` on `resize` and on `visibilitychange` so iOS toolbar collapse never leaves it stuck.
-  - Use `transform: translateY(100%)` (hidden) / `translateY(0)` (shown) with `transition: transform 200ms ease-out`.
-- Add a safety re-show on `scrollend` / 800ms inactivity so it can never get stuck off-screen.
+- New component `src/components/layout/AppScrollContainer.tsx`:
+  - Renders a `<main ref>` styled `h-[100dvh] overflow-y-auto overscroll-contain` with `-webkit-overflow-scrolling: touch` and `scroll-behavior: smooth`.
+  - Bottom padding `pb-[var(--bottom-nav-height)]` so content never hides under the bar.
+  - Publishes its ref to a tiny global store (`useAppScrollRef.ts`) so other components (nav, FAB) can subscribe without prop-drilling.
+- New hook `src/hooks/useAppScroll.ts`: subscribes to `scroll`, `scrollend`, `resize`, `visibilitychange` on the container (falls back to `window` if no container is mounted, so non-authenticated routes still work).
 
-`src/index.css`:
-- Add the `--bottom-nav-height` token described above.
+### Rewritten `MobileBottomNav`
 
-Dashboard / page bodies:
-- `Dashboard.tsx` currently uses `pb-28 md:pb-0`. Change to `pb-[var(--bottom-nav-height)] md:pb-0` and add an extra `+ 16px` of breathing room via a wrapper class, so last cards aren't hidden behind the bar.
+- Reads scroll from `useAppScroll()` instead of `window`.
+- Logic (identical in browser tab and standalone):
+  - `nearTop = scrollTop <= 10` → show.
+  - `nearBottom = scrollTop >= scrollHeight - clientHeight - 10` → show.
+  - `delta > 10` (scroll down) → hide.
+  - `delta < -10` (scroll up) → show.
+  - 800ms idle safety re-show; reset baseline on `resize` and `visibilitychange`.
+- `position: fixed; left:0; right:0; bottom:0;` with `padding-bottom: env(safe-area-inset-bottom)` and a `transform: translateY(0|100%)` 200ms ease-out transition. No reliance on `100vh` (uses `100dvh` on the scroll container instead).
 
-Floating "+" button (`CaptureFab.tsx`):
-- Pin it to `bottom: calc(var(--bottom-nav-height) + 16px)` instead of a fixed offset.
-- Subscribe to the same visibility state via a tiny shared store (`src/hooks/useBottomNavVisibility.ts`) so the FAB slides with `translateY(var(--bottom-nav-height))` when the nav hides, never overlapping content or covering the bar. (CaptureFab is currently not mounted on Dashboard, but we wire it once for any page that does mount it.)
+### CaptureFab
 
-Works in mobile Safari, Chrome, and standalone PWA because we rely only on `window.scroll`, `env(safe-area-inset-bottom)`, and CSS transforms.
+- Already subscribes to `useBottomNavVisibility`; we keep that and just make sure it translates with `var(--bottom-nav-height)` as it does today.
 
-## 4. Six Moments — bespoke environments (additive, nothing removed)
+### Pages that opt in
 
-The PDF defines six distinct, single-purpose screens. The current `MomentsGrid` routes all six into the shared `/emergency-calm` flow or `/tools/tipp`. Rewire each tile to its own dedicated screen and build the screens to spec. The existing `/emergency-calm` and `/tools/tipp` routes are preserved as deeper tools — nothing is deleted.
+- `Dashboard.tsx` — wrap its body in `<AppScrollContainer>` and drop the manual `paddingBottom` style.
+- Other pages keep `window` scrolling for now; the hook falls back gracefully so the nav still works there. (Migrating every page is out of scope for this change.)
 
-### Routing changes (`MomentsGrid.tsx`)
-| Moment | New route |
-|---|---|
-| I'm spiralling | `/moments/spiralling` |
-| I'm overwhelmed | `/moments/overwhelmed` |
-| I need to ground myself | `/moments/ground` |
-| I feel far away | `/moments/far-away` |
-| I'm angry | `/moments/anger` |
-| I'm grieving | `/moments/grief` |
+---
 
-`from=moment_<id>` query is preserved.
+## 2. Make it actually run as a standalone app
 
-### Per-screen designs (built into the existing files under `src/pages/moments/`)
+### `vite.config.ts` manifest
 
-Shared chrome: top-left `×` close → `/dashboard`, eyebrow "MOMENT", soft "In crisis — get help now" link at bottom that routes to `/get-help`. Log a row to `user_tool_entries` (`tool_type='moment_<id>'`) on completion.
+```ts
+manifest: {
+  name: "Theralink",
+  short_name: "Theralink",
+  description: "A quieter place for the work between therapy sessions.",
+  theme_color: "#1e3a2f",          // deep forest, matches header
+  background_color: "#f7f4ef",     // cream, matches --background
+  display: "standalone",
+  display_override: ["standalone", "minimal-ui"],
+  orientation: "portrait",
+  scope: "/",
+  start_url: "/?source=pwa",
+  icons: [
+    { src: "/apple-touch-icon.png", sizes: "180x180", type: "image/png", purpose: "any" },
+    { src: "/icon-512.png",         sizes: "512x512", type: "image/png", purpose: "any maskable" }
+  ]
+}
+```
 
-1. **Spiralling.tsx** — Deep-forest palette. Auto-starts a 4-7-8 breath circle that expands and contracts in sync with the text ("breathe in 4 / hold 7 / out 8"), 4 rounds, round counter underneath. Two soft exits: "Try grounding instead" → `/moments/ground`, "Talk to Thera" → `/companions`.
-2. **Overwhelmed.tsx** — Soft cream palette. "Put some things down here" — one-line entry rows, add another, no expectation to explain. Two outcomes: "Pick one to look at →" opens a single-item reflection writer; "Or just leave it here and be done" closes with a gentle confirmation.
-3. **Ground.tsx** — Warm earth palette (gold/cream). Stepped 5-4-3-2-1, one step active at a time with hint text ("name them out loud if you can"), completed steps fade. Quick swap to "Cold water" → `/tools/cold-reset`. "Talk to Thera" secondary.
-4. **FarAway.tsx** — Dusk purple palette. Three anchors only — "Name where you are", "Find a strong sensation", "One sentence that's true right now". Open text inputs, no required answers, autosaves locally. Footer: "Slow body scan" → `/emergency-calm?start=body-scan`, "Talk to Thera".
-5. **Anger.tsx** — Rust palette with subtle noise texture. Validation first ("Anger is information. Let's move it."). Three actions: primary somatic "Move it through your body — 90 seconds" (full-screen 90s timer with prompts: fists, breath, motion), secondary "Write what you can't say" (private free-write, never shared), tertiary "What's underneath?" (offered after the timer completes, never before). Footer: "Talk to Thera" / "I just need space" → `/dashboard`.
-6. **Grief.tsx** — Soft sage-cream palette. A small flickering candle SVG in the corner (CSS keyframe). Copy: "Grief comes in waves, not stages." Three soft options: "Be with a memory" (open prompt), "Write something to them" (unsent letter, private), "Breathe through this wave" (90s slow witnessed breath). User can also just sit — the candle is enough.
+### `index.html` iOS standalone meta
 
-### Routing
-`src/App.tsx`:
-- Add lazy routes for `/moments/spiralling`, `/moments/overwhelmed`, `/moments/ground`, `/moments/far-away`, `/moments/anger`, `/moments/grief` pointing to the upgraded files above.
-- Old `/emergency-calm`, `/tools/tipp`, `/tools/cold-reset`, `/companions`, `/get-help` routes untouched.
+Add inside `<head>`:
 
-### Adaptive ordering
-Keep the existing `focusAffinity` sort in `MomentsGrid` — smarter, not different.
+```html
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Theralink" />
+<meta name="theme-color" content="#1e3a2f" />
+```
+
+### Standalone detection
+
+- `src/hooks/useStandalone.ts` — returns `true` when `matchMedia('(display-mode: standalone)').matches` OR `(navigator as any).standalone === true`. Used by the bottom-nav layout to add `env(safe-area-inset-bottom)` padding either way (already true) and to expose a `data-standalone` attribute on `<html>` for any future CSS hooks. The scroll logic itself is identical — we just confirm the same code path runs in both modes.
+
+---
+
+## 3. Preview cache fix (so you can actually see updates)
+
+### Guard SW registration
+
+`vite-plugin-pwa` injects auto-registration on import. We replace `registerType: "autoUpdate"` with `registerType: "prompt"` and add an explicit registration in `src/main.tsx`:
+
+```ts
+import { registerSW } from "virtual:pwa-register";
+
+const isInIframe = (() => { try { return window.self !== window.top; } catch { return true; } })();
+const host = window.location.hostname;
+const isPreviewHost =
+  host.includes("lovableproject.com") ||
+  host.includes("lovable.app") && host.includes("id-preview--");
+
+if (!isInIframe && !isPreviewHost) {
+  idle(() => { registerSW({ immediate: true }); });
+} else {
+  // Clean up any SW left behind from a previous visit
+  navigator.serviceWorker?.getRegistrations().then(rs => rs.forEach(r => r.unregister()));
+  caches?.keys().then(keys => keys.forEach(k => caches.delete(k)));
+}
+```
+
+### Layout / scroll feel polish
+
+- `AppScrollContainer` carries `overscroll-behavior: contain` so rubber-band doesn't bleed into the page chrome.
+- Add a tiny rule in `index.css`: `html, body { overscroll-behavior-y: none; }` to stop the document-level bounce in standalone mode.
+
+---
 
 ## Files
 
-- Edited: `src/components/settings/DiscoverabilitySection.tsx`, `src/components/dashboard/DashboardHeader.tsx`, `src/components/MobileBottomNav.tsx`, `src/components/dashboard/CaptureFab.tsx`, `src/components/dashboard/MomentsGrid.tsx`, `src/pages/Dashboard.tsx`, `src/pages/moments/Spiralling.tsx`, `src/pages/moments/Overwhelmed.tsx`, `src/pages/moments/Ground.tsx`, `src/pages/moments/FarAway.tsx`, `src/pages/moments/Anger.tsx`, `src/pages/moments/Grief.tsx`, `src/App.tsx`, `src/index.css`.
-- New: `src/hooks/useBottomNavVisibility.ts`.
-- No DB migration.
+**New**
+- `src/components/layout/AppScrollContainer.tsx`
+- `src/hooks/useAppScroll.ts`
+- `src/hooks/useStandalone.ts`
 
-## QA
+**Edited**
+- `src/components/MobileBottomNav.tsx` — switch from window to `useAppScroll`.
+- `src/pages/Dashboard.tsx` — wrap body in `AppScrollContainer`, drop inline bottom padding.
+- `src/main.tsx` — guarded SW registration + preview cleanup.
+- `vite.config.ts` — manifest fields + `registerType: "prompt"`.
+- `index.html` — iOS standalone meta tags.
+- `src/index.css` — `overscroll-behavior-y: none` on html/body.
 
-- Toggle Discoverability with all fields → instantly live on `/therapists`, no review badge anywhere.
-- Header on `/dashboard` shows exactly one bell (sage dot, no red).
-- On a long page: scroll down → nav slides down in ~200ms; nudge up 12px → nav slides back; sit at top → always visible; reach bottom → always visible; nothing stays hidden after `scrollend`.
-- Tap each of the six moments → lands in its bespoke environment matching the PDF; close `×` returns to dashboard; "In crisis" link visible on all six.
-- iOS Safari standalone (PWA): nav clears home indicator; last card not hidden behind nav.
+No database changes. No edits to business logic, auth, or other pages.
+
+## What you should test after I implement
+
+1. Mobile Safari in-browser: scroll the dashboard — nav hides on scroll down, returns on scroll up, always shows at top/bottom.
+2. Add to Home Screen on iOS, launch — status bar is chrome-less, nav behavior is identical, FAB stays above the nav, safe-area inset is respected.
+3. Preview in Lovable: new code changes appear immediately on reload (no stale SW shell).
