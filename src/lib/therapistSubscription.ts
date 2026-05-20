@@ -34,14 +34,19 @@ export interface TherapistTierConfig {
   features: string[];
 }
 
+const SHARED_FEATURES = [
+  'Full dashboard & tools',
+  'Assign tools & track progress',
+  'Full analytics & AI session prep',
+];
+
 export const THERAPIST_TIERS: Record<TherapistTier, TherapistTierConfig> = {
   free: {
     name: 'Free (Early Access)',
     clientLimit: 3,
     features: [
       'Up to 3 clients',
-      'Core tools',
-      'Feedback access',
+      ...SHARED_FEATURES,
     ],
   },
   starter: {
@@ -49,9 +54,7 @@ export const THERAPIST_TIERS: Record<TherapistTier, TherapistTierConfig> = {
     clientLimit: 10,
     features: [
       'Up to 10 clients',
-      'Therapist dashboard',
-      'Assign tools',
-      'Progress tracking',
+      ...SHARED_FEATURES,
     ],
   },
   pro: {
@@ -59,9 +62,7 @@ export const THERAPIST_TIERS: Record<TherapistTier, TherapistTierConfig> = {
     clientLimit: Infinity,
     features: [
       'Unlimited clients',
-      'Full analytics',
-      'AI session prep',
-      'Priority features',
+      ...SHARED_FEATURES,
     ],
   },
   enterprise: {
