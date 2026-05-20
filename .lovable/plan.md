@@ -1,136 +1,70 @@
-# Plan — app-driven bottom nav + real standalone PWA
+## 1. Bottom nav: gentle fade
 
-## Why you can't see the latest updates in preview
+`src/components/MobileBottomNav.tsx`
+- Replace `translateY(100%)` slide with **opacity-driven** fade (1 → 0 / 0 → 1) plus a tiny `translateY(0 → 6px)` drift.
+- Transition: `opacity 380ms cubic-bezier(0.22,1,0.36,1), transform 380ms cubic-bezier(0.22,1,0.36,1)`.
+- When hidden: `pointer-events: none`, `visibility: hidden` (toggled after the transition via `transitionend` or a delayed setter so taps don't land on a fading bar; visible again instantly when showing).
+- `will-change: opacity, transform`.
+- Raise scroll threshold from 10 → **24px** and add a small debounce (~80ms) on direction change to stop twitching.
+- `prefers-reduced-motion`: skip the transition; just flip `visibility`/`opacity` instantly.
+- `CaptureFab` (`useBottomNavVisibility`) follows the same fade timing/easing — fade + tiny drift, no slide.
+- No layout shift: nav stays `position: fixed`, content padding unchanged.
 
-`vite-plugin-pwa` is already enabled with `registerType: "autoUpdate"`, `skipWaiting`, and a `NetworkFirst` HTML cache. In the Lovable preview iframe the service worker registers, caches the shell, and then serves stale HTML on subsequent loads — which is exactly why your last set of changes don't show up. We'll add an iframe / preview-host guard so the SW only ever activates on the real published domain, and ship a one-time cleanup so devices that already registered it get unstuck.
+## 2. Find Support — searchable, filterable therapist list (Part 1)
 
----
+`src/pages/FindSupport.tsx` — replace the static "Therapists on Theralink" block with a discovery panel:
 
-## 1. App-controlled scroll for the bottom nav
+**Always visible (lead row):**
+- Search input "What are you looking for?" — matches against `public_bio`, `public_modality`, `public_focus_areas`.
+- Location select — UK regions (London, South East, South West, Midlands, North West, North East, Yorkshire, Wales, Scotland, Northern Ireland) + an **Online / remote** option that filters by `public_session_format` containing `online`.
 
-Today `MobileBottomNav` listens to `window` scroll, which on iOS Safari piggybacks on the browser chrome collapsing. In standalone PWA mode there's no chrome to collapse, so the behavior diverges. Fix: scroll happens inside the app's own container, and the nav listens to that.
+**"More filters" expander (collapsed by default):**
+- What they help with — checkbox chips from the existing client Focus Areas taxonomy (`src/lib/lifeExperiences.ts` / focus-area list): grief, anxiety, relationships, burnout, trauma, identity, parenthood, life transitions, etc.
+- Modality — CBT, EMDR, person-centred, psychodynamic, integrative, humanistic, schema (multi-select chips).
+- Languages spoken — multi-select chips.
+- Session format — In person / Online / Both.
+- Accepting new clients — toggle.
 
-### New scroll architecture
+**Behavior**
+- Live filtering client-side over the RPC results (debounced 200ms on text).
+- Empty state copy: *"No therapists match that just yet — our network is growing. You can also explore the official UK directories below."* then the existing BACP/UKCP/BABCP/HCPC cards (which already render below).
+- No price, ratings, reviews, or booking calendar.
 
-- New component `src/components/layout/AppScrollContainer.tsx`:
-  - Renders a `<main ref>` styled `h-[100dvh] overflow-y-auto overscroll-contain` with `-webkit-overflow-scrolling: touch` and `scroll-behavior: smooth`.
-  - Bottom padding `pb-[var(--bottom-nav-height)]` so content never hides under the bar.
-  - Publishes its ref to a tiny global store (`useAppScrollRef.ts`) so other components (nav, FAB) can subscribe without prop-drilling.
-- New hook `src/hooks/useAppScroll.ts`: subscribes to `scroll`, `scrollend`, `resize`, `visibilitychange` on the container (falls back to `window` if no container is mounted, so non-authenticated routes still work).
+## 3. Discoverability data model + audit (Part 2)
 
-### Rewritten `MobileBottomNav`
+`supabase/migrations/*` — add the missing public fields the new filters need:
+- `profiles.public_focus_areas text[] NOT NULL DEFAULT '{}'`
+- `profiles.public_session_format text NOT NULL DEFAULT 'both'` (`in_person` | `online` | `both`)
+- `profiles.public_accepting_clients boolean NOT NULL DEFAULT true`
 
-- Reads scroll from `useAppScroll()` instead of `window`.
-- Logic (identical in browser tab and standalone):
-  - `nearTop = scrollTop <= 10` → show.
-  - `nearBottom = scrollTop >= scrollHeight - clientHeight - 10` → show.
-  - `delta > 10` (scroll down) → hide.
-  - `delta < -10` (scroll up) → show.
-  - 800ms idle safety re-show; reset baseline on `resize` and `visibilitychange`.
-- `position: fixed; left:0; right:0; bottom:0;` with `padding-bottom: env(safe-area-inset-bottom)` and a `transform: translateY(0|100%)` 200ms ease-out transition. No reliance on `100vh` (uses `100dvh` on the scroll container instead).
+Rewrite `get_discoverable_therapists()` to also return these fields. Visibility rule stays: `discoverable = true AND discoverable_status = 'approved'`.
 
-### CaptureFab
+**Edit-doesn't-hide guarantee.** Today `DiscoverabilitySection` re-sets `discoverable_status='approved'` on every save, so an edit never knocks a therapist off the page. We'll keep that behavior and document it inline; no snapshot table needed. The only ways to disappear are: discoverability toggled OFF, or a first-time profile that hasn't been completed/saved yet (status stays `none`/`pending`).
 
-- Already subscribes to `useBottomNavVisibility`; we keep that and just make sure it translates with `var(--bottom-nav-height)` as it does today.
+**Audit.** Verify end-to-end:
+- Toggle ON → save complete profile → row has `discoverable=true`, `discoverable_status='approved'` → appears in RPC → appears on `/find-support`.
+- Edit profile → status stays `approved` → still appears throughout the save.
+- Toggle OFF → disappears.
 
-### Pages that opt in
+## 4. Therapist signup awareness (Part 3)
 
-- `Dashboard.tsx` — wrap its body in `<AppScrollContainer>` and drop the manual `paddingBottom` style.
-- Other pages keep `window` scrolling for now; the hook falls back gracefully so the nav still works there. (Migrating every page is out of scope for this change.)
-
----
-
-## 2. Make it actually run as a standalone app
-
-### `vite.config.ts` manifest
-
-```ts
-manifest: {
-  name: "Theralink",
-  short_name: "Theralink",
-  description: "A quieter place for the work between therapy sessions.",
-  theme_color: "#1e3a2f",          // deep forest, matches header
-  background_color: "#f7f4ef",     // cream, matches --background
-  display: "standalone",
-  display_override: ["standalone", "minimal-ui"],
-  orientation: "portrait",
-  scope: "/",
-  start_url: "/?source=pwa",
-  icons: [
-    { src: "/apple-touch-icon.png", sizes: "180x180", type: "image/png", purpose: "any" },
-    { src: "/icon-512.png",         sizes: "512x512", type: "image/png", purpose: "any maskable" }
-  ]
-}
-```
-
-### `index.html` iOS standalone meta
-
-Add inside `<head>`:
-
-```html
-<meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<meta name="apple-mobile-web-app-title" content="Theralink" />
-<meta name="theme-color" content="#1e3a2f" />
-```
-
-### Standalone detection
-
-- `src/hooks/useStandalone.ts` — returns `true` when `matchMedia('(display-mode: standalone)').matches` OR `(navigator as any).standalone === true`. Used by the bottom-nav layout to add `env(safe-area-inset-bottom)` padding either way (already true) and to expose a `data-standalone` attribute on `<html>` for any future CSS hooks. The scroll logic itself is identical — we just confirm the same code path runs in both modes.
-
----
-
-## 3. Preview cache fix (so you can actually see updates)
-
-### Guard SW registration
-
-`vite-plugin-pwa` injects auto-registration on import. We replace `registerType: "autoUpdate"` with `registerType: "prompt"` and add an explicit registration in `src/main.tsx`:
-
-```ts
-import { registerSW } from "virtual:pwa-register";
-
-const isInIframe = (() => { try { return window.self !== window.top; } catch { return true; } })();
-const host = window.location.hostname;
-const isPreviewHost =
-  host.includes("lovableproject.com") ||
-  host.includes("lovable.app") && host.includes("id-preview--");
-
-if (!isInIframe && !isPreviewHost) {
-  idle(() => { registerSW({ immediate: true }); });
-} else {
-  // Clean up any SW left behind from a previous visit
-  navigator.serviceWorker?.getRegistrations().then(rs => rs.forEach(r => r.unregister()));
-  caches?.keys().then(keys => keys.forEach(k => caches.delete(k)));
-}
-```
-
-### Layout / scroll feel polish
-
-- `AppScrollContainer` carries `overscroll-behavior: contain` so rubber-band doesn't bleed into the page chrome.
-- Add a tiny rule in `index.css`: `html, body { overscroll-behavior-y: none; }` to stop the document-level bounce in standalone mode.
-
----
+- New component `src/components/therapist/DiscoverabilityIntroCard.tsx`:
+  - Headline: *"Want new clients to find you?"*
+  - Body copy as specified.
+  - Buttons: **Set up my listing** → `/settings?section=discoverability`. **Maybe later** → dismisses.
+- Persistence: write `profiles.discoverability_intro_dismissed_at` (new nullable timestamptz column) when either button is clicked, so it only ever appears once.
+- Surface point: render the card at the top of the therapist dashboard (above existing content) when `userRole==='therapist'` AND `discoverability_intro_dismissed_at IS NULL` AND `discoverable=false`. The Discoverability section in Settings remains the permanent home.
 
 ## Files
 
-**New**
-- `src/components/layout/AppScrollContainer.tsx`
-- `src/hooks/useAppScroll.ts`
-- `src/hooks/useStandalone.ts`
+- Edit: `src/components/MobileBottomNav.tsx`, `src/components/dashboard/CaptureFab.tsx`, `src/hooks/useBottomNavVisibility.ts` (no API change, just consumers fade), `src/pages/FindSupport.tsx`, `src/components/settings/DiscoverabilitySection.tsx` (add focus areas / session format / accepting toggle inputs), `src/pages/Therapist.tsx` (mount the intro card).
+- New: `src/components/findSupport/TherapistDiscoveryPanel.tsx`, `src/components/therapist/DiscoverabilityIntroCard.tsx`.
+- Migration: add 4 columns + rewrite `get_discoverable_therapists()`.
 
-**Edited**
-- `src/components/MobileBottomNav.tsx` — switch from window to `useAppScroll`.
-- `src/pages/Dashboard.tsx` — wrap body in `AppScrollContainer`, drop inline bottom padding.
-- `src/main.tsx` — guarded SW registration + preview cleanup.
-- `vite.config.ts` — manifest fields + `registerType: "prompt"`.
-- `index.html` — iOS standalone meta tags.
-- `src/index.css` — `overscroll-behavior-y: none` on html/body.
+## Testing walkthrough (after ship)
 
-No database changes. No edits to business logic, auth, or other pages.
+1. **As a visitor** at `/find-support`: type "anxiety" → list narrows; pick *London* → narrows further; open "More filters", tick *Online* under session format → only online therapists remain; clear all → full list returns; with no matches the soft empty-state message appears above the UK directory cards.
+2. **As an approved discoverable therapist**: open Settings → Discoverability, confirm toggle is ON and status is *Live*. Open `/find-support` in a separate tab → your card appears. Edit your bio → save → refresh `/find-support` → you're still listed.
+3. **As a brand-new therapist**: sign up, complete onboarding, land on the therapist dashboard → the *Want new clients to find you?* card appears once. Click **Maybe later** → reload → card is gone, but Settings → Discoverability still shows the full setup.
 
-## What you should test after I implement
-
-1. Mobile Safari in-browser: scroll the dashboard — nav hides on scroll down, returns on scroll up, always shows at top/bottom.
-2. Add to Home Screen on iOS, launch — status bar is chrome-less, nav behavior is identical, FAB stays above the nav, safe-area inset is respected.
-3. Preview in Lovable: new code changes appear immediately on reload (no stale SW shell).
+No business logic outside discoverability is touched.
