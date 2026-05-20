@@ -252,7 +252,7 @@ export function TherapistSubscriptionCard({ compact = false }: TherapistSubscrip
               <Crown className="h-5 w-5 text-primary" />
               Pro
             </CardTitle>
-            <CardDescription>Full clinical suite</CardDescription>
+            <CardDescription>No client limits</CardDescription>
             <div className="pt-2">
               <span className="text-3xl font-bold">
                 £{billingInterval === 'monthly' 
