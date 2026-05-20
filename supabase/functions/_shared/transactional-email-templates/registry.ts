@@ -14,6 +14,7 @@ import { template as earlyAccessWelcome } from './early-access-welcome.tsx'
 import { template as therapistApplicationSubmitted } from './therapist-application-submitted.tsx'
 import { template as therapistWalkthroughOffer } from './therapist-walkthrough-offer.tsx'
 import { template as therapistStuckCheckin } from './therapist-stuck-checkin.tsx'
+import { template as therapistDiscoverabilityNudge } from './therapist-discoverability-nudge.tsx'
 import { template as adminNewListing } from './admin-new-listing.tsx'
 import { template as therapistListingApproved } from './therapist-listing-approved.tsx'
 import { template as therapistListingRejected } from './therapist-listing-rejected.tsx'
@@ -27,6 +28,7 @@ export const TEMPLATES: Record<string, TemplateEntry> = {
   'therapist-application-submitted': therapistApplicationSubmitted,
   'therapist-walkthrough-offer': therapistWalkthroughOffer,
   'therapist-stuck-checkin': therapistStuckCheckin,
+  'therapist-discoverability-nudge': therapistDiscoverabilityNudge,
   'admin-new-listing': adminNewListing,
   'therapist-listing-approved': therapistListingApproved,
   'therapist-listing-rejected': therapistListingRejected,
