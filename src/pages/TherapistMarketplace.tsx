@@ -182,7 +182,19 @@ export default function TherapistMarketplace() {
             <Card key={t.id} t={t} onOpen={(id) => navigate(`/therapists/${id}`)} />
           )}
         />
+
+        <div className="mt-16">
+          <UKDirectoriesSection
+            forestDeep={FOREST_DEEP}
+            forest={FOREST}
+            sage={SAGE}
+            cream={CREAM}
+            ink={INK}
+            inkSoft={INK_SOFT}
+          />
+        </div>
       </main>
+
 
       <MobileBottomNav />
     </div>
