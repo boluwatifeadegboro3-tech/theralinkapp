@@ -115,10 +115,16 @@ export const MobileBottomNav = forwardRef<HTMLElement>(function MobileBottomNav(
       className="fixed bottom-0 left-0 right-0 z-50 bg-background/85 backdrop-blur-xl border-t border-card-border"
       style={{
         paddingBottom: 'env(safe-area-inset-bottom)',
-        transform: isVisible ? 'translateY(0)' : 'translateY(100%)',
-        transition: 'transform 200ms ease-out',
-        willChange: 'transform',
+        opacity: isVisible ? 1 : 0,
+        transform: isVisible ? 'translateY(0)' : 'translateY(6px)',
+        transition: prefersReducedMotion.current
+          ? 'none'
+          : `opacity ${FADE_MS}ms cubic-bezier(0.22, 1, 0.36, 1), transform ${FADE_MS}ms cubic-bezier(0.22, 1, 0.36, 1)`,
+        willChange: 'opacity, transform',
+        pointerEvents: isVisible ? 'auto' : 'none',
+        visibility: isMounted ? 'visible' : 'hidden',
       }}
+      aria-hidden={!isVisible}
       aria-label={t('aria.mainNavigation')}
       role="navigation"
     >
