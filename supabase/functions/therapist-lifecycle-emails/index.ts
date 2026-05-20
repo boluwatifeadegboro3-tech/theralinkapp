@@ -25,7 +25,7 @@ Deno.serve(async (req) => {
     const { data: therapists, error } = await supabase
       .from("profiles")
       .select(
-        "id, email, nickname, created_at, lifecycle_email_state, onboarding_completed, intent_role",
+        "id, email, nickname, created_at, lifecycle_email_state, onboarding_completed, intent_role, discoverable",
       )
       .eq("intent_role", "therapist")
       .limit(500);
@@ -35,6 +35,7 @@ Deno.serve(async (req) => {
     const now = Date.now();
     let sent24 = 0;
     let sent7d = 0;
+    let sentDiscoverability = 0;
 
     for (const t of therapists ?? []) {
       if (!t.email) continue;
@@ -59,7 +60,10 @@ Deno.serve(async (req) => {
       if (hasInvited) continue;
 
       const trySend = async (
-        template: "therapist-walkthrough-offer" | "therapist-stuck-checkin",
+        template:
+          | "therapist-walkthrough-offer"
+          | "therapist-stuck-checkin"
+          | "therapist-discoverability-nudge",
       ) => {
         if (state[template]) return false;
         const { error: invokeErr } = await supabase.functions.invoke(
@@ -88,10 +92,20 @@ Deno.serve(async (req) => {
       } else if (ageHours >= 24 * 7) {
         if (await trySend("therapist-stuck-checkin")) sent7d++;
       }
+
+      // Independent: discoverability nudge after 3 days if listing is still off.
+      if (ageHours >= 24 * 3 && (t as any).discoverable === false) {
+        if (await trySend("therapist-discoverability-nudge")) sentDiscoverability++;
+      }
     }
 
     return new Response(
-      JSON.stringify({ ok: true, walkthrough_sent: sent24, stuck_sent: sent7d }),
+      JSON.stringify({
+        ok: true,
+        walkthrough_sent: sent24,
+        stuck_sent: sent7d,
+        discoverability_sent: sentDiscoverability,
+      }),
       { headers: { ...corsHeaders, "Content-Type": "application/json" } },
     );
   } catch (e) {

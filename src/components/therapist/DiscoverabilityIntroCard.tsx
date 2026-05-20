@@ -5,16 +5,19 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
+import { toast } from 'sonner';
 
 /**
- * One-time awareness card shown on the therapist dashboard introducing
- * the public Find a Therapist listing. Dismissal is persisted on the
- * profile so it never reappears.
+ * Nudge banner shown on the therapist dashboard when their public listing
+ * is off. Offers one-tap activation (flips discoverable=true and routes to
+ * Settings so they can complete bio/photo/focus areas). Dismissal hides
+ * the banner for 14 days.
  */
 export function DiscoverabilityIntroCard() {
   const { user } = useAuth();
   const navigate = useNavigate();
   const [show, setShow] = useState(false);
+  const [busy, setBusy] = useState(false);
 
   useEffect(() => {
     if (!user) return;
@@ -27,14 +30,35 @@ export function DiscoverabilityIntroCard() {
         .maybeSingle();
       if (cancelled || !data) return;
       const d = data as any;
-      if (!d.discoverable && !d.discoverability_intro_dismissed_at) {
-        setShow(true);
-      }
+      if (d.discoverable) return;
+      const dismissedAt = d.discoverability_intro_dismissed_at
+        ? new Date(d.discoverability_intro_dismissed_at).getTime()
+        : 0;
+      const fourteenDaysMs = 14 * 24 * 60 * 60 * 1000;
+      if (Date.now() - dismissedAt > fourteenDaysMs) setShow(true);
     })();
     return () => { cancelled = true; };
   }, [user]);
 
-  const dismiss = async (goToSetup: boolean) => {
+  const turnOn = async () => {
+    if (!user || busy) return;
+    setBusy(true);
+    const { error } = await supabase
+      .from('profiles')
+      .update({ discoverable: true } as any)
+      .eq('id', user.id);
+    setBusy(false);
+    if (error) {
+      toast.error("Couldn't turn on discoverability. Please try from Settings.");
+      navigate('/settings?section=discoverability');
+      return;
+    }
+    toast.success('Discoverability turned on. Finish your public profile to appear in search.');
+    setShow(false);
+    navigate('/settings?section=discoverability');
+  };
+
+  const dismiss = async () => {
     setShow(false);
     if (user) {
       await supabase
@@ -42,7 +66,6 @@ export function DiscoverabilityIntroCard() {
         .update({ discoverability_intro_dismissed_at: new Date().toISOString() } as any)
         .eq('id', user.id);
     }
-    if (goToSetup) navigate('/settings?section=discoverability');
   };
 
   if (!show) return null;
@@ -56,27 +79,26 @@ export function DiscoverabilityIntroCard() {
           </div>
           <div className="flex-1 min-w-0">
             <h3 className="text-base font-semibold text-foreground">
-              Want new clients to find you?
+              Clients can't see you yet
             </h3>
             <p className="text-sm text-muted-foreground mt-1">
-              Theralink has a public Find a Therapist page where people looking for support can
-              discover you and request a session. It's completely optional and off by default —
-              you're in full control of whether you're listed and what's shown. You can switch it
-              on any time from Settings.
+              Your public listing is off, so you won't appear when people search the
+              Find a Therapist directory. Turn it on to be discoverable — you stay in
+              full control of what's shown.
             </p>
             <div className="flex flex-wrap gap-2 mt-3">
-              <Button size="sm" onClick={() => dismiss(true)}>
-                Set up my listing
+              <Button size="sm" onClick={turnOn} disabled={busy}>
+                {busy ? 'Turning on…' : 'Turn on discoverability'}
               </Button>
-              <Button size="sm" variant="ghost" onClick={() => dismiss(false)}>
-                Maybe later
+              <Button size="sm" variant="ghost" onClick={dismiss}>
+                Not now
               </Button>
             </div>
           </div>
           <button
             type="button"
             aria-label="Dismiss"
-            onClick={() => dismiss(false)}
+            onClick={dismiss}
             className="text-muted-foreground hover:text-foreground shrink-0"
           >
             <X className="h-4 w-4" />
