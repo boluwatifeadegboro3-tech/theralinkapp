@@ -209,7 +209,7 @@ export function TherapistSubscriptionCard({ compact = false }: TherapistSubscrip
         <Card className="relative overflow-hidden border-2 hover:border-primary/50 transition-colors">
           <CardHeader>
             <CardTitle>Starter</CardTitle>
-            <CardDescription>For growing practices</CardDescription>
+            <CardDescription>More room to grow</CardDescription>
             <div className="pt-2">
               <span className="text-3xl font-bold">
                 £{billingInterval === 'monthly' 
@@ -252,7 +252,7 @@ export function TherapistSubscriptionCard({ compact = false }: TherapistSubscrip
               <Crown className="h-5 w-5 text-primary" />
               Pro
             </CardTitle>
-            <CardDescription>Full clinical suite</CardDescription>
+            <CardDescription>No client limits</CardDescription>
             <div className="pt-2">
               <span className="text-3xl font-bold">
                 £{billingInterval === 'monthly' 
