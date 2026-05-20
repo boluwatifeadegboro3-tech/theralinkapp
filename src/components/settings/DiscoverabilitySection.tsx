@@ -123,6 +123,9 @@ export function DiscoverabilitySection() {
       accreditation_body: form.accreditation_body.trim(),
       accreditation_number: form.accreditation_number.trim(),
       discoverable_show_accreditation: form.discoverable_show_accreditation,
+      public_focus_areas: form.public_focus_areas,
+      public_session_format: form.public_session_format,
+      public_accepting_clients: form.public_accepting_clients,
     } as any).eq('id', user.id);
     setSaving(false);
     if (error) { toast({ title: 'Error', description: error.message, variant: 'destructive' }); return; }
