@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ExternalLink, Phone, MessageSquare, AlertTriangle, X } from 'lucide-react';
 import { z } from 'zod';
