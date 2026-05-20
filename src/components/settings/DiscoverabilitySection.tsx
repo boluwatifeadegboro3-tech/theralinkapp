@@ -306,6 +306,23 @@ export function DiscoverabilitySection() {
             <Button onClick={saveAndGoLive} disabled={saving} className="w-full">
               {saving ? 'Saving…' : live ? 'Save changes' : 'Save and go live'}
             </Button>
+
+            {live && (
+              <div className="pt-3 border-t">
+                <Button
+                  type="button"
+                  variant="ghost"
+                  onClick={deletePublicProfile}
+                  disabled={saving}
+                  className="w-full text-destructive hover:text-destructive hover:bg-destructive/10"
+                >
+                  Delete my public profile
+                </Button>
+                <p className="text-[11px] text-muted-foreground mt-1 text-center">
+                  Removes you from Find a Therapist and clears your public listing details. Your account stays intact.
+                </p>
+              </div>
+            )}
           </div>
         )}
       </CardContent>
