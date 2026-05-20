@@ -2089,6 +2089,7 @@ export type Database = {
           custom_focus_areas: string[]
           daily_anchor_ritual: string | null
           daily_quote_enabled: boolean | null
+          discoverability_intro_dismissed_at: string | null
           discoverable: boolean
           discoverable_rejection_reason: string | null
           discoverable_show_accreditation: boolean
@@ -2121,12 +2122,15 @@ export type Database = {
           practice_modality: string | null
           preferred_nudge_time: string | null
           professional_title: string | null
+          public_accepting_clients: boolean
           public_bio: string | null
           public_display_name: string | null
+          public_focus_areas: string[]
           public_languages: string[]
           public_modality: string | null
           public_photo_url: string | null
           public_region: string | null
+          public_session_format: string
           reengagement_email_unsubscribed: boolean | null
           referral_code: string | null
           referral_source: string | null
@@ -2163,6 +2167,7 @@ export type Database = {
           custom_focus_areas?: string[]
           daily_anchor_ritual?: string | null
           daily_quote_enabled?: boolean | null
+          discoverability_intro_dismissed_at?: string | null
           discoverable?: boolean
           discoverable_rejection_reason?: string | null
           discoverable_show_accreditation?: boolean
@@ -2195,12 +2200,15 @@ export type Database = {
           practice_modality?: string | null
           preferred_nudge_time?: string | null
           professional_title?: string | null
+          public_accepting_clients?: boolean
           public_bio?: string | null
           public_display_name?: string | null
+          public_focus_areas?: string[]
           public_languages?: string[]
           public_modality?: string | null
           public_photo_url?: string | null
           public_region?: string | null
+          public_session_format?: string
           reengagement_email_unsubscribed?: boolean | null
           referral_code?: string | null
           referral_source?: string | null
@@ -2237,6 +2245,7 @@ export type Database = {
           custom_focus_areas?: string[]
           daily_anchor_ritual?: string | null
           daily_quote_enabled?: boolean | null
+          discoverability_intro_dismissed_at?: string | null
           discoverable?: boolean
           discoverable_rejection_reason?: string | null
           discoverable_show_accreditation?: boolean
@@ -2269,12 +2278,15 @@ export type Database = {
           practice_modality?: string | null
           preferred_nudge_time?: string | null
           professional_title?: string | null
+          public_accepting_clients?: boolean
           public_bio?: string | null
           public_display_name?: string | null
+          public_focus_areas?: string[]
           public_languages?: string[]
           public_modality?: string | null
           public_photo_url?: string | null
           public_region?: string | null
+          public_session_format?: string
           reengagement_email_unsubscribed?: boolean | null
           referral_code?: string | null
           referral_source?: string | null
@@ -4800,12 +4812,15 @@ export type Database = {
           accreditation_number: string
           id: string
           nickname: string
+          public_accepting_clients: boolean
           public_bio: string
           public_display_name: string
+          public_focus_areas: string[]
           public_languages: string[]
           public_modality: string
           public_photo_url: string
           public_region: string
+          public_session_format: string
           therapist_avatar_url: string
         }[]
       }

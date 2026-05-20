@@ -1,0 +1,315 @@
+import { useEffect, useMemo, useState } from 'react';
+import { ChevronDown, Search } from 'lucide-react';
+
+export interface DiscoverableTherapist {
+  id: string;
+  nickname: string | null;
+  public_bio: string | null;
+  public_region: string | null;
+  public_modality: string | null;
+  public_languages: string[] | null;
+  therapist_avatar_url: string | null;
+  public_photo_url?: string | null;
+  public_display_name?: string | null;
+  accreditation_body?: string | null;
+  accreditation_number?: string | null;
+  public_focus_areas?: string[] | null;
+  public_session_format?: 'in_person' | 'online' | 'both' | string | null;
+  public_accepting_clients?: boolean | null;
+}
+
+// Plain-language focus areas (mirrors client-side taxonomy at a high level)
+export const FOCUS_AREAS = [
+  'Anxiety',
+  'Depression',
+  'Grief & loss',
+  'Trauma',
+  'Relationships',
+  'Burnout',
+  'Identity',
+  'Parenthood',
+  'Life transitions',
+  'Work & money',
+  'Self-esteem',
+  'LGBTQ+',
+];
+
+export const MODALITIES = [
+  'CBT',
+  'EMDR',
+  'Person-centred',
+  'Psychodynamic',
+  'Integrative',
+  'Humanistic',
+  'Schema',
+];
+
+export const LANGUAGES = [
+  'English', 'Spanish', 'French', 'German', 'Italian', 'Portuguese',
+  'Polish', 'Arabic', 'Urdu', 'Hindi', 'Mandarin', 'Cantonese',
+];
+
+export const UK_REGIONS = [
+  'London',
+  'South East',
+  'South West',
+  'Midlands',
+  'North West',
+  'North East',
+  'Yorkshire',
+  'Wales',
+  'Scotland',
+  'Northern Ireland',
+];
+
+interface Props {
+  therapists: DiscoverableTherapist[];
+  loading: boolean;
+  renderCard: (t: DiscoverableTherapist) => React.ReactNode;
+  ink: string;
+  inkSoft: string;
+  forestDeep: string;
+  sage: string;
+  cream: string;
+}
+
+export function TherapistDiscoveryPanel({
+  therapists, loading, renderCard, ink, inkSoft, forestDeep, sage, cream,
+}: Props) {
+  const [query, setQuery] = useState('');
+  const [debouncedQuery, setDebouncedQuery] = useState('');
+  const [location, setLocation] = useState<string>(''); // '', region name, or '__online'
+  const [showMore, setShowMore] = useState(false);
+
+  const [focusAreas, setFocusAreas] = useState<string[]>([]);
+  const [modalities, setModalities] = useState<string[]>([]);
+  const [languages, setLanguages] = useState<string[]>([]);
+  const [sessionFormat, setSessionFormat] = useState<'' | 'in_person' | 'online' | 'both'>('');
+  const [acceptingOnly, setAcceptingOnly] = useState(false);
+
+  useEffect(() => {
+    const t = setTimeout(() => setDebouncedQuery(query.trim().toLowerCase()), 200);
+    return () => clearTimeout(t);
+  }, [query]);
+
+  const toggle = (arr: string[], setArr: (a: string[]) => void, v: string) => {
+    setArr(arr.includes(v) ? arr.filter(x => x !== v) : [...arr, v]);
+  };
+
+  const filtered = useMemo(() => {
+    return therapists.filter(t => {
+      const q = debouncedQuery;
+      if (q) {
+        const hay = [
+          t.public_bio || '',
+          t.public_modality || '',
+          (t.public_focus_areas || []).join(' '),
+          (t.public_languages || []).join(' '),
+          t.public_display_name || t.nickname || '',
+        ].join(' ').toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      if (location === '__online') {
+        const f = (t.public_session_format || 'both').toString();
+        if (f !== 'online' && f !== 'both') return false;
+      } else if (location) {
+        if (!(t.public_region || '').toLowerCase().includes(location.toLowerCase())) return false;
+      }
+      if (focusAreas.length > 0) {
+        const tf = (t.public_focus_areas || []).map(s => s.toLowerCase());
+        if (!focusAreas.some(f => tf.includes(f.toLowerCase()))) return false;
+      }
+      if (modalities.length > 0) {
+        const m = (t.public_modality || '').toLowerCase();
+        if (!modalities.some(x => m.includes(x.toLowerCase()))) return false;
+      }
+      if (languages.length > 0) {
+        const tl = (t.public_languages || []).map(s => s.toLowerCase());
+        if (!languages.some(l => tl.includes(l.toLowerCase()))) return false;
+      }
+      if (sessionFormat) {
+        const f = (t.public_session_format || 'both').toString();
+        if (sessionFormat === 'both') {
+          if (f !== 'both') return false;
+        } else if (f !== sessionFormat && f !== 'both') {
+          return false;
+        }
+      }
+      if (acceptingOnly && t.public_accepting_clients === false) return false;
+      return true;
+    });
+  }, [therapists, debouncedQuery, location, focusAreas, modalities, languages, sessionFormat, acceptingOnly]);
+
+  const chipBase = 'text-xs px-2.5 py-1 rounded-full border transition-colors';
+  const chipOn = { background: forestDeep, color: cream, borderColor: forestDeep };
+  const chipOff = { background: cream, color: ink, borderColor: `${sage}88` };
+
+  return (
+    <div>
+      {/* Lead row: search + location */}
+      <div className="grid sm:grid-cols-[1fr_220px] gap-3 mb-3">
+        <div
+          className="flex items-center gap-2 rounded-xl px-3 py-2"
+          style={{ background: cream, border: `1px solid ${sage}66` }}
+        >
+          <Search className="h-4 w-4" style={{ color: forestDeep }} />
+          <input
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="What are you looking for?"
+            className="flex-1 bg-transparent outline-none text-[14px] placeholder:opacity-60"
+            style={{ color: ink }}
+            aria-label="Search therapists"
+          />
+        </div>
+        <select
+          value={location}
+          onChange={(e) => setLocation(e.target.value)}
+          className="rounded-xl px-3 py-2 text-[14px] outline-none"
+          style={{ background: cream, border: `1px solid ${sage}66`, color: ink }}
+          aria-label="Location"
+        >
+          <option value="">Anywhere in the UK</option>
+          <option value="__online">Online / remote</option>
+          {UK_REGIONS.map((r) => <option key={r} value={r}>{r}</option>)}
+        </select>
+      </div>
+
+      {/* More filters expander */}
+      <button
+        type="button"
+        onClick={() => setShowMore(s => !s)}
+        className="inline-flex items-center gap-1 text-[13px] mb-3"
+        style={{ color: forestDeep }}
+        aria-expanded={showMore}
+      >
+        More filters
+        <ChevronDown
+          className="h-4 w-4 transition-transform"
+          style={{ transform: showMore ? 'rotate(180deg)' : 'none' }}
+        />
+      </button>
+
+      {showMore && (
+        <div
+          className="rounded-2xl p-4 mb-4 space-y-4"
+          style={{ background: cream, border: `1px solid ${sage}55` }}
+        >
+          <div>
+            <div className="text-[12px] mb-2" style={{ color: inkSoft }}>What they help with</div>
+            <div className="flex flex-wrap gap-1.5">
+              {FOCUS_AREAS.map(f => {
+                const on = focusAreas.includes(f);
+                return (
+                  <button
+                    key={f}
+                    type="button"
+                    onClick={() => toggle(focusAreas, setFocusAreas, f)}
+                    className={chipBase}
+                    style={on ? chipOn : chipOff}
+                  >{f}</button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div>
+            <div className="text-[12px] mb-2" style={{ color: inkSoft }}>Modality</div>
+            <div className="flex flex-wrap gap-1.5">
+              {MODALITIES.map(m => {
+                const on = modalities.includes(m);
+                return (
+                  <button
+                    key={m}
+                    type="button"
+                    onClick={() => toggle(modalities, setModalities, m)}
+                    className={chipBase}
+                    style={on ? chipOn : chipOff}
+                  >{m}</button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div>
+            <div className="text-[12px] mb-2" style={{ color: inkSoft }}>Languages spoken</div>
+            <div className="flex flex-wrap gap-1.5">
+              {LANGUAGES.map(l => {
+                const on = languages.includes(l);
+                return (
+                  <button
+                    key={l}
+                    type="button"
+                    onClick={() => toggle(languages, setLanguages, l)}
+                    className={chipBase}
+                    style={on ? chipOn : chipOff}
+                  >{l}</button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-4">
+            <div>
+              <div className="text-[12px] mb-2" style={{ color: inkSoft }}>Session format</div>
+              <div className="flex gap-1.5">
+                {[
+                  { v: '', l: 'Any' },
+                  { v: 'in_person', l: 'In person' },
+                  { v: 'online', l: 'Online' },
+                  { v: 'both', l: 'Both' },
+                ].map(({ v, l }) => {
+                  const on = sessionFormat === v;
+                  return (
+                    <button
+                      key={l}
+                      type="button"
+                      onClick={() => setSessionFormat(v as any)}
+                      className={chipBase}
+                      style={on ? chipOn : chipOff}
+                    >{l}</button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <label className="flex items-center gap-2 text-[13px] cursor-pointer ml-auto" style={{ color: ink }}>
+              <input
+                type="checkbox"
+                checked={acceptingOnly}
+                onChange={(e) => setAcceptingOnly(e.target.checked)}
+                className="h-4 w-4 accent-current"
+                style={{ accentColor: forestDeep }}
+              />
+              Accepting new clients
+            </label>
+          </div>
+        </div>
+      )}
+
+      {/* Results */}
+      {loading ? (
+        <div className="text-center py-12 text-[14px]" style={{ color: inkSoft, fontStyle: 'italic' }}>
+          Loading…
+        </div>
+      ) : filtered.length === 0 ? (
+        <div
+          className="rounded-2xl p-6 text-center max-w-2xl mx-auto"
+          style={{ background: cream, border: `1px solid ${sage}55` }}
+        >
+          <p
+            className="text-[15px] italic leading-relaxed"
+            style={{ fontFamily: "'Cormorant Garamond', serif", color: inkSoft }}
+          >
+            No therapists match that just yet — our network is growing. You can also explore the
+            official UK directories below.
+          </p>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {filtered.map(renderCard)}
+        </div>
+      )}
+    </div>
+  );
+}

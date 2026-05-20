@@ -13,6 +13,15 @@ import { useAuth } from '@/lib/auth';
 
 const MODALITY_SUGGESTIONS = ['Integrative', 'CBT', 'Psychodynamic', 'Person-centred', 'Humanistic', 'EMDR', 'Schema'];
 const LANGUAGE_OPTIONS = ['English', 'Spanish', 'French', 'German', 'Italian', 'Portuguese', 'Polish', 'Arabic', 'Urdu', 'Hindi', 'Mandarin', 'Cantonese'];
+const FOCUS_AREA_OPTIONS = [
+  'Anxiety', 'Depression', 'Grief & loss', 'Trauma', 'Relationships', 'Burnout',
+  'Identity', 'Parenthood', 'Life transitions', 'Work & money', 'Self-esteem', 'LGBTQ+',
+];
+const SESSION_FORMATS: { v: 'in_person' | 'online' | 'both'; l: string }[] = [
+  { v: 'in_person', l: 'In person' },
+  { v: 'online', l: 'Online' },
+  { v: 'both', l: 'Both' },
+];
 
 export function DiscoverabilitySection() {
   const { user } = useAuth();
@@ -31,13 +40,16 @@ export function DiscoverabilitySection() {
     accreditation_body: '',
     accreditation_number: '',
     discoverable_show_accreditation: false,
+    public_focus_areas: [] as string[],
+    public_session_format: 'both' as 'in_person' | 'online' | 'both',
+    public_accepting_clients: true,
   });
 
   useEffect(() => {
     if (!user) return;
     (async () => {
       const { data } = await supabase.from('profiles')
-        .select('discoverable, discoverable_status, public_display_name, public_modality, public_region, public_bio, public_photo_url, public_languages, accreditation_body, accreditation_number, discoverable_show_accreditation, nickname')
+        .select('discoverable, discoverable_status, public_display_name, public_modality, public_region, public_bio, public_photo_url, public_languages, accreditation_body, accreditation_number, discoverable_show_accreditation, public_focus_areas, public_session_format, public_accepting_clients, nickname')
         .eq('id', user.id).single();
       if (data) {
         const d = data as any;
@@ -53,6 +65,9 @@ export function DiscoverabilitySection() {
           accreditation_body: d.accreditation_body || '',
           accreditation_number: d.accreditation_number || '',
           discoverable_show_accreditation: !!d.discoverable_show_accreditation,
+          public_focus_areas: d.public_focus_areas || [],
+          public_session_format: (d.public_session_format as any) || 'both',
+          public_accepting_clients: d.public_accepting_clients ?? true,
         });
       }
       setLoaded(true);
@@ -108,6 +123,9 @@ export function DiscoverabilitySection() {
       accreditation_body: form.accreditation_body.trim(),
       accreditation_number: form.accreditation_number.trim(),
       discoverable_show_accreditation: form.discoverable_show_accreditation,
+      public_focus_areas: form.public_focus_areas,
+      public_session_format: form.public_session_format,
+      public_accepting_clients: form.public_accepting_clients,
     } as any).eq('id', user.id);
     setSaving(false);
     if (error) { toast({ title: 'Error', description: error.message, variant: 'destructive' }); return; }
@@ -202,6 +220,54 @@ export function DiscoverabilitySection() {
               <Label className="text-sm">Show my accreditation publicly</Label>
               <Switch checked={form.discoverable_show_accreditation} onCheckedChange={v => setForm(f => ({ ...f, discoverable_show_accreditation: v }))} />
             </div>
+
+            <div className="space-y-1.5">
+              <Label>What I help with</Label>
+              <div className="flex flex-wrap gap-1.5">
+                {FOCUS_AREA_OPTIONS.map(fa => {
+                  const on = form.public_focus_areas.includes(fa);
+                  return (
+                    <button
+                      key={fa}
+                      type="button"
+                      onClick={() => setForm(f => ({
+                        ...f,
+                        public_focus_areas: on
+                          ? f.public_focus_areas.filter(x => x !== fa)
+                          : [...f.public_focus_areas, fa],
+                      }))}
+                      className={`text-xs px-2.5 py-1 rounded-full border ${on ? 'bg-primary text-primary-foreground border-primary' : 'bg-background hover:bg-accent'}`}
+                    >{fa}</button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="space-y-1.5">
+              <Label>Session format</Label>
+              <div className="flex gap-1.5">
+                {SESSION_FORMATS.map(({ v, l }) => {
+                  const on = form.public_session_format === v;
+                  return (
+                    <button
+                      key={v}
+                      type="button"
+                      onClick={() => setForm(f => ({ ...f, public_session_format: v }))}
+                      className={`text-xs px-3 py-1 rounded-full border ${on ? 'bg-primary text-primary-foreground border-primary' : 'bg-background hover:bg-accent'}`}
+                    >{l}</button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between gap-3 p-3 rounded-lg border">
+              <Label className="text-sm">Currently accepting new clients</Label>
+              <Switch
+                checked={form.public_accepting_clients}
+                onCheckedChange={v => setForm(f => ({ ...f, public_accepting_clients: v }))}
+              />
+            </div>
+
 
             <Button onClick={saveAndGoLive} disabled={saving} className="w-full">
               {saving ? 'Saving…' : live ? 'Save changes' : 'Save and go live'}

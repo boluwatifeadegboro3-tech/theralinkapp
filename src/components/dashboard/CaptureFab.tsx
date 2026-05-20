@@ -76,8 +76,12 @@ export function CaptureFab() {
         )}
         style={{
           bottom: 'calc(var(--bottom-nav-height) + 16px)',
-          transform: navVisible ? 'translateY(0)' : 'translateY(var(--bottom-nav-height))',
-          transition: 'transform 200ms ease-out',
+          opacity: navVisible ? 1 : 0,
+          transform: navVisible ? 'translateY(0)' : 'translateY(6px)',
+          transition:
+            'opacity 380ms cubic-bezier(0.22, 1, 0.36, 1), transform 380ms cubic-bezier(0.22, 1, 0.36, 1)',
+          pointerEvents: navVisible ? 'auto' : 'none',
+          willChange: 'opacity, transform',
         }}
       >
         <Plus className="h-6 w-6" strokeWidth={2.25} />

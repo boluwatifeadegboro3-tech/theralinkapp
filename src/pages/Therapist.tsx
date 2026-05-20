@@ -29,6 +29,7 @@ import { HomeView } from '@/components/therapist/dashboard';
 import { TherapistSettingsView } from '@/components/therapist/TherapistSettingsView';
 import { FirstClientGuide } from '@/components/therapist/FirstClientGuide';
 import { TherapistEmptyState } from '@/components/therapist/TherapistEmptyState';
+import { DiscoverabilityIntroCard } from '@/components/therapist/DiscoverabilityIntroCard';
 import type { Client, Assignment, Track, Skill } from '@/components/therapist';
 import type { TherapistView } from '@/components/therapist/TherapistSidebar';
 import { useTherapistSubscription } from '@/hooks/useTherapistSubscription';
@@ -534,14 +535,19 @@ export default function Therapist() {
           );
         }
         return (
-          <HomeView
-            activeClients={activeClients}
-            assignments={assignments}
-            sessionsThisWeek={sessionsThisWeek}
-            onSelectClient={(client) => setSelectedClient(client)}
-            onInviteClick={() => setInviteOpen(true)}
-            onJumpToInsights={() => setActiveView('clients')}
-          />
+          <>
+            <div className="px-4 sm:px-6 pt-4">
+              <DiscoverabilityIntroCard />
+            </div>
+            <HomeView
+              activeClients={activeClients}
+              assignments={assignments}
+              sessionsThisWeek={sessionsThisWeek}
+              onSelectClient={(client) => setSelectedClient(client)}
+              onInviteClick={() => setInviteOpen(true)}
+              onJumpToInsights={() => setActiveView('clients')}
+            />
+          </>
         );
 
       case 'clients':
