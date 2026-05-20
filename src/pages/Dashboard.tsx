@@ -12,6 +12,7 @@ import { calculateStreakWithShield } from '@/lib/streakShield';
 import { useTheraMoment } from '@/components/feedback/TheraMoment';
 
 import { DashboardHeader, WelcomeBackModal, FirstVisitWalkthrough } from '@/components/dashboard';
+import { AppScrollContainer } from '@/components/layout/AppScrollContainer';
 import { Week4ReflectionModal } from '@/components/dashboard/Week4ReflectionModal';
 import { UpdateExperiencesPrompt } from '@/components/profile/UpdateExperiencesPrompt';
 import { HeroGreeting } from '@/components/dashboard/HeroGreeting';
@@ -109,8 +110,9 @@ export default function Dashboard() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-background md:pb-0" style={{ paddingBottom: 'calc(var(--bottom-nav-height) + 16px)' }}>
+    <div className="flex flex-col bg-background" style={{ height: '100dvh' }}>
       <SubscriptionSuccessModal />
+
 
       <DashboardHeader
         userRole={userRole}
@@ -119,7 +121,7 @@ export default function Dashboard() {
         nickname={profile?.nickname}
       />
 
-      <main id="main-content" className="flex-1" role="main" aria-label="Dashboard content">
+      <AppScrollContainer id="main-content" className="">
         {/* Optional risk warning + therapist invite banner */}
         <div className="px-5 md:px-8 pt-3 max-w-xl mx-auto md:mx-0 w-full space-y-2">
           <RiskFlagWarning hasRiskFlag={hasRiskFlag} />
@@ -136,16 +138,10 @@ export default function Dashboard() {
 
         {/* Body — cream */}
         <div className="px-5 md:px-8 mt-5 max-w-xl mx-auto md:mx-0 space-y-5">
-          {/* 2. Dark-ink check-in CTA — always visible; flips copy after today's check-in */}
           <CheckInPromptCard todayCheckedIn={todayCheckedIn} />
-
-          {/* 3. Next session card (renders nothing if no upcoming session) */}
           <NextSessionCard />
-
-          {/* 4. Recent check-ins */}
           <RecentCheckinsCard checkIns={checkIns} />
 
-          {/* Progress strip — surfaces after 3 check-ins this week */}
           {(() => {
             const weekAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
             const count = checkIns.filter((c: any) => new Date(c.created_at).getTime() >= weekAgo).length;
@@ -157,19 +153,15 @@ export default function Dashboard() {
             );
           })()}
 
-          {/* 5. Right now — six on-demand moments. Zero friction. */}
           <MomentsGrid />
 
-          {/* 6. Crisis path — always visible, separate from moments */}
           <div className="space-y-2">
             <p className="eyebrow" style={{ color: '#4a7c6a' }}>If you're in crisis</p>
             <EmergencyRegulationButton variant="inline" />
           </div>
 
-          {/* 7. The rest of the toolkit */}
           <BetweenSessionGrid />
 
-          {/* 6. Daily quote band — gold italic Cormorant */}
           <div
             className="rounded-[20px] p-6 text-center"
             style={{ background: 'linear-gradient(135deg, #f5ede8 0%, #f0ece0 100%)' }}
@@ -180,10 +172,10 @@ export default function Dashboard() {
             </p>
           </div>
 
-          {/* Therapist connection card if a pending invite exists (kept for clinical workflow) */}
           <MyTherapistCard />
         </div>
-      </main>
+      </AppScrollContainer>
+
 
       {/* Modals & overlays — preserved exactly */}
       <WelcomeBackModal lastCheckInDaysAgo={lastCheckInDaysAgo} todayCheckedIn={todayCheckedIn} />

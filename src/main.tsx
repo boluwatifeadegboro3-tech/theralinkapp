@@ -20,9 +20,40 @@ const idle = (cb: () => void) => {
   }
 };
 
-// Initialize i18n off the critical path. The landing page is English-only and
-// doesn't need the i18n runtime synchronously — non-landing routes are lazy
-// and will await this same module on demand via dynamic import.
+// Initialize i18n off the critical path.
 idle(() => {
   import("./i18n").catch(() => {});
 });
+
+// --- Service worker registration, guarded for the Lovable preview iframe ---
+// In iframed/preview contexts the SW caches the shell and serves stale HTML,
+// so we never register there and proactively clean up anything already
+// registered from a previous visit.
+(() => {
+  const isInIframe = (() => {
+    try { return window.self !== window.top; } catch { return true; }
+  })();
+  const host = window.location.hostname;
+  const isPreviewHost =
+    host.includes("lovableproject.com") ||
+    host.includes("id-preview--") ||
+    host === "localhost" ||
+    host.startsWith("127.");
+
+  if (isInIframe || isPreviewHost) {
+    navigator.serviceWorker?.getRegistrations().then((rs) => rs.forEach((r) => r.unregister())).catch(() => {});
+    if (typeof caches !== "undefined") {
+      caches.keys().then((keys) => keys.forEach((k) => caches.delete(k))).catch(() => {});
+    }
+    return;
+  }
+
+  idle(async () => {
+    try {
+      const { registerSW } = await import("virtual:pwa-register");
+      registerSW({ immediate: true });
+    } catch {
+      // vite-plugin-pwa virtual module isn't available in some build contexts.
+    }
+  });
+})();
