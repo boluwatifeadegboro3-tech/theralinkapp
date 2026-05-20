@@ -398,36 +398,19 @@ export default function FindSupport() {
             Therapists on Theralink
           </h2>
 
-          {loading ? (
-            <div
-              className="text-center py-12 text-[14px]"
-              style={{ color: INK_SOFT, fontStyle: 'italic' }}
-            >
-              Loading…
-            </div>
-          ) : therapists.length === 0 ? (
-            <div
-              className="rounded-2xl p-8 text-center max-w-2xl mx-auto"
-              style={{
-                background: CREAM,
-                border: `1px solid ${SAGE}55`,
-              }}
-            >
-              <p
-                className="text-[16px] italic leading-relaxed"
-                style={{ fontFamily: "'Cormorant Garamond', serif", color: INK_SOFT }}
-              >
-                Theralink is in early access — our network of therapists is growing. In the
-                meantime, please explore the official UK directories below.
-              </p>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              {therapists.map((t) => (
-                <TherapistCard key={t.id} t={t} onRequest={openRequest} />
-              ))}
-            </div>
-          )}
+          <TherapistDiscoveryPanel
+            therapists={therapists}
+            loading={loading}
+            ink={INK}
+            inkSoft={INK_SOFT}
+            forestDeep={FOREST_DEEP}
+            sage={SAGE}
+            cream={CREAM}
+            renderCard={(t) => (
+              <TherapistCard key={t.id} t={t} onRequest={openRequest} />
+            )}
+          />
+
         </section>
 
         {/* 3. UK directories */}
