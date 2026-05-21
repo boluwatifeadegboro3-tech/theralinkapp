@@ -1,41 +1,49 @@
-# Fix: UK directories missing + test email not received
+# Site metadata refresh + scoped bottom-nav fade
 
-## What's going on
+Two unrelated changes bundled in one pass.
 
-### 1. UK directories missing on the Find a Therapist page
-The page you're on (`/therapists` → `TherapistMarketplace.tsx`) shows the empty state copy "*…explore the official UK directories below*", but the directories block is **not actually rendered on that page**. The BACP / UKCP / BABCP / HCPC list only exists on the separate `/find-support` page (`FindSupport.tsx`). So the copy promises something that isn't there.
+## 1. Update site title & meta description
 
-### 2. Test email never arrived
-The send did reach the queue, but it failed in the dispatcher with:
+Edit `index.html` so the head matches the new copy exactly. Replace the existing `<title>`, `description`, `og:title`, `og:description`, `og:image:alt`, `twitter:title`, `twitter:description`, `twitter:image:alt`, and the JSON-LD `description` fields:
 
-```
-status: dlq
-error_message: "Emails disabled for this project"
-```
+- **Title** (tab, search heading, og, twitter): `Theralink – The operating system for modern mental healthcare`
+- **Meta description** (search): `A quieter place for the days between. For therapists running a practice, and for anyone who just needs somewhere to put things down.`
+- **Social description** (og + twitter): `Theralink – The operating system for modern mental healthcare`
+- JSON-LD Organization + WebApplication `description`: same as the social description, kept consistent.
 
-Root cause: the email sender domain `notify.theralinkapp.me` is still in **Pending** status — DNS verification hasn't completed yet. Until DNS is verified, **no** outbound email (test or cron) will be delivered, no matter how many times we trigger it. This is not a code bug, and re-deploying / re-invoking won't fix it.
+Also normalise to one-word **healthcare** everywhere in the codebase. Replacements found:
 
-## Plan
+- `src/i18n/locales/en/support.json` — "professional mental health care" → "professional mental healthcare"
+- `src/i18n/locales/en/landing.json` — already one word, no change
+- Other localized JSON files use their own languages, not English "health care", so they are left alone.
+- Migration SQL files and dev-only `EnterpriseSetup.tsx` ("NHS Trust / Healthcare") are already one word.
 
-### A. Render UK directories on `/therapists`
-- Extract the `DIRECTORIES` array + the "Other UK directories" section out of `FindSupport.tsx` into a small reusable component `src/components/findSupport/UKDirectoriesSection.tsx` (same styling: Cormorant Garamond headings, cream cards, sage borders, external-link icon, footnote about inviting them to Theralink).
-- Use it in:
-  - `src/pages/TherapistMarketplace.tsx` — rendered **below** `<TherapistDiscoveryPanel>` so the empty-state copy is honoured.
-  - `src/pages/FindSupport.tsx` — replace the inline block with the new component (no visual change).
-- No business-logic changes, purely presentational.
+Nothing else in head needs to move. Canonical, robots, fonts, structured data type, OG image stay as they are.
 
-### B. Unblock the email
-- I can't fix DNS from inside the app. You'll need to finish DNS setup so `notify.theralinkapp.me` flips from **Pending → Active**:
-  1. Open **Cloud → Emails → Manage Domains** in your project.
-  2. Either click **Verify Domain** (if NS records are already added at your registrar) or follow the setup dialog to add the NS records shown there to your domain registrar's DNS.
-  3. Propagation can take a few minutes up to ~72h.
-- Once the domain shows **Active**, I'll re-send the test to `boluwatifeadegboro3@gmail.com` with a fresh idempotency key. The therapist-discoverability-nudge cron will then start delivering automatically (no further code changes needed).
+## 2. Fix page-transition fade — scope to bottom nav only
 
-### Out of scope
-- No changes to the email template, the cron, or the in-app banner — those are already correct; they're just blocked by DNS.
-- No marketing/bulk send.
+### Remove the route-level fade
+`src/App.tsx` currently wraps `<Outlet />` in `AnimatePresence` + `SoftTransition`, which fades the entire page (header + content + bottom nav) on every navigation. Replace `RouteFade` with a plain `Suspense` + `Outlet`, no motion wrapper. Drop the now-unused `AnimatePresence` and `SoftTransition` imports. Leave `SoftTransition` available for the components that still use it (modals, spiral, etc.).
 
-### Technical notes
-- New file: `src/components/findSupport/UKDirectoriesSection.tsx` exporting `<UKDirectoriesSection />` with props for the theme tokens (forestDeep, sage, cream, ink, inkSoft) so both pages can pass their existing constants.
-- `TherapistMarketplace.tsx`: import + render `<UKDirectoriesSection .../>` inside `<main>` after `<TherapistDiscoveryPanel>`, wrapped in `<section className="mt-16">`.
-- `FindSupport.tsx`: delete lines ~416–468 and replace with the new component.
+### Tune the bottom-nav fade
+`src/components/MobileBottomNav.tsx` already owns the scroll-driven fade via `useAppScroll`. Keep all of its show/hide logic; only adjust the motion to feel slow and consistent:
+
+- `FADE_MS` 380 → **550ms**.
+- Easing → `cubic-bezier(0.4, 0, 0.2, 1)` (ease-in-out) for both opacity and transform.
+- Keep the 6px translateY drift; add a `backdrop-filter` transition so the existing `backdrop-blur-xl` eases in alongside opacity (toggle blur amount between `0px` when hidden and the Tailwind default when visible via inline style override).
+- `prefers-reduced-motion`: keep the existing instant path (`transition: 'none'` + immediate unmount), no animation at all.
+
+The component is already shared across every screen (mounted once at the root, gated only by `useIsMobile`), so behaviour is automatically identical on Dashboard, Check-in, Progress, Admin, Profile, etc. No per-page tweaks needed.
+
+## Technical notes
+
+- `index.html` edits are pure copy changes — no build implications.
+- Removing `RouteFade` will make Suspense fallbacks (`<SplashScreen />`) appear without a cross-fade. That is the requested behaviour ("page content should appear instantly").
+- `SoftTransition` import stays out of `App.tsx` but the file itself is kept; other surfaces still use it.
+- `useBottomNavVisibility` consumers (e.g. `CaptureFab`) continue to receive the same boolean — only timing/easing changes.
+
+## Out of scope
+
+- No copy changes inside the app beyond the `support.json` "health care" → "healthcare" fix.
+- No changes to `SoftTransition` itself; modals/spiral keep their current feel.
+- No service-worker or sitemap edits.
