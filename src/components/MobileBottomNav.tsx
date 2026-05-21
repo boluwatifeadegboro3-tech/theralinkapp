@@ -24,11 +24,11 @@ const baseNavItems: NavItem[] = [
   { to: '/profile', icon: User, labelKey: 'nav.profile' },
 ];
 
-const THRESHOLD = 24;
-const IDLE_MS = 800;
-const DIRECTION_DEBOUNCE_MS = 80;
-const FADE_MS = 550;
-const FADE_EASING = 'cubic-bezier(0.4, 0, 0.2, 1)';
+const THRESHOLD = 32;
+const IDLE_MS = 900;
+const DIRECTION_DEBOUNCE_MS = 120;
+const FADE_MS = 900;
+const FADE_EASING = 'cubic-bezier(0.22, 0.61, 0.36, 1)';
 
 export const MobileBottomNav = forwardRef<HTMLElement>(function MobileBottomNav(_, ref) {
   const isMobile = useIsMobile();
