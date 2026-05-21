@@ -27,7 +27,8 @@ const baseNavItems: NavItem[] = [
 const THRESHOLD = 24;
 const IDLE_MS = 800;
 const DIRECTION_DEBOUNCE_MS = 80;
-const FADE_MS = 380;
+const FADE_MS = 550;
+const FADE_EASING = 'cubic-bezier(0.4, 0, 0.2, 1)';
 
 export const MobileBottomNav = forwardRef<HTMLElement>(function MobileBottomNav(_, ref) {
   const isMobile = useIsMobile();
@@ -117,10 +118,12 @@ export const MobileBottomNav = forwardRef<HTMLElement>(function MobileBottomNav(
         paddingBottom: 'env(safe-area-inset-bottom)',
         opacity: isVisible ? 1 : 0,
         transform: isVisible ? 'translateY(0)' : 'translateY(6px)',
+        backdropFilter: isVisible ? 'blur(24px)' : 'blur(0px)',
+        WebkitBackdropFilter: isVisible ? 'blur(24px)' : 'blur(0px)',
         transition: prefersReducedMotion.current
           ? 'none'
-          : `opacity ${FADE_MS}ms cubic-bezier(0.22, 1, 0.36, 1), transform ${FADE_MS}ms cubic-bezier(0.22, 1, 0.36, 1)`,
-        willChange: 'opacity, transform',
+          : `opacity ${FADE_MS}ms ${FADE_EASING}, transform ${FADE_MS}ms ${FADE_EASING}, backdrop-filter ${FADE_MS}ms ${FADE_EASING}, -webkit-backdrop-filter ${FADE_MS}ms ${FADE_EASING}`,
+        willChange: 'opacity, transform, backdrop-filter',
         pointerEvents: isVisible ? 'auto' : 'none',
         visibility: isMounted ? 'visible' : 'hidden',
       }}
