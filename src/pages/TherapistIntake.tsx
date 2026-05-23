@@ -417,6 +417,170 @@ export default function TherapistIntake() {
               <motion.div key="s6" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} className="space-y-5">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
+                    <Globe className="h-5 w-5 text-primary" />
+                  </div>
+                  <h2 className="font-display font-light text-2xl text-foreground leading-tight">
+                    Be findable by <em className="text-gold not-italic italic">new clients</em>
+                  </h2>
+                </div>
+                <p className="text-sm text-muted-foreground">
+                  Theralink can list you on our public Find a Therapist page. You control what's shown — and you can change or remove it any time from Settings.
+                </p>
+
+                {setupListing === null && (
+                  <div className="space-y-2">
+                    <button
+                      type="button"
+                      onClick={() => setSetupListing(true)}
+                      className="w-full h-12 rounded-2xl border-[1.5px] border-primary bg-primary/5 text-sm font-medium px-4 text-left hover:bg-primary/10 transition-colors"
+                    >
+                      Set up my public listing now
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setSetupListing(false)}
+                      className="w-full h-12 rounded-2xl border-[1.5px] border-card-border bg-card text-sm font-medium px-4 text-left hover:border-primary/40 transition-colors"
+                    >
+                      Skip for now — I'll do it later
+                    </button>
+                  </div>
+                )}
+
+                {setupListing === false && (
+                  <div className="rounded-2xl border border-card-border bg-card/60 p-4 space-y-2">
+                    <p className="text-sm text-foreground">No public listing for now.</p>
+                    <p className="text-xs text-muted-foreground">You won't appear in the Find a Therapist directory. Enable it any time from Settings → Discoverability.</p>
+                    <button type="button" onClick={() => setSetupListing(null)} className="text-xs text-primary hover:underline">Change my mind</button>
+                  </div>
+                )}
+
+                {setupListing === true && (
+                  <div className="space-y-4 pt-2 border-t border-card-border">
+                    <div className="flex items-center justify-between">
+                      <p className="text-xs text-muted-foreground">All fields required to go live.</p>
+                      <button type="button" onClick={() => setSetupListing(null)} className="text-xs text-muted-foreground hover:text-foreground">Reset</button>
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <Label htmlFor="l-name">Public display name</Label>
+                      <Input id="l-name" value={listing.public_display_name} onChange={(e) => setListing((l) => ({ ...l, public_display_name: e.target.value }))} maxLength={120} />
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <Label>Photo</Label>
+                      {listing.public_photo_url && <img src={listing.public_photo_url} alt="" className="w-20 h-20 rounded-full object-cover" />}
+                      <Input type="file" accept="image/*" disabled={photoUploading} onChange={(e) => { const f = e.target.files?.[0]; if (f) handleListingPhoto(f); }} />
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <Label htmlFor="l-mod">Modality</Label>
+                      <Input id="l-mod" value={listing.public_modality} onChange={(e) => setListing((l) => ({ ...l, public_modality: e.target.value }))} placeholder="e.g. Integrative" />
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <Label htmlFor="l-region">Region or city</Label>
+                      <Input id="l-region" value={listing.public_region} onChange={(e) => setListing((l) => ({ ...l, public_region: e.target.value }))} placeholder="e.g. London" />
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <Label htmlFor="l-bio">Public bio (280 char max)</Label>
+                      <Textarea id="l-bio" value={listing.public_bio} onChange={(e) => setListing((l) => ({ ...l, public_bio: e.target.value.slice(0, 280) }))} maxLength={280} rows={3} />
+                      <p className="text-[11px] text-muted-foreground text-right">{listing.public_bio.length}/280</p>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-3">
+                      <div className="space-y-1.5">
+                        <Label htmlFor="l-acc-body">Accreditation body</Label>
+                        <Input id="l-acc-body" value={listing.accreditation_body} onChange={(e) => setListing((l) => ({ ...l, accreditation_body: e.target.value }))} placeholder="e.g. BACP" />
+                      </div>
+                      <div className="space-y-1.5">
+                        <Label htmlFor="l-acc-num">Reg. number</Label>
+                        <Input id="l-acc-num" value={listing.accreditation_number} onChange={(e) => setListing((l) => ({ ...l, accreditation_number: e.target.value }))} />
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between gap-3 p-3 rounded-lg border border-card-border">
+                      <Label className="text-sm">Show my accreditation publicly</Label>
+                      <Switch checked={listing.discoverable_show_accreditation} onCheckedChange={(v) => setListing((l) => ({ ...l, discoverable_show_accreditation: v }))} />
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <Label>What I help with</Label>
+                      <div className="flex flex-wrap gap-1.5">
+                        {FOCUS_AREA_OPTIONS.map((fa) => {
+                          const on = listing.public_focus_areas.includes(fa);
+                          return (
+                            <button
+                              key={fa}
+                              type="button"
+                              onClick={() => setListing((l) => ({
+                                ...l,
+                                public_focus_areas: on ? l.public_focus_areas.filter((x) => x !== fa) : [...l.public_focus_areas, fa],
+                              }))}
+                              className={cn(
+                                'text-xs px-2.5 py-1 rounded-full border',
+                                on ? 'bg-primary text-primary-foreground border-primary' : 'bg-background hover:bg-accent'
+                              )}
+                            >{fa}</button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <Label>Session format</Label>
+                      <div className="flex gap-1.5">
+                        {SESSION_FORMATS.map(({ v, l }) => {
+                          const on = listing.public_session_format === v;
+                          return (
+                            <button
+                              key={v}
+                              type="button"
+                              onClick={() => setListing((cur) => ({ ...cur, public_session_format: v }))}
+                              className={cn(
+                                'text-xs px-3 py-1 rounded-full border',
+                                on ? 'bg-primary text-primary-foreground border-primary' : 'bg-background hover:bg-accent'
+                              )}
+                            >{l}</button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <Label>Languages spoken</Label>
+                      <div className="flex flex-wrap gap-1.5">
+                        {LANGUAGE_OPTIONS.map((lang) => {
+                          const on = listing.public_languages.includes(lang);
+                          return (
+                            <button
+                              key={lang}
+                              type="button"
+                              onClick={() => toggleListingLang(lang)}
+                              className={cn(
+                                'text-xs px-2.5 py-1 rounded-full border',
+                                on ? 'bg-primary text-primary-foreground border-primary' : 'bg-background hover:bg-accent'
+                              )}
+                            >{lang}</button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between gap-3 p-3 rounded-lg border border-card-border">
+                      <Label className="text-sm">Currently accepting new clients</Label>
+                      <Switch checked={listing.public_accepting_clients} onCheckedChange={(v) => setListing((l) => ({ ...l, public_accepting_clients: v }))} />
+                    </div>
+                  </div>
+                )}
+              </motion.div>
+            )}
+
+            {step === 7 && (
+              <motion.div key="s7" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} className="space-y-5">
+
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
                     <UserPlus className="h-5 w-5 text-primary" />
                   </div>
                   <h2 className="font-display font-light text-2xl text-foreground leading-tight">
