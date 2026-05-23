@@ -99,6 +99,43 @@ Deno.serve(async (req) => {
     )
   }
 
+  // Tiered auth check (see PUBLIC_TEMPLATES note above).
+  const _authHeader = req.headers.get('Authorization') || ''
+  const _serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') || ''
+  const _isService = !!_serviceKey && _authHeader === `Bearer ${_serviceKey}`
+  if (!_isService) {
+    if (PUBLIC_TEMPLATES.has(templateName)) {
+      // Public templates: anyone may invoke (used by landing-page forms).
+      // No further auth check.
+    } else {
+      // Otherwise require an authenticated admin caller.
+      const token = _authHeader.startsWith('Bearer ')
+        ? _authHeader.slice(7)
+        : ''
+      let allowed = false
+      if (token && supabaseUrl) {
+        const authClient = createClient(supabaseUrl, supabaseServiceKey!)
+        const { data: claimsData } = await authClient.auth.getClaims(token)
+        const sub = claimsData?.claims?.sub
+        if (sub) {
+          const { data: roleRow } = await authClient
+            .from('user_roles')
+            .select('role')
+            .eq('user_id', sub)
+            .eq('role', 'admin')
+            .maybeSingle()
+          if (roleRow) allowed = true
+        }
+      }
+      if (!allowed) {
+        return new Response(JSON.stringify({ error: 'Forbidden' }), {
+          status: 403,
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        })
+      }
+    }
+  }
+
   // 1. Look up template from registry (early — needed to resolve recipient)
   const template = TEMPLATES[templateName]
 
