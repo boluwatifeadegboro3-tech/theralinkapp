@@ -29,20 +29,18 @@ Deno.serve(async (req) => {
       });
     }
 
-    // Decode user ID from JWT payload directly (avoids network call)
+    // Cryptographically verify JWT before trusting user identity.
     const token = authHeader.replace("Bearer ", "");
-    let userId: string;
-    try {
-      const payloadB64 = token.split(".")[1];
-      const payload = JSON.parse(atob(payloadB64));
-      userId = payload.sub;
-      if (!userId) throw new Error("No sub claim");
-    } catch {
+    const anonKey = Deno.env.get("SUPABASE_ANON_KEY")!;
+    const authClient = createClient(supabaseUrl, anonKey);
+    const { data: claimsData, error: claimsError } = await authClient.auth.getClaims(token);
+    if (claimsError || !claimsData?.claims?.sub) {
       return new Response(JSON.stringify({ error: "Invalid token" }), {
         status: 401,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
+    const userId = claimsData.claims.sub as string;
 
     // Use service role to update last_active_at (bypasses RLS)
     const supabase = createClient(supabaseUrl, supabaseServiceKey);

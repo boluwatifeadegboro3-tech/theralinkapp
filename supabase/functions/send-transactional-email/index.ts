@@ -2,6 +2,7 @@ import * as React from 'npm:react@18.3.1'
 import { renderAsync } from 'npm:@react-email/components@0.0.22'
 import { createClient } from 'npm:@supabase/supabase-js@2'
 import { TEMPLATES } from '../_shared/transactional-email-templates/registry.ts'
+import { checkRateLimit, ipPrefixFromRequest } from '../_shared/rate-limit.ts'
 
 // Configuration baked in at scaffold time — do NOT change these manually.
 // To update, re-run the email domain setup flow.
@@ -106,7 +107,38 @@ Deno.serve(async (req) => {
   if (!_isService) {
     if (PUBLIC_TEMPLATES.has(templateName)) {
       // Public templates: anyone may invoke (used by landing-page forms).
-      // No further auth check.
+      // Apply strict per-IP + per-recipient rate limits to prevent abuse
+      // (brand spam to arbitrary addresses using the public anon key).
+      const ipPrefix = ipPrefixFromRequest(req)
+      const ipRl = await checkRateLimit(`tx-email-pub:ip:${ipPrefix}`, 5, 3600)
+      if (!ipRl.allowed) {
+        return new Response(JSON.stringify({ error: 'Too many requests' }), {
+          status: 429,
+          headers: {
+            ...corsHeaders,
+            'Content-Type': 'application/json',
+            'Retry-After': String(ipRl.retryAfter),
+          },
+        })
+      }
+      const recipKey = (recipientEmail || '').toLowerCase()
+      if (recipKey) {
+        const recipRl = await checkRateLimit(
+          `tx-email-pub:to:${recipKey}:${templateName}`,
+          2,
+          86400,
+        )
+        if (!recipRl.allowed) {
+          return new Response(JSON.stringify({ error: 'Too many requests' }), {
+            status: 429,
+            headers: {
+              ...corsHeaders,
+              'Content-Type': 'application/json',
+              'Retry-After': String(recipRl.retryAfter),
+            },
+          })
+        }
+      }
     } else {
       // Otherwise require an authenticated admin caller.
       const token = _authHeader.startsWith('Bearer ')
