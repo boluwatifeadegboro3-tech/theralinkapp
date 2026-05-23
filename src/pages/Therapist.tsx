@@ -536,10 +536,8 @@ export default function Therapist() {
         }
         return (
           <>
-            <div className="px-4 sm:px-6 pt-4">
-              <DiscoverabilityIntroCard />
-            </div>
             <HomeView
+
               activeClients={activeClients}
               assignments={assignments}
               sessionsThisWeek={sessionsThisWeek}
