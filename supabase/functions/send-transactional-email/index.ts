@@ -30,15 +30,25 @@ function generateToken(): string {
     .join('')
 }
 
-// Auth note: this function uses verify_jwt = true in config.toml, so Supabase's
-// gateway validates the caller's JWT (anon or service_role) before the request
-// reaches this code. No in-function auth check is needed.
+// Auth model (defense in depth):
+//   1. Service-role bearer → may send any template (used by cron jobs and
+//      other server-side edge functions invoked with the service key).
+//   2. Authenticated admin user → may send any template (used by the
+//      AdminModeration UI to notify therapists of approval/rejection).
+//   3. Anonymous / regular users → may only send templates explicitly
+//      whitelisted in PUBLIC_TEMPLATES (e.g. the landing-page early-access
+//      welcome email triggered by visitors submitting their own address).
+// Any other caller is rejected so the public anon key cannot be abused to
+// send arbitrary Theralink-branded emails to arbitrary recipients.
+const PUBLIC_TEMPLATES = new Set<string>(['early-access-welcome'])
 
 Deno.serve(async (req) => {
   // Handle CORS preflight
   if (req.method === 'OPTIONS') {
     return new Response(null, { headers: corsHeaders })
   }
+
+
 
   const supabaseUrl = Deno.env.get('SUPABASE_URL')
   const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')
@@ -89,15 +99,50 @@ Deno.serve(async (req) => {
     )
   }
 
+  // Tiered auth check (see PUBLIC_TEMPLATES note above).
+  const _authHeader = req.headers.get('Authorization') || ''
+  const _serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') || ''
+  const _isService = !!_serviceKey && _authHeader === `Bearer ${_serviceKey}`
+  if (!_isService) {
+    if (PUBLIC_TEMPLATES.has(templateName)) {
+      // Public templates: anyone may invoke (used by landing-page forms).
+      // No further auth check.
+    } else {
+      // Otherwise require an authenticated admin caller.
+      const token = _authHeader.startsWith('Bearer ')
+        ? _authHeader.slice(7)
+        : ''
+      let allowed = false
+      if (token && supabaseUrl) {
+        const authClient = createClient(supabaseUrl, supabaseServiceKey!)
+        const { data: claimsData } = await authClient.auth.getClaims(token)
+        const sub = claimsData?.claims?.sub
+        if (sub) {
+          const { data: roleRow } = await authClient
+            .from('user_roles')
+            .select('role')
+            .eq('user_id', sub)
+            .eq('role', 'admin')
+            .maybeSingle()
+          if (roleRow) allowed = true
+        }
+      }
+      if (!allowed) {
+        return new Response(JSON.stringify({ error: 'Forbidden' }), {
+          status: 403,
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        })
+      }
+    }
+  }
+
   // 1. Look up template from registry (early — needed to resolve recipient)
   const template = TEMPLATES[templateName]
 
   if (!template) {
     console.error('Template not found in registry', { templateName })
     return new Response(
-      JSON.stringify({
-        error: `Template '${templateName}' not found. Available: ${Object.keys(TEMPLATES).join(', ')}`,
-      }),
+      JSON.stringify({ error: 'Template not found' }),
       {
         status: 404,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
