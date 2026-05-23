@@ -6,7 +6,17 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
-const UNSUBSCRIBE_SECRET = "theralink-unsub-2024";
+const UNSUBSCRIBE_SECRET = Deno.env.get("UNSUBSCRIBE_HMAC_SECRET")!;
+
+function isAuthorizedCron(req: Request): boolean {
+  const cronSecret = Deno.env.get("CRON_SECRET");
+  const provided = req.headers.get("x-cron-secret");
+  const authHeader = req.headers.get("Authorization") || "";
+  const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
+  if (cronSecret && provided === cronSecret) return true;
+  if (serviceKey && authHeader === `Bearer ${serviceKey}`) return true;
+  return false;
+}
 
 async function generateUnsubscribeToken(userId: string): Promise<string> {
   const timestamp = Date.now().toString();
