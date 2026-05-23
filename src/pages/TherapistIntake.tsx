@@ -51,12 +51,33 @@ export default function TherapistIntake() {
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
 
+  // Step 6: discoverability (public Find-a-Therapist listing)
+  const [setupListing, setSetupListing] = useState<null | boolean>(null); // null = not chosen, true = expand form, false = skip
+  const [listing, setListing] = useState({
+    public_display_name: '',
+    public_photo_url: '',
+    public_modality: '',
+    public_region: '',
+    public_bio: '',
+    public_languages: ['English'] as string[],
+    accreditation_body: '',
+    accreditation_number: '',
+    discoverable_show_accreditation: false,
+    public_focus_areas: [] as string[],
+    public_session_format: 'both' as 'in_person' | 'online' | 'both',
+    public_accepting_clients: true,
+  });
+  const [photoUploading, setPhotoUploading] = useState(false);
+
   // Strict gate — only therapist intent allowed here
   useEffect(() => {
     if (authLoading) return;
     if (!user) { navigate('/auth'); return; }
     const stored = (profile as any)?.intent_role || localStorage.getItem(ROLE_KEY);
     if (!stored) navigate('/role-select', { replace: true });
+    else if (stored === 'client') navigate('/onboarding', { replace: true });
+    else if (profile?.onboarding_completed) navigate('/therapist', { replace: true });
+  }, [user, profile, authLoading, navigate]);
     else if (stored === 'client') navigate('/onboarding', { replace: true });
     else if (profile?.onboarding_completed) navigate('/therapist', { replace: true });
   }, [user, profile, authLoading, navigate]);
