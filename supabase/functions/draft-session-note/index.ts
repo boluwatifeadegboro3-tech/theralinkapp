@@ -36,6 +36,20 @@ Deno.serve(async (req) => {
     }
     const therapistId = claimsData.claims.sub;
 
+    // Per-user + per-IP rate limit
+    const dsnIp = ipPrefixFromRequest(req);
+    const dsnRlUser = await checkRateLimit(`draft-session-note:user:${therapistId}`, 10, 60);
+    const dsnRlIp = await checkRateLimit(`draft-session-note:ip:${dsnIp}`, 40, 60);
+    if (!dsnRlUser.allowed || !dsnRlIp.allowed) {
+      return new Response(JSON.stringify({ error: 'Too many requests.' }), {
+        status: 429,
+        headers: {
+          ...corsHeaders, 'Content-Type': 'application/json',
+          'Retry-After': String(Math.max(dsnRlUser.retryAfter, dsnRlIp.retryAfter)),
+        },
+      });
+    }
+
     const { clientId, sessionType, themes, previousNotes } = await req.json();
 
     if (!clientId) {
