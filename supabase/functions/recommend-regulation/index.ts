@@ -1,5 +1,6 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.2";
+import { checkRateLimit, ipPrefixFromRequest } from "../_shared/rate-limit.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -61,6 +62,20 @@ serve(async (req) => {
       return new Response(JSON.stringify({ error: "Unauthorized" }), {
         status: 401,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    // Per-user rate limit (AI gateway)
+    const recIp = ipPrefixFromRequest(req);
+    const recRlUser = await checkRateLimit(`recommend-regulation:user:${userData.user.id}`, 15, 60);
+    const recRlIp = await checkRateLimit(`recommend-regulation:ip:${recIp}`, 40, 60);
+    if (!recRlUser.allowed || !recRlIp.allowed) {
+      return new Response(JSON.stringify({ error: "Too many requests" }), {
+        status: 429,
+        headers: {
+          ...corsHeaders, "Content-Type": "application/json",
+          "Retry-After": String(Math.max(recRlUser.retryAfter, recRlIp.retryAfter)),
+        },
       });
     }
 
