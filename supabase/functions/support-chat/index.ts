@@ -247,6 +247,20 @@ serve(async (req) => {
 
     const authenticatedUserId = authUser.id;
 
+    // Per-user + per-IP rate limit (AI credit drain protection)
+    const scIp = ipPrefixFromRequest(req);
+    const scRlUser = await checkRateLimit(`support-chat:user:${authenticatedUserId}`, 30, 60);
+    const scRlIp = await checkRateLimit(`support-chat:ip:${scIp}`, 100, 60);
+    if (!scRlUser.allowed || !scRlIp.allowed) {
+      return new Response(JSON.stringify({ error: "Too many requests." }), {
+        status: 429,
+        headers: {
+          ...corsHeaders, "Content-Type": "application/json",
+          "Retry-After": String(Math.max(scRlUser.retryAfter, scRlIp.retryAfter)),
+        },
+      });
+    }
+
     const { messages, conversationId, language } = await req.json();
     
     // Input validation
