@@ -175,19 +175,42 @@ export default function TherapistIntake() {
     setSubmitting(true);
     try {
       const finalModality = modality === 'Other' ? modalityOther.trim() : modality;
+      const baseUpdate: Record<string, any> = {
+        intent_role: 'therapist',
+        nickname: name.trim(),
+        professional_title: title,
+        practice_modality: finalModality,
+        current_client_count: Number(clientCount),
+        between_session_challenges: challenges.map((c) => (c === 'Other' ? challengeOther.trim() : c)),
+        referral_source: referral,
+        onboarding_completed: true,
+        dismissed_first_client_prompt: opts.sendInvite,
+      };
+
+      if (setupListing === true && listingValid) {
+        Object.assign(baseUpdate, {
+          discoverable: true,
+          discoverable_status: 'approved',
+          discoverable_submitted_at: new Date().toISOString(),
+          discoverable_rejection_reason: null,
+          public_display_name: listing.public_display_name.trim(),
+          public_modality: listing.public_modality.trim(),
+          public_region: listing.public_region.trim(),
+          public_bio: listing.public_bio.trim(),
+          public_photo_url: listing.public_photo_url,
+          public_languages: listing.public_languages,
+          accreditation_body: listing.accreditation_body.trim(),
+          accreditation_number: listing.accreditation_number.trim(),
+          discoverable_show_accreditation: listing.discoverable_show_accreditation,
+          public_focus_areas: listing.public_focus_areas,
+          public_session_format: listing.public_session_format,
+          public_accepting_clients: listing.public_accepting_clients,
+        });
+      }
+
       const { error } = await supabase
         .from('profiles')
-        .update({
-          intent_role: 'therapist',
-          nickname: name.trim(),
-          professional_title: title,
-          practice_modality: finalModality,
-          current_client_count: Number(clientCount),
-          between_session_challenges: challenges.map((c) => (c === 'Other' ? challengeOther.trim() : c)),
-          referral_source: referral,
-          onboarding_completed: true,
-          dismissed_first_client_prompt: opts.sendInvite,
-        } as any)
+        .update(baseUpdate as any)
         .eq('id', user.id);
       if (error) throw error;
 
