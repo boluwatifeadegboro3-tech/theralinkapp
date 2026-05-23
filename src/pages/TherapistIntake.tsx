@@ -78,13 +78,58 @@ export default function TherapistIntake() {
     else if (stored === 'client') navigate('/onboarding', { replace: true });
     else if (profile?.onboarding_completed) navigate('/therapist', { replace: true });
   }, [user, profile, authLoading, navigate]);
-    else if (stored === 'client') navigate('/onboarding', { replace: true });
-    else if (profile?.onboarding_completed) navigate('/therapist', { replace: true });
-  }, [user, profile, authLoading, navigate]);
+
+  // Prefill listing display name + modality from intake answers when the user
+  // opens the discoverability step.
+  useEffect(() => {
+    if (step !== 6 || setupListing !== true) return;
+    setListing((l) => ({
+      ...l,
+      public_display_name: l.public_display_name || [title, name].filter(Boolean).join(' ').trim() || name.trim(),
+      public_modality: l.public_modality || (modality === 'Other' ? modalityOther.trim() : modality),
+    }));
+  }, [step, setupListing, title, name, modality, modalityOther]);
 
   const toggleChallenge = (c: string) => {
     setChallenges((prev) => prev.includes(c) ? prev.filter((x) => x !== c) : [...prev, c]);
   };
+
+  const toggleListingLang = (lang: string) => {
+    setListing((l) => ({
+      ...l,
+      public_languages: l.public_languages.includes(lang)
+        ? l.public_languages.filter((x) => x !== lang)
+        : [...l.public_languages, lang],
+    }));
+  };
+
+  const handleListingPhoto = async (file: File) => {
+    if (!user) return;
+    setPhotoUploading(true);
+    try {
+      const ext = file.name.split('.').pop() || 'jpg';
+      const path = `${user.id}/photo-${Date.now()}.${ext}`;
+      const { error } = await supabase.storage.from('therapist-public-photos').upload(path, file, { upsert: true });
+      if (error) { toast({ title: 'Upload failed', description: error.message, variant: 'destructive' }); return; }
+      const { data } = supabase.storage.from('therapist-public-photos').getPublicUrl(path);
+      setListing((l) => ({ ...l, public_photo_url: data.publicUrl }));
+    } finally {
+      setPhotoUploading(false);
+    }
+  };
+
+  const listingValid =
+    setupListing === true &&
+    listing.public_display_name.trim().length > 0 &&
+    !!listing.public_photo_url &&
+    listing.public_modality.trim().length > 0 &&
+    listing.public_region.trim().length > 0 &&
+    listing.public_bio.trim().length > 0 &&
+    listing.public_bio.length <= 280 &&
+    listing.accreditation_body.trim().length > 0 &&
+    listing.accreditation_number.trim().length > 0 &&
+    listing.public_focus_areas.length > 0 &&
+    listing.public_languages.length > 0;
 
   const canNext =
     (step === 1 && !!title && name.trim().length > 0) ||
@@ -92,7 +137,8 @@ export default function TherapistIntake() {
     (step === 3 && clientCount !== '' && Number(clientCount) >= 0 && Number(clientCount) <= 200) ||
     (step === 4 && challenges.length > 0 && (!challenges.includes('Other') || challengeOther.trim().length > 0)) ||
     (step === 5 && !!referral) ||
-    (step === 6); // invite step — skip is always allowed
+    (step === 6 && (setupListing === false || listingValid)) ||
+    (step === 7); // invite step — skip is always allowed
 
   const sendInviteBestEffort = async (therapistUserId: string) => {
     const email = inviteEmail.trim().toLowerCase();
