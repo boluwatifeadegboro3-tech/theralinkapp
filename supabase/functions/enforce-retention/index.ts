@@ -13,17 +13,16 @@ serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
   try {
-    // Only callable with the service-role key, CRON_SECRET, or the project's anon key (cron uses anon).
+    // Only callable with the service-role key or a dedicated CRON_SECRET header.
+    // The public anon key is explicitly rejected — it is embedded in the client bundle.
     const cronSecret = Deno.env.get("CRON_SECRET");
     const provided = req.headers.get("x-cron-secret");
     const authHeader = req.headers.get("Authorization") || "";
     const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-    const anonKey = Deno.env.get("SUPABASE_ANON_KEY") || "";
 
     const isCron = cronSecret && provided === cronSecret;
     const isService = authHeader === `Bearer ${serviceKey}`;
-    const isAnonCron = anonKey && authHeader === `Bearer ${anonKey}`;
-    if (!isCron && !isService && !isAnonCron) {
+    if (!isCron && !isService) {
       return new Response(JSON.stringify({ error: "Forbidden" }), { status: 403, headers: corsHeaders });
     }
 

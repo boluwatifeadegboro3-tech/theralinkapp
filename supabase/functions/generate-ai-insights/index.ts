@@ -58,20 +58,18 @@ serve(async (req) => {
 
     const supabaseAdmin = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
 
-    // Validate the JWT by decoding claims directly (stateless, no server call needed)
+    // Cryptographically verify the JWT against Supabase auth (never trust unsigned claims)
+    const SUPABASE_ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY")!;
+    const supabaseAuth = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
     const token = authHeader.replace("Bearer ", "");
-    let userId: string;
-    try {
-      const [, payloadB64] = token.split(".");
-      const payload = JSON.parse(atob(payloadB64.replace(/-/g, "+").replace(/_/g, "/")));
-      if (!payload?.sub) throw new Error("No sub in token");
-      userId = payload.sub as string;
-    } catch {
+    const { data: claimsData, error: claimsError } = await supabaseAuth.auth.getClaims(token);
+    if (claimsError || !claimsData?.claims?.sub) {
       return new Response(JSON.stringify({ error: "Unauthorized" }), {
         status: 401,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
+    const userId = claimsData.claims.sub as string;
 
     // Check if we already generated insights today
     const today = new Date();
