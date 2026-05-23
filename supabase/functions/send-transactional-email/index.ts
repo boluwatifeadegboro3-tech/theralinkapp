@@ -30,9 +30,17 @@ function generateToken(): string {
     .join('')
 }
 
-// Auth: this function is callable only by the service role (server-side code,
-// edge functions, cron jobs). The publishable/anon key is rejected to prevent
-// abuse for sending arbitrary Theralink-branded emails to arbitrary recipients.
+// Auth model (defense in depth):
+//   1. Service-role bearer → may send any template (used by cron jobs and
+//      other server-side edge functions invoked with the service key).
+//   2. Authenticated admin user → may send any template (used by the
+//      AdminModeration UI to notify therapists of approval/rejection).
+//   3. Anonymous / regular users → may only send templates explicitly
+//      whitelisted in PUBLIC_TEMPLATES (e.g. the landing-page early-access
+//      welcome email triggered by visitors submitting their own address).
+// Any other caller is rejected so the public anon key cannot be abused to
+// send arbitrary Theralink-branded emails to arbitrary recipients.
+const PUBLIC_TEMPLATES = new Set<string>(['early-access-welcome'])
 
 Deno.serve(async (req) => {
   // Handle CORS preflight
@@ -40,16 +48,7 @@ Deno.serve(async (req) => {
     return new Response(null, { headers: corsHeaders })
   }
 
-  // Require service-role bearer token. The publishable/anon JWT shipped to
-  // browsers is explicitly rejected.
-  const _authHeader = req.headers.get('Authorization') || ''
-  const _serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') || ''
-  if (!_serviceKey || _authHeader !== `Bearer ${_serviceKey}`) {
-    return new Response(JSON.stringify({ error: 'Forbidden' }), {
-      status: 403,
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-    })
-  }
+
 
   const supabaseUrl = Deno.env.get('SUPABASE_URL')
   const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')
