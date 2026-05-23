@@ -71,6 +71,20 @@ serve(async (req) => {
       });
     }
 
+    // Per-user + per-IP rate limit
+    const ssIp = ipPrefixFromRequest(req);
+    const ssRlUser = await checkRateLimit(`spiral-support:user:${userData.user.id}`, 20, 60);
+    const ssRlIp = await checkRateLimit(`spiral-support:ip:${ssIp}`, 60, 60);
+    if (!ssRlUser.allowed || !ssRlIp.allowed) {
+      return new Response(JSON.stringify({ error: "Too many requests." }), {
+        status: 429,
+        headers: {
+          ...corsHeaders, "Content-Type": "application/json",
+          "Retry-After": String(Math.max(ssRlUser.retryAfter, ssRlIp.retryAfter)),
+        },
+      });
+    }
+
     const systemPrompt = `You are a crisis-trained companion helping someone who just completed a spiral interruption exercise. They have already done ${technique || 'breathing/grounding'} work.
 
 CONTEXT: The user was spiraling and has just completed a forced regulation technique. Their nervous system is settling. They shared what was on their mind.
