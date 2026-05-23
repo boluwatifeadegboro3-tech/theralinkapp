@@ -1,5 +1,6 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
+import { checkRateLimit, ipPrefixFromRequest } from "../_shared/rate-limit.ts";
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -132,6 +133,24 @@ serve(async (req) => {
     }
 
     const authenticatedUserId = authUser.id;
+
+    // Per-user rate limit (AI gateway, chat)
+    const scIp = ipPrefixFromRequest(req);
+    const scRlUser = await checkRateLimit(`spiral-chat:user:${authenticatedUserId}`, 20, 60);
+    const scRlIp = await checkRateLimit(`spiral-chat:ip:${scIp}`, 60, 60);
+    if (!scRlUser.allowed || !scRlIp.allowed) {
+      return new Response(
+        JSON.stringify({ error: 'Too many requests. Please wait a moment.' }),
+        {
+          status: 429,
+          headers: {
+            ...corsHeaders, 'Content-Type': 'application/json',
+            'Retry-After': String(Math.max(scRlUser.retryAfter, scRlIp.retryAfter)),
+          },
+        },
+      );
+    }
+
     
     const { message, history, mode } = await req.json();
 

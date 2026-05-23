@@ -1,5 +1,6 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { checkRateLimit, ipPrefixFromRequest } from "../_shared/rate-limit.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -70,6 +71,21 @@ serve(async (req) => {
       });
     }
     const userId = claimsData.claims.sub as string;
+
+    // Per-user rate limit (AI gateway)
+    const gaiIp = ipPrefixFromRequest(req);
+    const gaiRlUser = await checkRateLimit(`generate-ai-insights:user:${userId}`, 5, 3600);
+    const gaiRlIp = await checkRateLimit(`generate-ai-insights:ip:${gaiIp}`, 20, 3600);
+    if (!gaiRlUser.allowed || !gaiRlIp.allowed) {
+      return new Response(JSON.stringify({ error: "Too many requests" }), {
+        status: 429,
+        headers: {
+          ...corsHeaders, "Content-Type": "application/json",
+          "Retry-After": String(Math.max(gaiRlUser.retryAfter, gaiRlIp.retryAfter)),
+        },
+      });
+    }
+
 
     // Check if we already generated insights today
     const today = new Date();

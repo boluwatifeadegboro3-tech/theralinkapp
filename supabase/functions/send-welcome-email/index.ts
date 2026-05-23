@@ -1,4 +1,6 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.4';
+import { checkRateLimit, ipPrefixFromRequest } from '../_shared/rate-limit.ts';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -11,10 +13,45 @@ serve(async (req) => {
   }
 
   try {
+    // Require authenticated caller (welcome email sent post-signup while user is signed in)
+    const authHeader = req.headers.get('Authorization');
+    if (!authHeader?.startsWith('Bearer ')) {
+      return new Response(JSON.stringify({ error: 'Unauthorized' }), {
+        status: 401,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+    const token = authHeader.replace('Bearer ', '');
+    const supabaseAuth = createClient(
+      Deno.env.get('SUPABASE_URL')!,
+      Deno.env.get('SUPABASE_ANON_KEY')!,
+      { auth: { persistSession: false } },
+    );
+    const { data: claimsData, error: claimsError } = await supabaseAuth.auth.getClaims(token);
+    if (claimsError || !claimsData?.claims?.sub) {
+      return new Response(JSON.stringify({ error: 'Unauthorized' }), {
+        status: 401,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+    const userId = claimsData.claims.sub as string;
+
+    // Rate limit: max 3 welcome emails per user per hour, plus IP cap
+    const ipPrefix = ipPrefixFromRequest(req);
+    const rlUser = await checkRateLimit(`send-welcome-email:user:${userId}`, 3, 3600);
+    const rlIp = await checkRateLimit(`send-welcome-email:ip:${ipPrefix}`, 10, 3600);
+    if (!rlUser.allowed || !rlIp.allowed) {
+      const retryAfter = Math.max(rlUser.retryAfter, rlIp.retryAfter);
+      return new Response(JSON.stringify({ error: 'Too many requests' }), {
+        status: 429,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json', 'Retry-After': String(retryAfter) },
+      });
+    }
+
     const { email, nickname } = await req.json();
 
-    if (!email) {
-      return new Response(JSON.stringify({ error: 'Email is required' }), {
+    if (!email || typeof email !== 'string' || email.length > 255) {
+      return new Response(JSON.stringify({ error: 'Valid email is required' }), {
         status: 400,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
@@ -28,7 +65,8 @@ serve(async (req) => {
       });
     }
 
-    const greeting = nickname ? `Hi ${nickname},` : 'Hi there,';
+    const safeNick = typeof nickname === 'string' ? nickname.slice(0, 50).replace(/[<>]/g, '') : '';
+    const greeting = safeNick ? `Hi ${safeNick},` : 'Hi there,';
 
     const htmlContent = `
 <!DOCTYPE html>
@@ -43,72 +81,26 @@ serve(async (req) => {
     <tr>
       <td align="center">
         <table width="600" cellpadding="0" cellspacing="0" style="background-color:#ffffff;border-radius:12px;overflow:hidden;max-width:600px;width:100%;">
-          <!-- Header -->
           <tr>
             <td align="center" style="background-color:#7c5cbf;padding:36px 40px;">
               <h1 style="margin:0;color:#ffffff;font-size:26px;font-weight:700;letter-spacing:0.5px;">🌿 Theralink</h1>
               <p style="margin:8px 0 0;color:#e0d4f7;font-size:14px;">Your mental wellness companion</p>
             </td>
           </tr>
-          <!-- Body -->
           <tr>
             <td style="padding:40px 48px 32px;">
-              <p style="margin:0 0 8px;color:#7c5cbf;font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:1px;">Welcome</p>
               <h2 style="margin:0 0 20px;color:#1a1a2e;font-size:24px;font-weight:700;line-height:1.3;">You've taken the first step 🎉</h2>
               <p style="margin:0 0 16px;color:#55575d;font-size:15px;line-height:1.7;">${greeting}</p>
               <p style="margin:0 0 16px;color:#55575d;font-size:15px;line-height:1.7;">
-                We're so glad you're here. Theralink is your private space to check in with how you're feeling, 
-                build healthy habits, and get the support you need — whether that's through guided tracks, 
-                daily check-ins, or a conversation with Thera, your AI wellness companion.
+                We're so glad you're here. Theralink is your private space to check in with how you're feeling, build healthy habits, and get the support you need.
               </p>
-              <p style="margin:0 0 32px;color:#55575d;font-size:15px;line-height:1.7;">
-                Your journey to better mental wellbeing starts today. We'll be with you every step of the way.
-              </p>
-              <!-- CTA Button -->
-              <table cellpadding="0" cellspacing="0" style="margin:0 0 32px;">
+              <table cellpadding="0" cellspacing="0" style="margin:24px 0;">
                 <tr>
                   <td align="center" style="background-color:#7c5cbf;border-radius:8px;padding:14px 32px;">
-                    <a href="https://theralinkapp.lovable.app" style="color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;display:inline-block;">
-                      Start your journey →
-                    </a>
+                    <a href="https://theralinkapp.me" style="color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;display:inline-block;">Start your journey →</a>
                   </td>
                 </tr>
               </table>
-              <!-- Feature highlights -->
-              <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#f9f7ff;border-radius:8px;padding:0;margin:0 0 32px;">
-                <tr>
-                  <td style="padding:20px 24px;">
-                    <p style="margin:0 0 12px;color:#7c5cbf;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px;">What you can do with Theralink</p>
-                    <table cellpadding="0" cellspacing="0" width="100%">
-                      <tr>
-                        <td style="padding:6px 0;color:#4a4a6a;font-size:14px;line-height:1.5;">✅ &nbsp;Daily mood check-ins to track your wellbeing</td>
-                      </tr>
-                      <tr>
-                        <td style="padding:6px 0;color:#4a4a6a;font-size:14px;line-height:1.5;">💬 &nbsp;Chat with Thera, your AI support companion</td>
-                      </tr>
-                      <tr>
-                        <td style="padding:6px 0;color:#4a4a6a;font-size:14px;line-height:1.5;">📚 &nbsp;Explore guided tracks and coping skills</td>
-                      </tr>
-                      <tr>
-                        <td style="padding:6px 0;color:#4a4a6a;font-size:14px;line-height:1.5;">🤝 &nbsp;Connect with a verified therapist</td>
-                      </tr>
-                    </table>
-                  </td>
-                </tr>
-              </table>
-              <p style="margin:0;color:#999999;font-size:13px;line-height:1.6;">
-                If you have any questions, simply reply to this email — we're always happy to help.
-              </p>
-            </td>
-          </tr>
-          <!-- Footer -->
-          <tr>
-            <td style="background-color:#f4f1fb;padding:24px 48px;text-align:center;border-top:1px solid #e8e0f5;">
-              <p style="margin:0 0 6px;color:#7c5cbf;font-size:13px;font-weight:600;">Theralink</p>
-              <p style="margin:0;color:#aaaaaa;font-size:12px;line-height:1.6;">
-                You're receiving this email because you just created a Theralink account.<br/>
-                Your data is private and protected under UK GDPR.
-              </p>
             </td>
           </tr>
         </table>
@@ -146,7 +138,7 @@ serve(async (req) => {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     });
   } catch (err) {
-    console.error('Unexpected error:', err);
+    console.error('send-welcome-email error:', err);
     return new Response(JSON.stringify({ error: 'Internal server error' }), {
       status: 500,
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },

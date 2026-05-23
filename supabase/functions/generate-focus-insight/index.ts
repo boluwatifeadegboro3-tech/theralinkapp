@@ -1,5 +1,6 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.2";
+import { checkRateLimit, ipPrefixFromRequest } from "../_shared/rate-limit.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -48,6 +49,20 @@ serve(async (req) => {
     }
 
     console.log("[GENERATE-FOCUS-INSIGHT] Authenticated user:", userData.user.id);
+
+    // Per-user rate limit (AI gateway)
+    const gfiIp = ipPrefixFromRequest(req);
+    const gfiRlUser = await checkRateLimit(`generate-focus-insight:user:${userData.user.id}`, 10, 60);
+    const gfiRlIp = await checkRateLimit(`generate-focus-insight:ip:${gfiIp}`, 30, 60);
+    if (!gfiRlUser.allowed || !gfiRlIp.allowed) {
+      return new Response(JSON.stringify({ error: "Too many requests" }), {
+        status: 429,
+        headers: {
+          ...corsHeaders, "Content-Type": "application/json",
+          "Retry-After": String(Math.max(gfiRlUser.retryAfter, gfiRlIp.retryAfter)),
+        },
+      });
+    }
 
     const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
     if (!LOVABLE_API_KEY) throw new Error("LOVABLE_API_KEY is not configured");

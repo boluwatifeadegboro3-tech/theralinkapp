@@ -1,4 +1,5 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+import { checkRateLimit, ipPrefixFromRequest } from '../_shared/rate-limit.ts';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -28,6 +29,21 @@ Deno.serve(async (req) => {
     if (claimsError || !claimsData?.claims) {
       return new Response(JSON.stringify({ error: 'Unauthorized' }), {
         status: 401, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
+    // Per-user rate limit (AI gateway)
+    const userId = claimsData.claims.sub as string;
+    const pcrIp = ipPrefixFromRequest(req);
+    const pcrRlUser = await checkRateLimit(`post-checkin-reflection:user:${userId}`, 10, 60);
+    const pcrRlIp = await checkRateLimit(`post-checkin-reflection:ip:${pcrIp}`, 30, 60);
+    if (!pcrRlUser.allowed || !pcrRlIp.allowed) {
+      return new Response(JSON.stringify({ message: null }), {
+        status: 429,
+        headers: {
+          ...corsHeaders, 'Content-Type': 'application/json',
+          'Retry-After': String(Math.max(pcrRlUser.retryAfter, pcrRlIp.retryAfter)),
+        },
       });
     }
 

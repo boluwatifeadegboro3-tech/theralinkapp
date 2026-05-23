@@ -1,4 +1,5 @@
 import { createClient } from 'npm:@supabase/supabase-js@2'
+import { checkRateLimit, ipPrefixFromRequest } from '../_shared/rate-limit.ts'
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -14,6 +15,50 @@ Deno.serve(async (req) => {
   const supabaseUrl = Deno.env.get('SUPABASE_URL')!
   const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
   const supabase = createClient(supabaseUrl, serviceKey)
+
+  // Require authenticated caller OR internal service-role/cron secret
+  const authHeader = req.headers.get('Authorization') || ''
+  const cronSecret = req.headers.get('x-cron-secret')
+  const CRON_SECRET = Deno.env.get('CRON_SECRET')
+  const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
+  const isService =
+    authHeader === `Bearer ${SERVICE_KEY}` ||
+    (CRON_SECRET && (cronSecret === CRON_SECRET || authHeader === `Bearer ${CRON_SECRET}`))
+
+  if (!isService) {
+    if (!authHeader.startsWith('Bearer ')) {
+      return new Response(JSON.stringify({ error: 'Unauthorized' }), {
+        status: 401,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      })
+    }
+    const anon = createClient(supabaseUrl, Deno.env.get('SUPABASE_ANON_KEY')!, {
+      auth: { persistSession: false },
+    })
+    const { data: claims, error: claimsErr } = await anon.auth.getClaims(
+      authHeader.replace('Bearer ', ''),
+    )
+    if (claimsErr || !claims?.claims?.sub) {
+      return new Response(JSON.stringify({ error: 'Unauthorized' }), {
+        status: 401,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      })
+    }
+    const userId = claims.claims.sub as string
+    const ipPrefix = ipPrefixFromRequest(req)
+    const rl = await checkRateLimit(`notify-admins-therapist-app:user:${userId}`, 3, 3600)
+    const rlIp = await checkRateLimit(`notify-admins-therapist-app:ip:${ipPrefix}`, 10, 3600)
+    if (!rl.allowed || !rlIp.allowed) {
+      return new Response(JSON.stringify({ error: 'Too many requests' }), {
+        status: 429,
+        headers: {
+          ...corsHeaders,
+          'Content-Type': 'application/json',
+          'Retry-After': String(Math.max(rl.retryAfter, rlIp.retryAfter)),
+        },
+      })
+    }
+  }
 
   let applicationId: string | undefined
   try {

@@ -1,5 +1,6 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.2";
+import { checkRateLimit, ipPrefixFromRequest } from "../_shared/rate-limit.ts";
 
 const resendApiKey = Deno.env.get("RESEND_API_KEY");
 
@@ -249,6 +250,44 @@ const handler = async (req: Request): Promise<Response> => {
 
   try {
     logStep("Starting notification handler");
+
+    // Require authenticated caller (moderator admin actions) or service-role
+    const authHeader = req.headers.get("Authorization") || "";
+    const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+    const isService = authHeader === `Bearer ${SERVICE_KEY}`;
+    if (!isService) {
+      if (!authHeader.startsWith("Bearer ")) {
+        return new Response(JSON.stringify({ error: "Unauthorized" }), {
+          status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+      const anon = createClient(
+        Deno.env.get("SUPABASE_URL")!,
+        Deno.env.get("SUPABASE_ANON_KEY")!,
+        { auth: { persistSession: false } },
+      );
+      const { data: claims, error: claimsErr } = await anon.auth.getClaims(
+        authHeader.replace("Bearer ", ""),
+      );
+      if (claimsErr || !claims?.claims?.sub) {
+        return new Response(JSON.stringify({ error: "Unauthorized" }), {
+          status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+      const userId = claims.claims.sub as string;
+      const ipPrefix = ipPrefixFromRequest(req);
+      const rl = await checkRateLimit(`send-moderator-notification:user:${userId}`, 20, 3600);
+      const rlIp = await checkRateLimit(`send-moderator-notification:ip:${ipPrefix}`, 40, 3600);
+      if (!rl.allowed || !rlIp.allowed) {
+        return new Response(JSON.stringify({ error: "Too many requests" }), {
+          status: 429,
+          headers: {
+            ...corsHeaders, "Content-Type": "application/json",
+            "Retry-After": String(Math.max(rl.retryAfter, rlIp.retryAfter)),
+          },
+        });
+      }
+    }
 
     const supabaseClient = createClient(
       Deno.env.get("SUPABASE_URL") ?? "",
