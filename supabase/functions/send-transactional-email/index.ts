@@ -30,14 +30,25 @@ function generateToken(): string {
     .join('')
 }
 
-// Auth note: this function uses verify_jwt = true in config.toml, so Supabase's
-// gateway validates the caller's JWT (anon or service_role) before the request
-// reaches this code. No in-function auth check is needed.
+// Auth: this function is callable only by the service role (server-side code,
+// edge functions, cron jobs). The publishable/anon key is rejected to prevent
+// abuse for sending arbitrary Theralink-branded emails to arbitrary recipients.
 
 Deno.serve(async (req) => {
   // Handle CORS preflight
   if (req.method === 'OPTIONS') {
     return new Response(null, { headers: corsHeaders })
+  }
+
+  // Require service-role bearer token. The publishable/anon JWT shipped to
+  // browsers is explicitly rejected.
+  const _authHeader = req.headers.get('Authorization') || ''
+  const _serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') || ''
+  if (!_serviceKey || _authHeader !== `Bearer ${_serviceKey}`) {
+    return new Response(JSON.stringify({ error: 'Forbidden' }), {
+      status: 403,
+      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+    })
   }
 
   const supabaseUrl = Deno.env.get('SUPABASE_URL')
