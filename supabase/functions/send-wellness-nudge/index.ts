@@ -138,6 +138,21 @@ serve(async (req) => {
     return new Response(null, { headers: corsHeaders });
   }
 
+  // Authorization: require CRON_SECRET header or service-role bearer
+  const _cronSecret = Deno.env.get("CRON_SECRET");
+  const _provided = req.headers.get("x-cron-secret");
+  const _authHeader = req.headers.get("Authorization") || "";
+  const _serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
+  const _isCron = _cronSecret && _provided === _cronSecret;
+  const _isService = _serviceKey && _authHeader === `Bearer ${_serviceKey}`;
+  if (!_isCron && !_isService) {
+    return new Response(JSON.stringify({ error: "Forbidden" }), {
+      status: 403,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
+  }
+
+
   try {
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
     const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
