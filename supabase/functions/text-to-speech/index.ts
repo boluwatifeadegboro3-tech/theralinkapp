@@ -98,8 +98,14 @@ serve(async (req) => {
       );
     }
 
-    // Get the voice ID (use preset or custom)
-    const selectedVoiceId = VOICES[voiceId as keyof typeof VOICES] || voiceId;
+    // Only allow curated preset voices to prevent unauthorized premium-voice usage
+    const selectedVoiceId = VOICES[voiceId as keyof typeof VOICES];
+    if (!selectedVoiceId) {
+      return new Response(
+        JSON.stringify({ error: 'Invalid voice selection' }),
+        { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
 
     console.log(`Generating speech for ${text.length} chars with voice ${selectedVoiceId}`);
 
