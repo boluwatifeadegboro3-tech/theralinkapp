@@ -6,7 +6,7 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
-const UNSUBSCRIBE_SECRET = "theralink-unsub-2024";
+const UNSUBSCRIBE_SECRET = Deno.env.get("UNSUBSCRIBE_HMAC_SECRET")!;
 
 async function verifyToken(token: string): Promise<string | null> {
   try {
