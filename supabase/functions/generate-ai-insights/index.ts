@@ -391,7 +391,9 @@ async function fetchCohortData(supabase: any, goals: string[], userId: string) {
   }
 
   try {
-    // Find users with similar goals who have improved
+    // Find users with similar goals who have improved.
+    // Privacy: only select fields strictly required for aggregation —
+    // never log or return raw per-user data. Minimum cohort size = 5.
     const { data: similarUsers } = await supabase
       .from('profiles')
       .select('id, onboarding_goals')
@@ -403,7 +405,7 @@ async function fetchCohortData(supabase: any, goals: string[], userId: string) {
     }
 
     // Filter users with at least one matching goal
-    const matchingUsers = similarUsers.filter((u: any) => 
+    const matchingUsers = similarUsers.filter((u: any) =>
       u.onboarding_goals?.some((g: string) => goals.includes(g))
     );
 
@@ -411,23 +413,23 @@ async function fetchCohortData(supabase: any, goals: string[], userId: string) {
       return null;
     }
 
-    // Get their recent check-ins to find successful patterns
+    // Get their recent check-ins (mood only) to compute aggregate average.
     const userIds = matchingUsers.slice(0, 50).map((u: any) => u.id);
-    
+
     const { data: cohortCheckIns } = await supabase
       .from('check_ins')
-      .select('user_id, mood_int')
+      .select('mood_int')
       .in('user_id', userIds)
       .gte('created_at', new Date(Date.now() - 14 * 24 * 60 * 60 * 1000).toISOString());
 
-    if (!cohortCheckIns || cohortCheckIns.length === 0) {
+    if (!cohortCheckIns || cohortCheckIns.length < 5) {
       return null;
     }
 
-    // Calculate average mood for cohort
+    // Calculate average mood for cohort (aggregate only)
     const cohortAvgMood = cohortCheckIns.reduce((a: number, c: any) => a + c.mood_int, 0) / cohortCheckIns.length;
-    
-    // Get popular tracks among cohort
+
+    // Get popular tracks among cohort (aggregate only)
     const { data: cohortTracks } = await supabase
       .from('user_track_progress')
       .select('track_id')
