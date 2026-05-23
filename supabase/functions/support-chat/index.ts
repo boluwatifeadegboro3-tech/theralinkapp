@@ -1,5 +1,6 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
+import { checkRateLimit, ipPrefixFromRequest } from "../_shared/rate-limit.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -245,6 +246,20 @@ serve(async (req) => {
     }
 
     const authenticatedUserId = authUser.id;
+
+    // Per-user + per-IP rate limit (AI credit drain protection)
+    const scIp = ipPrefixFromRequest(req);
+    const scRlUser = await checkRateLimit(`support-chat:user:${authenticatedUserId}`, 30, 60);
+    const scRlIp = await checkRateLimit(`support-chat:ip:${scIp}`, 100, 60);
+    if (!scRlUser.allowed || !scRlIp.allowed) {
+      return new Response(JSON.stringify({ error: "Too many requests." }), {
+        status: 429,
+        headers: {
+          ...corsHeaders, "Content-Type": "application/json",
+          "Retry-After": String(Math.max(scRlUser.retryAfter, scRlIp.retryAfter)),
+        },
+      });
+    }
 
     const { messages, conversationId, language } = await req.json();
     
