@@ -41,6 +41,20 @@ Deno.serve(async (req) => {
     }
     const userId = claimsData.claims.sub;
 
+    // Per-user + per-IP rate limit
+    const gspIp = ipPrefixFromRequest(req);
+    const gspRlUser = await checkRateLimit(`generate-session-prep:user:${userId}`, 10, 60);
+    const gspRlIp = await checkRateLimit(`generate-session-prep:ip:${gspIp}`, 40, 60);
+    if (!gspRlUser.allowed || !gspRlIp.allowed) {
+      return new Response(JSON.stringify({ error: 'Too many requests.' }), {
+        status: 429,
+        headers: {
+          ...corsHeaders, 'Content-Type': 'application/json',
+          'Retry-After': String(Math.max(gspRlUser.retryAfter, gspRlIp.retryAfter)),
+        },
+      });
+    }
+
     const { clientId } = await req.json();
 
     if (!clientId) {
