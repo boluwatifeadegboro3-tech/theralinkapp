@@ -134,13 +134,13 @@ function StatusPill({ label, tone }: { label: string; tone: Light }) {
 // ============== Sortable header ==============
 type SortDir = "asc" | "desc";
 function useSort<K extends string>(initial: K, initialDir: SortDir = "desc") {
-  const [key, setKey] = useState<K>(initial);
+  const [current, setCurrent] = useState<K>(initial);
   const [dir, setDir] = useState<SortDir>(initialDir);
   const toggle = (k: K) => {
-    if (k === key) setDir(dir === "asc" ? "desc" : "asc");
-    else { setKey(k); setDir("desc"); }
+    if (k === current) setDir(dir === "asc" ? "desc" : "asc");
+    else { setCurrent(k); setDir("desc"); }
   };
-  return { key, dir, toggle };
+  return { current, dir, toggle };
 }
 
 function SortHeader<K extends string>({ label, k, current, dir, onClick }:
