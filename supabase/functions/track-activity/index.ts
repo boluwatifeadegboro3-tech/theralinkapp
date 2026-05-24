@@ -40,7 +40,7 @@ Deno.serve(async (req) => {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
-    const userId = claimsData.claims.sub as string;
+    const userId = userData.user.id;
 
     // Use service role to update last_active_at (bypasses RLS)
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
