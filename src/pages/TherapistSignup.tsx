@@ -380,7 +380,13 @@ export default function TherapistSignup() {
               <p className="text-muted-foreground max-w-sm mx-auto">
                 Our team will review your credentials within 2–3 business days. Keep an eye on your inbox — we'll notify you as soon as a decision is made.
               </p>
-              <Button onClick={() => navigate('/therapist-pending')}>View application status</Button>
+              <p className="text-sm text-muted-foreground max-w-sm mx-auto">
+                While you wait, you're welcome to use Theralink the way clients do — try a check-in, explore the tools, see the experience from their side.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-2 justify-center pt-2">
+                <Button variant="outline" onClick={() => navigate('/therapist-pending')}>View application status</Button>
+                <Button onClick={() => navigate('/dashboard')}>Use Theralink while you wait</Button>
+              </div>
             </CardContent>
           </Card>
         ) : (
