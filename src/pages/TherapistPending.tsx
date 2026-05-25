@@ -101,16 +101,22 @@ export default function TherapistPending() {
 
               <div className="flex flex-col sm:flex-row gap-2">
                 <Button
+                  className="flex-1"
+                  onClick={() => navigate('/dashboard')}
+                >
+                  Use Theralink while you wait
+                </Button>
+                <Button
                   variant="outline"
                   className="flex-1"
                   onClick={() => navigate('/contact')}
                 >
                   <Mail className="h-4 w-4 mr-2" /> Contact support
                 </Button>
-                <Button variant="ghost" className="flex-1" onClick={handleSignOut}>
-                  <LogOut className="h-4 w-4 mr-2" /> Sign out
-                </Button>
               </div>
+              <Button variant="ghost" size="sm" className="w-full" onClick={handleSignOut}>
+                <LogOut className="h-4 w-4 mr-2" /> Sign out
+              </Button>
             </CardContent>
           </Card>
         )}
