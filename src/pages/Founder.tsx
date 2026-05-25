@@ -323,15 +323,15 @@ export default function Founder() {
 
   const sortedTherapists = useMemo(() => {
     const arr = [...(data?.therapists ?? [])];
-    arr.sort((a, b) => cmp(a[thSort.key], b[thSort.key], thSort.dir));
+    arr.sort((a, b) => cmp(a[thSort.current], b[thSort.current], thSort.dir));
     return arr;
-  }, [data, thSort.key, thSort.dir]);
+  }, [data, thSort.current, thSort.dir]);
 
   const sortedClients = useMemo(() => {
     const arr = [...(data?.clients ?? [])];
-    arr.sort((a, b) => cmp(a[clSort.key], b[clSort.key], clSort.dir));
+    arr.sort((a, b) => cmp(a[clSort.current], b[clSort.current], clSort.dir));
     return arr;
-  }, [data, clSort.key, clSort.dir]);
+  }, [data, clSort.current, clSort.dir]);
 
   if (authLoading) return null;
   if (!user || user.email?.toLowerCase() !== FOUNDER_EMAIL) {
