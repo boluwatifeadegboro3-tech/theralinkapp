@@ -93,13 +93,19 @@ export default function TherapistPending() {
               </div>
 
               <div className="rounded-lg bg-muted/40 border border-border p-4">
-                <p className="text-sm text-foreground font-medium mb-1">You don't need to fill out the client wellness intake.</p>
+                <p className="text-sm text-foreground font-medium mb-1">Want to use the app while you wait?</p>
                 <p className="text-xs text-muted-foreground">
-                  That flow (mood baseline, focus areas, etc.) is only for people seeking support — not for clinicians.
+                  Try Theralink the way clients do — check-ins, Moments, the AI companion. It's the fastest way to understand the experience your clients will have.
                 </p>
               </div>
 
               <div className="flex flex-col sm:flex-row gap-2">
+                <Button
+                  className="flex-1"
+                  onClick={() => navigate('/dashboard')}
+                >
+                  Use Theralink while you wait
+                </Button>
                 <Button
                   variant="outline"
                   className="flex-1"
@@ -107,10 +113,10 @@ export default function TherapistPending() {
                 >
                   <Mail className="h-4 w-4 mr-2" /> Contact support
                 </Button>
-                <Button variant="ghost" className="flex-1" onClick={handleSignOut}>
-                  <LogOut className="h-4 w-4 mr-2" /> Sign out
-                </Button>
               </div>
+              <Button variant="ghost" size="sm" className="w-full" onClick={handleSignOut}>
+                <LogOut className="h-4 w-4 mr-2" /> Sign out
+              </Button>
             </CardContent>
           </Card>
         )}

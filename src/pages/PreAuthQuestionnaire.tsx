@@ -26,7 +26,9 @@ export default function PreAuthQuestionnaire() {
     localStorage.setItem(QUESTIONNAIRE_KEY, JSON.stringify(responses));
 
     if (isTherapistIntent) {
-      navigate('/become-therapist');
+      // Send straight to the therapist application wizard so the flow is
+      // one continuous experience (no intermediate "become a therapist" page).
+      navigate('/therapist-signup');
     } else {
       navigate('/auth?mode=signup');
     }

@@ -29,7 +29,7 @@ const SESSION_FORMATS: { v: 'in_person' | 'online' | 'both'; l: string }[] = [
 ];
 
 const ROLE_KEY = 'theralink_role_intent';
-const TOTAL = 7;
+const TOTAL = 6;
 
 export default function TherapistIntake() {
   usePageMeta({ title: 'Therapist setup · Theralink', description: 'Quick setup for your Theralink therapist console.' });
