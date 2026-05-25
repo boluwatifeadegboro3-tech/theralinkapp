@@ -93,9 +93,9 @@ export default function TherapistPending() {
               </div>
 
               <div className="rounded-lg bg-muted/40 border border-border p-4">
-                <p className="text-sm text-foreground font-medium mb-1">You don't need to fill out the client wellness intake.</p>
+                <p className="text-sm text-foreground font-medium mb-1">Want to use the app while you wait?</p>
                 <p className="text-xs text-muted-foreground">
-                  That flow (mood baseline, focus areas, etc.) is only for people seeking support — not for clinicians.
+                  Try Theralink the way clients do — check-ins, Moments, the AI companion. It's the fastest way to understand the experience your clients will have.
                 </p>
               </div>
 
