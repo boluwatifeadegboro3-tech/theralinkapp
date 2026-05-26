@@ -100,12 +100,16 @@ export function DemographicInsightsTab() {
       <div className="rounded-lg border border-primary/20 bg-primary/5 p-3 flex gap-3">
         <Shield className="h-5 w-5 text-primary shrink-0 mt-0.5" />
         <div className="text-xs text-foreground">
-          <p className="font-medium mb-1">Aggregated, anonymized data only.</p>
+          <p className="font-medium mb-1">You're only seeing group totals — never individual people.</p>
           <p className="text-muted-foreground">
-            No individual client records are accessible from this view. Groups with fewer than 5 entries are hidden to prevent re-identification.
+            Any group with fewer than 5 people in it is hidden, so no one can be identified.
           </p>
         </div>
       </div>
+
+      <p className="font-serif italic text-foreground/80 text-base">
+        A snapshot of who's using TheraLink and how they're feeling, grouped by age, location, and what they're working on.
+      </p>
 
       <div className="flex flex-wrap items-center gap-2">
         {RANGE_OPTIONS.map((opt) => (
@@ -121,28 +125,30 @@ export function DemographicInsightsTab() {
         {data && (
           <span className="ml-auto text-xs text-muted-foreground inline-flex items-center gap-1">
             <Info className="h-3 w-3" />
-            {data.total_checkins} check-ins in range
+            {data.total_checkins} check-ins in this window
           </span>
         )}
       </div>
 
-      {loading && <p className="text-sm text-muted-foreground">Loading aggregates…</p>}
+      {loading && <p className="text-sm text-muted-foreground">Loading…</p>}
       {error && <p className="text-sm text-destructive">{error}</p>}
 
       {data && (
         <>
           <div>
-            <h3 className="text-sm font-semibold text-foreground mb-2">Check-in activity</h3>
+            <h3 className="text-sm font-semibold text-foreground mb-1">How people are checking in</h3>
+            <p className="font-serif italic text-foreground/80 text-sm mb-3">Where check-ins are coming from, broken down by location, age, therapy type, and focus area.</p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              <BreakdownCard title="By region" buckets={data.by_region} />
-              <BreakdownCard title="By age range" buckets={data.by_age_range} />
-              <BreakdownCard title="By therapy type" buckets={data.by_therapy_type} />
-              <BreakdownCard title="By track focus" buckets={data.by_track_focus} />
+              <BreakdownCard title="By location" buckets={data.by_region} />
+              <BreakdownCard title="By age" buckets={data.by_age_range} />
+              <BreakdownCard title="By type of therapy" buckets={data.by_therapy_type} />
+              <BreakdownCard title="By focus area" buckets={data.by_track_focus} />
             </div>
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold text-foreground mb-2">Average mood by region</h3>
+            <h3 className="text-sm font-semibold text-foreground mb-1">How people are feeling, by location</h3>
+            <p className="font-serif italic text-foreground/80 text-sm mb-3">Average mood score (1 = low, 10 = high) for each location with enough check-ins to show.</p>
             <Card>
               <CardContent className="pt-4 space-y-2">
                 {(data.avg_mood_by_region || []).filter((r) => r.region).length === 0 && (
