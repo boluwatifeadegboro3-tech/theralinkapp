@@ -275,6 +275,22 @@ const handler = async (req: Request): Promise<Response> => {
         });
       }
       const userId = claims.claims.sub as string;
+
+      // Admin role check — only admins may trigger moderator payment/assignment emails
+      const adminClient = createClient(
+        Deno.env.get("SUPABASE_URL")!,
+        Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+      );
+      const { data: isAdmin, error: roleErr } = await adminClient.rpc("has_role", {
+        _user_id: userId,
+        _role: "admin",
+      });
+      if (roleErr || !isAdmin) {
+        return new Response(JSON.stringify({ error: "Forbidden" }), {
+          status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+
       const ipPrefix = ipPrefixFromRequest(req);
       const rl = await checkRateLimit(`send-moderator-notification:user:${userId}`, 20, 3600);
       const rlIp = await checkRateLimit(`send-moderator-notification:ip:${ipPrefix}`, 40, 3600);
