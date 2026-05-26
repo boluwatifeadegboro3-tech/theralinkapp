@@ -37,35 +37,39 @@ export function RiskFlagTrends({
     ? (resolvedThisWeek / flagsThisWeek) * 100 
     : 100;
 
+  const insight = unresolvedFlags === 0
+    ? `No safety flags need attention right now. ${resolvedThisWeek} of ${flagsThisWeek} this week have been handled.`
+    : `${unresolvedFlags} safety ${unresolvedFlags === 1 ? 'flag needs' : 'flags need'} attention. ${resolvedThisWeek} of ${flagsThisWeek} raised this week have been handled.`;
+
   return (
     <Card>
       <CardHeader className="pb-2">
         <CardTitle className="text-base font-medium flex items-center gap-2">
           <AlertTriangle className="h-4 w-4 text-destructive" />
-          Safety Monitoring
+          People who may need extra support
         </CardTitle>
-        <CardDescription>Risk flags and resolution</CardDescription>
+        <CardDescription className="font-serif italic text-foreground/80">{insight}</CardDescription>
       </CardHeader>
       <CardContent>
         {/* Stats grid */}
         <div className="grid grid-cols-3 gap-3 mb-4">
           <div className="text-center p-3 rounded-lg bg-destructive/10">
             <div className="text-xl font-bold text-destructive">{unresolvedFlags}</div>
-            <div className="text-xs text-muted-foreground">Unresolved</div>
+            <div className="text-xs text-muted-foreground">Still open</div>
           </div>
           <div className="text-center p-3 rounded-lg bg-muted/50">
             <div className="flex items-center justify-center gap-1">
               <Clock className="h-3 w-3 text-muted-foreground" />
             </div>
             <div className="text-xl font-bold">{flagsThisWeek}</div>
-            <div className="text-xs text-muted-foreground">This week</div>
+            <div className="text-xs text-muted-foreground">Raised this week</div>
           </div>
           <div className="text-center p-3 rounded-lg bg-success/10">
             <div className="flex items-center justify-center gap-1">
               <CheckCircle className="h-3 w-3 text-success" />
             </div>
             <div className="text-xl font-bold text-success">{resolutionRate.toFixed(0)}%</div>
-            <div className="text-xs text-muted-foreground">Resolved</div>
+            <div className="text-xs text-muted-foreground">Handled</div>
           </div>
         </div>
 
