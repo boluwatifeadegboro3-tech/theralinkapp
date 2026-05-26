@@ -32,24 +32,29 @@ export function TrackPopularityChart({
     },
   };
 
+  const topName = topTracks[0]?.name;
+  const insight = topName
+    ? `"${topName}" is the most popular learning track right now. People have finished ${totalModulesCompleted} lessons in total — about ${avgModulesPerUser.toFixed(1)} each.`
+    : `No one has started a learning track yet.`;
+
   return (
     <Card>
       <CardHeader className="pb-2">
         <CardTitle className="text-base font-medium flex items-center gap-2">
           <BookOpen className="h-4 w-4" />
-          Track Popularity
+          What people are learning
         </CardTitle>
-        <CardDescription>Most enrolled learning tracks</CardDescription>
+        <CardDescription className="font-serif italic text-foreground/80">{insight}</CardDescription>
       </CardHeader>
       <CardContent>
         <div className="flex items-center justify-between mb-4">
           <div>
             <div className="text-2xl font-bold">{totalModulesCompleted}</div>
-            <div className="text-sm text-muted-foreground">Modules completed</div>
+            <div className="text-sm text-muted-foreground">Lessons finished</div>
           </div>
           <div className="text-right">
             <div className="text-lg font-medium">{avgModulesPerUser.toFixed(1)}</div>
-            <div className="text-sm text-muted-foreground">Avg per user</div>
+            <div className="text-sm text-muted-foreground">Per person</div>
           </div>
         </div>
 

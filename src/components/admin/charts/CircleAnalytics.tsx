@@ -41,14 +41,18 @@ export function CircleAnalytics({
     },
   };
 
+  const insight = totalCircleMembers === 0
+    ? `No one has joined a peer circle yet.`
+    : `${activeCircleMembers} of ${totalCircleMembers} ${totalCircleMembers === 1 ? 'person is' : 'people are'} in an active circle. ${waitlistMembers} ${waitlistMembers === 1 ? 'is' : 'are'} still waiting for a spot.`;
+
   return (
     <Card>
       <CardHeader className="pb-2">
         <CardTitle className="text-base font-medium flex items-center gap-2">
           <Users className="h-4 w-4" />
-          Circle Participation
+          Peer circles
         </CardTitle>
-        <CardDescription>Member distribution across circles</CardDescription>
+        <CardDescription className="font-serif italic text-foreground/80">{insight}</CardDescription>
       </CardHeader>
       <CardContent>
         <div className="flex items-center gap-6 mb-4">
