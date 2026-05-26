@@ -96,6 +96,16 @@ Deno.serve(async (req) => {
     })
   }
 
+  // Ownership check: non-service callers may only notify about their own application
+  if (!isService && callerUserId && app.user_id !== callerUserId) {
+    return new Response(JSON.stringify({ error: 'Forbidden' }), {
+      status: 403,
+      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+    })
+  }
+
+
+
   // Get applicant email via admin API
   let applicantEmail: string | undefined
   try {
