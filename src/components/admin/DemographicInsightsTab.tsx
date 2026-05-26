@@ -158,7 +158,7 @@ export function DemographicInsightsTab() {
                   <div key={r.region} className="flex items-center justify-between text-xs">
                     <span className="capitalize">{r.region?.replace(/_/g, ' ')}</span>
                     <span className="text-muted-foreground">
-                      {r.suppressed ? '<5 (hidden)' : `mood ${r.avg_mood} · n=${r.n}`}
+                      {r.suppressed ? 'Fewer than 5 — hidden' : `${r.avg_mood} out of 10 (${r.n} people)`}
                     </span>
                   </div>
                 ))}
@@ -167,11 +167,12 @@ export function DemographicInsightsTab() {
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold text-foreground mb-2">Onboarding demographics (all-time)</h3>
+            <h3 className="text-sm font-semibold text-foreground mb-1">Who has signed up overall</h3>
+            <p className="font-serif italic text-foreground/80 text-sm mb-3">The makeup of every person who's joined TheraLink since launch — useful for understanding who the product reaches.</p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-              <BreakdownCard title="Age range" buckets={data.onboarding_demographics.by_age_range} />
-              <BreakdownCard title="Region" buckets={data.onboarding_demographics.by_region} />
-              <BreakdownCard title="Therapy type" buckets={data.onboarding_demographics.by_therapy_type} />
+              <BreakdownCard title="By age" buckets={data.onboarding_demographics.by_age_range} />
+              <BreakdownCard title="By location" buckets={data.onboarding_demographics.by_region} />
+              <BreakdownCard title="By type of therapy" buckets={data.onboarding_demographics.by_therapy_type} />
             </div>
           </div>
         </>
