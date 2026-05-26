@@ -36,17 +36,20 @@ export function UserGrowthChart({
   const TrendIcon = growthPercent > 0 ? TrendingUp : growthPercent < 0 ? TrendingDown : Minus;
   const trendColor = growthPercent > 0 ? 'text-success' : growthPercent < 0 ? 'text-destructive' : 'text-muted-foreground';
 
+  const trendWord = growthPercent > 0 ? 'up' : growthPercent < 0 ? 'down' : 'flat';
+  const insight = `${newUsersThisWeek} ${newUsersThisWeek === 1 ? 'person' : 'people'} signed up this week — that's ${trendWord} ${Math.abs(growthPercent).toFixed(0)}% vs the week before.`;
+
   return (
     <Card>
       <CardHeader className="pb-2">
-        <CardTitle className="text-base font-medium">User Growth</CardTitle>
-        <CardDescription>New registrations over time</CardDescription>
+        <CardTitle className="text-base font-medium">Sign-ups over time</CardTitle>
+        <CardDescription className="font-serif italic text-foreground/80">{insight}</CardDescription>
       </CardHeader>
       <CardContent>
         <div className="flex items-center justify-between mb-4">
           <div>
             <div className="text-2xl font-bold">{totalUsers.toLocaleString()}</div>
-            <div className="text-sm text-muted-foreground">Total users</div>
+            <div className="text-sm text-muted-foreground">People on TheraLink in total</div>
           </div>
           <div className="text-right">
             <div className="flex items-center gap-1">
@@ -56,7 +59,7 @@ export function UserGrowthChart({
               </span>
             </div>
             <div className="text-sm text-muted-foreground">
-              {newUsersThisWeek} this week
+              {newUsersThisWeek} new this week
             </div>
           </div>
         </div>
