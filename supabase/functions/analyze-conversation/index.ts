@@ -161,8 +161,9 @@ Be conservative with shouldEscalate - only true for genuine crisis indicators.`;
   } catch (e) {
     console.error("Analyze conversation error:", e);
     return new Response(
-      JSON.stringify({ error: e instanceof Error ? e.message : "Unknown error" }),
+      JSON.stringify({ error: "Internal server error" }),
       { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
     );
+
   }
 });
