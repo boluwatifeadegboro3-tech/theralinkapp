@@ -54,13 +54,31 @@ export function FunnelAnalyticsDashboard() {
 
   if (!data) return null;
 
+  const conversionInsight = data.totalVisitors === 0
+    ? `No one has visited the signup flow yet in this window.`
+    : `${data.completedSignups} of ${data.totalVisitors} ${data.totalVisitors === 1 ? 'person who started' : 'people who started'} signing up actually finished — that's ${data.overallConversion.toFixed(0)} out of every 100.`;
+
+  // Find biggest drop-off step
+  let biggestDropName = '';
+  let biggestDropPct = 0;
+  for (let i = 1; i < data.steps.length; i++) {
+    const drop = 100 - data.steps[i].conversionRate;
+    if (drop > biggestDropPct) {
+      biggestDropPct = drop;
+      biggestDropName = data.steps[i].name;
+    }
+  }
+  const stepInsight = biggestDropName
+    ? `Most people drop off at "${biggestDropName}" — ${biggestDropPct.toFixed(0)} out of every 100 stop there. That's the step worth fixing first.`
+    : `Every step is converting well — no major drop-offs to fix right now.`;
+
   return (
     <div className="space-y-6">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <TrendingDown className="h-5 w-5 text-primary" />
-          <h2 className="text-lg font-semibold">Conversion Funnel</h2>
+          <h2 className="text-lg font-semibold">Who signs up, who drops off</h2>
         </div>
         <div className="flex items-center gap-2">
           <Select
@@ -83,12 +101,14 @@ export function FunnelAnalyticsDashboard() {
         </div>
       </div>
 
+      <p className="font-serif italic text-foreground/80 text-base">{conversionInsight}</p>
+
       {/* Summary Cards */}
       <div className="grid gap-4 md:grid-cols-3">
         <Card>
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">
-              Total Visitors
+              People who landed on signup
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -102,7 +122,7 @@ export function FunnelAnalyticsDashboard() {
         <Card>
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">
-              Completed Signups
+              People who finished signing up
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -116,13 +136,13 @@ export function FunnelAnalyticsDashboard() {
         <Card>
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">
-              Overall Conversion
+              Out of every 100, this many finished
             </CardTitle>
           </CardHeader>
           <CardContent>
             <div className="flex items-center gap-2">
               <TrendingDown className="h-5 w-5 text-amber-500" />
-              <span className="text-2xl font-bold">{data.overallConversion.toFixed(1)}%</span>
+              <span className="text-2xl font-bold">{data.overallConversion.toFixed(0)}</span>
             </div>
           </CardContent>
         </Card>
@@ -131,7 +151,8 @@ export function FunnelAnalyticsDashboard() {
       {/* Funnel Chart */}
       <Card>
         <CardHeader>
-          <CardTitle>Conversion Funnel</CardTitle>
+          <CardTitle>Step-by-step drop-off</CardTitle>
+          <p className="font-serif italic text-foreground/80 text-sm mt-2">{stepInsight}</p>
         </CardHeader>
         <CardContent>
           <div className="space-y-3">
@@ -176,7 +197,8 @@ export function FunnelAnalyticsDashboard() {
       {/* Daily Events Chart */}
       <Card>
         <CardHeader>
-          <CardTitle>Daily Events</CardTitle>
+          <CardTitle>Activity day by day</CardTitle>
+          <p className="font-serif italic text-foreground/80 text-sm mt-2">How many signup actions happened each day in this window.</p>
         </CardHeader>
         <CardContent>
           <div className="h-64">
