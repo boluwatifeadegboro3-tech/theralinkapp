@@ -88,7 +88,7 @@ export function useMessageNotifications() {
     if (!user) return;
 
     const channel = supabase
-      .channel('message_notifications')
+      .channel(`message_notifications:${user.id}`)
       .on(
         'postgres_changes',
         {
