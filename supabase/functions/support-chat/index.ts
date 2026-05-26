@@ -316,6 +316,21 @@ serve(async (req) => {
     let fullMessages = messages;
     if (conversationId) {
       try {
+        // Verify ownership using the user-scoped client before reading history with service role
+        const { data: ownedConv } = await supabaseAuth
+          .from("chat_conversations")
+          .select("id")
+          .eq("id", conversationId)
+          .eq("user_id", authenticatedUserId)
+          .maybeSingle();
+
+        if (!ownedConv) {
+          return new Response(JSON.stringify({ error: "Conversation not found" }), {
+            status: 404,
+            headers: { ...corsHeaders, "Content-Type": "application/json" },
+          });
+        }
+
         const { data: dbMessages } = await supabase
           .from("chat_messages")
           .select("role, content")
@@ -338,6 +353,7 @@ serve(async (req) => {
         console.error("Error fetching conversation history:", e);
       }
     }
+
 
     // Fetch rich user context for pattern awareness
     let userContext = "";
