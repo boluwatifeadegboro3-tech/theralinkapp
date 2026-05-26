@@ -39,11 +39,14 @@ export function EngagementMetrics({
   const TrendIcon = checkInGrowthPercent > 0 ? TrendingUp : checkInGrowthPercent < 0 ? TrendingDown : Minus;
   const trendColor = checkInGrowthPercent > 0 ? 'text-success' : checkInGrowthPercent < 0 ? 'text-destructive' : 'text-muted-foreground';
 
+  const trendWord = checkInGrowthPercent > 0 ? 'up' : checkInGrowthPercent < 0 ? 'down' : 'flat';
+  const insight = `${dailyActiveUsers} ${dailyActiveUsers === 1 ? 'person' : 'people'} used TheraLink today, ${weeklyActiveUsers} this week. Check-ins are ${trendWord} ${Math.abs(checkInGrowthPercent).toFixed(0)}% vs last week.`;
+
   return (
     <Card>
       <CardHeader className="pb-2">
-        <CardTitle className="text-base font-medium">Engagement</CardTitle>
-        <CardDescription>User activity and check-ins</CardDescription>
+        <CardTitle className="text-base font-medium">Who's using the app</CardTitle>
+        <CardDescription className="font-serif italic text-foreground/80">{insight}</CardDescription>
       </CardHeader>
       <CardContent>
         {/* Stats grid */}
@@ -53,14 +56,14 @@ export function EngagementMetrics({
               <Activity className="h-4 w-4 text-primary" />
             </div>
             <div className="text-xl font-bold">{dailyActiveUsers}</div>
-            <div className="text-xs text-muted-foreground">DAU</div>
+            <div className="text-xs text-muted-foreground">Active today</div>
           </div>
           <div className="text-center p-3 rounded-lg bg-muted/50">
             <div className="flex items-center justify-center gap-1 mb-1">
               <Users className="h-4 w-4 text-primary" />
             </div>
             <div className="text-xl font-bold">{weeklyActiveUsers}</div>
-            <div className="text-xs text-muted-foreground">WAU</div>
+            <div className="text-xs text-muted-foreground">Active this week</div>
           </div>
           <div className="text-center p-3 rounded-lg bg-muted/50">
             <div className="flex items-center justify-center gap-1 mb-1">
@@ -74,7 +77,7 @@ export function EngagementMetrics({
         </div>
 
         <div className="text-sm text-muted-foreground mb-2">
-          Avg. {avgCheckInsPerUser.toFixed(1)} check-ins per user
+          On average, each person checks in {avgCheckInsPerUser.toFixed(1)} times.
         </div>
 
         <ChartContainer config={chartConfig} className="h-[160px]">
