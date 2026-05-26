@@ -25,6 +25,7 @@ Deno.serve(async (req) => {
     authHeader === `Bearer ${SERVICE_KEY}` ||
     (CRON_SECRET && (cronSecret === CRON_SECRET || authHeader === `Bearer ${CRON_SECRET}`))
 
+  let callerUserId: string | null = null
   if (!isService) {
     if (!authHeader.startsWith('Bearer ')) {
       return new Response(JSON.stringify({ error: 'Unauthorized' }), {
@@ -45,6 +46,7 @@ Deno.serve(async (req) => {
       })
     }
     const userId = claims.claims.sub as string
+    callerUserId = userId
     const ipPrefix = ipPrefixFromRequest(req)
     const rl = await checkRateLimit(`notify-admins-therapist-app:user:${userId}`, 3, 3600)
     const rlIp = await checkRateLimit(`notify-admins-therapist-app:ip:${ipPrefix}`, 10, 3600)
@@ -59,6 +61,7 @@ Deno.serve(async (req) => {
       })
     }
   }
+
 
   let applicationId: string | undefined
   try {
@@ -92,6 +95,16 @@ Deno.serve(async (req) => {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     })
   }
+
+  // Ownership check: non-service callers may only notify about their own application
+  if (!isService && callerUserId && app.user_id !== callerUserId) {
+    return new Response(JSON.stringify({ error: 'Forbidden' }), {
+      status: 403,
+      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+    })
+  }
+
+
 
   // Get applicant email via admin API
   let applicantEmail: string | undefined
