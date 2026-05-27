@@ -28,40 +28,29 @@ export function TherapistReviews({ therapistId }: TherapistReviewsProps) {
 
   const fetchReviews = async () => {
     setLoading(true);
-    
-    const { data, error } = await supabase
-      .from('therapist_reviews')
-      .select('id, rating, review_text, created_at, reviewer_user_id')
-      .eq('therapist_user_id', therapistId)
-      .order('created_at', { ascending: false })
-      .limit(10);
 
-    if (data && data.length > 0) {
-      // Fetch reviewer nicknames
-      const enrichedReviews: Review[] = [];
-      for (const review of data) {
-        const { data: profileData } = await supabase
-          .from('profiles')
-          .select('nickname')
-          .eq('id', review.reviewer_user_id)
-          .single();
+    const { data, error } = await supabase.rpc('get_therapist_reviews_public', {
+      p_therapist_user_id: therapistId,
+    });
 
-        enrichedReviews.push({
-          ...review,
-          reviewer: profileData || undefined,
-        });
-      }
+    if (!error && data && data.length > 0) {
+      const enriched: Review[] = (data as any[]).map((r) => ({
+        id: r.id,
+        rating: r.rating,
+        review_text: r.review_text,
+        created_at: r.created_at,
+        reviewer: { nickname: r.reviewer_nickname },
+      }));
 
-      setReviews(enrichedReviews);
-      
-      // Calculate stats
-      const sum = data.reduce((acc, r) => acc + r.rating, 0);
+      setReviews(enriched);
+
+      const sum = enriched.reduce((acc, r) => acc + r.rating, 0);
       setStats({
-        average: sum / data.length,
-        count: data.length,
+        average: sum / enriched.length,
+        count: enriched.length,
       });
     }
-    
+
     setLoading(false);
   };
 
