@@ -82,17 +82,26 @@ Deno.serve(async (req) => {
     )
   }
 
-  // Defense in depth: verify_jwt=true already requires a valid JWT at the
-  // gateway layer. This adds an explicit role check so only service-role
-  // callers can trigger queue processing.
+  // Defense in depth: cryptographically verify the JWT and require the
+  // service_role claim. Never trust the payload without signature validation.
   const token = authHeader.slice('Bearer '.length).trim()
-  const claims = parseJwtClaims(token)
-  if (claims?.role !== 'service_role') {
+  const anonKey = Deno.env.get('SUPABASE_ANON_KEY')
+  if (!anonKey) {
+    console.error('Missing SUPABASE_ANON_KEY for JWT verification')
+    return new Response(
+      JSON.stringify({ error: 'Server configuration error' }),
+      { status: 500, headers: { 'Content-Type': 'application/json' } }
+    )
+  }
+  const anonClient = createClient(supabaseUrl, anonKey, { auth: { persistSession: false } })
+  const { data: claimsData, error: claimsErr } = await anonClient.auth.getClaims(token)
+  if (claimsErr || (claimsData?.claims as { role?: string } | undefined)?.role !== 'service_role') {
     return new Response(
       JSON.stringify({ error: 'Forbidden' }),
       { status: 403, headers: { 'Content-Type': 'application/json' } }
     )
   }
+
 
   const supabase = createClient(supabaseUrl, supabaseServiceKey)
 
