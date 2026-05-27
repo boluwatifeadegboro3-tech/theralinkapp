@@ -275,8 +275,8 @@ Respond with ONLY valid JSON array:
 
   } catch (error: unknown) {
     console.error("Error generating insights:", error);
-    return new Response(JSON.stringify({ 
-      error: error instanceof Error ? error.message : "Unknown error" 
+    return new Response(JSON.stringify({
+      error: "Unable to generate insights. Please try again later."
     }), {
       status: 500,
       headers: { ...corsHeaders, "Content-Type": "application/json" },
