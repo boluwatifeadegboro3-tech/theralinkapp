@@ -145,7 +145,7 @@ Keep instructions simple, specific, and doable in the moment. Focus on what they
         ? `Based on their recent check-in data:\n${contextInfo}\n\nProvide general calming support.`
         : "Provide general calming support for someone feeling overwhelmed.";
 
-    console.log("Calling AI with problem:", problem);
+    console.log("AI request initiated", { problemLength: problem.length });
 
     const response = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
       method: "POST",
@@ -200,7 +200,7 @@ Keep instructions simple, specific, and doable in the moment. Focus on what they
     const aiData = await response.json() as { choices?: Array<{ message?: { content?: string } }> };
     const content = aiData.choices?.[0]?.message?.content || '';
     
-    console.log("AI response content:", content);
+    console.log("AI responded", { length: content.length });
 
     try {
       // Extract JSON from response
