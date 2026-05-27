@@ -48,14 +48,27 @@ serve(async (req) => {
       });
     }
 
-    const { email, nickname } = await req.json();
-
-    if (!email || typeof email !== 'string' || email.length > 255) {
-      return new Response(JSON.stringify({ error: 'Valid email is required' }), {
+    // SECURITY: Never trust caller-supplied recipient — fetch the authenticated
+    // user's verified email + nickname from the database via service role.
+    const adminClient = createClient(
+      Deno.env.get('SUPABASE_URL')!,
+      Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,
+      { auth: { persistSession: false } },
+    );
+    const { data: authUser, error: authUserErr } = await adminClient.auth.admin.getUserById(userId);
+    if (authUserErr || !authUser?.user?.email) {
+      return new Response(JSON.stringify({ error: 'User email not found' }), {
         status: 400,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
     }
+    const email = authUser.user.email;
+
+    const { data: profile } = await adminClient
+      .from('profiles')
+      .select('nickname')
+      .eq('id', userId)
+      .maybeSingle();
 
     const RESEND_API_KEY = Deno.env.get('RESEND_API_KEY');
     if (!RESEND_API_KEY) {
@@ -65,8 +78,14 @@ serve(async (req) => {
       });
     }
 
-    const safeNick = typeof nickname === 'string' ? nickname.slice(0, 50).replace(/[<>]/g, '') : '';
+    // Full HTML-encode nickname for safe interpolation
+    const escapeHtml = (s: string) =>
+      s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    const rawNick = typeof profile?.nickname === 'string' ? profile.nickname.slice(0, 50) : '';
+    const safeNick = escapeHtml(rawNick);
     const greeting = safeNick ? `Hi ${safeNick},` : 'Hi there,';
+
 
     const htmlContent = `
 <!DOCTYPE html>
