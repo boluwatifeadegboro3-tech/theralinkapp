@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Navigate } from 'react-router-dom';
-import { CheckCircle2, X, Loader2 } from 'lucide-react';
+import { CheckCircle2, X, Loader2, Send } from 'lucide-react';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 
@@ -35,6 +35,9 @@ export default function AdminModeration() {
   const [busy, setBusy] = useState<string | null>(null);
   const [rejectFor, setRejectFor] = useState<Listing | null>(null);
   const [rejectReason, setRejectReason] = useState('');
+  const [blastOpen, setBlastOpen] = useState(false);
+  const [blastEligible, setBlastEligible] = useState<number | null>(null);
+  const [blastBusy, setBlastBusy] = useState(false);
 
   useEffect(() => {
     if (!user) return;
@@ -101,10 +104,50 @@ export default function AdminModeration() {
     load();
   };
 
+  const openBlast = async () => {
+    setBlastOpen(true);
+    setBlastEligible(null);
+    const { data } = await supabase.functions.invoke('send-discoverability-blast', {
+      body: { dry_run: true },
+    });
+    setBlastEligible((data as any)?.eligible ?? 0);
+  };
+
+  const runBlast = async () => {
+    setBlastBusy(true);
+    const { data, error } = await supabase.functions.invoke('send-discoverability-blast', {
+      body: {},
+    });
+    setBlastBusy(false);
+    if (error) {
+      toast({ title: 'Send failed', description: 'Please try again.', variant: 'destructive' });
+      return;
+    }
+    const queued = (data as any)?.queued ?? 0;
+    toast({ title: 'Emails queued', description: `${queued} therapist${queued === 1 ? '' : 's'} will receive the discoverability email.` });
+    setBlastOpen(false);
+  };
+
   return (
     <div className="container mx-auto px-4 py-8 max-w-4xl">
       <h1 className="text-2xl font-semibold mb-2">Moderation queue</h1>
       <p className="text-sm text-muted-foreground mb-6"><Badge variant="outline">{pending.length} pending</Badge> · {approved.length} approved & live</p>
+
+      <Card className="mb-8 border-primary/20 bg-primary/5">
+        <CardContent className="p-4 flex items-start gap-4">
+          <div className="flex-1 min-w-0">
+            <h3 className="font-semibold text-base">Discoverability blast</h3>
+            <p className="text-sm text-muted-foreground mt-1">
+              Email every therapist whose public listing is currently off, prompting them
+              to turn it on. Each therapist is emailed at most once.
+            </p>
+          </div>
+          <Button size="sm" onClick={openBlast}>
+            <Send className="h-4 w-4 mr-1.5" /> Send
+          </Button>
+        </CardContent>
+      </Card>
+
 
       <h2 className="text-lg font-semibold mb-3">Pending</h2>
       <div className="space-y-3 mb-10">
@@ -159,6 +202,25 @@ export default function AdminModeration() {
             <Button variant="ghost" onClick={() => setRejectFor(null)}>Cancel</Button>
             <Button onClick={reject} disabled={!rejectReason.trim() || busy === rejectFor?.id}>Send & reject</Button>
           </div>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={blastOpen} onOpenChange={(o) => !blastBusy && setBlastOpen(o)}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Send discoverability emails?</DialogTitle>
+            <DialogDescription>
+              {blastEligible === null
+                ? 'Counting eligible therapists…'
+                : `${blastEligible} therapist${blastEligible === 1 ? ' has' : 's have'} discoverability off and will receive the nudge email. Each recipient is emailed at most once.`}
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button variant="ghost" onClick={() => setBlastOpen(false)} disabled={blastBusy}>Cancel</Button>
+            <Button onClick={runBlast} disabled={blastBusy || blastEligible === null || blastEligible === 0}>
+              {blastBusy ? <><Loader2 className="h-4 w-4 mr-1.5 animate-spin" /> Sending…</> : <><Send className="h-4 w-4 mr-1.5" /> Send to {blastEligible ?? '…'}</>}
+            </Button>
+          </DialogFooter>
         </DialogContent>
       </Dialog>
     </div>
