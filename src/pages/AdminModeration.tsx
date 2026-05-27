@@ -204,6 +204,25 @@ export default function AdminModeration() {
           </div>
         </DialogContent>
       </Dialog>
+
+      <Dialog open={blastOpen} onOpenChange={(o) => !blastBusy && setBlastOpen(o)}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Send discoverability emails?</DialogTitle>
+            <DialogDescription>
+              {blastEligible === null
+                ? 'Counting eligible therapists…'
+                : `${blastEligible} therapist${blastEligible === 1 ? ' has' : 's have'} discoverability off and will receive the nudge email. Each recipient is emailed at most once.`}
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button variant="ghost" onClick={() => setBlastOpen(false)} disabled={blastBusy}>Cancel</Button>
+            <Button onClick={runBlast} disabled={blastBusy || blastEligible === null || blastEligible === 0}>
+              {blastBusy ? <><Loader2 className="h-4 w-4 mr-1.5 animate-spin" /> Sending…</> : <><Send className="h-4 w-4 mr-1.5" /> Send to {blastEligible ?? '…'}</>}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
