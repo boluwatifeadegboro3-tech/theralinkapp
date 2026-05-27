@@ -35,6 +35,9 @@ export default function AdminModeration() {
   const [busy, setBusy] = useState<string | null>(null);
   const [rejectFor, setRejectFor] = useState<Listing | null>(null);
   const [rejectReason, setRejectReason] = useState('');
+  const [blastOpen, setBlastOpen] = useState(false);
+  const [blastEligible, setBlastEligible] = useState<number | null>(null);
+  const [blastBusy, setBlastBusy] = useState(false);
 
   useEffect(() => {
     if (!user) return;
