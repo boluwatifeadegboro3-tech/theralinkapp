@@ -104,10 +104,50 @@ export default function AdminModeration() {
     load();
   };
 
+  const openBlast = async () => {
+    setBlastOpen(true);
+    setBlastEligible(null);
+    const { data } = await supabase.functions.invoke('send-discoverability-blast', {
+      body: { dry_run: true },
+    });
+    setBlastEligible((data as any)?.eligible ?? 0);
+  };
+
+  const runBlast = async () => {
+    setBlastBusy(true);
+    const { data, error } = await supabase.functions.invoke('send-discoverability-blast', {
+      body: {},
+    });
+    setBlastBusy(false);
+    if (error) {
+      toast({ title: 'Send failed', description: 'Please try again.', variant: 'destructive' });
+      return;
+    }
+    const queued = (data as any)?.queued ?? 0;
+    toast({ title: 'Emails queued', description: `${queued} therapist${queued === 1 ? '' : 's'} will receive the discoverability email.` });
+    setBlastOpen(false);
+  };
+
   return (
     <div className="container mx-auto px-4 py-8 max-w-4xl">
       <h1 className="text-2xl font-semibold mb-2">Moderation queue</h1>
       <p className="text-sm text-muted-foreground mb-6"><Badge variant="outline">{pending.length} pending</Badge> · {approved.length} approved & live</p>
+
+      <Card className="mb-8 border-primary/20 bg-primary/5">
+        <CardContent className="p-4 flex items-start gap-4">
+          <div className="flex-1 min-w-0">
+            <h3 className="font-semibold text-base">Discoverability blast</h3>
+            <p className="text-sm text-muted-foreground mt-1">
+              Email every therapist whose public listing is currently off, prompting them
+              to turn it on. Each therapist is emailed at most once.
+            </p>
+          </div>
+          <Button size="sm" onClick={openBlast}>
+            <Send className="h-4 w-4 mr-1.5" /> Send
+          </Button>
+        </CardContent>
+      </Card>
+
 
       <h2 className="text-lg font-semibold mb-3">Pending</h2>
       <div className="space-y-3 mb-10">
