@@ -4886,6 +4886,16 @@ export type Database = {
           pending_sessions: number
         }[]
       }
+      get_therapist_reviews_public: {
+        Args: { p_therapist_user_id: string }
+        Returns: {
+          created_at: string
+          id: string
+          rating: number
+          review_text: string
+          reviewer_nickname: string
+        }[]
+      }
       get_users_with_strikes: {
         Args: never
         Returns: {
