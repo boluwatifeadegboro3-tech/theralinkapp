@@ -471,23 +471,8 @@ export default function Auth() {
               </div>
             )}
 
-            {mode === 'signup' && (
-              <div className="rounded-xl border border-primary/20 bg-primary/5 p-4 space-y-2">
-                <div className="flex items-center gap-2 text-primary">
-                  <Gift className="h-4 w-4" />
-                  <span className="font-medium text-sm">Have a referral code?</span>
-                  <span className="text-xs bg-primary/20 text-primary px-2 py-0.5 rounded-full">+2 days free</span>
-                </div>
-                <Input
-                  type="text"
-                  placeholder="Enter code (e.g., HEAL7X2K)"
-                  value={referralCode}
-                  onChange={(e) => setReferralCode(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8))}
-                  className="font-mono uppercase tracking-wider"
-                  maxLength={8}
-                />
-              </div>
-            )}
+
+
 
             {mode === 'login' && (
               <div className="flex items-center justify-between">
