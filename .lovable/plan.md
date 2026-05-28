@@ -1,41 +1,18 @@
-## Goal
+## Problem
 
-Add a one-click admin action that sends the existing `therapist-discoverability-nudge` email to every therapist whose public listing is currently off. Each send is individually queued and idempotency-keyed, so it piggybacks on the existing transactional flow already used by the lifecycle cron.
+On iPad portrait (~820px wide), the hero headline and body text overlap the floating "Today · 4 sessions" preview card, making the text unreadable.
 
-## What gets built
+Root cause: in `src/components/landing/editorial/HeroPreviewCards.tsx`, the floating card uses the `md:` breakpoint (≥768px), but the text column is `max-w-[620px]` and the card is `w-[360px]` pinned to `right-12`. There isn't enough horizontal room until ~1024px.
 
-### 1. New edge function: `send-discoverability-blast`
-Located at `supabase/functions/send-discoverability-blast/index.ts`.
+## Fix
 
-- Admin-only: validates the caller's JWT and confirms they have the `admin` role via `user_roles` (same pattern as `send-credential-notification`).
-- Queries `profiles` for therapists with `intent_role = 'therapist'`, `discoverable = false`, and a non-null `email`.
-- For each match, invokes `send-transactional-email` with:
-  - `templateName: 'therapist-discoverability-nudge'`
-  - `recipientEmail: profile.email`
-  - `idempotencyKey: \`discoverability-blast-${profile.id}\`` (one-time key per therapist — re-running the button will NOT resend)
-  - `templateData: { therapistFirstName: profile.nickname }`
-- Updates `profiles.lifecycle_email_state` to mark `therapist-discoverability-nudge` as sent, keeping the lifecycle cron in sync (so the cron won't double-send later).
-- Returns `{ ok, eligible, queued, skipped }` counts.
+In `src/components/landing/editorial/HeroPreviewCards.tsx`, change the breakpoint from `md` to `lg` for both variants:
 
-No new tables, no SQL migration needed. Uses the existing template and email queue.
+- Floating: `hidden md:block ...` → `hidden lg:block ...`
+- Stacked: `md:hidden ...` → `lg:hidden ...`
 
-### 2. Admin UI button
-In the founder/admin moderation area (`src/pages/AdminModeration.tsx` or the founder dashboard — whichever the user already uses for admin actions), add a small card:
+Result:
+- Phones (<1024px) and iPads (820–1024px): stacked card renders below the hero text — no overlap.
+- Desktop (≥1024px): floating card appears beside the text as designed.
 
-- Title: "Discoverability blast"
-- Subtext: "Email every therapist whose public listing is off, prompting them to turn it on. Each therapist is emailed at most once."
-- Button: "Send discoverability emails" with a confirm dialog showing the eligible count first (calls the function in `dry_run: true` mode to preview, then in real mode on confirm).
-- Toast result with `queued` count.
-
-### 3. Idempotency guarantee
-The idempotency key `discoverability-blast-<therapist_id>` is unique per therapist. The transactional email pipeline already dedupes on idempotency keys, so re-clicking the button is safe — only newly-eligible therapists (recently turned discoverable off, or new signups) would receive it on a second run.
-
-## What does NOT change
-- The existing `therapist-discoverability-nudge` template (already brand-styled, already deployed).
-- The `therapist-lifecycle-emails` cron (it continues to handle new signups after 3 days).
-- No marketing infrastructure — this remains a single template, sent one recipient at a time, to people who took the implicit action of registering as a therapist without enabling their listing.
-
-## Technical notes
-- The edge function processes therapists sequentially (or in small batches of 10) with a tiny delay to stay under rate limits; the queue layer handles retries.
-- Auth check pattern matches `send-credential-notification` (manual JWT decode + admin role lookup).
-- CORS headers, generic 500 error messages, and `verify_jwt = false` config consistent with the rest of the codebase.
+No other files need changes. Pure presentational fix, no logic.

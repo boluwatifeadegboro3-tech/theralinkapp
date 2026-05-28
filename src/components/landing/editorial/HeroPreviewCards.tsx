@@ -11,8 +11,8 @@ export function HeroPreviewCards({ variant = 'floating', audience = 'therapist' 
 
   const wrapperClass =
     variant === 'floating'
-      ? 'hidden md:block absolute right-12 top-1/2 -translate-y-1/2 w-[360px] ll-fade-in'
-      : 'md:hidden mx-auto max-w-[340px] mt-8 mb-2';
+      ? 'hidden lg:block absolute right-12 top-1/2 -translate-y-1/2 w-[360px] ll-fade-in'
+      : 'lg:hidden mx-auto max-w-[340px] mt-8 mb-2';
 
   if (audience === 'client') {
     return (
