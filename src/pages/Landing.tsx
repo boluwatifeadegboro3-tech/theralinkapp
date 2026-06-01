@@ -51,7 +51,7 @@ export default function Landing() {
   const { user, loading } = useAuth();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const [audience, setAudience] = useState<Audience>('therapist');
+  const [audience, setAudience] = useState<Audience>('client');
 
   useEffect(() => {
     const w = window as any;

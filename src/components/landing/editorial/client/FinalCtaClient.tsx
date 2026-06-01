@@ -45,7 +45,7 @@ export function FinalCtaClient() {
           </Link>
         </div>
         <p className="mt-4 text-[12px]" style={{ color: 'rgba(247,244,239,0.32)' }}>
-          Free for clients · No credit card · UK-based
+          It's free · No credit card · UK-based
         </p>
       </div>
     </section>
