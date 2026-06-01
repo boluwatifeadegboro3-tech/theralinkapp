@@ -1,18 +1,11 @@
-## Problem
+## Plan: Default to client view + simplify free messaging
 
-On iPad portrait (~820px wide), the hero headline and body text overlap the floating "Today · 4 sessions" preview card, making the text unreadable.
+### Changes
+1. **Landing.tsx** — Change default `audience` state from `'therapist'` to `'client'` so the landing page loads in the client view first.
+2. **EditorialHero.tsx** — Update the hero trust line from `Free for clients · No credit card · UK-based` to `It's free · No credit card · UK-based`.
+3. **FinalCtaClient.tsx** — Update the footer trust line from `Free for clients` to `It's free`.
 
-Root cause: in `src/components/landing/editorial/HeroPreviewCards.tsx`, the floating card uses the `md:` breakpoint (≥768px), but the text column is `max-w-[620px]` and the card is `w-[360px]` pinned to `right-12`. There isn't enough horizontal room until ~1024px.
-
-## Fix
-
-In `src/components/landing/editorial/HeroPreviewCards.tsx`, change the breakpoint from `md` to `lg` for both variants:
-
-- Floating: `hidden md:block ...` → `hidden lg:block ...`
-- Stacked: `md:hidden ...` → `lg:hidden ...`
-
-Result:
-- Phones (<1024px) and iPads (820–1024px): stacked card renders below the hero text — no overlap.
-- Desktop (≥1024px): floating card appears beside the text as designed.
-
-No other files need changes. Pure presentational fix, no logic.
+### Files modified
+- `src/pages/Landing.tsx`
+- `src/components/landing/editorial/EditorialHero.tsx`
+- `src/components/landing/editorial/client/FinalCtaClient.tsx`

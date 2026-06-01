@@ -141,7 +141,7 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
           >
             {audience === 'therapist'
               ? 'Free to start · No credit card · UK-based platform'
-              : 'Free for clients · No credit card · UK-based'}
+              : "It's free · No credit card · UK-based"}
           </p>
 
           {/* Mobile preview */}
