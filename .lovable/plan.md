@@ -1,11 +1,19 @@
-## Plan: Default to client view + simplify free messaging
+## Goal
+Replace the long title currently used in the browser tab, Google result, and social previews with:
 
-### Changes
-1. **Landing.tsx** — Change default `audience` state from `'therapist'` to `'client'` so the landing page loads in the client view first.
-2. **EditorialHero.tsx** — Update the hero trust line from `Free for clients · No credit card · UK-based` to `It's free · No credit card · UK-based`.
-3. **FinalCtaClient.tsx** — Update the footer trust line from `Free for clients` to `It's free`.
+**`Theralink - the operating system for modern therapy`**
 
-### Files modified
-- `src/pages/Landing.tsx`
-- `src/components/landing/editorial/EditorialHero.tsx`
-- `src/components/landing/editorial/client/FinalCtaClient.tsx`
+## Files to update
+
+**1. `index.html`** — replace the long string in all of these tags:
+- `<title>` (line 33)
+- `og:image:alt`, `og:title`, `og:description` (lines 48–50)
+- `twitter:image:alt`, `twitter:title`, `twitter:description` (lines 56–58)
+- Organization JSON-LD `description` (line 68)
+- WebApplication JSON-LD `description` (line 80)
+
+**2. All 15 locale files** — `src/i18n/locales/{ar,de,en,es,fr,hi,id,it,ja,ko,nl,pt,ru,tr,zh}/common.json`, key `seo.landing.title`. Apply the new English string to all locales (matching the existing approach where every locale currently uses the English title).
+
+## Notes
+- Leaving `seo.landing.description` untouched — that's the longer descriptive sentence used as the meta description, separate from the title.
+- Using a hyphen `-` as written in your message (not an em-dash).
