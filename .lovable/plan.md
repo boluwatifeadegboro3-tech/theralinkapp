@@ -1,19 +1,30 @@
 ## Goal
-Replace the long title currently used in the browser tab, Google result, and social previews with:
 
-**`Theralink - the operating system for modern therapy`**
+When a visitor on the landing page clicks the primary CTA ("I'm a therapist →" or "I need support →") instead of "Sign in", the Auth page should open in **signup** mode (the "Create your account" screen) rather than the default login view.
 
-## Files to update
+## Current behavior
 
-**1. `index.html`** — replace the long string in all of these tags:
-- `<title>` (line 33)
-- `og:image:alt`, `og:title`, `og:description` (lines 48–50)
-- `twitter:image:alt`, `twitter:title`, `twitter:description` (lines 56–58)
-- Organization JSON-LD `description` (line 68)
-- WebApplication JSON-LD `description` (line 80)
+In `src/components/landing/editorial/EditorialHero.tsx` (line 125), the primary CTA links to:
+- Therapist: `/auth` → defaults to **login** mode
+- Client: `/questionnaire` → pre-signup questionnaire, not signup
 
-**2. All 15 locale files** — `src/i18n/locales/{ar,de,en,es,fr,hi,id,it,ja,ko,nl,pt,ru,tr,zh}/common.json`, key `seo.landing.title`. Apply the new English string to all locales (matching the existing approach where every locale currently uses the English title).
+The "Already have an account? Sign in" link correctly points to `/auth?mode=signin`.
 
-## Notes
-- Leaving `seo.landing.description` untouched — that's the longer descriptive sentence used as the meta description, separate from the title.
-- Using a hyphen `-` as written in your message (not an em-dash).
+## Change
+
+Update the primary CTA `<Link to=...>` in `EditorialHero.tsx` so both audiences land on the signup screen:
+
+- Therapist → `/auth?mode=signup`
+- Client → `/auth?mode=signup`
+
+The Auth page already reads `?mode=signup` and renders the "Create your account" view (verified in `src/pages/Auth.tsx` lines 63–64, 396).
+
+## Out of scope
+
+- No changes to the "Sign in" link in the header or the "Already have an account? Sign in" link.
+- No changes to the pre-signup questionnaire route itself (still reachable elsewhere if needed).
+- No copy or styling changes.
+
+## Note
+
+If you'd prefer clients to still go through the `/questionnaire` flow first (and only therapists to skip straight to signup), let me know and I'll adjust before implementing.
