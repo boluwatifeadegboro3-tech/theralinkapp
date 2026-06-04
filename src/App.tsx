@@ -43,6 +43,7 @@ const Admin = lazy(() => import("./pages/Admin"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const Companions = lazy(() => import("./pages/Companions"));
 const FocusAreas = lazy(() => import("./pages/FocusAreas"));
+const SupportPath = lazy(() => import("./pages/focus/SupportPath"));
 const CompanionLesson = lazy(() => import("./pages/CompanionLesson"));
 const AITransparency = lazy(() => import("./pages/AITransparency"));
 const Memory = lazy(() => import("./pages/Memory"));
