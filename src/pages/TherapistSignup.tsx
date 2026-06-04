@@ -385,7 +385,7 @@ export default function TherapistSignup() {
               </p>
               <div className="flex flex-col sm:flex-row gap-2 justify-center pt-2">
                 <Button variant="outline" onClick={() => navigate('/therapist-pending')}>View application status</Button>
-                <Button onClick={() => navigate('/dashboard')}>Use Theralink while you wait</Button>
+                <Button onClick={() => navigate('/dashboard')}>Explore TheraLink while you wait</Button>
               </div>
             </CardContent>
           </Card>
