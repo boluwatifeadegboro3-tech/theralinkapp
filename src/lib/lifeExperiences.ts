@@ -10,7 +10,8 @@ export type LifeExperienceGroup =
   | 'work_and_money'
   | 'trauma_and_past'
   | 'parenthood'
-  | 'big_life_moments';
+  | 'big_life_moments'
+  | 'hidden_struggles';
 
 export interface LifeExperienceItem {
   id: string;
@@ -31,7 +32,16 @@ export const LIFE_EXPERIENCE_GROUPS: LifeExperienceGroupDef[] = [
     subtitle: "What's in the room with you most days",
     items: [
       { id: 'mind_wont_switch_off', label: "My mind feels busy and won't switch off" },
+      { id: 'cant_switch_mind_off', label: "I can't switch my mind off" },
+      { id: 'overthinking_everything', label: "I'm overthinking everything" },
       { id: 'everything_heavier', label: 'Everything feels heavier than it should' },
+      { id: 'everything_too_much', label: 'Everything feels too much' },
+      { id: 'feel_overwhelmed', label: 'I feel overwhelmed' },
+      { id: 'feel_stuck', label: 'I feel stuck' },
+      { id: 'feel_numb', label: 'I feel numb' },
+      { id: 'dont_know_what_feeling', label: "I don't know what I'm feeling" },
+      { id: 'emotionally_exhausted', label: 'I feel emotionally exhausted' },
+      { id: 'struggling_to_cope', label: "I'm struggling to cope" },
       { id: 'not_feeling_like_myself', label: "I'm not feeling like myself" },
       { id: 'burnt_out', label: "I'm burnt out" },
       { id: 'sleep_stopped_working', label: 'Sleep has stopped working' },
@@ -48,6 +58,14 @@ export const LIFE_EXPERIENCE_GROUPS: LifeExperienceGroupDef[] = [
       { id: 'breakup_or_divorce', label: 'A breakup or divorce' },
       { id: 'conflict_with_family', label: 'Conflict with family' },
       { id: 'caring_for_someone', label: "Caring for someone who's struggling" },
+      { id: 'feel_lonely', label: 'I feel lonely' },
+      { id: 'dont_feel_understood', label: "I don't feel understood" },
+      { id: 'someone_let_me_down', label: 'Someone has let me down' },
+      { id: 'struggling_to_trust', label: "I'm struggling to trust people" },
+      { id: 'keep_people_at_distance', label: 'I keep people at a distance' },
+      { id: 'disconnected_from_people', label: 'I feel disconnected from people' },
+      { id: 'worried_about_relationship', label: "I'm worried about a relationship" },
+      { id: 'miss_someone', label: 'I miss someone' },
     ],
   },
   {
@@ -59,11 +77,15 @@ export const LIFE_EXPERIENCE_GROUPS: LifeExperienceGroupDef[] = [
       { id: 'pregnancy_loss', label: 'A miscarriage or pregnancy loss' },
       { id: 'a_diagnosis', label: 'A diagnosis (mine or someone I love)' },
       { id: 'parent_ageing_or_dying', label: 'A parent ageing or dying' },
+      { id: 'struggling_to_move_on', label: "I'm struggling to move on" },
+      { id: 'major_change_affected_me', label: 'A major change has affected me' },
+      { id: 'finding_change_difficult', label: "I'm finding change difficult" },
+      { id: 'miss_how_things_were', label: 'I miss how things used to be' },
     ],
   },
   {
     id: 'identity_and_meaning',
-    title: 'Identity and meaning',
+    title: 'Identity and self-worth',
     subtitle: "Who you are, who you're becoming",
     items: [
       { id: 'sexuality_or_gender', label: 'Questioning my sexuality or gender' },
@@ -72,27 +94,44 @@ export const LIFE_EXPERIENCE_GROUPS: LifeExperienceGroupDef[] = [
       { id: 'imposter_syndrome', label: 'Imposter syndrome' },
       { id: 'body_image', label: 'Body image' },
       { id: 'coming_to_terms', label: 'Coming to terms with my past' },
+      { id: 'not_good_enough', label: "I don't feel good enough" },
+      { id: 'low_confidence', label: 'My confidence is low' },
+      { id: 'comparing_myself', label: "I'm constantly comparing myself to others" },
+      { id: 'too_hard_on_myself', label: "I'm too hard on myself" },
+      { id: 'feel_like_failure', label: 'I feel like a failure' },
+      { id: 'dont_know_who_i_am', label: "I don't know who I am anymore" },
+      { id: 'feel_lost', label: 'I feel lost' },
     ],
   },
   {
     id: 'work_and_money',
-    title: 'Work and money',
+    title: 'Work, study and money',
     subtitle: 'The pressures you carry into the week',
     items: [
       { id: 'toxic_workplace', label: 'A toxic workplace' },
       { id: 'job_loss_or_change', label: 'Job loss or career change' },
       { id: 'money_stress', label: 'Money stress' },
       { id: 'trapped_in_work', label: 'Feeling trapped in my work' },
+      { id: 'work_stressing_me', label: 'Work is stressing me out' },
+      { id: 'hate_my_job', label: 'I hate my job' },
+      { id: 'worried_about_money', label: "I'm worried about money" },
+      { id: 'struggling_motivation', label: "I'm struggling with motivation" },
+      { id: 'pressure_to_succeed', label: "I'm under pressure to succeed" },
+      { id: 'unsure_about_future', label: "I don't know what to do with my future" },
     ],
   },
   {
     id: 'trauma_and_past',
-    title: 'Trauma and past',
+    title: 'Trauma and difficult experiences',
     subtitle: 'Things that still hold weight',
     items: [
       { id: 'childhood_still_affects', label: 'Childhood that still affects me' },
       { id: 'specific_event_unhealed', label: "A specific event that hasn't healed" },
       { id: 'repeating_patterns', label: 'Patterns I keep repeating' },
+      { id: 'past_still_affects_me', label: 'Something from my past still affects me' },
+      { id: 'replaying_things', label: 'I keep replaying things in my head' },
+      { id: 'cant_let_something_go', label: "I can't let something go" },
+      { id: 'dont_feel_emotionally_safe', label: "I don't feel safe emotionally" },
     ],
   },
   {
@@ -113,6 +152,23 @@ export const LIFE_EXPERIENCE_GROUPS: LifeExperienceGroupDef[] = [
       { id: 'move_country_or_city', label: 'A move to a new country or city' },
       { id: 'new_chapter_unready', label: "A new chapter I'm not ready for" },
       { id: 'annual_anniversary', label: 'An anniversary that hits every year' },
+      { id: 'difficult_decision', label: "I'm facing a difficult decision" },
+      { id: 'uncertain_about_future', label: 'I feel uncertain about the future' },
+      { id: 'life_not_where_thought', label: "My life isn't where I thought it would be" },
+      { id: 'everything_changing_at_once', label: 'Everything is changing at once' },
+    ],
+  },
+  {
+    id: 'hidden_struggles',
+    title: 'Hidden struggles',
+    subtitle: "Things you've kept inside",
+    items: [
+      { id: 'keeping_to_myself', label: "Something I'm keeping to myself" },
+      { id: 'havent_told_anyone', label: "I haven't told anyone about this" },
+      { id: 'carrying_a_secret', label: "I'm carrying a secret" },
+      { id: 'ashamed_of_something', label: "I'm ashamed of something" },
+      { id: 'dont_know_who_to_talk_to', label: "I don't know who to talk to" },
+      { id: 'alone_in_this', label: 'I feel alone in this' },
     ],
   },
 ];
