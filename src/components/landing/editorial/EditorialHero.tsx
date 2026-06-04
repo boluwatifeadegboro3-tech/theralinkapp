@@ -122,7 +122,18 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
               className="h-12 rounded-full px-7 text-[14px] font-medium hover:-translate-y-0.5 transition-all"
               style={{ background: 'var(--ll-ink)', color: '#fff' }}
             >
-              <Link to="/auth?mode=signup">
+              <Link
+                to="/auth?mode=signup"
+                onClick={() => {
+                  try {
+                    if (audience === 'therapist') {
+                      localStorage.setItem('theralink_role_intent', 'therapist');
+                    } else {
+                      localStorage.setItem('theralink_role_intent', 'client');
+                    }
+                  } catch {}
+                }}
+              >
                 {audience === 'therapist' ? 'I’m a therapist →' : 'I need support →'}
               </Link>
             </Button>
