@@ -120,8 +120,12 @@ export default function FocusAreas({ mode = 'settings', onComplete }: FocusAreas
     if (mode === 'onboarding' && onComplete) {
       onComplete();
     } else {
-      toast({ title: 'Saved', description: 'Theralink will use this to shape what you see.' });
-      navigate(-1);
+      if (totalCount > 0) {
+        navigate('/focus/path');
+      } else {
+        toast({ title: 'Saved', description: 'Theralink will use this to shape what you see.' });
+        navigate(-1);
+      }
     }
   };
 

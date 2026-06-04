@@ -1,94 +1,106 @@
-# Expand Focus Areas taxonomy
+# Adaptive support path after "What you're carrying"
 
-Single-file change to `src/lib/lifeExperiences.ts`. No DB, no UI changes — `FocusAreas.tsx`, onboarding, check-in, and digest all read from this list and pick up new items automatically.
+Right now, tapping **Done** on the Focus Areas sheet just saves and dumps the user back to the dashboard. We'll replace that moment with a short, conversational hand-off that ends in a personalised plan they can act on immediately — and keep gently nudging them afterwards.
 
-## What changes
+## The flow (≤ 90 seconds, 4 steps)
 
-**Keep every existing item.** Add new items into existing groups, dedup against current ones, and add a new "Hidden struggles" group at the end.
+```text
+[Focus Areas]
+     │  Done
+     ▼
+1. Acknowledge        "Thank you for naming this." (1.5s soft transition)
+     ▼
+2. What's most alive  Show 3–6 chips of what they just picked.
+                      "Which one feels loudest right now?"  → pick 1
+     ▼
+3. Intensity + need   Slider 1–10 ("just noticing" → "I can't carry it")
+                      + 3 chips: "Calm my body" · "Make sense of it" · "Just be heard"
+     ▼
+4. Your path today    AI-generated card stack, scrollable:
+                      • One 2-min reset (matched tool)
+                      • One Companion read (matched lesson)
+                      • One journal prompt (pre-filled)
+                      • One Circle (if a relevant one exists)
+                      • One insight line ("This often shows up when…")
+                      Plus: "Talk it through with Thera" CTA
+```
 
-### Daily life and self — add
-- can't_switch_mind_off — "I can't switch my mind off"
-- overthinking_everything — "I'm overthinking everything"
-- feel_overwhelmed — "I feel overwhelmed"
-- feel_stuck — "I feel stuck"
-- emotionally_exhausted — "I feel emotionally exhausted"
-- dont_know_what_feeling — "I don't know what I'm feeling"
-- feel_numb — "I feel numb"
-- struggling_to_cope — "I'm struggling to cope"
-- everything_too_much — "Everything feels too much"
+Every step has **Skip** and **Back**. Step 4 always renders — if the AI fails, we fall back to a deterministic mapping so it never dead-ends.
 
-(Existing "My mind feels busy and won't switch off", "Everything feels heavier than it should", "I'm not feeling like myself", "Sleep has stopped working", "Burnt out", "Anger" stay.)
+## What gets built
 
-### Relationships — add
-- feel_lonely — "I feel lonely"
-- dont_feel_understood — "I don't feel understood"
-- someone_let_me_down — "Someone has let me down"
-- struggling_to_trust — "I'm struggling to trust people"
-- keep_people_at_distance — "I keep people at a distance"
-- disconnected_from_people — "I feel disconnected from people"
-- worried_about_relationship — "I'm worried about a relationship"
-- miss_someone — "I miss someone"
+### 1. New route + flow component
+`src/pages/focus/SupportPath.tsx` — 4-step stepper using existing `SoftTransition`, framer-motion fades, and the conversational stepper pattern already used in journaling/grounding.
 
-### Identity and meaning — add (covers "Identity & Self-Worth")
-- not_good_enough — "I don't feel good enough"
-- low_confidence — "My confidence is low"
-- comparing_myself — "I'm constantly comparing myself to others"
-- too_hard_on_myself — "I'm too hard on myself"
-- feel_like_failure — "I feel like a failure"
-- dont_know_who_i_am — "I don't know who I am anymore"
-- feel_lost — "I feel lost"
+Route: `/focus/path` (also rendered inline after `FocusAreas` `handleDone` instead of `navigate(-1)`, when there's ≥1 selection).
 
-### Work and money — add (covers "Work & Study")
-- work_stressing_me — "Work is stressing me out"
-- hate_my_job — "I hate my job"
-- worried_about_money — "I'm worried about money"
-- struggling_motivation — "I'm struggling with motivation"
-- pressure_to_succeed — "I'm under pressure to succeed"
-- unsure_about_future — "I don't know what to do with my future"
+### 2. Hook into FocusAreas
+`src/pages/FocusAreas.tsx` `handleDone`:
+- If `totalCount > 0` and not in onboarding mode → `navigate('/focus/path')` instead of `navigate(-1)`.
+- Onboarding mode unchanged.
 
-(Existing burnt_out already covers "I'm burnt out"; reuse it via a legacy alias.)
+### 3. New edge function: `build-support-path`
+`supabase/functions/build-support-path/index.ts`
 
-### Loss and change — add
-- struggling_to_move_on — "I'm struggling to move on"
-- major_change_affected_me — "A major change has affected me"
-- finding_change_difficult — "I'm finding change difficult"
-- miss_how_things_were — "I miss how things used to be"
+Input: `{ topItem, intensity, needType, allSelected }`
+Calls Lovable AI (`google/gemini-3-flash-preview`) with a tight system prompt and a structured `Output.object` schema:
 
-### Trauma and past — add
-- past_still_affects_me — "Something from my past still affects me"
-- replaying_things — "I keep replaying things in my head"
-- cant_let_something_go — "I can't let something go"
-- dont_feel_emotionally_safe — "I don't feel safe emotionally"
+```ts
+{
+  acknowledgement: string,           // 1 sentence, plain English
+  insight: string,                   // 1 sentence pattern reflection
+  reset: { toolId, title, why },     // pick from known tool slugs
+  companion: { id, title, why },     // pick from known companion slugs
+  journalPrompt: string,             // ≤ 140 chars, second-person
+  circleTag: string | null,          // matched circle tag or null
+  gentleNextStep: string             // what to do tomorrow
+}
+```
 
-### Big life moments — add
-- difficult_decision — "I'm facing a difficult decision"
-- uncertain_about_future — "I feel uncertain about the future"
-- life_not_where_thought — "My life isn't where I thought it would be"
-- everything_changing_at_once — "Everything is changing at once"
+Server passes the catalog of available tool IDs, companion IDs, and circle tags so the model can only choose from real items. Deterministic fallback map (per item × needType) lives in `_shared/focusPathFallback.ts` and is returned if the model call fails or returns an invalid ID.
 
-### NEW group: Hidden struggles
-Subtitle: "Things you've kept inside"
-- keeping_to_myself — "Something I'm keeping to myself"
-- havent_told_anyone — "I haven't told anyone about this"
-- carrying_a_secret — "I'm carrying a secret"
-- ashamed_of_something — "I'm ashamed of something"
-- dont_know_who_to_talk_to — "I don't know who to talk to"
-- alone_in_this — "I feel alone in this"
+### 4. Persist the session
+New row in `user_tool_entries` with `kind='focus_path'` and payload = the chosen item + intensity + plan. Drives:
+- Therapist pre-session digest (already consumes `user_tool_entries`)
+- "Today's Focus" card on the dashboard ("You said *I feel emotionally exhausted* was loudest — here's what's still waiting")
+
+### 5. Don't dead-end — gentle continuity
+- After step 4, primary CTA is the first card (reset). Completing it returns to the path with that card checked.
+- Secondary CTA: "Save my plan for later" → pins it as the top dashboard card for 48h.
+- Push notification 6h later (uses existing daily-checkin-reminder infra): *"How's the weight of [topItem] now?"* → opens a 1-tap re-check (same slider). Logs to `mood_checkins` with the item tag.
+- 24h later: dashboard shows a follow-up card: *"Yesterday you named [topItem]. Want to revisit it?"*
+
+### 6. Dashboard surfacing
+`src/components/dashboard/FocusAreas.tsx` gains a "Your current path" state when an active `focus_path` exists in the last 48h — shows the unfinished cards inline so users land back where they left off.
+
+## Tone
+
+- Clinical, plain English, second person. No emojis, no exclamation marks.
+- Acknowledgements draw from a small handcrafted pool, not LLM, so they always land warmly: *"That took something to name."* / *"Naming it is the first move."* / *"This is heavy. You don't have to carry it alone."*
+- The LLM only writes the **insight**, **why** lines, and **gentleNextStep** — the structure is fixed.
+
+## Out of scope
+
+- Therapist-side surfacing of the path (already covered by the existing digest cron; no changes needed now).
+- New tools or companions — we only route to existing ones.
+- i18n strings for the new flow (English only; matches current FocusAreas).
+- Changes to the taxonomy itself.
 
 ## Technical notes
 
-- Add `'hidden_struggles'` to the `LifeExperienceGroup` union and as a new entry at the end of `LIFE_EXPERIENCE_GROUPS`.
-- Add legacy aliases in `LEGACY_MAP` so partial overlaps fold cleanly:
-  - `burnt_out_v2 → burnt_out`
-  - `grieving_someone_or_something → grieving_someone`
-  - `i_keep_replaying → replaying_things`
-- `ITEM_TO_GROUP`, `normaliseLifeExperiences`, `flattenItemIds`, `describeFocusAreas` rebuild from `LIFE_EXPERIENCE_GROUPS` — no further code changes needed.
-- `FocusAreas.tsx` already iterates `LIFE_EXPERIENCE_GROUPS` — new group + items render automatically with the same chip styling.
-- No migration: `profiles.life_experiences` is `jsonb` storing `{group, items}` shape; new ids just persist.
+- Edge function uses the `_shared/ai-gateway.ts` helper already in the project; reads `LOVABLE_API_KEY` from env.
+- Stepper state is local React state; only the final plan is persisted.
+- Intensity ≥ 8 → step 4 automatically pins a red "I'm Spiraling" CTA at the top and shortens the reset to a 2-min grounding (5-4-3-2-1).
+- Intensity ≥ 9 with `needType='just be heard'` AND any keyword match against the emergency list → show the existing red Get Help banner above the path. Matches the Emergency Response Plan memory.
+- All new copy goes through the existing input-validation caps (≤200 chars journal prompt, etc.).
 
-## Out of scope
-- Translations (only English labels updated; other locales fall back to ids until you ask for i18n).
-- Reordering or renaming existing items.
-- Therapist-side `FOCUS_AREAS` list in `therapistFocusAreas.ts` (different taxonomy, untouched).
+## Files touched
 
-After approval I'll update `mem://features/life-experience-taxonomy` to reflect the new count (~85 items, 9 groups).
+- `src/pages/FocusAreas.tsx` — redirect on Done
+- `src/pages/focus/SupportPath.tsx` *(new)*
+- `src/components/focus/PathCard.tsx` *(new, ~80 LoC)*
+- `src/App.tsx` — route registration
+- `src/components/dashboard/FocusAreas.tsx` — "Your current path" state
+- `supabase/functions/build-support-path/index.ts` *(new)*
+- `supabase/functions/_shared/focusPathFallback.ts` *(new)*
+- Migration: none (reuses `user_tool_entries` jsonb payload)
