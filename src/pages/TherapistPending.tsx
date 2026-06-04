@@ -104,7 +104,7 @@ export default function TherapistPending() {
                   className="flex-1"
                   onClick={() => navigate('/dashboard')}
                 >
-                  Use Theralink while you wait
+                  Explore TheraLink while you wait
                 </Button>
                 <Button
                   variant="outline"

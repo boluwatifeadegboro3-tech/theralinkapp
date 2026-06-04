@@ -101,7 +101,14 @@ export default function Dashboard() {
     [profile?.onboarding_goals]
   );
 
-  if (authLoading || !profile) {
+  // Prevent dashboard flash for therapist applicants while Auth.tsx resolves
+  // their post-auth route (therapist_applications lookup is async).
+  const therapistIntent = (() => {
+    try { return localStorage.getItem('theralink_role_intent') === 'therapist'; } catch { return false; }
+  })();
+  const isTherapistRole = userRole === 'therapist' || userRole === 'admin';
+
+  if (authLoading || !profile || (therapistIntent && !isTherapistRole && !profile.onboarding_completed)) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="animate-pulse text-muted-foreground">{tCommon('actions.loading')}</div>

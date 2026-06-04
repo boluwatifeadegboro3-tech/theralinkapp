@@ -167,6 +167,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       'theralink_welcome_dismissed',
       'theralink_tour_pending',
       'theralink_tour_completed',
+      'theralink_role_intent',
       'install-prompt-dismissed',
     ];
 
