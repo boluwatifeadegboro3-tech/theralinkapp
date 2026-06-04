@@ -114,6 +114,7 @@ export default function SupportPath() {
       setPlan(p);
 
       // Persist
+      try {
         const entryRow = {
           user_id: user!.id,
           tool_type: "focus_path",
