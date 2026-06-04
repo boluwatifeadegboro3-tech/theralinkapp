@@ -210,6 +210,7 @@ const router = createBrowserRouter(
         { path: "/gdpr", element: <DPIA /> },
         { path: "/companions", element: <Companions /> },
         { path: "/profile/focus-areas", element: <FocusAreas /> },
+        { path: "/focus/path", element: <SupportPath /> },
         { path: "/companions/:id", element: <CompanionLesson /> },
         { path: "/ai-transparency", element: <AITransparency /> },
         { path: "/memory", element: <Memory /> },
