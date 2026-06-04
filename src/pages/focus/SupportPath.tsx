@@ -1,0 +1,505 @@
+import { useEffect, useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { ArrowLeft, ArrowRight, Loader2, Check, Sparkles, BookOpen, NotebookPen, MessageCircle, Users } from "lucide-react";
+
+import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/lib/auth";
+import { useToast } from "@/hooks/use-toast";
+import { Button } from "@/components/ui/button";
+import { Slider } from "@/components/ui/slider";
+import { SoftTransition } from "@/components/transitions/SoftTransition";
+import {
+  LIFE_EXPERIENCE_GROUPS,
+  flattenItemIds,
+  getItemLabel,
+  type LifeExperienceGroup,
+} from "@/lib/lifeExperiences";
+import { cn } from "@/lib/utils";
+
+type NeedType = "calm_body" | "make_sense" | "be_heard";
+
+interface PathPlan {
+  acknowledgement: string;
+  insight: string;
+  reset: { toolId: string; route: string; title: string; why: string };
+  companion: { id: string; route: string; title: string; why: string };
+  journalPrompt: string;
+  circleTag: string | null;
+  gentleNextStep: string;
+}
+
+const ALL_ITEM_LABELS = (() => {
+  const m = new Map<string, { label: string; group: LifeExperienceGroup }>();
+  LIFE_EXPERIENCE_GROUPS.forEach((g) => g.items.forEach((i) => m.set(i.id, { label: i.label, group: g.id })));
+  return m;
+})();
+
+export default function SupportPath() {
+  const { user } = useAuth();
+  const { toast } = useToast();
+  const navigate = useNavigate();
+
+  const [loading, setLoading] = useState(true);
+  const [selectedItems, setSelectedItems] = useState<string[]>([]);
+  const [customs, setCustoms] = useState<string[]>([]);
+  const [step, setStep] = useState<0 | 1 | 2 | 3>(0);
+
+  const [topItem, setTopItem] = useState<string | null>(null);
+  const [intensity, setIntensity] = useState<number>(5);
+  const [needType, setNeedType] = useState<NeedType | null>(null);
+
+  const [plan, setPlan] = useState<PathPlan | null>(null);
+  const [building, setBuilding] = useState(false);
+
+  // Load latest selection
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      if (!user?.id) { setLoading(false); return; }
+      const { data } = await supabase
+        .from("profiles")
+        .select("life_experiences, custom_focus_areas")
+        .eq("id", user.id)
+        .maybeSingle();
+      if (cancelled) return;
+      const items = flattenItemIds(data?.life_experiences);
+      const c = ((data?.custom_focus_areas as string[] | null) ?? []).filter(Boolean);
+      setSelectedItems(items);
+      setCustoms(c);
+      // Default the loudest item to the first if there's only one
+      if (items.length === 1) setTopItem(items[0]);
+      else if (items.length === 0 && c.length === 1) setTopItem(`__custom__:${c[0]}`);
+      setLoading(false);
+    })();
+    return () => { cancelled = true; };
+  }, [user?.id]);
+
+  // Auto-advance acknowledgement step
+  useEffect(() => {
+    if (step !== 0 || loading) return;
+    const t = window.setTimeout(() => setStep(1), 1800);
+    return () => window.clearTimeout(t);
+  }, [step, loading]);
+
+  const candidates = useMemo(() => {
+    const arr = [
+      ...selectedItems.map((id) => ({ id, label: ALL_ITEM_LABELS.get(id)?.label ?? id, custom: false })),
+      ...customs.map((c) => ({ id: `__custom__:${c}`, label: c, custom: true })),
+    ];
+    return arr.slice(0, 8);
+  }, [selectedItems, customs]);
+
+  const topLabel = useMemo(() => {
+    if (!topItem) return "";
+    if (topItem.startsWith("__custom__:")) return topItem.slice("__custom__:".length);
+    return ALL_ITEM_LABELS.get(topItem)?.label ?? topItem;
+  }, [topItem]);
+
+  const startBuild = async () => {
+    if (!topItem || !needType) return;
+    setBuilding(true);
+    setStep(3);
+    try {
+      const { data, error } = await supabase.functions.invoke("build-support-path", {
+        body: {
+          topItem: topItem.startsWith("__custom__:") ? "custom" : topItem,
+          topItemLabel: topLabel,
+          intensity,
+          needType,
+          allSelected: selectedItems,
+        },
+      });
+      if (error) throw error;
+      const p = data as PathPlan;
+      setPlan(p);
+
+      // Persist
+      try {
+        await supabase.from("user_tool_entries").insert({
+          user_id: user!.id,
+          tool_type: "focus_path",
+          entry_data: {
+            top_item: topItem,
+            top_item_label: topLabel,
+            intensity,
+            need_type: needType,
+            plan: p,
+            completed: [],
+          },
+        });
+      } catch (e) {
+        console.warn("focus_path persist failed", e);
+      }
+    } catch (e) {
+      console.error(e);
+      toast({ title: "Couldn't build your path", description: "We'll show a general one.", variant: "destructive" });
+      // Show a hardcoded ultra-minimal fallback so we never dead-end
+      setPlan({
+        acknowledgement: "Thank you for naming this.",
+        insight: "Naming what you're carrying is the first thing that lightens it.",
+        reset: { toolId: "ground", route: "/moments/ground", title: "5-4-3-2-1 grounding", why: "A short body-first reset." },
+        companion: { id: "emotional-regulation", route: "/companions/emotional-regulation", title: "Emotional regulation", why: "A guided read for what you're sitting with." },
+        journalPrompt: "What feels loudest right now, and what does it want you to know?",
+        circleTag: null,
+        gentleNextStep: "Come back tomorrow with one sentence about how this shifted.",
+      });
+    } finally {
+      setBuilding(false);
+    }
+  };
+
+  // Empty state → bounce to FocusAreas
+  if (!loading && candidates.length === 0) {
+    return (
+      <SoftTransition className="min-h-screen bg-background flex flex-col items-center justify-center px-6 text-center">
+        <p className="font-display italic text-foreground/80 mb-6 max-w-sm">Nothing selected yet. Tell Theralink what you're carrying first.</p>
+        <Button onClick={() => navigate("/profile/focus-areas")}>Open Focus Areas</Button>
+      </SoftTransition>
+    );
+  }
+
+  return (
+    <SoftTransition className="min-h-screen bg-background pb-32">
+      <div className="max-w-2xl mx-auto px-5 pt-5">
+        <button
+          type="button"
+          onClick={() => (step === 0 ? navigate("/dashboard") : setStep(((step - 1) as 0 | 1 | 2 | 3)))}
+          className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground mb-6"
+        >
+          <ArrowLeft className="h-4 w-4" /> Back
+        </button>
+
+        {loading ? (
+          <div className="flex items-center gap-2 text-sm text-muted-foreground py-12">
+            <Loader2 className="h-4 w-4 animate-spin" /> Loading…
+          </div>
+        ) : step === 0 ? (
+          <Acknowledge />
+        ) : step === 1 ? (
+          <StepLoudest
+            candidates={candidates}
+            value={topItem}
+            onChange={setTopItem}
+            onNext={() => setStep(2)}
+            onSkip={() => setStep(2)}
+          />
+        ) : step === 2 ? (
+          <StepIntensityNeed
+            intensity={intensity}
+            setIntensity={setIntensity}
+            needType={needType}
+            setNeedType={setNeedType}
+            onNext={startBuild}
+            disabled={!topItem || !needType}
+          />
+        ) : (
+          <StepPath
+            plan={plan}
+            building={building}
+            topLabel={topLabel}
+            intensity={intensity}
+            onOpen={(route) => navigate(route)}
+            onSaveAndExit={() => {
+              toast({ title: "Saved to your dashboard", description: "Your path will be there when you come back." });
+              navigate("/dashboard");
+            }}
+            onTalkToThera={() =>
+              navigate(
+                `/thera?seed=${encodeURIComponent(`I just named "${topLabel}" as what's loudest. I'd like to talk through it.`)}`,
+              )
+            }
+          />
+        )}
+      </div>
+    </SoftTransition>
+  );
+}
+
+/* ============ Step components ============ */
+
+function Acknowledge() {
+  const messages = [
+    "Thank you for naming this.",
+    "That took something to name.",
+    "Naming it is the first move.",
+  ];
+  const pick = useMemo(() => messages[Math.floor(Math.random() * messages.length)], []);
+  return (
+    <div className="min-h-[60vh] flex flex-col items-center justify-center text-center px-4">
+      <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-6">
+        <Sparkles className="h-5 w-5 text-primary" />
+      </div>
+      <h1 className="font-display italic text-2xl md:text-3xl text-foreground leading-snug max-w-md">{pick}</h1>
+      <p className="text-sm text-muted-foreground mt-3">One moment…</p>
+    </div>
+  );
+}
+
+function StepLoudest({
+  candidates, value, onChange, onNext, onSkip,
+}: {
+  candidates: { id: string; label: string; custom: boolean }[];
+  value: string | null;
+  onChange: (id: string) => void;
+  onNext: () => void;
+  onSkip: () => void;
+}) {
+  return (
+    <div>
+      <h1 className="font-display text-2xl md:text-3xl text-foreground mb-2">Which one feels loudest right now?</h1>
+      <p className="text-sm text-muted-foreground mb-6">Pick the one most alive in your body today.</p>
+      <div className="space-y-2">
+        {candidates.map((c) => {
+          const active = value === c.id;
+          return (
+            <button
+              key={c.id}
+              type="button"
+              onClick={() => onChange(c.id)}
+              className={cn(
+                "w-full text-left p-4 rounded-xl border transition-all active:scale-[0.99]",
+                active ? "border-primary bg-primary/8" : "border-border hover:border-primary/40",
+              )}
+            >
+              <div className="flex items-center justify-between gap-3">
+                <span className={cn("text-sm leading-snug", active ? "text-primary font-medium" : "text-foreground")}>
+                  {c.label}
+                </span>
+                {active && (
+                  <span className="w-5 h-5 rounded-full bg-primary text-primary-foreground flex items-center justify-center shrink-0">
+                    <Check className="h-3 w-3" />
+                  </span>
+                )}
+              </div>
+            </button>
+          );
+        })}
+      </div>
+      <div className="fixed bottom-0 inset-x-0 bg-background/95 backdrop-blur border-t border-border/60 px-5 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+        <div className="max-w-2xl mx-auto flex items-center justify-between gap-3">
+          <button onClick={onSkip} className="text-xs text-muted-foreground hover:text-foreground underline-offset-2 hover:underline">
+            Skip this step
+          </button>
+          <Button onClick={onNext} disabled={!value} size="lg" className="min-w-[140px]">
+            Continue <ArrowRight className="h-4 w-4 ml-1" />
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function StepIntensityNeed({
+  intensity, setIntensity, needType, setNeedType, onNext, disabled,
+}: {
+  intensity: number;
+  setIntensity: (n: number) => void;
+  needType: NeedType | null;
+  setNeedType: (n: NeedType) => void;
+  onNext: () => void;
+  disabled: boolean;
+}) {
+  const needs: { id: NeedType; label: string; sub: string }[] = [
+    { id: "calm_body", label: "Calm my body", sub: "Bring the volume down first." },
+    { id: "make_sense", label: "Make sense of it", sub: "Help me understand what's happening." },
+    { id: "be_heard", label: "Just be heard", sub: "I need to get it out of my head." },
+  ];
+  return (
+    <div>
+      <h1 className="font-display text-2xl md:text-3xl text-foreground mb-2">How heavy does it feel?</h1>
+      <p className="text-sm text-muted-foreground mb-6">There's no wrong answer. This shapes what comes next.</p>
+
+      <div className="rounded-xl border border-border bg-card p-5 mb-6">
+        <div className="flex items-center justify-between text-xs text-muted-foreground mb-3">
+          <span>Just noticing</span>
+          <span className="font-display italic text-base text-primary">{intensity}/10</span>
+          <span>I can't carry it</span>
+        </div>
+        <Slider value={[intensity]} min={1} max={10} step={1} onValueChange={(v) => setIntensity(v[0] ?? 5)} />
+      </div>
+
+      <h2 className="font-display italic text-lg text-foreground mb-3">What would help most right now?</h2>
+      <div className="space-y-2 mb-2">
+        {needs.map((n) => {
+          const active = needType === n.id;
+          return (
+            <button
+              key={n.id}
+              type="button"
+              onClick={() => setNeedType(n.id)}
+              className={cn(
+                "w-full text-left p-4 rounded-xl border transition-all active:scale-[0.99]",
+                active ? "border-primary bg-primary/8" : "border-border hover:border-primary/40",
+              )}
+            >
+              <div className="flex items-center justify-between gap-3">
+                <div>
+                  <div className={cn("text-sm font-medium", active ? "text-primary" : "text-foreground")}>{n.label}</div>
+                  <div className="text-xs text-muted-foreground mt-0.5">{n.sub}</div>
+                </div>
+                {active && (
+                  <span className="w-5 h-5 rounded-full bg-primary text-primary-foreground flex items-center justify-center shrink-0">
+                    <Check className="h-3 w-3" />
+                  </span>
+                )}
+              </div>
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="fixed bottom-0 inset-x-0 bg-background/95 backdrop-blur border-t border-border/60 px-5 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+        <div className="max-w-2xl mx-auto flex items-center justify-end gap-3">
+          <Button onClick={onNext} disabled={disabled} size="lg" className="min-w-[180px]">
+            Build my path <ArrowRight className="h-4 w-4 ml-1" />
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function StepPath({
+  plan, building, topLabel, intensity, onOpen, onSaveAndExit, onTalkToThera,
+}: {
+  plan: PathPlan | null;
+  building: boolean;
+  topLabel: string;
+  intensity: number;
+  onOpen: (route: string) => void;
+  onSaveAndExit: () => void;
+  onTalkToThera: () => void;
+}) {
+  if (building || !plan) {
+    return (
+      <div className="min-h-[60vh] flex flex-col items-center justify-center text-center">
+        <Loader2 className="h-5 w-5 animate-spin text-primary mb-4" />
+        <p className="font-display italic text-foreground/80">Building something just for what you named…</p>
+      </div>
+    );
+  }
+  const highIntensity = intensity >= 8;
+  return (
+    <div>
+      {highIntensity && (
+        <button
+          type="button"
+          onClick={() => onOpen("/get-help")}
+          className="w-full mb-4 rounded-xl border border-destructive/40 bg-destructive/5 px-4 py-3 text-left text-sm text-destructive hover:bg-destructive/10"
+        >
+          If this is unsafe right now, tap here for crisis support.
+        </button>
+      )}
+
+      <p className="font-display italic text-foreground/80 leading-relaxed mb-2">{plan.acknowledgement}</p>
+      <h1 className="font-display text-2xl md:text-3xl text-foreground mb-2">Your path for the next few minutes</h1>
+      <p className="text-sm text-muted-foreground mb-6">You chose <span className="text-foreground">"{topLabel}"</span>. Here's where to start.</p>
+
+      <PathCard
+        icon={<Sparkles className="h-4 w-4" />}
+        eyebrow="Insight"
+        title={plan.insight}
+      />
+
+      <PathCard
+        icon={<NotebookPen className="h-4 w-4" />}
+        eyebrow="2-minute reset"
+        title={plan.reset.title}
+        body={plan.reset.why}
+        cta="Start"
+        onClick={() => onOpen(plan.reset.route)}
+        accent
+      />
+
+      <PathCard
+        icon={<BookOpen className="h-4 w-4" />}
+        eyebrow="Guided read"
+        title={plan.companion.title}
+        body={plan.companion.why}
+        cta="Open"
+        onClick={() => onOpen(plan.companion.route)}
+      />
+
+      <PathCard
+        icon={<NotebookPen className="h-4 w-4" />}
+        eyebrow="Journal prompt"
+        title={plan.journalPrompt}
+        cta="Write"
+        onClick={() => onOpen(`/journal/new?prompt=${encodeURIComponent(plan.journalPrompt)}`)}
+      />
+
+      {plan.circleTag && (
+        <PathCard
+          icon={<Users className="h-4 w-4" />}
+          eyebrow="A room for this"
+          title="A peer circle is meeting around this"
+          body="Real people, sitting with similar things. You don't have to speak."
+          cta="Find a circle"
+          onClick={() => onOpen("/circles")}
+        />
+      )}
+
+      <PathCard
+        icon={<MessageCircle className="h-4 w-4" />}
+        eyebrow="Talk it through"
+        title="Talk it through with Thera"
+        body="Bring this into a conversation. Pre-filled with what you named."
+        cta="Open Thera"
+        onClick={onTalkToThera}
+      />
+
+      <p className="text-sm text-muted-foreground mt-6 text-center italic">{plan.gentleNextStep}</p>
+
+      <div className="fixed bottom-0 inset-x-0 bg-background/95 backdrop-blur border-t border-border/60 px-5 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+        <div className="max-w-2xl mx-auto flex items-center justify-between gap-3">
+          <button onClick={onSaveAndExit} className="text-xs text-muted-foreground hover:text-foreground underline-offset-2 hover:underline">
+            Save my path for later
+          </button>
+          <Button onClick={() => onOpen(plan.reset.route)} size="lg">
+            Start with the reset
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function PathCard({
+  icon, eyebrow, title, body, cta, onClick, accent,
+}: {
+  icon: React.ReactNode;
+  eyebrow: string;
+  title: string;
+  body?: string;
+  cta?: string;
+  onClick?: () => void;
+  accent?: boolean;
+}) {
+  return (
+    <div
+      className={cn(
+        "rounded-xl border bg-card p-4 mb-3 transition-colors",
+        accent ? "border-primary/40 bg-primary/[0.04]" : "border-border",
+      )}
+    >
+      <div className="flex items-center gap-2 text-xs text-muted-foreground mb-1.5">
+        <span className={cn("inline-flex items-center justify-center w-5 h-5 rounded-full", accent ? "bg-primary/15 text-primary" : "bg-muted text-foreground/70")}>
+          {icon}
+        </span>
+        <span className="uppercase tracking-wide">{eyebrow}</span>
+      </div>
+      <p className="font-display italic text-foreground leading-snug">{title}</p>
+      {body && <p className="text-sm text-muted-foreground mt-1.5">{body}</p>}
+      {cta && onClick && (
+        <div className="mt-3">
+          <Button onClick={onClick} variant={accent ? "default" : "outline"} size="sm">
+            {cta} <ArrowRight className="h-3.5 w-3.5 ml-1" />
+          </Button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// keep import used (TS noUnused)
+void getItemLabel;
