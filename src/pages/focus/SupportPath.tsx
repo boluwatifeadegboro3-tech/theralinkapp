@@ -125,7 +125,7 @@ export default function SupportPath() {
             need_type: needType,
             plan: p,
             completed: [],
-          },
+          } as unknown as Record<string, unknown>,
         }]);
       } catch (e) {
         console.warn("focus_path persist failed", e);
