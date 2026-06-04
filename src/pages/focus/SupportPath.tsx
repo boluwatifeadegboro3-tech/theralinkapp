@@ -114,8 +114,7 @@ export default function SupportPath() {
       setPlan(p);
 
       // Persist
-      try {
-        await supabase.from("user_tool_entries").insert([{
+        const entryRow = {
           user_id: user!.id,
           tool_type: "focus_path",
           entry_data: {
@@ -125,8 +124,9 @@ export default function SupportPath() {
             need_type: needType,
             plan: p,
             completed: [],
-          } as unknown as Record<string, unknown>,
-        }]);
+          },
+        } as never;
+        await supabase.from("user_tool_entries").insert(entryRow);
       } catch (e) {
         console.warn("focus_path persist failed", e);
       }
