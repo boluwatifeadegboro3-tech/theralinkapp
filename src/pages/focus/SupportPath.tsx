@@ -115,7 +115,7 @@ export default function SupportPath() {
 
       // Persist
       try {
-        await supabase.from("user_tool_entries").insert({
+        await supabase.from("user_tool_entries").insert([{
           user_id: user!.id,
           tool_type: "focus_path",
           entry_data: {
@@ -126,7 +126,7 @@ export default function SupportPath() {
             plan: p,
             completed: [],
           },
-        });
+        }]);
       } catch (e) {
         console.warn("focus_path persist failed", e);
       }
