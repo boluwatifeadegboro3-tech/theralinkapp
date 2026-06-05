@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import confetti from 'canvas-confetti';
-import { ArrowRight, ArrowLeft, Lock, Heart, Sparkles, Check, Shield } from 'lucide-react';
+import { ArrowRight, ArrowLeft, Lock, Heart, Check, Shield, Plus, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -25,6 +25,14 @@ const GOAL_OPTIONS = [
   { id: 'track_feelings', label: "Track how I'm feeling" },
   { id: 'feel_less_alone', label: 'Feel less alone' },
   { id: 'prepare_for_sessions', label: 'Prepare for sessions' },
+  { id: 'reflect_on_whats_happening', label: "Reflect on what I'm going through" },
+  { id: 'learn_coping_skills', label: 'Learn coping skills' },
+  { id: 'calm_my_body', label: 'Calm my body when things spike' },
+  { id: 'make_sense_of_thoughts', label: 'Make sense of my thoughts' },
+  { id: 'steadier_routine', label: 'Build a steadier routine' },
+  { id: 'process_something_hard', label: 'Process something hard' },
+  { id: 'find_a_therapist', label: 'Find a therapist' },
+  { id: 'just_exploring', label: 'Just exploring for now' },
 ];
 
 export default function Onboarding() {
@@ -39,6 +47,8 @@ export default function Onboarding() {
   const [hasTherapist, setHasTherapist] = useState<'yes' | 'no' | null>(null);
   const [inviteCode, setInviteCode] = useState('');
   const [goals, setGoals] = useState<string[]>([]);
+  const [customGoals, setCustomGoals] = useState<string[]>([]);
+  const [customGoalDraft, setCustomGoalDraft] = useState('');
   const [lifeExperiences, setLifeExperiences] = useState<UserLifeExperience[]>([]);
   const [eligibility, setEligibility] = useState(false);
   const [demoAge, setDemoAge] = useState('');
