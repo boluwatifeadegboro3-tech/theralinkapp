@@ -178,9 +178,17 @@ export default function CheckIn() {
   useEffect(() => {
     if (step !== 'tailored' || plan || planLoading) return;
     let cancelled = false;
+    const slowTimer = setTimeout(() => { if (!cancelled) setPlanSlow(true); }, 5000);
+    const timeoutTimer = setTimeout(() => {
+      if (!cancelled) {
+        setPlanError(true);
+        setPlanLoading(false);
+      }
+    }, 10000);
     (async () => {
       setPlanLoading(true);
       setPlanError(false);
+      setPlanSlow(false);
       try {
         const sourceText = (promptResponse || freeText || helpedResponse || '').trim();
         const firstWord = sourceText.split(/\s+/)[0]?.toLowerCase().replace(/[^a-z_]/g, '') || 'general';
@@ -205,9 +213,15 @@ export default function CheckIn() {
         if (!cancelled) setPlanError(true);
       } finally {
         if (!cancelled) setPlanLoading(false);
+        clearTimeout(slowTimer);
+        clearTimeout(timeoutTimer);
       }
     })();
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+      clearTimeout(slowTimer);
+      clearTimeout(timeoutTimer);
+    };
   }, [step, plan, planLoading, promptResponse, freeText, helpedResponse, needType, intensity]);
 
   const heavinessPrompt = useMemo(() => resolveHeavinessPrompt(ctx), [ctx]);
