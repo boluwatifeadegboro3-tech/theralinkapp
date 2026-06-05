@@ -196,7 +196,6 @@ export default function Dashboard() {
       <Week4ReflectionModal />
       <FirstVisitWalkthrough />
       <AppTour />
-      <GettingStartedChecklist />
       <MobileBottomNav />
       
       <SpiralSessionModal open={spiralOpen} onOpenChange={setSpiralOpen} />
