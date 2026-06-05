@@ -133,11 +133,22 @@ export default function Onboarding() {
         .eq('id', user.id);
       if (error) throw error;
 
-      // Best-effort invite code application — non-blocking
+      // Best-effort invite token application — non-blocking.
+      // Accepts a full /join/<token> URL or just the raw token.
       if (hasTherapist === 'yes' && inviteCode.trim().length > 0) {
-        supabase.functions.invoke('apply-therapist-invite-code', {
-          body: { code: inviteCode.trim() },
-        }).catch(() => { /* ignore */ });
+        const raw = inviteCode.trim();
+        const match = raw.match(/([a-f0-9]{16,})/i);
+        const token = match ? match[1] : raw;
+        supabase.rpc('accept_invite_token', { p_token: token as any })
+          .then(({ error: inviteErr }) => {
+            if (inviteErr) {
+              toast({
+                title: 'Invite link not recognised',
+                description: 'You can paste it later in Settings.',
+                variant: 'destructive',
+              });
+            }
+          });
       }
 
       await refreshProfile();
