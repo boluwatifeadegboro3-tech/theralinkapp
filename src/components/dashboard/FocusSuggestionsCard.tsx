@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Sparkles, Check } from 'lucide-react';
+import { Check } from 'lucide-react';
+import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/lib/auth';
 import { useFocusLens } from '@/hooks/useFocusLens';
