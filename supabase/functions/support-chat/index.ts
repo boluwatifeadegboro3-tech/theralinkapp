@@ -372,7 +372,9 @@ serve(async (req) => {
           support_goals,
           support_preference,
           energy_level,
-          additional_context
+          additional_context,
+          life_experiences,
+          custom_focus_areas
         `)
         .eq("id", authenticatedUserId)
         .single(),
