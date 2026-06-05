@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Target, Settings, ArrowRight, TrendingUp, TrendingDown, Minus, Sparkles, ChevronDown, ChevronUp, Loader2, Lightbulb, Calendar, Zap, CheckCircle2, Activity } from 'lucide-react';
+import { Target, Settings, ArrowRight, TrendingUp, TrendingDown, Minus, ChevronDown, ChevronUp, Loader2, Lightbulb, Calendar, Zap, CheckCircle2, Activity } from 'lucide-react';
+import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
