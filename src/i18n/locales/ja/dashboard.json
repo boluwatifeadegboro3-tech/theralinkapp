@@ -9,6 +9,7 @@
     "title": "デイリーチェックイン",
     "description": "今日の気分はいかがですか？",
     "button": "今すぐチェックイン",
+    "buttonAgain": "今すぐチェックイン",
     "complete": "Complete Check-in",
     "saving": "Saving...",
     "moodQuestion": "How is your mood?",

@@ -38,6 +38,7 @@
     "title": "일일 체크인",
     "description": "오늘 기분이 어떠세요?",
     "button": "지금 체크인",
+    "buttonAgain": "지금 체크인",
     "complete": "체크인 완료",
     "saving": "저장 중...",
     "moodQuestion": "기분은 어떠세요?",

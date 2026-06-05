@@ -38,6 +38,7 @@
     "title": "Check-in Giornaliero",
     "description": "Come ti senti oggi?",
     "button": "Effettua il Check-in Ora",
+    "buttonAgain": "Effettua il Check-in Ora",
     "complete": "Completa Check-in",
     "saving": "Salvataggio...",
     "moodQuestion": "Com'è il tuo umore?",

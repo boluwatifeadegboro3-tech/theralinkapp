@@ -38,6 +38,7 @@
     "title": "Check-In Harian",
     "description": "Bagaimana perasaan Anda hari ini?",
     "button": "Check In Sekarang",
+    "buttonAgain": "Check In Sekarang",
     "complete": "Selesaikan Check-in",
     "saving": "Menyimpan...",
     "moodQuestion": "Bagaimana suasana hati Anda?",
