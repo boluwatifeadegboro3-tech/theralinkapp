@@ -273,12 +273,12 @@ export default function Onboarding() {
             {step === 3 && hasTherapist === 'yes' && (
               <motion.div key="s3" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} className="space-y-5">
                 <h2 className="font-display font-light text-2xl text-foreground leading-tight">
-                  Do you have a <em className="text-gold not-italic italic">therapist invite code?</em>
+                  Do you have a <em className="text-gold not-italic italic">therapist invite link?</em>
                 </h2>
                 <div className="space-y-2">
-                  <Label>Invite code <span className="text-muted-foreground font-normal">(optional)</span></Label>
-                  <Input value={inviteCode} onChange={(e) => setInviteCode(e.target.value.toUpperCase())} placeholder="e.g. ABC123" maxLength={20} />
-                  <p className="text-xs text-muted-foreground">You can add this later from Settings.</p>
+                  <Label>Invite link or code <span className="text-muted-foreground font-normal">(optional)</span></Label>
+                  <Input value={inviteCode} onChange={(e) => setInviteCode(e.target.value)} placeholder="Paste the link your therapist sent" maxLength={200} />
+                  <p className="text-xs text-muted-foreground">Your therapist can share an invite link from inside their Theralink account. You can also add it later from Settings.</p>
                 </div>
               </motion.div>
             )}
