@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { InlinePractice } from './InlinePractice';
+import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { useTodaysPractice } from '@/hooks/useTodaysPractice';
 
 const reasonIcons: Record<string, React.ComponentType<{ className?: string }>> = {
