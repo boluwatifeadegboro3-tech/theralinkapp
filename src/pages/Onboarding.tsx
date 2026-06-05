@@ -481,8 +481,8 @@ export default function Onboarding() {
               </motion.div>
             )}
 
-            {step === 7 && (
-              <motion.div key="s7" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} className="space-y-5">
+            {step === 8 && (
+              <motion.div key="s8" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} className="space-y-5">
                 <div
                   className="rounded-2xl p-6 text-center"
                   style={{ background: 'linear-gradient(135deg, #f0faf4 0%, #f5ede8 100%)' }}
@@ -523,7 +523,7 @@ export default function Onboarding() {
             )}
             {step < TOTAL ? (
               <Button variant="hero" onClick={goNext} disabled={!canNext} className="flex-1">
-                {(step === 3 && inviteCode.trim().length === 0) || (step === 5 && lifeExperiences.length === 0) || (step === 6 && !demoAge && !demoTherapyType && !demoRegion) ? 'Skip' : 'Continue'} <ArrowRight className="h-4 w-4" />
+                {(step === 3 && inviteCode.trim().length === 0) || (step === 5 && lifeExperiences.length === 0) || (step === 6 && !moodTouched) || (step === 7 && !demoAge && !demoTherapyType && !demoRegion) ? 'Skip' : 'Continue'} <ArrowRight className="h-4 w-4" />
               </Button>
             ) : (
               <Button variant="hero" onClick={handleComplete} disabled={!canNext || submitting} className="flex-1">
