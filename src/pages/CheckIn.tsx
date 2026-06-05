@@ -487,7 +487,77 @@ export default function CheckIn() {
               </Button>
             </motion.div>
           )}
+
+          {step === 'intensity' && (
+            <motion.div
+              key="intensity"
+              initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}
+              className="space-y-6"
+            >
+              <h2 className="text-xl font-medium text-foreground">How loud is it right now?</h2>
+              <p className="text-sm text-muted-foreground">A quiet hum or taking over the room?</p>
+              <div className="space-y-3">
+                <input
+                  type="range"
+                  min={1}
+                  max={10}
+                  value={intensity}
+                  onChange={(e) => setIntensity(Number(e.target.value))}
+                  className="w-full h-2 rounded-full appearance-none cursor-pointer accent-primary bg-muted"
+                />
+                <div className="flex justify-between text-xs text-muted-foreground">
+                  <span>Barely there</span>
+                  <span className="text-primary font-semibold text-base">{intensity}/10</span>
+                  <span>All-consuming</span>
+                </div>
+              </div>
+              <Button onClick={() => setStep('need')} className="w-full">
+                Continue <ArrowRight className="h-4 w-4 ml-1" />
+              </Button>
+            </motion.div>
+          )}
+
+          {step === 'need' && (
+            <motion.div
+              key="need"
+              initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}
+              className="space-y-6"
+            >
+              <h2 className="text-xl font-medium text-foreground">What would help most right now?</h2>
+              <div className="grid gap-2.5">
+                {([
+                  { id: 'calm_body', label: 'Calm my body', desc: 'A short physical reset' },
+                  { id: 'make_sense', label: 'Make sense of it', desc: 'Think it through with me' },
+                  { id: 'be_heard', label: 'Feel heard', desc: 'Just be witnessed for a moment' },
+                ] as { id: NeedType; label: string; desc: string }[]).map((opt) => {
+                  const active = needType === opt.id;
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => setNeedType(opt.id)}
+                      className={`text-left p-4 rounded-2xl border-[1.5px] transition-colors ${
+                        active ? 'border-primary bg-primary/10' : 'border-card-border bg-card hover:border-primary/40'
+                      }`}
+                    >
+                      <div className="font-medium text-foreground">{opt.label}</div>
+                      <div className="text-xs text-muted-foreground mt-0.5">{opt.desc}</div>
+                    </button>
+                  );
+                })}
+              </div>
+              <Button
+                onClick={() => completeAndSave({ goToTailored: true })}
+                disabled={submitting || !needType}
+                className="w-full"
+              >
+                {submitting ? 'Saving…' : 'See what might help'} <ArrowRight className="h-4 w-4 ml-1" />
+              </Button>
+            </motion.div>
+          )}
         </AnimatePresence>
+
+
 
         {ctxLoaded && step === 'open' && weekStreak > 0 && (
           <p className="text-center text-xs text-muted-foreground mt-12">
