@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo, useRef } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Check, AlertTriangle } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, AlertTriangle, Loader2, BookOpen, Wind, Pencil } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
@@ -13,6 +13,18 @@ import { PAGE_META } from '@/config/pageMeta';
 import { CRISIS_KEYWORDS } from '@/lib/riskDetection';
 import { resolveHeavinessPrompt, HELPED_PROMPT, OPEN_PROMPT, type AdaptivePromptContext } from '@/lib/checkin/adaptivePrompts';
 import type { LifeExperienceGroup, UserLifeExperience } from '@/lib/lifeExperiences';
+import { PostCheckinSuggestion } from '@/components/checkin/PostCheckinSuggestion';
+import { TheralinkLogo } from '@/components/TheralinkLogo';
+
+interface PathPlan {
+  acknowledgement: string;
+  insight: string;
+  reset: { toolId: string; route: string; title: string; why: string };
+  companion: { id: string; route: string; title: string; why: string };
+  journalPrompt: string;
+  circleTag: string | null;
+  gentleNextStep: string;
+}
 
 
 const MOOD_WORDS = ['Heavy', 'Low', 'Tender', 'Mixed', 'Okay', 'Steady', 'Light'];
