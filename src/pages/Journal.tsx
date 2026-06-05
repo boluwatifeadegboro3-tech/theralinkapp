@@ -230,6 +230,7 @@ export default function Journal() {
             )}
           </div>
         )}
+        <NextStepFooter currentPage="journal" prefer={['check-in', 'companion', 'skill', 'circle']} />
       </main>
 
       <MobileBottomNav />
