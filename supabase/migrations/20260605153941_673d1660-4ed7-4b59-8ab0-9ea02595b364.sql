@@ -1,0 +1,1 @@
+ALTER TABLE public.external_clients ADD COLUMN IF NOT EXISTS invite_sent_at timestamp with time zone;

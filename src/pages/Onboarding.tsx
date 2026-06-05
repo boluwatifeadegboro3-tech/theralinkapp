@@ -133,11 +133,22 @@ export default function Onboarding() {
         .eq('id', user.id);
       if (error) throw error;
 
-      // Best-effort invite code application — non-blocking
+      // Best-effort invite token application — non-blocking.
+      // Accepts a full /join/<token> URL or just the raw token.
       if (hasTherapist === 'yes' && inviteCode.trim().length > 0) {
-        supabase.functions.invoke('apply-therapist-invite-code', {
-          body: { code: inviteCode.trim() },
-        }).catch(() => { /* ignore */ });
+        const raw = inviteCode.trim();
+        const match = raw.match(/([a-f0-9]{16,})/i);
+        const token = match ? match[1] : raw;
+        supabase.rpc('accept_invite_token', { p_token: token as any })
+          .then(({ error: inviteErr }) => {
+            if (inviteErr) {
+              toast({
+                title: 'Invite link not recognised',
+                description: 'You can paste it later in Settings.',
+                variant: 'destructive',
+              });
+            }
+          });
       }
 
       await refreshProfile();
@@ -262,12 +273,12 @@ export default function Onboarding() {
             {step === 3 && hasTherapist === 'yes' && (
               <motion.div key="s3" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} className="space-y-5">
                 <h2 className="font-display font-light text-2xl text-foreground leading-tight">
-                  Do you have a <em className="text-gold not-italic italic">therapist invite code?</em>
+                  Do you have a <em className="text-gold not-italic italic">therapist invite link?</em>
                 </h2>
                 <div className="space-y-2">
-                  <Label>Invite code <span className="text-muted-foreground font-normal">(optional)</span></Label>
-                  <Input value={inviteCode} onChange={(e) => setInviteCode(e.target.value.toUpperCase())} placeholder="e.g. ABC123" maxLength={20} />
-                  <p className="text-xs text-muted-foreground">You can add this later from Settings.</p>
+                  <Label>Invite link or code <span className="text-muted-foreground font-normal">(optional)</span></Label>
+                  <Input value={inviteCode} onChange={(e) => setInviteCode(e.target.value)} placeholder="Paste the link your therapist sent" maxLength={200} />
+                  <p className="text-xs text-muted-foreground">Your therapist can share an invite link from inside their Theralink account. You can also add it later from Settings.</p>
                 </div>
               </motion.div>
             )}

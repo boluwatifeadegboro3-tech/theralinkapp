@@ -405,7 +405,31 @@ export default function Therapist() {
         } as any);
       if (tcError) throw tcError;
 
-      toast({ title: "Client added", description: `${data.displayName} has been added to your client list.` });
+      // If an email was provided, send a Theralink invitation that auto-connects them on signup.
+      let inviteSent = false;
+      if (data.email) {
+        const { error: inviteErr } = await supabase.functions.invoke(
+          'send-external-client-invite',
+          { body: { externalClientId: extClient.id } },
+        );
+        if (inviteErr) {
+          console.error('invite send error', inviteErr);
+          toast({
+            title: 'Client added — invite not sent',
+            description: 'We saved the client but couldn\'t email the invitation. You can resend it later.',
+            variant: 'destructive',
+          });
+        } else {
+          inviteSent = true;
+        }
+      }
+
+      toast({
+        title: inviteSent ? 'Client added & invited' : 'Client added',
+        description: inviteSent
+          ? `${data.displayName} will be connected to you when they sign up.`
+          : `${data.displayName} has been added to your client list.`,
+      });
       setInviteOpen(false);
       fetchData();
     } catch (err: any) {

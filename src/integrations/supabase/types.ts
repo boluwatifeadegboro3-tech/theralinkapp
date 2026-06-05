@@ -1202,6 +1202,7 @@ export type Database = {
           display_name: string
           email: string | null
           id: string
+          invite_sent_at: string | null
           is_demo: boolean
           notes: string | null
           phone: string | null
@@ -1212,6 +1213,7 @@ export type Database = {
           display_name: string
           email?: string | null
           id?: string
+          invite_sent_at?: string | null
           is_demo?: boolean
           notes?: string | null
           phone?: string | null
@@ -1222,6 +1224,7 @@ export type Database = {
           display_name?: string
           email?: string | null
           id?: string
+          invite_sent_at?: string | null
           is_demo?: boolean
           notes?: string | null
           phone?: string | null

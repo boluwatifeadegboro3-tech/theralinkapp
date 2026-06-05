@@ -142,7 +142,7 @@ export function AddClientDialog({ open, onOpenChange, onInvite, onAddExternal, i
               />
             </div>
             <p className="text-xs text-muted-foreground">
-              External clients don't need a Theralink account. You can invite them later.
+              If you add an email, we'll send them a Theralink invitation. When they sign up they're connected to you automatically — no codes to enter.
             </p>
             <DialogFooter>
               <Button variant="outline" onClick={() => onOpenChange(false)}>Cancel</Button>
