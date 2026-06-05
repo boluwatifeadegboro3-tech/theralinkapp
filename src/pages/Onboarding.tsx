@@ -367,6 +367,58 @@ export default function Onboarding() {
             )}
 
             {step === 6 && (
+              <motion.div key="s6mood" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} className="space-y-5">
+                <h2 className="font-display font-light text-2xl text-foreground leading-tight">
+                  How are you <em className="text-gold not-italic italic">feeling today?</em>
+                </h2>
+                <p className="text-xs text-muted-foreground">A quick read — this becomes your first check-in.</p>
+
+                <div className="grid grid-cols-3 gap-2">
+                  {[
+                    { v: 8, label: "I'm okay" },
+                    { v: 5, label: "I'm struggling" },
+                    { v: 2, label: "I'm overwhelmed" },
+                  ].map((opt) => {
+                    const active = moodTouched && moodToday === opt.v;
+                    return (
+                      <button
+                        key={opt.v}
+                        type="button"
+                        onClick={() => { setMoodToday(opt.v); setMoodTouched(true); }}
+                        className={cn(
+                          'h-14 rounded-2xl border-[1.5px] text-xs font-medium font-sans px-2 transition-colors',
+                          active ? 'border-primary bg-primary/10 text-foreground' : 'border-card-border bg-card text-foreground hover:border-primary/40'
+                        )}
+                      >
+                        {opt.label}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="space-y-2 pt-2">
+                  <div className="flex items-center justify-between text-xs text-muted-foreground">
+                    <span>Or pick a number</span>
+                    <span className="text-foreground font-medium">{moodTouched ? moodToday : '—'} / 10</span>
+                  </div>
+                  <input
+                    type="range"
+                    min={1}
+                    max={10}
+                    step={1}
+                    value={moodToday}
+                    onChange={(e) => { setMoodToday(parseInt(e.target.value, 10)); setMoodTouched(true); }}
+                    className="w-full accent-primary"
+                    aria-label="How you feel today, 1 to 10"
+                  />
+                  <div className="flex justify-between text-[10px] text-muted-foreground">
+                    <span>Low</span><span>Steady</span><span>High</span>
+                  </div>
+                </div>
+              </motion.div>
+            )}
+
+            {step === 7 && (
               <motion.div key="s6demo" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} className="space-y-5">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
