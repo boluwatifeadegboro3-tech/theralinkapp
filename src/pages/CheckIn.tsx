@@ -166,7 +166,7 @@ export default function CheckIn() {
     ]));
   };
 
-  const completeAndSave = async () => {
+  const completeAndSave = async (opts?: { goToTailored?: boolean }) => {
     if (!user) return;
     const terms = scanForRisk();
     if (terms.length > 0) {
@@ -174,15 +174,15 @@ export default function CheckIn() {
       setShowCrisis(true);
       // Save flag but still save the check-in (so therapist can see context)
     }
-    await saveCheckIn(terms);
+    await saveCheckIn(terms, opts?.goToTailored ?? false);
   };
 
-  const saveCheckIn = async (riskTerms: string[]) => {
+  const saveCheckIn = async (riskTerms: string[], goToTailored: boolean) => {
     if (!user || submitting) return;
     setSubmitting(true);
     try {
       const mood_int = mode === 'guided' && moodSet ? gradientToMood(moodGradient) : 5;
-      const stress_int = 5; // legacy field — no longer asked
+      const stress_int = mode === 'guided' ? intensity : 5;
       const payload = {
         user_id: user.id,
         mode,
@@ -198,7 +198,7 @@ export default function CheckIn() {
           : null,
         // legacy compat
         reflection_text: (freeText || promptResponse || helpedResponse).slice(0, 500) || null,
-        feeling_tags: [],
+        feeling_tags: needType ? [needType] : [],
         is_shared_with_therapist: true,
       };
       const { data: inserted, error } = await supabase
@@ -217,7 +217,7 @@ export default function CheckIn() {
         } as any);
       }
 
-      setStep('done');
+      setStep(goToTailored ? 'tailored' : 'done');
     } catch (err: any) {
       console.error('check-in save failed', err);
       toast({
