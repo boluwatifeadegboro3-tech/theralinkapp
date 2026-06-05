@@ -161,7 +161,7 @@ export default function Onboarding() {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-background p-6 text-center">
         <div className="w-20 h-20 rounded-full bg-primary/15 flex items-center justify-center mb-6">
-          <Sparkles className="h-9 w-9 text-primary" />
+          <TheralinkLogo size="lg" />
         </div>
         <h1 className="font-display font-light text-3xl text-foreground tracking-tight">
           Welcome, <em className="text-gold not-italic italic">{firstName.split(' ')[0]}</em>
