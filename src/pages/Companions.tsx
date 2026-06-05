@@ -120,7 +120,10 @@ export default function Companions() {
             to see what's most for you.
           </p>
         )}
+
+        <NextStepFooter currentPage="companion" prefer={['journal', 'check-in', 'skill', 'circle']} />
       </main>
+
 
       <MobileBottomNav />
     </div>
