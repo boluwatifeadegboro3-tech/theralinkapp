@@ -1,66 +1,52 @@
-# Plan
+# First Day Guide — Merges With Current Flow
 
-Three related changes.
+This is purely additive. The existing 7-step onboarding, life-experience taxonomy, focus-area engine, and dashboard architecture all stay in place. We add a mood step, reframe one card, replace the one-shot welcome modal with a persistent checklist, and add purpose headers + "what next?" footers across feature pages.
 
-## 1. Check-in "Putting something together for you" — always works + immediate Skip
+## 1. Onboarding — add a mood step (small change)
+- Insert a new step between Life Experiences and Eligibility in `src/pages/Onboarding.tsx`:
+  - "How are you feeling today?" with 1–10 slider + three quick chips (Okay / Struggling / Overwhelmed).
+  - Save into the existing `check_ins` table as the user's first check-in so the dashboard immediately reflects it.
+- Light copy pass on Step 1 welcome and the life-experience step header ("What are you carrying right now?").
 
-`src/pages/CheckIn.tsx` (tailored step):
-- Show a **Skip to suggestions** button immediately when the loader appears (remove the 5s delay/`planSlow` gate).
-- Keep the 10s hard timeout as a safety net.
-- Make Skip route into the same fallback path that already works: `PostCheckinSuggestion` (mood + tags), which renders without any network dependency. So the user is never stuck.
-- Label updates: spinner copy "Putting something together for you…" + secondary line "This takes a few seconds. You can skip anytime."
+## 2. Replace the welcome modal with a persistent "Start Here" card
+- Repurpose `src/components/onboarding/GettingStartedChecklist.tsx` from a one-shot modal into a dashboard card pinned at the top of `Dashboard.tsx` for **7 days after signup** OR until all items are checked.
+- Items, each linking to its real route and auto-checking on completion:
+  1. Complete today's check-in (`/check-in`) — checked when `check_ins` has any row
+  2. Meet a Companion (`/companions`) — checked when `user_tool_entries` has any companion read
+  3. Try a grounding skill (`/skills` or `/tools`) — checked on first skill entry
+  4. Write a journal entry (`/journal`) — checked on first `reflections` row
+  5. Explore a Circle (`/circles`) — checked on first visit
+- Progress label "X / 5 completed", dismissible with confirm.
+- Personalised order: items matching the user's focus areas float to the top (reuse `scoreByLens` from `src/lib/focusLens.ts`).
 
-`supabase/functions/build-support-path/index.ts` is already safe (returns deterministic `buildFallbackPlan` when `LOVABLE_API_KEY` missing or AI errors). No change there.
+## 3. Purpose header on every feature page
+- New tiny shared component `src/components/layout/PagePurpose.tsx` — eyebrow + one-line description.
+- Add to: `Companions.tsx`, `Journal.tsx`, `SkillLibrary.tsx` / `TherapeuticTools.tsx`, `Circles` page, `CheckIn.tsx`, `Reflections.tsx`, `Memory.tsx`.
+- Copy per your spec (Companions / Journal / Skills / Circles / Check-ins).
 
-## 2. Therapist invite code system (currently missing)
+## 4. "What would you like to do next?" footer (no dead ends)
+- New shared component `src/components/layout/NextStepFooter.tsx` rendered at the bottom of every feature page's scroll container.
+- Suggestions are **focus-area aware**: it uses `useFocusLens` to pick the 3–4 most relevant next actions from a fixed pool (Continue / Check in / Journal / Companion / Skill / Circle), always omitting the page the user is currently on.
+- Same component used everywhere → consistent feel, no per-page logic.
 
-Today onboarding step 3 asks for an "invite code" and calls an edge function `apply-therapist-invite-code` that does not exist, so the field silently does nothing. We'll build it.
+## 5. Personalisation already wired
+No new engine needed. `useFocusAreas` + `focusLens` already power dashboard suggestions, companions sort, and skill ranking. The new mood step + checklist + footer simply feed off the same lens, so personalisation extends automatically.
 
-**Database** (new migration):
-- New table `public.therapist_invite_codes`:
-  - `id uuid pk`, `therapist_user_id uuid not null`, `code text unique not null` (8-char alphanumeric), `created_at`, `revoked boolean default false`.
-- One code auto-generated per therapist on first read (RPC `get_or_create_my_therapist_invite_code()` returns the therapist's code, creating it if missing).
-- RPC `apply_therapist_invite_code(p_code text)` (security definer):
-  - Looks up active code → therapist_user_id.
-  - Inserts into `therapist_clients (therapist_user_id, client_user_id=auth.uid(), status='active', connected_at=now())` if not already linked.
-- Standard GRANTs + RLS: only the owning therapist can SELECT their row; apply RPC callable by `authenticated`.
+## What does NOT change
+- Therapist onboarding, invite codes, external client invites — untouched.
+- Existing focus-areas / life-experience taxonomy — same data, new label.
+- `AppTour`, `WelcomeBackModal`, `Week4ReflectionModal` — stay as-is.
+- Dashboard layout, RLS, auth, routing — unchanged.
 
-**Therapist UI**:
-- In `src/pages/Therapist.tsx` and `AddClientDialog.tsx`, surface "Your invite code" with copy button and a short share link `https://theralinkapp.me/join?code=ABC12345`.
-- Also expose in Settings under the therapist's account section.
+## Files touched
+- `src/pages/Onboarding.tsx` (add mood step)
+- `src/components/onboarding/GettingStartedChecklist.tsx` (modal → persistent card)
+- `src/pages/Dashboard.tsx` (mount the card at top)
+- New: `src/components/layout/PagePurpose.tsx`, `src/components/layout/NextStepFooter.tsx`
+- ~7 feature pages get a 2-line import + 2 component placements each
+- New hook `src/hooks/useFirstDayChecklist.ts` to compute completion state from existing tables
 
-**Client onboarding**:
-- `src/pages/Onboarding.tsx` step 3: replace the no-op invoke with `supabase.rpc('apply_therapist_invite_code', { p_code: inviteCode })`. Show success/invalid toast. Keep field optional + Skip.
-- New thin route `/join?code=XYZ` (or reuse existing `JoinTherapist`) that prefills the code into onboarding if user is signing up, or applies it directly if already logged in.
-
-## 3. Edit "Add a Client → External Client" to send a real Theralink invitation
-
-`src/components/therapist/AddClientDialog.tsx` (external tab):
-- Change helper copy: "If you provide an email, we'll send them a Theralink invitation. When they sign up they'll be auto-connected to you."
-- Keep email optional; if blank, behave like today (offline-only record).
-
-`src/pages/Therapist.tsx → handleAddExternal`:
-- After inserting the `external_clients` + `therapist_clients` rows, if `data.email` is present:
-  1. Fetch (or create) the therapist's invite code via the new RPC.
-  2. Call `send-transactional-email` with a new template `external-client-invite` passing `{ therapistName, inviteCode, signupUrl: https://theralinkapp.me/join?code=CODE }`.
-  3. Mark `external_clients.invite_sent_at` (new nullable column).
-
-**New email template** `supabase/functions/_shared/transactional-email-templates/external-client-invite.tsx`:
-- Branded TheraLink invitation: "{therapistName} invited you to TheraLink", clear CTA "Accept invitation", shows the code as fallback. Register in `registry.ts`. Deploy edge functions after.
-
-**Auto-connect on signup**:
-- `/join?code=…` route stores the code in sessionStorage `theralink_pending_invite_code` and routes to signup.
-- After signup completes (in `Onboarding.tsx` finalization or post-auth bootstrap), if `theralink_pending_invite_code` exists, call `apply_therapist_invite_code` and clear it.
-- If the email matches an existing `external_clients` row for that therapist, the RPC also links `external_clients.linked_user_id` (new nullable column) so the therapist's existing notes/history merge into the now-real client.
-
-## Technical notes
-
-- All new tables include `GRANT` + RLS per project rules.
-- Email sending goes through Lovable's transactional email infrastructure (no third-party).
-- No changes to `src/integrations/supabase/{client,types}.ts` (auto-generated).
-- Files touched: `CheckIn.tsx`, `AddClientDialog.tsx`, `Therapist.tsx`, `Onboarding.tsx`, new `JoinTherapist` route wiring, new migration, new template + registry update, deploy `send-transactional-email`.
-
-## Out of scope
-
-- Reworking onboarding step 3 copy beyond the fix.
-- Therapist code rotation/expiry UI (codes are permanent until revoked; revoke UI can come later).
+## Out of scope (flag for later if you want them)
+- Translating new strings into the 15 i18n locales (English-only first pass).
+- Tracking dashboard analytics for checklist completion rate.
+- A/B testing the mood step against skipping it.

@@ -14,6 +14,7 @@ import { useAchievements } from '@/hooks/useAchievements';
 import { AchievementUnlockModal } from '@/components/achievements';
 import { useTranslation } from 'react-i18next';
 import { LensToggle, useLensToggle } from '@/components/common/LensToggle';
+import { NextStepFooter } from '@/components/layout/NextStepFooter';
 
 // Skill category → focus-area groups it best supports
 const SKILL_CATEGORY_TO_GROUPS: Record<string, string[]> = {
@@ -208,6 +209,7 @@ export default function SkillLibrary() {
             ))}
           </div>
         )}
+        <NextStepFooter currentPage="skill" prefer={['check-in', 'journal', 'companion', 'circle']} />
       </main>
 
       <SkillPracticeModal

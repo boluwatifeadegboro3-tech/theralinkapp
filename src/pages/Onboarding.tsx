@@ -18,7 +18,7 @@ import { LifeExperienceStep } from '@/components/onboarding/LifeExperienceStep';
 import type { UserLifeExperience } from '@/lib/lifeExperiences';
 
 const ROLE_KEY = 'theralink_role_intent';
-const TOTAL = 7;
+const TOTAL = 8;
 
 const GOAL_OPTIONS = [
   { id: 'support_between_sessions', label: 'Support between sessions' },
@@ -50,6 +50,8 @@ export default function Onboarding() {
   const [customGoals, setCustomGoals] = useState<string[]>([]);
   const [customGoalDraft, setCustomGoalDraft] = useState('');
   const [lifeExperiences, setLifeExperiences] = useState<UserLifeExperience[]>([]);
+  const [moodToday, setMoodToday] = useState<number>(5);
+  const [moodTouched, setMoodTouched] = useState(false);
   const [eligibility, setEligibility] = useState(false);
   const [demoAge, setDemoAge] = useState('');
   const [demoTherapyType, setDemoTherapyType] = useState('');
@@ -100,8 +102,9 @@ export default function Onboarding() {
     (step === 3) || // invite code optional
     (step === 4 && (goals.length > 0 || customGoals.length > 0)) ||
     (step === 5) || // life experiences optional
-    (step === 6) || // demographics optional
-    (step === 7 && eligibility);
+    (step === 6) || // mood optional
+    (step === 7) || // demographics optional
+    (step === 8 && eligibility);
 
   const fireConfetti = () => {
     const colors = ['#4a7c6a', '#b8975a', '#1e3a2f', '#f5ede8'];
@@ -132,6 +135,19 @@ export default function Onboarding() {
         .update(profileUpdate as any)
         .eq('id', user.id);
       if (error) throw error;
+
+      // Seed a first check-in from the mood step so the dashboard reflects it immediately.
+      if (moodTouched) {
+        const safeMood = Math.max(1, Math.min(10, Math.round(moodToday)));
+        await (supabase as any).from('check_ins').insert({
+          user_id: user.id,
+          mode: 'guided',
+          mood_int: safeMood,
+          stress_int: 5,
+          is_shared_with_therapist: true,
+        });
+      }
+
 
       // Best-effort invite token application — non-blocking.
       // Accepts a full /join/<token> URL or just the raw token.
@@ -351,6 +367,58 @@ export default function Onboarding() {
             )}
 
             {step === 6 && (
+              <motion.div key="s6mood" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} className="space-y-5">
+                <h2 className="font-display font-light text-2xl text-foreground leading-tight">
+                  How are you <em className="text-gold not-italic italic">feeling today?</em>
+                </h2>
+                <p className="text-xs text-muted-foreground">A quick read — this becomes your first check-in.</p>
+
+                <div className="grid grid-cols-3 gap-2">
+                  {[
+                    { v: 8, label: "I'm okay" },
+                    { v: 5, label: "I'm struggling" },
+                    { v: 2, label: "I'm overwhelmed" },
+                  ].map((opt) => {
+                    const active = moodTouched && moodToday === opt.v;
+                    return (
+                      <button
+                        key={opt.v}
+                        type="button"
+                        onClick={() => { setMoodToday(opt.v); setMoodTouched(true); }}
+                        className={cn(
+                          'h-14 rounded-2xl border-[1.5px] text-xs font-medium font-sans px-2 transition-colors',
+                          active ? 'border-primary bg-primary/10 text-foreground' : 'border-card-border bg-card text-foreground hover:border-primary/40'
+                        )}
+                      >
+                        {opt.label}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="space-y-2 pt-2">
+                  <div className="flex items-center justify-between text-xs text-muted-foreground">
+                    <span>Or pick a number</span>
+                    <span className="text-foreground font-medium">{moodTouched ? moodToday : '—'} / 10</span>
+                  </div>
+                  <input
+                    type="range"
+                    min={1}
+                    max={10}
+                    step={1}
+                    value={moodToday}
+                    onChange={(e) => { setMoodToday(parseInt(e.target.value, 10)); setMoodTouched(true); }}
+                    className="w-full accent-primary"
+                    aria-label="How you feel today, 1 to 10"
+                  />
+                  <div className="flex justify-between text-[10px] text-muted-foreground">
+                    <span>Low</span><span>Steady</span><span>High</span>
+                  </div>
+                </div>
+              </motion.div>
+            )}
+
+            {step === 7 && (
               <motion.div key="s6demo" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} className="space-y-5">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
@@ -413,8 +481,8 @@ export default function Onboarding() {
               </motion.div>
             )}
 
-            {step === 7 && (
-              <motion.div key="s7" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} className="space-y-5">
+            {step === 8 && (
+              <motion.div key="s8" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} className="space-y-5">
                 <div
                   className="rounded-2xl p-6 text-center"
                   style={{ background: 'linear-gradient(135deg, #f0faf4 0%, #f5ede8 100%)' }}
@@ -455,7 +523,7 @@ export default function Onboarding() {
             )}
             {step < TOTAL ? (
               <Button variant="hero" onClick={goNext} disabled={!canNext} className="flex-1">
-                {(step === 3 && inviteCode.trim().length === 0) || (step === 5 && lifeExperiences.length === 0) || (step === 6 && !demoAge && !demoTherapyType && !demoRegion) ? 'Skip' : 'Continue'} <ArrowRight className="h-4 w-4" />
+                {(step === 3 && inviteCode.trim().length === 0) || (step === 5 && lifeExperiences.length === 0) || (step === 6 && !moodTouched) || (step === 7 && !demoAge && !demoTherapyType && !demoRegion) ? 'Skip' : 'Continue'} <ArrowRight className="h-4 w-4" />
               </Button>
             ) : (
               <Button variant="hero" onClick={handleComplete} disabled={!canNext || submitting} className="flex-1">

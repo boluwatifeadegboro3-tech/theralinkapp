@@ -3,6 +3,8 @@ import { ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { AllToolsHub } from '@/components/tools/AllToolsHub';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
+import { PagePurpose } from '@/components/layout/PagePurpose';
+import { NextStepFooter } from '@/components/layout/NextStepFooter';
 
 export default function TherapeuticTools() {
   const navigate = useNavigate();
@@ -25,7 +27,9 @@ export default function TherapeuticTools() {
       </header>
 
       <main id="main-content" className="flex-1 container mx-auto px-4 py-4" role="main" aria-label="Therapeutic tools">
+        <PagePurpose>Practical exercises for difficult moments — short tools to steady the body and shift state.</PagePurpose>
         <AllToolsHub />
+        <NextStepFooter currentPage="skill" prefer={['check-in', 'journal', 'companion', 'circle']} />
       </main>
 
       <MobileBottomNav />

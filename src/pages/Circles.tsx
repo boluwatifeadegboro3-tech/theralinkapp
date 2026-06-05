@@ -7,6 +7,9 @@ import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { useSubscription } from '@/hooks/useSubscription';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
+import { PagePurpose } from '@/components/layout/PagePurpose';
+import { NextStepFooter } from '@/components/layout/NextStepFooter';
+import { markCircleVisited } from '@/hooks/useFirstDayChecklist';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import {
@@ -26,6 +29,7 @@ import { AchievementUnlockModal } from '@/components/achievements';
 
 export default function Circles() {
   usePageMeta(PAGE_META.circles);
+  useEffect(() => { markCircleVisited(); }, []);
   const [circles, setCircles] = useState<Circle[]>([]);
   const [meetingLinks, setMeetingLinks] = useState<Record<string, string | null>>({});
   const [agendaTemplates, setAgendaTemplates] = useState<AgendaTemplate[]>([]);
@@ -526,6 +530,7 @@ export default function Circles() {
 
       <main className="flex-1 container mx-auto px-4 py-8 pb-24 md:pb-8">
         <div className="max-w-3xl mx-auto">
+          <PagePurpose>Explore experiences similar to yours in small, moderated peer groups.</PagePurpose>
           <div className="mb-8">
             <h1 className="text-2xl md:text-3xl font-bold text-foreground mb-2">Peer Circles</h1>
             <p className="text-muted-foreground">
@@ -635,6 +640,9 @@ export default function Circles() {
               );
             })}
           </div>
+        </div>
+        <div className="max-w-3xl mx-auto">
+          <NextStepFooter currentPage="circle" prefer={['check-in', 'journal', 'companion', 'skill']} />
         </div>
       </main>
 

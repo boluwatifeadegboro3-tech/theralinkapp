@@ -9,6 +9,8 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
+import { PagePurpose } from '@/components/layout/PagePurpose';
+import { NextStepFooter } from '@/components/layout/NextStepFooter';
 import { ReflectionWriter } from '@/components/dashboard/ReflectionWriter';
 import { EntryDetailDialog, type JournalEntryRow } from '@/components/journal';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -153,6 +155,7 @@ export default function Reflections() {
       </header>
 
       <main className="max-w-3xl mx-auto px-4 py-6 pb-24 md:pb-8">
+        <PagePurpose>Longer-form notes to make sense of what you're going through.</PagePurpose>
         <div className="mb-6">
           <h1 className="text-2xl font-semibold mb-1">My Reflections</h1>
           <p className="text-muted-foreground text-sm">
@@ -310,6 +313,7 @@ export default function Reflections() {
             ))}
           </div>
         )}
+        <NextStepFooter currentPage="journal" prefer={['check-in', 'companion', 'skill', 'circle']} />
       </main>
 
       <ReflectionWriter

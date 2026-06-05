@@ -9,6 +9,8 @@ import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { JournalEntry, MoodCalendar } from '@/components/journal';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
+import { PagePurpose } from '@/components/layout/PagePurpose';
+import { NextStepFooter } from '@/components/layout/NextStepFooter';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 
@@ -133,6 +135,7 @@ export default function Journal() {
       </header>
 
       <main className="max-w-4xl mx-auto px-4 py-6 pb-24 md:pb-8">
+        <PagePurpose>Get your thoughts out of your head. A private space to process and reflect on your experiences.</PagePurpose>
         <div className="mb-6">
           <div className="flex items-start justify-between gap-3">
             <div>
@@ -227,6 +230,7 @@ export default function Journal() {
             )}
           </div>
         )}
+        <NextStepFooter currentPage="journal" prefer={['check-in', 'companion', 'skill', 'circle']} />
       </main>
 
       <MobileBottomNav />

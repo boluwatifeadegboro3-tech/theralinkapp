@@ -4,6 +4,7 @@ import { ArrowLeft, BookOpen } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
+import { NextStepFooter } from '@/components/layout/NextStepFooter';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { COMPANIONS, TRACK_META, type Companion } from '@/data/companions';
@@ -119,7 +120,10 @@ export default function Companions() {
             to see what's most for you.
           </p>
         )}
+
+        <NextStepFooter currentPage="companion" prefer={['journal', 'check-in', 'skill', 'circle']} />
       </main>
+
 
       <MobileBottomNav />
     </div>
