@@ -437,7 +437,7 @@ export function FocusAreas({ userContext }: FocusAreasProps) {
             className="w-full flex items-center justify-between text-sm text-muted-foreground hover:text-foreground transition-colors py-1"
           >
             <span className="flex items-center gap-1.5">
-              <Sparkles className="h-4 w-4 text-primary" />
+              <TheralinkLogo size="xs" />
               Personalized insights
             </span>
             {showInsights ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
