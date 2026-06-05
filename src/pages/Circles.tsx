@@ -29,6 +29,7 @@ import { AchievementUnlockModal } from '@/components/achievements';
 
 export default function Circles() {
   usePageMeta(PAGE_META.circles);
+  useEffect(() => { markCircleVisited(); }, []);
   const [circles, setCircles] = useState<Circle[]>([]);
   const [meetingLinks, setMeetingLinks] = useState<Record<string, string | null>>({});
   const [agendaTemplates, setAgendaTemplates] = useState<AgendaTemplate[]>([]);
