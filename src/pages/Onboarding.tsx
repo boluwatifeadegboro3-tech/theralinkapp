@@ -50,6 +50,8 @@ export default function Onboarding() {
   const [customGoals, setCustomGoals] = useState<string[]>([]);
   const [customGoalDraft, setCustomGoalDraft] = useState('');
   const [lifeExperiences, setLifeExperiences] = useState<UserLifeExperience[]>([]);
+  const [moodToday, setMoodToday] = useState<number>(5);
+  const [moodTouched, setMoodTouched] = useState(false);
   const [eligibility, setEligibility] = useState(false);
   const [demoAge, setDemoAge] = useState('');
   const [demoTherapyType, setDemoTherapyType] = useState('');
