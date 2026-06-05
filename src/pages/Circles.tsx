@@ -529,6 +529,7 @@ export default function Circles() {
 
       <main className="flex-1 container mx-auto px-4 py-8 pb-24 md:pb-8">
         <div className="max-w-3xl mx-auto">
+          <PagePurpose>Explore experiences similar to yours in small, moderated peer groups.</PagePurpose>
           <div className="mb-8">
             <h1 className="text-2xl md:text-3xl font-bold text-foreground mb-2">Peer Circles</h1>
             <p className="text-muted-foreground">
