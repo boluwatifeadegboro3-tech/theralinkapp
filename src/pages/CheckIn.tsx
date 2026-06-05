@@ -35,8 +35,9 @@ function moodWordFor(value: number): string {
   return MOOD_WORDS[idx];
 }
 
-type Step = 'pick' | 'open' | 'mood' | 'heaviness' | 'helped' | 'quick' | 'done';
+type Step = 'pick' | 'open' | 'mood' | 'heaviness' | 'helped' | 'intensity' | 'need' | 'tailored' | 'quick' | 'done';
 type Mode = 'guided' | 'dump' | 'quick';
+type NeedType = 'calm_body' | 'make_sense' | 'be_heard';
 
 export default function CheckIn() {
   usePageMeta(PAGE_META.checkIn);
@@ -52,6 +53,8 @@ export default function CheckIn() {
   const [moodGradient, setMoodGradient] = useState(0.5);
   const [promptResponse, setPromptResponse] = useState('');
   const [helpedResponse, setHelpedResponse] = useState('');
+  const [intensity, setIntensity] = useState(5);
+  const [needType, setNeedType] = useState<NeedType | null>(null);
 
   const [submitting, setSubmitting] = useState(false);
   const [showCrisis, setShowCrisis] = useState(false);
