@@ -136,6 +136,19 @@ export default function Onboarding() {
         .eq('id', user.id);
       if (error) throw error;
 
+      // Seed a first check-in from the mood step so the dashboard reflects it immediately.
+      if (moodTouched) {
+        const safeMood = Math.max(1, Math.min(10, Math.round(moodToday)));
+        await (supabase as any).from('check_ins').insert({
+          user_id: user.id,
+          mode: 'guided',
+          mood_int: safeMood,
+          stress_int: 5,
+          is_shared_with_therapist: true,
+        });
+      }
+
+
       // Best-effort invite token application — non-blocking.
       // Accepts a full /join/<token> URL or just the raw token.
       if (hasTherapist === 'yes' && inviteCode.trim().length > 0) {
