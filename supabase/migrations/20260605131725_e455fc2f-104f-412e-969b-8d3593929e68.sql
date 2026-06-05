@@ -1,0 +1,1 @@
+ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS custom_onboarding_goals text[] NOT NULL DEFAULT '{}'::text[];

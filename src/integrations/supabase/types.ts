@@ -2087,6 +2087,7 @@ export type Database = {
           created_at: string | null
           current_client_count: number | null
           custom_focus_areas: string[]
+          custom_onboarding_goals: string[]
           daily_anchor_ritual: string | null
           daily_quote_enabled: boolean | null
           discoverability_intro_dismissed_at: string | null
@@ -2165,6 +2166,7 @@ export type Database = {
           created_at?: string | null
           current_client_count?: number | null
           custom_focus_areas?: string[]
+          custom_onboarding_goals?: string[]
           daily_anchor_ritual?: string | null
           daily_quote_enabled?: boolean | null
           discoverability_intro_dismissed_at?: string | null
@@ -2243,6 +2245,7 @@ export type Database = {
           created_at?: string | null
           current_client_count?: number | null
           custom_focus_areas?: string[]
+          custom_onboarding_goals?: string[]
           daily_anchor_ritual?: string | null
           daily_quote_enabled?: boolean | null
           discoverability_intro_dismissed_at?: string | null
