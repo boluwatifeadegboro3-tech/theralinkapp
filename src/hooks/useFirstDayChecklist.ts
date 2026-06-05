@@ -1,6 +1,8 @@
 import { useEffect, useState, useCallback } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
+import { useFocusAreas } from '@/hooks/useFocusAreas';
+import { resolveFocusJourney } from '@/lib/focusJourney';
 
 export type ChecklistKey = 'check_in' | 'companion' | 'skill' | 'journal' | 'circle';
 
@@ -14,9 +16,11 @@ export interface ChecklistItem {
 
 const CIRCLE_VISITED_KEY = 'theralink_circle_visited';
 const DISMISSED_KEY = 'theralink_start_here_dismissed';
+const CELEBRATED_KEY = 'theralink_first_journey_celebrated';
 
 export function useFirstDayChecklist() {
   const { user } = useAuth();
+  const { ids } = useFocusAreas();
   const [loading, setLoading] = useState(true);
   const [done, setDone] = useState<Record<ChecklistKey, boolean>>({
     check_in: false,
@@ -26,9 +30,13 @@ export function useFirstDayChecklist() {
     circle: false,
   });
   const [dismissed, setDismissedState] = useState(false);
+  const [celebrated, setCelebratedState] = useState(false);
 
   useEffect(() => {
-    try { setDismissedState(localStorage.getItem(DISMISSED_KEY) === 'true'); } catch {}
+    try {
+      setDismissedState(localStorage.getItem(DISMISSED_KEY) === 'true');
+      setCelebratedState(localStorage.getItem(CELEBRATED_KEY) === 'true');
+    } catch {}
   }, []);
 
   const refresh = useCallback(async () => {
@@ -43,8 +51,8 @@ export function useFirstDayChecklist() {
     ]);
 
     const toolIds: string[] = (tools ?? []).map((t: any) => String(t.tool_id ?? ''));
-    const hasCompanion = toolIds.some((id) => id.startsWith('companion'));
-    const hasSkill = toolIds.some((id) => !id.startsWith('companion'));
+    const hasCompanion = toolIds.some((id) => id.startsWith('co-') || id.startsWith('companion'));
+    const hasSkill = toolIds.some((id) => !(id.startsWith('co-') || id.startsWith('companion')));
     const hasJournal = (checkInsWithText ?? []).some(
       (r: any) => (r.reflection_text && r.reflection_text.trim().length > 0) || (r.free_text && r.free_text.trim().length > 0)
     );
@@ -64,12 +72,14 @@ export function useFirstDayChecklist() {
 
   useEffect(() => { refresh(); }, [refresh]);
 
+  const journey = resolveFocusJourney(ids);
+
   const items: ChecklistItem[] = [
-    { key: 'check_in',  label: "Today's check-in",   description: 'Note how you are right now.',         to: '/check-in',   done: done.check_in },
-    { key: 'companion', label: 'Meet a Companion',   description: 'A guided read for difficult feelings.', to: '/companions', done: done.companion },
-    { key: 'skill',     label: 'Try a grounding skill', description: 'A 2-minute reset for the body.',    to: '/tools',      done: done.skill },
-    { key: 'journal',   label: 'Write a journal entry', description: 'Get one thought out of your head.', to: '/journal',    done: done.journal },
-    { key: 'circle',    label: 'Explore a Circle',   description: 'Find people on a similar path.',      to: '/circles',    done: done.circle },
+    { key: 'check_in',  label: "Complete your first check-in",   description: 'Note how you are right now.',         to: '/check-in',     done: done.check_in },
+    { key: 'companion', label: journey.companion.label,          description: journey.companion.description,         to: journey.companion.route, done: done.companion },
+    { key: 'skill',     label: journey.skill.label,              description: journey.skill.description,             to: journey.skill.route,     done: done.skill },
+    { key: 'journal',   label: journey.journal.label,            description: journey.journal.description,           to: journey.journal.route,   done: done.journal },
+    { key: 'circle',    label: journey.circle.label,             description: journey.circle.description,            to: journey.circle.route,    done: done.circle },
   ];
   const completed = items.filter((i) => i.done).length;
 
@@ -78,7 +88,23 @@ export function useFirstDayChecklist() {
     setDismissedState(true);
   };
 
-  return { items, completed, total: items.length, loading, dismissed, dismiss, refresh };
+  const markCelebrated = () => {
+    try { localStorage.setItem(CELEBRATED_KEY, 'true'); } catch {}
+    setCelebratedState(true);
+  };
+
+  return {
+    items,
+    completed,
+    total: items.length,
+    loading,
+    dismissed,
+    dismiss,
+    refresh,
+    journey,
+    celebrated,
+    markCelebrated,
+  };
 }
 
 export function markCircleVisited() {

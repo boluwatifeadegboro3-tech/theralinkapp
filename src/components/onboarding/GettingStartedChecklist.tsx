@@ -1,57 +1,79 @@
-import { useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Check, X, ArrowRight, Sparkles } from 'lucide-react';
-import { useAuth } from '@/lib/auth';
+import { Check, X, ArrowRight, Sparkles, PartyPopper } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useFirstDayChecklist } from '@/hooks/useFirstDayChecklist';
-import { useFocusAreas } from '@/hooks/useFocusAreas';
-import { derivedGroupsFromIds } from '@/lib/focusLens';
-
-const SHOW_FOR_DAYS = 7;
-
-// Lightweight focus-area weighting per checklist item.
-const ITEM_WEIGHTS: Record<string, string[]> = {
-  check_in: [],
-  companion: ['relationships', 'identity_and_meaning', 'loss_and_change', 'hidden_struggles'],
-  skill: ['trauma_and_past', 'daily_life_and_self', 'big_life_moments'],
-  journal: ['identity_and_meaning', 'daily_life_and_self', 'loss_and_change'],
-  circle: ['relationships', 'loss_and_change', 'parenthood', 'hidden_struggles'],
-};
 
 /**
- * "Start Here" — a persistent dashboard card for the first 7 days that guides
- * a new user through five concrete first actions. Auto-completes from real
- * activity (check_ins, user_tool_entries, journal text). Dismissible.
+ * "Start Here" — a persistent dashboard card that walks a new user through
+ * five concrete first actions, personalised to what they told us they were
+ * carrying. When the user completes all 5, it becomes a one-time celebration
+ * card with a single suggested next action based on their focus areas.
  */
 export function GettingStartedChecklist() {
-  const { profile } = useAuth();
   const navigate = useNavigate();
-  const { items, completed, total, loading, dismissed, dismiss } = useFirstDayChecklist();
-  const { ids } = useFocusAreas();
-
-  const isNewUser = useMemo(() => {
-    if (!profile?.created_at) return false;
-    const days = (Date.now() - new Date(profile.created_at).getTime()) / 86_400_000;
-    return days < SHOW_FOR_DAYS;
-  }, [profile?.created_at]);
-
-  const orderedItems = useMemo(() => {
-    if (!ids.length) return items;
-    const activeGroups = new Set(derivedGroupsFromIds(ids));
-    return [...items].sort((a, b) => {
-      const aScore = ITEM_WEIGHTS[a.key]?.some((g) => activeGroups.has(g as any)) ? 1 : 0;
-      const bScore = ITEM_WEIGHTS[b.key]?.some((g) => activeGroups.has(g as any)) ? 1 : 0;
-      // Pending items first, then by focus-relevance.
-      if (a.done !== b.done) return a.done ? 1 : -1;
-      return bScore - aScore;
-    });
-  }, [items, ids]);
+  const {
+    items,
+    completed,
+    total,
+    loading,
+    dismissed,
+    dismiss,
+    journey,
+    celebrated,
+    markCelebrated,
+  } = useFirstDayChecklist();
 
   if (loading || dismissed) return null;
-  if (!isNewUser && completed >= total) return null;
-  if (completed >= total) return null;
+  if (completed >= total && celebrated) return null;
 
   const pct = Math.round((completed / total) * 100);
+  const isComplete = completed >= total;
+
+  if (isComplete) {
+    return (
+      <section
+        aria-label="First journey complete"
+        className="rounded-2xl border-[1.5px] border-primary/25 bg-card p-5 shadow-sm"
+        style={{ background: 'linear-gradient(135deg, #f0faf4 0%, #f5ede8 100%)' }}
+      >
+        <div className="flex items-start justify-between gap-3 mb-3">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-primary/15 flex items-center justify-center shrink-0">
+              <PartyPopper className="h-5 w-5 text-primary" />
+            </div>
+            <div>
+              <p className="eyebrow" style={{ color: '#4a7c6a' }}>Well done</p>
+              <h3 className="font-display font-light text-lg text-foreground leading-tight">
+                You have completed your first <em className="text-gold not-italic italic">Theralink journey</em>
+              </h3>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={markCelebrated}
+            className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-background/60 transition-colors"
+            aria-label="Close"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+
+        <p className="text-sm text-foreground/85 mb-4 leading-snug">
+          A good next step, built around {journey.builtAround}: keep going with{' '}
+          <span className="font-medium text-foreground">{journey.companion.label.replace(/^Meet (your |a )/, '')}</span>.
+        </p>
+
+        <button
+          type="button"
+          onClick={() => { markCelebrated(); navigate(journey.companion.route); }}
+          className="w-full inline-flex items-center justify-between gap-3 rounded-xl bg-primary text-primary-foreground px-4 py-3 text-sm font-medium hover:bg-primary/90 transition-colors"
+        >
+          <span>Continue: {journey.companion.label}</span>
+          <ArrowRight className="h-4 w-4" />
+        </button>
+      </section>
+    );
+  }
 
   return (
     <section
@@ -67,8 +89,9 @@ export function GettingStartedChecklist() {
           <div>
             <p className="eyebrow" style={{ color: '#4a7c6a' }}>Start here</p>
             <h3 className="font-display font-light text-lg text-foreground leading-tight">
-              New to <em className="text-gold not-italic italic">Theralink?</em>
+              Your first <em className="text-gold not-italic italic">Theralink journey</em>
             </h3>
+            <p className="text-xs text-muted-foreground mt-0.5">Built around {journey.builtAround}.</p>
           </div>
         </div>
         <button
@@ -81,25 +104,18 @@ export function GettingStartedChecklist() {
         </button>
       </div>
 
-      <p className="text-sm text-foreground/80 mb-3 leading-snug">
-        Follow these steps to get the most from your support space.
-      </p>
-
       <div className="mb-4">
         <div className="flex items-center justify-between text-xs text-muted-foreground mb-1.5">
           <span>{completed} of {total} completed</span>
           <span>{pct}%</span>
         </div>
         <div className="h-1.5 rounded-full bg-background/70 overflow-hidden">
-          <div
-            className="h-full bg-primary transition-all duration-500"
-            style={{ width: `${pct}%` }}
-          />
+          <div className="h-full bg-primary transition-all duration-500" style={{ width: `${pct}%` }} />
         </div>
       </div>
 
       <ul className="space-y-1.5">
-        {orderedItems.map((item) => (
+        {items.map((item) => (
           <li key={item.key}>
             <button
               type="button"
