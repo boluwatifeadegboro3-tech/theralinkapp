@@ -76,6 +76,7 @@ export default function CheckIn() {
   const [plan, setPlan] = useState<PathPlan | null>(null);
   const [planLoading, setPlanLoading] = useState(false);
   const [planError, setPlanError] = useState(false);
+  const [planSlow, setPlanSlow] = useState(false);
 
   const [ctxLoaded, setCtxLoaded] = useState(false);
   const [ctx, setCtx] = useState<AdaptivePromptContext>({
