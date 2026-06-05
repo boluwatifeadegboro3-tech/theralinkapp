@@ -35,15 +35,19 @@ export function useFirstDayChecklist() {
     if (!user?.id) { setLoading(false); return; }
     setLoading(true);
 
-    const [{ count: checkInCount }, { data: tools }, { count: reflectionCount }] = await Promise.all([
-      supabase.from('check_ins').select('id', { count: 'exact', head: true }).eq('user_id', user.id),
-      (supabase as any).from('user_tool_entries').select('tool_id').eq('user_id', user.id).limit(50),
-      supabase.from('reflections').select('id', { count: 'exact', head: true }).eq('user_id', user.id),
+    const sb = supabase as any;
+    const [{ count: checkInCount }, { data: checkInsWithText }, { data: tools }] = await Promise.all([
+      sb.from('check_ins').select('id', { count: 'exact', head: true }).eq('user_id', user.id),
+      sb.from('check_ins').select('reflection_text, free_text').eq('user_id', user.id).limit(50),
+      sb.from('user_tool_entries').select('tool_id').eq('user_id', user.id).limit(50),
     ]);
 
     const toolIds: string[] = (tools ?? []).map((t: any) => String(t.tool_id ?? ''));
     const hasCompanion = toolIds.some((id) => id.startsWith('companion'));
     const hasSkill = toolIds.some((id) => !id.startsWith('companion'));
+    const hasJournal = (checkInsWithText ?? []).some(
+      (r: any) => (r.reflection_text && r.reflection_text.trim().length > 0) || (r.free_text && r.free_text.trim().length > 0)
+    );
 
     let circleVisited = false;
     try { circleVisited = localStorage.getItem(CIRCLE_VISITED_KEY) === 'true'; } catch {}
