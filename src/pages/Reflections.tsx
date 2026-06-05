@@ -155,6 +155,7 @@ export default function Reflections() {
       </header>
 
       <main className="max-w-3xl mx-auto px-4 py-6 pb-24 md:pb-8">
+        <PagePurpose>Longer-form notes to make sense of what you're going through.</PagePurpose>
         <div className="mb-6">
           <h1 className="text-2xl font-semibold mb-1">My Reflections</h1>
           <p className="text-muted-foreground text-sm">
