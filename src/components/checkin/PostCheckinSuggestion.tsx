@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Sparkles, Wind, Brain, Heart, ArrowRight, Zap, MessageCircle, Users, BookOpen } from 'lucide-react';
+import { Wind, Brain, Heart, ArrowRight, Zap, MessageCircle, Users, BookOpen } from 'lucide-react';
+import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 
