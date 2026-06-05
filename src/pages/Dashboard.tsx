@@ -28,6 +28,8 @@ import { RiskFlagWarning } from '@/components/dashboard/RiskFlagWarning';
 
 import { AppTour } from '@/components/onboarding/AppTour';
 import { GettingStartedChecklist } from '@/components/onboarding/GettingStartedChecklist';
+import { WelcomeCard } from '@/components/dashboard/WelcomeCard';
+import { ContinueWhereYouLeftOffCard } from '@/components/dashboard/ContinueWhereYouLeftOffCard';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { EmergencyRegulationButton } from '@/components/emergency';
 import { SpiralSessionModal } from '@/components/emergency/spiral-v2/SpiralSessionModal';
@@ -140,7 +142,9 @@ export default function Dashboard() {
             </PageErrorBoundary>
           )}
           <UpdateExperiencesPrompt />
+          <WelcomeCard />
           <GettingStartedChecklist />
+          <ContinueWhereYouLeftOffCard />
         </div>
 
         {/* 1. Hero greeting band with streak strip */}

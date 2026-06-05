@@ -91,6 +91,9 @@ export default function Companions() {
       </header>
 
       <main className="flex-1 container mx-auto px-4 py-5 max-w-2xl">
+        <p className="text-base text-foreground/85 leading-snug mb-1">
+          Guided support for difficult thoughts and feelings.
+        </p>
         <div className="flex items-center justify-between gap-3 mb-4">
           <p className="text-sm text-muted-foreground leading-relaxed">
             Short guided reads to reach for between sessions — chosen around what you're carrying right now.
