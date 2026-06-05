@@ -634,6 +634,16 @@ export default function CheckIn() {
                 <div className="flex flex-col items-center justify-center py-16 text-center space-y-3">
                   <Loader2 className="h-6 w-6 text-primary animate-spin" />
                   <p className="text-sm text-muted-foreground">Putting something together for you…</p>
+                  {planSlow && (
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => { setPlanLoading(false); setPlanError(true); }}
+                      className="mt-2 text-xs text-muted-foreground"
+                    >
+                      Taking too long? Skip to suggestions
+                    </Button>
+                  )}
                 </div>
               )}
 
