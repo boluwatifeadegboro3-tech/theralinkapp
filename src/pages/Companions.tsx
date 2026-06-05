@@ -8,10 +8,12 @@ import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { COMPANIONS, TRACK_META, type Companion } from '@/data/companions';
 import { LIFE_EXPERIENCE_GROUPS, flattenItemIds } from '@/lib/lifeExperiences';
+import { LensToggle, useLensToggle } from '@/components/common/LensToggle';
 
 export default function Companions() {
   const navigate = useNavigate();
   const { user } = useAuth();
+  const { isFocused } = useLensToggle();
   const [selected, setSelected] = useState<string[]>([]);
 
   useEffect(() => {
@@ -88,11 +90,14 @@ export default function Companions() {
       </header>
 
       <main className="flex-1 container mx-auto px-4 py-5 max-w-2xl">
-        <p className="text-sm text-muted-foreground mb-5 leading-relaxed">
-          Short guided reads to reach for between sessions — chosen around what you're carrying right now.
-        </p>
+        <div className="flex items-center justify-between gap-3 mb-4">
+          <p className="text-sm text-muted-foreground leading-relaxed">
+            Short guided reads to reach for between sessions — chosen around what you're carrying right now.
+          </p>
+          <LensToggle className="shrink-0" />
+        </div>
 
-        {forYou.length > 0 && (
+        {isFocused && forYou.length > 0 && (
           <section className="mb-7">
             <p className="eyebrow mb-3">For you</p>
             <div className="grid gap-3">
@@ -102,9 +107,9 @@ export default function Companions() {
         )}
 
         <section>
-          <p className="eyebrow mb-3">{forYou.length > 0 ? 'More to explore' : 'Library'}</p>
+          <p className="eyebrow mb-3">{isFocused && forYou.length > 0 ? 'More to explore' : 'Library'}</p>
           <div className="grid gap-3">
-            {more.map((c) => <Card key={c.id} c={c} />)}
+            {(isFocused ? more : COMPANIONS).map((c) => <Card key={c.id} c={c} />)}
           </div>
         </section>
 
