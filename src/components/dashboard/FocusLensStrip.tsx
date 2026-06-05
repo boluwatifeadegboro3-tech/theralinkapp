@@ -34,7 +34,7 @@ export function FocusLensStrip() {
         <div className="flex items-center justify-between gap-3 mb-2">
           <p className="eyebrow" style={{ color: '#4a7c6a' }}>You're focused on</p>
           <Link
-            to="/focus-areas"
+            to="/profile/focus-areas"
             className="text-xs text-primary hover:underline shrink-0"
           >
             Edit
