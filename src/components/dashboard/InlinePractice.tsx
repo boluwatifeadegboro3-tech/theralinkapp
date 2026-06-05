@@ -211,7 +211,7 @@ export function InlinePractice({
             {/* Reflection prompt */}
             <div className="p-3 bg-background/50 rounded-lg mb-4 border border-border">
               <p className="text-sm text-foreground flex items-start gap-2">
-                <Sparkles className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                <TheralinkLogo size="xs" className="shrink-0 mt-0.5" />
                 <span>Notice how your body feels now compared to before. This awareness builds over time.</span>
               </p>
             </div>
