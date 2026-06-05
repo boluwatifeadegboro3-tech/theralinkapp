@@ -7,6 +7,9 @@ import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { useSubscription } from '@/hooks/useSubscription';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
+import { PagePurpose } from '@/components/layout/PagePurpose';
+import { NextStepFooter } from '@/components/layout/NextStepFooter';
+import { markCircleVisited } from '@/hooks/useFirstDayChecklist';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import {
