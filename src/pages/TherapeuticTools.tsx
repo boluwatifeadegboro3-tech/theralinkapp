@@ -3,6 +3,8 @@ import { ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { AllToolsHub } from '@/components/tools/AllToolsHub';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
+import { PagePurpose } from '@/components/layout/PagePurpose';
+import { NextStepFooter } from '@/components/layout/NextStepFooter';
 
 export default function TherapeuticTools() {
   const navigate = useNavigate();
