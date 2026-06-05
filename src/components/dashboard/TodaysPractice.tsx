@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { InlinePractice } from './InlinePractice';
+import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { useTodaysPractice } from '@/hooks/useTodaysPractice';
 
 const reasonIcons: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -65,7 +66,7 @@ export function TodaysPractice() {
     <Card className="border-primary/20 bg-gradient-to-br from-primary/5 to-transparent">
       <CardHeader className="pb-2">
         <CardTitle className="flex items-center gap-2 text-base">
-          <Sparkles className="h-4 w-4 text-primary" />
+          <TheralinkLogo size="xs" />
           {t('todaysPractice.title')}
         </CardTitle>
       </CardHeader>

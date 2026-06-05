@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Sparkles, Wind, Brain, Heart, ArrowRight, Zap, MessageCircle, Users, BookOpen } from 'lucide-react';
+import { Wind, Brain, Heart, ArrowRight, Zap, MessageCircle, Users, BookOpen } from 'lucide-react';
+import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 
@@ -167,7 +168,7 @@ export function PostCheckinSuggestion({ mood, stress, feelingTags, onDismiss }: 
   return (
     <div className="space-y-4">
       <div className="flex items-center gap-2 text-primary">
-        <Sparkles className="h-5 w-5" />
+        <TheralinkLogo size="xs" />
         <span className="font-medium">{t('suggestions.title')}</span>
       </div>
 

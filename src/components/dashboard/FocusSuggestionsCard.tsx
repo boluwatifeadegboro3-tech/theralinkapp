@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Sparkles, Check } from 'lucide-react';
+import { Check } from 'lucide-react';
+import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/lib/auth';
 import { useFocusLens } from '@/hooks/useFocusLens';
@@ -120,7 +121,7 @@ export function FocusSuggestionsCard() {
       <div className="rounded-2xl border border-primary/20 bg-primary/5 p-4 md:p-5">
         <div className="flex items-start gap-3 mb-3">
           <div className="w-9 h-9 rounded-xl bg-background/70 border border-primary/20 flex items-center justify-center shrink-0">
-            <Sparkles className="h-4 w-4 text-primary" />
+            <TheralinkLogo size="xs" />
           </div>
           <div className="flex-1 min-w-0">
             <p className="text-sm font-medium text-foreground">
