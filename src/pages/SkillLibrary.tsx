@@ -136,11 +136,14 @@ export default function SkillLibrary() {
 
       <main className="max-w-4xl mx-auto px-4 py-6 pb-24 md:pb-8">
         {/* Title */}
-        <div className="mb-6">
-          <h1 className="text-2xl font-semibold mb-1">{t('skills:header.title')}</h1>
-          <p className="text-muted-foreground text-base">
-            {t('skills:description', { count: skills.length })}
-          </p>
+        <div className="mb-6 flex items-start justify-between gap-3">
+          <div>
+            <h1 className="text-2xl font-semibold mb-1">{t('skills:header.title')}</h1>
+            <p className="text-muted-foreground text-base">
+              {t('skills:description', { count: skills.length })}
+            </p>
+          </div>
+          <LensToggle className="shrink-0 mt-1" />
         </div>
 
         {/* Search */}
@@ -194,7 +197,7 @@ export default function SkillLibrary() {
           </div>
         ) : (
           <div className="grid gap-4 md:grid-cols-2">
-            {filteredSkills.map((skill) => (
+            {orderedSkills.map((skill) => (
               <SkillCard
                 key={skill.id}
                 skill={skill}
