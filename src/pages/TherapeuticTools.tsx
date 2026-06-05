@@ -27,7 +27,9 @@ export default function TherapeuticTools() {
       </header>
 
       <main id="main-content" className="flex-1 container mx-auto px-4 py-4" role="main" aria-label="Therapeutic tools">
+        <PagePurpose>Practical exercises for difficult moments — short tools to steady the body and shift state.</PagePurpose>
         <AllToolsHub />
+        <NextStepFooter currentPage="skill" prefer={['check-in', 'journal', 'companion', 'circle']} />
       </main>
 
       <MobileBottomNav />
