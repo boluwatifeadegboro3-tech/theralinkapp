@@ -18,7 +18,7 @@ import { LifeExperienceStep } from '@/components/onboarding/LifeExperienceStep';
 import type { UserLifeExperience } from '@/lib/lifeExperiences';
 
 const ROLE_KEY = 'theralink_role_intent';
-const TOTAL = 7;
+const TOTAL = 8;
 
 const GOAL_OPTIONS = [
   { id: 'support_between_sessions', label: 'Support between sessions' },
