@@ -1,7 +1,8 @@
 import { useMemo, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
-import { Quote, Sparkles } from 'lucide-react';
+import { Quote } from 'lucide-react';
+import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Card, CardContent } from '@/components/ui/card';
 import { FeatureInfo } from '@/components/ui/feature-info';
 import { getPersonalizedQuote, QuoteCategory } from '@/data/quotes';
