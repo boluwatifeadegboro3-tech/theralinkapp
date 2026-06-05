@@ -9,6 +9,8 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
+import { PagePurpose } from '@/components/layout/PagePurpose';
+import { NextStepFooter } from '@/components/layout/NextStepFooter';
 import { ReflectionWriter } from '@/components/dashboard/ReflectionWriter';
 import { EntryDetailDialog, type JournalEntryRow } from '@/components/journal';
 import { usePageMeta } from '@/hooks/usePageMeta';
