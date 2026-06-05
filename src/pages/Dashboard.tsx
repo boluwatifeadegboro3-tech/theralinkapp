@@ -140,6 +140,7 @@ export default function Dashboard() {
             </PageErrorBoundary>
           )}
           <UpdateExperiencesPrompt />
+          <GettingStartedChecklist />
         </div>
 
         {/* 1. Hero greeting band with streak strip */}
