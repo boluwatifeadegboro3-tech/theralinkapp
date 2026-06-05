@@ -310,7 +310,7 @@ export function InlinePractice({
     <Card className="border-primary/20 bg-gradient-to-br from-primary/5 to-transparent hover:border-primary/40 transition-all">
       <CardHeader className="pb-2">
         <CardTitle className="text-base flex items-center gap-2">
-          <Sparkles className="h-4 w-4 text-primary" />
+          <TheralinkLogo size="xs" />
           {title}
         </CardTitle>
       </CardHeader>
