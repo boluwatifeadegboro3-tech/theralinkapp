@@ -88,8 +88,8 @@ export function UpdateExperiencesPrompt() {
             </p>
             <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
               {isRefresh
-                ? "It's been a while — take a moment to update what you're carrying. We'll reshape check-ins, tools, and circles around it."
-                : "Tell us what you're holding right now — grief, a breakup, burnout, a new chapter. We'll shape check-ins, tools, and circles around it."}
+                ? "It's been a while — take a moment to update what you're carrying. Your focus shapes what you see here."
+                : "Tell us what you're holding right now — grief, a breakup, burnout, a new chapter. Your focus shapes what you see here."}
             </p>
             <div className="flex flex-wrap gap-2 mt-3">
               <Button size="sm" variant="hero" onClick={() => setEditorOpen(true)}>

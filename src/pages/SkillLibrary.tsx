@@ -13,6 +13,17 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAchievements } from '@/hooks/useAchievements';
 import { AchievementUnlockModal } from '@/components/achievements';
 import { useTranslation } from 'react-i18next';
+import { LensToggle, useLensToggle } from '@/components/common/LensToggle';
+
+// Skill category → focus-area groups it best supports
+const SKILL_CATEGORY_TO_GROUPS: Record<string, string[]> = {
+  breathing: ['daily_life_and_self', 'trauma_and_past'],
+  grounding: ['trauma_and_past', 'daily_life_and_self', 'big_life_moments'],
+  cognitive: ['identity_and_meaning', 'daily_life_and_self', 'work_and_money'],
+  behavioral: ['work_and_money', 'daily_life_and_self'],
+  emotional: ['loss_and_change', 'relationships', 'hidden_struggles', 'identity_and_meaning'],
+  social: ['relationships', 'hidden_struggles', 'parenthood'],
+};
 
 const CATEGORIES = ['all', 'breathing', 'grounding', 'cognitive', 'behavioral', 'emotional', 'social'] as const;
 
@@ -35,6 +46,8 @@ export default function SkillLibrary() {
   const [category, setCategory] = useState<string>('all');
   const [selectedSkill, setSelectedSkill] = useState<Skill | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const { isFocused, lens } = useLensToggle();
 
   useEffect(() => {
     if (!loading && !user) {
@@ -59,6 +72,20 @@ export default function SkillLibrary() {
     const matchesCategory = category === 'all' || skill.category === category;
     return matchesSearch && matchesCategory;
   });
+
+  // When focused, pin skills whose category supports any active lens group.
+  const orderedSkills = (() => {
+    if (!isFocused || lens.activeGroups.length === 0) return filteredSkills;
+    const groupSet = new Set<string>(lens.activeGroups);
+    return [...filteredSkills]
+      .map((s, idx) => {
+        const supports = SKILL_CATEGORY_TO_GROUPS[s.category] ?? [];
+        const score = supports.some((g) => groupSet.has(g)) ? 1 : 0;
+        return { s, idx, score };
+      })
+      .sort((a, b) => (b.score - a.score) || (a.idx - b.idx))
+      .map((x) => x.s);
+  })();
 
   const handlePractice = (skill: Skill) => {
     setSelectedSkill(skill);
@@ -109,11 +136,14 @@ export default function SkillLibrary() {
 
       <main className="max-w-4xl mx-auto px-4 py-6 pb-24 md:pb-8">
         {/* Title */}
-        <div className="mb-6">
-          <h1 className="text-2xl font-semibold mb-1">{t('skills:header.title')}</h1>
-          <p className="text-muted-foreground text-base">
-            {t('skills:description', { count: skills.length })}
-          </p>
+        <div className="mb-6 flex items-start justify-between gap-3">
+          <div>
+            <h1 className="text-2xl font-semibold mb-1">{t('skills:header.title')}</h1>
+            <p className="text-muted-foreground text-base">
+              {t('skills:description', { count: skills.length })}
+            </p>
+          </div>
+          <LensToggle className="shrink-0 mt-1" />
         </div>
 
         {/* Search */}
@@ -167,7 +197,7 @@ export default function SkillLibrary() {
           </div>
         ) : (
           <div className="grid gap-4 md:grid-cols-2">
-            {filteredSkills.map((skill) => (
+            {orderedSkills.map((skill) => (
               <SkillCard
                 key={skill.id}
                 skill={skill}

@@ -372,7 +372,9 @@ serve(async (req) => {
           support_goals,
           support_preference,
           energy_level,
-          additional_context
+          additional_context,
+          life_experiences,
+          custom_focus_areas
         `)
         .eq("id", authenticatedUserId)
         .single(),
@@ -470,6 +472,27 @@ Their name is "${profile.nickname}". Use their name occasionally to make things 
       if (profile?.onboarding_goals && profile.onboarding_goals.length > 0) {
         userContext += `\nTheir overall goals include: ${profile.onboarding_goals.join(', ')}.`;
       }
+
+      // Focus lens — what the user said they're currently carrying. Highest-signal context.
+      try {
+        const le = (profile as any)?.life_experiences;
+        const customFA = (profile as any)?.custom_focus_areas as string[] | null;
+        const flatIds: string[] = [];
+        if (Array.isArray(le)) {
+          if (le.length > 0 && typeof le[0] === 'object' && le[0] && 'items' in le[0]) {
+            (le as any[]).forEach((e) => Array.isArray(e?.items) && e.items.forEach((id: string) => id && flatIds.push(id)));
+          } else if (typeof le[0] === 'string') {
+            (le as string[]).forEach((id) => id && flatIds.push(id));
+          }
+        }
+        const humanise = (id: string) => id.replace(/_/g, ' ');
+        const lensLabels = [...flatIds.map(humanise), ...(customFA ?? [])];
+        if (lensLabels.length > 0) {
+          userContext += `\n\n## What They're Currently Focused On (Lens)
+The user has explicitly told the app they're carrying: ${lensLabels.slice(0, 8).join(', ')}.
+Keep this in mind — connect what they say back to this when it's relevant, but don't recite the list.`;
+        }
+      } catch (_e) { /* lens is best-effort */ }
 
       // Add mood/stress pattern awareness
       if (recentCheckIns && recentCheckIns.length > 0) {

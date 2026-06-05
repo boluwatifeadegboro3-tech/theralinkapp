@@ -1,106 +1,123 @@
-# Adaptive support path after "What you're carrying"
 
-Right now, tapping **Done** on the Focus Areas sheet just saves and dumps the user back to the dashboard. We'll replace that moment with a short, conversational hand-off that ends in a personalised plan they can act on immediately — and keep gently nudging them afterwards.
+# Focus Areas as a persistent app-wide lens
 
-## The flow (≤ 90 seconds, 4 steps)
+Today the app saves what a user picks in Focus Areas, then carries on showing the same generic surfaces. This plan turns that selection into a **lens** the whole app reads from — dashboard, Companions, Journal, Skills, Circles, AI chat, check-ins, notifications. Users always stay in control: nothing changes silently.
+
+## Behaviour at a glance
 
 ```text
-[Focus Areas]
-     │  Done
-     ▼
-1. Acknowledge        "Thank you for naming this." (1.5s soft transition)
-     ▼
-2. What's most alive  Show 3–6 chips of what they just picked.
-                      "Which one feels loudest right now?"  → pick 1
-     ▼
-3. Intensity + need   Slider 1–10 ("just noticing" → "I can't carry it")
-                      + 3 chips: "Calm my body" · "Make sense of it" · "Just be heard"
-     ▼
-4. Your path today    AI-generated card stack, scrollable:
-                      • One 2-min reset (matched tool)
-                      • One Companion read (matched lesson)
-                      • One journal prompt (pre-filled)
-                      • One Circle (if a relevant one exists)
-                      • One insight line ("This often shows up when…")
-                      Plus: "Talk it through with Thera" CTA
+                ┌──────────────────────────────┐
+                │   Focus Areas (source of     │
+                │   truth — flat ids + custom) │
+                └──────────────┬───────────────┘
+                               │ useFocusLens()
+       ┌───────────────┬───────┴──────┬─────────────────┐
+       ▼               ▼              ▼                 ▼
+   Dashboard       Companions      Journal /         AI chat /
+   (reorder,       (filter +       Skills /          Check-in /
+   pin Focus       sort by         Circles           Notifications
+   card)           match)          (filter)          (primed context)
 ```
 
-Every step has **Skip** and **Back**. Step 4 always renders — if the AI fails, we fall back to a deterministic mapping so it never dead-ends.
+## 1. Single source of truth
 
-## What gets built
+Keep `useFocusAreas` as the read hook. Add a thin `useFocusLens()` wrapper that returns:
+- `activeIds: string[]` (taxonomy item ids)
+- `activeGroups: string[]` (derived parent groups, for broader filters)
+- `customEntries: string[]`
+- `isLensActive: boolean`
+- `hasAny: boolean`
 
-### 1. New route + flow component
-`src/pages/focus/SupportPath.tsx` — 4-step stepper using existing `SoftTransition`, framer-motion fades, and the conversational stepper pattern already used in journaling/grounding.
+No new table — reads `profiles.life_experiences` / `custom_focus_areas` we already write.
 
-Route: `/focus/path` (also rendered inline after `FocusAreas` `handleDone` instead of `navigate(-1)`, when there's ≥1 selection).
+## 2. Smart suggestions (never silent)
 
-### 2. Hook into FocusAreas
-`src/pages/FocusAreas.tsx` `handleDone`:
-- If `totalCount > 0` and not in onboarding mode → `navigate('/focus/path')` instead of `navigate(-1)`.
-- Onboarding mode unchanged.
+New component `FocusSuggestionsCard` shown on the dashboard **only when `hasAny === false`**. It calls a new edge function `suggest-focus-areas` that scores candidates from:
+- `profiles.onboarding_goals`
+- last 14 days of `mood_checkins.feeling_tags` + low-mood patterns
+- last 10 `journal_entries` keywords (server-side keyword match against taxonomy synonyms — no LLM needed for v1)
+- recent `ai_chat_messages` topic tags if present
 
-### 3. New edge function: `build-support-path`
-`supabase/functions/build-support-path/index.ts`
+Returns top 3–5 taxonomy ids with a one-line "why we suggested this" each. User sees:
 
-Input: `{ topItem, intensity, needType, allSelected }`
-Calls Lovable AI (`google/gemini-3-flash-preview`) with a tight system prompt and a structured `Output.object` schema:
+```text
+We noticed a few things you might be carrying.
+Tap any that fit. You can edit or clear these anytime.
 
-```ts
-{
-  acknowledgement: string,           // 1 sentence, plain English
-  insight: string,                   // 1 sentence pattern reflection
-  reset: { toolId, title, why },     // pick from known tool slugs
-  companion: { id, title, why },     // pick from known companion slugs
-  journalPrompt: string,             // ≤ 140 chars, second-person
-  circleTag: string | null,          // matched circle tag or null
-  gentleNextStep: string             // what to do tomorrow
-}
+[ Overthinking everything ]  why: came up in 4 recent check-ins
+[ Feeling stuck ]            why: from your onboarding answers
+[ Lonely ]                   why: mentioned in last 3 journals
+
+[ Confirm selected ]   [ None of these ]   [ Pick my own ]
 ```
 
-Server passes the catalog of available tool IDs, companion IDs, and circle tags so the model can only choose from real items. Deterministic fallback map (per item × needType) lives in `_shared/focusPathFallback.ts` and is returned if the model call fails or returns an invalid ID.
+- **Confirm selected** → writes only the picked chips to `profiles.life_experiences` and timestamps `focus_areas_updated_at`.
+- **None of these** → dismisses card for 7 days (localStorage key `focus_suggest_dismissed_until`).
+- **Pick my own** → opens existing Focus Areas sheet.
 
-### 4. Persist the session
-New row in `user_tool_entries` with `kind='focus_path'` and payload = the chosen item + intensity + plan. Drives:
-- Therapist pre-session digest (already consumes `user_tool_entries`)
-- "Today's Focus" card on the dashboard ("You said *I feel emotionally exhausted* was loudest — here's what's still waiting")
+No suggestion ever writes without an explicit tap.
 
-### 5. Don't dead-end — gentle continuity
-- After step 4, primary CTA is the first card (reset). Completing it returns to the path with that card checked.
-- Secondary CTA: "Save my plan for later" → pins it as the top dashboard card for 48h.
-- Push notification 6h later (uses existing daily-checkin-reminder infra): *"How's the weight of [topItem] now?"* → opens a 1-tap re-check (same slider). Logs to `mood_checkins` with the item tag.
-- 24h later: dashboard shows a follow-up card: *"Yesterday you named [topItem]. Want to revisit it?"*
+## 3. Persistent lens UI
 
-### 6. Dashboard surfacing
-`src/components/dashboard/FocusAreas.tsx` gains a "Your current path" state when an active `focus_path` exists in the last 48h — shows the unfinished cards inline so users land back where they left off.
+The "Switching" answer was **Edit via Focus Areas only**, so we do NOT add a header chip. Instead:
+
+- Dashboard gains a small **"You're focused on"** strip directly under `HeroGreeting`: up to 3 chips (truncate with "+N more"), with a single inline `Edit` link → `/focus-areas`. This is the only always-visible lens indicator. Hidden when `hasAny === false`.
+- `TodayFocusCard` is re-prioritised: if a focus item maps to an active reset/companion/journal prompt, the card opens that. Falls back to existing logic.
+- `BetweenSessionGrid`, `MomentsGrid`, and `RecentCheckinsCard` order is unchanged structurally, but their internal item lists are sorted so matches to `activeIds`/`activeGroups` come first.
+
+## 4. Filtered content surfaces
+
+Add an optional `lens` query param + a toggle (`Focused | All`) at the top of each list page. Defaults to **Focused** when `hasAny`. Toggle state is per-page in URL — no storage.
+
+- **Companions** (`/companions`) — sort by lens match score (count of overlapping taxonomy ids/groups), tie-break on existing order. Matches get a soft `Matched` badge.
+- **Skills** (`/skill-library`) — same logic against existing skill tags.
+- **Journal** (`/journal`) — the contextual-prompt picker (per the Contextual Journal Prompts memory) gets a new dimension: filter prompts whose `tags` intersect `activeIds`/`activeGroups` before the existing time-of-day/mood filter.
+- **Peer Circles** (`/circles`) — surface circles whose `topics` intersect the lens at the top under "Matches what you're carrying"; rest below.
+- **Therapeutic Tools** (`/therapeutic-tools`) — pin matched tools.
+
+Every page shows the toggle so the user can break out of the lens without going to Focus Areas.
+
+## 5. Primed AI + Check-in context
+
+- **AI chat** (Thera): when starting a new conversation, the system prompt receives an extra block: `User is currently focused on: <comma list of human labels>`. No history is shared — only the active lens. Existing 3-free-msgs/day rule and model selection unchanged.
+- **Daily check-in**: the post-mood reflection step pre-selects the lens chips as suggested feeling tags (still editable, still optional).
+- **Push reminders** (`send-checkin-reminder`, `send-wellness-nudge`): copy is templated with the top lens item label when present, otherwise current generic copy.
+
+## 6. Re-confirm gently
+
+If `focus_areas_updated_at` is older than 21 days, `UpdateExperiencesPrompt` (already exists) keeps doing its job. Add one line: "Your focus shapes what you see here." No behaviour change beyond copy.
 
 ## Tone
 
-- Clinical, plain English, second person. No emojis, no exclamation marks.
-- Acknowledgements draw from a small handcrafted pool, not LLM, so they always land warmly: *"That took something to name."* / *"Naming it is the first move."* / *"This is heavy. You don't have to carry it alone."*
-- The LLM only writes the **insight**, **why** lines, and **gentleNextStep** — the structure is fixed.
+- "Focused on" / "Matched" / "Suggested". Never "filtered" or "personalised for you".
+- Suggestions always show the *why*. Always have **None of these** and **Pick my own** as equal-weight options.
+- Toggle on every filtered list — the lens is never a trap.
 
 ## Out of scope
 
-- Therapist-side surfacing of the path (already covered by the existing digest cron; no changes needed now).
-- New tools or companions — we only route to existing ones.
-- i18n strings for the new flow (English only; matches current FocusAreas).
-- Changes to the taxonomy itself.
-
-## Technical notes
-
-- Edge function uses the `_shared/ai-gateway.ts` helper already in the project; reads `LOVABLE_API_KEY` from env.
-- Stepper state is local React state; only the final plan is persisted.
-- Intensity ≥ 8 → step 4 automatically pins a red "I'm Spiraling" CTA at the top and shortens the reset to a 2-min grounding (5-4-3-2-1).
-- Intensity ≥ 9 with `needType='just be heard'` AND any keyword match against the emergency list → show the existing red Get Help banner above the path. Matches the Emergency Response Plan memory.
-- All new copy goes through the existing input-validation caps (≤200 chars journal prompt, etc.).
+- No new taxonomy items, no schema migration.
+- No LLM-based suggestion engine in v1 (keyword + tag overlap is enough; we can swap later).
+- Therapist-side surfacing already covered by the existing pre-session digest.
+- No persistent header chip and no per-session "what do you want to focus on today?" — both explicitly declined.
 
 ## Files touched
 
-- `src/pages/FocusAreas.tsx` — redirect on Done
-- `src/pages/focus/SupportPath.tsx` *(new)*
-- `src/components/focus/PathCard.tsx` *(new, ~80 LoC)*
-- `src/App.tsx` — route registration
-- `src/components/dashboard/FocusAreas.tsx` — "Your current path" state
-- `supabase/functions/build-support-path/index.ts` *(new)*
-- `supabase/functions/_shared/focusPathFallback.ts` *(new)*
-- Migration: none (reuses `user_tool_entries` jsonb payload)
+New
+- `src/hooks/useFocusLens.ts`
+- `src/lib/focusLens.ts` — id→group derivation, scoring helper `scoreByLens(itemTags, lens)`
+- `src/components/dashboard/FocusLensStrip.tsx`
+- `src/components/dashboard/FocusSuggestionsCard.tsx`
+- `src/components/common/LensToggle.tsx` (Focused | All)
+- `supabase/functions/suggest-focus-areas/index.ts` (no LLM; reads check-ins/journals/goals, keyword-matches taxonomy)
+
+Edited
+- `src/pages/Dashboard.tsx` — render `FocusLensStrip` (when `hasAny`) or `FocusSuggestionsCard` (when not)
+- `src/components/dashboard/TodayFocusCard.tsx` — lens-aware route selection
+- `src/components/dashboard/MomentsGrid.tsx`, `BetweenSessionGrid.tsx` — sort by lens score
+- `src/pages/Companions.tsx`, `src/pages/SkillLibrary.tsx`, `src/pages/TherapeuticTools.tsx` — add `LensToggle` + sort
+- `src/pages/Journal.tsx` + `src/lib/checkin/adaptivePrompts.ts` — intersect prompts with lens before existing filters
+- `supabase/functions/spiral-support/index.ts` and Thera AI chat function — append lens block to system prompt
+- `supabase/functions/send-checkin-reminder/index.ts`, `send-wellness-nudge/index.ts` — templated copy with top lens item
+- `src/components/profile/UpdateExperiencesPrompt.tsx` — one-line copy tweak
+
+No DB migration. No new env vars.

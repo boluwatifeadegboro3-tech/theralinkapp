@@ -16,6 +16,8 @@ import { AppScrollContainer } from '@/components/layout/AppScrollContainer';
 import { Week4ReflectionModal } from '@/components/dashboard/Week4ReflectionModal';
 import { UpdateExperiencesPrompt } from '@/components/profile/UpdateExperiencesPrompt';
 import { HeroGreeting } from '@/components/dashboard/HeroGreeting';
+import { FocusLensStrip } from '@/components/dashboard/FocusLensStrip';
+import { FocusSuggestionsCard } from '@/components/dashboard/FocusSuggestionsCard';
 import { CheckInPromptCard } from '@/components/dashboard/CheckInPromptCard';
 import { NextSessionCard } from '@/components/dashboard/NextSessionCard';
 import { RecentCheckinsCard } from '@/components/dashboard/RecentCheckinsCard';
@@ -142,6 +144,10 @@ export default function Dashboard() {
 
         {/* 1. Hero greeting band with streak strip */}
         <HeroGreeting nickname={profile?.nickname || null} checkIns={checkIns} />
+
+        {/* Persistent lens: strip when set, suggestions card when empty */}
+        <FocusLensStrip />
+        <FocusSuggestionsCard />
 
         {/* Body — cream */}
         <div className="px-5 md:px-8 mt-5 max-w-xl mx-auto md:mx-0 space-y-5">
