@@ -173,6 +173,42 @@ export default function CheckIn() {
     if (step === 'open' && openRef.current) openRef.current.focus();
   }, [step]);
 
+  // Build the tailored support path when we enter the tailored step
+  useEffect(() => {
+    if (step !== 'tailored' || plan || planLoading) return;
+    let cancelled = false;
+    (async () => {
+      setPlanLoading(true);
+      setPlanError(false);
+      try {
+        const sourceText = (promptResponse || freeText || helpedResponse || '').trim();
+        const firstWord = sourceText.split(/\s+/)[0]?.toLowerCase().replace(/[^a-z_]/g, '') || 'general';
+        const topItem = needType ? firstWord : 'general';
+        const topItemLabel = sourceText.slice(0, 120) || `Intensity ${intensity}/10`;
+        const { data, error } = await supabase.functions.invoke('build-support-path', {
+          body: {
+            topItem,
+            topItemLabel,
+            intensity,
+            needType: needType ?? 'make_sense',
+            allSelected: needType ? [needType] : [],
+          },
+        });
+        if (cancelled) return;
+        if (error || !data || (data as any).error) {
+          setPlanError(true);
+        } else {
+          setPlan(data as PathPlan);
+        }
+      } catch (e) {
+        if (!cancelled) setPlanError(true);
+      } finally {
+        if (!cancelled) setPlanLoading(false);
+      }
+    })();
+    return () => { cancelled = true; };
+  }, [step, plan, planLoading, promptResponse, freeText, helpedResponse, needType, intensity]);
+
   const heavinessPrompt = useMemo(() => resolveHeavinessPrompt(ctx), [ctx]);
 
   const scanForRisk = (): string[] => {
