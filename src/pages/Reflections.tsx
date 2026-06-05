@@ -313,6 +313,7 @@ export default function Reflections() {
             ))}
           </div>
         )}
+        <NextStepFooter currentPage="journal" prefer={['check-in', 'companion', 'skill', 'circle']} />
       </main>
 
       <ReflectionWriter
