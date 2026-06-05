@@ -35,8 +35,9 @@ function moodWordFor(value: number): string {
   return MOOD_WORDS[idx];
 }
 
-type Step = 'pick' | 'open' | 'mood' | 'heaviness' | 'helped' | 'quick' | 'done';
+type Step = 'pick' | 'open' | 'mood' | 'heaviness' | 'helped' | 'intensity' | 'need' | 'tailored' | 'quick' | 'done';
 type Mode = 'guided' | 'dump' | 'quick';
+type NeedType = 'calm_body' | 'make_sense' | 'be_heard';
 
 export default function CheckIn() {
   usePageMeta(PAGE_META.checkIn);
@@ -52,6 +53,8 @@ export default function CheckIn() {
   const [moodGradient, setMoodGradient] = useState(0.5);
   const [promptResponse, setPromptResponse] = useState('');
   const [helpedResponse, setHelpedResponse] = useState('');
+  const [intensity, setIntensity] = useState(5);
+  const [needType, setNeedType] = useState<NeedType | null>(null);
 
   const [submitting, setSubmitting] = useState(false);
   const [showCrisis, setShowCrisis] = useState(false);
@@ -163,7 +166,7 @@ export default function CheckIn() {
     ]));
   };
 
-  const completeAndSave = async () => {
+  const completeAndSave = async (opts?: { goToTailored?: boolean }) => {
     if (!user) return;
     const terms = scanForRisk();
     if (terms.length > 0) {
@@ -171,15 +174,15 @@ export default function CheckIn() {
       setShowCrisis(true);
       // Save flag but still save the check-in (so therapist can see context)
     }
-    await saveCheckIn(terms);
+    await saveCheckIn(terms, opts?.goToTailored ?? false);
   };
 
-  const saveCheckIn = async (riskTerms: string[]) => {
+  const saveCheckIn = async (riskTerms: string[], goToTailored: boolean) => {
     if (!user || submitting) return;
     setSubmitting(true);
     try {
       const mood_int = mode === 'guided' && moodSet ? gradientToMood(moodGradient) : 5;
-      const stress_int = 5; // legacy field — no longer asked
+      const stress_int = mode === 'guided' ? intensity : 5;
       const payload = {
         user_id: user.id,
         mode,
@@ -195,7 +198,7 @@ export default function CheckIn() {
           : null,
         // legacy compat
         reflection_text: (freeText || promptResponse || helpedResponse).slice(0, 500) || null,
-        feeling_tags: [],
+        feeling_tags: needType ? [needType] : [],
         is_shared_with_therapist: true,
       };
       const { data: inserted, error } = await supabase
@@ -214,7 +217,7 @@ export default function CheckIn() {
         } as any);
       }
 
-      setStep('done');
+      setStep(goToTailored ? 'tailored' : 'done');
     } catch (err: any) {
       console.error('check-in save failed', err);
       toast({
@@ -253,7 +256,7 @@ export default function CheckIn() {
               className="mt-4 flex items-center justify-between"
             >
               <span className="text-xs text-muted-foreground">{freeText.length}/{MAX_FREE}</span>
-              <Button onClick={completeAndSave} disabled={submitting}>
+              <Button onClick={() => completeAndSave()} disabled={submitting}>
                 {submitting ? 'Saving…' : 'I\'m done'} <Check className="h-4 w-4 ml-1" />
               </Button>
             </motion.div>
@@ -479,12 +482,82 @@ export default function CheckIn() {
                 className="resize-none text-base leading-relaxed"
                 autoFocus
               />
-              <Button onClick={completeAndSave} disabled={submitting} className="w-full">
-                {submitting ? 'Saving…' : 'Complete'} <Check className="h-4 w-4 ml-1" />
+              <Button onClick={() => setStep('intensity')} disabled={submitting} className="w-full">
+                Continue <ArrowRight className="h-4 w-4 ml-1" />
+              </Button>
+            </motion.div>
+          )}
+
+          {step === 'intensity' && (
+            <motion.div
+              key="intensity"
+              initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}
+              className="space-y-6"
+            >
+              <h2 className="text-xl font-medium text-foreground">How loud is it right now?</h2>
+              <p className="text-sm text-muted-foreground">A quiet hum or taking over the room?</p>
+              <div className="space-y-3">
+                <input
+                  type="range"
+                  min={1}
+                  max={10}
+                  value={intensity}
+                  onChange={(e) => setIntensity(Number(e.target.value))}
+                  className="w-full h-2 rounded-full appearance-none cursor-pointer accent-primary bg-muted"
+                />
+                <div className="flex justify-between text-xs text-muted-foreground">
+                  <span>Barely there</span>
+                  <span className="text-primary font-semibold text-base">{intensity}/10</span>
+                  <span>All-consuming</span>
+                </div>
+              </div>
+              <Button onClick={() => setStep('need')} className="w-full">
+                Continue <ArrowRight className="h-4 w-4 ml-1" />
+              </Button>
+            </motion.div>
+          )}
+
+          {step === 'need' && (
+            <motion.div
+              key="need"
+              initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}
+              className="space-y-6"
+            >
+              <h2 className="text-xl font-medium text-foreground">What would help most right now?</h2>
+              <div className="grid gap-2.5">
+                {([
+                  { id: 'calm_body', label: 'Calm my body', desc: 'A short physical reset' },
+                  { id: 'make_sense', label: 'Make sense of it', desc: 'Think it through with me' },
+                  { id: 'be_heard', label: 'Feel heard', desc: 'Just be witnessed for a moment' },
+                ] as { id: NeedType; label: string; desc: string }[]).map((opt) => {
+                  const active = needType === opt.id;
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => setNeedType(opt.id)}
+                      className={`text-left p-4 rounded-2xl border-[1.5px] transition-colors ${
+                        active ? 'border-primary bg-primary/10' : 'border-card-border bg-card hover:border-primary/40'
+                      }`}
+                    >
+                      <div className="font-medium text-foreground">{opt.label}</div>
+                      <div className="text-xs text-muted-foreground mt-0.5">{opt.desc}</div>
+                    </button>
+                  );
+                })}
+              </div>
+              <Button
+                onClick={() => completeAndSave({ goToTailored: true })}
+                disabled={submitting || !needType}
+                className="w-full"
+              >
+                {submitting ? 'Saving…' : 'See what might help'} <ArrowRight className="h-4 w-4 ml-1" />
               </Button>
             </motion.div>
           )}
         </AnimatePresence>
+
+
 
         {ctxLoaded && step === 'open' && weekStreak > 0 && (
           <p className="text-center text-xs text-muted-foreground mt-12">

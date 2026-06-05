@@ -1,123 +1,71 @@
+## 1. "What brings you to Theralink?" — more options + customizable
 
-# Focus Areas as a persistent app-wide lens
+File: `src/pages/Onboarding.tsx` (step 4, `GOAL_OPTIONS`)
 
-Today the app saves what a user picks in Focus Areas, then carries on showing the same generic surfaces. This plan turns that selection into a **lens** the whole app reads from — dashboard, Companions, Journal, Skills, Circles, AI chat, check-ins, notifications. Users always stay in control: nothing changes silently.
+Expand the list from 4 to ~12 plain-language options:
+- Support between sessions
+- Track how I'm feeling
+- Feel less alone
+- Prepare for sessions
+- Reflect on what I'm going through
+- Learn coping skills
+- Calm my body when things spike
+- Make sense of my thoughts
+- Build a steadier routine
+- Process something hard
+- Find a therapist
+- Just exploring for now
 
-## Behaviour at a glance
+Add a **"Something else"** custom input below the chips (same pattern as `FocusAreas.tsx` — `Input` + `Add` button, chips for added entries with remove `X`). Saved to a new `profiles.custom_onboarding_goals text[]` column (migration) alongside existing `onboarding_goals`.
 
-```text
-                ┌──────────────────────────────┐
-                │   Focus Areas (source of     │
-                │   truth — flat ids + custom) │
-                └──────────────┬───────────────┘
-                               │ useFocusLens()
-       ┌───────────────┬───────┴──────┬─────────────────┐
-       ▼               ▼              ▼                 ▼
-   Dashboard       Companions      Journal /         AI chat /
-   (reorder,       (filter +       Skills /          Check-in /
-   pin Focus       sort by         Circles           Notifications
-   card)           match)          (filter)          (primed context)
-```
+## 2. "What's been on your mind?" — already customizable, expand reach
 
-## 1. Single source of truth
+File: `src/components/onboarding/LifeExperienceStep.tsx` — already wraps `FocusAreas` taxonomy (32 items across 8 groups) and already supports custom entries via `custom_focus_areas`. Add a clearer subtitle and ensure the **"Something else"** input is visible without scrolling to the bottom (move it to top of each group's empty state, plus keep the global one). Add 4–6 more taxonomy items to `src/lib/lifeExperiences.ts` in the underfilled groups (parenthood, big_life_moments, hidden_struggles) so the picker feels richer.
 
-Keep `useFocusAreas` as the read hook. Add a thin `useFocusLens()` wrapper that returns:
-- `activeIds: string[]` (taxonomy item ids)
-- `activeGroups: string[]` (derived parent groups, for broader filters)
-- `customEntries: string[]`
-- `isLensActive: boolean`
-- `hasAny: boolean`
+## 3. Guided check-in — more detailed + tailored next step
 
-No new table — reads `profiles.life_experiences` / `custom_focus_areas` we already write.
+File: `src/pages/CheckIn.tsx`
 
-## 2. Smart suggestions (never silent)
+Current guided flow steps: `pick → open → mood → heaviness → helped → done`. Make it richer and end with a tailored action:
 
-New component `FocusSuggestionsCard` shown on the dashboard **only when `hasAny === false`**. It calls a new edge function `suggest-focus-areas` that scores candidates from:
-- `profiles.onboarding_goals`
-- last 14 days of `mood_checkins.feeling_tags` + low-mood patterns
-- last 10 `journal_entries` keywords (server-side keyword match against taxonomy synonyms — no LLM needed for v1)
-- recent `ai_chat_messages` topic tags if present
+1. **Mood** (existing 1–10 gradient) — keep.
+2. **Feeling tags** — surface `FeelingTags.tsx` as a real step (currently underused). Pick up to 3.
+3. **What's loudest right now** — short reflection (existing `open`), capped 200 chars.
+4. **Intensity** — 1–10 slider ("How loud is it right now?").
+5. **What would help most** — 3 chips: *Calm my body* / *Make sense of it* / *Feel heard*.
+6. **Done → Tailored next step screen** (replaces the current generic done):
+   - Calls existing `build-support-path` edge function with `{ topItem: top tag/word, intensity, needType }`.
+   - Renders the returned `acknowledgement`, `insight`, a **primary CTA** to the matched 2-min reset (`/tools/...` or `/moments/...`), a **secondary CTA** to a matched companion read, and the journal prompt as a "Write about this" link.
+   - Falls back to `PostCheckinSuggestion.tsx` (already exists) when the edge function fails.
 
-Returns top 3–5 taxonomy ids with a one-line "why we suggested this" each. User sees:
+Add a thin progress dot row at the top of the guided flow (5 dots) so it feels intentional.
 
-```text
-We noticed a few things you might be carrying.
-Tap any that fit. You can edit or clear these anytime.
+## 4. Replace sparkle badges with the Theralink logo
 
-[ Overthinking everything ]  why: came up in 4 recent check-ins
-[ Feeling stuck ]            why: from your onboarding answers
-[ Lonely ]                   why: mentioned in last 3 journals
+The sparkle icon the user circled is decorative branding, not functional. Swap `<Sparkles>` for `<TheralinkLogo size="sm" />` in **branded/AI-badge** spots only:
 
-[ Confirm selected ]   [ None of these ]   [ Pick my own ]
-```
+- `src/pages/Onboarding.tsx` line 154 — done screen badge.
+- `src/components/dashboard/FocusSuggestionsCard.tsx` line 123 — header badge.
+- `src/components/dashboard/DailyQuote.tsx` line 67 — quote badge.
+- `src/components/dashboard/TrackRecommendations.tsx` line 25 — header.
+- `src/components/dashboard/TodaysPractice.tsx` line 68 — header (keep the `reasonIcons` Sparkles fallback as-is, it's a different meaning).
+- `src/components/dashboard/InlinePractice.tsx` lines 213, 312 — section badges.
+- `src/components/dashboard/FocusAreas.tsx` lines 421, 439 — insight badges.
+- `src/components/checkin/PostCheckinSuggestion.tsx` line 170 — header badge.
+- `src/components/dashboard/AIInsightsPanel.tsx` — header badge (keep the array entry; only swap the visual one).
 
-- **Confirm selected** → writes only the picked chips to `profiles.life_experiences` and timestamps `focus_areas_updated_at`.
-- **None of these** → dismisses card for 7 days (localStorage key `focus_suggest_dismissed_until`).
-- **Pick my own** → opens existing Focus Areas sheet.
+**Leave alone** (these use Sparkles with a distinct semantic meaning, not as a brand mark):
+- `src/components/checkin/FeelingTags.tsx` — "hopeful" feeling icon.
+- `src/components/dashboard/CheckInStreak.tsx` — streak milestone marker.
 
-No suggestion ever writes without an explicit tap.
+## Technical notes
 
-## 3. Persistent lens UI
-
-The "Switching" answer was **Edit via Focus Areas only**, so we do NOT add a header chip. Instead:
-
-- Dashboard gains a small **"You're focused on"** strip directly under `HeroGreeting`: up to 3 chips (truncate with "+N more"), with a single inline `Edit` link → `/focus-areas`. This is the only always-visible lens indicator. Hidden when `hasAny === false`.
-- `TodayFocusCard` is re-prioritised: if a focus item maps to an active reset/companion/journal prompt, the card opens that. Falls back to existing logic.
-- `BetweenSessionGrid`, `MomentsGrid`, and `RecentCheckinsCard` order is unchanged structurally, but their internal item lists are sorted so matches to `activeIds`/`activeGroups` come first.
-
-## 4. Filtered content surfaces
-
-Add an optional `lens` query param + a toggle (`Focused | All`) at the top of each list page. Defaults to **Focused** when `hasAny`. Toggle state is per-page in URL — no storage.
-
-- **Companions** (`/companions`) — sort by lens match score (count of overlapping taxonomy ids/groups), tie-break on existing order. Matches get a soft `Matched` badge.
-- **Skills** (`/skill-library`) — same logic against existing skill tags.
-- **Journal** (`/journal`) — the contextual-prompt picker (per the Contextual Journal Prompts memory) gets a new dimension: filter prompts whose `tags` intersect `activeIds`/`activeGroups` before the existing time-of-day/mood filter.
-- **Peer Circles** (`/circles`) — surface circles whose `topics` intersect the lens at the top under "Matches what you're carrying"; rest below.
-- **Therapeutic Tools** (`/therapeutic-tools`) — pin matched tools.
-
-Every page shows the toggle so the user can break out of the lens without going to Focus Areas.
-
-## 5. Primed AI + Check-in context
-
-- **AI chat** (Thera): when starting a new conversation, the system prompt receives an extra block: `User is currently focused on: <comma list of human labels>`. No history is shared — only the active lens. Existing 3-free-msgs/day rule and model selection unchanged.
-- **Daily check-in**: the post-mood reflection step pre-selects the lens chips as suggested feeling tags (still editable, still optional).
-- **Push reminders** (`send-checkin-reminder`, `send-wellness-nudge`): copy is templated with the top lens item label when present, otherwise current generic copy.
-
-## 6. Re-confirm gently
-
-If `focus_areas_updated_at` is older than 21 days, `UpdateExperiencesPrompt` (already exists) keeps doing its job. Add one line: "Your focus shapes what you see here." No behaviour change beyond copy.
-
-## Tone
-
-- "Focused on" / "Matched" / "Suggested". Never "filtered" or "personalised for you".
-- Suggestions always show the *why*. Always have **None of these** and **Pick my own** as equal-weight options.
-- Toggle on every filtered list — the lens is never a trap.
+- **Migration**: add `custom_onboarding_goals text[] default '{}'` to `profiles` (RLS already covers `profiles`).
+- **No new edge functions** — reuse `build-support-path` and `suggest-focus-areas`.
+- **TheralinkLogo**: use `size="sm"` (32×32) inside existing `w-8 h-8 rounded-*` badge wrappers, drop the colored background ring for cleaner brand presence; for `h-3.5`/`h-4` inline spots use a new `size="xs"` (20×20) variant added to `TheralinkLogo.tsx`.
+- **Check-in state**: extend the `Step` union to `'mood' | 'tags' | 'open' | 'intensity' | 'need' | 'tailored' | 'done'`. Persist the new fields (`feeling_tags`, `intensity`, `need_type`) into the existing `check_ins` row via JSON column (already supported) or extend the insert payload.
 
 ## Out of scope
 
-- No new taxonomy items, no schema migration.
-- No LLM-based suggestion engine in v1 (keyword + tag overlap is enough; we can swap later).
-- Therapist-side surfacing already covered by the existing pre-session digest.
-- No persistent header chip and no per-session "what do you want to focus on today?" — both explicitly declined.
-
-## Files touched
-
-New
-- `src/hooks/useFocusLens.ts`
-- `src/lib/focusLens.ts` — id→group derivation, scoring helper `scoreByLens(itemTags, lens)`
-- `src/components/dashboard/FocusLensStrip.tsx`
-- `src/components/dashboard/FocusSuggestionsCard.tsx`
-- `src/components/common/LensToggle.tsx` (Focused | All)
-- `supabase/functions/suggest-focus-areas/index.ts` (no LLM; reads check-ins/journals/goals, keyword-matches taxonomy)
-
-Edited
-- `src/pages/Dashboard.tsx` — render `FocusLensStrip` (when `hasAny`) or `FocusSuggestionsCard` (when not)
-- `src/components/dashboard/TodayFocusCard.tsx` — lens-aware route selection
-- `src/components/dashboard/MomentsGrid.tsx`, `BetweenSessionGrid.tsx` — sort by lens score
-- `src/pages/Companions.tsx`, `src/pages/SkillLibrary.tsx`, `src/pages/TherapeuticTools.tsx` — add `LensToggle` + sort
-- `src/pages/Journal.tsx` + `src/lib/checkin/adaptivePrompts.ts` — intersect prompts with lens before existing filters
-- `supabase/functions/spiral-support/index.ts` and Thera AI chat function — append lens block to system prompt
-- `supabase/functions/send-checkin-reminder/index.ts`, `send-wellness-nudge/index.ts` — templated copy with top lens item
-- `src/components/profile/UpdateExperiencesPrompt.tsx` — one-line copy tweak
-
-No DB migration. No new env vars.
+- Editing the heart icon next to "GETTING TO KNOW YOU" (different from the sparkle the user circled).
+- Translating new labels into all 15 i18n locales (English first; i18n can follow).

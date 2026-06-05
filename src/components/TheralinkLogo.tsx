@@ -2,13 +2,14 @@ import { forwardRef } from "react";
 import theralinkLogo from "@/assets/theralink-logo.webp";
 
 interface TheralinkLogoProps {
-  size?: "sm" | "md" | "lg" | "xl" | "2xl";
+  size?: "xs" | "sm" | "md" | "lg" | "xl" | "2xl";
   className?: string;
 }
 
 // Intrinsic logo aspect: ~1:1 (square). Providing explicit width/height
 // reserves layout space and eliminates CLS.
 const sizeDimensions: Record<string, { h: number; w: number; cls: string }> = {
+  xs: { h: 16, w: 16, cls: "h-4 w-auto" },
   sm: { h: 32, w: 32, cls: "h-8 w-auto" },
   md: { h: 40, w: 40, cls: "h-10 w-auto" },
   lg: { h: 48, w: 48, cls: "h-12 w-auto" },

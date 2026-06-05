@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import confetti from 'canvas-confetti';
-import { ArrowRight, ArrowLeft, Lock, Heart, Sparkles, Check, Shield } from 'lucide-react';
+import { ArrowRight, ArrowLeft, Lock, Heart, Check, Shield, Plus, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -25,6 +25,14 @@ const GOAL_OPTIONS = [
   { id: 'track_feelings', label: "Track how I'm feeling" },
   { id: 'feel_less_alone', label: 'Feel less alone' },
   { id: 'prepare_for_sessions', label: 'Prepare for sessions' },
+  { id: 'reflect_on_whats_happening', label: "Reflect on what I'm going through" },
+  { id: 'learn_coping_skills', label: 'Learn coping skills' },
+  { id: 'calm_my_body', label: 'Calm my body when things spike' },
+  { id: 'make_sense_of_thoughts', label: 'Make sense of my thoughts' },
+  { id: 'steadier_routine', label: 'Build a steadier routine' },
+  { id: 'process_something_hard', label: 'Process something hard' },
+  { id: 'find_a_therapist', label: 'Find a therapist' },
+  { id: 'just_exploring', label: 'Just exploring for now' },
 ];
 
 export default function Onboarding() {
@@ -39,6 +47,8 @@ export default function Onboarding() {
   const [hasTherapist, setHasTherapist] = useState<'yes' | 'no' | null>(null);
   const [inviteCode, setInviteCode] = useState('');
   const [goals, setGoals] = useState<string[]>([]);
+  const [customGoals, setCustomGoals] = useState<string[]>([]);
+  const [customGoalDraft, setCustomGoalDraft] = useState('');
   const [lifeExperiences, setLifeExperiences] = useState<UserLifeExperience[]>([]);
   const [eligibility, setEligibility] = useState(false);
   const [demoAge, setDemoAge] = useState('');
@@ -63,6 +73,17 @@ export default function Onboarding() {
     setGoals((prev) => prev.includes(id) ? prev.filter((g) => g !== id) : [...prev, id]);
   };
 
+  const addCustomGoal = () => {
+    const v = customGoalDraft.trim().slice(0, 80);
+    if (!v) return;
+    if (customGoals.includes(v)) { setCustomGoalDraft(''); return; }
+    setCustomGoals((prev) => [...prev, v]);
+    setCustomGoalDraft('');
+  };
+  const removeCustomGoal = (v: string) => {
+    setCustomGoals((prev) => prev.filter((x) => x !== v));
+  };
+
   // Derive step flow — step 3 (invite code) is skipped if hasTherapist === 'no'
   const goNext = () => {
     if (step === 2 && hasTherapist === 'no') setStep(4);
@@ -77,7 +98,7 @@ export default function Onboarding() {
     (step === 1 && firstName.trim().length > 0) ||
     (step === 2 && hasTherapist !== null) ||
     (step === 3) || // invite code optional
-    (step === 4 && goals.length > 0) ||
+    (step === 4 && (goals.length > 0 || customGoals.length > 0)) ||
     (step === 5) || // life experiences optional
     (step === 6) || // demographics optional
     (step === 7 && eligibility);
@@ -95,6 +116,7 @@ export default function Onboarding() {
         intent_role: 'client',
         nickname: firstName.trim(),
         onboarding_goals: goals,
+        custom_onboarding_goals: customGoals,
         eligibility_confirmed: true,
         onboarding_completed: true,
       };
@@ -151,7 +173,7 @@ export default function Onboarding() {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-background p-6 text-center">
         <div className="w-20 h-20 rounded-full bg-primary/15 flex items-center justify-center mb-6">
-          <Sparkles className="h-9 w-9 text-primary" />
+          <TheralinkLogo size="lg" />
         </div>
         <h1 className="font-display font-light text-3xl text-foreground tracking-tight">
           Welcome, <em className="text-gold not-italic italic">{firstName.split(' ')[0]}</em>
@@ -255,7 +277,7 @@ export default function Onboarding() {
                 <h2 className="font-display font-light text-2xl text-foreground leading-tight">
                   What brings you to <em className="text-gold not-italic italic">Theralink?</em>
                 </h2>
-                <p className="text-xs text-muted-foreground">Pick one or more.</p>
+                <p className="text-xs text-muted-foreground">Pick one or more. Add your own if none fit.</p>
                 <div className="flex flex-wrap gap-2">
                   {GOAL_OPTIONS.map((g) => {
                     const active = goals.includes(g.id);
@@ -274,6 +296,39 @@ export default function Onboarding() {
                       </button>
                     );
                   })}
+                  {customGoals.map((v) => (
+                    <span
+                      key={v}
+                      className="inline-flex items-center gap-1.5 h-10 pl-4 pr-2 rounded-full border-[1.5px] border-primary bg-primary/10 text-sm font-medium font-sans text-foreground"
+                    >
+                      <Check className="h-3.5 w-3.5 text-primary" />
+                      {v}
+                      <button
+                        type="button"
+                        onClick={() => removeCustomGoal(v)}
+                        aria-label={`Remove ${v}`}
+                        className="ml-1 w-6 h-6 rounded-full hover:bg-background/60 flex items-center justify-center text-muted-foreground"
+                      >
+                        <X className="h-3.5 w-3.5" />
+                      </button>
+                    </span>
+                  ))}
+                </div>
+                <div className="pt-2">
+                  <Label className="text-xs text-muted-foreground">Something else</Label>
+                  <div className="flex gap-2 mt-1.5">
+                    <Input
+                      value={customGoalDraft}
+                      onChange={(e) => setCustomGoalDraft(e.target.value.slice(0, 80))}
+                      onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addCustomGoal(); } }}
+                      placeholder="Type your own…"
+                      maxLength={80}
+                      className="flex-1"
+                    />
+                    <Button type="button" variant="outline" onClick={addCustomGoal} disabled={!customGoalDraft.trim()}>
+                      <Plus className="h-4 w-4 mr-1" /> Add
+                    </Button>
+                  </div>
                 </div>
               </motion.div>
             )}

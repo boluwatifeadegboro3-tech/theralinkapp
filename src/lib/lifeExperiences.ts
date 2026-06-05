@@ -142,6 +142,10 @@ export const LIFE_EXPERIENCE_GROUPS: LifeExperienceGroupDef[] = [
       { id: 'new_baby', label: 'A new baby and the weight of it' },
       { id: 'losing_touch_with_teenager', label: "A teenager I'm losing touch with" },
       { id: 'parenting_through_healing', label: 'Parenting through my own healing' },
+      { id: 'co_parenting_hard', label: 'Co-parenting is harder than I expected' },
+      { id: 'worried_about_my_child', label: "I'm worried about my child" },
+      { id: 'feel_like_failing_parent', label: 'I feel like I am failing as a parent' },
+      { id: 'no_time_for_myself', label: "I have no time left for myself" },
     ],
   },
   {
@@ -156,6 +160,9 @@ export const LIFE_EXPERIENCE_GROUPS: LifeExperienceGroupDef[] = [
       { id: 'uncertain_about_future', label: 'I feel uncertain about the future' },
       { id: 'life_not_where_thought', label: "My life isn't where I thought it would be" },
       { id: 'everything_changing_at_once', label: 'Everything is changing at once' },
+      { id: 'starting_a_new_job', label: 'Starting a new job or role' },
+      { id: 'getting_married_or_engaged', label: 'Getting married or engaged' },
+      { id: 'becoming_a_parent', label: 'Becoming a parent' },
     ],
   },
   {
@@ -169,6 +176,9 @@ export const LIFE_EXPERIENCE_GROUPS: LifeExperienceGroupDef[] = [
       { id: 'ashamed_of_something', label: "I'm ashamed of something" },
       { id: 'dont_know_who_to_talk_to', label: "I don't know who to talk to" },
       { id: 'alone_in_this', label: 'I feel alone in this' },
+      { id: 'pretending_im_fine', label: "I'm pretending I'm fine" },
+      { id: 'scared_to_be_judged', label: "I'm scared of being judged" },
+      { id: 'thoughts_that_scare_me', label: "I have thoughts that scare me" },
     ],
   },
 ];
