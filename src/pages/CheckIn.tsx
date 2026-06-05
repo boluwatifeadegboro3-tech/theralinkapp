@@ -608,7 +608,108 @@ export default function CheckIn() {
               </Button>
             </motion.div>
           )}
+
+          {step === 'tailored' && (
+            <motion.div
+              key="tailored"
+              initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}
+              className="space-y-6"
+            >
+              {planLoading && (
+                <div className="flex flex-col items-center justify-center py-16 text-center space-y-3">
+                  <Loader2 className="h-6 w-6 text-primary animate-spin" />
+                  <p className="text-sm text-muted-foreground">Putting something together for you…</p>
+                </div>
+              )}
+
+              {!planLoading && planError && (
+                <div className="space-y-4">
+                  <h2 className="text-xl font-medium text-foreground">A few things that might help</h2>
+                  <PostCheckinSuggestion
+                    mood={moodSet ? gradientToMood(moodGradient) : 5}
+                    stress={intensity}
+                    feelingTags={needType ? [needType] : []}
+                    onDismiss={() => navigate('/dashboard')}
+                  />
+                </div>
+              )}
+
+              {!planLoading && !planError && plan && (
+                <div className="space-y-5">
+                  <div className="flex items-center gap-2">
+                    <TheralinkLogo size="xs" />
+                    <span className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
+                      For you, right now
+                    </span>
+                  </div>
+
+                  <div className="space-y-2">
+                    <p className="text-lg font-medium text-foreground leading-snug">{plan.acknowledgement}</p>
+                    <p className="text-sm text-muted-foreground leading-relaxed">{plan.insight}</p>
+                  </div>
+
+                  <button
+                    onClick={() => navigate(plan.reset.route)}
+                    className="w-full text-left p-4 rounded-2xl border-[1.5px] border-primary/40 bg-primary/5 hover:border-primary hover:bg-primary/10 transition-colors"
+                  >
+                    <div className="flex items-start gap-3">
+                      <div className="w-9 h-9 rounded-xl bg-background/70 border border-primary/20 flex items-center justify-center shrink-0">
+                        <Wind className="h-4 w-4 text-primary" />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="text-xs text-primary font-medium uppercase tracking-wide mb-0.5">
+                          Try this 2-minute reset
+                        </div>
+                        <div className="font-medium text-foreground">{plan.reset.title}</div>
+                        <div className="text-xs text-muted-foreground mt-1">{plan.reset.why}</div>
+                      </div>
+                      <ArrowRight className="h-4 w-4 text-muted-foreground mt-2 shrink-0" />
+                    </div>
+                  </button>
+
+                  <button
+                    onClick={() => navigate(plan.companion.route)}
+                    className="w-full text-left p-4 rounded-2xl border border-card-border bg-card hover:border-primary/40 transition-colors"
+                  >
+                    <div className="flex items-start gap-3">
+                      <div className="w-9 h-9 rounded-xl bg-muted flex items-center justify-center shrink-0">
+                        <BookOpen className="h-4 w-4 text-foreground/70" />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="text-xs text-muted-foreground font-medium uppercase tracking-wide mb-0.5">
+                          A guided read
+                        </div>
+                        <div className="font-medium text-foreground">{plan.companion.title}</div>
+                        <div className="text-xs text-muted-foreground mt-1">{plan.companion.why}</div>
+                      </div>
+                      <ArrowRight className="h-4 w-4 text-muted-foreground mt-2 shrink-0" />
+                    </div>
+                  </button>
+
+                  <Link
+                    to={`/journal?prompt=${encodeURIComponent(plan.journalPrompt)}`}
+                    className="flex items-center gap-2 text-sm text-primary hover:underline underline-offset-4"
+                  >
+                    <Pencil className="h-3.5 w-3.5" />
+                    Write about this: <span className="text-muted-foreground italic">"{plan.journalPrompt}"</span>
+                  </Link>
+
+                  <p className="text-xs text-muted-foreground text-center pt-2">{plan.gentleNextStep}</p>
+
+                  <div className="flex gap-2 pt-2">
+                    <Button variant="outline" onClick={() => navigate('/dashboard')} className="flex-1">
+                      Back to dashboard
+                    </Button>
+                    <Button onClick={() => setStep('done')} className="flex-1">
+                      I'm done <Check className="h-4 w-4 ml-1" />
+                    </Button>
+                  </div>
+                </div>
+              )}
+            </motion.div>
+          )}
         </AnimatePresence>
+
 
 
 
