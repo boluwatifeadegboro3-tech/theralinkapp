@@ -419,7 +419,7 @@ export function FocusAreas({ userContext }: FocusAreasProps) {
         {topSkill && (
           <div className="p-2.5 bg-success/5 rounded-lg border border-success/20">
             <p className="text-xs text-foreground flex items-center gap-1.5">
-              <Sparkles className="h-3.5 w-3.5 text-success" />
+              <TheralinkLogo size="xs" className="!h-3.5" />
               <span><strong>{topSkill.skillName}</strong> is working well for you ({topSkill.practiceCount} practices)</span>
             </p>
           </div>
