@@ -21,6 +21,7 @@ import { template as therapistListingRejected } from './therapist-listing-reject
 import { template as therapistNewSessionRequest } from './therapist-new-session-request.tsx'
 import { template as clientSessionRequestAccepted } from './client-session-request-accepted.tsx'
 import { template as clientSessionRequestDeclined } from './client-session-request-declined.tsx'
+import { template as externalClientInvite } from './external-client-invite.tsx'
 
 export const TEMPLATES: Record<string, TemplateEntry> = {
   'unread-message-notification': unreadMessageNotification,
