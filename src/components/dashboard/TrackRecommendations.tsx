@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Sparkles, ArrowRight, ChevronDown, ChevronUp, Info } from 'lucide-react';
+import { ArrowRight, ChevronDown, ChevronUp, Info } from 'lucide-react';
+import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Button } from '@/components/ui/button';
 
 export interface TrackRecommendation {
