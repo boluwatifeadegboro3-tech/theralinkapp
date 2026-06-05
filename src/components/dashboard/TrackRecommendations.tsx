@@ -23,7 +23,7 @@ export function TrackRecommendations({ recommendations }: TrackRecommendationsPr
   return (
     <div className="space-y-3">
       <div className="flex items-center gap-2">
-        <Sparkles className="h-4 w-4 text-primary" />
+        <TheralinkLogo size="xs" />
         <span className="text-sm font-medium text-foreground">Recommended for you</span>
       </div>
       <div className="space-y-2">
