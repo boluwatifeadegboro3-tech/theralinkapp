@@ -256,7 +256,7 @@ export default function CheckIn() {
               className="mt-4 flex items-center justify-between"
             >
               <span className="text-xs text-muted-foreground">{freeText.length}/{MAX_FREE}</span>
-              <Button onClick={completeAndSave} disabled={submitting}>
+              <Button onClick={() => completeAndSave()} disabled={submitting}>
                 {submitting ? 'Saving…' : 'I\'m done'} <Check className="h-4 w-4 ml-1" />
               </Button>
             </motion.div>
@@ -482,8 +482,8 @@ export default function CheckIn() {
                 className="resize-none text-base leading-relaxed"
                 autoFocus
               />
-              <Button onClick={completeAndSave} disabled={submitting} className="w-full">
-                {submitting ? 'Saving…' : 'Complete'} <Check className="h-4 w-4 ml-1" />
+              <Button onClick={() => setStep('intensity')} disabled={submitting} className="w-full">
+                Continue <ArrowRight className="h-4 w-4 ml-1" />
               </Button>
             </motion.div>
           )}
