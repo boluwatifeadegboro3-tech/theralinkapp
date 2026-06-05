@@ -38,7 +38,7 @@ export const DailyCheckInCard = memo(function DailyCheckInCard({ todayCheckedIn,
             className="w-full"
             disabled={hasRiskFlag}
           >
-            {t('checkIn.button')}
+            {todayCheckedIn ? t('checkIn.buttonAgain') : t('checkIn.button')}
           </Button>
         </Link>
       </CardContent>
