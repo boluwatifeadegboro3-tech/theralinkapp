@@ -178,7 +178,7 @@ export function FocusSuggestionsCard() {
           <Button size="sm" variant="ghost" onClick={handleNone}>
             None of these
           </Button>
-          <Button size="sm" variant="ghost" onClick={() => navigate('/focus-areas')}>
+          <Button size="sm" variant="ghost" onClick={() => navigate('/profile/focus-areas')}>
             Pick my own
           </Button>
         </div>
