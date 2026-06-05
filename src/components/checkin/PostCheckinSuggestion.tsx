@@ -168,7 +168,7 @@ export function PostCheckinSuggestion({ mood, stress, feelingTags, onDismiss }: 
   return (
     <div className="space-y-4">
       <div className="flex items-center gap-2 text-primary">
-        <Sparkles className="h-5 w-5" />
+        <TheralinkLogo size="xs" />
         <span className="font-medium">{t('suggestions.title')}</span>
       </div>
 
