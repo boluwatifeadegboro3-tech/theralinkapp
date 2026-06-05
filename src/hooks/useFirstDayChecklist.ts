@@ -56,7 +56,7 @@ export function useFirstDayChecklist() {
       check_in: (checkInCount ?? 0) > 0,
       companion: hasCompanion,
       skill: hasSkill,
-      journal: (reflectionCount ?? 0) > 0,
+      journal: hasJournal,
       circle: circleVisited,
     });
     setLoading(false);
