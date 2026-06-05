@@ -277,7 +277,7 @@ export default function Onboarding() {
                 <h2 className="font-display font-light text-2xl text-foreground leading-tight">
                   What brings you to <em className="text-gold not-italic italic">Theralink?</em>
                 </h2>
-                <p className="text-xs text-muted-foreground">Pick one or more.</p>
+                <p className="text-xs text-muted-foreground">Pick one or more. Add your own if none fit.</p>
                 <div className="flex flex-wrap gap-2">
                   {GOAL_OPTIONS.map((g) => {
                     const active = goals.includes(g.id);
@@ -296,6 +296,39 @@ export default function Onboarding() {
                       </button>
                     );
                   })}
+                  {customGoals.map((v) => (
+                    <span
+                      key={v}
+                      className="inline-flex items-center gap-1.5 h-10 pl-4 pr-2 rounded-full border-[1.5px] border-primary bg-primary/10 text-sm font-medium font-sans text-foreground"
+                    >
+                      <Check className="h-3.5 w-3.5 text-primary" />
+                      {v}
+                      <button
+                        type="button"
+                        onClick={() => removeCustomGoal(v)}
+                        aria-label={`Remove ${v}`}
+                        className="ml-1 w-6 h-6 rounded-full hover:bg-background/60 flex items-center justify-center text-muted-foreground"
+                      >
+                        <X className="h-3.5 w-3.5" />
+                      </button>
+                    </span>
+                  ))}
+                </div>
+                <div className="pt-2">
+                  <Label className="text-xs text-muted-foreground">Something else</Label>
+                  <div className="flex gap-2 mt-1.5">
+                    <Input
+                      value={customGoalDraft}
+                      onChange={(e) => setCustomGoalDraft(e.target.value.slice(0, 80))}
+                      onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addCustomGoal(); } }}
+                      placeholder="Type your own…"
+                      maxLength={80}
+                      className="flex-1"
+                    />
+                    <Button type="button" variant="outline" onClick={addCustomGoal} disabled={!customGoalDraft.trim()}>
+                      <Plus className="h-4 w-4 mr-1" /> Add
+                    </Button>
+                  </div>
                 </div>
               </motion.div>
             )}
