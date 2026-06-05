@@ -135,6 +135,7 @@ export default function Journal() {
       </header>
 
       <main className="max-w-4xl mx-auto px-4 py-6 pb-24 md:pb-8">
+        <PagePurpose>Get your thoughts out of your head. A private space to process and reflect on your experiences.</PagePurpose>
         <div className="mb-6">
           <div className="flex items-start justify-between gap-3">
             <div>
