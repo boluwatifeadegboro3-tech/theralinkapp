@@ -13,6 +13,17 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAchievements } from '@/hooks/useAchievements';
 import { AchievementUnlockModal } from '@/components/achievements';
 import { useTranslation } from 'react-i18next';
+import { LensToggle, useLensToggle } from '@/components/common/LensToggle';
+
+// Skill category → focus-area groups it best supports
+const SKILL_CATEGORY_TO_GROUPS: Record<string, string[]> = {
+  breathing: ['daily_life_and_self', 'trauma_and_past'],
+  grounding: ['trauma_and_past', 'daily_life_and_self', 'big_life_moments'],
+  cognitive: ['identity_and_meaning', 'daily_life_and_self', 'work_and_money'],
+  behavioral: ['work_and_money', 'daily_life_and_self'],
+  emotional: ['loss_and_change', 'relationships', 'hidden_struggles', 'identity_and_meaning'],
+  social: ['relationships', 'hidden_struggles', 'parenthood'],
+};
 
 const CATEGORIES = ['all', 'breathing', 'grounding', 'cognitive', 'behavioral', 'emotional', 'social'] as const;
 
@@ -35,6 +46,8 @@ export default function SkillLibrary() {
   const [category, setCategory] = useState<string>('all');
   const [selectedSkill, setSelectedSkill] = useState<Skill | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const { isFocused, lens } = useLensToggle();
 
   useEffect(() => {
     if (!loading && !user) {
@@ -59,6 +72,20 @@ export default function SkillLibrary() {
     const matchesCategory = category === 'all' || skill.category === category;
     return matchesSearch && matchesCategory;
   });
+
+  // When focused, pin skills whose category supports any active lens group.
+  const orderedSkills = (() => {
+    if (!isFocused || lens.activeGroups.length === 0) return filteredSkills;
+    const groupSet = new Set<string>(lens.activeGroups);
+    return [...filteredSkills]
+      .map((s, idx) => {
+        const supports = SKILL_CATEGORY_TO_GROUPS[s.category] ?? [];
+        const score = supports.some((g) => groupSet.has(g)) ? 1 : 0;
+        return { s, idx, score };
+      })
+      .sort((a, b) => (b.score - a.score) || (a.idx - b.idx))
+      .map((x) => x.s);
+  })();
 
   const handlePractice = (skill: Skill) => {
     setSelectedSkill(skill);
