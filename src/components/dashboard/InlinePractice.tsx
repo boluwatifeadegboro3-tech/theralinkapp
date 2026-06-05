@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
-import { Play, CheckCircle2, ArrowRight, Pause, RotateCcw, Brain, Sparkles, ChevronDown, ChevronUp, Trophy } from 'lucide-react';
+import { Play, CheckCircle2, ArrowRight, Pause, RotateCcw, Brain, ChevronDown, ChevronUp, Trophy } from 'lucide-react';
+import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { motion, AnimatePresence } from 'framer-motion';
