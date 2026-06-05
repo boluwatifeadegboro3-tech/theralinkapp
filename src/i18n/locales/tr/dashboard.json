@@ -38,6 +38,7 @@
     "title": "Günlük Kontrol",
     "description": "Bugün nasıl hissediyorsun?",
     "button": "Şimdi Kontrol Et",
+    "buttonAgain": "Şimdi Kontrol Et",
     "complete": "Kontrolü Tamamla",
     "saving": "Kaydediliyor...",
     "moodQuestion": "Ruh haliniz nasıl?",

@@ -76,6 +76,7 @@ export default function CheckIn() {
   const [plan, setPlan] = useState<PathPlan | null>(null);
   const [planLoading, setPlanLoading] = useState(false);
   const [planError, setPlanError] = useState(false);
+  const [planSlow, setPlanSlow] = useState(false);
 
   const [ctxLoaded, setCtxLoaded] = useState(false);
   const [ctx, setCtx] = useState<AdaptivePromptContext>({
@@ -177,9 +178,17 @@ export default function CheckIn() {
   useEffect(() => {
     if (step !== 'tailored' || plan || planLoading) return;
     let cancelled = false;
+    const slowTimer = setTimeout(() => { if (!cancelled) setPlanSlow(true); }, 5000);
+    const timeoutTimer = setTimeout(() => {
+      if (!cancelled) {
+        setPlanError(true);
+        setPlanLoading(false);
+      }
+    }, 10000);
     (async () => {
       setPlanLoading(true);
       setPlanError(false);
+      setPlanSlow(false);
       try {
         const sourceText = (promptResponse || freeText || helpedResponse || '').trim();
         const firstWord = sourceText.split(/\s+/)[0]?.toLowerCase().replace(/[^a-z_]/g, '') || 'general';
@@ -204,9 +213,15 @@ export default function CheckIn() {
         if (!cancelled) setPlanError(true);
       } finally {
         if (!cancelled) setPlanLoading(false);
+        clearTimeout(slowTimer);
+        clearTimeout(timeoutTimer);
       }
     })();
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+      clearTimeout(slowTimer);
+      clearTimeout(timeoutTimer);
+    };
   }, [step, plan, planLoading, promptResponse, freeText, helpedResponse, needType, intensity]);
 
   const heavinessPrompt = useMemo(() => resolveHeavinessPrompt(ctx), [ctx]);
@@ -619,6 +634,16 @@ export default function CheckIn() {
                 <div className="flex flex-col items-center justify-center py-16 text-center space-y-3">
                   <Loader2 className="h-6 w-6 text-primary animate-spin" />
                   <p className="text-sm text-muted-foreground">Putting something together for you…</p>
+                  {planSlow && (
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => { setPlanLoading(false); setPlanError(true); }}
+                      className="mt-2 text-xs text-muted-foreground"
+                    >
+                      Taking too long? Skip to suggestions
+                    </Button>
+                  )}
                 </div>
               )}
 

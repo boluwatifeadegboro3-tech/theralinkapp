@@ -17,6 +17,7 @@
     "title": "Täglicher Check-in",
     "description": "Wie fühlen Sie sich heute?",
     "button": "Jetzt einchecken",
+    "buttonAgain": "Jetzt einchecken",
     "complete": "Check-in abschließen",
     "saving": "Wird gespeichert...",
     "moodQuestion": "Wie ist Ihre Stimmung?",

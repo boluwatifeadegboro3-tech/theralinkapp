@@ -38,6 +38,7 @@
     "title": "Bilan Quotidien",
     "description": "Comment vous sentez-vous aujourd'hui?",
     "button": "Faire Mon Bilan",
+    "buttonAgain": "Faire Mon Bilan",
     "complete": "Complete Check-in",
     "saving": "Saving...",
     "moodQuestion": "How is your mood?",

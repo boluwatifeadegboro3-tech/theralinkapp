@@ -27,7 +27,7 @@
     "hello": "Hello"
   },
   "status": {
-    "checkedIn": "You've checked in today. Here's your progress.",
+    "checkedIn": "You can check in again any time today — moods change.",
     "notCheckedIn": "Start your day with a quick check-in."
   },
   "riskWarning": {
@@ -38,6 +38,7 @@
     "title": "Daily Check-In",
     "description": "How are you feeling today?",
     "button": "Check In Now",
+    "buttonAgain": "Add another reflection",
     "complete": "Complete Check-in",
     "saving": "Saving...",
     "moodQuestion": "How is your mood?",

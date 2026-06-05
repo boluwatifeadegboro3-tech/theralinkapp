@@ -17,6 +17,7 @@
     "title": "Registro Diario",
     "description": "¿Cómo te sientes hoy?",
     "button": "Registrarme Ahora",
+    "buttonAgain": "Registrarme Ahora",
     "complete": "Complete Check-in",
     "saving": "Saving...",
     "moodQuestion": "How is your mood?",

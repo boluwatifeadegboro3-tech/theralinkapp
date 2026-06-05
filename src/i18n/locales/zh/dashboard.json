@@ -13,6 +13,7 @@
     "title": "每日签到",
     "description": "今天感觉怎么样？",
     "button": "立即签到",
+    "buttonAgain": "立即签到",
     "complete": "Complete Check-in",
     "saving": "Saving...",
     "moodQuestion": "How is your mood?",

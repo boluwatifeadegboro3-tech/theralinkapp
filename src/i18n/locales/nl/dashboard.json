@@ -38,6 +38,7 @@
     "title": "Dagelijkse Check-in",
     "description": "Hoe voelt u zich vandaag?",
     "button": "Check nu in",
+    "buttonAgain": "Check nu in",
     "complete": "Voltooi check-in",
     "saving": "Opslaan...",
     "moodQuestion": "Hoe is uw stemming?",

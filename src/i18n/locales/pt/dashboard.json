@@ -17,6 +17,7 @@
     "title": "Check-in Diário",
     "description": "Como você está se sentindo hoje?",
     "button": "Fazer Check-in",
+    "buttonAgain": "Fazer Check-in",
     "complete": "Completar Check-in",
     "saving": "Salvando...",
     "moodQuestion": "Como está seu humor?",
