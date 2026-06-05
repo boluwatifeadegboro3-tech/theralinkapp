@@ -73,6 +73,17 @@ export default function Onboarding() {
     setGoals((prev) => prev.includes(id) ? prev.filter((g) => g !== id) : [...prev, id]);
   };
 
+  const addCustomGoal = () => {
+    const v = customGoalDraft.trim().slice(0, 80);
+    if (!v) return;
+    if (customGoals.includes(v)) { setCustomGoalDraft(''); return; }
+    setCustomGoals((prev) => [...prev, v]);
+    setCustomGoalDraft('');
+  };
+  const removeCustomGoal = (v: string) => {
+    setCustomGoals((prev) => prev.filter((x) => x !== v));
+  };
+
   // Derive step flow — step 3 (invite code) is skipped if hasTherapist === 'no'
   const goNext = () => {
     if (step === 2 && hasTherapist === 'no') setStep(4);
@@ -87,7 +98,7 @@ export default function Onboarding() {
     (step === 1 && firstName.trim().length > 0) ||
     (step === 2 && hasTherapist !== null) ||
     (step === 3) || // invite code optional
-    (step === 4 && goals.length > 0) ||
+    (step === 4 && (goals.length > 0 || customGoals.length > 0)) ||
     (step === 5) || // life experiences optional
     (step === 6) || // demographics optional
     (step === 7 && eligibility);
@@ -105,6 +116,7 @@ export default function Onboarding() {
         intent_role: 'client',
         nickname: firstName.trim(),
         onboarding_goals: goals,
+        custom_onboarding_goals: customGoals,
         eligibility_confirmed: true,
         onboarding_completed: true,
       };
