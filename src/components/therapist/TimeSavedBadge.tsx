@@ -1,5 +1,5 @@
 import { Clock } from 'lucide-react';
-import { useAuth } from '@/contexts/AuthContext';
+import { useAuth } from '@/lib/auth';
 import { useTimeSaved } from '@/hooks/useTimeSaved';
 import {
   Tooltip,

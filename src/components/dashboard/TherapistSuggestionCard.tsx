@@ -1,4 +1,4 @@
-import { useAuth } from '@/contexts/AuthContext';
+import { useAuth } from '@/lib/auth';
 import { useTherapistSuggestions } from '@/hooks/useTherapistSuggestions';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useAuth } from '@/contexts/AuthContext';
+import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 
 const DISMISS_KEY = 'theralink_day14_recheck_dismissed';
