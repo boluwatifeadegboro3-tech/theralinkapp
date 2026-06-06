@@ -33,6 +33,7 @@ export function TherapistHeader(_props: TherapistHeaderProps) {
         </Link>
 
         <div className="flex items-center gap-2 shrink-0">
+          <TimeSavedBadge />
           {alertsCount > 0 && (
             <Link
               to="/therapist?view=clients"
