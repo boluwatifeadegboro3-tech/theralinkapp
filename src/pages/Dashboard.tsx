@@ -148,10 +148,14 @@ export default function Dashboard() {
           )}
           <UpdateExperiencesPrompt />
           <WelcomeCard />
+          <SessionContinuityCard />
           <WeeklyRecapCard />
           <TherapistSuggestionCard />
           <GettingStartedChecklist />
           <ContinueWhereYouLeftOffCard />
+          <div className="pt-1">
+            <EveningRitualStreakChip />
+          </div>
         </div>
         <Day14RecheckModal />
 
