@@ -88,6 +88,7 @@ export function ClientDetailSheet({ client, open, onOpenChange, onChat }: Client
   const [assessmentScores, setAssessmentScores] = useState<AssessmentScore[]>([]);
   const [loading, setLoading] = useState(true);
   const [proposeOpen, setProposeOpen] = useState(false);
+  const [suggestOpen, setSuggestOpen] = useState(false);
   const [markingFlagId, setMarkingFlagId] = useState<string | null>(null);
 
   const clientName = client.profile.nickname || 'Client';
