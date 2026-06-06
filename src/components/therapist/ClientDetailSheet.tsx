@@ -15,6 +15,7 @@ import { TrendingUp, TrendingDown, Minus, AlertTriangle, Activity, ClipboardList
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { ProposeSessionDialog } from './ProposeSessionDialog';
+import { SuggestResourceDialog } from './SuggestResourceDialog';
 import { PerClientMessagingToggle } from './PerClientMessagingToggle';
 import { ClientPatternDetection } from './ClientPatternDetection';
 import { useToast } from '@/hooks/use-toast';
