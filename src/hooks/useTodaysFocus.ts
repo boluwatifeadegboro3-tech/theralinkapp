@@ -91,8 +91,8 @@ export function useTodaysFocus(): { focus: TodaysFocus | null; loading: boolean 
       if (LOW_TAGS.includes(top)) {
         return {
           eyebrow: "Today's Focus",
-          message: 'Heaviness has shown up a few times this week.',
-          cta: 'A short Companion read might help',
+          message: 'Heaviness has shown up a few times — a short read might help.',
+          cta: 'Open a gentle read',
           to: journey.companion.route,
         };
       }
@@ -115,14 +115,56 @@ export function useTodaysFocus(): { focus: TodaysFocus | null; loading: boolean 
       };
     }
 
-    // Steady state — quiet, suggest the personalised companion.
-    return {
-      eyebrow: "Today's Focus",
-      message: `Built around ${journey.builtAround}.`,
-      cta: journey.companion.label,
-      to: journey.companion.route,
-    };
-  }, [dash, ids, continuity, unfinished]);
+    // Steady state — rotate across modalities so this never feels like a Companion ad.
+    const todayKey = new Date().toISOString().slice(0, 10);
+    const seedSrc = `${user?.id ?? 'anon'}-${todayKey}`;
+    let seed = 0;
+    for (let i = 0; i < seedSrc.length; i++) seed = (seed * 31 + seedSrc.charCodeAt(i)) >>> 0;
+    const hour = new Date().getHours();
+    const todayCheckIn = checkIns.some((c: any) => {
+      const d = new Date(c.created_at);
+      const n = new Date();
+      return d.getFullYear() === n.getFullYear() && d.getMonth() === n.getMonth() && d.getDate() === n.getDate();
+    });
+
+    const pool: TodaysFocus[] = [
+      {
+        eyebrow: "Today's Focus",
+        message: 'A 2-minute reset can shift how the day feels.',
+        cta: 'Try a grounding skill',
+        to: journey.skill.route,
+      },
+      {
+        eyebrow: "Today's Focus",
+        message: 'One line about how today landed is enough.',
+        cta: 'Open your journal',
+        to: '/journal',
+      },
+      {
+        eyebrow: "Today's Focus",
+        message: `Built around ${journey.builtAround}.`,
+        cta: journey.companion.label,
+        to: journey.companion.route,
+      },
+    ];
+    if (!todayCheckIn) {
+      pool.push({
+        eyebrow: "Today's Focus",
+        message: "A quick check-in keeps the thread going.",
+        cta: 'Start a check-in',
+        to: '/check-in',
+      });
+    }
+    if (hour >= 17) {
+      pool.push({
+        eyebrow: "Today's Focus",
+        message: 'Evenings settle better with a short ritual.',
+        cta: "Try tonight's ritual",
+        to: '/ritual/evening',
+      });
+    }
+    return pool[seed % pool.length];
+  }, [dash, ids, continuity, unfinished, user?.id]);
 
   return { focus, loading };
 }
