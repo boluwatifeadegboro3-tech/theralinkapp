@@ -33,6 +33,8 @@ import { ContinueWhereYouLeftOffCard } from '@/components/dashboard/ContinueWher
 import { WeeklyRecapCard } from '@/components/dashboard/WeeklyRecapCard';
 import { TherapistSuggestionCard } from '@/components/dashboard/TherapistSuggestionCard';
 import { Day14RecheckModal } from '@/components/dashboard/Day14RecheckModal';
+import { SessionContinuityCard } from '@/components/dashboard/SessionContinuityCard';
+import { EveningRitualStreakChip } from '@/components/dashboard/EveningRitualStreakChip';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { EmergencyRegulationButton } from '@/components/emergency';
 import { SpiralSessionModal } from '@/components/emergency/spiral-v2/SpiralSessionModal';
