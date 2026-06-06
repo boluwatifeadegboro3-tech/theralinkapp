@@ -91,8 +91,8 @@ export function useTodaysFocus(): { focus: TodaysFocus | null; loading: boolean 
       if (LOW_TAGS.includes(top)) {
         return {
           eyebrow: "Today's Focus",
-          message: 'Heaviness has shown up a few times this week.',
-          cta: 'A short Companion read might help',
+          message: 'Heaviness has shown up a few times — a short read might help.',
+          cta: 'Open a gentle read',
           to: journey.companion.route,
         };
       }
