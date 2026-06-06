@@ -82,10 +82,10 @@ export function GettingStartedChecklist() {
       className="rounded-2xl border-[1.5px] border-primary/25 bg-card p-5 shadow-sm"
       style={{ background: 'linear-gradient(135deg, #f5ede8 0%, #f0faf4 100%)' }}
     >
-      <div className="flex items-start justify-between gap-3 mb-4">
+      <div className="flex items-start justify-between gap-3 mb-3">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-primary/15 flex items-center justify-center shrink-0">
-            <Sparkles className="h-5 w-5 text-primary" />
+          <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
+            <TheralinkLogo size="sm" className="!h-6" />
           </div>
           <div>
             <p className="eyebrow" style={{ color: '#4a7c6a' }}>Start here</p>
