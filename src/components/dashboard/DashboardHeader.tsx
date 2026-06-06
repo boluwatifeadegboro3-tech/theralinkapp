@@ -43,6 +43,12 @@ export function DashboardHeader({
         </Link>
 
         <div className="flex items-center gap-2" role="group" aria-label={t('aria.userActions')}>
+          <Link
+            to="/get-help"
+            className="hidden sm:inline text-xs text-muted-foreground hover:text-foreground underline-offset-2 hover:underline transition-colors"
+          >
+            Not okay right now?
+          </Link>
           <NotificationBell />
 
           {userRole === 'therapist' && (
