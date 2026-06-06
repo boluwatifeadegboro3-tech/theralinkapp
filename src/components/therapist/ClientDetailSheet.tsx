@@ -256,6 +256,7 @@ export function ClientDetailSheet({ client, open, onOpenChange, onChat }: Client
               >
                 <Sparkles className="h-4 w-4 stroke-[2.25]" />
                 Suggest…
+              </Button>
               <Button
                 variant="outline"
                 className="h-11 px-5 rounded-pill bg-card border-[1.5px] border-card-border text-foreground font-sans font-semibold text-sm gap-2 hover:border-primary/40 hover:bg-card shrink-0"
