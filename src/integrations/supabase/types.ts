@@ -2103,7 +2103,9 @@ export type Database = {
           eligibility_confirmed: boolean | null
           email: string
           energy_level: string | null
+          evening_ritual_time: string | null
           focus_areas_updated_at: string | null
+          focus_recheck_completed_at: string | null
           has_demo_client: boolean
           id: string
           intensity_level: string | null
@@ -2182,7 +2184,9 @@ export type Database = {
           eligibility_confirmed?: boolean | null
           email: string
           energy_level?: string | null
+          evening_ritual_time?: string | null
           focus_areas_updated_at?: string | null
+          focus_recheck_completed_at?: string | null
           has_demo_client?: boolean
           id: string
           intensity_level?: string | null
@@ -2261,7 +2265,9 @@ export type Database = {
           eligibility_confirmed?: boolean | null
           email?: string
           energy_level?: string | null
+          evening_ritual_time?: string | null
           focus_areas_updated_at?: string | null
+          focus_recheck_completed_at?: string | null
           has_demo_client?: boolean
           id?: string
           intensity_level?: string | null
@@ -2769,6 +2775,36 @@ export type Database = {
           },
         ]
       }
+      shared_item_views: {
+        Row: {
+          client_id: string
+          created_at: string
+          id: string
+          item_id: string
+          item_type: string
+          therapist_id: string
+          viewed_at: string
+        }
+        Insert: {
+          client_id: string
+          created_at?: string
+          id?: string
+          item_id: string
+          item_type: string
+          therapist_id: string
+          viewed_at?: string
+        }
+        Update: {
+          client_id?: string
+          created_at?: string
+          id?: string
+          item_id?: string
+          item_type?: string
+          therapist_id?: string
+          viewed_at?: string
+        }
+        Relationships: []
+      }
       skill_confidence_ratings: {
         Row: {
           confidence_level: number
@@ -3225,7 +3261,10 @@ export type Database = {
           due_date: string | null
           id: string
           instructions: string | null
+          personal_note: string | null
           status: string
+          suggestion_target: string | null
+          suggestion_type: string | null
           therapist_id: string
           title: string
         }
@@ -3239,7 +3278,10 @@ export type Database = {
           due_date?: string | null
           id?: string
           instructions?: string | null
+          personal_note?: string | null
           status?: string
+          suggestion_target?: string | null
+          suggestion_type?: string | null
           therapist_id: string
           title: string
         }
@@ -3253,7 +3295,10 @@ export type Database = {
           due_date?: string | null
           id?: string
           instructions?: string | null
+          personal_note?: string | null
           status?: string
+          suggestion_target?: string | null
+          suggestion_type?: string | null
           therapist_id?: string
           title?: string
         }
@@ -3633,6 +3678,42 @@ export type Database = {
         }
         Relationships: []
       }
+      therapist_referrals: {
+        Row: {
+          created_at: string
+          id: string
+          invite_code: string
+          invitee_email: string | null
+          invitee_user_id: string | null
+          redeemed_at: string | null
+          referrer_id: string
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          invite_code: string
+          invitee_email?: string | null
+          invitee_user_id?: string | null
+          redeemed_at?: string | null
+          referrer_id: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          invite_code?: string
+          invitee_email?: string | null
+          invitee_user_id?: string | null
+          redeemed_at?: string | null
+          referrer_id?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       therapist_reviews: {
         Row: {
           created_at: string | null
@@ -3826,6 +3907,33 @@ export type Database = {
           new_emotion_intensity?: number | null
           situation?: string
           user_id?: string
+        }
+        Relationships: []
+      }
+      time_saved_events: {
+        Row: {
+          created_at: string
+          id: string
+          reference_id: string | null
+          seconds_saved: number
+          source: string
+          therapist_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          reference_id?: string | null
+          seconds_saved?: number
+          source: string
+          therapist_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          reference_id?: string | null
+          seconds_saved?: number
+          source?: string
+          therapist_id?: string
         }
         Relationships: []
       }
@@ -4375,6 +4483,42 @@ export type Database = {
           id?: string
           user_id?: string
           week_of?: string
+        }
+        Relationships: []
+      }
+      weekly_recaps: {
+        Row: {
+          client_id: string
+          created_at: string
+          delivered_email_at: string | null
+          dismissed_at: string | null
+          id: string
+          payload: Json
+          therapist_summary: string | null
+          updated_at: string
+          week_start: string
+        }
+        Insert: {
+          client_id: string
+          created_at?: string
+          delivered_email_at?: string | null
+          dismissed_at?: string | null
+          id?: string
+          payload?: Json
+          therapist_summary?: string | null
+          updated_at?: string
+          week_start: string
+        }
+        Update: {
+          client_id?: string
+          created_at?: string
+          delivered_email_at?: string | null
+          dismissed_at?: string | null
+          id?: string
+          payload?: Json
+          therapist_summary?: string | null
+          updated_at?: string
+          week_start?: string
         }
         Relationships: []
       }
