@@ -146,9 +146,12 @@ export default function Dashboard() {
           )}
           <UpdateExperiencesPrompt />
           <WelcomeCard />
+          <WeeklyRecapCard />
+          <TherapistSuggestionCard />
           <GettingStartedChecklist />
           <ContinueWhereYouLeftOffCard />
         </div>
+        <Day14RecheckModal />
 
         {/* 1. Hero greeting band with streak strip */}
         <HeroGreeting nickname={profile?.nickname || null} checkIns={checkIns} />
