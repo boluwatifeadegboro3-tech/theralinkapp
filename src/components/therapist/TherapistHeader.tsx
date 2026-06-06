@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { AlertTriangle } from 'lucide-react';
 import { useAuth } from '@/lib/auth';
 import { useTherapistAlertsCount } from '@/hooks/useTherapistAlertsCount';
+import { TimeSavedBadge } from '@/components/therapist/TimeSavedBadge';
 
 interface TherapistHeaderProps {
   onInviteClient?: () => void;
@@ -32,6 +33,7 @@ export function TherapistHeader(_props: TherapistHeaderProps) {
         </Link>
 
         <div className="flex items-center gap-2 shrink-0">
+          <TimeSavedBadge />
           {alertsCount > 0 && (
             <Link
               to="/therapist?view=clients"

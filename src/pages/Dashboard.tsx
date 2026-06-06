@@ -30,6 +30,9 @@ import { AppTour } from '@/components/onboarding/AppTour';
 import { GettingStartedChecklist } from '@/components/onboarding/GettingStartedChecklist';
 import { WelcomeCard } from '@/components/dashboard/WelcomeCard';
 import { ContinueWhereYouLeftOffCard } from '@/components/dashboard/ContinueWhereYouLeftOffCard';
+import { WeeklyRecapCard } from '@/components/dashboard/WeeklyRecapCard';
+import { TherapistSuggestionCard } from '@/components/dashboard/TherapistSuggestionCard';
+import { Day14RecheckModal } from '@/components/dashboard/Day14RecheckModal';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { EmergencyRegulationButton } from '@/components/emergency';
 import { SpiralSessionModal } from '@/components/emergency/spiral-v2/SpiralSessionModal';
@@ -143,9 +146,12 @@ export default function Dashboard() {
           )}
           <UpdateExperiencesPrompt />
           <WelcomeCard />
+          <WeeklyRecapCard />
+          <TherapistSuggestionCard />
           <GettingStartedChecklist />
           <ContinueWhereYouLeftOffCard />
         </div>
+        <Day14RecheckModal />
 
         {/* 1. Hero greeting band with streak strip */}
         <HeroGreeting nickname={profile?.nickname || null} checkIns={checkIns} />
