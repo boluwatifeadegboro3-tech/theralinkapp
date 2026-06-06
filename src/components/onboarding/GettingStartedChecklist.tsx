@@ -1,7 +1,8 @@
 import { useNavigate } from 'react-router-dom';
-import { Check, X, ArrowRight, Sparkles, PartyPopper } from 'lucide-react';
+import { Check, X, ArrowRight, PartyPopper } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useFirstDayChecklist } from '@/hooks/useFirstDayChecklist';
+import { TheralinkLogo } from '@/components/TheralinkLogo';
 
 /**
  * "Start Here" — a persistent dashboard card that walks a new user through
