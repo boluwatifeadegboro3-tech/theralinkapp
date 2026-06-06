@@ -1,72 +1,33 @@
+# Restyle JourneyPill to match reference
 
-# Calm the dashboard: pinned Journey pill → Today's Focus
+Rework `src/components/dashboard/JourneyPill.tsx` only. No logic, routing, or hook changes — same visibility rules (hide after 7 days / dismissed / 5/5), same `useFirstDayChecklist` data, same nav targets.
 
-The dashboard should answer one question on open: *"What's the best thing for me to do right now?"* Onboarding stays present but lightweight, then quietly retires.
+## Visual changes
 
-## What changes on screen
+**Pill (collapsed)**
+- Warm cream background `#f0ede6`, hairline border `#ddd8ce`, fully rounded, `~36px` tall, padding `8px 14px 8px 12px`.
+- 28px circular forest-green badge (`#2d4a3e`) with a small white spiral/dot glyph (inline SVG).
+- Label "Your first journey" in forest green, 12px medium.
+- Count `{completed}/{total}` in muted `#8a8a7a`, 11px, left-margin 8px.
+- Chevron-down that rotates 180° when expanded.
+- Dismiss `×` as a separate 20px round button to the right (stopPropagation), muted gray.
+- Subtle shadow only when expanded (`0 2px 16px rgba(0,0,0,0.08)`).
 
-**State A — Onboarding in progress (0–4 of 5 done, < 7 days old)**
-A small pill sits near the top of the dashboard, above the hero greeting:
+**Expanded panel (replaces bottom Sheet)**
+- Inline panel anchored under the pill (absolute-positioned within a relative wrapper), `fadeSlideDown` 0.2s.
+- Soft overlay behind it (`rgba(0,0,0,0.18)`, `backdrop-filter: blur(2px)`, z-40) that closes on click; panel z-50.
+- Cream card, same border, radius `~20px`, padding `~20px`, max-width matches pill column.
+- Header line: italic Cormorant-style serif quote — "Built around {journey.builtAround} — about 10 minutes total." Use existing `font-display` italic class (already serif in project) instead of importing Google Fonts.
+- Step list (all 5 steps, completed + remaining — not just remaining):
+  - 20px circle indicator. Done = filled forest green with white check. Pending = 1.5px border `#c8c3b8`, transparent, with step number in muted gray.
+  - Title in 13px forest green/foreground; on pending steps a 12px muted description line beneath.
+  - Next pending step (first `!done` where `i === completedCount`) gets a small forest-green arrow on the right and the row is clickable → `navigate(item.to)` and closes panel.
+  - Completed and later-pending rows render but are not interactive (matches reference; keeps focus on the next action).
+- Remove the progress bar and "X of Y complete / Built around …" meta row from current implementation — the count lives in the pill, the "built around" line is the serif header.
 
-```
-●  Your Journey  ·  3 / 5     ⌄
-```
+**Tokenisation**
+- Hex values above come straight from the reference for fidelity, but route through Tailwind arbitrary classes (`bg-[#f0ede6]`) inline since these are one-off warm neutrals not yet in the design system. Forest green `#2d4a3e` is close to the existing `--primary` (152 45% 38%); use `bg-primary` / `text-primary` where it lines up to stay on-token, and arbitrary hex only for the cream surface and muted text.
 
-- Height ~36px, rounded-full, subtle primary tint, single line.
-- Dismissible via a tiny `×` on the right (persists in localStorage, same key as today).
-- Tapping the pill opens a **bottom sheet** ("Your first Theralink journey") listing only the *remaining* steps as tappable rows, each routing to its destination. Completed steps are summarised as "2 done" at the top of the sheet, not re-listed. The sheet contains the short explainer paragraph (the one we just wrote), so the dashboard itself stays quiet.
-
-**State B — Onboarding complete (5/5) OR user dismissed the pill OR account ≥ 7 days old**
-The pill is replaced by a single **Today's Focus** card near the top:
-
-```
-Today's Focus
-You've been carrying overwhelm lately.
-Continue your grounding journey  →
-```
-
-- One sentence of context + one primary action. No progress bars, no checklists.
-- Tap → routes to the most relevant next step.
-
-## How "Today's Focus" decides what to show
-
-Priority order (first match wins), all read-only from existing data:
-
-1. **Active risk flag** → "Let's slow things down together." → `/get-help` (already surfaced via RiskFlagWarning; Today's Focus defers in this case and renders nothing so we don't double-up).
-2. **Session within 24h** → "You have a session tomorrow." → `/sessions` (defers if `SessionContinuityCard` is already showing).
-3. **Unfinished Companion lesson** (last `user_tool_entries` row with `completed_at IS NULL` for a `co-…` tool) → "Continue *{companion name}*." → lesson route.
-4. **Recent mood signal** from last 7 days of `check_ins` mapped through the user's `focus_areas`:
-   - dominant tag = overwhelm/anxiety → "You've been carrying overwhelm lately. Continue your grounding journey." → journey.skill.route
-   - dominant tag = low mood → "Heaviness has shown up a few times this week. A short Companion read might help." → journey.companion.route
-   - dominant tag = sleep/rumination → "Evenings have felt loud. Try tonight's ritual." → `/ritual/evening`
-5. **No signal yet** → "A 2-minute check-in is the gentlest place to start." → `/check-in`.
-
-Copy stays clinical and plain (no hustle language, per project tone).
-
-## Files touched
-
-- **New** `src/components/dashboard/JourneyPill.tsx` — the pinned pill + bottom-sheet (uses existing shadcn `Sheet`, `Drawer` on mobile). Reads from `useFirstDayChecklist`.
-- **New** `src/components/dashboard/TodaysFocusCard.tsx` — the single-answer card. Pure presentation; takes a resolved focus object.
-- **New** `src/hooks/useTodaysFocus.ts` — runs the priority cascade above. Reuses `useDashboardData`, `useFocusLens`, `useSessionContinuity`, and a light query on `user_tool_entries` for the unfinished-companion case.
-- **Edit** `src/pages/Dashboard.tsx`:
-  - Remove `<GettingStartedChecklist />` from the top stack.
-  - Insert `<JourneyPill />` directly under `WelcomeCard`, *above* `HeroGreeting`.
-  - Insert `<TodaysFocusCard />` immediately below `HeroGreeting` (the prime "what now?" slot).
-  - Pill renders only when: `!completed && !dismissed && accountAgeDays < 7`.
-  - Card renders only when the pill does *not* render and the cascade returns a non-null focus.
-- **Edit** `src/hooks/useFirstDayChecklist.ts` — add `accountAgeDays` (derived from `profile.created_at`) and a `remaining` helper. No schema change.
-- **Keep** `GettingStartedChecklist.tsx` in the repo but unmount from Dashboard — it now lives only inside the bottom sheet's "see full journey" link (optional, opens `/app-guide` or a dedicated modal). Simpler: just delete its use; the sheet is enough.
-
-No backend, no migrations, no new routes.
-
-## Edge cases
-
-- User dismisses the pill on day 2 → State B kicks in immediately; the checklist is forever gone from the dashboard surface (matches their intent).
-- User completes 5/5 before day 7 → pill becomes the existing one-time celebration card (current behaviour), then State B from next visit.
-- Today's Focus has nothing to say AND pill is hidden → render nothing. The dashboard simply opens with HeroGreeting + CheckInPromptCard. Empty is calmer than filler.
-
-## Visual notes (Apple-like restraint)
-
-- Pill: `bg-primary/8`, `border-primary/15`, `text-foreground/85`, dot indicator in `bg-primary`, no shadow.
-- Today's Focus card: same cream gradient family already used (`#f5ede8 → #f0faf4`), `rounded-2xl`, single CTA in primary; no icon clutter, no progress bar, no eyebrow stack — just label, sentence, arrow link.
-- Both elements left-pinned on desktop, max-w-xl, matching the rest of the column.
+## Out of scope
+- `useFirstDayChecklist`, `useTodaysFocus`, dashboard composition, Sheet component usage elsewhere — untouched.
+- No new routes, no copy changes to step titles/descriptions (those come from the hook).
