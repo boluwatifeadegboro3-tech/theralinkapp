@@ -139,73 +139,85 @@ export default function Dashboard() {
       />
 
       <AppScrollContainer id="main-content" className="">
-        {/* Optional risk warning + therapist invite banner */}
-        <div className="px-5 md:px-8 pt-3 max-w-xl mx-auto md:mx-0 w-full space-y-2">
-          <RiskFlagWarning hasRiskFlag={hasRiskFlag} />
-          {user && (
-            <PageErrorBoundary>
-              <TherapistConnectionBanner userId={user.id} />
-            </PageErrorBoundary>
-          )}
-          <UpdateExperiencesPrompt />
-          <WelcomeCard />
-          <JourneyPill />
-          <SessionContinuityCard />
-          <TodaysFocusCard />
-          <WeeklyRecapCard />
-          <TherapistSuggestionCard />
-          <ContinueWhereYouLeftOffCard />
-          <div className="pt-1">
-            <EveningRitualStreakChip />
+        <div className="max-w-6xl mx-auto w-full px-5 md:px-8 pt-3 lg:grid lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-8 lg:items-start">
+          {/* Primary column */}
+          <div className="space-y-5 min-w-0">
+            <div className="space-y-2">
+              <RiskFlagWarning hasRiskFlag={hasRiskFlag} />
+              {user && (
+                <PageErrorBoundary>
+                  <TherapistConnectionBanner userId={user.id} />
+                </PageErrorBoundary>
+              )}
+              <UpdateExperiencesPrompt />
+              <WelcomeCard />
+              <JourneyPill />
+            </div>
+
+            {/* On mobile, surface Today's Focus + continuity near the top (sidebar collapses in below) */}
+            <div className="lg:hidden space-y-2">
+              <SessionContinuityCard />
+              <TodaysFocusCard />
+              <WeeklyRecapCard />
+              <TherapistSuggestionCard />
+              <ContinueWhereYouLeftOffCard />
+              <div className="pt-1">
+                <EveningRitualStreakChip />
+              </div>
+            </div>
+
+            <HeroGreeting nickname={profile?.nickname || null} checkIns={checkIns} />
+            <FocusLensStrip />
+            <FocusSuggestionsCard />
+
+            <CheckInPromptCard todayCheckedIn={todayCheckedIn} />
+            <NextSessionCard />
+            <RecentCheckinsCard checkIns={checkIns} />
+
+            {(() => {
+              const weekAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
+              const count = checkIns.filter((c: any) => new Date(c.created_at).getTime() >= weekAgo).length;
+              if (count < 3) return null;
+              return (
+                <div className="rounded-2xl border border-primary/20 bg-primary/5 px-4 py-3 text-sm text-foreground">
+                  You&apos;ve checked in <span className="font-semibold text-primary">{count} times</span> this week. Small consistent acts add up.
+                </div>
+              );
+            })()}
+
+            <MomentsGrid />
+
+            <div className="space-y-2">
+              <p className="eyebrow" style={{ color: '#4a7c6a' }}>If you're in crisis</p>
+              <EmergencyRegulationButton variant="inline" />
+            </div>
+
+            <BetweenSessionGrid />
+
+            <div
+              className="rounded-[20px] p-6 text-center"
+              style={{ background: 'linear-gradient(135deg, #f5ede8 0%, #f0ece0 100%)' }}
+            >
+              <p className="eyebrow mb-3" style={{ color: '#4a7c6a' }}>Daily reflection</p>
+              <p className="font-display italic text-xl md:text-2xl leading-snug" style={{ color: '#b8975a' }}>
+                "{quote.text}"
+              </p>
+            </div>
+
+            <MyTherapistCard />
           </div>
+
+          {/* Sidebar (desktop only) */}
+          <aside className="hidden lg:block space-y-4 lg:sticky lg:top-4 lg:self-start">
+            <SessionContinuityCard />
+            <TodaysFocusCard />
+            <WeeklyRecapCard />
+            <TherapistSuggestionCard />
+            <ContinueWhereYouLeftOffCard />
+            <EveningRitualStreakChip />
+          </aside>
         </div>
         <Day14RecheckModal />
-
-        {/* 1. Hero greeting band with streak strip */}
-        <HeroGreeting nickname={profile?.nickname || null} checkIns={checkIns} />
-
-        {/* Persistent lens: strip when set, suggestions card when empty */}
-        <FocusLensStrip />
-        <FocusSuggestionsCard />
-
-        {/* Body — cream */}
-        <div className="px-5 md:px-8 mt-5 max-w-xl mx-auto md:mx-0 space-y-5">
-          <CheckInPromptCard todayCheckedIn={todayCheckedIn} />
-          <NextSessionCard />
-          <RecentCheckinsCard checkIns={checkIns} />
-
-          {(() => {
-            const weekAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
-            const count = checkIns.filter((c: any) => new Date(c.created_at).getTime() >= weekAgo).length;
-            if (count < 3) return null;
-            return (
-              <div className="rounded-2xl border border-primary/20 bg-primary/5 px-4 py-3 text-sm text-foreground">
-                You&apos;ve checked in <span className="font-semibold text-primary">{count} times</span> this week. Small consistent acts add up.
-              </div>
-            );
-          })()}
-
-          <MomentsGrid />
-
-          <div className="space-y-2">
-            <p className="eyebrow" style={{ color: '#4a7c6a' }}>If you're in crisis</p>
-            <EmergencyRegulationButton variant="inline" />
-          </div>
-
-          <BetweenSessionGrid />
-
-          <div
-            className="rounded-[20px] p-6 text-center"
-            style={{ background: 'linear-gradient(135deg, #f5ede8 0%, #f0ece0 100%)' }}
-          >
-            <p className="eyebrow mb-3" style={{ color: '#4a7c6a' }}>Daily reflection</p>
-            <p className="font-display italic text-xl md:text-2xl leading-snug" style={{ color: '#b8975a' }}>
-              "{quote.text}"
-            </p>
-          </div>
-
-          <MyTherapistCard />
-        </div>
       </AppScrollContainer>
 
 
