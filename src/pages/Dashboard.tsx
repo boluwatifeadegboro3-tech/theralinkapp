@@ -28,14 +28,11 @@ import { RiskFlagWarning } from '@/components/dashboard/RiskFlagWarning';
 
 import { AppTour } from '@/components/onboarding/AppTour';
 import { JourneyPill } from '@/components/dashboard/JourneyPill';
-import { TodaysFocusCard } from '@/components/dashboard/TodaysFocusCard';
+import { BestNextStepCard } from '@/components/dashboard/BestNextStepCard';
 import { WelcomeCard } from '@/components/dashboard/WelcomeCard';
-import { ContinueWhereYouLeftOffCard } from '@/components/dashboard/ContinueWhereYouLeftOffCard';
 import { WeeklyRecapCard } from '@/components/dashboard/WeeklyRecapCard';
 import { TherapistSuggestionCard } from '@/components/dashboard/TherapistSuggestionCard';
 import { Day14RecheckModal } from '@/components/dashboard/Day14RecheckModal';
-import { SessionContinuityCard } from '@/components/dashboard/SessionContinuityCard';
-import { EveningRitualStreakChip } from '@/components/dashboard/EveningRitualStreakChip';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { EmergencyRegulationButton } from '@/components/emergency';
 import { SpiralSessionModal } from '@/components/emergency/spiral-v2/SpiralSessionModal';
@@ -154,17 +151,8 @@ export default function Dashboard() {
               <JourneyPill />
             </div>
 
-            {/* On mobile, surface Today's Focus + continuity near the top (sidebar collapses in below) */}
-            <div className="lg:hidden space-y-2">
-              <SessionContinuityCard />
-              <TodaysFocusCard />
-              <WeeklyRecapCard />
-              <TherapistSuggestionCard />
-              <ContinueWhereYouLeftOffCard />
-              <div className="pt-1">
-                <EveningRitualStreakChip />
-              </div>
-            </div>
+            {/* THE primary action — one card, one tap, calm and personalized */}
+            <BestNextStepCard />
 
             <HeroGreeting nickname={profile?.nickname || null} checkIns={checkIns} />
             <FocusLensStrip />
@@ -194,6 +182,12 @@ export default function Dashboard() {
 
             <BetweenSessionGrid />
 
+            {/* Secondary surfaces below the fold on mobile */}
+            <div className="lg:hidden space-y-3">
+              <WeeklyRecapCard />
+              <TherapistSuggestionCard />
+            </div>
+
             <div
               className="rounded-[20px] p-6 text-center"
               style={{ background: 'linear-gradient(135deg, #f5ede8 0%, #f0ece0 100%)' }}
@@ -207,14 +201,10 @@ export default function Dashboard() {
             <MyTherapistCard />
           </div>
 
-          {/* Sidebar (desktop only) */}
+          {/* Sidebar (desktop only) — secondary content, never competing for the primary action */}
           <aside className="hidden lg:block space-y-4 lg:sticky lg:top-4 lg:self-start">
-            <SessionContinuityCard />
-            <TodaysFocusCard />
             <WeeklyRecapCard />
             <TherapistSuggestionCard />
-            <ContinueWhereYouLeftOffCard />
-            <EveningRitualStreakChip />
           </aside>
         </div>
         <Day14RecheckModal />

@@ -1,65 +1,49 @@
-# Plan
+## Goal
 
-Two focused changes to the client dashboard. No backend or business-logic changes.
+The dashboard should answer one question above the fold: **"What is the most helpful thing for me to do right now?"** Today it shows three competing cards (Today's Focus, Pick up where you left off, Evening ritual chip) plus several supporting cards, so nothing wins. Collapse the primary action into a single, personalized card. Push everything else below as secondary content.
 
-## 1. Today's Focus — stop defaulting to "Companion"
+## The Best Next Step card
 
-File: `src/hooks/useTodaysFocus.ts`
+A single card pinned at the top of the dashboard (replacing the current `TodaysFocusCard` + `ContinueWhereYouLeftOffCard` + `SessionContinuityCard` + `EveningRitualStreakChip` cluster) with one clear CTA. Its content is chosen by a priority cascade.
 
-Right now the steady-state branch (no unfinished read, no dominant tag) always sends the user to a Companion read with copy "Built around X". That's why the card on the phone reads "Built around overwhelm and a busy mind → Meet your Overwhelm Companion".
+### Priority cascade (first match wins)
 
-Rotate the steady-state suggestion across multiple modalities so the card feels like a real "best next action" instead of a Companion ad:
+1. **Risk signal active** — keep existing `RiskFlagWarning` as-is; suppress the Best Next Step card so it does not compete.
+2. **Session within 24h** — "Your session with {therapist} is tomorrow at {time}" → CTA "Prepare for your session" → `/sessions/prep` (use existing `useSessionContinuity` data).
+3. **Onboarding incomplete** (`useFirstDayChecklist.completed < total` and not dismissed) — "Finish setting up your space" → CTA = the next undone checklist item (e.g. "Try a grounding skill") → that item's route.
+4. **Unfinished Companion** (open `user_tool_entries` with `tool_id` starting `co-`) — "You started {Companion name}" → CTA "Continue where you left off" → `/companions/{toolId}`.
+5. **Recent low / overwhelmed check-in** (last 48h, mood ≤ 4 or top tag in GROUNDING/LOW/SLEEP buckets) — tag-driven copy already in `useTodaysFocus` (grounding / gentle read / evening ritual).
+6. **No check-in today** — "A 2-minute check-in is the gentlest place to start" → `/check-in`.
+7. **No journal in 5+ days** — "It's been a while since you wrote something down" → `/journal?compose=1`.
+8. **Evening (≥17:00) and ritual not done today** — "Evenings settle better with a short ritual" → `/ritual/evening`.
+9. **Steady state** — daily-rotated suggestion from focus-area journey (skill / companion / journal), copy taken from `resolveFocusJourney(ids)`.
 
-- Pick a candidate pool of 4–5 suggestion types, each with eyebrow / message / cta / route:
-  1. Grounding skill (`journey.skill.route`) — "A 2-minute reset can shift the day."
-  2. Reflection / journal (`/journal`) — "Write one line about how today landed."
-  3. Evening ritual (`/ritual/evening`) — shown after ~17:00 local time only.
-  4. Check-in again (`/check-in`) — if today's check-in is missing.
-  5. Companion read (`journey.companion.route`) — kept, but only one option among many.
-- Deterministic daily rotation: hash `userId + YYYY-MM-DD` → index into the eligible pool so the same user sees the same suggestion all day but a different one tomorrow.
-- Keep the existing higher-priority branches untouched: risk flag, session continuity, unfinished `co-` tool, and the tag-driven branches (overwhelm → grounding, low → companion, sleep → evening). Only the final "steady state" fallback changes.
-- Light copy refresh on the tag-driven branches so none of them say "Companion" generically — e.g. low-tag message becomes "Heaviness has shown up a few times — a short read might help." with cta "Open a gentle read" (route stays the same).
+### Visual
 
-No changes to `TodaysFocusCard.tsx`, no new props, no schema work.
+- Single card, same calm cream/sage gradient as today's `TodaysFocusCard`, generous padding (`p-6 md:p-7`), no border weight competition with content below.
+- Three lines only: small forest-green eyebrow ("Today" / "Up next" / "For you"), one short sentence in display serif, one CTA row with arrow.
+- No secondary actions inside the card. No progress bar. No "Open your journal" sub-row. One target, one tap.
 
-## 2. Desktop layout — use the full screen
+## Secondary content (below the card)
 
-Issue visible in the second screenshot: on desktop the whole dashboard is pinned to a narrow left column (`max-w-xl mx-auto md:mx-0`), leaving ~60% of the viewport empty.
+Everything currently above the fold besides Best Next Step moves below into a calmer "Continue exploring" rhythm:
 
-File: `src/pages/Dashboard.tsx`
+- `JourneyPill` (small progress pill — stays as-is, already minimal).
+- `HeroGreeting`, `FocusLensStrip`, `CheckInPromptCard`, `NextSessionCard`, `RecentCheckinsCard` — order unchanged but spacing tightened.
+- `MomentsGrid`, `BetweenSessionGrid`, daily-reflection card, `MyTherapistCard` — unchanged.
+- `WeeklyRecapCard` and `TherapistSuggestionCard` move into the sidebar on desktop, collapse below on mobile.
+- **Removed from the primary surface:** standalone `TodaysFocusCard`, `ContinueWhereYouLeftOffCard`, `SessionContinuityCard`, and `EveningRitualStreakChip` (their content is now absorbed by Best Next Step or available deeper in their respective pages).
 
-Restructure the scroll container's children into a responsive two-column grid on `lg` and up, single column below:
+## Files
 
-```text
-lg+ (≥1024px)                          mobile / md
-┌─────────────────┬──────────────┐     ┌──────────────┐
-│ Hero greeting   │ Today's      │     │ Hero         │
-│ Focus lens      │  Focus       │     │ Today's Focus│
-│ Check-in prompt │ Continue     │     │ Continue     │
-│ Recent check-ins│ Session card │     │ ...stacked   │
-│ Moments grid    │ Weekly recap │     │              │
-│ Between-session │ Therapist    │     │              │
-│ Daily quote     │  suggestion  │     │              │
-│                 │ Evening chip │     │              │
-│                 │ My therapist │     │              │
-└─────────────────┴──────────────┘     └──────────────┘
-container: max-w-6xl mx-auto, gap-8
-```
-
-Concrete changes:
-
-- Replace the two existing `max-w-xl mx-auto md:mx-0` wrappers with a single `max-w-6xl mx-auto w-full px-5 md:px-8` container.
-- Inside, use `lg:grid lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-8 lg:items-start`.
-- Left column (primary flow): RiskFlagWarning, TherapistConnectionBanner, UpdateExperiencesPrompt, WelcomeCard, JourneyPill, HeroGreeting, FocusLensStrip / FocusSuggestionsCard, CheckInPromptCard, NextSessionCard, RecentCheckinsCard, the "you've checked in N times" pill, MomentsGrid, "If you're in crisis" block, BetweenSessionGrid, daily-reflection card.
-- Right column (sidebar, `lg:sticky lg:top-4 lg:self-start` so it stays visible while scrolling): SessionContinuityCard, TodaysFocusCard, WeeklyRecapCard, TherapistSuggestionCard, ContinueWhereYouLeftOffCard, EveningRitualStreakChip, MyTherapistCard.
-- On mobile / md the grid collapses to a single column and the visual order matches today's stacking (Today's Focus and Continue cards stay near the top, before the hero, exactly as in the first phone screenshot).
-- Header (`DashboardHeader`) stays full-width as it is today. Bottom mobile nav and modals untouched.
-
-Tailwind-only change, no new components, no token changes.
+- **New** `src/hooks/useBestNextStep.ts` — runs the priority cascade above. Reuses `useDashboardData`, `useSessionContinuity`, `useFirstDayChecklist`, `useFocusAreas`, `resolveFocusJourney`, plus a small `user_tool_entries` query (lifted from current `useTodaysFocus`). Returns `{ step: { eyebrow, message, cta, to, source } | null, loading }`.
+- **New** `src/components/dashboard/BestNextStepCard.tsx` — the single primary card.
+- **Edit** `src/pages/Dashboard.tsx` — render `BestNextStepCard` at the top of the primary column; remove `TodaysFocusCard`, `ContinueWhereYouLeftOffCard`, `SessionContinuityCard`, `EveningRitualStreakChip` from both mobile and desktop sidebar blocks; move `WeeklyRecapCard` + `TherapistSuggestionCard` into the sidebar / below-the-fold mobile block.
+- **Keep** `useTodaysFocus.ts` and `TodaysFocusCard.tsx` files on disk (no other callers in current view), but no longer rendered. Safe to delete in a follow-up.
 
 ## Out of scope
 
-- JourneyPill visuals (already finalised in the previous turn).
-- Onboarding/journey functionality, Companion content, routes.
-- `useFirstDayChecklist`, `useSessionContinuity`, backend.
-- i18n strings — copy lives in component for now, matching current code.
+- No backend / RLS / schema changes.
+- No edits to `JourneyPill`, `useFirstDayChecklist`, `useSessionContinuity`, `resolveFocusJourney`, or any Companion / journey content.
+- No i18n string changes (copy stays English-only in this card, matching current `TodaysFocusCard`).
+- No therapist-portal changes.
