@@ -11,10 +11,11 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Progress } from '@/components/ui/progress';
-import { TrendingUp, TrendingDown, Minus, AlertTriangle, Activity, ClipboardList, FileText, Calendar, MessageCircle, Brain, ClipboardEdit, ShieldCheck, BarChart3 } from 'lucide-react';
+import { TrendingUp, TrendingDown, Minus, AlertTriangle, Activity, ClipboardList, FileText, Calendar, MessageCircle, Brain, ClipboardEdit, ShieldCheck, BarChart3, Sparkles } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { ProposeSessionDialog } from './ProposeSessionDialog';
+import { SuggestResourceDialog } from './SuggestResourceDialog';
 import { PerClientMessagingToggle } from './PerClientMessagingToggle';
 import { ClientPatternDetection } from './ClientPatternDetection';
 import { useToast } from '@/hooks/use-toast';
@@ -87,6 +88,7 @@ export function ClientDetailSheet({ client, open, onOpenChange, onChat }: Client
   const [assessmentScores, setAssessmentScores] = useState<AssessmentScore[]>([]);
   const [loading, setLoading] = useState(true);
   const [proposeOpen, setProposeOpen] = useState(false);
+  const [suggestOpen, setSuggestOpen] = useState(false);
   const [markingFlagId, setMarkingFlagId] = useState<string | null>(null);
 
   const clientName = client.profile.nickname || 'Client';
@@ -246,6 +248,14 @@ export function ClientDetailSheet({ client, open, onOpenChange, onChat }: Client
               >
                 <Calendar className="h-4 w-4 stroke-[2.25]" />
                 {t('scheduling.scheduleBtn')}
+              </Button>
+              <Button
+                variant="outline"
+                className="h-11 px-5 rounded-pill bg-card border-[1.5px] border-card-border text-foreground font-sans font-semibold text-sm gap-2 hover:border-primary/40 hover:bg-card shrink-0"
+                onClick={() => setSuggestOpen(true)}
+              >
+                <Sparkles className="h-4 w-4 stroke-[2.25]" />
+                Suggest…
               </Button>
               <Button
                 variant="outline"
@@ -538,6 +548,12 @@ export function ClientDetailSheet({ client, open, onOpenChange, onChat }: Client
         open={proposeOpen}
         onOpenChange={setProposeOpen}
         therapistClientId={client.therapistClientId}
+        clientName={clientName}
+      />
+      <SuggestResourceDialog
+        open={suggestOpen}
+        onOpenChange={setSuggestOpen}
+        clientId={client.client_user_id}
         clientName={clientName}
       />
     </>

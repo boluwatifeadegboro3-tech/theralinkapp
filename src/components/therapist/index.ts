@@ -23,6 +23,7 @@ export { SubscriptionStatusBanner } from './SubscriptionStatusBanner';
 export { AddClientDialog } from './AddClientDialog';
 export { AddClientDialog as InviteClientDialog } from './AddClientDialog';
 export { CreateAssignmentDialog } from './CreateAssignmentDialog';
+export { SuggestResourceDialog } from './SuggestResourceDialog';
 export { ClientCard } from './ClientCard';
 export { RiskFlagClientCard } from './RiskFlagClientCard';
 export { PendingClientCard } from './PendingClientCard';
