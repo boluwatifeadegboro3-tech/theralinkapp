@@ -27,7 +27,8 @@ import { MomentsGrid } from '@/components/dashboard/MomentsGrid';
 import { RiskFlagWarning } from '@/components/dashboard/RiskFlagWarning';
 
 import { AppTour } from '@/components/onboarding/AppTour';
-import { GettingStartedChecklist } from '@/components/onboarding/GettingStartedChecklist';
+import { JourneyPill } from '@/components/dashboard/JourneyPill';
+import { TodaysFocusCard } from '@/components/dashboard/TodaysFocusCard';
 import { WelcomeCard } from '@/components/dashboard/WelcomeCard';
 import { ContinueWhereYouLeftOffCard } from '@/components/dashboard/ContinueWhereYouLeftOffCard';
 import { WeeklyRecapCard } from '@/components/dashboard/WeeklyRecapCard';
@@ -148,10 +149,11 @@ export default function Dashboard() {
           )}
           <UpdateExperiencesPrompt />
           <WelcomeCard />
+          <JourneyPill />
           <SessionContinuityCard />
+          <TodaysFocusCard />
           <WeeklyRecapCard />
           <TherapistSuggestionCard />
-          <GettingStartedChecklist />
           <ContinueWhereYouLeftOffCard />
           <div className="pt-1">
             <EveningRitualStreakChip />
