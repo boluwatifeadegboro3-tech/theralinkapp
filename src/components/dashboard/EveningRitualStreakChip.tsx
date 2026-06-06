@@ -13,7 +13,7 @@ export function EveningRitualStreakChip() {
 
   return (
     <Link
-      to="/evening-ritual"
+      to="/ritual/evening"
       className="inline-flex items-center gap-2 rounded-full border border-card-border bg-card/60 px-3 py-1.5 text-xs font-medium text-foreground hover:border-primary/40 transition-colors"
     >
       <Moon className="h-3.5 w-3.5 text-primary" />
