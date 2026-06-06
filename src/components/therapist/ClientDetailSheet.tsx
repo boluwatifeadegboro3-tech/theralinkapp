@@ -550,6 +550,12 @@ export function ClientDetailSheet({ client, open, onOpenChange, onChat }: Client
         therapistClientId={client.therapistClientId}
         clientName={clientName}
       />
+      <SuggestResourceDialog
+        open={suggestOpen}
+        onOpenChange={setSuggestOpen}
+        clientId={client.client_user_id}
+        clientName={clientName}
+      />
     </>
   );
 }
