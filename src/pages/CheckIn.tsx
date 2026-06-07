@@ -13,17 +13,9 @@ import { PAGE_META } from '@/config/pageMeta';
 import { CRISIS_KEYWORDS } from '@/lib/riskDetection';
 import { resolveHeavinessPrompt, HELPED_PROMPT, OPEN_PROMPT, type AdaptivePromptContext } from '@/lib/checkin/adaptivePrompts';
 import type { LifeExperienceGroup, UserLifeExperience } from '@/lib/lifeExperiences';
-import { PostCheckinSuggestion } from '@/components/checkin/PostCheckinSuggestion';
-import { TheralinkLogo } from '@/components/TheralinkLogo';
+import type { LifeExperienceGroup, UserLifeExperience } from '@/lib/lifeExperiences';
 
-interface PathPlan {
-  acknowledgement: string;
-  insight: string;
-  reset: { toolId: string; route: string; title: string; why: string };
-  journalPrompt: string;
-  circleTag: string | null;
-  gentleNextStep: string;
-}
+
 
 
 const MOOD_WORDS = ['Heavy', 'Low', 'Tender', 'Mixed', 'Okay', 'Steady', 'Light'];
