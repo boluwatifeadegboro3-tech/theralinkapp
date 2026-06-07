@@ -188,7 +188,7 @@ export default function CheckIn() {
   };
 
 
-  const saveCheckIn = async (riskTerms: string[], goToTailored: boolean) => {
+  const saveCheckIn = async (riskTerms: string[], goToTailored: boolean, navigateTo?: string) => {
     if (!user || submitting) return;
     setSubmitting(true);
     try {
@@ -228,7 +228,12 @@ export default function CheckIn() {
         } as any);
       }
 
-      setStep(goToTailored ? 'tailored' : 'done');
+      if (navigateTo) {
+        navigate(navigateTo);
+      } else {
+        setStep(goToTailored ? 'tailored' : 'done');
+      }
+
     } catch (err: any) {
       console.error('check-in save failed', err);
       toast({
