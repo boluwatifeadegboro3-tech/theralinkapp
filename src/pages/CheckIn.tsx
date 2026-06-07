@@ -662,6 +662,14 @@ export default function CheckIn() {
                   >
                     Skip to suggestions
                   </Button>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={goBack}
+                    className="text-xs text-muted-foreground"
+                  >
+                    <ArrowLeft className="h-3.5 w-3.5 mr-1" /> Back
+                  </Button>
                 </div>
               )}
 
@@ -674,6 +682,68 @@ export default function CheckIn() {
                     feelingTags={needType ? [needType] : []}
                     onDismiss={() => navigate('/dashboard')}
                   />
+                  {/* Always-on fallback cards based on needType so the screen is never empty */}
+                  <div className="space-y-2">
+                    {(needType === 'calm_body' || !needType) && (
+                      <button
+                        onClick={() => navigate('/moments/ground')}
+                        className="w-full text-left p-4 rounded-2xl border-[1.5px] border-primary/40 bg-primary/5 hover:border-primary transition-colors"
+                      >
+                        <div className="flex items-start gap-3">
+                          <div className="w-9 h-9 rounded-xl bg-background border border-primary/20 flex items-center justify-center shrink-0">
+                            <Wind className="h-4 w-4 text-primary" />
+                          </div>
+                          <div className="flex-1">
+                            <div className="font-medium text-foreground">Try a 2-minute grounding reset</div>
+                            <div className="text-xs text-muted-foreground mt-0.5">A short body-first reset.</div>
+                          </div>
+                          <ArrowRight className="h-4 w-4 text-muted-foreground mt-2" />
+                        </div>
+                      </button>
+                    )}
+                    {(needType === 'make_sense' || !needType) && (
+                      <button
+                        onClick={() => navigate('/thera')}
+                        className="w-full text-left p-4 rounded-2xl border border-card-border bg-card hover:border-primary/40 transition-colors"
+                      >
+                        <div className="flex items-start gap-3">
+                          <div className="w-9 h-9 rounded-xl bg-muted flex items-center justify-center shrink-0">
+                            <BookOpen className="h-4 w-4 text-foreground/70" />
+                          </div>
+                          <div className="flex-1">
+                            <div className="font-medium text-foreground">Talk it through with Thera</div>
+                            <div className="text-xs text-muted-foreground mt-0.5">Bring it into a conversation.</div>
+                          </div>
+                          <ArrowRight className="h-4 w-4 text-muted-foreground mt-2" />
+                        </div>
+                      </button>
+                    )}
+                    {(needType === 'be_heard' || !needType) && (
+                      <button
+                        onClick={() => navigate('/journal?compose=1')}
+                        className="w-full text-left p-4 rounded-2xl border border-card-border bg-card hover:border-primary/40 transition-colors"
+                      >
+                        <div className="flex items-start gap-3">
+                          <div className="w-9 h-9 rounded-xl bg-muted flex items-center justify-center shrink-0">
+                            <Pencil className="h-4 w-4 text-foreground/70" />
+                          </div>
+                          <div className="flex-1">
+                            <div className="font-medium text-foreground">Write what's loudest</div>
+                            <div className="text-xs text-muted-foreground mt-0.5">Get it out of your head.</div>
+                          </div>
+                          <ArrowRight className="h-4 w-4 text-muted-foreground mt-2" />
+                        </div>
+                      </button>
+                    )}
+                  </div>
+                  <div className="flex gap-2 pt-2">
+                    <Button variant="outline" onClick={goBack} className="flex-1">
+                      <ArrowLeft className="h-4 w-4 mr-1" /> Back
+                    </Button>
+                    <Button onClick={() => setStep('done')} className="flex-1">
+                      I'm done <Check className="h-4 w-4 ml-1" />
+                    </Button>
+                  </div>
                 </div>
               )}
 
