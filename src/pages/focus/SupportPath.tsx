@@ -410,14 +410,6 @@ function StepPath({
         accent
       />
 
-      <PathCard
-        icon={<BookOpen className="h-4 w-4" />}
-        eyebrow="Guided read"
-        title={plan.companion.title}
-        body={plan.companion.why}
-        cta="Open"
-        onClick={() => onOpen(plan.companion.route)}
-      />
 
       <PathCard
         icon={<NotebookPen className="h-4 w-4" />}
