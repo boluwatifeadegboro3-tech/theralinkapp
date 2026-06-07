@@ -4,7 +4,7 @@ import { useAuth } from '@/lib/auth';
 import { useFocusAreas } from '@/hooks/useFocusAreas';
 import { resolveFocusJourney } from '@/lib/focusJourney';
 
-export type ChecklistKey = 'check_in' | 'companion' | 'skill' | 'journal' | 'circle';
+export type ChecklistKey = 'check_in' | 'skill' | 'journal' | 'circle';
 
 export interface ChecklistItem {
   key: ChecklistKey;
@@ -24,7 +24,6 @@ export function useFirstDayChecklist() {
   const [loading, setLoading] = useState(true);
   const [done, setDone] = useState<Record<ChecklistKey, boolean>>({
     check_in: false,
-    companion: false,
     skill: false,
     journal: false,
     circle: false,
@@ -51,7 +50,6 @@ export function useFirstDayChecklist() {
     ]);
 
     const toolIds: string[] = (tools ?? []).map((t: any) => String(t.tool_id ?? ''));
-    const hasCompanion = toolIds.some((id) => id.startsWith('co-') || id.startsWith('companion'));
     const hasSkill = toolIds.some((id) => !(id.startsWith('co-') || id.startsWith('companion')));
     const hasJournal = (checkInsWithText ?? []).some(
       (r: any) => (r.reflection_text && r.reflection_text.trim().length > 0) || (r.free_text && r.free_text.trim().length > 0)
@@ -62,7 +60,6 @@ export function useFirstDayChecklist() {
 
     setDone({
       check_in: (checkInCount ?? 0) > 0,
-      companion: hasCompanion,
       skill: hasSkill,
       journal: hasJournal,
       circle: circleVisited,
@@ -76,7 +73,6 @@ export function useFirstDayChecklist() {
 
   const items: ChecklistItem[] = [
     { key: 'check_in',  label: "Complete your first check-in",   description: 'Note how you are right now.',         to: '/check-in',     done: done.check_in },
-    { key: 'companion', label: journey.companion.label,          description: journey.companion.description,         to: journey.companion.route, done: done.companion },
     { key: 'skill',     label: journey.skill.label,              description: journey.skill.description,             to: journey.skill.route,     done: done.skill },
     { key: 'journal',   label: journey.journal.label,            description: journey.journal.description,           to: journey.journal.route,   done: done.journal },
     { key: 'circle',    label: journey.circle.label,             description: journey.circle.description,            to: journey.circle.route,    done: done.circle },
