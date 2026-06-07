@@ -1,9 +1,20 @@
-The user wants the JourneyPill to be the single onboarding tracker on the dashboard. The "Finish setting up your space" card from BestNextStepCard currently duplicates that role when the first-day checklist is incomplete.
+## Plan
 
-Change:
-- In `src/hooks/useBestNextStep.ts`, remove the onboarding branch (the `if (!checklist.loading && !checklist.dismissed && checklist.completed < checklist.total)` block) so the BestNextStepCard falls through to the next non-onboarding priority (session, grounding skill, check-in, journal, evening ritual, or steady-state rotation).
+1. **Remove the circled dashboard card**
+   - Stop rendering `BestNextStepCard` directly under the Journey pill on the dashboard.
+   - This keeps the Journey pill as the only first-screen guidance surface, matching your “keep the Journey pill” direction.
 
-What stays untouched:
-- The JourneyPill component and its visibility logic
-- All other BestNextStepCard priorities
-- Dashboard layout and all other cards
+2. **Make every Journey item a link**
+   - Update the expanded Journey pill so every unfinished step is tappable, not only the next step.
+   - Keep completed items visually checked/struck through and non-actionable.
+   - Keep the arrow affordance on unfinished items so it is clear there is always somewhere to go.
+
+3. **Mark journey steps complete after the user does them**
+   - Keep existing completion checks for check-in, grounding/tool use, and journal writing.
+   - Keep the Circle step completion via visiting `/circles`.
+   - Ensure the expanded pill refreshes/checks state after users return so completed actions get marked like the others.
+
+## Technical notes
+
+- Main files to change: `src/pages/Dashboard.tsx` and `src/components/dashboard/JourneyPill.tsx`.
+- No database changes are needed.

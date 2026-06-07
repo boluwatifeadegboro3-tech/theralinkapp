@@ -189,8 +189,9 @@ export function JourneyPill() {
             <ul style={{ display: 'flex', flexDirection: 'column', gap: 14, margin: 0, padding: 0, listStyle: 'none' }}>
               {items.map((item, i) => {
                 const isNext = !item.done && i === nextIdx;
-                const interactive = isNext;
+                const interactive = !item.done;
                 const Row: any = interactive ? 'button' : 'div';
+
                 return (
                   <li key={item.key}>
                     <Row
@@ -272,13 +273,13 @@ export function JourneyPill() {
                         )}
                       </span>
 
-                      {isNext && (
+                      {interactive && (
                         <svg
                           width="14"
                           height="14"
                           viewBox="0 0 14 14"
                           fill="none"
-                          style={{ flexShrink: 0, marginTop: 4 }}
+                          style={{ flexShrink: 0, marginTop: 4, opacity: isNext ? 1 : 0.5 }}
                           aria-hidden
                         >
                           <path
@@ -290,6 +291,7 @@ export function JourneyPill() {
                           />
                         </svg>
                       )}
+
                     </Row>
                   </li>
                 );
