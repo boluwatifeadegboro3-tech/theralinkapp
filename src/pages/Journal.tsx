@@ -6,6 +6,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
+import { useSmartBack } from '@/hooks/useSmartBack';
 import { EntryDetailDialog, type JournalEntryRow } from '@/components/journal';
 
 interface CheckIn {
@@ -51,6 +52,7 @@ export default function Journal() {
   usePageMeta(PAGE_META.journal);
   const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
+  const { goBack } = useSmartBack('/dashboard');
   const [checkIns, setCheckIns] = useState<CheckIn[]>([]);
   const [loading, setLoading] = useState(true);
   const [infoOpen, setInfoOpen] = useState(false);
