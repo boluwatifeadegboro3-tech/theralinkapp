@@ -218,3 +218,38 @@ export default function Dashboard() {
     </div>
   );
 }
+
+function RightNowSection() {
+  const [showAll, setShowAll] = useState(false);
+  const total = (MomentsGrid as any).total as number;
+  const canToggle = total > 6;
+  return (
+    <section>
+      <SectionHeader
+        label="Right now"
+        subtitle="It's okay to just tap."
+        showAll={showAll}
+        onToggle={() => setShowAll((v) => !v)}
+        canToggle={canToggle}
+      />
+      <MomentsGrid hideHeader limit={showAll || !canToggle ? undefined : 6} />
+    </section>
+  );
+}
+
+function BetweenSessionSection() {
+  const [showAll, setShowAll] = useState(false);
+  const total = (BetweenSessionGrid as any).total as number;
+  const canToggle = total > 6;
+  return (
+    <section>
+      <SectionHeader
+        label="Between-session support"
+        showAll={showAll}
+        onToggle={() => setShowAll((v) => !v)}
+        canToggle={canToggle}
+      />
+      <BetweenSessionGrid hideHeader limit={showAll || !canToggle ? undefined : 6} />
+    </section>
+  );
+}
