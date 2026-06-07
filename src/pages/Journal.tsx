@@ -58,6 +58,7 @@ export default function Journal() {
   const [period, setPeriod] = useState<Period>('30d');
   const [mood, setMood] = useState<Mood>('all');
   const [filterOpen, setFilterOpen] = useState(false);
+  const [selected, setSelected] = useState<JournalEntryRow | null>(null);
 
   useEffect(() => {
     if (!authLoading && !user) navigate('/auth');
