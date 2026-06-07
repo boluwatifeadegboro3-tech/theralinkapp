@@ -81,12 +81,18 @@ const TILES = [
   },
 ];
 
-export function BetweenSessionGrid() {
+interface BetweenSessionGridProps {
+  limit?: number;
+  hideHeader?: boolean;
+}
+
+export function BetweenSessionGrid({ limit, hideHeader = false }: BetweenSessionGridProps = {}) {
+  const visible = typeof limit === 'number' ? TILES.slice(0, limit) : TILES;
   return (
     <section>
-      <p className="eyebrow mb-4">Between-session support</p>
-      <div className="grid grid-cols-2 gap-3">
-        {TILES.map((t) => {
+      {!hideHeader && <p className="eyebrow mb-4">Between-session support</p>}
+      <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+        {visible.map((t) => {
           const Icon = t.icon;
           return (
             <Link
@@ -112,3 +118,5 @@ export function BetweenSessionGrid() {
     </section>
   );
 }
+
+BetweenSessionGrid.total = TILES.length;
