@@ -573,12 +573,20 @@ export default function CheckIn() {
                 })}
               </div>
               <Button
-                onClick={() => completeAndSave({ goToTailored: true })}
+                onClick={() => {
+                  const routes: Record<NeedType, string> = {
+                    calm_body: '/moments/ground',
+                    make_sense: '/thera',
+                    be_heard: '/journal?compose=1',
+                  };
+                  completeAndSave({ navigateTo: needType ? routes[needType] : undefined });
+                }}
                 disabled={submitting || !needType}
                 className="w-full"
               >
                 {submitting ? 'Saving…' : 'See what might help'} <ArrowRight className="h-4 w-4 ml-1" />
               </Button>
+
             </motion.div>
           )}
 
