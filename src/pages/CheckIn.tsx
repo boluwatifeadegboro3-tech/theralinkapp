@@ -602,10 +602,9 @@ export default function CheckIn() {
                   make_sense: { icon: MessageCircle, title: 'Talk it through with Thera', sub: 'Bring it into a conversation and untangle it.', route: '/thera' },
                   be_heard: { icon: Pencil, title: "Write what's loudest", sub: 'Get it out of your head and onto the page.', route: '/journal?compose=1' },
                 };
-                const primaryKey: NeedType = needType ?? 'calm_body';
-                const primary = ACTIONS[primaryKey];
-                const secondaryKeys = (Object.keys(ACTIONS) as NeedType[]).filter((k) => k !== primaryKey);
-                const PrimaryIcon = primary.icon;
+                 const primaryKey: NeedType = needType ?? 'calm_body';
+                 const secondaryKeys = (Object.keys(ACTIONS) as NeedType[]).filter((k) => k !== primaryKey);
+
                 return (
                   <div className="space-y-7">
                     <div className="space-y-1.5">
