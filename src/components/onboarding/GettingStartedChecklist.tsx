@@ -106,10 +106,9 @@ export function GettingStartedChecklist() {
       </div>
 
       <p className="text-xs text-muted-foreground leading-relaxed mb-4">
-        A 5-step gentle intro that mirrors how Theralink works day-to-day: notice how you feel,
-        meet a Companion for what you're carrying, try one body-first skill, write one honest
-        line, and find people on a similar path. About 10 minutes total — pause anytime, pick
-        up where you left off.
+        A 4-step gentle intro that mirrors how Theralink works day-to-day: notice how you feel,
+        try one body-first skill, write one honest line, and find people on a similar path.
+        About 10 minutes total — pause anytime, pick up where you left off.
       </p>
 
       <div className="mb-4">
