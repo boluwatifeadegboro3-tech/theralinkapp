@@ -1,60 +1,58 @@
 ## Problem
 
-Four navigation/flow dead-ends across the support path and check-in:
+1. **IMG_4844 — "Putting something together…" hangs / hits 429.** The `tailored` step calls the `build-support-path` edge function with a 10s client timeout. When the function is slow, rate-limited (429), or rebuilds repeatedly on remount, the user is stuck staring at the spinner.
+2. **IMG_4845 — Fallback screen is cluttered and unclear.** When `planError` triggers, we render `PostCheckinSuggestion` ("Start a Guided Track" + "Explore Guided Tracks" + "Continue to Dashboard") AND a separate fallback cards block AND a Back/I'm done bar. Duplicate CTAs, no hierarchy, two competing "primary" actions, no clear "do this first" instruction.
 
-1. **IMG_4840 — "Skip this step" on `/focus/support-path` (step 1) is broken.** Skip jumps to step 2 (intensity/need) but leaves `topItem` null. The "Build my path" CTA is gated `disabled={!topItem || !needType}`, so the button stays grey forever.
-2. **IMG_4841 — Dashboard "Try a 2-minute grounding reset" goes to `/tools` (a hub), not directly to a grounding reset.** User wants the link to land straight on the reset.
-3. **IMG_4842 — "See what might help" on check-in's `need` step.** Today the button only enables once `needType` is selected and then the user is dropped into a long AI build that often shows nothing. User wants every need choice to always lead somewhere immediately and the suggestions screen to always render content.
-4. **IMG_4843 — The "Putting something together…" / "Skip to suggestions" loading screen on `/check-in` `tailored` step is a dead-end.** "Skip to suggestions" only flips `planError=true`, but when `PostCheckinSuggestion`'s heuristic returns zero items the component renders `null`, leaving the user staring at a blank screen with no way forward. The screen also has no back-to-previous-step link.
-5. **Back buttons always go to `/dashboard`.** In `CheckIn.tsx` (guided flow, lines 373–378 and 437–442) the back arrow is hard-coded to `navigate('/dashboard')` from every step. User wants Back to walk one step back through the flow, and only return to dashboard from the entry/pick screen.
+## Changes (UI/presentation only, in `src/pages/CheckIn.tsx`)
 
-## Changes
+### 1. Remove the AI build from the tailored step
 
-### 1. `src/pages/focus/SupportPath.tsx` — fix Skip and remove topItem gate
+- Delete the `useEffect` block (lines 176–227) that calls `supabase.functions.invoke('build-support-path', ...)`.
+- Remove `plan`, `planLoading`, `planError`, `planSlow` state and the `PathPlan` interface (lines 19–26, 75–78).
+- Remove `planRequestedRef`.
+- Delete the entire `{planLoading && ...}` block (lines 652–674) and the `{!planLoading && !planError && plan && ...}` block (lines 750–end of that branch).
+- Keep the `tailored` step itself — entering it just renders the curated suggestion screen immediately. No spinner, no network call, no 429 possible.
 
-- `StepLoudest` `onSkip` (line 183): instead of just `setStep(2)`, also set `topItem` to the first candidate if any, otherwise to the sentinel `"__skip__"`. So step 2's CTA is never blocked.
-- Step 2 (`StepIntensityNeed`) `disabled` prop (line 192): change to `disabled={!needType}` — `topItem` is no longer required to advance, because Skip means the user opted out of naming it.
-- `topLabel` memo (lines 91–95): when `topItem === "__skip__"`, return `"what you're carrying"` so the AI prompt and downstream copy still read naturally.
-- `startBuild` (line 97): drop the `!topItem` early-return; only require `needType`.
+### 2. Redesign the tailored screen as one organized list
 
-### 2. `src/lib/focusJourney.ts` — point the grounding skill at the actual reset
+Replace the current fallback markup (lines 676–748) with a single clean layout:
 
-For every `GROUP_JOURNEY[*].skill.route`, replace `/tools` with `/moments/ground` (the existing 5-4-3-2-1 grounding moment route, already in `App.tsx` line 164). Keep labels untouched. This makes the dashboard "Try a 2-minute grounding reset" land directly on the grounding reset, and also fixes the same dead-end in the steady-state Best Next Step and onboarding checklist that read `journey.skill.route`.
+```
+A few things that might help                 (h1)
+[eyebrow] Based on how you're feeling
+─────────────────────────────────────────────
 
-### 3. `src/pages/CheckIn.tsx` — back goes one step back, never silent dead-end
+▸ PRIMARY (highlighted card, picked from needType)
+  • calm_body  → "Try a 2-minute grounding reset" → /moments/ground
+  • make_sense → "Talk it through with Thera"     → /thera
+  • be_heard   → "Write what's loudest"           → /journal?compose=1
+  (if no needType: default to grounding reset)
 
-Replace the two hard-coded `navigate('/dashboard')` back buttons (lines 373–378 quick step header and 437–442 guided header) with a `goBack()` helper:
+▸ ALSO HELPFUL (two muted cards, the other two needType options)
 
-```ts
-const STEP_ORDER: Step[] = ['pick','open','mood','heaviness','helped','intensity','need','tailored'];
-const goBack = () => {
-  const i = STEP_ORDER.indexOf(step);
-  if (i <= 0) navigate('/dashboard');     // only from 'pick' entry
-  else setStep(STEP_ORDER[i - 1]);
-};
+▸ BUILD LONGER-TERM SKILLS (single muted card)
+  "Start a Guided Track" → /skills
+
+Footer:
+  [ ← Back ]                       [ I'm done ✓ ]
+  Continue to Dashboard  (tertiary text link, centered)
 ```
 
-The `quick` step's back still uses `setStep('pick')` (already correct). For `tailored`, `goBack()` returns the user to `need` (their previous screen).
+Concretely:
+- One `h2` "A few things that might help" + small eyebrow "Based on how you're feeling".
+- One `PrimaryCard` (filled border in `primary/40`, `primary/5` bg) — the action matching `needType`. Includes an UPPERCASE eyebrow "Start here" so users know what to do first.
+- A `Also helpful` section label, then the other two needType cards rendered as plain `bg-card` cards (no primary fill).
+- A `Build longer-term skills` section label with one card linking to `/skills` (the existing tracks hub the screenshot was using). Use the existing `BookOpen` icon and copy from `PostCheckinSuggestion` ("Build lasting skills with structured, expert-designed modules at your own pace.").
+- Drop `PostCheckinSuggestion` from this screen — its CTAs are folded into the layout above so there are no duplicates.
+- Footer row: `Back` (calls existing `goBack()`) on the left, `I'm done` (calls `setStep('done')`) on the right, and a small `Continue to Dashboard` text button centered below.
 
-### 4. `src/pages/CheckIn.tsx` — make the `tailored` loading screen always lead somewhere
+### 3. Verify the "See what might help" button
 
-In the `tailored` block (lines 630–662):
-
-- Add a "Back to previous step" link inside the `planLoading` panel (calls `goBack()`).
-- "Skip to suggestions" today does `setPlanLoading(false); setPlanError(true)`. Keep that, but also force the suggestions to always render something (next bullet).
-- When `!planLoading && planError` (lines 652–662), if `PostCheckinSuggestion` would render `null` (zero heuristic matches), fall back to a guaranteed always-available card list pulled from the user's `needType`:
-  - `calm_body` → CTA "Try a grounding reset" → `/moments/ground`
-  - `make_sense` → CTA "Talk it through with Thera" → `/thera`
-  - `be_heard` → CTA "Write what's loudest" → `/journal?compose=1`
-  - Unknown / no `needType` → show all three.
-  Implement this as a sibling block beneath `PostCheckinSuggestion` (or modify `PostCheckinSuggestion` to never return null). Easiest: add a small `<NeedFallbackCards needType={needType} onDismiss={…}/>` and render it whenever `planError && !planLoading`, alongside the existing component. Also include a "Back" button that calls `goBack()`.
-
-### 5. Plan response — ensure `plan` is never empty
-
-In `startBuild`/the check-in `tailored` effect, treat any response that has no `reset` route as `planError=true` so the user is routed to the always-on fallback instead of an empty `StepPath`. The hard-coded fallback already exists in `SupportPath.tsx` (lines 137–144); apply the same defensive default in `CheckIn.tsx`'s try block so `plan` is either populated or `planError` is set — never a third "loading forever" state.
+Confirm `step === 'need'` Next button (line 641) still routes to `setStep('tailored')` — no change needed; the new screen renders instantly so the button now actually leads somewhere useful.
 
 ## Out of scope
 
-- No changes to the AI prompt, edge function, or rate-limit logic.
-- No visual redesign of the cards or steppers — copy and routes only.
-- No changes to `/profile/focus-areas` (the user's "skip on edit focus" complaint refers to the support path's Skip, not the Focus Areas editor).
+- No changes to `build-support-path` edge function (it's still used by `/focus/support-path`).
+- No backend, rate-limit, or AI prompt changes.
+- No changes to the `done`, `pick`, `open`, `mood`, `heaviness`, `helped`, `intensity`, `need`, or `quick` steps.
+- No changes to `PostCheckinSuggestion` itself (still used elsewhere).
