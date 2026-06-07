@@ -153,36 +153,27 @@ export default function Dashboard() {
               })()}
             </div>
 
-            {/* Primary action card removed — JourneyPill is the single onboarding surface. */}
-
-
+            {/* Greeting */}
             <HeroGreeting nickname={profile?.nickname || null} checkIns={checkIns} />
-            <FocusLensStrip />
-            <FocusSuggestionsCard />
 
-            <CheckInPromptCard todayCheckedIn={todayCheckedIn} />
-            <NextSessionCard />
-            <RecentCheckinsCard checkIns={checkIns} />
+            {/* Mid grid: Mood · Focus · Recents */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+              <MoodQuickCard todayCheckedIn={todayCheckedIn} />
+              <FocusAreasMiniCard />
+              <RecentCheckinsMiniCard checkIns={checkIns as any} />
+            </div>
 
-            {(() => {
-              const weekAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
-              const count = checkIns.filter((c: any) => new Date(c.created_at).getTime() >= weekAgo).length;
-              if (count < 3) return null;
-              return (
-                <div className="rounded-2xl border border-primary/20 bg-primary/5 px-4 py-3 text-sm text-foreground">
-                  You&apos;ve checked in <span className="font-semibold text-primary">{count} times</span> this week. Small consistent acts add up.
-                </div>
-              );
-            })()}
-
-            <MomentsGrid />
-
+            {/* Crisis row */}
             <div className="space-y-2">
               <p className="eyebrow" style={{ color: '#4a7c6a' }}>If you're in crisis</p>
               <EmergencyRegulationButton variant="inline" />
             </div>
 
-            <BetweenSessionGrid />
+            {/* Right now (Moments) */}
+            <RightNowSection />
+
+            {/* Between-session support */}
+            <BetweenSessionSection />
 
             {/* Secondary surfaces below the fold on mobile */}
             <div className="lg:hidden space-y-3">
@@ -190,6 +181,7 @@ export default function Dashboard() {
               <TherapistSuggestionCard />
             </div>
 
+            {/* Daily reflection */}
             <div
               className="rounded-[20px] p-6 text-center"
               style={{ background: 'linear-gradient(135deg, #f5ede8 0%, #f0ece0 100%)' }}
