@@ -77,12 +77,8 @@ export default function GetHelp() {
             <TheralinkLogo size="lg" />
             <span className="text-xl font-bold text-foreground">THERALINK</span>
           </Link>
-          <Button variant="ghost" size="sm" asChild>
-            <Link to={user ? '/dashboard' : '/'}>
-              <ArrowLeft className="h-4 w-4 mr-2" />
-              {user ? t('common:nav.dashboard') : t('common:nav.home')}
-            </Link>
-          </Button>
+          <SmartBackButton label={user ? t('common:nav.dashboard') : t('common:nav.home')} fallback={user ? '/dashboard' : '/'} />
+
         </div>
       </header>
 

@@ -1,10 +1,11 @@
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/lib/auth';
 import {
-  ArrowLeft, BookOpen, Users, BarChart3, Heart, Brain,
+  BookOpen, Users, BarChart3, Heart, Brain,
   MessageCircle, Target, Compass, Sparkles, Activity,
   BookMarked, Shield, Zap, Search, FileText, TrendingUp, Wind
 } from 'lucide-react';
+import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
