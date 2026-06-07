@@ -16,20 +16,17 @@ import { AppScrollContainer } from '@/components/layout/AppScrollContainer';
 import { Week4ReflectionModal } from '@/components/dashboard/Week4ReflectionModal';
 import { UpdateExperiencesPrompt } from '@/components/profile/UpdateExperiencesPrompt';
 import { HeroGreeting } from '@/components/dashboard/HeroGreeting';
-import { FocusLensStrip } from '@/components/dashboard/FocusLensStrip';
-import { FocusSuggestionsCard } from '@/components/dashboard/FocusSuggestionsCard';
-import { CheckInPromptCard } from '@/components/dashboard/CheckInPromptCard';
-import { NextSessionCard } from '@/components/dashboard/NextSessionCard';
-import { RecentCheckinsCard } from '@/components/dashboard/RecentCheckinsCard';
+import { MoodQuickCard } from '@/components/dashboard/MoodQuickCard';
+import { FocusAreasMiniCard } from '@/components/dashboard/FocusAreasMiniCard';
+import { RecentCheckinsMiniCard } from '@/components/dashboard/RecentCheckinsMiniCard';
+import { SectionHeader } from '@/components/dashboard/SectionHeader';
 import { BetweenSessionGrid } from '@/components/dashboard/BetweenSessionGrid';
 import { MomentsGrid } from '@/components/dashboard/MomentsGrid';
-// CaptureFab removed per design — surface capture from explicit entry points instead.
 import { RiskFlagWarning } from '@/components/dashboard/RiskFlagWarning';
 
 import { AppTour } from '@/components/onboarding/AppTour';
 import { JourneyPill } from '@/components/dashboard/JourneyPill';
 import { TodaysPlanCard } from '@/components/dashboard/TodaysPlanCard';
-import { BestNextStepCard } from '@/components/dashboard/BestNextStepCard';
 import { WelcomeCard } from '@/components/dashboard/WelcomeCard';
 import { WeeklyRecapCard } from '@/components/dashboard/WeeklyRecapCard';
 import { TherapistSuggestionCard } from '@/components/dashboard/TherapistSuggestionCard';
