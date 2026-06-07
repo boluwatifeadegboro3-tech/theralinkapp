@@ -41,19 +41,27 @@ function orderForFocus(ids: string[]): Moment[] {
   });
 }
 
-export function MomentsGrid() {
+interface MomentsGridProps {
+  limit?: number;
+  hideHeader?: boolean;
+}
+
+export function MomentsGrid({ limit, hideHeader = false }: MomentsGridProps = {}) {
   const navigate = useNavigate();
   const { ids } = useFocusAreas();
   const moments = orderForFocus(ids);
+  const visible = typeof limit === 'number' ? moments.slice(0, limit) : moments;
 
   return (
     <section aria-label="Right now">
-      <div className="mb-3 flex items-baseline justify-between">
-        <p className="eyebrow" style={{ color: '#4a7c6a' }}>Right now</p>
-        <p className="text-xs text-muted-foreground">It's okay to just tap.</p>
-      </div>
-      <div className="grid grid-cols-2 gap-3">
-        {moments.map((m) => {
+      {!hideHeader && (
+        <div className="mb-3 flex items-baseline justify-between">
+          <p className="eyebrow" style={{ color: '#4a7c6a' }}>Right now</p>
+          <p className="text-xs text-muted-foreground">It's okay to just tap.</p>
+        </div>
+      )}
+      <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+        {visible.map((m) => {
           const Icon = m.icon;
           return (
             <button
@@ -76,3 +84,5 @@ export function MomentsGrid() {
     </section>
   );
 }
+
+MomentsGrid.total = MOMENTS.length;
