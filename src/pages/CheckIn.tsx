@@ -163,58 +163,8 @@ export default function CheckIn() {
     if (step === 'open' && openRef.current) openRef.current.focus();
   }, [step]);
 
-  // Build the tailored support path when we enter the tailored step
-  const planRequestedRef = useRef(false);
-  useEffect(() => {
-    if (step !== 'tailored' || plan || planLoading) return;
-    if (planRequestedRef.current) return;
-    planRequestedRef.current = true;
-    let cancelled = false;
-    const slowTimer = setTimeout(() => { if (!cancelled) setPlanSlow(true); }, 5000);
-    const timeoutTimer = setTimeout(() => {
-      if (!cancelled) {
-        setPlanError(true);
-        setPlanLoading(false);
-      }
-    }, 10000);
-    (async () => {
-      setPlanLoading(true);
-      setPlanError(false);
-      setPlanSlow(false);
-      try {
-        const sourceText = (promptResponse || freeText || helpedResponse || '').trim();
-        const firstWord = sourceText.split(/\s+/)[0]?.toLowerCase().replace(/[^a-z_]/g, '') || 'general';
-        const topItem = needType ? firstWord : 'general';
-        const topItemLabel = sourceText.slice(0, 120) || `Intensity ${intensity}/10`;
-        const { data, error } = await supabase.functions.invoke('build-support-path', {
-          body: {
-            topItem,
-            topItemLabel,
-            intensity,
-            needType: needType ?? 'make_sense',
-            allSelected: needType ? [needType] : [],
-          },
-        });
-        if (cancelled) return;
-        if (error || !data || (data as any).error) {
-          setPlanError(true);
-        } else {
-          setPlan(data as PathPlan);
-        }
-      } catch (e) {
-        if (!cancelled) setPlanError(true);
-      } finally {
-        if (!cancelled) setPlanLoading(false);
-        clearTimeout(slowTimer);
-        clearTimeout(timeoutTimer);
-      }
-    })();
-    return () => {
-      cancelled = true;
-      clearTimeout(slowTimer);
-      clearTimeout(timeoutTimer);
-    };
-  }, [step, plan, planLoading, promptResponse, freeText, helpedResponse, needType, intensity]);
+
+
 
   const heavinessPrompt = useMemo(() => resolveHeavinessPrompt(ctx), [ctx]);
 
