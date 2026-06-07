@@ -451,10 +451,10 @@ export default function CheckIn() {
       <div className="container max-w-lg mx-auto px-4 pt-6 pb-32">
         <div className="flex items-center justify-between mb-8">
           <button
-            onClick={() => navigate('/dashboard')}
+            onClick={goBack}
             className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
           >
-            <ArrowLeft className="h-4 w-4" /> Dashboard
+            <ArrowLeft className="h-4 w-4" /> Back
           </button>
           {step === 'open' && (
             <button
