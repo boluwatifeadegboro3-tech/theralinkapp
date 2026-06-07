@@ -82,6 +82,7 @@ export function HeroGreeting({ nickname, checkIns }: HeroGreetingProps) {
         <p className="eyebrow mb-3">{format(today, 'EEEE · MMMM d')}</p>
 
         <h1 className="font-display font-light text-3xl md:text-[32px] leading-[1.1] tracking-tight text-foreground">
+          <span className="sr-only">Your wellness dashboard — </span>
           {greetingFor()},
           {nickname && (
             <>
