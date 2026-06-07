@@ -175,8 +175,11 @@ export default function CheckIn() {
   }, [step]);
 
   // Build the tailored support path when we enter the tailored step
+  const planRequestedRef = useRef(false);
   useEffect(() => {
     if (step !== 'tailored' || plan || planLoading) return;
+    if (planRequestedRef.current) return;
+    planRequestedRef.current = true;
     let cancelled = false;
     const slowTimer = setTimeout(() => { if (!cancelled) setPlanSlow(true); }, 5000);
     const timeoutTimer = setTimeout(() => {
