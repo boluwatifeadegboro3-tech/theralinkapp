@@ -383,8 +383,8 @@ export default function JournalNewEntry() {
                   <Button className="w-full" asChild>
                     <Link to="/journal">View my journal</Link>
                   </Button>
-                  <Button variant="outline" className="w-full" asChild>
-                    <Link to="/dashboard">Back to dashboard</Link>
+                  <Button variant="outline" className="w-full" onClick={() => goBackSmart()}>
+                    Back
                   </Button>
                 </motion.div>
               </div>
