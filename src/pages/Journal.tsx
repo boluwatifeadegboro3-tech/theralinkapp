@@ -279,19 +279,21 @@ export default function Journal() {
             </div>
           ) : (
             filtered.map((entry, i) => (
-              <Link
+              <button
                 key={entry.id}
-                to={`/journal/entry/${entry.id}`}
+                type="button"
+                onClick={() => setSelected(entry as JournalEntryRow)}
                 style={{
                   background: '#fff',
                   borderRadius: 14,
                   padding: '14px 16px',
                   border: '1px solid #ece9e0',
                   cursor: 'pointer',
-                  textDecoration: 'none',
+                  textAlign: 'left',
                   color: 'inherit',
                   animation: `jFade 0.2s ease ${i * 0.04}s both`,
                   display: 'block',
+                  width: '100%',
                 }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8, gap: 8 }}>
@@ -319,11 +321,13 @@ export default function Journal() {
                     {entry.reflection_text}
                   </p>
                 )}
-              </Link>
+              </button>
             ))
           )}
         </div>
       </main>
+
+      <EntryDetailDialog entry={selected} open={!!selected} onOpenChange={(o) => !o && setSelected(null)} />
 
       <MobileBottomNav />
     </div>
