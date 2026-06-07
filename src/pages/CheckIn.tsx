@@ -175,6 +175,7 @@ export default function CheckIn() {
   }, [step]);
 
   // Build the tailored support path when we enter the tailored step
+  const planRequestedRef = useRef(false);
   useEffect(() => {
     if (step !== 'tailored' || plan || planLoading) return;
     let cancelled = false;
