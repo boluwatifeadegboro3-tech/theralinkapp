@@ -20,7 +20,6 @@ interface PathPlan {
   acknowledgement: string;
   insight: string;
   reset: { toolId: string; route: string; title: string; why: string };
-  companion: { id: string; route: string; title: string; why: string };
   journalPrompt: string;
   circleTag: string | null;
   gentleNextStep: string;
