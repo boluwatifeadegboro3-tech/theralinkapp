@@ -67,7 +67,7 @@ export default function Notifications() {
         <div className="max-w-2xl mx-auto md:mx-0 md:pl-12 px-5 py-3 flex items-center justify-between">
           <button
             type="button"
-            onClick={() => navigate(-1)}
+            onClick={() => goBack()}
             aria-label="Back"
             className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
           >
