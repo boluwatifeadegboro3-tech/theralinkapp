@@ -178,6 +178,8 @@ export default function CheckIn() {
   const planRequestedRef = useRef(false);
   useEffect(() => {
     if (step !== 'tailored' || plan || planLoading) return;
+    if (planRequestedRef.current) return;
+    planRequestedRef.current = true;
     let cancelled = false;
     const slowTimer = setTimeout(() => { if (!cancelled) setPlanSlow(true); }, 5000);
     const timeoutTimer = setTimeout(() => {
