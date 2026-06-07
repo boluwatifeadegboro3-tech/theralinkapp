@@ -180,7 +180,10 @@ export default function SupportPath() {
             value={topItem}
             onChange={setTopItem}
             onNext={() => setStep(2)}
-            onSkip={() => setStep(2)}
+            onSkip={() => {
+              if (!topItem) setTopItem(candidates[0]?.id ?? "__skip__");
+              setStep(2);
+            }}
           />
         ) : step === 2 ? (
           <StepIntensityNeed
@@ -189,7 +192,7 @@ export default function SupportPath() {
             needType={needType}
             setNeedType={setNeedType}
             onNext={startBuild}
-            disabled={!topItem || !needType}
+            disabled={!needType}
           />
         ) : (
           <StepPath
