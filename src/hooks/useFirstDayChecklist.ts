@@ -46,11 +46,24 @@ export function useFirstDayChecklist() {
     const [{ count: checkInCount }, { data: checkInsWithText }, { data: tools }] = await Promise.all([
       sb.from('check_ins').select('id', { count: 'exact', head: true }).eq('user_id', user.id),
       sb.from('check_ins').select('reflection_text, free_text').eq('user_id', user.id).limit(50),
-      sb.from('user_tool_entries').select('tool_id').eq('user_id', user.id).limit(50),
+      sb.from('user_tool_entries').select('tool_id, tool_type').eq('user_id', user.id).limit(50),
     ]);
 
-    const toolIds: string[] = (tools ?? []).map((t: any) => String(t.tool_id ?? ''));
-    const hasSkill = toolIds.some((id) => !(id.startsWith('co-') || id.startsWith('companion')));
+    const rows: Array<{ tool_id: any; tool_type: any }> = (tools ?? []) as any[];
+    // Skill counts as done if:
+    //  - any tool entry has a non-companion tool_id, OR
+    //  - any tool_type starts with `moment_` (grounding/spiral/etc) or `tool_`
+    const hasSkill = rows.some((r) => {
+      const id = String(r?.tool_id ?? '');
+      const type = String(r?.tool_type ?? '');
+      const idIsSkill = id.length > 0 && !id.startsWith('co-') && !id.startsWith('companion');
+      const typeIsSkill = type.startsWith('moment_') || type.startsWith('tool_');
+      return idIsSkill || typeIsSkill;
+    });
+
+    let skillLocalFlag = false;
+    try { skillLocalFlag = localStorage.getItem('theralink_journey_skill_done') === 'true'; } catch {}
+
     const hasJournal = (checkInsWithText ?? []).some(
       (r: any) => (r.reflection_text && r.reflection_text.trim().length > 0) || (r.free_text && r.free_text.trim().length > 0)
     );
@@ -60,7 +73,7 @@ export function useFirstDayChecklist() {
 
     setDone({
       check_in: (checkInCount ?? 0) > 0,
-      skill: hasSkill,
+      skill: hasSkill || skillLocalFlag,
       journal: hasJournal,
       circle: circleVisited,
     });
