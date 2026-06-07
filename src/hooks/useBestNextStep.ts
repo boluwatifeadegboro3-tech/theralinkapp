@@ -102,19 +102,7 @@ export function useBestNextStep(): { step: BestNextStep | null; loading: boolean
       };
     }
 
-    // Onboarding incomplete
-    if (!checklist.loading && !checklist.dismissed && checklist.completed < checklist.total) {
-      const next = checklist.items.find((i) => !i.done);
-      if (next) {
-        return {
-          eyebrow: 'Finish setting up your space',
-          message: next.description,
-          cta: next.label,
-          to: next.to,
-          source: 'onboarding',
-        };
-      }
-    }
+    // Onboarding tracking is handled exclusively by JourneyPill — no duplicate card here.
 
     // Tag-driven from last 48h
     const checkIns = dash?.checkIns ?? [];
