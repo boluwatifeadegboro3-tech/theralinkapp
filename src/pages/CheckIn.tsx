@@ -647,7 +647,7 @@ export default function CheckIn() {
                     <section className="space-y-2.5">
                       <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">Build longer-term skills</p>
                       <button
-                        onClick={() => navigate('/skills')}
+                        onClick={() => navigate('/tracks')}
                         className="w-full text-left p-4 rounded-2xl border border-card-border bg-card hover:border-primary/40 transition-colors"
                       >
                         <div className="flex items-start gap-3">
