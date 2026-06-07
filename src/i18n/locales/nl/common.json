@@ -205,6 +205,10 @@
     "acceptableUse": {
       "title": "Acceptable Use Policy",
       "description": "Platform rules and expectations for all Theralink users, including prohibited conduct and enforcement."
+    },
+    "progress": {
+      "title": "Progress & Insights",
+      "description": "View mood trends, check-in consistency, and personalised insights from your daily reflections — your private wellness progress over time."
     }
   },
   "questionnaireQuestions": {
