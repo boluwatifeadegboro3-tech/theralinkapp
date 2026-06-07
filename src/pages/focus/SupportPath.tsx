@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ArrowLeft, ArrowRight, Loader2, Check, Sparkles, BookOpen, NotebookPen, MessageCircle, Users } from "lucide-react";
+import { ArrowLeft, ArrowRight, Loader2, Check, Sparkles, NotebookPen, MessageCircle, Users } from "lucide-react";
 
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
