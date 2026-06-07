@@ -15,7 +15,6 @@ export interface BestNextStep {
   source:
     | 'session'
     | 'onboarding'
-    | 'unfinished-companion'
     | 'tag'
     | 'no-checkin'
     | 'no-journal'
@@ -24,7 +23,6 @@ export interface BestNextStep {
 }
 
 const GROUNDING_TAGS = ['overwhelm', 'overwhelmed', 'anxious', 'anxiety', 'panic', 'stressed', 'stress'];
-const LOW_TAGS = ['sad', 'low', 'heavy', 'numb', 'down', 'hopeless', 'grief'];
 const SLEEP_TAGS = ['tired', 'exhausted', 'insomnia', 'rumination', 'racing', 'sleep'];
 
 function isSameDay(a: Date, b: Date) {
@@ -53,7 +51,6 @@ export function useBestNextStep(): { step: BestNextStep | null; loading: boolean
   const { data: continuity } = useSessionContinuity(user?.id);
   const checklist = useFirstDayChecklist();
 
-  const [unfinished, setUnfinished] = useState<{ toolId: string } | null>(null);
   const [lastJournalAt, setLastJournalAt] = useState<Date | null>(null);
   const [eveningRitualToday, setEveningRitualToday] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -63,13 +60,7 @@ export function useBestNextStep(): { step: BestNextStep | null; loading: boolean
     (async () => {
       if (!user?.id) { setLoading(false); return; }
       const sb = supabase as any;
-      const [openTools, journalRows, ritualRows] = await Promise.all([
-        sb.from('user_tool_entries')
-          .select('tool_id, completed_at, created_at')
-          .eq('user_id', user.id)
-          .is('completed_at', null)
-          .order('created_at', { ascending: false })
-          .limit(10),
+      const [journalRows, ritualRows] = await Promise.all([
         sb.from('check_ins')
           .select('created_at, reflection_text, free_text')
           .eq('user_id', user.id)
@@ -84,8 +75,6 @@ export function useBestNextStep(): { step: BestNextStep | null; loading: boolean
           .limit(1),
       ]);
       if (cancelled) return;
-      const co = (openTools?.data ?? []).find((r: any) => String(r.tool_id ?? '').startsWith('co-'));
-      setUnfinished(co ? { toolId: String(co.tool_id) } : null);
       const lastJ = (journalRows?.data ?? []).find(
         (r: any) => (r.reflection_text && String(r.reflection_text).trim()) || (r.free_text && String(r.free_text).trim()),
       );
@@ -101,7 +90,7 @@ export function useBestNextStep(): { step: BestNextStep | null; loading: boolean
     if (dash?.hasRiskFlag) return null;
     const journey = resolveFocusJourney(ids);
 
-    // 2. Session within 24h
+    // Session within 24h
     if (continuity) {
       const who = continuity.therapistName ? `with ${continuity.therapistName} ` : '';
       return {
@@ -113,7 +102,7 @@ export function useBestNextStep(): { step: BestNextStep | null; loading: boolean
       };
     }
 
-    // 3. Onboarding incomplete
+    // Onboarding incomplete
     if (!checklist.loading && !checklist.dismissed && checklist.completed < checklist.total) {
       const next = checklist.items.find((i) => !i.done);
       if (next) {
@@ -127,18 +116,7 @@ export function useBestNextStep(): { step: BestNextStep | null; loading: boolean
       }
     }
 
-    // 4. Unfinished Companion
-    if (unfinished) {
-      return {
-        eyebrow: 'Pick up where you left off',
-        message: 'You have a Companion read open from last time.',
-        cta: 'Continue where you left off',
-        to: `/companions/${unfinished.toolId}`,
-        source: 'unfinished-companion',
-      };
-    }
-
-    // 5. Tag-driven from last 48h
+    // Tag-driven from last 48h
     const checkIns = dash?.checkIns ?? [];
     const since = Date.now() - 48 * 60 * 60 * 1000;
     const recent = checkIns.filter((c: any) => new Date(c.created_at).getTime() >= since);
@@ -160,15 +138,6 @@ export function useBestNextStep(): { step: BestNextStep | null; loading: boolean
           source: 'tag',
         };
       }
-      if (LOW_TAGS.includes(top)) {
-        return {
-          eyebrow: 'For you today',
-          message: 'Heaviness has shown up a few times — a short read might help.',
-          cta: 'Open a gentle read',
-          to: journey.companion.route,
-          source: 'tag',
-        };
-      }
       if (SLEEP_TAGS.includes(top)) {
         return {
           eyebrow: 'For you today',
@@ -180,7 +149,7 @@ export function useBestNextStep(): { step: BestNextStep | null; loading: boolean
       }
     }
 
-    // 6. No check-in today
+    // No check-in today
     const todayCheckIn = checkIns.some((c: any) => isSameDay(new Date(c.created_at), new Date()));
     if (!todayCheckIn) {
       return {
@@ -192,7 +161,7 @@ export function useBestNextStep(): { step: BestNextStep | null; loading: boolean
       };
     }
 
-    // 7. No journal in 5+ days
+    // No journal in 5+ days
     const fiveDaysAgo = Date.now() - 5 * 24 * 60 * 60 * 1000;
     if (!lastJournalAt || lastJournalAt.getTime() < fiveDaysAgo) {
       return {
@@ -204,7 +173,7 @@ export function useBestNextStep(): { step: BestNextStep | null; loading: boolean
       };
     }
 
-    // 8. Evening + ritual not done today
+    // Evening + ritual not done today
     const hour = new Date().getHours();
     if (hour >= 17 && !eveningRitualToday) {
       return {
@@ -216,7 +185,7 @@ export function useBestNextStep(): { step: BestNextStep | null; loading: boolean
       };
     }
 
-    // 9. Steady state — daily rotation across modalities
+    // Steady state — daily rotation between grounding skill and journal
     const todayKey = new Date().toISOString().slice(0, 10);
     const seedSrc = `${user?.id ?? 'anon'}-${todayKey}`;
     let seed = 0;
@@ -236,16 +205,9 @@ export function useBestNextStep(): { step: BestNextStep | null; loading: boolean
         to: '/journal?compose=1',
         source: 'steady',
       },
-      {
-        eyebrow: 'For you today',
-        message: `Built around ${journey.builtAround}.`,
-        cta: journey.companion.label,
-        to: journey.companion.route,
-        source: 'steady',
-      },
     ];
     return pool[seed % pool.length];
-  }, [dash, ids, continuity, checklist.loading, checklist.dismissed, checklist.completed, checklist.total, checklist.items, unfinished, lastJournalAt, eveningRitualToday, user?.id]);
+  }, [dash, ids, continuity, checklist.loading, checklist.dismissed, checklist.completed, checklist.total, checklist.items, lastJournalAt, eveningRitualToday, user?.id]);
 
   return { step, loading: loading || checklist.loading };
 }
