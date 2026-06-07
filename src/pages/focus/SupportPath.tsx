@@ -89,13 +89,13 @@ export default function SupportPath() {
   }, [selectedItems, customs]);
 
   const topLabel = useMemo(() => {
-    if (!topItem) return "";
+    if (!topItem || topItem === "__skip__") return "what you're carrying";
     if (topItem.startsWith("__custom__:")) return topItem.slice("__custom__:".length);
     return ALL_ITEM_LABELS.get(topItem)?.label ?? topItem;
   }, [topItem]);
 
   const startBuild = async () => {
-    if (!topItem || !needType) return;
+    if (!needType) return;
     setBuilding(true);
     setStep(3);
     try {
