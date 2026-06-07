@@ -66,16 +66,15 @@ serve(async (req) => {
     if (!LOVABLE_API_KEY) return json(fallback);
 
     // Ask the model to refine the human copy. Structure stays fixed.
-    const systemPrompt = `You are TheraLink, a clinical mental health companion. Tone: warm, plain English, second person, no emojis, no hustle language, no exclamation marks. Be physiological and grounded.
+    const systemPrompt = `You are TheraLink, a clinical mental health app. Tone: warm, plain English, second person, no emojis, no hustle language, no exclamation marks. Be physiological and grounded.
 
-You will receive a deterministic plan with a chosen reset and companion. You MUST keep the same toolId and companion id. Only refine the human copy fields.
+You will receive a deterministic plan with a chosen reset. You MUST keep the same toolId. Only refine the human copy fields.
 
 Respond with ONLY valid JSON:
 {
   "acknowledgement": "1 sentence acknowledging what they named, max 110 chars",
   "insight": "1 sentence pattern reflection that helps them understand the feeling, max 160 chars",
   "resetWhy": "1 short sentence explaining why this 2-min reset fits, max 120 chars",
-  "companionWhy": "1 short sentence explaining why this guided read fits, max 120 chars",
   "journalPrompt": "A short reflective second-person prompt, max 140 chars",
   "gentleNextStep": "1 warm sentence inviting them back tomorrow, max 120 chars"
 }`;
@@ -84,8 +83,7 @@ Respond with ONLY valid JSON:
 Intensity: ${intensity}/10. What they need: ${humanNeed(needType)}.
 Other things they also selected: ${allSelected.length ? allSelected.slice(0, 8).join(", ") : "none"}.
 
-Chosen reset (do not change): ${fallback.reset.title}
-Chosen guided read (do not change): ${fallback.companion.title}`;
+Chosen reset (do not change): ${fallback.reset.title}`;
 
     const aiResp = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
       method: "POST",
@@ -124,21 +122,14 @@ Chosen guided read (do not change): ${fallback.companion.title}`;
         ...fallback.reset,
         why: cap(refined.resetWhy, 120) || fallback.reset.why,
       },
-      companion: {
-        ...fallback.companion,
-        why: cap(refined.companionWhy, 120) || fallback.companion.why,
-      },
       journalPrompt: cap(refined.journalPrompt, 140) || fallback.journalPrompt,
       circleTag: fallback.circleTag,
       gentleNextStep: cap(refined.gentleNextStep, 120) || fallback.gentleNextStep,
     };
 
-    // Final safety: ensure the resolved ids are still in the known set.
     if (!KNOWN_RESET_IDS.includes(plan.reset.toolId)) plan.reset = fallback.reset;
-    if (!KNOWN_COMPANION_IDS.includes(plan.companion.id)) plan.companion = fallback.companion;
 
     void RESET_LOOKUP;
-    void COMPANION_LOOKUP;
 
     return json(plan);
   } catch (err) {
