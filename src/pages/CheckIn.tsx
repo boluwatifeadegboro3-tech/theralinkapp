@@ -302,6 +302,23 @@ export default function CheckIn() {
 
   if (!user) return null;
 
+  const STEP_ORDER: Step[] = ['pick', 'open', 'mood', 'heaviness', 'helped', 'intensity', 'need', 'tailored'];
+  const goBack = () => {
+    const i = STEP_ORDER.indexOf(step);
+    if (i <= 0) {
+      navigate('/dashboard');
+    } else {
+      // Reset plan state when leaving tailored
+      if (step === 'tailored') {
+        planRequestedRef.current = false;
+        setPlan(null);
+        setPlanLoading(false);
+        setPlanError(false);
+      }
+      setStep(STEP_ORDER[i - 1]);
+    }
+  };
+
   // ── DUMP MODE ────────────────────────────────────────────────────────────
   if (mode === 'dump' && step !== 'done') {
     return (
