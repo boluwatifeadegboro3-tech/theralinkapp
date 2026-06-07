@@ -93,7 +93,7 @@ function TimeToggle({ value, onChange }: { value: 7 | 30 | 90; onChange: (v: 7 |
 }
 
 export default function Progress() {
-  usePageMeta(PAGE_META.dashboard);
+  usePageMeta(PAGE_META.progress);
   const navigate = useNavigate();
   const { profile, loading: authLoading } = useAuth();
   const { isPremium } = useSubscription();
