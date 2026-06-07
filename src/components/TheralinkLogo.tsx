@@ -24,7 +24,7 @@ export const TheralinkLogo = forwardRef<HTMLImageElement, TheralinkLogoProps>(
       <img
         ref={ref}
         src={theralinkLogo}
-        alt="Theralink"
+        alt="Theralink logo"
         width={dim.w}
         height={dim.h}
         decoding="async"
