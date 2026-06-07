@@ -189,8 +189,9 @@ export function JourneyPill() {
             <ul style={{ display: 'flex', flexDirection: 'column', gap: 14, margin: 0, padding: 0, listStyle: 'none' }}>
               {items.map((item, i) => {
                 const isNext = !item.done && i === nextIdx;
-                const interactive = isNext;
+                const interactive = !item.done;
                 const Row: any = interactive ? 'button' : 'div';
+
                 return (
                   <li key={item.key}>
                     <Row

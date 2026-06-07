@@ -151,8 +151,8 @@ export default function Dashboard() {
               <JourneyPill />
             </div>
 
-            {/* THE primary action — one card, one tap, calm and personalized */}
-            <BestNextStepCard />
+            {/* Primary action card removed — JourneyPill is the single onboarding surface. */}
+
 
             <HeroGreeting nickname={profile?.nickname || null} checkIns={checkIns} />
             <FocusLensStrip />
