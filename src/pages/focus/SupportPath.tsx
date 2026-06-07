@@ -138,7 +138,6 @@ export default function SupportPath() {
         acknowledgement: "Thank you for naming this.",
         insight: "Naming what you're carrying is the first thing that lightens it.",
         reset: { toolId: "ground", route: "/moments/ground", title: "5-4-3-2-1 grounding", why: "A short body-first reset." },
-        companion: { id: "emotional-regulation", route: "/companions/emotional-regulation", title: "Emotional regulation", why: "A guided read for what you're sitting with." },
         journalPrompt: "What feels loudest right now, and what does it want you to know?",
         circleTag: null,
         gentleNextStep: "Come back tomorrow with one sentence about how this shifted.",
