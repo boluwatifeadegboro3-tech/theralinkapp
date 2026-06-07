@@ -129,7 +129,7 @@ export function TodaysPlanCard() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => navigate(step.route)}
+                  onClick={() => navigate(safeRoute(step.route))}
                   style={{
                     flex: 1, minWidth: 0, textAlign: 'left',
                     background: 'transparent', border: 'none', padding: 0, cursor: 'pointer',
