@@ -3,8 +3,6 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.2";
 import { checkRateLimit, ipPrefixFromRequest } from "../_shared/rate-limit.ts";
 import {
   buildFallbackPlan,
-  COMPANION_LOOKUP,
-  KNOWN_COMPANION_IDS,
   KNOWN_RESET_IDS,
   RESET_LOOKUP,
   type NeedType,
