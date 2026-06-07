@@ -711,13 +711,6 @@ export default function CheckIn() {
                     </div>
                   </Link>
 
-                  <Link
-                    to={`/journal?prompt=${encodeURIComponent(plan.journalPrompt)}`}
-                    className="flex items-center gap-2 text-sm text-primary hover:underline underline-offset-4"
-                  >
-                    <Pencil className="h-3.5 w-3.5" />
-                    Write about this: <span className="text-muted-foreground italic">"{plan.journalPrompt}"</span>
-                  </Link>
 
                   <p className="text-xs text-muted-foreground text-center pt-2">{plan.gentleNextStep}</p>
 
