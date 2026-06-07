@@ -1,58 +1,59 @@
-## Problem
 
-1. **IMG_4844 — "Putting something together…" hangs / hits 429.** The `tailored` step calls the `build-support-path` edge function with a 10s client timeout. When the function is slow, rate-limited (429), or rebuilds repeatedly on remount, the user is stuck staring at the spinner.
-2. **IMG_4845 — Fallback screen is cluttered and unclear.** When `planError` triggers, we render `PostCheckinSuggestion` ("Start a Guided Track" + "Explore Guided Tracks" + "Continue to Dashboard") AND a separate fallback cards block AND a Back/I'm done bar. Duplicate CTAs, no hierarchy, two competing "primary" actions, no clear "do this first" instruction.
+## Deeper rescan results
 
-## Changes (UI/presentation only, in `src/pages/CheckIn.tsx`)
+Re-ran the full security scan. 130 findings total across 3 scanners.
 
-### 1. Remove the AI build from the tailored step
+### Comparison against current @security-memory
 
-- Delete the `useEffect` block (lines 176–227) that calls `supabase.functions.invoke('build-support-path', ...)`.
-- Remove `plan`, `planLoading`, `planError`, `planSlow` state and the `PathPlan` interface (lines 19–26, 75–78).
-- Remove `planRequestedRef`.
-- Delete the entire `{planLoading && ...}` block (lines 652–674) and the `{!planLoading && !planError && plan && ...}` block (lines 750–end of that branch).
-- Keep the `tailored` step itself — entering it just renders the curated suggestion screen immediately. No spinner, no network call, no 429 possible.
+The 3 findings previously ignored (`therapist_reviews.reviewer_user_id`, `early_access_signups.email`, `email_unsubscribe_tokens`, `therapist_referrals.invitee_email`) **did not resurface** — column-level REVOKE + admin-only RLS held up.
 
-### 2. Redesign the tailored screen as one organized list
+The deeper `supabase_lov` agent surfaced **3 new findings** not previously documented.
 
-Replace the current fallback markup (lines 676–748) with a single clean layout:
+### New actionable findings (2)
 
-```
-A few things that might help                 (h1)
-[eyebrow] Based on how you're feeling
-─────────────────────────────────────────────
+1. **`user_achievements` — self-grant exploit** (MISSING_RLS_PROTECTION)
+   INSERT policy is `auth.uid() = user_id` with no validation of `achievement_id`. Any signed-in user can award themselves any achievement (badges, streak rewards, etc.).
+   **Fix:** Restrict INSERT to `service_role`, route grants through a `SECURITY DEFINER` RPC (or trigger) that validates the user actually earned the achievement.
 
-▸ PRIMARY (highlighted card, picked from needType)
-  • calm_body  → "Try a 2-minute grounding reset" → /moments/ground
-  • make_sense → "Talk it through with Thera"     → /thera
-  • be_heard   → "Write what's loudest"           → /journal?compose=1
-  (if no needType: default to grounding reset)
+2. **`therapist_clients` — client can rewrite sensitive columns** (MISSING_RLS_PROTECTION)
+   Policy `Clients can update own connection status` uses `USING (auth.uid() = client_user_id)` with no `WITH CHECK` and no column scope. A client can flip `messaging_disabled`, mutate `settings` jsonb, change `status`, or set `is_demo` — undermining therapist controls.
+   **Fix:** Replace with a column-scoped UPDATE policy (e.g. only allow `status` transitions client-side) and add a `WITH CHECK` mirroring the USING clause. Sensitive columns (`messaging_disabled`, `settings`, `is_demo`) move to therapist-only or service_role writes.
 
-▸ ALSO HELPFUL (two muted cards, the other two needType options)
+### Advisory only (1)
 
-▸ BUILD LONGER-TERM SKILLS (single muted card)
-  "Start a Guided Track" → /skills
+3. **`profiles` — mixed public/sensitive columns** (EXPOSED_SENSITIVE_DATA, advisory)
+   Default-deny is in place; finding is a reminder not to introduce anon/SSR routes that read the full row. No code change required now; record in memory to keep future edits safe.
 
-Footer:
-  [ ← Back ]                       [ I'm done ✓ ]
-  Continue to Dashboard  (tertiary text link, centered)
-```
+### Known noise (127, no action)
 
-Concretely:
-- One `h2` "A few things that might help" + small eyebrow "Based on how you're feeling".
-- One `PrimaryCard` (filled border in `primary/40`, `primary/5` bg) — the action matching `needType`. Includes an UPPERCASE eyebrow "Start here" so users know what to do first.
-- A `Also helpful` section label, then the other two needType cards rendered as plain `bg-card` cards (no primary fill).
-- A `Build longer-term skills` section label with one card linking to `/skills` (the existing tracks hub the screenshot was using). Use the existing `BookOpen` icon and copy from `PostCheckinSuggestion` ("Build lasting skills with structured, expert-designed modules at your own pace.").
-- Drop `PostCheckinSuggestion` from this screen — its CTAs are folded into the layout above so there are no duplicates.
-- Footer row: `Back` (calls existing `goBack()`) on the left, `I'm done` (calls `setStep('done')`) on the right, and a small `Continue to Dashboard` text button centered below.
+- ~115× `SUPA_anon_security_definer_function_executable` / `SUPA_authenticated_security_definer_function_executable` — our `has_role`, `cleanup_user_data`, invite-code lookup, etc. are intentionally callable; each is hardened with explicit auth checks and stable `search_path`. Already justified in memory.
+- 4× `SUPA_function_search_path_mutable` — leftover helper functions; low-risk warn.
+- 1× `SUPA_extension_in_public`, 1× `SUPA_rls_policy_always_true`, 1× `SUPA_public_bucket_allows_listing` — all previously reviewed (public marketplace reads, public therapist-avatar bucket).
 
-### 3. Verify the "See what might help" button
+These are batched in a single `ignore` call with a justification pointing at the memory entry.
 
-Confirm `step === 'need'` Next button (line 641) still routes to `setStep('tailored')` — no change needed; the new screen renders instantly so the button now actually leads somewhere useful.
+### Execution order (build mode)
 
-## Out of scope
+1. **Migration A — `user_achievements` hardening**
+   - Drop existing INSERT policy.
+   - `REVOKE INSERT ON public.user_achievements FROM authenticated;`
+   - Add `SECURITY DEFINER` RPC `grant_achievement(_achievement_id text)` that validates earn conditions per achievement type and inserts as service_role; `GRANT EXECUTE` to `authenticated`.
+   - Update any client code currently calling `from('user_achievements').insert(...)` to use the new RPC.
 
-- No changes to `build-support-path` edge function (it's still used by `/focus/support-path`).
-- No backend, rate-limit, or AI prompt changes.
-- No changes to the `done`, `pick`, `open`, `mood`, `heaviness`, `helped`, `intensity`, `need`, or `quick` steps.
-- No changes to `PostCheckinSuggestion` itself (still used elsewhere).
+2. **Migration B — `therapist_clients` UPDATE scope**
+   - Drop `Clients can update own connection status`.
+   - Recreate as: `FOR UPDATE TO authenticated USING (auth.uid() = client_user_id) WITH CHECK (auth.uid() = client_user_id AND messaging_disabled IS NOT DISTINCT FROM (SELECT messaging_disabled FROM therapist_clients t WHERE t.id = therapist_clients.id) AND is_demo IS NOT DISTINCT FROM (...) AND settings IS NOT DISTINCT FROM (...))` — or simpler: split into two policies, one therapist-only for sensitive cols, one client-only for `status`.
+   - Verify therapist policy still allows updating `messaging_disabled` etc.
+
+3. **Mark findings**
+   - `mark_as_fixed` the two MISSING_RLS_PROTECTION findings post-migration.
+   - `ignore` the 127 linter noise findings + the `profiles` advisory, pointing at memory.
+
+4. **Update @security-memory**
+   - Add: `user_achievements` writes are RPC-gated.
+   - Add: `therapist_clients` client UPDATE is column-scoped to `status`.
+   - Add: `profiles` full-row reads are default-deny; marketplace must always project public columns explicitly.
+
+### Want me to proceed?
+
+Two real issues, both fixable with small RLS migrations. The rest is documented noise. Approve and I'll implement migrations A + B, update memory, and close the scanner findings.
