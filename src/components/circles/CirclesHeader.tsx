@@ -1,8 +1,7 @@
 import { Link } from 'react-router-dom';
-import { ArrowLeft } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { Button } from '@/components/ui/button';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
+import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 
 export function CirclesHeader() {
   const { t } = useTranslation('common');
@@ -16,12 +15,7 @@ export function CirclesHeader() {
             Thera<span className="text-primary">link</span>
           </span>
         </Link>
-        <Link to="/dashboard" aria-label={t('nav.dashboard')}>
-          <Button variant="ghost" size="sm" className="font-sans">
-            <ArrowLeft className="h-4 w-4 mr-2" aria-hidden="true" />
-            {t('nav.dashboard')}
-          </Button>
-        </Link>
+        <SmartBackButton label={t('nav.back')} />
       </div>
     </header>
   );
