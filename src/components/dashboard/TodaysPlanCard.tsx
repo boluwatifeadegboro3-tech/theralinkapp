@@ -9,6 +9,15 @@ const FOREST = '#2d4a3e';
 const MUTED = '#8a8a7a';
 const PEND_BORDER = '#c8c3b8';
 
+// Remap any stale/invalid routes from older cached AI plans to real app routes.
+function safeRoute(route: string): string {
+  if (!route) return '/dashboard';
+  if (route.startsWith('/companions')) return '/thera';
+  if (route.startsWith('/journal?')) return '/journal/new';
+  if (route === '/moments/far-away') return '/moments/faraway';
+  return route;
+}
+
 export function TodaysPlanCard() {
   const navigate = useNavigate();
   const { plan, loading, refreshing, toggleStep, refresh, canRefresh } = useDailyPlan();
