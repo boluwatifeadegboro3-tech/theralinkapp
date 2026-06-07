@@ -176,7 +176,7 @@ export default function CheckIn() {
     ]));
   };
 
-  const completeAndSave = async (opts?: { goToTailored?: boolean }) => {
+  const completeAndSave = async (opts?: { goToTailored?: boolean; navigateTo?: string }) => {
     if (!user) return;
     const terms = scanForRisk();
     if (terms.length > 0) {
@@ -184,8 +184,9 @@ export default function CheckIn() {
       setShowCrisis(true);
       // Save flag but still save the check-in (so therapist can see context)
     }
-    await saveCheckIn(terms, opts?.goToTailored ?? false);
+    await saveCheckIn(terms, opts?.goToTailored ?? false, opts?.navigateTo);
   };
+
 
   const saveCheckIn = async (riskTerms: string[], goToTailored: boolean) => {
     if (!user || submitting) return;
