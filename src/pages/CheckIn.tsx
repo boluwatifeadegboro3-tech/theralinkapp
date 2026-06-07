@@ -582,168 +582,112 @@ export default function CheckIn() {
               initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}
               className="space-y-6"
             >
-              {planLoading && (
-                <div className="flex flex-col items-center justify-center py-16 text-center space-y-3">
-                  <Loader2 className="h-6 w-6 text-primary animate-spin" />
-                  <p className="text-sm text-muted-foreground">Putting something together for you…</p>
-                  <p className="text-xs text-muted-foreground/80">This usually takes a few seconds.</p>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => { setPlanLoading(false); setPlanError(true); }}
-                    className="mt-2 text-xs text-muted-foreground"
-                  >
-                    Skip to suggestions
-                  </Button>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={goBack}
-                    className="text-xs text-muted-foreground"
-                  >
-                    <ArrowLeft className="h-3.5 w-3.5 mr-1" /> Back
-                  </Button>
-                </div>
-              )}
+              {(() => {
+                const ACTIONS: Record<NeedType, { icon: any; title: string; sub: string; route: string }> = {
+                  calm_body: { icon: Wind, title: 'Try a 2-minute grounding reset', sub: 'A short body-first reset to settle your system.', route: '/moments/ground' },
+                  make_sense: { icon: MessageCircle, title: 'Talk it through with Thera', sub: 'Bring it into a conversation and untangle it.', route: '/thera' },
+                  be_heard: { icon: Pencil, title: "Write what's loudest", sub: 'Get it out of your head and onto the page.', route: '/journal?compose=1' },
+                };
+                const primaryKey: NeedType = needType ?? 'calm_body';
+                const primary = ACTIONS[primaryKey];
+                const secondaryKeys = (Object.keys(ACTIONS) as NeedType[]).filter((k) => k !== primaryKey);
+                const PrimaryIcon = primary.icon;
+                return (
+                  <div className="space-y-7">
+                    <div className="space-y-1.5">
+                      <p className="text-xs font-medium text-primary uppercase tracking-wider">Based on how you're feeling</p>
+                      <h2 className="text-2xl font-display font-light text-foreground">A few things that might help</h2>
+                    </div>
 
-              {!planLoading && planError && (
-                <div className="space-y-4">
-                  <h2 className="text-xl font-medium text-foreground">A few things that might help</h2>
-                  <PostCheckinSuggestion
-                    mood={moodSet ? gradientToMood(moodGradient) : 5}
-                    stress={intensity}
-                    feelingTags={needType ? [needType] : []}
-                    onDismiss={() => navigate('/dashboard')}
-                  />
-                  {/* Always-on fallback cards based on needType so the screen is never empty */}
-                  <div className="space-y-2">
-                    {(needType === 'calm_body' || !needType) && (
+                    {/* Start here */}
+                    <section className="space-y-2.5">
+                      <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">Start here</p>
                       <button
-                        onClick={() => navigate('/moments/ground')}
-                        className="w-full text-left p-4 rounded-2xl border-[1.5px] border-primary/40 bg-primary/5 hover:border-primary transition-colors"
+                        onClick={() => navigate(primary.route)}
+                        className="w-full text-left p-5 rounded-2xl border-[1.5px] border-primary/40 bg-primary/5 hover:border-primary hover:bg-primary/10 transition-colors"
                       >
                         <div className="flex items-start gap-3">
-                          <div className="w-9 h-9 rounded-xl bg-background border border-primary/20 flex items-center justify-center shrink-0">
-                            <Wind className="h-4 w-4 text-primary" />
+                          <div className="w-10 h-10 rounded-xl bg-background border border-primary/20 flex items-center justify-center shrink-0">
+                            <PrimaryIcon className="h-5 w-5 text-primary" />
                           </div>
-                          <div className="flex-1">
-                            <div className="font-medium text-foreground">Try a 2-minute grounding reset</div>
-                            <div className="text-xs text-muted-foreground mt-0.5">A short body-first reset.</div>
+                          <div className="flex-1 min-w-0">
+                            <div className="font-medium text-foreground text-base">{primary.title}</div>
+                            <div className="text-sm text-muted-foreground mt-1">{primary.sub}</div>
                           </div>
-                          <ArrowRight className="h-4 w-4 text-muted-foreground mt-2" />
+                          <ArrowRight className="h-4 w-4 text-primary mt-3 shrink-0" />
                         </div>
                       </button>
-                    )}
-                    {(needType === 'make_sense' || !needType) && (
+                    </section>
+
+                    {/* Also helpful */}
+                    <section className="space-y-2.5">
+                      <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">Also helpful</p>
+                      <div className="space-y-2">
+                        {secondaryKeys.map((k) => {
+                          const a = ACTIONS[k];
+                          const Icon = a.icon;
+                          return (
+                            <button
+                              key={k}
+                              onClick={() => navigate(a.route)}
+                              className="w-full text-left p-4 rounded-2xl border border-card-border bg-card hover:border-primary/40 transition-colors"
+                            >
+                              <div className="flex items-start gap-3">
+                                <div className="w-9 h-9 rounded-xl bg-muted flex items-center justify-center shrink-0">
+                                  <Icon className="h-4 w-4 text-foreground/70" />
+                                </div>
+                                <div className="flex-1 min-w-0">
+                                  <div className="font-medium text-foreground">{a.title}</div>
+                                  <div className="text-xs text-muted-foreground mt-0.5">{a.sub}</div>
+                                </div>
+                                <ArrowRight className="h-4 w-4 text-muted-foreground mt-2 shrink-0" />
+                              </div>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </section>
+
+                    {/* Build longer-term skills */}
+                    <section className="space-y-2.5">
+                      <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">Build longer-term skills</p>
                       <button
-                        onClick={() => navigate('/thera')}
+                        onClick={() => navigate('/skills')}
                         className="w-full text-left p-4 rounded-2xl border border-card-border bg-card hover:border-primary/40 transition-colors"
                       >
                         <div className="flex items-start gap-3">
                           <div className="w-9 h-9 rounded-xl bg-muted flex items-center justify-center shrink-0">
                             <BookOpen className="h-4 w-4 text-foreground/70" />
                           </div>
-                          <div className="flex-1">
-                            <div className="font-medium text-foreground">Talk it through with Thera</div>
-                            <div className="text-xs text-muted-foreground mt-0.5">Bring it into a conversation.</div>
+                          <div className="flex-1 min-w-0">
+                            <div className="font-medium text-foreground">Start a Guided Track</div>
+                            <div className="text-xs text-muted-foreground mt-0.5">Structured, expert-designed modules at your own pace.</div>
                           </div>
-                          <ArrowRight className="h-4 w-4 text-muted-foreground mt-2" />
+                          <ArrowRight className="h-4 w-4 text-muted-foreground mt-2 shrink-0" />
                         </div>
                       </button>
-                    )}
-                    {(needType === 'be_heard' || !needType) && (
+                    </section>
+
+                    {/* Footer */}
+                    <div className="space-y-3 pt-2">
+                      <div className="flex gap-2">
+                        <Button variant="outline" onClick={goBack} className="flex-1">
+                          <ArrowLeft className="h-4 w-4 mr-1" /> Back
+                        </Button>
+                        <Button onClick={() => setStep('done')} className="flex-1">
+                          I'm done <Check className="h-4 w-4 ml-1" />
+                        </Button>
+                      </div>
                       <button
-                        onClick={() => navigate('/journal?compose=1')}
-                        className="w-full text-left p-4 rounded-2xl border border-card-border bg-card hover:border-primary/40 transition-colors"
+                        onClick={() => navigate('/dashboard')}
+                        className="w-full text-center text-sm text-muted-foreground hover:text-foreground transition-colors"
                       >
-                        <div className="flex items-start gap-3">
-                          <div className="w-9 h-9 rounded-xl bg-muted flex items-center justify-center shrink-0">
-                            <Pencil className="h-4 w-4 text-foreground/70" />
-                          </div>
-                          <div className="flex-1">
-                            <div className="font-medium text-foreground">Write what's loudest</div>
-                            <div className="text-xs text-muted-foreground mt-0.5">Get it out of your head.</div>
-                          </div>
-                          <ArrowRight className="h-4 w-4 text-muted-foreground mt-2" />
-                        </div>
+                        Continue to Dashboard
                       </button>
-                    )}
-                  </div>
-                  <div className="flex gap-2 pt-2">
-                    <Button variant="outline" onClick={goBack} className="flex-1">
-                      <ArrowLeft className="h-4 w-4 mr-1" /> Back
-                    </Button>
-                    <Button onClick={() => setStep('done')} className="flex-1">
-                      I'm done <Check className="h-4 w-4 ml-1" />
-                    </Button>
-                  </div>
-                </div>
-              )}
-
-              {!planLoading && !planError && plan && (
-                <div className="space-y-5">
-                  <div className="flex items-center gap-2">
-                    <TheralinkLogo size="xs" />
-                    <span className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
-                      For you, right now
-                    </span>
-                  </div>
-
-                  <div className="space-y-2">
-                    <p className="text-lg font-medium text-foreground leading-snug">{plan.acknowledgement}</p>
-                    <p className="text-sm text-muted-foreground leading-relaxed">{plan.insight}</p>
-                  </div>
-
-                  <button
-                    onClick={() => navigate(plan.reset.route)}
-                    className="w-full text-left p-4 rounded-2xl border-[1.5px] border-primary/40 bg-primary/5 hover:border-primary hover:bg-primary/10 transition-colors"
-                  >
-                    <div className="flex items-start gap-3">
-                      <div className="w-9 h-9 rounded-xl bg-background/70 border border-primary/20 flex items-center justify-center shrink-0">
-                        <Wind className="h-4 w-4 text-primary" />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <div className="text-xs text-primary font-medium uppercase tracking-wide mb-0.5">
-                          Try this 2-minute reset
-                        </div>
-                        <div className="font-medium text-foreground">{plan.reset.title}</div>
-                        <div className="text-xs text-muted-foreground mt-1">{plan.reset.why}</div>
-                      </div>
-                      <ArrowRight className="h-4 w-4 text-muted-foreground mt-2 shrink-0" />
                     </div>
-                  </button>
-
-                  <Link
-                    to={`/journal?prompt=${encodeURIComponent(plan.journalPrompt)}`}
-                    className="w-full text-left p-4 rounded-2xl border border-card-border bg-card hover:border-primary/40 transition-colors block"
-                  >
-                    <div className="flex items-start gap-3">
-                      <div className="w-9 h-9 rounded-xl bg-muted flex items-center justify-center shrink-0">
-                        <Pencil className="h-4 w-4 text-foreground/70" />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <div className="text-xs text-muted-foreground font-medium uppercase tracking-wide mb-0.5">
-                          Journal this
-                        </div>
-                        <div className="font-medium text-foreground italic">"{plan.journalPrompt}"</div>
-                      </div>
-                      <ArrowRight className="h-4 w-4 text-muted-foreground mt-2 shrink-0" />
-                    </div>
-                  </Link>
-
-
-                  <p className="text-xs text-muted-foreground text-center pt-2">{plan.gentleNextStep}</p>
-
-                  <div className="flex gap-2 pt-2">
-                    <Button variant="outline" onClick={() => navigate('/dashboard')} className="flex-1">
-                      Back to dashboard
-                    </Button>
-                    <Button onClick={() => setStep('done')} className="flex-1">
-                      I'm done <Check className="h-4 w-4 ml-1" />
-                    </Button>
                   </div>
-                </div>
-              )}
+                );
+              })()}
             </motion.div>
           )}
         </AnimatePresence>
