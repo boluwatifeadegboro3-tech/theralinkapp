@@ -1,0 +1,22 @@
+# Theralink
+
+> Theralink is the operating system for modern therapy — a therapist-pays platform that gives clients a structured place to land between sessions with gentle check-ins, regulation tools, and reflection. Clients use it free.
+
+Theralink supports therapists with session insights, client engagement tools, and clinical workflows (SOAP notes, homework, assessments), while giving clients private, therapist-curated tools for emotional regulation, journaling, and peer support. Mental health data is strictly private, encrypted at rest (AES-256) and in transit (TLS 1.3), and never used for AI training. Theralink is not a crisis service — clinical responsibility stays with the therapist.
+
+## Pages
+
+- [Home](/): Overview of Theralink for therapists and clients.
+- [For therapists](/become-therapist): How therapists use Theralink, pricing, and signup.
+- [Pricing](/become-therapist): Therapist plans — Free, Starter, Pro.
+- [Contact](/contact): Get in touch with the Theralink team.
+- [Get help](/get-help): Crisis resources and emergency support contacts.
+
+## Legal
+
+- [Privacy Policy](/privacy-policy): How we handle personal and clinical data.
+- [Terms of Service](/terms-of-service): Platform terms and conditions.
+- [Data Processing Agreement](/dpa): GDPR / UK-DPA processor terms for therapists.
+- [Safeguarding Policy](/safeguarding): Safeguarding users at risk of harm.
+- [Acceptable Use Policy](/acceptable-use): Platform rules and prohibited conduct.
+- [Therapist Agreement](/therapist-agreement): Professional terms for therapists.
