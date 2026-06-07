@@ -642,7 +642,7 @@ export default function Circles() {
           </div>
         </div>
         <div className="max-w-3xl mx-auto">
-          <NextStepFooter currentPage="circle" prefer={['check-in', 'journal', 'companion', 'skill']} />
+          <NextStepFooter currentPage="circle" prefer={['check-in', 'journal', 'skill']} />
         </div>
       </main>
 

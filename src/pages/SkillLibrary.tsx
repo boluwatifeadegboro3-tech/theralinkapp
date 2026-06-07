@@ -209,7 +209,7 @@ export default function SkillLibrary() {
             ))}
           </div>
         )}
-        <NextStepFooter currentPage="skill" prefer={['check-in', 'journal', 'companion', 'circle']} />
+        <NextStepFooter currentPage="skill" prefer={['check-in', 'journal', 'circle']} />
       </main>
 
       <SkillPracticeModal

@@ -22,7 +22,6 @@ import {
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
-import { COMPANIONS } from '@/data/companions';
 
 interface SuggestResourceDialogProps {
   open: boolean;
@@ -31,7 +30,7 @@ interface SuggestResourceDialogProps {
   clientName: string;
 }
 
-type SuggestionType = 'companion' | 'skill' | 'journal_prompt';
+type SuggestionType = 'skill' | 'journal_prompt';
 
 const TOOL_OPTIONS: { id: string; label: string }[] = [
   { id: 'cold-reset', label: 'Cold Reset (2 min)' },
@@ -53,14 +52,14 @@ export function SuggestResourceDialog({
 }: SuggestResourceDialogProps) {
   const { user } = useAuth();
   const { toast } = useToast();
-  const [type, setType] = useState<SuggestionType>('companion');
+  const [type, setType] = useState<SuggestionType>('skill');
   const [target, setTarget] = useState('');
   const [note, setNote] = useState('');
   const [customPrompt, setCustomPrompt] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
   const reset = () => {
-    setType('companion');
+    setType('skill');
     setTarget('');
     setNote('');
     setCustomPrompt('');
@@ -72,11 +71,7 @@ export function SuggestResourceDialog({
     let suggestionTarget = target;
     let title = '';
 
-    if (type === 'companion') {
-      const c = COMPANIONS.find((x) => x.id === target);
-      if (!c) return;
-      title = c.title;
-    } else if (type === 'skill') {
+    if (type === 'skill') {
       const t = TOOL_OPTIONS.find((x) => x.id === target);
       if (!t) return;
       title = `Try: ${t.label}`;
@@ -91,7 +86,7 @@ export function SuggestResourceDialog({
     const { error } = await supabase.from('therapist_assignments').insert({
       therapist_id: user.id,
       client_id: clientId,
-      assignment_type: type === 'skill' ? 'skill' : type === 'companion' ? 'custom' : 'journal_prompt',
+      assignment_type: type === 'skill' ? 'skill' : 'journal_prompt',
       suggestion_type: type,
       suggestion_target: suggestionTarget,
       title,
@@ -150,30 +145,11 @@ export function SuggestResourceDialog({
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="companion">Companion (a short guided read)</SelectItem>
                 <SelectItem value="skill">Skill / body-first tool</SelectItem>
                 <SelectItem value="journal_prompt">Journal prompt</SelectItem>
               </SelectContent>
             </Select>
           </div>
-
-          {type === 'companion' && (
-            <div className="space-y-2">
-              <Label>Companion</Label>
-              <Select value={target} onValueChange={setTarget}>
-                <SelectTrigger>
-                  <SelectValue placeholder="Choose a companion" />
-                </SelectTrigger>
-                <SelectContent className="max-h-64">
-                  {COMPANIONS.slice(0, 30).map((c) => (
-                    <SelectItem key={c.id} value={c.id}>
-                      {c.title}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-          )}
 
           {type === 'skill' && (
             <div className="space-y-2">

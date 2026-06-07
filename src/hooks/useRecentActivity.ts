@@ -1,10 +1,9 @@
 import { useEffect, useState, useCallback } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
-import { COMPANIONS } from '@/data/companions';
 
 export interface RecentItem {
-  key: 'companion' | 'journal' | 'skill';
+  key: 'journal' | 'skill';
   label: string;
   description: string;
   to: string;
@@ -12,8 +11,8 @@ export interface RecentItem {
 }
 
 /**
- * Pulls the user's most recent companion read, journal/reflection, and skill
- * entry so the dashboard can offer a "Continue where you left off" card.
+ * Pulls the user's most recent journal/reflection and skill entry so the
+ * dashboard can offer a "Continue where you left off" card.
  */
 export function useRecentActivity() {
   const { user } = useAuth();
@@ -39,18 +38,6 @@ export function useRecentActivity() {
     ]);
 
     const list: RecentItem[] = [];
-
-    const lastCompanion = (tools ?? []).find((t: any) => String(t.tool_id ?? '').startsWith('co-'));
-    if (lastCompanion) {
-      const meta = COMPANIONS.find((c) => c.id === lastCompanion.tool_id);
-      list.push({
-        key: 'companion',
-        label: meta ? `Continue: ${meta.title}` : 'Continue your Companion',
-        description: 'Pick up where you left off.',
-        to: meta ? `/companions/${meta.id}` : '/companions',
-        at: lastCompanion.created_at,
-      });
-    }
 
     const lastSkill = (tools ?? []).find((t: any) => !String(t.tool_id ?? '').startsWith('co-'));
     if (lastSkill) {

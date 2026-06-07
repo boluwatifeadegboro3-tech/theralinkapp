@@ -41,10 +41,8 @@ const Circles = lazy(() => import("./pages/Circles"));
 const Moderator = lazy(() => import("./pages/Moderator"));
 const Admin = lazy(() => import("./pages/Admin"));
 const NotFound = lazy(() => import("./pages/NotFound"));
-const Companions = lazy(() => import("./pages/Companions"));
 const FocusAreas = lazy(() => import("./pages/FocusAreas"));
 const SupportPath = lazy(() => import("./pages/focus/SupportPath"));
-const CompanionLesson = lazy(() => import("./pages/CompanionLesson"));
 const AITransparency = lazy(() => import("./pages/AITransparency"));
 const Memory = lazy(() => import("./pages/Memory"));
 const EveningRitual = lazy(() => import("./pages/EveningRitual"));
@@ -208,10 +206,8 @@ const router = createBrowserRouter(
         { path: "/incident-response", element: <IncidentResponse /> },
         { path: "/dpia", element: <DPIA /> },
         { path: "/gdpr", element: <DPIA /> },
-        { path: "/companions", element: <Companions /> },
         { path: "/profile/focus-areas", element: <FocusAreas /> },
         { path: "/focus/path", element: <SupportPath /> },
-        { path: "/companions/:id", element: <CompanionLesson /> },
         { path: "/ai-transparency", element: <AITransparency /> },
         { path: "/memory", element: <Memory /> },
         { path: "/ritual/evening", element: <EveningRitual /> },

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ArrowLeft, ArrowRight, Loader2, Check, Sparkles, BookOpen, NotebookPen, MessageCircle, Users } from "lucide-react";
+import { ArrowLeft, ArrowRight, Loader2, Check, Sparkles, NotebookPen, MessageCircle, Users } from "lucide-react";
 
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
@@ -22,7 +22,6 @@ interface PathPlan {
   acknowledgement: string;
   insight: string;
   reset: { toolId: string; route: string; title: string; why: string };
-  companion: { id: string; route: string; title: string; why: string };
   journalPrompt: string;
   circleTag: string | null;
   gentleNextStep: string;
@@ -139,7 +138,6 @@ export default function SupportPath() {
         acknowledgement: "Thank you for naming this.",
         insight: "Naming what you're carrying is the first thing that lightens it.",
         reset: { toolId: "ground", route: "/moments/ground", title: "5-4-3-2-1 grounding", why: "A short body-first reset." },
-        companion: { id: "emotional-regulation", route: "/companions/emotional-regulation", title: "Emotional regulation", why: "A guided read for what you're sitting with." },
         journalPrompt: "What feels loudest right now, and what does it want you to know?",
         circleTag: null,
         gentleNextStep: "Come back tomorrow with one sentence about how this shifted.",
@@ -412,14 +410,6 @@ function StepPath({
         accent
       />
 
-      <PathCard
-        icon={<BookOpen className="h-4 w-4" />}
-        eyebrow="Guided read"
-        title={plan.companion.title}
-        body={plan.companion.why}
-        cta="Open"
-        onClick={() => onOpen(plan.companion.route)}
-      />
 
       <PathCard
         icon={<NotebookPen className="h-4 w-4" />}

@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight, PenLine, MessageCircle, Activity, ClipboardCheck, Users, LayoutDashboard } from 'lucide-react';
+import { ArrowRight, PenLine, Activity, ClipboardCheck, Users, LayoutDashboard } from 'lucide-react';
 
-export type NextStepKey = 'dashboard' | 'check-in' | 'journal' | 'companion' | 'skill' | 'circle';
+export type NextStepKey = 'dashboard' | 'check-in' | 'journal' | 'skill' | 'circle';
 
 interface StepDef {
   key: NextStepKey;
@@ -13,7 +13,6 @@ interface StepDef {
 const POOL: StepDef[] = [
   { key: 'check-in',  label: 'Check in',         to: '/check-in',  Icon: ClipboardCheck },
   { key: 'journal',   label: 'Journal about this', to: '/journal',  Icon: PenLine },
-  { key: 'companion', label: 'Talk to a Companion', to: '/companions', Icon: MessageCircle },
   { key: 'skill',     label: 'Try a skill',      to: '/tools',     Icon: Activity },
   { key: 'circle',    label: 'Explore a Circle', to: '/circles',   Icon: Users },
   { key: 'dashboard', label: 'Back to dashboard', to: '/dashboard', Icon: LayoutDashboard },
