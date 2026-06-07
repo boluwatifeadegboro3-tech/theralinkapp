@@ -1,14 +1,7 @@
 import { Link } from 'react-router-dom';
-import { BookOpen, Wind, MessageCircle, Wrench, Search, Users, Book, Layers, Headphones, Brain, Moon, Snowflake } from 'lucide-react';
+import { BookOpen, Wind, MessageCircle, Wrench, Search, Users, Book, Layers, Brain, Moon, Snowflake } from 'lucide-react';
 
 const TILES = [
-  {
-    id: 'companions',
-    icon: Headphones,
-    label: 'Companions',
-    description: 'Short pieces for what you\'re carrying',
-    to: '/companions',
-  },
   {
     id: 'memory',
     icon: Brain,
