@@ -6,6 +6,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
+import { EntryDetailDialog, type JournalEntryRow } from '@/components/journal';
 
 interface CheckIn {
   id: string;
