@@ -248,13 +248,6 @@ export default function CheckIn() {
     if (i <= 0) {
       navigate('/dashboard');
     } else {
-      // Reset plan state when leaving tailored
-      if (step === 'tailored') {
-        planRequestedRef.current = false;
-        setPlan(null);
-        setPlanLoading(false);
-        setPlanError(false);
-      }
       setStep(STEP_ORDER[i - 1]);
     }
   };
