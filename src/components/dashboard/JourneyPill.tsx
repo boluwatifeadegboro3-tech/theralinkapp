@@ -1,9 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useAuth } from '@/lib/auth';
 import { useFirstDayChecklist } from '@/hooks/useFirstDayChecklist';
-
-const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 
 const CREAM = '#f0ede6';
 const CREAM_BORDER = '#ddd8ce';
@@ -14,22 +11,16 @@ const PEND_NUM = '#b0aa9e';
 
 /**
  * Minimal pinned progress pill — warm cream + forest, inline expand panel.
- * Visibility: hides after 7 days, on dismissal, or once 5/5 complete.
+ * Visibility: hides on dismissal or once all steps complete.
  */
 export function JourneyPill() {
   const navigate = useNavigate();
-  const { profile } = useAuth();
   const { items, completed, total, loading, dismissed, dismiss, journey } =
     useFirstDayChecklist();
   const [expanded, setExpanded] = useState(false);
 
   if (loading || dismissed) return null;
   if (completed >= total) return null;
-
-  const accountAgeMs = profile?.created_at
-    ? Date.now() - new Date(profile.created_at).getTime()
-    : 0;
-  if (accountAgeMs > WEEK_MS) return null;
 
   const nextIdx = items.findIndex((i) => !i.done);
 
