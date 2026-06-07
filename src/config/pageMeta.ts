@@ -11,6 +11,7 @@ export const PAGE_META = {
   landing: seo('landing'),
   auth: seo('auth'),
   dashboard: seo('dashboard'),
+  progress: seo('progress'),
   checkIn: seo('checkIn'),
   tracks: seo('tracks'),
   circles: seo('circles'),
