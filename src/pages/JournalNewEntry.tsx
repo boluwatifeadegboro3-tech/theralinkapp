@@ -10,6 +10,7 @@ import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { useToast } from '@/hooks/use-toast';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { useDraftAutosave } from '@/hooks/useDraftAutosave';
+import { useSmartBack } from '@/hooks/useSmartBack';
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 const GUIDED_STEPS = ['mode', 'intro', 'prompt1', 'prompt2', 'prompt3', 'freewrite', 'done'] as const;
@@ -58,6 +59,7 @@ function TheraBubble({ text }: { text: string }) {
 export default function JournalNewEntry() {
   const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
+  const { goBack: goBackSmart } = useSmartBack('/journal');
   const { toast } = useToast();
   const textRef = useRef<HTMLTextAreaElement>(null);
 

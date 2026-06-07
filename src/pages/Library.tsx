@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, BookOpen, Layers } from 'lucide-react';
+import { ArrowRight, BookOpen, Layers } from 'lucide-react';
+import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
@@ -21,14 +22,7 @@ export default function Library() {
     <div className="min-h-screen flex flex-col bg-background pb-28 md:pb-0">
       <header className="sticky top-0 z-20 bg-background/80 backdrop-blur border-b border-border/50">
         <div className="container mx-auto px-4 h-14 flex items-center gap-3">
-          <button
-            type="button"
-            onClick={() => navigate(-1)}
-            aria-label="Back"
-            className="inline-flex items-center justify-center h-9 w-9 rounded-lg hover:bg-muted text-muted-foreground"
-          >
-            <ArrowLeft className="h-4 w-4" />
-          </button>
+          <SmartBackButton label="" size="icon" ariaLabel="Back" className="h-9 w-9 text-muted-foreground" />
           <h1 className="font-display text-lg">Library</h1>
         </div>
       </header>
