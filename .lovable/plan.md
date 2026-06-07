@@ -1,49 +1,55 @@
-## Goal
+# Remove Companions
 
-The dashboard should answer one question above the fold: **"What is the most helpful thing for me to do right now?"** Today it shows three competing cards (Today's Focus, Pick up where you left off, Evening ritual chip) plus several supporting cards, so nothing wins. Collapse the primary action into a single, personalized card. Push everything else below as secondary content.
+Guided-read **Companions** (the `/companions` pages with `co-*` lessons) come out completely. The AI chat **Thera** — sometimes described as "your AI companion" in copy — stays untouched.
 
-## The Best Next Step card
+## What gets removed
 
-A single card pinned at the top of the dashboard (replacing the current `TodaysFocusCard` + `ContinueWhereYouLeftOffCard` + `SessionContinuityCard` + `EveningRitualStreakChip` cluster) with one clear CTA. Its content is chosen by a priority cascade.
+**Pages & routes**
+- Delete `src/pages/Companions.tsx` and `src/pages/CompanionLesson.tsx`.
+- Remove the two lazy imports and both `/companions` route entries in `src/App.tsx`.
 
-### Priority cascade (first match wins)
+**Data**
+- Delete `src/data/companions.ts` (types + `COMPANIONS` array + `COMPANION_TRACK_IDS`).
 
-1. **Risk signal active** — keep existing `RiskFlagWarning` as-is; suppress the Best Next Step card so it does not compete.
-2. **Session within 24h** — "Your session with {therapist} is tomorrow at {time}" → CTA "Prepare for your session" → `/sessions/prep` (use existing `useSessionContinuity` data).
-3. **Onboarding incomplete** (`useFirstDayChecklist.completed < total` and not dismissed) — "Finish setting up your space" → CTA = the next undone checklist item (e.g. "Try a grounding skill") → that item's route.
-4. **Unfinished Companion** (open `user_tool_entries` with `tool_id` starting `co-`) — "You started {Companion name}" → CTA "Continue where you left off" → `/companions/{toolId}`.
-5. **Recent low / overwhelmed check-in** (last 48h, mood ≤ 4 or top tag in GROUNDING/LOW/SLEEP buckets) — tag-driven copy already in `useTodaysFocus` (grounding / gentle read / evening ritual).
-6. **No check-in today** — "A 2-minute check-in is the gentlest place to start" → `/check-in`.
-7. **No journal in 5+ days** — "It's been a while since you wrote something down" → `/journal?compose=1`.
-8. **Evening (≥17:00) and ritual not done today** — "Evenings settle better with a short ritual" → `/ritual/evening`.
-9. **Steady state** — daily-rotated suggestion from focus-area journey (skill / companion / journal), copy taken from `resolveFocusJourney(ids)`.
+**Dashboard surfaces**
+- `BetweenSessionGrid.tsx`: drop the `{ id: 'companions', to: '/companions' }` tile. Keep the Thera tile (its description "24/7 AI companion" refers to the chat).
+- `ContinueWhereYouLeftOffCard.tsx`: remove the `companion` icon entry and the JSDoc reference; the card will still surface journal + skill activity. If only companion entries existed for a user, the card naturally hides via its existing empty-state.
+- `TherapistSuggestionCard.tsx`: drop the `case 'companion'` in route resolution.
 
-### Visual
+**Best Next Step / Today's Focus**
+- `useBestNextStep.ts`: remove the `'unfinished-companion'` source, the priority step that routes to `/companions/...`, the steady-state pool item that uses `journey.companion`, and the tag-driven "Open a gentle read" branch (it pointed at `journey.companion.route`). The cascade keeps: session → onboarding → tag (overwhelm → grounding skill; sleep → evening ritual) → no check-in → no journal → evening → steady (grounding skill / journal only).
+- `useTodaysFocus.ts`: same pruning (kept on disk per prior plan but currently unrendered — still strip companion refs so it compiles).
 
-- Single card, same calm cream/sage gradient as today's `TodaysFocusCard`, generous padding (`p-6 md:p-7`), no border weight competition with content below.
-- Three lines only: small forest-green eyebrow ("Today" / "Up next" / "For you"), one short sentence in display serif, one CTA row with arrow.
-- No secondary actions inside the card. No progress bar. No "Open your journal" sub-row. One target, one tap.
+**Focus journey**
+- `src/lib/focusJourney.ts`: remove the `companion` field from `FocusJourney`, every per-group `companion: {...}` assignment, and the fallback companion. `builtAround` and `skill` stay.
 
-## Secondary content (below the card)
+**Onboarding**
+- `useFirstDayChecklist.ts`: remove the `'companion'` `ChecklistKey`, its default, its detection branch (`co-` / `companion` prefix), and its checklist item. Total step count drops by one.
+- `GettingStartedChecklist.tsx`: remove the companion row and the "meet a Companion" copy.
 
-Everything currently above the fold besides Best Next Step moves below into a calmer "Continue exploring" rhythm:
+**Layout / next-step footer**
+- `NextStepFooter.tsx`: remove `'companion'` from `NextStepKey` and the `{ key: 'companion', ... }` entry.
+- `TherapeuticTools.tsx`: drop `'companion'` from the `prefer` array.
 
-- `JourneyPill` (small progress pill — stays as-is, already minimal).
-- `HeroGreeting`, `FocusLensStrip`, `CheckInPromptCard`, `NextSessionCard`, `RecentCheckinsCard` — order unchanged but spacing tightened.
-- `MomentsGrid`, `BetweenSessionGrid`, daily-reflection card, `MyTherapistCard` — unchanged.
-- `WeeklyRecapCard` and `TherapistSuggestionCard` move into the sidebar on desktop, collapse below on mobile.
-- **Removed from the primary surface:** standalone `TodaysFocusCard`, `ContinueWhereYouLeftOffCard`, `SessionContinuityCard`, and `EveningRitualStreakChip` (their content is now absorbed by Best Next Step or available deeper in their respective pages).
+**Therapist portal**
+- `SuggestResourceDialog.tsx`: remove the entire `companion` assignment type (UI option, picker, validation, payload branch). Other resource types (skills, journal prompts, etc.) keep working. No DB migration — existing rows with `assignment_type` referencing companions remain readable, just no longer creatable; the consuming card (`TherapistSuggestionCard`) loses its companion route case in the same pass, so those legacy rows fall through to its default.
 
-## Files
+**Edge functions**
+- `supabase/functions/_shared/focusPathFallback.ts`: remove `COMPANIONS` map, `companion` field on `FocusPath`, `KNOWN_COMPANION_IDS`, `COMPANION_LOOKUP`, and every per-phrase `companion:` line. Return shape becomes `{ skill, ritual, builtAround, ... }` without `companion`.
+- `supabase/functions/build-support-path/index.ts`: drop the companion import, the prompt instructions that mention a companion, and the companion field in the validated response. Trace the single client caller and drop its `plan.companion` read (the explore agent flagged this — I'll handle in the same pass).
 
-- **New** `src/hooks/useBestNextStep.ts` — runs the priority cascade above. Reuses `useDashboardData`, `useSessionContinuity`, `useFirstDayChecklist`, `useFocusAreas`, `resolveFocusJourney`, plus a small `user_tool_entries` query (lifted from current `useTodaysFocus`). Returns `{ step: { eyebrow, message, cta, to, source } | null, loading }`.
-- **New** `src/components/dashboard/BestNextStepCard.tsx` — the single primary card.
-- **Edit** `src/pages/Dashboard.tsx` — render `BestNextStepCard` at the top of the primary column; remove `TodaysFocusCard`, `ContinueWhereYouLeftOffCard`, `SessionContinuityCard`, `EveningRitualStreakChip` from both mobile and desktop sidebar blocks; move `WeeklyRecapCard` + `TherapistSuggestionCard` into the sidebar / below-the-fold mobile block.
-- **Keep** `useTodaysFocus.ts` and `TodaysFocusCard.tsx` files on disk (no other callers in current view), but no longer rendered. Safe to delete in a follow-up.
+**i18n**
+- `en/landing.json` key `"A quiet companion between sessions."` (line 168): remove if it's unused after the landing components are scrubbed; otherwise rewrite to "A quiet space between sessions." The 15-locale `ai_companion`, `thera`, `unlimitedAI`, `welcomeBody`, `theraBody`, and `promo.theraDescription` strings stay — they describe Thera.
+
+**Memory**
+- Delete `mem://features/companions-as-guided-reads` and remove its index entry. Keep `mem://ai/thera-ai-companion-system`.
+
+## Explicitly kept (AI Thera chat)
+
+- All `'AI companion'` / `'Thera ... AI companion'` copy in subscription, landing (`WhatItIs.tsx`), `AppGuide.tsx`, `FeatureLimitOverlay.tsx`, `questionnaireConfig.ts` (`ai_companion` option), and the recommend-regulation persona prompt.
+- The Thera tile in `BetweenSessionGrid` and all `dashboard.json` / `common.json` Thera strings across 15 locales.
 
 ## Out of scope
 
-- No backend / RLS / schema changes.
-- No edits to `JourneyPill`, `useFirstDayChecklist`, `useSessionContinuity`, `resolveFocusJourney`, or any Companion / journey content.
-- No i18n string changes (copy stays English-only in this card, matching current `TodaysFocusCard`).
-- No therapist-portal changes.
+- No DB schema migration (existing `user_tool_entries` rows with `co-*` tool_ids are left in place; they just stop being surfaced).
+- No changes to the AI Thera chat, subscription tiers, therapist portal beyond `SuggestResourceDialog`, or any non-companion dashboard card.
