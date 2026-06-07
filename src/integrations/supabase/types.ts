@@ -5054,6 +5054,7 @@ export type Database = {
           strikes_count: number
         }[]
       }
+      grant_achievement: { Args: { _achievement_id: string }; Returns: boolean }
       has_active_risk_flag: { Args: { _user_id: string }; Returns: boolean }
       has_role: {
         Args: {
