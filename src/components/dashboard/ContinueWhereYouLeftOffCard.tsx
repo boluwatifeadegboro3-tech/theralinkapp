@@ -1,17 +1,16 @@
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight, BookOpen, PenLine, Activity } from 'lucide-react';
+import { ArrowRight, PenLine, Activity } from 'lucide-react';
 import { useRecentActivity } from '@/hooks/useRecentActivity';
 import { useFirstDayChecklist } from '@/hooks/useFirstDayChecklist';
 
 const ICONS = {
-  companion: BookOpen,
   journal: PenLine,
   skill: Activity,
 } as const;
 
 /**
- * Surfaces the user's last Companion, journal, and skill so they can pick
- * back up exactly where they stopped. Hidden until they have any activity.
+ * Surfaces the user's last journal and skill entries so they can pick
+ * back up where they stopped. Hidden until they have any activity.
  */
 export function ContinueWhereYouLeftOffCard() {
   const { items, loading } = useRecentActivity();
