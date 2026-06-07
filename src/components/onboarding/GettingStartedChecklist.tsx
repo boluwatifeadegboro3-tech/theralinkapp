@@ -60,16 +60,16 @@ export function GettingStartedChecklist() {
         </div>
 
         <p className="text-sm text-foreground/85 mb-4 leading-snug">
-          A good next step, built around {journey.builtAround}: keep going with{' '}
-          <span className="font-medium text-foreground">{journey.companion.label.replace(/^Meet (your |a )/, '')}</span>.
+          A good next step, built around {journey.builtAround}:{' '}
+          <span className="font-medium text-foreground">{journey.skill.label.replace(/^Try (a |an )?/i, '')}</span>.
         </p>
 
         <button
           type="button"
-          onClick={() => { markCelebrated(); navigate(journey.companion.route); }}
+          onClick={() => { markCelebrated(); navigate(journey.skill.route); }}
           className="w-full inline-flex items-center justify-between gap-3 rounded-xl bg-primary text-primary-foreground px-4 py-3 text-sm font-medium hover:bg-primary/90 transition-colors"
         >
-          <span>Continue: {journey.companion.label}</span>
+          <span>{journey.skill.label}</span>
           <ArrowRight className="h-4 w-4" />
         </button>
       </section>
