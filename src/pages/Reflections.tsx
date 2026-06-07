@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowLeft, Search, Pencil, BookOpen, Lock, Unlock } from 'lucide-react';
+import { Search, Pencil, BookOpen, Lock, Unlock } from 'lucide-react';
+import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -141,12 +142,8 @@ export default function Reflections() {
     <div className="min-h-screen bg-background pb-28 md:pb-0">
       <header className="sticky top-0 z-10 bg-background/95 backdrop-blur border-b border-border">
         <div className="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between">
-          <Button variant="ghost" size="sm" asChild>
-            <Link to="/dashboard">
-              <ArrowLeft className="w-4 h-4 mr-2" />
-              Dashboard
-            </Link>
-          </Button>
+          <SmartBackButton label="Back" />
+
           <Button size="sm" onClick={() => setWriterOpen(true)} className="gap-1.5">
             <Pencil className="h-3.5 w-3.5" />
             Write reflection

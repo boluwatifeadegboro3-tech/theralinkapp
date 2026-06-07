@@ -1,9 +1,10 @@
 import { useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeft, Shield } from 'lucide-react';
+import { Shield } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { SupportChatContainer } from '@/components/support';
+import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { useAuth } from '@/lib/auth';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
@@ -35,12 +36,8 @@ export default function SupportChat() {
       {/* Minimal top navigation */}
       <header className="border-b border-border/50 bg-background shrink-0">
         <div className="max-w-6xl mx-auto px-4 py-2 flex items-center justify-between">
-          <Button variant="ghost" size="sm" asChild className="h-8">
-            <Link to="/dashboard">
-              <ArrowLeft className="w-4 h-4 mr-2" />
-              {t('nav.back')}
-            </Link>
-          </Button>
+          <SmartBackButton label={t('nav.back')} className="h-8" />
+
           
           <Button variant="ghost" size="sm" asChild className="h-8 text-muted-foreground">
             <Link to="/get-help">

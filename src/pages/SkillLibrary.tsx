@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowLeft, Search, Filter, Flame } from 'lucide-react';
+import { Search, Filter, Flame } from 'lucide-react';
+import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -124,12 +125,8 @@ export default function SkillLibrary() {
       <header className="sticky top-0 z-10 bg-background/95 backdrop-blur border-b border-border">
         <div className="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <Button variant="ghost" size="sm" asChild>
-              <Link to="/dashboard">
-                <ArrowLeft className="w-4 h-4 mr-2" />
-                {t('skills:header.backToDashboard')}
-              </Link>
-            </Button>
+            <SmartBackButton label={t('skills:header.backToDashboard')} />
+
           </div>
           <SkillStreakBadge streak={streak} />
         </div>
