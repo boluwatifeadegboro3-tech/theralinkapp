@@ -1,18 +1,12 @@
 import { useState, useEffect, useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowLeft, Calendar, List, Search, Filter, PenLine } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { ArrowLeft, Search, SlidersHorizontal, Plus, ChevronDown, Info, X, List, CalendarDays } from 'lucide-react';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
-import { JournalEntry, MoodCalendar } from '@/components/journal';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
-import { PagePurpose } from '@/components/layout/PagePurpose';
-import { NextStepFooter } from '@/components/layout/NextStepFooter';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
+import { EntryDetailDialog, type JournalEntryRow } from '@/components/journal';
 
 interface CheckIn {
   id: string;
@@ -23,9 +17,35 @@ interface CheckIn {
   feeling_tags?: string[] | null;
 }
 
-type DateRange = '7' | '30' | '90' | 'all';
-type MoodFilter = 'all' | 'happy' | 'neutral' | 'struggling';
-type ViewMode = 'all' | 'reflections';
+type Period = '7d' | '30d' | '90d' | 'all';
+type Mood = 'all' | 'good' | 'ok' | 'hard';
+
+const CREAM = '#f4f1ea';
+const CREAM_2 = '#eceae3';
+const BORDER = '#e8e3d8';
+const INK = '#1e1e18';
+const INK_2 = '#3a3830';
+const MUTED = '#9e9889';
+const MUTED_2 = '#7a7264';
+const FOREST = '#2d4a3e';
+
+const periodLabel: Record<Period, string> = { '7d': '7 days', '30d': '30 days', '90d': '3 months', all: 'All time' };
+const moodLabel: Record<Mood, string> = { all: 'All moods', good: 'Good days', ok: 'Okay days', hard: 'Hard days' };
+
+const moodEmoji = (s: number) => (s >= 8 ? '🌿' : s >= 6 ? '🌤' : s >= 4 ? '🌥' : '🌧');
+const moodColor = (s: number) => (s >= 8 ? '#2d4a3e' : s >= 6 ? '#7a9e8e' : s >= 4 ? '#9e9889' : '#b08a7a');
+
+const fmtDate = (iso: string) => {
+  const d = new Date(iso);
+  const now = new Date();
+  const sameDay = d.toDateString() === now.toDateString();
+  const y = new Date(now); y.setDate(now.getDate() - 1);
+  const yesterday = d.toDateString() === y.toDateString();
+  const t = d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }).toLowerCase().replace(' ', '');
+  if (sameDay) return `Today, ${t}`;
+  if (yesterday) return `Yesterday, ${t}`;
+  return d.toLocaleDateString([], { weekday: 'short', day: 'numeric', month: 'short' });
+};
 
 export default function Journal() {
   usePageMeta(PAGE_META.journal);
@@ -33,207 +53,310 @@ export default function Journal() {
   const navigate = useNavigate();
   const [checkIns, setCheckIns] = useState<CheckIn[]>([]);
   const [loading, setLoading] = useState(true);
-  const [view, setView] = useState<'calendar' | 'list'>('list');
+  const [infoOpen, setInfoOpen] = useState(false);
   const [search, setSearch] = useState('');
-  const [dateRange, setDateRange] = useState<DateRange>('30');
-  const [moodFilter, setMoodFilter] = useState<MoodFilter>('all');
-  const [viewMode, setViewMode] = useState<ViewMode>('all');
+  const [period, setPeriod] = useState<Period>('30d');
+  const [mood, setMood] = useState<Mood>('all');
+  const [filterOpen, setFilterOpen] = useState(false);
+  const [selected, setSelected] = useState<JournalEntryRow | null>(null);
 
   useEffect(() => {
-    if (!authLoading && !user) {
-      navigate('/auth');
-    }
+    if (!authLoading && !user) navigate('/auth');
   }, [user, authLoading, navigate]);
 
   useEffect(() => {
-    if (user) fetchCheckIns();
-  }, [user, dateRange]);
-
-  const fetchCheckIns = async () => {
     if (!user) return;
-    setLoading(true);
+    (async () => {
+      setLoading(true);
+      let q = supabase.from('check_ins').select('*').eq('user_id', user.id).order('created_at', { ascending: false });
+      if (period !== 'all') {
+        const days = period === '7d' ? 7 : period === '30d' ? 30 : 90;
+        const since = new Date(); since.setDate(since.getDate() - days);
+        q = q.gte('created_at', since.toISOString());
+      }
+      const { data } = await q;
+      if (data) setCheckIns(data);
+      setLoading(false);
+    })();
+  }, [user, period]);
 
-    let query = supabase
-      .from('check_ins')
-      .select('*')
-      .eq('user_id', user.id)
-      .order('created_at', { ascending: false });
-
-    if (dateRange !== 'all') {
-      const daysAgo = new Date();
-      daysAgo.setDate(daysAgo.getDate() - parseInt(dateRange));
-      query = query.gte('created_at', daysAgo.toISOString());
-    }
-
-    const { data } = await query;
-    if (data) setCheckIns(data);
-    setLoading(false);
-  };
-
-  const filteredCheckIns = useMemo(() => {
-    return checkIns.filter((c) => {
-      // Reflections-only filter
-      if (viewMode === 'reflections' && !c.reflection_text) return false;
-
-      // Search filter
+  const filtered = useMemo(
+    () => checkIns.filter((c) => {
       if (search) {
-        const searchLower = search.toLowerCase();
-        const matchesReflection = c.reflection_text?.toLowerCase().includes(searchLower);
-        const matchesTags = c.feeling_tags?.some(tag => tag.toLowerCase().includes(searchLower));
-        if (!matchesReflection && !matchesTags) return false;
+        const s = search.toLowerCase();
+        const okText = c.reflection_text?.toLowerCase().includes(s) || c.feeling_tags?.some((t) => t.toLowerCase().includes(s));
+        if (!okText) return false;
       }
-
-      // Mood filter
-      if (moodFilter !== 'all') {
-        if (moodFilter === 'happy' && c.mood_int < 7) return false;
-        if (moodFilter === 'neutral' && (c.mood_int < 4 || c.mood_int > 6)) return false;
-        if (moodFilter === 'struggling' && c.mood_int > 3) return false;
-      }
-
+      if (mood === 'good' && c.mood_int < 7) return false;
+      if (mood === 'ok' && (c.mood_int < 4 || c.mood_int > 6)) return false;
+      if (mood === 'hard' && c.mood_int > 3) return false;
       return true;
-    });
-  }, [checkIns, search, moodFilter, viewMode]);
+    }),
+    [checkIns, search, mood],
+  );
 
-  if (authLoading || loading) {
+  const activeFilters = period !== '30d' || mood !== 'all';
+
+  if (authLoading) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
-        <div className="animate-pulse text-muted-foreground">Loading...</div>
+      <div className="min-h-screen flex items-center justify-center" style={{ background: CREAM }}>
+        <div className="animate-pulse" style={{ color: MUTED }}>Loading…</div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-background pb-28 md:pb-0">
-      {/* Header */}
-      <header className="sticky top-0 z-10 bg-background/95 backdrop-blur border-b border-border">
-        <div className="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <Button variant="ghost" size="sm" asChild>
-              <Link to="/dashboard">
-                <ArrowLeft className="w-4 h-4 mr-2" />
-                Dashboard
-              </Link>
-            </Button>
+    <div style={{ background: CREAM, minHeight: '100vh', paddingBottom: 110, fontFamily: "'DM Sans', sans-serif", color: INK }}>
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap');
+        @keyframes jSlide { from { opacity:0; transform: translateY(-4px);} to {opacity:1; transform: translateY(0);} }
+        @keyframes jFade { from {opacity:0;} to {opacity:1;} }
+      `}</style>
+
+      {/* Sticky header */}
+      <header
+        style={{
+          padding: '16px 20px 14px',
+          borderBottom: `1px solid ${BORDER}`,
+          background: CREAM,
+          position: 'sticky',
+          top: 0,
+          zIndex: 20,
+        }}
+      >
+        <div className="max-w-2xl mx-auto md:mx-0 md:ml-0 md:pl-2" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            <Link to="/dashboard" aria-label="Back to dashboard" style={{ color: '#6b6558', display: 'inline-flex', padding: 2 }}>
+              <ArrowLeft size={18} />
+            </Link>
+            <span style={{ fontSize: 17, fontWeight: 500, letterSpacing: '-0.01em' }}>Journal</span>
           </div>
-          <div className="flex items-center gap-2">
-            <Button
-              variant={view === 'list' ? 'secondary' : 'ghost'}
-              size="icon"
-              onClick={() => setView('list')}
-            >
-              <List className="h-4 w-4" />
-            </Button>
-            <Button
-              variant={view === 'calendar' ? 'secondary' : 'ghost'}
-              size="icon"
-              onClick={() => setView('calendar')}
-            >
-              <Calendar className="h-4 w-4" />
-            </Button>
+          <div style={{ display: 'flex', gap: 8 }}>
+            <button aria-label="List view" style={iconBtn}><List size={15} color="#5a564e" /></button>
+            <button aria-label="Calendar view" onClick={() => navigate('/journal?view=calendar')} style={iconBtn}><CalendarDays size={15} color="#5a564e" /></button>
           </div>
         </div>
       </header>
 
-      <main className="max-w-4xl mx-auto px-4 py-6 pb-24 md:pb-8">
-        <PagePurpose>Get your thoughts out of your head. A private space to process and reflect on your experiences.</PagePurpose>
-        <div className="mb-6">
-          <div className="flex items-start justify-between gap-3">
-            <div>
-              <h1 className="text-2xl font-semibold mb-1">Journal</h1>
-              <p className="text-muted-foreground text-sm">
-                {checkIns.length} check-ins recorded
-              </p>
-            </div>
-            <Button asChild className="shrink-0 gap-2">
-              <Link to="/journal/new">
-                <PenLine className="h-4 w-4" />
-                New entry
-              </Link>
-            </Button>
-          </div>
-          <div className="flex gap-2 mt-3">
-            <Button
-              variant={viewMode === 'all' ? 'secondary' : 'ghost'}
-              size="sm"
-              onClick={() => setViewMode('all')}
+      <main className="max-w-2xl mx-auto md:mx-0" style={{ padding: '0 20px' }}>
+        {/* Info strip */}
+        <div style={{ marginTop: 14 }}>
+          <button
+            onClick={() => setInfoOpen((v) => !v)}
+            aria-expanded={infoOpen}
+            style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '6px 0', color: MUTED, fontSize: 12, letterSpacing: '0.02em', background: 'none', border: 'none', cursor: 'pointer' }}
+          >
+            <Info size={13} />
+            <span>What this is for</span>
+            <ChevronDown size={11} style={{ transform: infoOpen ? 'rotate(180deg)' : 'rotate(0)', transition: 'transform 0.18s' }} />
+          </button>
+          {infoOpen && (
+            <p
+              style={{
+                fontSize: 13,
+                color: MUTED_2,
+                lineHeight: 1.6,
+                padding: '8px 0 10px 19px',
+                borderLeft: `2px solid #ddd8ce`,
+                marginLeft: 6,
+                animation: 'jSlide 0.18s ease',
+                fontFamily: "'Cormorant Garamond', serif",
+                fontStyle: 'italic',
+              }}
             >
-              All entries
-            </Button>
-            <Button
-              variant="ghost"
-              size="sm"
-              asChild
-            >
-              <Link to="/reflections">📝 View Reflections</Link>
-            </Button>
-          </div>
+              Get your thoughts out of your head. A private space to process and reflect on your experiences.
+            </p>
+          )}
         </div>
 
-        {/* Filters */}
-        <div className="flex flex-col sm:flex-row gap-3 mb-6">
-          <div className="relative flex-1">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-            <Input
-              placeholder="Search reflections..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              className="pl-9"
-            />
+        {/* Title row */}
+        <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', marginTop: 18, marginBottom: 4, gap: 12 }}>
+          <div>
+            <h1 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 600, fontSize: 30, color: INK, lineHeight: 1, letterSpacing: '-0.02em', margin: 0 }}>
+              Your journal
+            </h1>
+            <p style={{ fontSize: 12, color: MUTED, marginTop: 5 }}>{checkIns.length} entries recorded</p>
           </div>
-          <Select value={dateRange} onValueChange={(v) => setDateRange(v as DateRange)}>
-            <SelectTrigger className="w-[140px]">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="7">Last 7 days</SelectItem>
-              <SelectItem value="30">Last 30 days</SelectItem>
-              <SelectItem value="90">Last 90 days</SelectItem>
-              <SelectItem value="all">All time</SelectItem>
-            </SelectContent>
-          </Select>
-          <Select value={moodFilter} onValueChange={(v) => setMoodFilter(v as MoodFilter)}>
-            <SelectTrigger className="w-[140px]">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="all">All moods</SelectItem>
-              <SelectItem value="happy">Happy (7-10)</SelectItem>
-              <SelectItem value="neutral">Neutral (4-6)</SelectItem>
-              <SelectItem value="struggling">Struggling (1-3)</SelectItem>
-            </SelectContent>
-          </Select>
+          <Link
+            to="/journal/new"
+            style={{ display: 'inline-flex', alignItems: 'center', gap: 7, background: FOREST, color: '#fff', borderRadius: 999, padding: '9px 16px', fontSize: 13, fontWeight: 500, letterSpacing: '0.01em', textDecoration: 'none', flexShrink: 0 }}
+          >
+            <Plus size={13} strokeWidth={2.2} />
+            New entry
+          </Link>
         </div>
 
-        {/* Content */}
-        {view === 'calendar' ? (
-          <MoodCalendar checkIns={filteredCheckIns} />
-        ) : (
-          <div className="space-y-4">
-            {filteredCheckIns.length === 0 ? (
-              <div className="text-center py-12">
-                <p className="text-muted-foreground">No check-ins found</p>
-                {(search || moodFilter !== 'all') && (
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => { setSearch(''); setMoodFilter('all'); }}
-                    className="mt-2"
-                  >
-                    Clear filters
-                  </Button>
-                )}
+        {/* Search */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10, background: '#fff', border: `1px solid ${BORDER}`, borderRadius: 12, padding: '10px 14px', marginTop: 16 }}>
+          <Search size={15} color="#b0aa9e" />
+          <input
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search entries..."
+            style={{ flex: 1, border: 'none', outline: 'none', background: 'transparent', fontSize: 14, color: '#2a2a22', fontFamily: 'inherit' }}
+          />
+          {search && (
+            <button onClick={() => setSearch('')} aria-label="Clear search" style={{ background: 'none', border: 'none', color: '#b0aa9e', cursor: 'pointer', display: 'inline-flex' }}>
+              <X size={12} />
+            </button>
+          )}
+        </div>
+
+        {/* Filter pill */}
+        <div style={{ marginTop: 10, position: 'relative' }}>
+          <button
+            onClick={() => setFilterOpen((v) => !v)}
+            aria-expanded={filterOpen}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 7,
+              background: activeFilters ? FOREST : '#fff',
+              border: `1px solid ${activeFilters ? FOREST : BORDER}`,
+              borderRadius: 999,
+              padding: '7px 14px',
+              fontSize: 12,
+              fontWeight: 500,
+              color: activeFilters ? '#fff' : '#5a564e',
+              cursor: 'pointer',
+              fontFamily: 'inherit',
+              transition: 'all 0.15s',
+            }}
+          >
+            <SlidersHorizontal size={13} />
+            {activeFilters ? `${periodLabel[period]} · ${moodLabel[mood]}` : `Filter · ${periodLabel[period]}`}
+            <ChevronDown size={11} style={{ transform: filterOpen ? 'rotate(180deg)' : 'rotate(0)', transition: 'transform 0.18s' }} />
+          </button>
+
+          {filterOpen && (
+            <div
+              style={{
+                position: 'absolute',
+                top: 'calc(100% + 8px)',
+                left: 0,
+                background: '#fff',
+                border: `1px solid ${BORDER}`,
+                borderRadius: 14,
+                padding: 16,
+                boxShadow: '0 8px 32px rgba(0,0,0,0.08)',
+                zIndex: 30,
+                minWidth: 260,
+                animation: 'jSlide 0.15s ease',
+              }}
+            >
+              <p style={{ fontSize: 11, color: MUTED, letterSpacing: '0.06em', marginBottom: 8, textTransform: 'uppercase' }}>Period</p>
+              <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 14 }}>
+                {(Object.keys(periodLabel) as Period[]).map((v) => (
+                  <button key={v} onClick={() => setPeriod(v)} style={chipStyle(period === v)}>{periodLabel[v]}</button>
+                ))}
               </div>
-            ) : (
-              filteredCheckIns.map((checkIn) => (
-                <JournalEntry key={checkIn.id} checkIn={checkIn} />
-              ))
-            )}
-          </div>
-        )}
-        <NextStepFooter currentPage="journal" prefer={['check-in', 'skill', 'circle']} />
+              <p style={{ fontSize: 11, color: MUTED, letterSpacing: '0.06em', marginBottom: 8, textTransform: 'uppercase' }}>Mood</p>
+              <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                {(Object.keys(moodLabel) as Mood[]).map((v) => (
+                  <button key={v} onClick={() => setMood(v)} style={chipStyle(mood === v)}>{moodLabel[v]}</button>
+                ))}
+              </div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 14, paddingTop: 12, borderTop: `1px solid ${BORDER}` }}>
+                <button onClick={() => { setPeriod('30d'); setMood('all'); }} style={{ fontSize: 12, color: MUTED, background: 'none', border: 'none', cursor: 'pointer' }}>Reset</button>
+                <button onClick={() => setFilterOpen(false)} style={{ fontSize: 12, fontWeight: 500, color: FOREST, background: 'none', border: 'none', cursor: 'pointer' }}>Done</button>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* List */}
+        <div style={{ marginTop: 16, display: 'flex', flexDirection: 'column', gap: 8 }}>
+          {loading ? (
+            <p style={{ color: MUTED, fontSize: 13, textAlign: 'center', padding: 32 }}>Loading…</p>
+          ) : filtered.length === 0 ? (
+            <div style={{ textAlign: 'center', padding: '40px 0' }}>
+              <p style={{ color: MUTED, fontSize: 13 }}>No entries match these filters.</p>
+              {(search || activeFilters) && (
+                <button onClick={() => { setSearch(''); setPeriod('30d'); setMood('all'); }} style={{ marginTop: 10, fontSize: 12, color: FOREST, background: 'none', border: 'none', cursor: 'pointer' }}>
+                  Clear filters
+                </button>
+              )}
+            </div>
+          ) : (
+            filtered.map((entry, i) => (
+              <button
+                key={entry.id}
+                type="button"
+                onClick={() => setSelected(entry as JournalEntryRow)}
+                style={{
+                  background: '#fff',
+                  borderRadius: 14,
+                  padding: '14px 16px',
+                  border: '1px solid #ece9e0',
+                  cursor: 'pointer',
+                  textAlign: 'left',
+                  color: 'inherit',
+                  animation: `jFade 0.2s ease ${i * 0.04}s both`,
+                  display: 'block',
+                  width: '100%',
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8, gap: 8 }}>
+                  <span style={{ fontSize: 11, color: MUTED, fontWeight: 500 }}>{fmtDate(entry.created_at)}</span>
+                  <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
+                    <span style={{ fontSize: 11, color: moodColor(entry.mood_int) }}>{moodEmoji(entry.mood_int)} mood {entry.mood_int}/10</span>
+                    <span style={{ fontSize: 11, color: entry.stress_int > 5 ? '#b08a7a' : MUTED }}>stress {entry.stress_int}/10</span>
+                  </div>
+                </div>
+                {entry.reflection_text && (
+                  <p
+                    style={{
+                      fontSize: 13,
+                      color: INK_2,
+                      lineHeight: 1.55,
+                      fontFamily: "'Cormorant Garamond', serif",
+                      fontStyle: 'italic',
+                      display: '-webkit-box',
+                      WebkitLineClamp: 2,
+                      WebkitBoxOrient: 'vertical',
+                      overflow: 'hidden',
+                      margin: 0,
+                    }}
+                  >
+                    {entry.reflection_text}
+                  </p>
+                )}
+              </button>
+            ))
+          )}
+        </div>
       </main>
+
+      <EntryDetailDialog entry={selected} open={!!selected} onOpenChange={(o) => !o && setSelected(null)} />
 
       <MobileBottomNav />
     </div>
   );
+}
+
+const iconBtn: React.CSSProperties = {
+  width: 36,
+  height: 36,
+  borderRadius: '50%',
+  background: CREAM_2,
+  display: 'inline-flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  border: 'none',
+  cursor: 'pointer',
+};
+
+function chipStyle(active: boolean): React.CSSProperties {
+  return {
+    padding: '5px 12px',
+    borderRadius: 999,
+    fontSize: 12,
+    fontWeight: 500,
+    background: active ? FOREST : CREAM,
+    color: active ? '#fff' : '#5a564e',
+    border: 'none',
+    cursor: 'pointer',
+    fontFamily: 'inherit',
+    transition: 'all 0.12s',
+  };
 }
