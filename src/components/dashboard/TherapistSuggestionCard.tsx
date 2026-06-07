@@ -8,8 +8,6 @@ import { Link } from 'react-router-dom';
 function routeForSuggestion(type: string | null, target: string | null) {
   if (!target) return '/dashboard';
   switch (type) {
-    case 'companion':
-      return `/companions/${target}`;
     case 'skill':
       return `/tools/${target}`;
     case 'journal_prompt':
