@@ -64,11 +64,8 @@ export default function CheckIn() {
   const [showCrisis, setShowCrisis] = useState(false);
   const [crisisTerms, setCrisisTerms] = useState<string[]>([]);
 
-  // Tailored next-step plan
-  const [plan, setPlan] = useState<PathPlan | null>(null);
-  const [planLoading, setPlanLoading] = useState(false);
-  const [planError, setPlanError] = useState(false);
-  const [planSlow, setPlanSlow] = useState(false);
+
+
 
   const [ctxLoaded, setCtxLoaded] = useState(false);
   const [ctx, setCtx] = useState<AdaptivePromptContext>({
