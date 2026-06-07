@@ -273,13 +273,13 @@ export function JourneyPill() {
                         )}
                       </span>
 
-                      {isNext && (
+                      {interactive && (
                         <svg
                           width="14"
                           height="14"
                           viewBox="0 0 14 14"
                           fill="none"
-                          style={{ flexShrink: 0, marginTop: 4 }}
+                          style={{ flexShrink: 0, marginTop: 4, opacity: isNext ? 1 : 0.5 }}
                           aria-hidden
                         >
                           <path
@@ -291,6 +291,7 @@ export function JourneyPill() {
                           />
                         </svg>
                       )}
+
                     </Row>
                   </li>
                 );
