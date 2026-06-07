@@ -69,6 +69,20 @@ export function useFirstDayChecklist() {
 
   useEffect(() => { refresh(); }, [refresh]);
 
+  // Re-check completion when the tab/window regains focus so steps mark off
+  // after the user returns from completing an action.
+  useEffect(() => {
+    const onFocus = () => { refresh(); };
+    const onVisible = () => { if (document.visibilityState === 'visible') refresh(); };
+    window.addEventListener('focus', onFocus);
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      window.removeEventListener('focus', onFocus);
+      document.removeEventListener('visibilitychange', onVisible);
+    };
+  }, [refresh]);
+
+
   const journey = resolveFocusJourney(ids);
 
   const items: ChecklistItem[] = [
