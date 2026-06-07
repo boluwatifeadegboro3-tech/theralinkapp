@@ -224,7 +224,7 @@ export function HomeView({
   void onJumpToInsights;
 
   return (
-    <div className="px-5 md:px-8 py-6 max-w-3xl mx-auto md:mx-0 space-y-6">
+    <div className="px-5 md:px-8 lg:px-10 py-6 max-w-[1400px] mx-auto space-y-6">
       {/* Hero greeting band */}
       <section
         className="rounded-[24px] px-6 py-7 md:px-8"
