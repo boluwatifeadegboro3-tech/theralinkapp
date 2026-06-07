@@ -12,7 +12,8 @@ import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { TrendChart } from '@/components/dashboard/TrendChart';
 import { PatternInsights } from '@/components/dashboard/PatternInsights';
 import { FeelingTagBreakdown } from '@/components/growth/FeelingTagBreakdown';
-import { ArrowLeft, Activity, TrendingUp, Calendar, Lightbulb, BookOpen, BarChart2, ChevronRight } from 'lucide-react';
+import { Activity, TrendingUp, Calendar, Lightbulb, BookOpen, BarChart2, ChevronRight } from 'lucide-react';
+import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { SuggestedFocusToday } from '@/components/progress/SuggestedFocusToday';
 import { FeatureInfo } from '@/components/ui/feature-info';
 import { Button } from '@/components/ui/button';
@@ -154,9 +155,8 @@ export default function Progress() {
       {/* Lightweight header */}
       <header className="sticky top-0 z-20 bg-background/85 backdrop-blur-xl border-b border-card-border">
         <div className="container mx-auto px-4 h-14 flex items-center gap-3">
-          <Button variant="ghost" size="icon" onClick={() => navigate('/dashboard')} className="shrink-0">
-            <ArrowLeft className="h-4 w-4" />
-          </Button>
+          <SmartBackButton label="" size="icon" ariaLabel="Back" className="shrink-0" />
+
           <h1 className="font-display font-light text-xl tracking-tight text-foreground">Progress <em className="text-gold not-italic font-light italic">insights</em></h1>
         </div>
       </header>

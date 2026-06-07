@@ -6,6 +6,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
+import { useSmartBack } from '@/hooks/useSmartBack';
 import { EntryDetailDialog, type JournalEntryRow } from '@/components/journal';
 
 interface CheckIn {
@@ -51,6 +52,7 @@ export default function Journal() {
   usePageMeta(PAGE_META.journal);
   const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
+  const { goBack } = useSmartBack('/dashboard');
   const [checkIns, setCheckIns] = useState<CheckIn[]>([]);
   const [loading, setLoading] = useState(true);
   const [infoOpen, setInfoOpen] = useState(false);
@@ -126,9 +128,9 @@ export default function Journal() {
       >
         <div className="max-w-2xl mx-auto md:mx-0 md:ml-0 md:pl-2" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <Link to="/dashboard" aria-label="Back to dashboard" style={{ color: '#6b6558', display: 'inline-flex', padding: 2 }}>
+            <button type="button" onClick={() => goBack()} aria-label="Back" style={{ color: '#6b6558', display: 'inline-flex', padding: 2, background: 'transparent', border: 'none', cursor: 'pointer' }}>
               <ArrowLeft size={18} />
-            </Link>
+            </button>
             <span style={{ fontSize: 17, fontWeight: 500, letterSpacing: '-0.01em' }}>Journal</span>
           </div>
           <div style={{ display: 'flex', gap: 8 }}>

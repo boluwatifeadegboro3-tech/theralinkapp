@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import { ArrowLeft } from 'lucide-react';
+import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
 /**
@@ -21,15 +21,7 @@ export default function Sit() {
       style={{ background: 'linear-gradient(180deg, #f5ede8 0%, #efe7df 100%)' }}
     >
       <header className="px-5 pt-4 pb-2">
-        <button
-          type="button"
-          onClick={() => navigate(-1)}
-          aria-label="Back"
-          className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          Back
-        </button>
+        <SmartBackButton label="Back" />
       </header>
 
       <main className="flex-1 flex items-center justify-center px-8">

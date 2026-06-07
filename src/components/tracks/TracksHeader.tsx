@@ -1,8 +1,7 @@
 import { Link } from 'react-router-dom';
-import { ArrowLeft } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { Button } from '@/components/ui/button';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
+import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 
 interface TracksHeaderProps {
   showDashboardLink?: boolean;
@@ -20,14 +19,7 @@ export function TracksHeader({ showDashboardLink = true }: TracksHeaderProps) {
             Thera<span className="text-primary">link</span>
           </span>
         </Link>
-        {showDashboardLink && (
-          <Link to="/dashboard">
-            <Button variant="ghost" size="sm" className="font-sans">
-              <ArrowLeft className="h-4 w-4 mr-2" />
-              {t('nav.dashboard')}
-            </Button>
-          </Link>
-        )}
+        {showDashboardLink && <SmartBackButton label={t('nav.back')} />}
       </div>
     </header>
   );

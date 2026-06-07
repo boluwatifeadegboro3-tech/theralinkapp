@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeft, MessageCircle, BookOpen, Video, CheckCircle2, Clock, AlertCircle, UserCheck, Calendar, Plus, Loader2, Sparkles, Target, ClipboardList, ExternalLink, ChevronDown, ChevronUp } from 'lucide-react';
+import { MessageCircle, BookOpen, Video, CheckCircle2, Clock, AlertCircle, UserCheck, Calendar, Plus, Loader2, Sparkles, Target, ClipboardList, ExternalLink, ChevronDown, ChevronUp, ArrowLeft } from 'lucide-react';
+import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -282,15 +283,8 @@ export default function MyTherapist() {
       {/* Header */}
       <header className="border-b border-border/30 bg-card/50 backdrop-blur-sm sticky top-0 z-40">
         <div className="container mx-auto px-4 py-3 flex items-center gap-3">
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => navigate('/dashboard')}
-            className="gap-2 text-muted-foreground hover:text-foreground"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            <span className="hidden sm:inline">{t('myTherapist.backToDashboard')}</span>
-          </Button>
+          <SmartBackButton label={t('myTherapist.backToDashboard')} className="gap-2 text-muted-foreground hover:text-foreground" />
+
           <h1 className="font-semibold text-foreground">{t('myTherapist.title')}</h1>
         </div>
       </header>

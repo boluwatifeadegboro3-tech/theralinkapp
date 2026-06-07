@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { AlertTriangle, Phone, ExternalLink, Globe, ArrowLeft, Search, Siren } from 'lucide-react';
+import { AlertTriangle, Phone, ExternalLink, Globe, Search, Siren } from 'lucide-react';
+import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useAuth } from '@/lib/auth';
@@ -77,12 +78,8 @@ export default function GetHelp() {
             <TheralinkLogo size="lg" />
             <span className="text-xl font-bold text-foreground">THERALINK</span>
           </Link>
-          <Button variant="ghost" size="sm" asChild>
-            <Link to={user ? '/dashboard' : '/'}>
-              <ArrowLeft className="h-4 w-4 mr-2" />
-              {user ? t('common:nav.dashboard') : t('common:nav.home')}
-            </Link>
-          </Button>
+          <SmartBackButton label={user ? t('common:nav.dashboard') : t('common:nav.home')} fallback={user ? '/dashboard' : '/'} />
+
         </div>
       </header>
 

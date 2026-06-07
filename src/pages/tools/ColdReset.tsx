@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowLeft, Snowflake, CheckCircle2 } from 'lucide-react';
+import { Snowflake, CheckCircle2 } from 'lucide-react';
+import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
@@ -72,15 +73,7 @@ export default function ColdReset() {
       style={{ background: 'linear-gradient(180deg, #e8f0f5 0%, #d6e6ef 100%)' }}
     >
       <header className="px-5 pt-4 pb-2">
-        <button
-          type="button"
-          onClick={() => navigate(-1)}
-          aria-label="Back"
-          className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          Back
-        </button>
+        <SmartBackButton label="Back" />
       </header>
 
       <main className="flex-1 flex flex-col items-center justify-center px-6 max-w-md mx-auto w-full pb-28">

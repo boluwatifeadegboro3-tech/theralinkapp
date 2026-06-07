@@ -1,6 +1,7 @@
 import { ReactNode } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { X } from 'lucide-react';
+import { useSmartBack } from '@/hooks/useSmartBack';
 
 interface MomentChromeProps {
   children: ReactNode;
@@ -30,7 +31,7 @@ export function MomentChrome({
   labelColor,
   crisisColor,
 }: MomentChromeProps) {
-  const navigate = useNavigate();
+  const { goBack } = useSmartBack('/dashboard');
   const muted = darkText ? 'rgba(247,244,239,0.55)' : 'rgba(42,38,32,0.45)';
   const labelTone = labelColor ?? muted;
   const crisisTone = crisisColor ?? (darkText ? 'rgba(247,244,239,0.5)' : 'rgba(42,38,32,0.45)');
@@ -48,7 +49,7 @@ export function MomentChrome({
       <div className="flex items-center justify-between px-5 pt-5 pb-2 shrink-0 relative z-10">
         <button
           type="button"
-          onClick={() => navigate('/dashboard')}
+          onClick={() => goBack()}
           aria-label="Close"
           className="w-9 h-9 rounded-full flex items-center justify-center transition-opacity hover:opacity-100"
           style={{ color: muted, opacity: 0.75 }}

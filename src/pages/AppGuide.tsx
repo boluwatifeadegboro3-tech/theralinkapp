@@ -1,10 +1,11 @@
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/lib/auth';
 import {
-  ArrowLeft, BookOpen, Users, BarChart3, Heart, Brain,
+  BookOpen, Users, BarChart3, Heart, Brain,
   MessageCircle, Target, Compass, Sparkles, Activity,
   BookMarked, Shield, Zap, Search, FileText, TrendingUp, Wind
 } from 'lucide-react';
+import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -197,9 +198,8 @@ export default function AppGuide() {
     <div className="min-h-screen flex flex-col bg-background pb-28 md:pb-0">
       <header className="border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 sticky top-0 z-10">
         <div className="container mx-auto px-4 py-3 flex items-center gap-3">
-          <Button variant="ghost" size="icon" onClick={() => navigate('/dashboard')}>
-            <ArrowLeft className="h-5 w-5" />
-          </Button>
+          <SmartBackButton label="" size="icon" ariaLabel="Back" iconClassName="h-5 w-5" />
+
           <div>
             <h1 className="text-lg font-semibold text-foreground">Explore Theralink</h1>
             <p className="text-xs text-muted-foreground">Everything available to support you</p>

@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
+import { useSmartBack } from '@/hooks/useSmartBack';
 
 interface MomentReflectionProps {
   momentId: string;
@@ -28,7 +28,7 @@ export function MomentReflection({
   pillText = '#1e3a2f',
   accentColor = '#4a7c6a',
 }: MomentReflectionProps) {
-  const navigate = useNavigate();
+  const { goBack } = useSmartBack('/dashboard');
   const { user } = useAuth();
   const [answered, setAnswered] = useState<Answer | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -48,7 +48,7 @@ export function MomentReflection({
         // silent — reflection is optional, never block exit
       }
     }
-    setTimeout(() => navigate('/dashboard'), 900);
+    setTimeout(() => goBack(), 900);
   };
 
   return (
@@ -82,7 +82,7 @@ export function MomentReflection({
       </div>
       <button
         type="button"
-        onClick={() => navigate('/dashboard')}
+        onClick={() => goBack()}
         className="text-[11px] underline-offset-4 hover:underline"
         style={{ color: textColor, opacity: 0.6 }}
       >

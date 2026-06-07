@@ -1,81 +1,71 @@
-## What we're building
+# Native-feeling back navigation
 
-Every day, an AI generates a short personalized "Today's plan" — 3 to 4 concrete steps drawn from existing companions, tools, skills, journal prompts, and the evening ritual — picked specifically for what the user is going through right now.
+Today every back button hard-codes `navigate('/dashboard')` (or `<Link to="/dashboard">`). That resets the user to the home screen even when they came from Companion → Journal Prompt → Reflection. This plan makes back buttons follow real navigation history and restores scroll position when returning.
 
-Day 1 (still onboarding): keep the existing first-day Journey pill exactly as it is.
-Day 2 onward: replace the Journey pill with a new **Today's plan** card driven by AI.
+## 1. Shared `useSmartBack` hook
 
-## How it works
+New file: `src/hooks/useSmartBack.ts`
 
-### 1. New edge function: `generate-daily-plan`
+- Tracks an in-session navigation stack in `sessionStorage` (key: `tl_nav_stack`), updated on every route change via a small `<NavigationTracker />` mounted inside `RootLayout`.
+- Exposes `goBack(fallback = '/dashboard')`:
+  - If the internal stack has a previous in-app entry → `navigate(-1)`.
+  - Otherwise (direct deep-link, external referrer, fresh tab) → `navigate(fallback, { replace: true })`.
+- Also exposes `canGoBack` so headers can hide/replace the button on first-load deep links if desired.
 
-Inputs gathered server-side from the user's data:
-- Focus areas (ids + nickname) from `profiles` / `user_focus_areas`
-- Last 7 days of `check_ins` (mood, stress, feeling_tags, reflection_text)
-- Last 5 journal entries (reflection / free text)
-- Last 30 days of `user_tool_entries` (so it doesn't repeat what they just did)
+Why a custom stack instead of pure `navigate(-1)`: React Router cannot tell if `history.length > 1` was inherited from another origin. The stack confirms the previous entry belongs to this app.
 
-Calls Lovable AI (`google/gemini-3-flash-preview`) with a strict system prompt: clinical, plain English, no hustle language, physiological focus. Constrained JSON output:
+## 2. `SmartBackButton` component
 
-```ts
-{
-  themeLine: string,           // one sentence summarising why this plan today
-  steps: Array<{
-    kind: 'skill' | 'tool' | 'companion' | 'journal' | 'ritual' | 'check-in',
-    title: string,             // short, plain English
-    why: string,               // 1 sentence connecting it to their state
-    route: string              // constrained to known routes
-  }>  // length 3-4
-}
-```
+New file: `src/components/navigation/SmartBackButton.tsx`
 
-Routes are constrained to an allow-list the function knows about: `/check-in`, `/moments/ground`, `/moments/overwhelmed`, `/moments/anger`, `/moments/grief`, `/moments/far-away`, `/moments/spiralling`, `/emergency-calm`, `/tools`, `/tools/cold-reset`, `/tools/tipp`, `/ritual/evening`, `/journal?compose=1`, `/skill-library`, `/companions/:id` (function picks from a known companion id list), `/tracks`. Anything off-list is dropped and re-prompted once.
+A drop-in replacement that mirrors the styles currently used (`ghost` button, `ArrowLeft` icon, optional label from `nav.back` / `nav.dashboard` i18n key). Props: `fallback?: string`, `label?: string`, `variant?`, `size?`, `className?`.
 
-### 2. New table: `daily_plans`
+## 3. Scroll restoration
 
-```sql
-create table public.daily_plans (
-  id uuid primary key default gen_random_uuid(),
-  user_id uuid not null references auth.users(id) on delete cascade,
-  plan_date date not null,            -- user's local date
-  generated_at timestamptz not null default now(),
-  theme_line text not null,
-  steps jsonb not null,               -- [{kind,title,why,route,done_at?}]
-  refresh_count int not null default 0,
-  unique (user_id, plan_date)
-);
-```
-With grants + RLS (`auth.uid() = user_id` for select/insert/update). One row per user per day; `refresh_count` rate-limits on-demand refreshes (max 3/day).
+- The app uses `AppScrollContainer` (a custom scroll element) on most authenticated pages, plus native window scroll elsewhere.
+- New `src/components/navigation/ScrollRestoration.tsx` mounted in `RootLayout`:
+  - On every `POP` navigation, restore the saved scroll for that history entry (keyed by `history.state.key`).
+  - On `PUSH`/`REPLACE`, save the current scroll position of the active `AppScrollContainer` (looked up by `id="main-content"`) and `window.scrollY` to `sessionStorage` before unmount.
+- `AppScrollContainer` gets a tiny addition: it registers its ref globally so the restorer can read/write its `scrollTop` without each page wiring it up.
+- Pages that intentionally scroll-to-top (e.g. fresh forms) can opt out with a `data-no-restore` attribute.
 
-### 3. New hook: `useDailyPlan`
+## 4. Replace existing back wiring
 
-- On dashboard mount, fetch today's row.
-- If missing, call `generate-daily-plan` once and insert.
-- Exposes `{ plan, loading, refresh(), toggleStep(index) }`.
-- `toggleStep` writes a `done_at` timestamp into the step inside `steps` jsonb (manual tick).
-- Auto-tick: in parallel, watch `user_tool_entries` and `check_ins` from today — if a row matches the step's `kind`/route, mark `done_at` automatically.
+Sweep these files and swap their hard-coded `navigate('/dashboard')` / `<Link to="/dashboard">` back affordances for `<SmartBackButton />` (keeping `/dashboard` as the fallback). Visual layout untouched.
 
-### 4. New component: `TodaysPlanCard` (replaces JourneyPill from day 2)
+- `src/components/moments/MomentChrome.tsx` (used by all `/moments/*`)
+- `src/components/moments/MomentReflection.tsx`
+- `src/pages/SupportChat.tsx` (Thera/companion chat)
+- `src/pages/Journal.tsx`
+- `src/pages/JournalNewEntry.tsx`
+- `src/pages/Reflections.tsx`
+- `src/pages/Library.tsx`
+- `src/pages/Sit.tsx`
+- `src/pages/SkillLibrary.tsx`
+- `src/pages/Tracks.tsx`
+- `src/pages/TherapeuticTools.tsx`
+- `src/pages/tools/ColdReset.tsx`, `src/pages/tools/TIPP.tsx`
+- `src/pages/Growth.tsx`, `src/pages/Progress.tsx`, `src/pages/Activity.tsx`, `src/pages/Notifications.tsx`
+- `src/pages/MyTherapist.tsx`, `src/pages/Memory.tsx`, `src/pages/EveningRitual.tsx`, `src/pages/StabilitySprint.tsx`
+- `src/pages/FocusAreas.tsx`, `src/pages/focus/SupportPath.tsx`
+- `src/pages/AppGuide.tsx`, `src/pages/AITransparency.tsx`, `src/pages/Contact.tsx`, `src/pages/GetHelp.tsx`
+- `src/components/tracks/TracksHeader.tsx`, `src/components/circles/CirclesHeader.tsx`
 
-Renders the AI's `themeLine` and a checklist of steps with:
-- A "why this" line under each step
-- Direct link to the step's route (same auto-tick on visit/complete behaviour as today's Journey)
-- A checkbox for manual tick
-- A small "Refresh plan" button (disabled after 3 uses)
+Excluded (intentional resets, not "back"):
+- `Auth.tsx`, `Onboarding.tsx`, `RoleSelect.tsx`, `TherapistSignup.tsx`, `TherapistPending.tsx`, `BecomeTherapist.tsx`, `EnterpriseSetup.tsx` — these are flows where `/dashboard` is the explicit completion target, not a back action.
+- Legal/static pages (`PrivacyPolicy`, `Terms`, etc.) that link to `/` — leave as-is unless they have a back arrow, in which case swap.
+- Browser hardware back (Android) already follows history; no change needed.
 
-### 5. Dashboard wiring
+## 5. Edge cases
 
-In `src/pages/Dashboard.tsx`:
-- Compute `daysSinceSignup` from `profiles.created_at`.
-- If `daysSinceSignup < 1` → render the existing `<JourneyPill />`.
-- Else → render `<TodaysPlanCard />`.
+- Modals/drawers (Spiral session, Welcome Back, etc.) do not change route, so they are unaffected.
+- Auth-gated pages: if `goBack` lands on a route the user no longer has access to, the existing guards in those pages will redirect — acceptable.
+- Deep-linked share/email links: stack is empty → fallback to `/dashboard` (or page-specific fallback like `/journal` for `/journal/new`).
+- `replace: true` navigations (e.g. post-auth redirect) are not pushed onto the stack, so back won't bounce into `/auth`.
 
-Out of scope: changing existing companions/tools/skills, redesigning the dashboard, the therapist portal, push notifications for the plan.
+## Technical notes
 
-### Files
-
-- New: `supabase/functions/generate-daily-plan/index.ts`
-- New migration: `daily_plans` table + RLS + grants
-- New: `src/hooks/useDailyPlan.ts`
-- New: `src/components/dashboard/TodaysPlanCard.tsx`
-- Edit: `src/pages/Dashboard.tsx` (switch between JourneyPill and TodaysPlanCard based on day)
+- Use `useNavigationType()` and `useLocation()` from `react-router-dom` for stack tracking.
+- Scroll values stored as `Record<historyKey, { win: number; main: number }>` in `sessionStorage`, capped at ~50 entries (LRU).
+- `AppScrollContainer` already exposes a ref; add a `useEffect` that registers it in a module-level `Map` keyed by `id` for the restorer to read.
+- No backend, no schema, no edge function changes.

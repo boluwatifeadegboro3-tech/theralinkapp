@@ -10,6 +10,7 @@ import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { useToast } from '@/hooks/use-toast';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { useDraftAutosave } from '@/hooks/useDraftAutosave';
+import { useSmartBack } from '@/hooks/useSmartBack';
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 const GUIDED_STEPS = ['mode', 'intro', 'prompt1', 'prompt2', 'prompt3', 'freewrite', 'done'] as const;
@@ -58,6 +59,7 @@ function TheraBubble({ text }: { text: string }) {
 export default function JournalNewEntry() {
   const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
+  const { goBack: goBackSmart } = useSmartBack('/journal');
   const { toast } = useToast();
   const textRef = useRef<HTMLTextAreaElement>(null);
 
@@ -383,8 +385,8 @@ export default function JournalNewEntry() {
                   <Button className="w-full" asChild>
                     <Link to="/journal">View my journal</Link>
                   </Button>
-                  <Button variant="outline" className="w-full" asChild>
-                    <Link to="/dashboard">Back to dashboard</Link>
+                  <Button variant="outline" className="w-full" onClick={() => goBackSmart()}>
+                    Back
                   </Button>
                 </motion.div>
               </div>

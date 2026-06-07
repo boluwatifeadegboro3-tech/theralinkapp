@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Flame, BookOpen, Brain, Wind, CheckCircle, MessageSquare, Lightbulb, Star, Clock, Tag } from 'lucide-react';
+import { Flame, BookOpen, Brain, Wind, CheckCircle, MessageSquare, Lightbulb, Star, Clock, Tag } from 'lucide-react';
+import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { useActivityFeed, ActivityType, ActivityItem, DateRange } from '@/hooks/useActivityFeed';
@@ -165,11 +166,7 @@ export default function Activity() {
       <div className="max-w-2xl mx-auto px-4 py-6">
         {/* Header */}
         <div className="flex items-center gap-3 mb-6">
-          <Link to="/dashboard">
-            <Button variant="ghost" size="icon" className="shrink-0" aria-label="Back to dashboard">
-              <ArrowLeft className="h-5 w-5" aria-hidden="true" />
-            </Button>
-          </Link>
+          <SmartBackButton label="" size="icon" ariaLabel="Back" className="shrink-0" />
           <h1 className="text-xl font-bold text-foreground">Activity & Streak</h1>
         </div>
 

@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { useNotifications, type NotificationRow } from '@/hooks/useNotifications';
+import { useSmartBack } from '@/hooks/useSmartBack';
 
 const KIND_ICONS: Record<string, React.ElementType> = {
   session_request: Calendar,
@@ -39,6 +40,7 @@ export default function Notifications() {
     description: 'Everything that needs your attention, in one place.',
   });
   const navigate = useNavigate();
+  const { goBack } = useSmartBack('/dashboard');
   const { notifications, isLoading, markRead, markAllRead, dismiss } = useNotifications();
 
   const grouped = useMemo(() => {
@@ -67,7 +69,7 @@ export default function Notifications() {
         <div className="max-w-2xl mx-auto md:mx-0 md:pl-12 px-5 py-3 flex items-center justify-between">
           <button
             type="button"
-            onClick={() => navigate(-1)}
+            onClick={() => goBack()}
             aria-label="Back"
             className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
           >
