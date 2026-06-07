@@ -1,46 +1,81 @@
-## What we're fixing
+## What we're building
 
-1. **Step 2 ("Try a grounding skill") never marks as done.** The `/moments/ground` page only writes to `user_tool_entries` if the user taps the optional "better / same / worse" reflection. Skipping that exits the flow with no record, so the journey checklist can never tick it.
-2. **The journey isn't actually different per user.** It currently picks one of 8 hardcoded copies based on the user's Focus Area *group*. Two users with very different ticked experiences (e.g. "panic attacks" vs "burnt out") see identical steps.
+Every day, an AI generates a short personalized "Today's plan" — 3 to 4 concrete steps drawn from existing companions, tools, skills, journal prompts, and the evening ritual — picked specifically for what the user is going through right now.
 
-## Plan
+Day 1 (still onboarding): keep the existing first-day Journey pill exactly as it is.
+Day 2 onward: replace the Journey pill with a new **Today's plan** card driven by AI.
 
-### 1. Mark step 2 done when the grounding sequence is finished
+## How it works
 
-In `src/pages/moments/Ground.tsx`, when `active` first reaches `SENSES.length` (the "You're here" state):
-- Insert a `user_tool_entries` row immediately with `tool_type: 'moment_ground_complete'`, independent of the reflection answer.
-- Also set a `theralink_journey_skill_done` localStorage flag for instant client-side reflection.
+### 1. New edge function: `generate-daily-plan`
 
-In `src/hooks/useFirstDayChecklist.ts`:
-- Also select `tool_type` (not just `tool_id`) and count any row whose `tool_type` starts with `moment_` or `tool_` as a completed skill.
-- OR'd with the localStorage flag so the pill ticks even before the network round-trip.
+Inputs gathered server-side from the user's data:
+- Focus areas (ids + nickname) from `profiles` / `user_focus_areas`
+- Last 7 days of `check_ins` (mood, stress, feeling_tags, reflection_text)
+- Last 5 journal entries (reflection / free text)
+- Last 30 days of `user_tool_entries` (so it doesn't repeat what they just did)
 
-This keeps the existing reflection insert as a bonus signal but no longer requires it for the journey to progress.
+Calls Lovable AI (`google/gemini-3-flash-preview`) with a strict system prompt: clinical, plain English, no hustle language, physiological focus. Constrained JSON output:
 
-### 2. Personalize the first journey per user (hybrid)
+```ts
+{
+  themeLine: string,           // one sentence summarising why this plan today
+  steps: Array<{
+    kind: 'skill' | 'tool' | 'companion' | 'journal' | 'ritual' | 'check-in',
+    title: string,             // short, plain English
+    why: string,               // 1 sentence connecting it to their state
+    route: string              // constrained to known routes
+  }>  // length 3-4
+}
+```
 
-Replace group-only resolution in `src/lib/focusJourney.ts` with a layered resolver:
+Routes are constrained to an allow-list the function knows about: `/check-in`, `/moments/ground`, `/moments/overwhelmed`, `/moments/anger`, `/moments/grief`, `/moments/far-away`, `/moments/spiralling`, `/emergency-calm`, `/tools`, `/tools/cold-reset`, `/tools/tipp`, `/ritual/evening`, `/journal?compose=1`, `/skill-library`, `/companions/:id` (function picks from a known companion id list), `/tracks`. Anything off-list is dropped and re-prompted once.
 
-**Layer A — Item-level deterministic map (primary).**
-Add a new `ITEM_JOURNEY` map keyed by life-experience ids (e.g. `panic_attacks`, `burnt_out`, `breakup_or_divorce`, `grieving_someone`, `feel_lonely`, `not_feeling_like_myself`, `anger_dont_know`, `sleep_stopped_working`, `mind_wont_switch_off`, `struggling_to_trust`, `pregnancy_loss`, `a_diagnosis`, `conflict_with_family`, `parent_ageing_or_dying`, `worried_about_money`, `hating_my_job`, `something_that_happened`, `flashbacks_or_triggers`, `new_parent_overwhelm`, `moved_or_starting_over`, `coming_out`, `hiding_what_im_really_feeling`, etc.).
-Each entry defines the 3 personalised steps (`skill`, `journal`, `circle`) with copy + route that matches that specific experience — e.g. panic → cold-water/TIPP skill; grief → letter-you-won't-send journal; burnout → 2-minute work reset.
-Resolution: pick the user's top-ranked ticked item (first selected wins on ties), fall back to its group entry, fall back to the existing default.
+### 2. New table: `daily_plans`
 
-**Layer B — AI fallback (only when no deterministic match).**
-If the user's selection set has no item-level mapping AND no group mapping (e.g. only custom "Something else" entries, or an unmapped combination):
-- Call a new edge function `generate-first-journey` that uses Lovable AI (`google/gemini-3-flash-preview`) to return a structured JSON journey: `{ themeLabel, builtAround, skill, journal, circle }` with routes constrained to our existing list (`/moments/ground`, `/journal?compose=1`, `/circles`, etc.).
-- Cache the result on `profiles` in a new `first_journey_cache jsonb` column keyed by a hash of the user's focus-area ids, so we generate once and reuse until their focus areas change.
-- `useFirstDayChecklist` reads the cached value when present; otherwise triggers generation in the background and shows the default journey until it arrives.
+```sql
+create table public.daily_plans (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  plan_date date not null,            -- user's local date
+  generated_at timestamptz not null default now(),
+  theme_line text not null,
+  steps jsonb not null,               -- [{kind,title,why,route,done_at?}]
+  refresh_count int not null default 0,
+  unique (user_id, plan_date)
+);
+```
+With grants + RLS (`auth.uid() = user_id` for select/insert/update). One row per user per day; `refresh_count` rate-limits on-demand refreshes (max 3/day).
 
-### Files changed
+### 3. New hook: `useDailyPlan`
 
-- `src/pages/moments/Ground.tsx` — insert completion row + localStorage flag on reaching final state.
-- `src/hooks/useFirstDayChecklist.ts` — broader skill-completion detection + read AI cache.
-- `src/lib/focusJourney.ts` — new `ITEM_JOURNEY` map + layered `resolveFocusJourney` (item → group → AI cache → default).
-- New `supabase/functions/generate-first-journey/index.ts` — Lovable AI call returning structured JSON.
-- New migration — add `first_journey_cache jsonb` and `first_journey_cache_key text` to `public.profiles`.
+- On dashboard mount, fetch today's row.
+- If missing, call `generate-daily-plan` once and insert.
+- Exposes `{ plan, loading, refresh(), toggleStep(index) }`.
+- `toggleStep` writes a `done_at` timestamp into the step inside `steps` jsonb (manual tick).
+- Auto-tick: in parallel, watch `user_tool_entries` and `check_ins` from today — if a row matches the step's `kind`/route, mark `done_at` automatically.
 
-### Out of scope
+### 4. New component: `TodaysPlanCard` (replaces JourneyPill from day 2)
 
-- No changes to onboarding, focus-area picker, dashboard layout, or other journey-step destinations.
-- No re-introduction of `BestNextStepCard`.
+Renders the AI's `themeLine` and a checklist of steps with:
+- A "why this" line under each step
+- Direct link to the step's route (same auto-tick on visit/complete behaviour as today's Journey)
+- A checkbox for manual tick
+- A small "Refresh plan" button (disabled after 3 uses)
+
+### 5. Dashboard wiring
+
+In `src/pages/Dashboard.tsx`:
+- Compute `daysSinceSignup` from `profiles.created_at`.
+- If `daysSinceSignup < 1` → render the existing `<JourneyPill />`.
+- Else → render `<TodaysPlanCard />`.
+
+Out of scope: changing existing companions/tools/skills, redesigning the dashboard, the therapist portal, push notifications for the plan.
+
+### Files
+
+- New: `supabase/functions/generate-daily-plan/index.ts`
+- New migration: `daily_plans` table + RLS + grants
+- New: `src/hooks/useDailyPlan.ts`
+- New: `src/components/dashboard/TodaysPlanCard.tsx`
+- Edit: `src/pages/Dashboard.tsx` (switch between JourneyPill and TodaysPlanCard based on day)

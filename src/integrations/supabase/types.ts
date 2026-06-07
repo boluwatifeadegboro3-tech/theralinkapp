@@ -915,6 +915,42 @@ export type Database = {
         }
         Relationships: []
       }
+      daily_plans: {
+        Row: {
+          created_at: string
+          generated_at: string
+          id: string
+          plan_date: string
+          refresh_count: number
+          steps: Json
+          theme_line: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          generated_at?: string
+          id?: string
+          plan_date: string
+          refresh_count?: number
+          steps?: Json
+          theme_line: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          generated_at?: string
+          id?: string
+          plan_date?: string
+          refresh_count?: number
+          steps?: Json
+          theme_line?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       early_access_signups: {
         Row: {
           created_at: string
