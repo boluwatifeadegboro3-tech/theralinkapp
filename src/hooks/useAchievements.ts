@@ -53,12 +53,16 @@ export function useAchievements() {
     const alreadyUnlocked = userAchievements.some(ua => ua.achievement_id === achievementId);
     if (alreadyUnlocked) return false;
 
-    const { error } = await supabase
-      .from('user_achievements')
-      .insert({ user_id: user.id, achievement_id: achievementId });
+    const { data: granted, error } = await supabase
+      .rpc('grant_achievement', { _achievement_id: achievementId });
 
     if (error) {
       console.error('Failed to unlock achievement:', error);
+      return false;
+    }
+
+    if (!granted) {
+      // Server-side validation rejected the grant (requirement not met)
       return false;
     }
 
