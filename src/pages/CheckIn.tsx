@@ -693,24 +693,23 @@ export default function CheckIn() {
                     </div>
                   </button>
 
-                  <button
-                    onClick={() => navigate(plan.companion.route)}
-                    className="w-full text-left p-4 rounded-2xl border border-card-border bg-card hover:border-primary/40 transition-colors"
+                  <Link
+                    to={`/journal?prompt=${encodeURIComponent(plan.journalPrompt)}`}
+                    className="w-full text-left p-4 rounded-2xl border border-card-border bg-card hover:border-primary/40 transition-colors block"
                   >
                     <div className="flex items-start gap-3">
                       <div className="w-9 h-9 rounded-xl bg-muted flex items-center justify-center shrink-0">
-                        <BookOpen className="h-4 w-4 text-foreground/70" />
+                        <Pencil className="h-4 w-4 text-foreground/70" />
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="text-xs text-muted-foreground font-medium uppercase tracking-wide mb-0.5">
-                          A guided read
+                          Journal this
                         </div>
-                        <div className="font-medium text-foreground">{plan.companion.title}</div>
-                        <div className="text-xs text-muted-foreground mt-1">{plan.companion.why}</div>
+                        <div className="font-medium text-foreground italic">"{plan.journalPrompt}"</div>
                       </div>
                       <ArrowRight className="h-4 w-4 text-muted-foreground mt-2 shrink-0" />
                     </div>
-                  </button>
+                  </Link>
 
                   <Link
                     to={`/journal?prompt=${encodeURIComponent(plan.journalPrompt)}`}
