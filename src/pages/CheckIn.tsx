@@ -176,7 +176,7 @@ export default function CheckIn() {
     ]));
   };
 
-  const completeAndSave = async (opts?: { goToTailored?: boolean }) => {
+  const completeAndSave = async (opts?: { goToTailored?: boolean; navigateTo?: string }) => {
     if (!user) return;
     const terms = scanForRisk();
     if (terms.length > 0) {
@@ -184,10 +184,11 @@ export default function CheckIn() {
       setShowCrisis(true);
       // Save flag but still save the check-in (so therapist can see context)
     }
-    await saveCheckIn(terms, opts?.goToTailored ?? false);
+    await saveCheckIn(terms, opts?.goToTailored ?? false, opts?.navigateTo);
   };
 
-  const saveCheckIn = async (riskTerms: string[], goToTailored: boolean) => {
+
+  const saveCheckIn = async (riskTerms: string[], goToTailored: boolean, navigateTo?: string) => {
     if (!user || submitting) return;
     setSubmitting(true);
     try {
@@ -227,7 +228,12 @@ export default function CheckIn() {
         } as any);
       }
 
-      setStep(goToTailored ? 'tailored' : 'done');
+      if (navigateTo) {
+        navigate(navigateTo);
+      } else {
+        setStep(goToTailored ? 'tailored' : 'done');
+      }
+
     } catch (err: any) {
       console.error('check-in save failed', err);
       toast({
@@ -567,12 +573,20 @@ export default function CheckIn() {
                 })}
               </div>
               <Button
-                onClick={() => completeAndSave({ goToTailored: true })}
+                onClick={() => {
+                  const routes: Record<NeedType, string> = {
+                    calm_body: '/moments/ground',
+                    make_sense: '/thera',
+                    be_heard: '/journal?compose=1',
+                  };
+                  completeAndSave({ navigateTo: needType ? routes[needType] : undefined });
+                }}
                 disabled={submitting || !needType}
                 className="w-full"
               >
                 {submitting ? 'Saving…' : 'See what might help'} <ArrowRight className="h-4 w-4 ml-1" />
               </Button>
+
             </motion.div>
           )}
 
@@ -588,36 +602,16 @@ export default function CheckIn() {
                   make_sense: { icon: MessageCircle, title: 'Talk it through with Thera', sub: 'Bring it into a conversation and untangle it.', route: '/thera' },
                   be_heard: { icon: Pencil, title: "Write what's loudest", sub: 'Get it out of your head and onto the page.', route: '/journal?compose=1' },
                 };
-                const primaryKey: NeedType = needType ?? 'calm_body';
-                const primary = ACTIONS[primaryKey];
-                const secondaryKeys = (Object.keys(ACTIONS) as NeedType[]).filter((k) => k !== primaryKey);
-                const PrimaryIcon = primary.icon;
+                 const primaryKey: NeedType = needType ?? 'calm_body';
+                 const secondaryKeys = (Object.keys(ACTIONS) as NeedType[]).filter((k) => k !== primaryKey);
+
                 return (
                   <div className="space-y-7">
                     <div className="space-y-1.5">
-                      <p className="text-xs font-medium text-primary uppercase tracking-wider">Based on how you're feeling</p>
-                      <h2 className="text-2xl font-display font-light text-foreground">A few things that might help</h2>
+                      <p className="text-xs font-medium text-primary uppercase tracking-wider">Other things that might help</p>
+                      <h2 className="text-2xl font-display font-light text-foreground">A few more options</h2>
                     </div>
 
-                    {/* Start here */}
-                    <section className="space-y-2.5">
-                      <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">Start here</p>
-                      <button
-                        onClick={() => navigate(primary.route)}
-                        className="w-full text-left p-5 rounded-2xl border-[1.5px] border-primary/40 bg-primary/5 hover:border-primary hover:bg-primary/10 transition-colors"
-                      >
-                        <div className="flex items-start gap-3">
-                          <div className="w-10 h-10 rounded-xl bg-background border border-primary/20 flex items-center justify-center shrink-0">
-                            <PrimaryIcon className="h-5 w-5 text-primary" />
-                          </div>
-                          <div className="flex-1 min-w-0">
-                            <div className="font-medium text-foreground text-base">{primary.title}</div>
-                            <div className="text-sm text-muted-foreground mt-1">{primary.sub}</div>
-                          </div>
-                          <ArrowRight className="h-4 w-4 text-primary mt-3 shrink-0" />
-                        </div>
-                      </button>
-                    </section>
 
                     {/* Also helpful */}
                     <section className="space-y-2.5">
@@ -652,7 +646,7 @@ export default function CheckIn() {
                     <section className="space-y-2.5">
                       <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">Build longer-term skills</p>
                       <button
-                        onClick={() => navigate('/skills')}
+                        onClick={() => navigate('/tracks')}
                         className="w-full text-left p-4 rounded-2xl border border-card-border bg-card hover:border-primary/40 transition-colors"
                       >
                         <div className="flex items-start gap-3">
