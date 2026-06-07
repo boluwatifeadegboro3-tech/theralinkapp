@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo, useRef } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Check, AlertTriangle, Loader2, BookOpen, Wind, Pencil } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, AlertTriangle, BookOpen, Wind, Pencil, MessageCircle } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
