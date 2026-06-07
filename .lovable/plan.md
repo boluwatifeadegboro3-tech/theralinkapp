@@ -1,55 +1,60 @@
-# Remove Companions
+## Problem
 
-Guided-read **Companions** (the `/companions` pages with `co-*` lessons) come out completely. The AI chat **Thera** — sometimes described as "your AI companion" in copy — stays untouched.
+Four navigation/flow dead-ends across the support path and check-in:
 
-## What gets removed
+1. **IMG_4840 — "Skip this step" on `/focus/support-path` (step 1) is broken.** Skip jumps to step 2 (intensity/need) but leaves `topItem` null. The "Build my path" CTA is gated `disabled={!topItem || !needType}`, so the button stays grey forever.
+2. **IMG_4841 — Dashboard "Try a 2-minute grounding reset" goes to `/tools` (a hub), not directly to a grounding reset.** User wants the link to land straight on the reset.
+3. **IMG_4842 — "See what might help" on check-in's `need` step.** Today the button only enables once `needType` is selected and then the user is dropped into a long AI build that often shows nothing. User wants every need choice to always lead somewhere immediately and the suggestions screen to always render content.
+4. **IMG_4843 — The "Putting something together…" / "Skip to suggestions" loading screen on `/check-in` `tailored` step is a dead-end.** "Skip to suggestions" only flips `planError=true`, but when `PostCheckinSuggestion`'s heuristic returns zero items the component renders `null`, leaving the user staring at a blank screen with no way forward. The screen also has no back-to-previous-step link.
+5. **Back buttons always go to `/dashboard`.** In `CheckIn.tsx` (guided flow, lines 373–378 and 437–442) the back arrow is hard-coded to `navigate('/dashboard')` from every step. User wants Back to walk one step back through the flow, and only return to dashboard from the entry/pick screen.
 
-**Pages & routes**
-- Delete `src/pages/Companions.tsx` and `src/pages/CompanionLesson.tsx`.
-- Remove the two lazy imports and both `/companions` route entries in `src/App.tsx`.
+## Changes
 
-**Data**
-- Delete `src/data/companions.ts` (types + `COMPANIONS` array + `COMPANION_TRACK_IDS`).
+### 1. `src/pages/focus/SupportPath.tsx` — fix Skip and remove topItem gate
 
-**Dashboard surfaces**
-- `BetweenSessionGrid.tsx`: drop the `{ id: 'companions', to: '/companions' }` tile. Keep the Thera tile (its description "24/7 AI companion" refers to the chat).
-- `ContinueWhereYouLeftOffCard.tsx`: remove the `companion` icon entry and the JSDoc reference; the card will still surface journal + skill activity. If only companion entries existed for a user, the card naturally hides via its existing empty-state.
-- `TherapistSuggestionCard.tsx`: drop the `case 'companion'` in route resolution.
+- `StepLoudest` `onSkip` (line 183): instead of just `setStep(2)`, also set `topItem` to the first candidate if any, otherwise to the sentinel `"__skip__"`. So step 2's CTA is never blocked.
+- Step 2 (`StepIntensityNeed`) `disabled` prop (line 192): change to `disabled={!needType}` — `topItem` is no longer required to advance, because Skip means the user opted out of naming it.
+- `topLabel` memo (lines 91–95): when `topItem === "__skip__"`, return `"what you're carrying"` so the AI prompt and downstream copy still read naturally.
+- `startBuild` (line 97): drop the `!topItem` early-return; only require `needType`.
 
-**Best Next Step / Today's Focus**
-- `useBestNextStep.ts`: remove the `'unfinished-companion'` source, the priority step that routes to `/companions/...`, the steady-state pool item that uses `journey.companion`, and the tag-driven "Open a gentle read" branch (it pointed at `journey.companion.route`). The cascade keeps: session → onboarding → tag (overwhelm → grounding skill; sleep → evening ritual) → no check-in → no journal → evening → steady (grounding skill / journal only).
-- `useTodaysFocus.ts`: same pruning (kept on disk per prior plan but currently unrendered — still strip companion refs so it compiles).
+### 2. `src/lib/focusJourney.ts` — point the grounding skill at the actual reset
 
-**Focus journey**
-- `src/lib/focusJourney.ts`: remove the `companion` field from `FocusJourney`, every per-group `companion: {...}` assignment, and the fallback companion. `builtAround` and `skill` stay.
+For every `GROUP_JOURNEY[*].skill.route`, replace `/tools` with `/moments/ground` (the existing 5-4-3-2-1 grounding moment route, already in `App.tsx` line 164). Keep labels untouched. This makes the dashboard "Try a 2-minute grounding reset" land directly on the grounding reset, and also fixes the same dead-end in the steady-state Best Next Step and onboarding checklist that read `journey.skill.route`.
 
-**Onboarding**
-- `useFirstDayChecklist.ts`: remove the `'companion'` `ChecklistKey`, its default, its detection branch (`co-` / `companion` prefix), and its checklist item. Total step count drops by one.
-- `GettingStartedChecklist.tsx`: remove the companion row and the "meet a Companion" copy.
+### 3. `src/pages/CheckIn.tsx` — back goes one step back, never silent dead-end
 
-**Layout / next-step footer**
-- `NextStepFooter.tsx`: remove `'companion'` from `NextStepKey` and the `{ key: 'companion', ... }` entry.
-- `TherapeuticTools.tsx`: drop `'companion'` from the `prefer` array.
+Replace the two hard-coded `navigate('/dashboard')` back buttons (lines 373–378 quick step header and 437–442 guided header) with a `goBack()` helper:
 
-**Therapist portal**
-- `SuggestResourceDialog.tsx`: remove the entire `companion` assignment type (UI option, picker, validation, payload branch). Other resource types (skills, journal prompts, etc.) keep working. No DB migration — existing rows with `assignment_type` referencing companions remain readable, just no longer creatable; the consuming card (`TherapistSuggestionCard`) loses its companion route case in the same pass, so those legacy rows fall through to its default.
+```ts
+const STEP_ORDER: Step[] = ['pick','open','mood','heaviness','helped','intensity','need','tailored'];
+const goBack = () => {
+  const i = STEP_ORDER.indexOf(step);
+  if (i <= 0) navigate('/dashboard');     // only from 'pick' entry
+  else setStep(STEP_ORDER[i - 1]);
+};
+```
 
-**Edge functions**
-- `supabase/functions/_shared/focusPathFallback.ts`: remove `COMPANIONS` map, `companion` field on `FocusPath`, `KNOWN_COMPANION_IDS`, `COMPANION_LOOKUP`, and every per-phrase `companion:` line. Return shape becomes `{ skill, ritual, builtAround, ... }` without `companion`.
-- `supabase/functions/build-support-path/index.ts`: drop the companion import, the prompt instructions that mention a companion, and the companion field in the validated response. Trace the single client caller and drop its `plan.companion` read (the explore agent flagged this — I'll handle in the same pass).
+The `quick` step's back still uses `setStep('pick')` (already correct). For `tailored`, `goBack()` returns the user to `need` (their previous screen).
 
-**i18n**
-- `en/landing.json` key `"A quiet companion between sessions."` (line 168): remove if it's unused after the landing components are scrubbed; otherwise rewrite to "A quiet space between sessions." The 15-locale `ai_companion`, `thera`, `unlimitedAI`, `welcomeBody`, `theraBody`, and `promo.theraDescription` strings stay — they describe Thera.
+### 4. `src/pages/CheckIn.tsx` — make the `tailored` loading screen always lead somewhere
 
-**Memory**
-- Delete `mem://features/companions-as-guided-reads` and remove its index entry. Keep `mem://ai/thera-ai-companion-system`.
+In the `tailored` block (lines 630–662):
 
-## Explicitly kept (AI Thera chat)
+- Add a "Back to previous step" link inside the `planLoading` panel (calls `goBack()`).
+- "Skip to suggestions" today does `setPlanLoading(false); setPlanError(true)`. Keep that, but also force the suggestions to always render something (next bullet).
+- When `!planLoading && planError` (lines 652–662), if `PostCheckinSuggestion` would render `null` (zero heuristic matches), fall back to a guaranteed always-available card list pulled from the user's `needType`:
+  - `calm_body` → CTA "Try a grounding reset" → `/moments/ground`
+  - `make_sense` → CTA "Talk it through with Thera" → `/thera`
+  - `be_heard` → CTA "Write what's loudest" → `/journal?compose=1`
+  - Unknown / no `needType` → show all three.
+  Implement this as a sibling block beneath `PostCheckinSuggestion` (or modify `PostCheckinSuggestion` to never return null). Easiest: add a small `<NeedFallbackCards needType={needType} onDismiss={…}/>` and render it whenever `planError && !planLoading`, alongside the existing component. Also include a "Back" button that calls `goBack()`.
 
-- All `'AI companion'` / `'Thera ... AI companion'` copy in subscription, landing (`WhatItIs.tsx`), `AppGuide.tsx`, `FeatureLimitOverlay.tsx`, `questionnaireConfig.ts` (`ai_companion` option), and the recommend-regulation persona prompt.
-- The Thera tile in `BetweenSessionGrid` and all `dashboard.json` / `common.json` Thera strings across 15 locales.
+### 5. Plan response — ensure `plan` is never empty
+
+In `startBuild`/the check-in `tailored` effect, treat any response that has no `reset` route as `planError=true` so the user is routed to the always-on fallback instead of an empty `StepPath`. The hard-coded fallback already exists in `SupportPath.tsx` (lines 137–144); apply the same defensive default in `CheckIn.tsx`'s try block so `plan` is either populated or `planError` is set — never a third "loading forever" state.
 
 ## Out of scope
 
-- No DB schema migration (existing `user_tool_entries` rows with `co-*` tool_ids are left in place; they just stop being surfaced).
-- No changes to the AI Thera chat, subscription tiers, therapist portal beyond `SuggestResourceDialog`, or any non-companion dashboard card.
+- No changes to the AI prompt, edge function, or rate-limit logic.
+- No visual redesign of the cards or steppers — copy and routes only.
+- No changes to `/profile/focus-areas` (the user's "skip on edit focus" complaint refers to the support path's Skip, not the Focus Areas editor).

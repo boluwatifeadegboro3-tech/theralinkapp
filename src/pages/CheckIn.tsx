@@ -20,7 +20,6 @@ interface PathPlan {
   acknowledgement: string;
   insight: string;
   reset: { toolId: string; route: string; title: string; why: string };
-  companion: { id: string; route: string; title: string; why: string };
   journalPrompt: string;
   circleTag: string | null;
   gentleNextStep: string;
@@ -303,6 +302,23 @@ export default function CheckIn() {
 
   if (!user) return null;
 
+  const STEP_ORDER: Step[] = ['pick', 'open', 'mood', 'heaviness', 'helped', 'intensity', 'need', 'tailored'];
+  const goBack = () => {
+    const i = STEP_ORDER.indexOf(step);
+    if (i <= 0) {
+      navigate('/dashboard');
+    } else {
+      // Reset plan state when leaving tailored
+      if (step === 'tailored') {
+        planRequestedRef.current = false;
+        setPlan(null);
+        setPlanLoading(false);
+        setPlanError(false);
+      }
+      setStep(STEP_ORDER[i - 1]);
+    }
+  };
+
   // ── DUMP MODE ────────────────────────────────────────────────────────────
   if (mode === 'dump' && step !== 'done') {
     return (
@@ -435,10 +451,10 @@ export default function CheckIn() {
       <div className="container max-w-lg mx-auto px-4 pt-6 pb-32">
         <div className="flex items-center justify-between mb-8">
           <button
-            onClick={() => navigate('/dashboard')}
+            onClick={goBack}
             className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
           >
-            <ArrowLeft className="h-4 w-4" /> Dashboard
+            <ArrowLeft className="h-4 w-4" /> Back
           </button>
           {step === 'open' && (
             <button
@@ -646,6 +662,14 @@ export default function CheckIn() {
                   >
                     Skip to suggestions
                   </Button>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={goBack}
+                    className="text-xs text-muted-foreground"
+                  >
+                    <ArrowLeft className="h-3.5 w-3.5 mr-1" /> Back
+                  </Button>
                 </div>
               )}
 
@@ -658,6 +682,68 @@ export default function CheckIn() {
                     feelingTags={needType ? [needType] : []}
                     onDismiss={() => navigate('/dashboard')}
                   />
+                  {/* Always-on fallback cards based on needType so the screen is never empty */}
+                  <div className="space-y-2">
+                    {(needType === 'calm_body' || !needType) && (
+                      <button
+                        onClick={() => navigate('/moments/ground')}
+                        className="w-full text-left p-4 rounded-2xl border-[1.5px] border-primary/40 bg-primary/5 hover:border-primary transition-colors"
+                      >
+                        <div className="flex items-start gap-3">
+                          <div className="w-9 h-9 rounded-xl bg-background border border-primary/20 flex items-center justify-center shrink-0">
+                            <Wind className="h-4 w-4 text-primary" />
+                          </div>
+                          <div className="flex-1">
+                            <div className="font-medium text-foreground">Try a 2-minute grounding reset</div>
+                            <div className="text-xs text-muted-foreground mt-0.5">A short body-first reset.</div>
+                          </div>
+                          <ArrowRight className="h-4 w-4 text-muted-foreground mt-2" />
+                        </div>
+                      </button>
+                    )}
+                    {(needType === 'make_sense' || !needType) && (
+                      <button
+                        onClick={() => navigate('/thera')}
+                        className="w-full text-left p-4 rounded-2xl border border-card-border bg-card hover:border-primary/40 transition-colors"
+                      >
+                        <div className="flex items-start gap-3">
+                          <div className="w-9 h-9 rounded-xl bg-muted flex items-center justify-center shrink-0">
+                            <BookOpen className="h-4 w-4 text-foreground/70" />
+                          </div>
+                          <div className="flex-1">
+                            <div className="font-medium text-foreground">Talk it through with Thera</div>
+                            <div className="text-xs text-muted-foreground mt-0.5">Bring it into a conversation.</div>
+                          </div>
+                          <ArrowRight className="h-4 w-4 text-muted-foreground mt-2" />
+                        </div>
+                      </button>
+                    )}
+                    {(needType === 'be_heard' || !needType) && (
+                      <button
+                        onClick={() => navigate('/journal?compose=1')}
+                        className="w-full text-left p-4 rounded-2xl border border-card-border bg-card hover:border-primary/40 transition-colors"
+                      >
+                        <div className="flex items-start gap-3">
+                          <div className="w-9 h-9 rounded-xl bg-muted flex items-center justify-center shrink-0">
+                            <Pencil className="h-4 w-4 text-foreground/70" />
+                          </div>
+                          <div className="flex-1">
+                            <div className="font-medium text-foreground">Write what's loudest</div>
+                            <div className="text-xs text-muted-foreground mt-0.5">Get it out of your head.</div>
+                          </div>
+                          <ArrowRight className="h-4 w-4 text-muted-foreground mt-2" />
+                        </div>
+                      </button>
+                    )}
+                  </div>
+                  <div className="flex gap-2 pt-2">
+                    <Button variant="outline" onClick={goBack} className="flex-1">
+                      <ArrowLeft className="h-4 w-4 mr-1" /> Back
+                    </Button>
+                    <Button onClick={() => setStep('done')} className="flex-1">
+                      I'm done <Check className="h-4 w-4 ml-1" />
+                    </Button>
+                  </div>
                 </div>
               )}
 
@@ -694,32 +780,24 @@ export default function CheckIn() {
                     </div>
                   </button>
 
-                  <button
-                    onClick={() => navigate(plan.companion.route)}
-                    className="w-full text-left p-4 rounded-2xl border border-card-border bg-card hover:border-primary/40 transition-colors"
+                  <Link
+                    to={`/journal?prompt=${encodeURIComponent(plan.journalPrompt)}`}
+                    className="w-full text-left p-4 rounded-2xl border border-card-border bg-card hover:border-primary/40 transition-colors block"
                   >
                     <div className="flex items-start gap-3">
                       <div className="w-9 h-9 rounded-xl bg-muted flex items-center justify-center shrink-0">
-                        <BookOpen className="h-4 w-4 text-foreground/70" />
+                        <Pencil className="h-4 w-4 text-foreground/70" />
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="text-xs text-muted-foreground font-medium uppercase tracking-wide mb-0.5">
-                          A guided read
+                          Journal this
                         </div>
-                        <div className="font-medium text-foreground">{plan.companion.title}</div>
-                        <div className="text-xs text-muted-foreground mt-1">{plan.companion.why}</div>
+                        <div className="font-medium text-foreground italic">"{plan.journalPrompt}"</div>
                       </div>
                       <ArrowRight className="h-4 w-4 text-muted-foreground mt-2 shrink-0" />
                     </div>
-                  </button>
-
-                  <Link
-                    to={`/journal?prompt=${encodeURIComponent(plan.journalPrompt)}`}
-                    className="flex items-center gap-2 text-sm text-primary hover:underline underline-offset-4"
-                  >
-                    <Pencil className="h-3.5 w-3.5" />
-                    Write about this: <span className="text-muted-foreground italic">"{plan.journalPrompt}"</span>
                   </Link>
+
 
                   <p className="text-xs text-muted-foreground text-center pt-2">{plan.gentleNextStep}</p>
 
