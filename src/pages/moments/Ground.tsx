@@ -1,8 +1,10 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
 import { usePageMeta } from '@/hooks/usePageMeta';
+import { supabase } from '@/integrations/supabase/client';
+import { useAuth } from '@/lib/auth';
 
 const SENSES = [
   { n: 5, name: 'things you can see', hint: 'name them out loud if you can' },
@@ -15,8 +17,23 @@ const SENSES = [
 export default function Ground() {
   usePageMeta({ title: 'Come back to your body — Theralink', description: '' });
   const navigate = useNavigate();
+  const { user } = useAuth();
   const [active, setActive] = useState(0);
   const done = active >= SENSES.length;
+
+  // Mark the journey "skill" step as done as soon as the user finishes the
+  // 5-4-3-2-1 sequence — independent of the optional reflection.
+  useEffect(() => {
+    if (!done) return;
+    try { localStorage.setItem('theralink_journey_skill_done', 'true'); } catch {}
+    if (user?.id) {
+      (supabase.from('user_tool_entries') as any).insert({
+        user_id: user.id,
+        tool_type: 'moment_ground_complete',
+        entry_data: { source: 'ground_sequence_complete' },
+      }).then(() => {}, () => {});
+    }
+  }, [done, user?.id]);
 
   return (
     <MomentChrome
