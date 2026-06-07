@@ -5,6 +5,7 @@ import { ThemeProvider } from "next-themes";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { SkipLink } from "@/components/SkipLink";
 import { SplashScreen } from "@/components/SplashScreen";
+import { NavigationTracker } from "@/components/navigation/NavigationTracker";
 
 // Eagerly load only the landing page — everything else is route-split
 const Landing = lazy(() => import("./pages/Landing"));
@@ -122,6 +123,7 @@ const useIdlePrefetch = () => {
 // (toasters, offline indicator, TheraMoment) are lazy + idle-mounted.
 const RouteFade = () => (
   <Suspense fallback={<PageLoader />}>
+    <NavigationTracker />
     <Outlet />
   </Suspense>
 );
