@@ -243,7 +243,7 @@ export function HomeView({
       </section>
 
       {/* Stats grid — number-first */}
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         {stats.map((s) => (
           <div key={s.label} className="rounded-[18px] bg-card border-[1.5px] border-card-border p-4">
             <p className="font-display text-[30px] font-light leading-none text-foreground tabular-nums">
