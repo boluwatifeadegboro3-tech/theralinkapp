@@ -108,7 +108,7 @@ function MonthBarChart({ data }: { data: { day: string; mood: number }[] }) {
 }
 
 export default function Growth() {
-  usePageMeta({ title: 'Progress', description: 'How you've been doing — honestly.' });
+  usePageMeta({ title: 'Progress', description: "How you've been doing — honestly." });
   const [period, setPeriod] = useState<'week' | 'month'>('week');
   const days = period === 'week' ? 7 : 30;
   const { data, isLoading } = useGrowthData(days);
