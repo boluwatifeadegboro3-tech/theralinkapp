@@ -32,6 +32,14 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
             {audience === 'therapist' ? 'For practitioners' : 'For me'}
           </p>
 
+          {/* Tap hint */}
+          <p
+            className="text-[12px] mb-2 ll-fade-up"
+            style={{ color: 'var(--ll-ink-muted)', animationDelay: '0.12s', letterSpacing: '0.04em' }}
+          >
+            ↓ Tap to switch view
+          </p>
+
           {/* Audience toggle */}
           <div
             className="inline-flex items-center p-1 rounded-full mb-8 ll-fade-up bg-white"
@@ -40,18 +48,21 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
               animationDelay: '0.15s',
             }}
             role="tablist"
-            aria-label="Choose audience"
+            aria-label="Choose audience — tap a tab to switch"
           >
             <button
               onClick={() => onAudienceChange('therapist')}
               role="tab"
               aria-pressed={audience === 'therapist'}
               aria-selected={audience === 'therapist'}
-              className="h-12 px-7 rounded-full text-[15px] md:text-[16px] font-medium tracking-tight transition-all duration-200"
+              className="h-12 px-7 rounded-full text-[15px] md:text-[16px] font-medium tracking-tight transition-all duration-200 cursor-pointer hover:opacity-90"
               style={{
                 background: audience === 'therapist' ? 'var(--ll-sage)' : 'transparent',
                 color: audience === 'therapist' ? '#fff' : 'var(--ll-ink-muted)',
                 boxShadow: audience === 'therapist' ? '0 2px 8px rgba(74,124,106,0.25)' : 'none',
+                textDecoration: audience !== 'therapist' ? 'underline' : 'none',
+                textUnderlineOffset: '4px',
+                textDecorationThickness: '1px',
               }}
             >
               I'm a therapist
@@ -61,11 +72,14 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
               role="tab"
               aria-pressed={audience === 'client'}
               aria-selected={audience === 'client'}
-              className="h-12 px-7 rounded-full text-[15px] md:text-[16px] font-medium tracking-tight transition-all duration-200"
+              className="h-12 px-7 rounded-full text-[15px] md:text-[16px] font-medium tracking-tight transition-all duration-200 cursor-pointer hover:opacity-90"
               style={{
                 background: audience === 'client' ? 'var(--ll-sage)' : 'transparent',
                 color: audience === 'client' ? '#fff' : 'var(--ll-ink-muted)',
                 boxShadow: audience === 'client' ? '0 2px 8px rgba(74,124,106,0.25)' : 'none',
+                textDecoration: audience !== 'client' ? 'underline' : 'none',
+                textUnderlineOffset: '4px',
+                textDecorationThickness: '1px',
               }}
             >
               I need support

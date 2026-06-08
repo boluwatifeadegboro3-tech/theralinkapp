@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { useAuth } from '@/lib/auth';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
+import { NextSessionPill } from '@/components/client';
 import {
   TherapistDiscoveryPanel,
   type DiscoverableTherapist,
@@ -22,83 +23,138 @@ const SAGE_PALE = '#e8efe8';
 const INK = '#2d2d2d';
 const INK_SOFT = '#5a5a5a';
 
-function Initials({ name }: { name: string }) {
-  const initial = (name || '?').trim().charAt(0).toUpperCase();
+const AVATAR_COLORS = ['#7ec8a4', '#a4b8c4', '#c4a4b8', '#c4b8a4', '#a4c4b0', '#b8a4c4'];
+function avatarColorFor(id: string) {
+  let h = 0;
+  for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0;
+  return AVATAR_COLORS[h % AVATAR_COLORS.length];
+}
+function initialsOf(name: string) {
+  return name.split(' ').filter(Boolean).slice(0, 2).map((n) => n[0]?.toUpperCase()).join('') || '?';
+}
+
+function Avatar({ name, src, id, size = 52 }: { name: string; src?: string | null; id: string; size?: number }) {
+  if (src) {
+    return (
+      <img
+        src={src}
+        alt={name}
+        className="rounded-full object-cover shrink-0"
+        style={{ width: size, height: size }}
+        loading="lazy"
+        decoding="async"
+        referrerPolicy="no-referrer"
+      />
+    );
+  }
   return (
     <div
-      className="w-14 h-14 rounded-full flex items-center justify-center shrink-0"
+      className="rounded-full flex items-center justify-center shrink-0 text-white font-semibold"
       style={{
-        background: `linear-gradient(135deg, ${SAGE} 0%, ${FOREST} 100%)`,
-        color: CREAM,
+        width: size,
+        height: size,
+        background: avatarColorFor(id),
+        fontSize: size * 0.36,
         fontFamily: "'Cormorant Garamond', serif",
-        fontSize: 24,
       }}
     >
-      {initial}
+      {initialsOf(name)}
     </div>
+  );
+}
+
+function Tag({ label }: { label: string }) {
+  return (
+    <span
+      className="text-[11px] font-medium rounded-full px-2.5 py-1"
+      style={{ background: '#f0ece3', border: '1px solid #e4dfd6', color: '#5a564e' }}
+    >
+      {label}
+    </span>
   );
 }
 
 function Card({
   t,
+  requested,
+  onRequest,
   onOpen,
 }: {
   t: DiscoverableTherapist;
+  requested: boolean;
+  onRequest: (id: string) => void;
   onOpen: (id: string) => void;
 }) {
   const name = t.public_display_name || t.nickname || 'Therapist';
+  const tags = (t.public_focus_areas || []).slice(0, 3);
+  const availability =
+    t.public_accepting_clients === false ? 'Currently full' : 'Accepting new clients';
   return (
-    <button
-      type="button"
-      onClick={() => onOpen(t.id)}
-      className="text-left rounded-2xl p-5 transition-shadow hover:shadow-md"
-      style={{
-        background: CREAM,
-        border: `1px solid ${SAGE}55`,
-        fontFamily: "'Outfit', sans-serif",
-        color: INK,
-      }}
+    <div
+      className="rounded-[20px] p-5 transition-shadow hover:shadow-md"
+      style={{ background: '#fff', border: '1px solid #ece9e0' }}
     >
-      <div className="flex gap-4 mb-3">
-        {t.therapist_avatar_url || t.public_photo_url ? (
-          <img
-            src={t.therapist_avatar_url || t.public_photo_url || ''}
-            alt={name}
-            className="w-14 h-14 rounded-full object-cover shrink-0"
-            loading="lazy"
-            decoding="async"
-            referrerPolicy="no-referrer"
-          />
-        ) : (
-          <Initials name={name} />
-        )}
-        <div className="min-w-0 flex-1">
-          <h3
-            className="text-[20px] leading-tight truncate"
-            style={{ fontFamily: "'Cormorant Garamond', serif", color: FOREST_DEEP }}
-          >
-            {name}
-          </h3>
-          <p className="text-[13px] mt-0.5" style={{ color: INK_SOFT }}>
-            {[t.public_modality, t.public_region].filter(Boolean).join(' · ') || 'Therapist'}
-          </p>
+      <button
+        type="button"
+        onClick={() => onOpen(t.id)}
+        className="text-left w-full"
+      >
+        <div className="flex gap-3 mb-3">
+          <Avatar name={name} src={t.therapist_avatar_url || t.public_photo_url} id={t.id} />
+          <div className="min-w-0 flex-1">
+            <h3
+              className="text-[17px] leading-tight font-semibold truncate"
+              style={{ color: '#1a1a14' }}
+            >
+              {name}
+            </h3>
+            <p className="text-[12px] mt-0.5" style={{ color: INK_SOFT }}>
+              {[t.public_modality, t.public_region].filter(Boolean).join(' · ') || 'Therapist'}
+            </p>
+            {tags.length > 0 && (
+              <div className="flex flex-wrap gap-1.5 mt-2">
+                {tags.map((tg) => <Tag key={tg} label={tg} />)}
+              </div>
+            )}
+          </div>
         </div>
-      </div>
 
-      {t.public_bio && (
-        <p className="text-[14px] leading-relaxed line-clamp-3" style={{ color: INK }}>
-          {t.public_bio}
+        {t.public_bio && (
+          <p className="text-[13.5px] leading-relaxed line-clamp-2 mb-3" style={{ color: INK }}>
+            {t.public_bio}
+          </p>
+        )}
+
+        <p className="text-[12px] mb-3" style={{ color: FOREST_DEEP }}>
+          {availability}
         </p>
-      )}
-    </button>
+      </button>
+
+      <button
+        type="button"
+        onClick={() => !requested && onRequest(t.id)}
+        disabled={requested}
+        className="w-full text-[13px] font-semibold rounded-full py-2.5 transition-all"
+        style={
+          requested
+            ? { background: '#eef6f1', color: '#4a7a65', border: '1px solid #c8e0d4' }
+            : { background: FOREST_DEEP, color: '#fff', border: '1px solid transparent' }
+        }
+      >
+        {requested ? 'Requested ✓' : 'Request session'}
+      </button>
+    </div>
   );
 }
+
 
 export default function TherapistMarketplace() {
   const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const [therapists, setTherapists] = useState<DiscoverableTherapist[]>([]);
   const [loading, setLoading] = useState(true);
+  const [requestedIds, setRequestedIds] = useState<string[]>([]);
+  const [pendingIds, setPendingIds] = useState<string[]>([]);
 
   useEffect(() => {
     if (!authLoading && !user) navigate('/auth');
@@ -116,6 +172,39 @@ export default function TherapistMarketplace() {
       cancelled = true;
     };
   }, []);
+
+  // Load existing connections to seed requested state
+  useEffect(() => {
+    if (!user) return;
+    let cancelled = false;
+    (async () => {
+      const { data } = await supabase
+        .from('therapist_clients')
+        .select('therapist_user_id, status')
+        .eq('client_user_id', user.id)
+        .in('status', ['pending', 'active']);
+      if (cancelled || !data) return;
+      setRequestedIds(data.map((d) => d.therapist_user_id));
+      setPendingIds(data.filter((d) => d.status === 'pending').map((d) => d.therapist_user_id));
+    })();
+    return () => { cancelled = true; };
+  }, [user]);
+
+  const handleRequest = async (id: string) => {
+    if (!user) return;
+    setRequestedIds((prev) => [...prev, id]);
+    setPendingIds((prev) => [...prev, id]);
+    const { error } = await supabase.from('therapist_clients').insert({
+      therapist_user_id: id,
+      client_user_id: user.id,
+      status: 'pending',
+    });
+    if (error) {
+      // Roll back on failure
+      setRequestedIds((prev) => prev.filter((x) => x !== id));
+      setPendingIds((prev) => prev.filter((x) => x !== id));
+    }
+  };
 
   return (
     <div
@@ -154,6 +243,8 @@ export default function TherapistMarketplace() {
       </header>
 
       <main className="flex-1 container mx-auto px-4 py-8 max-w-5xl">
+        <NextSessionPill className="mb-5" />
+
         <div className="mb-6">
           <h1
             className="leading-tight mb-2"
@@ -163,10 +254,10 @@ export default function TherapistMarketplace() {
               fontSize: 'clamp(28px, 4vw, 36px)',
             }}
           >
-            Find Your Therapist
+            Find Support
           </h1>
           <p className="text-[15px]" style={{ color: INK_SOFT }}>
-            Search the therapists on Theralink who are open to new clients.
+            Browse vetted therapists and request a session.
           </p>
         </div>
 
@@ -179,7 +270,13 @@ export default function TherapistMarketplace() {
           sage={SAGE}
           cream={CREAM}
           renderCard={(t) => (
-            <Card key={t.id} t={t} onOpen={(id) => navigate(`/therapists/${id}`)} />
+            <Card
+              key={t.id}
+              t={t}
+              requested={requestedIds.includes(t.id)}
+              onRequest={handleRequest}
+              onOpen={(id) => navigate(`/therapists/${id}`)}
+            />
           )}
         />
 
@@ -195,8 +292,26 @@ export default function TherapistMarketplace() {
         </div>
       </main>
 
+      {pendingIds.length > 0 && (
+        <div className="fixed bottom-24 md:bottom-8 left-1/2 -translate-x-1/2 z-40">
+          <Link
+            to="/my-therapist"
+            className="inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold shadow-large"
+            style={{ background: FOREST_DEEP, color: '#fff' }}
+          >
+            <span
+              className="inline-flex items-center justify-center rounded-full text-xs"
+              style={{ background: 'rgba(255,255,255,0.2)', width: 22, height: 22 }}
+            >
+              {pendingIds.length}
+            </span>
+            View pending requests
+          </Link>
+        </div>
+      )}
 
       <MobileBottomNav />
     </div>
   );
 }
+
