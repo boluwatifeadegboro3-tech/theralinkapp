@@ -173,7 +173,7 @@ export default function Dashboard() {
             <RightNowSection />
 
             {/* Between-session support */}
-            <BetweenSessionSection />
+            <BetweenSessionGrid />
 
             {/* Secondary surfaces below the fold on mobile */}
             <div className="lg:hidden space-y-3">
