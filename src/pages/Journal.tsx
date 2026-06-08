@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowLeft, Search, SlidersHorizontal, Plus, ChevronDown, Info, X, List, CalendarDays } from 'lucide-react';
+import { ArrowLeft, Search, SlidersHorizontal, Plus, ChevronDown, Info, X } from 'lucide-react';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
