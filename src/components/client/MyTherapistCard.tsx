@@ -60,6 +60,23 @@ export function MyTherapistCard() {
 
   useEffect(() => {
     fetchTherapist();
+    if (!user) return;
+    const channel = supabase
+      .channel(`my-therapist-card-${user.id}`)
+      .on(
+        'postgres_changes',
+        {
+          event: '*',
+          schema: 'public',
+          table: 'therapist_clients',
+          filter: `client_user_id=eq.${user.id}`,
+        },
+        () => fetchTherapist()
+      )
+      .subscribe();
+    return () => {
+      supabase.removeChannel(channel);
+    };
   }, [user]);
 
   const handleAccept = async () => {
