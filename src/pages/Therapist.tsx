@@ -337,6 +337,27 @@ export default function Therapist() {
     if (user && (userRole === 'therapist' || userRole === 'admin')) fetchData();
   }, [user, userRole, fetchData]);
 
+  // Realtime: refresh clients list when therapist_clients rows change for this therapist
+  useEffect(() => {
+    if (!user || (userRole !== 'therapist' && userRole !== 'admin')) return;
+    const channel = supabase
+      .channel(`therapist-clients-${user.id}`)
+      .on(
+        'postgres_changes',
+        {
+          event: '*',
+          schema: 'public',
+          table: 'therapist_clients',
+          filter: `therapist_user_id=eq.${user.id}`,
+        },
+        () => fetchData()
+      )
+      .subscribe();
+    return () => {
+      supabase.removeChannel(channel);
+    };
+  }, [user, userRole, fetchData]);
+
   const handleInviteClient = async (email: string) => {
     if (!canAddClient) {
       setUpgradeReason('limit_reached');
