@@ -1,5 +1,5 @@
-import { useMemo } from 'react';
-import { Check } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { Check, Plus } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import {
   LIFE_EXPERIENCE_GROUPS,

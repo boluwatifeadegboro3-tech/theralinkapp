@@ -105,14 +105,15 @@ export default function JournalNewEntry() {
 
   const handleBack = () => {
     if (currentStep === 'mode') {
-      navigate('/journal');
+      navigate('/dashboard');
       return;
     }
-    if (currentStep === 'done') return;
-    // From any sub-step, go back to picker
-    setMode(null);
-    setDirection(-1);
-    setStepIndex(0);
+    if (currentStep === 'done') {
+      navigate('/dashboard');
+      return;
+    }
+    // From any sub-step, exit straight to dashboard so back doesn't loop into the mode picker.
+    navigate('/dashboard');
   };
 
   const handleNext = () => {
