@@ -21,7 +21,7 @@ function safeRoute(route: string): string {
 export function TodaysPlanCard() {
   const navigate = useNavigate();
   const { plan, loading, refreshing, toggleStep, refresh, canRefresh } = useDailyPlan();
-  const [expanded, setExpanded] = useState(true);
+  const [expanded, setExpanded] = useState(false);
 
   if (loading) {
     return (
