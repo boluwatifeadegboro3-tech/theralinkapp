@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { format, startOfWeek, addDays, subDays, isSameDay } from 'date-fns';
+import { format, startOfWeek, addDays } from 'date-fns';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { NextSessionPill } from '@/components/client';
