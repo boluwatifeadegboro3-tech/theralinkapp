@@ -35,7 +35,7 @@ import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { EmergencyRegulationButton } from '@/components/emergency';
 import { SpiralSessionModal } from '@/components/emergency/spiral-v2/SpiralSessionModal';
 import { TherapistConnectionBanner } from '@/components/therapist';
-import { MyTherapistCard } from '@/components/client';
+import { MyTherapistCard, NextSessionPill } from '@/components/client';
 import { SubscriptionSuccessModal } from '@/components/subscription';
 import { InstallPrompt } from '@/components/InstallPrompt';
 import { getPersonalizedQuote } from '@/data/quotes';
@@ -139,6 +139,7 @@ export default function Dashboard() {
           <div className="space-y-5 min-w-0">
             <div className="space-y-2">
               <RiskFlagWarning hasRiskFlag={hasRiskFlag} />
+              <NextSessionPill className="w-full" />
               {user && (
                 <PageErrorBoundary>
                   <TherapistConnectionBanner userId={user.id} />
