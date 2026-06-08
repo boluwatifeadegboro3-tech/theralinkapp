@@ -79,6 +79,24 @@ export default function MyTherapist() {
   useEffect(() => {
     if (!user) return;
     fetchConnection();
+
+    const channel = supabase
+      .channel(`my-therapist-${user.id}`)
+      .on(
+        'postgres_changes',
+        {
+          event: '*',
+          schema: 'public',
+          table: 'therapist_clients',
+          filter: `client_user_id=eq.${user.id}`,
+        },
+        () => fetchConnection()
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
   }, [user]);
 
   const fetchConnection = async () => {

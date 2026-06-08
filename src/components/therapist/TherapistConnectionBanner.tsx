@@ -29,6 +29,24 @@ export const TherapistConnectionBanner = ({ userId, onConnectionChange }: Therap
 
   useEffect(() => {
     fetchPendingInvites();
+
+    if (!userId) return;
+    const channel = supabase
+      .channel(`pending-invites-${userId}`)
+      .on(
+        'postgres_changes',
+        {
+          event: '*',
+          schema: 'public',
+          table: 'therapist_clients',
+          filter: `client_user_id=eq.${userId}`,
+        },
+        () => fetchPendingInvites()
+      )
+      .subscribe();
+    return () => {
+      supabase.removeChannel(channel);
+    };
   }, [userId]);
 
   const fetchPendingInvites = async () => {
