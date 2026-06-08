@@ -49,22 +49,40 @@ export function useTherapistClientChat({ therapistClientId }: UseTherapistClient
   useEffect(() => {
     let cancelled = false;
     if (!therapistClientId || !user) return;
-    (async () => {
+
+    const resolveStatus = async () => {
       const { data, error } = await supabase.rpc('client_messaging_status', {
         p_therapist_client_id: therapistClientId,
       });
       if (cancelled) return;
       if (error || !data) {
-        // Don't block therapists — only clients are gated. If RPC fails we leave it open
-        // and the RLS policy remains the source of truth.
         setStatus({ allowed: true, reason: 'unknown' });
         return;
       }
       const d = data as { allowed?: boolean; reason?: MessagingStatus['reason'] };
       setStatus({ allowed: !!d.allowed, reason: d.reason ?? 'unknown' });
-    })();
+    };
+
+    resolveStatus();
+
+    // Re-resolve when the parent therapist_clients row changes (e.g. messaging toggled).
+    const channel = supabase
+      .channel(`chat-status-${therapistClientId}`)
+      .on(
+        'postgres_changes',
+        {
+          event: 'UPDATE',
+          schema: 'public',
+          table: 'therapist_clients',
+          filter: `id=eq.${therapistClientId}`,
+        },
+        () => resolveStatus()
+      )
+      .subscribe();
+
     return () => {
       cancelled = true;
+      supabase.removeChannel(channel);
     };
   }, [therapistClientId, user]);
 
