@@ -175,8 +175,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       sensitiveKeys.forEach(key => localStorage.removeItem(key));
 
       // Clear all daily quote-read markers (quote_read_YYYY-MM-DD)
+      // Clear all autosaved journal/reflection drafts (theralink_draft_*)
+      // Clear any prefilled inputs and continuity dismissals
       Object.keys(localStorage)
-        .filter(key => key.startsWith('quote_read_'))
+        .filter(key =>
+          key.startsWith('quote_read_') ||
+          key.startsWith('theralink_draft_') ||
+          key.startsWith('theralink_prefill_') ||
+          key.startsWith('continuity-dismissed-')
+        )
         .forEach(key => localStorage.removeItem(key));
     } catch (e) {
       console.warn('Failed to clear localStorage keys on signOut');
