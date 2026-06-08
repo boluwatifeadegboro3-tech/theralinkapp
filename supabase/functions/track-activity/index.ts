@@ -13,8 +13,8 @@ Deno.serve(async (req) => {
   try {
     const authHeader = req.headers.get("Authorization");
     if (!authHeader?.startsWith("Bearer ")) {
-      return new Response(JSON.stringify({ error: "Unauthorized" }), {
-        status: 401,
+      // Fire-and-forget: no session yet, just no-op
+      return new Response(JSON.stringify({ ok: true, skipped: "no_auth" }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
@@ -35,8 +35,8 @@ Deno.serve(async (req) => {
     const authClient = createClient(supabaseUrl, anonKey);
     const { data: userData, error: userError } = await authClient.auth.getUser(token);
     if (userError || !userData?.user?.id) {
-      return new Response(JSON.stringify({ error: "Invalid token" }), {
-        status: 401,
+      // Expired/invalid token — silently no-op so client doesn't surface a 401
+      return new Response(JSON.stringify({ ok: true, skipped: "invalid_token" }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
