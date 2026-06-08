@@ -18,7 +18,7 @@ interface NavItem {
 
 const baseNavItems: NavItem[] = [
   { to: '/dashboard', icon: Home, labelKey: 'nav.home' },
-  { to: '/check-in', icon: CheckCircle2, labelKey: 'nav.checkIn' },
+  { to: '/journal', icon: CheckCircle2, labelKey: 'nav.journal' },
   { to: '/progress', icon: BarChart2, labelKey: 'nav.progress' },
   { to: '/get-help', icon: AlertTriangle, labelKey: 'nav.getHelp' },
   { to: '/profile', icon: User, labelKey: 'nav.profile' },
