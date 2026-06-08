@@ -18,7 +18,7 @@ import { UpdateExperiencesPrompt } from '@/components/profile/UpdateExperiencesP
 import { HeroGreeting } from '@/components/dashboard/HeroGreeting';
 import { MoodQuickCard } from '@/components/dashboard/MoodQuickCard';
 import { FocusAreasMiniCard } from '@/components/dashboard/FocusAreasMiniCard';
-import { RecentCheckinsMiniCard } from '@/components/dashboard/RecentCheckinsMiniCard';
+
 import { SectionHeader } from '@/components/dashboard/SectionHeader';
 import { BetweenSessionGrid } from '@/components/dashboard/BetweenSessionGrid';
 import { MomentsGrid } from '@/components/dashboard/MomentsGrid';
@@ -157,10 +157,9 @@ export default function Dashboard() {
             <HeroGreeting nickname={profile?.nickname || null} checkIns={checkIns} />
 
             {/* Mid grid: Mood · Focus · Recents */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               <MoodQuickCard todayCheckedIn={todayCheckedIn} />
               <FocusAreasMiniCard />
-              <RecentCheckinsMiniCard checkIns={checkIns as any} />
             </div>
 
             {/* Crisis row */}

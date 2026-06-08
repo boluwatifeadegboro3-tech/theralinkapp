@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { BookOpen, Wind, MessageCircle, Wrench, Search, Users, Book, Layers, Brain, Moon, Snowflake } from 'lucide-react';
+import { Wind, MessageCircle, Wrench, Search, Users, Book, Layers, Brain, Moon, Snowflake } from 'lucide-react';
 
 const TILES = [
   {
@@ -15,13 +15,6 @@ const TILES = [
     label: 'Close the day',
     description: '2-minute evening ritual',
     to: '/ritual/evening',
-  },
-  {
-    id: 'journal',
-    icon: BookOpen,
-    label: 'Journal',
-    description: 'Reflect & view past entries',
-    to: '/journal',
   },
   {
     id: 'regulate',
