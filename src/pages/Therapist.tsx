@@ -462,7 +462,7 @@ export default function Therapist() {
   const handleRemoveClient = useCallback(async (clientUserId: string) => {
     if (!user) return;
     try {
-      const { error } = await supabase
+      const { error } = await (supabase as any)
         .from('therapist_clients')
         .delete()
         .eq('therapist_id', user.id)
