@@ -325,7 +325,12 @@ export default function Journal() {
         </div>
       </main>
 
-      <EntryDetailDialog entry={selected} open={!!selected} onOpenChange={(o) => !o && setSelected(null)} />
+      <EntryDetailDialog
+        entry={selected}
+        open={!!selected}
+        onOpenChange={(o) => !o && setSelected(null)}
+        onDeleted={(id) => setCheckIns((prev) => prev.filter((c) => c.id !== id))}
+      />
 
       <MobileBottomNav />
     </div>
