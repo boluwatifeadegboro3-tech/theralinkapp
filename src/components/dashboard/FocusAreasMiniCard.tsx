@@ -27,7 +27,7 @@ export function FocusAreasMiniCard() {
     <div className="rounded-[20px] bg-card border border-card-border p-5 flex flex-col gap-3 h-full">
       <div className="flex items-center justify-between">
         <p className="eyebrow" style={{ color: '#4a7c6a' }}>Your focus</p>
-        <Link to="/focus-areas" className="text-muted-foreground hover:text-primary transition-colors" aria-label="Edit focus areas">
+        <Link to="/profile/focus-areas" className="text-muted-foreground hover:text-primary transition-colors" aria-label="Edit focus areas">
           <ArrowRight className="h-3.5 w-3.5" />
         </Link>
       </div>
@@ -38,7 +38,7 @@ export function FocusAreasMiniCard() {
           <div className="h-6 rounded-md bg-muted/40 animate-pulse w-2/3" />
         </div>
       ) : labels.length === 0 ? (
-        <Link to="/focus-areas" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors">
+        <Link to="/profile/focus-areas" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors">
           <Target className="h-4 w-4" />
           Set your focus areas
         </Link>

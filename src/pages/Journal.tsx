@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowLeft, Search, SlidersHorizontal, Plus, ChevronDown, Info, X, List, CalendarDays } from 'lucide-react';
+import { ArrowLeft, Search, SlidersHorizontal, Plus, ChevronDown, Info, X } from 'lucide-react';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
@@ -132,10 +132,6 @@ export default function Journal() {
               <ArrowLeft size={18} />
             </button>
             <span style={{ fontSize: 17, fontWeight: 500, letterSpacing: '-0.01em' }}>Journal</span>
-          </div>
-          <div style={{ display: 'flex', gap: 8 }}>
-            <button aria-label="List view" style={iconBtn}><List size={15} color="#5a564e" /></button>
-            <button aria-label="Calendar view" onClick={() => navigate('/journal?view=calendar')} style={iconBtn}><CalendarDays size={15} color="#5a564e" /></button>
           </div>
         </div>
       </header>
