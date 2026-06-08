@@ -13,8 +13,8 @@ Deno.serve(async (req) => {
   try {
     const authHeader = req.headers.get("Authorization");
     if (!authHeader?.startsWith("Bearer ")) {
-      return new Response(JSON.stringify({ error: "Unauthorized" }), {
-        status: 401,
+      // Fire-and-forget: no session yet, just no-op
+      return new Response(JSON.stringify({ ok: true, skipped: "no_auth" }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
