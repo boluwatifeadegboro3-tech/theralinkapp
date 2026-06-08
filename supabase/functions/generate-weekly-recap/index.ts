@@ -62,6 +62,19 @@ ${reflections.slice(0, 10).map((r, i) => `${i + 1}. ${r}`).join('\n')}`
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders })
 
+  // Auth: require CRON_SECRET header or service-role bearer token
+  const cronSecret = Deno.env.get('CRON_SECRET') ?? ''
+  const provided = req.headers.get('x-cron-secret') ?? ''
+  const authHeader = req.headers.get('Authorization') ?? ''
+  const isCron = cronSecret.length > 0 && provided === cronSecret
+  const isService = SERVICE_ROLE.length > 0 && authHeader === `Bearer ${SERVICE_ROLE}`
+  if (!isCron && !isService) {
+    return new Response(JSON.stringify({ error: 'Forbidden' }), {
+      status: 403,
+      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+    })
+  }
+
   const now = new Date()
   const utcHour = now.getUTCHours()
   const dow = now.getUTCDay()
