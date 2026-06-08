@@ -237,19 +237,3 @@ function RightNowSection() {
   );
 }
 
-function BetweenSessionSection() {
-  const [showAll, setShowAll] = useState(false);
-  const total = (BetweenSessionGrid as any).total as number;
-  const canToggle = total > 6;
-  return (
-    <section>
-      <SectionHeader
-        label="Between-session support"
-        showAll={showAll}
-        onToggle={() => setShowAll((v) => !v)}
-        canToggle={canToggle}
-      />
-      <BetweenSessionGrid hideHeader limit={showAll || !canToggle ? undefined : 6} />
-    </section>
-  );
-}
