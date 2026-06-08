@@ -128,6 +128,3 @@ function GroupBlock({ group, byGroup, toggle }: any) {
     </div>
   );
 }
-    </div>
-  );
-}
