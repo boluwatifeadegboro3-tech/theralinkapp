@@ -11,7 +11,7 @@ import { PAGE_META } from '@/config/pageMeta';
 import { calculateStreakWithShield } from '@/lib/streakShield';
 import { useTheraMoment } from '@/components/feedback/TheraMoment';
 
-import { DashboardHeader, WelcomeBackModal, FirstVisitWalkthrough } from '@/components/dashboard';
+import { DashboardHeader, FirstVisitWalkthrough } from '@/components/dashboard';
 import { AppScrollContainer } from '@/components/layout/AppScrollContainer';
 import { Week4ReflectionModal } from '@/components/dashboard/Week4ReflectionModal';
 import { UpdateExperiencesPrompt } from '@/components/profile/UpdateExperiencesPrompt';
@@ -28,7 +28,7 @@ import { AppTour } from '@/components/onboarding/AppTour';
 import { JourneyPill } from '@/components/dashboard/JourneyPill';
 import { TodaysPlanCard } from '@/components/dashboard/TodaysPlanCard';
 import { WelcomeCard } from '@/components/dashboard/WelcomeCard';
-import { WeeklyRecapCard } from '@/components/dashboard/WeeklyRecapCard';
+// WeeklyRecapCard removed — Progress page is the single source.
 import { TherapistSuggestionCard } from '@/components/dashboard/TherapistSuggestionCard';
 import { Day14RecheckModal } from '@/components/dashboard/Day14RecheckModal';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
@@ -177,7 +177,6 @@ export default function Dashboard() {
 
             {/* Secondary surfaces below the fold on mobile */}
             <div className="lg:hidden space-y-3">
-              <WeeklyRecapCard />
               <TherapistSuggestionCard />
             </div>
 
@@ -197,7 +196,6 @@ export default function Dashboard() {
 
           {/* Sidebar (desktop only) — secondary content, never competing for the primary action */}
           <aside className="hidden lg:block space-y-4 lg:sticky lg:top-4 lg:self-start">
-            <WeeklyRecapCard />
             <TherapistSuggestionCard />
           </aside>
         </div>
@@ -205,9 +203,9 @@ export default function Dashboard() {
       </AppScrollContainer>
 
 
-      {/* Modals & overlays — preserved exactly */}
-      <WelcomeBackModal lastCheckInDaysAgo={lastCheckInDaysAgo} todayCheckedIn={todayCheckedIn} />
+      {/* Modals & overlays */}
       <Week4ReflectionModal />
+
       <FirstVisitWalkthrough />
       <AppTour />
       <MobileBottomNav />

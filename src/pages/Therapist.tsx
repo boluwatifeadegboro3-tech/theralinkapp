@@ -459,6 +459,23 @@ export default function Therapist() {
     setInviting(false);
   };
 
+  const handleRemoveClient = useCallback(async (clientUserId: string) => {
+    if (!user) return;
+    try {
+      const { error } = await (supabase as any)
+        .from('therapist_clients')
+        .delete()
+        .eq('therapist_id', user.id)
+        .eq('client_user_id', clientUserId);
+      if (error) throw error;
+      toast({ title: 'Client removed', description: 'The client has been removed from your list.' });
+      setClients(prev => prev.filter(c => c.client_user_id !== clientUserId));
+      fetchData();
+    } catch (err: any) {
+      toast({ title: 'Error', description: err.message || 'Failed to remove client.', variant: 'destructive' });
+    }
+  }, [user, toast, fetchData]);
+
   const handleCreateAssignment = async (data: { clientIds: string[]; type: string; itemId: string; title: string; instructions: string; dueDate: string }) => {
     setAssigning(true);
     try {
@@ -604,7 +621,7 @@ export default function Therapist() {
               onChat={(info) => handleOpenChat(info)}
               onVideo={(info) => { setVideoClient(info); setVideoModalOpen(true); }}
               onGeneratePrep={(clientId) => handleSessionPrepClientSelect(clientId)}
-              onRemoveClient={undefined}
+              onRemoveClient={handleRemoveClient}
               onNameChange={undefined}
               onRefresh={fetchData}
               allAssignments={assignments}
