@@ -153,6 +153,8 @@ export default function TherapistMarketplace() {
   const navigate = useNavigate();
   const [therapists, setTherapists] = useState<DiscoverableTherapist[]>([]);
   const [loading, setLoading] = useState(true);
+  const [requestedIds, setRequestedIds] = useState<string[]>([]);
+  const [pendingIds, setPendingIds] = useState<string[]>([]);
 
   useEffect(() => {
     if (!authLoading && !user) navigate('/auth');
@@ -170,6 +172,39 @@ export default function TherapistMarketplace() {
       cancelled = true;
     };
   }, []);
+
+  // Load existing connections to seed requested state
+  useEffect(() => {
+    if (!user) return;
+    let cancelled = false;
+    (async () => {
+      const { data } = await supabase
+        .from('therapist_clients')
+        .select('therapist_user_id, status')
+        .eq('client_user_id', user.id)
+        .in('status', ['pending', 'active']);
+      if (cancelled || !data) return;
+      setRequestedIds(data.map((d) => d.therapist_user_id));
+      setPendingIds(data.filter((d) => d.status === 'pending').map((d) => d.therapist_user_id));
+    })();
+    return () => { cancelled = true; };
+  }, [user]);
+
+  const handleRequest = async (id: string) => {
+    if (!user) return;
+    setRequestedIds((prev) => [...prev, id]);
+    setPendingIds((prev) => [...prev, id]);
+    const { error } = await supabase.from('therapist_clients').insert({
+      therapist_user_id: id,
+      client_user_id: user.id,
+      status: 'pending',
+    });
+    if (error) {
+      // Roll back on failure
+      setRequestedIds((prev) => prev.filter((x) => x !== id));
+      setPendingIds((prev) => prev.filter((x) => x !== id));
+    }
+  };
 
   return (
     <div
@@ -208,6 +243,8 @@ export default function TherapistMarketplace() {
       </header>
 
       <main className="flex-1 container mx-auto px-4 py-8 max-w-5xl">
+        <NextSessionPill className="mb-5" />
+
         <div className="mb-6">
           <h1
             className="leading-tight mb-2"
@@ -217,10 +254,10 @@ export default function TherapistMarketplace() {
               fontSize: 'clamp(28px, 4vw, 36px)',
             }}
           >
-            Find Your Therapist
+            Find Support
           </h1>
           <p className="text-[15px]" style={{ color: INK_SOFT }}>
-            Search the therapists on Theralink who are open to new clients.
+            Browse vetted therapists and request a session.
           </p>
         </div>
 
@@ -233,7 +270,13 @@ export default function TherapistMarketplace() {
           sage={SAGE}
           cream={CREAM}
           renderCard={(t) => (
-            <Card key={t.id} t={t} onOpen={(id) => navigate(`/therapists/${id}`)} />
+            <Card
+              key={t.id}
+              t={t}
+              requested={requestedIds.includes(t.id)}
+              onRequest={handleRequest}
+              onOpen={(id) => navigate(`/therapists/${id}`)}
+            />
           )}
         />
 
@@ -249,8 +292,26 @@ export default function TherapistMarketplace() {
         </div>
       </main>
 
+      {pendingIds.length > 0 && (
+        <div className="fixed bottom-24 md:bottom-8 left-1/2 -translate-x-1/2 z-40">
+          <Link
+            to="/my-therapist"
+            className="inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold shadow-large"
+            style={{ background: FOREST_DEEP, color: '#fff' }}
+          >
+            <span
+              className="inline-flex items-center justify-center rounded-full text-xs"
+              style={{ background: 'rgba(255,255,255,0.2)', width: 22, height: 22 }}
+            >
+              {pendingIds.length}
+            </span>
+            View pending requests
+          </Link>
+        </div>
+      )}
 
       <MobileBottomNav />
     </div>
   );
 }
+
