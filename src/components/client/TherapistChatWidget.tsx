@@ -41,35 +41,54 @@ export function TherapistChatWidget() {
   const [loading, setLoading] = useState(true);
   const [chatOpen, setChatOpen] = useState(false);
 
+  const fetchConnection = async () => {
+    if (!user) return;
+    const { data } = await supabase
+      .from('therapist_clients')
+      .select('id, therapist_user_id')
+      .eq('client_user_id', user.id)
+      .eq('status', 'active')
+      .maybeSingle();
+
+    if (data) {
+      const { data: profileData } = await supabase
+        .from('profiles')
+        .select('nickname, email')
+        .eq('id', data.therapist_user_id)
+        .single();
+
+      setConnection({
+        id: data.id,
+        therapist_user_id: data.therapist_user_id,
+        therapistName: profileData?.nickname || profileData?.email || 'Your Therapist',
+      });
+    } else {
+      setConnection(null);
+    }
+    setLoading(false);
+  };
+
   useEffect(() => {
     if (!user) return;
-
-    const fetchConnection = async () => {
-      const { data } = await supabase
-        .from('therapist_clients')
-        .select('id, therapist_user_id')
-        .eq('client_user_id', user.id)
-        .eq('status', 'active')
-        .maybeSingle();
-
-      if (data) {
-        // Get therapist profile
-        const { data: profileData } = await supabase
-          .from('profiles')
-          .select('nickname, email')
-          .eq('id', data.therapist_user_id)
-          .single();
-
-        setConnection({
-          id: data.id,
-          therapist_user_id: data.therapist_user_id,
-          therapistName: profileData?.nickname || profileData?.email || 'Your Therapist',
-        });
-      }
-      setLoading(false);
-    };
-
     fetchConnection();
+
+    const channel = supabase
+      .channel(`therapist-chat-widget-${user.id}`)
+      .on(
+        'postgres_changes',
+        {
+          event: '*',
+          schema: 'public',
+          table: 'therapist_clients',
+          filter: `client_user_id=eq.${user.id}`,
+        },
+        () => fetchConnection()
+      )
+      .subscribe();
+    return () => {
+      supabase.removeChannel(channel);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user]);
 
   const handleDisconnect = () => {
