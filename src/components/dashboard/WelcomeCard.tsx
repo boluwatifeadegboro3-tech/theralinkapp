@@ -35,7 +35,7 @@ export function WelcomeCard() {
   };
 
   const ctaLabel = hasAny ? 'Show me what to do first' : 'Tell us what you are carrying';
-  const ctaRoute = hasAny ? '/check-in' : '/focus-areas';
+  const ctaRoute = hasAny ? '/check-in' : '/profile/focus-areas';
 
   return (
     <section

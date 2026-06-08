@@ -1,13 +1,20 @@
 import { Link } from 'react-router-dom';
-import { Wind, MessageCircle, Wrench, Search, Users, Book, Layers, Brain, Moon, Snowflake } from 'lucide-react';
+import { Wind, MessageCircle, Wrench, Search, Users, Book, Layers, ClipboardCheck, History, Moon, Snowflake } from 'lucide-react';
 
 const TILES = [
   {
-    id: 'memory',
-    icon: Brain,
-    label: 'Your memory',
-    description: 'Themes, reflections, where you are',
-    to: '/memory',
+    id: 'check-in',
+    icon: ClipboardCheck,
+    label: 'Check in',
+    description: 'Log how you are right now',
+    to: '/check-in',
+  },
+  {
+    id: 'check-in-history',
+    icon: History,
+    label: 'Check-in history',
+    description: 'Look back at past check-ins',
+    to: '/journal',
   },
   {
     id: 'evening-ritual',

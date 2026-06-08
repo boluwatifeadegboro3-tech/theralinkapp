@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight, BookOpen, Layers } from 'lucide-react';
+import { ArrowRight, Layers } from 'lucide-react';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -27,34 +27,13 @@ export default function Library() {
         </div>
       </header>
 
-      <main className="flex-1 max-w-xl mx-auto md:mx-0 w-full px-5 md:px-8 py-6 space-y-6">
+      <main className="flex-1 w-full md:max-w-none max-w-xl mx-auto md:mx-0 px-5 md:px-10 py-6 space-y-6">
         <p className="text-sm text-muted-foreground leading-relaxed">
           A place to return to — not a syllabus. Nothing here needs to be finished.
           Tap what helps right now.
         </p>
 
-        {/* Companions first — shorter, emotionally specific */}
-        <button
-          type="button"
-          onClick={() => navigate('/companions')}
-          className="w-full text-left rounded-[18px] bg-card border-[1.5px] border-card-border p-5 transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
-        >
-          <div className="flex items-start gap-4">
-            <div className="w-11 h-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
-              <BookOpen className="h-5 w-5" />
-            </div>
-            <div className="flex-1 min-w-0">
-              <p className="font-display text-lg text-foreground">Companions</p>
-              <p className="text-sm text-muted-foreground mt-1 leading-snug">
-                Short reads for what you're carrying — grief, anxiety, burnout, beginnings.
-                A few minutes each.
-              </p>
-            </div>
-            <ArrowRight className="h-4 w-4 text-muted-foreground shrink-0 mt-1" />
-          </div>
-        </button>
-
-        {/* Programs second — longer, structured */}
+        {/* Programs — longer, structured */}
         <button
           type="button"
           onClick={() => navigate('/tracks')}

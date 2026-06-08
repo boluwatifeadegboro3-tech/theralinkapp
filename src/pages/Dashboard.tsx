@@ -134,7 +134,7 @@ export default function Dashboard() {
       />
 
       <AppScrollContainer id="main-content" className="">
-        <div className="max-w-6xl mx-auto w-full px-5 md:px-8 pt-3 lg:grid lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-8 lg:items-start">
+        <div className="w-full px-5 md:px-10 pt-3 lg:grid lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-8 lg:items-start">
           {/* Primary column */}
           <div className="space-y-5 min-w-0">
             <div className="space-y-2">
