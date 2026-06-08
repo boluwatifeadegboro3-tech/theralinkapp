@@ -177,7 +177,6 @@ export default function Dashboard() {
 
             {/* Secondary surfaces below the fold on mobile */}
             <div className="lg:hidden space-y-3">
-              <WeeklyRecapCard />
               <TherapistSuggestionCard />
             </div>
 
@@ -197,7 +196,6 @@ export default function Dashboard() {
 
           {/* Sidebar (desktop only) — secondary content, never competing for the primary action */}
           <aside className="hidden lg:block space-y-4 lg:sticky lg:top-4 lg:self-start">
-            <WeeklyRecapCard />
             <TherapistSuggestionCard />
           </aside>
         </div>
@@ -205,9 +203,9 @@ export default function Dashboard() {
       </AppScrollContainer>
 
 
-      {/* Modals & overlays — preserved exactly */}
-      <WelcomeBackModal lastCheckInDaysAgo={lastCheckInDaysAgo} todayCheckedIn={todayCheckedIn} />
+      {/* Modals & overlays */}
       <Week4ReflectionModal />
+
       <FirstVisitWalkthrough />
       <AppTour />
       <MobileBottomNav />
