@@ -133,10 +133,6 @@ export default function Journal() {
             </button>
             <span style={{ fontSize: 17, fontWeight: 500, letterSpacing: '-0.01em' }}>Journal</span>
           </div>
-          <div style={{ display: 'flex', gap: 8 }}>
-            <button aria-label="List view" style={iconBtn}><List size={15} color="#5a564e" /></button>
-            <button aria-label="Calendar view" onClick={() => navigate('/journal?view=calendar')} style={iconBtn}><CalendarDays size={15} color="#5a564e" /></button>
-          </div>
         </div>
       </header>
 
