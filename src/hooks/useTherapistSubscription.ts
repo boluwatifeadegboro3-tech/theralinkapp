@@ -37,7 +37,7 @@ export function useTherapistSubscription() {
       const { data: sessionData } = await supabase.auth.getSession();
       const freshToken = sessionData?.session?.access_token;
       if (!freshToken) {
-        setStatus({ subscribed: false, tier: 'free', clientLimit: 3, currentClientCount: 0, subscriptionEnd: null });
+        setStatus({ subscribed: false, tier: 'free', clientLimit: 3, effectiveClientLimit: 3, lapsed: false, stripeStatus: 'inactive', currentClientCount: 0, subscriptionEnd: null });
         setLoading(false);
         return;
       }
@@ -58,6 +58,9 @@ export function useTherapistSubscription() {
         subscribed: data.subscribed,
         tier: data.tier as TherapistTier,
         clientLimit: data.clientLimit,
+        effectiveClientLimit: data.effectiveClientLimit ?? data.clientLimit,
+        lapsed: data.lapsed ?? false,
+        stripeStatus: data.stripeStatus ?? (data.subscribed ? 'active' : 'inactive'),
         currentClientCount: data.currentClientCount,
         subscriptionEnd: data.subscriptionEnd,
       });
@@ -71,9 +74,13 @@ export function useTherapistSubscription() {
         subscribed: false,
         tier: 'free',
         clientLimit: 3,
+        effectiveClientLimit: 3,
+        lapsed: false,
+        stripeStatus: 'inactive',
         currentClientCount: 0,
         subscriptionEnd: null,
       });
+
     } finally {
       setLoading(false);
     }
