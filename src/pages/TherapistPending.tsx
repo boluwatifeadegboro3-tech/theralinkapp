@@ -11,7 +11,7 @@ import { useTherapistApplicationStatus } from '@/hooks/useTherapistApplicationSt
 export default function TherapistPending() {
   const navigate = useNavigate();
   const { user, signOut, loading: authLoading } = useAuth();
-  const { status, rejectionReason, loading } = useTherapistApplicationStatus(user?.id);
+  const { status, rejectionReason, loading, refetch } = useTherapistApplicationStatus(user?.id);
 
   // Redirect unauthenticated users
   useEffect(() => {
