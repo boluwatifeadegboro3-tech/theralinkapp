@@ -94,12 +94,16 @@ serve(async (req) => {
         subscribed: false,
         tier: 'free',
         clientLimit: TIER_LIMITS.free,
+        effectiveClientLimit: TIER_LIMITS.free,
+        lapsed: false,
+        stripeStatus: 'inactive',
         currentClientCount,
         subscriptionEnd: null,
       }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
         status: 200,
       });
+
     }
 
     const customerId = customers.data[0].id;
