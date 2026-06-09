@@ -118,6 +118,7 @@ export default function Profile() {
   const { user, profile, userRole, refreshProfile, loading: authLoading, signOut } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
+  const { theme, setTheme } = useTheme();
 
   useEffect(() => {
     if (!authLoading && !user) {
