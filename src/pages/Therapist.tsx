@@ -47,7 +47,9 @@ export default function Therapist() {
     canAddClient,
     usagePercentage,
     isNearLimit,
-    checkSubscription
+    isLapsed,
+    checkSubscription,
+    openCustomerPortal,
   } = useTherapistSubscription();
 
   const [activeView, setActiveView] = useState<TherapistView>('dashboard');
@@ -159,7 +161,7 @@ export default function Therapist() {
 
     const { data: clientsData } = await supabase
       .from('therapist_clients')
-      .select('id, client_user_id, external_client_id, status, connected_at, invited_at, settings')
+      .select('id, client_user_id, external_client_id, status, connected_at, invited_at, settings, is_locked_by_billing')
       .eq('therapist_user_id', user.id)
       .order('connected_at', { ascending: false, nullsFirst: false });
 
@@ -196,7 +198,7 @@ export default function Therapist() {
           const clientProfile = { nickname: resolvedNickname };
 
           if (client.status !== 'active') {
-            return { ...client, client_user_id: lookupId, external_client_id: client.external_client_id, is_external: isExternal, profile: clientProfile, therapistClientId: client.id };
+            return { ...client, client_user_id: lookupId, external_client_id: client.external_client_id, is_external: isExternal, profile: clientProfile, therapistClientId: client.id, isLockedByBilling: !!(client as any).is_locked_by_billing };
           }
 
           // External clients don't have platform data — skip clinical fetches
@@ -210,8 +212,10 @@ export default function Therapist() {
               therapistClientId: client.id,
               engagementLevel: 'medium' as const,
               unreadMessages: 0,
+              isLockedByBilling: !!(client as any).is_locked_by_billing,
             };
           }
+
 
           const [checkInsResult, flagsResult, assignmentsResult] = await Promise.all([
             supabase.rpc('get_client_checkins_for_therapist', {
@@ -279,8 +283,10 @@ export default function Therapist() {
             unreadMessages: unreadByClientId[client.id] || 0,
             checkInCount14Days,
             engagementLevel,
+            isLockedByBilling: !!(client as any).is_locked_by_billing,
           };
         })
+
       )).filter(Boolean) as Client[];
 
       setClients(enrichedClients);
@@ -598,6 +604,20 @@ export default function Therapist() {
         }
         return (
           <>
+            {subscriptionStatus && isLapsed && (
+              <div className="px-4 sm:px-6 lg:px-8 pt-4 max-w-[1280px] mx-auto w-full">
+                <SubscriptionStatusBanner
+                  tier={subscriptionStatus.tier}
+                  currentClientCount={subscriptionStatus.currentClientCount}
+                  clientLimit={subscriptionStatus.clientLimit}
+                  usagePercentage={usagePercentage}
+                  isNearLimit={isNearLimit}
+                  isLapsed={isLapsed}
+                  onUpgrade={openCustomerPortal}
+                  onManageBilling={openCustomerPortal}
+                />
+              </div>
+            )}
             <HomeView
 
               activeClients={activeClients}
@@ -609,6 +629,7 @@ export default function Therapist() {
             />
           </>
         );
+
 
       case 'clients':
         return (

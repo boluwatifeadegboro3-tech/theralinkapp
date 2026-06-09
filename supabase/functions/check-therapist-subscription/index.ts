@@ -94,47 +94,54 @@ serve(async (req) => {
         subscribed: false,
         tier: 'free',
         clientLimit: TIER_LIMITS.free,
+        effectiveClientLimit: TIER_LIMITS.free,
+        lapsed: false,
+        stripeStatus: 'inactive',
         currentClientCount,
         subscriptionEnd: null,
       }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
         status: 200,
       });
+
     }
 
     const customerId = customers.data[0].id;
     logStep("Found Stripe customer", { customerId });
 
-    // Check for therapist-specific subscriptions
+    // Check for therapist-specific subscriptions (include lapsed statuses)
     const subscriptions = await stripe.subscriptions.list({
       customer: customerId,
-      status: "active",
-      limit: 10,
+      status: "all",
+      limit: 20,
     });
 
-    // Find therapist subscription
-    let therapistSubscription = null;
+    // Find therapist subscription — prefer active, otherwise the most recent therapist sub (for lapse detection)
+    let therapistSubscription: Stripe.Subscription | null = null;
     let tier = 'free';
-    let subscriptionEnd = null;
+    let subscriptionEnd: string | null = null;
+    let stripeStatus = 'inactive';
 
-    for (const sub of subscriptions.data) {
-      const productId = sub.items.data[0]?.price?.product as string;
-      if (PRODUCT_TIERS[productId]) {
-        therapistSubscription = sub;
-        tier = PRODUCT_TIERS[productId];
-        subscriptionEnd = new Date(sub.current_period_end * 1000).toISOString();
-        logStep("Found therapist subscription", { 
-          subscriptionId: sub.id, 
-          productId, 
-          tier,
-          endDate: subscriptionEnd 
-        });
-        break;
-      }
+    const therapistSubs = subscriptions.data
+      .filter((s) => PRODUCT_TIERS[s.items.data[0]?.price?.product as string])
+      .sort((a, b) => (b.created || 0) - (a.created || 0));
+
+    const activeSub = therapistSubs.find((s) => s.status === 'active' || s.status === 'trialing');
+    const pickedSub = activeSub ?? therapistSubs[0] ?? null;
+
+    if (pickedSub) {
+      therapistSubscription = pickedSub;
+      const productId = pickedSub.items.data[0]?.price?.product as string;
+      tier = PRODUCT_TIERS[productId];
+      subscriptionEnd = new Date(pickedSub.current_period_end * 1000).toISOString();
+      stripeStatus = pickedSub.status;
+      logStep("Found therapist subscription", { subscriptionId: pickedSub.id, productId, tier, stripeStatus });
     }
 
+    const subscribed = stripeStatus === 'active' || stripeStatus === 'trialing';
+    const lapsed = tier !== 'free' && !subscribed;
+    const effectiveClientLimit = lapsed ? TIER_LIMITS.free : (TIER_LIMITS[tier] || TIER_LIMITS.free);
     const clientLimit = TIER_LIMITS[tier] || TIER_LIMITS.free;
-    const subscribed = therapistSubscription !== null;
 
     // Update database with subscription info
     await supabaseClient
@@ -146,21 +153,29 @@ serve(async (req) => {
         stripe_customer_id: customerId,
         stripe_subscription_id: therapistSubscription?.id || null,
         current_period_end: subscriptionEnd,
-        status: subscribed ? 'active' : 'inactive',
+        status: subscribed ? 'active' : (stripeStatus === 'inactive' ? 'inactive' : stripeStatus),
       }, { onConflict: 'therapist_id' });
 
-    logStep("Subscription check complete", { subscribed, tier, clientLimit });
+    // Reconcile per-client billing locks
+    const { error: lockErr } = await supabaseClient.rpc('enforce_therapist_billing_lock', { p_therapist_id: userId });
+    if (lockErr) logStep("Lock reconcile error", { error: lockErr.message });
+
+    logStep("Subscription check complete", { subscribed, tier, lapsed, effectiveClientLimit });
 
     return new Response(JSON.stringify({
       subscribed,
       tier,
       clientLimit,
+      effectiveClientLimit,
+      lapsed,
+      stripeStatus,
       currentClientCount,
       subscriptionEnd,
     }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
       status: 200,
     });
+
   } catch (error) {
     const errorMessage = error instanceof Error ? error.message : String(error);
     logStep("ERROR in check-therapist-subscription", { message: errorMessage });

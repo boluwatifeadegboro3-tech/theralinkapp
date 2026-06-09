@@ -24,6 +24,7 @@ export interface MessagingStatus {
     | 'inactive'
     | 'not_connected'
     | 'unauthenticated'
+    | 'billing_locked'
     | 'unknown';
 }
 
@@ -51,6 +52,16 @@ export function useTherapistClientChat({ therapistClientId }: UseTherapistClient
     if (!therapistClientId || !user) return;
 
     const resolveStatus = async () => {
+      // Check billing lock first (applies to both sides)
+      const { data: locked } = await supabase.rpc('is_client_billing_locked', {
+        p_therapist_client_id: therapistClientId,
+      });
+      if (cancelled) return;
+      if (locked === true) {
+        setStatus({ allowed: false, reason: 'billing_locked' });
+        return;
+      }
+
       const { data, error } = await supabase.rpc('client_messaging_status', {
         p_therapist_client_id: therapistClientId,
       });
@@ -166,6 +177,14 @@ export function useTherapistClientChat({ therapistClientId }: UseTherapistClient
     async (content: string): Promise<SendResult> => {
       if (!user || !therapistClientId || !content.trim()) {
         return { ok: false, reason: 'send_failed' };
+      }
+      if (status.reason === 'billing_locked') {
+        toast({
+          title: 'Locked while billing is paused',
+          description: 'This client is locked until billing is updated. Existing chat history is still visible.',
+          variant: 'destructive',
+        });
+        return { ok: false, reason: 'billing_locked' };
       }
 
       const trimmed = content.trim();
