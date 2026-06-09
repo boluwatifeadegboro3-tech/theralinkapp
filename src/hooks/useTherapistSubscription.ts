@@ -192,6 +192,7 @@ export function useTherapistSubscription() {
     clientsRemaining,
     usagePercentage,
     isNearLimit,
+    isLapsed,
     tierConfig,
     checkSubscription,
     createCheckout,
