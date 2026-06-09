@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { supabase } from '@/integrations/supabase/client';
 import { Loader2, Clock, CheckCircle2, XCircle, Mail, LogOut, ShieldCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -10,7 +11,7 @@ import { useTherapistApplicationStatus } from '@/hooks/useTherapistApplicationSt
 export default function TherapistPending() {
   const navigate = useNavigate();
   const { user, signOut, loading: authLoading } = useAuth();
-  const { status, rejectionReason, loading } = useTherapistApplicationStatus(user?.id);
+  const { status, rejectionReason, loading, refetch } = useTherapistApplicationStatus(user?.id);
 
   // Redirect unauthenticated users
   useEffect(() => {
@@ -23,6 +24,27 @@ export default function TherapistPending() {
     if (status === 'approved') navigate('/therapist');
     if (status === 'none') navigate('/dashboard');
   }, [status, loading, navigate]);
+
+  // Realtime + polling: route the therapist into the console the moment
+  // their application flips to approved, without requiring a sign-out.
+  useEffect(() => {
+    if (!user?.id) return;
+    const channel = supabase
+      .channel(`therapist-app-${user.id}`)
+      .on(
+        'postgres_changes',
+        { event: 'UPDATE', schema: 'public', table: 'therapist_applications', filter: `user_id=eq.${user.id}` },
+        (payload: any) => {
+          if (payload?.new?.status === 'approved') {
+            refetch();
+            navigate('/therapist');
+          }
+        },
+      )
+      .subscribe();
+    const poll = setInterval(() => { refetch(); }, 30000);
+    return () => { supabase.removeChannel(channel); clearInterval(poll); };
+  }, [user?.id, navigate, refetch]);
 
   if (authLoading || loading) {
     return (
