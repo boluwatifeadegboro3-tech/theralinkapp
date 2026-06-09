@@ -43,11 +43,15 @@ export function ClientListRow({ client, tags = [], onSelect, delayClass = '' }: 
   const mood = client.lastCheckIn?.mood_int;
   const stress = client.lastCheckIn?.stress_int;
 
+  const locked = !!client.isLockedByBilling;
+
   return (
     <button
       onClick={() => onSelect(client)}
       className={`w-full text-left rounded-2xl border p-4 transition-all hover:-translate-y-0.5 hover:shadow-sm animate-fade-up opacity-0 ${delayClass} ${
-        isAlert
+        locked
+          ? 'bg-muted/40 border-border/60 opacity-70 hover:opacity-90'
+          : isAlert
           ? 'bg-destructive/5 border-destructive/20 hover:border-destructive/40'
           : 'bg-card border-border hover:border-primary/30'
       }`}
@@ -62,7 +66,13 @@ export function ClientListRow({ client, tags = [], onSelect, delayClass = '' }: 
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2 flex-wrap">
             <p className="text-sm font-semibold text-foreground truncate">{name}</p>
-            {isAlert && (
+            {locked && (
+              <span className="inline-flex items-center gap-1 text-[10px] font-medium text-muted-foreground bg-muted px-1.5 py-0.5 rounded-full">
+                <Lock className="h-3 w-3" />
+                Locked — billing paused
+              </span>
+            )}
+            {!locked && isAlert && (
               <span className="inline-flex items-center gap-1 text-[10px] font-medium text-destructive">
                 <AlertTriangle className="h-3 w-3" />
                 {client.hasRiskFlag ? 'Risk flag' : 'Mood declining'}
@@ -70,9 +80,10 @@ export function ClientListRow({ client, tags = [], onSelect, delayClass = '' }: 
             )}
           </div>
           <p className="text-[11px] text-muted-foreground mt-0.5 truncate">
-            Last check-in: {lastActivity} · {checkinCount} in 14d
+            {locked ? 'Update billing to resume interaction' : `Last check-in: ${lastActivity} · ${checkinCount} in 14d`}
           </p>
         </div>
+
 
         {/* Tags */}
         {tags.length > 0 && (
