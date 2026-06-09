@@ -213,6 +213,8 @@ export default function Dashboard() {
       
       <SpiralSessionModal open={spiralOpen} onOpenChange={setSpiralOpen} />
       <InstallPrompt />
+      <AppFooter />
+      
       
     </div>
   );
