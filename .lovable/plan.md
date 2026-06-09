@@ -1,68 +1,70 @@
-## Goals
+## Goal
 
-Fix the therapist-side onboarding and connection loop so therapists are routed correctly on approval, can actually invite/accept clients, see session requests, and message them — and tighten what each side sees on the dashboard.
+When a therapist's Starter/Pro subscription lapses (failed/missed payment), retain all their clients but restrict active interaction to 3 clients until payment resumes.
 
-## 1. Auto-route therapists the moment they're approved
+## Behavior
 
-File: `src/pages/TherapistPending.tsx`
-- Add a Supabase Realtime subscription on `therapist_applications` filtered by `user_id=auth.uid`.
-- When `status` flips to `approved`, call `refetch()` then `navigate('/therapist')` immediately (no sign-out required).
-- Also add a lightweight 30s polling fallback in case realtime isn't enabled.
+- Clients are NEVER deleted or unlinked — the `therapist_clients` rows stay intact.
+- The system auto-picks) **3 clients** they can still message, schedule sessions with, view check-ins/digests for, and assign homework to.
+- All other clients become **"locked"** for the therapist: visible in the list with a lock badge + "Resume access" upsell, but messaging, scheduling, notes, assignments, and digests are blocked.
+- Clients on the locked side keep full access to their own TheraLink data (journals, check-ins, AI, etc.) — only the therapist-side interaction is gated. They see a soft banner: "Your therapist's plan is paused — sessions resume once they renew."
+- Once payment resumes (Stripe `invoice.payment_succeeded` / subscription back to `active`), all locks lift automatically.
 
-## 2. Clean up the dashboard "two big cards" stack
+## Technical Plan
 
-File: `src/pages/Dashboard.tsx` and `src/components/dashboard/WelcomeCard.tsx` + the "Theralink now understands more of life" card (life-experience upsell).
-- Only show one onboarding-style card at a time. Priority: Welcome (new users, first 7 days) > Life-experience upsell > nothing.
-- Collapse both into compact single-line cards with a chevron once the user has done a check-in, instead of two full hero cards stacking.
+### 1. Subscription state
 
-## 3. "Add your first client" — real invite email when client is not on Theralink
+- Extend `therapist_subscriptions.status` usage: treat `past_due`, `unpaid`, `canceled` (with grace period elapsed) as **lapsed**. Add a derived flag in `check-therapist-subscription` edge function: `lapsed: boolean` and `effectiveTier: 'free' | tier`. When lapsed, `effectiveClientLimit = 3` but real `tier` stays Starter/Pro for billing UI.
+- Add nullable `lapsed_at timestamptz` column to `therapist_subscriptions` to drive UI countdowns and audit.
 
-Files: `src/pages/Therapist.tsx` (add-client modal), `supabase/functions/send-external-client-invite/index.ts` (or new `send-client-invite`), `supabase/migrations`.
-- On submit, look up the email in `profiles`:
-  - If client exists → create row in `therapist_clients` (status `pending_client_accept`) and a `notifications` row for the client asking them to accept.
-  - If client doesn't exist → insert a `therapist_invite_tokens` row (therapist_id + email + token) and send a branded email via `send-transactional-email` with a new template `therapist-client-invite.tsx`. The link goes to `/auth?invite=TOKEN`.
-- On signup with `?invite=`, after the user is created, call a new RPC `redeem_therapist_invite(token)` that creates the `therapist_clients` link and marks the token used. The new client lands on the dashboard already paired with the therapist.
+### 2. Active vs locked client selection
 
-## 4. "Request session" from Find a therapist is broken (esp. after a prior rejection)
+- Add `is_locked_by_billing boolean DEFAULT false` to `therapist_clients`.
+- New RPC `enforce_therapist_billing_lock(p_therapist_id uuid)` (security definer):
+  - If subscription is lapsed and active (`status='active'`, `is_locked_by_billing=false`) client count > 3, lock the **oldest-activity** clients beyond the top 3 by `last_interaction_at` (or `connected_at` fallback).
+  - If subscription is healthy, set `is_locked_by_billing=false` on all of the therapist's clients.
+- Edge function `check-therapist-subscription` calls this RPC after writing the latest status, so locks reconcile on every check.
+- Add `select-active-clients` RPC `therapist_set_active_clients(p_client_ids uuid[])` so the therapist can manually choose which 3 stay active while lapsed (validates count ≤ 3, validates ownership).
 
-Files: `src/pages/FindSupport.tsx`, `src/pages/TherapistProfilePage.tsx`, table `public_session_requests`.
-- Current insert likely fails the unique/RLS check when a prior `rejected` row exists for the same (client_id, therapist_id).
-- Fix: change the insert to an upsert keyed on `(client_id, therapist_id)` that resets `status='pending'`, clears `responded_at`, and bumps `created_at`. Add a DB unique index + matching `ON CONFLICT … DO UPDATE` migration, or change RLS/insert policy so re-requests after rejection are allowed.
-- Surface real error toasts instead of silent failure.
+### 3. Stripe webhook hook
 
-## 5. Make "What I help with" customizable
+- Reuse existing customer-portal/check-subscription flow; add periodic reconciliation (already runs every 60s in `useTherapistSubscription`). On every refresh, if `lapsed` flipped true → call lock RPC; if flipped false → call unlock RPC. No new webhook required (keeps scope tight).
 
-Files: `src/lib/therapistFocusAreas.ts`, `src/components/therapist/TherapistAvailabilityManager.tsx` / discoverability form, `therapist_credentials.specialties` (already string[]).
-- Mirror the signup pattern (custom-specialty input) into the Discoverability form: chip grid + a text input + "Add" button that pushes a free-text chip into the selected array.
-- Persist custom values to `specialties` directly; on render, merge presets ∪ saved custom values so user-added chips re-appear as selectable.
+### 4. RLS / interaction gates
 
-## 6. Connection-request visibility
+Add `is_locked_by_billing = false` predicates to the therapist-side write/read policies on:
 
-- Client UI (`src/pages/MyTherapist.tsx`, FindSupport's "pending" state): hide requests where `created_by = client` (i.e. the client themselves initiated). Only show inbound requests where `created_by = therapist`.
-- Therapist UI (`src/components/therapist/SessionRequestsCard.tsx`, `TherapistAssignmentsCard.tsx`): only show requests where `created_by = client`.
-- Requires adding a `created_by` (or `initiated_by`) column to `public_session_requests` / `therapist_assignments` if missing, defaulted by the insert sites.
+- `therapist_client_messages` (INSERT by therapist)
+- `therapist_client_video_sessions` (INSERT/UPDATE by therapist)
+- `therapist_session_notes`, `therapist_assignments`, `pre_session_digests` (INSERT/UPDATE by therapist)
+- Use a small helper `is_client_billing_locked(p_therapist_client_id uuid)` security-definer function to keep policies clean.
+Reads stay open so the therapist can still see history; only new interactions are blocked.
 
-## 7. Session requests not showing on therapist dashboard + no Accept on Clients tab
+### 5. Edge function guards (defense in depth)
 
-Files: `src/components/therapist/SessionRequestsCard.tsx`, `src/pages/Therapist.tsx` (Clients tab), `src/components/therapist/AssignmentsTab.tsx`.
-- Debug query: the card likely filters by `therapist_id = auth.uid()` but the inserts from FindSupport write to `public_session_requests` with the marketplace therapist id; verify the column name and RLS, fix the select.
-- Add an explicit "Pending requests" section at the top of the Clients tab with Accept / Decline buttons that call `respond-session-request` and on accept create the `therapist_clients` row.
+- `respond-session-request`, `draft-session-note`, `generate-pre-session-digest`, `send-therapist-reply-push`, `notify-therapist-session-request`: short-circuit with a clear error if `therapist_clients.is_locked_by_billing = true`.
 
-## 8. "Your therapist communicates inside sessions only" message
+### 6. UI changes
 
-File: `src/hooks/useTherapistClientChat.ts`, `src/components/communication/ChatWindow.tsx`, `src/pages/MyTherapist.tsx`.
-- This string fires when the therapist hasn't enabled between-session messaging on their settings (`profiles.allow_between_session_messages` or similar flag).
-- Two-part fix:
-  1. Default that flag to `true` for new therapists and backfill existing therapists to `true`.
-  2. Expose the toggle clearly in Therapist Settings → Communication, and replace the blocking message with a softer "Your therapist hasn't enabled messaging — request a session instead" + Request button.
+- `SubscriptionStatusBanner`: when `lapsed`, switch to amber/destructive variant: "Payment failed — access limited to 3 clients. Update billing." with a button to Stripe customer portal.
+- `TherapistDashboardView` / `ClientListRow`: show a lock icon + muted styling on locked rows; clicking opens a modal "Locked while billing is paused — update payment or swap this client into your 3 active slots."
+- New `ActiveClientPicker` modal: lists all clients, lets therapist toggle exactly 3 active ones (calls `therapist_set_active_clients`). Surfaced from the banner and from any locked client row.
+- `ChatWindow` / `SessionScheduler` / `HomeworkAssign` / `SOAPNoteEditor`: detect `is_locked_by_billing` and replace the composer/CTA with the upsell card.
+- Client-side `MyTherapist.tsx`: when their `therapist_clients.is_locked_by_billing = true`, show a soft banner ("Your therapist is updating their plan — direct messaging is paused. You still have full access to your own tools."). No mention of payment specifics.
 
-## Technical notes
+### 7. Tier semantics for the existing `canAddClient` check
 
-- New migration needed: `created_by` column on request tables, unique index for re-request upsert, default `allow_between_session_messages=true`, optional `therapist_invite_tokens` schema check.
-- New edge function or reuse `send-external-client-invite` for the client invite email + a new transactional template.
-- New RPC: `redeem_therapist_invite(token uuid)` security definer.
-- All new public-schema tables/columns get explicit GRANTs + RLS policies per project rules.
+- `useTherapistSubscription.canAddClient` becomes: `currentActiveClientCount < effectiveClientLimit`. So while lapsed, they cannot add a new client beyond 3. Existing locked clients do not count toward the active 3 limit.
 
-## Out of scope
+### Migration summary
 
-Visual redesign of the dashboard beyond consolidating the two stacked cards; full rework of the messaging UI.
+- Add `therapist_subscriptions.lapsed_at`.
+- Add `therapist_clients.is_locked_by_billing` + index `(therapist_user_id, is_locked_by_billing)`.
+- New functions: `enforce_therapist_billing_lock`, `therapist_set_active_clients`, `is_client_billing_locked`.
+- Update RLS policies on the 5 interaction tables above. Include GRANTs verbatim.
+
+### Out of scope
+
+- New Stripe webhook endpoint (relying on polling + check-subscription which already runs).
+- Refunds, dunning emails, partial-month proration — handled by Stripe directly.
+- Hiding clients entirely or auto-archiving — explicitly NOT done; data stays visible.
