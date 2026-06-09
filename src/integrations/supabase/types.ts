@@ -3516,6 +3516,7 @@ export type Database = {
           id: string
           invited_at: string | null
           is_demo: boolean
+          is_locked_by_billing: boolean
           messaging_disabled: boolean
           settings: Json | null
           status: string
@@ -3529,6 +3530,7 @@ export type Database = {
           id?: string
           invited_at?: string | null
           is_demo?: boolean
+          is_locked_by_billing?: boolean
           messaging_disabled?: boolean
           settings?: Json | null
           status?: string
@@ -3542,6 +3544,7 @@ export type Database = {
           id?: string
           invited_at?: string | null
           is_demo?: boolean
+          is_locked_by_billing?: boolean
           messaging_disabled?: boolean
           settings?: Json | null
           status?: string
@@ -3871,6 +3874,7 @@ export type Database = {
           created_at: string | null
           current_period_end: string | null
           id: string
+          lapsed_at: string | null
           status: string
           stripe_customer_id: string | null
           stripe_subscription_id: string | null
@@ -3883,6 +3887,7 @@ export type Database = {
           created_at?: string | null
           current_period_end?: string | null
           id?: string
+          lapsed_at?: string | null
           status?: string
           stripe_customer_id?: string | null
           stripe_subscription_id?: string | null
@@ -3895,6 +3900,7 @@ export type Database = {
           created_at?: string | null
           current_period_end?: string | null
           id?: string
+          lapsed_at?: string | null
           status?: string
           stripe_customer_id?: string | null
           stripe_subscription_id?: string | null
@@ -4899,6 +4905,10 @@ export type Database = {
         Args: { p_therapist_id: string }
         Returns: undefined
       }
+      enforce_therapist_billing_lock: {
+        Args: { p_therapist_id: string }
+        Returns: undefined
+      }
       enqueue_email: {
         Args: { payload: Json; queue_name: string }
         Returns: number
@@ -5111,6 +5121,10 @@ export type Database = {
         Args: { _circle_id: string; _user_id: string }
         Returns: boolean
       }
+      is_client_billing_locked: {
+        Args: { p_therapist_client_id: string }
+        Returns: boolean
+      }
       is_org_admin: {
         Args: { check_org_id: string; check_user_id: string }
         Returns: boolean
@@ -5161,6 +5175,10 @@ export type Database = {
       therapist_can_view_client: {
         Args: { client_uuid: string; therapist_uuid: string }
         Returns: boolean
+      }
+      therapist_set_active_clients: {
+        Args: { p_client_ids: string[] }
+        Returns: undefined
       }
       user_is_active_member_of_circle: {
         Args: { _circle_id: string; _user_id: string }
