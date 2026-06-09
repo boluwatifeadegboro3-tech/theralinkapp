@@ -173,12 +173,14 @@ export function useTherapistSubscription() {
     return () => clearInterval(interval);
   }, [user, checkSubscription]);
 
-  const canAddClient = status ? status.currentClientCount < status.clientLimit : false;
-  const clientsRemaining = status ? status.clientLimit - status.currentClientCount : 0;
-  const usagePercentage = status && status.clientLimit > 0 
-    ? Math.round((status.currentClientCount / status.clientLimit) * 100)
+  const effectiveLimit = status ? status.effectiveClientLimit : 3;
+  const canAddClient = status ? status.currentClientCount < effectiveLimit : false;
+  const clientsRemaining = status ? effectiveLimit - status.currentClientCount : 0;
+  const usagePercentage = status && effectiveLimit > 0
+    ? Math.round((status.currentClientCount / effectiveLimit) * 100)
     : 0;
   const isNearLimit = usagePercentage >= 80;
+  const isLapsed = status?.lapsed ?? false;
   const tierConfig = status ? THERAPIST_TIERS[status.tier] : THERAPIST_TIERS.free;
 
   return {
