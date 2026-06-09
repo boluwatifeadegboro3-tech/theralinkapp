@@ -600,6 +600,20 @@ export default function Therapist() {
         }
         return (
           <>
+            {subscriptionStatus && isLapsed && (
+              <div className="px-4 sm:px-6 lg:px-8 pt-4 max-w-[1280px] mx-auto w-full">
+                <SubscriptionStatusBanner
+                  tier={subscriptionStatus.tier}
+                  currentClientCount={subscriptionStatus.currentClientCount}
+                  clientLimit={subscriptionStatus.clientLimit}
+                  usagePercentage={usagePercentage}
+                  isNearLimit={isNearLimit}
+                  isLapsed={isLapsed}
+                  onUpgrade={openCustomerPortal}
+                  onManageBilling={openCustomerPortal}
+                />
+              </div>
+            )}
             <HomeView
 
               activeClients={activeClients}
@@ -611,6 +625,7 @@ export default function Therapist() {
             />
           </>
         );
+
 
       case 'clients':
         return (
