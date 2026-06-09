@@ -283,8 +283,10 @@ export default function Therapist() {
             unreadMessages: unreadByClientId[client.id] || 0,
             checkInCount14Days,
             engagementLevel,
+            isLockedByBilling: !!(client as any).is_locked_by_billing,
           };
         })
+
       )).filter(Boolean) as Client[];
 
       setClients(enrichedClients);
