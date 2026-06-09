@@ -198,7 +198,7 @@ export default function Therapist() {
           const clientProfile = { nickname: resolvedNickname };
 
           if (client.status !== 'active') {
-            return { ...client, client_user_id: lookupId, external_client_id: client.external_client_id, is_external: isExternal, profile: clientProfile, therapistClientId: client.id };
+            return { ...client, client_user_id: lookupId, external_client_id: client.external_client_id, is_external: isExternal, profile: clientProfile, therapistClientId: client.id, isLockedByBilling: !!(client as any).is_locked_by_billing };
           }
 
           // External clients don't have platform data — skip clinical fetches
@@ -212,8 +212,10 @@ export default function Therapist() {
               therapistClientId: client.id,
               engagementLevel: 'medium' as const,
               unreadMessages: 0,
+              isLockedByBilling: !!(client as any).is_locked_by_billing,
             };
           }
+
 
           const [checkInsResult, flagsResult, assignmentsResult] = await Promise.all([
             supabase.rpc('get_client_checkins_for_therapist', {
