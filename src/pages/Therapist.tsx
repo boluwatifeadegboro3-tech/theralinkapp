@@ -161,7 +161,7 @@ export default function Therapist() {
 
     const { data: clientsData } = await supabase
       .from('therapist_clients')
-      .select('id, client_user_id, external_client_id, status, connected_at, invited_at, settings')
+      .select('id, client_user_id, external_client_id, status, connected_at, invited_at, settings, is_locked_by_billing')
       .eq('therapist_user_id', user.id)
       .order('connected_at', { ascending: false, nullsFirst: false });
 
