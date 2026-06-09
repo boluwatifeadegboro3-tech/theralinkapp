@@ -145,8 +145,9 @@ export default function Profile() {
         .single();
 
       if (data) {
+        const nextTheme = data.theme || 'system';
         setPreferences({
-          theme: data.theme || 'system',
+          theme: nextTheme,
           checkin_reminder_enabled: data.checkin_reminder_enabled ?? true,
           email_circle_reminders: data.email_circle_reminders ?? true,
           email_weekly_summary: data.email_weekly_summary ?? true,
@@ -157,6 +158,9 @@ export default function Profile() {
           midday_reset_enabled: (data as any).midday_reset_enabled ?? false,
           night_intercept_enabled: (data as any).night_intercept_enabled ?? true,
         });
+        // Sync DB-stored theme into next-themes so the toggle reflects reality
+        // and the saved theme persists across devices.
+        if (nextTheme && nextTheme !== theme) setTheme(nextTheme);
       }
     };
 
