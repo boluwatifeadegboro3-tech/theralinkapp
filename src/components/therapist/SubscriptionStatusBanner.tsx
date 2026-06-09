@@ -1,4 +1,4 @@
-import { Crown } from 'lucide-react';
+import { Crown, AlertTriangle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import type { TherapistTier } from '@/lib/therapistSubscription';
@@ -9,7 +9,9 @@ interface SubscriptionStatusBannerProps {
   clientLimit: number;
   usagePercentage: number;
   isNearLimit: boolean;
+  isLapsed?: boolean;
   onUpgrade: () => void;
+  onManageBilling?: () => void;
 }
 
 export function SubscriptionStatusBanner({
