@@ -188,8 +188,8 @@ export function useTherapistClientChat({ therapistClientId }: UseTherapistClient
           const message = (error.message || '').toLowerCase();
           if (message.includes('row-level') || error.code === '42501') {
             toast({
-              title: 'Messaging is off',
-              description: 'Your therapist communicates inside sessions only.',
+              title: 'Messaging not enabled yet',
+              description: 'Your therapist hasn\'t turned on between-session messages. You can request a session instead.',
               variant: 'destructive',
             });
             return { ok: false, reason: 'therapist_disabled_global' };
