@@ -47,7 +47,9 @@ export default function Therapist() {
     canAddClient,
     usagePercentage,
     isNearLimit,
-    checkSubscription
+    isLapsed,
+    checkSubscription,
+    openCustomerPortal,
   } = useTherapistSubscription();
 
   const [activeView, setActiveView] = useState<TherapistView>('dashboard');
