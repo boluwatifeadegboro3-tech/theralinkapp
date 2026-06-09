@@ -178,6 +178,14 @@ export function useTherapistClientChat({ therapistClientId }: UseTherapistClient
       if (!user || !therapistClientId || !content.trim()) {
         return { ok: false, reason: 'send_failed' };
       }
+      if (status.reason === 'billing_locked') {
+        toast({
+          title: 'Locked while billing is paused',
+          description: 'This client is locked until billing is updated. Existing chat history is still visible.',
+          variant: 'destructive',
+        });
+        return { ok: false, reason: 'billing_locked' };
+      }
 
       const trimmed = content.trim();
       const risk = scanForCrisisLanguage(trimmed);
