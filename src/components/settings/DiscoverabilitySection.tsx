@@ -258,7 +258,7 @@ export function DiscoverabilitySection() {
             <div className="space-y-1.5">
               <Label>What I help with</Label>
               <div className="flex flex-wrap gap-1.5">
-                {FOCUS_AREA_OPTIONS.map(fa => {
+                {Array.from(new Set([...FOCUS_AREA_OPTIONS, ...form.public_focus_areas])).map(fa => {
                   const on = form.public_focus_areas.includes(fa);
                   return (
                     <button
@@ -275,6 +275,21 @@ export function DiscoverabilitySection() {
                   );
                 })}
               </div>
+              <Input
+                placeholder="Add your own (e.g. Postnatal anxiety) — press Enter"
+                maxLength={60}
+                className="h-9 text-sm mt-1"
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    e.preventDefault();
+                    const v = (e.target as HTMLInputElement).value.trim();
+                    if (v && !form.public_focus_areas.includes(v)) {
+                      setForm(f => ({ ...f, public_focus_areas: [...f.public_focus_areas, v] }));
+                      (e.target as HTMLInputElement).value = '';
+                    }
+                  }
+                }}
+              />
             </div>
 
             <div className="space-y-1.5">
