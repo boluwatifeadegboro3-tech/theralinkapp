@@ -35,6 +35,7 @@ export interface Client {
   unreadMessages?: number;
   checkInCount14Days?: number;
   engagementLevel?: 'high' | 'medium' | 'low';
+  isLockedByBilling?: boolean;
 }
 
 export interface Assignment {
