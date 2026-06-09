@@ -20,7 +20,9 @@ export function SubscriptionStatusBanner({
   clientLimit,
   usagePercentage,
   isNearLimit,
+  isLapsed = false,
   onUpgrade,
+  onManageBilling,
 }: SubscriptionStatusBannerProps) {
   const tierLabels: Record<TherapistTier, string> = {
     free: 'Free (Early Access)',
@@ -28,6 +30,25 @@ export function SubscriptionStatusBanner({
     pro: 'Pro',
     enterprise: 'Enterprise',
   };
+
+  if (isLapsed) {
+    return (
+      <div className="flex items-center gap-3 rounded-xl border border-destructive/40 bg-destructive/5 px-3.5 py-2.5 text-sm">
+        <div className="w-6 h-6 rounded-full flex items-center justify-center bg-destructive/10">
+          <AlertTriangle className="h-3 w-3 text-destructive" />
+        </div>
+        <div className="flex-1 min-w-0">
+          <span className="font-medium text-xs text-destructive">Payment failed — {tierLabels[tier]} paused</span>
+          <p className="text-[11px] text-muted-foreground mt-0.5">
+            Access limited to 3 of your {currentClientCount} clients. All client data is safe.
+          </p>
+        </div>
+        <Button size="sm" variant="destructive" onClick={onManageBilling ?? onUpgrade} className="h-6 text-[11px] px-2.5 rounded-full">
+          Update billing
+        </Button>
+      </div>
+    );
+  }
 
   return (
     <div className={`flex items-center gap-3 rounded-xl border px-3.5 py-2.5 text-sm transition-colors ${isNearLimit ? 'border-amber-400/40 bg-amber-50/60 dark:bg-amber-950/20' : 'border-border/60 bg-card/50'}`}>
