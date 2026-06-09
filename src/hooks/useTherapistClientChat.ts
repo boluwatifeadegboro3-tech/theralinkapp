@@ -24,6 +24,7 @@ export interface MessagingStatus {
     | 'inactive'
     | 'not_connected'
     | 'unauthenticated'
+    | 'billing_locked'
     | 'unknown';
 }
 
