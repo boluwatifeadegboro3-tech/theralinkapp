@@ -38,6 +38,7 @@ import { TherapistConnectionBanner } from '@/components/therapist';
 import { MyTherapistCard, NextSessionPill } from '@/components/client';
 import { SubscriptionSuccessModal } from '@/components/subscription';
 import { InstallPrompt } from '@/components/InstallPrompt';
+import { AppFooter } from '@/components/layout/AppFooter';
 import { getPersonalizedQuote } from '@/data/quotes';
 
 export default function Dashboard() {
@@ -212,6 +213,8 @@ export default function Dashboard() {
       
       <SpiralSessionModal open={spiralOpen} onOpenChange={setSpiralOpen} />
       <InstallPrompt />
+      <AppFooter />
+      
       
     </div>
   );

@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { useTheme } from 'next-themes';
 import { ArrowLeft, Save, Shield, Users, Stethoscope, Heart, Building2, LogOut, BookOpen, ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
@@ -117,6 +118,7 @@ export default function Profile() {
   const { user, profile, userRole, refreshProfile, loading: authLoading, signOut } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
+  const { theme, setTheme } = useTheme();
 
   useEffect(() => {
     if (!authLoading && !user) {
@@ -144,8 +146,9 @@ export default function Profile() {
         .single();
 
       if (data) {
+        const nextTheme = data.theme || 'system';
         setPreferences({
-          theme: data.theme || 'system',
+          theme: nextTheme,
           checkin_reminder_enabled: data.checkin_reminder_enabled ?? true,
           email_circle_reminders: data.email_circle_reminders ?? true,
           email_weekly_summary: data.email_weekly_summary ?? true,
@@ -156,6 +159,9 @@ export default function Profile() {
           midday_reset_enabled: (data as any).midday_reset_enabled ?? false,
           night_intercept_enabled: (data as any).night_intercept_enabled ?? true,
         });
+        // Sync DB-stored theme into next-themes so the toggle reflects reality
+        // and the saved theme persists across devices.
+        if (nextTheme && nextTheme !== theme) setTheme(nextTheme);
       }
     };
 
