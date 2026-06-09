@@ -52,6 +52,16 @@ export function useTherapistClientChat({ therapistClientId }: UseTherapistClient
     if (!therapistClientId || !user) return;
 
     const resolveStatus = async () => {
+      // Check billing lock first (applies to both sides)
+      const { data: locked } = await supabase.rpc('is_client_billing_locked', {
+        p_therapist_client_id: therapistClientId,
+      });
+      if (cancelled) return;
+      if (locked === true) {
+        setStatus({ allowed: false, reason: 'billing_locked' });
+        return;
+      }
+
       const { data, error } = await supabase.rpc('client_messaging_status', {
         p_therapist_client_id: therapistClientId,
       });
