@@ -1,4 +1,4 @@
-import { ChevronRight, AlertTriangle } from 'lucide-react';
+import { ChevronRight, AlertTriangle, Lock } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
 import { MoodBar } from '@/components/ui/MoodBar';
 import { getTagStyle } from '@/lib/tagColors';
