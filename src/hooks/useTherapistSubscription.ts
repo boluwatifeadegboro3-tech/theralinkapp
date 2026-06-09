@@ -8,6 +8,9 @@ interface TherapistSubscriptionStatus {
   subscribed: boolean;
   tier: TherapistTier;
   clientLimit: number;
+  effectiveClientLimit: number;
+  lapsed: boolean;
+  stripeStatus: string;
   currentClientCount: number;
   subscriptionEnd: string | null;
 }
