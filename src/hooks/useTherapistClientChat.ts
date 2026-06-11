@@ -62,16 +62,9 @@ export function useTherapistClientChat({ therapistClientId }: UseTherapistClient
         return;
       }
 
-      const { data, error } = await supabase.rpc('client_messaging_status', {
-        p_therapist_client_id: therapistClientId,
-      });
-      if (cancelled) return;
-      if (error || !data) {
-        setStatus({ allowed: true, reason: 'unknown' });
-        return;
-      }
-      const d = data as { allowed?: boolean; reason?: MessagingStatus['reason'] };
-      setStatus({ allowed: !!d.allowed, reason: d.reason ?? 'unknown' });
+      // Messaging is always allowed otherwise — the "therapist hasn't enabled
+      // between-session messages" banner has been removed.
+      setStatus({ allowed: true, reason: 'ok' });
     };
 
     resolveStatus();
@@ -203,16 +196,6 @@ export function useTherapistClientChat({ therapistClientId }: UseTherapistClient
           .single();
 
         if (error) {
-          // Most likely RLS rejection because the therapist has messaging off.
-          const message = (error.message || '').toLowerCase();
-          if (message.includes('row-level') || error.code === '42501') {
-            toast({
-              title: 'Messaging not enabled yet',
-              description: 'Your therapist hasn\'t turned on between-session messages. You can request a session instead.',
-              variant: 'destructive',
-            });
-            return { ok: false, reason: 'therapist_disabled_global' };
-          }
           throw error;
         }
 
