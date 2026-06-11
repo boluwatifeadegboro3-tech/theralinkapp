@@ -212,7 +212,10 @@ export default function CheckIn() {
         reflection_text: (freeText || promptResponse || helpedResponse).slice(0, 500) || null,
         feeling_tags: needType ? [needType] : [],
         is_shared_with_therapist: true,
+        sleep_quality_int: sleepQuality,
+        energy_level_int: energyLevel,
       };
+
       const { data: inserted, error } = await supabase
         .from('check_ins')
         .insert(payload as any)
