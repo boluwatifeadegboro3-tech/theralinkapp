@@ -671,7 +671,12 @@ export default function Therapist() {
               onGeneratePrep={(clientId) => handleSessionPrepClientSelect(clientId)}
               onRemoveClient={handleRemoveClient}
               onNameChange={undefined}
+              onAssignExercise={(clientUserId) => {
+                setAssignDefaultClientIds([clientUserId]);
+                setAssignOpen(true);
+              }}
               onRefresh={fetchData}
+
               allAssignments={assignments}
               prepClientId={prepClientId}
               sessionPrep={sessionPrep}
