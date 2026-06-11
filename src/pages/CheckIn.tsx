@@ -58,6 +58,8 @@ export default function CheckIn() {
   const [promptResponse, setPromptResponse] = useState('');
   const [helpedResponse, setHelpedResponse] = useState('');
   const [intensity, setIntensity] = useState(5);
+  const [sleepQuality, setSleepQuality] = useState<number | null>(null);
+  const [energyLevel, setEnergyLevel] = useState<number | null>(null);
   const [needType, setNeedType] = useState<NeedType | null>(null);
 
   const [submitting, setSubmitting] = useState(false);
