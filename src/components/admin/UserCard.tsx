@@ -230,6 +230,91 @@ export const UserCard = memo(function UserCard({
           </Popover>
         )}
 
+        {/* Moderate (Suspend / Ban) */}
+        <Popover open={moderateOpen} onOpenChange={setModerateOpen}>
+          <PopoverTrigger asChild>
+            <Button variant="outline" size="sm" className={isBanned || isSuspended ? 'text-destructive border-destructive/40' : ''}>
+              {isBanned || isSuspended ? <ShieldCheck className="h-3 w-3 mr-1" /> : <ShieldOff className="h-3 w-3 mr-1" />}
+              Moderate
+            </Button>
+          </PopoverTrigger>
+          <PopoverContent className="w-80" align="start">
+            <div className="space-y-3">
+              <div>
+                <h4 className="font-medium text-sm">Moderate {profile.nickname || profile.email}</h4>
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  Suspend temporarily or ban permanently. They'll be signed out and blocked from signing in.
+                </p>
+              </div>
+
+              {(isBanned || isSuspended) && (
+                <Button
+                  size="sm"
+                  variant="outline"
+                  className="w-full"
+                  disabled={moderating}
+                  onClick={() => callModeration('clear')}
+                >
+                  <ShieldCheck className="h-3.5 w-3.5 mr-1.5" />
+                  Lift {isBanned ? 'ban' : 'suspension'}
+                </Button>
+              )}
+
+              <div className="space-y-1">
+                <Label className="text-xs">Reason (shown in logs)</Label>
+                <Input
+                  placeholder="Optional"
+                  value={moderateReason}
+                  onChange={(e) => setModerateReason(e.target.value)}
+                  className="h-8 text-sm"
+                />
+              </div>
+
+              <div className="space-y-1.5">
+                <Label className="text-xs">Suspend for</Label>
+                <div className="grid grid-cols-3 gap-1.5">
+                  <Button size="sm" variant="outline" disabled={moderating} onClick={() => callModeration('suspend', 1)}>24h</Button>
+                  <Button size="sm" variant="outline" disabled={moderating} onClick={() => callModeration('suspend', 7)}>7d</Button>
+                  <Button size="sm" variant="outline" disabled={moderating} onClick={() => callModeration('suspend', 30)}>30d</Button>
+                </div>
+                <div className="flex gap-1.5">
+                  <Input
+                    type="number"
+                    min={1}
+                    placeholder="Custom days"
+                    value={customDays}
+                    onChange={(e) => setCustomDays(e.target.value)}
+                    className="h-8 text-sm"
+                  />
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    disabled={moderating || !customDays || Number(customDays) < 1}
+                    onClick={() => callModeration('suspend', Number(customDays))}
+                  >
+                    Suspend
+                  </Button>
+                </div>
+              </div>
+
+              <div className="pt-2 border-t border-border">
+                <Button
+                  size="sm"
+                  variant="destructive"
+                  className="w-full"
+                  disabled={moderating}
+                  onClick={() => callModeration('ban')}
+                >
+                  <Ban className="h-3.5 w-3.5 mr-1.5" />
+                  Ban permanently
+                </Button>
+              </div>
+            </div>
+          </PopoverContent>
+        </Popover>
+
+
+
         {onDeleteAccount && (
           <AlertDialog>
             <AlertDialogTrigger asChild>
