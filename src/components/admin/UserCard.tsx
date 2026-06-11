@@ -1,5 +1,5 @@
 import { memo, useState } from 'react';
-import { Calendar, AlertTriangle, Trash2, Gift, X } from 'lucide-react';
+import { Calendar, AlertTriangle, Trash2, Gift, X, ShieldOff, ShieldCheck, Ban } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -7,6 +7,9 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { supabase } from '@/integrations/supabase/client';
+import { useToast } from '@/hooks/use-toast';
+import { format } from 'date-fns';
 import type { Profile } from './types';
 import { ROLE_BADGE_STYLES } from './types';
 
@@ -27,16 +30,59 @@ interface UserCardProps {
   onDeleteAccount?: (userId: string) => void;
   onGrantPremium: (userId: string, note: string, expiresAt: string | null) => void;
   onRevokePremium: (userId: string) => void;
+  onModerationChange?: () => void;
 }
 
 export const UserCard = memo(function UserCard({
-  profile, role, hasGrant, onRoleChange, onAddStrike, onDeleteAccount, onGrantPremium, onRevokePremium
+  profile, role, hasGrant, onRoleChange, onAddStrike, onDeleteAccount, onGrantPremium, onRevokePremium, onModerationChange
 }: UserCardProps) {
+  const { toast } = useToast();
   const getBadgeStyle = () => ROLE_BADGE_STYLES[role] || '';
   const [deleting, setDeleting] = useState(false);
   const [grantNote, setGrantNote] = useState('');
   const [grantExpiry, setGrantExpiry] = useState('');
   const [grantOpen, setGrantOpen] = useState(false);
+  const [moderateOpen, setModerateOpen] = useState(false);
+  const [moderateReason, setModerateReason] = useState('');
+  const [customDays, setCustomDays] = useState('');
+  const [moderating, setModerating] = useState(false);
+
+  const isBanned = !!profile.is_banned;
+  const isSuspended = profile.suspended_until && new Date(profile.suspended_until) > new Date();
+
+  const callModeration = async (
+    action: 'ban' | 'suspend' | 'clear',
+    suspendDays?: number,
+  ) => {
+    setModerating(true);
+    let suspendedUntil: string | null = null;
+    if (action === 'suspend' && suspendDays && suspendDays > 0) {
+      const d = new Date();
+      d.setDate(d.getDate() + suspendDays);
+      suspendedUntil = d.toISOString();
+    }
+    const { error } = await supabase.rpc('admin_set_user_moderation' as any, {
+      p_user_id: profile.id,
+      p_action: action,
+      p_suspended_until: suspendedUntil,
+      p_reason: moderateReason.trim() || null,
+    });
+    setModerating(false);
+    if (error) {
+      toast({ title: 'Failed', description: error.message, variant: 'destructive' });
+      return;
+    }
+    toast({
+      title:
+        action === 'ban' ? 'User banned' :
+        action === 'suspend' ? `User suspended for ${suspendDays} day${suspendDays === 1 ? '' : 's'}` :
+        'Moderation cleared',
+    });
+    setModerateOpen(false);
+    setModerateReason('');
+    setCustomDays('');
+    onModerationChange?.();
+  };
 
   const handleDelete = async () => {
     setDeleting(true);
@@ -50,6 +96,7 @@ export const UserCard = memo(function UserCard({
     setGrantNote('');
     setGrantExpiry('');
   };
+
 
   return (
     <div className="p-4 border border-border rounded-lg space-y-3">
