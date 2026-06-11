@@ -41,11 +41,13 @@ interface ClientCardProps {
   onRemoveClient?: (clientUserId: string) => void;
   onNameChange?: (clientUserId: string, newName: string) => void;
   onViewDetail?: (client: Client) => void;
+  onAssignExercise?: (clientUserId: string) => void;
 }
 
 export const ClientCard = memo(function ClientCard({
-  client, therapistId, onChat, onVideo, onGeneratePrep, onRemoveClient, onNameChange, onViewDetail
+  client, therapistId, onChat, onVideo, onGeneratePrep, onRemoveClient, onNameChange, onViewDetail, onAssignExercise
 }: ClientCardProps) {
+
   const { t } = useTranslation('therapist');
   const { toast } = useToast();
   const [removeDialogOpen, setRemoveDialogOpen] = useState(false);
