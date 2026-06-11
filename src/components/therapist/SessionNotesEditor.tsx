@@ -137,10 +137,17 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
 
   const handleSave = async () => {
     const content = buildNoteContent();
-    if (!content.trim()) {
+    const hasAnyContent =
+      content.trim().length > 0 ||
+      themes.length > 0 ||
+      actionItems.length > 0 ||
+      nextFocus.trim().length > 0;
+    if (!hasAnyContent) {
       toast.error(t('sessionNotes.errorEmpty'));
       return;
     }
+
+
 
     setSaving(true);
     try {
