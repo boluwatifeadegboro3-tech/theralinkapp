@@ -39,6 +39,8 @@ interface CreateAssignmentDialogProps {
     dueDate: string;
   }) => Promise<void>;
   isCreating: boolean;
+  hideTrigger?: boolean;
+  defaultClientIds?: string[];
 }
 
 export function CreateAssignmentDialog({
@@ -49,6 +51,8 @@ export function CreateAssignmentDialog({
   skills,
   onCreateAssignment,
   isCreating,
+  hideTrigger,
+  defaultClientIds,
 }: CreateAssignmentDialogProps) {
   const { t } = useTranslation('therapist');
   const [selectedClientIds, setSelectedClientIds] = useState<Set<string>>(new Set());
@@ -57,6 +61,14 @@ export function CreateAssignmentDialog({
   const [title, setTitle] = useState('');
   const [instructions, setInstructions] = useState('');
   const [dueDate, setDueDate] = useState('');
+
+  // Sync default selection when dialog opens
+  useEffect(() => {
+    if (open && defaultClientIds && defaultClientIds.length > 0) {
+      setSelectedClientIds(new Set(defaultClientIds));
+    }
+  }, [open, defaultClientIds]);
+
 
   const allSelected = activeClients.length > 0 && activeClients.every(c => selectedClientIds.has(c.client_user_id));
 
