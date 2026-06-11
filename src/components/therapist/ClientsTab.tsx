@@ -47,7 +47,9 @@ export function ClientsTab({
   onGeneratePrep,
   onRemoveClient,
   onNameChange,
+  onAssignExercise,
   onRefresh,
+
   allAssignments,
   prepClientId,
   sessionPrep,
