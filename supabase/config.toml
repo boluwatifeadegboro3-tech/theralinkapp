@@ -91,3 +91,6 @@ project_id = "wkhdtaxhbsfuwvyofesz"
     verify_jwt = false
   [functions.respond-session-request]
     verify_jwt = false
+
+  [functions.send-external-client-invite]
+    verify_jwt = true
