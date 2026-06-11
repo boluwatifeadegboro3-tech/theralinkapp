@@ -24,6 +24,8 @@ interface ClientsTabProps {
   onGeneratePrep: (clientId: string) => void;
   onRemoveClient?: (clientUserId: string) => void;
   onNameChange?: (clientUserId: string, newName: string) => void;
+  onAssignExercise?: (clientUserId: string) => void;
+
   onRefresh?: () => void;
   // New props for inline detail panel
   allAssignments: Assignment[];
