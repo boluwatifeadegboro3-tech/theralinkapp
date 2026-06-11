@@ -21,6 +21,8 @@ interface UsersTabProps {
   onDeleteAccount?: (userId: string) => void;
   onGrantPremium: (userId: string, note: string, expiresAt: string | null) => void;
   onRevokePremium: (userId: string) => void;
+  onModerationChange?: () => void;
+
 }
 
 export function UsersTab({
