@@ -233,12 +233,23 @@ export const SessionNotesHistory = ({ therapistId, clientId, refreshTrigger }: S
                       </Button>
                     </div>
 
-                    <div>
-                      <h4 className="text-sm font-medium mb-2">{t('sessionNotes.content')}</h4>
-                      <p className="text-sm text-muted-foreground whitespace-pre-wrap">
-                        {note.note_content}
-                      </p>
-                    </div>
+                    {note.note_content && note.note_content.trim().length > 0 ? (
+                      <div>
+                        <h4 className="text-sm font-medium mb-2">{t('sessionNotes.content')}</h4>
+                        <p className="text-sm text-muted-foreground whitespace-pre-wrap">
+                          {note.note_content}
+                        </p>
+                      </div>
+                    ) : (
+                      note.key_themes.length === 0 &&
+                      note.action_items.length === 0 &&
+                      !note.next_session_focus && (
+                        <p className="text-sm text-muted-foreground italic">
+                          No details recorded.
+                        </p>
+                      )
+                    )}
+
 
                     {note.key_themes.length > 0 && (
                       <div>
