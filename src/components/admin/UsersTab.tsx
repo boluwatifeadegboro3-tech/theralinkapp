@@ -90,7 +90,9 @@ export function UsersTab({
               onDeleteAccount={onDeleteAccount}
               onGrantPremium={onGrantPremium}
               onRevokePremium={onRevokePremium}
+              onModerationChange={onModerationChange}
             />
+
           ))}
           {filteredProfiles.length === 0 && (
             <p className="text-center text-muted-foreground py-8">
