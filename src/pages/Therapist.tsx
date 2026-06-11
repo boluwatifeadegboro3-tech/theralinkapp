@@ -64,6 +64,8 @@ export default function Therapist() {
   const [inviteOpen, setInviteOpen] = useState(false);
   const [inviting, setInviting] = useState(false);
   const [assignOpen, setAssignOpen] = useState(false);
+  const [assignDefaultClientIds, setAssignDefaultClientIds] = useState<string[]>([]);
+
   const [assigning, setAssigning] = useState(false);
 
   // Session prep state
