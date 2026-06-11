@@ -114,13 +114,16 @@ export function CreateAssignmentDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogTrigger asChild>
-        <Button size="sm">
-          <FileText className="h-4 w-4 mr-2" />
-          <span className="hidden sm:inline">{t('assignments.create')}</span>
-          <span className="sm:hidden">Assign</span>
-        </Button>
-      </DialogTrigger>
+      {!hideTrigger && (
+        <DialogTrigger asChild>
+          <Button size="sm">
+            <FileText className="h-4 w-4 mr-2" />
+            <span className="hidden sm:inline">{t('assignments.create')}</span>
+            <span className="sm:hidden">Assign</span>
+          </Button>
+        </DialogTrigger>
+      )}
+
       <DialogContent className="max-w-2xl">
         <DialogHeader>
           <DialogTitle>Create Assignment</DialogTitle>
