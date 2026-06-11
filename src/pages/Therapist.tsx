@@ -343,24 +343,30 @@ export default function Therapist() {
     if (user && (userRole === 'therapist' || userRole === 'admin')) fetchData();
   }, [user, userRole, fetchData]);
 
-  // Realtime: refresh clients list when therapist_clients rows change for this therapist
+  // Realtime: refresh when therapist-scoped tables change so the dashboard
+  // updates without requiring a browser refresh.
   useEffect(() => {
     if (!user || (userRole !== 'therapist' && userRole !== 'admin')) return;
-    const channel = supabase
-      .channel(`therapist-clients-${user.id}`)
-      .on(
-        'postgres_changes',
-        {
-          event: '*',
-          schema: 'public',
-          table: 'therapist_clients',
-          filter: `therapist_user_id=eq.${user.id}`,
-        },
-        () => fetchData()
-      )
-      .subscribe();
+    const tables = [
+      'therapist_clients',
+      'session_requests',
+      'therapist_assignments',
+      'therapist_session_notes',
+      'risk_flags',
+      'therapist_client_messages',
+    ];
+    const channels = tables.map((tbl) =>
+      supabase
+        .channel(`therapist-${tbl}-${user.id}`)
+        .on(
+          'postgres_changes',
+          { event: '*', schema: 'public', table: tbl },
+          () => fetchData(),
+        )
+        .subscribe(),
+    );
     return () => {
-      supabase.removeChannel(channel);
+      channels.forEach((c) => supabase.removeChannel(c));
     };
   }, [user, userRole, fetchData]);
 
@@ -465,17 +471,36 @@ export default function Therapist() {
     setInviting(false);
   };
 
-  const handleRemoveClient = useCallback(async (clientUserId: string) => {
+  const handleRemoveClient = useCallback(async (therapistClientId: string) => {
     if (!user) return;
     try {
-      const { error } = await (supabase as any)
+      // Fetch the row first so we can also clean up any external_clients record.
+      const { data: row, error: fetchErr } = await supabase
+        .from('therapist_clients')
+        .select('id, external_client_id, client_user_id, therapist_user_id')
+        .eq('id', therapistClientId)
+        .eq('therapist_user_id', user.id)
+        .maybeSingle();
+      if (fetchErr) throw fetchErr;
+      if (!row) throw new Error('Client not found');
+
+      const { error } = await supabase
         .from('therapist_clients')
         .delete()
-        .eq('therapist_id', user.id)
-        .eq('client_user_id', clientUserId);
+        .eq('id', row.id)
+        .eq('therapist_user_id', user.id);
       if (error) throw error;
+
+      // For external clients, also remove the underlying external_clients record
+      // so it disappears completely from the list.
+      if (row.external_client_id) {
+        await supabase.from('external_clients').delete().eq('id', row.external_client_id);
+      }
+
       toast({ title: 'Client removed', description: 'The client has been removed from your list.' });
-      setClients(prev => prev.filter(c => c.client_user_id !== clientUserId));
+      setClients(prev => prev.filter(c =>
+        (c.therapistClientId ?? c.id) !== therapistClientId,
+      ));
       fetchData();
     } catch (err: any) {
       toast({ title: 'Error', description: err.message || 'Failed to remove client.', variant: 'destructive' });

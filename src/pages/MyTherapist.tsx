@@ -361,8 +361,8 @@ export default function MyTherapist() {
 
         {/* Tabs: exercises + sessions + book */}
         <Tabs defaultValue="exercises">
-          <TabsList className="w-full">
-            <TabsTrigger value="exercises" className="flex-1 gap-2">
+          <TabsList className="w-full overflow-x-auto flex-nowrap justify-start no-scrollbar">
+            <TabsTrigger value="exercises" className="shrink-0 gap-2 whitespace-nowrap">
               <BookOpen className="h-4 w-4" />
               {t('myTherapist.exercises')}
               {assignments.filter(a => a.status !== 'completed').length > 0 && (
@@ -371,13 +371,14 @@ export default function MyTherapist() {
                 </Badge>
               )}
             </TabsTrigger>
-            <TabsTrigger value="sessions" className="flex-1 gap-2">
+            <TabsTrigger value="sessions" className="shrink-0 gap-2 whitespace-nowrap">
               <Video className="h-4 w-4" />
               {t('myTherapist.sessions')}
             </TabsTrigger>
-            <TabsTrigger value="book" className="flex-1 gap-2">
+            <TabsTrigger value="book" className="shrink-0 gap-2 whitespace-nowrap">
               <Calendar className="h-4 w-4" />
-              {tT('availability.title')}
+              <span className="hidden sm:inline">{tT('availability.title')}</span>
+              <span className="sm:hidden">Availability</span>
             </TabsTrigger>
           </TabsList>
 

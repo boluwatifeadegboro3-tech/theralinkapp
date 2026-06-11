@@ -1,70 +1,81 @@
-## Goal
 
-When a therapist's Starter/Pro subscription lapses (failed/missed payment), retain all their clients but restrict active interaction to 3 clients until payment resumes.
+## 1. Fix "column therapist_clients.therapist_id does not exist" (remove client)
 
-## Behavior
+`src/pages/Therapist.tsx` line 474 queries `therapist_clients.therapist_id`, but the real column is `therapist_user_id`. Also the same handler only matches by `client_user_id`, so removing an **external** client (no `client_user_id`) silently does nothing.
 
-- Clients are NEVER deleted or unlinked — the `therapist_clients` rows stay intact.
-- The system auto-picks) **3 clients** they can still message, schedule sessions with, view check-ins/digests for, and assign homework to.
-- All other clients become **"locked"** for the therapist: visible in the list with a lock badge + "Resume access" upsell, but messaging, scheduling, notes, assignments, and digests are blocked.
-- Clients on the locked side keep full access to their own TheraLink data (journals, check-ins, AI, etc.) — only the therapist-side interaction is gated. They see a soft banner: "Your therapist's plan is paused — sessions resume once they renew."
-- Once payment resumes (Stripe `invoice.payment_succeeded` / subscription back to `active`), all locks lift automatically.
+- Rename the filter to `therapist_user_id`.
+- Pass the row `id` (and `external_client_id` when present) from `ClientCard`/`ClientsTab` so removal works for both registered and external clients: delete by `therapist_clients.id` directly.
+- Cascade: `therapist_clients.external_client_id` already has `ON DELETE CASCADE`, so also delete the matching `external_clients` row when removing an external client, so it disappears completely from the list.
 
-## Technical Plan
+## 2. Remove the "Messaging not enabled yet" banner
 
-### 1. Subscription state
+The orange callout in the client → therapist chat ("Your therapist hasn't turned on between-session messages…") is no longer wanted.
 
-- Extend `therapist_subscriptions.status` usage: treat `past_due`, `unpaid`, `canceled` (with grace period elapsed) as **lapsed**. Add a derived flag in `check-therapist-subscription` edge function: `lapsed: boolean` and `effectiveTier: 'free' | tier`. When lapsed, `effectiveClientLimit = 3` but real `tier` stays Starter/Pro for billing UI.
-- Add nullable `lapsed_at timestamptz` column to `therapist_subscriptions` to drive UI countdowns and audit.
+- In `src/hooks/useTherapistClientChat.ts`, stop returning the `therapist_disabled_*` reasons to the UI (keep the RLS fallback toast only on send failure).
+- In `src/components/client/TherapistChatWidget.tsx` / `MyTherapist.tsx` chat surface, remove the banner block that renders when `status.allowed === false` for messaging-disabled reasons. Keep the billing-locked and crisis-resource banners.
 
-### 2. Active vs locked client selection
+## 3. Live updates without refresh (realtime everywhere it matters)
 
-- Add `is_locked_by_billing boolean DEFAULT false` to `therapist_clients`.
-- New RPC `enforce_therapist_billing_lock(p_therapist_id uuid)` (security definer):
-  - If subscription is lapsed and active (`status='active'`, `is_locked_by_billing=false`) client count > 3, lock the **oldest-activity** clients beyond the top 3 by `last_interaction_at` (or `connected_at` fallback).
-  - If subscription is healthy, set `is_locked_by_billing=false` on all of the therapist's clients.
-- Edge function `check-therapist-subscription` calls this RPC after writing the latest status, so locks reconcile on every check.
-- Add `select-active-clients` RPC `therapist_set_active_clients(p_client_ids uuid[])` so the therapist can manually choose which 3 stay active while lapsed (validates count ≤ 3, validates ownership).
+Add Supabase realtime subscriptions to the therapist + client surfaces that currently require a page reload:
 
-### 3. Stripe webhook hook
+- Therapist dashboard `clients` list and counts: subscribe to `therapist_clients`, `session_requests`, `therapist_assignments`, `therapist_session_notes`, `risk_flags` filtered by `therapist_user_id = auth.uid()`; re-run `fetchData` on any change.
+- Client "My Therapist" view: subscribe to `therapist_clients` and `therapist_assignments` filtered by `client_user_id`/`client_id`.
+- Session Notes History and AI Session Prep snapshot: re-fetch when their underlying tables emit changes.
+- Migration adds the affected tables to `supabase_realtime` publication where they aren't already.
 
-- Reuse existing customer-portal/check-subscription flow; add periodic reconciliation (already runs every 60s in `useTherapistSubscription`). On every refresh, if `lapsed` flipped true → call lock RPC; if flipped false → call unlock RPC. No new webhook required (keeps scope tight).
+## 4. Therapist exercise/assignment entry point
 
-### 4. RLS / interaction gates
+`CreateAssignmentDialog` and the `therapist_assignments` plumbing already exist but there is no visible button to open it.
 
-Add `is_locked_by_billing = false` predicates to the therapist-side write/read policies on:
+- Add an "Assign exercise" action in two places: the per-client `ClientCard` kebab menu, and a primary button at the top of the Clients view on the therapist dashboard.
+- Wire it to `CreateAssignmentDialog` → `handleCreateAssignment` (already implemented in `Therapist.tsx`). The dialog already supports picking from skills/tools and entering custom title + instructions + due date.
+- On the client side, ensure `MyTherapist`/`Assignments` view shows the new assignment via the realtime subscription added in step 3.
 
-- `therapist_client_messages` (INSERT by therapist)
-- `therapist_client_video_sessions` (INSERT/UPDATE by therapist)
-- `therapist_session_notes`, `therapist_assignments`, `pre_session_digests` (INSERT/UPDATE by therapist)
-- Use a small helper `is_client_billing_locked(p_therapist_client_id uuid)` security-definer function to keep policies clean.
-Reads stay open so the therapist can still see history; only new interactions are blocked.
+## 5. Session Notes History — show the actual saved content
 
-### 5. Edge function guards (defense in depth)
+The screenshot shows a saved note where only the literal heading "Session Notes" renders. Cause: `SessionNotesHistory.tsx` renders `note.note_content` but the editor stores structured fields (`key_themes`, `action_items`, `next_session_focus`) and may leave `note_content` empty when only structured fields are filled.
 
-- `respond-session-request`, `draft-session-note`, `generate-pre-session-digest`, `send-therapist-reply-push`, `notify-therapist-session-request`: short-circuit with a clear error if `therapist_clients.is_locked_by_billing = true`.
+- In `SessionNotesHistory.tsx`, render `note_content` plus all structured fields (themes, action items, next focus) and show a clear empty state ("No notes recorded for this session") when everything is blank, instead of just the static word "Session Notes".
+- Verify the editor (`SessionNotesEditor.tsx`) writes whatever the therapist typed into `note_content`; if it only writes structured fields, also populate `note_content` with the free-text body.
 
-### 6. UI changes
+## 6. Avg Sleep / Avg Energy on AI Session Prep
 
-- `SubscriptionStatusBanner`: when `lapsed`, switch to amber/destructive variant: "Payment failed — access limited to 3 clients. Update billing." with a button to Stripe customer portal.
-- `TherapistDashboardView` / `ClientListRow`: show a lock icon + muted styling on locked rows; clicking opens a modal "Locked while billing is paused — update payment or swap this client into your 3 active slots."
-- New `ActiveClientPicker` modal: lists all clients, lets therapist toggle exactly 3 active ones (calls `therapist_set_active_clients`). Surfaced from the banner and from any locked client row.
-- `ChatWindow` / `SessionScheduler` / `HomeworkAssign` / `SOAPNoteEditor`: detect `is_locked_by_billing` and replace the composer/CTA with the upsell card.
-- Client-side `MyTherapist.tsx`: when their `therapist_clients.is_locked_by_billing = true`, show a soft banner ("Your therapist is updating their plan — direct messaging is paused. You still have full access to your own tools."). No mention of payment specifics.
+`SessionSnapshotStrip` already reads `sleep_quality_int` and `energy_level_int` from `check_ins`, but the dashes ("—") show because clients aren't being asked for these values during the daily check-in.
 
-### 7. Tier semantics for the existing `canAddClient` check
+- Add optional Sleep (1–5) and Energy (1–5) inputs to the standard check-in flow (`CheckIn.tsx`) so they actually get recorded; keep them skippable.
+- Snapshot strip already aggregates correctly once data exists — no change needed there beyond confirming nulls render as "—".
 
-- `useTherapistSubscription.canAddClient` becomes: `currentActiveClientCount < effectiveClientLimit`. So while lapsed, they cannot add a new client beyond 3. Existing locked clients do not count toward the active 3 limit.
+## 7. External-client invite email
 
-### Migration summary
+Edge function `send-external-client-invite` invokes `send-transactional-email` with template name `external-client-invite`. Need to:
 
-- Add `therapist_subscriptions.lapsed_at`.
-- Add `therapist_clients.is_locked_by_billing` + index `(therapist_user_id, is_locked_by_billing)`.
-- New functions: `enforce_therapist_billing_lock`, `therapist_set_active_clients`, `is_client_billing_locked`.
-- Update RLS policies on the 5 interaction tables above. Include GRANTs verbatim.
+- Confirm the template is registered in `supabase/functions/_shared/transactional-email-templates/registry.ts`; if missing, scaffold a branded template (`ExternalClientInvite.tsx`) and register it.
+- Ensure the dialog that adds an external client actually calls `send-external-client-invite` after insert (currently the dialog only inserts the row).
+- Surface success/error toast in the UI and update `external_clients.invite_sent_at` (already done in the function).
 
-### Out of scope
+## 8. Bottom navigation — fix the cut-off "Weekly Availability" pill
 
-- New Stripe webhook endpoint (relying on polling + check-subscription which already runs).
-- Refunds, dunning emails, partial-month proration — handled by Stripe directly.
-- Hiding clients entirely or auto-archiving — explicitly NOT done; data stays visible.
+The therapist Console tab pill is overflowing on phone width.
+
+- Make the pill bar horizontally scrollable (`overflow-x-auto`, `flex-nowrap`, no shrink), shorten label to "Availability" under `sm`, and add `snap-x` for nicer scroll. Confirmed scope: presentation only.
+
+## 9. Admin: ban + suspend with duration
+
+Admin currently has no enforcement controls.
+
+**Schema (migration):**
+- Add to `profiles`: `is_banned boolean default false`, `suspended_until timestamptz`, `moderation_reason text`, `moderation_updated_at timestamptz`, `moderation_updated_by uuid`.
+- New RPC `admin_set_user_moderation(p_user_id uuid, p_action text, p_duration_hours int, p_reason text)` (security definer, checks `has_role(auth.uid(),'admin')`) that sets the fields, writes an `audit_logs` row, and revokes the user's active sessions via `auth.admin` when banned.
+- Trigger on login/session: an existing `useAuth` hook check rejects users with `is_banned = true` or `suspended_until > now()` and signs them out with a clear message.
+
+**UI (Admin page):**
+- In the Users table, add a "Moderate" action with options: Suspend (24h / 7d / 30d / custom hours) and Ban (permanent). Show current status badge ("Suspended until …", "Banned").
+- An "Unban / Reinstate" action clears the fields.
+
+## Out of scope
+
+- New billing logic, new third-party integrations, redesigning the dashboard.
+
+## Technical summary
+
+Files touched: `src/pages/Therapist.tsx`, `src/components/therapist/{ClientCard,ClientsTab,SessionNotesHistory,SessionNotesEditor}.tsx`, `src/components/therapist/dashboard/*`, `src/components/client/{TherapistChatWidget,MyTherapistCard}.tsx`, `src/pages/MyTherapist.tsx`, `src/pages/CheckIn.tsx`, `src/pages/Admin.tsx`, `src/hooks/useTherapistClientChat.ts`, `src/lib/auth.tsx`. New: `supabase/functions/_shared/transactional-email-templates/external-client-invite.tsx` (if missing). Migration: realtime publication adds, profile moderation columns, `admin_set_user_moderation` RPC, audit log entry.

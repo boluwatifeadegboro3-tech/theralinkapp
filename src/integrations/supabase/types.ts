@@ -2147,6 +2147,7 @@ export type Database = {
           intensity_level: string | null
           intent_reasons: string[] | null
           intent_role: string | null
+          is_banned: boolean
           last_active_at: string | null
           last_assessment_reminder: string | null
           last_quote_notification: string | null
@@ -2155,6 +2156,9 @@ export type Database = {
           life_experiences: Json
           life_experiences_prompted_at: string | null
           lifecycle_email_state: Json
+          moderation_reason: string | null
+          moderation_updated_at: string | null
+          moderation_updated_by: string | null
           mood_goal_set_at: string | null
           mood_goal_target: number | null
           nickname: string | null
@@ -2182,6 +2186,7 @@ export type Database = {
           strikes_count: number | null
           support_goals: string[] | null
           support_preference: string | null
+          suspended_until: string | null
           therapist_available: boolean | null
           therapist_avatar_url: string | null
           therapist_bio: string | null
@@ -2228,6 +2233,7 @@ export type Database = {
           intensity_level?: string | null
           intent_reasons?: string[] | null
           intent_role?: string | null
+          is_banned?: boolean
           last_active_at?: string | null
           last_assessment_reminder?: string | null
           last_quote_notification?: string | null
@@ -2236,6 +2242,9 @@ export type Database = {
           life_experiences?: Json
           life_experiences_prompted_at?: string | null
           lifecycle_email_state?: Json
+          moderation_reason?: string | null
+          moderation_updated_at?: string | null
+          moderation_updated_by?: string | null
           mood_goal_set_at?: string | null
           mood_goal_target?: number | null
           nickname?: string | null
@@ -2263,6 +2272,7 @@ export type Database = {
           strikes_count?: number | null
           support_goals?: string[] | null
           support_preference?: string | null
+          suspended_until?: string | null
           therapist_available?: boolean | null
           therapist_avatar_url?: string | null
           therapist_bio?: string | null
@@ -2309,6 +2319,7 @@ export type Database = {
           intensity_level?: string | null
           intent_reasons?: string[] | null
           intent_role?: string | null
+          is_banned?: boolean
           last_active_at?: string | null
           last_assessment_reminder?: string | null
           last_quote_notification?: string | null
@@ -2317,6 +2328,9 @@ export type Database = {
           life_experiences?: Json
           life_experiences_prompted_at?: string | null
           lifecycle_email_state?: Json
+          moderation_reason?: string | null
+          moderation_updated_at?: string | null
+          moderation_updated_by?: string | null
           mood_goal_set_at?: string | null
           mood_goal_target?: number | null
           nickname?: string | null
@@ -2344,6 +2358,7 @@ export type Database = {
           strikes_count?: number | null
           support_goals?: string[] | null
           support_preference?: string | null
+          suspended_until?: string | null
           therapist_available?: boolean | null
           therapist_avatar_url?: string | null
           therapist_bio?: string | null
@@ -4841,6 +4856,15 @@ export type Database = {
         Returns: undefined
       }
       accept_invite_token: { Args: { p_token: string }; Returns: string }
+      admin_set_user_moderation: {
+        Args: {
+          p_action: string
+          p_duration_hours?: number
+          p_reason?: string
+          p_user_id: string
+        }
+        Returns: undefined
+      }
       admin_view_user_checkins: {
         Args: { _reason: string; _user_id: string }
         Returns: {
@@ -4896,6 +4920,14 @@ export type Database = {
       convert_external_to_internal: {
         Args: { p_external_client_id: string; p_user_id: string }
         Returns: undefined
+      }
+      current_user_moderation_state: {
+        Args: never
+        Returns: {
+          is_banned: boolean
+          moderation_reason: string
+          suspended_until: string
+        }[]
       }
       delete_email: {
         Args: { message_id: number; queue_name: string }

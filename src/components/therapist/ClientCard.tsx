@@ -432,7 +432,7 @@ export const ClientCard = memo(function ClientCard({
             <AlertDialogCancel>{t('clients.cancel')}</AlertDialogCancel>
             <AlertDialogAction
               onClick={() => {
-                onRemoveClient?.(client.client_user_id);
+                onRemoveClient?.(therapistClientId);
                 setRemoveDialogOpen(false);
               }}
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"

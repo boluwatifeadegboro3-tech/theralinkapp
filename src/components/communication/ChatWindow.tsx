@@ -40,7 +40,9 @@ export function ChatWindow({ therapistClientId, otherPartyName, viewerRole = 'cl
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
   const isClient = viewerRole === 'client';
-  const messagingBlocked = isClient && !status.allowed;
+  // Only block when billing is paused (status.reason === 'billing_locked').
+  // Therapist's per-client messaging toggle no longer blocks the UI.
+  const messagingBlocked = isClient && !status.allowed && status.reason === 'billing_locked';
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -147,13 +149,12 @@ export function ChatWindow({ therapistClientId, otherPartyName, viewerRole = 'cl
         {messagingBlocked ? (
           <div className="rounded-lg border border-border bg-muted/40 p-4 text-sm text-muted-foreground">
             <p className="font-medium text-foreground mb-1">
-              {otherPartyName || 'Your therapist'} communicates inside sessions only.
+              Messaging paused
             </p>
             <p>
+              Your therapist's account is on hold. Existing chat history is still visible.
               For urgent support, see{' '}
-              <Link to="/get-help" className="underline text-primary">
-                Get help
-              </Link>{' '}
+              <Link to="/get-help" className="underline text-primary">Get help</Link>{' '}
               or contact <a className="underline" href="tel:116123">Samaritans 116 123</a>.
             </p>
           </div>
