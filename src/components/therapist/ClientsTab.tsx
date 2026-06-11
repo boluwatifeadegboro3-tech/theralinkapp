@@ -249,7 +249,9 @@ export function ClientsTab({
                 onGeneratePrep={() => handlePrepClick(client)}
                 onRemoveClient={onRemoveClient}
                 onNameChange={onNameChange}
+                onAssignExercise={onAssignExercise}
                 onViewDetail={() => handleViewDetail(client)}
+
               />
             ))}
           </div>
