@@ -125,7 +125,19 @@ export const UserCard = memo(function UserCard({
                 {profile.strikes_count} strike{profile.strikes_count > 1 ? 's' : ''}
               </Badge>
             )}
+            {isBanned && (
+              <Badge variant="destructive">
+                <Ban className="h-3 w-3 mr-1" /> Banned
+              </Badge>
+            )}
+            {!isBanned && isSuspended && (
+              <Badge variant="destructive" className="bg-orange-600 hover:bg-orange-600">
+                <ShieldOff className="h-3 w-3 mr-1" />
+                Suspended until {format(new Date(profile.suspended_until!), 'MMM d')}
+              </Badge>
+            )}
           </div>
+
           <p className="text-sm text-muted-foreground mt-1">{profile.email}</p>
           <div className="flex items-center gap-3 mt-1 text-xs text-muted-foreground">
             <span className="flex items-center gap-1">
