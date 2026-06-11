@@ -406,6 +406,12 @@ export const ClientCard = memo(function ClientCard({
                     <Pencil className="h-4 w-4 mr-2" />
                     {t('clients.editName')}
                   </DropdownMenuItem>
+                  {onAssignExercise && !isExternal && (
+                    <DropdownMenuItem onClick={() => onAssignExercise(client.client_user_id)}>
+                      <ClipboardList className="h-4 w-4 mr-2" />
+                      Assign exercise
+                    </DropdownMenuItem>
+                  )}
                   {onRemoveClient && (
                     <DropdownMenuItem
                       className="text-destructive focus:text-destructive"
@@ -416,6 +422,7 @@ export const ClientCard = memo(function ClientCard({
                     </DropdownMenuItem>
                   )}
                 </DropdownMenuContent>
+
               </DropdownMenu>
             </div>
           </div>
