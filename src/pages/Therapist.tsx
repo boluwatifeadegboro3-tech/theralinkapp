@@ -752,7 +752,23 @@ export default function Therapist() {
         />
       )}
 
+      <CreateAssignmentDialog
+        open={assignOpen}
+        onOpenChange={(open) => {
+          setAssignOpen(open);
+          if (!open) setAssignDefaultClientIds([]);
+        }}
+        activeClients={activeClients}
+        tracks={tracks}
+        skills={skills}
+        onCreateAssignment={handleCreateAssignment}
+        isCreating={assigning}
+        hideTrigger
+        defaultClientIds={assignDefaultClientIds}
+      />
+
       <MobileBottomNav />
     </>
   );
 }
+
