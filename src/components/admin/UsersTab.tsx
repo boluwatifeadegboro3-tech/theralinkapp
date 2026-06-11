@@ -40,7 +40,9 @@ export function UsersTab({
   onDeleteAccount,
   onGrantPremium,
   onRevokePremium,
+  onModerationChange,
 }: UsersTabProps) {
+
   const { t } = useTranslation('admin');
 
   return (
