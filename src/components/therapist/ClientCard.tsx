@@ -1,7 +1,7 @@
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
-import { TrendingUp, TrendingDown, Minus, Brain, MessageCircle, Video, ChevronRight, MoreVertical, UserX, Pencil, Check, X, StickyNote, Loader2 } from 'lucide-react';
+import { TrendingUp, TrendingDown, Minus, Brain, MessageCircle, Video, ChevronRight, MoreVertical, UserX, Pencil, Check, X, StickyNote, Loader2, ClipboardList } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -41,11 +41,13 @@ interface ClientCardProps {
   onRemoveClient?: (clientUserId: string) => void;
   onNameChange?: (clientUserId: string, newName: string) => void;
   onViewDetail?: (client: Client) => void;
+  onAssignExercise?: (clientUserId: string) => void;
 }
 
 export const ClientCard = memo(function ClientCard({
-  client, therapistId, onChat, onVideo, onGeneratePrep, onRemoveClient, onNameChange, onViewDetail
+  client, therapistId, onChat, onVideo, onGeneratePrep, onRemoveClient, onNameChange, onViewDetail, onAssignExercise
 }: ClientCardProps) {
+
   const { t } = useTranslation('therapist');
   const { toast } = useToast();
   const [removeDialogOpen, setRemoveDialogOpen] = useState(false);
@@ -404,6 +406,12 @@ export const ClientCard = memo(function ClientCard({
                     <Pencil className="h-4 w-4 mr-2" />
                     {t('clients.editName')}
                   </DropdownMenuItem>
+                  {onAssignExercise && !isExternal && (
+                    <DropdownMenuItem onClick={() => onAssignExercise(client.client_user_id)}>
+                      <ClipboardList className="h-4 w-4 mr-2" />
+                      Assign exercise
+                    </DropdownMenuItem>
+                  )}
                   {onRemoveClient && (
                     <DropdownMenuItem
                       className="text-destructive focus:text-destructive"
@@ -414,6 +422,7 @@ export const ClientCard = memo(function ClientCard({
                     </DropdownMenuItem>
                   )}
                 </DropdownMenuContent>
+
               </DropdownMenu>
             </div>
           </div>

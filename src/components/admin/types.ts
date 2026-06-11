@@ -4,7 +4,11 @@ export interface Profile {
   nickname: string | null;
   strikes_count: number;
   created_at: string;
+  is_banned?: boolean | null;
+  suspended_until?: string | null;
+  moderation_reason?: string | null;
 }
+
 
 export interface UserRole {
   user_id: string;

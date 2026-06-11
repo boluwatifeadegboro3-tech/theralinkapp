@@ -64,6 +64,8 @@ export default function Therapist() {
   const [inviteOpen, setInviteOpen] = useState(false);
   const [inviting, setInviting] = useState(false);
   const [assignOpen, setAssignOpen] = useState(false);
+  const [assignDefaultClientIds, setAssignDefaultClientIds] = useState<string[]>([]);
+
   const [assigning, setAssigning] = useState(false);
 
   // Session prep state
@@ -669,7 +671,12 @@ export default function Therapist() {
               onGeneratePrep={(clientId) => handleSessionPrepClientSelect(clientId)}
               onRemoveClient={handleRemoveClient}
               onNameChange={undefined}
+              onAssignExercise={(clientUserId) => {
+                setAssignDefaultClientIds([clientUserId]);
+                setAssignOpen(true);
+              }}
               onRefresh={fetchData}
+
               allAssignments={assignments}
               prepClientId={prepClientId}
               sessionPrep={sessionPrep}
@@ -745,7 +752,23 @@ export default function Therapist() {
         />
       )}
 
+      <CreateAssignmentDialog
+        open={assignOpen}
+        onOpenChange={(open) => {
+          setAssignOpen(open);
+          if (!open) setAssignDefaultClientIds([]);
+        }}
+        activeClients={activeClients}
+        tracks={tracks}
+        skills={skills}
+        onCreateAssignment={handleCreateAssignment}
+        isCreating={assigning}
+        hideTrigger
+        defaultClientIds={assignDefaultClientIds}
+      />
+
       <MobileBottomNav />
     </>
   );
 }
+

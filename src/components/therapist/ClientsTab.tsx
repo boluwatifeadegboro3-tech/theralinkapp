@@ -24,6 +24,8 @@ interface ClientsTabProps {
   onGeneratePrep: (clientId: string) => void;
   onRemoveClient?: (clientUserId: string) => void;
   onNameChange?: (clientUserId: string, newName: string) => void;
+  onAssignExercise?: (clientUserId: string) => void;
+
   onRefresh?: () => void;
   // New props for inline detail panel
   allAssignments: Assignment[];
@@ -45,7 +47,9 @@ export function ClientsTab({
   onGeneratePrep,
   onRemoveClient,
   onNameChange,
+  onAssignExercise,
   onRefresh,
+
   allAssignments,
   prepClientId,
   sessionPrep,
@@ -245,7 +249,9 @@ export function ClientsTab({
                 onGeneratePrep={() => handlePrepClick(client)}
                 onRemoveClient={onRemoveClient}
                 onNameChange={onNameChange}
+                onAssignExercise={onAssignExercise}
                 onViewDetail={() => handleViewDetail(client)}
+
               />
             ))}
           </div>

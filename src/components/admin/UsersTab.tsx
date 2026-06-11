@@ -21,6 +21,8 @@ interface UsersTabProps {
   onDeleteAccount?: (userId: string) => void;
   onGrantPremium: (userId: string, note: string, expiresAt: string | null) => void;
   onRevokePremium: (userId: string) => void;
+  onModerationChange?: () => void;
+
 }
 
 export function UsersTab({
@@ -38,7 +40,9 @@ export function UsersTab({
   onDeleteAccount,
   onGrantPremium,
   onRevokePremium,
+  onModerationChange,
 }: UsersTabProps) {
+
   const { t } = useTranslation('admin');
 
   return (
@@ -86,7 +90,9 @@ export function UsersTab({
               onDeleteAccount={onDeleteAccount}
               onGrantPremium={onGrantPremium}
               onRevokePremium={onRevokePremium}
+              onModerationChange={onModerationChange}
             />
+
           ))}
           {filteredProfiles.length === 0 && (
             <p className="text-center text-muted-foreground py-8">

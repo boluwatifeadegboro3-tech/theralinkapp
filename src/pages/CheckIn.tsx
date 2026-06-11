@@ -58,6 +58,8 @@ export default function CheckIn() {
   const [promptResponse, setPromptResponse] = useState('');
   const [helpedResponse, setHelpedResponse] = useState('');
   const [intensity, setIntensity] = useState(5);
+  const [sleepQuality, setSleepQuality] = useState<number | null>(null);
+  const [energyLevel, setEnergyLevel] = useState<number | null>(null);
   const [needType, setNeedType] = useState<NeedType | null>(null);
 
   const [submitting, setSubmitting] = useState(false);
@@ -210,7 +212,10 @@ export default function CheckIn() {
         reflection_text: (freeText || promptResponse || helpedResponse).slice(0, 500) || null,
         feeling_tags: needType ? [needType] : [],
         is_shared_with_therapist: true,
+        sleep_quality_int: sleepQuality,
+        energy_level_int: energyLevel,
       };
+
       const { data: inserted, error } = await supabase
         .from('check_ins')
         .insert(payload as any)
@@ -531,11 +536,58 @@ export default function CheckIn() {
                   <span>All-consuming</span>
                 </div>
               </div>
+
+              {/* Optional sleep & energy capture */}
+              <div className="space-y-4 pt-2 border-t border-border/60">
+                <p className="text-xs text-muted-foreground">Optional — helps track patterns over time</p>
+
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between text-sm">
+                    <span className="text-foreground">Sleep quality last night</span>
+                    <span className="text-primary font-medium">
+                      {sleepQuality !== null ? `${sleepQuality}/5` : '—'}
+                    </span>
+                  </div>
+                  <input
+                    type="range"
+                    min={1}
+                    max={5}
+                    value={sleepQuality ?? 3}
+                    onChange={(e) => setSleepQuality(Number(e.target.value))}
+                    className="w-full h-2 rounded-full appearance-none cursor-pointer accent-primary bg-muted"
+                  />
+                  <div className="flex justify-between text-[10px] text-muted-foreground">
+                    <span>Restless</span><span>Restful</span>
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between text-sm">
+                    <span className="text-foreground">Energy today</span>
+                    <span className="text-primary font-medium">
+                      {energyLevel !== null ? `${energyLevel}/5` : '—'}
+                    </span>
+                  </div>
+                  <input
+                    type="range"
+                    min={1}
+                    max={5}
+                    value={energyLevel ?? 3}
+                    onChange={(e) => setEnergyLevel(Number(e.target.value))}
+                    className="w-full h-2 rounded-full appearance-none cursor-pointer accent-primary bg-muted"
+                  />
+                  <div className="flex justify-between text-[10px] text-muted-foreground">
+                    <span>Drained</span><span>Energised</span>
+                  </div>
+                </div>
+              </div>
+
               <Button onClick={() => setStep('need')} className="w-full">
                 Continue <ArrowRight className="h-4 w-4 ml-1" />
               </Button>
             </motion.div>
           )}
+
 
           {step === 'need' && (
             <motion.div

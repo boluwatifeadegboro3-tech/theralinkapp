@@ -394,6 +394,8 @@ export default function Admin() {
                 onDeleteAccount={handleDeleteAccount}
                 onGrantPremium={handleGrantPremium}
                 onRevokePremium={handleRevokePremium}
+                onModerationChange={fetchData}
+
               />
             </TabsContent>
             <TabsContent value="flags" className="space-y-4">
