@@ -343,24 +343,30 @@ export default function Therapist() {
     if (user && (userRole === 'therapist' || userRole === 'admin')) fetchData();
   }, [user, userRole, fetchData]);
 
-  // Realtime: refresh clients list when therapist_clients rows change for this therapist
+  // Realtime: refresh when therapist-scoped tables change so the dashboard
+  // updates without requiring a browser refresh.
   useEffect(() => {
     if (!user || (userRole !== 'therapist' && userRole !== 'admin')) return;
-    const channel = supabase
-      .channel(`therapist-clients-${user.id}`)
-      .on(
-        'postgres_changes',
-        {
-          event: '*',
-          schema: 'public',
-          table: 'therapist_clients',
-          filter: `therapist_user_id=eq.${user.id}`,
-        },
-        () => fetchData()
-      )
-      .subscribe();
+    const tables = [
+      'therapist_clients',
+      'session_requests',
+      'therapist_assignments',
+      'therapist_session_notes',
+      'risk_flags',
+      'therapist_client_messages',
+    ];
+    const channels = tables.map((tbl) =>
+      supabase
+        .channel(`therapist-${tbl}-${user.id}`)
+        .on(
+          'postgres_changes',
+          { event: '*', schema: 'public', table: tbl },
+          () => fetchData(),
+        )
+        .subscribe(),
+    );
     return () => {
-      supabase.removeChannel(channel);
+      channels.forEach((c) => supabase.removeChannel(c));
     };
   }, [user, userRole, fetchData]);
 
