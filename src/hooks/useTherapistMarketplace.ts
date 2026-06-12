@@ -77,23 +77,22 @@ export function useTherapistMarketplace(options: UseTherapistMarketplaceOptions 
           );
         }
 
-        // Batch fetch reviews for all therapists in one query
+        // Aggregate ratings via SECURITY DEFINER RPC (no reviewer identity exposed)
         const therapistIds = filteredData.map(t => t.id);
         let reviewsByTherapist: Record<string, { total: number; count: number }> = {};
 
         if (therapistIds.length > 0) {
-          const { data: reviews } = await supabase
-            .from('therapist_reviews')
-            .select('therapist_user_id, rating')
-            .in('therapist_user_id', therapistIds);
+          const { data: aggregates } = await supabase.rpc('get_therapist_ratings_aggregate', {
+            p_therapist_ids: therapistIds,
+          });
 
-          if (reviews) {
-            for (const r of reviews) {
-              if (!reviewsByTherapist[r.therapist_user_id]) {
-                reviewsByTherapist[r.therapist_user_id] = { total: 0, count: 0 };
-              }
-              reviewsByTherapist[r.therapist_user_id].total += r.rating;
-              reviewsByTherapist[r.therapist_user_id].count += 1;
+          if (aggregates) {
+            for (const a of aggregates as Array<{ therapist_user_id: string; avg_rating: number; review_count: number }>) {
+              const count = Number(a.review_count);
+              reviewsByTherapist[a.therapist_user_id] = {
+                total: Number(a.avg_rating) * count,
+                count,
+              };
             }
           }
         }
