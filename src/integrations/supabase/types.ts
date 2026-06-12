@@ -5114,6 +5114,14 @@ export type Database = {
           pending_sessions: number
         }[]
       }
+      get_therapist_ratings_aggregate: {
+        Args: { p_therapist_ids: string[] }
+        Returns: {
+          avg_rating: number
+          review_count: number
+          therapist_user_id: string
+        }[]
+      }
       get_therapist_reviews_public: {
         Args: { p_therapist_user_id: string }
         Returns: {
