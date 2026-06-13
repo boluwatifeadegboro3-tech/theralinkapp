@@ -5028,6 +5028,15 @@ export type Database = {
           usage_count: number
         }[]
       }
+      get_connected_therapist_display: {
+        Args: { p_therapist_user_id: string }
+        Returns: {
+          avatar_url: string
+          bio: string
+          display_name: string
+          modality: string
+        }[]
+      }
       get_dashboard_data: { Args: { p_user_id: string }; Returns: Json }
       get_demographic_aggregates: {
         Args: { p_end?: string; p_start?: string }
