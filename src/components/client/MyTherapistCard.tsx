@@ -40,18 +40,16 @@ export function MyTherapistCard() {
       .maybeSingle();
 
     if (data) {
-      const { data: profile } = await supabase
-        .from('therapist_profiles_public')
-        .select('nickname, therapist_avatar_url, therapist_bio')
-        .eq('id', data.therapist_user_id)
-        .maybeSingle();
+      const { data: display } = await (supabase.rpc as any)('get_connected_therapist_display', {
+        p_therapist_user_id: data.therapist_user_id,
+      }).maybeSingle();
 
       setTherapist({
         connectionId: data.id,
         therapistUserId: data.therapist_user_id,
-        therapistName: profile?.nickname || t('myTherapist.defaultName'),
-        therapistAvatar: profile?.therapist_avatar_url || null,
-        therapistBio: profile?.therapist_bio || null,
+        therapistName: display?.display_name || t('myTherapist.defaultName'),
+        therapistAvatar: display?.avatar_url || null,
+        therapistBio: display?.bio || display?.modality || null,
         status: data.status as 'pending' | 'active',
       });
     }
@@ -120,7 +118,13 @@ export function MyTherapistCard() {
 
   if (loading || !therapist) return null;
 
-  const initials = therapist.therapistName.slice(0, 2).toUpperCase();
+  const initials = therapist.therapistName
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0])
+    .join('')
+    .toUpperCase() || 'T';
 
   return (
     <Card className="border-primary/20">

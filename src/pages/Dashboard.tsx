@@ -158,6 +158,9 @@ export default function Dashboard() {
             {/* Greeting */}
             <HeroGreeting nickname={profile?.nickname || null} checkIns={checkIns} />
 
+            {/* Connected therapist — surfaced near the top so it's not buried */}
+            <MyTherapistCard />
+
             {/* Mid grid: Mood · Focus · Recents */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               <MoodQuickCard todayCheckedIn={todayCheckedIn} />
@@ -191,8 +194,6 @@ export default function Dashboard() {
                 "{quote.text}"
               </p>
             </div>
-
-            <MyTherapistCard />
           </div>
 
           {/* Sidebar (desktop only) — secondary content, never competing for the primary action */}
