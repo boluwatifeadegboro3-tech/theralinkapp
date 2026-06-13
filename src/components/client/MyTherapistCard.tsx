@@ -118,7 +118,13 @@ export function MyTherapistCard() {
 
   if (loading || !therapist) return null;
 
-  const initials = therapist.therapistName.slice(0, 2).toUpperCase();
+  const initials = therapist.therapistName
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0])
+    .join('')
+    .toUpperCase() || 'T';
 
   return (
     <Card className="border-primary/20">
