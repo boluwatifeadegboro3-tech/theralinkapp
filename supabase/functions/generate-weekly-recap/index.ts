@@ -129,6 +129,7 @@ Deno.serve(async (req) => {
           .from('check_ins')
           .select('user_id,mood,reflection,created_at')
           .eq('user_id', userId)
+          .eq('is_shared_with_therapist', true)
           .gte('created_at', sevenDaysAgo),
         sb
           .from('user_tool_entries')
