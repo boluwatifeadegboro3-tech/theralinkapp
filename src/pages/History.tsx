@@ -439,9 +439,11 @@ export default function History() {
       <EntryDetailDialog
         entry={selected}
         open={!!selected}
+        isCheckin={tab === 'checkins'}
         onOpenChange={(o) => !o && setSelected(null)}
         onDeleted={(id) => setRows((prev) => prev.filter((r) => r.id !== id))}
       />
+
 
       <MobileBottomNav />
     </div>
