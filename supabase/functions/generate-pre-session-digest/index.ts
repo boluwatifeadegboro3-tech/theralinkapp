@@ -68,6 +68,7 @@ Deno.serve(async (req) => {
         supabase.from('check_ins')
           .select('created_at, mood_int, stress_int, sleep_quality_int, energy_level_int, feeling_tags, reflection_text, free_text')
           .eq('user_id', tc.client_user_id)
+          .eq('is_shared_with_therapist', true)
           .gte('created_at', since)
           .order('created_at', { ascending: false })
           .limit(40),
