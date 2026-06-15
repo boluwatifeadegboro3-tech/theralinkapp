@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { format } from 'date-fns';
-import { Lock, Unlock, Trash2 } from 'lucide-react';
+import { Lock, Unlock, Trash2, X } from 'lucide-react';
 import {
   Dialog,
   DialogContent,
@@ -37,6 +37,7 @@ export interface JournalEntryRow {
 interface Props {
   entry: JournalEntryRow | null;
   open: boolean;
+  isCheckin?: boolean;
   onOpenChange: (open: boolean) => void;
   onToggleShare?: (entry: JournalEntryRow) => void;
   onDeleted?: (id: string) => void;
@@ -47,7 +48,20 @@ const MOOD_EMOJIS: Record<number, string> = {
   6: '😊', 7: '😄', 8: '😁', 9: '🤩', 10: '🥳',
 };
 
-export function EntryDetailDialog({ entry, open, onOpenChange, onToggleShare, onDeleted }: Props) {
+function moodLabelForCheckin(m?: number | null): string {
+  if (m == null) return 'Logged';
+  if (m >= 9) return 'Joyful';
+  if (m >= 8) return 'Calm';
+  if (m >= 7) return 'Hopeful';
+  if (m >= 6) return 'Steady';
+  if (m === 5) return 'Neutral';
+  if (m === 4) return 'Frustrated';
+  if (m === 3) return 'Overwhelmed';
+  if (m === 2) return 'Low';
+  return 'Heavy';
+}
+
+export function EntryDetailDialog({ entry, open, isCheckin = false, onOpenChange, onToggleShare, onDeleted }: Props) {
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const { toast } = useToast();
@@ -60,7 +74,7 @@ export function EntryDetailDialog({ entry, open, onOpenChange, onToggleShare, on
     try {
       const { error } = await supabase.from('check_ins').delete().eq('id', entry.id);
       if (error) throw error;
-      toast({ title: 'Entry deleted', description: 'This check-in has been removed.' });
+      toast({ title: 'Entry deleted', description: 'This entry has been removed.' });
       onDeleted?.(entry.id);
       setConfirmOpen(false);
       onOpenChange(false);
@@ -70,6 +84,133 @@ export function EntryDetailDialog({ entry, open, onOpenChange, onToggleShare, on
       setDeleting(false);
     }
   };
+
+  if (isCheckin) {
+    const label = moodLabelForCheckin(entry.mood_int);
+    return (
+      <>
+        <Dialog open={open} onOpenChange={onOpenChange}>
+          <DialogContent className="max-w-lg p-0 overflow-hidden" style={{ background: '#f8f5ee', border: '1px solid #e8e3d8' }}>
+            <div className="p-6 pb-5">
+              <DialogHeader className="space-y-1">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <span className="text-3xl leading-none">{MOOD_EMOJIS[entry.mood_int] ?? '🙂'}</span>
+                    <div className="min-w-0">
+                      <DialogTitle
+                        className="text-xl font-semibold tracking-tight"
+                        style={{ fontFamily: "'Cormorant Garamond', serif", color: '#1e1e18' }}
+                      >
+                        {label}
+                      </DialogTitle>
+                      <DialogDescription className="text-xs mt-0.5" style={{ color: '#7a7264' }}>
+                        {format(date, 'EEEE, d MMMM yyyy · h:mm a')}
+                      </DialogDescription>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => onOpenChange(false)}
+                    aria-label="Close"
+                    className="rounded-full w-7 h-7 inline-flex items-center justify-center hover:bg-black/5"
+                    style={{ color: '#7a7264' }}
+                  >
+                    <X size={16} />
+                  </button>
+                </div>
+              </DialogHeader>
+
+              <div
+                className="grid grid-cols-2 gap-2 mt-5"
+                style={{ gridTemplateColumns: typeof entry.stress_int === 'number' ? '1fr 1fr' : '1fr' }}
+              >
+                <StatTile value={`${entry.mood_int}`} suffix="/10" label="Mood" />
+                {typeof entry.stress_int === 'number' && (
+                  <StatTile value={`${entry.stress_int}`} suffix="/10" label="Stress" />
+                )}
+              </div>
+
+              {entry.feeling_tags && entry.feeling_tags.length > 0 && (
+                <div className="mt-5">
+                  <p
+                    className="text-[10px] font-semibold mb-2"
+                    style={{ color: '#9e9889', letterSpacing: '0.08em' }}
+                  >
+                    WHAT'S GOING ON
+                  </p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {entry.feeling_tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="text-xs font-medium px-2.5 py-1 rounded-full"
+                        style={{ background: '#ece6d6', color: '#3a3830' }}
+                      >
+                        {formatFeelingTag(tag)}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              <div className="mt-5">
+                <p
+                  className="text-[10px] font-semibold mb-2"
+                  style={{ color: '#9e9889', letterSpacing: '0.08em' }}
+                >
+                  YOUR NOTE
+                </p>
+                <div
+                  className="rounded-xl p-3.5 text-sm leading-relaxed"
+                  style={{
+                    background: '#fff',
+                    border: '1px solid #ece6d6',
+                    color: '#3a3830',
+                    whiteSpace: 'pre-wrap',
+                    minHeight: 60,
+                  }}
+                >
+                  {entry.reflection_text || <span className="italic" style={{ color: '#9e9889' }}>No note on this entry.</span>}
+                </div>
+              </div>
+
+              <div className="mt-5 pt-4 border-t" style={{ borderColor: '#ece6d6' }}>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="h-8 px-2 gap-1.5 text-destructive hover:text-destructive hover:bg-destructive/10"
+                  onClick={() => setConfirmOpen(true)}
+                >
+                  <Trash2 className="h-3.5 w-3.5" />
+                  <span className="text-xs">Delete entry</span>
+                </Button>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+
+        <AlertDialog open={confirmOpen} onOpenChange={setConfirmOpen}>
+          <AlertDialogContent>
+            <AlertDialogHeader>
+              <AlertDialogTitle>Delete this entry?</AlertDialogTitle>
+              <AlertDialogDescription>
+                This will permanently remove the check-in and any reflection text. This action cannot be undone.
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel disabled={deleting}>Cancel</AlertDialogCancel>
+              <AlertDialogAction
+                onClick={(e) => { e.preventDefault(); handleDelete(); }}
+                disabled={deleting}
+                className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              >
+                {deleting ? 'Deleting…' : 'Delete'}
+              </AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
+      </>
+    );
+  }
 
   return (
     <>
@@ -170,5 +311,22 @@ export function EntryDetailDialog({ entry, open, onOpenChange, onToggleShare, on
         </AlertDialogContent>
       </AlertDialog>
     </>
+  );
+}
+
+function StatTile({ value, suffix, label }: { value: string; suffix?: string; label: string }) {
+  return (
+    <div
+      className="rounded-xl px-3 py-3 text-center"
+      style={{ background: '#fff', border: '1px solid #ece6d6' }}
+    >
+      <div className="leading-none" style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 28, fontWeight: 600, color: '#1e1e18', letterSpacing: '-0.01em' }}>
+        {value}
+        {suffix && <span className="text-sm font-normal align-baseline" style={{ color: '#9e9889' }}>{suffix}</span>}
+      </div>
+      <div className="text-[10px] font-semibold mt-1.5" style={{ color: '#9e9889', letterSpacing: '0.08em' }}>
+        {label.toUpperCase()}
+      </div>
+    </div>
   );
 }
