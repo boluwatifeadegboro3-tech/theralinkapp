@@ -21,7 +21,9 @@ const TITLES = ['Dr', 'Mr', 'Ms', 'Mx', 'Other'];
 const MODALITIES = ['CBT', 'Psychotherapy', 'Counselling', 'Coaching', 'Other'];
 const CHALLENGES = ['Admin & notes', 'Tracking client progress', 'Client engagement', 'Session prep', 'Other'];
 const REFERRAL_SOURCES = ['Search', 'Social media', 'Colleague', 'Conference', 'Other'];
-const LANGUAGE_OPTIONS = ['English', 'Spanish', 'French', 'German', 'Italian', 'Portuguese', 'Polish', 'Arabic', 'Urdu', 'Hindi', 'Mandarin', 'Cantonese'];
+// Languages, accreditation, schedules, fees etc. are completed later from
+// Settings → Discoverability so onboarding stays short and every therapist
+// who finishes appears in Find a Therapist immediately.
 const SESSION_FORMATS: { v: 'in_person' | 'online' | 'both'; l: string }[] = [
   { v: 'in_person', l: 'In person' },
   { v: 'online', l: 'Online' },
@@ -53,7 +55,6 @@ export default function TherapistIntake() {
 
   // Discovery profile is now required during onboarding — every therapist
   // who finishes must have a public, searchable listing.
-  const [setupListing] = useState<true>(true);
   const [listing, setListing] = useState({
     public_display_name: '',
     public_photo_url: '',
@@ -95,14 +96,6 @@ export default function TherapistIntake() {
     setChallenges((prev) => prev.includes(c) ? prev.filter((x) => x !== c) : [...prev, c]);
   };
 
-  const toggleListingLang = (lang: string) => {
-    setListing((l) => ({
-      ...l,
-      public_languages: l.public_languages.includes(lang)
-        ? l.public_languages.filter((x) => x !== lang)
-        : [...l.public_languages, lang],
-    }));
-  };
 
   const handleListingPhoto = async (file: File) => {
     if (!user) return;
