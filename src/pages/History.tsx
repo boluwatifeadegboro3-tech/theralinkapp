@@ -147,6 +147,20 @@ export default function History() {
     return checkinsAll.filter((r) => new Date(r.created_at) >= cutoff).length;
   }, [checkinsAll]);
 
+  const checkinsVisible = useMemo(() => {
+    const cutoff = periodCutoff(period);
+    return checkinsAll.filter((r) => !cutoff || new Date(r.created_at) >= cutoff);
+  }, [checkinsAll, period]);
+
+  const checkinStats = useMemo(() => {
+    const list = checkinsVisible;
+    const moods = list.map((r) => r.mood_int).filter((m): m is number => typeof m === 'number');
+    const avg = moods.length ? (moods.reduce((a, b) => a + b, 0) / moods.length) : 0;
+    const streak = computeStreak(checkinsAll.map((r) => new Date(r.created_at)));
+    return { count: list.length, avg, streak };
+  }, [checkinsVisible, checkinsAll]);
+
+
   if (authLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center" style={{ background: CREAM }}>
