@@ -11,6 +11,7 @@ export default function IncidentResponse() {
   usePageMeta({
     title: 'Incident Response Policy',
     description: 'How Theralink detects, responds to, and notifies users about security or data incidents, in line with UK GDPR 72-hour notification duty.',
+    noIndex: true,
   });
 
   useEffect(() => {

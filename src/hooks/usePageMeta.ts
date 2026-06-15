@@ -3,6 +3,7 @@ import { useEffect } from 'react';
 interface PageMeta {
   title: string;
   description: string;
+  noIndex?: boolean;
 }
 
 function setMeta(selector: string, attr: 'content' | 'href', value: string) {
@@ -25,7 +26,17 @@ function ensureLink(rel: string): HTMLLinkElement {
   return el;
 }
 
-export function usePageMeta({ title, description }: PageMeta) {
+function ensureMeta(name: string): HTMLMetaElement {
+  let el = document.querySelector(`meta[name="${name}"]`) as HTMLMetaElement | null;
+  if (!el) {
+    el = document.createElement('meta');
+    el.setAttribute('name', name);
+    document.head.appendChild(el);
+  }
+  return el;
+}
+
+export function usePageMeta({ title, description, noIndex }: PageMeta) {
   useEffect(() => {
     const fullTitle = `${title} | Theralink`;
     const previousTitle = document.title;
@@ -44,6 +55,24 @@ export function usePageMeta({ title, description }: PageMeta) {
     canonical.setAttribute('href', url);
     const prevOgUrl = setMeta('meta[property="og:url"]', 'content', url);
 
+    // Per-route robots noindex (used to keep certain pages out of search results
+    // and to prevent them from being surfaced as Google sitelinks).
+    let robotsEl: HTMLMetaElement | null = null;
+    let prevRobots: string | null = null;
+    let robotsCreated = false;
+    if (noIndex) {
+      const existing = document.querySelector('meta[name="robots"]') as HTMLMetaElement | null;
+      if (existing) {
+        prevRobots = existing.getAttribute('content');
+        existing.setAttribute('content', 'noindex,nofollow');
+        robotsEl = existing;
+      } else {
+        robotsEl = ensureMeta('robots');
+        robotsEl.setAttribute('content', 'noindex,nofollow');
+        robotsCreated = true;
+      }
+    }
+
     return () => {
       document.title = previousTitle;
       if (prevDesc !== null) setMeta('meta[name="description"]', 'content', prevDesc);
@@ -53,6 +82,10 @@ export function usePageMeta({ title, description }: PageMeta) {
       if (prevTwDesc !== null) setMeta('meta[name="twitter:description"]', 'content', prevTwDesc);
       if (prevOgUrl !== null) setMeta('meta[property="og:url"]', 'content', prevOgUrl);
       if (prevCanonical) canonical.setAttribute('href', prevCanonical);
+      if (robotsEl) {
+        if (robotsCreated) robotsEl.remove();
+        else if (prevRobots !== null) robotsEl.setAttribute('content', prevRobots);
+      }
     };
-  }, [title, description]);
+  }, [title, description, noIndex]);
 }
