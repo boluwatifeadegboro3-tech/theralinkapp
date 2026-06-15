@@ -394,7 +394,7 @@ export default function JournalNewEntry() {
                   className="flex flex-col gap-3 pt-2"
                 >
                   <Button className="w-full" asChild>
-                    <Link to="/journal">View my journal</Link>
+                    <Link to="/history">View my journal</Link>
                   </Button>
                   <Button variant="outline" className="w-full" onClick={() => goBackSmart()}>
                     Back
