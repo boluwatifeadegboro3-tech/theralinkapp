@@ -21,7 +21,9 @@ const TITLES = ['Dr', 'Mr', 'Ms', 'Mx', 'Other'];
 const MODALITIES = ['CBT', 'Psychotherapy', 'Counselling', 'Coaching', 'Other'];
 const CHALLENGES = ['Admin & notes', 'Tracking client progress', 'Client engagement', 'Session prep', 'Other'];
 const REFERRAL_SOURCES = ['Search', 'Social media', 'Colleague', 'Conference', 'Other'];
-const LANGUAGE_OPTIONS = ['English', 'Spanish', 'French', 'German', 'Italian', 'Portuguese', 'Polish', 'Arabic', 'Urdu', 'Hindi', 'Mandarin', 'Cantonese'];
+// Languages, accreditation, schedules, fees etc. are completed later from
+// Settings → Discoverability so onboarding stays short and every therapist
+// who finishes appears in Find a Therapist immediately.
 const SESSION_FORMATS: { v: 'in_person' | 'online' | 'both'; l: string }[] = [
   { v: 'in_person', l: 'In person' },
   { v: 'online', l: 'Online' },
@@ -29,7 +31,7 @@ const SESSION_FORMATS: { v: 'in_person' | 'online' | 'both'; l: string }[] = [
 ];
 
 const ROLE_KEY = 'theralink_role_intent';
-const TOTAL = 6;
+const TOTAL = 9;
 
 export default function TherapistIntake() {
   usePageMeta({ title: 'Therapist setup · Theralink', description: 'Quick setup for your Theralink therapist console.' });
@@ -51,8 +53,8 @@ export default function TherapistIntake() {
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
 
-  // Step 6: discoverability (public Find-a-Therapist listing)
-  const [setupListing, setSetupListing] = useState<null | boolean>(null); // null = not chosen, true = expand form, false = skip
+  // Discovery profile is now required during onboarding — every therapist
+  // who finishes must have a public, searchable listing.
   const [listing, setListing] = useState({
     public_display_name: '',
     public_photo_url: '',
@@ -79,29 +81,21 @@ export default function TherapistIntake() {
     else if (profile?.onboarding_completed) navigate('/therapist', { replace: true });
   }, [user, profile, authLoading, navigate]);
 
-  // Prefill listing display name + modality from intake answers when the user
-  // opens the discoverability step.
+  // Prefill listing display name + modality from earlier intake answers when
+  // the therapist reaches the Discovery profile step (now step 7).
   useEffect(() => {
-    if (step !== 6 || setupListing !== true) return;
+    if (step !== 7) return;
     setListing((l) => ({
       ...l,
       public_display_name: l.public_display_name || [title, name].filter(Boolean).join(' ').trim() || name.trim(),
       public_modality: l.public_modality || (modality === 'Other' ? modalityOther.trim() : modality),
     }));
-  }, [step, setupListing, title, name, modality, modalityOther]);
+  }, [step, title, name, modality, modalityOther]);
 
   const toggleChallenge = (c: string) => {
     setChallenges((prev) => prev.includes(c) ? prev.filter((x) => x !== c) : [...prev, c]);
   };
 
-  const toggleListingLang = (lang: string) => {
-    setListing((l) => ({
-      ...l,
-      public_languages: l.public_languages.includes(lang)
-        ? l.public_languages.filter((x) => x !== lang)
-        : [...l.public_languages, lang],
-    }));
-  };
 
   const handleListingPhoto = async (file: File) => {
     if (!user) return;
@@ -118,18 +112,15 @@ export default function TherapistIntake() {
     }
   };
 
+  // Minimum required fields for a discoverable listing during onboarding.
+  // Accreditation, languages, and other extras can be added later from Settings.
   const listingValid =
-    setupListing === true &&
     listing.public_display_name.trim().length > 0 &&
     !!listing.public_photo_url &&
     listing.public_modality.trim().length > 0 &&
     listing.public_region.trim().length > 0 &&
-    listing.public_bio.trim().length > 0 &&
-    listing.public_bio.length <= 280 &&
-    listing.accreditation_body.trim().length > 0 &&
-    listing.accreditation_number.trim().length > 0 &&
-    listing.public_focus_areas.length > 0 &&
-    listing.public_languages.length > 0;
+    listing.public_bio.trim().length >= 10 &&
+    listing.public_bio.length <= 280;
 
   const canNext =
     (step === 1 && !!title && name.trim().length > 0) ||
@@ -137,8 +128,10 @@ export default function TherapistIntake() {
     (step === 3 && clientCount !== '' && Number(clientCount) >= 0 && Number(clientCount) <= 200) ||
     (step === 4 && challenges.length > 0 && (!challenges.includes('Other') || challengeOther.trim().length > 0)) ||
     (step === 5 && !!referral) ||
-    (step === 6 && (setupListing === false || listingValid)) ||
-    (step === 7); // invite step — skip is always allowed
+    (step === 6 && listing.public_focus_areas.length > 0) ||
+    (step === 7 && listingValid) ||
+    (step === 8) || // review step — always allowed to proceed to invite
+    (step === 9);   // invite step — skip is always allowed
 
   const sendInviteBestEffort = async (therapistUserId: string) => {
     const email = inviteEmail.trim().toLowerCase();
@@ -187,7 +180,9 @@ export default function TherapistIntake() {
         dismissed_first_client_prompt: opts.sendInvite,
       };
 
-      if (setupListing === true && listingValid) {
+      // Discovery profile is mandatory in onboarding — every therapist who
+      // finishes appears immediately in Find a Therapist.
+      if (listingValid) {
         Object.assign(baseUpdate, {
           discoverable: true,
           discoverable_status: 'approved',
@@ -415,169 +410,217 @@ export default function TherapistIntake() {
 
             {step === 6 && (
               <motion.div key="s6" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} className="space-y-5">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
-                    <Globe className="h-5 w-5 text-primary" />
-                  </div>
-                  <h2 className="font-display font-light text-2xl text-foreground leading-tight">
-                    Be findable by <em className="text-gold not-italic italic">new clients</em>
-                  </h2>
-                </div>
+                <h2 className="font-display font-light text-2xl text-foreground leading-tight">
+                  Your <em className="text-gold not-italic italic">specialties</em> & areas of expertise
+                </h2>
                 <p className="text-sm text-muted-foreground">
-                  Theralink can list you on our public Find a Therapist page. You control what's shown — and you can change or remove it any time from Settings.
+                  Pick everything you genuinely work with. Clients use these to find you in the Find a Therapist directory.
                 </p>
-
-                {setupListing === null && (
-                  <div className="space-y-2">
-                    <button
-                      type="button"
-                      onClick={() => setSetupListing(true)}
-                      className="w-full h-12 rounded-2xl border-[1.5px] border-primary bg-primary/5 text-sm font-medium px-4 text-left hover:bg-primary/10 transition-colors"
-                    >
-                      Set up my public listing now
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setSetupListing(false)}
-                      className="w-full h-12 rounded-2xl border-[1.5px] border-card-border bg-card text-sm font-medium px-4 text-left hover:border-primary/40 transition-colors"
-                    >
-                      Skip for now — I'll do it later
-                    </button>
-                  </div>
-                )}
-
-                {setupListing === false && (
-                  <div className="rounded-2xl border border-card-border bg-card/60 p-4 space-y-2">
-                    <p className="text-sm text-foreground">No public listing for now.</p>
-                    <p className="text-xs text-muted-foreground">You won't appear in the Find a Therapist directory. Enable it any time from Settings → Discoverability.</p>
-                    <button type="button" onClick={() => setSetupListing(null)} className="text-xs text-primary hover:underline">Change my mind</button>
-                  </div>
-                )}
-
-                {setupListing === true && (
-                  <div className="space-y-4 pt-2 border-t border-card-border">
-                    <div className="flex items-center justify-between">
-                      <p className="text-xs text-muted-foreground">All fields required to go live.</p>
-                      <button type="button" onClick={() => setSetupListing(null)} className="text-xs text-muted-foreground hover:text-foreground">Reset</button>
-                    </div>
-
-                    <div className="space-y-1.5">
-                      <Label htmlFor="l-name">Public display name</Label>
-                      <Input id="l-name" value={listing.public_display_name} onChange={(e) => setListing((l) => ({ ...l, public_display_name: e.target.value }))} maxLength={120} />
-                    </div>
-
-                    <div className="space-y-1.5">
-                      <Label>Photo</Label>
-                      {listing.public_photo_url && <img src={listing.public_photo_url} alt="" className="w-20 h-20 rounded-full object-cover" />}
-                      <Input type="file" accept="image/*" disabled={photoUploading} onChange={(e) => { const f = e.target.files?.[0]; if (f) handleListingPhoto(f); }} />
-                    </div>
-
-                    <div className="space-y-1.5">
-                      <Label htmlFor="l-mod">Modality</Label>
-                      <Input id="l-mod" value={listing.public_modality} onChange={(e) => setListing((l) => ({ ...l, public_modality: e.target.value }))} placeholder="e.g. Integrative" />
-                    </div>
-
-                    <div className="space-y-1.5">
-                      <Label htmlFor="l-region">Region or city</Label>
-                      <Input id="l-region" value={listing.public_region} onChange={(e) => setListing((l) => ({ ...l, public_region: e.target.value }))} placeholder="e.g. London" />
-                    </div>
-
-                    <div className="space-y-1.5">
-                      <Label htmlFor="l-bio">Public bio (280 char max)</Label>
-                      <Textarea id="l-bio" value={listing.public_bio} onChange={(e) => setListing((l) => ({ ...l, public_bio: e.target.value.slice(0, 280) }))} maxLength={280} rows={3} />
-                      <p className="text-[11px] text-muted-foreground text-right">{listing.public_bio.length}/280</p>
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-3">
-                      <div className="space-y-1.5">
-                        <Label htmlFor="l-acc-body">Accreditation body</Label>
-                        <Input id="l-acc-body" value={listing.accreditation_body} onChange={(e) => setListing((l) => ({ ...l, accreditation_body: e.target.value }))} placeholder="e.g. BACP" />
-                      </div>
-                      <div className="space-y-1.5">
-                        <Label htmlFor="l-acc-num">Reg. number</Label>
-                        <Input id="l-acc-num" value={listing.accreditation_number} onChange={(e) => setListing((l) => ({ ...l, accreditation_number: e.target.value }))} />
-                      </div>
-                    </div>
-
-                    <div className="flex items-center justify-between gap-3 p-3 rounded-lg border border-card-border">
-                      <Label className="text-sm">Show my accreditation publicly</Label>
-                      <Switch checked={listing.discoverable_show_accreditation} onCheckedChange={(v) => setListing((l) => ({ ...l, discoverable_show_accreditation: v }))} />
-                    </div>
-
-                    <div className="space-y-1.5">
-                      <Label>What I help with</Label>
-                      <div className="flex flex-wrap gap-1.5">
-                        {FOCUS_AREA_OPTIONS.map((fa) => {
-                          const on = listing.public_focus_areas.includes(fa);
-                          return (
-                            <button
-                              key={fa}
-                              type="button"
-                              onClick={() => setListing((l) => ({
-                                ...l,
-                                public_focus_areas: on ? l.public_focus_areas.filter((x) => x !== fa) : [...l.public_focus_areas, fa],
-                              }))}
-                              className={cn(
-                                'text-xs px-2.5 py-1 rounded-full border',
-                                on ? 'bg-primary text-primary-foreground border-primary' : 'bg-background hover:bg-accent'
-                              )}
-                            >{fa}</button>
-                          );
-                        })}
-                      </div>
-                    </div>
-
-                    <div className="space-y-1.5">
-                      <Label>Session format</Label>
-                      <div className="flex gap-1.5">
-                        {SESSION_FORMATS.map(({ v, l }) => {
-                          const on = listing.public_session_format === v;
-                          return (
-                            <button
-                              key={v}
-                              type="button"
-                              onClick={() => setListing((cur) => ({ ...cur, public_session_format: v }))}
-                              className={cn(
-                                'text-xs px-3 py-1 rounded-full border',
-                                on ? 'bg-primary text-primary-foreground border-primary' : 'bg-background hover:bg-accent'
-                              )}
-                            >{l}</button>
-                          );
-                        })}
-                      </div>
-                    </div>
-
-                    <div className="space-y-1.5">
-                      <Label>Languages spoken</Label>
-                      <div className="flex flex-wrap gap-1.5">
-                        {LANGUAGE_OPTIONS.map((lang) => {
-                          const on = listing.public_languages.includes(lang);
-                          return (
-                            <button
-                              key={lang}
-                              type="button"
-                              onClick={() => toggleListingLang(lang)}
-                              className={cn(
-                                'text-xs px-2.5 py-1 rounded-full border',
-                                on ? 'bg-primary text-primary-foreground border-primary' : 'bg-background hover:bg-accent'
-                              )}
-                            >{lang}</button>
-                          );
-                        })}
-                      </div>
-                    </div>
-
-                    <div className="flex items-center justify-between gap-3 p-3 rounded-lg border border-card-border">
-                      <Label className="text-sm">Currently accepting new clients</Label>
-                      <Switch checked={listing.public_accepting_clients} onCheckedChange={(v) => setListing((l) => ({ ...l, public_accepting_clients: v }))} />
-                    </div>
-                  </div>
-                )}
+                <div className="flex flex-wrap gap-1.5">
+                  {FOCUS_AREA_OPTIONS.map((fa) => {
+                    const on = listing.public_focus_areas.includes(fa);
+                    return (
+                      <button
+                        key={fa}
+                        type="button"
+                        onClick={() => setListing((l) => ({
+                          ...l,
+                          public_focus_areas: on
+                            ? l.public_focus_areas.filter((x) => x !== fa)
+                            : [...l.public_focus_areas, fa],
+                        }))}
+                        className={cn(
+                          'text-xs px-3 py-1.5 rounded-full border-[1.5px] transition-colors',
+                          on
+                            ? 'bg-primary text-primary-foreground border-primary'
+                            : 'bg-card text-foreground border-card-border hover:border-primary/40'
+                        )}
+                      >
+                        {fa}
+                      </button>
+                    );
+                  })}
+                </div>
+                <p className="text-[11px] text-muted-foreground">
+                  {listing.public_focus_areas.length} selected · at least 1 required
+                </p>
               </motion.div>
             )}
 
             {step === 7 && (
               <motion.div key="s7" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} className="space-y-5">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
+                    <Globe className="h-5 w-5 text-primary" />
+                  </div>
+                  <h2 className="font-display font-light text-2xl text-foreground leading-tight">
+                    Your <em className="text-gold not-italic italic">Discovery</em> profile
+                  </h2>
+                </div>
+                <p className="text-sm text-muted-foreground">
+                  This is how new clients see you on the public Find a Therapist page. You'll appear immediately after onboarding — extra details (qualifications, fees, languages, availability) can be added later from Settings.
+                </p>
+
+                <div className="space-y-4 pt-2 border-t border-card-border">
+                  <div className="space-y-1.5">
+                    <Label>Profile photo *</Label>
+                    {listing.public_photo_url && (
+                      <img src={listing.public_photo_url} alt="" className="w-20 h-20 rounded-full object-cover" />
+                    )}
+                    <Input
+                      type="file"
+                      accept="image/*"
+                      disabled={photoUploading}
+                      onChange={(e) => { const f = e.target.files?.[0]; if (f) handleListingPhoto(f); }}
+                    />
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <Label htmlFor="l-name">Public display name *</Label>
+                    <Input
+                      id="l-name"
+                      value={listing.public_display_name}
+                      onChange={(e) => setListing((l) => ({ ...l, public_display_name: e.target.value }))}
+                      maxLength={120}
+                    />
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <Label htmlFor="l-mod">Professional title / modality *</Label>
+                    <Input
+                      id="l-mod"
+                      value={listing.public_modality}
+                      onChange={(e) => setListing((l) => ({ ...l, public_modality: e.target.value }))}
+                      placeholder="e.g. Integrative Psychotherapist"
+                    />
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <Label htmlFor="l-bio">Short bio *</Label>
+                    <Textarea
+                      id="l-bio"
+                      value={listing.public_bio}
+                      onChange={(e) => setListing((l) => ({ ...l, public_bio: e.target.value.slice(0, 280) }))}
+                      maxLength={280}
+                      rows={3}
+                      placeholder="A warm 1–2 sentence intro so clients know what it's like to work with you."
+                    />
+                    <p className="text-[11px] text-muted-foreground text-right">{listing.public_bio.length}/280</p>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <Label htmlFor="l-region">Location *</Label>
+                    <Input
+                      id="l-region"
+                      value={listing.public_region}
+                      onChange={(e) => setListing((l) => ({ ...l, public_region: e.target.value }))}
+                      placeholder="e.g. London, UK"
+                    />
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <Label>Session format *</Label>
+                    <div className="flex gap-1.5">
+                      {SESSION_FORMATS.map(({ v, l }) => {
+                        const on = listing.public_session_format === v;
+                        return (
+                          <button
+                            key={v}
+                            type="button"
+                            onClick={() => setListing((cur) => ({ ...cur, public_session_format: v }))}
+                            className={cn(
+                              'text-xs px-3 py-1.5 rounded-full border-[1.5px]',
+                              on ? 'bg-primary text-primary-foreground border-primary' : 'bg-card border-card-border hover:border-primary/40'
+                            )}
+                          >{l}</button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-3 p-3 rounded-lg border border-card-border">
+                    <Label className="text-sm">Currently accepting new clients</Label>
+                    <Switch
+                      checked={listing.public_accepting_clients}
+                      onCheckedChange={(v) => setListing((l) => ({ ...l, public_accepting_clients: v }))}
+                    />
+                  </div>
+                </div>
+              </motion.div>
+            )}
+
+            {step === 8 && (
+              <motion.div key="s8" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} className="space-y-5">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
+                    <Check className="h-5 w-5 text-primary" />
+                  </div>
+                  <h2 className="font-display font-light text-2xl text-foreground leading-tight">
+                    Review your <em className="text-gold not-italic italic">profile</em>
+                  </h2>
+                </div>
+                <p className="text-sm text-muted-foreground">
+                  This is what clients will see in Find a Therapist. Tap any section to edit.
+                </p>
+
+                <div className="rounded-2xl border border-card-border bg-card p-5 space-y-4">
+                  <div className="flex items-center gap-4">
+                    {listing.public_photo_url ? (
+                      <img src={listing.public_photo_url} alt="" className="w-16 h-16 rounded-full object-cover" />
+                    ) : (
+                      <div className="w-16 h-16 rounded-full bg-muted" />
+                    )}
+                    <div className="min-w-0">
+                      <p className="font-medium text-foreground truncate">{listing.public_display_name}</p>
+                      <p className="text-xs text-muted-foreground truncate">{listing.public_modality}</p>
+                      <p className="text-xs text-muted-foreground truncate">{listing.public_region}</p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setStep(7)}
+                      className="ml-auto text-xs text-primary hover:underline"
+                    >Edit</button>
+                  </div>
+
+                  <div>
+                    <div className="flex items-center justify-between">
+                      <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">About</p>
+                      <button type="button" onClick={() => setStep(7)} className="text-xs text-primary hover:underline">Edit</button>
+                    </div>
+                    <p className="text-sm text-foreground mt-1">{listing.public_bio}</p>
+                  </div>
+
+                  <div>
+                    <div className="flex items-center justify-between">
+                      <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">Specialties</p>
+                      <button type="button" onClick={() => setStep(6)} className="text-xs text-primary hover:underline">Edit</button>
+                    </div>
+                    <div className="flex flex-wrap gap-1.5 mt-2">
+                      {listing.public_focus_areas.map((fa) => (
+                        <span key={fa} className="text-[11px] px-2 py-0.5 rounded-full bg-primary/10 text-primary">{fa}</span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">Sessions</p>
+                      <p className="text-sm text-foreground mt-1">
+                        {SESSION_FORMATS.find((f) => f.v === listing.public_session_format)?.l} · {listing.public_accepting_clients ? 'Accepting clients' : 'Not accepting'}
+                      </p>
+                    </div>
+                    <button type="button" onClick={() => setStep(7)} className="text-xs text-primary hover:underline">Edit</button>
+                  </div>
+                </div>
+
+                <p className="text-[11px] text-muted-foreground text-center">
+                  You can refine qualifications, fees, languages and availability any time from Settings → Discoverability.
+                </p>
+              </motion.div>
+            )}
+
+            {step === 9 && (
+              <motion.div key="s9" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} className="space-y-5">
 
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">

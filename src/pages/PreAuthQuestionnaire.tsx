@@ -15,7 +15,7 @@ interface QuestionnaireResponses {
 const QUESTIONNAIRE_KEY = 'theralink_presignup_responses';
 
 export default function PreAuthQuestionnaire() {
-  usePageMeta(PAGE_META.questionnaire);
+  usePageMeta({ ...PAGE_META.questionnaire, noIndex: true });
   const navigate = useNavigate();
   const { t } = useTranslation('common');
 
