@@ -174,8 +174,13 @@ export function SubscriptionProvider({ children }: { children: ReactNode }) {
         bonusDaysRemaining,
       });
     } catch (err) {
-      console.error('Error checking subscription:', err);
-      setError(err instanceof Error ? err.message : 'Failed to check subscription');
+      // Edge runtime can return transient 503s (SUPABASE_EDGE_RUNTIME_SERVICE_DEGRADED).
+      // Silently fall back to free tier — clients are free anyway, so this is non-blocking.
+      const msg = err instanceof Error ? err.message : String(err);
+      if (!/non-2xx|503|degraded/i.test(msg)) {
+        console.warn('Subscription check failed, defaulting to free tier:', msg);
+      }
+      setError(null);
       setStatus({
         subscribed: false,
         tier: 'free',
