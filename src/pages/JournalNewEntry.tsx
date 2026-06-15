@@ -148,13 +148,23 @@ export default function JournalNewEntry() {
         return;
       }
 
+      const trimmed = combined.slice(0, MAX_LEN);
+      const firstLine = trimmed
+        .replace(/^Your thoughts:\s*/i, '')
+        .split('\n')
+        .find((l) => l.trim()) || '';
+      const title = firstLine.trim().slice(0, 60) || (mode === 'guided' ? 'Guided reflection' : 'Free write');
+
       const { error } = await supabase.from('check_ins').insert({
         user_id: user.id,
-        mood_int: 5,
-        stress_int: 5,
-        reflection_text: combined.slice(0, MAX_LEN),
+        mood_int: null,
+        stress_int: null,
+        reflection_text: trimmed,
         feeling_tags: [],
-      });
+        entry_type: 'journal',
+        mode: mode === 'guided' ? 'guided' : 'free',
+        title,
+      } as any);
 
       if (error) throw error;
       freeDraft.clear();
