@@ -108,15 +108,6 @@ export function EntryDetailDialog({ entry, open, isCheckin = false, onOpenChange
                       </DialogDescription>
                     </div>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => onOpenChange(false)}
-                    aria-label="Close"
-                    className="rounded-full w-7 h-7 inline-flex items-center justify-center hover:bg-black/5"
-                    style={{ color: '#7a7264' }}
-                  >
-                    <X size={16} />
-                  </button>
                 </div>
               </DialogHeader>
 
