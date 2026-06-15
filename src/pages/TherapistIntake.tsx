@@ -80,16 +80,16 @@ export default function TherapistIntake() {
     else if (profile?.onboarding_completed) navigate('/therapist', { replace: true });
   }, [user, profile, authLoading, navigate]);
 
-  // Prefill listing display name + modality from intake answers when the user
-  // opens the discoverability step.
+  // Prefill listing display name + modality from earlier intake answers when
+  // the therapist reaches the Discovery profile step (now step 7).
   useEffect(() => {
-    if (step !== 6 || setupListing !== true) return;
+    if (step !== 7) return;
     setListing((l) => ({
       ...l,
       public_display_name: l.public_display_name || [title, name].filter(Boolean).join(' ').trim() || name.trim(),
       public_modality: l.public_modality || (modality === 'Other' ? modalityOther.trim() : modality),
     }));
-  }, [step, setupListing, title, name, modality, modalityOther]);
+  }, [step, title, name, modality, modalityOther]);
 
   const toggleChallenge = (c: string) => {
     setChallenges((prev) => prev.includes(c) ? prev.filter((x) => x !== c) : [...prev, c]);
@@ -119,18 +119,15 @@ export default function TherapistIntake() {
     }
   };
 
+  // Minimum required fields for a discoverable listing during onboarding.
+  // Accreditation, languages, and other extras can be added later from Settings.
   const listingValid =
-    setupListing === true &&
     listing.public_display_name.trim().length > 0 &&
     !!listing.public_photo_url &&
     listing.public_modality.trim().length > 0 &&
     listing.public_region.trim().length > 0 &&
-    listing.public_bio.trim().length > 0 &&
-    listing.public_bio.length <= 280 &&
-    listing.accreditation_body.trim().length > 0 &&
-    listing.accreditation_number.trim().length > 0 &&
-    listing.public_focus_areas.length > 0 &&
-    listing.public_languages.length > 0;
+    listing.public_bio.trim().length >= 10 &&
+    listing.public_bio.length <= 280;
 
   const canNext =
     (step === 1 && !!title && name.trim().length > 0) ||
@@ -138,8 +135,10 @@ export default function TherapistIntake() {
     (step === 3 && clientCount !== '' && Number(clientCount) >= 0 && Number(clientCount) <= 200) ||
     (step === 4 && challenges.length > 0 && (!challenges.includes('Other') || challengeOther.trim().length > 0)) ||
     (step === 5 && !!referral) ||
-    (step === 6 && (setupListing === false || listingValid)) ||
-    (step === 7); // invite step — skip is always allowed
+    (step === 6 && listing.public_focus_areas.length > 0) ||
+    (step === 7 && listingValid) ||
+    (step === 8) || // review step — always allowed to proceed to invite
+    (step === 9);   // invite step — skip is always allowed
 
   const sendInviteBestEffort = async (therapistUserId: string) => {
     const email = inviteEmail.trim().toLowerCase();
