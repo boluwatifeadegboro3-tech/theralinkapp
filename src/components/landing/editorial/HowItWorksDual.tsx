@@ -68,16 +68,23 @@ export function HowItWorksDual() {
           className="text-[11px] font-medium tracking-[0.12em] uppercase mb-4"
           style={{ color: 'var(--ll-sage)' }}
         >
-          {t('how.editorialEyebrow', 'How it works')}
+          {t('how.editorialEyebrow', 'How Theralink Works')}
         </div>
         <h2
-          className="font-display text-[36px] md:text-[52px] leading-[1.15] mb-14"
+          className="font-display text-[36px] md:text-[52px] leading-[1.15] mb-6"
           style={{ color: 'var(--ll-ink)' }}
         >
-          {t('how.editorialHeadlineA', 'Built for both sides')}
-          <br />
-          {t('how.editorialHeadlineB', 'of the relationship')}
+          {t('how.editorialHeadlineA', 'How Theralink Works')}
         </h2>
+        <p
+          className="text-[15px] md:text-[17px] leading-[1.6] mb-14 max-w-[680px]"
+          style={{ color: 'var(--ll-ink-light)' }}
+        >
+          {t(
+            'how.editorialSubhead',
+            'One platform, two clear paths — a private refuge for individuals and a high-performance practice system for therapists.',
+          )}
+        </p>
 
         <div className="grid md:grid-cols-2 gap-5">
           {/* Therapist card */}
@@ -96,7 +103,7 @@ export function HowItWorksDual() {
               className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[12px] font-medium mb-6"
               style={{ background: 'var(--ll-sage-light)', color: 'var(--ll-sage)' }}
             >
-              ◎ {t('how.therapist.badge', 'For therapists')}
+              ◎ {t('how.therapist.badge', 'For Therapists')}
             </div>
             <h3 className="font-display text-[28px] leading-[1.2] mb-4" style={{ color: 'var(--ll-ink)' }}>
               {t('how.therapist.title', 'Walk into every session already knowing')}
@@ -132,7 +139,7 @@ export function HowItWorksDual() {
               className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[12px] font-medium mb-6"
               style={{ background: 'var(--ll-rust-light)', color: 'var(--ll-rust)' }}
             >
-              ◇ {t('how.client.badge', 'For clients')}
+              ◇ {t('how.client.badge', 'For Individuals')}
             </div>
             <h3 className="font-display text-[28px] leading-[1.2] mb-4" style={{ color: 'var(--ll-ink)' }}>
               {t('how.client.title', "Support that doesn't stop between sessions")}
