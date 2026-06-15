@@ -22,6 +22,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
+import { formatFeelingTag } from '@/lib/checkin/tagLabels';
 
 export interface JournalEntryRow {
   id: string;
@@ -97,7 +98,7 @@ export function EntryDetailDialog({ entry, open, onOpenChange, onToggleShare, on
             {entry.feeling_tags && entry.feeling_tags.length > 0 && (
               <div className="flex flex-wrap gap-1.5">
                 {entry.feeling_tags.map((tag) => (
-                  <Badge key={tag} variant="secondary" className="text-xs">{tag}</Badge>
+                  <Badge key={tag} variant="secondary" className="text-xs">{formatFeelingTag(tag)}</Badge>
                 ))}
               </div>
             )}

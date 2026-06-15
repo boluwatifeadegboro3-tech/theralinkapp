@@ -1,56 +1,45 @@
-## Your history — unified Journal + Check-ins page
+## Two fixes
 
-Replace `/journal` and `/reflections` with a single `/history` page that mirrors the uploaded mockups (tabbed Journal / Check-ins) but rendered in TheraLink's existing cream + Cormorant Garamond / DM Sans aesthetic.
+### 1. Journal should be a proper writing space
 
-### Routing
-- New page: `src/pages/History.tsx` mounted at `/history`.
-- Old routes `/journal` and `/reflections` redirect to `/history` (default tab: `journal`). Deep link supported via `?tab=checkins`.
-- `/journal/new` (existing entry composer) stays as-is; "New entry" button on the Journal tab links to it.
-- Update internal links (`MobileBottomNav`, dashboard cards, `Reflections` callers, etc.) to point at `/history`.
+Today, tapping "New entry" on the Journal tab opens a conversational stepper (`JournalNewEntry.tsx`) with a mode picker → Thera avatar → 3 guided prompts → free-write step. That's a guided reflection, not a journal.
 
-### Data model (extend, don't fragment)
-Everything stays in `check_ins`. One small migration adds the columns the page needs:
-- `entry_type` text not null default `'check_in'` — values: `'check_in' | 'journal'`
-- `title` text — short label shown on Journal cards (e.g. "What am I actually afraid of?")
-- Backfill: rows with non-null `reflection_text` and `mood_int IS NULL`-ish heuristic stay as check_in; everything existing keeps `'check_in'` (safe default).
-- Index on `(user_id, entry_type, created_at desc)`.
+**Change:** Strip `/journal/new` down to a single, calm writing page that opens directly on a blank textarea.
 
-Write paths:
-- `JournalNewEntry.tsx` insert sets `entry_type='journal'`, `mode='free' | 'guided'`, and `title` derived from the first non-empty line / first prompt (truncated to ~60 chars). Mood/stress no longer forced to `5` for journal entries — saved as null so journal cards don't show a misleading mood pill.
-- Quick check-in flow keeps `entry_type='check_in'` (default).
+- Remove mode picker, intro screen, guided prompts, free-write step, and "done" celebration.
+- Keep one screen:
+  - Minimal header (back arrow + "Journal" title + date)
+  - Optional one-line title input (auto-derived if left blank, like today)
+  - Large auto-growing textarea, focused on mount, placeholder "Write whatever's on your mind…"
+  - Character count + "Save entry" button (disabled until non-empty)
+  - Draft autosave (reuse `useDraftAutosave('journal_plain', …)` with restore banner)
+- On save: insert with `entry_type='journal'`, `mode='free'`, `title` = trimmed title field or first line (existing logic). Then navigate back to `/history` with a toast — no celebration screen.
+- Drop `guided` / `plain` modes and the daily-prompt map entirely. If we ever want guided reflection back, it can live as a separate `/reflect` flow — out of scope here.
 
-### Page structure (`History.tsx`)
-Single page, cream theme, mobile-first, left-pinned on desktop per layout rule.
+Styling: match the cream design system used by `/history` (cream bg, Cormorant Garamond for title, DM Sans body, forest green primary).
 
-```text
-┌─ Header: ← Your history ──────────────────┐
-│ Segmented tabs:  [ Journal ] [ Check-ins ]│
-│ Filter chips: All time · This week · ...  │
-│   (Journal only adds: Guided · Free)      │
-│ Insight banner card                       │
-│   - Journal tab: "{n}-day streak"         │
-│   - Check-ins tab: "{n} check-ins / 30d"  │
-│   - Right-side action → "View insights"   │
-│ Date-grouped list (Today / Yesterday /    │
-│   This week / Last week / Month names)    │
-│   Each card opens existing EntryDetail-   │
-│   Dialog.                                 │
-└───────────────────────────────────────────┘
-```
+### 2. Check-in cards show raw keys ("be_heard", "make_sense")
 
-Card variants:
-- **Journal card**: title (Cormorant Garamond), date/time top-right, 2-line italic excerpt, mood-tag pill (left, colored dot) + entry-type pill (right: Guided / Free write).
-- **Check-in card**: mood emoji + dominant feeling label as title, time-of-day sub-label ("Morning check-in" derived from `created_at` hour), 3-line reflection excerpt, feeling-tag pills.
+`CheckIn.tsx` writes the user's chosen "what do you need" option into `feeling_tags` using machine ids (`calm_body`, `make_sense`, `be_heard`). `CheckinCard.tsx` renders them verbatim, producing the ugly pills in your first screenshot.
 
-Empty state per tab with a CTA ("Start a journal entry" / "Do a check-in").
+**Change:** Add a small label map and display friendly labels.
 
-### Files touched
-- New: `src/pages/History.tsx`, `src/components/history/JournalCard.tsx`, `src/components/history/CheckinCard.tsx`, `src/components/history/HistoryInsightBanner.tsx`, `src/components/history/HistoryTabs.tsx`.
-- Edit: `src/App.tsx` (route + redirects), `src/pages/JournalNewEntry.tsx` (insert payload), `src/pages/Journal.tsx` & `src/pages/Reflections.tsx` (replaced with `<Navigate to="/history">`), `src/components/MobileBottomNav.tsx` and any dashboard CTAs linking to `/journal` or `/reflections`, `src/config/pageMeta.ts` (add `history` meta).
-- Migration: add `entry_type`, `title`, index on `check_ins`.
-- i18n: add a small `history.*` namespace to `en/common.json` (other locales fall back to English keys).
+- New helper `src/lib/checkin/tagLabels.ts` exporting `formatFeelingTag(tag: string)` with the known taxonomy:
+  - `calm_body` → "Calm body"
+  - `make_sense` → "Make sense of it"
+  - `be_heard` → "Feel heard"
+  - Fallback: replace `_` with space and capitalize first letter so any other snake_case tag still reads cleanly.
+- Use it in `CheckinCard.tsx` (the tag pills) and in `EntryDetailDialog` wherever feeling tags render.
+- No data migration — purely a display fix.
 
 ### Out of scope
-- No new analytics/insights logic — "View insights" links to the existing `/progress` page.
-- Streak math reuses `useEveningRitualStreak`-style util; if none fits journal, add a tiny local helper computing consecutive-day journal entries.
-- Theme stays cream; the dark mockup is used only as layout reference.
+
+- No DB schema changes.
+- No changes to the check-in flow itself, the History layout, or the Journal tab listing.
+- No new translations beyond English labels (matches the rest of the check-in copy).
+
+### Files
+
+- Rewrite: `src/pages/JournalNewEntry.tsx`
+- New: `src/lib/checkin/tagLabels.ts`
+- Edit: `src/components/history/CheckinCard.tsx`, `src/components/journal/EntryDetailDialog.tsx` (tag rendering only)
