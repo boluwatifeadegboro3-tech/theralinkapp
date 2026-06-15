@@ -17,6 +17,13 @@ const TILES = [
     to: '/journal',
   },
   {
+    id: 'journal',
+    icon: NotebookPen,
+    label: 'Journal',
+    description: "Write whatever's on your mind",
+    to: '/journal/new',
+  },
+  {
     id: 'evening-ritual',
     icon: Moon,
     label: 'Close the day',
