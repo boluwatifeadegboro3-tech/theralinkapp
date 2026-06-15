@@ -1,72 +1,56 @@
-# Plan
+## Your history — unified Journal + Check-ins page
 
-## Part A — Hide the circled Google sitelinks
+Replace `/journal` and `/reflections` with a single `/history` page that mirrors the uploaded mockups (tabbed Journal / Check-ins) but rendered in TheraLink's existing cream + Cormorant Garamond / DM Sans aesthetic.
 
-The two links Google is surfacing as sitelinks (`What best describes you?` → `/questionnaire`, and `Incident Response Policy` → `/incident-response` / `/security/incident-response`) are public pages we don't want featured. We'll signal Google to drop them.
+### Routing
+- New page: `src/pages/History.tsx` mounted at `/history`.
+- Old routes `/journal` and `/reflections` redirect to `/history` (default tab: `journal`). Deep link supported via `?tab=checkins`.
+- `/journal/new` (existing entry composer) stays as-is; "New entry" button on the Journal tab links to it.
+- Update internal links (`MobileBottomNav`, dashboard cards, `Reflections` callers, etc.) to point at `/history`.
 
-1. **`public/robots.txt`** — add explicit Disallow rules:
-   ```
-   User-agent: *
-   Disallow: /questionnaire
-   Disallow: /incident-response
-   Disallow: /security/incident-response
-   ```
-   Keep the `Allow: /` defaults and sitemap line; add the disallow block under every user-agent group.
+### Data model (extend, don't fragment)
+Everything stays in `check_ins`. One small migration adds the columns the page needs:
+- `entry_type` text not null default `'check_in'` — values: `'check_in' | 'journal'`
+- `title` text — short label shown on Journal cards (e.g. "What am I actually afraid of?")
+- Backfill: rows with non-null `reflection_text` and `mood_int IS NULL`-ish heuristic stay as check_in; everything existing keeps `'check_in'` (safe default).
+- Index on `(user_id, entry_type, created_at desc)`.
 
-2. **`public/sitemap.xml`** — remove any `<url>` entries for those paths if present so they're not advertised for indexing.
+Write paths:
+- `JournalNewEntry.tsx` insert sets `entry_type='journal'`, `mode='free' | 'guided'`, and `title` derived from the first non-empty line / first prompt (truncated to ~60 chars). Mood/stress no longer forced to `5` for journal entries — saved as null so journal cards don't show a misleading mood pill.
+- Quick check-in flow keeps `entry_type='check_in'` (default).
 
-3. **`src/pages/PreAuthQuestionnaire.tsx` and `src/pages/IncidentResponse.tsx`** — add a `noindex, nofollow` meta tag (via the existing `usePageMeta` hook, extended with a `robots` option, or a direct `<meta name="robots">` injection in the page) so Google removes them from search results over the next crawl.
+### Page structure (`History.tsx`)
+Single page, cream theme, mobile-first, left-pinned on desktop per layout rule.
 
-No footer/route removal — the pages stay reachable for users who navigate to them directly.
+```text
+┌─ Header: ← Your history ──────────────────┐
+│ Segmented tabs:  [ Journal ] [ Check-ins ]│
+│ Filter chips: All time · This week · ...  │
+│   (Journal only adds: Guided · Free)      │
+│ Insight banner card                       │
+│   - Journal tab: "{n}-day streak"         │
+│   - Check-ins tab: "{n} check-ins / 30d"  │
+│   - Right-side action → "View insights"   │
+│ Date-grouped list (Today / Yesterday /    │
+│   This week / Last week / Month names)    │
+│   Each card opens existing EntryDetail-   │
+│   Dialog.                                 │
+└───────────────────────────────────────────┘
+```
 
-## Part B — Move Therapist Discovery into therapist onboarding
+Card variants:
+- **Journal card**: title (Cormorant Garamond), date/time top-right, 2-line italic excerpt, mood-tag pill (left, colored dot) + entry-type pill (right: Guided / Free write).
+- **Check-in card**: mood emoji + dominant feeling label as title, time-of-day sub-label ("Morning check-in" derived from `created_at` hour), 3-line reflection excerpt, feeling-tag pills.
 
-Therapist onboarding lives in `src/pages/TherapistIntake.tsx` (the 6-step pre-dashboard wizard) — the existing step 6 already contains a Discoverability form, but it is **optional** (`setupListing` defaults to `null`, "Skip for now" is allowed) and requires extra fields (accreditation) that block quick activation. We'll make it required, slim it to the minimum profile, and add a Review step.
-
-### New step order in `TherapistIntake.tsx`
-
-1. **Welcome** — keep existing intro/title+name step (step 1).
-2. **Professional details** — keep modality step (step 2) and the existing practice context (current client count, between-session challenges, referral source) folded together. Nothing removed.
-3. **Specialties & areas of expertise** — NEW dedicated step using the existing `FOCUS_AREAS` list from `src/lib/therapistFocusAreas.ts` as a multi-select grid; saves to `public_focus_areas` (and mirrors selection into `specialties` on the profile so Discovery search matches).
-4. **Therapist Discovery profile setup** — REQUIRED. Collects only the minimum needed for a discoverable listing:
-   - Profile photo (`public_photo_url`, uploaded to `therapist-public-photos` bucket — reuse existing `handleListingPhoto`)
-   - Professional title (already collected — prefilled into `public_display_name` / `public_modality` display)
-   - Short bio (`public_bio`, 280 char cap)
-   - Location (`public_region`)
-   - Online / in-person / both (`public_session_format`)
-   - Accepting clients toggle (`public_accepting_clients`, default true)
-   
-   Remove the `setupListing` skip path. Drop accreditation and language requirements from `listingValid` — those move to Profile Settings for later completion.
-5. **Review profile** — NEW read-only summary card showing photo, name, title, bio, location, focus areas, session format. Buttons: "Edit" (jumps back to the relevant step) and "Looks good — go to dashboard".
-6. **Invite first client (optional)** — keep existing invite step as a final optional step after review.
-7. **Dashboard** — on submit, write all fields plus:
-   ```
-   discoverable: true,
-   discoverable_status: 'approved',
-   discoverable_submitted_at: now(),
-   ```
-   so the therapist is **immediately searchable** in `get_discoverable_therapists` and disappears from any "complete your profile" nudge.
-
-### Supporting cleanup
-- **`src/components/therapist/DiscoverabilityIntroCard.tsx`** — keep the file but only render when `discoverable=false` (legacy users); newly-onboarded therapists will not see it because onboarding now flips them on.
-- **`src/pages/Therapist.tsx` (TherapistOnboardingTour)** — no functional change; existing dashboard tour still runs.
-- **`useTherapistApplicationStatus`** / `resolvePostAuthRoute` — no change; the gate that routes therapists to `/therapist-intake` before `/therapist` already enforces "must finish onboarding before dashboard".
-
-### Data model
-No migrations required — all destination columns (`public_photo_url`, `public_bio`, `public_region`, `public_session_format`, `public_accepting_clients`, `public_focus_areas`, `discoverable`, `discoverable_status`) already exist on `profiles`.
-
-### Validation
-- `canNext` for the new Specialties step: at least 1 focus area selected.
-- `canNext` for the Discovery step: photo + bio (10–280 chars) + region + session format.
-- `canNext` for Review: always true.
+Empty state per tab with a CTA ("Start a journal entry" / "Do a check-in").
 
 ### Files touched
-- `public/robots.txt`
-- `public/sitemap.xml`
-- `src/pages/PreAuthQuestionnaire.tsx`
-- `src/pages/IncidentResponse.tsx`
-- `src/hooks/usePageMeta.ts` (add optional `robots` field if not already supported)
-- `src/pages/TherapistIntake.tsx` (restructure to 7 steps, make Discovery required, add Specialties + Review steps, relax `listingValid`)
+- New: `src/pages/History.tsx`, `src/components/history/JournalCard.tsx`, `src/components/history/CheckinCard.tsx`, `src/components/history/HistoryInsightBanner.tsx`, `src/components/history/HistoryTabs.tsx`.
+- Edit: `src/App.tsx` (route + redirects), `src/pages/JournalNewEntry.tsx` (insert payload), `src/pages/Journal.tsx` & `src/pages/Reflections.tsx` (replaced with `<Navigate to="/history">`), `src/components/MobileBottomNav.tsx` and any dashboard CTAs linking to `/journal` or `/reflections`, `src/config/pageMeta.ts` (add `history` meta).
+- Migration: add `entry_type`, `title`, index on `check_ins`.
+- i18n: add a small `history.*` namespace to `en/common.json` (other locales fall back to English keys).
 
-### Out of scope (deferred to Profile Settings, per the spec)
-Qualifications, session fees, languages, weekly availability schedules, website links, detailed experience — these remain editable in `DiscoverabilitySection` / `TherapistSettingsView` after onboarding.
+### Out of scope
+- No new analytics/insights logic — "View insights" links to the existing `/progress` page.
+- Streak math reuses `useEveningRitualStreak`-style util; if none fits journal, add a tiny local helper computing consecutive-day journal entries.
+- Theme stays cream; the dark mockup is used only as layout reference.
