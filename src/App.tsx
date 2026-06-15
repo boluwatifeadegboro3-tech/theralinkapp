@@ -26,7 +26,7 @@ const TherapeuticTools = lazy(() => import("./pages/TherapeuticTools"));
 const SupportChat = lazy(() => import("./pages/SupportChat"));
 const Growth = lazy(() => import("./pages/Growth"));
 const Activity = lazy(() => import("./pages/Activity"));
-const Reflections = lazy(() => import("./pages/Reflections"));
+
 const EmergencyCalm = lazy(() => import("./pages/EmergencyCalm"));
 const MomentSpiralling = lazy(() => import("./pages/moments/Spiralling"));
 const MomentOverwhelmed = lazy(() => import("./pages/moments/Overwhelmed"));
