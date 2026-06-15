@@ -36,27 +36,26 @@ const periodCutoff = (p: PeriodKey): Date | null => {
   return d;
 };
 
-function groupByDate(rows: Row[]) {
-  const now = new Date();
+function dateLabel(d: Date, now: Date): string {
   const today = new Date(now); today.setHours(0, 0, 0, 0);
   const yesterday = new Date(today); yesterday.setDate(today.getDate() - 1);
+  const dayStart = new Date(d); dayStart.setHours(0, 0, 0, 0);
+  const datePart = d.toLocaleDateString(undefined, { day: 'numeric', month: 'short' }).toUpperCase();
+  if (dayStart.getTime() === today.getTime()) return `TODAY · ${datePart}`;
+  if (dayStart.getTime() === yesterday.getTime()) return `YESTERDAY · ${datePart}`;
   const weekAgo = new Date(today); weekAgo.setDate(today.getDate() - 7);
-  const twoWeeksAgo = new Date(today); twoWeeksAgo.setDate(today.getDate() - 14);
+  if (d >= weekAgo) return `${d.toLocaleDateString(undefined, { weekday: 'long' }).toUpperCase()} · ${datePart}`;
+  return d.toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' }).toUpperCase();
+}
 
+function groupByDate(rows: Row[]) {
+  const now = new Date();
   const groups: Record<string, Row[]> = {};
   const order: string[] = [];
-  const push = (label: string, row: Row) => {
-    if (!groups[label]) { groups[label] = []; order.push(label); }
-    groups[label].push(row);
-  };
-
   for (const r of rows) {
-    const d = new Date(r.created_at);
-    if (d >= today) push('Today', r);
-    else if (d >= yesterday) push('Yesterday', r);
-    else if (d >= weekAgo) push('This week', r);
-    else if (d >= twoWeeksAgo) push('Last week', r);
-    else push(d.toLocaleString(undefined, { month: 'long', year: 'numeric' }), r);
+    const label = dateLabel(new Date(r.created_at), now);
+    if (!groups[label]) { groups[label] = []; order.push(label); }
+    groups[label].push(r);
   }
   return order.map((label) => ({ label, items: groups[label] }));
 }
