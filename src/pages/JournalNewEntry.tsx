@@ -59,7 +59,7 @@ function TheraBubble({ text }: { text: string }) {
 export default function JournalNewEntry() {
   const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
-  const { goBack: goBackSmart } = useSmartBack('/journal');
+  const { goBack: goBackSmart } = useSmartBack('/history');
   const { toast } = useToast();
   const textRef = useRef<HTMLTextAreaElement>(null);
 
