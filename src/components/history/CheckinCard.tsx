@@ -1,3 +1,5 @@
+import { formatFeelingTag } from '@/lib/checkin/tagLabels';
+
 interface Entry {
   id: string;
   mood_int?: number | null;
@@ -110,7 +112,7 @@ export function CheckinCard({ entry, onOpen }: { entry: Entry; onOpen: () => voi
                 borderRadius: 999,
               }}
             >
-              {t}
+              {formatFeelingTag(t)}
             </span>
           ))}
         </div>
