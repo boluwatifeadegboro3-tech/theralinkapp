@@ -21,7 +21,7 @@ const CheckIn = lazy(() => import("./pages/CheckIn"));
 const Progress = lazy(() => import("./pages/Progress"));
 const GetHelp = lazy(() => import("./pages/GetHelp"));
 const Profile = lazy(() => import("./pages/Profile"));
-const Journal = lazy(() => import("./pages/Journal"));
+const History = lazy(() => import("./pages/History"));
 const TherapeuticTools = lazy(() => import("./pages/TherapeuticTools"));
 const SupportChat = lazy(() => import("./pages/SupportChat"));
 const Growth = lazy(() => import("./pages/Growth"));
