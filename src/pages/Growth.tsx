@@ -5,6 +5,7 @@ import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { NextSessionPill } from '@/components/client';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { useGrowthData } from '@/hooks/useGrowthData';
+import { formatFeelingTag } from '@/lib/checkin/tagLabels';
 
 const FOREST_DEEP = '#2d4a3e';
 const INK = '#1a1a14';
