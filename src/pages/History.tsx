@@ -331,7 +331,7 @@ export default function History() {
           )}
         </div>
 
-        {/* Insight banner */}
+        {/* Insight banner / stats strip */}
         <div style={{ marginTop: 16 }}>
           {tab === 'journal' ? (
             <HistoryInsightBanner
@@ -342,16 +342,32 @@ export default function History() {
               actionTo="/journal/new"
             />
           ) : (
-            <HistoryInsightBanner
-              icon={<Sparkles size={18} />}
-              title={`${checkinCount30} check-${checkinCount30 === 1 ? 'in' : 'ins'}`}
-              subtitle="in the last 30 days"
-              actionLabel="View insights"
-              actionIcon={<BarChart3 size={13} />}
-              actionTo="/progress"
-            />
+            <div
+              style={{
+                background: FOREST,
+                color: '#fff',
+                borderRadius: 14,
+                padding: '16px 8px',
+                display: 'grid',
+                gridTemplateColumns: 'repeat(3, 1fr)',
+              }}
+            >
+              {[
+                { v: checkinStats.count, label: period === 'all' ? 'Check-ins' : period === 'week' ? 'This week' : 'This month' },
+                { v: checkinStats.avg ? checkinStats.avg.toFixed(1) : '—', label: 'Avg mood' },
+                { v: checkinStats.streak, label: 'Day streak' },
+              ].map((s, i) => (
+                <div key={i} style={{ textAlign: 'center', borderLeft: i === 0 ? 'none' : '1px solid rgba(255,255,255,0.14)' }}>
+                  <div style={{ fontSize: 22, fontWeight: 600, fontFamily: "'Cormorant Garamond', serif", letterSpacing: '-0.01em', lineHeight: 1 }}>
+                    {s.v}
+                  </div>
+                  <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.72)', marginTop: 6 }}>{s.label}</div>
+                </div>
+              ))}
+            </div>
           )}
         </div>
+
 
         {/* List */}
         <div style={{ marginTop: 18 }}>
