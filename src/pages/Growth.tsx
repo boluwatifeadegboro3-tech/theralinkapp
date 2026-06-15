@@ -5,6 +5,7 @@ import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { NextSessionPill } from '@/components/client';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { useGrowthData } from '@/hooks/useGrowthData';
+import { formatFeelingTag } from '@/lib/checkin/tagLabels';
 
 const FOREST_DEEP = '#2d4a3e';
 const INK = '#1a1a14';
@@ -178,7 +179,7 @@ export default function Growth() {
     : null;
 
   const themes = (data?.tagBreakdown || []).slice(0, 6).map((t: any, i: number) => ({
-    label: t.tag,
+    label: formatFeelingTag(t.tag),
     count: t.count,
     color: ['#7ec8a4', '#a4b8c4', '#c4a4b8', '#c4b8a4', '#a4c4b0', '#b8a4c4'][i % 6],
   }));

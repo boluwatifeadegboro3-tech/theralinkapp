@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Wind, MessageCircle, Wrench, Search, Users, Book, Layers, ClipboardCheck, History, Moon, Snowflake } from 'lucide-react';
+import { Wind, MessageCircle, Wrench, Search, Users, Book, Layers, ClipboardCheck, History, Moon, Snowflake, NotebookPen } from 'lucide-react';
 
 const TILES = [
   {
@@ -15,6 +15,13 @@ const TILES = [
     label: 'Check-in history',
     description: 'Look back at past check-ins',
     to: '/journal',
+  },
+  {
+    id: 'journal',
+    icon: NotebookPen,
+    label: 'Journal',
+    description: "Write whatever's on your mind",
+    to: '/journal/new',
   },
   {
     id: 'evening-ritual',

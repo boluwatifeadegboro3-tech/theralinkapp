@@ -1,45 +1,52 @@
-## Two fixes
+## Scope
 
-### 1. Journal should be a proper writing space
+Three small UI changes, no schema changes.
 
-Today, tapping "New entry" on the Journal tab opens a conversational stepper (`JournalNewEntry.tsx`) with a mode picker → Thera avatar → 3 guided prompts → free-write step. That's a guided reflection, not a journal.
+### 1. Check-in history list (Check-ins tab on `/journal`)
 
-**Change:** Strip `/journal/new` down to a single, calm writing page that opens directly on a blank textarea.
+Match the uploaded mockup. Edits live in `src/components/history/CheckinCard.tsx` + a new stats strip in `src/pages/History.tsx` (Check-ins tab only).
 
-- Remove mode picker, intro screen, guided prompts, free-write step, and "done" celebration.
-- Keep one screen:
-  - Minimal header (back arrow + "Journal" title + date)
-  - Optional one-line title input (auto-derived if left blank, like today)
-  - Large auto-growing textarea, focused on mount, placeholder "Write whatever's on your mind…"
-  - Character count + "Save entry" button (disabled until non-empty)
-  - Draft autosave (reuse `useDraftAutosave('journal_plain', …)` with restore banner)
-- On save: insert with `entry_type='journal'`, `mode='free'`, `title` = trimmed title field or first line (existing logic). Then navigate back to `/history` with a toast — no celebration screen.
-- Drop `guided` / `plain` modes and the daily-prompt map entirely. If we ever want guided reflection back, it can live as a separate `/reflect` flow — out of scope here.
+- **Stats strip** (replaces the current `HistoryInsightBanner` on the Check-ins tab): single forest-green card with three columns: total check-ins (filtered by period), average mood (1 decimal), current day streak.
+- **Card layout**: left rail = circular emoji avatar + small `5/10` mood badge underneath. Right side = bold mood label (Overwhelmed / Frustrated / Calm / Hopeful / Steady / Neutral / Low — derived from `mood_int` band), then `9:44 am · Morning check-in` meta line, then 2-line clamp of `reflection_text`, then humanized feeling-tag pills.
+- **Footer row**: `Stress` label + horizontal bar (color graded: green ≤3, amber 4–6, red ≥7) with `7/10` on the right. Hidden if `stress_int` is null.
+- Section headers change from "Today / Yesterday / This week" to `TODAY · 15 JUN` style (uppercase eyebrow + date).
+- Journal tab stays as-is.
 
-Styling: match the cream design system used by `/history` (cream bg, Cormorant Garamond for title, DM Sans body, forest green primary).
+### 2. Check-in detail modal (`EntryDetailDialog` when entry has no journal-only fields)
 
-### 2. Check-in cards show raw keys ("be_heard", "make_sense")
+Redesign to match the second screenshot — only when opened from the Check-ins tab (pass an `isCheckin` prop from `History.tsx`).
 
-`CheckIn.tsx` writes the user's chosen "what do you need" option into `feeling_tags` using machine ids (`calm_body`, `make_sense`, `be_heard`). `CheckinCard.tsx` renders them verbatim, producing the ugly pills in your first screenshot.
+- Big emoji + mood label as the title, `Monday, 15 June 2026 · 9:44 AM` as subtitle.
+- Three stat tiles in a row: **Mood `5/10`**, **Stress `7/10`**, **Sleep `4 hrs`** (Sleep tile rendered only if `sleep_hours` exists on the row; otherwise the row falls back to two tiles).
+- `WHAT'S GOING ON` section: humanized feeling-tag pills.
+- `YOUR NOTE` section: bordered cream card with the reflection text, or muted "No note on this entry." placeholder.
+- `Delete entry` ghost button at the bottom (existing confirm flow kept).
+- Journal entries keep the current dialog.
 
-**Change:** Add a small label map and display friendly labels.
+### 3. Humanize "Top themes this week" (`src/pages/Growth.tsx`)
 
-- New helper `src/lib/checkin/tagLabels.ts` exporting `formatFeelingTag(tag: string)` with the known taxonomy:
-  - `calm_body` → "Calm body"
-  - `make_sense` → "Make sense of it"
-  - `be_heard` → "Feel heard"
-  - Fallback: replace `_` with space and capitalize first letter so any other snake_case tag still reads cleanly.
-- Use it in `CheckinCard.tsx` (the tag pills) and in `EntryDetailDialog` wherever feeling tags render.
-- No data migration — purely a display fix.
+In the `themes` mapper at line ~180, run each label through `formatFeelingTag()` from `@/lib/checkin/tagLabels` so `make_sense` renders as "Make sense of it", `be_heard` as "Feel heard", etc. No other changes to that card.
 
-### Out of scope
+### 4. Add a Journal tile to Between-session support (`BetweenSessionGrid`)
 
-- No DB schema changes.
-- No changes to the check-in flow itself, the History layout, or the Journal tab listing.
-- No new translations beyond English labels (matches the rest of the check-in copy).
+Insert a new tile between "Check-in history" and "Close the day":
 
-### Files
+```
+id: 'journal'
+icon: NotebookPen (lucide)
+label: 'Journal'
+description: 'Write whatever\'s on your mind'
+to: '/journal/new'
+```
 
-- Rewrite: `src/pages/JournalNewEntry.tsx`
-- New: `src/lib/checkin/tagLabels.ts`
-- Edit: `src/components/history/CheckinCard.tsx`, `src/components/journal/EntryDetailDialog.tsx` (tag rendering only)
+The existing "Check-in history" tile stays (still routes to `/journal` which is the history page).
+
+## Files
+
+- Edit `src/pages/History.tsx` — new check-in stats strip, new section-header format, pass `isCheckin` to dialog.
+- Edit `src/components/history/CheckinCard.tsx` — mood badge, mood-label mapping, stress bar.
+- Edit `src/components/journal/EntryDetailDialog.tsx` — new check-in layout branch behind `isCheckin` prop.
+- Edit `src/pages/Growth.tsx` — wrap theme labels with `formatFeelingTag`.
+- Edit `src/components/dashboard/BetweenSessionGrid.tsx` — add Journal tile.
+
+No DB migrations, no edge function changes, no new dependencies.

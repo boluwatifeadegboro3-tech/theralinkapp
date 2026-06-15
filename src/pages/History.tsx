@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { ArrowLeft, Plus, Sparkles, Flame, BarChart3 } from 'lucide-react';
+import { ArrowLeft, Plus, Flame } from 'lucide-react';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
@@ -36,27 +36,26 @@ const periodCutoff = (p: PeriodKey): Date | null => {
   return d;
 };
 
-function groupByDate(rows: Row[]) {
-  const now = new Date();
+function dateLabel(d: Date, now: Date): string {
   const today = new Date(now); today.setHours(0, 0, 0, 0);
   const yesterday = new Date(today); yesterday.setDate(today.getDate() - 1);
+  const dayStart = new Date(d); dayStart.setHours(0, 0, 0, 0);
+  const datePart = d.toLocaleDateString(undefined, { day: 'numeric', month: 'short' }).toUpperCase();
+  if (dayStart.getTime() === today.getTime()) return `TODAY · ${datePart}`;
+  if (dayStart.getTime() === yesterday.getTime()) return `YESTERDAY · ${datePart}`;
   const weekAgo = new Date(today); weekAgo.setDate(today.getDate() - 7);
-  const twoWeeksAgo = new Date(today); twoWeeksAgo.setDate(today.getDate() - 14);
+  if (d >= weekAgo) return `${d.toLocaleDateString(undefined, { weekday: 'long' }).toUpperCase()} · ${datePart}`;
+  return d.toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' }).toUpperCase();
+}
 
+function groupByDate(rows: Row[]) {
+  const now = new Date();
   const groups: Record<string, Row[]> = {};
   const order: string[] = [];
-  const push = (label: string, row: Row) => {
-    if (!groups[label]) { groups[label] = []; order.push(label); }
-    groups[label].push(row);
-  };
-
   for (const r of rows) {
-    const d = new Date(r.created_at);
-    if (d >= today) push('Today', r);
-    else if (d >= yesterday) push('Yesterday', r);
-    else if (d >= weekAgo) push('This week', r);
-    else if (d >= twoWeeksAgo) push('Last week', r);
-    else push(d.toLocaleString(undefined, { month: 'long', year: 'numeric' }), r);
+    const label = dateLabel(new Date(r.created_at), now);
+    if (!groups[label]) { groups[label] = []; order.push(label); }
+    groups[label].push(r);
   }
   return order.map((label) => ({ label, items: groups[label] }));
 }
@@ -147,6 +146,20 @@ export default function History() {
     const cutoff = periodCutoff('month')!;
     return checkinsAll.filter((r) => new Date(r.created_at) >= cutoff).length;
   }, [checkinsAll]);
+
+  const checkinsVisible = useMemo(() => {
+    const cutoff = periodCutoff(period);
+    return checkinsAll.filter((r) => !cutoff || new Date(r.created_at) >= cutoff);
+  }, [checkinsAll, period]);
+
+  const checkinStats = useMemo(() => {
+    const list = checkinsVisible;
+    const moods = list.map((r) => r.mood_int).filter((m): m is number => typeof m === 'number');
+    const avg = moods.length ? (moods.reduce((a, b) => a + b, 0) / moods.length) : 0;
+    const streak = computeStreak(checkinsAll.map((r) => new Date(r.created_at)));
+    return { count: list.length, avg, streak };
+  }, [checkinsVisible, checkinsAll]);
+
 
   if (authLoading) {
     return (
@@ -318,7 +331,7 @@ export default function History() {
           )}
         </div>
 
-        {/* Insight banner */}
+        {/* Insight banner / stats strip */}
         <div style={{ marginTop: 16 }}>
           {tab === 'journal' ? (
             <HistoryInsightBanner
@@ -329,16 +342,32 @@ export default function History() {
               actionTo="/journal/new"
             />
           ) : (
-            <HistoryInsightBanner
-              icon={<Sparkles size={18} />}
-              title={`${checkinCount30} check-${checkinCount30 === 1 ? 'in' : 'ins'}`}
-              subtitle="in the last 30 days"
-              actionLabel="View insights"
-              actionIcon={<BarChart3 size={13} />}
-              actionTo="/progress"
-            />
+            <div
+              style={{
+                background: FOREST,
+                color: '#fff',
+                borderRadius: 14,
+                padding: '16px 8px',
+                display: 'grid',
+                gridTemplateColumns: 'repeat(3, 1fr)',
+              }}
+            >
+              {[
+                { v: checkinStats.count, label: period === 'all' ? 'Check-ins' : period === 'week' ? 'This week' : 'This month' },
+                { v: checkinStats.avg ? checkinStats.avg.toFixed(1) : '—', label: 'Avg mood' },
+                { v: checkinStats.streak, label: 'Day streak' },
+              ].map((s, i) => (
+                <div key={i} style={{ textAlign: 'center', borderLeft: i === 0 ? 'none' : '1px solid rgba(255,255,255,0.14)' }}>
+                  <div style={{ fontSize: 22, fontWeight: 600, fontFamily: "'Cormorant Garamond', serif", letterSpacing: '-0.01em', lineHeight: 1 }}>
+                    {s.v}
+                  </div>
+                  <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.72)', marginTop: 6 }}>{s.label}</div>
+                </div>
+              ))}
+            </div>
           )}
         </div>
+
 
         {/* List */}
         <div style={{ marginTop: 18 }}>
@@ -410,9 +439,11 @@ export default function History() {
       <EntryDetailDialog
         entry={selected}
         open={!!selected}
+        isCheckin={tab === 'checkins'}
         onOpenChange={(o) => !o && setSelected(null)}
         onDeleted={(id) => setRows((prev) => prev.filter((r) => r.id !== id))}
       />
+
 
       <MobileBottomNav />
     </div>
