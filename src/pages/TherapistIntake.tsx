@@ -29,7 +29,7 @@ const SESSION_FORMATS: { v: 'in_person' | 'online' | 'both'; l: string }[] = [
 ];
 
 const ROLE_KEY = 'theralink_role_intent';
-const TOTAL = 6;
+const TOTAL = 9;
 
 export default function TherapistIntake() {
   usePageMeta({ title: 'Therapist setup · Theralink', description: 'Quick setup for your Theralink therapist console.' });
@@ -51,8 +51,9 @@ export default function TherapistIntake() {
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
 
-  // Step 6: discoverability (public Find-a-Therapist listing)
-  const [setupListing, setSetupListing] = useState<null | boolean>(null); // null = not chosen, true = expand form, false = skip
+  // Discovery profile is now required during onboarding — every therapist
+  // who finishes must have a public, searchable listing.
+  const [setupListing] = useState<true>(true);
   const [listing, setListing] = useState({
     public_display_name: '',
     public_photo_url: '',
