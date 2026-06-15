@@ -187,7 +187,9 @@ export default function TherapistIntake() {
         dismissed_first_client_prompt: opts.sendInvite,
       };
 
-      if (setupListing === true && listingValid) {
+      // Discovery profile is mandatory in onboarding — every therapist who
+      // finishes appears immediately in Find a Therapist.
+      if (listingValid) {
         Object.assign(baseUpdate, {
           discoverable: true,
           discoverable_status: 'approved',
