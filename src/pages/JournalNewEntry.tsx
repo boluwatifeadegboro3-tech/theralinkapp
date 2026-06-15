@@ -59,7 +59,7 @@ function TheraBubble({ text }: { text: string }) {
 export default function JournalNewEntry() {
   const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
-  const { goBack: goBackSmart } = useSmartBack('/journal');
+  const { goBack: goBackSmart } = useSmartBack('/history');
   const { toast } = useToast();
   const textRef = useRef<HTMLTextAreaElement>(null);
 
@@ -148,13 +148,23 @@ export default function JournalNewEntry() {
         return;
       }
 
+      const trimmed = combined.slice(0, MAX_LEN);
+      const firstLine = trimmed
+        .replace(/^Your thoughts:\s*/i, '')
+        .split('\n')
+        .find((l) => l.trim()) || '';
+      const title = firstLine.trim().slice(0, 60) || (mode === 'guided' ? 'Guided reflection' : 'Free write');
+
       const { error } = await supabase.from('check_ins').insert({
         user_id: user.id,
-        mood_int: 5,
-        stress_int: 5,
-        reflection_text: combined.slice(0, MAX_LEN),
+        mood_int: null,
+        stress_int: null,
+        reflection_text: trimmed,
         feeling_tags: [],
-      });
+        entry_type: 'journal',
+        mode: mode === 'guided' ? 'guided' : 'free',
+        title,
+      } as any);
 
       if (error) throw error;
       freeDraft.clear();
@@ -384,7 +394,7 @@ export default function JournalNewEntry() {
                   className="flex flex-col gap-3 pt-2"
                 >
                   <Button className="w-full" asChild>
-                    <Link to="/journal">View my journal</Link>
+                    <Link to="/history">View my journal</Link>
                   </Button>
                   <Button variant="outline" className="w-full" onClick={() => goBackSmart()}>
                     Back

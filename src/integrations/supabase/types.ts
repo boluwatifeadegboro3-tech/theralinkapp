@@ -536,6 +536,7 @@ export type Database = {
           body_location: string[] | null
           created_at: string | null
           energy_level_int: number | null
+          entry_type: string
           feeling_tags: string[] | null
           free_text: string | null
           helped_response: string | null
@@ -550,6 +551,7 @@ export type Database = {
           reflection_text: string | null
           sleep_quality_int: number | null
           stress_int: number
+          title: string | null
           user_id: string
         }
         Insert: {
@@ -558,6 +560,7 @@ export type Database = {
           body_location?: string[] | null
           created_at?: string | null
           energy_level_int?: number | null
+          entry_type?: string
           feeling_tags?: string[] | null
           free_text?: string | null
           helped_response?: string | null
@@ -572,6 +575,7 @@ export type Database = {
           reflection_text?: string | null
           sleep_quality_int?: number | null
           stress_int: number
+          title?: string | null
           user_id: string
         }
         Update: {
@@ -580,6 +584,7 @@ export type Database = {
           body_location?: string[] | null
           created_at?: string | null
           energy_level_int?: number | null
+          entry_type?: string
           feeling_tags?: string[] | null
           free_text?: string | null
           helped_response?: string | null
@@ -594,6 +599,7 @@ export type Database = {
           reflection_text?: string | null
           sleep_quality_int?: number | null
           stress_int?: number
+          title?: string | null
           user_id?: string
         }
         Relationships: []
@@ -4873,6 +4879,7 @@ export type Database = {
           body_location: string[] | null
           created_at: string | null
           energy_level_int: number | null
+          entry_type: string
           feeling_tags: string[] | null
           free_text: string | null
           helped_response: string | null
@@ -4887,6 +4894,7 @@ export type Database = {
           reflection_text: string | null
           sleep_quality_int: number | null
           stress_int: number
+          title: string | null
           user_id: string
         }[]
         SetofOptions: {

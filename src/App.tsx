@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { createBrowserRouter, RouterProvider, Outlet } from "react-router-dom";
+import { createBrowserRouter, RouterProvider, Outlet, Navigate } from "react-router-dom";
 import { ThemeProvider } from "next-themes";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { SkipLink } from "@/components/SkipLink";
@@ -21,12 +21,12 @@ const CheckIn = lazy(() => import("./pages/CheckIn"));
 const Progress = lazy(() => import("./pages/Progress"));
 const GetHelp = lazy(() => import("./pages/GetHelp"));
 const Profile = lazy(() => import("./pages/Profile"));
-const Journal = lazy(() => import("./pages/Journal"));
+const History = lazy(() => import("./pages/History"));
 const TherapeuticTools = lazy(() => import("./pages/TherapeuticTools"));
 const SupportChat = lazy(() => import("./pages/SupportChat"));
 const Growth = lazy(() => import("./pages/Growth"));
 const Activity = lazy(() => import("./pages/Activity"));
-const Reflections = lazy(() => import("./pages/Reflections"));
+
 const EmergencyCalm = lazy(() => import("./pages/EmergencyCalm"));
 const MomentSpiralling = lazy(() => import("./pages/moments/Spiralling"));
 const MomentOverwhelmed = lazy(() => import("./pages/moments/Overwhelmed"));
@@ -185,10 +185,11 @@ const router = createBrowserRouter(
         { path: "/guide", element: <AppGuide /> },
         { path: "/tools", element: <TherapeuticTools /> },
         { path: "/privacy-policy", element: <PrivacyPolicy /> },
-        { path: "/journal", element: <Journal /> },
+        { path: "/history", element: <History /> },
+        { path: "/journal", element: <Navigate to="/history" replace /> },
         { path: "/sprint", element: <StabilitySprint /> },
         { path: "/growth", element: <Growth /> },
-        { path: "/reflections", element: <Reflections /> },
+        { path: "/reflections", element: <Navigate to="/history?tab=checkins" replace /> },
         { path: "/activity", element: <Activity /> },
         { path: "/progress", element: <Progress /> },
         { path: "/unsubscribe", element: <Unsubscribe /> },
