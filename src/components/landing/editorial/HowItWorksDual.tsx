@@ -103,7 +103,7 @@ export function HowItWorksDual() {
               className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[12px] font-medium mb-6"
               style={{ background: 'var(--ll-sage-light)', color: 'var(--ll-sage)' }}
             >
-              ◎ {t('how.therapist.badge', 'For therapists')}
+              ◎ {t('how.therapist.badge', 'For Therapists')}
             </div>
             <h3 className="font-display text-[28px] leading-[1.2] mb-4" style={{ color: 'var(--ll-ink)' }}>
               {t('how.therapist.title', 'Walk into every session already knowing')}
