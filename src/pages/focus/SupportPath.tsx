@@ -457,13 +457,43 @@ function StepIntensityNeed({
   );
 }
 
+type StepDef = {
+  id: string;
+  eyebrow: string;
+  title: string;
+  body?: string;
+  cta: string;
+  icon: React.ReactNode;
+  route?: string;
+  thera?: boolean;
+};
+
+async function loadEntry(id: string): Promise<Record<string, unknown>> {
+  const { data } = await supabase
+    .from("user_tool_entries")
+    .select("entry_data")
+    .eq("id", id)
+    .maybeSingle();
+  return ((data?.entry_data as Record<string, unknown>) ?? {});
+}
+
 function StepPath({
-  plan, building, topLabel, intensity, onOpen, onSaveAndExit, onTalkToThera,
+  plan, building, topLabel, intensity,
+  completed, attempts, activeIdx, feelCheckFor, escalated,
+  onCompleteStep, onFeelResult,
+  onOpen, onSaveAndExit, onTalkToThera,
 }: {
   plan: PathPlan | null;
   building: boolean;
   topLabel: string;
   intensity: number;
+  completed: string[];
+  attempts: number;
+  activeIdx: number;
+  feelCheckFor: number | null;
+  escalated: boolean;
+  onCompleteStep: (stepId: string, route?: string) => void;
+  onFeelResult: (result: "better" | "same" | "worse") => void;
   onOpen: (route: string) => void;
   onSaveAndExit: () => void;
   onTalkToThera: () => void;
@@ -477,6 +507,50 @@ function StepPath({
     );
   }
   const highIntensity = intensity >= 8;
+
+  const steps: StepDef[] = [
+    {
+      id: "reset",
+      eyebrow: "2-minute reset",
+      title: plan.reset.title,
+      body: plan.reset.why,
+      cta: "Start",
+      icon: <NotebookPen className="h-4 w-4" />,
+      route: plan.reset.route,
+    },
+    {
+      id: "journal",
+      eyebrow: "Journal prompt",
+      title: plan.journalPrompt,
+      cta: "Write",
+      icon: <NotebookPen className="h-4 w-4" />,
+      route: `/journal/new?prompt=${encodeURIComponent(plan.journalPrompt)}`,
+    },
+    ...(plan.circleTag
+      ? [{
+          id: "circle",
+          eyebrow: "A room for this",
+          title: "A peer circle is meeting around this",
+          body: "Real people, sitting with similar things. You don't have to speak.",
+          cta: "Find a circle",
+          icon: <Users className="h-4 w-4" />,
+          route: "/circles",
+        } as StepDef]
+      : []),
+    {
+      id: "thera",
+      eyebrow: "Talk it through",
+      title: "Talk it through with Thera",
+      body: "Bring this into a conversation. Pre-filled with what you named.",
+      cta: "Open Thera",
+      icon: <MessageCircle className="h-4 w-4" />,
+      thera: true,
+    },
+  ];
+
+  const active = steps[Math.min(activeIdx, steps.length - 1)];
+  const totalAttempts = Math.min(attempts, 3);
+
   return (
     <div>
       {highIntensity && (
@@ -491,7 +565,9 @@ function StepPath({
 
       <p className="font-display italic text-foreground/80 leading-relaxed mb-2">{plan.acknowledgement}</p>
       <h1 className="font-display text-2xl md:text-3xl text-foreground mb-2">Your path for the next few minutes</h1>
-      <p className="text-sm text-muted-foreground mb-6">You chose <span className="text-foreground">"{topLabel}"</span>. Here's where to start.</p>
+      <p className="text-sm text-muted-foreground mb-6">
+        You chose <span className="text-foreground">"{topLabel}"</span>. We'll go one step at a time — pause whenever you need.
+      </p>
 
       <PathCard
         icon={<Sparkles className="h-4 w-4" />}
@@ -499,44 +575,80 @@ function StepPath({
         title={plan.insight}
       />
 
-      <PathCard
-        icon={<NotebookPen className="h-4 w-4" />}
-        eyebrow="2-minute reset"
-        title={plan.reset.title}
-        body={plan.reset.why}
-        cta="Start"
-        onClick={() => onOpen(plan.reset.route)}
-        accent
-      />
+      {/* Progress dots */}
+      <div className="flex items-center gap-1.5 mb-4 mt-1">
+        {steps.map((s, i) => (
+          <span
+            key={s.id}
+            className={cn(
+              "h-1.5 rounded-full transition-all",
+              i === activeIdx ? "w-6 bg-primary" : completed.includes(s.id) ? "w-3 bg-primary/50" : "w-3 bg-muted",
+            )}
+          />
+        ))}
+        <span className="ml-auto text-[11px] uppercase tracking-wide text-muted-foreground">
+          Attempt {totalAttempts}/3
+        </span>
+      </div>
 
-
-      <PathCard
-        icon={<NotebookPen className="h-4 w-4" />}
-        eyebrow="Journal prompt"
-        title={plan.journalPrompt}
-        cta="Write"
-        onClick={() => onOpen(`/journal/new?prompt=${encodeURIComponent(plan.journalPrompt)}`)}
-      />
-
-      {plan.circleTag && (
+      {/* Escalation block — replaces the next step after 3 unresolved attempts */}
+      {escalated ? (
+        <div className="rounded-2xl border border-destructive/40 bg-destructive/[0.04] p-5 mb-3">
+          <p className="font-display italic text-foreground/90 leading-relaxed mb-2">
+            We've tried a few things and it's still heavy. That's worth more than I can hold.
+          </p>
+          <p className="text-sm text-muted-foreground mb-4">
+            Please reach out to someone who can sit with you in a way I can't.
+          </p>
+          <div className="space-y-2">
+            <Button onClick={() => onOpen("/my-therapist")} className="w-full" variant="outline">
+              Talk to your therapist
+            </Button>
+            <Button onClick={() => onOpen("/find-support")} className="w-full" variant="outline">
+              Find support
+            </Button>
+            <Button onClick={() => onOpen("/get-help")} className="w-full" variant="destructive">
+              Get crisis help now
+            </Button>
+          </div>
+          <p className="text-xs text-muted-foreground mt-4 leading-relaxed">
+            UK: Samaritans 116 123 (free, 24/7) · Shout: text 85258 · 999 if you are in immediate danger.
+          </p>
+        </div>
+      ) : feelCheckFor !== null ? (
+        <div className="rounded-2xl border border-primary/30 bg-primary/[0.04] p-5 mb-3">
+          <p className="font-display italic text-foreground/90 leading-snug mb-3">How do you feel now?</p>
+          <p className="text-xs text-muted-foreground mb-4">No right answer. We'll keep going if you need.</p>
+          <div className="grid grid-cols-3 gap-2">
+            <Button variant="outline" size="sm" onClick={() => onFeelResult("better")}>Better</Button>
+            <Button variant="outline" size="sm" onClick={() => onFeelResult("same")}>Same</Button>
+            <Button variant="outline" size="sm" onClick={() => onFeelResult("worse")}>Worse</Button>
+          </div>
+        </div>
+      ) : (
         <PathCard
-          icon={<Users className="h-4 w-4" />}
-          eyebrow="A room for this"
-          title="A peer circle is meeting around this"
-          body="Real people, sitting with similar things. You don't have to speak."
-          cta="Find a circle"
-          onClick={() => onOpen("/circles")}
+          icon={active.icon}
+          eyebrow={active.eyebrow}
+          title={active.title}
+          body={active.body}
+          cta={active.cta}
+          accent
+          onClick={() => {
+            if (active.thera) {
+              onCompleteStep(active.id);
+              onTalkToThera();
+            } else {
+              onCompleteStep(active.id, active.route);
+            }
+          }}
         />
       )}
 
-      <PathCard
-        icon={<MessageCircle className="h-4 w-4" />}
-        eyebrow="Talk it through"
-        title="Talk it through with Thera"
-        body="Bring this into a conversation. Pre-filled with what you named."
-        cta="Open Thera"
-        onClick={onTalkToThera}
-      />
+      {!escalated && feelCheckFor === null && activeIdx > 0 && (
+        <p className="text-xs text-muted-foreground mt-2 text-center">
+          You've tried {completed.length} {completed.length === 1 ? "thing" : "things"} so far.
+        </p>
+      )}
 
       <p className="text-sm text-muted-foreground mt-6 text-center italic">{plan.gentleNextStep}</p>
 
@@ -545,9 +657,14 @@ function StepPath({
           <button onClick={onSaveAndExit} className="text-xs text-muted-foreground hover:text-foreground underline-offset-2 hover:underline">
             Save my path for later
           </button>
-          <Button onClick={() => onOpen(plan.reset.route)} size="lg">
-            Start with the reset
-          </Button>
+          {!escalated && feelCheckFor === null && (
+            <Button onClick={() => {
+              if (active.thera) { onCompleteStep(active.id); onTalkToThera(); }
+              else if (active.route) onCompleteStep(active.id, active.route);
+            }} size="lg">
+              {active.cta}
+            </Button>
+          )}
         </div>
       </div>
     </div>
