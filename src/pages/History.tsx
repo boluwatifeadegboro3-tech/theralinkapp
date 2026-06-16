@@ -220,7 +220,7 @@ export default function History() {
         </div>
       </header>
 
-      <main className="max-w-2xl mx-auto md:mx-0" style={{ padding: '0 20px' }}>
+      <main className="w-full max-w-screen-2xl mx-auto lg:px-8" style={{ padding: '0 20px' }}>
         {/* Title */}
         <div style={{ marginTop: 18, marginBottom: 16, display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 12 }}>
           <div>
