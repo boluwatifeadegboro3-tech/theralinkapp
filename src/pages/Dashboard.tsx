@@ -39,6 +39,7 @@ import { MyTherapistCard, NextSessionPill } from '@/components/client';
 import { SubscriptionSuccessModal } from '@/components/subscription';
 import { InstallPrompt } from '@/components/InstallPrompt';
 import { AppFooter } from '@/components/layout/AppFooter';
+import { DesktopShell } from '@/components/layout/DesktopShell';
 import { getPersonalizedQuote } from '@/data/quotes';
 
 export default function Dashboard() {
@@ -135,72 +136,67 @@ export default function Dashboard() {
       />
 
       <AppScrollContainer id="main-content" className="">
-        <div className="w-full px-5 md:px-10 pt-3 lg:grid lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-8 lg:items-start">
-          {/* Primary column */}
-          <div className="space-y-5 min-w-0">
-            <div className="space-y-2">
-              <RiskFlagWarning hasRiskFlag={hasRiskFlag} />
-              <NextSessionPill className="w-full" />
-              {user && (
-                <PageErrorBoundary>
-                  <TherapistConnectionBanner userId={user.id} />
-                </PageErrorBoundary>
-              )}
-              <UpdateExperiencesPrompt />
-              <WelcomeCard />
-              {(() => {
-                const createdAt = (profile as any)?.created_at ? new Date((profile as any).created_at).getTime() : Date.now();
-                const daysSinceSignup = (Date.now() - createdAt) / (1000 * 60 * 60 * 24);
-                return daysSinceSignup < 1 ? <JourneyPill /> : <TodaysPlanCard />;
-              })()}
-            </div>
-
-            {/* Greeting */}
-            <HeroGreeting nickname={profile?.nickname || null} checkIns={checkIns} />
-
-            {/* Connected therapist — surfaced near the top so it's not buried */}
-            <MyTherapistCard />
-
-            {/* Mid grid: Mood · Focus · Recents */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              <MoodQuickCard todayCheckedIn={todayCheckedIn} />
-              <FocusAreasMiniCard />
-            </div>
-
-            {/* Crisis row */}
-            <div className="space-y-2">
-              <p className="eyebrow" style={{ color: '#4a7c6a' }}>If you're in crisis</p>
-              <EmergencyRegulationButton variant="inline" />
-            </div>
-
-            {/* Right now (Moments) */}
-            <RightNowSection />
-
-            {/* Between-session support */}
-            <BetweenSessionGrid />
-
-            {/* Secondary surfaces below the fold on mobile */}
-            <div className="lg:hidden space-y-3">
+        <DesktopShell
+          rightRail={
+            <>
               <TherapistSuggestionCard />
-            </div>
+            </>
+          }
+        >
+          <div className="w-full px-5 md:px-10 lg:px-0 pt-3 pb-8 max-w-3xl xl:max-w-none">
+            <div className="space-y-5 min-w-0">
+              <div className="space-y-2">
+                <RiskFlagWarning hasRiskFlag={hasRiskFlag} />
+                <NextSessionPill className="w-full" />
+                {user && (
+                  <PageErrorBoundary>
+                    <TherapistConnectionBanner userId={user.id} />
+                  </PageErrorBoundary>
+                )}
+                <UpdateExperiencesPrompt />
+                <WelcomeCard />
+                {(() => {
+                  const createdAt = (profile as any)?.created_at ? new Date((profile as any).created_at).getTime() : Date.now();
+                  const daysSinceSignup = (Date.now() - createdAt) / (1000 * 60 * 60 * 24);
+                  return daysSinceSignup < 1 ? <JourneyPill /> : <TodaysPlanCard />;
+                })()}
+              </div>
 
-            {/* Daily reflection */}
-            <div
-              className="rounded-[20px] p-6 text-center"
-              style={{ background: 'linear-gradient(135deg, #f5ede8 0%, #f0ece0 100%)' }}
-            >
-              <p className="eyebrow mb-3" style={{ color: '#4a7c6a' }}>Daily reflection</p>
-              <p className="font-display italic text-xl md:text-2xl leading-snug" style={{ color: '#b8975a' }}>
-                "{quote.text}"
-              </p>
+              <HeroGreeting nickname={profile?.nickname || null} checkIns={checkIns} />
+
+              <MyTherapistCard />
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <MoodQuickCard todayCheckedIn={todayCheckedIn} />
+                <FocusAreasMiniCard />
+              </div>
+
+              <div className="space-y-2">
+                <p className="eyebrow" style={{ color: '#4a7c6a' }}>If you're in crisis</p>
+                <EmergencyRegulationButton variant="inline" />
+              </div>
+
+              <RightNowSection />
+
+              <BetweenSessionGrid />
+
+              {/* Secondary content shown inline on viewports without the right rail (<xl) */}
+              <div className="xl:hidden space-y-3">
+                <TherapistSuggestionCard />
+              </div>
+
+              <div
+                className="rounded-[20px] p-6 text-center"
+                style={{ background: 'linear-gradient(135deg, #f5ede8 0%, #f0ece0 100%)' }}
+              >
+                <p className="eyebrow mb-3" style={{ color: '#4a7c6a' }}>Daily reflection</p>
+                <p className="font-display italic text-xl md:text-2xl leading-snug" style={{ color: '#b8975a' }}>
+                  "{quote.text}"
+                </p>
+              </div>
             </div>
           </div>
-
-          {/* Sidebar (desktop only) — secondary content, never competing for the primary action */}
-          <aside className="hidden lg:block space-y-4 lg:sticky lg:top-4 lg:self-start">
-            <TherapistSuggestionCard />
-          </aside>
-        </div>
+        </DesktopShell>
         <Day14RecheckModal />
       </AppScrollContainer>
 
