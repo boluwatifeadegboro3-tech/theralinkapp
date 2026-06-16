@@ -144,7 +144,7 @@ export default function SupportPath() {
       const p = data as PathPlan;
       setPlan(p);
 
-      // Persist
+      // Persist and keep the row id so we can update progress
       try {
         const entryRow = {
           user_id: user!.id,
@@ -156,9 +156,20 @@ export default function SupportPath() {
             need_type: needType,
             plan: p,
             completed: [],
+            attempts: 0,
           },
         } as never;
-        await supabase.from("user_tool_entries").insert(entryRow);
+        const { data: inserted } = await supabase
+          .from("user_tool_entries")
+          .insert(entryRow)
+          .select("id")
+          .single();
+        if (inserted?.id) setEntryId(inserted.id as string);
+        setCompleted([]);
+        setAttempts(0);
+        setActiveIdx(0);
+        setFeelCheckFor(null);
+        setEscalated(false);
       } catch (e) {
         console.warn("focus_path persist failed", e);
       }
