@@ -163,6 +163,9 @@ export default function Dashboard() {
                 })()}
               </div>
 
+              <SavedPathCard />
+
+
               <HeroGreeting nickname={profile?.nickname || null} checkIns={checkIns} />
 
               <MyTherapistCard />
