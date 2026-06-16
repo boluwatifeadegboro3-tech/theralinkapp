@@ -9,7 +9,21 @@ export type Message = {
   role: 'user' | 'assistant';
   content: string;
   timestamp: Date;
+  chips?: string[];
 };
+
+const CHIP_RE = /\n?\s*\[CHIPS\][^\n]*$/i;
+function parseChips(raw: string): { content: string; chips: string[] } {
+  const m = raw.match(CHIP_RE);
+  if (!m) return { content: raw, chips: [] };
+  const chipsLine = m[0].replace(/^\s*\n?\s*\[CHIPS\]/i, '').trim();
+  const chips = chipsLine
+    .split('|')
+    .map((s) => s.trim())
+    .filter(Boolean)
+    .slice(0, 3);
+  return { content: raw.replace(CHIP_RE, '').trimEnd(), chips };
+}
 
 export type ConversationAnalysis = {
   primaryEmotion: string;
