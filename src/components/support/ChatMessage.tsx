@@ -13,9 +13,10 @@ import { useTranslation } from 'react-i18next';
 interface ChatMessageProps {
   message: Message;
   analysis?: ConversationAnalysis | null;
+  onChipClick?: (chip: string) => void;
 }
 
-export function ChatMessage({ message, analysis }: ChatMessageProps) {
+export function ChatMessage({ message, analysis, onChipClick }: ChatMessageProps) {
   const { t } = useTranslation('support');
   const isUser = message.role === 'user';
   const [copied, setCopied] = useState(false);
@@ -125,6 +126,22 @@ export function ChatMessage({ message, analysis }: ChatMessageProps) {
                   </>
                 )}
               </Button>
+            </div>
+          )}
+
+          {/* Suggestion chips */}
+          {!isUser && message.chips && message.chips.length > 0 && (
+            <div className="mt-3 flex flex-wrap gap-2">
+              {message.chips.map((chip) => (
+                <button
+                  key={chip}
+                  type="button"
+                  onClick={() => onChipClick?.(chip)}
+                  className="text-xs px-3 py-1.5 rounded-full border border-border bg-background hover:bg-muted text-foreground/80 hover:text-foreground transition-colors"
+                >
+                  {chip}
+                </button>
+              ))}
             </div>
           )}
 

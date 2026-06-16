@@ -9,7 +9,21 @@ export type Message = {
   role: 'user' | 'assistant';
   content: string;
   timestamp: Date;
+  chips?: string[];
 };
+
+const CHIP_RE = /\n?\s*\[CHIPS\][^\n]*$/i;
+function parseChips(raw: string): { content: string; chips: string[] } {
+  const m = raw.match(CHIP_RE);
+  if (!m) return { content: raw, chips: [] };
+  const chipsLine = m[0].replace(/^\s*\n?\s*\[CHIPS\]/i, '').trim();
+  const chips = chipsLine
+    .split('|')
+    .map((s) => s.trim())
+    .filter(Boolean)
+    .slice(0, 3);
+  return { content: raw.replace(CHIP_RE, '').trimEnd(), chips };
+}
 
 export type ConversationAnalysis = {
   primaryEmotion: string;
@@ -197,18 +211,21 @@ export function useSupportChat() {
     
     const upsertAssistant = (nextChunk: string) => {
       assistantContent += nextChunk;
+      // Hide a partial/complete [CHIPS] tail from the visible stream.
+      const chipIdx = assistantContent.search(/\n?\s*\[CHIPS\]/i);
+      const visible = chipIdx >= 0 ? assistantContent.slice(0, chipIdx).trimEnd() : assistantContent;
       setMessages(prev => {
         const last = prev[prev.length - 1];
         if (last?.role === "assistant") {
-          return prev.map((m, i) => 
-            i === prev.length - 1 
-              ? { ...m, content: assistantContent } 
+          return prev.map((m, i) =>
+            i === prev.length - 1
+              ? { ...m, content: visible }
               : m
           );
         }
-        return [...prev, { 
-          role: "assistant", 
-          content: assistantContent,
+        return [...prev, {
+          role: "assistant",
+          content: visible,
           timestamp: new Date()
         }];
       });
@@ -317,10 +334,20 @@ export function useSupportChat() {
         }
       }
 
-      // Save assistant message after streaming completes
+      // Parse chips and finalize visible content + chips on the last assistant message
+      const { content: finalContent, chips } = parseChips(assistantContent);
+      setMessages(prev => {
+        const last = prev[prev.length - 1];
+        if (last?.role !== 'assistant') return prev;
+        return prev.map((m, i) =>
+          i === prev.length - 1 ? { ...m, content: finalContent, chips } : m,
+        );
+      });
+
+      // Save assistant message after streaming completes (store visible content only)
       const finalConvId = currentConversationId || await pendingConversationRef.current;
-      if (finalConvId && assistantContent) {
-        saveMessage(finalConvId, 'assistant', assistantContent);
+      if (finalConvId && finalContent) {
+        saveMessage(finalConvId, 'assistant', finalContent);
       }
 
       // Non-blocking emotional analysis after stream completes

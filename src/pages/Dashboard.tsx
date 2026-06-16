@@ -21,6 +21,7 @@ import { FocusAreasMiniCard } from '@/components/dashboard/FocusAreasMiniCard';
 
 import { SectionHeader } from '@/components/dashboard/SectionHeader';
 import { BetweenSessionGrid } from '@/components/dashboard/BetweenSessionGrid';
+import { SavedPathCard } from '@/components/dashboard/SavedPathCard';
 import { MomentsGrid } from '@/components/dashboard/MomentsGrid';
 import { RiskFlagWarning } from '@/components/dashboard/RiskFlagWarning';
 
@@ -161,6 +162,9 @@ export default function Dashboard() {
                   return daysSinceSignup < 1 ? <JourneyPill /> : <TodaysPlanCard />;
                 })()}
               </div>
+
+              <SavedPathCard />
+
 
               <HeroGreeting nickname={profile?.nickname || null} checkIns={checkIns} />
 
