@@ -129,6 +129,22 @@ export function ChatMessage({ message, analysis, onChipClick }: ChatMessageProps
             </div>
           )}
 
+          {/* Suggestion chips */}
+          {!isUser && message.chips && message.chips.length > 0 && (
+            <div className="mt-3 flex flex-wrap gap-2">
+              {message.chips.map((chip) => (
+                <button
+                  key={chip}
+                  type="button"
+                  onClick={() => onChipClick?.(chip)}
+                  className="text-xs px-3 py-1.5 rounded-full border border-border bg-background hover:bg-muted text-foreground/80 hover:text-foreground transition-colors"
+                >
+                  {chip}
+                </button>
+              ))}
+            </div>
+          )}
+
           {/* Conversation analysis card — only on last AI message */}
           {!isUser && analysis && (
             <ConversationInsightCard analysis={analysis} />
