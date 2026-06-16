@@ -211,18 +211,21 @@ export function useSupportChat() {
     
     const upsertAssistant = (nextChunk: string) => {
       assistantContent += nextChunk;
+      // Hide a partial/complete [CHIPS] tail from the visible stream.
+      const chipIdx = assistantContent.search(/\n?\s*\[CHIPS\]/i);
+      const visible = chipIdx >= 0 ? assistantContent.slice(0, chipIdx).trimEnd() : assistantContent;
       setMessages(prev => {
         const last = prev[prev.length - 1];
         if (last?.role === "assistant") {
-          return prev.map((m, i) => 
-            i === prev.length - 1 
-              ? { ...m, content: assistantContent } 
+          return prev.map((m, i) =>
+            i === prev.length - 1
+              ? { ...m, content: visible }
               : m
           );
         }
-        return [...prev, { 
-          role: "assistant", 
-          content: assistantContent,
+        return [...prev, {
+          role: "assistant",
+          content: visible,
           timestamp: new Date()
         }];
       });
