@@ -24,15 +24,14 @@ export function DesktopShell({ children, rightRail, className }: DesktopShellPro
   return (
     <div className="lg:flex lg:items-start lg:gap-6 lg:px-6 xl:px-8">
       <ClientSidebar />
-      <main
-        id="main-content"
+      <div
         className={cn(
-          'flex-1 min-w-0',
+          'flex-1 min-w-0 w-full',
           className
         )}
       >
         {children}
-      </main>
+      </div>
       {rightRail && (
         <aside
           className="hidden xl:block w-[320px] shrink-0 sticky top-4 self-start max-h-[calc(100dvh-2rem)] overflow-y-auto pr-1 space-y-4"
