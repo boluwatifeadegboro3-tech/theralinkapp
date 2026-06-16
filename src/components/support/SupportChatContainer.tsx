@@ -120,6 +120,31 @@ export function SupportChatContainer() {
     setHistoryOpen(false);
   };
 
+  const handleChipClick = (chip: string) => {
+    const c = chip.toLowerCase();
+    if (c.includes('get help') || c.includes('crisis')) {
+      navigate('/get-help');
+      return;
+    }
+    if (c.includes('safe') && c.includes('struggling')) {
+      void doSend("I'm safe, just struggling. Can you stay with me?");
+      return;
+    }
+    if (c.includes('journal')) {
+      navigate('/journal/new');
+      return;
+    }
+    if (c.includes('moment') || c.includes('reset')) {
+      navigate('/focus/path');
+      return;
+    }
+    if (c.includes('not now') || c.includes('dismiss')) {
+      return;
+    }
+    // Default: treat as a quick user reply.
+    void doSend(chip);
+  };
+
   const lastMessage = messages[messages.length - 1];
 
   return (
