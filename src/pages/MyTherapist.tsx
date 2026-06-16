@@ -300,14 +300,15 @@ export default function MyTherapist() {
     <div className="min-h-screen bg-background">
       {/* Header */}
       <header className="border-b border-border/30 bg-card/50 backdrop-blur-sm sticky top-0 z-40">
-        <div className="container mx-auto px-4 py-3 flex items-center gap-3">
+        <div className="w-full max-w-screen-2xl mx-auto px-4 lg:px-8 py-3 flex items-center gap-3">
           <SmartBackButton label={t('myTherapist.backToDashboard')} className="gap-2 text-muted-foreground hover:text-foreground" />
 
           <h1 className="font-semibold text-foreground">{t('myTherapist.title')}</h1>
         </div>
       </header>
 
-      <main className="container mx-auto px-4 py-6 max-w-3xl space-y-6">
+      <main className="w-full max-w-screen-2xl mx-auto px-4 lg:px-8 py-6">
+        <div className="max-w-4xl mx-auto lg:mx-0 space-y-6">
         {/* Therapist profile card */}
         <Card className="border-primary/20 bg-card">
           <CardContent className="p-6">

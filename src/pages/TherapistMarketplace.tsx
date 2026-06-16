@@ -242,7 +242,7 @@ export default function TherapistMarketplace() {
         </div>
       </header>
 
-      <main className="flex-1 container mx-auto px-4 py-8 max-w-5xl">
+      <main className="flex-1 w-full max-w-screen-2xl mx-auto px-4 lg:px-8 py-8">
         <NextSessionPill className="mb-5" />
 
         <div className="mb-6">

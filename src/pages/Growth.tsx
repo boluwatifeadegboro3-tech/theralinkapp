@@ -196,7 +196,8 @@ export default function Growth() {
         <h1 className="font-semibold text-lg flex-1" style={{ color: INK }}>Progress</h1>
       </header>
 
-      <main className="container mx-auto px-4 py-6 max-w-2xl space-y-6">
+      <main className="w-full max-w-screen-2xl mx-auto px-4 lg:px-8 py-6">
+        <div className="max-w-3xl mx-auto lg:mx-0 space-y-6">
         <NextSessionPill className="w-full" />
 
         {/* Title */}
