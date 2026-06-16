@@ -196,7 +196,7 @@ export default function History() {
         }}
       >
         <div
-          className="max-w-2xl mx-auto md:mx-0 md:ml-0 md:pl-2"
+          className="w-full max-w-screen-2xl mx-auto px-2 lg:px-8"
           style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
