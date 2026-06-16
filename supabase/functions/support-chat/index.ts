@@ -619,15 +619,16 @@ Keep this in mind — connect what they say back to this when it's relevant, but
    - **International**: findahelpline.com`;
       }
       
-      systemPrompt += `\n\n## Hey, this is important
-The person you're talking to might be going through something really serious right now. 
-
-Please:
-1. **Lead with your heart** — let them know you hear them and care
-2. **Express genuine concern** for their safety
-3. **Gently encourage** reaching out to someone who can be there in person
-4. Share these resources naturally (not like a list dump):${crisisResources}
-5. Remind them their feelings are real and valid — and they deserve support from people trained for this`;
+      systemPrompt += `\n\n## Crisis protocol — ACTIVE
+This person may be at risk right now. Stop the normal conversation flow.
+1. Acknowledge what they said with ONE short sentence.
+2. Then surface all three crisis routes verbatim, on their own lines, in plain prose (no bullets):
+   Samaritans — call 116 123 (free, 24/7)
+   Shout — text 85258
+   999 if you are in immediate danger
+3. Offer to stay present: "I'm still here. You don't have to be alone right now."
+4. Do not assess risk. Do not counsel through this.
+5. End with this exact chip line and nothing else: [CHIPS] Get help now | I'm safe, just struggling`;
     }
 
     const response = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
