@@ -57,7 +57,7 @@ export default function SupportPath() {
   const [feelCheckFor, setFeelCheckFor] = useState<number | null>(null);
   const [escalated, setEscalated] = useState<boolean>(false);
 
-  // Load latest selection
+  // Load latest selection + resume any unfinished path from today
   useEffect(() => {
     let cancelled = false;
     (async () => {
@@ -72,9 +72,33 @@ export default function SupportPath() {
       const c = ((data?.custom_focus_areas as string[] | null) ?? []).filter(Boolean);
       setSelectedItems(items);
       setCustoms(c);
-      // Default the loudest item to the first if there's only one
       if (items.length === 1) setTopItem(items[0]);
       else if (items.length === 0 && c.length === 1) setTopItem(`__custom__:${c[0]}`);
+
+      // Try to resume today's unfinished path
+      const since = new Date(Date.now() - 18 * 60 * 60 * 1000).toISOString();
+      const { data: rows } = await supabase
+        .from("user_tool_entries")
+        .select("id, entry_data, created_at")
+        .eq("user_id", user.id)
+        .eq("tool_type", "focus_path")
+        .gte("created_at", since)
+        .order("created_at", { ascending: false })
+        .limit(1);
+      const row = rows?.[0];
+      const ed = (row?.entry_data ?? {}) as Record<string, unknown>;
+      const resume = ed && (ed as any).plan && !(ed as any).resolved_at && !(ed as any).escalated_at;
+      if (!cancelled && resume && row) {
+        setEntryId(row.id as string);
+        setTopItem(((ed as any).top_item as string) ?? null);
+        setIntensity(((ed as any).intensity as number) ?? 5);
+        setNeedType(((ed as any).need_type as NeedType) ?? "make_sense");
+        setPlan((ed as any).plan as PathPlan);
+        setCompleted(((ed as any).completed as string[]) ?? []);
+        setAttempts(((ed as any).attempts as number) ?? 0);
+        setEscalated(Boolean((ed as any).escalated_at));
+        setStep(3);
+      }
       setLoading(false);
     })();
     return () => { cancelled = true; };
@@ -83,6 +107,7 @@ export default function SupportPath() {
   // Auto-advance acknowledgement step
   useEffect(() => {
     if (step !== 0 || loading) return;
+    if (plan) return; // resumed — skip acknowledge
     const t = window.setTimeout(() => setStep(1), 1800);
     return () => window.clearTimeout(t);
   }, [step, loading]);
