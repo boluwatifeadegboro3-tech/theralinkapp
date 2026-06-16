@@ -279,6 +279,7 @@ export function SupportChatContainer() {
                       key={message.id || index}
                       message={message}
                       analysis={null}
+                      onChipClick={index === messages.length - 1 ? handleChipClick : undefined}
                     />
                   ))}
                   {isLoading && lastMessage?.role === 'user' && <TypingIndicator />}
