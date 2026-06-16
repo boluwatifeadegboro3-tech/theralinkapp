@@ -545,6 +545,7 @@ export default function MyTherapist() {
             </Card>
           </TabsContent>
         </Tabs>
+        </div>
       </main>
 
       {/* Request session dialog */}

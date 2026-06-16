@@ -373,6 +373,7 @@ export default function Growth() {
             Small consistent acts add up. Keep going.
           </p>
         </div>
+        </div>
       </main>
       <MobileBottomNav />
     </div>
