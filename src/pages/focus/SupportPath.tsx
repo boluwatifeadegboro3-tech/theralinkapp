@@ -50,6 +50,13 @@ export default function SupportPath() {
   const [plan, setPlan] = useState<PathPlan | null>(null);
   const [building, setBuilding] = useState(false);
 
+  const [entryId, setEntryId] = useState<string | null>(null);
+  const [completed, setCompleted] = useState<string[]>([]);
+  const [attempts, setAttempts] = useState<number>(0);
+  const [activeIdx, setActiveIdx] = useState<number>(0);
+  const [feelCheckFor, setFeelCheckFor] = useState<number | null>(null);
+  const [escalated, setEscalated] = useState<boolean>(false);
+
   // Load latest selection
   useEffect(() => {
     let cancelled = false;
