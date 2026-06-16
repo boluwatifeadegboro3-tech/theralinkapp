@@ -334,10 +334,20 @@ export function useSupportChat() {
         }
       }
 
-      // Save assistant message after streaming completes
+      // Parse chips and finalize visible content + chips on the last assistant message
+      const { content: finalContent, chips } = parseChips(assistantContent);
+      setMessages(prev => {
+        const last = prev[prev.length - 1];
+        if (last?.role !== 'assistant') return prev;
+        return prev.map((m, i) =>
+          i === prev.length - 1 ? { ...m, content: finalContent, chips } : m,
+        );
+      });
+
+      // Save assistant message after streaming completes (store visible content only)
       const finalConvId = currentConversationId || await pendingConversationRef.current;
-      if (finalConvId && assistantContent) {
-        saveMessage(finalConvId, 'assistant', assistantContent);
+      if (finalConvId && finalContent) {
+        saveMessage(finalConvId, 'assistant', finalContent);
       }
 
       // Non-blocking emotional analysis after stream completes
