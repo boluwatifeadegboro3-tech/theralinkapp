@@ -135,7 +135,7 @@ export default function FocusAreas({ mode = 'settings', onComplete }: FocusAreas
     <SoftTransition className="min-h-screen bg-background pb-32">
       {/* head handled at app level */}
 
-      <div className="max-w-2xl mx-auto px-5 pt-5">
+      <div className="w-full max-w-screen-2xl mx-auto px-5 lg:px-8 pt-5">
         {mode === 'settings' && (
           <button
             type="button"
@@ -166,7 +166,7 @@ export default function FocusAreas({ mode = 'settings', onComplete }: FocusAreas
                     </span>
                   </AccordionTrigger>
                   <AccordionContent className="pb-6">
-                    <div className="grid grid-cols-2 gap-2.5">
+                    <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2.5">
                       {group.items.map((item) => {
                         const isSelected = selected.has(item.id);
                         return (
@@ -218,7 +218,7 @@ export default function FocusAreas({ mode = 'settings', onComplete }: FocusAreas
                 </Button>
               </div>
               {customEntries.length > 0 && (
-                <div className="grid grid-cols-2 gap-2.5">
+                <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2.5">
                   {customEntries.map((entry) => (
                     <div
                       key={entry}

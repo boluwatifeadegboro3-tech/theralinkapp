@@ -243,7 +243,7 @@ export default function Profile() {
   return (
     <div className="min-h-screen flex flex-col bg-background pb-28 md:pb-0">
       <header className="border-b border-border bg-card/50 backdrop-blur-sm sticky top-0 z-40">
-        <div className="container mx-auto px-3 sm:px-4 py-3 flex items-center justify-between gap-2">
+        <div className="w-full max-w-screen-2xl mx-auto px-3 sm:px-4 lg:px-8 py-3 flex items-center justify-between gap-2">
           <Link to="/dashboard" className="flex items-center gap-2 shrink-0">
             <TheralinkLogo size="lg" />
             <span className="text-base font-bold text-foreground hidden sm:inline">THERALINK</span>
@@ -271,8 +271,8 @@ export default function Profile() {
         </div>
       </header>
 
-      <main className="flex-1 container mx-auto px-4 py-8">
-        <div className="max-w-lg mx-auto space-y-6">
+      <main className="flex-1 w-full max-w-screen-2xl mx-auto px-4 lg:px-8 py-8">
+        <div className="max-w-3xl mx-auto lg:mx-0 space-y-6">
           <div>
             <h1 className="font-display font-light text-3xl md:text-4xl text-foreground leading-tight tracking-tight mb-1">{t('settings:title')}</h1>
             <p className="font-sans text-muted-foreground">{t('settings:profile.description', 'Manage your account and preferences.')}</p>

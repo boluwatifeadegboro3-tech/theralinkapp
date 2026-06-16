@@ -1,52 +1,66 @@
-## Scope
+# Full-Width Desktop Layout
 
-Three small UI changes, no schema changes.
+Note: This overrides the existing memory rule "Internal apps left-pinned on desktop (md:ml-0 md:pl-12)". I'll update that memory once shipped.
 
-### 1. Check-in history list (Check-ins tab on `/journal`)
+## Goal
 
-Match the uploaded mockup. Edits live in `src/components/history/CheckinCard.tsx` + a new stats strip in `src/pages/History.tsx` (Check-ins tab only).
+Make TheraLink use the full viewport width on screens ≥1024px via a true multi-column shell. Mobile (<768px) stays pixel-identical. Design tokens (colors, fonts, spacing, radii, shadows) unchanged.
 
-- **Stats strip** (replaces the current `HistoryInsightBanner` on the Check-ins tab): single forest-green card with three columns: total check-ins (filtered by period), average mood (1 decimal), current day streak.
-- **Card layout**: left rail = circular emoji avatar + small `5/10` mood badge underneath. Right side = bold mood label (Overwhelmed / Frustrated / Calm / Hopeful / Steady / Neutral / Low — derived from `mood_int` band), then `9:44 am · Morning check-in` meta line, then 2-line clamp of `reflection_text`, then humanized feeling-tag pills.
-- **Footer row**: `Stress` label + horizontal bar (color graded: green ≤3, amber 4–6, red ≥7) with `7/10` on the right. Hidden if `stress_int` is null.
-- Section headers change from "Today / Yesterday / This week" to `TODAY · 15 JUN` style (uppercase eyebrow + date).
-- Journal tab stays as-is.
+## Approach: one shared `AppShell`, not per-page rewrites
 
-### 2. Check-in detail modal (`EntryDetailDialog` when entry has no journal-only fields)
+Add a single `AppShell` wrapper used by all authenticated client pages, plus extend the existing `TherapistLayout` similarly. Each shell defines a CSS grid:
 
-Redesign to match the second screenshot — only when opened from the Check-ins tab (pass an `isCheckin` prop from `History.tsx`).
-
-- Big emoji + mood label as the title, `Monday, 15 June 2026 · 9:44 AM` as subtitle.
-- Three stat tiles in a row: **Mood `5/10`**, **Stress `7/10`**, **Sleep `4 hrs`** (Sleep tile rendered only if `sleep_hours` exists on the row; otherwise the row falls back to two tiles).
-- `WHAT'S GOING ON` section: humanized feeling-tag pills.
-- `YOUR NOTE` section: bordered cream card with the reflection text, or muted "No note on this entry." placeholder.
-- `Delete entry` ghost button at the bottom (existing confirm flow kept).
-- Journal entries keep the current dialog.
-
-### 3. Humanize "Top themes this week" (`src/pages/Growth.tsx`)
-
-In the `themes` mapper at line ~180, run each label through `formatFeelingTag()` from `@/lib/checkin/tagLabels` so `make_sense` renders as "Make sense of it", `be_heard` as "Feel heard", etc. No other changes to that card.
-
-### 4. Add a Journal tile to Between-session support (`BetweenSessionGrid`)
-
-Insert a new tile between "Check-in history" and "Close the day":
-
-```
-id: 'journal'
-icon: NotebookPen (lucide)
-label: 'Journal'
-description: 'Write whatever\'s on your mind'
-to: '/journal/new'
+```text
+lg+ client:     [Sidebar 220px] [Main 1fr] [RightRail 300px]
+lg+ therapist:  [Sidebar 240px] [Main 1fr] [RightRail 320px]
+md  (768–1023): [Sidebar 64px icon-only] [Main 1fr]   (right rail hidden)
+sm  (<768):     existing mobile layout, bottom nav, no sidebar
 ```
 
-The existing "Check-in history" tile stays (still routes to `/journal` which is the history page).
+Implementation: `grid grid-cols-1 md:grid-cols-[64px_1fr] lg:grid-cols-[220px_1fr_300px]` (therapist: 240/1fr/320). Right rail is `<aside>` with `hidden lg:block`. Sidebar collapses to icons at md, hidden at sm.
 
-## Files
+## Removing the narrow column
 
-- Edit `src/pages/History.tsx` — new check-in stats strip, new section-header format, pass `isCheckin` to dialog.
-- Edit `src/components/history/CheckinCard.tsx` — mood badge, mood-label mapping, stress bar.
-- Edit `src/components/journal/EntryDetailDialog.tsx` — new check-in layout branch behind `isCheckin` prop.
-- Edit `src/pages/Growth.tsx` — wrap theme labels with `formatFeelingTag`.
-- Edit `src/components/dashboard/BetweenSessionGrid.tsx` — add Journal tile.
+Strip `max-w-*` and `container mx-auto` from page-level wrappers (Dashboard, Growth, History, Journal, Profile, Settings, MyTherapist, Circles, SkillLibrary, Notifications, Contact, GetHelp, CheckIn, FocusAreas, TherapistMarketplace, JoinTherapist, therapist views). Replace with `w-full px-6 lg:px-8 py-6`. Drop the `md:ml-0 md:pl-12` left-pin pattern — the sidebar now owns left spacing.
 
-No DB migrations, no edge function changes, no new dependencies.
+## Readability rule
+
+Long-form prose blocks (journal entry view, policy pages, single-column reading) keep `max-w-[680px]` on the prose container only. Headings, tables, charts, grids span the full main column.
+
+## Page-specific composition
+
+- **Client Dashboard (`/dashboard`)**: Sidebar = nav + Focus Areas mini + Moments quick links. Main = greeting, check-in, daily plan, between-session grid. Right rail = Thera AI quick access card + recent check-ins mini + next session card. Reuses existing cards; only the grid arrangement changes.
+- **Therapist Dashboard**: Sidebar (existing `TherapistSidebar` extended to 240px). Main = caseload, alerts, tables. Right rail = `TodaysAppointments` + `SessionRequestsCard` + `QuickActionsBar`.
+- **Find Support / TherapistMarketplace**: Full-bleed hero. Therapist cards → `grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6`. UK directory section stays 2×2.
+- **Focus Areas**: `lg:grid-cols-[280px_1fr]` — category list left, options grid right.
+- **Settings / Profile**: `lg:grid-cols-[240px_1fr]` — section nav left, content right. Mobile keeps existing collapsible sections.
+- **Moments (6 screens)**: untouched, stay full-screen immersive on both breakpoints.
+- **Thera AI chat**: stays centered, `max-w-[760px] mx-auto` retained.
+- **Landing, auth, onboarding, marketing**: untouched.
+
+## Breakpoints
+
+- `<768px` mobile: no change
+- `768–1023px` tablet: icon sidebar + single main column, right rail hidden
+- `≥1024px` desktop: full three-column shell
+
+## Files touched (approx.)
+
+- New: `src/components/layout/AppShell.tsx`, `src/components/layout/ClientSidebar.tsx`, `src/components/layout/RightRail.tsx`
+- Edit: `src/components/therapist/TherapistLayout.tsx`, `TherapistSidebar.tsx` (add right rail slot)
+- Edit page wrappers to remove `max-w-*` / `container` and mount inside `AppShell`: Dashboard, Growth, History, Journal, JournalNewEntry, Profile, Notifications, MyTherapist, Circles, SkillLibrary, GetHelp, CheckIn, Contact, FocusAreas, TherapistMarketplace, JoinTherapist, Memory, Sit, EveningRitual, TherapeuticTools, Library, Activity, Progress, StabilitySprint
+- Leave alone: Moments/*, SupportChat, Landing, Auth, Onboarding, RoleSelect, marketing/legal pages, Index
+
+## Verification (after build)
+
+Test at 1280, 1440, 1920 desktop widths and 375 mobile:
+1. `/dashboard` shows 3 columns at ≥1024px; bottom nav + single column at 375px
+2. Therapist `/therapist` shows 240/1fr/320 grid
+3. `/find-support` therapist cards = 3 across at 1280+
+4. `/focus-areas` 2-col layout
+5. `/settings` 2-col layout
+6. `/moments/spiralling` still full-screen
+7. Thera AI chat still centered with constrained width
+8. No horizontal scroll at any width
+
+I'll capture screenshots at each width via `browser--view_preview` and walk you through them.

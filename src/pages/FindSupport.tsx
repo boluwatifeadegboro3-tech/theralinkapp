@@ -355,7 +355,7 @@ export default function FindSupport() {
         </div>
       </header>
 
-      <main className="container mx-auto px-4 py-12 max-w-5xl">
+      <main className="w-full max-w-screen-2xl mx-auto px-4 lg:px-8 py-12">
         {/* 1. Hero */}
         <section className="mb-16 text-center max-w-3xl mx-auto">
           <h1

@@ -31,16 +31,17 @@ export function DashboardHeader({
       className="border-b border-card-border bg-background/85 backdrop-blur-xl sticky top-0 z-40"
       role="banner"
     >
-      <div className="container mx-auto px-5 py-3 flex items-center justify-between">
+      <div className="w-full max-w-screen-2xl mx-auto px-5 py-3 flex items-center justify-between">
         <Link
           to="/dashboard"
-          className="flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-md"
+          className="flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-md lg:hidden"
           aria-label={t('aria.theralinkHome')}
         >
           <span className="font-display font-light text-2xl tracking-tight text-foreground">
             Thera<span className="text-primary">link</span>
           </span>
         </Link>
+        <span className="hidden lg:block" aria-hidden="true" />
 
         <div className="flex items-center gap-2" role="group" aria-label={t('aria.userActions')}>
           <Link

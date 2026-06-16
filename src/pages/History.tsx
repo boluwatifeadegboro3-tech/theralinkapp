@@ -196,7 +196,7 @@ export default function History() {
         }}
       >
         <div
-          className="max-w-2xl mx-auto md:mx-0 md:ml-0 md:pl-2"
+          className="w-full max-w-screen-2xl mx-auto px-2 lg:px-8"
           style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
@@ -220,7 +220,7 @@ export default function History() {
         </div>
       </header>
 
-      <main className="max-w-2xl mx-auto md:mx-0" style={{ padding: '0 20px' }}>
+      <main className="w-full max-w-screen-2xl mx-auto lg:px-8" style={{ padding: '0 20px' }}>
         {/* Title */}
         <div style={{ marginTop: 18, marginBottom: 16, display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 12 }}>
           <div>
