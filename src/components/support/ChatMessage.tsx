@@ -13,9 +13,10 @@ import { useTranslation } from 'react-i18next';
 interface ChatMessageProps {
   message: Message;
   analysis?: ConversationAnalysis | null;
+  onChipClick?: (chip: string) => void;
 }
 
-export function ChatMessage({ message, analysis }: ChatMessageProps) {
+export function ChatMessage({ message, analysis, onChipClick }: ChatMessageProps) {
   const { t } = useTranslation('support');
   const isUser = message.role === 'user';
   const [copied, setCopied] = useState(false);
