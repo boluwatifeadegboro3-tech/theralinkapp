@@ -243,6 +243,59 @@ export default function SupportPath() {
             building={building}
             topLabel={topLabel}
             intensity={intensity}
+            completed={completed}
+            attempts={attempts}
+            activeIdx={activeIdx}
+            feelCheckFor={feelCheckFor}
+            escalated={escalated}
+            onCompleteStep={async (stepId, route) => {
+              const next = Array.from(new Set([...completed, stepId]));
+              setCompleted(next);
+              setFeelCheckFor(activeIdx);
+              if (entryId) {
+                await supabase
+                  .from("user_tool_entries")
+                  .update({ entry_data: { ...(await loadEntry(entryId)), completed: next } } as never)
+                  .eq("id", entryId);
+              }
+              if (route) navigate(route);
+            }}
+            onFeelResult={async (result) => {
+              if (result === "better") {
+                if (entryId) {
+                  const cur = await loadEntry(entryId);
+                  await supabase
+                    .from("user_tool_entries")
+                    .update({ entry_data: { ...cur, resolved_at: new Date().toISOString() } } as never)
+                    .eq("id", entryId);
+                }
+                toast({ title: "Glad something shifted.", description: "Your path is here whenever you need it." });
+                navigate("/dashboard");
+                return;
+              }
+              const nextAttempts = attempts + 1;
+              setAttempts(nextAttempts);
+              setFeelCheckFor(null);
+              if (nextAttempts >= 3) {
+                setEscalated(true);
+                if (entryId) {
+                  const cur = await loadEntry(entryId);
+                  await supabase
+                    .from("user_tool_entries")
+                    .update({ entry_data: { ...cur, attempts: nextAttempts, escalated_at: new Date().toISOString() } } as never)
+                    .eq("id", entryId);
+                }
+              } else {
+                setActiveIdx(activeIdx + 1);
+                if (entryId) {
+                  const cur = await loadEntry(entryId);
+                  await supabase
+                    .from("user_tool_entries")
+                    .update({ entry_data: { ...cur, attempts: nextAttempts } } as never)
+                    .eq("id", entryId);
+                }
+              }
+            }}
             onOpen={(route) => navigate(route)}
             onSaveAndExit={() => {
               toast({ title: "Saved to your dashboard", description: "Your path will be there when you come back." });
