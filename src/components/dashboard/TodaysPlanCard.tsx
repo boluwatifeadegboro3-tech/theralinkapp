@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { RefreshCw, Sparkles, ChevronRight, Check, Heart, ArrowRight, LifeBuoy } from 'lucide-react';
+import { Sparkles, ChevronRight, Check, Heart, ArrowRight, LifeBuoy } from 'lucide-react';
 import { useDailyPlan, type DailyPlanPhase, type DailyPlanStep } from '@/hooks/useDailyPlan';
 
 const CREAM = '#f0ede6';
@@ -32,6 +32,13 @@ function safeRoute(route: string): string {
   return route;
 }
 
+function stepDisplay(s: DailyPlanStep) {
+  const label = s.label || s.title || 'Open';
+  const emoji = s.emoji || '✨';
+  const minutes = typeof s.minutes === 'number' ? s.minutes : null;
+  return { label, emoji, minutes };
+}
+
 function CardShell({ children }: { children: React.ReactNode }) {
   return (
     <div
@@ -52,9 +59,6 @@ export function TodaysPlanCard() {
   const {
     plan,
     loading,
-    refreshing,
-    refresh,
-    canRefresh,
     mode,
     phase,
     support,
@@ -65,7 +69,6 @@ export function TodaysPlanCard() {
   const [reflectionDraft, setReflectionDraft] = useState('');
   const [reflectionSent, setReflectionSent] = useState(false);
 
-  // Stable prompt per day
   const prompt = useMemo(() => {
     if (!plan) return REFLECT_PROMPTS[0];
     let hash = 0;
@@ -87,7 +90,7 @@ export function TodaysPlanCard() {
         }}
       >
         <Sparkles className="h-4 w-4 animate-pulse" style={{ color: FOREST }} />
-        <span style={{ fontSize: 13, color: MUTED }}>Building today's plan…</span>
+        <span style={{ fontSize: 13, color: MUTED }}>Building today's focus…</span>
       </div>
     );
   }
@@ -101,34 +104,19 @@ export function TodaysPlanCard() {
         <div className="flex items-start gap-2.5 mb-3">
           <div
             style={{
-              width: 28,
-              height: 28,
-              borderRadius: 8,
+              width: 28, height: 28, borderRadius: 8,
               background: FOREST_TINT_STRONG,
-              display: 'inline-flex',
-              alignItems: 'center',
-              justifyContent: 'center',
+              display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
               flexShrink: 0,
             }}
           >
             <LifeBuoy className="h-3.5 w-3.5" style={{ color: FOREST }} />
           </div>
           <div className="min-w-0">
-            <p
-              style={{
-                fontSize: 11,
-                fontWeight: 600,
-                color: FOREST,
-                letterSpacing: '0.06em',
-                textTransform: 'uppercase',
-              }}
-            >
+            <p style={{ fontSize: 11, fontWeight: 600, color: FOREST, letterSpacing: '0.06em', textTransform: 'uppercase' }}>
               Right now
             </p>
-            <p
-              className="font-display italic"
-              style={{ fontSize: 14, lineHeight: 1.45, color: FOREST, marginTop: 4 }}
-            >
+            <p style={{ fontSize: 14, lineHeight: 1.45, color: FOREST, marginTop: 4 }}>
               {support.message}
             </p>
           </div>
@@ -139,18 +127,11 @@ export function TodaysPlanCard() {
           onClick={() => navigate(safeRoute(support.primaryRoute))}
           className="w-full"
           style={{
-            background: FOREST,
-            color: '#fff',
-            border: 'none',
-            borderRadius: 12,
-            padding: '12px 14px',
-            fontSize: 14,
-            fontWeight: 600,
-            display: 'inline-flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            gap: 8,
-            cursor: 'pointer',
+            background: FOREST, color: '#fff', border: 'none',
+            borderRadius: 12, padding: '12px 14px',
+            fontSize: 14, fontWeight: 600,
+            display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+            gap: 8, cursor: 'pointer',
           }}
         >
           {support.primaryLabel}
@@ -161,17 +142,12 @@ export function TodaysPlanCard() {
           type="button"
           onClick={dismissSupport}
           style={{
-            marginTop: 10,
-            width: '100%',
-            background: 'transparent',
-            border: 'none',
-            color: MUTED,
-            fontSize: 12,
-            cursor: 'pointer',
-            padding: 4,
+            marginTop: 10, width: '100%',
+            background: 'transparent', border: 'none',
+            color: MUTED, fontSize: 12, cursor: 'pointer', padding: 4,
           }}
         >
-          I'm okay — show today's plan
+          I'm okay — show today's focus
         </button>
       </CardShell>
     );
@@ -186,50 +162,26 @@ export function TodaysPlanCard() {
         <div className="flex items-start gap-2.5 mb-3">
           <div
             style={{
-              width: 28,
-              height: 28,
-              borderRadius: 8,
+              width: 28, height: 28, borderRadius: 8,
               background: FOREST_TINT_STRONG,
-              display: 'inline-flex',
-              alignItems: 'center',
-              justifyContent: 'center',
+              display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
               flexShrink: 0,
             }}
           >
             <Heart className="h-3.5 w-3.5" style={{ color: FOREST }} />
           </div>
           <div>
-            <p
-              style={{
-                fontSize: 11,
-                fontWeight: 600,
-                color: FOREST,
-                letterSpacing: '0.06em',
-                textTransform: 'uppercase',
-              }}
-            >
-              Today's arc
+            <p style={{ fontSize: 11, fontWeight: 600, color: FOREST, letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+              Today's focus · done
             </p>
-            <p
-              className="font-display italic"
-              style={{ fontSize: 14, lineHeight: 1.45, color: FOREST, marginTop: 4 }}
-            >
+            <p style={{ fontSize: 14, lineHeight: 1.45, color: FOREST, marginTop: 4 }}>
               You showed up for all three. That's the work.
             </p>
           </div>
         </div>
 
         {alreadyAnswered || reflectionSent ? (
-          <div
-            style={{
-              borderRadius: 12,
-              background: FOREST_TINT,
-              padding: 12,
-              fontSize: 13,
-              color: FOREST,
-              lineHeight: 1.5,
-            }}
-          >
+          <div style={{ borderRadius: 12, background: FOREST_TINT, padding: 12, fontSize: 13, color: FOREST, lineHeight: 1.5 }}>
             {plan.reflection_text ? (
               <>
                 <span style={{ color: MUTED, fontSize: 11, display: 'block', marginBottom: 4 }}>
@@ -251,32 +203,20 @@ export function TodaysPlanCard() {
               onChange={(e) => setReflectionDraft(e.target.value)}
               placeholder="One line is enough…"
               style={{
-                width: '100%',
-                background: '#fff',
-                border: `1px solid ${PEND_BORDER}`,
-                borderRadius: 10,
-                padding: '10px 12px',
-                fontSize: 13,
-                color: FOREST,
-                outline: 'none',
+                width: '100%', background: '#fff',
+                border: `1px solid ${PEND_BORDER}`, borderRadius: 10,
+                padding: '10px 12px', fontSize: 13, color: FOREST, outline: 'none',
               }}
             />
             <div className="flex items-center gap-2 mt-2">
               <button
                 type="button"
-                onClick={async () => {
-                  await saveReflection(reflectionDraft);
-                  setReflectionSent(true);
-                }}
+                onClick={async () => { await saveReflection(reflectionDraft); setReflectionSent(true); }}
                 disabled={!reflectionDraft.trim()}
                 style={{
-                  background: FOREST,
-                  color: '#fff',
-                  border: 'none',
-                  borderRadius: 10,
-                  padding: '8px 14px',
-                  fontSize: 13,
-                  fontWeight: 600,
+                  background: FOREST, color: '#fff', border: 'none',
+                  borderRadius: 10, padding: '8px 14px',
+                  fontSize: 13, fontWeight: 600,
                   cursor: reflectionDraft.trim() ? 'pointer' : 'not-allowed',
                   opacity: reflectionDraft.trim() ? 1 : 0.5,
                 }}
@@ -285,17 +225,10 @@ export function TodaysPlanCard() {
               </button>
               <button
                 type="button"
-                onClick={async () => {
-                  await saveReflection('');
-                  setReflectionSent(true);
-                }}
+                onClick={async () => { await saveReflection(''); setReflectionSent(true); }}
                 style={{
-                  background: 'transparent',
-                  border: 'none',
-                  color: MUTED,
-                  fontSize: 13,
-                  cursor: 'pointer',
-                  padding: '8px 4px',
+                  background: 'transparent', border: 'none',
+                  color: MUTED, fontSize: 13, cursor: 'pointer', padding: '8px 4px',
                 }}
               >
                 Skip
@@ -313,7 +246,6 @@ export function TodaysPlanCard() {
   const total = steps.length;
   const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
 
-  // Active phase = today's phase if not done; otherwise next undone; else last
   const phaseOrder: DailyPlanPhase[] = ['morning', 'midday', 'evening'];
   const stepForPhase = (p: DailyPlanPhase) => steps.find((s) => s.phase === p);
   const todayPhaseStep = stepForPhase(phase);
@@ -325,99 +257,44 @@ export function TodaysPlanCard() {
   }
   if (activeIdx < 0) activeIdx = steps.length - 1;
   const activeStep: DailyPlanStep | undefined = steps[activeIdx];
+  const activeDisplay = activeStep ? stepDisplay(activeStep) : null;
 
   return (
     <CardShell>
       {/* Header */}
-      <div className="flex items-start justify-between gap-3 mb-3">
-        <div className="flex items-start gap-2.5 min-w-0">
-          <div
-            style={{
-              width: 28,
-              height: 28,
-              borderRadius: 8,
-              background: FOREST_TINT_STRONG,
-              display: 'inline-flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              flexShrink: 0,
-            }}
-          >
-            <Sparkles className="h-3.5 w-3.5" style={{ color: FOREST }} />
-          </div>
-          <div className="min-w-0">
-            <p
-              style={{
-                fontSize: 11,
-                fontWeight: 600,
-                color: FOREST,
-                letterSpacing: '0.06em',
-                textTransform: 'uppercase',
-              }}
-            >
-              Today's Focus
-            </p>
-            <p
-              className="font-display italic"
-              style={{
-                fontSize: 14,
-                lineHeight: 1.45,
-                color: FOREST,
-                marginTop: 4,
-                display: '-webkit-box',
-                WebkitLineClamp: 2,
-                WebkitBoxOrient: 'vertical',
-                overflow: 'hidden',
-              }}
-            >
-              {plan.theme_line}
-            </p>
-          </div>
-        </div>
-        <button
-          type="button"
-          onClick={refresh}
-          disabled={!canRefresh || refreshing}
-          aria-label="Refresh plan"
-          title={canRefresh ? "Refresh today's plan" : 'Refresh limit reached for today'}
+      <div className="flex items-start gap-2.5 mb-3">
+        <div
           style={{
-            width: 28,
-            height: 28,
-            borderRadius: '50%',
-            display: 'inline-flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            background: 'transparent',
-            border: 'none',
-            cursor: canRefresh && !refreshing ? 'pointer' : 'not-allowed',
-            opacity: canRefresh && !refreshing ? 1 : 0.4,
+            width: 28, height: 28, borderRadius: 8,
+            background: FOREST_TINT_STRONG,
+            display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
             flexShrink: 0,
           }}
         >
-          <RefreshCw
-            className={`h-3.5 w-3.5 ${refreshing ? 'animate-spin' : ''}`}
-            style={{ color: MUTED }}
-          />
-        </button>
+          <Sparkles className="h-3.5 w-3.5" style={{ color: FOREST }} />
+        </div>
+        <div className="min-w-0 flex-1">
+          <p style={{ fontSize: 11, fontWeight: 600, color: FOREST, letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+            Today's Focus{plan.journey_title ? ` · ${plan.journey_title}` : ''}
+          </p>
+          <p
+            style={{
+              fontSize: 14, lineHeight: 1.45, color: FOREST, marginTop: 4,
+              display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden',
+            }}
+          >
+            {plan.theme_line}
+          </p>
+        </div>
       </div>
 
       {/* Progress bar */}
       <div className="flex items-center gap-3 mb-4">
-        <div
-          style={{
-            flex: 1,
-            height: 4,
-            borderRadius: 999,
-            background: TRACK,
-            overflow: 'hidden',
-          }}
-        >
+        <div style={{ flex: 1, height: 4, borderRadius: 999, background: TRACK, overflow: 'hidden' }}>
           <div
             style={{
-              width: `${pct}%`,
-              height: '100%',
-              background: FOREST,
-              borderRadius: 999,
+              width: `${pct}%`, height: '100%',
+              background: FOREST, borderRadius: 999,
               transition: 'width 0.4s ease',
             }}
           />
@@ -428,14 +305,7 @@ export function TodaysPlanCard() {
       </div>
 
       {/* Phase rail */}
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(3, 1fr)',
-          gap: 6,
-          marginBottom: 14,
-        }}
-      >
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 6, marginBottom: 14 }}>
         {phaseOrder.map((p) => {
           const s = stepForPhase(p);
           const done = !!s?.done_at;
@@ -444,25 +314,17 @@ export function TodaysPlanCard() {
             <div
               key={p}
               style={{
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                gap: 6,
-                padding: '6px 4px',
-                borderRadius: 10,
+                display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6,
+                padding: '6px 4px', borderRadius: 10,
                 background: isActive ? FOREST_TINT : 'transparent',
               }}
             >
               <div
                 style={{
-                  width: 18,
-                  height: 18,
-                  borderRadius: '50%',
+                  width: 18, height: 18, borderRadius: '50%',
                   background: done ? FOREST : isActive ? '#fff' : 'transparent',
                   border: done ? 'none' : `1.5px solid ${isActive ? FOREST : PEND_BORDER}`,
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
+                  display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
                 }}
               >
                 {done && (
@@ -473,11 +335,9 @@ export function TodaysPlanCard() {
               </div>
               <span
                 style={{
-                  fontSize: 10,
-                  fontWeight: isActive ? 700 : 500,
+                  fontSize: 10, fontWeight: isActive ? 700 : 500,
                   color: isActive ? FOREST : MUTED,
-                  letterSpacing: '0.04em',
-                  textTransform: 'uppercase',
+                  letterSpacing: '0.04em', textTransform: 'uppercase',
                 }}
               >
                 {PHASE_LABEL[p]}
@@ -488,54 +348,53 @@ export function TodaysPlanCard() {
       </div>
 
       {/* Active step card */}
-      {activeStep && (
+      {activeStep && activeDisplay && (
         <button
           type="button"
           onClick={() => navigate(safeRoute(activeStep.route))}
           style={{
-            width: '100%',
-            textAlign: 'left',
-            background: '#fff',
-            border: `1px solid ${PEND_BORDER}`,
-            borderRadius: 14,
-            padding: 14,
-            display: 'flex',
-            alignItems: 'flex-start',
-            gap: 10,
-            cursor: 'pointer',
+            width: '100%', textAlign: 'left',
+            background: '#fff', border: `1px solid ${PEND_BORDER}`,
+            borderRadius: 14, padding: 14,
+            display: 'flex', alignItems: 'flex-start', gap: 12, cursor: 'pointer',
           }}
         >
+          <span aria-hidden style={{ fontSize: 22, lineHeight: 1, marginTop: 2 }}>
+            {activeDisplay.emoji}
+          </span>
           <div style={{ flex: 1, minWidth: 0 }}>
             <p style={{ fontSize: 11, color: MUTED, marginBottom: 2, letterSpacing: '0.04em', textTransform: 'uppercase', fontWeight: 600 }}>
               {activeStep.phase ? PHASE_LABEL[activeStep.phase] : 'Next'} · Up next
             </p>
-            <p style={{ fontSize: 14, fontWeight: 600, color: FOREST, lineHeight: 1.35 }}>
-              {activeStep.title}
-            </p>
+            <div className="flex items-center gap-2" style={{ flexWrap: 'wrap' }}>
+              <p style={{ fontSize: 15, fontWeight: 600, color: FOREST, lineHeight: 1.3, margin: 0 }}>
+                {activeDisplay.label}
+              </p>
+              {activeDisplay.minutes != null && (
+                <span style={{
+                  fontSize: 11, fontWeight: 600, color: FOREST,
+                  background: FOREST_TINT, padding: '2px 8px', borderRadius: 999,
+                }}>
+                  {activeDisplay.minutes} min
+                </span>
+              )}
+            </div>
             {activeStep.why && (
-              <p style={{ fontSize: 12, color: MUTED, marginTop: 4, lineHeight: 1.4 }}>
+              <p style={{ fontSize: 12, color: MUTED, marginTop: 6, lineHeight: 1.4 }}>
                 {activeStep.why}
               </p>
             )}
           </div>
-          <ChevronRight className="h-4 w-4" style={{ color: FOREST, flexShrink: 0, marginTop: 2 }} />
+          <ChevronRight className="h-4 w-4" style={{ color: FOREST, flexShrink: 0, marginTop: 4 }} />
         </button>
       )}
 
       {/* Other phases as compact tappable rows */}
-      <ul
-        style={{
-          listStyle: 'none',
-          margin: '10px 0 0',
-          padding: 0,
-          display: 'flex',
-          flexDirection: 'column',
-          gap: 2,
-        }}
-      >
+      <ul style={{ listStyle: 'none', margin: '10px 0 0', padding: 0, display: 'flex', flexDirection: 'column', gap: 2 }}>
         {steps.map((s, i) => {
           if (i === activeIdx) return null;
           const done = !!s.done_at;
+          const d = stepDisplay(s);
           return (
             <li key={`${i}-${s.route}`}>
               <button
@@ -543,44 +402,36 @@ export function TodaysPlanCard() {
                 onClick={() => !done && navigate(safeRoute(s.route))}
                 disabled={done}
                 style={{
-                  width: '100%',
-                  background: 'transparent',
-                  border: 'none',
-                  padding: '8px 4px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 10,
-                  cursor: done ? 'default' : 'pointer',
-                  textAlign: 'left',
+                  width: '100%', background: 'transparent', border: 'none',
+                  padding: '10px 4px', display: 'flex', alignItems: 'center', gap: 10,
+                  cursor: done ? 'default' : 'pointer', textAlign: 'left',
                 }}
               >
                 <div
                   style={{
-                    width: 18,
-                    height: 18,
-                    borderRadius: '50%',
+                    width: 22, height: 22, borderRadius: '50%',
                     border: done ? 'none' : `1.5px solid ${PEND_BORDER}`,
                     background: done ? FOREST : 'transparent',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    flexShrink: 0,
+                    display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
+                    fontSize: 13,
                   }}
                 >
-                  {done && <Check className="h-3 w-3" style={{ color: '#fff' }} strokeWidth={3} />}
+                  {done ? <Check className="h-3 w-3" style={{ color: '#fff' }} strokeWidth={3} /> : <span aria-hidden>{d.emoji}</span>}
                 </div>
                 <span
                   style={{
-                    flex: 1,
-                    minWidth: 0,
-                    fontSize: 13,
-                    color: done ? MUTED : FOREST,
-                    fontWeight: 500,
+                    flex: 1, minWidth: 0, fontSize: 13,
+                    color: done ? MUTED : FOREST, fontWeight: 500,
                     textDecoration: done ? 'line-through' : 'none',
                   }}
                 >
-                  {s.phase ? `${PHASE_LABEL[s.phase]} · ` : ''}{s.title}
+                  {s.phase ? `${PHASE_LABEL[s.phase]} · ` : ''}{d.label}
                 </span>
+                {d.minutes != null && !done && (
+                  <span style={{ fontSize: 11, color: MUTED, fontWeight: 500, flexShrink: 0 }}>
+                    {d.minutes} min
+                  </span>
+                )}
                 {!done && <ChevronRight className="h-4 w-4" style={{ color: MUTED, flexShrink: 0 }} />}
               </button>
             </li>
