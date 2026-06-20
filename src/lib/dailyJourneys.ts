@@ -362,17 +362,27 @@ export const JOURNEYS: Record<JourneyKey, Journey> = {
         v('quick_pulse',     '☀️', 'Quick check-in',      2, "A 30-second pulse keeps your awareness sharp.", C('quick'), 'check-in'),
         v('intention',       '🌅', 'Mood pulse + intention', 2, "Set one word for the day before it sets one for you.", C('intention'), 'check-in'),
         v('body_weather',    '☁️', 'Body weather report', 2, "Notice the body before the to-do list.", C('body'), 'check-in'),
+        v('morning_breath',  '🫁', '60-second box breath', 1, "Four in, four hold, four out — settle the system.", J('/tools/tipp'), 'tool'),
+        v('light_walk',      '☀️', 'Ten minutes of light', 10, "Outdoor light early sets the day's clock.", J('/moments/ground'), 'skill'),
+        v('gentle_stretch',  '🧘', '2-minute body unlock', 2, "Loosen jaw, neck, shoulders — wake the body gently.", J('/moments/ground'), 'skill'),
       ],
       midday: [
         v('gratitude',       '🌻', 'Three things, small', 3, "Three small things — coffee, light, a song.", W('gratitude'), 'journal'),
         v('one_win',         '🏆', 'One small win',       2, "One thing that went okay today.", W('one-win'), 'journal'),
         v('savor',           '🍃', 'Savouring moment',    3, "Recall a tiny good moment in detail.", W('savor'), 'journal'),
         v('strength_spot',   '✨', 'Strength spotting',   3, "Catch yourself doing something well.", W('strength-spotting'), 'journal'),
+        v('micro_walk',      '🚶', '5-minute walk',       5, "Step outside, notice five things on the way back.", J('/moments/ground'), 'skill'),
+        v('song_lift',       '🎵', 'One song that lifts you', 4, "Press play on a track that reliably shifts your state.", J('/tools/song-lift'), 'tool'),
+        v('thera_check',     '💬', '2 minutes with Thera', 3, "A short check-in chat — let someone hear how today's going.", J('/thera'), 'companion'),
+        v('photo_capture',   '📷', 'Snap one small good thing', 2, "Capture something small that's working — proof for later.", W('photo-capture'), 'journal'),
       ],
       evening: [
         v('evening_ritual',  '🌙', 'Evening reflection',  3, "A short wind-down to close the loop on the day.", R(), 'ritual'),
         v('takeaway',        '🪶', "What I'm taking with me", 3, "One thing from today worth keeping.", W('takeaway'), 'journal'),
         v('wins_of_day',     '🏅', 'Wins of the day',     3, "Two or three wins, however small.", W('wins-of-day'), 'journal'),
+        v('body_scan',       '🫀', 'Slow body scan',      4, "Top to toe, no fixing — just notice where today landed.", J('/moments/ground'), 'skill'),
+        v('shutdown_breath', '🌬️', '4-7-8 wind-down breath', 3, "Four in, seven hold, eight out — tells the body it's safe to rest.", J('/tools/tipp'), 'tool'),
+        v('tomorrow_one',    '📌', 'One thing for tomorrow', 2, "Set the next move so you don't have to decide twice.", W('tomorrow-one'), 'journal'),
       ],
     },
   },
@@ -533,14 +543,34 @@ export function buildJourneySteps(
 ): JourneyStep[] {
   const journey = JOURNEYS[key];
   const phases: JourneyPhase[] = ['morning', 'midday', 'evening'];
-  return phases.map((phase) => {
+  const usedKinds = new Set<JourneyStepKind>();
+  const out: JourneyStep[] = [];
+  for (const phase of phases) {
     const used = history[key]?.[phase] ?? [];
-    const chosen = pickVariant(journey.variants[phase], `${seed}-${key}-${phase}`, used);
-    return {
+    const pool = journey.variants[phase];
+    const phaseSeed = `${seed}-${key}-${phase}`;
+    // Prefer variants whose kind hasn't been used yet today AND aren't recently used.
+    const freshKindAndHistory = pool.filter(
+      (x) => !usedKinds.has(x.kind) && !used.includes(x.variant_id)
+    );
+    const freshKind = pool.filter((x) => !usedKinds.has(x.kind));
+    const freshHistory = pool.filter((x) => !used.includes(x.variant_id));
+    const candidates =
+      freshKindAndHistory.length > 0
+        ? freshKindAndHistory
+        : freshKind.length > 0
+          ? freshKind
+          : freshHistory.length > 0
+            ? freshHistory
+            : pool;
+    const chosen = candidates[hash(phaseSeed) % candidates.length];
+    usedKinds.add(chosen.kind);
+    out.push({
       ...chosen,
       phase,
       title: chosen.label,
       done_at: null,
-    } as JourneyStep;
-  });
+    } as JourneyStep);
+  }
+  return out;
 }
