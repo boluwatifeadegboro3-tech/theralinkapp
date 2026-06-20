@@ -6,8 +6,10 @@ import {
   buildJourneySteps,
   buildThemeLine,
   pickJourney,
+  rememberVariant,
   type JourneyKey,
   type JourneyStep,
+  type VariantHistory,
 } from '@/lib/dailyJourneys';
 
 export type DailyPlanPhase = 'morning' | 'midday' | 'evening';
@@ -28,6 +30,7 @@ export interface DailyPlan {
   generated_at: string;
   reflection_text?: string | null;
   reflection_at?: string | null;
+  variant_history?: VariantHistory;
 }
 
 export interface SupportContext {
@@ -50,24 +53,20 @@ function currentPhase(): DailyPlanPhase {
   return 'evening';
 }
 
-/** Decorate stored steps with journey metadata (emoji/label/minutes) if missing. */
-function hydrateSteps(steps: any[], journeyKey?: JourneyKey): DailyPlanStep[] {
+function hydrateSteps(steps: any[]): DailyPlanStep[] {
   if (!Array.isArray(steps)) return [];
-  const ref = journeyKey ? JOURNEYS[journeyKey]?.steps : null;
-  return steps.map((s: any, i: number) => {
-    const refStep = ref?.[i] || ref?.find((r) => r.phase === s?.phase);
-    return {
-      phase: s?.phase ?? refStep?.phase ?? 'morning',
-      kind: s?.kind ?? refStep?.kind ?? 'check-in',
-      route: s?.route ?? refStep?.route ?? '/check-in',
-      emoji: s?.emoji ?? refStep?.emoji ?? '✨',
-      label: s?.label ?? s?.title ?? refStep?.label ?? 'Open',
-      minutes: typeof s?.minutes === 'number' ? s.minutes : (refStep?.minutes ?? 2),
-      why: s?.why ?? refStep?.why ?? '',
-      title: s?.title ?? s?.label ?? refStep?.label ?? '',
-      done_at: s?.done_at ?? null,
-    };
-  });
+  return steps.map((s: any) => ({
+    phase: s?.phase ?? 'morning',
+    kind: s?.kind ?? 'check-in',
+    route: s?.route ?? '/check-in',
+    emoji: s?.emoji ?? '✨',
+    label: s?.label ?? s?.title ?? 'Open',
+    minutes: typeof s?.minutes === 'number' ? s.minutes : 2,
+    why: s?.why ?? '',
+    variant_id: s?.variant_id ?? `${s?.phase ?? 'morning'}_default`,
+    title: s?.title ?? s?.label ?? '',
+    done_at: s?.done_at ?? null,
+  }));
 }
 
 export function useDailyPlan() {
