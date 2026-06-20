@@ -112,19 +112,38 @@ Deno.serve(async (req) => {
       recentToolKinds: Array.from(new Set((tools ?? []).map((t: any) => t.tool_type || t.tool_id).filter(Boolean))).slice(0, 20),
     };
 
+    // Determine if morning step must be grounding (low mood / high stress today)
+    const today0 = today;
+    const latestToday = (checkIns ?? []).find((c: any) =>
+      typeof c.created_at === "string" && c.created_at.slice(0, 10) === today0
+    );
+    const lowMood = latestToday && typeof latestToday.mood_int === "number" && latestToday.mood_int <= 3;
+    const highStress = latestToday && typeof latestToday.stress_int === "number" && latestToday.stress_int >= 8;
+    const forceGroundMorning = !!(lowMood || highStress);
+
     const system = `You are TheraLink's daily clinical guide for ${ctx.nickname}.
-Generate a SHORT personalized plan for today (3-4 steps) based on what they're going through.
-Use plain English, clinical tone, physiological focus. No hustle language, no toxic positivity.
+Generate EXACTLY 3 steps shaped as a Morning -> Midday -> Evening arc.
+Plain English, clinical tone, physiological focus. No hustle language, no toxic positivity.
 This is NOT a crisis service. Avoid repeating things they did recently.
 
-Each step must use one of these kinds: skill, tool, companion, journal, ritual, check-in.
-Each route MUST be one of: ${ALLOWED_ROUTES.join(", ")}.
+Weighting of signals (priority order):
+1. Emotional state (today's mood + stress) — low mood (<=3) or high stress (>=8) means grounding/reset MUST come first.
+2. Spiral history + saved support paths — recent spiral upweights grounding/reset.
+3. Focus areas + recent feeling tags — overwhelm -> grounding, sleep -> evening ritual, grief -> companion read.
+4. Time of day — modifier only, not a driver.
 
-Return ONLY valid JSON with this exact shape:
+Each step MUST include a phase: "morning" | "midday" | "evening" (one of each, in order).
+Each step kind: one of ${ALLOWED_KINDS.join(", ")}.
+Each route MUST be one of: ${ALLOWED_ROUTES.join(", ")}.
+${forceGroundMorning ? 'IMPORTANT: The morning step MUST be a grounding or reset skill (route /moments/ground, /moments/overwhelmed, /emergency-calm, /tools/tipp, or /tools/cold-reset).' : ''}
+
+Return ONLY valid JSON:
 {
-  "themeLine": "one sentence summarising why this plan today",
+  "themeLine": "one sentence summarising today's arc",
   "steps": [
-    { "kind": "skill", "title": "short plain-English title", "why": "one sentence connecting to their state", "route": "/moments/ground" }
+    { "phase": "morning", "kind": "skill", "title": "short title", "why": "one sentence tied to their state", "route": "/moments/ground" },
+    { "phase": "midday",  "kind": "journal", "title": "...", "why": "...", "route": "/journal" },
+    { "phase": "evening", "kind": "ritual",  "title": "...", "why": "...", "route": "/ritual/evening" }
   ]
 }`;
 
@@ -160,12 +179,16 @@ Return ONLY valid JSON with this exact shape:
     let parsed: any;
     try { parsed = JSON.parse(content); } catch { parsed = {}; }
 
-    const themeLine = String(parsed.themeLine || "Something gentle for today.").slice(0, 200);
+    const ALLOWED_PHASES = ["morning", "midday", "evening"];
+    const themeLine = String(parsed.themeLine || "A gentle arc for today.").slice(0, 200);
     const rawSteps = Array.isArray(parsed.steps) ? parsed.steps : [];
-    const steps = rawSteps
-      .filter((s: any) => s && ALLOWED_KINDS.includes(s.kind) && ALLOWED_ROUTES.includes(s.route))
-      .slice(0, 4)
+    let steps = rawSteps
+      .filter((s: any) =>
+        s && ALLOWED_KINDS.includes(s.kind) && ALLOWED_ROUTES.includes(s.route) && ALLOWED_PHASES.includes(s.phase)
+      )
+      .slice(0, 3)
       .map((s: any) => ({
+        phase: String(s.phase),
         kind: String(s.kind),
         title: String(s.title || "").slice(0, 80),
         why: String(s.why || "").slice(0, 200),
@@ -173,14 +196,32 @@ Return ONLY valid JSON with this exact shape:
         done_at: null as string | null,
       }));
 
-    if (steps.length === 0) {
-      // Fallback
-      steps.push(
-        { kind: "check-in", title: "Quick check-in", why: "A 30-second pulse keeps the thread going.", route: "/check-in", done_at: null },
-        { kind: "skill", title: "5-4-3-2-1 grounding", why: "Helps settle the nervous system.", route: "/moments/ground", done_at: null },
-        { kind: "journal", title: "Write one line", why: "Naming what's here makes it lighter.", route: "/journal?compose=1", done_at: null },
-      );
+    // Server-side guard: low mood/high stress -> morning must be grounding/reset
+    const GROUND_ROUTES = ["/moments/ground", "/moments/overwhelmed", "/emergency-calm", "/tools/tipp", "/tools/cold-reset"];
+    if (forceGroundMorning) {
+      const morningIdx = steps.findIndex((s: any) => s.phase === "morning");
+      const grounded = morningIdx >= 0 && GROUND_ROUTES.includes(steps[morningIdx].route);
+      if (!grounded) {
+        const replacement = {
+          phase: "morning", kind: "skill",
+          title: "5-4-3-2-1 grounding",
+          why: "Today landed heavy — start by settling the body before anything else.",
+          route: "/moments/ground",
+          done_at: null as string | null,
+        };
+        if (morningIdx >= 0) steps[morningIdx] = replacement;
+        else steps.unshift(replacement);
+      }
     }
+
+    // Ensure one of each phase, in order
+    const byPhase = new Map(steps.map((s: any) => [s.phase, s]));
+    const fallback: Record<string, any> = {
+      morning: { phase: "morning", kind: "check-in", title: "Quick check-in", why: "A 30-second pulse keeps the thread going.", route: "/check-in", done_at: null },
+      midday:  { phase: "midday",  kind: "skill",    title: "5-4-3-2-1 grounding", why: "A small reset midday helps the body settle.", route: "/moments/ground", done_at: null },
+      evening: { phase: "evening", kind: "ritual",   title: "Evening ritual", why: "A quiet wind-down before bed.", route: "/ritual/evening", done_at: null },
+    };
+    steps = ["morning", "midday", "evening"].map((p) => byPhase.get(p) ?? fallback[p]);
 
     let saved;
     if (existing) {
