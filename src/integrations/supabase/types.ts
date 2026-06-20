@@ -927,6 +927,8 @@ export type Database = {
           generated_at: string
           id: string
           plan_date: string
+          reflection_at: string | null
+          reflection_text: string | null
           refresh_count: number
           steps: Json
           theme_line: string
@@ -938,6 +940,8 @@ export type Database = {
           generated_at?: string
           id?: string
           plan_date: string
+          reflection_at?: string | null
+          reflection_text?: string | null
           refresh_count?: number
           steps?: Json
           theme_line: string
@@ -949,6 +953,8 @@ export type Database = {
           generated_at?: string
           id?: string
           plan_date?: string
+          reflection_at?: string | null
+          reflection_text?: string | null
           refresh_count?: number
           steps?: Json
           theme_line?: string
