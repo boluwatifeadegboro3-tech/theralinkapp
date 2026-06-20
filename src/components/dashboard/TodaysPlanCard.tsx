@@ -1,15 +1,16 @@
-import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { RefreshCw, Sparkles } from 'lucide-react';
+import { RefreshCw, Sparkles, ChevronRight, Check } from 'lucide-react';
 import { useDailyPlan } from '@/hooks/useDailyPlan';
 
 const CREAM = '#f0ede6';
 const CREAM_BORDER = '#ddd8ce';
 const FOREST = '#2d4a3e';
+const FOREST_TINT = 'rgba(45, 74, 62, 0.06)';
+const FOREST_TINT_STRONG = 'rgba(45, 74, 62, 0.1)';
 const MUTED = '#8a8a7a';
 const PEND_BORDER = '#c8c3b8';
+const TRACK = 'rgba(45, 74, 62, 0.12)';
 
-// Remap any stale/invalid routes from older cached AI plans to real app routes.
 function safeRoute(route: string): string {
   if (!route) return '/dashboard';
   if (route.startsWith('/companions')) return '/thera';
@@ -21,7 +22,6 @@ function safeRoute(route: string): string {
 export function TodaysPlanCard() {
   const navigate = useNavigate();
   const { plan, loading, refreshing, toggleStep, refresh, canRefresh } = useDailyPlan();
-  const [expanded, setExpanded] = useState(false);
 
   if (loading) {
     return (
@@ -29,8 +29,8 @@ export function TodaysPlanCard() {
         style={{
           background: CREAM,
           border: `1px solid ${CREAM_BORDER}`,
-          borderRadius: 16,
-          padding: 14,
+          borderRadius: 20,
+          padding: 16,
           display: 'flex',
           alignItems: 'center',
           gap: 10,
@@ -46,6 +46,9 @@ export function TodaysPlanCard() {
 
   const completed = plan.steps.filter((s) => s.done_at).length;
   const total = plan.steps.length;
+  const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
+  const allDone = total > 0 && completed === total;
+  const nextIdx = plan.steps.findIndex((s) => !s.done_at);
 
   return (
     <div
@@ -53,102 +56,243 @@ export function TodaysPlanCard() {
         background: CREAM,
         border: `1px solid ${CREAM_BORDER}`,
         borderRadius: 20,
-        padding: 18,
+        padding: 20,
       }}
     >
+      {/* Header */}
       <div className="flex items-start justify-between gap-3 mb-3">
-        <div className="flex items-start gap-2 min-w-0">
-          <Sparkles className="h-4 w-4 mt-0.5 shrink-0" style={{ color: FOREST }} />
+        <div className="flex items-start gap-2.5 min-w-0">
+          <div
+            style={{
+              width: 28,
+              height: 28,
+              borderRadius: 8,
+              background: FOREST_TINT_STRONG,
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              flexShrink: 0,
+            }}
+          >
+            <Sparkles className="h-3.5 w-3.5" style={{ color: FOREST }} />
+          </div>
           <div className="min-w-0">
-            <p style={{ fontSize: 11, fontWeight: 600, color: FOREST, letterSpacing: '0.05em', textTransform: 'uppercase' }}>
-              Today's plan · {completed}/{total}
+            <p
+              style={{
+                fontSize: 11,
+                fontWeight: 600,
+                color: FOREST,
+                letterSpacing: '0.06em',
+                textTransform: 'uppercase',
+              }}
+            >
+              Today's Focus
             </p>
-            <p className="font-display italic" style={{ fontSize: 14, lineHeight: 1.45, color: FOREST, marginTop: 4 }}>
+            <p
+              className="font-display italic"
+              style={{
+                fontSize: 14,
+                lineHeight: 1.45,
+                color: FOREST,
+                marginTop: 4,
+                display: '-webkit-box',
+                WebkitLineClamp: 2,
+                WebkitBoxOrient: 'vertical',
+                overflow: 'hidden',
+              }}
+            >
               {plan.theme_line}
             </p>
           </div>
         </div>
-        <div className="flex items-center gap-1 shrink-0">
-          <button
-            type="button"
-            onClick={refresh}
-            disabled={!canRefresh || refreshing}
-            aria-label="Refresh plan"
-            title={canRefresh ? 'Refresh today\'s plan' : 'Refresh limit reached for today'}
-            style={{
-              width: 28, height: 28, borderRadius: '50%',
-              display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-              background: 'transparent', border: 'none',
-              cursor: canRefresh && !refreshing ? 'pointer' : 'not-allowed',
-              opacity: canRefresh && !refreshing ? 1 : 0.4,
-            }}
-          >
-            <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? 'animate-spin' : ''}`} style={{ color: MUTED }} />
-          </button>
-          <button
-            type="button"
-            onClick={() => setExpanded((v) => !v)}
-            aria-label={expanded ? 'Collapse' : 'Expand'}
-            style={{
-              width: 28, height: 28, borderRadius: '50%',
-              display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-              background: 'transparent', border: 'none', cursor: 'pointer',
-            }}
-          >
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"
-              style={{ transform: expanded ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s' }}>
-              <path d="M3 5l4 4 4-4" stroke={MUTED} strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={refresh}
+          disabled={!canRefresh || refreshing}
+          aria-label="Refresh plan"
+          title={canRefresh ? "Refresh today's plan" : 'Refresh limit reached for today'}
+          style={{
+            width: 28,
+            height: 28,
+            borderRadius: '50%',
+            display: 'inline-flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            background: 'transparent',
+            border: 'none',
+            cursor: canRefresh && !refreshing ? 'pointer' : 'not-allowed',
+            opacity: canRefresh && !refreshing ? 1 : 0.4,
+            flexShrink: 0,
+          }}
+        >
+          <RefreshCw
+            className={`h-3.5 w-3.5 ${refreshing ? 'animate-spin' : ''}`}
+            style={{ color: MUTED }}
+          />
+        </button>
       </div>
 
-      {expanded && (
-        <ul style={{ display: 'flex', flexDirection: 'column', gap: 12, margin: 0, padding: 0, listStyle: 'none' }}>
+      {/* Progress bar */}
+      <div className="flex items-center gap-3 mb-4">
+        <div
+          style={{
+            flex: 1,
+            height: 4,
+            borderRadius: 999,
+            background: TRACK,
+            overflow: 'hidden',
+          }}
+        >
+          <div
+            style={{
+              width: `${pct}%`,
+              height: '100%',
+              background: FOREST,
+              borderRadius: 999,
+              transition: 'width 0.4s ease',
+            }}
+          />
+        </div>
+        <span style={{ fontSize: 11, fontWeight: 600, color: MUTED, letterSpacing: '0.02em' }}>
+          {completed}/{total}
+        </span>
+      </div>
+
+      {allDone ? (
+        <div
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            textAlign: 'center',
+            padding: '12px 0 6px',
+            gap: 8,
+          }}
+        >
+          <div
+            style={{
+              width: 40,
+              height: 40,
+              borderRadius: '50%',
+              background: FOREST,
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
+            <Check className="h-5 w-5" style={{ color: '#fff' }} strokeWidth={2.5} />
+          </div>
+          <p style={{ fontSize: 14, fontWeight: 600, color: FOREST }}>
+            Plan complete for today
+          </p>
+          <p className="font-display italic" style={{ fontSize: 13, color: MUTED }}>
+            You showed up. That's the work.
+          </p>
+        </div>
+      ) : (
+        <ul
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 4,
+            margin: 0,
+            padding: 0,
+            listStyle: 'none',
+          }}
+        >
           {plan.steps.map((step, i) => {
             const done = !!step.done_at;
+            const isNext = i === nextIdx;
             return (
-              <li key={`${i}-${step.route}`} style={{ display: 'flex', alignItems: 'flex-start', gap: 10 }}>
+              <li
+                key={`${i}-${step.route}`}
+                style={{
+                  display: 'flex',
+                  alignItems: 'flex-start',
+                  gap: 10,
+                  padding: isNext ? '10px 10px' : '8px 10px',
+                  marginLeft: -10,
+                  marginRight: -10,
+                  borderRadius: 12,
+                  background: isNext ? FOREST_TINT : 'transparent',
+                }}
+              >
                 <button
                   type="button"
                   onClick={() => toggleStep(i)}
                   aria-label={done ? 'Mark not done' : 'Mark done'}
                   style={{
-                    width: 20, height: 20, borderRadius: '50%',
+                    width: 20,
+                    height: 20,
+                    borderRadius: '50%',
                     border: done ? 'none' : `1.5px solid ${PEND_BORDER}`,
                     background: done ? FOREST : 'transparent',
-                    display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-                    flexShrink: 0, marginTop: 1, cursor: 'pointer',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    flexShrink: 0,
+                    marginTop: 1,
+                    cursor: 'pointer',
                   }}
                 >
                   {done && (
                     <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
-                      <path d="M2 5l2.5 2.5L8 3" stroke="#fff" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+                      <path
+                        d="M2 5l2.5 2.5L8 3"
+                        stroke="#fff"
+                        strokeWidth="1.6"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
                     </svg>
                   )}
                 </button>
                 <button
                   type="button"
-                  onClick={() => navigate(safeRoute(step.route))}
+                  onClick={() => !done && navigate(safeRoute(step.route))}
+                  disabled={done}
                   style={{
-                    flex: 1, minWidth: 0, textAlign: 'left',
-                    background: 'transparent', border: 'none', padding: 0, cursor: 'pointer',
+                    flex: 1,
+                    minWidth: 0,
+                    textAlign: 'left',
+                    background: 'transparent',
+                    border: 'none',
+                    padding: 0,
+                    cursor: done ? 'default' : 'pointer',
                   }}
                 >
-                  <span style={{
-                    display: 'block', fontSize: 13, fontWeight: 500,
-                    color: done ? MUTED : FOREST,
-                    textDecoration: done ? 'line-through' : 'none',
-                    lineHeight: 1.35,
-                  }}>
+                  <span
+                    style={{
+                      display: 'block',
+                      fontSize: 13,
+                      fontWeight: isNext ? 600 : 500,
+                      color: done ? MUTED : FOREST,
+                      textDecoration: done ? 'line-through' : 'none',
+                      lineHeight: 1.35,
+                    }}
+                  >
                     {step.title}
                   </span>
-                  {!done && step.why && (
-                    <span style={{ display: 'block', fontSize: 12, color: MUTED, marginTop: 2, lineHeight: 1.4 }}>
+                  {isNext && step.why && (
+                    <span
+                      style={{
+                        display: 'block',
+                        fontSize: 12,
+                        color: MUTED,
+                        marginTop: 3,
+                        lineHeight: 1.4,
+                      }}
+                    >
                       {step.why}
                     </span>
                   )}
                 </button>
+                {!done && (
+                  <ChevronRight
+                    className="h-4 w-4"
+                    style={{ color: isNext ? FOREST : MUTED, flexShrink: 0, marginTop: 2 }}
+                  />
+                )}
               </li>
             );
           })}
