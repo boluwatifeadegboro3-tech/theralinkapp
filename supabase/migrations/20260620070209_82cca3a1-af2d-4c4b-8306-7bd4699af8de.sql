@@ -1,0 +1,1 @@
+ALTER TABLE public.daily_plans ADD COLUMN IF NOT EXISTS reflection_text text; ALTER TABLE public.daily_plans ADD COLUMN IF NOT EXISTS reflection_at timestamptz;
