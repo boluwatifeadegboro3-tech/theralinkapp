@@ -26,10 +26,13 @@ const REFLECT_PROMPTS = [
 
 function safeRoute(route: string): string {
   if (!route) return '/dashboard';
-  if (route.startsWith('/companions')) return '/thera';
-  if (route.startsWith('/journal?')) return '/journal/new';
-  if (route === '/moments/far-away') return '/moments/faraway';
-  return route;
+  // Preserve query string so ?autostart=… & ?prompt=… reach the page
+  const [path, qs] = route.split('?');
+  let mapped = path;
+  if (path.startsWith('/companions')) mapped = '/thera';
+  else if (path === '/journal') mapped = '/journal/new';
+  else if (path === '/moments/far-away') mapped = '/moments/faraway';
+  return qs ? `${mapped}?${qs}` : mapped;
 }
 
 function stepDisplay(s: DailyPlanStep) {
@@ -285,6 +288,11 @@ export function TodaysPlanCard() {
           >
             {plan.theme_line}
           </p>
+          {steps.length === 3 && (
+            <p style={{ fontSize: 11, color: MUTED, marginTop: 6, letterSpacing: '0.01em' }}>
+              {steps.map((s) => s.label).join(' · ')}
+            </p>
+          )}
         </div>
       </div>
 

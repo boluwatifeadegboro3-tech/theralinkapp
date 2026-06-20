@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo, useRef } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, Link, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Check, AlertTriangle, BookOpen, Wind, Pencil, MessageCircle } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
@@ -48,9 +48,11 @@ export default function CheckIn() {
   const { user } = useAuth();
   const { toast } = useToast();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const autostart = searchParams.get('autostart');
 
-  const [mode, setMode] = useState<Mode>('guided');
-  const [step, setStep] = useState<Step>('pick');
+  const [mode, setMode] = useState<Mode>(autostart ? 'quick' : 'guided');
+  const [step, setStep] = useState<Step>(autostart ? 'quick' : 'pick');
 
   const [freeText, setFreeText] = useState('');
   const [moodSet, setMoodSet] = useState(false);

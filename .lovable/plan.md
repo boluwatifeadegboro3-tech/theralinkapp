@@ -1,95 +1,86 @@
 
-# Today's Focus — Different journeys for different states
+# Today's Focus — distinct journeys, daily variants, instant launch
 
-The current card recycles the same three activities (grounding, journal, ritual) with academic relabels. We'll replace that with **need-based focus journeys** — the focus theme and the 3 steps both change based on the user's emotional state. Remove the refresh button entirely. Strip the clinical voice. Add time estimates. Personalise the "why".
+Two problems to solve:
+1. After a week the same journey will repeat the same three steps (Check-in → Gratitude → Reflection). We need **variants within each journey** plus **more journeys** so the steps actually differ.
+2. Tapping "Quick check-in" should drop the user directly into the check-in flow, not a landing/explainer screen.
 
-## What changes
+## 1. Expand the journey library
 
-### 1. Remove refresh
-Delete the refresh button and all refresh-count UI. The plan is decided once a day from user signals; if the user's state changes meaningfully (new check-in with a different emotional bucket), the hook re-derives the journey automatically — no manual button.
+Add 5 new journeys to `src/lib/dailyJourneys.ts` so the catalog covers more states and so signals map to richer step content:
 
-### 2. Need-based journeys (not relabeled tools)
-Pick ONE journey per day from the user's strongest current signal. Each journey has its own theme line, its own 3 steps, its own routes. Same activity (e.g. grounding) only appears when the *need* calls for it.
+| Key (new) | Title | Trigger signal | Steps (Morning · Midday · Evening) |
+|---|---|---|---|
+| `confidence` | Building confidence | `confident=false`, "imposter", "self-doubt" tags, or 3+ self-criticism days in last 14 | Confidence check-in → Small-win inventory (list 3 wins) → Self-belief reflection |
+| `overthinking` | Quieting the overthinking | "overthinking", "ruminating", "looping", "can't stop thinking" tags | Brain dump → Thought challenge (CBT worksheet) → Evening release ritual |
+| `stress_recovery` | Recovering from stress | High stress last 3 days but mood ≥ 5 (post-crisis) | Grounding → Stress trigger map → Nervous system reset (TIPP/cold reset) |
+| `sleep` | Resetting your sleep | "tired", "exhausted", "insomnia", "couldn't sleep" tags or focus area `sleep` | Energy check-in → Caffeine/screen audit journal prompt → Wind-down ritual |
+| `body_awareness` | Coming back into your body | "disconnected", "numb", "dissociated", or 3+ days with mood unset | Body scan → Sensory anchor (5-4-3-2-1) → Gentle stretch / movement note |
 
-Initial journey set:
-
-| Trigger signal | Focus theme | Morning · Midday · Evening |
-|---|---|---|
-| Mood ≤ 3 OR stress ≥ 8 OR recent spiral | **Slow the spiral** | Emergency check-in → Grounding skill → Name the biggest stressor |
-| Tags include "self-critical", "worthless", "ashamed", or low mood + journaling history | **Challenge self-criticism** | Capture the thought → Evidence for/against → Self-compassion reflection |
-| Tags include "lonely", "isolated", "disconnected" | **Reconnection** | Check-in → Reflect on connection needs → Plan one small social action |
-| Tags include "angry", "frustrated", "resentful" | **Processing frustration** | Emotional check-in → Vent safely (journal) → Reframe or release |
-| Tags include "stuck", "unmotivated", "blocked" OR focus area "motivation" | **Regaining momentum** | What's blocking you? → Identify one next step → Celebrate movement |
-| Tags include "anxious", "overwhelmed", "racing" | **Steady the system** | Ground yourself → Slow breathing → Wind-down ritual |
-| Tags include "sad", "grief", "heavy" | **Sitting with it gently** | Check-in → Gentle journal prompt → Companion read |
-| Default / stable | **Maintain steadiness** | Check-in → Gratitude or win → Evening reflection |
-
-Theme lines are warm and plain, not clinical. Examples:
-- "Today's focus: slowing the spiral — one small thing at a time."
-- "You mentioned feeling overwhelmed recently, so today's about steadying the system."
-- "Based on your recent check-ins, today's focus is reconnection."
-- "A quiet, steady day — let's keep the thread going."
-
-### 3. Warm step labels with emoji + time
-Each step renders as:
+Update `pickJourney()` priority order:
 ```
-🌿 Ground Yourself · 2 min
-📝 What's On Your Mind? · 3 min
-🌙 Wind Down & Reflect · 2 min
+crisis → self-criticism → overthinking → confidence → reconnection →
+frustration → stress_recovery → momentum → overwhelm (steady_system) →
+sleep → body_awareness → sitting_with_it → maintain
 ```
-Time is per-step (declared in the journey config). Emoji is per-step. The "why" line under the active step is one warm sentence tied to *this* journey, not a clinical generalisation.
 
-### 4. Personalised "why"
-The theme line names the signal in plain English when one is present:
-- "You mentioned feeling overwhelmed recently…"
-- "Your last few check-ins have been heavy…"
-- "You've been on a steady streak — today's about keeping that going."
-Fall back to a generic warm line only when there's no signal.
+## 2. Daily variants inside each journey (kills the "same three names" problem)
 
-### 5. Right Now Support (kept)
-The existing override for crisis-level signals (mood ≤ 3 / stress ≥ 8 / unresolved spiral / unfinished saved path) stays. Same UI as today.
+Restructure `Journey.steps` from a fixed `[morning, midday, evening]` tuple into:
+```ts
+steps: {
+  morning: JourneyStep[];   // 2-4 alternatives
+  midday:  JourneyStep[];   // 2-4 alternatives
+  evening: JourneyStep[];   // 2-4 alternatives
+}
+```
+Each phase has multiple alternative steps with **different labels, routes, prompts, and emojis**. A seeded picker chooses one alternative per phase per day so the same journey doesn't repeat the exact same triplet.
 
-### 6. Reflective close (kept)
-End-of-day reflective close stays as-is.
+Example for `maintain`:
+- **Morning options:** Quick check-in (`/check-in`), Mood pulse + intention (`/check-in?intention=1`), Body weather report (`/check-in?mode=body`)
+- **Midday options:** Gratitude (3 things) (`/journal/new?prompt=gratitude`), One small win (`/journal/new?prompt=win`), Savouring moment (`/journal/new?prompt=savor`), Strength spotting (`/journal/new?prompt=strength`)
+- **Evening options:** Evening ritual (`/ritual/evening`), "What I'm taking with me" reflection (`/journal/new?prompt=takeaway`), Wins of the day (`/journal/new?prompt=wins-of-day`)
 
-## Implementation
+Each journey gets 2-4 alternatives per phase (so 8-64 unique daily combos per journey). When the same journey runs three days running the steps still feel different.
 
-**Files to change**
+Variant selection: deterministic hash of `(user_id + date + journey_key + phase)` so the day is stable on refresh but rotates between days. Also track recently-used variants in `daily_plans.variant_history` (jsonb, last 7 days) to avoid repeating the same alternative two days in a row.
 
-- `src/components/dashboard/TodaysPlanCard.tsx`
-  - Remove refresh button + handler.
-  - Render step rows as `{emoji} {label} · {time}` instead of `{phase} · {title}`.
-  - Show the journey's warm theme line (replaces the italic clinical line).
-  - Keep the morning/midday/evening pill rail and progress bar.
+## 3. Instant-launch "Quick check-in" (zero-thought taps)
 
-- `src/hooks/useDailyPlan.ts`
-  - Add `pickJourney(signals)` that maps mood/stress/tags/spiral/focus areas → one of the journey keys above.
-  - When today's stored plan's `journey_key` no longer matches the current strongest signal AND no step is done yet, re-derive locally (no edge-function call) so a fresh low-mood check-in updates the focus immediately.
-  - Remove `refresh()` and `refresh_count` consumers.
+Currently steps navigate to e.g. `/check-in`, which may show an explainer/landing state. Make every Focus step deep-link straight into its functional state:
 
-- `supabase/functions/generate-daily-plan/index.ts`
-  - Replace AI free-generation with a deterministic journey picker on the server using the same mapping, then save `theme_line`, `journey_key`, and the 3 steps (each with `emoji`, `label`, `minutes`, `why`, `route`, `kind`, `phase`).
-  - Keep the LOW_MOOD/HIGH_STRESS guard but it now selects the "Slow the spiral" journey, not just a grounding morning step.
-  - Drop the refresh path entirely (return 200 with the current plan on any POST).
+- Add `?autostart=1&from=focus` to every step route in the journey config.
+- In `src/pages/CheckIn.tsx`, on mount with `autostart=1`: skip any "Ready?" / intro screen and jump straight to the mood slider.
+- Same treatment for `/ritual/evening`, `/journal/new`, `/moments/ground`, `/tools/tipp`, `/moments/anger`, `/moments/grief` — when `autostart=1` is present, skip the intro/preamble and open the first interactive step.
+- `safeRoute()` in `TodaysPlanCard.tsx` preserves the query string.
+- Track `from=focus` in the page so completion can ping back to mark the step done (already wired via `autoTick`).
 
-- `src/hooks/useTodaysFocus.ts`
-  - Drop the rotating clinical one-liner; re-export `themeLine` from `useDailyPlan`.
+## 4. Theme line cleanup
 
-**Journey config (new file)**
-- `src/lib/dailyJourneys.ts` — single source of truth used by both the hook (client re-derive) and the edge function (via copy or inline duplicate — keep shapes identical). Each journey: `{ key, themeTemplates: string[], steps: [{ phase, emoji, label, minutes, why, route, kind }] x3 }`.
+Theme line now also names the *step* arc when relevant:
+> "You've been on a steady run. Today is gratitude and a small win — keep the thread going."
 
-**No DB migration needed.** `steps` is jsonb; new fields (`emoji`, `label`, `minutes`, `journey_key`) ride inside it / inside `theme_line`. `reflection_text`/`reflection_at` columns from the previous pass stay.
+A 1-line "today's three" preview lives under the theme so the user sees the variety immediately, e.g. `Pulse · 3 wins · Takeaway reflection`.
+
+## Files
+
+- `src/lib/dailyJourneys.ts` — restructure `steps` into per-phase arrays, add 5 journeys, add `pickVariant(stepsForPhase, seed, history)`.
+- `src/hooks/useDailyPlan.ts` — call `pickVariant` per phase, write `variant_history` back to row, include selected variants in the persisted `steps` jsonb.
+- `supabase/functions/generate-daily-plan/index.ts` — mirror the variant picker, persist `variant_history`.
+- `src/components/dashboard/TodaysPlanCard.tsx` — render a small "today's three" preview line under the theme.
+- `src/pages/CheckIn.tsx`, `src/pages/EveningRitual.tsx`, `src/pages/JournalNewEntry.tsx`, `src/pages/moments/Ground.tsx`, `src/pages/moments/Anger.tsx`, `src/pages/moments/Grief.tsx`, `src/pages/tools/TIPP.tsx` — honour `?autostart=1` to skip intro screens.
+- Migration: add `variant_history jsonb default '{}'::jsonb` to `daily_plans`.
 
 ## Out of scope
-- New routes or new tools (we reuse existing `/check-in`, `/moments/*`, `/journal*`, `/ritual/evening`, `/emergency-calm`, `/tools/*`).
-- Streaks, celebrations, gamification.
-- Changes to other dashboard cards.
-- New AI calls — journey selection becomes deterministic; we save AI credits and make the result predictable.
+
+- New tools/routes — variants reuse existing pages with query params.
+- Changing the support / reflective-close states.
+- Removing or reshaping the phase rail UI.
 
 ## Acceptance
-- No refresh button anywhere on the card.
-- Low-mood check-in → "Slow the spiral" theme + matching 3 steps (not "Sensory Orientation").
-- "Lonely" tag in last 7 days → "Reconnection" theme + social-action evening step.
-- Stable user → "Maintain steadiness" with gratitude midday.
-- Every step shows an emoji and a `· N min` time estimate.
-- Theme line reads in plain warm English, names the signal when present.
+
+- 13 journeys total; each has ≥ 2 alternatives per phase.
+- Running `maintain` 3 days in a row produces 3 visibly different daily plans (different labels, different journal prompts).
+- Tapping any focus step lands the user *inside* the activity (slider visible, prompt focused, breathing animation running) with no intro screen.
+- Same variant never appears two days in a row for the same user.
+- Card shows a one-line "today's three" preview under the theme line.

@@ -935,6 +935,7 @@ export type Database = {
           theme_line: string
           updated_at: string
           user_id: string
+          variant_history: Json
         }
         Insert: {
           created_at?: string
@@ -949,6 +950,7 @@ export type Database = {
           theme_line: string
           updated_at?: string
           user_id: string
+          variant_history?: Json
         }
         Update: {
           created_at?: string
@@ -963,6 +965,7 @@ export type Database = {
           theme_line?: string
           updated_at?: string
           user_id?: string
+          variant_history?: Json
         }
         Relationships: []
       }
