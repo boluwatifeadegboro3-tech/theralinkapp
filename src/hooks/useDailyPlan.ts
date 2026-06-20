@@ -107,7 +107,8 @@ export function useDailyPlan() {
     }
   }, [user?.id, normalizePlan]);
 
-  // Initial: fetch today's plan, else generate
+  // Initial: fetch today's plan, else generate. Also refresh stale plans
+  // that were created before the variant rotation / kind-diversity rollout.
   useEffect(() => {
     let cancelled = false;
     (async () => {
@@ -123,8 +124,17 @@ export function useDailyPlan() {
         .maybeSingle();
       if (cancelled) return;
       if (data) {
-        setPlan(normalizePlan(data));
-        setLoading(false);
+        const steps: any[] = Array.isArray(data.steps) ? data.steps : [];
+        const missingVariantId = steps.length < 3 || steps.some((s) => !s?.variant_id);
+        const noHistoryColumn = data.variant_history === null || data.variant_history === undefined;
+        const kinds = new Set(steps.map((s) => String(s?.kind || '')));
+        const allSameKind = steps.length >= 3 && kinds.size === 1;
+        if (missingVariantId || noHistoryColumn || allSameKind) {
+          await generate();
+        } else {
+          setPlan(normalizePlan(data));
+          setLoading(false);
+        }
       } else {
         await generate();
       }
