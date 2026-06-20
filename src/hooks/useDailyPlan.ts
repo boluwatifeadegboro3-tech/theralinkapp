@@ -85,7 +85,8 @@ export function useDailyPlan() {
       ...raw,
       journey_key: journeyKey,
       journey_title: journey?.title ?? raw.journey_title ?? '',
-      steps: hydrateSteps(raw.steps, journeyKey),
+      steps: hydrateSteps(raw.steps),
+      variant_history: (raw.variant_history ?? {}) as VariantHistory,
     } as DailyPlan;
   }, []);
 
@@ -263,9 +264,16 @@ export function useDailyPlan() {
 
       if (selection.key === plan.journey_key) return;
 
-      const newSteps = buildJourneySteps(selection.key);
-      const newTheme = buildThemeLine(selection, `${user.id}-${today}`);
+      const seed = `${user.id}-${today}`;
+      const history = plan.variant_history ?? {};
+      const newSteps = buildJourneySteps(selection.key, seed, history);
+      const newTheme = buildThemeLine(selection, seed);
       const journey = JOURNEYS[selection.key];
+
+      let nextHistory = history;
+      for (const s of newSteps) {
+        nextHistory = rememberVariant(nextHistory, selection.key, s.phase, s.variant_id);
+      }
 
       setPlan({
         ...plan,
@@ -273,6 +281,7 @@ export function useDailyPlan() {
         journey_title: journey.title,
         theme_line: newTheme,
         steps: newSteps as DailyPlanStep[],
+        variant_history: nextHistory,
       });
 
       await sb.from('daily_plans')
@@ -280,6 +289,7 @@ export function useDailyPlan() {
           journey_key: selection.key,
           theme_line: newTheme,
           steps: newSteps,
+          variant_history: nextHistory,
         })
         .eq('id', plan.id);
     })();
