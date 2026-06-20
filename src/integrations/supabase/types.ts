@@ -926,6 +926,7 @@ export type Database = {
           created_at: string
           generated_at: string
           id: string
+          journey_key: string | null
           plan_date: string
           reflection_at: string | null
           reflection_text: string | null
@@ -939,6 +940,7 @@ export type Database = {
           created_at?: string
           generated_at?: string
           id?: string
+          journey_key?: string | null
           plan_date: string
           reflection_at?: string | null
           reflection_text?: string | null
@@ -952,6 +954,7 @@ export type Database = {
           created_at?: string
           generated_at?: string
           id?: string
+          journey_key?: string | null
           plan_date?: string
           reflection_at?: string | null
           reflection_text?: string | null

@@ -1,16 +1,19 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
+import {
+  JOURNEYS,
+  buildJourneySteps,
+  buildThemeLine,
+  pickJourney,
+  type JourneyKey,
+  type JourneyStep,
+} from '@/lib/dailyJourneys';
 
 export type DailyPlanPhase = 'morning' | 'midday' | 'evening';
 export type DailyPlanMode = 'support' | 'arc' | 'close';
 
-export interface DailyPlanStep {
-  phase?: DailyPlanPhase;
-  kind: 'skill' | 'tool' | 'companion' | 'journal' | 'ritual' | 'check-in';
-  title: string;
-  why: string;
-  route: string;
+export interface DailyPlanStep extends JourneyStep {
   done_at: string | null;
 }
 
@@ -20,7 +23,8 @@ export interface DailyPlan {
   plan_date: string;
   theme_line: string;
   steps: DailyPlanStep[];
-  refresh_count: number;
+  journey_key?: JourneyKey;
+  journey_title?: string;
   generated_at: string;
   reflection_text?: string | null;
   reflection_at?: string | null;
@@ -46,33 +50,62 @@ function currentPhase(): DailyPlanPhase {
   return 'evening';
 }
 
+/** Decorate stored steps with journey metadata (emoji/label/minutes) if missing. */
+function hydrateSteps(steps: any[], journeyKey?: JourneyKey): DailyPlanStep[] {
+  if (!Array.isArray(steps)) return [];
+  const ref = journeyKey ? JOURNEYS[journeyKey]?.steps : null;
+  return steps.map((s: any, i: number) => {
+    const refStep = ref?.[i] || ref?.find((r) => r.phase === s?.phase);
+    return {
+      phase: s?.phase ?? refStep?.phase ?? 'morning',
+      kind: s?.kind ?? refStep?.kind ?? 'check-in',
+      route: s?.route ?? refStep?.route ?? '/check-in',
+      emoji: s?.emoji ?? refStep?.emoji ?? '✨',
+      label: s?.label ?? s?.title ?? refStep?.label ?? 'Open',
+      minutes: typeof s?.minutes === 'number' ? s.minutes : (refStep?.minutes ?? 2),
+      why: s?.why ?? refStep?.why ?? '',
+      title: s?.title ?? s?.label ?? refStep?.label ?? '',
+      done_at: s?.done_at ?? null,
+    };
+  });
+}
+
 export function useDailyPlan() {
   const { user } = useAuth();
   const [plan, setPlan] = useState<DailyPlan | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [refreshing, setRefreshing] = useState(false);
   const [support, setSupport] = useState<SupportContext | null>(null);
   const [supportDismissed, setSupportDismissed] = useState(false);
 
-  const generate = useCallback(async (force = false) => {
+  const normalizePlan = useCallback((raw: any): DailyPlan | null => {
+    if (!raw) return null;
+    const journeyKey: JourneyKey | undefined = raw.journey_key ?? undefined;
+    const journey = journeyKey ? JOURNEYS[journeyKey] : null;
+    return {
+      ...raw,
+      journey_key: journeyKey,
+      journey_title: journey?.title ?? raw.journey_title ?? '',
+      steps: hydrateSteps(raw.steps, journeyKey),
+    } as DailyPlan;
+  }, []);
+
+  const generate = useCallback(async () => {
     if (!user?.id) return;
     setError(null);
-    if (force) setRefreshing(true);
     try {
       const { data, error: fnErr } = await supabase.functions.invoke('generate-daily-plan', {
-        body: { refresh: force },
+        body: {},
       });
       if (fnErr) throw fnErr;
-      if (data?.plan) setPlan(data.plan as DailyPlan);
+      if (data?.plan) setPlan(normalizePlan(data.plan));
       else if (data?.error) setError(String(data.error));
     } catch (e: any) {
       setError(e?.message || 'Could not generate plan');
     } finally {
-      setRefreshing(false);
       setLoading(false);
     }
-  }, [user?.id]);
+  }, [user?.id, normalizePlan]);
 
   // Initial: fetch today's plan, else generate
   useEffect(() => {
@@ -90,14 +123,14 @@ export function useDailyPlan() {
         .maybeSingle();
       if (cancelled) return;
       if (data) {
-        setPlan(data as DailyPlan);
+        setPlan(normalizePlan(data));
         setLoading(false);
       } else {
-        await generate(false);
+        await generate();
       }
     })();
     return () => { cancelled = true; };
-  }, [user?.id, generate]);
+  }, [user?.id, generate, normalizePlan]);
 
   // Decide Right Now Support mode based on today's signals
   useEffect(() => {
@@ -141,10 +174,8 @@ export function useDailyPlan() {
 
       const pathRow = pathRes?.data?.[0];
       const ed = (pathRow?.entry_data ?? {}) as any;
-      const unfinishedPath =
-        pathRow && !ed.resolved_at && !ed.escalated_at && ed.plan;
+      const unfinishedPath = pathRow && !ed.resolved_at && !ed.escalated_at && ed.plan;
 
-      // Priority: saved path -> spiral -> low mood
       if (unfinishedPath) {
         setSupport({
           reason: 'saved_path',
@@ -156,7 +187,7 @@ export function useDailyPlan() {
         setSupport({
           reason: 'spiral',
           primaryRoute: '/moments/spiralling',
-          primaryLabel: "Open spiral support",
+          primaryLabel: 'Open spiral support',
           message: "Things were spiralling recently. Let's slow it down together.",
         });
       } else if (lowMood || highStress) {
@@ -173,7 +204,90 @@ export function useDailyPlan() {
     return () => { cancelled = true; };
   }, [user?.id, plan?.id]);
 
-  // Auto-tick: when check-ins or tool entries change, mark matching steps done
+  // Live re-derive: if today's plan's journey no longer matches the strongest
+  // current signal AND no step has been completed yet, swap the journey in place.
+  useEffect(() => {
+    if (!plan || !user?.id) return;
+    const anyDone = plan.steps.some((s) => s.done_at);
+    if (anyDone) return; // don't pull the rug once they've started
+
+    let cancelled = false;
+    (async () => {
+      const sb = supabase as any;
+      const today = todayLocalISO();
+      const since24h = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+      const since7d = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+
+      const [ciTodayRes, tagsRes, spiralRes, focusRes] = await Promise.all([
+        sb.from('check_ins')
+          .select('mood_int,stress_int,created_at')
+          .eq('user_id', user.id)
+          .gte('created_at', `${today}T00:00:00`)
+          .order('created_at', { ascending: false })
+          .limit(1),
+        sb.from('check_ins')
+          .select('feeling_tags,created_at')
+          .eq('user_id', user.id)
+          .gte('created_at', since7d)
+          .order('created_at', { ascending: false })
+          .limit(30),
+        sb.from('spiral_sessions')
+          .select('id,resolved_at')
+          .eq('user_id', user.id)
+          .gte('created_at', since24h)
+          .limit(1),
+        sb.from('user_focus_areas')
+          .select('focus_area_id')
+          .eq('user_id', user.id),
+      ]);
+      if (cancelled) return;
+
+      const latest = ciTodayRes?.data?.[0];
+      const tagFreq = new Map<string, number>();
+      for (const row of tagsRes?.data ?? []) {
+        for (const t of row.feeling_tags ?? []) {
+          const k = String(t).toLowerCase();
+          tagFreq.set(k, (tagFreq.get(k) || 0) + 1);
+        }
+      }
+      const recentTags = [...tagFreq.entries()].sort((a, b) => b[1] - a[1]).map(([k]) => k);
+      const recentSpiral = (spiralRes?.data ?? []).some((s: any) => !s.resolved_at);
+      const focusAreas = (focusRes?.data ?? []).map((f: any) => String(f.focus_area_id || ''));
+
+      const selection = pickJourney({
+        mood: latest?.mood_int ?? null,
+        stress: latest?.stress_int ?? null,
+        recentTags,
+        recentSpiral,
+        focusAreas,
+      });
+
+      if (selection.key === plan.journey_key) return;
+
+      const newSteps = buildJourneySteps(selection.key);
+      const newTheme = buildThemeLine(selection, `${user.id}-${today}`);
+      const journey = JOURNEYS[selection.key];
+
+      setPlan({
+        ...plan,
+        journey_key: selection.key,
+        journey_title: journey.title,
+        theme_line: newTheme,
+        steps: newSteps as DailyPlanStep[],
+      });
+
+      await sb.from('daily_plans')
+        .update({
+          journey_key: selection.key,
+          theme_line: newTheme,
+          steps: newSteps,
+        })
+        .eq('id', plan.id);
+    })();
+    return () => { cancelled = true; };
+  }, [plan?.id, user?.id]);
+
+  // Auto-tick from real user activity
   const autoTick = useCallback(async () => {
     if (!plan || !user?.id) return;
     const sb = supabase as any;
@@ -233,8 +347,6 @@ export function useDailyPlan() {
     await sb.from('daily_plans').update({ steps: next }).eq('id', plan.id);
   }, [plan]);
 
-  const refresh = useCallback(() => generate(true), [generate]);
-
   const saveReflection = useCallback(async (text: string) => {
     if (!plan) return;
     const sb = supabase as any;
@@ -259,11 +371,8 @@ export function useDailyPlan() {
   return {
     plan,
     loading,
-    refreshing,
     error,
     toggleStep,
-    refresh,
-    canRefresh: !!plan && plan.refresh_count < 3,
     mode,
     phase,
     support,

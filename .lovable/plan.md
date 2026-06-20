@@ -1,76 +1,95 @@
-# Today's Focus — Smart 3-Step Arc
 
-Today's Focus stops being a 4-item to-do list and becomes a guided companion: a Morning → Midday → Evening arc of 3 steps that adapts to mood, focus areas, recent activity, and time of day. When the user is clearly struggling, the arc steps aside for a **Right Now Support** card. When the arc is complete, a quiet **reflective close** invites one sentence — never required.
+# Today's Focus — Different journeys for different states
 
-## What the card becomes
+The current card recycles the same three activities (grounding, journal, ritual) with academic relabels. We'll replace that with **need-based focus journeys** — the focus theme and the 3 steps both change based on the user's emotional state. Remove the refresh button entirely. Strip the clinical voice. Add time estimates. Personalise the "why".
 
-**State 1 — Right Now Support (override)**
-Replaces the arc whenever any of these is true:
-- Latest check-in (today): mood ≤ 3 OR stress ≥ 8
-- A spiral session opened in the last 24h with no resolution logged
-- A saved support path exists and was not completed today
+## What changes
 
-Shows: a single warm line ("It sounds heavy right now."), one primary action (resume saved path → spiral support → Emergency Calm, in that priority), and a small text link "I'm okay, show today's plan" to fall back to the arc.
+### 1. Remove refresh
+Delete the refresh button and all refresh-count UI. The plan is decided once a day from user signals; if the user's state changes meaningfully (new check-in with a different emotional bucket), the hook re-derives the journey automatically — no manual button.
 
-**State 2 — Smart 3-step arc (default)**
-Three slots, one per phase of the day. The next-up slot is highlighted; later slots appear faded with a lock-style chevron but are tappable.
+### 2. Need-based journeys (not relabeled tools)
+Pick ONE journey per day from the user's strongest current signal. Each journey has its own theme line, its own 3 steps, its own routes. Same activity (e.g. grounding) only appears when the *need* calls for it.
 
-```text
-Morning   ●━━━━━━━━━━━━○━━━━━━━━━━━○   Evening
-          Check in     Skill         Wind down
-          (done)       (next)        (later)
+Initial journey set:
+
+| Trigger signal | Focus theme | Morning · Midday · Evening |
+|---|---|---|
+| Mood ≤ 3 OR stress ≥ 8 OR recent spiral | **Slow the spiral** | Emergency check-in → Grounding skill → Name the biggest stressor |
+| Tags include "self-critical", "worthless", "ashamed", or low mood + journaling history | **Challenge self-criticism** | Capture the thought → Evidence for/against → Self-compassion reflection |
+| Tags include "lonely", "isolated", "disconnected" | **Reconnection** | Check-in → Reflect on connection needs → Plan one small social action |
+| Tags include "angry", "frustrated", "resentful" | **Processing frustration** | Emotional check-in → Vent safely (journal) → Reframe or release |
+| Tags include "stuck", "unmotivated", "blocked" OR focus area "motivation" | **Regaining momentum** | What's blocking you? → Identify one next step → Celebrate movement |
+| Tags include "anxious", "overwhelmed", "racing" | **Steady the system** | Ground yourself → Slow breathing → Wind-down ritual |
+| Tags include "sad", "grief", "heavy" | **Sitting with it gently** | Check-in → Gentle journal prompt → Companion read |
+| Default / stable | **Maintain steadiness** | Check-in → Gratitude or win → Evening reflection |
+
+Theme lines are warm and plain, not clinical. Examples:
+- "Today's focus: slowing the spiral — one small thing at a time."
+- "You mentioned feeling overwhelmed recently, so today's about steadying the system."
+- "Based on your recent check-ins, today's focus is reconnection."
+- "A quiet, steady day — let's keep the thread going."
+
+### 3. Warm step labels with emoji + time
+Each step renders as:
 ```
+🌿 Ground Yourself · 2 min
+📝 What's On Your Mind? · 3 min
+🌙 Wind Down & Reflect · 2 min
+```
+Time is per-step (declared in the journey config). Emoji is per-step. The "why" line under the active step is one warm sentence tied to *this* journey, not a clinical generalisation.
 
-- **Morning (00:00–11:59):** Check-in OR grounding skill if last mood was low.
-- **Midday (12:00–17:59):** Skill / journal / companion read tuned to focus areas and recent feeling tags.
-- **Evening (18:00–23:59):** Evening ritual OR a gentle reflection prompt.
+### 4. Personalised "why"
+The theme line names the signal in plain English when one is present:
+- "You mentioned feeling overwhelmed recently…"
+- "Your last few check-ins have been heavy…"
+- "You've been on a steady streak — today's about keeping that going."
+Fall back to a generic warm line only when there's no signal.
 
-Phase steps auto-unlock by time but never block earlier ones from being completed late. A slot already done stays checked even if the user revisits later.
+### 5. Right Now Support (kept)
+The existing override for crisis-level signals (mood ≤ 3 / stress ≥ 8 / unresolved spiral / unfinished saved path) stays. Same UI as today.
 
-**State 3 — Reflective close (all 3 done)**
-Replaces the arc with:
-- One line: rotating between "What feels different now?", "What helped most today?", "What are you taking with you?"
-- A one-line input (max 200 chars) + "Skip" button. Stored on `daily_plans.reflection_text`.
-- After answer or skip: one optional "If you'd like, you could…" card pointing to a journal prompt, grounding skill, companion, or saved path — chosen by the same signal logic. Clearly optional, no count, no streak.
+### 6. Reflective close (kept)
+End-of-day reflective close stays as-is.
 
-## Personalization logic (weighted)
+## Implementation
 
-For each phase slot, score the candidate actions and pick the highest. Signals in priority order:
+**Files to change**
 
-1. **Emotional state (primary)** — last check-in within 12h. Low mood / high stress → grounding or reset skills heavily upweighted; companion / journal downweighted.
-2. **Spiral history + saved support path** — recent spiral or unfinished saved path strongly upweights the matching action; if severe, triggers the Right Now Support override instead.
-3. **Focus areas + recent feeling tags** — top tag in the last 7 days maps to a content family (e.g. overwhelm → grounding, sleep → evening ritual, grief → companion read).
-4. **Time of day** — modifier, not driver. Shifts the phase but can be overridden by stronger signals (e.g. spiral at 9am still triggers support, not a morning check-in).
+- `src/components/dashboard/TodaysPlanCard.tsx`
+  - Remove refresh button + handler.
+  - Render step rows as `{emoji} {label} · {time}` instead of `{phase} · {title}`.
+  - Show the journey's warm theme line (replaces the italic clinical line).
+  - Keep the morning/midday/evening pill rail and progress bar.
 
-Conflict rule: emotional need always wins over the scheduled phase content. The arc visualisation still shows 3 phases, but the *content* of the current phase swaps.
+- `src/hooks/useDailyPlan.ts`
+  - Add `pickJourney(signals)` that maps mood/stress/tags/spiral/focus areas → one of the journey keys above.
+  - When today's stored plan's `journey_key` no longer matches the current strongest signal AND no step is done yet, re-derive locally (no edge-function call) so a fresh low-mood check-in updates the focus immediately.
+  - Remove `refresh()` and `refresh_count` consumers.
 
-## Files to change
+- `supabase/functions/generate-daily-plan/index.ts`
+  - Replace AI free-generation with a deterministic journey picker on the server using the same mapping, then save `theme_line`, `journey_key`, and the 3 steps (each with `emoji`, `label`, `minutes`, `why`, `route`, `kind`, `phase`).
+  - Keep the LOW_MOOD/HIGH_STRESS guard but it now selects the "Slow the spiral" journey, not just a grounding morning step.
+  - Drop the refresh path entirely (return 200 with the current plan on any POST).
 
-**Frontend**
-- `src/components/dashboard/TodaysPlanCard.tsx` — full rewrite as three-state component (override / arc / close). Keep the cream card shell, Forest Green tokens, and refresh button. Render a horizontal phase rail instead of a checklist.
-- `src/hooks/useDailyPlan.ts` — extend with: `mode: 'support' | 'arc' | 'close'`, `currentPhase`, `reflectionText`, `saveReflection(text)`, and a `decideMode()` helper that reads dashboard signals (mood, stress, spiral_sessions, saved path) and returns the mode.
-- `src/hooks/useTodaysFocus.ts` — deprecate the rotating one-liner copy and re-export `mode` + `currentPhase` from `useDailyPlan` so anything still consuming it stays consistent.
+- `src/hooks/useTodaysFocus.ts`
+  - Drop the rotating clinical one-liner; re-export `themeLine` from `useDailyPlan`.
 
-**Backend**
-- `supabase/functions/generate-daily-plan/index.ts` — change the system prompt to return exactly **3 steps tagged `phase: 'morning' | 'midday' | 'evening'`**, and to weight choices by mood/stress/tags as described. Add a small server-side guard that, if mood ≤ 3 or stress ≥ 8 in today's last check-in, the morning step MUST be grounding/reset.
-- Migration: add `phase text` to the step JSON shape (no schema change — `steps` is jsonb), and add columns `reflection_text text` and `reflection_at timestamptz` to `public.daily_plans`. Include matching GRANTs (already covered by existing table grants — re-check).
+**Journey config (new file)**
+- `src/lib/dailyJourneys.ts` — single source of truth used by both the hook (client re-derive) and the edge function (via copy or inline duplicate — keep shapes identical). Each journey: `{ key, themeTemplates: string[], steps: [{ phase, emoji, label, minutes, why, route, kind }] x3 }`.
 
-**Signals reused (no new fetches)**
-- `useDashboardData` already returns recent check-ins, mood trend, and risk flags.
-- Saved support path is read from existing storage used by `SavedPathCard`.
-- Spiral history from `spiral_sessions` (last 24h).
+**No DB migration needed.** `steps` is jsonb; new fields (`emoji`, `label`, `minutes`, `journey_key`) ride inside it / inside `theme_line`. `reflection_text`/`reflection_at` columns from the previous pass stay.
 
 ## Out of scope
+- New routes or new tools (we reuse existing `/check-in`, `/moments/*`, `/journal*`, `/ritual/evening`, `/emergency-calm`, `/tools/*`).
+- Streaks, celebrations, gamification.
+- Changes to other dashboard cards.
+- New AI calls — journey selection becomes deterministic; we save AI credits and make the result predictable.
 
-- Re-introducing streaks, celebrations, or counters
-- Changing the dashboard layout, header, or other cards
-- New routes — the arc and close reuse existing destinations
-- Companion or AI Chat content changes
-- Push notifications tied to phases (could be a follow-up)
-
-## Acceptance check
-
-- Low-mood check-in today → opening dashboard shows Right Now Support, not the arc.
-- Normal day → three phase pills, the current phase highlighted with a one-line "why", later phases tappable but muted.
-- Completing all three → reflective close with one rotating question, single-line input, skip option, then one optional follow-up.
-- Refresh button still works and still capped at 3/day.
+## Acceptance
+- No refresh button anywhere on the card.
+- Low-mood check-in → "Slow the spiral" theme + matching 3 steps (not "Sensory Orientation").
+- "Lonely" tag in last 7 days → "Reconnection" theme + social-action evening step.
+- Stable user → "Maintain steadiness" with gratitude midday.
+- Every step shows an emoji and a `· N min` time estimate.
+- Theme line reads in plain warm English, names the signal when present.
