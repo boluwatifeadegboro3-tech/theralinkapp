@@ -1,5 +1,6 @@
 import { ReactNode } from 'react';
-import { Menu } from 'lucide-react';
+import { Menu, LayoutDashboard } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { SidebarProvider, useSidebar } from '@/components/ui/sidebar';
 import { TherapistSidebar, type TherapistView } from './TherapistSidebar';
 import { useTranslation } from 'react-i18next';
