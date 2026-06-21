@@ -101,7 +101,10 @@ serve(async (req) => {
     }
 
     // Create billing portal session
-    const returnUrl = `${req.headers.get("origin") || "https://theralinkapp.lovable.app"}/enterprise`;
+    const ALLOWED_ORIGINS = new Set(["https://theralinkapp.me", "https://www.theralinkapp.me", "https://theralinkapp.lovable.app"]);
+    const reqOrigin = req.headers.get("origin") ?? "";
+    const safeOrigin = ALLOWED_ORIGINS.has(reqOrigin) ? reqOrigin : "https://theralinkapp.me";
+    const returnUrl = `${safeOrigin}/enterprise`;
     
     const session = await stripe.billingPortal.sessions.create({
       customer: customerId,
