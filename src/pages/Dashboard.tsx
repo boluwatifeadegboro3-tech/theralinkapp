@@ -27,7 +27,7 @@ import { RiskFlagWarning } from '@/components/dashboard/RiskFlagWarning';
 
 import { AppTour } from '@/components/onboarding/AppTour';
 import { JourneyPill } from '@/components/dashboard/JourneyPill';
-import { TodaysPlanCard } from '@/components/dashboard/TodaysPlanCard';
+import { DailyFocusCard } from '@/components/dashboard/DailyFocusCard';
 import { WelcomeCard } from '@/components/dashboard/WelcomeCard';
 // WeeklyRecapCard removed — Progress page is the single source.
 import { TherapistSuggestionCard } from '@/components/dashboard/TherapistSuggestionCard';
@@ -159,7 +159,7 @@ export default function Dashboard() {
                 {(() => {
                   const createdAt = (profile as any)?.created_at ? new Date((profile as any).created_at).getTime() : Date.now();
                   const daysSinceSignup = (Date.now() - createdAt) / (1000 * 60 * 60 * 24);
-                  return daysSinceSignup < 1 ? <JourneyPill /> : <TodaysPlanCard />;
+                  return daysSinceSignup < 1 ? <JourneyPill /> : <DailyFocusCard />;
                 })()}
               </div>
 

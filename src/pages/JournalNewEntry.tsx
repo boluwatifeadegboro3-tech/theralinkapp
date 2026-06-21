@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
@@ -9,7 +9,7 @@ import { useDraftAutosave } from '@/hooks/useDraftAutosave';
 import { useSmartBack } from '@/hooks/useSmartBack';
 import { PAGE_META } from '@/config/pageMeta';
 
-const MAX_LEN = 4000;
+// No character limit on journal body — write as much as you want.
 const CREAM = '#f4f1ea';
 const BORDER = '#e8e3d8';
 const INK = '#1e1e18';
@@ -30,6 +30,17 @@ export default function JournalNewEntry() {
 
   const draft = useDraftAutosave('journal_plain', body, setBody);
   const titleDraft = useDraftAutosave('journal_title', title, setTitle);
+
+  const [searchParams] = useSearchParams();
+  useEffect(() => {
+    const promptParam = searchParams.get('prompt');
+    const titleParam = searchParams.get('title');
+    if (titleParam && !title.trim()) setTitle(titleParam.slice(0, 60));
+    if (promptParam && !body.trim()) {
+      setBody(`${promptParam}\n\n`);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     if (!authLoading && !user) navigate('/auth');
@@ -55,7 +66,7 @@ export default function JournalNewEntry() {
 
   const handleSave = async () => {
     if (!user) return;
-    const trimmed = body.trim().slice(0, MAX_LEN);
+    const trimmed = body.trim();
     if (!trimmed) {
       toast({ title: 'Nothing to save', description: 'Write something first.', variant: 'destructive' });
       return;
@@ -225,7 +236,7 @@ export default function JournalNewEntry() {
         <textarea
           ref={textRef}
           value={body}
-          onChange={(e) => setBody(e.target.value.slice(0, MAX_LEN))}
+          onChange={(e) => setBody(e.target.value)}
           placeholder="Write whatever's on your mind…"
           style={{
             display: 'block',
@@ -245,7 +256,7 @@ export default function JournalNewEntry() {
         />
 
         <div style={{ marginTop: 12, fontSize: 11, color: MUTED, textAlign: 'right' }}>
-          {body.length}/{MAX_LEN}
+          {body.length.toLocaleString()} characters
         </div>
       </main>
     </div>

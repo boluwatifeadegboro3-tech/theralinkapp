@@ -1,83 +1,47 @@
-## What you're seeing
+## 1. Fix journal save error
 
-Today's plan is showing **Quick check-in → Gratitude/win → Evening reflection** — exactly the same three-step shape the user is complaining about. There are two root causes, and both need fixing.
+The journal insert sets `mood_int: null`, but `check_ins.mood_int` has a NOT NULL constraint, which throws "null value in column mood_int violates not-null constraint."
 
-### Root cause 1 — the `maintain` journey is itself repetitive
+**Migration:** Drop the NOT NULL constraints on `check_ins.mood_int` and `check_ins.stress_int` so journal entries (which don't have a mood/stress score) can save. Existing mood check-ins continue to write real values.
 
-`maintain` is the default journey when no strong signal fires (low mood, spiral, tags, etc.). Its current variants are:
+## 2. Remove the 4000-character journal limit
 
-```text
-morning : quick_pulse | intention | body_weather       → all are check-ins
-midday  : gratitude | one_win | savor | strength_spot  → all are journal entries
-evening : evening_ritual | takeaway | wins_of_day      → ritual + two journals
-```
+In `src/pages/JournalNewEntry.tsx`:
+- Remove `MAX_LEN` slicing on the textarea `onChange` and on save.
+- Remove the `56/4000` character counter under the textarea.
+- Drop `maxLength` capping on the title input is kept at 60 (titles still need to fit the UI), or also removed if you'd like — default plan is to keep 60 on title only since it's used in lists.
 
-So even when the variant rotates day to day, the *kind* of activity (check-in → journal → reflection) stays the same. Users read that as "the same three things with different words" — exactly the original complaint.
+## 3. Redesign "Today's Focus" into a therapist-style daily intervention
 
-### Root cause 2 — today's plan was generated before the rotation logic landed and never refreshes
+Replace the current 3-step daily plan card ("Quick check-in · A gratitude or a win · Evening reflection") with a single, focused intervention card.
 
-`useDailyPlan` loads today's row if it exists, and the live re-derive only swaps the journey if the *key* changes. For a steady user the key stays `maintain`, so the row keeps the original three steps forever. Plans created before today's `variant_id` / `variant_history` columns existed have no rotation seed and will never refresh.
+### New behavior
 
-## The fix
+- One focus per day, drawn from a curated library of ~80+ therapist-style prompts across 10 categories:
+  Emotional Awareness, Anxiety Management, Overthinking Reduction, Self-Esteem, Boundaries, Mindfulness, Stress Management, Gratitude, Resilience, Self-Compassion.
+- Each focus has: title (e.g. "Challenge One Assumption"), a short reflective question/instruction (e.g. "What's one thing you're treating as a fact today that might just be a fear?"), the category, and a relevant CTA route (Journal / Check-in / Emergency Calm / Skill Library).
+- Personalized by recent context — pulls from existing `useDashboardData` signals already used by `useTodaysFocus`:
+  - Risk flag / spiraling → Self-Compassion or Stress Management category.
+  - Recent low mood (≤4) → Self-Compassion / Resilience.
+  - High stress (≥7) or anxious/overwhelm tags → Anxiety Management / Mindfulness.
+  - Rumination/racing-thought tags → Overthinking Reduction.
+  - Steady streak / no signals → rotate across Mindfulness, Gratitude, Self-Esteem, Boundaries, Resilience.
+- Daily rotation: a deterministic seed of `userId + YYYY-MM-DD` picks from the eligible category pool, so the same user sees one focus all day but a different one tomorrow. Also avoids the last ~7 focus IDs (stored in `localStorage`) to prevent any repeats within a week.
+- CTA: "Reflect on this" → opens `/journal/new` with the focus question prefilled (via query param) so the user can journal directly into the prompt. Secondary subtle "New focus" refresh is intentionally NOT exposed (keeps it daily).
 
-### 1. Diversify the `maintain` journey
+### Files
 
-Rewrite the variant pool so the three daily steps span genuinely different *kinds* of activity, not just different wording. New pools (≥4 variants per phase, mixed kinds):
+- New: `src/lib/todaysFocusLibrary.ts` — focus catalogue (id, title, prompt, category, ctaLabel, ctaRoute).
+- New: `src/hooks/useDailyFocus.ts` — picks today's focus from context + history, returns `{ focus, loading }`.
+- New: `src/components/dashboard/DailyFocusCard.tsx` — clinical-minimal card matching existing CREAM/FOREST tokens used in `TodaysPlanCard`.
+- Edit: `src/pages/Dashboard.tsx` — swap `TodaysPlanCard` render for `DailyFocusCard` for the non-first-day path (line 162). `TodaysPlanCard` and its supporting `useDailyPlan` / `dailyJourneys` files are left in place but no longer mounted on the dashboard.
+- Edit: `src/pages/JournalNewEntry.tsx` — read `?prompt=` query param to prefill title or body with the focus question.
 
-```text
-morning  (check-in / body / skill / tool)
-  - quick_pulse        check-in  (Quick check-in, 2 min)
-  - body_weather       check-in  (Body weather report)
-  - intention          check-in  (Mood pulse + one-word intention)
-  - morning_breath     tool      (60-second box breath)
-  - light_walk         skill     (Ten minutes of outdoor light)
-  - gentle_stretch     skill     (2-minute body unlock)
+### Memory
 
-midday   (journal / skill / tool / companion)
-  - gratitude          journal   (Three small things)
-  - one_win            journal   (One small win)
-  - savor              journal   (Savouring a tiny moment)
-  - micro_walk         skill     (5-minute walk + notice)
-  - song_lift          tool      (One song that lifts you)
-  - thera_check        companion (2-minute chat with Thera)
-  - photo_capture      journal   (Snap one small good thing)
-
-evening  (ritual / journal / skill / tool)
-  - evening_ritual     ritual    (Wind-down ritual)
-  - takeaway           journal   (What I'm taking with me)
-  - wins_of_day        journal   (Two or three wins)
-  - body_scan          skill     (Slow body scan)
-  - shutdown_breath    tool      (4-7-8 wind-down breath)
-  - tomorrow_one       journal   (One thing for tomorrow)
-```
-
-### 2. Enforce kind-diversity inside a single day
-
-Update `buildJourneySteps` so the three phases are picked sequentially with a "no repeat of a `kind` already picked today" constraint, falling back to the seeded pick only if every fresh variant shares a kind with an earlier phase. Result: morning, midday and evening are guaranteed to differ in *what they ask the user to do*, not just in wording.
-
-### 3. Force-refresh stale plans
-
-In `useDailyPlan`'s initial load, after fetching today's row, treat the plan as stale and regenerate it (call `generate()`) if **any** of these hold:
-
-- `steps` is missing or has fewer than 3 entries
-- any step is missing `variant_id`
-- `variant_history` column is `null` / undefined
-- all three step `kind`s are identical (legacy plans)
-
-`generate()` already deletes-then-inserts today's row, and the edge function uses the same `dailyJourneys` library, so this is enough to roll every existing user onto the new pool the next time the dashboard mounts.
-
-### 4. Light copy polish on the preview line
-
-The "today's three" preview line under the theme will now naturally surface varied wording (e.g. *Quick check-in · 5-minute walk · Wind-down breath*) because the variants themselves differ. No component change required beyond what's already shipped.
-
-## Files to change
-
-- `src/lib/dailyJourneys.ts` — expand `maintain` variants (and lightly broaden midday/evening pools elsewhere where they currently lean only on journaling); update `buildJourneySteps` to enforce kind-diversity across phases.
-- `src/hooks/useDailyPlan.ts` — add the stale-plan check in the initial load and call `generate()` when triggered.
-- No edge-function change needed: `generate-daily-plan` already imports the same library, so it picks up the new variants automatically.
-- No DB migration needed: `variant_history` and `variant_id` columns already exist.
+Update `mem://features/personalized-prompts-and-motivation` to reflect the new single-focus model and category-based rotation; remove the old "Quick check-in / gratitude / evening reflection" three-step description.
 
 ## Out of scope
 
-- No change to journey *selection* logic (`pickJourney`), the UI card, or routing.
-- No change to other journeys' core therapeutic intent — only the `maintain` pool grows and kind-diversity is enforced uniformly.
+- No AI generation for now — the catalogue is curated and deterministic, so it works offline and stays clinically reviewed. (Can layer Lovable AI on later if you want infinite variations.)
+- `TodaysPlanCard` code stays in repo (no deletion) in case you want it back for a journey/track view.
