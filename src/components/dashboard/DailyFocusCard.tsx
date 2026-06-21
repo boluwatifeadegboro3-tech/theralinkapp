@@ -1,5 +1,7 @@
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Sparkles, ArrowRight } from 'lucide-react';
+import { ArrowRight, Check } from 'lucide-react';
+import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { useDailyFocus } from '@/hooks/useDailyFocus';
 
 const CREAM = '#f0ede6';
@@ -11,6 +13,7 @@ const MUTED = '#8a8a7a';
 export function DailyFocusCard() {
   const navigate = useNavigate();
   const { focus, categoryLabel, loading } = useDailyFocus();
+  const [acknowledged, setAcknowledged] = useState(false);
 
   if (loading) {
     return (
@@ -25,13 +28,19 @@ export function DailyFocusCard() {
           gap: 10,
         }}
       >
-        <Sparkles className="h-4 w-4 animate-pulse" style={{ color: FOREST }} />
+        <TheralinkLogo size="xs" />
         <span style={{ fontSize: 13, color: MUTED }}>Finding today's focus…</span>
       </div>
     );
   }
 
+  const isNoRoute = focus.ctaRoute === 'none';
+
   const handleOpen = () => {
+    if (isNoRoute) {
+      setAcknowledged(true);
+      return;
+    }
     const [path, qs] = focus.ctaRoute.split('?');
     const params = new URLSearchParams(qs ?? '');
     if (path === '/journal/new' && !params.has('prompt')) {
@@ -63,7 +72,7 @@ export function DailyFocusCard() {
             justifyContent: 'center',
           }}
         >
-          <Sparkles className="h-3.5 w-3.5" style={{ color: FOREST }} />
+          <TheralinkLogo size="xs" />
         </div>
         <span
           style={{
@@ -106,22 +115,32 @@ export function DailyFocusCard() {
       <button
         type="button"
         onClick={handleOpen}
+        disabled={acknowledged}
         style={{
           display: 'inline-flex',
           alignItems: 'center',
           gap: 6,
-          background: FOREST,
-          color: '#fff',
+          background: acknowledged ? 'rgba(45,74,62,0.12)' : FOREST,
+          color: acknowledged ? FOREST : '#fff',
           border: 'none',
           padding: '9px 16px',
           borderRadius: 999,
           fontSize: 13,
           fontWeight: 500,
-          cursor: 'pointer',
+          cursor: acknowledged ? 'default' : 'pointer',
         }}
       >
-        {focus.ctaLabel}
-        <ArrowRight className="h-3.5 w-3.5" />
+        {acknowledged ? (
+          <>
+            <Check className="h-3.5 w-3.5" />
+            Carrying it with you
+          </>
+        ) : (
+          <>
+            {focus.ctaLabel}
+            {!isNoRoute && <ArrowRight className="h-3.5 w-3.5" />}
+          </>
+        )}
       </button>
     </div>
   );
