@@ -9,7 +9,7 @@ import { useDraftAutosave } from '@/hooks/useDraftAutosave';
 import { useSmartBack } from '@/hooks/useSmartBack';
 import { PAGE_META } from '@/config/pageMeta';
 
-const MAX_LEN = 4000;
+// No character limit on journal body — write as much as you want.
 const CREAM = '#f4f1ea';
 const BORDER = '#e8e3d8';
 const INK = '#1e1e18';
