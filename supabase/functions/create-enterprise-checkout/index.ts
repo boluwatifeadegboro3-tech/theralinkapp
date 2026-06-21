@@ -117,7 +117,9 @@ serve(async (req) => {
     }
 
     // Create checkout session with organization metadata
-    const origin = req.headers.get("origin") || "https://theralinkapp.lovable.app";
+    const ALLOWED_ORIGINS = new Set(["https://theralinkapp.me", "https://www.theralinkapp.me", "https://theralinkapp.lovable.app"]);
+    const reqOrigin = req.headers.get("origin") ?? "";
+    const origin = ALLOWED_ORIGINS.has(reqOrigin) ? reqOrigin : "https://theralinkapp.me";
     
     const session = await stripe.checkout.sessions.create({
       customer: customerId,
