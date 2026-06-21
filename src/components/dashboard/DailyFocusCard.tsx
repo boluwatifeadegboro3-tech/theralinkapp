@@ -28,13 +28,14 @@ export function DailyFocusCard() {
           gap: 10,
         }}
       >
-        <TheralinkLogo size="xs" />
+        <TheralinkLogo size="sm" />
         <span style={{ fontSize: 13, color: MUTED }}>Finding today's focus…</span>
       </div>
     );
   }
 
   const isNoRoute = focus.ctaRoute === 'none';
+
 
   const handleOpen = () => {
     if (isNoRoute) {
@@ -63,16 +64,17 @@ export function DailyFocusCard() {
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
         <div
           style={{
-            width: 28,
-            height: 28,
-            borderRadius: 8,
-            background: 'rgba(45,74,62,0.08)',
+            width: 36,
+            height: 36,
+            borderRadius: 10,
+            background: 'rgba(45,74,62,0.14)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
+            boxShadow: '0 1px 2px rgba(45,74,62,0.08)',
           }}
         >
-          <TheralinkLogo size="xs" />
+          <TheralinkLogo size="sm" className="!h-6" />
         </div>
         <span
           style={{

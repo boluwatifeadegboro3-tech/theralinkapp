@@ -31,6 +31,52 @@ const ALLOWED_ROUTES = [
   "none",
 ];
 
+// Map focus-area ids/keywords to preferred focus categories + routes.
+// Matching is substring (lowercased) so v2 ids like "anxiety_panic" or
+// "overthinking_rumination" all flow through.
+const FOCUS_AREA_MAP: Array<{ match: string[]; categories: string[]; route?: string }> = [
+  { match: ["anxiet", "panic", "worry"], categories: ["anxiety_management", "mindfulness"], route: "/emergency-calm" },
+  { match: ["overthink", "rumination", "spiral"], categories: ["overthinking_reduction", "mindfulness"], route: "/moments/spiralling" },
+  { match: ["self_worth", "self-worth", "self_esteem", "self-esteem", "confidence", "inner_critic"], categories: ["self_esteem", "self_compassion"] },
+  { match: ["boundar", "people_pleas"], categories: ["boundaries", "self_esteem"] },
+  { match: ["stress", "burnout", "overwhelm"], categories: ["stress_management", "mindfulness"], route: "/moments/overwhelmed" },
+  { match: ["sleep", "evening", "insomnia"], categories: ["mindfulness", "stress_management"], route: "/ritual/evening" },
+  { match: ["grief", "loss"], categories: ["self_compassion", "emotional_awareness"] },
+  { match: ["trauma", "ptsd", "ground"], categories: ["self_compassion", "mindfulness"], route: "/moments/ground" },
+  { match: ["depress", "low_mood", "shutdown"], categories: ["self_compassion", "resilience"] },
+  { match: ["anger", "irritab"], categories: ["emotional_awareness", "mindfulness"] },
+  { match: ["relationship", "connection"], categories: ["boundaries", "emotional_awareness"] },
+];
+
+function preferencesFromFocusAreas(ids: string[], custom: string[]) {
+  const haystack = [...ids, ...custom].map((s) => String(s).toLowerCase());
+  const cats = new Set<string>();
+  const routes = new Set<string>();
+  for (const entry of FOCUS_AREA_MAP) {
+    if (entry.match.some((m) => haystack.some((h) => h.includes(m)))) {
+      entry.categories.forEach((c) => cats.add(c));
+      if (entry.route) routes.add(entry.route);
+    }
+  }
+  return { preferredCategories: [...cats], preferredRoutes: [...routes] };
+}
+
+function avg(nums: number[]) {
+  if (!nums.length) return null;
+  return Math.round((nums.reduce((a, b) => a + b, 0) / nums.length) * 10) / 10;
+}
+
+function topTags(checkIns: any[], n = 3) {
+  const freq = new Map<string, number>();
+  for (const c of checkIns) {
+    for (const t of c.feeling_tags || []) {
+      const k = String(t).toLowerCase();
+      freq.set(k, (freq.get(k) || 0) + 1);
+    }
+  }
+  return [...freq.entries()].sort((a, b) => b[1] - a[1]).slice(0, n).map(([k]) => k);
+}
+
 function todayISO() {
   return new Date().toISOString().slice(0, 10);
 }
@@ -57,10 +103,22 @@ Deno.serve(async (req) => {
       });
     }
 
+    let body: any = {};
+    try { body = await req.json(); } catch { /* ignore */ }
+    const force = body?.force === true;
+
     const admin = createClient(SUPABASE_URL, SERVICE);
     const today = todayISO();
 
-    // Already have one for today? Return it.
+    // Load profile first so we can compare focus_areas_updated_at vs cache.
+    const { data: profile } = await admin
+      .from("profiles")
+      .select("nickname,life_experiences,custom_focus_areas,focus_areas_updated_at,onboarding_goals")
+      .eq("id", user.id)
+      .maybeSingle();
+
+    const focusUpdatedAt = profile?.focus_areas_updated_at ? new Date(profile.focus_areas_updated_at).getTime() : 0;
+
     const { data: existing } = await admin
       .from("daily_focus")
       .select("*")
@@ -68,15 +126,23 @@ Deno.serve(async (req) => {
       .eq("focus_date", today)
       .maybeSingle();
 
-    if (existing) {
+    const cachedAt = existing?.created_at ? new Date(existing.created_at).getTime() : 0;
+    const cacheStale = focusUpdatedAt > cachedAt;
+
+    if (existing && !force && !cacheStale) {
       return new Response(JSON.stringify({ focus: existing }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
 
-    // Gather context: recent check-ins, recent history, risk flags, focus areas.
+    // Stale or forced: drop the old row so we can re-insert.
+    if (existing) {
+      await admin.from("daily_focus").delete().eq("id", existing.id);
+    }
+
+    // Recent context.
     const since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
-    const [checkIns, history, riskFlags, profile] = await Promise.all([
+    const [checkIns, history, riskFlags] = await Promise.all([
       admin
         .from("check_ins")
         .select("mood_int,stress_int,feeling_tags,reflection,created_at")
@@ -96,38 +162,70 @@ Deno.serve(async (req) => {
         .eq("user_id", user.id)
         .gte("created_at", since)
         .limit(5),
-      admin
-        .from("profiles")
-        .select("nickname,focus_areas")
-        .eq("user_id", user.id)
-        .maybeSingle(),
     ]);
+
+    // Flatten life experiences into a string list.
+    const lifeExperiences: string[] = [];
+    const le = profile?.life_experiences;
+    if (Array.isArray(le)) {
+      for (const g of le) {
+        if (typeof g === "string") lifeExperiences.push(g);
+        else if (g && typeof g === "object") {
+          if (Array.isArray((g as any).items)) {
+            for (const it of (g as any).items) {
+              if (typeof it === "string") lifeExperiences.push(it);
+              else if (it && typeof it === "object" && typeof (it as any).id === "string") lifeExperiences.push((it as any).id);
+            }
+          }
+          if (typeof (g as any).id === "string") lifeExperiences.push((g as any).id);
+        }
+      }
+    }
+    const onboardingGoals = Array.isArray(profile?.onboarding_goals)
+      ? (profile!.onboarding_goals as any[]).flatMap((g: any) => {
+          if (typeof g === "string") return [g];
+          if (g?.id) return [String(g.id)];
+          return [];
+        })
+      : [];
+    const customAreas = (profile?.custom_focus_areas as string[] | null) ?? [];
+    const focusAreas = [...new Set([...lifeExperiences, ...onboardingGoals])];
+
+    const { preferredCategories, preferredRoutes } = preferencesFromFocusAreas(focusAreas, customAreas);
+
+    const ci = checkIns.data ?? [];
+    const todayHas = ci.some((c: any) => (c.created_at || "").slice(0, 10) === today);
+    const signal = {
+      avg_mood_7d: avg(ci.map((c: any) => c.mood_int).filter((n: any) => typeof n === "number")),
+      avg_stress_7d: avg(ci.map((c: any) => c.stress_int).filter((n: any) => typeof n === "number")),
+      top_tags_7d: topTags(ci),
+      latest_reflection: typeof ci[0]?.reflection === "string" ? ci[0].reflection.slice(0, 240) : null,
+      check_in_today: todayHas,
+      check_ins_7d_count: ci.length,
+      has_risk_flag: (riskFlags.data ?? []).length > 0,
+    };
 
     const ctx = {
       today,
-      nickname: profile.data?.nickname ?? null,
-      focus_areas: profile.data?.focus_areas ?? [],
-      recent_check_ins: (checkIns.data ?? []).map((c: any) => ({
-        mood: c.mood_int,
-        stress: c.stress_int,
-        tags: c.feeling_tags,
-        note: typeof c.reflection === "string" ? c.reflection.slice(0, 200) : null,
-        at: c.created_at,
-      })),
+      nickname: profile?.nickname ?? null,
+      focus_areas: focusAreas,
+      custom_focus_areas: customAreas,
+      preferred_categories: preferredCategories,
+      preferred_routes: preferredRoutes,
+      signal,
       recent_focus_titles: (history.data ?? []).map((h: any) => h.title),
       recent_focus_categories: (history.data ?? []).map((h: any) => h.category),
-      has_risk_flag: (riskFlags.data ?? []).length > 0,
     };
 
     let focus: any = null;
 
     if (LOVABLE_API_KEY) {
-      const system = `You are a clinical therapist generating ONE short daily intervention for a client based on their recent state. The intervention must:
+      const system = `You are a clinical therapist generating ONE short daily intervention for a client. The intervention must:
 - Be ~20-30 words, warm, plain English, never preachy or generic.
-- Directly reflect what the client is going through (use their recent mood, stress, tags, notes).
-- Never repeat any title in recent_focus_titles.
-- Vary the category from the last 3 categories when possible.
-- Pick a ctaRoute that fits the intervention — not always journaling.
+- Anchor in the client's selected focus_areas (their long-term theme). If preferred_categories is non-empty, pick the category from there unless the recent signal strongly demands otherwise (e.g. risk flag, very high stress).
+- Adapt wording and ctaRoute to the most recent signal: high stress or risk → grounding/breath route; rumination tags → /moments/spiralling; low mood → self_compassion; calm week → reinforcement/gratitude/resilience.
+- Never repeat any title in recent_focus_titles. Vary category from the last 3 in recent_focus_categories when possible.
+- If preferred_routes is non-empty, prefer one of them when it fits; otherwise pick any allowed route.
 
 Output STRICT JSON only, no prose, matching:
 {
@@ -139,16 +237,16 @@ Output STRICT JSON only, no prose, matching:
 }
 
 Route guidance:
-- /journal/new — when reflection in writing fits
-- /emergency-calm — for somatic regulation / breath / nervous-system reset
+- /journal/new — reflection in writing fits
+- /emergency-calm — somatic regulation / breath / nervous-system reset
 - /moments/ground — grounding when dissociated or overwhelmed
-- /moments/spiralling — when looping thoughts dominate
-- /moments/overwhelmed — when capacity is exceeded
+- /moments/spiralling — looping thoughts dominate
+- /moments/overwhelmed — capacity exceeded
 - /ritual/evening — winding down, evenings
 - /companions — guided read on a theme
 - /check-in — if no check-in today and one would help
-- /skills — to practice a specific skill
-- none — when the focus is a mindset/reframe to carry through the day (label e.g. "Got it")`;
+- /skills — practice a specific skill
+- none — mindset/reframe to carry through the day (label e.g. "Got it")`;
 
       const userMsg = `Client context:\n${JSON.stringify(ctx, null, 2)}\n\nGenerate today's focus.`;
 
@@ -192,12 +290,12 @@ Route guidance:
 
     if (!focus) {
       focus = {
-        category: "self_compassion",
+        category: preferredCategories[0] ?? "self_compassion",
         title: "A Soft Start",
         prompt:
           "Whatever today brings, you don't have to meet it perfectly. One small kind thing toward yourself is enough.",
         ctaLabel: "Got it",
-        ctaRoute: "none",
+        ctaRoute: preferredRoutes[0] ?? "none",
       };
     }
 
@@ -219,7 +317,6 @@ Route guidance:
       .single();
 
     if (insertErr) {
-      // race: someone else inserted, re-read
       const { data: again } = await admin
         .from("daily_focus")
         .select("*")
