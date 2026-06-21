@@ -1,47 +1,48 @@
-## 1. Fix journal save error
+# Today's Focus — Personalized + AI-Driven
 
-The journal insert sets `mood_int: null`, but `check_ins.mood_int` has a NOT NULL constraint, which throws "null value in column mood_int violates not-null constraint."
+## Goals
+1. Always reflect what the user is actually going through (recent check-ins, mood, stress, tags, risk flags, focus areas) — not a generic rotation.
+2. Change every day, never repeats within a rolling window.
+3. CTA varies — sometimes journal, sometimes a 2-min reset, grounding, evening ritual, AI companion, or simply "Mark as done".
+4. Replace the sparkles icon with the TheraLink logo.
 
-**Migration:** Drop the NOT NULL constraints on `check_ins.mood_int` and `check_ins.stress_int` so journal entries (which don't have a mood/stress score) can save. Existing mood check-ins continue to write real values.
+## Plan
 
-## 2. Remove the 4000-character journal limit
+### 1. New edge function: `generate-todays-focus`
+- Inputs (from caller): userId, today's date.
+- Server reads: last 7 days of `check_ins` (mood, stress, feeling_tags, reflection), recent journal titles, risk flags, focus_areas, hasRiskFlag.
+- Calls Lovable AI (Gemini) with a clinical-style system prompt:
+  - "You are a therapist generating ONE short daily intervention (~25 words) for a client based on their recent state. Output JSON: { category, title, prompt, ctaLabel, ctaRoute }."
+  - Allowed `ctaRoute` values: `/journal/new`, `/emergency-calm`, `/moments/ground`, `/moments/spiralling`, `/ritual/evening`, `/companions`, `/check-in`, or `none` (just acknowledgement).
+  - Categories from existing taxonomy in `todaysFocusLibrary.ts`.
+  - Must not repeat any of the last 10 focus titles (passed in from client history).
+- Caches result per (user, date) in a new `daily_focus` table so it's stable through the day and cheap.
 
-In `src/pages/JournalNewEntry.tsx`:
-- Remove `MAX_LEN` slicing on the textarea `onChange` and on save.
-- Remove the `56/4000` character counter under the textarea.
-- Drop `maxLength` capping on the title input is kept at 60 (titles still need to fit the UI), or also removed if you'd like — default plan is to keep 60 on title only since it's used in lists.
+### 2. New table `public.daily_focus`
+Columns: `id`, `user_id`, `focus_date` (date), `category`, `title`, `prompt`, `cta_label`, `cta_route`, `created_at`. Unique (user_id, focus_date). RLS: user can read/insert their own; service_role full.
 
-## 3. Redesign "Today's Focus" into a therapist-style daily intervention
+### 3. Rewrite `useDailyFocus` hook
+- Query `daily_focus` for today; if missing, call edge function which inserts and returns the row.
+- Falls back to the existing curated library if the AI call fails (offline-safe).
+- Returns same shape so card needs no API changes.
 
-Replace the current 3-step daily plan card ("Quick check-in · A gratitude or a win · Evening reflection") with a single, focused intervention card.
+### 4. Update `DailyFocusCard`
+- Replace `<Sparkles>` icon block with `<TheralinkLogo size="xs" />` inside the rounded square.
+- CTA route honored as-is (no forced `/journal/new` prompt rewriting). When route is `none`, show a "Got it" button that just dismisses the action visually (no nav).
+- If `ctaRoute === '/journal/new'`, still prefill `?prompt=` so journaling stays seeded.
 
-### New behavior
+### 5. Keep `todaysFocusLibrary.ts`
+- Used only as the offline fallback pool and as the category whitelist for the AI prompt.
 
-- One focus per day, drawn from a curated library of ~80+ therapist-style prompts across 10 categories:
-  Emotional Awareness, Anxiety Management, Overthinking Reduction, Self-Esteem, Boundaries, Mindfulness, Stress Management, Gratitude, Resilience, Self-Compassion.
-- Each focus has: title (e.g. "Challenge One Assumption"), a short reflective question/instruction (e.g. "What's one thing you're treating as a fact today that might just be a fear?"), the category, and a relevant CTA route (Journal / Check-in / Emergency Calm / Skill Library).
-- Personalized by recent context — pulls from existing `useDashboardData` signals already used by `useTodaysFocus`:
-  - Risk flag / spiraling → Self-Compassion or Stress Management category.
-  - Recent low mood (≤4) → Self-Compassion / Resilience.
-  - High stress (≥7) or anxious/overwhelm tags → Anxiety Management / Mindfulness.
-  - Rumination/racing-thought tags → Overthinking Reduction.
-  - Steady streak / no signals → rotate across Mindfulness, Gratitude, Self-Esteem, Boundaries, Resilience.
-- Daily rotation: a deterministic seed of `userId + YYYY-MM-DD` picks from the eligible category pool, so the same user sees one focus all day but a different one tomorrow. Also avoids the last ~7 focus IDs (stored in `localStorage`) to prevent any repeats within a week.
-- CTA: "Reflect on this" → opens `/journal/new` with the focus question prefilled (via query param) so the user can journal directly into the prompt. Secondary subtle "New focus" refresh is intentionally NOT exposed (keeps it daily).
+## Technical notes
+- Migration adds `daily_focus` table with grants + RLS exactly as required for public-schema tables.
+- Edge function uses `LOVABLE_API_KEY` (already configured) — no new secrets.
+- History/dedupe: edge function reads the last 10 rows from `daily_focus` for that user and passes the titles to the LLM as "do not repeat".
+- localStorage history key `tl_focus_history_v1` is no longer needed; can be left in place harmlessly.
 
-### Files
-
-- New: `src/lib/todaysFocusLibrary.ts` — focus catalogue (id, title, prompt, category, ctaLabel, ctaRoute).
-- New: `src/hooks/useDailyFocus.ts` — picks today's focus from context + history, returns `{ focus, loading }`.
-- New: `src/components/dashboard/DailyFocusCard.tsx` — clinical-minimal card matching existing CREAM/FOREST tokens used in `TodaysPlanCard`.
-- Edit: `src/pages/Dashboard.tsx` — swap `TodaysPlanCard` render for `DailyFocusCard` for the non-first-day path (line 162). `TodaysPlanCard` and its supporting `useDailyPlan` / `dailyJourneys` files are left in place but no longer mounted on the dashboard.
-- Edit: `src/pages/JournalNewEntry.tsx` — read `?prompt=` query param to prefill title or body with the focus question.
-
-### Memory
-
-Update `mem://features/personalized-prompts-and-motivation` to reflect the new single-focus model and category-based rotation; remove the old "Quick check-in / gratitude / evening reflection" three-step description.
-
-## Out of scope
-
-- No AI generation for now — the catalogue is curated and deterministic, so it works offline and stays clinically reviewed. (Can layer Lovable AI on later if you want infinite variations.)
-- `TodaysPlanCard` code stays in repo (no deletion) in case you want it back for a journey/track view.
+## Files
+- New: `supabase/functions/generate-todays-focus/index.ts`
+- New migration: `daily_focus` table + RLS + grants
+- Edit: `src/hooks/useDailyFocus.ts` (fetch from table/edge fn, fallback to library)
+- Edit: `src/components/dashboard/DailyFocusCard.tsx` (TheraLink logo, handle `none` route)
+- No changes to `Dashboard.tsx` or `todaysFocusLibrary.ts` structure

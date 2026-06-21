@@ -921,6 +921,45 @@ export type Database = {
         }
         Relationships: []
       }
+      daily_focus: {
+        Row: {
+          category: string
+          created_at: string
+          cta_label: string
+          cta_route: string
+          focus_date: string
+          id: string
+          prompt: string
+          source: string
+          title: string
+          user_id: string
+        }
+        Insert: {
+          category: string
+          created_at?: string
+          cta_label: string
+          cta_route: string
+          focus_date: string
+          id?: string
+          prompt: string
+          source?: string
+          title: string
+          user_id: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          cta_label?: string
+          cta_route?: string
+          focus_date?: string
+          id?: string
+          prompt?: string
+          source?: string
+          title?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       daily_plans: {
         Row: {
           created_at: string
