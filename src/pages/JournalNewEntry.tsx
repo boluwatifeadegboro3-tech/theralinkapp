@@ -55,7 +55,7 @@ export default function JournalNewEntry() {
 
   const handleSave = async () => {
     if (!user) return;
-    const trimmed = body.trim().slice(0, MAX_LEN);
+    const trimmed = body.trim();
     if (!trimmed) {
       toast({ title: 'Nothing to save', description: 'Write something first.', variant: 'destructive' });
       return;
