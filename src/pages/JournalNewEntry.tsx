@@ -31,6 +31,17 @@ export default function JournalNewEntry() {
   const draft = useDraftAutosave('journal_plain', body, setBody);
   const titleDraft = useDraftAutosave('journal_title', title, setTitle);
 
+  const [searchParams] = useSearchParams();
+  useEffect(() => {
+    const promptParam = searchParams.get('prompt');
+    const titleParam = searchParams.get('title');
+    if (titleParam && !title.trim()) setTitle(titleParam.slice(0, 60));
+    if (promptParam && !body.trim()) {
+      setBody(`${promptParam}\n\n`);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   useEffect(() => {
     if (!authLoading && !user) navigate('/auth');
   }, [user, authLoading, navigate]);
