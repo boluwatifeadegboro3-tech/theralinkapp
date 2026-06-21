@@ -545,12 +545,12 @@ export type Database = {
           is_shared_with_therapist: boolean
           keep_audio_forever: boolean
           mode: string
-          mood_int: number
+          mood_int: number | null
           prompt_id: string | null
           prompt_response: string | null
           reflection_text: string | null
           sleep_quality_int: number | null
-          stress_int: number
+          stress_int: number | null
           title: string | null
           user_id: string
         }
@@ -569,12 +569,12 @@ export type Database = {
           is_shared_with_therapist?: boolean
           keep_audio_forever?: boolean
           mode?: string
-          mood_int: number
+          mood_int?: number | null
           prompt_id?: string | null
           prompt_response?: string | null
           reflection_text?: string | null
           sleep_quality_int?: number | null
-          stress_int: number
+          stress_int?: number | null
           title?: string | null
           user_id: string
         }
@@ -593,12 +593,12 @@ export type Database = {
           is_shared_with_therapist?: boolean
           keep_audio_forever?: boolean
           mode?: string
-          mood_int?: number
+          mood_int?: number | null
           prompt_id?: string | null
           prompt_response?: string | null
           reflection_text?: string | null
           sleep_quality_int?: number | null
-          stress_int?: number
+          stress_int?: number | null
           title?: string | null
           user_id?: string
         }
@@ -4900,12 +4900,12 @@ export type Database = {
           is_shared_with_therapist: boolean
           keep_audio_forever: boolean
           mode: string
-          mood_int: number
+          mood_int: number | null
           prompt_id: string | null
           prompt_response: string | null
           reflection_text: string | null
           sleep_quality_int: number | null
-          stress_int: number
+          stress_int: number | null
           title: string | null
           user_id: string
         }[]
