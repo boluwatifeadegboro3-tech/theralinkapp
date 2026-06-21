@@ -225,7 +225,7 @@ export default function JournalNewEntry() {
         <textarea
           ref={textRef}
           value={body}
-          onChange={(e) => setBody(e.target.value.slice(0, MAX_LEN))}
+          onChange={(e) => setBody(e.target.value)}
           placeholder="Write whatever's on your mind…"
           style={{
             display: 'block',
