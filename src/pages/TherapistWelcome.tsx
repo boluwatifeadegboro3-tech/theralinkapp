@@ -9,7 +9,7 @@ import { DEMO_OUTCOMES } from '@/data/demoTherapistClient';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
 export default function TherapistWelcome() {
-  usePageMeta({ title: 'Welcome to TheraLink — Therapist' });
+  usePageMeta({ title: 'Welcome to TheraLink — Therapist', description: 'See what TheraLink helps you do.' });
   const navigate = useNavigate();
   const { user } = useAuth();
 

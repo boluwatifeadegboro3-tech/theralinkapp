@@ -60,7 +60,7 @@ function MiniTrend({
 }
 
 export default function TherapistDemoClient() {
-  usePageMeta({ title: 'Sample client · TheraLink' });
+  usePageMeta({ title: 'Sample client · TheraLink', description: 'Read-only example client dashboard.' });
   const navigate = useNavigate();
   const c = DEMO_CLIENT;
 

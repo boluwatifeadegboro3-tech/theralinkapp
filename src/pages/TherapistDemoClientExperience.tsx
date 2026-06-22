@@ -9,7 +9,7 @@ const STEPS = ['checkin', 'journal', 'focus', 'done'] as const;
 type Step = (typeof STEPS)[number];
 
 export default function TherapistDemoClientExperience() {
-  usePageMeta({ title: 'Client experience preview · TheraLink' });
+  usePageMeta({ title: 'Client experience preview · TheraLink', description: 'Preview the client check-in flow.' });
   const navigate = useNavigate();
   const [step, setStep] = useState<Step>('checkin');
 
