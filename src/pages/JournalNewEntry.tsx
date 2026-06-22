@@ -191,19 +191,21 @@ export default function JournalNewEntry() {
           {today}
         </p>
 
-        {/* Title */}
-        <input
-          type="text"
+        {/* Title — auto-growing, wraps full text */}
+        <textarea
+          ref={titleRef}
           value={title}
-          onChange={(e) => setTitle(e.target.value.slice(0, 60))}
+          onChange={(e) => setTitle(e.target.value)}
           placeholder="Title (optional)"
-          maxLength={60}
+          rows={1}
           style={{
             display: 'block',
             width: '100%',
             background: 'transparent',
             border: 'none',
             outline: 'none',
+            resize: 'none',
+            overflow: 'hidden',
             fontFamily: "'Cormorant Garamond', serif",
             fontWeight: 600,
             fontSize: 32,
@@ -212,6 +214,7 @@ export default function JournalNewEntry() {
             letterSpacing: '-0.02em',
             marginTop: 8,
             padding: 0,
+            wordBreak: 'break-word',
           }}
         />
 
