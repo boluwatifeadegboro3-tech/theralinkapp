@@ -316,6 +316,11 @@ export function useAdminAnalytics(dateRange: number = 30) {
         avgResolutionTimeHours: 24, // Placeholder - would need timestamps to calculate
         flagsThisWeek,
         resolvedThisWeek,
+        signupSources,
+        topCampaigns,
+        signupByProvider,
+        totalTherapists,
+        paidTherapists,
       });
     } catch (err: any) {
       setError(err.message || 'Failed to fetch analytics');
