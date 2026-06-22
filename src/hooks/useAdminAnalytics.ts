@@ -154,6 +154,39 @@ export function useAdminAnalytics(dateRange: number = 30) {
           .select('id, name'),
       ]);
 
+      // Signup attribution + therapist counts (admin-only; RLS enforces)
+      const [attributionResult, therapistAppsResult, paidTherapistsResult] = await Promise.all([
+        supabase
+          .from('signup_attributions' as any)
+          .select('source_label, utm_campaign, provider, created_at')
+          .gte('created_at', startDate.toISOString()),
+        supabase
+          .from('therapist_applications')
+          .select('id', { count: 'exact', head: true }),
+        supabase
+          .from('therapist_subscriptions')
+          .select('id', { count: 'exact', head: true })
+          .in('status', ['active', 'trialing']),
+      ]);
+      const attributions = (attributionResult.data as any[]) || [];
+      const totalTherapists = therapistAppsResult.count || 0;
+      const paidTherapists = paidTherapistsResult.count || 0;
+
+      const tally = (key: 'source_label' | 'utm_campaign' | 'provider') => {
+        const m = new Map<string, number>();
+        for (const a of attributions) {
+          const v = (a[key] as string) || (key === 'source_label' ? 'direct' : null);
+          if (!v) continue;
+          m.set(v, (m.get(v) || 0) + 1);
+        }
+        return [...m.entries()]
+          .map(([label, count]) => ({ label, count }))
+          .sort((a, b) => b.count - a.count);
+      };
+      const signupSources = tally('source_label');
+      const topCampaigns = tally('utm_campaign').slice(0, 5);
+      const signupByProvider = tally('provider');
+
       // Get total users count
       const { count: totalUsers } = await supabase
         .from('profiles')
