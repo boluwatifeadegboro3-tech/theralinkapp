@@ -141,6 +141,7 @@ export default function JournalNewEntry() {
           position: 'sticky',
           top: 0,
           zIndex: 20,
+          boxShadow: '0 4px 12px -8px rgba(0,0,0,0.08)',
         }}
       >
         <div
