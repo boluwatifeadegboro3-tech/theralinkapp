@@ -2252,6 +2252,7 @@ export type Database = {
           therapist_quiet_mode: Json
           therapist_specialties: string[] | null
           therapist_verified: boolean | null
+          therapist_welcome_seen_at: string | null
           timezone: string | null
           week4_reflection_answered_at: string | null
         }
@@ -2338,6 +2339,7 @@ export type Database = {
           therapist_quiet_mode?: Json
           therapist_specialties?: string[] | null
           therapist_verified?: boolean | null
+          therapist_welcome_seen_at?: string | null
           timezone?: string | null
           week4_reflection_answered_at?: string | null
         }
@@ -2424,6 +2426,7 @@ export type Database = {
           therapist_quiet_mode?: Json
           therapist_specialties?: string[] | null
           therapist_verified?: boolean | null
+          therapist_welcome_seen_at?: string | null
           timezone?: string | null
           week4_reflection_answered_at?: string | null
         }

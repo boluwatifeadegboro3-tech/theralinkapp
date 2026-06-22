@@ -1,4 +1,5 @@
-import { LayoutDashboard, Users, CheckSquare, Settings, Shield, ClipboardEdit } from 'lucide-react';
+import { LayoutDashboard, Users, CheckSquare, Settings, Shield, ClipboardEdit, Eye } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import {
   Sidebar,
   SidebarContent,
@@ -33,6 +34,7 @@ const manageItems: { key: TherapistView; label: string; icon: typeof LayoutDashb
 
 export function TherapistSidebar({ activeView, onViewChange }: TherapistSidebarProps) {
   const { state, setOpenMobile } = useSidebar();
+  const navigate = useNavigate();
   const collapsed = state === 'collapsed';
 
   const renderItem = (item: { key: TherapistView; label: string; icon: typeof LayoutDashboard }) => {
@@ -80,6 +82,19 @@ export function TherapistSidebar({ activeView, onViewChange }: TherapistSidebarP
               </SidebarMenu>
             </SidebarGroupContent>
           </SidebarGroup>
+          {!collapsed && (
+            <button
+              type="button"
+              onClick={() => {
+                navigate('/therapist/demo-client');
+                setOpenMobile(false);
+              }}
+              className="mx-3 mb-3 mt-1 flex items-center gap-2 rounded-lg px-2 py-1.5 text-xs text-muted-foreground hover:bg-accent hover:text-foreground transition-colors"
+            >
+              <Eye className="h-3.5 w-3.5" />
+              View sample client
+            </button>
+          )}
         </div>
       </SidebarContent>
     </Sidebar>

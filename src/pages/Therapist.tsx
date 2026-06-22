@@ -144,8 +144,16 @@ export default function Therapist() {
     if (!authLoading) {
       if (!user) { navigate('/auth'); return; }
       if (userRole !== 'therapist' && userRole !== 'admin') { navigate('/dashboard'); return; }
+      // First-visit "aha" welcome — only for therapists, only once.
+      if (
+        userRole === 'therapist' &&
+        profile &&
+        !(profile as any).therapist_welcome_seen_at
+      ) {
+        navigate('/therapist/welcome', { replace: true });
+      }
     }
-  }, [user, userRole, authLoading, navigate]);
+  }, [user, userRole, profile, authLoading, navigate]);
 
   // Seed an interactive demo client once, so the dashboard is never empty.
   useEffect(() => {
