@@ -59,6 +59,14 @@ export default function JournalNewEntry() {
     ta.style.height = `${Math.max(ta.scrollHeight, 320)}px`;
   }, [body]);
 
+  // Auto-grow title textarea
+  useEffect(() => {
+    const ta = titleRef.current;
+    if (!ta) return;
+    ta.style.height = 'auto';
+    ta.style.height = `${ta.scrollHeight}px`;
+  }, [title]);
+
   const today = new Date().toLocaleDateString(undefined, {
     weekday: 'long',
     day: 'numeric',
