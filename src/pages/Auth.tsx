@@ -17,6 +17,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { z } from 'zod';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
+import { captureAttribution, recordAttributionForCurrentUser } from '@/lib/signupAttribution';
 
 interface QuestionnaireResponses {
   intentReasons: string[];
@@ -80,8 +81,13 @@ export default function Auth() {
   const { track } = useAnalytics();
 
   useEffect(() => {
+    captureAttribution();
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event) => {
       if (event === 'PASSWORD_RECOVERY') setMode('update-password');
+      if (event === 'SIGNED_IN') {
+        // Fire-and-forget; RPC is idempotent so safe to call on every sign-in.
+        recordAttributionForCurrentUser();
+      }
     });
     const hashParams = new URLSearchParams(window.location.hash.substring(1));
     if (hashParams.get('type') === 'recovery') setMode('update-password');

@@ -23,6 +23,7 @@ export default function JournalNewEntry() {
   const { goBack } = useSmartBack('/history');
   const { toast } = useToast();
   const textRef = useRef<HTMLTextAreaElement>(null);
+  const titleRef = useRef<HTMLTextAreaElement>(null);
 
   const [title, setTitle] = useState('');
   const [body, setBody] = useState('');
@@ -35,7 +36,7 @@ export default function JournalNewEntry() {
   useEffect(() => {
     const promptParam = searchParams.get('prompt');
     const titleParam = searchParams.get('title');
-    if (titleParam && !title.trim()) setTitle(titleParam.slice(0, 60));
+    if (titleParam && !title.trim()) setTitle(titleParam);
     if (promptParam && !body.trim()) {
       setBody(`${promptParam}\n\n`);
     }
@@ -58,6 +59,14 @@ export default function JournalNewEntry() {
     ta.style.height = `${Math.max(ta.scrollHeight, 320)}px`;
   }, [body]);
 
+  // Auto-grow title textarea
+  useEffect(() => {
+    const ta = titleRef.current;
+    if (!ta) return;
+    ta.style.height = 'auto';
+    ta.style.height = `${ta.scrollHeight}px`;
+  }, [title]);
+
   const today = new Date().toLocaleDateString(undefined, {
     weekday: 'long',
     day: 'numeric',
@@ -74,8 +83,8 @@ export default function JournalNewEntry() {
     setSaving(true);
     try {
       const finalTitle =
-        title.trim().slice(0, 60) ||
-        trimmed.split('\n').find((l) => l.trim())?.trim().slice(0, 60) ||
+        title.trim() ||
+        trimmed.split('\n').find((l) => l.trim())?.trim() ||
         'Untitled entry';
 
       const { error } = await supabase.from('check_ins').insert({
@@ -85,7 +94,7 @@ export default function JournalNewEntry() {
         reflection_text: trimmed,
         feeling_tags: [],
         entry_type: 'journal',
-        mode: 'free',
+        mode: 'dump',
         title: finalTitle,
       } as any);
 
@@ -132,6 +141,7 @@ export default function JournalNewEntry() {
           position: 'sticky',
           top: 0,
           zIndex: 20,
+          boxShadow: '0 4px 12px -8px rgba(0,0,0,0.08)',
         }}
       >
         <div
@@ -182,19 +192,21 @@ export default function JournalNewEntry() {
           {today}
         </p>
 
-        {/* Title */}
-        <input
-          type="text"
+        {/* Title — auto-growing, wraps full text */}
+        <textarea
+          ref={titleRef}
           value={title}
-          onChange={(e) => setTitle(e.target.value.slice(0, 60))}
+          onChange={(e) => setTitle(e.target.value)}
           placeholder="Title (optional)"
-          maxLength={60}
+          rows={1}
           style={{
             display: 'block',
             width: '100%',
             background: 'transparent',
             border: 'none',
             outline: 'none',
+            resize: 'none',
+            overflow: 'hidden',
             fontFamily: "'Cormorant Garamond', serif",
             fontWeight: 600,
             fontSize: 32,
@@ -203,6 +215,7 @@ export default function JournalNewEntry() {
             letterSpacing: '-0.02em',
             marginTop: 8,
             padding: 0,
+            wordBreak: 'break-word',
           }}
         />
 
