@@ -1,57 +1,67 @@
-# Today's Focus: focus-area + check-in driven, bolder logo
+## 1. Fix "Could not save" error from Today's Focus journal
 
-## 1. Pass focus areas + check-in signal into the AI prompt
+The `check_ins.mode` column has a CHECK constraint allowing only `guided | dump | voice | quick`. `JournalNewEntry.tsx` inserts `mode: 'free'`, which violates it.
 
-Edge function `supabase/functions/generate-todays-focus/index.ts`:
+- In `src/pages/JournalNewEntry.tsx`, change `mode: 'free'` → `mode: 'dump'` on the insert. No schema change needed.
 
-- Already loads `profiles.focus_areas` and last 7 days of `check_ins`. Strengthen how they're used:
-  - Compute a small `signal` summary server-side: avg mood, avg stress, top 3 feeling tags, whether a check-in exists today, latest reflection snippet.
-  - Add an explicit mapping from focus area → preferred categories (e.g. `anxiety` → `anxiety_management` / `mindfulness`; `overthinking` → `overthinking_reduction`; `self-worth` → `self_esteem` / `self_compassion`; `boundaries` → `boundaries`; `stress/burnout` → `stress_management`; `sleep/evenings` → `mindfulness` + route `/ritual/evening`; `grief` → `self_compassion`; `trauma/grounding` → route `/moments/ground`).
-- Update the system prompt so the model MUST:
-  1. Anchor the intervention in the user's selected `focus_areas` (treated as the long-term theme).
-  2. Adapt the wording/route to the most recent check-in signal (e.g. high stress today → grounding/breath route; low mood + rumination tags → self-compassion + `/moments/spiralling`; calm week → reinforcement/gratitude).
-  3. Avoid repeating any recent title/category.
-- If `focus_areas` is empty, fall back to pure check-in signal (current behavior).
+## 2. Fix clipped "Today's Focus: Acknowledge…" title
 
-## 2. Deterministic fallback also respects focus areas
+The title is rendered in a single-line `<input>` with serif 32px, so a prefilled title overflows horizontally and gets visually clipped under the sticky header on mobile.
 
-In `useDailyFocus.ts` fallback path and `todaysFocusLibrary.ts` seed selection:
-- Bias category selection toward categories mapped from `profiles.focus_areas` before applying the date+user hash. Keeps offline/fallback days on-theme instead of random.
+- Replace the `<input>` with a 1-row auto-growing `<textarea>` (same styles, `word-wrap`, no horizontal scroll).
+- Ensure the sticky header has a solid `CREAM` background + a subtle `box-shadow` on scroll so nothing bleeds through.
+- Add `padding-top: 8px` cushion below the sticky header so the title's first line is never visually pinched.
 
-## 3. Cache invalidation when focus areas change
+## 3. No word/character limit on journal body
 
-Today the row is cached per `(user_id, focus_date)`. If the user changes focus areas mid-day, the cached card no longer matches.
-- On successful focus-area save (`FocusAreas.tsx` / `useFocusAreas`), delete today's `daily_focus` row for the user so the next dashboard load regenerates it.
+Already no `maxLength` on the body textarea; remove the 60-char cap on `title` too (the user's complaint covers the whole entry). Keep the small "N characters" counter as informational only.
 
-## 4. Bolder TheraLink logo on the card
+## 4. Capture where users register from (admin-only)
 
-`src/components/dashboard/DailyFocusCard.tsx`:
-- Replace the small `<TheralinkLogo size="xs" />` inside the 28×28 tinted square with a larger, higher-contrast mark:
-  - Bump container to 32×32, radius 10, background `rgba(45,74,62,0.12)`.
-  - Render `<TheralinkLogo size="sm" />` (or `md` depending on what the component supports — I'll check `TheralinkLogo.tsx` in build mode and use whichever variant renders the bolder forest-green mark).
-  - Ensure the SVG uses `FOREST` stroke/fill at full opacity (no muted tint).
-- Loading state gets the same bolder mark.
+**Capture (client side, on Auth page mount):**
+- Read `utm_source / utm_medium / utm_campaign / utm_content / utm_term` from `location.search`.
+- Read `document.referrer`.
+- Persist to `localStorage` under `tl_attribution` (so it survives the OAuth round-trip).
+- On successful sign-up (new user), write the attribution + auth provider (`email` | `google`) to a new `signup_attributions` table.
 
-## Files touched
-- `supabase/functions/generate-todays-focus/index.ts` — focus-area mapping + stronger prompt
-- `src/hooks/useDailyFocus.ts` — focus-area-biased fallback
-- `src/lib/todaysFocusLibrary.ts` — small helper to pick categories by focus area
-- `src/components/dashboard/DailyFocusCard.tsx` — bolder logo treatment
-- `src/hooks/useFocusAreas.ts` (or wherever focus areas are saved) — invalidate today's `daily_focus` row on change
+**New table `public.signup_attributions`** (created via migration):
 
-No schema changes. No new tables.
+| column | purpose |
+|---|---|
+| user_id (PK, FK auth.users) | one row per user |
+| provider | `email` / `google` / etc. (from `auth.users.app_metadata.provider`) |
+| utm_source, utm_medium, utm_campaign, utm_content, utm_term | tagged-link attribution |
+| referrer | first non-empty `document.referrer` |
+| landing_path | first path the user hit |
+| source_label | derived best-guess: `tiktok`, `facebook`, `instagram`, `google`, `direct`, `other` |
 
----
+RLS: only admins (`has_role(auth.uid(),'admin')`) can `SELECT`. Users can `INSERT` their own row. GRANT to `authenticated` + `service_role`.
 
-## On TheraLink's "success rate" — honest answer
+## 5. Simplify Admin Analytics Dashboard
 
-There isn't one, and any number I gave you would be marketing fiction. Here's the realistic picture:
+Replace the current dense `AnalyticsDashboard.tsx` with a clean, plain-English "TheraLink Growth" view, structured as 3 short sections:
 
-- **No outcome data yet.** TheraLink is pre-launch / early-access. There are no published RCTs, no longitudinal cohort studies, no peer-reviewed effectiveness numbers tied to this product. Anything like "87% of users feel better" would be invented.
-- **What the category looks like.** Mental-health apps that *have* been studied (Woebot, Wysa, Headspace, Calm, SilverCloud) typically show **small-to-moderate symptom reductions** (Cohen's d ~0.2–0.5) on PHQ-9/GAD-7 over 4–8 weeks, and **30-day retention of 3–10%** for consumer apps. Even the best-funded ones rarely beat that. That's the realistic ceiling for a between-sessions tool, not 80–90% "success."
-- **TheraLink's actual value prop is narrower and more defensible.** It's an adjunct to therapy: reduce between-session drift, give the therapist a 4–7 sentence pre-session digest, surface risk signals earlier. Those are measurable (session-prep time saved, % of clients flagged before deterioration, % of sessions where the digest was opened) — and those are the metrics worth building toward, not a vanity "success rate."
-- **What I'd actually track to claim anything later:** WHO-5 / PHQ-9 / GAD-7 delta at 4 and 12 weeks for active users vs. lapsed users; therapist-reported usefulness of the digest; time-to-flag for deterioration. Until you have ~100+ paired data points, any public success figure is a liability (and a regulatory one under BACP/ASA guidance on health claims in the UK).
+**A. Headline numbers (5 KPI cards):**
+- Total users · New this week · Active this week (any check-in/journal/AI msg) · Therapists signed up · Paid therapists
 
-So the honest line for the landing page is something like *"Designed with therapists, grounded in evidence-based tools (DBT/ACT/CBT). Outcome data publishing as our cohort grows."* — not a percentage.
+**B. Growth chart:**
+- One line chart: new signups per day, last 30 days (reuse existing `UserGrowthChart`, relabel).
 
-Approve the plan above and I'll implement the Today's Focus + logo changes.
+**C. Where users come from (NEW — admin-only):**
+- Stacked bar / table: count by `source_label` (TikTok, Facebook, Instagram, Google Ads, Google OAuth, Direct, Other) over the last 30 days.
+- Second small table: top 5 raw `utm_campaign` values + count.
+- Hidden entirely for non-admins (route already gated under `/admin`, but the section also re-checks `has_role`).
+
+Remove or collapse: the current Risk Flag Trends, Track Popularity, Engagement Metrics, Circle Analytics deep-dives into a single "Advanced (clinical)" accordion so the default view stays simple.
+
+## Technical notes
+
+- Files to edit: `src/pages/JournalNewEntry.tsx`, `src/pages/Auth.tsx` (UTM/referrer capture), `src/components/admin/AnalyticsDashboard.tsx`, `src/hooks/useAdminAnalytics.ts`.
+- New file: `src/components/admin/charts/SignupSourceBreakdown.tsx`.
+- New migration: create `signup_attributions` + RLS + GRANTs, and a SECURITY DEFINER function `record_signup_attribution(...)` so the client can insert without exposing the table to broad writes.
+- Auth flow: write attribution inside the existing `onAuthStateChange` `SIGNED_IN` branch when it's a brand-new user (check `created_at` within last 60s) — works for both email and Google.
+
+## Out of scope (not changed)
+
+- Adding TikTok / Facebook as sign-in providers (Lovable Cloud only supports Email / Google / Apple natively).
+- Today's Focus copy or AI logic.
