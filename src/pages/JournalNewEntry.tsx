@@ -75,8 +75,8 @@ export default function JournalNewEntry() {
     setSaving(true);
     try {
       const finalTitle =
-        title.trim().slice(0, 60) ||
-        trimmed.split('\n').find((l) => l.trim())?.trim().slice(0, 60) ||
+        title.trim() ||
+        trimmed.split('\n').find((l) => l.trim())?.trim() ||
         'Untitled entry';
 
       const { error } = await supabase.from('check_ins').insert({
