@@ -85,7 +85,7 @@ export default function JournalNewEntry() {
         reflection_text: trimmed,
         feeling_tags: [],
         entry_type: 'journal',
-        mode: 'free',
+        mode: 'dump',
         title: finalTitle,
       } as any);
 
