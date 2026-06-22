@@ -23,6 +23,7 @@ export default function JournalNewEntry() {
   const { goBack } = useSmartBack('/history');
   const { toast } = useToast();
   const textRef = useRef<HTMLTextAreaElement>(null);
+  const titleRef = useRef<HTMLTextAreaElement>(null);
 
   const [title, setTitle] = useState('');
   const [body, setBody] = useState('');
@@ -35,7 +36,7 @@ export default function JournalNewEntry() {
   useEffect(() => {
     const promptParam = searchParams.get('prompt');
     const titleParam = searchParams.get('title');
-    if (titleParam && !title.trim()) setTitle(titleParam.slice(0, 60));
+    if (titleParam && !title.trim()) setTitle(titleParam);
     if (promptParam && !body.trim()) {
       setBody(`${promptParam}\n\n`);
     }
