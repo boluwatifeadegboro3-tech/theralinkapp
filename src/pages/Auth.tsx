@@ -17,6 +17,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { z } from 'zod';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
+import { captureAttribution, recordAttributionForCurrentUser } from '@/lib/signupAttribution';
 
 interface QuestionnaireResponses {
   intentReasons: string[];
