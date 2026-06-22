@@ -15,6 +15,7 @@ export function TherapistEmptyState({
   onAddFirstClient,
   onBrowseAnyway,
 }: TherapistEmptyStateProps) {
+  const navigate = useNavigate();
   return (
     <div className="px-5 md:px-8 py-10 max-w-2xl mx-auto md:mx-0">
       <div
