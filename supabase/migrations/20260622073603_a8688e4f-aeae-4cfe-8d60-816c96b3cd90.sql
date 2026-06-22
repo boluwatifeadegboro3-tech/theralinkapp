@@ -1,0 +1,1 @@
+ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS therapist_welcome_seen_at TIMESTAMPTZ;
