@@ -23,6 +23,11 @@ export interface CircleStats {
   waitlistCount: number;
 }
 
+export interface SignupSourceRow {
+  label: string;
+  count: number;
+}
+
 export interface AnalyticsData {
   // User growth
   dailyRegistrations: DailyMetric[];
@@ -53,6 +58,15 @@ export interface AnalyticsData {
   avgResolutionTimeHours: number;
   flagsThisWeek: number;
   resolvedThisWeek: number;
+
+  // Signup attribution (admin-only)
+  signupSources: SignupSourceRow[];
+  topCampaigns: SignupSourceRow[];
+  signupByProvider: SignupSourceRow[];
+
+  // Therapist counts
+  totalTherapists: number;
+  paidTherapists: number;
 }
 
 export function useAdminAnalytics(dateRange: number = 30) {
