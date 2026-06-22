@@ -48,6 +48,9 @@ const AITransparency = lazy(() => import("./pages/AITransparency"));
 const Memory = lazy(() => import("./pages/Memory"));
 const EveningRitual = lazy(() => import("./pages/EveningRitual"));
 const Therapist = lazy(() => import("./pages/Therapist"));
+const TherapistWelcome = lazy(() => import("./pages/TherapistWelcome"));
+const TherapistDemoClient = lazy(() => import("./pages/TherapistDemoClient"));
+const TherapistDemoClientExperience = lazy(() => import("./pages/TherapistDemoClientExperience"));
 const Assessment = lazy(() => import("./pages/Assessment"));
 const TherapistClient = lazy(() => import("./pages/TherapistClient"));
 const Enterprise = lazy(() => import("./pages/Enterprise"));
@@ -172,6 +175,9 @@ const router = createBrowserRouter(
         { path: "/chat", element: <SupportChat /> },
         { path: "/skill-library", element: <SkillLibrary /> },
         { path: "/therapist", element: <Therapist /> },
+        { path: "/therapist/welcome", element: <TherapistWelcome /> },
+        { path: "/therapist/demo-client", element: <TherapistDemoClient /> },
+        { path: "/therapist/demo-client-experience", element: <TherapistDemoClientExperience /> },
         { path: "/therapist/client/:clientId", element: <TherapistClient /> },
         { path: "/therapists", element: <TherapistMarketplace /> },
         { path: "/therapists/:id", element: <TherapistProfilePage /> },

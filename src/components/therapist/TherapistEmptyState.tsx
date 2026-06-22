@@ -1,4 +1,5 @@
-import { UserPlus } from 'lucide-react';
+import { UserPlus, Eye } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 
 interface TherapistEmptyStateProps {
