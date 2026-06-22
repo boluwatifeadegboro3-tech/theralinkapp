@@ -268,9 +268,6 @@ export default function JournalNewEntry() {
           }}
         />
 
-        <div style={{ marginTop: 12, fontSize: 11, color: MUTED, textAlign: 'right' }}>
-          {body.length.toLocaleString()} characters
-        </div>
       </main>
     </div>
   );
