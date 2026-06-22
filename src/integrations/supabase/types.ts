@@ -2913,6 +2913,48 @@ export type Database = {
         }
         Relationships: []
       }
+      signup_attributions: {
+        Row: {
+          created_at: string
+          landing_path: string | null
+          provider: string | null
+          referrer: string | null
+          source_label: string | null
+          user_id: string
+          utm_campaign: string | null
+          utm_content: string | null
+          utm_medium: string | null
+          utm_source: string | null
+          utm_term: string | null
+        }
+        Insert: {
+          created_at?: string
+          landing_path?: string | null
+          provider?: string | null
+          referrer?: string | null
+          source_label?: string | null
+          user_id: string
+          utm_campaign?: string | null
+          utm_content?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+          utm_term?: string | null
+        }
+        Update: {
+          created_at?: string
+          landing_path?: string | null
+          provider?: string | null
+          referrer?: string | null
+          source_label?: string | null
+          user_id?: string
+          utm_campaign?: string | null
+          utm_content?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+          utm_term?: string | null
+        }
+        Relationships: []
+      }
       skill_confidence_ratings: {
         Row: {
           confidence_level: number
@@ -5278,6 +5320,19 @@ export type Database = {
           msg_id: number
           read_ct: number
         }[]
+      }
+      record_signup_attribution: {
+        Args: {
+          _landing_path: string
+          _referrer: string
+          _source_label: string
+          _utm_campaign: string
+          _utm_content: string
+          _utm_medium: string
+          _utm_source: string
+          _utm_term: string
+        }
+        Returns: undefined
       }
       seed_demo_client: { Args: { p_therapist_id: string }; Returns: string }
       therapist_can_view_client: {
