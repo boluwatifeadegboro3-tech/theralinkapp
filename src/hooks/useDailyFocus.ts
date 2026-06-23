@@ -97,8 +97,32 @@ export function useDailyFocus(): DailyFocusResult {
       }
 
       if (!cancelled) {
-        // Offline fallback: bias to focus-area categories, then deterministic per day.
+        // No focus areas at all — show a time-of-day Orientation focus that
+        // doesn't assume anything about what they're carrying.
+        if (ids.length === 0 && customEntries.length === 0) {
+          setFocus(orientationFocusForHour(new Date().getHours()));
+          setLoading(false);
+          return;
+        }
+
+        // Custom-only focus areas (no preset match) — quote their own words
+        // back to them so the card still feels personal.
         const preferred = preferredCategoriesFor(ids, customEntries);
+        if (preferred.length === 0 && customEntries.length > 0) {
+          const firstCustom = customEntries[0].trim();
+          setFocus({
+            id: 'custom-focus',
+            category: 'self_compassion',
+            title: `Sitting with: ${firstCustom.slice(0, 40)}`,
+            prompt: `You told us you're working on "${firstCustom}". One small sentence about how that has shown up today.`,
+            ctaLabel: 'Write a line',
+            ctaRoute: '/journal/new',
+          });
+          setLoading(false);
+          return;
+        }
+
+        // Offline fallback: bias to focus-area categories, deterministic per day.
         const pool = preferred.length
           ? FOCUS_LIBRARY.filter((f) => preferred.includes(f.category))
           : FOCUS_LIBRARY;
