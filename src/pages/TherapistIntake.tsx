@@ -484,7 +484,7 @@ export default function TherapistIntake() {
                   </h2>
                 </div>
                 <p className="text-sm text-muted-foreground">
-                  This is how new clients see you on the public Find a Therapist page. You'll appear immediately after onboarding — extra details (qualifications, fees, languages, availability) can be added later from Settings.
+                  This is how new clients see you on the public Find a Therapist page. Fill in everything that matters to clients — you can refine any of this later from Settings.
                 </p>
 
                 <div className="space-y-4 pt-2 border-t border-card-border">
@@ -508,6 +508,17 @@ export default function TherapistIntake() {
                       value={listing.public_display_name}
                       onChange={(e) => setListing((l) => ({ ...l, public_display_name: e.target.value }))}
                       maxLength={120}
+                    />
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <Label htmlFor="l-pron">Pronouns <span className="text-muted-foreground font-normal">(optional)</span></Label>
+                    <Input
+                      id="l-pron"
+                      value={listing.public_pronouns}
+                      onChange={(e) => setListing((l) => ({ ...l, public_pronouns: e.target.value }))}
+                      placeholder="e.g. she/her, they/them"
+                      maxLength={40}
                     />
                   </div>
 
@@ -559,6 +570,196 @@ export default function TherapistIntake() {
                               on ? 'bg-primary text-primary-foreground border-primary' : 'bg-card border-card-border hover:border-primary/40'
                             )}
                           >{l}</button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* Languages */}
+                  <div className="space-y-1.5">
+                    <Label>Languages I work in *</Label>
+                    <div className="flex flex-wrap gap-1.5">
+                      {Array.from(new Set([...LANGUAGE_PRESETS, ...listing.public_languages])).map((lang) => {
+                        const on = listing.public_languages.includes(lang);
+                        return (
+                          <button
+                            key={lang}
+                            type="button"
+                            onClick={() =>
+                              setListing((cur) => ({
+                                ...cur,
+                                public_languages: on
+                                  ? cur.public_languages.filter((x) => x !== lang)
+                                  : [...cur.public_languages, lang],
+                              }))
+                            }
+                            className={cn(
+                              'text-xs px-3 py-1.5 rounded-full border-[1.5px]',
+                              on ? 'bg-primary text-primary-foreground border-primary' : 'bg-card border-card-border hover:border-primary/40'
+                            )}
+                          >{lang}</button>
+                        );
+                      })}
+                    </div>
+                    <div className="flex gap-2 pt-1">
+                      <Input
+                        value={languageInput}
+                        onChange={(e) => setLanguageInput(e.target.value)}
+                        placeholder="Add another language"
+                        maxLength={40}
+                      />
+                      <Button
+                        type="button"
+                        variant="outline"
+                        onClick={() => {
+                          const v = languageInput.trim();
+                          if (!v) return;
+                          if (!listing.public_languages.includes(v)) {
+                            setListing((cur) => ({ ...cur, public_languages: [...cur.public_languages, v] }));
+                          }
+                          setLanguageInput('');
+                        }}
+                      >Add</Button>
+                    </div>
+                  </div>
+
+                  {/* Accreditation */}
+                  <div className="space-y-1.5">
+                    <Label htmlFor="l-acc-body">Accreditation body *</Label>
+                    <Select
+                      value={listing.accreditation_body}
+                      onValueChange={(v) => setListing((l) => ({ ...l, accreditation_body: v }))}
+                    >
+                      <SelectTrigger id="l-acc-body"><SelectValue placeholder="Select your registering body" /></SelectTrigger>
+                      <SelectContent>
+                        {ACCREDITATION_BODIES.map((b) => <SelectItem key={b} value={b}>{b}</SelectItem>)}
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label htmlFor="l-acc-num">Registration number *</Label>
+                    <Input
+                      id="l-acc-num"
+                      value={listing.accreditation_number}
+                      onChange={(e) => setListing((l) => ({ ...l, accreditation_number: e.target.value }))}
+                      placeholder="e.g. 123456"
+                      maxLength={60}
+                    />
+                  </div>
+                  <div className="flex items-center justify-between gap-3 p-3 rounded-lg border border-card-border">
+                    <Label className="text-sm">Show accreditation on my public profile</Label>
+                    <Switch
+                      checked={listing.discoverable_show_accreditation}
+                      onCheckedChange={(v) => setListing((l) => ({ ...l, discoverable_show_accreditation: v }))}
+                    />
+                  </div>
+
+                  {/* Qualifications */}
+                  <div className="space-y-1.5">
+                    <Label>Qualifications <span className="text-muted-foreground font-normal">(optional)</span></Label>
+                    {listing.public_qualifications.length > 0 && (
+                      <div className="flex flex-wrap gap-1.5">
+                        {listing.public_qualifications.map((q) => (
+                          <button
+                            key={q}
+                            type="button"
+                            onClick={() => setListing((cur) => ({ ...cur, public_qualifications: cur.public_qualifications.filter((x) => x !== q) }))}
+                            className="text-xs px-3 py-1.5 rounded-full bg-primary/10 text-primary border border-primary/30 hover:bg-primary/20"
+                          >{q} ×</button>
+                        ))}
+                      </div>
+                    )}
+                    <div className="flex gap-2">
+                      <Input
+                        value={qualificationInput}
+                        onChange={(e) => setQualificationInput(e.target.value)}
+                        placeholder="e.g. MSc Counselling Psychology"
+                        maxLength={120}
+                      />
+                      <Button
+                        type="button"
+                        variant="outline"
+                        onClick={() => {
+                          const v = qualificationInput.trim();
+                          if (!v) return;
+                          if (!listing.public_qualifications.includes(v)) {
+                            setListing((cur) => ({ ...cur, public_qualifications: [...cur.public_qualifications, v] }));
+                          }
+                          setQualificationInput('');
+                        }}
+                      >Add</Button>
+                    </div>
+                  </div>
+
+                  {/* Years of experience */}
+                  <div className="space-y-1.5">
+                    <Label htmlFor="l-yrs">Years of experience <span className="text-muted-foreground font-normal">(optional)</span></Label>
+                    <Input
+                      id="l-yrs"
+                      type="number"
+                      inputMode="numeric"
+                      min={0}
+                      max={70}
+                      value={listing.public_years_experience}
+                      onChange={(e) => setListing((l) => ({ ...l, public_years_experience: e.target.value.replace(/[^0-9]/g, '') }))}
+                      placeholder="e.g. 8"
+                    />
+                  </div>
+
+                  {/* Session fee */}
+                  <div className="space-y-1.5">
+                    <Label>Session fee <span className="text-muted-foreground font-normal">(optional)</span></Label>
+                    <div className="flex gap-2">
+                      <Select
+                        value={listing.public_fee_currency}
+                        onValueChange={(v) => setListing((l) => ({ ...l, public_fee_currency: v }))}
+                      >
+                        <SelectTrigger className="w-28"><SelectValue /></SelectTrigger>
+                        <SelectContent>
+                          {FEE_CURRENCIES.map((c) => <SelectItem key={c} value={c}>{c}</SelectItem>)}
+                        </SelectContent>
+                      </Select>
+                      <Input
+                        type="number"
+                        inputMode="decimal"
+                        min={0}
+                        value={listing.public_fee_amount}
+                        onChange={(e) => setListing((l) => ({ ...l, public_fee_amount: e.target.value }))}
+                        placeholder="e.g. 60"
+                      />
+                    </div>
+                    <div className="flex items-center justify-between gap-3 p-3 rounded-lg border border-card-border mt-2">
+                      <Label className="text-sm">Sliding scale available</Label>
+                      <Switch
+                        checked={listing.public_sliding_scale}
+                        onCheckedChange={(v) => setListing((l) => ({ ...l, public_sliding_scale: v }))}
+                      />
+                    </div>
+                  </div>
+
+                  {/* Availability */}
+                  <div className="space-y-1.5">
+                    <Label>Typical availability <span className="text-muted-foreground font-normal">(optional)</span></Label>
+                    <div className="flex flex-wrap gap-1.5">
+                      {AVAILABILITY_SLOTS.map((slot) => {
+                        const on = listing.public_availability.includes(slot);
+                        return (
+                          <button
+                            key={slot}
+                            type="button"
+                            onClick={() =>
+                              setListing((cur) => ({
+                                ...cur,
+                                public_availability: on
+                                  ? cur.public_availability.filter((x) => x !== slot)
+                                  : [...cur.public_availability, slot],
+                              }))
+                            }
+                            className={cn(
+                              'text-xs px-3 py-1.5 rounded-full border-[1.5px]',
+                              on ? 'bg-primary text-primary-foreground border-primary' : 'bg-card border-card-border hover:border-primary/40'
+                            )}
+                          >{slot}</button>
                         );
                       })}
                     </div>
