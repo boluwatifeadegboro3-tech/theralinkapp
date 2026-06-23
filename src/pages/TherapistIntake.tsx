@@ -29,6 +29,10 @@ const SESSION_FORMATS: { v: 'in_person' | 'online' | 'both'; l: string }[] = [
   { v: 'online', l: 'Online' },
   { v: 'both', l: 'Both' },
 ];
+const LANGUAGE_PRESETS = ['English', 'Spanish', 'French', 'German', 'Arabic', 'Mandarin', 'Hindi', 'Portuguese'];
+const ACCREDITATION_BODIES = ['BACP', 'UKCP', 'BPS', 'HCPC', 'BABCP', 'NCS', 'COSCA', 'IACP', 'Other'];
+const FEE_CURRENCIES = ['GBP', 'EUR', 'USD', 'CAD', 'AUD', 'NGN', 'ZAR', 'AED'];
+const AVAILABILITY_SLOTS = ['Weekday mornings', 'Weekday afternoons', 'Weekday evenings', 'Weekends'];
 
 const ROLE_KEY = 'theralink_role_intent';
 const TOTAL = 9;
