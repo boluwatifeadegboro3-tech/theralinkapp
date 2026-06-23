@@ -58,18 +58,27 @@ export default function TherapistIntake() {
   const [listing, setListing] = useState({
     public_display_name: '',
     public_photo_url: '',
+    public_pronouns: '',
     public_modality: '',
     public_region: '',
     public_bio: '',
     public_languages: ['English'] as string[],
     accreditation_body: '',
     accreditation_number: '',
-    discoverable_show_accreditation: false,
+    discoverable_show_accreditation: true,
+    public_qualifications: [] as string[],
+    public_years_experience: '' as string,
+    public_fee_amount: '' as string,
+    public_fee_currency: 'GBP',
+    public_sliding_scale: false,
+    public_availability: [] as string[],
     public_focus_areas: [] as string[],
     public_session_format: 'both' as 'in_person' | 'online' | 'both',
     public_accepting_clients: true,
   });
   const [photoUploading, setPhotoUploading] = useState(false);
+  const [languageInput, setLanguageInput] = useState('');
+  const [qualificationInput, setQualificationInput] = useState('');
 
   // Strict gate — only therapist intent allowed here
   useEffect(() => {
