@@ -841,7 +841,7 @@ export default function TherapistIntake() {
                 </div>
 
                 <p className="text-[11px] text-muted-foreground text-center">
-                  You can refine qualifications, fees, languages and availability any time from Settings → Discoverability.
+                  You can refine any of this — qualifications, fees, languages, availability — any time from Settings → Discoverability.
                 </p>
               </motion.div>
             )}
