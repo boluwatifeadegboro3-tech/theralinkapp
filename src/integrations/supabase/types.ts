@@ -2226,14 +2226,21 @@ export type Database = {
           preferred_nudge_time: string | null
           professional_title: string | null
           public_accepting_clients: boolean
+          public_availability: string[] | null
           public_bio: string | null
           public_display_name: string | null
+          public_fee_amount: number | null
+          public_fee_currency: string | null
           public_focus_areas: string[]
           public_languages: string[]
           public_modality: string | null
           public_photo_url: string | null
+          public_pronouns: string | null
+          public_qualifications: string[] | null
           public_region: string | null
           public_session_format: string
+          public_sliding_scale: boolean | null
+          public_years_experience: number | null
           reengagement_email_unsubscribed: boolean | null
           referral_code: string | null
           referral_source: string | null
@@ -2313,14 +2320,21 @@ export type Database = {
           preferred_nudge_time?: string | null
           professional_title?: string | null
           public_accepting_clients?: boolean
+          public_availability?: string[] | null
           public_bio?: string | null
           public_display_name?: string | null
+          public_fee_amount?: number | null
+          public_fee_currency?: string | null
           public_focus_areas?: string[]
           public_languages?: string[]
           public_modality?: string | null
           public_photo_url?: string | null
+          public_pronouns?: string | null
+          public_qualifications?: string[] | null
           public_region?: string | null
           public_session_format?: string
+          public_sliding_scale?: boolean | null
+          public_years_experience?: number | null
           reengagement_email_unsubscribed?: boolean | null
           referral_code?: string | null
           referral_source?: string | null
@@ -2400,14 +2414,21 @@ export type Database = {
           preferred_nudge_time?: string | null
           professional_title?: string | null
           public_accepting_clients?: boolean
+          public_availability?: string[] | null
           public_bio?: string | null
           public_display_name?: string | null
+          public_fee_amount?: number | null
+          public_fee_currency?: string | null
           public_focus_areas?: string[]
           public_languages?: string[]
           public_modality?: string | null
           public_photo_url?: string | null
+          public_pronouns?: string | null
+          public_qualifications?: string[] | null
           public_region?: string | null
           public_session_format?: string
+          public_sliding_scale?: boolean | null
+          public_years_experience?: number | null
           reengagement_email_unsubscribed?: boolean | null
           referral_code?: string | null
           referral_source?: string | null
