@@ -147,6 +147,28 @@ export function DailyFocusCard() {
           </>
         )}
       </button>
+
+      {noFocusAreas && (
+        <button
+          type="button"
+          onClick={() => navigate('/settings/focus')}
+          style={{
+            display: 'block',
+            marginTop: 12,
+            fontSize: 11.5,
+            color: MUTED,
+            background: 'none',
+            border: 'none',
+            padding: 0,
+            cursor: 'pointer',
+            textAlign: 'left',
+            textDecoration: 'underline',
+            textUnderlineOffset: 3,
+          }}
+        >
+          Personalised once you set focus areas — tap to tailor this.
+        </button>
+      )}
     </div>
   );
 }
