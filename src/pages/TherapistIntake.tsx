@@ -200,6 +200,8 @@ export default function TherapistIntake() {
       // Discovery profile is mandatory in onboarding — every therapist who
       // finishes appears immediately in Find a Therapist.
       if (listingValid) {
+        const yrs = parseInt(listing.public_years_experience, 10);
+        const fee = parseFloat(listing.public_fee_amount);
         Object.assign(baseUpdate, {
           discoverable: true,
           discoverable_status: 'approved',
@@ -217,6 +219,13 @@ export default function TherapistIntake() {
           public_focus_areas: listing.public_focus_areas,
           public_session_format: listing.public_session_format,
           public_accepting_clients: listing.public_accepting_clients,
+          public_pronouns: listing.public_pronouns.trim() || null,
+          public_qualifications: listing.public_qualifications,
+          public_years_experience: Number.isFinite(yrs) && yrs >= 0 ? yrs : null,
+          public_fee_amount: Number.isFinite(fee) && fee >= 0 ? fee : null,
+          public_fee_currency: Number.isFinite(fee) && fee >= 0 ? listing.public_fee_currency : null,
+          public_sliding_scale: listing.public_sliding_scale,
+          public_availability: listing.public_availability,
         });
       }
 
