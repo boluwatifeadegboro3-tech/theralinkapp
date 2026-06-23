@@ -125,15 +125,19 @@ export default function TherapistIntake() {
     }
   };
 
-  // Minimum required fields for a discoverable listing during onboarding.
-  // Accreditation, languages, and other extras can be added later from Settings.
+  // Required fields for a discoverable listing during onboarding. Optional
+  // extras (pronouns, qualifications, years, fee, availability) are surfaced
+  // in the same step so therapists can complete a full profile in one go.
   const listingValid =
     listing.public_display_name.trim().length > 0 &&
     !!listing.public_photo_url &&
     listing.public_modality.trim().length > 0 &&
     listing.public_region.trim().length > 0 &&
     listing.public_bio.trim().length >= 10 &&
-    listing.public_bio.length <= 280;
+    listing.public_bio.length <= 280 &&
+    listing.public_languages.length > 0 &&
+    listing.accreditation_body.trim().length > 0 &&
+    listing.accreditation_number.trim().length > 0;
 
   const canNext =
     (step === 1 && !!title && name.trim().length > 0) ||
