@@ -151,7 +151,7 @@ export function DailyFocusCard() {
       {noFocusAreas && (
         <button
           type="button"
-          onClick={() => navigate('/settings/focus')}
+          onClick={() => navigate('/profile/focus-areas')}
           style={{
             display: 'block',
             marginTop: 12,
