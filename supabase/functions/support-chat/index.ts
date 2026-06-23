@@ -631,21 +631,34 @@ This person may be at risk right now. Stop the normal conversation flow.
 5. End with this exact chip line and nothing else: [CHIPS] Get help now | I'm safe, just struggling`;
     }
 
-    const response = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${LOVABLE_API_KEY}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        model: "google/gemini-3-flash-preview",
-        messages: [
-          { role: "system", content: systemPrompt },
-          ...fullMessages,
-        ],
-        stream: true,
-      }),
-    });
+    let response: Response;
+    try {
+      response = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${LOVABLE_API_KEY}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          model: "google/gemini-3-flash-preview",
+          messages: [
+            { role: "system", content: systemPrompt },
+            ...fullMessages,
+          ],
+          stream: true,
+        }),
+        signal: AbortSignal.timeout(40_000),
+      });
+    } catch (e) {
+      console.error("AI gateway fetch failed:", e);
+      // Return a well-formed SSE stream so the client never hangs.
+      const fallback =
+        `data: ${JSON.stringify({ choices: [{ delta: { content: "Thera is taking a moment. Please try again in a few seconds." } }] })}\n\n` +
+        `data: [DONE]\n\n`;
+      return new Response(fallback, {
+        headers: { ...corsHeaders, "Content-Type": "text/event-stream" },
+      });
+    }
 
     if (!response.ok) {
       if (response.status === 429) {
