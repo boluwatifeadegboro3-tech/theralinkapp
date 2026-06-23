@@ -5,6 +5,7 @@ import { useFocusAreas } from '@/hooks/useFocusAreas';
 import {
   FOCUS_LIBRARY,
   CATEGORY_LABEL,
+  orientationFocusForHour,
   type DailyFocus,
   type FocusCategory,
 } from '@/lib/todaysFocusLibrary';
