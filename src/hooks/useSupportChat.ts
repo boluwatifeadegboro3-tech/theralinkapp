@@ -198,19 +198,42 @@ export function useSupportChat() {
   const sendMessage = useCallback(async (input: string) => {
     if (!input.trim()) return;
 
-    const userMsg: Message = { 
-      role: 'user', 
+    if (!user) {
+      toast({
+        variant: 'destructive',
+        title: t('messages.signInRequired', 'Sign in to chat with Thera'),
+        description: t('messages.signInRequiredDesc', 'Your conversations are private to your account.'),
+      });
+      return;
+    }
+
+    const userMsg: Message = {
+      role: 'user',
       content: input.trim(),
-      timestamp: new Date()
+      timestamp: new Date(),
     };
-    
+
     setMessages(prev => [...prev, userMsg]);
     setIsLoading(true);
 
     let assistantContent = "";
-    
+    let receivedAnyChunk = false;
+    let watchdog: ReturnType<typeof setTimeout> | null = null;
+
+    const armWatchdog = (ms: number) => {
+      if (watchdog) clearTimeout(watchdog);
+      watchdog = setTimeout(() => {
+        // No bytes for `ms` — abort the stream so the spinner stops.
+        try { abortControllerRef.current?.abort(); } catch { /* noop */ }
+      }, ms);
+    };
+    const clearWatchdog = () => {
+      if (watchdog) { clearTimeout(watchdog); watchdog = null; }
+    };
+
     const upsertAssistant = (nextChunk: string) => {
       assistantContent += nextChunk;
+      receivedAnyChunk = true;
       // Hide a partial/complete [CHIPS] tail from the visible stream.
       const chipIdx = assistantContent.search(/\n?\s*\[CHIPS\]/i);
       const visible = chipIdx >= 0 ? assistantContent.slice(0, chipIdx).trimEnd() : assistantContent;
@@ -238,9 +261,12 @@ export function useSupportChat() {
         content: m.content
       }));
 
+      // First-byte watchdog: if nothing has streamed in 45s, abort.
+      armWatchdog(45000);
+
       // Start streaming immediately - don't wait for conversation/message saves
       const streamPromise = streamChatWithRetry(chatMessages, currentConversationId);
-      
+
       // Handle conversation creation and message saving in background
       let convId = currentConversationId;
       if (!convId) {
@@ -264,7 +290,7 @@ export function useSupportChat() {
 
       if (!resp.ok) {
         const errorData = await resp.json().catch(() => ({}));
-        
+
         // Handle specific error codes
         if (resp.status === 429) {
           throw new Error(t('messages.rateLimited', 'Too many requests. Please wait a moment and try again.'));
@@ -275,7 +301,7 @@ export function useSupportChat() {
         if (resp.status === 503) {
           throw new Error(t('messages.serviceUnavailable', 'Thera is temporarily unavailable. Please try again in a moment.'));
         }
-        
+
         throw new Error(errorData.error || t('messages.connectionFailed', 'Failed to connect'));
       }
 
@@ -289,6 +315,9 @@ export function useSupportChat() {
       while (!streamDone) {
         const { done, value } = await reader.read();
         if (done) break;
+        // Reset the watchdog on every byte — give the stream another 30s
+        // window between chunks before we consider it stuck.
+        armWatchdog(30000);
         textBuffer += decoder.decode(value, { stream: true });
 
         let newlineIndex: number;
@@ -317,6 +346,8 @@ export function useSupportChat() {
         }
       }
 
+      clearWatchdog();
+
       // Final flush
       if (textBuffer.trim()) {
         for (let raw of textBuffer.split("\n")) {
@@ -332,6 +363,15 @@ export function useSupportChat() {
             if (content) upsertAssistant(content);
           } catch { /* ignore */ }
         }
+      }
+
+      // Empty-stream fallback — gateway closed without sending any tokens.
+      if (!receivedAnyChunk) {
+        const fallback = t(
+          'messages.emptyResponse',
+          "Thera is taking a moment. Please try sending that again.",
+        );
+        upsertAssistant(fallback);
       }
 
       // Parse chips and finalize visible content + chips on the last assistant message
@@ -367,30 +407,46 @@ export function useSupportChat() {
       }
 
     } catch (error) {
-      // Don't show error for aborted requests
+      clearWatchdog();
+
+      // Watchdog-triggered abort: surface a clear timeout message instead of staying silent.
       if (error instanceof Error && error.name === 'AbortError') {
+        if (!receivedAnyChunk) {
+          // Remove the empty assistant bubble so the user can retry cleanly.
+          setMessages(prev => {
+            const last = prev[prev.length - 1];
+            if (last?.role === 'assistant' && !last.content) return prev.slice(0, -1);
+            return prev;
+          });
+          toast({
+            variant: 'destructive',
+            title: t('messages.timeoutTitle', 'Thera is taking a moment'),
+            description: t('messages.timeoutDesc', 'No response yet — please try again.'),
+          });
+        }
         return;
       }
 
       console.error("Chat error:", error);
-      
+
       const errorMessage = error instanceof Error ? error.message : t('messages.unknownError', 'Something went wrong');
-      
+
       toast({
         variant: "destructive",
         title: t('messages.connectionIssue', 'Connection issue'),
         description: errorMessage
       });
-      
+
       // Remove the user message if we failed completely
       if (!assistantContent) {
         setMessages(prev => prev.slice(0, -1));
       }
     } finally {
+      clearWatchdog();
       setIsLoading(false);
       abortControllerRef.current = null;
     }
-  }, [messages, user?.id, currentConversationId, createConversation, saveMessage, i18n.language, t]);
+  }, [messages, user, currentConversationId, createConversation, saveMessage, i18n.language, t]);
 
   const cancelStream = useCallback(() => {
     if (abortControllerRef.current) {

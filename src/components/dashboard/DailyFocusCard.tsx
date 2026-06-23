@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { ArrowRight, Check } from 'lucide-react';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { useDailyFocus } from '@/hooks/useDailyFocus';
+import { useFocusAreas } from '@/hooks/useFocusAreas';
 
 const CREAM = '#f0ede6';
 const CREAM_BORDER = '#ddd8ce';
@@ -13,7 +14,9 @@ const MUTED = '#8a8a7a';
 export function DailyFocusCard() {
   const navigate = useNavigate();
   const { focus, categoryLabel, loading } = useDailyFocus();
+  const { ids, customEntries } = useFocusAreas();
   const [acknowledged, setAcknowledged] = useState(false);
+  const noFocusAreas = ids.length === 0 && customEntries.length === 0;
 
   if (loading) {
     return (
@@ -144,6 +147,28 @@ export function DailyFocusCard() {
           </>
         )}
       </button>
+
+      {noFocusAreas && (
+        <button
+          type="button"
+          onClick={() => navigate('/profile/focus-areas')}
+          style={{
+            display: 'block',
+            marginTop: 12,
+            fontSize: 11.5,
+            color: MUTED,
+            background: 'none',
+            border: 'none',
+            padding: 0,
+            cursor: 'pointer',
+            textAlign: 'left',
+            textDecoration: 'underline',
+            textUnderlineOffset: 3,
+          }}
+        >
+          Personalised once you set focus areas — tap to tailor this.
+        </button>
+      )}
     </div>
   );
 }

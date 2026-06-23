@@ -192,3 +192,48 @@ export const FOCUS_LIBRARY: DailyFocus[] = [
 export function focusesByCategory(cat: FocusCategory): DailyFocus[] {
   return FOCUS_LIBRARY.filter(f => f.category === cat);
 }
+
+// Orientation pool — gentle, focus-area-agnostic prompts shown to people
+// who haven't told us yet what they're carrying. Time-of-day aware so the
+// suggestion still feels right when nothing else is known.
+export const ORIENTATION_FOCUSES: DailyFocus[] = [
+  {
+    id: 'orient-morning',
+    category: 'self_compassion',
+    title: 'A soft start',
+    prompt: 'A two-minute check-in is the gentlest place to begin. Just notice how today is landing — no judgement, no plan.',
+    ctaLabel: 'Start a check-in',
+    ctaRoute: '/check-in',
+  },
+  {
+    id: 'orient-midday',
+    category: 'mindfulness',
+    title: 'One honest line',
+    prompt: 'What is one true thing about how today is going so far? It can be small — boring even. Just true.',
+    ctaLabel: 'Write a line',
+    ctaRoute: '/journal/new',
+  },
+  {
+    id: 'orient-afternoon',
+    category: 'stress_management',
+    title: 'A 60-second reset',
+    prompt: 'Pause whatever you are doing. Four slow breaths, shoulders dropped, jaw loose. Then carry on.',
+    ctaLabel: 'Try grounding',
+    ctaRoute: '/skills',
+  },
+  {
+    id: 'orient-evening',
+    category: 'self_compassion',
+    title: 'Letting the day land',
+    prompt: 'Before the night picks up speed, one slow exhale. What part of today are you still carrying?',
+    ctaLabel: 'Reflect on this',
+    ctaRoute: '/journal/new',
+  },
+];
+
+export function orientationFocusForHour(hour: number): DailyFocus {
+  if (hour < 11) return ORIENTATION_FOCUSES[0];
+  if (hour < 15) return ORIENTATION_FOCUSES[1];
+  if (hour < 18) return ORIENTATION_FOCUSES[2];
+  return ORIENTATION_FOCUSES[3];
+}
