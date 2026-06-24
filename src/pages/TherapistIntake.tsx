@@ -94,6 +94,52 @@ export default function TherapistIntake() {
     else if (profile?.onboarding_completed) navigate('/therapist', { replace: true });
   }, [user, profile, authLoading, navigate]);
 
+  // Auto-hydrate from any previously saved answers so therapists never re-type
+  // information that's already in their profile. Runs once when profile loads.
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => {
+    if (hydrated || !profile) return;
+    const p: any = profile;
+    if (p.professional_title) setTitle(p.professional_title);
+    if (p.nickname) setName(p.nickname);
+    if (p.practice_modality) {
+      if (MODALITIES.includes(p.practice_modality)) setModality(p.practice_modality);
+      else { setModality('Other'); setModalityOther(p.practice_modality); }
+    }
+    if (typeof p.current_client_count === 'number') setClientCount(String(p.current_client_count));
+    if (Array.isArray(p.between_session_challenges) && p.between_session_challenges.length) {
+      const known = p.between_session_challenges.filter((c: string) => CHALLENGES.includes(c));
+      const other = p.between_session_challenges.find((c: string) => !CHALLENGES.includes(c));
+      const next = [...known];
+      if (other) { next.push('Other'); setChallengeOther(other); }
+      setChallenges(next);
+    }
+    if (p.referral_source) setReferral(p.referral_source);
+    setListing((l) => ({
+      ...l,
+      public_display_name: p.public_display_name || l.public_display_name,
+      public_photo_url: p.public_photo_url || l.public_photo_url,
+      public_pronouns: p.public_pronouns || l.public_pronouns,
+      public_modality: p.public_modality || l.public_modality,
+      public_region: p.public_region || l.public_region,
+      public_bio: p.public_bio || l.public_bio,
+      public_languages: Array.isArray(p.public_languages) && p.public_languages.length ? p.public_languages : l.public_languages,
+      accreditation_body: p.accreditation_body || l.accreditation_body,
+      accreditation_number: p.accreditation_number || l.accreditation_number,
+      discoverable_show_accreditation: p.discoverable_show_accreditation ?? l.discoverable_show_accreditation,
+      public_qualifications: Array.isArray(p.public_qualifications) ? p.public_qualifications : l.public_qualifications,
+      public_years_experience: p.public_years_experience != null ? String(p.public_years_experience) : l.public_years_experience,
+      public_fee_amount: p.public_fee_amount != null ? String(p.public_fee_amount) : l.public_fee_amount,
+      public_fee_currency: p.public_fee_currency || l.public_fee_currency,
+      public_sliding_scale: p.public_sliding_scale ?? l.public_sliding_scale,
+      public_availability: Array.isArray(p.public_availability) ? p.public_availability : l.public_availability,
+      public_focus_areas: Array.isArray(p.public_focus_areas) ? p.public_focus_areas : l.public_focus_areas,
+      public_session_format: p.public_session_format || l.public_session_format,
+      public_accepting_clients: p.public_accepting_clients ?? l.public_accepting_clients,
+    }));
+    setHydrated(true);
+  }, [profile, hydrated]);
+
   // Prefill listing display name + modality from earlier intake answers when
   // the therapist reaches the Discovery profile step (now step 7).
   useEffect(() => {
