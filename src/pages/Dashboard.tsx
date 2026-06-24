@@ -26,9 +26,9 @@ import { MomentsGrid } from '@/components/dashboard/MomentsGrid';
 import { RiskFlagWarning } from '@/components/dashboard/RiskFlagWarning';
 
 import { AppTour } from '@/components/onboarding/AppTour';
-import { JourneyPill } from '@/components/dashboard/JourneyPill';
 import { DailyFocusCard } from '@/components/dashboard/DailyFocusCard';
-import { WelcomeCard } from '@/components/dashboard/WelcomeCard';
+import { FirstJourneyCard } from '@/components/dashboard/FirstJourneyCard';
+import { useFirstDayChecklist } from '@/hooks/useFirstDayChecklist';
 // WeeklyRecapCard removed — Progress page is the single source.
 import { TherapistSuggestionCard } from '@/components/dashboard/TherapistSuggestionCard';
 import { Day14RecheckModal } from '@/components/dashboard/Day14RecheckModal';
