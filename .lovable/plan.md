@@ -1,71 +1,104 @@
-## What I'll change
 
-### 1. Fix the "Thera" chat hanging on the dashboard
+# TheraLink: onboarding flow, dashboard cleanup, and real demo clients
 
-In the screenshot the user sends "Hey" and Thera shows the typing dots forever. The most likely causes (after reading `useSupportChat` and `support-chat/index.ts`):
+This plan covers seven connected fixes. Grouped so each section maps to one of your asks.
 
-- The hook only flips `isLoading` off once the stream finishes. There is no timeout, so if the AI gateway returns nothing on the SSE stream (a known intermittent issue on free-tier models or when context-building is heavy), the assistant message stays empty and the dots spin indefinitely.
-- The edge function awaits 8 parallel queries plus the AI call before any byte is written, and has no per-request timeout.
-- The publishable-key fallback `Authorization` header makes `auth.getUser()` reject with 401 silently for anonymous sessions, but the hook surfaces an error toast — different bug.
+## 1. Stop therapist dashboard flash before onboarding
 
-Fixes:
+**Problem:** Right after signup, `Dashboard` mounts (client view) for a frame before the role/onboarding check redirects to therapist intake.
 
-- **Client (`src/hooks/useSupportChat.ts`):**
-  - Add a 45-second stream-watchdog: if no chunk arrives, abort the request, show a "Thera is taking a moment, please try again" toast, and remove the empty assistant bubble.
-  - Detect the empty-stream case (stream closed without any `delta.content`) and surface the same friendly fallback instead of leaving the bubble blank.
-  - Skip the call entirely (with a clear toast) when there is no authenticated session — no more silent 401s.
-- **Edge function (`support-chat/index.ts`):**
-  - Wrap the AI gateway `fetch` in `AbortSignal.timeout(40_000)` and stream a `[DONE]` event if it aborts, so the client always closes cleanly.
-  - Wrap each context-fetch query in its own try/catch (already partially done) — make sure one slow table can't block the AI call.
+**Fix:**
+- Add a `useAuthReady` + `useRoleAndOnboarding` gate in `src/App.tsx` route guards.
+- New `<TherapistRouteGuard>` wrapping any client-facing route: while role is `therapist` and `therapist_applications.status !== 'approved'` (or intake incomplete), render a full-screen splash (TheraLink logo + spinner) and `<Navigate replace to="/therapist/intake">` — never mount `Dashboard`.
+- Mirror guard on `/` so newly signed-up therapists go: Account Created → Splash → `/therapist/intake`, with no dashboard mount in between.
+- Use `replace` navigation so back button doesn't return to the flash route.
 
-### 2. Expand the therapist Discovery profile step (step 7 of 9) and make it customizable
+## 2. Persist & auto-fill therapist intake (image 1)
 
-Today step 7 only collects: photo, display name, modality, bio, location, session format, accepting toggle. The copy explicitly says "extra details (qualifications, fees, languages, availability) can be added later from Settings" — the user wants those moved **into** onboarding.
+**Problem:** Re-opening intake shows empty fields even when the therapist already filled them.
 
-Update `src/pages/TherapistIntake.tsx` step 7 ("Your Discovery profile") to include, in this order:
+**Fix:**
+- On mount of `TherapistIntake.tsx`, fetch the existing draft from `therapist_applications` (latest row by `user_id`) **and** from `profiles` (public_* discovery fields added last turn).
+- Hydrate every step's local state from that fetch (license type/number/region/expiry, years, languages, bio, photo, fees, availability, qualifications, accreditation, etc.).
+- Auto-save partial drafts on `Next` instead of only at submit, so navigating away and back resumes exactly where they left off.
+- Apply same hydration to the Settings → Discoverability section so the two stay in sync.
 
-1. Profile photo *
-2. Public display name *
-3. Pronouns (optional, free-text — new field, persists to existing `public_pronouns` column if present, otherwise added via migration)
-4. Professional title / modality *
-5. Short bio * (keep 280 cap)
-6. Location *
-7. Session format * (in person / online / both)
-8. **Languages I work in *** (chip multi-select, default English, "+ add language" free-text input for custom languages → `public_languages`)
-9. **Accreditation body *** (e.g. BACP, UKCP, BPS, HCPC, Other) and **registration number *** + "Show publicly" toggle → `accreditation_body`, `accreditation_number`, `discoverable_show_accreditation`
-10. **Qualifications** (free-text chips, e.g. "MSc Counselling Psychology") → new `public_qualifications text[]`
-11. **Years of experience** (number) → new `public_years_experience int`
-12. **Session fee** (currency dropdown + amount + "Sliding scale available" toggle) → new `public_fee_amount numeric`, `public_fee_currency text`, `public_sliding_scale boolean`
-13. **Availability** (chip multi-select: Weekday mornings, Weekday afternoons, Weekday evenings, Weekends) → new `public_availability text[]`
-14. Currently accepting new clients (existing switch)
+## 3. Logo: always TheraLink wordmark, bold
 
-All new fields are saved in the existing `handleSubmit` payload alongside the other `public_*` fields. Validation only requires the items marked `*`; the rest are optional but visible so therapists can fill them at onboarding instead of hunting in Settings. The Discoverability section in Settings keeps the same fields so they can still be edited later.
+- Replace the heart-icon-only header in `TherapistIntake.tsx` (and any other place still showing the small logo) with the standard `<TheralinkLogo />` component used on the main app header, set to bold weight.
+- Audit `src/components/**` for any `Heart`-only branding usage on auth/onboarding/empty states; swap to the wordmark.
 
-Update the step-7 description from "extra details (qualifications, fees, languages, availability) can be added later from Settings" to "Fill in everything that matters to clients — you can refine it any time from Settings."
+## 4. Merge dashboard onboarding cards (images 2, 3, 4)
 
-A migration will add the new optional columns to `public.profiles`:
-- `public_pronouns text`
-- `public_qualifications text[] default '{}'`
-- `public_years_experience int`
-- `public_fee_amount numeric`
-- `public_fee_currency text`
-- `public_sliding_scale boolean default false`
-- `public_availability text[] default '{}'`
+**Problem:** Three cards compete: "TheraLink now understands more of life", "Welcome to TheraLink", "Your first journey".
 
-Then mirror the same fields in `src/components/settings/DiscoverabilitySection.tsx` and surface them on `TherapistProfilePage` so the public Find-a-Therapist card actually shows them.
+**Fix in `src/pages/Dashboard.tsx` + first-day checklist component:**
+- Remove the standalone "Welcome to TheraLink" card and the standalone "Your first journey" pill.
+- Replace with **one unified card** `<FirstJourneyCard />`:
 
-### 3. "Today's Focus" when the user hasn't picked any focus area (or only custom ones)
+  ```
+  WELCOME TO THERALINK
+  This is your private support space.
+  Let's understand what's been weighing on you lately
+  so we can personalise your experience.
 
-Both `useTodaysFocus` and `useDailyFocus` already have fallbacks, but the messages are generic. I'll make them feel right for someone who hasn't told us anything yet:
+  Your first journey (n/4)
+   ◯ Tell us what you're carrying
+   ◯ Complete your first check-in
+   ◯ Write your first reflection
+   ◯ Build your support profile
 
-- In `useDailyFocus`, when `ids.length === 0 && customEntries.length === 0`, bias the offline-fallback pool toward an "Orientation" set of focus cards (one per time-of-day) that nudge them gently to a 2-minute check-in / a single-line journal / an evening wind-down — never something that requires a focus area to make sense. Add a small pool of these to `src/lib/todaysFocusLibrary.ts` tagged `category: 'self_compassion'`.
-- When the user has **only custom** focus areas (no preset matches in `FOCUS_AREA_MAP`), pass the raw custom text into the edge-function body (`customAreas`) so the AI focus is generated from their own words; if the edge function isn't reachable, fall back to a generic "Today's Focus" card whose title quotes their first custom area verbatim ("Sitting with: <their words>") and routes to `/journal/new` with that phrase prefilled.
-- Add a clarifying microcopy line under the card on the dashboard: *"Personalised once you set focus areas — open Settings → Focus areas to tailor this."* (only when `ids.length === 0 && customEntries.length === 0`).
+  [ Continue journey → ]   (deep-links to next incomplete step)
+  ```
+- "Show me what to do first" now opens the same card's next step (not just check-in).
+- Hide "TheraLink now understands more of life" until **all 4 first-journey steps complete**, then show it once as the personalization upsell. After dismissal, never re-show.
+- Card auto-dismisses when 4/4 done; dashboard then shows the normal greeting + Today's Focus as the top card.
+
+## 5. Peer Circles not showing
+
+- Audit the Circles list query in `src/pages/...` (likely `Circles.tsx`/hook). Check RLS on `circles` + `circle_members`: previously a recursive policy was a known issue.
+- Verify the client query passes a valid `auth.uid()` (this also benefits from the `useAuthReady` gate from §1, which currently runs queries before session restore).
+- Add an empty-state with a "Browse available circles" CTA when the user has no memberships but circles exist.
+
+## 6. Seed 3 demo clients into real client tables (Sarah / James / Emma)
+
+**Goal:** demo experience uses the same UI and tables as real clients, so therapists navigate them identically.
+
+**Migration (`seed_therapist_demo_clients`):**
+- Add `is_demo BOOLEAN DEFAULT false` to `profiles`, `therapist_clients`, `check_ins`, `journal_entries`/`pattern_reflections`, `ai_insights`, `risk_flags`, `pre_session_digests` so demo rows are taggable and removable in one shot.
+- New table `demo_client_seeds` (template definitions for Sarah/James/Emma: name, age, cadence, 30 days of check-ins, journals, AI insights, risk flags, digest text).
+- New RPC `seed_demo_clients_for_therapist(therapist_id uuid)`:
+  1. Creates 3 synthetic `profiles` rows (`is_demo=true`, display names "Sarah M. (Demo)", "James R. (Demo)", "Emma L. (Demo)").
+  2. Inserts `therapist_clients` rows linking them.
+  3. Inserts 30 days of `check_ins`, `pattern_reflections`/journals, `ai_insights`, `risk_flags`, and one `pre_session_digests` row per client, matching each persona:
+     - **Sarah** — Anxiety & Overthinking: frequent check-ins, oscillating mood 4–7, journals on overthinking/work/relationships, AI insight: recurring anxiety pattern.
+     - **James** — Low Mood & Burnout: declining engagement gaps, mood 5→3, journals about exhaustion/withdrawal, AI insight: deterioration + burnout markers, risk flag elevated.
+     - **Emma** — Improving Progress: consistent daily check-ins, mood 4→7, journals showing growth/coping, AI insight: positive trend + effective strategies.
+- New RPC `remove_demo_clients_for_therapist(therapist_id uuid)` deleting every `is_demo=true` row linked to that therapist (cascades via FKs).
+- Trigger on `therapist_applications` set to `approved`: call `seed_demo_clients_for_therapist` if no demo rows exist yet.
+
+**Frontend:**
+- Delete `src/data/demoTherapistClient.ts`, `src/pages/TherapistDemoClient.tsx`, `src/pages/TherapistDemoClientExperience.tsx`, `src/components/therapist/demo/*` — no separate UI.
+- Demo clients now appear in the real Therapist client list; clicking them opens the real client detail page.
+- `TherapistWelcome.tsx`: change CTAs to:
+  - "See a sample client" → navigates to the real client detail route for Sarah's demo id.
+  - "View the client experience" → opens the real client dashboard in a read-only "viewing as client" preview (`?preview=demo-sarah`) using existing client pages.
+- Add a **"Demo"** badge component shown on any list/detail view when `client.is_demo === true`, plus a **"Remove demo clients"** action in Therapist Settings calling `remove_demo_clients_for_therapist`.
+- Auto-hide demo clients in the list once the therapist has ≥1 real client (toggleable in Settings).
+
+## 7. Misc cleanups noted in your message
+
+- "Show me what to do first" button now drives the unified first-journey card, not check-in only.
+- Header bell + welcome card visual conflict (image 4): welcome card no longer overlaps the bell because it's now a single card with proper top margin under the header.
 
 ## Technical details
 
-- New columns added via one `supabase--migration` call. No RLS changes needed (existing `profiles` RLS already covers `public_*` columns).
-- Step-7 validation in `TherapistIntake.tsx` keeps the same `listingValid` gating — new fields are optional so existing therapists already past step 7 aren't blocked.
-- The chat watchdog uses a `setTimeout` reset on every chunk arrival in `useSupportChat`, cleared on success/error.
-- `support-chat/index.ts` adds `AbortSignal.timeout(40_000)` on the gateway fetch; on `AbortError` it returns a plain SSE `data: {"choices":[{"delta":{"content":"Thera is taking a moment. Try again in a few seconds."}}]}\n\ndata: [DONE]\n\n` so the client closes cleanly.
-- No design-system tokens are touched; new inputs reuse existing shadcn `Input`, `Switch`, chip patterns.
+- Files edited: `src/App.tsx`, `src/pages/Dashboard.tsx`, `src/pages/TherapistIntake.tsx`, `src/pages/TherapistWelcome.tsx`, `src/components/dashboard/FirstDayChecklist*.tsx`, `src/components/therapist/TherapistEmptyState.tsx`, `src/components/therapist/TherapistSidebar.tsx`, circles page/hook.
+- Files created: `src/components/dashboard/FirstJourneyCard.tsx`, `src/components/therapist/DemoBadge.tsx`, `src/hooks/useAuthReady.ts`, `src/hooks/useTherapistOnboardingGate.ts`, `src/components/SplashScreen.tsx` (if not already present).
+- Files removed: demo client page + data + components from §6.
+- Migration: adds `is_demo` columns, `demo_client_seeds` table, two RPCs, approval trigger, GRANTs + RLS so therapists only see their own demo rows.
+- RLS for new columns: existing therapist-can-view-client policies already cover demo rows since they're linked via `therapist_clients`.
+
+## Out of scope (ask if you want these too)
+- Changing the actual visual design of client cards beyond the merged welcome card.
+- Building a Settings UI for hiding individual demo clients (only bulk remove is included).
