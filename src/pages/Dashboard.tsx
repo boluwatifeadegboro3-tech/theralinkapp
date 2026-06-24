@@ -237,3 +237,26 @@ function RightNowSection() {
   );
 }
 
+/**
+ * Top-of-dashboard onboarding stack.
+ * - Until the first journey is complete: show ONLY the unified FirstJourneyCard.
+ *   The "understand more of life" prompt and Today's Focus stay hidden so the
+ *   user sees one clear next step.
+ * - Once complete: show the life-context prompt (if eligible) + Today's Focus.
+ */
+function FirstJourneyAndPersonalize() {
+  const { completed, total, loading, dismissed } = useFirstDayChecklist();
+  const journeyActive = !loading && !dismissed && completed < total;
+
+  if (journeyActive) {
+    return <FirstJourneyCard />;
+  }
+  return (
+    <>
+      <UpdateExperiencesPrompt />
+      <DailyFocusCard />
+    </>
+  );
+}
+
+
