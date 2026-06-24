@@ -26,9 +26,9 @@ import { MomentsGrid } from '@/components/dashboard/MomentsGrid';
 import { RiskFlagWarning } from '@/components/dashboard/RiskFlagWarning';
 
 import { AppTour } from '@/components/onboarding/AppTour';
-import { JourneyPill } from '@/components/dashboard/JourneyPill';
 import { DailyFocusCard } from '@/components/dashboard/DailyFocusCard';
-import { WelcomeCard } from '@/components/dashboard/WelcomeCard';
+import { FirstJourneyCard } from '@/components/dashboard/FirstJourneyCard';
+import { useFirstDayChecklist } from '@/hooks/useFirstDayChecklist';
 // WeeklyRecapCard removed — Progress page is the single source.
 import { TherapistSuggestionCard } from '@/components/dashboard/TherapistSuggestionCard';
 import { Day14RecheckModal } from '@/components/dashboard/Day14RecheckModal';
@@ -116,7 +116,11 @@ export default function Dashboard() {
   })();
   const isTherapistRole = userRole === 'therapist' || userRole === 'admin';
 
-  if (authLoading || !profile || (therapistIntent && !isTherapistRole && !profile.onboarding_completed)) {
+  // Strict gate: never mount the client dashboard for a therapist account.
+  // Either still loading, or a therapist with incomplete onboarding → show splash.
+  const therapistLikeRole = isTherapistRole || therapistIntent;
+  const onboardingIncomplete = profile && !profile.onboarding_completed;
+  if (authLoading || !profile || (therapistLikeRole && onboardingIncomplete) || (therapistLikeRole && isTherapistRole)) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="animate-pulse text-muted-foreground">{tCommon('actions.loading')}</div>
@@ -154,13 +158,7 @@ export default function Dashboard() {
                     <TherapistConnectionBanner userId={user.id} />
                   </PageErrorBoundary>
                 )}
-                <UpdateExperiencesPrompt />
-                <WelcomeCard />
-                {(() => {
-                  const createdAt = (profile as any)?.created_at ? new Date((profile as any).created_at).getTime() : Date.now();
-                  const daysSinceSignup = (Date.now() - createdAt) / (1000 * 60 * 60 * 24);
-                  return daysSinceSignup < 1 ? <JourneyPill /> : <DailyFocusCard />;
-                })()}
+                <FirstJourneyAndPersonalize />
               </div>
 
               <SavedPathCard />
@@ -238,4 +236,27 @@ function RightNowSection() {
     </section>
   );
 }
+
+/**
+ * Top-of-dashboard onboarding stack.
+ * - Until the first journey is complete: show ONLY the unified FirstJourneyCard.
+ *   The "understand more of life" prompt and Today's Focus stay hidden so the
+ *   user sees one clear next step.
+ * - Once complete: show the life-context prompt (if eligible) + Today's Focus.
+ */
+function FirstJourneyAndPersonalize() {
+  const { completed, total, loading, dismissed } = useFirstDayChecklist();
+  const journeyActive = !loading && !dismissed && completed < total;
+
+  if (journeyActive) {
+    return <FirstJourneyCard />;
+  }
+  return (
+    <>
+      <UpdateExperiencesPrompt />
+      <DailyFocusCard />
+    </>
+  );
+}
+
 
