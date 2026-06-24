@@ -116,7 +116,11 @@ export default function Dashboard() {
   })();
   const isTherapistRole = userRole === 'therapist' || userRole === 'admin';
 
-  if (authLoading || !profile || (therapistIntent && !isTherapistRole && !profile.onboarding_completed)) {
+  // Strict gate: never mount the client dashboard for a therapist account.
+  // Either still loading, or a therapist with incomplete onboarding → show splash.
+  const therapistLikeRole = isTherapistRole || therapistIntent;
+  const onboardingIncomplete = profile && !profile.onboarding_completed;
+  if (authLoading || !profile || (therapistLikeRole && onboardingIncomplete) || (therapistLikeRole && isTherapistRole)) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="animate-pulse text-muted-foreground">{tCommon('actions.loading')}</div>
