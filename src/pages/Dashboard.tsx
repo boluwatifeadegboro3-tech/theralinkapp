@@ -158,13 +158,7 @@ export default function Dashboard() {
                     <TherapistConnectionBanner userId={user.id} />
                   </PageErrorBoundary>
                 )}
-                <UpdateExperiencesPrompt />
-                <WelcomeCard />
-                {(() => {
-                  const createdAt = (profile as any)?.created_at ? new Date((profile as any).created_at).getTime() : Date.now();
-                  const daysSinceSignup = (Date.now() - createdAt) / (1000 * 60 * 60 * 24);
-                  return daysSinceSignup < 1 ? <JourneyPill /> : <DailyFocusCard />;
-                })()}
+                <FirstJourneyAndPersonalize />
               </div>
 
               <SavedPathCard />
