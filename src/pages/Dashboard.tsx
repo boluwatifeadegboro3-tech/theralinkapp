@@ -111,16 +111,13 @@ export default function Dashboard() {
 
   // Prevent dashboard flash for therapist applicants while Auth.tsx resolves
   // their post-auth route (therapist_applications lookup is async).
-  const therapistIntent = (() => {
-    try { return localStorage.getItem('theralink_role_intent') === 'therapist'; } catch { return false; }
-  })();
-  const isTherapistRole = userRole === 'therapist' || userRole === 'admin';
-
-  // Strict gate: never mount the client dashboard for a therapist account.
-  // Either still loading, or a therapist with incomplete onboarding → show splash.
-  const therapistLikeRole = isTherapistRole || therapistIntent;
+  const isTherapistRole = userRole === 'therapist';
   const onboardingIncomplete = profile && !profile.onboarding_completed;
-  if (authLoading || !profile || (therapistLikeRole && onboardingIncomplete) || (therapistLikeRole && isTherapistRole)) {
+
+  // Therapists should never see the client dashboard — redirect handled in effect above.
+  // Only show splash while genuinely loading, or while a therapist account is being
+  // redirected away. Clients with completed onboarding fall through and render.
+  if (authLoading || !profile || isTherapistRole || onboardingIncomplete) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="animate-pulse text-muted-foreground">{tCommon('actions.loading')}</div>
