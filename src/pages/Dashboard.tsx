@@ -14,7 +14,7 @@ import { useTheraMoment } from '@/components/feedback/TheraMoment';
 import { DashboardHeader, FirstVisitWalkthrough } from '@/components/dashboard';
 import { AppScrollContainer } from '@/components/layout/AppScrollContainer';
 import { Week4ReflectionModal } from '@/components/dashboard/Week4ReflectionModal';
-import { UpdateExperiencesPrompt } from '@/components/profile/UpdateExperiencesPrompt';
+
 import { HeroGreeting } from '@/components/dashboard/HeroGreeting';
 import { MoodQuickCard } from '@/components/dashboard/MoodQuickCard';
 import { FocusAreasMiniCard } from '@/components/dashboard/FocusAreasMiniCard';
@@ -26,9 +26,7 @@ import { MomentsGrid } from '@/components/dashboard/MomentsGrid';
 import { RiskFlagWarning } from '@/components/dashboard/RiskFlagWarning';
 
 import { AppTour } from '@/components/onboarding/AppTour';
-import { DailyFocusCard } from '@/components/dashboard/DailyFocusCard';
-import { FirstJourneyCard } from '@/components/dashboard/FirstJourneyCard';
-import { useFirstDayChecklist } from '@/hooks/useFirstDayChecklist';
+import { YourPathTodayCard } from '@/components/dashboard/YourPathTodayCard';
 // WeeklyRecapCard removed — Progress page is the single source.
 import { TherapistSuggestionCard } from '@/components/dashboard/TherapistSuggestionCard';
 import { Day14RecheckModal } from '@/components/dashboard/Day14RecheckModal';
@@ -155,7 +153,7 @@ export default function Dashboard() {
                     <TherapistConnectionBanner userId={user.id} />
                   </PageErrorBoundary>
                 )}
-                <FirstJourneyAndPersonalize />
+                <YourPathTodayCard />
               </div>
 
               <SavedPathCard />
@@ -234,26 +232,5 @@ function RightNowSection() {
   );
 }
 
-/**
- * Top-of-dashboard onboarding stack.
- * - Until the first journey is complete: show ONLY the unified FirstJourneyCard.
- *   The "understand more of life" prompt and Today's Focus stay hidden so the
- *   user sees one clear next step.
- * - Once complete: show the life-context prompt (if eligible) + Today's Focus.
- */
-function FirstJourneyAndPersonalize() {
-  const { completed, total, loading, dismissed } = useFirstDayChecklist();
-  const journeyActive = !loading && !dismissed && completed < total;
-
-  if (journeyActive) {
-    return <FirstJourneyCard />;
-  }
-  return (
-    <>
-      <UpdateExperiencesPrompt />
-      <DailyFocusCard />
-    </>
-  );
-}
 
 
