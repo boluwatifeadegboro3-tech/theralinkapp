@@ -28,6 +28,7 @@ import { RiskFlagWarning } from '@/components/dashboard/RiskFlagWarning';
 import { AppTour } from '@/components/onboarding/AppTour';
 import { YourPathTodayCard } from '@/components/dashboard/YourPathTodayCard';
 import { TheralinkNoticeCard } from '@/components/dashboard/TheralinkNoticeCard';
+import { ReflectEntryCard } from '@/components/dashboard/ReflectEntryCard';
 // WeeklyRecapCard removed — Progress page is the single source.
 import { TherapistSuggestionCard } from '@/components/dashboard/TherapistSuggestionCard';
 import { Day14RecheckModal } from '@/components/dashboard/Day14RecheckModal';
@@ -165,6 +166,8 @@ export default function Dashboard() {
               <div className="grid grid-cols-1 gap-3">
                 <MoodQuickCard todayCheckedIn={todayCheckedIn} />
               </div>
+
+              <ReflectEntryCard />
 
               <div className="space-y-2">
                 <p className="eyebrow" style={{ color: '#4a7c6a' }}>If you're in crisis</p>
