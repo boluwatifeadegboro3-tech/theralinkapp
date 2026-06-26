@@ -80,10 +80,10 @@ export function MyTherapistCard() {
   const handleAccept = async () => {
     if (!therapist) return;
     setActing(true);
-    const { error } = await supabase
-      .from('therapist_clients')
-      .update({ status: 'active', connected_at: new Date().toISOString() })
-      .eq('id', therapist.connectionId);
+    const { error } = await supabase.rpc('respond_to_therapist_invite', {
+      _connection_id: therapist.connectionId,
+      _accept: true,
+    });
 
     if (error) {
       toast({ title: t('errors.generic'), description: 'Failed to accept invitation.', variant: 'destructive' });
