@@ -99,10 +99,14 @@ Deno.serve(async (req) => {
         if (heavier && (cProf as any)?.nickname) heavierNicknames.push((cProf as any).nickname);
       }
 
-      const tName = (tProfile as any)?.nickname || 'there';
+      const escapeHtml = (s: string) =>
+        s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      const tName = escapeHtml(String((tProfile as any)?.nickname || 'there').slice(0, 50));
+      const safeHeavier = heavierNicknames.slice(0, 6).map(n => escapeHtml(String(n).slice(0, 50)));
       const heavyLine = heavierNicknames.length === 0
         ? "No one's flagged as having a heavier week. That's worth a small breath of relief."
-        : `${heavierNicknames.length} client${heavierNicknames.length === 1 ? '' : 's'} ${heavierNicknames.length === 1 ? 'has' : 'have'} had a heavier-than-usual week: ${heavierNicknames.slice(0, 6).join(', ')}${heavierNicknames.length > 6 ? '…' : ''}.`;
+        : `${heavierNicknames.length} client${heavierNicknames.length === 1 ? '' : 's'} ${heavierNicknames.length === 1 ? 'has' : 'have'} had a heavier-than-usual week: ${safeHeavier.join(', ')}${heavierNicknames.length > 6 ? '…' : ''}.`;
 
       const html = `
         <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;max-width:560px;margin:0 auto;padding:32px 24px;color:#1a1a1a;line-height:1.55;">

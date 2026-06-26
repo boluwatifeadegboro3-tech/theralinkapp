@@ -76,7 +76,7 @@ serve(async (req) => {
                 from: "Theralink <info@theralinkapp.me>",
                 to: [p.email],
                 subject: "Your Theralink account will be deleted in 30 days",
-                html: `<p>Hi${p.nickname ? " " + p.nickname : ""},</p>
+                html: `<p>Hi${p.nickname ? " " + String(p.nickname).slice(0, 50).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;') : ""},</p>
                 <p>Your Theralink account has been inactive for over ${INACTIVITY_MONTHS} months. To protect your privacy, we will permanently delete it in 30 days.</p>
                 <p>If you'd like to keep it, simply sign in at <a href="https://theralinkapp.me">theralinkapp.me</a> within the next 30 days.</p>
                 <p style="color:#888;font-size:13px;">Questions: info@theralinkapp.me</p>`,
