@@ -4,9 +4,9 @@
  *
  * Designed to feel like a therapist's gentle daily nudge:
  *  - Human, second-person themes (no abstract programme names).
- *  - A "why" line that names what the user actually told the app.
- *  - Three steps with **different kinds** of action per day, varied per
- *    life-context (burnout ≠ breakup ≠ grief).
+ *  - A grammatically clean "why" line that names what the user told the app.
+ *  - Three concrete, verb-led steps with **different kinds** per day, varied
+ *    per life-context (burnout ≠ breakup ≠ grief).
  *  - Time-of-day labels switch to "Right now / Later today / Tonight"
  *    based on the device clock.
  */
@@ -59,7 +59,8 @@ interface BuildArgs {
   mood?: number | null;
   stress?: number | null;
   tags?: string[];
-  /** Optional recent notes the system has remembered. */
+  /** Optional recent notes the system has remembered. Caller must already
+   *  have extracted the user's actual answer text (not prompt questions). */
   memorySnippets?: string[];
   /** Override "now" for tests. */
   now?: Date;
@@ -141,177 +142,199 @@ function whenFromHour(hour: number): PathStep['when'] {
 type StepTemplate = Omit<PathStep, 'when'>;
 
 /**
- * Each life-context has a pool of 4–6 genuinely different step templates.
- * The builder picks 3 with distinct `kind` values, so users don't get the
- * same shape of day twice (e.g. check in → journal → wind-down).
+ * Every step is verb-led and concrete: the title tells the user exactly
+ * what they'll do, the sub explains the why in one line.
  */
 const STEP_POOL: Record<LifeContextKey, StepTemplate[]> = {
   burnout: [
-    { kind: 'micro', title: 'Skip the pressure today', sub: 'Choose one thing that actually matters.', to: '/journal/new?prompt=one-priority' },
-    { kind: 'journal', title: "What's draining your energy most?", sub: 'Name it. Don\'t fix it yet.', to: '/journal/new?prompt=energy-audit' },
-    { kind: 'rest', title: 'What can wait until tomorrow?', sub: 'Permission to switch off.', to: '/ritual/evening' },
-    { kind: 'skill', title: 'A two-minute body reset', sub: 'Before the next thing on the list.', to: '/skills' },
-    { kind: 'companion', title: 'Tell Thera what you\'re behind on', sub: 'Just say it out loud.', to: '/support-chat' },
+    { kind: 'micro', title: 'Choose one thing that actually matters today', sub: 'Everything else is optional.', to: '/journal/new?prompt=one-priority' },
+    { kind: 'journal', title: 'Name what is draining you most', sub: 'Don\'t fix it yet — just put words on it.', to: '/journal/new?prompt=energy-audit' },
+    { kind: 'rest', title: 'Cancel one non-essential thing tonight', sub: 'Permission to switch off.', to: '/ritual/evening' },
+    { kind: 'skill', title: 'Take a 10-minute walk away from screens', sub: 'Your nervous system needs the gap.', to: '/skills' },
+    { kind: 'companion', title: 'Tell Thera what you are behind on', sub: 'Just saying it out loud lifts some weight.', to: '/support-chat' },
   ],
   breakup: [
-    { kind: 'micro', title: 'Don\'t check their profile for the next hour', sub: 'A small win for you.', to: '/skills' },
-    { kind: 'journal', title: "What's the hardest feeling right now?", sub: 'Put words on it.', to: '/journal/new?prompt=hardest-feeling' },
-    { kind: 'journal', title: 'One thing you\'re grateful you still have', sub: 'It doesn\'t have to be big.', to: '/journal/new?prompt=still-have' },
-    { kind: 'skill', title: 'Ground your body for two minutes', sub: 'When the urge to reach out hits.', to: '/skills' },
-    { kind: 'companion', title: 'Talk it through with Thera', sub: 'No judgment, no advice unless you ask.', to: '/support-chat' },
+    { kind: 'micro', title: 'Don\'t open their profile for the next hour', sub: 'A small win for you, not for them.', to: '/skills' },
+    { kind: 'journal', title: 'Write one line about the hardest feeling right now', sub: 'Naming it loosens its grip.', to: '/journal/new?prompt=hardest-feeling' },
+    { kind: 'journal', title: 'List three things you still have that matter', sub: 'They don\'t have to be big.', to: '/journal/new?prompt=still-have' },
+    { kind: 'skill', title: 'Two minutes of slow breathing when the urge to text hits', sub: 'Give the wave time to pass.', to: '/skills' },
+    { kind: 'companion', title: 'Talk it through with Thera for five minutes', sub: 'No judgment, no advice unless you ask.', to: '/support-chat' },
   ],
   grief: [
-    { kind: 'check-in', title: 'Name one emotion without judging it', sub: 'Even unnamed, it counts.', to: '/check-in' },
-    { kind: 'journal', title: 'One memory that makes you smile', sub: 'Write it down before it fades.', to: '/journal/new?prompt=memory' },
-    { kind: 'rest', title: 'Rest is enough today', sub: 'You don\'t have to do anything more.', to: '/ritual/evening' },
-    { kind: 'journal', title: 'A line for them', sub: 'One sentence is enough.', to: '/journal/new?prompt=letter' },
-    { kind: 'companion', title: 'Sit with Thera for a few minutes', sub: 'Sometimes just being heard helps.', to: '/support-chat' },
+    { kind: 'check-in', title: 'Name one emotion without trying to fix it', sub: 'Even an unnamed feeling still counts.', to: '/check-in' },
+    { kind: 'journal', title: 'Write down one memory that still makes you smile', sub: 'Catch it before it fades.', to: '/journal/new?prompt=memory' },
+    { kind: 'rest', title: 'Let rest be the whole plan tonight', sub: 'You don\'t have to do anything more.', to: '/ritual/evening' },
+    { kind: 'journal', title: 'Write one sentence to them', sub: 'Just one line is enough.', to: '/journal/new?prompt=letter' },
+    { kind: 'companion', title: 'Sit with Thera for a few minutes', sub: 'Being heard is sometimes the whole thing.', to: '/support-chat' },
   ],
   anxiety: [
-    { kind: 'skill', title: 'Try 5-4-3-2-1 grounding', sub: 'Senses before thoughts.', to: '/skills' },
-    { kind: 'journal', title: 'Name the worry on paper', sub: 'Putting it down shrinks it.', to: '/journal/new?prompt=worry' },
-    { kind: 'tool', title: 'A two-minute reset', sub: 'For when your chest tightens.', to: '/emergency-calm' },
-    { kind: 'rest', title: 'A slower wind-down', sub: 'A calmer body teaches a calmer mind.', to: '/ritual/evening' },
-    { kind: 'check-in', title: 'Notice what changed today', sub: 'Even small shifts count.', to: '/check-in' },
+    { kind: 'skill', title: '5-4-3-2-1 grounding', sub: 'Senses pull you out of the spiral.', to: '/skills' },
+    { kind: 'journal', title: 'Write the worry on one line', sub: 'Putting it down shrinks it.', to: '/journal/new?prompt=worry' },
+    { kind: 'tool', title: 'Two minutes of slow breathing', sub: 'Breathing is the fastest way to tell your body it is safe.', to: '/emergency-calm' },
+    { kind: 'micro', title: 'Cold water on your wrists', sub: 'A quick body reset when things feel tight.', to: '/skills' },
+    { kind: 'rest', title: 'A 10-minute screens-off wind down', sub: 'A calmer body teaches a calmer mind.', to: '/ritual/evening' },
+    { kind: 'check-in', title: 'Notice one thing that shifted today', sub: 'Even small shifts count.', to: '/check-in' },
   ],
   stress: [
-    { kind: 'micro', title: 'Two-minute reset', sub: 'Body first, plan after.', to: '/skills' },
-    { kind: 'journal', title: 'Brain dump — everything in your head, on the page', sub: 'No filter.', to: '/journal/new?prompt=brain-dump' },
-    { kind: 'rest', title: 'Set the day down', sub: 'A short ritual to close it.', to: '/ritual/evening' },
-    { kind: 'micro', title: 'Pick one priority', sub: 'Just one — the rest can wait.', to: '/journal/new?prompt=one-priority' },
-    { kind: 'companion', title: 'Tell Thera what\'s loudest right now', sub: 'A few sentences is plenty.', to: '/support-chat' },
+    { kind: 'micro', title: 'Two minutes of box breathing', sub: 'Body first, plan after.', to: '/skills' },
+    { kind: 'journal', title: 'Brain-dump everything in your head onto the page', sub: 'No filter, no order.', to: '/journal/new?prompt=brain-dump' },
+    { kind: 'rest', title: 'Close the day with a three-line wrap up', sub: 'Mark the end on purpose.', to: '/ritual/evening' },
+    { kind: 'micro', title: 'Pick one priority for the day', sub: 'Just one — the rest can wait.', to: '/journal/new?prompt=one-priority' },
+    { kind: 'companion', title: 'Tell Thera what is loudest right now', sub: 'A few sentences is plenty.', to: '/support-chat' },
   ],
   relationship: [
-    { kind: 'micro', title: 'Pause before texting', sub: 'A breath, then maybe a message.', to: '/skills' },
-    { kind: 'journal', title: 'What do you actually need from them?', sub: 'Underneath the frustration is a need.', to: '/journal/new?prompt=needs' },
-    { kind: 'journal', title: 'Let the day land on paper, not on them', sub: 'A short journal before bed.', to: '/journal/new' },
-    { kind: 'skill', title: 'Ground your body first', sub: 'Before the conversation.', to: '/skills' },
-    { kind: 'companion', title: 'Rehearse it out loud with Thera', sub: 'Try the words before you say them.', to: '/support-chat' },
+    { kind: 'micro', title: 'Take three slow breaths before you reply', sub: 'A pause, then maybe a message.', to: '/skills' },
+    { kind: 'journal', title: 'Write what you actually need from them in one line', sub: 'Underneath the frustration is a need.', to: '/journal/new?prompt=needs' },
+    { kind: 'journal', title: 'Let the day land on the page, not on them', sub: 'A short journal before bed.', to: '/journal/new' },
+    { kind: 'skill', title: 'Ground your body for two minutes first', sub: 'A calm body has the conversation better.', to: '/skills' },
+    { kind: 'companion', title: 'Rehearse the words out loud with Thera', sub: 'Try them here before you say them.', to: '/support-chat' },
   ],
   family: [
-    { kind: 'micro', title: 'One small boundary today', sub: 'Even a sentence in your head counts.', to: '/journal/new?prompt=boundary' },
-    { kind: 'journal', title: 'What role do you keep getting pulled into?', sub: 'Notice the pattern.', to: '/journal/new?prompt=family-role' },
-    { kind: 'rest', title: 'Protect a small piece of the evening', sub: 'It\'s yours.', to: '/ritual/evening' },
-    { kind: 'companion', title: 'Talk through the dynamic with Thera', sub: 'Sometimes naming it is enough.', to: '/support-chat' },
+    { kind: 'micro', title: 'Say "no" to one small ask today', sub: 'Even a sentence in your head counts.', to: '/journal/new?prompt=boundary' },
+    { kind: 'journal', title: 'Write the role you keep getting pulled into', sub: 'Naming the pattern loosens it.', to: '/journal/new?prompt=family-role' },
+    { kind: 'rest', title: 'Block out one quiet hour tonight', sub: 'That hour belongs to you.', to: '/ritual/evening' },
+    { kind: 'companion', title: 'Talk the dynamic through with Thera', sub: 'Sometimes naming it is enough.', to: '/support-chat' },
   ],
   work: [
     { kind: 'micro', title: 'Cap the day at one big thing', sub: 'You\'ll still have done enough.', to: '/journal/new?prompt=one-priority' },
-    { kind: 'journal', title: 'Where is the pressure actually coming from?', sub: 'Yourself, or somewhere else?', to: '/journal/new?prompt=pressure-source' },
-    { kind: 'rest', title: 'Close the laptop on purpose', sub: 'Mark the end of the workday.', to: '/ritual/evening' },
-    { kind: 'skill', title: 'Two minutes between tasks', sub: 'Reset before the next thing.', to: '/skills' },
+    { kind: 'journal', title: 'Write where the pressure is actually coming from', sub: 'Yourself, or somewhere else?', to: '/journal/new?prompt=pressure-source' },
+    { kind: 'rest', title: 'Close the laptop on purpose tonight', sub: 'Mark the end of the workday.', to: '/ritual/evening' },
+    { kind: 'skill', title: 'Two minutes of breathing between tasks', sub: 'Reset before the next thing lands.', to: '/skills' },
   ],
   loneliness: [
-    { kind: 'check-in', title: 'Check in with yourself first', sub: 'Before reaching out.', to: '/check-in' },
-    { kind: 'micro', title: 'One small reach', sub: 'A message, a wave, a call.', to: '/journal/new?prompt=connection' },
-    { kind: 'companion', title: 'A few minutes with Thera', sub: 'Kindness towards yourself counts as company.', to: '/support-chat' },
-    { kind: 'rest', title: 'Make the evening feel held', sub: 'Warmth, light, slowness.', to: '/ritual/evening' },
+    { kind: 'check-in', title: 'Check in with yourself first', sub: 'Before reaching out to anyone else.', to: '/check-in' },
+    { kind: 'micro', title: 'Send one short message to someone you trust', sub: 'A line is enough.', to: '/journal/new?prompt=connection' },
+    { kind: 'companion', title: 'Sit with Thera for five minutes', sub: 'Kindness towards yourself counts as company.', to: '/support-chat' },
+    { kind: 'rest', title: 'Make the evening feel held — warm light, slow pace', sub: 'Small softness, on purpose.', to: '/ritual/evening' },
   ],
   sleep: [
-    { kind: 'skill', title: 'A slower morning, on purpose', sub: 'Light, water, no screens for ten.', to: '/skills' },
-    { kind: 'journal', title: 'What was running through your head last night?', sub: 'Put it down so it doesn\'t come back tonight.', to: '/journal/new?prompt=sleep-thoughts' },
-    { kind: 'rest', title: 'A wind-down with no input', sub: 'Screens off, dim the lights.', to: '/ritual/evening' },
+    { kind: 'skill', title: 'Ten minutes of daylight on your face this morning', sub: 'Light is the strongest sleep cue you have.', to: '/skills' },
+    { kind: 'journal', title: 'Write down what was running through your head last night', sub: 'Put it on the page so it doesn\'t come back tonight.', to: '/journal/new?prompt=sleep-thoughts' },
+    { kind: 'rest', title: 'Phone out of the bedroom an hour before sleep', sub: 'Screens off, lights dim.', to: '/ritual/evening' },
   ],
   parenting: [
-    { kind: 'check-in', title: 'Notice your own state first', sub: 'Before you respond to anyone else.', to: '/check-in' },
-    { kind: 'micro', title: 'One thing only for you today', sub: 'Tiny counts.', to: '/journal/new?prompt=for-me' },
-    { kind: 'rest', title: 'Rest when you can, not when it\'s "deserved"', sub: 'Both can be true.', to: '/ritual/evening' },
+    { kind: 'check-in', title: 'Check your own state first', sub: 'Before you respond to anyone else.', to: '/check-in' },
+    { kind: 'micro', title: 'Take one ten-minute pocket of time for yourself', sub: 'Tiny counts.', to: '/journal/new?prompt=for-me' },
+    { kind: 'rest', title: 'Rest when you can, not when you feel you\'ve earned it', sub: 'Both can be true.', to: '/ritual/evening' },
   ],
   change: [
-    { kind: 'journal', title: 'What\'s actually new — and what isn\'t?', sub: 'Sorting helps.', to: '/journal/new?prompt=whats-new' },
-    { kind: 'micro', title: 'One anchor in the day', sub: 'Same time, same small thing.', to: '/check-in' },
-    { kind: 'rest', title: 'Close the day softly', sub: 'Change is tiring even when it\'s good.', to: '/ritual/evening' },
+    { kind: 'journal', title: 'Write what is actually new — and what hasn\'t changed', sub: 'Sorting the two helps.', to: '/journal/new?prompt=whats-new' },
+    { kind: 'micro', title: 'Anchor the day with one repeated thing', sub: 'Same time, same small ritual.', to: '/check-in' },
+    { kind: 'rest', title: 'Close the day softly', sub: 'Change is tiring even when it is good.', to: '/ritual/evening' },
   ],
   self_worth: [
-    { kind: 'micro', title: 'One kind sentence to yourself', sub: 'Out loud, if you can.', to: '/check-in' },
-    { kind: 'journal', title: 'Where did "not enough" first come from?', sub: 'Curiosity, not judgment.', to: '/journal/new?prompt=self-worth' },
-    { kind: 'rest', title: 'You don\'t have to earn rest', sub: 'A quiet evening, no conditions.', to: '/ritual/evening' },
+    { kind: 'micro', title: 'Say one kind sentence to yourself out loud', sub: 'Even if it feels awkward.', to: '/check-in' },
+    { kind: 'journal', title: 'Write where "not enough" first came from', sub: 'Curiosity, not judgment.', to: '/journal/new?prompt=self-worth' },
+    { kind: 'rest', title: 'A quiet evening with no conditions on it', sub: 'You don\'t have to earn rest.', to: '/ritual/evening' },
   ],
 };
 
 const GENERIC_POOL: StepTemplate[] = [
-  { kind: 'check-in', title: 'A two-minute check in', sub: 'A small way back to you.', to: '/check-in' },
-  { kind: 'journal', title: 'One line about today', sub: 'Whatever\'s honest.', to: '/journal/new' },
-  { kind: 'skill', title: 'A grounding minute', sub: 'Senses before thoughts.', to: '/skills' },
-  { kind: 'rest', title: 'Close the day gently', sub: 'A short ritual.', to: '/ritual/evening' },
+  { kind: 'check-in', title: 'A two-minute check in with yourself', sub: 'A small way back to you.', to: '/check-in' },
+  { kind: 'journal', title: 'Write one honest line about today', sub: 'Whatever\'s true.', to: '/journal/new' },
+  { kind: 'skill', title: 'One minute of grounding', sub: 'Senses before thoughts.', to: '/skills' },
+  { kind: 'rest', title: 'Close the day with a short ritual', sub: 'Mark the end on purpose.', to: '/ritual/evening' },
 ];
 
 /* -------------------------- Themes & "why" -------------------------- */
 
-const THEMES_BY_BUCKET: Record<MoodBucket, string[]> = {
-  overwhelmed: [
-    'Let\'s take today one step at a time.',
-    'Today isn\'t about pushing harder.',
-    'Lower the volume on today.',
-  ],
-  low: [
-    'Today, be gentle with yourself.',
-    'You\'re allowed to do less today.',
-    'A soft day counts.',
-  ],
-  angry: [
-    'Today, give the feeling room before the reply.',
-    'Slow down before you respond.',
-  ],
-  flat: [
-    'A small, steady day.',
-    'Nothing to prove today.',
-  ],
-  steady: [
-    'A small investment in yourself today.',
-    'Keep the rhythm going.',
-  ],
+const THEMES_BY_BUCKET: Record<MoodBucket, string> = {
+  overwhelmed: 'Today, one thing at a time.',
+  low: 'Today, be gentle with yourself.',
+  angry: 'Today, give the feeling room before the reply.',
+  flat: 'Today, a small steady day.',
+  steady: 'Today, one small thing.',
+};
+
+const THEMES_BY_CONTEXT: Partial<Record<LifeContextKey, string>> = {
+  burnout: 'Today, less is enough.',
+  grief: 'Today, gentle is enough.',
+  anxiety: 'Today, one thing at a time.',
+  stress: 'Today, steady is the goal.',
+  breakup: 'Today, be gentle with yourself.',
+  loneliness: 'Today, a little warmth counts.',
+  sleep: 'Today, lower the load.',
+  relationship: 'Today, a softer answer.',
+  family: 'Today, a quiet boundary.',
+  work: 'Today, one priority is enough.',
+  parenting: 'Today, you count too.',
+  change: 'Today, one anchor at a time.',
+  self_worth: 'Today, a kinder voice.',
 };
 
 function pickThemeFor(bucket: MoodBucket, lc?: LifeContextKey): string {
-  // Light contextual overrides
-  if (lc === 'burnout' && (bucket === 'low' || bucket === 'flat' || bucket === 'overwhelmed')) {
-    return 'Today, be gentle with yourself.';
-  }
-  if (lc === 'breakup') return 'Today, one feeling at a time.';
-  if (lc === 'grief') return 'Today, gentle is enough.';
-  if (lc === 'relationship' && bucket === 'angry') return 'Slow down before you respond.';
-  const pool = THEMES_BY_BUCKET[bucket];
-  return pool[0];
+  if (lc && THEMES_BY_CONTEXT[lc]) return THEMES_BY_CONTEXT[lc]!;
+  return THEMES_BY_BUCKET[bucket];
 }
+
+/** Subject clause for the why line — never combines a noun with an adjective. */
+const WHY_SUBJECT_BY_CONTEXT: Record<LifeContextKey, string> = {
+  stress: 'stress has been part of your week',
+  burnout: 'you\'ve been running on empty',
+  anxiety: 'anxiety has been loud this week',
+  grief: 'grief doesn\'t follow a schedule',
+  breakup: 'a breakup is still close',
+  relationship: 'a heavy relationship has been on your mind',
+  work: 'work has been pressing',
+  loneliness: 'loneliness has been close this week',
+  sleep: 'sleep has been broken',
+  family: 'family strain has been with you',
+  parenting: 'you\'ve been holding a lot as a parent',
+  change: 'you\'re in a season of change',
+  self_worth: 'you\'ve been hard on yourself',
+};
+
+const WHY_TAIL_BY_BUCKET: Record<MoodBucket, string> = {
+  overwhelmed: 'today\'s plan focuses on lowering the load',
+  low: 'today\'s plan keeps things small',
+  angry: 'today\'s plan makes space before you react',
+  flat: 'today\'s plan stays gentle',
+  steady: 'today\'s plan keeps your rhythm steady',
+};
 
 function buildWhy(args: {
-  lcLabel: string;
+  primary?: LifeContextKey;
+  customLabel?: string;
   bucket: MoodBucket;
-  recentTagSummary?: string;
+  tags: string[];
 }): string {
-  const tail =
-    args.bucket === 'overwhelmed' ? 'today\'s plan focuses on lowering the load.'
-    : args.bucket === 'low' ? 'today\'s plan keeps things small.'
-    : args.bucket === 'angry' ? 'today\'s plan makes space before you react.'
-    : args.bucket === 'flat' ? 'today\'s plan stays gentle.'
-    : 'today\'s plan keeps your rhythm steady.';
-  const recent = args.recentTagSummary ? ` and ${args.recentTagSummary}` : '';
-  return `Because you\'ve been carrying ${args.lcLabel}${recent}, ${tail}`;
+  let subject: string;
+  if (args.primary) {
+    subject = WHY_SUBJECT_BY_CONTEXT[args.primary];
+  } else if (args.customLabel) {
+    subject = `${args.customLabel} has been with you`;
+  } else {
+    const t = args.tags.map((x) => x.toLowerCase());
+    if (t.some((x) => LOW_TAGS.has(x))) subject = 'you\'ve been feeling tired lately';
+    else if (t.some((x) => OVERWHELMED_TAGS.has(x))) subject = 'this week has felt stretched';
+    else if (t.some((x) => ANGRY_TAGS.has(x))) subject = 'things have felt on edge';
+    else subject = 'today has its own weight';
+  }
+  return `Because ${subject}, ${WHY_TAIL_BY_BUCKET[args.bucket]}.`;
 }
 
-function summariseTags(tags: string[]): string | undefined {
-  if (!tags || tags.length === 0) return undefined;
-  const t = tags.map((x) => x.toLowerCase());
-  if (t.some((x) => LOW_TAGS.has(x))) return 'feeling tired recently';
-  if (t.some((x) => OVERWHELMED_TAGS.has(x))) return 'feeling stretched recently';
-  if (t.some((x) => ANGRY_TAGS.has(x))) return 'feeling on-edge recently';
-  return undefined;
-}
-
-function buildMemoryLine(snippets: string[] | undefined, lcLabel: string): string | undefined {
+function buildMemoryLine(snippets: string[] | undefined): string | undefined {
   if (!snippets || snippets.length === 0) return undefined;
-  const last = snippets[0].trim();
-  if (!last) return undefined;
-  // Trim to a sentence-ish length
-  const clean = last.length > 110 ? last.slice(0, 107) + '…' : last;
-  return `Last week you mentioned ${clean}. Let\'s keep today simple.`;
+  for (const raw of snippets) {
+    const s = (raw || '').trim();
+    if (!s) continue;
+    // Reject anything that still looks like a prompt question.
+    if (s.endsWith('?')) continue;
+    // Reject anything that looks like a Q — A composite.
+    if (/\?\s*[—–-]\s*/.test(s)) continue;
+    // Substantive answers only.
+    const words = s.split(/\s+/).filter(Boolean);
+    if (words.length <= 5) continue;
+    const clean = s.length > 110 ? s.slice(0, 107).trimEnd() + '…' : s;
+    return `Last week you mentioned ${clean}. Let\'s keep today simple.`;
+  }
+  return undefined;
 }
 
 /* -------------------------- Builder -------------------------- */
 
 function pickDiverseSteps(pool: StepTemplate[], seed: number): StepTemplate[] {
   if (pool.length <= 3) {
-    // Pad with generic if pool is small
     const out = [...pool];
     for (const g of GENERIC_POOL) {
       if (out.length >= 3) break;
@@ -319,7 +342,6 @@ function pickDiverseSteps(pool: StepTemplate[], seed: number): StepTemplate[] {
     }
     return out.slice(0, 3);
   }
-  // Pick 3 templates with distinct kinds, rotated daily by seed.
   const start = ((seed % pool.length) + pool.length) % pool.length;
   const ordered = [...pool.slice(start), ...pool.slice(0, start)];
   const chosen: StepTemplate[] = [];
@@ -330,7 +352,6 @@ function pickDiverseSteps(pool: StepTemplate[], seed: number): StepTemplate[] {
     usedKinds.add(s.kind);
     if (chosen.length === 3) break;
   }
-  // If we couldn't fill 3 (every kind clashed), fall back to first 3
   while (chosen.length < 3 && ordered.length > chosen.length) {
     const next = ordered[chosen.length];
     if (!chosen.includes(next)) chosen.push(next);
@@ -359,27 +380,27 @@ export function buildTodaysPath({
   const pool = primary ? STEP_POOL[primary] : GENERIC_POOL;
   const templates = pickDiverseSteps(pool, todaySeed(when));
 
-  // Assign conversational time-of-day to the three picked steps.
   const hour = when.getHours();
   const startWhen = whenFromHour(hour);
   const sequence: PathStep['when'][] =
     startWhen === 'Right now'
       ? ['Right now', 'Later today', 'Tonight']
       : startWhen === 'Later today'
-        ? ['Later today', 'Tonight', 'Right now'] // last one is "tomorrow morning" conceptually but we keep three slots
+        ? ['Later today', 'Tonight', 'Right now']
         : ['Tonight', 'Right now', 'Later today'];
 
   const steps: PathStep[] = templates.map((t, i) => ({ when: sequence[i] ?? 'Later today', ...t }));
 
-  const lcLabel = customLifeContext?.trim()
-    ? customLifeContext.trim().toLowerCase()
+  const customLabel = customLifeContext?.trim().toLowerCase();
+  const lcLabel = customLabel
+    ? customLabel
     : primary
       ? LIFE_CONTEXT_LABELS[primary]
       : 'a lot right now';
 
   const theme = pickThemeFor(bucket, primary);
-  const why = buildWhy({ lcLabel, bucket, recentTagSummary: summariseTags(tags ?? []) });
-  const memoryLine = buildMemoryLine(memorySnippets, lcLabel);
+  const why = buildWhy({ primary, customLabel, bucket, tags: tags ?? [] });
+  const memoryLine = buildMemoryLine(memorySnippets);
 
   return {
     theme,
