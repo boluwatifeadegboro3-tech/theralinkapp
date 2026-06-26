@@ -13,7 +13,7 @@ const MUTED = '#8a8a7a';
 
 export function DailyFocusCard() {
   const navigate = useNavigate();
-  const { focus, categoryLabel, loading } = useDailyFocus();
+  const { focus, loading } = useDailyFocus();
   const { ids, customEntries } = useFocusAreas();
   const [acknowledged, setAcknowledged] = useState(false);
   const noFocusAreas = ids.length === 0 && customEntries.length === 0;
@@ -37,8 +37,8 @@ export function DailyFocusCard() {
     );
   }
 
-  const isNoRoute = focus.ctaRoute === 'none';
-
+  const hasExtension = !!focus.extension?.trim();
+  const isNoRoute = !focus.ctaRoute || focus.ctaRoute === 'none' || !focus.ctaLabel;
 
   const handleOpen = () => {
     if (isNoRoute) {
@@ -48,8 +48,8 @@ export function DailyFocusCard() {
     const [path, qs] = focus.ctaRoute.split('?');
     const params = new URLSearchParams(qs ?? '');
     if (path === '/journal/new' && !params.has('prompt')) {
-      params.set('prompt', focus.prompt);
-      params.set('title', `Today's Focus: ${focus.title}`);
+      params.set('prompt', focus.extension || focus.anchor);
+      params.set('title', "Today's focus");
     }
     const query = params.toString();
     navigate(query ? `${path}?${query}` : path);
@@ -88,73 +88,80 @@ export function DailyFocusCard() {
             fontWeight: 600,
           }}
         >
-          Today's Focus · {categoryLabel}
+          Today's focus
         </span>
       </div>
 
-      <h2
+      {/* Layer 1 — anchor (always present) */}
+      <p
         style={{
-          fontSize: 19,
+          fontSize: 17,
           fontWeight: 600,
           color: INK,
           margin: 0,
-          marginBottom: 6,
-          letterSpacing: '-0.01em',
-          lineHeight: 1.25,
+          letterSpacing: '-0.005em',
+          lineHeight: 1.35,
         }}
       >
-        {focus.title}
-      </h2>
-      <p
-        style={{
-          fontSize: 14.5,
-          color: '#4a4a40',
-          lineHeight: 1.55,
-          margin: 0,
-          marginBottom: 16,
-        }}
-      >
-        {focus.prompt}
+        {focus.anchor}
       </p>
 
-      <button
-        type="button"
-        onClick={handleOpen}
-        disabled={acknowledged}
-        style={{
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: 6,
-          background: acknowledged ? 'rgba(45,74,62,0.12)' : FOREST,
-          color: acknowledged ? FOREST : '#fff',
-          border: 'none',
-          padding: '9px 16px',
-          borderRadius: 999,
-          fontSize: 13,
-          fontWeight: 500,
-          cursor: acknowledged ? 'default' : 'pointer',
-        }}
-      >
-        {acknowledged ? (
-          <>
-            <Check className="h-3.5 w-3.5" />
-            Carrying it with you
-          </>
-        ) : (
-          <>
-            {focus.ctaLabel}
-            {!isNoRoute && <ArrowRight className="h-3.5 w-3.5" />}
-          </>
-        )}
-      </button>
+      {/* Layer 2 — adaptive extension (shown when we have signal) */}
+      {hasExtension && (
+        <p
+          style={{
+            fontSize: 14.5,
+            color: '#4a4a40',
+            lineHeight: 1.55,
+            margin: 0,
+            marginTop: 8,
+          }}
+        >
+          {focus.extension}
+        </p>
+      )}
 
-      {noFocusAreas && (
+      {(!isNoRoute || acknowledged) && (
+        <button
+          type="button"
+          onClick={handleOpen}
+          disabled={acknowledged}
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: 6,
+            marginTop: 16,
+            background: acknowledged ? 'rgba(45,74,62,0.12)' : FOREST,
+            color: acknowledged ? FOREST : '#fff',
+            border: 'none',
+            padding: '9px 16px',
+            borderRadius: 999,
+            fontSize: 13,
+            fontWeight: 500,
+            cursor: acknowledged ? 'default' : 'pointer',
+          }}
+        >
+          {acknowledged ? (
+            <>
+              <Check className="h-3.5 w-3.5" />
+              Carrying it with you
+            </>
+          ) : (
+            <>
+              {focus.ctaLabel}
+              <ArrowRight className="h-3.5 w-3.5" />
+            </>
+          )}
+        </button>
+      )}
+
+      {noFocusAreas && !hasExtension && (
         <button
           type="button"
           onClick={() => navigate('/profile/focus-areas')}
           style={{
             display: 'block',
-            marginTop: 12,
+            marginTop: 14,
             fontSize: 11.5,
             color: MUTED,
             background: 'none',
