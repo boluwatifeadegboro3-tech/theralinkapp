@@ -44,7 +44,7 @@ export function ReflectEntryCard() {
           fontStyle: 'italic',
           fontSize: 22,
           fontWeight: 500,
-          shrink: 0,
+          flexShrink: 0,
         }}
         aria-hidden="true"
       >
