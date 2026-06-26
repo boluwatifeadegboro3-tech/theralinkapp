@@ -255,7 +255,8 @@ export function useTheralinkNotices(): {
           key,
           tone: 'supportive',
           title: "I've noticed something",
-          body: 'You seem to feel calmer after journaling. It might be worth keeping that habit.',
+          body: 'You seem to feel calmer after journaling.',
+          kind: 'positive',
         });
       }
     }
@@ -269,7 +270,8 @@ export function useTheralinkNotices(): {
           key,
           tone: 'supportive',
           title: "I've noticed something",
-          body: "You've been checking in more consistently this week. Something is working.",
+          body: "You've been checking in more consistently this week.",
+          kind: 'consistency',
         });
       }
     }
@@ -294,7 +296,8 @@ export function useTheralinkNotices(): {
           key,
           tone: 'supportive',
           title: "I've noticed something",
-          body: 'This week your check ins sound a little lighter than last week. Something may have shifted.',
+          body: 'Your check ins sound a little lighter than last week.',
+          kind: 'positive',
         });
       }
     }
@@ -313,7 +316,8 @@ export function useTheralinkNotices(): {
           key,
           tone: 'supportive',
           title: "I've noticed something",
-          body: `You've mentioned "${humanizeTag(tag)}" less this week than last. Something may have shifted.`,
+          body: `You've mentioned "${humanizeTag(tag)}" less this week than last.`,
+          kind: 'positive',
         });
       }
     }
