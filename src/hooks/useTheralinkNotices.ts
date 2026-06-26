@@ -19,11 +19,15 @@ import { useDashboardData } from '@/hooks/useDashboardData';
  * consistency uptick) alongside problem-pattern ones.
  */
 
+export type NoticeKind = 'emotional' | 'journaling' | 'moment' | 'positive' | 'consistency';
+
 export interface TheralinkNotice {
   key: string;
   tone: 'gentle' | 'supportive' | 'protective';
   title: string;
   body: string;
+  kind: NoticeKind;
+  momentId?: string;
   cta?: { label: string; to: string };
 }
 
