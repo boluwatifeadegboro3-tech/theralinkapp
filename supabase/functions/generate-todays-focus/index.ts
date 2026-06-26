@@ -20,14 +20,18 @@ const CATEGORIES = [
 
 const ALLOWED_ROUTES = [
   "/journal/new",
+  "/reflect",
   "/emergency-calm",
   "/moments/ground",
   "/moments/spiralling",
   "/moments/overwhelmed",
+  "/moments/grief",
+  "/moments/anger",
+  "/moments/faraway",
   "/ritual/evening",
   "/companions",
   "/check-in",
-  "/skills",
+  "/skill-library",
   "none",
 ];
 
