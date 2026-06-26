@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, Check, Heart, Loader2, Sunrise, Sun, Moon, Pencil } from 'lucide-react';
+import { ArrowRight, Check, Loader2, Sunrise, Sun, Moon, Pencil } from 'lucide-react';
+import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useFocusAreas } from '@/hooks/useFocusAreas';
