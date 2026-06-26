@@ -100,7 +100,13 @@ const queryClient = new QueryClient({
   },
 });
 
-const PageLoader = () => <SplashScreen />;
+// Neutral cream surface for in-app route transitions — prevents the
+// full Theralink splash from flashing on every lazy navigation. The
+// initial-load splash (inline HTML in index.html) is the only branded loader.
+const PageLoader = () => (
+  <div className="min-h-screen" style={{ backgroundColor: "#f7f4ef" }} aria-hidden="true" />
+);
+const InitialLoader = () => <SplashScreen />;
 
 // Warm up the most likely next routes during browser idle time.
 const useIdlePrefetch = () => {
@@ -134,7 +140,7 @@ const RouteFade = () => (
 const RootLayout = () => {
   useIdlePrefetch();
   return (
-    <Suspense fallback={<PageLoader />}>
+    <Suspense fallback={<InitialLoader />}>
       <AppShell>
         <SkipLink />
         <RouteFade />

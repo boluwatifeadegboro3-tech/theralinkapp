@@ -37,6 +37,19 @@ function hoursAgo(iso: string): number {
   return Math.floor((Date.now() - new Date(iso).getTime()) / HOUR);
 }
 
+/** Turn a raw tag key like "be_heard" into a readable phrase like "being heard". */
+function humanizeTag(tag: string): string {
+  const cleaned = tag.replace(/[_-]+/g, ' ').toLowerCase().trim();
+  const map: Record<string, string> = {
+    'be heard': 'being heard',
+    'be seen': 'being seen',
+    'let go': 'letting go',
+    'slow down': 'slowing down',
+    'reach out': 'reaching out',
+  };
+  return map[cleaned] ?? cleaned;
+}
+
 interface SurfacedRow { notice_key: string; surfaced_at: string; }
 interface DismissedRow { notice_key: string; dismissed_at: string; }
 
@@ -172,7 +185,7 @@ export function useTheralinkNotices(): {
         key,
         tone: 'gentle',
         title: "I've noticed something",
-        body: `"${tag}" has come up in several of your entries lately. Is that still weighing on you?`,
+        body: `"${humanizeTag(tag)}" has come up in several of your entries lately. Is that still weighing on you?`,
         cta: { label: 'Open a journal', to: `/journal/new?prompt=${encodeURIComponent(tag)}` },
       });
     }
@@ -286,7 +299,7 @@ export function useTheralinkNotices(): {
           key,
           tone: 'supportive',
           title: "I've noticed something",
-          body: `You've mentioned "${tag}" less this week than last. Something may have shifted.`,
+          body: `You've mentioned "${humanizeTag(tag)}" less this week than last. Something may have shifted.`,
         });
       }
     }
