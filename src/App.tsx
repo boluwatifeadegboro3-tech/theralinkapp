@@ -1,11 +1,13 @@
 import { lazy, Suspense, useEffect } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { createBrowserRouter, RouterProvider, Outlet, Navigate } from "react-router-dom";
+import { createBrowserRouter, RouterProvider, Outlet, Navigate, useLocation } from "react-router-dom";
 import { ThemeProvider } from "next-themes";
+import { AnimatePresence, motion, useReducedMotion, type Transition } from "framer-motion";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { SkipLink } from "@/components/SkipLink";
 import { SplashScreen } from "@/components/SplashScreen";
 import { NavigationTracker } from "@/components/navigation/NavigationTracker";
+
 
 // Eagerly load only the landing page — everything else is route-split
 const Landing = lazy(() => import("./pages/Landing"));
@@ -104,7 +106,11 @@ const queryClient = new QueryClient({
 // full Theralink splash from flashing on every lazy navigation. The
 // initial-load splash (inline HTML in index.html) is the only branded loader.
 const PageLoader = () => (
-  <div className="min-h-screen" style={{ backgroundColor: "#f7f4ef" }} aria-hidden="true" />
+  <div
+    className="route-frame"
+    style={{ backgroundColor: "#f7f4ef", overflow: "hidden" }}
+    aria-hidden="true"
+  />
 );
 const InitialLoader = () => <SplashScreen />;
 
@@ -127,15 +133,45 @@ const useIdlePrefetch = () => {
   }, []);
 };
 
-// Root layout: AppShell is always mounted so Auth/Subscription/Tooltip
-// providers are available on every route. Heavy adornments inside AppShell
-// (toasters, offline indicator, TheraMoment) are lazy + idle-mounted.
-const RouteFade = () => (
-  <Suspense fallback={<PageLoader />}>
-    <NavigationTracker />
-    <Outlet />
-  </Suspense>
-);
+// Single-screen transition pattern: AnimatePresence with mode="wait" ensures
+// the outgoing route fully exits and unmounts before the incoming route
+// mounts. This prevents two pages from ever rendering simultaneously, which
+// was the root cause of "feature flashes" during navigation.
+const EASE: Transition["ease"] = [0.25, 0.1, 0.25, 1];
+
+const RouteTransition = () => {
+  const location = useLocation();
+  const reduce = useReducedMotion();
+  return (
+    <AnimatePresence mode="wait" initial={false}>
+      <motion.div
+        key={location.pathname}
+        className="route-frame"
+        initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.98, y: 8 }}
+        animate={reduce ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }}
+        exit={{ opacity: 0 }}
+        transition={
+          {
+            duration: reduce ? 0.15 : 0.4,
+            ease: EASE,
+            exit: { duration: 0.2, ease: "easeOut" },
+          } as Transition
+        }
+        style={{
+          position: "relative",
+          zIndex: 10,
+          willChange: "opacity, transform",
+        }}
+      >
+        <Suspense fallback={<PageLoader />}>
+          <NavigationTracker />
+          <Outlet />
+        </Suspense>
+      </motion.div>
+    </AnimatePresence>
+  );
+};
+
 
 const RootLayout = () => {
   useIdlePrefetch();
@@ -143,7 +179,7 @@ const RootLayout = () => {
     <Suspense fallback={<InitialLoader />}>
       <AppShell>
         <SkipLink />
-        <RouteFade />
+        <RouteTransition />
       </AppShell>
     </Suspense>
   );
