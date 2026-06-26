@@ -5520,6 +5520,10 @@ export type Database = {
         }
         Returns: undefined
       }
+      respond_to_therapist_invite: {
+        Args: { _accept: boolean; _connection_id: string }
+        Returns: undefined
+      }
       seed_demo_client: { Args: { p_therapist_id: string }; Returns: string }
       therapist_can_view_client: {
         Args: { client_uuid: string; therapist_uuid: string }
