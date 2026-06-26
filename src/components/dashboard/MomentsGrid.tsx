@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { Wind, Anchor, Cloud, Flame, HeartCrack, Waves } from 'lucide-react';
 import { useFocusAreas } from '@/hooks/useFocusAreas';
+import { fireMilestone } from '@/lib/milestones';
 
 /**
  * MomentsGrid — the new spine of the between sessions experience.
@@ -67,7 +68,10 @@ export function MomentsGrid({ limit, hideHeader = false }: MomentsGridProps = {}
             <button
               key={m.id}
               type="button"
-              onClick={() => navigate(`${m.to}${m.to.includes('?') ? '&' : '?'}from=moment_${m.id}`)}
+              onClick={() => {
+                void fireMilestone('first_moment');
+                navigate(`${m.to}${m.to.includes('?') ? '&' : '?'}from=moment_${m.id}`);
+              }}
               className="group relative rounded-[18px] bg-card border-[1.5px] border-card-border p-4 text-left transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md overflow-hidden"
             >
               <span className="absolute inset-x-0 top-0 h-px bg-primary opacity-0 group-hover:opacity-100 transition-opacity" />

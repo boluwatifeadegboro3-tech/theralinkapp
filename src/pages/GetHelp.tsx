@@ -11,6 +11,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
+import { fireMilestone } from '@/lib/milestones';
 
 interface Resource {
   id: string;
@@ -48,6 +49,7 @@ export default function GetHelp() {
     if (profile?.country) {
       setUserCountry(profile.country);
     }
+    void fireMilestone('crisis_access');
   }, [profile]);
 
   const fetchResources = async () => {

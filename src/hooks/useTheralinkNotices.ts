@@ -19,11 +19,15 @@ import { useDashboardData } from '@/hooks/useDashboardData';
  * consistency uptick) alongside problem-pattern ones.
  */
 
+export type NoticeKind = 'emotional' | 'journaling' | 'moment' | 'positive' | 'consistency';
+
 export interface TheralinkNotice {
   key: string;
   tone: 'gentle' | 'supportive' | 'protective';
   title: string;
   body: string;
+  kind: NoticeKind;
+  momentId?: string;
   cta?: { label: string; to: string };
 }
 
@@ -181,12 +185,22 @@ export function useTheralinkNotices(): {
 
       const key = `theme-weighing-${tag}`;
       if (!passesKeyCooldown(key)) continue;
+      const MOMENT_BY_TAG: Record<string, string> = {
+        overwhelm: 'overwhelmed', overwhelmed: 'overwhelmed',
+        anxious: 'spiralling', anxiety: 'spiralling', panic: 'spiralling',
+        ruminating: 'spiralling', rumination: 'spiralling',
+        sad: 'grief', grief: 'grief', loss: 'grief',
+        angry: 'anger', irritated: 'anger', anger: 'anger',
+        numb: 'faraway', disconnected: 'faraway',
+      };
+      const momentId = MOMENT_BY_TAG[tag];
       candidates.push({
         key,
         tone: 'gentle',
         title: "I've noticed something",
-        body: `"${humanizeTag(tag)}" has come up in several of your entries lately. Is that still weighing on you?`,
-        cta: { label: 'Open a journal', to: `/journal/new?prompt=${encodeURIComponent(tag)}` },
+        body: `You've mentioned "${humanizeTag(tag)}" in several entries lately.`,
+        kind: momentId ? 'moment' : 'emotional',
+        momentId,
       });
     }
 
@@ -200,8 +214,8 @@ export function useTheralinkNotices(): {
           key,
           tone: 'protective',
           title: "I've noticed something",
-          body: "Something seems to have shifted this week — your check ins feel heavier. What's been happening?",
-          cta: { label: 'Open a journal', to: '/journal/new' },
+          body: "Your check ins have felt heavier this week than last.",
+          kind: 'emotional',
         });
       }
     }
@@ -221,8 +235,8 @@ export function useTheralinkNotices(): {
           key,
           tone: 'gentle',
           title: "I've noticed something",
-          body: "You've been checking in more at night recently. How are the evenings feeling?",
-          cta: { label: 'Try the evening ritual', to: '/ritual/evening' },
+          body: "You've been checking in more at night recently.",
+          kind: 'journaling',
         });
       }
     }
@@ -241,7 +255,8 @@ export function useTheralinkNotices(): {
           key,
           tone: 'supportive',
           title: "I've noticed something",
-          body: 'You seem to feel calmer after journaling. It might be worth keeping that habit.',
+          body: 'You seem to feel calmer after journaling.',
+          kind: 'positive',
         });
       }
     }
@@ -255,7 +270,8 @@ export function useTheralinkNotices(): {
           key,
           tone: 'supportive',
           title: "I've noticed something",
-          body: "You've been checking in more consistently this week. Something is working.",
+          body: "You've been checking in more consistently this week.",
+          kind: 'consistency',
         });
       }
     }
@@ -280,7 +296,8 @@ export function useTheralinkNotices(): {
           key,
           tone: 'supportive',
           title: "I've noticed something",
-          body: 'This week your check ins sound a little lighter than last week. Something may have shifted.',
+          body: 'Your check ins sound a little lighter than last week.',
+          kind: 'positive',
         });
       }
     }
@@ -299,7 +316,8 @@ export function useTheralinkNotices(): {
           key,
           tone: 'supportive',
           title: "I've noticed something",
-          body: `You've mentioned "${humanizeTag(tag)}" less this week than last. Something may have shifted.`,
+          body: `You've mentioned "${humanizeTag(tag)}" less this week than last.`,
+          kind: 'positive',
         });
       }
     }
