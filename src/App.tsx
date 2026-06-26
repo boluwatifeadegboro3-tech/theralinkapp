@@ -179,7 +179,7 @@ const RootLayout = () => {
     <Suspense fallback={<InitialLoader />}>
       <AppShell>
         <SkipLink />
-        <RouteFade />
+        <RouteTransition />
       </AppShell>
     </Suspense>
   );
