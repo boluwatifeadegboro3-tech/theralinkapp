@@ -182,8 +182,8 @@ function CarryingStage({
       transition={{ duration: 0.25 }}
     >
       <div className="flex items-center gap-3 mb-3">
-        <div className="w-10 h-10 rounded-xl bg-primary/15 flex items-center justify-center shrink-0">
-          <Heart className="h-5 w-5 text-primary" />
+        <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
+          <TheralinkLogo size="sm" />
         </div>
         <div className="min-w-0">
           <p className="eyebrow" style={{ color: '#4a7c6a' }}>Welcome to Theralink</p>
@@ -291,8 +291,8 @@ function CheckinStage({
     >
       <div className="flex items-start justify-between gap-3 mb-3">
         <div className="flex items-center gap-3 min-w-0">
-          <div className="w-10 h-10 rounded-xl bg-primary/15 flex items-center justify-center shrink-0">
-            <Heart className="h-5 w-5 text-primary" />
+          <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
+            <TheralinkLogo size="sm" />
           </div>
           <div className="min-w-0">
             <p className="eyebrow" style={{ color: '#4a7c6a' }}>Quick check in</p>
@@ -430,8 +430,8 @@ function PathStage({
     >
       <div className="flex items-start justify-between gap-3 mb-3">
         <div className="flex items-center gap-3 min-w-0">
-          <div className="w-10 h-10 rounded-xl bg-primary/15 flex items-center justify-center shrink-0">
-            <Heart className="h-5 w-5 text-primary" />
+          <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
+            <TheralinkLogo size="sm" />
           </div>
           <div className="min-w-0">
             <p className="eyebrow" style={{ color: '#4a7c6a' }}>Your Path Today</p>
