@@ -154,7 +154,20 @@
   html, body, #root {
     background-color: #f7f4ef;
     min-height: 100%;
+    overflow-x: hidden;
   }
+
+  #root {
+    position: relative;
+    min-height: 100dvh;
+  }
+
+  .route-frame {
+    position: relative;
+    min-height: 100dvh;
+    background-color: #f7f4ef;
+  }
+
 
   html {
     scroll-behavior: smooth;
