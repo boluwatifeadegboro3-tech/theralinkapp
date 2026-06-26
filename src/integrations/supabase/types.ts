@@ -861,6 +861,33 @@ export type Database = {
           },
         ]
       }
+      client_milestones: {
+        Row: {
+          client_id: string
+          created_at: string
+          id: string
+          kind: string
+          surfaced_in_digest_at: string | null
+          viewed_by_therapist_at: string | null
+        }
+        Insert: {
+          client_id: string
+          created_at?: string
+          id?: string
+          kind: string
+          surfaced_in_digest_at?: string | null
+          viewed_by_therapist_at?: string | null
+        }
+        Update: {
+          client_id?: string
+          created_at?: string
+          id?: string
+          kind?: string
+          surfaced_in_digest_at?: string | null
+          viewed_by_therapist_at?: string | null
+        }
+        Relationships: []
+      }
       clinical_assessments: {
         Row: {
           assessment_type: string
@@ -2700,6 +2727,42 @@ export type Database = {
           referrer_id?: string
           reward_days_granted?: number | null
           status?: string
+        }
+        Relationships: []
+      }
+      reflections: {
+        Row: {
+          a1: string
+          a2: string | null
+          created_at: string
+          id: string
+          q1: string
+          q2: string | null
+          shared_with_therapist: boolean
+          title: string
+          user_id: string
+        }
+        Insert: {
+          a1: string
+          a2?: string | null
+          created_at?: string
+          id?: string
+          q1: string
+          q2?: string | null
+          shared_with_therapist?: boolean
+          title?: string
+          user_id: string
+        }
+        Update: {
+          a1?: string
+          a2?: string | null
+          created_at?: string
+          id?: string
+          q1?: string
+          q2?: string | null
+          shared_with_therapist?: boolean
+          title?: string
+          user_id?: string
         }
         Relationships: []
       }
