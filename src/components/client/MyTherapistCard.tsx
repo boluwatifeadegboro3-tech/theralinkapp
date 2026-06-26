@@ -99,10 +99,10 @@ export function MyTherapistCard() {
   const handleDecline = async () => {
     if (!therapist) return;
     setActing(true);
-    const { error } = await supabase
-      .from('therapist_clients')
-      .update({ status: 'ended' })
-      .eq('id', therapist.connectionId);
+    const { error } = await supabase.rpc('respond_to_therapist_invite', {
+      _connection_id: therapist.connectionId,
+      _accept: false,
+    });
 
     if (error) {
       toast({ title: t('errors.generic'), description: 'Failed to decline invitation.', variant: 'destructive' });
