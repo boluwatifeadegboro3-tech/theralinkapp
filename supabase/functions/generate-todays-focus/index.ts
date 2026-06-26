@@ -219,6 +219,8 @@ Deno.serve(async (req) => {
 
     const ctx = {
       today,
+      time_band,
+      anchor,
       nickname: profile?.nickname ?? null,
       focus_areas: focusAreas,
       custom_focus_areas: customAreas,
@@ -229,38 +231,39 @@ Deno.serve(async (req) => {
       recent_focus_categories: (history.data ?? []).map((h: any) => h.category),
     };
 
+    // Fall back to anchor-only when we don't have enough signal to personalise.
+    const sparseSignal =
+      focusAreas.length === 0 && customAreas.length === 0 && ci.length < 2;
+
     let focus: any = null;
 
-    if (LOVABLE_API_KEY) {
-      const system = `You are a clinical therapist generating ONE short daily intervention for a client. The intervention must:
-- Be ~20-30 words, warm, plain English, never preachy or generic.
-- Anchor in the client's selected focus_areas (their long-term theme). If preferred_categories is non-empty, pick the category from there unless the recent signal strongly demands otherwise (e.g. risk flag, very high stress).
-- Adapt wording and ctaRoute to the most recent signal: high stress or risk → grounding/breath route; rumination tags → /moments/spiralling; low mood → self_compassion; calm week → reinforcement/gratitude/resilience.
-- Never repeat any title in recent_focus_titles. Vary category from the last 3 in recent_focus_categories when possible.
-- If preferred_routes is non-empty, prefer one of them when it fits; otherwise pick any allowed route.
+    if (LOVABLE_API_KEY && !sparseSignal) {
+      const system = `You write the ADAPTIVE LAYER of Today's Focus for a mental health app.
 
-Output STRICT JSON only, no prose, matching:
+The client already sees a fixed time-of-day anchor sentence. Your job is to write ONE short follow-on sentence (the "extension") that continues the anchor naturally based on what the client is actually carrying right now.
+
+Rules:
+- The extension must read as a natural continuation of the anchor. Do NOT repeat the anchor wording.
+- Max 25 words. Warm, plain English, second person. No clinical jargon, no preaching, no emoji.
+- Anchor in life_context (focus_areas + custom_focus_areas) first. Adapt tone to top tags and recent mood/stress.
+- If has_risk_flag or very high stress → grounding/breath suggestion, route to /emergency-calm or /moments/ground.
+- If rumination-style tags dominate → /moments/spiralling.
+- Evenings + burnout/exhaustion → /ritual/evening.
+- Mornings + grief → soft, slow-pace tone, route can be "none".
+- Late night + busy mind → permission + tiny prompt (often /journal/new or "none").
+- Avoid any title already in recent_focus_titles.
+- Vary category from the last 3 recent_focus_categories when sensible.
+- Prefer a route from preferred_routes when it fits; otherwise pick any allowed route. Use "none" when no action is right.
+
+Output STRICT JSON only:
 {
   "category": one of ${JSON.stringify(CATEGORIES)},
-  "title": "3-5 word title, Title Case",
-  "prompt": "the intervention (20-30 words, second person)",
-  "ctaLabel": "2-4 word action label",
+  "extension": "the continuation sentence (≤25 words)",
+  "ctaLabel": "2-4 word action label (or empty string if ctaRoute is 'none')",
   "ctaRoute": one of ${JSON.stringify(ALLOWED_ROUTES)}
-}
+}`;
 
-Route guidance:
-- /journal/new — reflection in writing fits
-- /emergency-calm — somatic regulation / breath / nervous-system reset
-- /moments/ground — grounding when dissociated or overwhelmed
-- /moments/spiralling — looping thoughts dominate
-- /moments/overwhelmed — capacity exceeded
-- /ritual/evening — winding down, evenings
-- /companions — guided read on a theme
-- /check-in — if no check-in today and one would help
-- /skills — practice a specific skill
-- none — mindset/reframe to carry through the day (label e.g. "Got it")`;
-
-      const userMsg = `Client context:\n${JSON.stringify(ctx, null, 2)}\n\nGenerate today's focus.`;
+      const userMsg = `Anchor (already shown to client): "${anchor}"\n\nClient context:\n${JSON.stringify(ctx, null, 2)}\n\nWrite the adaptive extension.`;
 
       const resp = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
         method: "POST",
@@ -287,8 +290,8 @@ Route guidance:
             parsed &&
             CATEGORIES.includes(parsed.category) &&
             ALLOWED_ROUTES.includes(parsed.ctaRoute) &&
-            typeof parsed.title === "string" &&
-            typeof parsed.prompt === "string"
+            typeof parsed.extension === "string" &&
+            parsed.extension.trim().length > 0
           ) {
             focus = parsed;
           }
@@ -300,26 +303,28 @@ Route guidance:
       }
     }
 
+    // Anchor-only fallback (no extension, no CTA).
     if (!focus) {
       focus = {
         category: preferredCategories[0] ?? "self_compassion",
-        title: "A Soft Start",
-        prompt:
-          "Whatever today brings, you don't have to meet it perfectly. One small kind thing toward yourself is enough.",
-        ctaLabel: "Got it",
-        ctaRoute: preferredRoutes[0] ?? "none",
+        extension: "",
+        ctaLabel: "",
+        ctaRoute: "none",
       };
     }
 
     const insert = {
       user_id: user.id,
       focus_date: today,
+      time_band,
+      anchor,
+      extension: focus.extension ?? "",
       category: focus.category,
-      title: focus.title,
-      prompt: focus.prompt,
-      cta_label: focus.ctaLabel,
-      cta_route: focus.ctaRoute,
-      source: LOVABLE_API_KEY ? "ai" : "fallback",
+      title: anchor,
+      prompt: focus.extension ?? "",
+      cta_label: focus.ctaLabel ?? "",
+      cta_route: focus.ctaRoute ?? "none",
+      source: focus.extension ? "ai" : "anchor_only",
     };
 
     const { data: saved, error: insertErr } = await admin
@@ -327,6 +332,8 @@ Route guidance:
       .insert(insert)
       .select("*")
       .single();
+
+
 
     if (insertErr) {
       const { data: again } = await admin
