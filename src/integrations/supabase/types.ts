@@ -2210,6 +2210,9 @@ export type Database = {
           last_quote_notification: string | null
           last_reengagement_email: string | null
           last_streak_reminder: string | null
+          life_context: string[]
+          life_context_custom: string | null
+          life_context_updated_at: string | null
           life_experiences: Json
           life_experiences_prompted_at: string | null
           lifecycle_email_state: Json
@@ -2304,6 +2307,9 @@ export type Database = {
           last_quote_notification?: string | null
           last_reengagement_email?: string | null
           last_streak_reminder?: string | null
+          life_context?: string[]
+          life_context_custom?: string | null
+          life_context_updated_at?: string | null
           life_experiences?: Json
           life_experiences_prompted_at?: string | null
           lifecycle_email_state?: Json
@@ -2398,6 +2404,9 @@ export type Database = {
           last_quote_notification?: string | null
           last_reengagement_email?: string | null
           last_streak_reminder?: string | null
+          life_context?: string[]
+          life_context_custom?: string | null
+          life_context_updated_at?: string | null
           life_experiences?: Json
           life_experiences_prompted_at?: string | null
           lifecycle_email_state?: Json
@@ -3340,6 +3349,27 @@ export type Database = {
           id?: string
           metadata?: Json | null
           reason?: string
+        }
+        Relationships: []
+      }
+      theralink_notices_dismissed: {
+        Row: {
+          dismissed_at: string
+          id: string
+          notice_key: string
+          user_id: string
+        }
+        Insert: {
+          dismissed_at?: string
+          id?: string
+          notice_key: string
+          user_id: string
+        }
+        Update: {
+          dismissed_at?: string
+          id?: string
+          notice_key?: string
+          user_id?: string
         }
         Relationships: []
       }
@@ -4346,6 +4376,45 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      user_memory_items: {
+        Row: {
+          content: string
+          created_at: string
+          dismissed_at: string | null
+          id: string
+          mentioned_at: string
+          remind_at: string | null
+          source: string | null
+          source_id: string | null
+          surfaced_at: string | null
+          user_id: string
+        }
+        Insert: {
+          content: string
+          created_at?: string
+          dismissed_at?: string | null
+          id?: string
+          mentioned_at?: string
+          remind_at?: string | null
+          source?: string | null
+          source_id?: string | null
+          surfaced_at?: string | null
+          user_id: string
+        }
+        Update: {
+          content?: string
+          created_at?: string
+          dismissed_at?: string | null
+          id?: string
+          mentioned_at?: string
+          remind_at?: string | null
+          source?: string | null
+          source_id?: string | null
+          surfaced_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
       }
       user_memory_narratives: {
         Row: {

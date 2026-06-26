@@ -1,67 +1,167 @@
-# Unify the dashboard's top section into one progressive support card
+# Make Today's Focus carry-driven, and add Theralink Notices
 
 ## The problem
-Right now a new user sees four cards competing for attention before they've done anything: Welcome to Theralink, Today's Focus, First Journey, and the morning greeting. Welcome and Today's Focus are really two phases of the same conversation ("tell us what you're carrying" → "here's what to do about it"), so they should be one card that evolves with the user.
+
+Right now `YourPathTodayCard` derives its theme from focus areas, with generic step copy ("2-minute grounding", "Reflection", "Wind down") that doesn't change based on what the user is actually carrying or how they feel today. The user wants:
+
+1. **Carrying** (long-term life context) to be the primary driver, focus areas the secondary layer.
+2. **Today's Focus** to combine carrying + today's mood + recent check-ins + time of day into a genuinely different plan each day.
+3. A **proactive** layer — Theralink Notices — that surfaces patterns instead of waiting for taps.
 
 ## What changes
 
-### 1. One dynamic card replacing three
-Replace `FirstJourneyCard`, `DailyFocusCard`, and `UpdateExperiencesPrompt` at the top of the dashboard with a single component — `YourPathTodayCard` — that has three sequential states. Only one card ever shows at the top.
+### 1. Rename and rewire the model
 
-**State A — "What are you carrying?" (new user, nothing logged yet)**
-- Header: "Welcome to Theralink"
-- Prompt: "Let's start with what's on your mind today."
-- A grid of selectable chips drawn from the existing Life Experience Taxonomy (anxiety, stress, burnout, relationship, grief, work, family, sleep, loneliness, something else…). Multi-select, with a free-text "Something else" input for a custom focus area.
-- Primary CTA: Continue → saves selections into the user's life-context (same store the current `UpdateExperiencesPrompt` writes to) and advances the card to State B.
+- In State A of `YourPathTodayCard`, change the header from "What's on your mind today?" to **"What are you carrying right now?"** with sub-copy: "This is the bigger context behind how you've been feeling. Update it whenever life changes — not every day."
+- Persist the selected chips + free-text into a dedicated field `profiles.carrying` (text[] + `carrying_custom` text + `carrying_updated_at` timestamp). Focus areas (`profiles.life_experiences`) stay as the secondary internal mapping.
+- Add a "What you're carrying" summary chip-row at the top of the State C card with the pencil "Update" affordance already in the design.
 
-**State B — Short emotional check-in (mood + one tag)**
-- Header: "How are you feeling right now?"
-- Inline mini check-in: 1–10 mood slider + 1–2 quick feeling tags + optional one-line note (capped per existing 200-char rule).
-- Submit writes a real `check_ins` row using the existing check-in pipeline, then advances to State C. A "Do a full check-in instead" link routes to `/check-in` and still counts.
+### 2. Today's Focus generator (`useYourPathToday` rewrite)
 
-**State C — Your Path Today (the personalised plan)**
-- Header: "Your Path Today" (rename — drop "Today's Focus"). Configurable copy variants: "Your Support Plan", "Your Path Today", "Your Next Steps". We'll ship with "Your Path Today".
-- Subtitle names the theme derived from what they shared (e.g. "Finding steadiness", "Softening overwhelm", "Coming back to yourself") using the same tag → theme mapping `useTodaysFocus` already has, extended to cover the new chip taxonomy and custom entries.
-- Three time-of-day steps, each a tappable row that deep-links to the existing surface:
-  - Morning — 2-minute grounding → `/skills` or relevant grounding moment
-  - Midday — Reflection → `/journal` with a contextual prompt
-  - Evening — Wind down → `/ritual/evening`
-- Each row shows a check when completed today (reads from `user_tool_entries`, `journal_entries`, evening ritual streak).
-- Small footer link: "Update what you're carrying" reopens State A as an edit sheet so the plan can be regenerated any time.
+Replace the current static `resolveFocusJourney` lookup with a generator that takes:
 
-### 2. Rules for when the card appears
-- Always exactly one card at the top of the dashboard.
-- State is derived, not stored as a separate flag:
-  - No life-context yet → State A
-  - Life-context exists but no check-in today → State B
-  - Both exist → State C
-- Once State C is reached and all three steps are complete, the card collapses to a slim "You're set for today — revisit your path" summary. Tomorrow it re-opens at State B (mood changes daily; carrying does not).
-- The card is dismissible only from State C (same pattern as the current FirstJourneyCard dismiss).
+```
+{ carrying[], todayMood, todayStress, todayTags[], last7Check-ins, hour }
+→ { theme, morning, midday, evening }
+```
 
-### 3. Dashboard cleanup
-In `src/pages/Dashboard.tsx`:
-- Remove the `FirstJourneyAndPersonalize` wrapper, the standalone `FirstJourneyCard`, `DailyFocusCard`, and `UpdateExperiencesPrompt` from the top stack.
-- New top-of-dashboard order:
-  1. Risk flag / next session pill / therapist connection banner (unchanged)
-  2. **`YourPathTodayCard`** (the new unified card)
-  3. `HeroGreeting` (morning greeting)
-  4. `MoodQuickCard` + `FocusAreasMiniCard` row — only show after State A is done, so a brand-new user sees just the unified card and the greeting
-  5. Everything below (Right now, Between sessions, daily reflection) stays as-is
-- `MyTherapistCard` stays where it is.
+Mapping table lives in `src/lib/yourPathLibrary.ts` — one entry per carrying tag, each with mood-bucket variants (low / overwhelmed / angry / flat / steady). Examples:
 
-### 4. Fix the AI chat box hang (carry-over from earlier request)
-The send box currently hangs because `useSupportChat` keeps `isSending` true when the edge function streams. Add a finally-block reset and a 30s client-side timeout so the input always re-enables. (Same scope as previously discussed; included here so the home-screen redesign and the chat fix ship together.)
+```
+burnout + low energy   → "Rest without guilt"
+  Morning: 2-minute check-in (no stretching, no pressure)
+  Midday: Energy audit — what's draining, what's restoring
+  Evening: Permission to switch off
+
+grief + overwhelmed    → "Making space for your feelings"
+  Morning: Name what you're feeling
+  Midday: Memory reflection
+  Evening: Gentle self-care
+
+relationship + angry   → "Respond instead of react"
+  Morning: Pause before texting
+  Midday: Identify what you need
+  Evening: Journal before bed
+```
+
+Fallbacks when carrying is empty (use mood only) and when mood is missing (use carrying only).
+
+Each step still deep-links to the right surface (`/skills/...`, `/journal?prompt=...`, `/ritual/evening`) but the **title, subtitle, and prompt are different each day** based on the inputs above.
+
+### 3. Theralink Notices (new proactive layer)
+
+New component `TheralinkNoticeCard` mounted on the dashboard **between** `YourPathTodayCard` and `HeroGreeting`. Shows at most one notice at a time; dismissible; reappears when a new pattern is detected.
+
+New hook `useTheralinkNotices` that derives notices from existing data — no new tables for the patterns themselves, just a `theralink_notices_dismissed` table to track what the user has seen/dismissed:
+
+```sql
+create table public.theralink_notices_dismissed (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users on delete cascade,
+  notice_key text not null,           -- e.g. 'missed-3-days', 'rising-stress-week'
+  dismissed_at timestamptz not null default now(),
+  unique (user_id, notice_key)
+);
+```
+
+With the standard public-schema grants + RLS (`auth.uid() = user_id`).
+
+Notice rules (v1, derived client-side from data already loaded):
+
+- **Missed check-ins** — no check-in in 3+ days → "We haven't seen you for a few days. No pressure — how are you doing today?"
+- **Rising stress** — stress ≥ 7 on 3+ days in last 7 → "You've reported high stress three times this week. Want to spend two minutes grounding?"
+- **Recurring tag** — same feeling tag in 4+ of last 10 check-ins → "'{tag}' has come up a lot this week. Want to journal about it?"
+- **Positive streak** — 14+ day check-in streak AND avg mood up vs prior 14 → "You've been checking in consistently for two weeks. Your mood has gradually improved. That's meaningful."
+- **Pre-session** — therapy session in next 24h → "You have therapy tomorrow. Want to reflect on what you'd like to discuss?"
+- **Post-session** — session ended in last 24h, no journal since → "How did today's session go? Anything to capture while it's fresh?"
+
+Each notice is a soft-toned card (same minimal clinical style as Path Today) with: header "I've noticed something…", body text, a single primary CTA that deep-links to the relevant surface, and a "Not now" dismiss.
+
+### 4. Conversational openers (small, scoped pass)
+
+Two targeted copy changes — no new architecture:
+
+- Journal blank state (`JournalNewEntry.tsx`): replace "Start writing…" with rotating openers seeded from the user's most recent check-in tag or carrying tag, e.g. "What's taking up the most space in your mind right now?" / "You mentioned {tag} yesterday — anything shift since then?"
+- Check-in welcome line: if yesterday's mood ≤ 4, open with "Yesterday felt heavy. Has anything changed since then?"
+
+The fuller "AI companion that remembers, notices, and gently checks in" arc is acknowledged as the long-term direction but out of scope for this pass — Theralink Notices is the v1 of it.
 
 ## Technical notes
 
-- New file: `src/components/dashboard/YourPathTodayCard.tsx` — single component with a `state: 'carrying' | 'checkin' | 'path'` derived from existing hooks (`useFocusAreas`, `useDashboardData`, `useFirstDayChecklist` can be retired for this surface).
-- New hook: `src/hooks/useYourPathToday.ts` — wraps the derivation, plan generation, and completion tracking. Reuses `resolveFocusJourney` and the tag → theme map already in `useTodaysFocus`.
-- Custom focus area: stored in `profiles.custom_life_context` (text) alongside the existing experience tags. If the column doesn't exist, a migration adds it; grants follow the project's standard public-schema rules.
-- Copy lives in `src/lib/yourPathLibrary.ts` (themes, step descriptions, custom-tag fallback copy) so it's editable without touching the component.
-- `FirstJourneyCard`, `DailyFocusCard`, and `useFirstDayChecklist` stay in the repo but are no longer mounted; they can be deleted in a follow-up once we're sure nothing else imports them.
-- AI chat fix: `src/hooks/useSupportChat.ts` — wrap the send call in try/finally, add `AbortController` with 30s timeout, surface a toast on timeout.
+- New migration: add `profiles.carrying` (text[] default '{}'), `profiles.carrying_custom` (text), `profiles.carrying_updated_at` (timestamptz). Create `theralink_notices_dismissed` with grants + RLS.
+- Rewrite `src/components/dashboard/YourPathTodayCard.tsx` to read/write `carrying` instead of `life_experiences` for the user-facing label, and to call the new generator. Keep writing `life_experiences` as the internal mapping so existing personalization downstream still works.
+- New file `src/hooks/useTheralinkNotices.ts` — pure derivation over `check_ins`, `journal_entries`, `video_sessions`, plus a fetch of `theralink_notices_dismissed`.
+- New file `src/components/dashboard/TheralinkNoticeCard.tsx`.
+- Extend `src/lib/yourPathLibrary.ts` with the carrying × mood matrix and helper `buildTodaysPath({ carrying, mood, stress, tags, hour })`.
+- `src/pages/Dashboard.tsx`: mount `TheralinkNoticeCard` between `YourPathTodayCard` and `HeroGreeting`.
+- `JournalNewEntry.tsx` + check-in welcome: small copy changes only, no logic refactor.
 
-## Out of scope for this pass
-- Peer Circles RLS (already shipped in the last migration — will verify separately if still broken).
-- Demo client synthetic activity timelines.
-- Any therapist-side dashboard changes.
+## Out of scope
+
+- Therapist-side "Sarah has mentioned sleep difficulties…" insight rewrites (acknowledged; separate pass).
+- A full conversational AI companion (Theralink Notices is the v1 surface for that vision).
+- Peer Circles and demo client work (already addressed earlier). **1. Rename “Carrying” to “Life Context” internally**
+  “What are you carrying right now?” is an excellent question for users.
+  But I wouldn’t call the database field carrying.
+  Instead:
+  - Database: life_context
+  - UI: “What are you carrying right now?”
+  That gives you flexibility if you ever expand beyond the current concept.
+  &nbsp;
+  **2. Don’t make Today’s Focus entirely AI-generated**
+  I would split it like this:
+  **40% predictable**
+  - Morning
+  - Midday
+  - Evening
+  People like routine.
+  **60% adaptive**
+  - The theme
+  - Activities
+  - Prompts
+  - Tone
+  This keeps the experience familiar while still feeling personal.
+  &nbsp;
+  **3. Add a confidence threshold to Theralink Notices**
+  This is the biggest thing missing.
+  If Theralink notices patterns too often, users will stop trusting it.
+  Instead of:
+  Work has come up a lot.
+  Say it only when you’re confident.
+  For example:
+  - Mentioned in at least 5 entries.
+  - Mood has changed significantly.
+  - Pattern persisted for at least a week.
+  Fewer, higher-quality notices will feel much more meaningful.
+  &nbsp;
+  **4. Add positive notices**
+  Right now, most notices are about problems.
+  That’s not enough.
+  Examples:
+  **I’ve noticed something…**
+  You seem to feel calmer after journaling. It might be worth keeping that habit.
+  or
+  You’ve been sleeping better this week, and your mood has improved too.
+  These help users recognize progress, not just struggle.
+  &nbsp;
+  **5. Create a Memory Engine**
+  This is the one thing I’d add that isn’t in the plan.
+  Theralink should remember important things users tell it.
+  Examples:
+  “My exams are next Friday.”
+  Three days later:
+  You mentioned your exams are coming up. How are you feeling about them now?
+  or:
+  Last month you said you wanted to be kinder to yourself. How has that been going?
+  This isn’t just detecting patterns. It’s remembering what matters.
+  That would make Theralink feel genuinely different from a generic AI chat.
+  &nbsp;
+  **6. Therapists need proactive insights too**
+  You’ve already marked this as out of scope, which is fine.
+  But I think it should be one of the next major milestones.
+  Imagine a therapist logging in and seeing:
+  **I’ve noticed something…**
+  Sarah’s stress has risen steadily for the past 10 days.
+  or
+  James has stopped checking in after previously being very consistent.
+  That’s incredibly valuable.

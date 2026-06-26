@@ -6,7 +6,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useFocusAreas } from '@/hooks/useFocusAreas';
 import { useDashboardData, calculateTodayCheckedIn } from '@/hooks/useDashboardData';
-import { resolveFocusJourney } from '@/lib/focusJourney';
+import { buildTodaysPath } from '@/lib/yourPathLibrary';
 import { toast } from '@/hooks/use-toast';
 
 /**
@@ -358,6 +358,12 @@ function CheckinStage({
 
 /* -------------------------- Stage C: Path -------------------------- */
 
+const TIME_ICONS = {
+  Morning: <Sunrise className="h-4 w-4" />,
+  Midday: <Sun className="h-4 w-4" />,
+  Evening: <Moon className="h-4 w-4" />,
+};
+
 function PathStage({
   ids,
   customEntries,
@@ -368,35 +374,23 @@ function PathStage({
   onEditCarrying: () => void;
 }) {
   const navigate = useNavigate();
-  const journey = useMemo(() => resolveFocusJourney(ids), [ids]);
-  const themeLabel = customEntries[0] || journey.themeLabel;
+  const { data: dash } = useDashboardData();
 
-  const steps = [
-    {
-      key: 'morning',
-      icon: <Sunrise className="h-4 w-4" />,
-      time: 'Morning',
-      title: '2-minute grounding',
-      sub: journey.skill.description,
-      to: journey.skill.route,
-    },
-    {
-      key: 'midday',
-      icon: <Sun className="h-4 w-4" />,
-      time: 'Midday',
-      title: 'Reflection',
-      sub: journey.journal.description,
-      to: journey.journal.route,
-    },
-    {
-      key: 'evening',
-      icon: <Moon className="h-4 w-4" />,
-      time: 'Evening',
-      title: 'Wind down',
-      sub: 'A short ritual to close the day.',
-      to: '/ritual/evening',
-    },
-  ];
+  const path = useMemo(() => {
+    // Use the latest check-in (today's if present, else most recent) to colour today's path.
+    const sorted = [...(dash?.checkIns ?? [])].sort(
+      (a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime(),
+    );
+    const today = new Date().toDateString();
+    const latest = sorted.find((c) => new Date(c.created_at).toDateString() === today) ?? sorted[0];
+    return buildTodaysPath({
+      carrying: ids,
+      customCarrying: customEntries[0],
+      mood: latest?.mood_int ?? null,
+      stress: latest?.stress_int ?? null,
+      tags: latest?.feeling_tags ?? [],
+    });
+  }, [ids, customEntries, dash?.checkIns]);
 
   return (
     <motion.div
@@ -413,8 +407,11 @@ function PathStage({
           <div className="min-w-0">
             <p className="eyebrow" style={{ color: '#4a7c6a' }}>Your Path Today</p>
             <h3 className="font-display font-light text-lg text-foreground leading-tight">
-              Built around <em className="text-gold not-italic italic">{themeLabel}</em>
+              <em className="text-gold not-italic italic">{path.theme}</em>
             </h3>
+            <p className="text-[11px] text-muted-foreground mt-0.5 leading-snug">
+              Because you're carrying <span className="text-foreground/80">{path.carryingLabel}</span>.
+            </p>
           </div>
         </div>
         <button
@@ -427,15 +424,15 @@ function PathStage({
       </div>
 
       <ul className="space-y-2">
-        {steps.map((s) => (
-          <li key={s.key}>
+        {path.steps.map((s) => (
+          <li key={s.time}>
             <button
               type="button"
               onClick={() => navigate(s.to)}
               className="w-full flex items-center gap-3 text-left rounded-xl bg-background/60 hover:bg-background/90 border border-border/40 px-3 py-3 transition-colors"
             >
               <span className="w-9 h-9 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
-                {s.icon}
+                {TIME_ICONS[s.time]}
               </span>
               <span className="flex-1 min-w-0">
                 <span className="block text-[11px] uppercase tracking-wider text-muted-foreground font-semibold">
