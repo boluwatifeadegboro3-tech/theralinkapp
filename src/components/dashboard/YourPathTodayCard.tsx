@@ -54,7 +54,7 @@ export function YourPathTodayCard() {
   );
 
   // Derived stage
-  const baseStage: Stage = !hasAny ? 'carrying' : !todayCheckedIn ? 'checkin' : 'path';
+  const baseStage: Stage = !hasAny ? 'life_context' : !todayCheckedIn ? 'checkin' : 'path';
   const [overrideStage, setOverrideStage] = useState<Stage | null>(null);
   const stage: Stage = overrideStage ?? baseStage;
 
@@ -67,9 +67,9 @@ export function YourPathTodayCard() {
       style={{ background: CARD_BG }}
     >
       <AnimatePresence mode="wait">
-        {stage === 'carrying' && (
+        {stage === 'life_context' && (
           <CarryingStage
-            key="carrying"
+            key="life_context"
             initialIds={ids}
             initialCustom={customEntries}
             onSaved={async () => {
@@ -81,7 +81,7 @@ export function YourPathTodayCard() {
         {stage === 'checkin' && (
           <CheckinStage
             key="checkin"
-            onEditCarrying={() => setOverrideStage('carrying')}
+            onEditLifeContext={() => setOverrideStage('life_context')}
             onSaved={async () => {
               await refetchDash();
               setOverrideStage('path');
@@ -94,7 +94,7 @@ export function YourPathTodayCard() {
             key="path"
             ids={ids}
             customEntries={customEntries}
-            onEditCarrying={() => setOverrideStage('carrying')}
+            onEditLifeContext={() => setOverrideStage('life_context')}
           />
         )}
       </AnimatePresence>
