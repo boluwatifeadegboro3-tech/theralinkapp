@@ -150,14 +150,14 @@ const STEP_POOL: Record<LifeContextKey, StepTemplate[]> = {
     { kind: 'micro', title: 'Choose one thing that actually matters today', sub: 'Everything else is optional.', to: '/journal/new?prompt=one-priority' },
     { kind: 'journal', title: 'Name what is draining you most', sub: 'Don\'t fix it yet — just put words on it.', to: '/journal/new?prompt=energy-audit' },
     { kind: 'rest', title: 'Cancel one non-essential thing tonight', sub: 'Permission to switch off.', to: '/ritual/evening' },
-    { kind: 'skill', title: 'Take a 10-minute walk away from screens', sub: 'Your nervous system needs the gap.', to: '/skills' },
+    { kind: 'skill', title: 'Take a 10-minute walk away from screens', sub: 'Your nervous system needs the gap.', to: '/skill-library' },
     { kind: 'companion', title: 'Tell Thera what you are behind on', sub: 'Just saying it out loud lifts some weight.', to: '/support-chat' },
   ],
   breakup: [
-    { kind: 'micro', title: 'Don\'t open their profile for the next hour', sub: 'A small win for you, not for them.', to: '/skills' },
+    { kind: 'micro', title: 'Don\'t open their profile for the next hour', sub: 'A small win for you, not for them.', to: '/skill-library' },
     { kind: 'journal', title: 'Write one line about the hardest feeling right now', sub: 'Naming it loosens its grip.', to: '/journal/new?prompt=hardest-feeling' },
     { kind: 'journal', title: 'List three things you still have that matter', sub: 'They don\'t have to be big.', to: '/journal/new?prompt=still-have' },
-    { kind: 'skill', title: 'Two minutes of slow breathing when the urge to text hits', sub: 'Give the wave time to pass.', to: '/skills' },
+    { kind: 'skill', title: 'Two minutes of slow breathing when the urge to text hits', sub: 'Give the wave time to pass.', to: '/skill-library' },
     { kind: 'companion', title: 'Talk it through with Thera for five minutes', sub: 'No judgment, no advice unless you ask.', to: '/support-chat' },
   ],
   grief: [
@@ -168,25 +168,25 @@ const STEP_POOL: Record<LifeContextKey, StepTemplate[]> = {
     { kind: 'companion', title: 'Sit with Thera for a few minutes', sub: 'Being heard is sometimes the whole thing.', to: '/support-chat' },
   ],
   anxiety: [
-    { kind: 'skill', title: '5-4-3-2-1 grounding', sub: 'Senses pull you out of the spiral.', to: '/skills' },
+    { kind: 'skill', title: '5-4-3-2-1 grounding', sub: 'Senses pull you out of the spiral.', to: '/skill-library' },
     { kind: 'journal', title: 'Write the worry on one line', sub: 'Putting it down shrinks it.', to: '/journal/new?prompt=worry' },
     { kind: 'tool', title: 'Two minutes of slow breathing', sub: 'Breathing is the fastest way to tell your body it is safe.', to: '/emergency-calm' },
-    { kind: 'micro', title: 'Cold water on your wrists', sub: 'A quick body reset when things feel tight.', to: '/skills' },
+    { kind: 'micro', title: 'Cold water on your wrists', sub: 'A quick body reset when things feel tight.', to: '/skill-library' },
     { kind: 'rest', title: 'A 10-minute screens-off wind down', sub: 'A calmer body teaches a calmer mind.', to: '/ritual/evening' },
     { kind: 'check-in', title: 'Notice one thing that shifted today', sub: 'Even small shifts count.', to: '/check-in' },
   ],
   stress: [
-    { kind: 'micro', title: 'Two minutes of box breathing', sub: 'Body first, plan after.', to: '/skills' },
+    { kind: 'micro', title: 'Two minutes of box breathing', sub: 'Body first, plan after.', to: '/skill-library' },
     { kind: 'journal', title: 'Brain-dump everything in your head onto the page', sub: 'No filter, no order.', to: '/journal/new?prompt=brain-dump' },
     { kind: 'rest', title: 'Close the day with a three-line wrap up', sub: 'Mark the end on purpose.', to: '/ritual/evening' },
     { kind: 'micro', title: 'Pick one priority for the day', sub: 'Just one — the rest can wait.', to: '/journal/new?prompt=one-priority' },
     { kind: 'companion', title: 'Tell Thera what is loudest right now', sub: 'A few sentences is plenty.', to: '/support-chat' },
   ],
   relationship: [
-    { kind: 'micro', title: 'Take three slow breaths before you reply', sub: 'A pause, then maybe a message.', to: '/skills' },
+    { kind: 'micro', title: 'Take three slow breaths before you reply', sub: 'A pause, then maybe a message.', to: '/skill-library' },
     { kind: 'journal', title: 'Write what you actually need from them in one line', sub: 'Underneath the frustration is a need.', to: '/journal/new?prompt=needs' },
     { kind: 'journal', title: 'Let the day land on the page, not on them', sub: 'A short journal before bed.', to: '/journal/new' },
-    { kind: 'skill', title: 'Ground your body for two minutes first', sub: 'A calm body has the conversation better.', to: '/skills' },
+    { kind: 'skill', title: 'Ground your body for two minutes first', sub: 'A calm body has the conversation better.', to: '/skill-library' },
     { kind: 'companion', title: 'Rehearse the words out loud with Thera', sub: 'Try them here before you say them.', to: '/support-chat' },
   ],
   family: [
@@ -199,7 +199,7 @@ const STEP_POOL: Record<LifeContextKey, StepTemplate[]> = {
     { kind: 'micro', title: 'Cap the day at one big thing', sub: 'You\'ll still have done enough.', to: '/journal/new?prompt=one-priority' },
     { kind: 'journal', title: 'Write where the pressure is actually coming from', sub: 'Yourself, or somewhere else?', to: '/journal/new?prompt=pressure-source' },
     { kind: 'rest', title: 'Close the laptop on purpose tonight', sub: 'Mark the end of the workday.', to: '/ritual/evening' },
-    { kind: 'skill', title: 'Two minutes of breathing between tasks', sub: 'Reset before the next thing lands.', to: '/skills' },
+    { kind: 'skill', title: 'Two minutes of breathing between tasks', sub: 'Reset before the next thing lands.', to: '/skill-library' },
   ],
   loneliness: [
     { kind: 'check-in', title: 'Check in with yourself first', sub: 'Before reaching out to anyone else.', to: '/check-in' },
@@ -208,7 +208,7 @@ const STEP_POOL: Record<LifeContextKey, StepTemplate[]> = {
     { kind: 'rest', title: 'Make the evening feel held — warm light, slow pace', sub: 'Small softness, on purpose.', to: '/ritual/evening' },
   ],
   sleep: [
-    { kind: 'skill', title: 'Ten minutes of daylight on your face this morning', sub: 'Light is the strongest sleep cue you have.', to: '/skills' },
+    { kind: 'skill', title: 'Ten minutes of daylight on your face this morning', sub: 'Light is the strongest sleep cue you have.', to: '/skill-library' },
     { kind: 'journal', title: 'Write down what was running through your head last night', sub: 'Put it on the page so it doesn\'t come back tonight.', to: '/journal/new?prompt=sleep-thoughts' },
     { kind: 'rest', title: 'Phone out of the bedroom an hour before sleep', sub: 'Screens off, lights dim.', to: '/ritual/evening' },
   ],
@@ -232,7 +232,7 @@ const STEP_POOL: Record<LifeContextKey, StepTemplate[]> = {
 const GENERIC_POOL: StepTemplate[] = [
   { kind: 'check-in', title: 'A two-minute check in with yourself', sub: 'A small way back to you.', to: '/check-in' },
   { kind: 'journal', title: 'Write one honest line about today', sub: 'Whatever\'s true.', to: '/journal/new' },
-  { kind: 'skill', title: 'One minute of grounding', sub: 'Senses before thoughts.', to: '/skills' },
+  { kind: 'skill', title: 'One minute of grounding', sub: 'Senses before thoughts.', to: '/skill-library' },
   { kind: 'rest', title: 'Close the day with a short ritual', sub: 'Mark the end on purpose.', to: '/ritual/evening' },
 ];
 
