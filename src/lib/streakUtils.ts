@@ -7,8 +7,8 @@ function toUTCDateStr(d: Date): string {
 }
 
 /**
- * Calculate consecutive check-in streak from an array of check-ins.
- * Expects check-ins sorted by created_at ascending.
+ * Calculate consecutive check in streak from an array of check ins.
+ * Expects check ins sorted by created_at ascending.
  */
 export function calculateStreak(checkIns: { created_at: string }[]): number {
   if (checkIns.length === 0) return 0;

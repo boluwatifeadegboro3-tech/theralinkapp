@@ -43,7 +43,7 @@ export function LifeExperiencesSheet({ open, onOpenChange }: Props) {
       return;
     }
     await refreshProfile();
-    toast({ title: 'Saved', description: 'Theralink will use this to shape your check-ins, tools, and circles.' });
+    toast({ title: 'Saved', description: 'Theralink will use this to shape your check ins, tools, and circles.' });
     onOpenChange(false);
   };
 

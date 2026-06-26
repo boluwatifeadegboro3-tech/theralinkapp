@@ -77,12 +77,12 @@ export const JOURNEYS: Record<JourneyKey, Journey> = {
     title: 'Slowing the spiral',
     themeTemplates: [
       "Today's focus: slowing the spiral — one small thing at a time.",
-      'Your last check-in landed heavy. Today is about steadying the next hour, not the whole day.',
+      'Your last check in landed heavy. Today is about steadying the next hour, not the whole day.',
     ],
     variants: {
       morning: [
-        v('emergency_pulse', '🆘', 'Emergency check-in', 2, "A 2-minute pulse so we know what your body needs right now.", C('quick'), 'check-in'),
-        v('safe_arrival',    '🫶', 'Land safely first',  2, "Hand on chest, three slow breaths, then a one-tap check-in.", C('quick'), 'check-in'),
+        v('emergency_pulse', '🆘', 'Emergency check in', 2, "A 2-minute pulse so we know what your body needs right now.", C('quick'), 'check-in'),
+        v('safe_arrival',    '🫶', 'Land safely first',  2, "Hand on chest, three slow breaths, then a one-tap check in.", C('quick'), 'check-in'),
       ],
       midday: [
         v('ground_54321',    '🌿', 'Ground yourself',     3, "Five senses, slow breath — anchor back into the room.", J('/moments/ground'), 'skill'),
@@ -152,7 +152,7 @@ export const JOURNEYS: Record<JourneyKey, Journey> = {
     ],
     variants: {
       morning: [
-        v('confidence_pulse','💪', 'Confidence check-in', 2, "Where's your confidence today, honestly?", C('quick'), 'check-in'),
+        v('confidence_pulse','💪', 'Confidence check in', 2, "Where's your confidence today, honestly?", C('quick'), 'check-in'),
         v('strength_spot',   '✨', 'Strength spotting',   3, "Name one strength you used yesterday — even quietly.", W('strength-spotting'), 'journal'),
       ],
       midday: [
@@ -198,7 +198,7 @@ export const JOURNEYS: Record<JourneyKey, Journey> = {
     ],
     variants: {
       morning: [
-        v('anger_pulse',     '🌡️', 'Emotional check-in',  2, "Name the colour of the anger before it speaks for you.", C('quick'), 'check-in'),
+        v('anger_pulse',     '🌡️', 'Emotional check in',  2, "Name the colour of the anger before it speaks for you.", C('quick'), 'check-in'),
         v('body_anger',      '🔥', 'Where does it live?', 3, "Scan: jaw, shoulders, chest, gut. Where is the heat sitting?", J('/moments/ground'), 'skill'),
       ],
       midday: [
@@ -245,7 +245,7 @@ export const JOURNEYS: Record<JourneyKey, Journey> = {
     variants: {
       morning: [
         v('whats_blocking',  '🧱', "What's blocking you?", 3, "Name the wall before you try to walk around it.", W('whats-blocking'), 'journal'),
-        v('energy_pulse',    '⚡', 'Energy check-in',     2, "Where's the battery at? Plan from there.", C('quick'), 'check-in'),
+        v('energy_pulse',    '⚡', 'Energy check in',     2, "Where's the battery at? Plan from there.", C('quick'), 'check-in'),
       ],
       midday: [
         v('next_step',       '🎯', 'Pick one next step',  2, "Smaller than feels worth it. That's the right size.", W('next-step'), 'journal'),
@@ -290,7 +290,7 @@ export const JOURNEYS: Record<JourneyKey, Journey> = {
     ],
     variants: {
       morning: [
-        v('energy_pulse',    '🔋', 'Energy check-in',     2, "Honest read of the tank — pace from there.", C('quick'), 'check-in'),
+        v('energy_pulse',    '🔋', 'Energy check in',     2, "Honest read of the tank — pace from there.", C('quick'), 'check-in'),
         v('light_walk',      '☀️', 'Light in your eyes',  3, "Ten minutes of outdoor light resets the day's clock.", W('light-walk'), 'journal'),
       ],
       midday: [
@@ -332,7 +332,7 @@ export const JOURNEYS: Record<JourneyKey, Journey> = {
     title: 'Sitting with it gently',
     themeTemplates: [
       "Today's focus: sitting with it gently — no fixing required.",
-      'Your last few check-ins have been heavy. Today we go slow, with room to feel.',
+      'Your last few check ins have been heavy. Today we go slow, with room to feel.',
     ],
     variants: {
       morning: [
@@ -359,7 +359,7 @@ export const JOURNEYS: Record<JourneyKey, Journey> = {
     ],
     variants: {
       morning: [
-        v('quick_pulse',     '☀️', 'Quick check-in',      2, "A 30-second pulse keeps your awareness sharp.", C('quick'), 'check-in'),
+        v('quick_pulse',     '☀️', 'Quick check in',      2, "A 30-second pulse keeps your awareness sharp.", C('quick'), 'check-in'),
         v('intention',       '🌅', 'Mood pulse + intention', 2, "Set one word for the day before it sets one for you.", C('intention'), 'check-in'),
         v('body_weather',    '☁️', 'Body weather report', 2, "Notice the body before the to-do list.", C('body'), 'check-in'),
         v('morning_breath',  '🫁', '60-second box breath', 1, "Four in, four hold, four out — settle the system.", J('/tools/tipp'), 'tool'),
@@ -373,7 +373,7 @@ export const JOURNEYS: Record<JourneyKey, Journey> = {
         v('strength_spot',   '✨', 'Strength spotting',   3, "Catch yourself doing something well.", W('strength-spotting'), 'journal'),
         v('micro_walk',      '🚶', '5-minute walk',       5, "Step outside, notice five things on the way back.", J('/moments/ground'), 'skill'),
         v('song_lift',       '🎵', 'One song that lifts you', 4, "Press play on a track that reliably shifts your state.", J('/tools/song-lift'), 'tool'),
-        v('thera_check',     '💬', '2 minutes with Thera', 3, "A short check-in chat — let someone hear how today's going.", J('/thera'), 'companion'),
+        v('thera_check',     '💬', '2 minutes with Thera', 3, "A short check in chat — let someone hear how today's going.", J('/thera'), 'companion'),
         v('photo_capture',   '📷', 'Snap one small good thing', 2, "Capture something small that's working — proof for later.", W('photo-capture'), 'journal'),
       ],
       evening: [

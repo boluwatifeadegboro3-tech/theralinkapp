@@ -86,7 +86,7 @@ export default function TherapistDemoClient() {
               {c.name}
             </h1>
             <p className="text-sm text-muted-foreground">
-              Last check-in: {c.lastCheckInLabel} · Sessions: {c.sessionsCadence}
+              Last check in: {c.lastCheckInLabel} · Sessions: {c.sessionsCadence}
             </p>
           </div>
           <Badge variant="destructive" className="gap-1">

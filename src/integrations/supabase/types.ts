@@ -923,38 +923,47 @@ export type Database = {
       }
       daily_focus: {
         Row: {
+          anchor: string | null
           category: string
           created_at: string
           cta_label: string
           cta_route: string
+          extension: string | null
           focus_date: string
           id: string
           prompt: string
           source: string
+          time_band: string | null
           title: string
           user_id: string
         }
         Insert: {
+          anchor?: string | null
           category: string
           created_at?: string
           cta_label: string
           cta_route: string
+          extension?: string | null
           focus_date: string
           id?: string
           prompt: string
           source?: string
+          time_band?: string | null
           title: string
           user_id: string
         }
         Update: {
+          anchor?: string | null
           category?: string
           created_at?: string
           cta_label?: string
           cta_route?: string
+          extension?: string | null
           focus_date?: string
           id?: string
           prompt?: string
           source?: string
+          time_band?: string | null
           title?: string
           user_id?: string
         }
@@ -3369,6 +3378,27 @@ export type Database = {
           dismissed_at?: string
           id?: string
           notice_key?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      theralink_notices_surfaced: {
+        Row: {
+          id: string
+          notice_key: string
+          surfaced_at: string
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          notice_key: string
+          surfaced_at?: string
+          user_id: string
+        }
+        Update: {
+          id?: string
+          notice_key?: string
+          surfaced_at?: string
           user_id?: string
         }
         Relationships: []

@@ -63,14 +63,14 @@ export function FocusAreas({ userContext }: FocusAreasProps) {
     const twoWeeksAgo = new Date(now.getTime() - 14 * 24 * 60 * 60 * 1000);
 
     try {
-      // Current week check-ins
+      // Current week check ins
       const { data: checkIns } = await supabase
         .from('check_ins')
         .select('id, created_at')
         .eq('user_id', user.id)
         .gte('created_at', weekAgo.toISOString());
 
-      // Previous week check-ins
+      // Previous week check ins
       const { data: prevCheckIns } = await supabase
         .from('check_ins')
         .select('id')
@@ -92,7 +92,7 @@ export function FocusAreas({ userContext }: FocusAreasProps) {
         .eq('user_id', user.id)
         .gte('completed_at', weekAgo.toISOString());
 
-      // Count unique days for check-ins
+      // Count unique days for check ins
       const uniqueDays = new Set(
         (checkIns || []).map(c => new Date(c.created_at).toDateString())
       );
@@ -227,7 +227,7 @@ export function FocusAreas({ userContext }: FocusAreasProps) {
     // Generate insight based on available data
     if (weeklyStats && weeklyStats.streakDays >= 3) {
       return {
-        observation: `${weeklyStats.streakDays}-day check-in streak! You're building momentum.`,
+        observation: `${weeklyStats.streakDays}-day check in streak! You're building momentum.`,
         suggestion: "Consistency is your superpower. Keep showing up for yourself.",
         skillConnection: topSkill ? `${topSkill.skillName} seems to work well for you.` : undefined,
       };
@@ -251,7 +251,7 @@ export function FocusAreas({ userContext }: FocusAreasProps) {
     
     if (moodTrend === 'declining') {
       return {
-        observation: "Your mood has dipped recently—this is a good time for extra self-care.",
+        observation: "Your mood has dipped recently—this is a good time for extra self care.",
         suggestion: "Try a quick regulation exercise or reach out for support.",
         skillConnection: topSkill ? `${topSkill.skillName} has helped you before.` : undefined,
       };
@@ -273,7 +273,7 @@ export function FocusAreas({ userContext }: FocusAreasProps) {
     }
 
     return {
-      observation: "You're building awareness through regular check-ins.",
+      observation: "You're building awareness through regular check ins.",
       suggestion: "Set a goal to give your practice more direction.",
     };
   };
@@ -361,7 +361,7 @@ export function FocusAreas({ userContext }: FocusAreasProps) {
               <div className="flex items-center justify-between text-sm">
                 <span className="flex items-center gap-1.5 text-muted-foreground">
                   <Calendar className="h-3.5 w-3.5" />
-                  Weekly check-ins
+                  Weekly check ins
                 </span>
                 <span className="font-medium text-foreground">
                   {weeklyStats.checkInCount}/7 days

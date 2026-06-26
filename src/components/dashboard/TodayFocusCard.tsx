@@ -32,7 +32,7 @@ function getFocusContent(props: TodayFocusCardProps) {
       bgClass: 'bg-destructive/5',
       label: 'Start here today',
       heading: 'How are you feeling?',
-      subtext: 'A 30-second check-in sets the tone for your whole day.',
+      subtext: 'A 30-second check in sets the tone for your whole day.',
       cta: 'Check in now',
       route: '/check-in',
     };

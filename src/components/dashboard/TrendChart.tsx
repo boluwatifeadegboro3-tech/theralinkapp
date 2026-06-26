@@ -69,7 +69,7 @@ export const TrendChart = memo(function TrendChart({ checkIns, previousWeekCheck
   const { t } = useTranslation('dashboard');
   const [showAllPatterns, setShowAllPatterns] = useState(false);
 
-  // Process check-ins into chart data with previous week comparison
+  // Process check ins into chart data with previous week comparison
   const chartData = useMemo(() => {
     const last7Days: DayData[] = [];
     const today = new Date();
@@ -220,7 +220,7 @@ export const TrendChart = memo(function TrendChart({ checkIns, previousWeekCheck
       } else if (isDeclining && recentMoods[0] < recentMoods[recentMoods.length - 1]) {
         detected.push({
           type: 'trend',
-          message: 'Your mood has dipped recently—this might be a good time for extra self-care',
+          message: 'Your mood has dipped recently—this might be a good time for extra self care',
           priority: 'high',
         });
       }
@@ -305,7 +305,7 @@ export const TrendChart = memo(function TrendChart({ checkIns, previousWeekCheck
         </CardHeader>
         <CardContent>
           <p className="text-sm text-muted-foreground">
-            Complete your first check-in to see trends.
+            Complete your first check in to see trends.
           </p>
         </CardContent>
       </Card>

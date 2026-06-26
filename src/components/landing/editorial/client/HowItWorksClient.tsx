@@ -6,7 +6,7 @@ const STEPS = [
     titleKey: 'howItWorksClient.steps.1.title',
     titleFallback: 'Check in when you need to',
     bodyKey: 'howItWorksClient.steps.1.body',
-    bodyFallback: 'Two-minute mood and feeling check-ins, whenever something comes up.',
+    bodyFallback: 'Two-minute mood and feeling check ins, whenever something comes up.',
   },
   {
     num: '02',

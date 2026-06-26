@@ -18,7 +18,7 @@ export function FeelingsPreview() {
           className="font-display text-[34px] md:text-[48px] leading-[1.15] mb-12"
           style={{ color: 'var(--ll-ink)' }}
         >
-          {t('feelingsPreview.headline', 'How a check-in feels.')}
+          {t('feelingsPreview.headline', 'How a check in feels.')}
         </h2>
 
         <div

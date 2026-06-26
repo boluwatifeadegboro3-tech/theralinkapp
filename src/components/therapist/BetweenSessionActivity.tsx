@@ -23,7 +23,7 @@ export function BetweenSessionActivity({ assignments }: BetweenSessionActivityPr
   return (
     <div className="p-6 space-y-6">
       <div>
-        <h2 className="text-lg font-semibold text-foreground">Between-Session Activity</h2>
+        <h2 className="text-lg font-semibold text-foreground">Between sessions Activity</h2>
         <p className="text-sm text-muted-foreground mt-1">Track reflections, assignments, and engagement across your caseload.</p>
       </div>
 

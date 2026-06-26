@@ -125,7 +125,7 @@ export function DemographicInsightsTab() {
         {data && (
           <span className="ml-auto text-xs text-muted-foreground inline-flex items-center gap-1">
             <Info className="h-3 w-3" />
-            {data.total_checkins} check-ins in this window
+            {data.total_checkins} check ins in this window
           </span>
         )}
       </div>
@@ -137,7 +137,7 @@ export function DemographicInsightsTab() {
         <>
           <div>
             <h3 className="text-sm font-semibold text-foreground mb-1">How people are checking in</h3>
-            <p className="font-serif italic text-foreground/80 text-sm mb-3">Where check-ins are coming from, broken down by location, age, therapy type, and focus area.</p>
+            <p className="font-serif italic text-foreground/80 text-sm mb-3">Where check ins are coming from, broken down by location, age, therapy type, and focus area.</p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               <BreakdownCard title="By location" buckets={data.by_region} />
               <BreakdownCard title="By age" buckets={data.by_age_range} />
@@ -148,7 +148,7 @@ export function DemographicInsightsTab() {
 
           <div>
             <h3 className="text-sm font-semibold text-foreground mb-1">How people are feeling, by location</h3>
-            <p className="font-serif italic text-foreground/80 text-sm mb-3">Average mood score (1 = low, 10 = high) for each location with enough check-ins to show.</p>
+            <p className="font-serif italic text-foreground/80 text-sm mb-3">Average mood score (1 = low, 10 = high) for each location with enough check ins to show.</p>
             <Card>
               <CardContent className="pt-4 space-y-2">
                 {(data.avg_mood_by_region || []).filter((r) => r.region).length === 0 && (

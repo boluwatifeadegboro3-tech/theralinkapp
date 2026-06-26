@@ -142,7 +142,7 @@ export const CLIENT_QUESTIONS: Question[] = [
       { value: 'therapist',        label: 'Working with a therapist or counsellor' },
       { value: 'self_guided',      label: 'Self-guided tools & exercises' },
       { value: 'peer_support',     label: 'Peer support & group circles' },
-      { value: 'ai_companion',     label: 'AI-powered check-ins & chat support' },
+      { value: 'ai_companion',     label: 'AI-powered check ins & chat support' },
       { value: 'not_sure',         label: 'Not sure yet — I\'m exploring' },
     ],
   },

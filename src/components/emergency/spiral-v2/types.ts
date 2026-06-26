@@ -94,7 +94,7 @@ export const SITUATION_PROTOCOLS: Record<SituationType, { name: string; stages: 
       { title: 'Name Emotion', instruction: 'Say to yourself: "I am having a panic attack. It will pass. My body is safe."', durationSeconds: 20 },
       { title: 'Cognitive Reframe', instruction: '5-4-3-2-1: Name 5 things you see, 4 you hear, 3 you can touch, 2 you smell, 1 you taste.', durationSeconds: 45 },
       { title: 'Immediate Action', instruction: 'Drink a glass of cold water slowly. Feel each sip.', durationSeconds: 20 },
-      { title: 'Follow-Up', instruction: 'You made it through. Your body is calming down. Schedule a check-in for later.', durationSeconds: 15 },
+      { title: 'Follow-Up', instruction: 'You made it through. Your body is calming down. Schedule a check in for later.', durationSeconds: 15 },
     ],
   },
   relationship: {

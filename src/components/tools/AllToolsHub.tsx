@@ -76,7 +76,7 @@ const SECTIONS: Section[] = [
       {
         id: 'exposure-ladder',
         title: 'Exposure ladder',
-        description: 'Gradually face fears step-by-step with tracking',
+        description: 'Gradually face fears step by step with tracking',
         time: '10 min',
         component: <ExposureLadder />,
       },
@@ -376,8 +376,8 @@ const SECTIONS: Section[] = [
       },
       {
         id: 'who5',
-        title: 'WHO-5 — Well-being',
-        description: 'Positive well-being index — higher scores = better',
+        title: 'WHO-5 — Wellbeing',
+        description: 'Positive wellbeing index — higher scores = better',
         time: '2 min',
         component: null,
         externalPath: '/assessment/who5',

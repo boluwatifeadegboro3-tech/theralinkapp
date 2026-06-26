@@ -30,7 +30,7 @@ export function ClientTriageList({ clients, onSelectClient, onChat }: ClientTria
 
     for (const client of clients) {
       if (client.hasRiskFlag) {
-        items.push({ client, reason: 'High distress check-in', lastActivity: getLastActivity(client), severity: 'critical', statusTag: 'At Risk', statusColor: 'bg-destructive/10 text-destructive' });
+        items.push({ client, reason: 'High distress check in', lastActivity: getLastActivity(client), severity: 'critical', statusTag: 'At Risk', statusColor: 'bg-destructive/10 text-destructive' });
         continue;
       }
 

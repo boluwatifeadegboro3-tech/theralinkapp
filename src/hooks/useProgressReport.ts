@@ -231,7 +231,7 @@ export function useProgressReport() {
         icon: (a.achievement as any)?.icon || '🏆',
       }));
 
-      // Count journal entries (check-ins with reflection text)
+      // Count journal entries (check ins with reflection text)
       const journalEntries = checkIns.filter(c => c.reflection_text && c.reflection_text.length > 0).length;
 
       // Process clinical assessments

@@ -64,7 +64,7 @@ export function TodaysFocusPanel({ clients, onSelectClient }: TodaysFocusPanelPr
         </div>
       )}
 
-      {/* Missed check-ins */}
+      {/* Missed check ins */}
       {missedCheckIns.length > 0 && (
         <div className="space-y-2">
           <p className="text-[11px] font-medium text-muted-foreground uppercase tracking-wider flex items-center gap-1.5">

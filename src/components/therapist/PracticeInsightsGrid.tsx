@@ -57,7 +57,7 @@ export function PracticeInsightsGrid({ clients, assignments, onViewClients }: Pr
         </div>
         <p className="text-3xl font-bold text-foreground">{insights.needsAttention}</p>
         <div className="space-y-1 text-xs text-muted-foreground">
-          {insights.missedCheckIns > 0 && <p>↓ {insights.missedCheckIns} missed check-ins</p>}
+          {insights.missedCheckIns > 0 && <p>↓ {insights.missedCheckIns} missed check ins</p>}
           {insights.decliningMood > 0 && <p>↓ {insights.decliningMood} declining mood</p>}
           {insights.riskFlags > 0 && <p>↓ {insights.riskFlags} risk flags</p>}
           {insights.needsAttention === 0 && <p className="text-green-600">All clients are on track ✓</p>}
@@ -83,7 +83,7 @@ export function PracticeInsightsGrid({ clients, assignments, onViewClients }: Pr
             <ArrowUpRight className="h-3 w-3" /> active
           </span>
         </div>
-        <p className="text-xs text-muted-foreground">Based on recent check-ins and reflection completion.</p>
+        <p className="text-xs text-muted-foreground">Based on recent check ins and reflection completion.</p>
       </div>
 
       {/* 3. Progress Overview */}
@@ -112,13 +112,13 @@ export function PracticeInsightsGrid({ clients, assignments, onViewClients }: Pr
         </div>
       </div>
 
-      {/* 4. Between-Session Activity */}
+      {/* 4. Between sessions Activity */}
       <div className="rounded-2xl border border-border bg-card p-5 space-y-3">
         <div className="flex items-center gap-2">
           <div className="w-9 h-9 rounded-xl bg-purple-500/10 flex items-center justify-center">
             <Activity className="h-4 w-4 text-purple-600" />
           </div>
-          <h3 className="text-sm font-semibold text-foreground">Between-Session Activity</h3>
+          <h3 className="text-sm font-semibold text-foreground">Between sessions Activity</h3>
         </div>
         <div className="grid grid-cols-2 gap-3">
           <div>

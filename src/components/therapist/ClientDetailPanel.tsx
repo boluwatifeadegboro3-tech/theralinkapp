@@ -86,7 +86,7 @@ export function ClientDetailPanel({
                 {moodIcon}
                 {client.lastCheckIn
                   ? `Mood ${client.lastCheckIn.mood_int}/10 · ${formatDistanceToNow(new Date(client.lastCheckIn.created_at), { addSuffix: true })}`
-                  : 'No check-in data'}
+                  : 'No check in data'}
               </p>
             </div>
             {client.hasRiskFlag && (

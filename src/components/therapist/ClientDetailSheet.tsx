@@ -308,7 +308,7 @@ export function ClientDetailSheet({ client, open, onOpenChange, onChat }: Client
                     ) : (
                       <div className="space-y-3">
                         {riskFlags.map(flag => {
-                          // Find the triggering check-in from our loaded check-ins
+                          // Find the triggering check in from our loaded check ins
                           const triggerCi = flag.checkin_id ? checkIns.find(ci => ci.id === flag.checkin_id) : null;
                           return (
                             <div key={flag.id} className="rounded-lg border border-destructive/20 bg-card p-3 space-y-2">

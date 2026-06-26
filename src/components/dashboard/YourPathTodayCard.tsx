@@ -12,7 +12,7 @@ import { toast } from '@/hooks/use-toast';
 /**
  * Unified top-of-dashboard card that progresses through:
  *   A. "What are you carrying?" (chip selection + custom)
- *   B. "How are you feeling right now?" (mini check-in)
+ *   B. "How are you feeling right now?" (mini check in)
  *   C. "Your Path Today" (3-step personalised plan)
  *
  * State is derived — no separate flag column. Replaces FirstJourneyCard +
@@ -273,7 +273,7 @@ function CheckinStage({
     } catch (e: any) {
       toast({
         variant: 'destructive',
-        title: "Couldn't save check-in",
+        title: "Couldn't save check in",
         description: e?.message ?? 'Please try again.',
       });
     } finally {
@@ -294,7 +294,7 @@ function CheckinStage({
             <Heart className="h-5 w-5 text-primary" />
           </div>
           <div className="min-w-0">
-            <p className="eyebrow" style={{ color: '#4a7c6a' }}>Quick check-in</p>
+            <p className="eyebrow" style={{ color: '#4a7c6a' }}>Quick check in</p>
             <h3 className="font-display font-light text-lg text-foreground leading-tight">
               How are you feeling <em className="text-gold not-italic italic">right now?</em>
             </h3>
@@ -349,7 +349,7 @@ function CheckinStage({
           onClick={() => navigate('/check-in')}
           className="text-xs text-muted-foreground hover:text-foreground px-2 py-2 whitespace-nowrap"
         >
-          Full check-in
+          Full check in
         </button>
       </div>
     </motion.div>
@@ -377,7 +377,7 @@ function PathStage({
   const { data: dash } = useDashboardData();
 
   const path = useMemo(() => {
-    // Use the latest check-in (today's if present, else most recent) to colour today's path.
+    // Use the latest check in (today's if present, else most recent) to colour today's path.
     const sorted = [...(dash?.checkIns ?? [])].sort(
       (a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime(),
     );

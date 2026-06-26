@@ -33,8 +33,8 @@ const ASSESSMENT_OPTIONS = [
   },
   {
     type: 'who5' as AssessmentType,
-    name: 'Well-Being Index (WHO-5)',
-    description: 'Measure your overall well-being',
+    name: 'Wellbeing Index (WHO-5)',
+    description: 'Measure your overall wellbeing',
     icon: Sparkles,
     color: 'text-emerald-500',
     bgColor: 'bg-emerald-50 dark:bg-emerald-950/30',
@@ -107,7 +107,7 @@ export function OnboardingAssessment({ onComplete, onBack, onSkip }: OnboardingA
           </div>
           <CardTitle>Baseline Assessment</CardTitle>
           <CardDescription>
-            A quick check-in helps us personalize your experience and track your progress over time.
+            A quick check in helps us personalize your experience and track your progress over time.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">

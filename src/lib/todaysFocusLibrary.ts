@@ -201,8 +201,8 @@ export const ORIENTATION_FOCUSES: DailyFocus[] = [
     id: 'orient-morning',
     category: 'self_compassion',
     title: 'A soft start',
-    prompt: 'A two-minute check-in is the gentlest place to begin. Just notice how today is landing — no judgement, no plan.',
-    ctaLabel: 'Start a check-in',
+    prompt: 'A two-minute check in is the gentlest place to begin. Just notice how today is landing — no judgement, no plan.',
+    ctaLabel: 'Start a check in',
     ctaRoute: '/check-in',
   },
   {

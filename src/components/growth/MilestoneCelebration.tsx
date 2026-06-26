@@ -40,7 +40,7 @@ export function MilestoneCelebration({ currentStreak, totalJournalEntries, longe
 
   const milestones: Milestone[] = [
     { id: 'streak-7', label: '7-Day Streak', icon: Trophy, unlocked: currentStreak >= 7 },
-    { id: 'checkins-30', label: '30 Check-Ins', icon: Star, unlocked: totalJournalEntries >= 30 },
+    { id: 'checkins-30', label: '30 Check ins', icon: Star, unlocked: totalJournalEntries >= 30 },
     { id: 'calm-week', label: 'Calm Week', icon: Shield, unlocked: longestCalmStreak >= 7 },
     { id: 'sprint-done', label: 'Sprint Complete', icon: Rocket, unlocked: sprintCompleted },
   ];

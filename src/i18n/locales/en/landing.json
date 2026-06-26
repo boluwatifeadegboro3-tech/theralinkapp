@@ -20,7 +20,7 @@
       "row3Name": "Priya S.",
       "row3Time": "5:00pm",
       "prepEyebrow": "Session prep · Amara O.",
-      "checkinsLabel": "check-ins since last session",
+      "checkinsLabel": "check ins since last session",
       "reflectionsLine": "Reflections logged · 3 mood entries",
       "flag": "High stress flagged Tuesday"
     },
@@ -66,7 +66,7 @@
     "steps": {
       "invite": {
         "title": "Invite clients",
-        "description": "Therapists choose suitable clients who may benefit from between-session support."
+        "description": "Therapists choose suitable clients who may benefit from between sessions support."
       },
       "engage": {
         "title": "Clients engage between sessions",
@@ -174,7 +174,7 @@
     "eyebrow": "How it works",
     "headline": "Small steps, on the days you need them.",
     "steps": {
-      "1": { "title": "Check in when you need to", "body": "Two-minute mood and feeling check-ins, whenever something comes up." },
+      "1": { "title": "Check in when you need to", "body": "Two-minute mood and feeling check ins, whenever something comes up." },
       "2": { "title": "Reflect in your own words", "body": "A private space to put down what's hard, what's helped, what you noticed." },
       "3": { "title": "Carry it into your next session", "body": "If you have a therapist on Theralink, what you share gives them gentle context. If not, it's still yours to keep." }
     }
@@ -191,7 +191,7 @@
   },
   "feelingsPreview": {
     "eyebrow": "A look inside",
-    "headline": "How a check-in feels.",
+    "headline": "How a check in feels.",
     "time": "Tonight · 9:42pm",
     "reflection": "Today felt like too much. I just need somewhere to put it down before I sleep."
   },

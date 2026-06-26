@@ -39,7 +39,7 @@ export function MoodCalendar({ checkIns }: MoodCalendarProps) {
     const map = new Map<string, CheckIn>();
     checkIns.forEach((c) => {
       const dateKey = format(new Date(c.created_at), 'yyyy-MM-dd');
-      // Keep the latest check-in for each day
+      // Keep the latest check in for each day
       if (!map.has(dateKey) || new Date(c.created_at) > new Date(map.get(dateKey)!.created_at)) {
         map.set(dateKey, c);
       }

@@ -137,13 +137,13 @@ export function useBestNextStep(): { step: BestNextStep | null; loading: boolean
       }
     }
 
-    // No check-in today
+    // No check in today
     const todayCheckIn = checkIns.some((c: any) => isSameDay(new Date(c.created_at), new Date()));
     if (!todayCheckIn) {
       return {
         eyebrow: 'Start here',
-        message: 'A 2-minute check-in is the gentlest place to start.',
-        cta: 'Start a check-in',
+        message: 'A 2-minute check in is the gentlest place to start.',
+        cta: 'Start a check in',
         to: '/check-in',
         source: 'no-checkin',
       };

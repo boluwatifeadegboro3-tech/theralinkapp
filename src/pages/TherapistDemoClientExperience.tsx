@@ -9,7 +9,7 @@ const STEPS = ['checkin', 'journal', 'focus', 'done'] as const;
 type Step = (typeof STEPS)[number];
 
 export default function TherapistDemoClientExperience() {
-  usePageMeta({ title: 'Client experience preview · TheraLink', description: 'Preview the client check-in flow.' });
+  usePageMeta({ title: 'Client experience preview · TheraLink', description: 'Preview the client check in flow.' });
   const navigate = useNavigate();
   const [step, setStep] = useState<Step>('checkin');
 
@@ -48,7 +48,7 @@ export default function TherapistDemoClientExperience() {
             <div className="flex items-center gap-2 mb-1">
               <Smile className="h-5 w-5 text-primary" />
               <p className="text-xs uppercase tracking-wider text-muted-foreground font-semibold">
-                Daily check-in
+                Daily check in
               </p>
             </div>
             <h2 className="font-display text-xl text-foreground mb-5">

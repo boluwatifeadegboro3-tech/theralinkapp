@@ -128,7 +128,7 @@ export const DailyWellnessGoals = memo(function DailyWellnessGoals() {
           <div className="mt-3 text-center space-y-2">
             <p className="text-xs text-muted-foreground">Tap any goal to get started</p>
             <Button size="sm" variant="outline" className="gap-1.5" onClick={() => navigate('/check-in')}>
-              Start with a check-in <ArrowRight className="h-3.5 w-3.5" />
+              Start with a check in <ArrowRight className="h-3.5 w-3.5" />
             </Button>
           </div>
         )}

@@ -1,6 +1,6 @@
 // Focus Areas taxonomy v2 — 32 plain-language life experiences in 8 groups.
-// Drives onboarding, home greeting, Moments ordering, check-in prompts,
-// Thera AI greeting, and pre-session digest.
+// Drives onboarding, home greeting, Moments ordering, check in prompts,
+// Thera AI greeting, and before your session digest.
 
 export type LifeExperienceGroup =
   | 'daily_life_and_self'

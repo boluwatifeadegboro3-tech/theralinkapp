@@ -151,7 +151,7 @@ export function FunnelAnalyticsDashboard() {
       {/* Funnel Chart */}
       <Card>
         <CardHeader>
-          <CardTitle>Step-by-step drop-off</CardTitle>
+          <CardTitle>Step by step drop-off</CardTitle>
           <p className="font-serif italic text-foreground/80 text-sm mt-2">{stepInsight}</p>
         </CardHeader>
         <CardContent>

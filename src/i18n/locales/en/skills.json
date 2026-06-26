@@ -76,7 +76,7 @@
   },
   "daily": {
     "title": "Today's Suggested Skill",
-    "basedOn": "Based on your recent check-ins",
+    "basedOn": "Based on your recent check ins",
     "tryThis": "Try This"
   }
 }

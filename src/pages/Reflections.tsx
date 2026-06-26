@@ -221,7 +221,7 @@ export default function Reflections() {
               <p className="text-muted-foreground text-sm mt-1">
                 {search
                   ? 'Try a different search term'
-                  : 'Start by writing your first reflection after a check-in.'}
+                  : 'Start by writing your first reflection after a check in.'}
               </p>
             </div>
             {!search && (

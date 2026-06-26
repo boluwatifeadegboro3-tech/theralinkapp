@@ -143,7 +143,7 @@ type StepTemplate = Omit<PathStep, 'when'>;
 /**
  * Each life-context has a pool of 4–6 genuinely different step templates.
  * The builder picks 3 with distinct `kind` values, so users don't get the
- * same shape of day twice (e.g. check-in → journal → wind-down).
+ * same shape of day twice (e.g. check in → journal → wind-down).
  */
 const STEP_POOL: Record<LifeContextKey, StepTemplate[]> = {
   burnout: [
@@ -229,7 +229,7 @@ const STEP_POOL: Record<LifeContextKey, StepTemplate[]> = {
 };
 
 const GENERIC_POOL: StepTemplate[] = [
-  { kind: 'check-in', title: 'A two-minute check-in', sub: 'A small way back to you.', to: '/check-in' },
+  { kind: 'check-in', title: 'A two-minute check in', sub: 'A small way back to you.', to: '/check-in' },
   { kind: 'journal', title: 'One line about today', sub: 'Whatever\'s honest.', to: '/journal/new' },
   { kind: 'skill', title: 'A grounding minute', sub: 'Senses before thoughts.', to: '/skills' },
   { kind: 'rest', title: 'Close the day gently', sub: 'A short ritual.', to: '/ritual/evening' },

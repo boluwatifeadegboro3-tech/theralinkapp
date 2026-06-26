@@ -15,7 +15,7 @@ import { FeelingPathways } from '@/components/guide/FeelingPathways';
 const allFeatures = [
   {
     icon: BarChart3,
-    title: 'Daily Check-In',
+    title: 'Daily Check in',
     description: 'Log your mood and stress in under a minute. Track your emotional patterns over time.',
     link: '/check-in',
     color: 'text-blue-500',
@@ -43,7 +43,7 @@ const allFeatures = [
   {
     icon: BookOpen,
     title: 'Guided Tracks',
-    description: 'Step-by-step therapeutic modules on anxiety, burnout, resilience, and more.',
+    description: 'Step by step therapeutic modules on anxiety, burnout, resilience, and more.',
     link: '/tracks',
     color: 'text-emerald-500',
     bg: 'bg-emerald-500/10',
@@ -133,7 +133,7 @@ const allFeatures = [
   {
     icon: Activity,
     title: 'Mood Insights',
-    description: 'AI-powered insights based on your check-in patterns and emotional data.',
+    description: 'AI-powered insights based on your check in patterns and emotional data.',
     link: '/activity',
     color: 'text-violet-500',
     bg: 'bg-violet-500/10',
@@ -144,15 +144,15 @@ const allFeatures = [
 const goalMapping: Record<string, { description: string; features: string[] }> = {
   'manage_anxiety': {
     description: 'Work through anxiety triggers, build grounding skills, and gradually expand your comfort zone.',
-    features: ['Guided Tracks', 'Skill Library', 'Daily Check-In'],
+    features: ['Guided Tracks', 'Skill Library', 'Daily Check in'],
   },
   'reduce_stress': {
     description: 'Learn to identify stress signals early and develop sustainable recovery practices.',
-    features: ['Daily Check-In', 'Skill Library', 'Emergency Calm'],
+    features: ['Daily Check in', 'Skill Library', 'Emergency Calm'],
   },
   'improve_mood': {
     description: 'Track emotional patterns, build positive habits, and cultivate daily moments of wellbeing.',
-    features: ['Daily Check-In', 'Guided Tracks', 'Talk to Thera'],
+    features: ['Daily Check in', 'Guided Tracks', 'Talk to Thera'],
   },
   'build_resilience': {
     description: 'Strengthen your ability to bounce back from setbacks with evidence-based techniques.',
@@ -160,15 +160,15 @@ const goalMapping: Record<string, { description: string; features: string[] }> =
   },
   'better_sleep': {
     description: 'Develop calming routines and address the thoughts that keep you up at night.',
-    features: ['Skill Library', 'Daily Check-In', 'Emergency Calm'],
+    features: ['Skill Library', 'Daily Check in', 'Emergency Calm'],
   },
   'handle_burnout': {
     description: 'Recognise burnout patterns, protect your energy, and rebuild meaningful engagement.',
-    features: ['Guided Tracks', 'Daily Check-In', 'Peer Circles'],
+    features: ['Guided Tracks', 'Daily Check in', 'Peer Circles'],
   },
   'process_emotions': {
     description: 'Learn to sit with difficult feelings, name them, and move through them with more ease.',
-    features: ['Talk to Thera', 'Daily Check-In', 'Skill Library'],
+    features: ['Talk to Thera', 'Daily Check in', 'Skill Library'],
   },
   'connect_with_others': {
     description: 'Find belonging in a safe community where vulnerability is strength.',
@@ -298,9 +298,9 @@ export default function AppGuide() {
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-2 text-sm text-muted-foreground">
-              <p>• <strong>Consistency over intensity</strong> — A 2-minute daily check-in is more valuable than an hour once a month.</p>
+              <p>• <strong>Consistency over intensity</strong> — A 2-minute daily check in is more valuable than an hour once a month.</p>
               <p>• <strong>Start small</strong> — Pick one track or one skill and give it a proper try before exploring others.</p>
-              <p>• <strong>Be honest</strong> — Your check-ins are private. The more authentic your data, the better insights you'll receive.</p>
+              <p>• <strong>Be honest</strong> — Your check ins are private. The more authentic your data, the better insights you'll receive.</p>
               <p>• <strong>Ask for help</strong> — Use the emergency calm tools whenever you need them. There's no threshold for "bad enough."</p>
             </CardContent>
           </Card>

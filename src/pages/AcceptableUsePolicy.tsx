@@ -51,7 +51,7 @@ function generatePDF() {
 
   heading('3. Acceptable Use');
   write('You may use Theralink to:', 9);
-  write('• Complete check-ins, reflections, and journal entries for personal emotional regulation', 9);
+  write('• Complete check ins, reflections, and journal entries for personal emotional regulation', 9);
   write('• Participate in Peer Support Circles in a respectful manner', 9);
   write('• Use guided tracks and skill library resources for self-development', 9);
   write('• Communicate with your therapist through the platform', 9);
@@ -158,7 +158,7 @@ export default function AcceptableUsePolicy() {
               <h2 className="text-xl font-semibold text-foreground">3. Acceptable Use</h2>
               <p className="text-muted-foreground leading-relaxed">You may use Theralink to:</p>
               <ul className="list-disc pl-6 space-y-1.5 text-muted-foreground">
-                <li>Complete check-ins, reflections, and journal entries for personal emotional regulation</li>
+                <li>Complete check ins, reflections, and journal entries for personal emotional regulation</li>
                 <li>Participate in Peer Support Circles in a respectful manner</li>
                 <li>Use guided tracks and skill library resources for self-development</li>
                 <li>Communicate with your therapist through the platform</li>

@@ -37,7 +37,7 @@ export function OutcomeTrendChart({
     return (
       <Card className={className}>
         <CardContent className="p-4 text-center text-muted-foreground text-sm">
-          No data yet. Complete a weekly check-in to see trends.
+          No data yet. Complete a weekly check in to see trends.
         </CardContent>
       </Card>
     );

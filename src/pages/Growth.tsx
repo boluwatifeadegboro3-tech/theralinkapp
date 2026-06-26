@@ -186,7 +186,7 @@ export default function Growth() {
   const maxTheme = Math.max(1, ...themes.map((t: any) => t.count));
 
   const summary = filledWeek.length === 0
-    ? "No check-ins yet this week. When you're ready, a single tap counts."
+    ? "No check ins yet this week. When you're ready, a single tap counts."
     : `You showed up ${checkins} ${checkins === 1 ? 'time' : 'times'} this week and mood averaged ${avgMood} — keep noticing what helps.`;
 
   return (

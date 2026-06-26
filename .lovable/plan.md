@@ -1,101 +1,93 @@
-## Goal
 
-Make **Your Path Today** genuinely intelligent and personal, fix the broken Update flow, fix the tablet footer, and do the internal `carrying` → `life_context` rename — without touching any user-facing copy.
+# Plan: Today's Focus v3 + Theralink Notices v2 + Copy Dehyphenation
 
----
+## Part 1 — Today's Focus: 40% anchor + 60% adaptive
 
-## 1. Fix the Update button
+**File: `src/lib/todaysFocusAnchor.ts`** (new)
+Pure function `getTimeAnchor(date)` returning one of four anchors:
+- 6–12: "Good morning. A good day to start with one small thing."
+- 12–17: "Halfway through. How's the day sitting with you?"
+- 17–24: "The day is winding down. Give yourself permission to let it."
+- 0–6: "It's late. Whatever brought you here, you don't have to figure it out tonight."
 
-Currently the pencil "Update" in the top-right of `YourPathTodayCard` toggles internal state but doesn't reliably re-open the carrying picker on tablet/desktop because it sits outside the stage stack and the override is cleared by the next data refetch.
+**File: `supabase/functions/generate-todays-focus/index.ts`** (edit)
+- Accept `time_band` in payload.
+- Update system prompt to instruct the model: output an **adaptive extension** (≤25 words) that continues the anchor naturally based on life_context + recent check-ins + dominant mood/tags. Tone aware (grief, burnout, anxious, busy mind, etc.). Returns `{ extension, cta_label, cta_route }`.
+- If life_context empty AND last-7d check-ins < 2 → return `{ extension: null }` so client renders anchor only.
 
-- Rewire Update to push the card into the `carrying` stage and persist that override until the user explicitly saves (not on refetch).
-- Replace the tiny pencil with a clearer pill: **"✏️ Update what I'm carrying"** at the bottom-right of the path stage (label change is a behaviour/affordance change, not a therapeutic copy change — confirm if you'd rather keep the small icon).
-- Verify on tablet via Playwright that tapping it opens the picker.
+**File: `src/components/dashboard/DailyFocusCard.tsx`** (edit)
+- Render anchor (always visible, bold) + adaptive extension (lighter weight, second line) when present.
+- CTA only when adaptive layer returned a route; otherwise no button (anchor stands alone).
 
-## 2. Fix tablet footer (bottom nav)
+**File: `src/hooks/useDailyFocus.ts`** (edit)
+- Compute current time band client-side, pass to edge function.
+- Re-fetch when band changes mid-day (e.g. user opens app in evening after morning generation).
+- Cache key includes time band so each band gets its own daily entry.
 
-The bottom nav uses `md:hidden`, which hides it on tablets in portrait (≥768px). On iPad portrait the desktop sidebar is also hidden, leaving no nav at all.
+**DB migration**: add `time_band TEXT` column to `daily_focus` so multiple per day are allowed (one per band).
 
-- Audit `BottomNav` / `DesktopShell` / `ClientSidebar` breakpoints.
-- Show bottom nav up to `lg` (instead of `md`), and only mount the desktop sidebar from `lg` and up. This matches the existing rule "Desktop (lg+) uses full viewport with ClientSidebar".
+## Part 2 — Theralink Notices: confidence thresholds + positive templates
 
-## 3. Make Your Path Today genuinely intelligent
+**File: `src/hooks/useTheralinkNotices.ts`** (rewrite logic)
 
-Replace the current static matrix with a real generator that uses what the user has actually told the app.
+New gate function: a candidate notice only fires when ALL true:
+1. Theme/tag/topic appears in **≥5 separate entries** (check-ins + journal entries combined where applicable).
+2. Span between first and last occurrence **≥7 days**.
+3. Meaningful signal: mood delta ≥1 over baseline, OR check-in frequency up ≥30%, OR escalating language (count of intensifier tags rising).
+4. 48-hour cooldown after any risk_flag or check-in with mood ≤2 / stress ≥9.
+5. 7-day cooldown on the same notice key for the user.
+6. 14-day cooldown after dismissal (extend `theralink_notices_dismissed` query to filter by dismissed_at within 14d).
+7. Max 1 notice per day (check most recent surfaced timestamp).
 
-### Inputs the generator will read
-- `profiles.life_experiences` + `custom_focus_areas` (what they're carrying).
-- Last 7 days of `check_ins` (mood, stress, tags, free-text reflections).
-- Last 7 days of `risk_flags` (overwhelm, spiraling).
-- `user_memory_items` (things Theralink has remembered, e.g. "work overwhelming", "breakup").
-- Time of day on the device.
+**Positive templates** added to candidate pool:
+- Calm-after-journaling: if avg mood on journal days > non-journal days by ≥1 over 14d.
+- Consistency uptick: ≥5 distinct check-in days this week vs ≤2 last week.
+- Lighter language: dominant tag last week is "heavy" family, this week is "neutral/positive" family.
+- Theme fading: prior 14d theme count vs current 7d count drops ≥50%.
 
-### Output (per day, cached in `daily_focus`)
-```
-{
-  theme,            // human, second-person, e.g. "Today, be gentle with yourself."
-  why,              // 1–2 sentence personalised rationale that names what was logged
-  steps: [
-    { when: "Right now" | "Later today" | "Tonight",
-      title, sub, to, kind }   // kind ∈ check-in | journal | skill | tool | rest | companion | none
-  ]
-}
-```
+**Problem templates** (kept, rephrased to brief):
+- Theme weighing: "[theme] has come up in several of your entries lately. Is that still weighing on you?"
+- Night-shift: most check-ins in last 7d after 9pm AND ≥30% increase over prior 7d.
+- Week feels heavier: this-week avg mood ≥1 below prior-week avg, plus ≥5 check-ins.
 
-### Intelligence layer
-- Primary path: call the existing `generate-todays-focus` edge function, extend its prompt with:
-  - the resolved primary life-context + secondary,
-  - last 7 days mood/stress trend + most recent tags,
-  - the most recent `user_memory_items` (for the "Last week you told me…" feel),
-  - an explicit instruction to produce **3 steps that are genuinely different per life situation** (not always check-in / journal / wind-down) and to vary **kind** across the three steps.
-- Variant pool per life-context × mood bucket in `yourPathLibrary.ts` is rewritten as a *fallback* (used only if the AI call fails). Each variant now hits the brief: e.g. burnout = priorities + energy audit + permission to stop; breakup = no-contact micro-commit + name the hardest feeling + gratitude-for-what-remains; grief = name an emotion + a memory that makes you smile + rest is enough.
-- Diversity constraint: the builder enforces 3 different `kind`s, so the user never sees breath → journal → reflection three days in a row.
-- Daily refresh + invalidation: regenerate when life_experiences change, when a new risk_flag fires, or when the day rolls over.
+**DB migration**: add `surfaced_at TIMESTAMPTZ` and `dismissed_at TIMESTAMPTZ` to `theralink_notices_dismissed`, plus a new `theralink_notices_surfaced` log table (id, user_id, notice_key, surfaced_at) to track the 7-day per-key cooldown and the 1-per-day cap.
 
-### Labels
-- Replace internal "Morning / Midday / Evening" with `"Right now" | "Later today" | "Tonight"` derived from current hour. (This is a label change inside the path generator, not a change to any onboarding or therapeutic prompt copy.)
+**File: `src/components/dashboard/TheralinkNoticeCard.tsx`** (edit)
+- Single-tap dismiss already exists; ensure dismiss writes `dismissed_at = now()`.
+- No push notification surface — already dashboard-only, verify nothing in `usePushNotifications.ts` references notices (it doesn't, confirmed).
 
-## 4. Resolve "Your Path Today" vs "Your Focus" overlap
+## Part 3 — Dehyphenation sweep
 
-Both surfaces read from the same `life_experiences` array. To remove the duplication without removing functionality:
+Scope: **UI copy only** in `.tsx`, `.ts` string literals that render to users, and all `src/i18n/locales/**/*.json` files (15 languages — apply pattern only in English; other locales keep their own rules).
 
-- Keep one canonical card on the dashboard: **Your Path Today**.
-- Demote the standalone "Your Focus" list to a compact strip *inside* the path card's footer ("Based on: anxiety · relationship · sleep") with a tap target that opens the same Update sheet from §1.
-- Remove the duplicate `FocusSuggestionsCard` mount from `Dashboard.tsx`.
+Process:
+1. Run `rg -n "check-in|check-ins|pre-session|between-session|well-being|self-care|step-by-step|day-to-day|real-time|on-board|on-boarding|log-in"` in `src/` and `supabase/functions/_shared/transactional-email-templates/`.
+2. Replace per the user's mapping table. Disambiguate verb vs noun by surrounding context:
+   - "check in" when preceded by "to/your/a quick/daily".
+   - "check in" used as noun phrase like "your check in" (per user spec).
+3. Exclude:
+   - Identifiers, type names, route paths (`/check-in`, `/pre-session`), DB column names, query keys, CSS classes, test IDs, file names, import paths.
+   - The site title en dash.
+   - Non-English locale files.
+4. Audit areas explicitly: Moments screens (6), Thera AI system prompts in `supabase/functions/support-chat`, Find Support, therapist dashboard, client dashboard, Focus Areas, Settings, onboarding, notifications, errors, tooltips, empty states.
 
-## 5. Memory-aware opening line
+Deliverable: at the end, a markdown list grouped by file with each replaced phrase and line number.
 
-Add a one-line preface above the theme when there is relevant memory, e.g.
+## Testing walkthrough (delivered with the ship message)
 
-> "Last week you mentioned work felt overwhelming, and yesterday your stress was high. Let's keep today simple."
+**Today's Focus**
+1. As a user with `life_experiences = ['grief']`, open dashboard at 8am → anchor "Good morning…" + adaptive "Grief doesn't follow a schedule…" line.
+2. Reopen at 1pm → midday anchor with grief-toned extension.
+3. Reopen at 11pm → late anchor; CTA may suggest journal or evening ritual.
+4. New user with no life_context and 0 check-ins → anchor only, no extension, no CTA.
 
-Generated by the same edge function from `user_memory_items` + last week's check-in summary. Hidden if there's nothing meaningful to say.
-
-## 6. Internal rename: `carrying` → `life_context`
-
-> Database check: there is **no column named `carrying`** in the public schema (verified). The term lives only in app code as a state name, prop name, URL/query key, type field, and edge-function payload key. Treat this as a pure code rename.
-
-Rename, in code only, with **zero user-facing copy changes**:
-
-- Types/interfaces in `src/lib/yourPathLibrary.ts` — `CarryingKey` → `LifeContextKey`, `carryingKeysFromAny` → `lifeContextKeysFromAny`, `carryingLabel` → `lifeContextLabel`, `customCarrying` → `customLifeContext`, builder arg `carrying` → `lifeContext`.
-- State + props in `YourPathTodayCard.tsx`: stage `'carrying'` → `'life_context'`, `onEditCarrying` → `onEditLifeContext`, payload key `carrying` → `life_context`.
-- Edge-function request/response keys in `generate-todays-focus`, `generate-daily-plan`, `build-support-path`, `suggest-focus-areas`, `support-chat`, `_shared/focusPathFallback.ts`.
-- Hook fields in `useDailyFocus`, `useTodaysFocus`, `useBestNextStep`.
-- Any URL query params using `carrying=` → `life_context=`.
-- Visible strings such as "What are you carrying?", "Because you're carrying…", "Update what I'm carrying" are **untouched**.
-- No RLS policies reference `carrying` (no DB column exists). Nothing to migrate.
-
-## Technical notes
-
-- New edge function changes are server-only; no schema migration required for §6.
-- `daily_focus` cache key bumped (`v3`) to invalidate yesterday's plans on first load after deploy.
-- Fallback library and AI prompt both emit the new `life_context` key end-to-end; the UI reads only `life_context` afterwards.
+**Theralink Notices**
+1. Seed 5 check-ins across 8 days all tagged "work stress" → notice fires on next dashboard load.
+2. Dismiss it → confirm it does not return for 14 days (manually advance via DB or test hook).
+3. Trigger a risk_flag → confirm no notice appears for 48 hours regardless of pattern.
+4. Seed pattern of 6 journal days with mood avg 7 vs 4 on non-journal days → positive "calmer after journaling" notice fires.
 
 ## Out of scope
-
-- No changes to onboarding copy, check-in prompt copy, or any therapeutic phrasing.
-- No changes to the design system, colors, or layout primitives.
-
----
-
-**One clarification before I build:** for the Update affordance in §1, are you OK with the label "✏️ Update what I'm carrying", or do you want me to keep the existing small "Update" pencil and only fix the click behaviour?
+- Visual restyle of cards (only content/logic changes).
+- Translation of dehyphenated copy into other locales.
+- New AI model selection.

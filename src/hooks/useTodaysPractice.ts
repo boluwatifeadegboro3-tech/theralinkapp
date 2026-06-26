@@ -214,7 +214,7 @@ export function useTodaysPractice() {
     if (!user) return;
 
     try {
-      // Fetch latest check-in for mood/stress context
+      // Fetch latest check in for mood/stress context
       const { data: latestCheckIn } = await supabase
         .from('check_ins')
         .select('mood_int, stress_int, feeling_tags, created_at')

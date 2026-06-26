@@ -62,7 +62,7 @@ const MESSAGES: Record<TheraMomentTrigger, string[]> = {
     "Done. You showed up every step of the way.",
   ],
   first_checkin: [
-    "Your first check-in. Welcome — I'm glad you're here.",
+    "Your first check in. Welcome — I'm glad you're here.",
     "That first step is often the hardest. You did it.",
   ],
   trauma_checkin: [

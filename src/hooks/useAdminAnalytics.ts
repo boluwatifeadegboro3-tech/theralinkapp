@@ -218,7 +218,7 @@ export function useAdminAnalytics(dateRange: number = 30) {
         ? ((newUsersThisWeek - prevWeekUsers) / prevWeekUsers) * 100 
         : newUsersThisWeek > 0 ? 100 : 0;
 
-      // Process daily check-ins
+      // Process daily check ins
       const dailyCheckIns = processDaily(checkIns, 'created_at', dateRange);
       
       // Calculate unique active users

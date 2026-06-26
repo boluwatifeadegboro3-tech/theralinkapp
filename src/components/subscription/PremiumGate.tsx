@@ -36,7 +36,7 @@ const featureConfig = {
   ai_insights: {
     icon: Brain,
     title: 'AI Insights are a Premium Feature',
-    description: 'Get personalized AI-powered insights based on your check-ins and progress.',
+    description: 'Get personalized AI-powered insights based on your check ins and progress.',
     benefits: [
       'Pattern detection',
       'Personalized recommendations',
@@ -63,7 +63,7 @@ const featureConfig = {
       'Daily micro-action checklist',
       'Visual completion progress ring',
       'Build consistent wellness habits',
-      'Track check-ins, skills & journaling',
+      'Track check ins, skills & journaling',
     ],
   },
   mood_goals: {

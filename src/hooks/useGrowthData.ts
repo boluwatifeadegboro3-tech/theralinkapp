@@ -49,7 +49,7 @@ export function useGrowthData(days: number = 30) {
       const totalCalmingSessions = spirals.filter(s => s.state_stabilised).length;
       const totalSpiralsInterrupted = spirals.length;
 
-      // Longest check-in streak
+      // Longest check in streak
       const checkInDates = [...new Set(checkIns.map(c => format(new Date(c.created_at), 'yyyy-MM-dd')))].sort();
       let longestStreak = 0;
       let currentStreakCalc = 1;
@@ -142,7 +142,7 @@ export function useGrowthData(days: number = 30) {
         const sprintEnd = addDays(sprintStart, 7);
         const weekBefore = subDays(sprintStart, 7);
 
-        // Fetch all check-ins for sprint comparison (may be outside current range)
+        // Fetch all check ins for sprint comparison (may be outside current range)
         const { data: allCheckIns } = await supabase
           .from('check_ins')
           .select('mood_int, created_at')

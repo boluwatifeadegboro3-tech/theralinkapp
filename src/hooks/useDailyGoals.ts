@@ -48,7 +48,7 @@ export function useDailyGoals(): DailyGoalsData {
           .eq('user_id', user.id)
           .gte('practiced_at', todayISO)
           .limit(1),
-        // Journal / reflection today (check-in with reflection_text)
+        // Journal / reflection today (check in with reflection_text)
         supabase
           .from('check_ins')
           .select('id, reflection_text')
@@ -84,7 +84,7 @@ export function useDailyGoals(): DailyGoalsData {
   const goals = useMemo<DailyGoal[]>(() => {
     const d = data ?? { checkedIn: false, practicedSkill: false, readQuote: false, journaled: false };
     return [
-      { id: 'checkin', label: 'Daily check-in', completed: d.checkedIn, weight: 40, icon: '✓', route: '/check-in' },
+      { id: 'checkin', label: 'Daily check in', completed: d.checkedIn, weight: 40, icon: '✓', route: '/check-in' },
       { id: 'skill', label: 'Practice a skill', completed: d.practicedSkill, weight: 30, icon: '🧘', route: '/skill-library' },
       { id: 'quote', label: 'Read daily quote', completed: d.readQuote, weight: 15, icon: '💬', route: '#quote' },
       { id: 'journal', label: 'Write a reflection', completed: d.journaled, weight: 15, icon: '📝', route: '#reflection-writer' },

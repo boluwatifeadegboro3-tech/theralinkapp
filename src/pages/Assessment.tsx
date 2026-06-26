@@ -39,8 +39,8 @@ const ASSESSMENT_TILES = [
     type: 'who5' as AssessmentType,
     icon: Smile,
     iconColor: 'text-emerald-500',
-    badge: 'Well-being',
-    description: 'WHO Well-Being Index — Positive psychological well-being',
+    badge: 'Wellbeing',
+    description: 'WHO Wellbeing Index — Positive psychological wellbeing',
   },
   {
     type: 'dass21' as AssessmentType,
@@ -285,7 +285,7 @@ export default function Assessment() {
                 <div className="bg-muted/50 p-4 rounded-xl space-y-2 text-sm">
                   <p>
                     <strong>{info.questions.length} questions</strong> — each scored 0–{info.responseOptions[info.responseOptions.length - 1].value}, max {info.maxScore}.
-                    {info.isInverted && ' Higher scores indicate better well-being.'}
+                    {info.isInverted && ' Higher scores indicate better wellbeing.'}
                     {info.isDASS21 && ' Three subscales: Depression, Anxiety, and Stress.'}
                     {info.isCORE10 && ' Mean score of ≤1.0 is within healthy range.'}
                   </p>

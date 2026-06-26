@@ -65,7 +65,7 @@ export function ClientDetailOverview({ client }: ClientDetailOverviewProps) {
     setLoading(true);
 
     const fetchAll = async () => {
-      // For external clients, skip check-ins and risk flags (they have no platform data)
+      // For external clients, skip check ins and risk flags (they have no platform data)
       const checkInsPromise = isExternal
         ? Promise.resolve({ data: [] })
         : supabase.rpc('get_client_checkins_for_therapist', {
@@ -211,13 +211,13 @@ export function ClientDetailOverview({ client }: ClientDetailOverviewProps) {
         </Card>
       )}
 
-      {/* Recent check-ins */}
+      {/* Recent check ins */}
       {isExternal ? (
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-2 text-muted-foreground">
               <Activity className="h-4 w-4" />
-              <p className="text-sm">This client is not on Theralink — check-in data and mood tracking are not available.</p>
+              <p className="text-sm">This client is not on Theralink — check in data and mood tracking are not available.</p>
             </div>
           </CardContent>
         </Card>
@@ -233,7 +233,7 @@ export function ClientDetailOverview({ client }: ClientDetailOverviewProps) {
             {loading ? (
               <div className="space-y-2">{[1,2,3].map(i => <Skeleton key={i} className="h-8 w-full" />)}</div>
             ) : checkIns.length === 0 ? (
-              <p className="text-sm text-muted-foreground">No check-in data yet.</p>
+              <p className="text-sm text-muted-foreground">No check in data yet.</p>
             ) : (
               <div className="space-y-1.5">
                 {checkIns.slice(0, 7).map(ci => (

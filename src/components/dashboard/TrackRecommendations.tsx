@@ -99,7 +99,7 @@ const GOAL_TO_TRACK_KEYWORDS: Record<string, string[]> = {
   'trauma': ['trauma', 'grounding', 'ptsd', 'safety'],
 };
 
-// Enhanced helper function to generate recommendations based on check-in data
+// Enhanced helper function to generate recommendations based on check in data
 export function generateRecommendations(
   avgMood: number,
   avgStress: number,
@@ -168,7 +168,7 @@ export function generateRecommendations(
         id: anxietyTrack.id,
         name: anxietyTrack.name,
         reason: 'Based on recurring anxious feelings',
-        explanation: `We noticed anxiety-related feelings in ${anxietyCount} of your recent check-ins. This track teaches practical techniques to manage worry and find calm.`,
+        explanation: `We noticed anxiety-related feelings in ${anxietyCount} of your recent check ins. This track teaches practical techniques to manage worry and find calm.`,
       });
     }
   }
@@ -184,7 +184,7 @@ export function generateRecommendations(
         id: lonelinessTrack.id,
         name: lonelinessTrack.name,
         reason: 'To build connection and confidence',
-        explanation: 'Feelings of loneliness have come up in your check-ins. This track helps build social confidence and meaningful connections.',
+        explanation: 'Feelings of loneliness have come up in your check ins. This track helps build social confidence and meaningful connections.',
       });
     }
   }
@@ -201,8 +201,8 @@ export function generateRecommendations(
       recommendations.push({
         id: traumaTrack.id,
         name: traumaTrack.name,
-        reason: 'Based on signs of overwhelm in your check-ins',
-        explanation: `We noticed feelings like numbness or being triggered in your recent check-ins. This track offers gentle, body-based tools to help you feel safer.`,
+        reason: 'Based on signs of overwhelm in your check ins',
+        explanation: `We noticed feelings like numbness or being triggered in your recent check ins. This track offers gentle, body-based tools to help you feel safer.`,
       });
     }
   }
@@ -245,7 +245,7 @@ export function generateRecommendations(
         id: moodTrack.id,
         name: moodTrack.name,
         reason: 'Based on your recent mood patterns',
-        explanation: `Your average mood is ${avgMood.toFixed(1)}/10. This track offers gentle, practical steps to improve how you feel day-to-day.`,
+        explanation: `Your average mood is ${avgMood.toFixed(1)}/10. This track offers gentle, practical steps to improve how you feel day to day.`,
       });
     }
   }

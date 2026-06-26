@@ -86,7 +86,7 @@ export function HomeView({
     return () => { cancelled = true; };
   }, [user]);
 
-  // Aggregate check-ins today + mood-week-over-week
+  // Aggregate check ins today + mood-week-over-week
   useEffect(() => {
     if (!user || activeClients.length === 0) return;
     let cancelled = false;
@@ -280,7 +280,7 @@ export function HomeView({
                 ? 'Mood trending down — check coping'
                 : imminent.client.moodTrend === 'up'
                 ? 'Progress review & reinforcement'
-                : 'General check-in'}
+                : 'General check in'}
             </p>
           </div>
           <button
@@ -326,7 +326,7 @@ export function HomeView({
                     <p className="text-sm font-medium text-foreground truncate">{name}</p>
                     <p className="text-[11px] text-muted-foreground mt-0.5 flex items-center gap-1.5">
                       <Video className="h-3 w-3" />
-                      {format(parseISO(s.scheduled_for), 'h:mm a')} · Video · {checkInsCount} check-in{checkInsCount === 1 ? '' : 's'}
+                      {format(parseISO(s.scheduled_for), 'h:mm a')} · Video · {checkInsCount} check in{checkInsCount === 1 ? '' : 's'}
                     </p>
                   </div>
 

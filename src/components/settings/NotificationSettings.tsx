@@ -144,7 +144,7 @@ export function NotificationSettings({ preferences, onPreferenceChange }: Notifi
           <div className="space-y-0.5">
             <Label htmlFor="checkin-reminder">Daily Check-in Reminder</Label>
             <p className="text-sm text-muted-foreground">
-              A gentle nudge to complete your daily check-in
+              A gentle nudge to complete your daily check in
             </p>
           </div>
           <Switch

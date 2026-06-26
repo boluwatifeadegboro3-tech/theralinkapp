@@ -4,7 +4,7 @@ const ITEMS = [
   {
     num: '01',
     titleKey: 'problem.editorialItems.1.title',
-    titleFallback: 'The between-session silence',
+    titleFallback: 'The between sessions silence',
     descKey: 'problem.editorialItems.1.desc',
     descFallback:
       "A client can have their hardest moment on a Thursday night with no session until Tuesday. They have nowhere to put it — and by the time they're back in the room, the moment has passed.",

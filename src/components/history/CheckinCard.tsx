@@ -29,11 +29,11 @@ function moodMeta(m?: number | null) {
 
 function timeOfDay(iso: string): string {
   const h = new Date(iso).getHours();
-  if (h < 5) return 'Late-night check-in';
-  if (h < 12) return 'Morning check-in';
-  if (h < 17) return 'Midday check-in';
-  if (h < 21) return 'Evening check-in';
-  return 'Night check-in';
+  if (h < 5) return 'Late-night check in';
+  if (h < 12) return 'Morning check in';
+  if (h < 17) return 'Midday check in';
+  if (h < 21) return 'Evening check in';
+  return 'Night check in';
 }
 
 function fmtTime(iso: string): string {

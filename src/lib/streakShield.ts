@@ -75,7 +75,7 @@ export function calculateStreakWithShield(checkIns: { created_at: string }[]): {
 
   // Normal streak alive check
   if (mostRecentStr !== todayStr && mostRecentStr !== yesterdayStr) {
-    // Check if shield can rescue: user's last check-in was 2 days ago (skipped yesterday)
+    // Check if shield can rescue: user's last check in was 2 days ago (skipped yesterday)
     if (shieldAvailable && mostRecentStr === twoDaysAgoStr) {
       // Activate shield
       useShield();

@@ -77,12 +77,12 @@ export function AssessmentResults({
     const recommendations = [];
     if (isWho5) {
       if (assessment.severity === 'minimal') {
-        recommendations.push({ icon: CheckCircle, text: 'Your well-being is good! Keep up your positive habits and self-care practices.', color: 'text-green-600' });
+        recommendations.push({ icon: CheckCircle, text: 'Your wellbeing is good! Keep up your positive habits and self care practices.', color: 'text-green-600' });
       } else if (assessment.severity === 'mild') {
         recommendations.push({ icon: Info, text: 'Consider adding more activities that bring you joy and fulfilment.', color: 'text-yellow-600' });
         recommendations.push({ icon: Info, text: 'Focus on sleep quality and maintaining social connections.', color: 'text-yellow-600' });
       } else {
-        recommendations.push({ icon: AlertCircle, text: 'Low well-being detected. Consider taking the PHQ-9 depression screening.', color: 'text-orange-600' });
+        recommendations.push({ icon: AlertCircle, text: 'Low wellbeing detected. Consider taking the PHQ-9 depression screening.', color: 'text-orange-600' });
         recommendations.push({ icon: Info, text: 'Speaking with a mental health professional may be beneficial.', color: 'text-orange-600' });
       }
       return recommendations;
@@ -109,9 +109,9 @@ export function AssessmentResults({
     if (isCORE10) {
       const mean = assessment.total_score / 10;
       if (mean <= 1.0) {
-        recommendations.push({ icon: CheckCircle, text: 'Your distress is within the healthy range. Continue with self-care and your current support.', color: 'text-green-600' });
+        recommendations.push({ icon: CheckCircle, text: 'Your distress is within the healthy range. Continue with self care and your current support.', color: 'text-green-600' });
       } else if (mean <= 1.9) {
-        recommendations.push({ icon: Info, text: 'Moderate distress detected. Therapeutic tools and regular check-ins can help.', color: 'text-yellow-600' });
+        recommendations.push({ icon: Info, text: 'Moderate distress detected. Therapeutic tools and regular check ins can help.', color: 'text-yellow-600' });
       } else {
         recommendations.push({ icon: AlertCircle, text: 'Your score suggests significant distress. We strongly recommend speaking with a therapist.', color: 'text-red-600' });
         recommendations.push({ icon: AlertCircle, text: 'If you have thoughts of self-harm, please reach out to a crisis line immediately.', color: 'text-red-600' });
@@ -120,7 +120,7 @@ export function AssessmentResults({
     }
     // PHQ-9 / GAD-7
     if (assessment.severity === 'minimal') {
-      recommendations.push({ icon: CheckCircle, text: 'Your symptoms are minimal. Continue with your current self-care practices.', color: 'text-green-600' });
+      recommendations.push({ icon: CheckCircle, text: 'Your symptoms are minimal. Continue with your current self care practices.', color: 'text-green-600' });
     } else if (assessment.severity === 'mild') {
       recommendations.push({ icon: Info, text: 'Consider practising daily mindfulness or relaxation techniques.', color: 'text-yellow-600' });
       recommendations.push({ icon: Info, text: 'Regular exercise and sleep hygiene may help manage symptoms.', color: 'text-yellow-600' });

@@ -102,7 +102,7 @@ export function analyzePatterns(checkIns: CheckIn[]): DetectedPatterns {
     }
   }
 
-  // Preferred check-in time
+  // Preferred check in time
   let preferredCheckInTime: 'morning' | 'afternoon' | 'evening' | null = null;
   const totalCheckIns = timeStats.morning + timeStats.afternoon + timeStats.evening;
   if (totalCheckIns >= 5) {

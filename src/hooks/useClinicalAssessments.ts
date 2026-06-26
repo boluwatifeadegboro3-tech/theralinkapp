@@ -20,7 +20,7 @@ export interface ClinicalAssessment {
 export interface AssessmentQuestion {
   id: number;
   text: string;
-  reverseScored?: boolean; // for CORE-10 well-being items
+  reverseScored?: boolean; // for CORE-10 wellbeing items
 }
 
 // PHQ-9 Questions (Patient Health Questionnaire-9)
@@ -47,7 +47,7 @@ export const GAD7_QUESTIONS: AssessmentQuestion[] = [
   { id: 7, text: "Feeling afraid as if something awful might happen" },
 ];
 
-// WHO-5 Questions (WHO Well-Being Index)
+// WHO-5 Questions (WHO Wellbeing Index)
 export const WHO5_QUESTIONS: AssessmentQuestion[] = [
   { id: 1, text: "I have felt cheerful and in good spirits" },
   { id: 2, text: "I have felt calm and relaxed" },
@@ -156,10 +156,10 @@ export const CORE10_RESPONSE_OPTIONS = [
 
 // ORS Questions (Outcome Rating Scale — 4 visual analog items, 0–10)
 export const ORS_QUESTIONS: AssessmentQuestion[] = [
-  { id: 1, text: "Individually — Personal well-being" },
+  { id: 1, text: "Individually — Personal wellbeing" },
   { id: 2, text: "Interpersonally — How well things are going in close relationships" },
   { id: 3, text: "Socially — Satisfaction with work, school, friendships" },
-  { id: 4, text: "Overall — General sense of well-being" },
+  { id: 4, text: "Overall — General sense of wellbeing" },
 ];
 
 // SRS Questions (Session Rating Scale — 4 visual analog items, 0–10)
@@ -362,8 +362,8 @@ export function getAssessmentInfo(type: AssessmentType) {
   if (type === 'who5') {
     return {
       name: 'WHO-5',
-      fullName: 'WHO Well-Being Index',
-      description: 'A validated measure of positive psychological well-being',
+      fullName: 'WHO Wellbeing Index',
+      description: 'A validated measure of positive psychological wellbeing',
       questions: WHO5_QUESTIONS,
       maxScore: 25,
       getSeverity: getWHO5Severity,

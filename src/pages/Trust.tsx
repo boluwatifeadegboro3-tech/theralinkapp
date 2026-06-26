@@ -95,7 +95,7 @@ export default function Trust() {
                   even if there were a bug in our application code.</li>
                 <li>Roles live in a separate table from user profiles to prevent the most common
                   privilege-escalation patterns.</li>
-                <li>Sensitive therapist actions (viewing a client's check-ins, opening a pre-session
+                <li>Sensitive therapist actions (viewing a client's check ins, opening a before your session
                   digest) write an entry to an audit log.</li>
                 <li>Edge functions validate session tokens explicitly. No implicit trust of any
                   user-supplied identifier.</li>
@@ -120,7 +120,7 @@ export default function Trust() {
                   new browser or device that signs in to your account triggers an email so you can
                   catch unauthorised access immediately.</li>
                 <li><strong className="text-foreground">Per-entry sharing:</strong> Reflections,
-                  journal entries and check-ins are private by default. Clients explicitly opt in
+                  journal entries and check ins are private by default. Clients explicitly opt in
                   to share specific entries with their therapist — there is no all-or-nothing
                   switch.</li>
                 <li><strong className="text-foreground">Inactive-account retention:</strong>
@@ -152,7 +152,7 @@ export default function Trust() {
               <ul className="list-disc pl-5 space-y-1.5">
                 <li>Access a copy of your data.</li>
                 <li>Correct anything that is wrong.</li>
-                <li>Delete your account — this cascades to remove your check-ins, reflections,
+                <li>Delete your account — this cascades to remove your check ins, reflections,
                   messages, assignments and audit history across the platform.</li>
                 <li>Restrict or object to processing.</li>
                 <li>Port your data to another service.</li>

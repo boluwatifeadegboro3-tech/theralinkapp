@@ -51,7 +51,7 @@ export function NudgeTimeCard() {
           Preferred nudge time
         </CardTitle>
         <CardDescription>
-          When should we tap you on the shoulder? Friction kills check-in rates, so we keep it to one gentle nudge a day.
+          When should we tap you on the shoulder? Friction kills check in rates, so we keep it to one gentle nudge a day.
         </CardDescription>
       </CardHeader>
       <CardContent>

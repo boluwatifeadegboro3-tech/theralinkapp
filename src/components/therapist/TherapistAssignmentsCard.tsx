@@ -140,7 +140,7 @@ export const TherapistAssignmentsCard = ({ userId }: TherapistAssignmentsCardPro
           <CardTitle className="flex items-center gap-2 text-lg">
             <ClipboardList className="h-5 w-5 text-primary" />
             Therapist Assignments
-            <FeatureInfo info="Tasks and exercises assigned by your therapist for between-session practice." />
+            <FeatureInfo info="Tasks and exercises assigned by your therapist for between sessions practice." />
             <Badge variant="secondary" className="ml-auto">
               {assignments.length} pending
             </Badge>

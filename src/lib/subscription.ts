@@ -6,7 +6,7 @@ export const SUBSCRIPTION_TIERS = {
     dailySpiralLimit: 1,
     dailyCalmNowLimit: 2,
     features: [
-      '3 Thera check-ins per day',
+      '3 Thera check ins per day',
       'Core grounding & breathing tools',
       'Breath pacing exercises',
       'Mental health resource library',

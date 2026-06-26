@@ -8,7 +8,7 @@ import { supabase } from '@/integrations/supabase/client';
 type Answer = 'helping' | 'figuring_out' | 'instead_of_reaching_out';
 
 /**
- * Week-4 soft check-in. Shows once for users whose account is between 25 and 35
+ * Week-4 soft check in. Shows once for users whose account is between 25 and 35
  * days old and who haven't answered yet. If they say "using it instead of
  * reaching out", we surface Find Support / invite-therapist as soft CTAs.
  */

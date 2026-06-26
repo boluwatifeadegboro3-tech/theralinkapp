@@ -34,7 +34,7 @@ export function ClientPatternDetection({ checkIns, clientName }: ClientPatternDe
         </CardHeader>
         <CardContent className="px-4 pb-4">
           <p className="text-sm text-muted-foreground">
-            Need at least 5 check-ins to detect patterns. {clientName} has {checkIns.length} so far.
+            Need at least 5 check ins to detect patterns. {clientName} has {checkIns.length} so far.
           </p>
         </CardContent>
       </Card>
@@ -80,7 +80,7 @@ export function ClientPatternDetection({ checkIns, clientName }: ClientPatternDe
           </div>
         )}
 
-        {/* Preferred check-in time */}
+        {/* Preferred check in time */}
         {patterns.preferredCheckInTime && (
           <div className="flex items-center gap-2 text-sm">
             <Calendar className="h-3.5 w-3.5 text-muted-foreground shrink-0" />

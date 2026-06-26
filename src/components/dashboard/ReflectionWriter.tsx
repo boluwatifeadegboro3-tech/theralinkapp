@@ -59,7 +59,7 @@ export const ReflectionWriter = memo(function ReflectionWriter({ open, onOpenCha
 
   const saveReflection = useMutation({
     mutationFn: async () => {
-      if (!user || !todayCheckIn) throw new Error('No check-in found');
+      if (!user || !todayCheckIn) throw new Error('No check in found');
       const { error } = await supabase
         .from('check_ins')
         .update({ reflection_text: text.trim() })

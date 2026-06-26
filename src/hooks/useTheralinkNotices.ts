@@ -4,35 +4,41 @@ import { useAuth } from '@/lib/auth';
 import { useDashboardData } from '@/hooks/useDashboardData';
 
 /**
- * Theralink Notices — proactive gentle observations surfaced on the dashboard.
+ * Theralink Notices v2 — gentle observations on the home screen.
  *
- * Design principles (per product brief):
- *  - High confidence only. Fewer, more meaningful notices.
- *  - Mix of supportive and protective signals — not only "problems".
- *  - Each notice is keyed; once dismissed, it does not re-appear until the
- *    underlying pattern changes (we re-key when the window resets).
+ * Confidence gating (ALL must hold for a notice to fire):
+ *  1. Theme/topic appears in ≥5 separate entries.
+ *  2. First→last occurrence spans ≥7 days.
+ *  3. Meaningful signal: mood shift, frequency uptick, or escalating language.
+ *  4. 48h cooldown after any risk flag or very distressed check in (mood ≤2 / stress ≥9).
+ *  5. 7-day per-key cooldown (same notice not surfaced again for 7 days).
+ *  6. 14-day cooldown after dismissal.
+ *  7. Max one notice per user per day.
+ *
+ * Includes positive templates (calmer after journaling, lighter language, theme fading,
+ * consistency uptick) alongside problem-pattern ones.
  */
 
 export interface TheralinkNotice {
   key: string;
   tone: 'gentle' | 'supportive' | 'protective';
-  title: string; // e.g. "I've noticed something…"
+  title: string;
   body: string;
   cta?: { label: string; to: string };
 }
 
 const DAY = 1000 * 60 * 60 * 24;
+const HOUR = 1000 * 60 * 60;
 
 function daysAgo(iso: string): number {
   return Math.floor((Date.now() - new Date(iso).getTime()) / DAY);
 }
-
-function isoWeekStart(d = new Date()): string {
-  const day = d.getUTCDay();
-  const monday = new Date(d);
-  monday.setUTCDate(d.getUTCDate() - ((day + 6) % 7));
-  return monday.toISOString().slice(0, 10);
+function hoursAgo(iso: string): number {
+  return Math.floor((Date.now() - new Date(iso).getTime()) / HOUR);
 }
+
+interface SurfacedRow { notice_key: string; surfaced_at: string; }
+interface DismissedRow { notice_key: string; dismissed_at: string; }
 
 export function useTheralinkNotices(): {
   notice: TheralinkNotice | null;
@@ -41,19 +47,31 @@ export function useTheralinkNotices(): {
 } {
   const { user } = useAuth();
   const { data: dash } = useDashboardData();
-  const [dismissedKeys, setDismissedKeys] = useState<Set<string>>(new Set());
+  const [dismissed, setDismissed] = useState<DismissedRow[]>([]);
+  const [surfaced, setSurfaced] = useState<SurfacedRow[]>([]);
   const [loading, setLoading] = useState(true);
 
+  // Load cooldown bookkeeping.
   useEffect(() => {
     if (!user) { setLoading(false); return; }
     let cancelled = false;
     (async () => {
-      const { data } = await (supabase as any)
-        .from('theralink_notices_dismissed')
-        .select('notice_key')
-        .eq('user_id', user.id);
+      const since = new Date(Date.now() - 30 * DAY).toISOString();
+      const [dRes, sRes] = await Promise.all([
+        (supabase as any)
+          .from('theralink_notices_dismissed')
+          .select('notice_key, dismissed_at')
+          .eq('user_id', user.id)
+          .gte('dismissed_at', since),
+        (supabase as any)
+          .from('theralink_notices_surfaced')
+          .select('notice_key, surfaced_at')
+          .eq('user_id', user.id)
+          .gte('surfaced_at', since),
+      ]);
       if (cancelled) return;
-      setDismissedKeys(new Set((data ?? []).map((r: any) => r.notice_key as string)));
+      setDismissed((dRes.data ?? []) as DismissedRow[]);
+      setSurfaced((sRes.data ?? []) as SurfacedRow[]);
       setLoading(false);
     })();
     return () => { cancelled = true; };
@@ -61,96 +79,235 @@ export function useTheralinkNotices(): {
 
   const dismiss = useCallback(async (key: string) => {
     if (!user) return;
-    setDismissedKeys((s) => new Set(s).add(key));
+    const now = new Date().toISOString();
+    setDismissed((rows) => [...rows, { notice_key: key, dismissed_at: now }]);
     await (supabase as any).from('theralink_notices_dismissed').insert({
       user_id: user.id,
       notice_key: key,
+      dismissed_at: now,
     });
   }, [user]);
 
   const notice = useMemo<TheralinkNotice | null>(() => {
-    if (!dash) return null;
-    const checkIns = dash.checkIns ?? [];
-    const candidates: TheralinkNotice[] = [];
-    const week = isoWeekStart();
+    if (!dash || !user) return null;
+    const checkIns = (dash.checkIns ?? []) as any[];
+    if (checkIns.length === 0) return null;
 
-    // 1. Missed check-ins (3+ days)
-    if (checkIns.length > 0) {
-      const since = daysAgo(checkIns[0].created_at);
-      if (since >= 3) {
-        candidates.push({
-          key: `missed-${since >= 7 ? '7' : '3'}d-${week}`,
-          tone: 'gentle',
-          title: "I've noticed something…",
-          body: `It's been ${since} days since your last check-in. No pressure — how are you doing today?`,
-          cta: { label: 'Quick check-in', to: '/check-in' },
-        });
-      }
-    }
+    // ── Cooldown gates ────────────────────────────────────────────────
+    // (4) 48h after any risk flag or very distressed check in.
+    if (dash.hasRiskFlag) return null;
+    const recentDistress = checkIns.some((c) => {
+      const h = hoursAgo(c.created_at);
+      if (h > 48) return false;
+      return (c.mood_int != null && c.mood_int <= 2) || (c.stress_int != null && c.stress_int >= 9);
+    });
+    if (recentDistress) return null;
 
-    // 2. Rising stress — high confidence: ≥4 of last 7 with stress >= 7
-    const last7 = checkIns.filter((c: any) => daysAgo(c.created_at) <= 7);
-    const highStress = last7.filter((c: any) => (c.stress_int ?? 0) >= 7).length;
-    if (last7.length >= 5 && highStress >= 4) {
-      candidates.push({
-        key: `rising-stress-${week}`,
-        tone: 'protective',
-        title: "I've noticed something…",
-        body: `Stress has been high on ${highStress} of your last 7 check-ins. Want to take two minutes to ground?`,
-        cta: { label: 'Try a grounding skill', to: '/skills' },
-      });
-    }
+    // (7) Max one notice per day.
+    const surfacedToday = surfaced.some((s) => hoursAgo(s.surfaced_at) < 24);
+    if (surfacedToday) return null;
 
-    // 3. Recurring feeling tag — at least 5 mentions in last 10
-    const last10 = checkIns.slice(0, 10);
-    const tagCounts: Record<string, number> = {};
-    for (const c of last10) {
-      const tags = (c.feeling_tags ?? []) as string[];
-      for (const t of tags) tagCounts[t.toLowerCase()] = (tagCounts[t.toLowerCase()] ?? 0) + 1;
-    }
-    const topTag = Object.entries(tagCounts).sort((a, b) => b[1] - a[1])[0];
-    if (topTag && topTag[1] >= 5) {
-      candidates.push({
-        key: `recurring-tag-${topTag[0]}-${week}`,
-        tone: 'gentle',
-        title: "I've noticed something…",
-        body: `"${topTag[0]}" has come up a lot recently. Would you like to journal about where that's coming from?`,
-        cta: { label: 'Open a journal', to: `/journal/new?prompt=${encodeURIComponent(topTag[0])}` },
-      });
-    }
+    // Helpers for per-key cooldowns.
+    const surfacedKeyDaysAgo = (key: string): number | null => {
+      const hit = surfaced.find((s) => s.notice_key === key);
+      return hit ? Math.floor((Date.now() - new Date(hit.surfaced_at).getTime()) / DAY) : null;
+    };
+    const dismissedKeyDaysAgo = (key: string): number | null => {
+      const hit = dismissed.find((d) => d.notice_key === key);
+      return hit ? Math.floor((Date.now() - new Date(hit.dismissed_at).getTime()) / DAY) : null;
+    };
+    const passesKeyCooldown = (key: string): boolean => {
+      const surf = surfacedKeyDaysAgo(key);
+      if (surf !== null && surf < 7) return false; // (5) 7-day per-key
+      const dism = dismissedKeyDaysAgo(key);
+      if (dism !== null && dism < 14) return false; // (6) 14-day post-dismiss
+      return true;
+    };
 
-    // 4. POSITIVE: improving mood — last 7 avg vs prior 7 avg, ≥ 1 point improvement
-    const prior7 = checkIns.filter((c: any) => {
+    // ── Aggregations ──────────────────────────────────────────────────
+    const last7 = checkIns.filter((c) => daysAgo(c.created_at) <= 7);
+    const prior7 = checkIns.filter((c) => {
       const d = daysAgo(c.created_at);
       return d > 7 && d <= 14;
     });
-    if (last7.length >= 4 && prior7.length >= 4) {
-      const a = last7.reduce((s: number, c: any) => s + (c.mood_int ?? 0), 0) / last7.length;
-      const b = prior7.reduce((s: number, c: any) => s + (c.mood_int ?? 0), 0) / prior7.length;
-      if (a - b >= 1) {
+    const last14 = checkIns.filter((c) => daysAgo(c.created_at) <= 14);
+
+    const avgMood = (rows: any[]) => {
+      const xs = rows.map((r) => r.mood_int).filter((n: any) => typeof n === 'number');
+      return xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null;
+    };
+
+    const candidates: TheralinkNotice[] = [];
+
+    // ── PROBLEM patterns ─────────────────────────────────────────────
+
+    // Recurring theme/tag — ≥5 separate entries, span ≥7 days, with a
+    // meaningful signal (rising frequency this week vs last).
+    const tagAppearances = new Map<string, string[]>(); // tag → ordered created_at ISOs
+    for (const c of checkIns) {
+      const tags = (c.feeling_tags ?? []) as string[];
+      for (const raw of tags) {
+        const t = String(raw).toLowerCase().trim();
+        if (!t) continue;
+        if (!tagAppearances.has(t)) tagAppearances.set(t, []);
+        tagAppearances.get(t)!.push(c.created_at);
+      }
+    }
+    for (const [tag, times] of tagAppearances) {
+      if (times.length < 5) continue;
+      const sorted = [...times].sort();
+      const spanDays = (new Date(sorted[sorted.length - 1]).getTime() - new Date(sorted[0]).getTime()) / DAY;
+      if (spanDays < 7) continue;
+      const last7Count = times.filter((iso) => daysAgo(iso) <= 7).length;
+      const prior7Count = times.filter((iso) => {
+        const d = daysAgo(iso);
+        return d > 7 && d <= 14;
+      }).length;
+      const frequencySignal = prior7Count === 0 ? last7Count >= 2 : last7Count / Math.max(prior7Count, 1) >= 1.3;
+      if (!frequencySignal) continue;
+
+      const key = `theme-weighing-${tag}`;
+      if (!passesKeyCooldown(key)) continue;
+      candidates.push({
+        key,
+        tone: 'gentle',
+        title: "I've noticed something",
+        body: `"${tag}" has come up in several of your entries lately. Is that still weighing on you?`,
+        cta: { label: 'Open a journal', to: `/journal/new?prompt=${encodeURIComponent(tag)}` },
+      });
+    }
+
+    // Heavier-feeling week — avg mood last 7 vs prior 7 dropped ≥1, with ≥5 check ins in last 7.
+    const aMood = avgMood(last7);
+    const pMood = avgMood(prior7);
+    if (last7.length >= 5 && prior7.length >= 3 && aMood != null && pMood != null && pMood - aMood >= 1) {
+      const key = 'week-heavier';
+      if (passesKeyCooldown(key)) {
         candidates.push({
-          key: `mood-improving-${week}`,
-          tone: 'supportive',
-          title: "I've noticed something…",
-          body: `Your mood has gradually improved over the last two weeks. That's meaningful progress.`,
+          key,
+          tone: 'protective',
+          title: "I've noticed something",
+          body: "Something seems to have shifted this week — your check ins feel heavier. What's been happening?",
+          cta: { label: 'Open a journal', to: '/journal/new' },
         });
       }
     }
 
-    // 5. POSITIVE: consistency — check-ins on 5+ of last 7 distinct days
-    const distinctDays = new Set(last7.map((c: any) => c.created_at.slice(0, 10))).size;
-    if (distinctDays >= 5) {
-      candidates.push({
-        key: `consistency-${week}`,
-        tone: 'supportive',
-        title: "I've noticed something…",
-        body: `You've checked in on ${distinctDays} of the last 7 days. Showing up like that matters.`,
-      });
+    // Night-shift — more check ins after 9pm in last 7 vs prior 7, ≥30% rise, ≥5 entries.
+    const nightCount = (rows: any[]) =>
+      rows.filter((c) => {
+        const h = new Date(c.created_at).getHours();
+        return h >= 21 || h < 3;
+      }).length;
+    const ln = nightCount(last7);
+    const pn = nightCount(prior7);
+    if (last7.length >= 5 && ln >= 3 && (pn === 0 ? ln >= 3 : ln / Math.max(pn, 1) >= 1.3)) {
+      const key = 'night-shift';
+      if (passesKeyCooldown(key)) {
+        candidates.push({
+          key,
+          tone: 'gentle',
+          title: "I've noticed something",
+          body: "You've been checking in more at night recently. How are the evenings feeling?",
+          cta: { label: 'Try the evening ritual', to: '/ritual/evening' },
+        });
+      }
     }
 
-    // Pick first non-dismissed
-    return candidates.find((n) => !dismissedKeys.has(n.key)) ?? null;
-  }, [dash, dismissedKeys]);
+    // ── POSITIVE patterns ────────────────────────────────────────────
+
+    // Calmer after journaling — mood on days with a reflection > non-reflection days, by ≥1, over 14d, with ≥5 reflections.
+    const journalDays = last14.filter((c) => typeof c.reflection === 'string' && c.reflection.trim().length > 0);
+    const nonJournalDays = last14.filter((c) => !(typeof c.reflection === 'string' && c.reflection.trim().length > 0));
+    const aJ = avgMood(journalDays);
+    const aN = avgMood(nonJournalDays);
+    if (journalDays.length >= 5 && aJ != null && aN != null && aJ - aN >= 1) {
+      const key = 'calmer-after-journaling';
+      if (passesKeyCooldown(key)) {
+        candidates.push({
+          key,
+          tone: 'supportive',
+          title: "I've noticed something",
+          body: 'You seem to feel calmer after journaling. It might be worth keeping that habit.',
+        });
+      }
+    }
+
+    // Consistency uptick — ≥5 distinct check in days this week vs ≤2 last week.
+    const distinct = (rows: any[]) => new Set(rows.map((c) => c.created_at.slice(0, 10))).size;
+    if (distinct(last7) >= 5 && distinct(prior7) <= 2) {
+      const key = 'consistency-uptick';
+      if (passesKeyCooldown(key)) {
+        candidates.push({
+          key,
+          tone: 'supportive',
+          title: "I've noticed something",
+          body: "You've been checking in more consistently this week. Something is working.",
+        });
+      }
+    }
+
+    // Lighter language — dominant tag last 7 sits in the "lighter" family while prior 7 sat in the "heavy" family.
+    const HEAVY = new Set(['overwhelm','overwhelmed','anxious','anxiety','panic','stressed','stress','sad','low','exhausted','tired','hopeless','numb','angry','irritated']);
+    const LIGHT = new Set(['calm','okay','steady','grateful','content','hopeful','relieved','focused','rested','present','grounded']);
+    const dominantFamily = (rows: any[]): 'heavy' | 'light' | null => {
+      let h = 0, l = 0;
+      for (const c of rows) for (const t of (c.feeling_tags ?? [])) {
+        const k = String(t).toLowerCase();
+        if (HEAVY.has(k)) h++;
+        else if (LIGHT.has(k)) l++;
+      }
+      if (h === 0 && l === 0) return null;
+      return h > l ? 'heavy' : 'light';
+    };
+    if (last7.length >= 5 && prior7.length >= 3 && dominantFamily(prior7) === 'heavy' && dominantFamily(last7) === 'light') {
+      const key = 'lighter-language';
+      if (passesKeyCooldown(key)) {
+        candidates.push({
+          key,
+          tone: 'supportive',
+          title: "I've noticed something",
+          body: 'This week your check ins sound a little lighter than last week. Something may have shifted.',
+        });
+      }
+    }
+
+    // Theme fading — a tag that had ≥5 mentions in prior 14d drops ≥50% in current 7d.
+    for (const [tag, times] of tagAppearances) {
+      const prior14Count = times.filter((iso) => {
+        const d = daysAgo(iso);
+        return d > 7 && d <= 21;
+      }).length;
+      const last7Count = times.filter((iso) => daysAgo(iso) <= 7).length;
+      if (prior14Count >= 5 && last7Count <= Math.floor(prior14Count * 0.5)) {
+        const key = `theme-fading-${tag}`;
+        if (!passesKeyCooldown(key)) continue;
+        candidates.push({
+          key,
+          tone: 'supportive',
+          title: "I've noticed something",
+          body: `You've mentioned "${tag}" less this week than last. Something may have shifted.`,
+        });
+      }
+    }
+
+    // Surface the first viable candidate.
+    return candidates[0] ?? null;
+  }, [dash, dismissed, surfaced, user]);
+
+  // Log surfaced so future loads honour the 1-per-day and 7-day per-key cooldowns.
+  useEffect(() => {
+    if (!user || !notice) return;
+    const alreadyLogged = surfaced.some((s) => s.notice_key === notice.key && hoursAgo(s.surfaced_at) < 24);
+    if (alreadyLogged) return;
+    (async () => {
+      await (supabase as any).from('theralink_notices_surfaced').insert({
+        user_id: user.id,
+        notice_key: notice.key,
+      });
+      setSurfaced((rows) => [...rows, { notice_key: notice.key, surfaced_at: new Date().toISOString() }]);
+    })();
+  }, [notice, user, surfaced]);
 
   return { notice, loading, dismiss };
 }

@@ -65,7 +65,7 @@ function generatePDF() {
   heading('3. Scope and Purpose');
   write('Theralink processes personal data solely for the purpose of providing the therapist portal, including: client relationship management, session notes, scheduling, outcome tracking, and AI-assisted session preparation.', 9);
   write('Data subjects include: clients of the therapist who are registered on the Theralink platform.', 9);
-  write('Categories of data processed: name, email, mood check-in data, journal entries, session notes, assessment scores, and therapist-client communications.', 9);
+  write('Categories of data processed: name, email, mood check in data, journal entries, session notes, assessment scores, and therapist-client communications.', 9);
   y += 4;
 
   heading('4. Obligations of the Processor');
@@ -170,7 +170,7 @@ export default function DataProcessingAgreement() {
               <h2 className="text-xl font-semibold text-foreground">3. Scope and Purpose</h2>
               <p className="text-muted-foreground leading-relaxed">Theralink processes personal data solely for the purpose of providing the therapist portal, including: client relationship management, session notes, scheduling, outcome tracking, and AI-assisted session preparation.</p>
               <p className="text-muted-foreground leading-relaxed"><strong>Data subjects:</strong> Clients of the therapist registered on the Theralink platform.</p>
-              <p className="text-muted-foreground leading-relaxed"><strong>Categories of data:</strong> Name, email, mood check-in data, journal entries, session notes, assessment scores, and therapist-client communications.</p>
+              <p className="text-muted-foreground leading-relaxed"><strong>Categories of data:</strong> Name, email, mood check in data, journal entries, session notes, assessment scores, and therapist-client communications.</p>
             </section>
 
             <section className="space-y-3">

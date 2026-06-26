@@ -32,7 +32,7 @@
   "notifications": {
     "title": "Notifications",
     "description": "Manage how and when you receive notifications",
-    "checkInReminder": "Daily check-in reminder",
+    "checkInReminder": "Daily check in reminder",
     "checkInTime": "Reminder time",
     "circleReminders": "Circle session reminders",
     "weeklySummary": "Weekly progress summary",

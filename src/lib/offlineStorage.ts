@@ -77,12 +77,12 @@ async function getDB(): Promise<IDBPDatabase<TheralinkDB>> {
         db.createObjectStore('emergency-exercises', { keyPath: 'type' });
       }
 
-      // Pending check-ins store (for offline sync)
+      // Pending check ins store (for offline sync)
       if (!db.objectStoreNames.contains('pending-checkins')) {
         db.createObjectStore('pending-checkins', { keyPath: 'id' });
       }
 
-      // Cached check-ins store
+      // Cached check ins store
       if (!db.objectStoreNames.contains('cached-checkins')) {
         const checkinStore = db.createObjectStore('cached-checkins', { keyPath: 'id' });
         checkinStore.createIndex('by-date', 'created_at');
@@ -163,7 +163,7 @@ export async function deletePendingCheckIn(id: string) {
   await db.delete('pending-checkins', id);
 }
 
-// Cached check-ins (for offline viewing)
+// Cached check ins (for offline viewing)
 export async function cacheCheckIns(checkIns: TheralinkDB['cached-checkins']['value'][]) {
   const db = await getDB();
   const tx = db.transaction('cached-checkins', 'readwrite');
