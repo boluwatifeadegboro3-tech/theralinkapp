@@ -17,7 +17,7 @@ import { Week4ReflectionModal } from '@/components/dashboard/Week4ReflectionModa
 
 import { HeroGreeting } from '@/components/dashboard/HeroGreeting';
 import { MoodQuickCard } from '@/components/dashboard/MoodQuickCard';
-import { FocusAreasMiniCard } from '@/components/dashboard/FocusAreasMiniCard';
+
 
 import { SectionHeader } from '@/components/dashboard/SectionHeader';
 import { BetweenSessionGrid } from '@/components/dashboard/BetweenSessionGrid';
