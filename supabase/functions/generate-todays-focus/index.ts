@@ -152,19 +152,20 @@ Deno.serve(async (req) => {
       await admin.from("daily_focus").delete().eq("id", existing.id);
     }
 
-    // Recent context.
-    const since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
-    const [checkIns, history, riskFlags] = await Promise.all([
+    // Recent context — read deeper than 7 days so we can compare yesterday + trend + rhythm.
+    const since14 = new Date(Date.now() - 14 * 24 * 60 * 60 * 1000).toISOString();
+    const since30 = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
+    const [checkInsRes, historyRes, riskFlagsRes, momentEntriesRes] = await Promise.all([
       admin
         .from("check_ins")
-        .select("mood_int,stress_int,feeling_tags,reflection,created_at")
+        .select("mood_int,stress_int,feeling_tags,reflection_text,created_at")
         .eq("user_id", user.id)
-        .gte("created_at", since)
+        .gte("created_at", since14)
         .order("created_at", { ascending: false })
-        .limit(20),
+        .limit(60),
       admin
         .from("daily_focus")
-        .select("title,category,focus_date")
+        .select("title,category,focus_date,anchor")
         .eq("user_id", user.id)
         .order("focus_date", { ascending: false })
         .limit(14),
@@ -172,8 +173,15 @@ Deno.serve(async (req) => {
         .from("risk_flags")
         .select("created_at,severity")
         .eq("user_id", user.id)
-        .gte("created_at", since)
+        .gte("created_at", since14)
         .limit(5),
+      admin
+        .from("user_tool_entries")
+        .select("tool_type,created_at")
+        .eq("user_id", user.id)
+        .gte("created_at", since30)
+        .like("tool_type", "moment_%")
+        .limit(200),
     ]);
 
     // Flatten life experiences into a string list.
@@ -205,17 +213,104 @@ Deno.serve(async (req) => {
 
     const { preferredCategories, preferredRoutes } = preferencesFromFocusAreas(focusAreas, customAreas);
 
-    const ci = checkIns.data ?? [];
+    const ci = checkInsRes.data ?? [];
+    const last7 = ci.filter((c: any) => new Date(c.created_at).getTime() >= Date.now() - 7 * 86400000);
     const todayHas = ci.some((c: any) => (c.created_at || "").slice(0, 10) === today);
-    const signal = {
-      avg_mood_7d: avg(ci.map((c: any) => c.mood_int).filter((n: any) => typeof n === "number")),
-      avg_stress_7d: avg(ci.map((c: any) => c.stress_int).filter((n: any) => typeof n === "number")),
-      top_tags_7d: topTags(ci),
-      latest_reflection: typeof ci[0]?.reflection === "string" ? ci[0].reflection.slice(0, 240) : null,
-      check_in_today: todayHas,
-      check_ins_7d_count: ci.length,
-      has_risk_flag: (riskFlags.data ?? []).length > 0,
+    const yISO = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+    const yesterday = ci.find((c: any) => (c.created_at || "").slice(0, 10) === yISO) || null;
+    const yesterdayFocus = (historyRes.data ?? []).find((h: any) => h.focus_date === yISO) || null;
+
+    // Mood trend — simple linear slope over last 5 days (mood values present).
+    const last5Mood = ci
+      .filter((c: any) => typeof c.mood_int === 'number')
+      .slice(0, 5)
+      .reverse()
+      .map((c: any) => c.mood_int);
+    let moodTrend: 'improving' | 'declining' | 'flat' | 'unknown' = 'unknown';
+    if (last5Mood.length >= 4) {
+      const first = last5Mood[0];
+      const last = last5Mood[last5Mood.length - 1];
+      const diff = last - first;
+      moodTrend = diff >= 1 ? 'improving' : diff <= -1 ? 'declining' : 'flat';
+    }
+
+    // Sustained low mood — ≥5 of last 7 with mood < 4.
+    const lowMoodCount = last7.filter((c: any) => typeof c.mood_int === 'number' && c.mood_int < 4).length;
+    const sustainedLow = lowMoodCount >= 5;
+
+    // Streak — consecutive distinct days ending today or yesterday.
+    const distinctDays = new Set(ci.map((c: any) => (c.created_at || "").slice(0, 10)));
+    let streak = 0;
+    for (let i = 0; i < 30; i++) {
+      const d = new Date(Date.now() - i * 86400000).toISOString().slice(0, 10);
+      if (distinctDays.has(d)) streak++;
+      else if (i === 0) continue; // allow no check-in yet today
+      else break;
+    }
+
+    // Typical check-in hour — histogram from last 14 days.
+    const hourCounts: Record<number, number> = {};
+    for (const c of ci) {
+      const h = new Date(c.created_at).getHours();
+      hourCounts[h] = (hourCounts[h] || 0) + 1;
+    }
+    const sortedHours = Object.entries(hourCounts).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([h]) => Number(h));
+    const currentHour = new Date().getHours();
+    const unusualTime = sortedHours.length >= 2 && !sortedHours.some((h) => Math.abs(h - currentHour) <= 2);
+
+    // Untouched Moments relevant to life_context.
+    const ALL_MOMENTS = ['spiralling', 'overwhelmed', 'ground', 'faraway', 'anger', 'grief'];
+    const triedMoments = new Set<string>();
+    for (const e of (momentEntriesRes.data ?? [])) {
+      const m = String(e.tool_type || '').replace(/^moment_/, '');
+      if (m) triedMoments.add(m);
+    }
+    const MOMENT_AFFINITY: Record<string, string[]> = {
+      grief: ['grieving', 'loss', 'pregnancy_loss', 'breakup_or_divorce'],
+      anger: ['anger', 'irritab', 'conflict'],
+      overwhelmed: ['burnt_out', 'overwhelm', 'caring_for_someone'],
+      spiralling: ['anxiet', 'overthink', 'rumination', 'panic'],
+      ground: ['trauma', 'ptsd', 'specific_event'],
+      faraway: ['not_feeling_like_myself', 'numb', 'disconnect'],
     };
+    const lifeHaystack = [...focusAreas, ...customAreas].map((s) => String(s).toLowerCase()).join(' ');
+    const relevantUntouched = ALL_MOMENTS.find((m) =>
+      !triedMoments.has(m) && (MOMENT_AFFINITY[m] || []).some((k) => lifeHaystack.includes(k))
+    ) || null;
+
+    // Latest substantive reflection (>5 words) — used for the memory line.
+    const substantiveReflection = (() => {
+      for (const c of ci) {
+        const r = typeof c.reflection_text === 'string' ? c.reflection_text.trim() : '';
+        if (r.split(/\s+/).filter(Boolean).length > 5) return r.slice(0, 240);
+      }
+      return null;
+    })();
+
+    const signal = {
+      avg_mood_7d: avg(last7.map((c: any) => c.mood_int).filter((n: any) => typeof n === "number")),
+      avg_stress_7d: avg(last7.map((c: any) => c.stress_int).filter((n: any) => typeof n === "number")),
+      top_tags_7d: topTags(last7),
+      check_in_today: todayHas,
+      check_ins_7d_count: last7.length,
+      consecutive_streak: streak,
+      sustained_low_mood: sustainedLow,
+      mood_trend_5d: moodTrend,
+      yesterday: yesterday ? {
+        mood: yesterday.mood_int,
+        stress: yesterday.stress_int,
+        tags: yesterday.feeling_tags,
+        was_hard: (yesterday.mood_int != null && yesterday.mood_int <= 3) || (yesterday.stress_int != null && yesterday.stress_int >= 8),
+      } : null,
+      yesterday_focus_title: yesterdayFocus?.title ?? null,
+      typical_hours: sortedHours,
+      current_hour: currentHour,
+      unusual_time: unusualTime,
+      relevant_untouched_moment: relevantUntouched,
+      substantive_reflection: substantiveReflection,
+      has_risk_flag: (riskFlagsRes.data ?? []).length > 0,
+    };
+
 
     const ctx = {
       today,
