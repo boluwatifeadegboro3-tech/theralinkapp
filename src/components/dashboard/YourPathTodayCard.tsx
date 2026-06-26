@@ -384,12 +384,30 @@ function PathStage({
     const today = new Date().toDateString();
     const latest = sorted.find((c) => new Date(c.created_at).toDateString() === today) ?? sorted[0];
 
-    // Memory snippets: pull from the most recent non-empty reflections in the last week.
+    // Memory snippets: pull the user's actual answers from recent reflections,
+    // never the prompt question text. Evening Ritual stores entries as
+    // "Question\nAnswer\n\nQuestion\nAnswer". We split on blank lines and keep
+    // only lines that don't look like prompts. Require >5 words to qualify.
     const weekAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
+    const extractAnswers = (raw: string): string[] => {
+      const blocks = raw.split(/\n{2,}/);
+      const out: string[] = [];
+      for (const block of blocks) {
+        const lines = block.split('\n').map((l) => l.trim()).filter(Boolean);
+        // Drop leading prompt-like lines (end in '?') and known labels.
+        const answerLines = lines.filter(
+          (l) => !l.endsWith('?') && !/^your thoughts:/i.test(l) && l !== '—',
+        );
+        const joined = answerLines.join(' ').replace(/\s+/g, ' ').trim();
+        if (!joined) continue;
+        const words = joined.split(/\s+/).filter(Boolean);
+        if (words.length > 5) out.push(joined);
+      }
+      return out;
+    };
     const memorySnippets = sorted
       .filter((c) => new Date(c.created_at).getTime() >= weekAgo)
-      .map((c: any) => (c.reflection_text || '').toString().trim())
-      .filter((s) => s.length > 0)
+      .flatMap((c: any) => extractAnswers((c.reflection_text || '').toString()))
       .slice(0, 3);
 
     return buildTodaysPath({

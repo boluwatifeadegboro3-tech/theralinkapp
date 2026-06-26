@@ -1,93 +1,104 @@
+## Three fixes for Your Path Today + white-flash + branded loading screen
 
-# Plan: Today's Focus v3 + Theralink Notices v2 + Copy Dehyphenation
+### 1. Your Path Today — copy & logic fixes (`src/lib/yourPathLibrary.ts` + `src/components/dashboard/YourPathTodayCard.tsx`)
 
-## Part 1 — Today's Focus: 40% anchor + 60% adaptive
+**A. Memory line — pull user answers, not prompt questions**
 
-**File: `src/lib/todaysFocusAnchor.ts`** (new)
-Pure function `getTimeAnchor(date)` returning one of four anchors:
-- 6–12: "Good morning. A good day to start with one small thing."
-- 12–17: "Halfway through. How's the day sitting with you?"
-- 17–24: "The day is winding down. Give yourself permission to let it."
-- 0–6: "It's late. Whatever brought you here, you don't have to figure it out tonight."
+The Evening Ritual writes `reflection_text` as `Question\nAnswer\n\nQuestion\nAnswer…`, so the current code shows the questions. Fix in `YourPathTodayCard.tsx` (PathStage `useMemo`):
 
-**File: `supabase/functions/generate-todays-focus/index.ts`** (edit)
-- Accept `time_band` in payload.
-- Update system prompt to instruct the model: output an **adaptive extension** (≤25 words) that continues the anchor naturally based on life_context + recent check-ins + dominant mood/tags. Tone aware (grief, burnout, anxious, busy mind, etc.). Returns `{ extension, cta_label, cta_route }`.
-- If life_context empty AND last-7d check-ins < 2 → return `{ extension: null }` so client renders anchor only.
+- Parse each `reflection_text`:
+  - Split on `\n\n` blocks, then within each block keep only lines that are **not** the known prompt titles and **don't end in `?`**.
+  - Strip leading labels like `Your thoughts:`.
+- Collapse whitespace, trim to the first sentence (~110 chars).
+- Require the cleaned snippet to have **>5 words** to qualify.
+- If nothing qualifies in the last 7 days → pass `memorySnippets: []` and `buildMemoryLine` returns `undefined` (already does). Card hides the line entirely (already does — verify in render).
 
-**File: `src/components/dashboard/DailyFocusCard.tsx`** (edit)
-- Render anchor (always visible, bold) + adaptive extension (lighter weight, second line) when present.
-- CTA only when adaptive layer returned a route; otherwise no button (anchor stands alone).
+Update `buildMemoryLine` to also defensively reject any snippet ending in `?` or containing `—` separating prompt fragments.
 
-**File: `src/hooks/useDailyFocus.ts`** (edit)
-- Compute current time band client-side, pass to edge function.
-- Re-fetch when band changes mid-day (e.g. user opens app in evening after morning generation).
-- Cache key includes time band so each band gets its own daily entry.
+**B. Grammar in the "why" line**
 
-**DB migration**: add `time_band TEXT` column to `daily_focus` so multiple per day are allowed (one per band).
+Replace `buildWhy` so it never combines a noun + adjective. New shape:
 
-## Part 2 — Theralink Notices: confidence thresholds + positive templates
+`Because <subject-clause>, today's plan <tail>.`
 
-**File: `src/hooks/useTheralinkNotices.ts`** (rewrite logic)
+- `subject-clause` driven by primary life context only (no tag append that creates "carrying stress and tired"):
+  - stress → `stress has been part of your week`
+  - burnout → `you've been running on empty`
+  - tired/low tags → `you've been feeling tired lately`
+  - grief → `grief doesn't follow a schedule`
+  - anxiety → `anxiety has been loud this week`
+  - breakup → `a breakup is still close`
+  - relationship → `a heavy relationship has been on your mind`
+  - work → `work has been pressing`
+  - loneliness → `loneliness has been close this week`
+  - sleep → `sleep has been broken`
+  - family → `family strain has been with you`
+  - parenting → `you've been holding a lot as a parent`
+  - change → `you're in a season of change`
+  - self_worth → `you've been hard on yourself`
+  - none → `today has its own weight`
+- `tail` keyed by mood bucket (existing mapping is fine: lowering the load / keeping things small / making space before you react / staying gentle / keeping your rhythm steady).
+- Drop the `summariseTags`-appended noun phrase entirely from the why line (we still use tags for bucket detection).
 
-New gate function: a candidate notice only fires when ALL true:
-1. Theme/tag/topic appears in **≥5 separate entries** (check-ins + journal entries combined where applicable).
-2. Span between first and last occurrence **≥7 days**.
-3. Meaningful signal: mood delta ≥1 over baseline, OR check-in frequency up ≥30%, OR escalating language (count of intensifier tags rising).
-4. 48-hour cooldown after any risk_flag or check-in with mood ≤2 / stress ≥9.
-5. 7-day cooldown on the same notice key for the user.
-6. 14-day cooldown after dismissal (extend `theralink_notices_dismissed` query to filter by dismissed_at within 14d).
-7. Max 1 notice per day (check most recent surfaced timestamp).
+**C. Specific, actionable steps**
 
-**Positive templates** added to candidate pool:
-- Calm-after-journaling: if avg mood on journal days > non-journal days by ≥1 over 14d.
-- Consistency uptick: ≥5 distinct check-in days this week vs ≤2 last week.
-- Lighter language: dominant tag last week is "heavy" family, this week is "neutral/positive" family.
-- Theme fading: prior 14d theme count vs current 7d count drops ≥50%.
+Rewrite every entry in `STEP_POOL` and `GENERIC_POOL` so each step is `Verb-led concrete action — one-line why`. Examples to apply across all 13 contexts:
 
-**Problem templates** (kept, rephrased to brief):
-- Theme weighing: "[theme] has come up in several of your entries lately. Is that still weighing on you?"
-- Night-shift: most check-ins in last 7d after 9pm AND ≥30% increase over prior 7d.
-- Week feels heavier: this-week avg mood ≥1 below prior-week avg, plus ≥5 check-ins.
+- anxiety: `Two minutes of slow breathing — Breathing is the fastest way to tell your body it's safe.`, `Cold water on your wrists — A quick body reset when things feel tight.`, `Write the worry on one line — Putting it down shrinks it.`, `5-4-3-2-1 grounding — Senses pull you out of the spiral.`, `A 10-minute screens-off wind down — A calmer body teaches a calmer mind.`
+- stress: `Pick one priority for the day — The rest can wait.`, `Brain-dump everything in your head onto the page — No filter, no order.`, `Two minutes of box breathing — Body first, plan after.`, `Close the day with a 3-line wrap up — Mark the end on purpose.`
+- burnout: `Choose one thing that actually matters today — Everything else is optional.`, `Name what's draining you most — Don't fix it yet.`, `Take a 10-minute walk away from screens — Your nervous system needs the gap.`, `Cancel one non-essential thing tonight — Permission to switch off.`
+- (same treatment for breakup, grief, relationship, family, work, loneliness, sleep, parenting, change, self_worth, generic) — every `title` is a concrete verb-led action; every `sub` is the why in one line.
 
-**DB migration**: add `surfaced_at TIMESTAMPTZ` and `dismissed_at TIMESTAMPTZ` to `theralink_notices_dismissed`, plus a new `theralink_notices_surfaced` log table (id, user_id, notice_key, surfaced_at) to track the 7-day per-key cooldown and the 1-per-day cap.
+**D. Subtitle / theme by life context**
 
-**File: `src/components/dashboard/TheralinkNoticeCard.tsx`** (edit)
-- Single-tap dismiss already exists; ensure dismiss writes `dismissed_at = now()`.
-- No push notification surface — already dashboard-only, verify nothing in `usePushNotifications.ts` references notices (it doesn't, confirmed).
+Replace `pickThemeFor` so the theme used as the card's italic subtitle is chosen by **primary life context first**, mood bucket second:
 
-## Part 3 — Dehyphenation sweep
+- burnout → `Today, less is enough.`
+- grief → `Today, gentle is enough.`
+- anxiety → `Today, one thing at a time.`
+- stress → `Today, steady is the goal.`
+- breakup → `Today, be gentle with yourself.`
+- no life context → `Today, one small thing.`
+- other contexts keep their existing themes.
 
-Scope: **UI copy only** in `.tsx`, `.ts` string literals that render to users, and all `src/i18n/locales/**/*.json` files (15 languages — apply pattern only in English; other locales keep their own rules).
+### 2. White-flash fix (global cream background)
 
-Process:
-1. Run `rg -n "check-in|check-ins|pre-session|between-session|well-being|self-care|step-by-step|day-to-day|real-time|on-board|on-boarding|log-in"` in `src/` and `supabase/functions/_shared/transactional-email-templates/`.
-2. Replace per the user's mapping table. Disambiguate verb vs noun by surrounding context:
-   - "check in" when preceded by "to/your/a quick/daily".
-   - "check in" used as noun phrase like "your check in" (per user spec).
-3. Exclude:
-   - Identifiers, type names, route paths (`/check-in`, `/pre-session`), DB column names, query keys, CSS classes, test IDs, file names, import paths.
-   - The site title en dash.
-   - Non-English locale files.
-4. Audit areas explicitly: Moments screens (6), Thera AI system prompts in `supabase/functions/support-chat`, Find Support, therapist dashboard, client dashboard, Focus Areas, Settings, onboarding, notifications, errors, tooltips, empty states.
+- `index.html`: add inline `<style>` in `<head>` setting `html, body, #root { background-color: #f7f4ef; min-height: 100%; }` so cream paints before CSS bundle loads. Add `style="background-color:#f7f4ef"` on `<body>` and `<div id="root">` as a belt-and-braces.
+- `src/index.css`: extend the `body` block to explicitly set `background-color: #f7f4ef` and add a matching `html, #root` rule (matches existing `--background` token).
+- Audit Suspense/lazy fallbacks: confirm the global suspense in `App.tsx` uses the cream-backed splash from §3 (not transparent / not white).
+- Dark Moments screens: already use their own wrapper; no change needed — they paint their dark background in the same render frame.
+- Global page transition: rely on existing `motion` fade where present; no router-level wrapper change (out of scope of the bug — flash comes from the initial paint, not the route swap).
 
-Deliverable: at the end, a markdown list grouped by file with each replaced phrase and line number.
+### 3. Branded loading screen (replaces white flash on first load)
 
-## Testing walkthrough (delivered with the ship message)
+- `index.html`: inside `<body>`, before `<div id="root">`, add a `<div id="tl-splash">` containing:
+  - Full-viewport cream background (`#f7f4ef`).
+  - Centered `<img src="/theralink-logo-plain.png" alt="Theralink" />` styled to ~140px wide, forest-green tint via the asset itself.
+  - Below: a single 6px sage-green dot using a CSS `@keyframes tl-pulse` (scale 1→1.15→1, 1.4s ease-in-out infinite).
+  - Inline CSS for `#tl-splash` (fixed, inset 0, z 9999, flex center, opacity transition 400ms) and a `.tl-splash--out { opacity: 0; pointer-events: none; }` modifier.
+  - Inline script that records `window.__tlSplashShownAt = Date.now()`.
+- `src/main.tsx`: after `createRoot(...).render(...)`, schedule removal:
+  - Wait until `requestIdleCallback` (fallback `setTimeout 0`) AND `Date.now() - __tlSplashShownAt >= 800` (min display).
+  - Hard cap: a `setTimeout` at 3000ms triggers removal regardless.
+  - Removal = add `tl-splash--out` class, then `el.remove()` after 450ms.
+- The splash appears in the very first paint (no React needed), so the white flash on first load and full refresh is eliminated. It does NOT show on route transitions.
 
-**Today's Focus**
-1. As a user with `life_experiences = ['grief']`, open dashboard at 8am → anchor "Good morning…" + adaptive "Grief doesn't follow a schedule…" line.
-2. Reopen at 1pm → midday anchor with grief-toned extension.
-3. Reopen at 11pm → late anchor; CTA may suggest journal or evening ritual.
-4. New user with no life_context and 0 check-ins → anchor only, no extension, no CTA.
+### Technical notes
 
-**Theralink Notices**
-1. Seed 5 check-ins across 8 days all tagged "work stress" → notice fires on next dashboard load.
-2. Dismiss it → confirm it does not return for 14 days (manually advance via DB or test hook).
-3. Trigger a risk_flag → confirm no notice appears for 48 hours regardless of pattern.
-4. Seed pattern of 6 journal days with mood avg 7 vs 4 on non-journal days → positive "calmer after journaling" notice fires.
+- All changes are presentation/copy; no DB or RLS changes.
+- Files touched:
+  - `src/lib/yourPathLibrary.ts` (steps pool, themes, why builder, memory-line guard).
+  - `src/components/dashboard/YourPathTodayCard.tsx` (snippet parser for `reflection_text`).
+  - `src/index.css` (cream on html/body/#root).
+  - `index.html` (inline splash + cream background).
+  - `src/main.tsx` (splash removal with min 800ms / max 3000ms).
 
-## Out of scope
-- Visual restyle of cards (only content/logic changes).
-- Translation of dehyphenated copy into other locales.
-- New AI model selection.
+### Testing the memory line
+
+1. Sign in as a client with no recent evening rituals → memory line should be absent.
+2. Open `/ritual/evening`, answer "What landed today?" with something substantive like *"work was overwhelming and I felt invisible in the team meeting"*, save.
+3. Return to the dashboard. The Your Path Today card should now show:
+   `Last week you mentioned work was overwhelming and I felt invisible in the team meeting. Let's keep today simple.`
+4. Repeat with a 3-word answer (`"It was fine"`) → memory line should NOT appear (fails the >5 word check).
+5. Repeat with only a `?`-ending answer → memory line should NOT appear (defensive guard).
+6. Age the ritual by editing `created_at` to >7 days → memory line should disappear.
