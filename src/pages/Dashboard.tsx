@@ -17,7 +17,7 @@ import { Week4ReflectionModal } from '@/components/dashboard/Week4ReflectionModa
 
 import { HeroGreeting } from '@/components/dashboard/HeroGreeting';
 import { MoodQuickCard } from '@/components/dashboard/MoodQuickCard';
-import { FocusAreasMiniCard } from '@/components/dashboard/FocusAreasMiniCard';
+
 
 import { SectionHeader } from '@/components/dashboard/SectionHeader';
 import { BetweenSessionGrid } from '@/components/dashboard/BetweenSessionGrid';
@@ -165,9 +165,8 @@ export default function Dashboard() {
 
               <MyTherapistCard />
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 gap-3">
                 <MoodQuickCard todayCheckedIn={todayCheckedIn} />
-                <FocusAreasMiniCard />
               </div>
 
               <div className="space-y-2">

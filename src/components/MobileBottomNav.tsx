@@ -2,7 +2,6 @@ import { forwardRef, useEffect, useRef, useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import { Home, BookOpen, BarChart2, AlertTriangle, User, Stethoscope, Shield, Building2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { useIsMobile } from '@/hooks/use-mobile';
 import { useAuth } from '@/lib/auth';
 import { setBottomNavVisible } from '@/hooks/useBottomNavVisibility';
 import { useAppScroll } from '@/hooks/useAppScroll';
@@ -31,7 +30,19 @@ const FADE_MS = 900;
 const FADE_EASING = 'cubic-bezier(0.22, 0.61, 0.36, 1)';
 
 export const MobileBottomNav = forwardRef<HTMLElement>(function MobileBottomNav(_, ref) {
-  const isMobile = useIsMobile();
+  // Show on phones AND tablets in portrait — anything below the lg breakpoint (1024px),
+  // since the ClientSidebar only mounts from lg upwards.
+  const [isBelowLg, setIsBelowLg] = useState<boolean>(() =>
+    typeof window === 'undefined' ? true : window.innerWidth < 1024,
+  );
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mql = window.matchMedia('(max-width: 1023.98px)');
+    const onChange = () => setIsBelowLg(window.innerWidth < 1024);
+    mql.addEventListener?.('change', onChange);
+    return () => mql.removeEventListener?.('change', onChange);
+  }, []);
+  const isMobile = isBelowLg;
   const { userRole, profile, loading } = useAuth();
   const { t } = useTranslation('common');
   useStandalone(); // keeps html[data-standalone] in sync
