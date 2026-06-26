@@ -358,20 +358,20 @@ function CheckinStage({
 
 /* -------------------------- Stage C: Path -------------------------- */
 
-const TIME_ICONS = {
-  Morning: <Sunrise className="h-4 w-4" />,
-  Midday: <Sun className="h-4 w-4" />,
-  Evening: <Moon className="h-4 w-4" />,
+const WHEN_ICONS: Record<'Right now' | 'Later today' | 'Tonight', JSX.Element> = {
+  'Right now': <Sunrise className="h-4 w-4" />,
+  'Later today': <Sun className="h-4 w-4" />,
+  Tonight: <Moon className="h-4 w-4" />,
 };
 
 function PathStage({
   ids,
   customEntries,
-  onEditCarrying,
+  onEditLifeContext,
 }: {
   ids: string[];
   customEntries: string[];
-  onEditCarrying: () => void;
+  onEditLifeContext: () => void;
 }) {
   const navigate = useNavigate();
   const { data: dash } = useDashboardData();
@@ -383,12 +383,22 @@ function PathStage({
     );
     const today = new Date().toDateString();
     const latest = sorted.find((c) => new Date(c.created_at).toDateString() === today) ?? sorted[0];
+
+    // Memory snippets: pull from the most recent non-empty reflections in the last week.
+    const weekAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
+    const memorySnippets = sorted
+      .filter((c) => new Date(c.created_at).getTime() >= weekAgo)
+      .map((c: any) => (c.reflection_text || '').toString().trim())
+      .filter((s) => s.length > 0)
+      .slice(0, 3);
+
     return buildTodaysPath({
-      carrying: ids,
-      customCarrying: customEntries[0],
+      lifeContext: ids,
+      customLifeContext: customEntries[0],
       mood: latest?.mood_int ?? null,
       stress: latest?.stress_int ?? null,
       tags: latest?.feeling_tags ?? [],
+      memorySnippets,
     });
   }, [ids, customEntries, dash?.checkIns]);
 
@@ -409,34 +419,32 @@ function PathStage({
             <h3 className="font-display font-light text-lg text-foreground leading-tight">
               <em className="text-gold not-italic italic">{path.theme}</em>
             </h3>
-            <p className="text-[11px] text-muted-foreground mt-0.5 leading-snug">
-              Because you're carrying <span className="text-foreground/80">{path.carryingLabel}</span>.
+            {path.memoryLine && (
+              <p className="text-[12px] text-foreground/75 mt-1.5 leading-snug italic">
+                {path.memoryLine}
+              </p>
+            )}
+            <p className="text-[12px] text-muted-foreground mt-1 leading-snug">
+              {path.why}
             </p>
           </div>
         </div>
-        <button
-          type="button"
-          onClick={onEditCarrying}
-          className="text-xs text-muted-foreground hover:text-foreground inline-flex items-center gap-1 shrink-0"
-        >
-          <Pencil className="h-3 w-3" /> Update
-        </button>
       </div>
 
       <ul className="space-y-2">
-        {path.steps.map((s) => (
-          <li key={s.time}>
+        {path.steps.map((s, idx) => (
+          <li key={`${s.when}-${idx}`}>
             <button
               type="button"
               onClick={() => navigate(s.to)}
               className="w-full flex items-center gap-3 text-left rounded-xl bg-background/60 hover:bg-background/90 border border-border/40 px-3 py-3 transition-colors"
             >
               <span className="w-9 h-9 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
-                {TIME_ICONS[s.time]}
+                {WHEN_ICONS[s.when]}
               </span>
               <span className="flex-1 min-w-0">
                 <span className="block text-[11px] uppercase tracking-wider text-muted-foreground font-semibold">
-                  {s.time}
+                  {s.when}
                 </span>
                 <span className="block text-sm font-medium text-foreground leading-snug">
                   {s.title}
@@ -450,6 +458,16 @@ function PathStage({
           </li>
         ))}
       </ul>
+
+      <div className="mt-3 flex justify-end">
+        <button
+          type="button"
+          onClick={onEditLifeContext}
+          className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-background/70 text-primary px-3 py-1.5 text-xs font-medium hover:bg-primary/10 transition-colors"
+        >
+          <Pencil className="h-3.5 w-3.5" /> Update what I'm carrying
+        </button>
+      </div>
     </motion.div>
   );
 }
