@@ -106,11 +106,23 @@ Deno.serve(async (req) => {
     let body: any = {};
     try { body = await req.json(); } catch { /* ignore */ }
     const force = body?.force === true;
+    const TIME_BANDS = ["morning", "midday", "evening", "late_night"] as const;
+    type Band = typeof TIME_BANDS[number];
+    const time_band: Band = (TIME_BANDS as readonly string[]).includes(body?.time_band)
+      ? body.time_band as Band
+      : "morning";
+
+    const ANCHORS: Record<Band, string> = {
+      morning: "Good morning. A good day to start with one small thing.",
+      midday: "Halfway through. How's the day sitting with you?",
+      evening: "The day is winding down. Give yourself permission to let it.",
+      late_night: "It's late. Whatever brought you here, you don't have to figure it out tonight.",
+    };
+    const anchor = ANCHORS[time_band];
 
     const admin = createClient(SUPABASE_URL, SERVICE);
     const today = todayISO();
 
-    // Load profile first so we can compare focus_areas_updated_at vs cache.
     const { data: profile } = await admin
       .from("profiles")
       .select("nickname,life_experiences,custom_focus_areas,focus_areas_updated_at,onboarding_goals")
@@ -124,6 +136,7 @@ Deno.serve(async (req) => {
       .select("*")
       .eq("user_id", user.id)
       .eq("focus_date", today)
+      .eq("time_band", time_band)
       .maybeSingle();
 
     const cachedAt = existing?.created_at ? new Date(existing.created_at).getTime() : 0;
@@ -135,7 +148,6 @@ Deno.serve(async (req) => {
       });
     }
 
-    // Stale or forced: drop the old row so we can re-insert.
     if (existing) {
       await admin.from("daily_focus").delete().eq("id", existing.id);
     }
