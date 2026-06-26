@@ -302,7 +302,7 @@ function CheckinStage({
         </div>
         <button
           type="button"
-          onClick={onEditCarrying}
+          onClick={onEditLifeContext}
           className="text-xs text-muted-foreground hover:text-foreground inline-flex items-center gap-1 shrink-0"
         >
           <Pencil className="h-3 w-3" /> Edit
