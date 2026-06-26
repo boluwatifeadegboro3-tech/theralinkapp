@@ -185,7 +185,7 @@ export function useTheralinkNotices(): {
         key,
         tone: 'gentle',
         title: "I've noticed something",
-        body: `"${tag}" has come up in several of your entries lately. Is that still weighing on you?`,
+        body: `"${humanizeTag(tag)}" has come up in several of your entries lately. Is that still weighing on you?`,
         cta: { label: 'Open a journal', to: `/journal/new?prompt=${encodeURIComponent(tag)}` },
       });
     }
@@ -299,7 +299,7 @@ export function useTheralinkNotices(): {
           key,
           tone: 'supportive',
           title: "I've noticed something",
-          body: `You've mentioned "${tag}" less this week than last. Something may have shifted.`,
+          body: `You've mentioned "${humanizeTag(tag)}" less this week than last. Something may have shifted.`,
         });
       }
     }
