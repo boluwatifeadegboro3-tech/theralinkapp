@@ -1,0 +1,270 @@
+import { useEffect, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { ArrowLeft, Loader2 } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { supabase } from '@/integrations/supabase/client';
+import { useAuth } from '@/lib/auth';
+import { fireMilestone } from '@/lib/milestones';
+import { toast } from '@/hooks/use-toast';
+
+const CREAM = '#f7f4ef';
+const FOREST = '#2d4a3e';
+const SAGE = '#4a7c6a';
+const INK = '#2a2620';
+const INK_MUTED = '#8b8478';
+
+export default function Reflect() {
+  const navigate = useNavigate();
+  const { user } = useAuth();
+  const [q1, setQ1] = useState('');
+  const [a1, setA1] = useState('');
+  const [q2, setQ2] = useState('');
+  const [a2, setA2] = useState('');
+  const [step, setStep] = useState<1 | 2>(1);
+  const [loadingQ1, setLoadingQ1] = useState(true);
+  const [loadingQ2, setLoadingQ2] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const fetchedRef = useRef(false);
+
+  useEffect(() => {
+    if (fetchedRef.current || !user) return;
+    fetchedRef.current = true;
+    (async () => {
+      try {
+        const { data, error } = await supabase.functions.invoke('generate-reflection-prompts', {
+          body: { stage: 'question' },
+        });
+        if (error) throw error;
+        setQ1(data?.question || 'What has been sitting with you today?');
+      } catch {
+        setQ1('What has been sitting with you today?');
+      } finally {
+        setLoadingQ1(false);
+      }
+    })();
+  }, [user]);
+
+  const handleDoneQ1 = async () => {
+    if (!a1.trim()) return;
+    setLoadingQ2(true);
+    try {
+      const { data, error } = await supabase.functions.invoke('generate-reflection-prompts', {
+        body: { stage: 'followup', q1, a1 },
+      });
+      if (error) throw error;
+      setQ2(data?.question || 'What part of that feels most alive right now?');
+    } catch {
+      setQ2('What part of that feels most alive right now?');
+    } finally {
+      setLoadingQ2(false);
+      setStep(2);
+    }
+  };
+
+  const handleDoneQ2 = async () => {
+    if (!a2.trim() || !user || saving) return;
+    setSaving(true);
+    try {
+      const { data, error } = await supabase.functions.invoke('generate-reflection-prompts', {
+        body: { stage: 'title', q1, a1, q2, a2 },
+      });
+      const title = (error ? null : data?.title) || 'A reflection';
+
+      const { error: insertErr } = await (supabase as any)
+        .from('reflections')
+        .insert({ user_id: user.id, title, q1, a1, q2, a2 });
+      if (insertErr) throw insertErr;
+
+      void fireMilestone('first_reflection');
+      toast({ title: 'Saved', description: 'Your reflection is in your history.' });
+      navigate('/history');
+    } catch (e: any) {
+      toast({
+        variant: 'destructive',
+        title: "Couldn't save",
+        description: e?.message ?? 'Please try again.',
+      });
+      setSaving(false);
+    }
+  };
+
+  return (
+    <div
+      className="route-frame"
+      style={{
+        minHeight: '100dvh',
+        background: CREAM,
+        display: 'flex',
+        flexDirection: 'column',
+        padding: '24px 20px 32px',
+      }}
+    >
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 32 }}>
+        <button
+          type="button"
+          onClick={() => navigate(-1)}
+          aria-label="Back"
+          style={{
+            background: 'none',
+            border: 'none',
+            color: INK_MUTED,
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: 6,
+            fontSize: 13,
+            cursor: 'pointer',
+            fontFamily: 'Outfit, sans-serif',
+          }}
+        >
+          <ArrowLeft className="h-4 w-4" /> Back
+        </button>
+        <div style={{ display: 'flex', gap: 6 }}>
+          <span
+            style={{
+              width: 8, height: 8, borderRadius: 999,
+              background: step >= 1 ? SAGE : 'transparent',
+              border: `1px solid ${SAGE}`,
+            }}
+          />
+          <span
+            style={{
+              width: 8, height: 8, borderRadius: 999,
+              background: step >= 2 ? SAGE : 'transparent',
+              border: `1px solid ${SAGE}`,
+            }}
+          />
+        </div>
+      </div>
+
+      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', maxWidth: 520, width: '100%', margin: '0 auto' }}>
+        <AnimatePresence mode="wait">
+          {step === 1 ? (
+            <motion.div
+              key="q1"
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.4, ease: [0.25, 0.1, 0.25, 1] }}
+            >
+              {loadingQ1 ? (
+                <div style={{ textAlign: 'center', color: INK_MUTED }}>
+                  <Loader2 className="h-5 w-5 animate-spin inline" />
+                </div>
+              ) : (
+                <>
+                  <p
+                    style={{
+                      fontFamily: "'Cormorant Garamond', serif",
+                      fontStyle: 'italic',
+                      fontSize: 22,
+                      color: FOREST,
+                      textAlign: 'center',
+                      lineHeight: 1.4,
+                      margin: '0 0 28px',
+                      fontWeight: 500,
+                    }}
+                  >
+                    {q1}
+                  </p>
+                  <textarea
+                    value={a1}
+                    onChange={(e) => setA1(e.target.value)}
+                    autoFocus
+                    rows={8}
+                    placeholder="Write as much or as little as you like…"
+                    style={{
+                      width: '100%',
+                      border: 'none',
+                      outline: 'none',
+                      background: 'transparent',
+                      fontFamily: 'Outfit, sans-serif',
+                      fontSize: 15,
+                      color: INK,
+                      lineHeight: 1.7,
+                      resize: 'none',
+                    }}
+                  />
+                  {a1.trim() && (
+                    <div style={{ display: 'flex', justifyContent: 'center', marginTop: 24 }}>
+                      <button
+                        type="button"
+                        onClick={handleDoneQ1}
+                        disabled={loadingQ2}
+                        style={{
+                          background: SAGE, color: CREAM, border: 'none',
+                          padding: '10px 28px', borderRadius: 999,
+                          fontFamily: 'Outfit, sans-serif', fontSize: 13, fontWeight: 500,
+                          cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 8,
+                        }}
+                      >
+                        {loadingQ2 ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Done'}
+                      </button>
+                    </div>
+                  )}
+                </>
+              )}
+            </motion.div>
+          ) : (
+            <motion.div
+              key="q2"
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.4, ease: [0.25, 0.1, 0.25, 1] }}
+            >
+              <p
+                style={{
+                  fontFamily: "'Cormorant Garamond', serif",
+                  fontStyle: 'italic',
+                  fontSize: 22,
+                  color: FOREST,
+                  textAlign: 'center',
+                  lineHeight: 1.4,
+                  margin: '0 0 28px',
+                  fontWeight: 500,
+                }}
+              >
+                {q2}
+              </p>
+              <textarea
+                value={a2}
+                onChange={(e) => setA2(e.target.value)}
+                autoFocus
+                rows={8}
+                placeholder="Take your time…"
+                style={{
+                  width: '100%',
+                  border: 'none',
+                  outline: 'none',
+                  background: 'transparent',
+                  fontFamily: 'Outfit, sans-serif',
+                  fontSize: 15,
+                  color: INK,
+                  lineHeight: 1.7,
+                  resize: 'none',
+                }}
+              />
+              {a2.trim() && (
+                <div style={{ display: 'flex', justifyContent: 'center', marginTop: 24 }}>
+                  <button
+                    type="button"
+                    onClick={handleDoneQ2}
+                    disabled={saving}
+                    style={{
+                      background: SAGE, color: CREAM, border: 'none',
+                      padding: '10px 28px', borderRadius: 999,
+                      fontFamily: 'Outfit, sans-serif', fontSize: 13, fontWeight: 500,
+                      cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 8,
+                    }}
+                  >
+                    {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Save reflection'}
+                  </button>
+                </div>
+              )}
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    </div>
+  );
+}
