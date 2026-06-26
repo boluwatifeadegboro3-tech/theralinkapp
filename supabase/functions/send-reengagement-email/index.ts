@@ -80,7 +80,10 @@ serve(async (req) => {
     let sentCount = 0;
 
     for (const user of inactiveUsers) {
-      const name = user.nickname || "there";
+      const escapeHtml = (s: string) =>
+        s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      const name = escapeHtml(String(user.nickname || 'there').slice(0, 50));
       const unsubscribeToken = await generateUnsubscribeToken(user.id);
       const unsubscribeUrl = `https://theralinkapp.lovable.app/unsubscribe?token=${encodeURIComponent(unsubscribeToken)}`;
 
