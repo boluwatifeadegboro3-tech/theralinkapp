@@ -1,11 +1,13 @@
 import { lazy, Suspense, useEffect } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { createBrowserRouter, RouterProvider, Outlet, Navigate } from "react-router-dom";
+import { createBrowserRouter, RouterProvider, Outlet, Navigate, useLocation } from "react-router-dom";
 import { ThemeProvider } from "next-themes";
+import { AnimatePresence, motion, useReducedMotion, type Transition } from "framer-motion";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { SkipLink } from "@/components/SkipLink";
 import { SplashScreen } from "@/components/SplashScreen";
 import { NavigationTracker } from "@/components/navigation/NavigationTracker";
+
 
 // Eagerly load only the landing page — everything else is route-split
 const Landing = lazy(() => import("./pages/Landing"));
