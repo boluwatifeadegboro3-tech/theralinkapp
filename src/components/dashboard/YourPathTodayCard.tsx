@@ -246,11 +246,11 @@ function CarryingStage({
 function CheckinStage({
   userId,
   onSaved,
-  onEditCarrying,
+  onEditLifeContext,
 }: {
   userId: string | null;
   onSaved: () => Promise<void>;
-  onEditCarrying: () => void;
+  onEditLifeContext: () => void;
 }) {
   const navigate = useNavigate();
   const [mood, setMood] = useState(6);
