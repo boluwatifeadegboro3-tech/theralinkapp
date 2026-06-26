@@ -19,7 +19,7 @@ import { toast } from '@/hooks/use-toast';
  * DailyFocusCard + UpdateExperiencesPrompt at the top of the dashboard.
  */
 
-type Stage = 'carrying' | 'checkin' | 'path';
+type Stage = 'life_context' | 'checkin' | 'path';
 
 interface Chip {
   key: string;
