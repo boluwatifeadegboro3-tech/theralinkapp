@@ -117,8 +117,9 @@ export default function Dashboard() {
   // Only show splash while genuinely loading, or while a therapist account is being
   // redirected away. Clients with completed onboarding fall through and render.
   if (authLoading || !profile || isTherapistRole || onboardingIncomplete) {
-    return <div className="min-h-screen" style={{ backgroundColor: '#f7f4ef' }} aria-hidden="true" />;
+    return <div className="route-frame" style={{ backgroundColor: '#f7f4ef' }} aria-hidden="true" />;
   }
+
 
   return (
     <div className="flex flex-col bg-background" style={{ height: '100dvh' }}>
