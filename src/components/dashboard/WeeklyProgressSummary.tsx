@@ -102,12 +102,12 @@ export function WeeklyProgressSummary({
       return "Your mood is trending upward. Keep it going!";
     }
     if (stats.checkInCount >= 5) {
-      return "Consistent check-ins this week. That matters.";
+      return "Consistent check ins this week. That matters.";
     }
     if (stats.modulesCompletedThisWeek > 0) {
       return "You completed modules this week. Progress!";
     }
-    return "Every check-in counts. You're building awareness.";
+    return "Every check in counts. You're building awareness.";
   };
 
   return (

@@ -108,7 +108,7 @@ const sections: {
     content: {
       intro: 'You understand and consent that:',
       bullets: [
-        'The information you share on Theralink (check-ins, journal entries, chat conversations, assessments) is sensitive mental health data.',
+        'The information you share on Theralink (check ins, journal entries, chat conversations, assessments) is sensitive mental health data.',
         'This data is processed to provide personalised support features.',
         'Your connected therapist (if any) can access data you share with them as part of your therapeutic relationship.',
         'AI-generated insights are not clinical assessments and should not be relied upon as such.',

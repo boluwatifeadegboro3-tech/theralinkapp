@@ -31,7 +31,7 @@ export function OrgAnalytics({ analytics, memberCount }: OrgAnalyticsProps) {
           <BarChart3 className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
           <h3 className="font-semibold text-lg mb-2">More Data Needed</h3>
           <p className="text-muted-foreground">
-            Analytics require at least 5 active members with check-in data.
+            Analytics require at least 5 active members with check in data.
             {memberCount > 0 && (
               <span className="block mt-2">
                 Currently: {memberCount} member{memberCount !== 1 ? 's' : ''}
@@ -131,19 +131,19 @@ export function OrgAnalytics({ analytics, memberCount }: OrgAnalyticsProps) {
         </CardContent>
       </Card>
 
-      {/* Well-being Breakdown */}
+      {/* Wellbeing Breakdown */}
       <Card>
         <CardHeader>
-          <CardTitle>Well-being Distribution</CardTitle>
+          <CardTitle>Wellbeing Distribution</CardTitle>
           <CardDescription>
-            Based on WHO-5 Well-Being Index scores
+            Based on WHO-5 Wellbeing Index scores
           </CardDescription>
         </CardHeader>
         <CardContent>
           <div className="space-y-4">
             <div>
               <div className="flex justify-between mb-1">
-                <span className="text-sm font-medium text-success">Good Well-being (50%+)</span>
+                <span className="text-sm font-medium text-success">Good Wellbeing (50%+)</span>
                 <span className="text-sm">{Math.round(analytics.wellBeingDistribution.good)}%</span>
               </div>
               <div className="h-8 bg-muted rounded-lg overflow-hidden">
@@ -169,7 +169,7 @@ export function OrgAnalytics({ analytics, memberCount }: OrgAnalyticsProps) {
 
             <div>
               <div className="flex justify-between mb-1">
-                <span className="text-sm font-medium text-destructive">Low Well-being (&lt;29%)</span>
+                <span className="text-sm font-medium text-destructive">Low Wellbeing (&lt;29%)</span>
                 <span className="text-sm">{Math.round(analytics.wellBeingDistribution.low)}%</span>
               </div>
               <div className="h-8 bg-muted rounded-lg overflow-hidden">
@@ -182,7 +182,7 @@ export function OrgAnalytics({ analytics, memberCount }: OrgAnalyticsProps) {
           </div>
 
           <p className="text-xs text-muted-foreground mt-4">
-            WHO recommends intervention when well-being scores fall below 50%.
+            WHO recommends intervention when wellbeing scores fall below 50%.
           </p>
         </CardContent>
       </Card>

@@ -136,7 +136,7 @@ export default function Onboarding() {
         .eq('id', user.id);
       if (error) throw error;
 
-      // Seed a first check-in from the mood step so the dashboard reflects it immediately.
+      // Seed a first check in from the mood step so the dashboard reflects it immediately.
       if (moodTouched) {
         const safeMood = Math.max(1, Math.min(10, Math.round(moodToday)));
         await (supabase as any).from('check_ins').insert({
@@ -371,7 +371,7 @@ export default function Onboarding() {
                 <h2 className="font-display font-light text-2xl text-foreground leading-tight">
                   How are you <em className="text-gold not-italic italic">feeling today?</em>
                 </h2>
-                <p className="text-xs text-muted-foreground">A quick read — this becomes your first check-in.</p>
+                <p className="text-xs text-muted-foreground">A quick read — this becomes your first check in.</p>
 
                 <div className="grid grid-cols-3 gap-2">
                   {[
@@ -494,7 +494,7 @@ export default function Onboarding() {
                     Your space is <em className="text-gold not-italic italic">private.</em>
                   </h2>
                   <p className="text-sm text-muted-foreground mt-3 leading-relaxed">
-                    Only you and your therapist can see your check-ins. We never sell your data, and your reflections are encrypted at rest.
+                    Only you and your therapist can see your check ins. We never sell your data, and your reflections are encrypted at rest.
                   </p>
                 </div>
 

@@ -99,7 +99,7 @@ export function useFirstDayChecklist() {
   const journey = resolveFocusJourney(ids);
 
   const items: ChecklistItem[] = [
-    { key: 'check_in',  label: "Complete your first check-in",   description: 'Note how you are right now.',         to: '/check-in',     done: done.check_in },
+    { key: 'check_in',  label: "Complete your first check in",   description: 'Note how you are right now.',         to: '/check-in',     done: done.check_in },
     { key: 'skill',     label: journey.skill.label,              description: journey.skill.description,             to: journey.skill.route,     done: done.skill },
     { key: 'journal',   label: journey.journal.label,            description: journey.journal.description,           to: journey.journal.route,   done: done.journal },
     { key: 'circle',    label: journey.circle.label,             description: journey.circle.description,            to: journey.circle.route,    done: done.circle },

@@ -138,7 +138,7 @@ export const MoodGoalTracker = memo(function MoodGoalTracker({ checkIns, onRefle
     updateGoal.mutate(null);
   }, [updateGoal]);
 
-  // Mid-week nudge: 3+ check-ins and below target
+  // Mid-week nudge: 3+ check ins and below target
   const showMidWeekNudge = !weekCycleComplete
     && goalTarget !== null
     && weeklyCheckIns.length >= 3
@@ -293,7 +293,7 @@ export const MoodGoalTracker = memo(function MoodGoalTracker({ checkIns, onRefle
 
               {!goalMet && !showMidWeekNudge && avgMood !== null && weeklyCheckIns.length < 3 && (
                 <p className="text-xs text-muted-foreground mt-2">
-                  {weeklyCheckIns.length}/7 check-ins this week — keep going for accurate tracking
+                  {weeklyCheckIns.length}/7 check ins this week — keep going for accurate tracking
                 </p>
               )}
             </motion.div>

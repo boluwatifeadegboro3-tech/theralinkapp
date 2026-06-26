@@ -34,7 +34,7 @@ export function OfflineIndicator() {
           ) : pendingCount > 0 ? (
             <>
               <CloudOff className="h-4 w-4" />
-              <span>{pendingCount} check-in(s) waiting to sync</span>
+              <span>{pendingCount} check in(s) waiting to sync</span>
               <Button
                 variant="ghost"
                 size="sm"

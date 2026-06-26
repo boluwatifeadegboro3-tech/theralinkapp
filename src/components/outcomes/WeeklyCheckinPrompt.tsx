@@ -23,7 +23,7 @@ export function WeeklyCheckinPrompt() {
               <TrendingUp className="w-5 h-5 text-green-600" />
             </div>
             <div>
-              <p className="font-medium text-sm text-green-700">Weekly check-in complete!</p>
+              <p className="font-medium text-sm text-green-700">Weekly check in complete!</p>
               <p className="text-xs text-muted-foreground">
                 Keep tracking to see your progress over time.
               </p>
@@ -49,7 +49,7 @@ export function WeeklyCheckinPrompt() {
                   Track real-world changes to see what's working.
                   {lastCheckin && (
                     <span className="block mt-1">
-                      Last check-in: {format(parseISO(lastCheckin.week_of), 'MMM d')}
+                      Last check in: {format(parseISO(lastCheckin.week_of), 'MMM d')}
                     </span>
                   )}
                 </p>

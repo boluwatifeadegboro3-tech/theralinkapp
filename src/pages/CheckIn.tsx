@@ -125,7 +125,7 @@ export default function CheckIn() {
       const groups: LifeExperienceGroup[] = lifeExpList.map((e) => e.group);
       const experienceKeys: string[] = lifeExpList.flatMap((e) => e.items || []);
 
-      // Days since last check-in
+      // Days since last check in
       let daysSinceLastCheckIn: number | null = null;
       if (recent && recent.length > 0) {
         const ms = Date.now() - new Date(recent[0].created_at as string).getTime();
@@ -186,7 +186,7 @@ export default function CheckIn() {
     if (terms.length > 0) {
       setCrisisTerms(terms);
       setShowCrisis(true);
-      // Save flag but still save the check-in (so therapist can see context)
+      // Save flag but still save the check in (so therapist can see context)
     }
     await saveCheckIn(terms, opts?.goToTailored ?? false);
   };
@@ -228,7 +228,7 @@ export default function CheckIn() {
       if (riskTerms.length > 0) {
         await supabase.from('risk_flags').insert({
           user_id: user.id,
-          reason: 'Crisis language in check-in: ' + riskTerms.join(', '),
+          reason: 'Crisis language in check in: ' + riskTerms.join(', '),
           resolved: false,
           checkin_id: inserted?.id ?? null,
         } as any);
@@ -236,7 +236,7 @@ export default function CheckIn() {
 
       setStep(goToTailored ? 'tailored' : 'done');
     } catch (err: any) {
-      console.error('check-in save failed', err);
+      console.error('check in save failed', err);
       toast({
         title: "We couldn't save that just now.",
         description: 'Please try again in a moment.',
@@ -339,14 +339,14 @@ export default function CheckIn() {
               onClick={() => { setMode('quick'); setStep('quick'); }}
               className="w-full text-left p-5 rounded-xl border border-card-border bg-card hover:border-primary/40 hover:shadow-sm transition-all"
             >
-              <div className="font-medium text-foreground mb-1">Quick check-in</div>
+              <div className="font-medium text-foreground mb-1">Quick check in</div>
               <div className="text-sm text-muted-foreground">Just place your mood. Ten seconds.</div>
             </button>
             <button
               onClick={() => { setMode('guided'); setStep('open'); }}
               className="w-full text-left p-5 rounded-xl border border-card-border bg-card hover:border-primary/40 hover:shadow-sm transition-all"
             >
-              <div className="font-medium text-foreground mb-1">Full check-in</div>
+              <div className="font-medium text-foreground mb-1">Full check in</div>
               <div className="text-sm text-muted-foreground">A few gentle prompts. Two to three minutes.</div>
             </button>
           </div>
@@ -771,7 +771,7 @@ export default function CheckIn() {
             </DialogTitle>
             <DialogDescription className="pt-3 text-foreground space-y-3">
               <p>You're not alone right now. If you're thinking about hurting yourself, please reach someone who can stay with you.</p>
-              <p className="text-sm text-muted-foreground">Your check-in has been saved and your therapist will see it.</p>
+              <p className="text-sm text-muted-foreground">Your check in has been saved and your therapist will see it.</p>
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-2 pt-2">

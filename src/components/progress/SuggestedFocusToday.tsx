@@ -40,7 +40,7 @@ function deriveSuggestion(props: SuggestedFocusTodayProps): {
     }
   }
 
-  // 3. No check-in today
+  // 3. No check in today
   if (!todayCheckedIn) {
     return {
       message: "You haven't checked in today. A quick reflection helps track patterns.",
@@ -54,7 +54,7 @@ function deriveSuggestion(props: SuggestedFocusTodayProps): {
   const reflectionRate = checkIns.length > 0 ? reflections / checkIns.length : 0;
   if (reflectionRate < 0.3 && checkIns.length >= 3) {
     return {
-      message: "Adding reflections to your check-ins helps your therapist understand context.",
+      message: "Adding reflections to your check ins helps your therapist understand context.",
       cta: "Add a reflection",
       route: "/check-in",
     };

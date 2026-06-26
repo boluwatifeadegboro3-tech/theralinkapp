@@ -9,7 +9,7 @@ const THERAPIST_ITEMS = [
 ];
 
 const CLIENT_ITEMS = [
-  'Quick mood and stress check-ins between sessions',
+  'Quick mood and stress check ins between sessions',
   'Private reflection space — safe and confidential',
   'Feeling tags to track patterns over time',
   'Continuity so nothing important gets forgotten',

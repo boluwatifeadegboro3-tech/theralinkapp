@@ -68,7 +68,7 @@ export function WindowOfToleranceExplainer() {
               <div>
                 <p className="text-sm font-semibold text-foreground">Key takeaway</p>
                 <p className="text-xs text-muted-foreground mt-1">
-                  Trauma, stress, and sleep deprivation all narrow your window. Therapy, regulation skills, and self-care widen it. The goal isn't to never leave your window — it's to get back faster.
+                  Trauma, stress, and sleep deprivation all narrow your window. Therapy, regulation skills, and self care widen it. The goal isn't to never leave your window — it's to get back faster.
                 </p>
               </div>
             </div>

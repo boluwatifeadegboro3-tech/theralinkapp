@@ -22,7 +22,7 @@ export function CheckInPromptCard({ todayCheckedIn = false }: CheckInPromptCardP
 
   const headlineLead = todayCheckedIn ? 'Add another' : 'How are you feeling';
   const headlineItalic = todayCheckedIn ? 'reflection?' : 'right now?';
-  const ctaLabel = todayCheckedIn ? 'Add a reflection' : 'Start check-in';
+  const ctaLabel = todayCheckedIn ? 'Add a reflection' : 'Start check in';
 
   return (
     <div

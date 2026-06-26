@@ -3,7 +3,7 @@ import { Wind, Anchor, Cloud, Flame, HeartCrack, Waves } from 'lucide-react';
 import { useFocusAreas } from '@/hooks/useFocusAreas';
 
 /**
- * MomentsGrid — the new spine of the between-sessions experience.
+ * MomentsGrid — the new spine of the between sessions experience.
  *
  * Six clinically-distinct acute states. One tap, immediate tool. Zero friction.
  *

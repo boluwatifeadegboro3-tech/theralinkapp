@@ -127,7 +127,7 @@ function ClientMock({ wrapperClass, variant }: { wrapperClass: string; variant: 
       className={wrapperClass}
       style={variant === 'floating' ? { animationDelay: '0.6s' } : {}}
       role="img"
-      aria-label="Theralink client app preview showing daily check-in, mood selector, and a recent journal entry"
+      aria-label="Theralink client app preview showing daily check in, mood selector, and a recent journal entry"
     >
       <div
         className="rounded-[22px] overflow-hidden"

@@ -152,7 +152,7 @@
       "description": "Track your progress, access guided tracks, and manage your emotional wellness journey with personalized recommendations."
     },
     "checkIn": {
-      "title": "Daily Check-In",
+      "title": "Daily Check in",
       "description": "Take 60 seconds to reflect on how you are feeling. Track your mood, stress levels, and build self-awareness over time."
     },
     "tracks": {
@@ -197,11 +197,11 @@
     },
     "reflections": {
       "title": "My Reflections",
-      "description": "View and write personal reflections from your daily check-ins. A space for self-awareness and growth."
+      "description": "View and write personal reflections from your daily check ins. A space for self-awareness and growth."
     },
     "activity": {
       "title": "Activity & Streak",
-      "description": "View your complete activity history and track your daily streak across check-ins, skills, reflections, and more."
+      "description": "View your complete activity history and track your daily streak across check ins, skills, reflections, and more."
     },
     "notFound": {
       "title": "Page Not Found",
@@ -225,7 +225,7 @@
     },
     "progress": {
       "title": "Progress & Insights",
-      "description": "View mood trends, check-in consistency, and personalised insights from your daily reflections — your private wellness progress over time."
+      "description": "View mood trends, check in consistency, and personalised insights from your daily reflections — your private wellness progress over time."
     }
   },
   "questionnaireQuestions": {
@@ -254,7 +254,7 @@
       "therapist": "Working with a therapist or counsellor",
       "self_guided": "Self-guided tools & exercises",
       "peer_support": "Peer support & group circles",
-      "ai_companion": "AI-powered check-ins & chat support",
+      "ai_companion": "AI-powered check ins & chat support",
       "not_sure": "Not sure yet — I'm exploring"
     },
     "therapistGoals": {

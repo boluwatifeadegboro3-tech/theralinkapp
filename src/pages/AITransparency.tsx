@@ -30,10 +30,10 @@ export default function AITransparency() {
           <h2 className="font-display text-lg text-foreground">What the AI does</h2>
           <ul className="space-y-3 text-sm text-foreground/90 leading-relaxed list-disc pl-5">
             <li>
-              <strong>Pre-session digest for therapists.</strong> About 24 hours before each scheduled session, an automated job synthesises the client's last 14 days of check-ins (mood, stress, sleep, energy, feeling tags, free-text reflections), recurring themes, life-experience tags, and any safeguarding flags into a 4–7 sentence narrative for the therapist.
+              <strong>Before your session digest for therapists.</strong> About 24 hours before each scheduled session, an automated job synthesises the client's last 14 days of check ins (mood, stress, sleep, energy, feeling tags, free-text reflections), recurring themes, life-experience tags, and any safeguarding flags into a 4–7 sentence narrative for the therapist.
             </li>
             <li>
-              <strong>Optional in-app helpers.</strong> Post-check-in reflections, regulation suggestions, focus insights, the "Thera" companion chat, and a draft session-note helper for therapists. Each only runs when the user explicitly triggers it.
+              <strong>Optional in-app helpers.</strong> Post-check in reflections, regulation suggestions, focus insights, the "Thera" companion chat, and a draft session-note helper for therapists. Each only runs when the user explicitly triggers it.
             </li>
           </ul>
         </section>
@@ -58,7 +58,7 @@ export default function AITransparency() {
               Per Google's enterprise Gemini API terms, prompts and responses are <strong>not used to train models</strong> and are not retained beyond what's needed to serve the request. This is distinct from the consumer Gemini app.
             </li>
             <li>
-              The original check-in, journal, and reflection content is stored in Theralink's database, encrypted at rest, with row-level security so only the user (and their therapist where explicitly connected) can read it.
+              The original check in, journal, and reflection content is stored in Theralink's database, encrypted at rest, with row-level security so only the user (and their therapist where explicitly connected) can read it.
             </li>
             <li>
               <strong>Direct messages</strong> between client and therapist are <strong>not sent to the AI</strong>. They are stored, scanned locally for crisis keywords, and shown to the therapist.

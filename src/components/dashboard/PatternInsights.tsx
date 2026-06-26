@@ -74,7 +74,7 @@ export function PatternInsights({ checkIns, onDismissInsight }: PatternInsightsP
         id: 'worst-day',
         icon: <Calendar className="h-4 w-4" />,
         title: `${dayNames[worstDay]}s can be challenging`,
-        description: `Consider planning self-care activities for ${dayNames[worstDay]}s when your mood tends to dip.`,
+        description: `Consider planning self care activities for ${dayNames[worstDay]}s when your mood tends to dip.`,
         trackSuggestion: 'Emotional Regulation',
       });
     }
@@ -100,7 +100,7 @@ export function PatternInsights({ checkIns, onDismissInsight }: PatternInsightsP
       }
     }
 
-    // Analyze check-in timing patterns
+    // Analyze check in timing patterns
     const hours = checkIns.map(c => new Date(c.created_at).getHours());
     const morningCount = hours.filter(h => h < 12).length;
     const eveningCount = hours.filter(h => h >= 18).length;
@@ -147,7 +147,7 @@ export function PatternInsights({ checkIns, onDismissInsight }: PatternInsightsP
             id: 'recurring-feeling',
             icon: <Lightbulb className="h-4 w-4" />,
             title: `"${topTag[0]}" comes up often`,
-            description: `This feeling appeared in ${topTag[1]} of your recent check-ins. There are tracks designed to help with this.`,
+            description: `This feeling appeared in ${topTag[1]} of your recent check ins. There are tracks designed to help with this.`,
             trackSuggestion: topTag[0].toLowerCase().includes('anx') ? 'Anxiety Basics' : 'Emotional Regulation',
           });
         }

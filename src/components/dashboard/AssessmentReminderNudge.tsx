@@ -39,7 +39,7 @@ export function AssessmentReminderNudge() {
               </div>
             </div>
             <p className="text-sm text-muted-foreground mb-3">
-              Time for your regular mental health check-in. Track your progress with {dueAssessments.join(', ')}.
+              Time for your regular mental health check in. Track your progress with {dueAssessments.join(', ')}.
             </p>
             <Link to="/assessment">
               <Button variant="hero" size="sm">

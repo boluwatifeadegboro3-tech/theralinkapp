@@ -26,7 +26,7 @@ export function RecentActivityFeed({ clients }: RecentActivityFeedProps) {
         items.push({
           id: `checkin-${client.id}`,
           icon: <CheckCircle className="h-3.5 w-3.5 text-green-600 dark:text-green-400" />,
-          text: `${name} completed mood check-in`,
+          text: `${name} completed mood check in`,
           time: date,
         });
       }

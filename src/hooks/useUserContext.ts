@@ -24,7 +24,7 @@ export interface UserContext {
   // From onboarding
   primaryGoals: string[];
   
-  // Derived from check-ins
+  // Derived from check ins
   avgMood: number;
   avgStress: number;
   moodTrend: 'improving' | 'declining' | 'stable';
@@ -143,7 +143,7 @@ export function useUserContext(): UserContext {
       ? checkIns.reduce((sum, c) => sum + c.stress_int, 0) / checkIns.length
       : 5;
 
-    // Calculate mood trend (compare first half to second half of recent check-ins)
+    // Calculate mood trend (compare first half to second half of recent check ins)
     let moodTrend: 'improving' | 'declining' | 'stable' = 'stable';
     if (checkIns.length >= 4) {
       const midpoint = Math.floor(checkIns.length / 2);
@@ -172,7 +172,7 @@ export function useUserContext(): UserContext {
       .slice(0, 5)
       .map(([tag]) => tag);
 
-    // Determine check-in frequency
+    // Determine check in frequency
     let checkInFrequency: 'daily' | 'regular' | 'sporadic' | 'rare' = 'rare';
     if (checkIns.length > 0) {
       const now = new Date();
@@ -203,7 +203,7 @@ export function useUserContext(): UserContext {
       })
       .filter(Boolean) as string[];
 
-    // Synthesize primary struggles from goals + check-in patterns
+    // Synthesize primary struggles from goals + check in patterns
     const primaryStruggles: string[] = [];
     
     // Add struggles based on goals
@@ -213,7 +213,7 @@ export function useUserContext(): UserContext {
       }
     });
     
-    // Add struggles based on check-in patterns
+    // Add struggles based on check in patterns
     const anxietyTags = ['anxious', 'worried', 'nervous', 'overwhelmed'];
     const sadTags = ['sad', 'hopeless', 'empty', 'low'];
     const stressTags = ['stressed', 'exhausted', 'burnout', 'tired'];
@@ -231,7 +231,7 @@ export function useUserContext(): UserContext {
     // Determine strength areas
     const strengthAreas: string[] = [];
     if (checkInFrequency === 'daily' || checkInFrequency === 'regular') {
-      strengthAreas.push('Consistent check-ins');
+      strengthAreas.push('Consistent check ins');
     }
     if (completedTracks.length >= 1) {
       strengthAreas.push('Completed tracks');

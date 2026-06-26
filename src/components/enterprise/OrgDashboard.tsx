@@ -115,12 +115,12 @@ export function OrgDashboard({ organization, analytics, memberCount, license }: 
         </Card>
       </div>
 
-      {/* Well-being Distribution */}
+      {/* Wellbeing Distribution */}
       <Card>
         <CardHeader>
-          <CardTitle>Team Well-being Distribution</CardTitle>
+          <CardTitle>Team Wellbeing Distribution</CardTitle>
           <CardDescription>
-            Anonymized aggregate view of well-being across your organization
+            Anonymized aggregate view of wellbeing across your organization
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -156,7 +156,7 @@ export function OrgDashboard({ organization, analytics, memberCount, license }: 
             </div>
           ) : (
             <p className="text-muted-foreground text-center py-8">
-              Not enough data yet. Encourage team members to complete check-ins.
+              Not enough data yet. Encourage team members to complete check ins.
             </p>
           )}
         </CardContent>

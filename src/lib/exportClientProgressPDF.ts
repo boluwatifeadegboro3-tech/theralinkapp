@@ -132,7 +132,7 @@ export function exportClientProgressPDF({
   writeSectionHeader('Mood & Stress Log');
 
   if (checkIns.length === 0) {
-    writeLine('No check-in data for this period.', 9);
+    writeLine('No check in data for this period.', 9);
   } else {
     // Table header
     checkPageBreak(8);

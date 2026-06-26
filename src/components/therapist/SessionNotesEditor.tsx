@@ -209,7 +209,7 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
         </div>
         {!noteContent && (
           <p className="text-xs text-muted-foreground mt-1">
-            AI will draft from this client's recent check-ins and treatment goals
+            AI will draft from this client's recent check ins and treatment goals
           </p>
         )}
       </CardHeader>

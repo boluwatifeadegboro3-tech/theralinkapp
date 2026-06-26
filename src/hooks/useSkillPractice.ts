@@ -180,7 +180,7 @@ export function useSkillPractice() {
   const getSuggestedSkill = useCallback(() => {
     if (!skills.length) return null;
 
-    // Simple suggestion logic - can be enhanced with check-in data
+    // Simple suggestion logic - can be enhanced with check in data
     const hour = new Date().getHours();
     
     // Morning: grounding/breathing

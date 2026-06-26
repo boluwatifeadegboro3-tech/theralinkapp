@@ -219,14 +219,14 @@ export function useEnterprise() {
     const fourteenDaysAgo = new Date();
     fourteenDaysAgo.setDate(fourteenDaysAgo.getDate() - 14);
 
-    // Fetch current week check-ins for all members
+    // Fetch current week check ins for all members
     const { data: checkIns } = await supabase
       .from('check_ins')
       .select('user_id, mood_int, stress_int, created_at')
       .in('user_id', memberIds)
       .gte('created_at', sevenDaysAgo.toISOString());
 
-    // Fetch previous week check-ins for trend calculation
+    // Fetch previous week check ins for trend calculation
     const { data: previousWeekCheckIns } = await supabase
       .from('check_ins')
       .select('mood_int')
@@ -276,7 +276,7 @@ export function useEnterprise() {
       else if (difference <= -0.5) moodTrend = 'down';
     }
 
-    // Well-being distribution based on WHO-5
+    // Wellbeing distribution based on WHO-5
     const latestWho5ByUser = new Map<string, number>();
     assessments?.forEach((a: { user_id: string; assessment_type: string; total_score: number; severity: string }) => {
       if (a.assessment_type === 'who5') {

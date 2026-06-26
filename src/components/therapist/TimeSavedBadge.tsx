@@ -10,7 +10,7 @@ import {
 
 const LABELS: Record<string, string> = {
   note_draft: 'Note drafts',
-  digest_read: 'Pre-session digests',
+  digest_read: 'Before your session digests',
   assessment_autoscored: 'Auto-scored assessments',
   suggestion_sent: 'Suggestions sent',
   recap_generated: 'Recaps generated',

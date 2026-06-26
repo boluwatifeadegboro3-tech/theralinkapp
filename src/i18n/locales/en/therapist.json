@@ -251,7 +251,7 @@
     "commonTags": "Most Common Emotional Tags",
     "recurringFeelings": "Recurring feelings logged by this client",
     "recentCheckIns": "Recent Check-ins",
-    "noCheckInData": "No check-in data available yet.",
+    "noCheckInData": "No check in data available yet.",
     "mood": "Mood",
     "stress": "Stress",
     "generateReport": "Monthly Report",

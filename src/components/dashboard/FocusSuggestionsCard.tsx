@@ -19,7 +19,7 @@ interface Suggestion {
 
 /**
  * Shown only when the user has no Focus Areas. Suggests likely items from
- * onboarding + check-ins. Nothing writes without explicit confirmation.
+ * onboarding + check ins. Nothing writes without explicit confirmation.
  */
 export function FocusSuggestionsCard() {
   const navigate = useNavigate();

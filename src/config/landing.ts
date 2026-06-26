@@ -12,7 +12,7 @@ export interface TherapistQuote {
 export const therapistQuotes: TherapistQuote[] = [
   {
     quote:
-      "The between-session gap is the hardest part of my practice. Anything that helps clients self-regulate without me being on call is gold.",
+      "The between sessions gap is the hardest part of my practice. Anything that helps clients self-regulate without me being on call is gold.",
     author: "Early tester",
     credential: "Integrative therapist · UK",
     isPlaceholder: true,

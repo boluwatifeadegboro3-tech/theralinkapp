@@ -5,7 +5,7 @@
     "premiumAnnual": "Premium Annual"
   },
   "features": {
-    "basicCheckins": "3 Thera check-ins per day",
+    "basicCheckins": "3 Thera check ins per day",
     "basicGrounding": "Core grounding & breathing tools",
     "breathPacing": "Breath pacing exercises",
     "readOnlyContent": "Mental health resource library",
@@ -41,7 +41,7 @@
   },
   "limit": {
     "title": "Usage Limit Reached",
-    "aiMessages": "You've used your Thera check-ins for today",
+    "aiMessages": "You've used your Thera check ins for today",
     "spiral": "You've reached your daily Spiral Interruption limit",
     "calmNow": "You've reached your daily Calm-Now limit",
     "upgradePrompt": "Upgrade for unlimited access"

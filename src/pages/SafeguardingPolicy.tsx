@@ -51,9 +51,9 @@ function generatePDF() {
 
   heading('3. Automated Crisis Detection');
   write('Theralink implements automated monitoring to detect indicators of crisis:', 9);
-  write('• Keywords and phrases associated with self-harm or suicidal ideation in check-ins and journal entries', 9);
+  write('• Keywords and phrases associated with self-harm or suicidal ideation in check ins and journal entries', 9);
   write('• Persistent low mood scores (mood ≤ 2 for 3+ consecutive days)', 9);
-  write('• Explicit crisis-related feeling tags selected during check-ins', 9);
+  write('• Explicit crisis-related feeling tags selected during check ins', 9);
   write('When detected, the platform immediately:', 9);
   write('• Surfaces crisis resource information (Samaritans: 116 123, Shout: text SHOUT to 85258, Emergency: 999)', 9);
   write('• Flags the user\'s connected therapist (if applicable) via risk flag notification', 9);
@@ -78,7 +78,7 @@ function generatePDF() {
 
   heading('6. Platform Limitations');
   write('Theralink is not a crisis service. The platform:', 9);
-  write('• Cannot guarantee real-time monitoring of all user content', 9);
+  write('• Cannot guarantee in real time monitoring of all user content', 9);
   write('• Does not replace professional clinical judgment', 9);
   write('• Cannot make emergency service referrals on behalf of users', 9);
   write('• Relies on automated detection which may not capture all situations', 9);
@@ -152,9 +152,9 @@ export default function SafeguardingPolicy() {
               <h2 className="text-xl font-semibold text-foreground">3. Automated Crisis Detection</h2>
               <p className="text-muted-foreground leading-relaxed">Theralink implements automated monitoring to detect indicators of crisis:</p>
               <ul className="list-disc pl-6 space-y-1.5 text-muted-foreground">
-                <li>Keywords and phrases associated with self-harm or suicidal ideation in check-ins and journal entries</li>
+                <li>Keywords and phrases associated with self-harm or suicidal ideation in check ins and journal entries</li>
                 <li>Persistent low mood scores (mood ≤ 2 for 3+ consecutive days)</li>
-                <li>Explicit crisis-related feeling tags selected during check-ins</li>
+                <li>Explicit crisis-related feeling tags selected during check ins</li>
               </ul>
               <p className="text-muted-foreground leading-relaxed mt-3">When detected, the platform immediately:</p>
               <ul className="list-disc pl-6 space-y-1.5 text-muted-foreground">
@@ -190,7 +190,7 @@ export default function SafeguardingPolicy() {
               <h2 className="text-xl font-semibold text-foreground">6. Platform Limitations</h2>
               <p className="text-muted-foreground leading-relaxed">Theralink is <strong>not a crisis service</strong>. The platform:</p>
               <ul className="list-disc pl-6 space-y-1.5 text-muted-foreground">
-                <li>Cannot guarantee real-time monitoring of all user content</li>
+                <li>Cannot guarantee in real time monitoring of all user content</li>
                 <li>Does not replace professional clinical judgment</li>
                 <li>Cannot make emergency service referrals on behalf of users</li>
                 <li>Relies on automated detection which may not capture all situations</li>

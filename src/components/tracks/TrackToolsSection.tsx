@@ -32,7 +32,7 @@ const getToolsForTrack = (trackName: string): Tool[] => {
   
   if (lowerName.includes('anxiety')) {
     return [
-      { id: 'exposure-ladder', name: 'Exposure Ladder', description: 'Gradually face fears step-by-step with tracked progress', component: <ExposureLadder /> },
+      { id: 'exposure-ladder', name: 'Exposure Ladder', description: 'Gradually face fears step by step with tracked progress', component: <ExposureLadder /> },
       { id: 'thought-challenger', name: 'Thought Challenger', description: 'Examine and reframe anxious thoughts using CBT', component: <ThoughtChallenger /> },
       { id: 'worry-time', name: 'Worry Time Scheduler', description: 'Contain worry to a set window so it doesn\'t take over your day', component: <WorryTimeScheduler /> },
     ];

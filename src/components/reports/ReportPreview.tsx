@@ -125,7 +125,7 @@ export const ReportPreview = forwardRef<HTMLDivElement, ReportPreviewProps>(
                 
                 const getLabel = () => {
                   if (assessment.type === 'phq9') return 'PHQ-9 (Depression)';
-                  if (assessment.type === 'who5') return 'WHO-5 (Well-Being)';
+                  if (assessment.type === 'who5') return 'WHO-5 (Wellbeing)';
                   return 'GAD-7 (Anxiety)';
                 };
 

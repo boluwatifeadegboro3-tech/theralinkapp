@@ -27,7 +27,7 @@ export function OnYourRadar({ clients }: { clients: Client[] }) {
       let event = '';
 
       if (c.hasRiskFlag) {
-        event = 'High distress check-in';
+        event = 'High distress check in';
         tags.push({ label: 'Risk Flag', variant: 'destructive' });
       } else if (c.moodTrend === 'down') {
         event = 'Mood declining';

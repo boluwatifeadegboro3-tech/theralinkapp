@@ -194,7 +194,7 @@ export default function Memory() {
         <section>
           <p className="eyebrow mb-3">Recurring themes</p>
           {loading ? <Skeleton className="h-20 w-full" /> : topThemes.length === 0 ? (
-            <p className="text-sm text-muted-foreground italic">A few more check-ins and patterns will start to appear here.</p>
+            <p className="text-sm text-muted-foreground italic">A few more check ins and patterns will start to appear here.</p>
           ) : (
             <div className="flex flex-wrap gap-2">
               {topThemes.map(([theme, n]) => (

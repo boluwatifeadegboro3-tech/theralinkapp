@@ -48,7 +48,7 @@ export default function DPIA() {
             <section className="space-y-3">
               <h2 className="text-xl font-semibold text-foreground">1. Scope of processing</h2>
               <p className="text-muted-foreground leading-relaxed">
-                Theralink is a structured self-regulation and between-session support platform
+                Theralink is a structured self-regulation and between sessions support platform
                 used by clients alongside, and with the consent of, their therapist. It is not a
                 medical service. Clinical responsibility remains with the licensed therapist.
               </p>
@@ -67,7 +67,7 @@ export default function DPIA() {
                   </thead>
                   <tbody className="text-muted-foreground">
                     <tr className="border-b border-card-border/50"><td className="py-2 pr-3">Account (email, nickname)</td><td className="py-2 pr-3">Authentication</td><td className="py-2">Until account deletion</td></tr>
-                    <tr className="border-b border-card-border/50"><td className="py-2 pr-3">Mood / stress check-ins</td><td className="py-2 pr-3">Self-regulation tracking</td><td className="py-2">Until account deletion</td></tr>
+                    <tr className="border-b border-card-border/50"><td className="py-2 pr-3">Mood / stress check ins</td><td className="py-2 pr-3">Self-regulation tracking</td><td className="py-2">Until account deletion</td></tr>
                     <tr className="border-b border-card-border/50"><td className="py-2 pr-3">Reflections, journals</td><td className="py-2 pr-3">User-owned content</td><td className="py-2">Until account deletion</td></tr>
                     <tr className="border-b border-card-border/50"><td className="py-2 pr-3">Therapist–client messages</td><td className="py-2 pr-3">Between-session communication</td><td className="py-2">Until either party deletes</td></tr>
                     <tr className="border-b border-card-border/50"><td className="py-2 pr-3">Clinical assessments (PHQ-9, GAD-7, WHO-5)</td><td className="py-2 pr-3">Outcome tracking with consent</td><td className="py-2">Until account deletion</td></tr>

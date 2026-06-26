@@ -58,7 +58,7 @@ export function PerClientMessagingToggle({ therapistClientId }: Props) {
           <MessageCircleOff className="h-4 w-4 text-muted-foreground mt-0.5 shrink-0" />
         )}
         <div>
-          <p className="text-sm font-medium text-foreground">Allow between-session messaging</p>
+          <p className="text-sm font-medium text-foreground">Allow between sessions messaging</p>
           <p className="text-xs text-muted-foreground">
             Overrides your global setting for this client only. Crisis alerts still come through.
           </p>

@@ -63,7 +63,7 @@ export function useTherapistClientChat({ therapistClientId }: UseTherapistClient
       }
 
       // Messaging is always allowed otherwise — the "therapist hasn't enabled
-      // between-session messages" banner has been removed.
+      // between sessions messages" banner has been removed.
       setStatus({ allowed: true, reason: 'ok' });
     };
 

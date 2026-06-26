@@ -387,7 +387,7 @@ export default function TherapistClient() {
       return;
     }
 
-    // Fetch check-ins (last 30 days)
+    // Fetch check ins (last 30 days)
     const thirtyDaysAgo = subDays(new Date(), 30);
     const { data: checkInData } = await supabase
       .from('check_ins')
@@ -514,7 +514,7 @@ export default function TherapistClient() {
     stress: c.stress_int,
   }));
 
-  // All feeling tags from check-ins
+  // All feeling tags from check ins
   const allFeelingTags = checkIns.flatMap(c => c.feeling_tags || []);
 
   // Engagement metrics
@@ -872,9 +872,9 @@ export default function TherapistClient() {
               <Card>
                 <CardContent className="p-8 text-center">
                   <Calendar className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-                  <h3 className="text-lg font-semibold mb-2">No check-ins yet</h3>
+                  <h3 className="text-lg font-semibold mb-2">No check ins yet</h3>
                   <p className="text-muted-foreground">
-                    This client hasn't submitted any check-ins in the last 30 days.
+                    This client hasn't submitted any check ins in the last 30 days.
                   </p>
                 </CardContent>
               </Card>

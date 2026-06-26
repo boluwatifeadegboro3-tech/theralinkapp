@@ -50,7 +50,7 @@ export const MoodSparkline = memo(function MoodSparkline({ checkIns }: MoodSpark
   if (points.length === 0) {
     return (
       <span className="text-xs text-muted-foreground">
-        0/7 check-ins this week
+        0/7 check ins this week
       </span>
     );
   }

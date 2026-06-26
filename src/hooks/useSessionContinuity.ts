@@ -61,7 +61,7 @@ export function useSessionContinuity(userId?: string | null) {
     const matchingTc = (tcRows || []).find((r) => r.id === session.therapist_client_id);
     const therapistUserId = matchingTc?.therapist_user_id;
 
-    // 3. Pull therapist nickname, last 7d check-ins, completed suggestions in parallel.
+    // 3. Pull therapist nickname, last 7d check ins, completed suggestions in parallel.
     const sevenDaysAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000).toISOString();
     const [therapistRes, ciRes, suggRes] = await Promise.all([
       therapistUserId

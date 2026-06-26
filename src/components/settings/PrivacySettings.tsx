@@ -28,13 +28,13 @@ export function PrivacySettings({ userId, userEmail }: PrivacySettingsProps) {
 
       toast({
         title: 'Check-ins cleared',
-        description: 'Your check-in history has been deleted.',
+        description: 'Your check in history has been deleted.',
       });
       setClearDialogOpen(false);
     } catch (error) {
       toast({
         title: 'Error',
-        description: 'Could not clear check-ins. Please try again.',
+        description: 'Could not clear check ins. Please try again.',
         variant: 'destructive',
       });
     } finally {
@@ -48,7 +48,7 @@ export function PrivacySettings({ userId, userEmail }: PrivacySettingsProps) {
         <div>
           <p className="font-medium text-foreground">Clear Check-in History</p>
           <p className="text-sm text-muted-foreground">
-            Permanently delete all your mood check-ins
+            Permanently delete all your mood check ins
           </p>
         </div>
         <Button 
@@ -71,7 +71,7 @@ export function PrivacySettings({ userId, userEmail }: PrivacySettingsProps) {
           <DialogHeader>
             <DialogTitle>Clear Check-in History?</DialogTitle>
             <DialogDescription>
-              This will permanently delete all your mood check-ins. 
+              This will permanently delete all your mood check ins. 
               This action cannot be undone. Your trend data and insights will be reset.
             </DialogDescription>
           </DialogHeader>

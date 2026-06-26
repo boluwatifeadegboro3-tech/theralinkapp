@@ -1,6 +1,6 @@
 import { Sparkles } from 'lucide-react';
 
-// Lightweight static mock of the client check-in card.
+// Lightweight static mock of the client check in card.
 // Shown only on mobile (< md). Pure JSX, no animation beyond CSS fade.
 export function MobileHeroVisual() {
   const moods = ['😔', '😕', '😐', '🙂', '😊'];
@@ -22,7 +22,7 @@ export function MobileHeroVisual() {
       <div className="rounded-2xl border border-border/60 bg-card shadow-md p-4 text-left">
         <div className="flex items-center justify-between mb-3">
           <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
-            Today's check-in
+            Today's check in
           </p>
           <Sparkles className="h-3.5 w-3.5 text-primary" />
         </div>

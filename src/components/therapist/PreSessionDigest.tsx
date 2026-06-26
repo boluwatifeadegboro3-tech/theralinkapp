@@ -120,7 +120,7 @@ export function PreSessionDigest({ clientId, hasNextSession }: PreSessionDigestP
     };
   }, [rows]);
 
-  // Visibility rule: show when next session exists OR when ≥3 check-ins in window
+  // Visibility rule: show when next session exists OR when ≥3 check ins in window
   if (loading) {
     return <Skeleton className="h-32 w-full rounded-xl" />;
   }
@@ -162,7 +162,7 @@ export function PreSessionDigest({ clientId, hasNextSession }: PreSessionDigestP
       <CardHeader className="pb-2 pt-4 px-4">
         <CardTitle className="text-sm flex items-center gap-2">
           <Sparkles className="h-4 w-4 text-primary" />
-          Pre-Session Digest
+          Before your session Digest
         </CardTitle>
         <p className="text-xs text-muted-foreground">
           {headerLabel} — {summary.days} {summary.days === 1 ? 'day' : 'days'}, {rows.length} check-{rows.length === 1 ? 'in' : 'ins'}

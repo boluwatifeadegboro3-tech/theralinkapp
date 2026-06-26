@@ -52,7 +52,7 @@ export const METRIC_DEFINITIONS: Record<string, {
   general: [
     { type: 'mood_average', label: 'Overall Mood', question: 'Rate your average mood this week', min: 1, max: 10 },
     { type: 'stress_level', label: 'Stress Level', question: 'Rate your average stress level', min: 1, max: 10, inverse: true },
-    { type: 'self_care_days', label: 'Self-Care', question: 'How many days did you practice self-care?', min: 0, max: 7 },
+    { type: 'self_care_days', label: 'Self care', question: 'How many days did you practice self care?', min: 0, max: 7 },
   ]
 };
 
@@ -65,7 +65,7 @@ export function useOutcomeTracking() {
     return format(startOfWeek(new Date(), { weekStartsOn: 1 }), 'yyyy-MM-dd');
   }, []);
 
-  // Fetch all outcome check-ins
+  // Fetch all outcome check ins
   const { data: checkins = [], isLoading: isLoadingCheckins } = useQuery({
     queryKey: ['outcome-checkins', user?.id],
     queryFn: async () => {
@@ -83,7 +83,7 @@ export function useOutcomeTracking() {
     enabled: !!user
   });
 
-  // Fetch all metrics for the check-ins
+  // Fetch all metrics for the check ins
   const { data: metrics = [], isLoading: isLoadingMetrics } = useQuery({
     queryKey: ['outcome-metrics', user?.id, checkins.map(c => c.id)],
     queryFn: async () => {
@@ -100,20 +100,20 @@ export function useOutcomeTracking() {
     enabled: !!user && checkins.length > 0
   });
 
-  // Check if current week has a check-in
+  // Check if current week has a check in
   const hasCurrentWeekCheckin = useCallback(() => {
     const currentWeek = getCurrentWeek();
     return checkins.some(c => c.week_of === currentWeek);
   }, [checkins, getCurrentWeek]);
 
-  // Submit a weekly check-in
+  // Submit a weekly check in
   const submitCheckin = useMutation({
     mutationFn: async (values: Record<string, { value: number; notes?: string }>) => {
       if (!user) throw new Error('Must be logged in');
 
       const weekOf = getCurrentWeek();
 
-      // Create the check-in
+      // Create the check in
       const { data: checkin, error: checkinError } = await supabase
         .from('weekly_outcome_checkins')
         .insert({
@@ -150,11 +150,11 @@ export function useOutcomeTracking() {
       });
     },
     onError: (error) => {
-      console.error('Error submitting check-in:', error);
+      console.error('Error submitting check in:', error);
       toast({
         variant: "destructive",
         title: "Error",
-        description: "Failed to save check-in. Please try again."
+        description: "Failed to save check in. Please try again."
       });
     }
   });

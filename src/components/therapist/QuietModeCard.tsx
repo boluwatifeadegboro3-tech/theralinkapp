@@ -123,7 +123,7 @@ export function QuietModeCard() {
       <div className="flex items-center justify-between">
         <div className="pr-4">
           <Label className="text-sm">Session-prep only</Label>
-          <p className="text-xs text-muted-foreground">Hide check-ins and reflections outside the 15 minutes before each scheduled session.</p>
+          <p className="text-xs text-muted-foreground">Hide check ins and reflections outside the 15 minutes before each scheduled session.</p>
         </div>
         <Switch
           checked={config.session_prep_only}

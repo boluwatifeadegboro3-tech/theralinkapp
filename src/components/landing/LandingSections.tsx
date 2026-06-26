@@ -23,7 +23,7 @@ const therapistSolutionBlocks = [
 ];
 
 const therapistSteps = [
-  { n: '1', title: 'Invite your clients', description: 'Choose suitable clients who would benefit from between-session support.' },
+  { n: '1', title: 'Invite your clients', description: 'Choose suitable clients who would benefit from between sessions support.' },
   { n: '2', title: 'Clients engage between sessions', description: 'Clients use emotional regulation tools and guided reflections at their own pace.' },
   { n: '3', title: 'Prepare more effectively', description: 'Review simple insights before each session so you arrive with context.' },
 ];
@@ -74,7 +74,7 @@ const trustPoints = [
 
 const quotes = [
   { text: 'This could really help clients stay engaged between sessions.', attr: 'Therapist, Early Feedback' },
-  { text: 'I like the idea of improving between-session support.', attr: 'Therapist, Early Feedback' },
+  { text: 'I like the idea of improving between sessions support.', attr: 'Therapist, Early Feedback' },
   { text: 'Interesting concept for emotional regulation work.', attr: 'Therapist, Early Feedback' },
 ];
 

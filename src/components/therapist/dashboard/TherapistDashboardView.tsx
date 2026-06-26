@@ -52,7 +52,7 @@ export function TherapistDashboardView({
   const [todaySessionsCount, setTodaySessionsCount] = useState(0);
   const [tagsByClient, setTagsByClient] = useState<ClientTagsMap>({});
 
-  // Aggregate cross-client metrics: today's check-ins + 7-day mood avg + tags per client.
+  // Aggregate cross-client metrics: today's check ins + 7-day mood avg + tags per client.
   useEffect(() => {
     if (!user || activeClients.length === 0) return;
     let cancelled = false;
@@ -135,7 +135,7 @@ export function TherapistDashboardView({
 
   const filteredClients = useMemo(() => {
     if (filter === 'alerts') return activeClients.filter((c) => c.hasRiskFlag || c.moodTrend === 'down');
-    // "today" filter is best-effort: clients with a check-in today (proxy for engagement).
+    // "today" filter is best-effort: clients with a check in today (proxy for engagement).
     if (filter === 'today') {
       const today = new Date(); today.setHours(0, 0, 0, 0);
       return activeClients.filter((c) => c.lastCheckIn && new Date(c.lastCheckIn.created_at) >= today);

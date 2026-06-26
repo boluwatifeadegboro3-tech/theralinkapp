@@ -184,7 +184,7 @@ export function EntryDetailDialog({ entry, open, isCheckin = false, onOpenChange
             <AlertDialogHeader>
               <AlertDialogTitle>Delete this entry?</AlertDialogTitle>
               <AlertDialogDescription>
-                This will permanently remove the check-in and any reflection text. This action cannot be undone.
+                This will permanently remove the check in and any reflection text. This action cannot be undone.
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
@@ -286,7 +286,7 @@ export function EntryDetailDialog({ entry, open, isCheckin = false, onOpenChange
           <AlertDialogHeader>
             <AlertDialogTitle>Delete this entry?</AlertDialogTitle>
             <AlertDialogDescription>
-              This will permanently remove the check-in and any reflection text. This action cannot be undone.
+              This will permanently remove the check in and any reflection text. This action cannot be undone.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

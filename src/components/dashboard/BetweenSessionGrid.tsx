@@ -13,7 +13,7 @@ const TILES = [
     id: 'check-in-history',
     icon: History,
     label: 'Check-in history',
-    description: 'Look back at past check-ins',
+    description: 'Look back at past check ins',
     to: '/journal',
   },
   {

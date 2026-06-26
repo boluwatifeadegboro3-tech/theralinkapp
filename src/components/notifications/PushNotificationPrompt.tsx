@@ -52,7 +52,7 @@ export function PushNotificationPrompt() {
           Push Notifications
         </CardTitle>
         <CardDescription>
-          Get reminders for check-ins, circle sessions, and milestones.
+          Get reminders for check ins, circle sessions, and milestones.
         </CardDescription>
       </CardHeader>
       <CardContent>

@@ -24,7 +24,7 @@ export function usePersonalizedGreeting() {
   const { user, profile } = useAuth();
   const greetingRef = useRef<string | null>(null);
   
-  // Fetch recent check-ins with better error handling
+  // Fetch recent check ins with better error handling
   const { data: recentCheckIns, isLoading: checkInsLoading } = useQuery({
     queryKey: ['recent-checkins-greeting', user?.id],
     queryFn: async () => {
@@ -39,7 +39,7 @@ export function usePersonalizedGreeting() {
         if (error) throw error;
         return (data || []) as CheckIn[];
       } catch (e) {
-        console.error('Error fetching check-ins for greeting:', e);
+        console.error('Error fetching check ins for greeting:', e);
         return [];
       }
     },
@@ -136,7 +136,7 @@ export function usePersonalizedGreeting() {
       ? recentCheckIns.reduce((sum, c) => sum + c.stress_int, 0) / recentCheckIns.length
       : null;
     
-    // Check today's check-in
+    // Check today's check in
     const today = new Date().toDateString();
     const todayCheckIn = recentCheckIns.find(
       c => new Date(c.created_at).toDateString() === today
@@ -226,7 +226,7 @@ export function usePersonalizedGreeting() {
           : "Evening. How are you winding down tonight?"
       });
     }
-    // 8. Consistent check-ins - acknowledge effort
+    // 8. Consistent check ins - acknowledge effort
     else if (hasStreak) {
       result = t('chat.greetings.consistent', {
         name,

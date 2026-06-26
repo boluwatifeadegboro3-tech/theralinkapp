@@ -1,4 +1,4 @@
-// Adaptive prompt resolver for the check-in heaviness step.
+// Adaptive prompt resolver for the check in heaviness step.
 // Tiny registry, easy to tune. Context-aware: time of day, time-to-session,
 // days-since-last-checkin, mood trend, the user's life-experience groups,
 // and specific selected experiences.

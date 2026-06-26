@@ -53,7 +53,7 @@ export function AssessmentCard() {
     },
     {
       type: 'who5' as const,
-      label: 'Well-Being (WHO-5)',
+      label: 'Wellbeing (WHO-5)',
       icon: Smile,
       color: 'text-emerald-500',
       bgColor: 'bg-emerald-50 dark:bg-emerald-950/30',

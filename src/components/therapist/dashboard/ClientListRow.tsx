@@ -38,7 +38,7 @@ export function ClientListRow({ client, tags = [], onSelect, delayClass = '' }: 
   const isAlert = !!client.hasRiskFlag || client.moodTrend === 'down';
   const lastActivity = client.lastCheckIn
     ? formatDistanceToNow(new Date(client.lastCheckIn.created_at), { addSuffix: true })
-    : 'No check-ins yet';
+    : 'No check ins yet';
   const checkinCount = client.checkInCount14Days ?? 0;
   const mood = client.lastCheckIn?.mood_int;
   const stress = client.lastCheckIn?.stress_int;
@@ -80,7 +80,7 @@ export function ClientListRow({ client, tags = [], onSelect, delayClass = '' }: 
             )}
           </div>
           <p className="text-[11px] text-muted-foreground mt-0.5 truncate">
-            {locked ? 'Update billing to resume interaction' : `Last check-in: ${lastActivity} · ${checkinCount} in 14d`}
+            {locked ? 'Update billing to resume interaction' : `Last check in: ${lastActivity} · ${checkinCount} in 14d`}
           </p>
         </div>
 

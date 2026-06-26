@@ -334,8 +334,8 @@ export function OrgSettingsTab({ organization, isAdmin, onUpdate }: OrgSettingsT
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="optional">Optional (No requirement)</SelectItem>
-                <SelectItem value="weekly">Weekly check-ins encouraged</SelectItem>
-                <SelectItem value="daily">Daily check-ins encouraged</SelectItem>
+                <SelectItem value="weekly">Weekly check ins encouraged</SelectItem>
+                <SelectItem value="daily">Daily check ins encouraged</SelectItem>
               </SelectContent>
             </Select>
             <p className="text-xs text-muted-foreground">

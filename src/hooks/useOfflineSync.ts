@@ -127,18 +127,18 @@ export function useOfflineSync() {
             await deletePendingCheckIn(checkIn.id);
             syncedCount++;
           } else {
-            console.error('Failed to sync check-in:', error);
+            console.error('Failed to sync check in:', error);
             await markCheckInSynced(checkIn.id); // Mark as attempted
           }
         } catch (err) {
-          console.error('Error syncing check-in:', err);
+          console.error('Error syncing check in:', err);
         }
       }
 
       if (syncedCount > 0) {
         toast({
           title: 'Data synced',
-          description: `${syncedCount} check-in(s) synced successfully.`,
+          description: `${syncedCount} check in(s) synced successfully.`,
         });
       }
 
@@ -172,7 +172,7 @@ export function useOfflineSync() {
         })));
       }
 
-      // Fetch and cache recent check-ins
+      // Fetch and cache recent check ins
       const { data: checkIns } = await supabase
         .from('check_ins')
         .select('id, mood_int, stress_int, reflection_text, feeling_tags, created_at')

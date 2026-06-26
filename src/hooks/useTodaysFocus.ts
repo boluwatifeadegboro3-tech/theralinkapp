@@ -18,7 +18,7 @@ const SLEEP_TAGS = ['tired', 'exhausted', 'insomnia', 'rumination', 'racing', 's
 
 /**
  * Legacy one-line focus hook kept for compatibility. Companion suggestions
- * have been removed — surfaces only check-ins, grounding skills, journal,
+ * have been removed — surfaces only check ins, grounding skills, journal,
  * and the evening ritual.
  */
 export function useTodaysFocus(): { focus: TodaysFocus | null; loading: boolean } {
@@ -69,8 +69,8 @@ export function useTodaysFocus(): { focus: TodaysFocus | null; loading: boolean 
     if (recent.length === 0) {
       return {
         eyebrow: "Today's Focus",
-        message: 'A 2-minute check-in is the gentlest place to start.',
-        cta: 'Start a check-in',
+        message: 'A 2-minute check in is the gentlest place to start.',
+        cta: 'Start a check in',
         to: '/check-in',
       };
     }
@@ -104,8 +104,8 @@ export function useTodaysFocus(): { focus: TodaysFocus | null; loading: boolean 
     if (!todayCheckIn) {
       pool.push({
         eyebrow: "Today's Focus",
-        message: "A quick check-in keeps the thread going.",
-        cta: 'Start a check-in',
+        message: "A quick check in keeps the thread going.",
+        cta: 'Start a check in',
         to: '/check-in',
       });
     }

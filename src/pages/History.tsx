@@ -378,7 +378,7 @@ export default function History() {
               <p style={{ color: MUTED, fontSize: 13, marginBottom: 14 }}>
                 {tab === 'journal'
                   ? "No journal entries yet."
-                  : "No check-ins for this range."}
+                  : "No check ins for this range."}
               </p>
               <Link
                 to={tab === 'journal' ? '/journal/new' : '/check-in'}
@@ -395,7 +395,7 @@ export default function History() {
                   textDecoration: 'none',
                 }}
               >
-                {tab === 'journal' ? 'Start a journal entry' : 'Do a check-in'}
+                {tab === 'journal' ? 'Start a journal entry' : 'Do a check in'}
               </Link>
             </div>
           ) : (

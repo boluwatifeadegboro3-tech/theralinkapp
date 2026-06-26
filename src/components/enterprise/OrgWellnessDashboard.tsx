@@ -118,7 +118,7 @@ export function OrgWellnessDashboard({ analytics, memberCount, organizationName 
           </div>
           <h3 className="font-semibold text-lg mb-2">Wellness insights coming soon</h3>
           <p className="text-muted-foreground text-sm max-w-sm mx-auto">
-            Analytics become available once your team reaches 5 active members with check-in data to ensure privacy.
+            Analytics become available once your team reaches 5 active members with check in data to ensure privacy.
           </p>
           {memberCount > 0 && (
             <Badge variant="secondary" className="mt-4">
@@ -180,7 +180,7 @@ export function OrgWellnessDashboard({ analytics, memberCount, organizationName 
           icon={Target}
           label="Weekly Active"
           value={`${Math.round(analytics.engagementRate)}%`}
-          sub={`${analytics.checkInsThisWeek} check-ins`}
+          sub={`${analytics.checkInsThisWeek} check ins`}
           color="text-primary"
           bg="bg-primary/10"
         />
@@ -194,7 +194,7 @@ export function OrgWellnessDashboard({ analytics, memberCount, organizationName 
         />
       </div>
 
-      {/* Mood trend chart + well-being distribution */}
+      {/* Mood trend chart + wellbeing distribution */}
       <div className="grid md:grid-cols-2 gap-4">
         {/* Mood trend sparkline */}
         <Card>
@@ -228,12 +228,12 @@ export function OrgWellnessDashboard({ analytics, memberCount, organizationName 
           </CardContent>
         </Card>
 
-        {/* Well-being distribution */}
+        {/* Wellbeing distribution */}
         <Card>
           <CardHeader className="pb-2">
             <CardTitle className="text-base flex items-center gap-2">
               <Users className="w-4 h-4 text-primary" />
-              Well-being Distribution
+              Wellbeing Distribution
             </CardTitle>
             <CardDescription>WHO-5 Index · % of members</CardDescription>
           </CardHeader>
@@ -275,7 +275,7 @@ export function OrgWellnessDashboard({ analytics, memberCount, organizationName 
               <span className={engLevel.color}>{Math.round(analytics.engagementRate)}%</span>
             </div>
             <Progress value={analytics.engagementRate} className="h-2.5" />
-            <p className="text-xs text-muted-foreground">Members who logged a check-in in the last 7 days</p>
+            <p className="text-xs text-muted-foreground">Members who logged a check in in the last 7 days</p>
           </div>
           <div className="space-y-2">
             <div className="flex justify-between text-sm">
@@ -307,7 +307,7 @@ export function OrgWellnessDashboard({ analytics, memberCount, organizationName 
                 <p className="text-xs text-muted-foreground mt-1">
                   {riskPercent > 30
                     ? `${Math.round(riskPercent)}% of assessed members score below WHO-5 threshold. Consider proactive support initiatives.`
-                    : 'Most members score above the WHO-5 well-being threshold. Keep up the momentum.'}
+                    : 'Most members score above the WHO-5 wellbeing threshold. Keep up the momentum.'}
                 </p>
               </div>
             </div>
@@ -324,7 +324,7 @@ export function OrgWellnessDashboard({ analytics, memberCount, organizationName 
               <div>
                 <p className="font-semibold text-sm">ROI Summary</p>
                 <p className="text-xs text-muted-foreground mt-1">
-                  {analytics.checkInsThisWeek} check-ins and {analytics.modulesCompletedThisWeek} module completions this week — demonstrating active employee investment in mental wellness.
+                  {analytics.checkInsThisWeek} check ins and {analytics.modulesCompletedThisWeek} module completions this week — demonstrating active employee investment in mental wellness.
                 </p>
               </div>
             </div>

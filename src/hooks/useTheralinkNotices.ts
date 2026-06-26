@@ -10,7 +10,7 @@ import { useDashboardData } from '@/hooks/useDashboardData';
  *  1. Theme/topic appears in ≥5 separate entries.
  *  2. First→last occurrence spans ≥7 days.
  *  3. Meaningful signal: mood shift, frequency uptick, or escalating language.
- *  4. 48h cooldown after any risk flag or very distressed check-in (mood ≤2 / stress ≥9).
+ *  4. 48h cooldown after any risk flag or very distressed check in (mood ≤2 / stress ≥9).
  *  5. 7-day per-key cooldown (same notice not surfaced again for 7 days).
  *  6. 14-day cooldown after dismissal.
  *  7. Max one notice per user per day.
@@ -94,7 +94,7 @@ export function useTheralinkNotices(): {
     if (checkIns.length === 0) return null;
 
     // ── Cooldown gates ────────────────────────────────────────────────
-    // (4) 48h after any risk flag or very distressed check-in.
+    // (4) 48h after any risk flag or very distressed check in.
     if (dash.hasRiskFlag) return null;
     const recentDistress = checkIns.some((c) => {
       const h = hoursAgo(c.created_at);
@@ -177,7 +177,7 @@ export function useTheralinkNotices(): {
       });
     }
 
-    // Heavier-feeling week — avg mood last 7 vs prior 7 dropped ≥1, with ≥5 check-ins in last 7.
+    // Heavier-feeling week — avg mood last 7 vs prior 7 dropped ≥1, with ≥5 check ins in last 7.
     const aMood = avgMood(last7);
     const pMood = avgMood(prior7);
     if (last7.length >= 5 && prior7.length >= 3 && aMood != null && pMood != null && pMood - aMood >= 1) {
@@ -193,7 +193,7 @@ export function useTheralinkNotices(): {
       }
     }
 
-    // Night-shift — more check-ins after 9pm in last 7 vs prior 7, ≥30% rise, ≥5 entries.
+    // Night-shift — more check ins after 9pm in last 7 vs prior 7, ≥30% rise, ≥5 entries.
     const nightCount = (rows: any[]) =>
       rows.filter((c) => {
         const h = new Date(c.created_at).getHours();
@@ -233,7 +233,7 @@ export function useTheralinkNotices(): {
       }
     }
 
-    // Consistency uptick — ≥5 distinct check-in days this week vs ≤2 last week.
+    // Consistency uptick — ≥5 distinct check in days this week vs ≤2 last week.
     const distinct = (rows: any[]) => new Set(rows.map((c) => c.created_at.slice(0, 10))).size;
     if (distinct(last7) >= 5 && distinct(prior7) <= 2) {
       const key = 'consistency-uptick';

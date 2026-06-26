@@ -1,4 +1,4 @@
-// Shared crisis-language detection used by check-ins and therapist messaging.
+// Shared crisis-language detection used by check ins and therapist messaging.
 // Kept intentionally simple and case-insensitive. False positives are acceptable
 // — better to surface help once too often than to miss a real moment.
 

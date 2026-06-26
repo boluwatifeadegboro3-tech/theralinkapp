@@ -13,7 +13,7 @@ function getSuggestedFocus(client: Client): string {
   if (client.moodTrend === 'down') return 'Anxiety / mood coping strategies';
   if (client.engagementLevel === 'low') return 'Motivation & engagement';
   if (client.moodTrend === 'up') return 'Progress review & reinforcement';
-  return 'General check-in';
+  return 'General check in';
 }
 
 function getMoodLabel(client: Client): string {

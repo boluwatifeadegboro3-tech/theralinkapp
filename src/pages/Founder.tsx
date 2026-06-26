@@ -588,7 +588,7 @@ export default function Founder() {
                   <div className="space-y-2 text-sm">
                     <div className="flex justify-between"><span>Check-ins</span><span>{data.engagement.checkins_this_week} <span className="text-xs" style={{ color: taupe }}>(vs {data.engagement.checkins_prev_week})</span></span></div>
                     <div className="flex justify-between"><span>Thera AI conversations</span><span>{data.engagement.ai_conversations_this_week}</span></div>
-                    <div className="flex justify-between"><span>Pre-session digests opened</span><span>{data.engagement.digests_opened_this_week}</span></div>
+                    <div className="flex justify-between"><span>Before your session digests opened</span><span>{data.engagement.digests_opened_this_week}</span></div>
                     <div className="flex justify-between"><span>Focus areas updated</span><span>{data.engagement.focus_areas_updated_this_week}</span></div>
                     <div className="flex justify-between"><span>Voice notes recorded</span><span>{data.engagement.voice_notes_this_week}</span></div>
                   </div>
@@ -606,7 +606,7 @@ export default function Founder() {
                       <th className="text-left px-3 py-2 text-[10px] uppercase tracking-wider font-normal" style={{ color: taupe }}>Therapist</th>
                       <th className="text-left px-3 py-2 text-[10px] uppercase tracking-wider font-normal" style={{ color: taupe }}>Client</th>
                       <th className="text-left px-3 py-2 text-[10px] uppercase tracking-wider font-normal" style={{ color: taupe }}>Connected</th>
-                      <th className="text-left px-3 py-2 text-[10px] uppercase tracking-wider font-normal" style={{ color: taupe }}>Last check-in shared</th>
+                      <th className="text-left px-3 py-2 text-[10px] uppercase tracking-wider font-normal" style={{ color: taupe }}>Last check in shared</th>
                       <th className="text-left px-3 py-2 text-[10px] uppercase tracking-wider font-normal" style={{ color: taupe }}>Last digest</th>
                       <th className="text-left px-3 py-2 text-[10px] uppercase tracking-wider font-normal" style={{ color: taupe }}>Status</th>
                     </tr>
