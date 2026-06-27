@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, Check, Loader2, Sunrise, Sun, Moon, Pencil } from 'lucide-react';
@@ -6,8 +6,20 @@ import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useFocusAreas } from '@/hooks/useFocusAreas';
-import { useTodaysDailyFocus, type FocusStepWhen } from '@/hooks/useTodaysDailyFocus';
+import { useTodaysDailyFocus, type FocusStep, type FocusStepWhen } from '@/hooks/useTodaysDailyFocus';
 import { toast } from '@/hooks/use-toast';
+
+const TOOL_SUBLINE: Record<FocusStep['tool'], string> = {
+  moment: 'Opens a Moment',
+  journal: 'Opens your journal',
+  reflect: 'Opens Reflection Mode',
+  thera_ai: 'Opens Thera AI',
+  ritual: 'Opens tonight\u2019s ritual',
+  ground: 'Opens a breathing Moment',
+  none: 'Take this one offline',
+};
+
+const COMPLETED_COPY = "You've done today's focus. See you tomorrow.";
 
 /**
  * Top-of-dashboard card. Two derived stages:
@@ -225,9 +237,79 @@ const WHEN_ICONS: Record<FocusStepWhen, JSX.Element> = {
   Tonight: <Moon className="h-4 w-4" />,
 };
 
+function completionKey(date: string) {
+  return `theralink:focus-completed:${date}`;
+}
+
+function loadCompleted(date: string): Set<number> {
+  if (typeof window === 'undefined') return new Set();
+  try {
+    const raw = window.localStorage.getItem(completionKey(date));
+    if (!raw) return new Set();
+    const arr = JSON.parse(raw);
+    return new Set(Array.isArray(arr) ? arr.filter((n: any) => typeof n === 'number') : []);
+  } catch {
+    return new Set();
+  }
+}
+
+function saveCompleted(date: string, set: Set<number>) {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(completionKey(date), JSON.stringify([...set]));
+  } catch {
+    /* ignore */
+  }
+}
+
 function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
   const navigate = useNavigate();
   const { focus, loading } = useTodaysDailyFocus();
+  const focusDate = focus?.focus_date ?? new Date().toISOString().slice(0, 10);
+
+  const [completed, setCompleted] = useState<Set<number>>(() => loadCompleted(focusDate));
+
+  // Reset/load the completion set whenever the focus date changes (e.g. midnight rollover).
+  useEffect(() => {
+    setCompleted(loadCompleted(focusDate));
+  }, [focusDate]);
+
+  const markComplete = (idx: number) => {
+    setCompleted((prev) => {
+      if (prev.has(idx)) return prev;
+      const next = new Set(prev);
+      next.add(idx);
+      saveCompleted(focusDate, next);
+      return next;
+    });
+  };
+
+  const steps = focus?.steps ?? [];
+  const allDone = steps.length === 3 && completed.size >= 3;
+
+  if (allDone) {
+    return (
+      <motion.div
+        key="done"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.3 }}
+        className="flex items-center gap-3 rounded-xl px-3 py-3"
+        style={{ background: 'rgba(45,74,62,0.06)' }}
+      >
+        <span
+          className="w-8 h-8 rounded-full flex items-center justify-center shrink-0"
+          style={{ background: 'rgba(45,74,62,0.14)' }}
+        >
+          <Check className="h-4 w-4" style={{ color: '#2d4a3e' }} />
+        </span>
+        <p className="text-sm leading-snug" style={{ color: '#2d4a3e' }}>
+          {COMPLETED_COPY}
+        </p>
+      </motion.div>
+    );
+  }
 
   return (
     <motion.div
@@ -258,34 +340,53 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
       </div>
 
       <ul className="space-y-2">
-        {(focus?.steps ?? []).map((s, idx) => (
-          <li key={`${s.when}-${idx}`}>
-            <button
-              type="button"
-              onClick={() => {
-                if (s.route && s.route !== 'none') navigate(s.route);
-              }}
-              disabled={!s.route || s.route === 'none'}
-              className="w-full flex items-center gap-3 text-left rounded-xl bg-background/60 hover:bg-background/90 border border-border/40 px-3 py-3 transition-colors disabled:hover:bg-background/60 disabled:cursor-default"
-            >
-              <span className="w-9 h-9 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
-                {WHEN_ICONS[s.when]}
-              </span>
-              <span className="flex-1 min-w-0">
-                <span className="block text-[11px] uppercase tracking-wider text-muted-foreground font-semibold">
-                  {s.when}
+        {steps.map((s, idx) => {
+          const isDone = completed.has(idx);
+          const hasRoute = !!s.route && s.route !== 'none';
+          return (
+            <li key={`${s.when}-${idx}`}>
+              <button
+                type="button"
+                onClick={() => {
+                  markComplete(idx);
+                  if (hasRoute) navigate(s.route);
+                }}
+                className={`w-full flex items-center gap-3 text-left rounded-xl border px-3 py-3 transition-colors ${
+                  isDone
+                    ? 'bg-primary/5 border-primary/20'
+                    : 'bg-background/60 hover:bg-background/90 border-border/40'
+                }`}
+              >
+                <span
+                  className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${
+                    isDone ? 'bg-primary/15 text-primary' : 'bg-primary/10 text-primary'
+                  }`}
+                >
+                  {isDone ? <Check className="h-4 w-4" /> : WHEN_ICONS[s.when]}
                 </span>
-                <span className="block text-sm font-medium text-foreground leading-snug">
-                  {s.instruction}
+                <span className="flex-1 min-w-0">
+                  <span className="block text-[11px] uppercase tracking-wider text-muted-foreground font-semibold">
+                    {s.when}
+                  </span>
+                  <span
+                    className={`block text-sm font-medium leading-snug ${
+                      isDone ? 'text-foreground/60 line-through' : 'text-foreground'
+                    }`}
+                  >
+                    {s.instruction}
+                  </span>
+                  <span className="block text-[11.5px] text-muted-foreground mt-0.5">
+                    {isDone ? 'Done' : TOOL_SUBLINE[s.tool] ?? 'Opens a tool'}
+                  </span>
                 </span>
-              </span>
-              {s.route && s.route !== 'none' && (
-                <ArrowRight className="h-4 w-4 text-muted-foreground shrink-0" />
-              )}
-            </button>
-          </li>
-        ))}
-        {loading && !focus && (
+                {!isDone && hasRoute && (
+                  <ArrowRight className="h-4 w-4 text-muted-foreground shrink-0" />
+                )}
+              </button>
+            </li>
+          );
+        })}
+        {loading && steps.length === 0 && (
           <li className="rounded-xl border border-border/40 bg-background/40 px-3 py-4 text-center text-xs text-muted-foreground">
             Shaping today for you…
           </li>

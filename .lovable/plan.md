@@ -1,78 +1,60 @@
-## Three connected updates
+# Today's Focus v4
 
-### 1. Today's Focus — directive, three-part (Right now / Later today / Tonight)
+Scope: `src/components/dashboard/YourPathTodayCard.tsx` (the active Today's Focus on the home screen), `src/hooks/useTodaysDailyFocus.ts`, `supabase/functions/generate-todays-focus/index.ts`, and the `daily_focus` table. No other home-screen file is touched.
 
-Rewrite the top-of-dashboard "Today's Focus" so it stops offering choice and never shows a list of options. It already has the shape of a 3-step path (`Right now`, `Later today`, `Tonight`) in `YourPathTodayCard.tsx` → `PathStage`, but the copy currently reads like suggestions and steps are derived locally from `buildTodaysPath`.
+## 1. Always fully expanded
+Remove any collapsed/intro state from `YourPathTodayCard`. On mount, render the header + all three steps immediately. No "tap to reveal", no stage gating, no progressive disclosure.
 
-Changes:
-- Replace the local `buildTodaysPath` call inside `PathStage` with a single AI-generated focus loaded from a new hook `useTodaysDailyFocus()` (replaces `useDailyFocus`).
-- Each focus = `{ theme, opening_line, steps: [Right now, Later today, Tonight] }` where every `step` has:
-  - `instruction`: a direct, gentle imperative ("Take four slow breaths before you open anything else today.")
-  - `tool`: one of `moment | journal | reflect | thera_ai | none`
-  - `route`: deep link the row taps into (e.g. `/moments/ground`, `/journal?compose=1`, `/reflect`, `/thera`)
-- Tapping a step navigates directly to that tool. No "or you could try…". No option lists anywhere.
-- Copy rules sent to the model: imperative, specific, doable within the time band, never use "you might", "consider", "could try".
+## 2. Steps are direct instructions
+Each of the three steps renders exactly:
+- Time label pill: `Right now` / `Later today` / `Tonight`
+- Instruction line: one direct imperative sentence (e.g. "Write down the one thing sitting heaviest right now. Don't explain it. Just name it.")
+- Sub-line: routing hint derived from `step.tool` (`Opens journal`, `Opens breathing Moment`, `Opens Reflection Mode`, `Opens Thera AI`, `Opens evening ritual`, `Opens grounding Moment`)
+- Whole row is a button — tap routes to `step.route` directly. No choice UI, no "alternatives", no "skip".
 
-### 2. Per-calendar-day cache, fresh focus at local midnight
+The edge function prompt is rewritten to forbid hedging language ("you might", "try", "consider") and require imperative phrasing. Tool routing map stays as already defined in `FocusStep.tool`.
 
-- Use the user's **local** date string (`YYYY-MM-DD` derived from `new Date()` on the client) as the cache key, not UTC.
-- The client passes `local_date` and `tz_offset_minutes` to the edge function.
-- The edge function `generate-todays-focus`:
-  - Reads `daily_focus` for `(user_id, focus_date=local_date)`.
-  - If a row exists, returns it unchanged (never regenerate mid-day).
-  - If no row exists, generates a new one and inserts it.
-- Drop the `time_band` split — a day has **one** focus with three time-banded steps inside it.
-- Migration: add a unique index on `(user_id, focus_date)` (the per-band index gets replaced).
+## 3. Resets every 24 h at local midnight
+Already partially in place via `useTodaysDailyFocus` (local-date key + minute tick). Lock it down:
+- Cache key = `user_id + focus_date` where `focus_date` is the user's local YYYY-MM-DD (sent from client to edge function).
+- Unique index `(user_id, focus_date)` enforced (already present).
+- Same-day reopen → return cached row, never regenerate.
+- First open after local midnight → generate fresh.
 
-### 3. Anti-repetition — different each day, still anchored to life_context
+## 4. Always different from the last 3 days
+Edge function changes:
+- Before generating, fetch the last 7 `daily_focus` rows for the user ordered by `focus_date desc`.
+- Persist `theme`, `opening_line`, and per-step `instruction` + `tool` so they can be diffed.
+- Pass the last 3 days into the LLM prompt as "Avoid repeating: themes=[…], opening lines=[…], step tools per slot=[…], instructions=[…]".
+- Post-generation guard: if the model returns a theme used in last 3 days, or any step instruction that matches (case-insensitive) one from last 7 days, or repeats the same `tool` in the same slot as yesterday, re-roll once with a stricter "must differ" instruction. If it still collides, mutate the offending slot by swapping to the next-best tool from a fixed fallback ladder per slot.
+- Keep 7-day rolling window in the table; older rows beyond 30 days are pruned by a lightweight delete in the same function.
 
-- Before generation, fetch the last 7 `daily_focus` rows for the user (`theme`, `opening_line`, the step `tool` list, and each step `instruction`).
-- Pass the last 3 as `recent_focuses` to the model with the rule:
-  - Pick a **different primary theme** than the last 3 days.
-  - Do not repeat the **same trio of step tools** from yesterday.
-  - Do not reuse any **opening-line variant** from the last 3 days.
-  - Do not reuse any specific **instruction** from the last 7 days.
-- Hard constraint kept in the system prompt: every focus must be grounded in the user's `life_experiences` + `custom_focus_areas` + `onboarding_goals`. Diversity is in *how* Theralink addresses what they're carrying, never in what it addresses.
-- If the user has < 3 stored focuses, skip diversity rules (free generation).
-- Server-side safety net: if the generated focus violates a rule (e.g. theme matches yesterday), retry once with a stricter prompt; if still violating, accept and store.
+## 5. Always anchored to the user's life_context
+The prompt continues to load `profiles.life_experiences`, `custom_focus_areas`, and `onboarding_goals`. Reinforced rule: "The theme must stay within the user's life_context. Vary the *angle*, not the subject. A grief user always gets grief-aware steps; a burnout user always gets burnout-aware steps." If `life_context` is empty, fall back to a neutral grounding theme but still vary day to day.
 
-### 4. Remove the Quick Check-in card (second screenshot)
+## 6. Completed state
+- New local state in `YourPathTodayCard` tracks which steps the user has tapped. Persist per-day in `localStorage` under `theralink:focus-completed:<focus_date>` so it survives reload. (No schema change needed for completion — purely client-side.)
+- Tapping a step marks it complete on return to the card (set on click; the route navigation already happens).
+- When all three are complete: card collapses into a single quiet row:
+  - Background `bg-sage-50` (sage-pale token already in palette; if absent we use `rgba(45,74,62,0.06)`)
+  - Small sage check icon (`Check` from lucide, forest green)
+  - Single line: "You've done today's focus. See you tomorrow."
+  - Card remains in place (no removal, no reorder).
+- Resets automatically at local midnight because the storage key is keyed on `focus_date`.
 
-The "Quick check in — How are you feeling right now?" mini-slider is `CheckinStage` inside `YourPathTodayCard.tsx`. The user does not want it on the dashboard.
+## What does NOT change
+- Home screen hierarchy, spacing, greeting, Theralink Notice, Moments grid, Recent entries, Thera AI entry — untouched.
+- `DailyFocusCard.tsx` (legacy v3) and `TodayFocusCard.tsx` (older variant) are not edited; only the active `YourPathTodayCard` path is updated.
+- No new tables. `daily_focus` already has `theme`, `opening_line`, `steps`, `focus_date`, and the unique index.
 
-- Delete `CheckinStage` and the `checkin` stage from `YourPathTodayCard`.
-- New derived stage:
-  - `life_context` if the user has no focus areas (kept).
-  - `path` otherwise — straight to Today's Focus, regardless of whether they checked in today.
-- The dedicated `/check-in` page stays intact and reachable from elsewhere; we just stop forcing it on the home card.
+## Technical notes
+- Edge function input: `{ local_date: "YYYY-MM-DD", force?: boolean }`. It computes the last-3 / last-7 history server-side from `daily_focus` filtered by `user_id`.
+- Step shape unchanged: `{ when, instruction, tool, route }`. Sub-line label is derived client-side from `tool` so the model only needs to pick the tool.
+- Anti-repetition fallback ladder per slot:
+  - Right now: `moment` → `ground` → `journal` → `thera_ai`
+  - Later today: `journal` → `reflect` → `thera_ai` → `moment`
+  - Tonight: `ritual` → `reflect` → `journal` → `moment`
+- Completed copy is a single string constant for easy future tweaking.
 
-### 5. Replace the orphan `Loading…` screen (first screenshot)
-
-The bare cream "Loading…" text comes from `Landing.tsx` (and a dozen other pages) using `<div className="animate-pulse text-muted-foreground">Loading...</div>`. Replace these with the branded `SplashScreen` component already built for the app loader so the unified Theralink wordmark loader is the only thing the user ever sees.
-
-Files touched: `Landing.tsx`, `Tracks.tsx`, `Reflections.tsx`, `Moderator.tsx`, `Admin.tsx`, `Circles.tsx`, `StabilitySprint.tsx`, `TherapistClient.tsx`, `Therapist.tsx`, `EnterpriseSetup.tsx`, `VerificationStatus.tsx`, `TherapistFeatureGate.tsx`, `CircleMemberships.tsx`. Button-level "Loading…" strings inside checkout buttons stay (they're inline labels, not full-screen loaders).
-
----
-
-### Technical details
-
-**Database migration**
-- Add columns to `daily_focus`: `theme TEXT`, `opening_line TEXT`, `steps JSONB` (array of `{when, instruction, tool, route}`).
-- Drop the per-band unique index; add `UNIQUE (user_id, focus_date)`.
-- Keep RLS as-is.
-
-**Edge function `generate-todays-focus`**
-- Accepts `{ local_date, tz_offset_minutes }`.
-- Loads user's `life_experiences`, `custom_focus_areas`, `onboarding_goals`, last 14 days of `check_ins` (for tone signal only), last 7 `daily_focus` rows.
-- Calls Lovable AI Gateway (`google/gemini-3-flash-preview`) with the AI SDK `Output.object` schema for the focus shape.
-- Returns and persists the row.
-
-**Hook**
-- New `useTodaysDailyFocus()` replaces `useDailyFocus`. Reads cached row for today; if absent, invokes the edge function once. Never refreshes mid-day except on focus-area change (force regenerate that one day).
-
-**UI**
-- `PathStage` in `YourPathTodayCard` consumes the new shape directly; uses Theralink logo (already present); rows show `Right now / Later today / Tonight` + the instruction text; tapping navigates to `route`.
-
-### Out of scope
-- The dedicated `/check-in` page, Reflections page, Thera AI, Moments — all unchanged except for being valid deep-link targets.
-- No changes to the splash/initial loader behaviour (already shipped) other than reusing it for in-app full-screen loaders.
+## Verification
+After build, open the home screen and confirm: card is fully expanded on first paint, three direct-instruction steps visible, each tap navigates to its tool, marking all three shows the sage completed state, and a forced date change (devtools) reloads a fresh plan. Other home-screen sections render identically to before.
