@@ -422,7 +422,7 @@ OUTPUT — STRICT JSON ONLY, no prose, no markdown:
         }
       }
     }
-    }
+
 
     if (!focus) focus = buildFallback(focusAreas, customAreas);
 
