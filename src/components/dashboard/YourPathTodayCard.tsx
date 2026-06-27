@@ -13,24 +13,24 @@ import { toast } from '@/hooks/use-toast';
 // the user reads is GUARANTEED to match where they land. The model's `route`
 // field is intentionally ignored on the client.
 const TOOL_ROUTE: Record<FocusStep['tool'], string> = {
-  moment: '/moments/ground',
+  moment: '/emergency-calm?start=grounding',
   journal: '/journal/new',
   reflect: '/reflect',
   thera_ai: '/thera',
   ritual: '/ritual/evening',
-  ground: '/moments/ground',
-  breathe: '/emergency-calm',
+  ground: '/emergency-calm?start=grounding',
+  breathe: '/emergency-calm?start=breathing',
   none: 'none',
 };
 
 const TOOL_SUBLINE: Record<FocusStep['tool'], string> = {
-  moment: 'Opens a Moment',
+  moment: 'Starts a grounding moment',
   journal: 'Opens your journal',
   reflect: 'Opens Reflection Mode',
   thera_ai: 'Opens Thera AI',
   ritual: 'Opens tonight\u2019s ritual',
-  ground: 'Opens 5-4-3-2-1 grounding',
-  breathe: 'Opens a breathing exercise',
+  ground: 'Starts the 5-4-3-2-1 grounding sequence',
+  breathe: 'Starts a 60-second breathing reset',
   none: 'Take this one offline',
 };
 
