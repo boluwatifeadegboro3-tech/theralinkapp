@@ -38,6 +38,10 @@ function adaptiveSubline(checkIns: CheckInLite[], focusIds: string[]): string | 
   const latest = sorted[0];
   const ageHrs = (Date.now() - +new Date(latest.created_at)) / 3_600_000;
   if (ageHrs > 36) return "It's been a few days. No pressure — just glad you're here.";
+  // Only colour the greeting from TODAY's mood. Yesterday's number is not
+  // a signal about today.
+  const isToday = new Date(latest.created_at).toDateString() === new Date().toDateString();
+  if (!isToday) return null;
   const m = latest.mood_int;
   if (m == null) return null;
   if (m <= 3) return "Today sounds heavy. Go gently with yourself.";
