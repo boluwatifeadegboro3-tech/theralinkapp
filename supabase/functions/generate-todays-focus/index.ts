@@ -5,7 +5,7 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
-const ALLOWED_TOOLS = ["moment", "journal", "reflect", "thera_ai", "ritual", "ground", "none"] as const;
+const ALLOWED_TOOLS = ["moment", "journal", "reflect", "thera_ai", "ritual", "ground", "breathe", "none"] as const;
 type Tool = typeof ALLOWED_TOOLS[number];
 
 const ALLOWED_ROUTES = new Set<string>([
@@ -29,11 +29,12 @@ const ALLOWED_ROUTES = new Set<string>([
 
 const TOOL_DEFAULT_ROUTE: Record<Tool, string> = {
   moment: "/moments/ground",
-  journal: "/journal?compose=1",
+  journal: "/journal/new",
   reflect: "/reflect",
   thera_ai: "/thera",
   ritual: "/ritual/evening",
   ground: "/moments/ground",
+  breathe: "/emergency-calm",
   none: "none",
 };
 
@@ -282,14 +283,16 @@ The focus MUST stay grounded in the user's life_context: their focus_areas + cus
 
 ${diversityRule}
 
-TOOLS available (set step.tool and step.route accordingly):
-- "moment" → route is one of /moments/ground, /moments/spiralling, /moments/overwhelmed, /moments/grief, /moments/anger, /moments/faraway (pick the one that matches the step).
-- "journal" → route /journal?compose=1
-- "reflect" → route /reflect (guided AI reflection)
-- "thera_ai" → route /thera (chat companion)
-- "ritual" → route /ritual/evening (use this for the Tonight step when wind-down fits)
-- "ground" → route /moments/ground or /emergency-calm for breath/grounding
-- "none" → route "none" (use when the step is a pure offline instruction like "step outside for two minutes")
+TOOLS available — set step.tool to whichever matches the instruction. The instruction MUST match its tool:
+- "breathe" → for any breath instruction (inhale/exhale/box breathing/slow breaths). Route: /emergency-calm
+- "ground" → for 5-4-3-2-1 / senses / body scan / sensory grounding. Route: /moments/ground
+- "moment" → for picking a Moment from the hub (rarely; prefer a specific tool).
+- "journal" → only when the instruction asks the user to WRITE something. Route: /journal/new
+- "reflect" → guided AI reflection. Route: /reflect
+- "thera_ai" → talk it through with the AI companion. Route: /thera
+- "ritual" → for the Tonight step when wind-down fits. Route: /ritual/evening
+- "none" → pure offline instruction with no app destination (e.g. "step outside for two minutes").
+NEVER pair a breath instruction with "ground". NEVER pair a writing instruction with "ground" or "breathe".
 
 STEP COPY EXAMPLES (style only, do not reuse verbatim):
 - "Write down the one thing sitting heaviest right now. Don't explain it. Just name it."

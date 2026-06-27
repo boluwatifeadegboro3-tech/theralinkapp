@@ -9,15 +9,45 @@ import { useFocusAreas } from '@/hooks/useFocusAreas';
 import { useTodaysDailyFocus, type FocusStep, type FocusStepWhen } from '@/hooks/useTodaysDailyFocus';
 import { toast } from '@/hooks/use-toast';
 
+// CANONICAL tool → route + sub-line. Single source of truth so the sub-line
+// the user reads is GUARANTEED to match where they land. The model's `route`
+// field is intentionally ignored on the client.
+const TOOL_ROUTE: Record<FocusStep['tool'], string> = {
+  moment: '/moments/ground',
+  journal: '/journal/new',
+  reflect: '/reflect',
+  thera_ai: '/thera',
+  ritual: '/ritual/evening',
+  ground: '/moments/ground',
+  breathe: '/emergency-calm',
+  none: 'none',
+};
+
 const TOOL_SUBLINE: Record<FocusStep['tool'], string> = {
   moment: 'Opens a Moment',
   journal: 'Opens your journal',
   reflect: 'Opens Reflection Mode',
   thera_ai: 'Opens Thera AI',
   ritual: 'Opens tonight\u2019s ritual',
-  ground: 'Opens a breathing Moment',
+  ground: 'Opens 5-4-3-2-1 grounding',
+  breathe: 'Opens a breathing exercise',
   none: 'Take this one offline',
 };
+
+// Pre-route validator — if the instruction text contradicts the tool the
+// model picked, coerce to the tool that actually matches. Cheap drift guard.
+function coerceTool(instruction: string, tool: FocusStep['tool']): FocusStep['tool'] {
+  const t = instruction.toLowerCase();
+  if (/\b(breath|inhale|exhale|breathe|breathing)\b/.test(t)) return 'breathe';
+  if (/\b(5-?4-?3-?2-?1|five senses|name.*see|grounding)\b/.test(t) && tool !== 'breathe') return 'ground';
+  if (/\b(journal|write\b|write down|write it|write a line|note it)\b/.test(t)) return 'journal';
+  if (/\b(reflect|reflection)\b/.test(t)) return 'reflect';
+  if (/\b(tonight|wind ?down|before bed|put your phone down|9 ?pm|10 ?pm)\b/.test(t)) {
+    if (tool === 'none' || tool === 'ritual') return 'ritual';
+  }
+  if (/\b(thera|talk it through|tell thera)\b/.test(t)) return 'thera_ai';
+  return tool;
+}
 
 const COMPLETED_COPY = "You've done today's focus. See you tomorrow.";
 
@@ -342,14 +372,16 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
       <ul className="space-y-2">
         {steps.map((s, idx) => {
           const isDone = completed.has(idx);
-          const hasRoute = !!s.route && s.route !== 'none';
+          const safeTool = coerceTool(s.instruction, s.tool);
+          const canonicalRoute = TOOL_ROUTE[safeTool];
+          const hasRoute = !!canonicalRoute && canonicalRoute !== 'none';
           return (
             <li key={`${s.when}-${idx}`}>
               <button
                 type="button"
                 onClick={() => {
                   markComplete(idx);
-                  if (hasRoute) navigate(s.route);
+                  if (hasRoute) navigate(canonicalRoute);
                 }}
                 className={`w-full flex items-center gap-3 text-left rounded-xl border px-3 py-3 transition-colors ${
                   isDone
@@ -376,7 +408,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                     {s.instruction}
                   </span>
                   <span className="block text-[11.5px] text-muted-foreground mt-0.5">
-                    {isDone ? 'Done' : TOOL_SUBLINE[s.tool] ?? 'Opens a tool'}
+                    {isDone ? 'Done' : TOOL_SUBLINE[safeTool] ?? 'Opens a tool'}
                   </span>
                 </span>
                 {!isDone && hasRoute && (

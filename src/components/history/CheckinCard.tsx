@@ -1,4 +1,4 @@
-import { formatFeelingTag } from '@/lib/checkin/tagLabels';
+import type { CSSProperties } from 'react';
 
 interface Entry {
   id: string;
@@ -9,150 +9,95 @@ interface Entry {
   created_at: string;
 }
 
-const INK = '#1e1e18';
-const INK_2 = '#3a3830';
+const FOREST = '#2d4a3e';
+const INK_SOFT = '#5a5648';
 const MUTED = '#9e9889';
-const BORDER = '#ece9e0';
+const CREAM = '#f4f1ea';
+const SOFT_BORDER = '#efeae0';
 
-function moodMeta(m?: number | null) {
-  if (m == null) return { emoji: '🙂', label: 'Logged' };
-  if (m >= 9) return { emoji: '🥳', label: 'Joyful' };
-  if (m >= 8) return { emoji: '😊', label: 'Calm' };
-  if (m >= 7) return { emoji: '🙂', label: 'Hopeful' };
-  if (m >= 6) return { emoji: '🙂', label: 'Steady' };
-  if (m === 5) return { emoji: '😐', label: 'Neutral' };
-  if (m === 4) return { emoji: '😕', label: 'Frustrated' };
-  if (m === 3) return { emoji: '😟', label: 'Overwhelmed' };
-  if (m === 2) return { emoji: '😔', label: 'Low' };
-  return { emoji: '😢', label: 'Heavy' };
+function checkinTitle(e: Entry): string {
+  const m = e.mood_int;
+  const s = e.stress_int;
+  if (typeof m === 'number' && typeof s === 'number') return `Mood ${m} · stress ${s}`;
+  if (typeof m === 'number') return `Mood ${m}/10`;
+  if (typeof s === 'number') return `Stress ${s}/10`;
+  return 'Check in';
 }
 
-function timeOfDay(iso: string): string {
-  const h = new Date(iso).getHours();
-  if (h < 5) return 'Late-night check in';
-  if (h < 12) return 'Morning check in';
-  if (h < 17) return 'Midday check in';
-  if (h < 21) return 'Evening check in';
-  return 'Night check in';
-}
-
-function fmtTime(iso: string): string {
-  return new Date(iso)
-    .toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
-    .toLowerCase();
-}
-
-function stressColor(s: number): string {
-  if (s <= 3) return '#7ec8a4';
-  if (s <= 6) return '#e6b85c';
-  return '#d97a5e';
+function fmtCorner(iso: string): string {
+  const d = new Date(iso);
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const yesterday = new Date(today); yesterday.setDate(today.getDate() - 1);
+  const dStart = new Date(d); dStart.setHours(0, 0, 0, 0);
+  const time = d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }).toLowerCase().replace(' ', '');
+  if (dStart.getTime() === today.getTime()) return `Today · ${time}`;
+  if (dStart.getTime() === yesterday.getTime()) return `Yesterday · ${time}`;
+  return d.toLocaleDateString([], { day: 'numeric', month: 'short' });
 }
 
 export function CheckinCard({ entry, onOpen }: { entry: Entry; onOpen: () => void }) {
-  const mood = moodMeta(entry.mood_int);
-  const stress = typeof entry.stress_int === 'number' ? entry.stress_int : null;
+  const date = fmtCorner(entry.created_at);
+  const preview = (entry.reflection_text || '').trim()
+    || (entry.feeling_tags && entry.feeling_tags.length ? entry.feeling_tags.join(' · ') : '');
 
   return (
-    <button
-      type="button"
-      onClick={onOpen}
-      style={{
-        background: '#fff',
-        borderRadius: 14,
-        padding: '14px 16px',
-        border: `1px solid ${BORDER}`,
-        cursor: 'pointer',
-        textAlign: 'left',
-        color: 'inherit',
-        display: 'block',
-        width: '100%',
-        fontFamily: 'inherit',
-      }}
-    >
-      <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12, marginBottom: 10 }}>
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4, flexShrink: 0 }}>
-          <div
-            aria-hidden
-            style={{
-              width: 40,
-              height: 40,
-              borderRadius: '50%',
-              background: '#f4f1ea',
-              display: 'inline-flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              fontSize: 20,
-              lineHeight: 1,
-            }}
-          >
-            {mood.emoji}
-          </div>
-          {entry.mood_int != null && (
-            <span style={{ fontSize: 10, fontWeight: 600, color: MUTED, letterSpacing: '0.02em' }}>
-              {entry.mood_int}/10
-            </span>
-          )}
-        </div>
-        <div style={{ flex: 1, minWidth: 0 }}>
-          <div style={{ fontSize: 15, fontWeight: 600, color: INK, lineHeight: 1.2, letterSpacing: '-0.005em' }}>
-            {mood.label}
-          </div>
-          <div style={{ fontSize: 11, color: MUTED, marginTop: 3 }}>
-            {fmtTime(entry.created_at)} · {timeOfDay(entry.created_at)}
-          </div>
-        </div>
+    <button type="button" onClick={onOpen} style={cardStyle}>
+      <div style={rowStyle}>
+        <h3 style={titleStyle}>{checkinTitle(entry)}</h3>
+        <span style={dateStyle}>{date}</span>
       </div>
-
-      {entry.reflection_text && (
-        <p
-          style={{
-            fontSize: 13,
-            color: INK_2,
-            lineHeight: 1.55,
-            display: '-webkit-box',
-            WebkitLineClamp: 2,
-            WebkitBoxOrient: 'vertical',
-            overflow: 'hidden',
-            margin: '0 0 10px 0',
-          }}
-        >
-          {entry.reflection_text}
-        </p>
-      )}
-
-      {entry.feeling_tags && entry.feeling_tags.length > 0 && (
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: stress != null ? 10 : 0 }}>
-          {entry.feeling_tags.slice(0, 4).map((t) => (
-            <span
-              key={t}
-              style={{
-                fontSize: 11,
-                fontWeight: 500,
-                color: '#5a564e',
-                background: '#f4f1ea',
-                padding: '3px 9px',
-                borderRadius: 999,
-              }}
-            >
-              {formatFeelingTag(t)}
-            </span>
-          ))}
-        </div>
-      )}
-
-      {stress != null && (
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginTop: 4 }}>
-          <span style={{ fontSize: 10, fontWeight: 600, color: MUTED, textTransform: 'uppercase', letterSpacing: '0.05em', width: 42, flexShrink: 0 }}>
-            Stress
-          </span>
-          <div style={{ flex: 1, height: 5, borderRadius: 999, background: '#f0ece3', overflow: 'hidden' }}>
-            <div style={{ width: `${(stress / 10) * 100}%`, height: '100%', background: stressColor(stress), borderRadius: 999 }} />
-          </div>
-          <span style={{ fontSize: 11, color: MUTED, width: 32, textAlign: 'right', flexShrink: 0 }}>
-            {stress}/10
-          </span>
-        </div>
-      )}
+      {preview && <p style={previewStyle}>{preview}</p>}
     </button>
   );
 }
+
+const cardStyle: CSSProperties = {
+  background: CREAM,
+  borderRadius: 14,
+  padding: '16px 16px',
+  border: `1px solid ${SOFT_BORDER}`,
+  boxShadow: 'none',
+  cursor: 'pointer',
+  textAlign: 'left',
+  color: 'inherit',
+  display: 'block',
+  width: '100%',
+  fontFamily: 'inherit',
+};
+
+const rowStyle: CSSProperties = {
+  display: 'flex',
+  alignItems: 'baseline',
+  justifyContent: 'space-between',
+  gap: 12,
+};
+
+const titleStyle: CSSProperties = {
+  fontFamily: "'Cormorant Garamond', serif",
+  fontStyle: 'italic',
+  fontWeight: 500,
+  fontSize: 14,
+  lineHeight: 1.3,
+  color: FOREST,
+  margin: 0,
+  flex: 1,
+  whiteSpace: 'nowrap',
+  overflow: 'hidden',
+  textOverflow: 'ellipsis',
+};
+
+const dateStyle: CSSProperties = {
+  fontSize: 10,
+  color: MUTED,
+  flexShrink: 0,
+};
+
+const previewStyle: CSSProperties = {
+  fontSize: 12,
+  color: INK_SOFT,
+  lineHeight: 1.55,
+  margin: '6px 0 0 0',
+  whiteSpace: 'nowrap',
+  overflow: 'hidden',
+  textOverflow: 'ellipsis',
+};

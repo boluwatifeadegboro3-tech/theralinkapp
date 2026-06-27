@@ -1,8 +1,8 @@
 import { format, parseISO, getDay, getHours } from 'date-fns';
 
 interface CheckIn {
-  mood_int: number;
-  stress_int: number;
+  mood_int: number | null;
+  stress_int: number | null;
   feeling_tags: string[] | null;
   created_at: string;
 }
@@ -27,7 +27,12 @@ export interface DetectedPatterns {
 const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
 export function analyzePatterns(checkIns: CheckIn[]): DetectedPatterns {
-  if (checkIns.length < 5) {
+  // Only count rows that actually have both numeric scores. The schema now
+  // allows nulls (users can save reflection-only check ins) so we must filter.
+  const scored = checkIns.filter(
+    (c) => typeof c.mood_int === 'number' && typeof c.stress_int === 'number',
+  );
+  if (scored.length < 5) {
     return {
       bestDayOfWeek: null,
       worstDayOfWeek: null,
@@ -52,14 +57,14 @@ export function analyzePatterns(checkIns: CheckIn[]): DetectedPatterns {
   const tagCounts: Record<string, number> = {};
   const highStressTags: Record<string, number> = {};
 
-  checkIns.forEach(checkIn => {
+  scored.forEach(checkIn => {
     const date = parseISO(checkIn.created_at);
     const dayOfWeek = getDay(date);
     const hour = getHours(date);
 
     // Day of week stats
-    dayStats[dayOfWeek].moods.push(checkIn.mood_int);
-    dayStats[dayOfWeek].stresses.push(checkIn.stress_int);
+    dayStats[dayOfWeek].moods.push(checkIn.mood_int as number);
+    dayStats[dayOfWeek].stresses.push(checkIn.stress_int as number);
 
     // Time of day
     if (hour >= 5 && hour < 12) timeStats.morning++;
@@ -72,7 +77,7 @@ export function analyzePatterns(checkIns: CheckIn[]): DetectedPatterns {
       tagCounts[normalized] = (tagCounts[normalized] || 0) + 1;
 
       // Track tags associated with high stress
-      if (checkIn.stress_int >= 7) {
+      if ((checkIn.stress_int as number) >= 7) {
         highStressTags[normalized] = (highStressTags[normalized] || 0) + 1;
       }
     });
@@ -125,11 +130,11 @@ export function analyzePatterns(checkIns: CheckIn[]): DetectedPatterns {
     .slice(0, 3)
     .map(([tag]) => tag);
 
-  // Calculate stress-mood correlation
-  const moods = checkIns.map(c => c.mood_int);
-  const stresses = checkIns.map(c => c.stress_int);
+  // Calculate stress-mood correlation (only on rows with both scores)
+  const moods = scored.map(c => c.mood_int as number);
+  const stresses = scored.map(c => c.stress_int as number);
   const correlation = calculateCorrelation(moods, stresses);
-  
+
   let stressMoodCorrelation: 'strong' | 'moderate' | 'weak' = 'weak';
   if (Math.abs(correlation) >= 0.6) stressMoodCorrelation = 'strong';
   else if (Math.abs(correlation) >= 0.3) stressMoodCorrelation = 'moderate';
