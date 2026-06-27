@@ -958,8 +958,11 @@ export type Database = {
           extension: string | null
           focus_date: string
           id: string
+          opening_line: string | null
           prompt: string
           source: string
+          steps: Json | null
+          theme: string | null
           time_band: string | null
           title: string
           user_id: string
@@ -973,8 +976,11 @@ export type Database = {
           extension?: string | null
           focus_date: string
           id?: string
+          opening_line?: string | null
           prompt: string
           source?: string
+          steps?: Json | null
+          theme?: string | null
           time_band?: string | null
           title: string
           user_id: string
@@ -988,8 +994,11 @@ export type Database = {
           extension?: string | null
           focus_date?: string
           id?: string
+          opening_line?: string | null
           prompt?: string
           source?: string
+          steps?: Json | null
+          theme?: string | null
           time_band?: string | null
           title?: string
           user_id?: string

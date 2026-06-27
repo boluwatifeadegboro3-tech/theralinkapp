@@ -1,3 +1,4 @@
+import { SplashScreen } from '@/components/SplashScreen';
 import { useEffect, useState, useMemo } from 'react';
 import { useNavigate, Link, useParams } from 'react-router-dom';
 import { 
@@ -172,7 +173,7 @@ function ClientAssessmentsSection({ clientId }: { clientId: string }) {
     return (
       <Card>
         <CardContent className="p-8 text-center">
-          <div className="animate-pulse text-muted-foreground">Loading assessments...</div>
+          <SplashScreen />
         </CardContent>
       </Card>
     );
@@ -561,7 +562,7 @@ export default function TherapistClient() {
   if (authLoading || loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
-        <div className="animate-pulse text-muted-foreground">Loading...</div>
+        <SplashScreen />
       </div>
     );
   }

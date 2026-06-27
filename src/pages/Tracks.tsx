@@ -1,3 +1,4 @@
+import { SplashScreen } from '@/components/SplashScreen';
 import { useEffect, useState, useCallback } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Compass } from 'lucide-react';
@@ -390,7 +391,7 @@ export default function Tracks() {
   if (authLoading || subscriptionLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
-        <div className="animate-pulse text-muted-foreground">Loading...</div>
+        <SplashScreen />
       </div>
     );
   }

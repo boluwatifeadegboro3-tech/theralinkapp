@@ -5,20 +5,11 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
-const CATEGORIES = [
-  "emotional_awareness",
-  "anxiety_management",
-  "overthinking_reduction",
-  "self_esteem",
-  "boundaries",
-  "mindfulness",
-  "stress_management",
-  "gratitude",
-  "resilience",
-  "self_compassion",
-];
+const ALLOWED_TOOLS = ["moment", "journal", "reflect", "thera_ai", "ritual", "ground", "none"] as const;
+type Tool = typeof ALLOWED_TOOLS[number];
 
-const ALLOWED_ROUTES = [
+const ALLOWED_ROUTES = new Set<string>([
+  "/journal?compose=1",
   "/journal/new",
   "/reflect",
   "/emergency-calm",
@@ -29,60 +20,116 @@ const ALLOWED_ROUTES = [
   "/moments/anger",
   "/moments/faraway",
   "/ritual/evening",
+  "/thera",
   "/companions",
-  "/check-in",
   "/skill-library",
+  "/check-in",
   "none",
-];
+]);
 
-// Map focus-area ids/keywords to preferred focus categories + routes.
-// Matching is substring (lowercased) so v2 ids like "anxiety_panic" or
-// "overthinking_rumination" all flow through.
-const FOCUS_AREA_MAP: Array<{ match: string[]; categories: string[]; route?: string }> = [
-  { match: ["anxiet", "panic", "worry"], categories: ["anxiety_management", "mindfulness"], route: "/emergency-calm" },
-  { match: ["overthink", "rumination", "spiral"], categories: ["overthinking_reduction", "mindfulness"], route: "/moments/spiralling" },
-  { match: ["self_worth", "self-worth", "self_esteem", "self-esteem", "confidence", "inner_critic"], categories: ["self_esteem", "self_compassion"] },
-  { match: ["boundar", "people_pleas"], categories: ["boundaries", "self_esteem"] },
-  { match: ["stress", "burnout", "overwhelm"], categories: ["stress_management", "mindfulness"], route: "/moments/overwhelmed" },
-  { match: ["sleep", "evening", "insomnia"], categories: ["mindfulness", "stress_management"], route: "/ritual/evening" },
-  { match: ["grief", "loss"], categories: ["self_compassion", "emotional_awareness"] },
-  { match: ["trauma", "ptsd", "ground"], categories: ["self_compassion", "mindfulness"], route: "/moments/ground" },
-  { match: ["depress", "low_mood", "shutdown"], categories: ["self_compassion", "resilience"] },
-  { match: ["anger", "irritab"], categories: ["emotional_awareness", "mindfulness"] },
-  { match: ["relationship", "connection"], categories: ["boundaries", "emotional_awareness"] },
-];
+const TOOL_DEFAULT_ROUTE: Record<Tool, string> = {
+  moment: "/moments/ground",
+  journal: "/journal?compose=1",
+  reflect: "/reflect",
+  thera_ai: "/thera",
+  ritual: "/ritual/evening",
+  ground: "/moments/ground",
+  none: "none",
+};
 
-function preferencesFromFocusAreas(ids: string[], custom: string[]) {
-  const haystack = [...ids, ...custom].map((s) => String(s).toLowerCase());
-  const cats = new Set<string>();
-  const routes = new Set<string>();
-  for (const entry of FOCUS_AREA_MAP) {
-    if (entry.match.some((m) => haystack.some((h) => h.includes(m)))) {
-      entry.categories.forEach((c) => cats.add(c));
-      if (entry.route) routes.add(entry.route);
-    }
-  }
-  return { preferredCategories: [...cats], preferredRoutes: [...routes] };
+const WHEN_VALUES = ["Right now", "Later today", "Tonight"] as const;
+type When = typeof WHEN_VALUES[number];
+
+interface Step {
+  when: When;
+  instruction: string;
+  tool: Tool;
+  route: string;
 }
 
-function avg(nums: number[]) {
-  if (!nums.length) return null;
-  return Math.round((nums.reduce((a, b) => a + b, 0) / nums.length) * 10) / 10;
+interface FocusShape {
+  theme: string;
+  opening_line: string;
+  steps: Step[];
 }
 
-function topTags(checkIns: any[], n = 3) {
-  const freq = new Map<string, number>();
-  for (const c of checkIns) {
-    for (const t of c.feeling_tags || []) {
-      const k = String(t).toLowerCase();
-      freq.set(k, (freq.get(k) || 0) + 1);
-    }
-  }
-  return [...freq.entries()].sort((a, b) => b[1] - a[1]).slice(0, n).map(([k]) => k);
-}
-
-function todayISO() {
+function localDateFromBody(body: any): string {
+  const raw = typeof body?.local_date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(body.local_date)
+    ? body.local_date
+    : null;
+  if (raw) return raw;
   return new Date().toISOString().slice(0, 10);
+}
+
+function clean(s: unknown): string {
+  return typeof s === "string" ? s.trim() : "";
+}
+
+function normaliseTool(t: unknown): Tool {
+  return ALLOWED_TOOLS.includes(t as Tool) ? (t as Tool) : "none";
+}
+
+function normaliseRoute(r: unknown, tool: Tool): string {
+  const candidate = clean(r);
+  if (candidate && ALLOWED_ROUTES.has(candidate)) return candidate;
+  return TOOL_DEFAULT_ROUTE[tool];
+}
+
+function validateFocus(raw: any): FocusShape | null {
+  if (!raw || typeof raw !== "object") return null;
+  const theme = clean(raw.theme);
+  const opening = clean(raw.opening_line ?? raw.opening);
+  const stepsRaw = Array.isArray(raw.steps) ? raw.steps : [];
+  if (!theme || !opening || stepsRaw.length !== 3) return null;
+  const steps: Step[] = stepsRaw.map((s: any, i: number): Step => {
+    const tool = normaliseTool(s?.tool);
+    return {
+      when: WHEN_VALUES[i],
+      instruction: clean(s?.instruction).slice(0, 220),
+      tool,
+      route: normaliseRoute(s?.route, tool),
+    };
+  });
+  if (steps.some((s) => !s.instruction)) return null;
+  return { theme: theme.slice(0, 80), opening_line: opening.slice(0, 160), steps };
+}
+
+function buildFallback(focusAreas: string[], customAreas: string[]): FocusShape {
+  const hay = [...focusAreas, ...customAreas].map((s) => String(s).toLowerCase()).join(" ");
+  let theme = "Coming back to yourself today";
+  let opening = "Today, you don't have to solve anything. Just be where you are.";
+  let firstInstr = "Take four slow breaths before you open anything else today.";
+  let firstTool: Tool = "ground";
+  if (/anxiet|panic|spiral|overthink/.test(hay)) {
+    theme = "Slowing the spiral";
+    opening = "Your mind has been moving fast. Today, you get to slow it down by one notch.";
+    firstInstr = "Take four slow breaths before you open anything else today.";
+    firstTool = "ground";
+  } else if (/grief|loss/.test(hay)) {
+    theme = "Carrying grief gently";
+    opening = "Grief doesn't keep a schedule. Today, let it sit beside you without arguing with it.";
+    firstInstr = "Name the person, moment, or thing you're missing today. Just the name.";
+    firstTool = "journal";
+  } else if (/burnout|overwhelm|stress|exhaust/.test(hay)) {
+    theme = "Letting today be a little smaller";
+    opening = "You've been carrying a lot. Today's job is to put one thing down.";
+    firstInstr = "Write down the one thing sitting heaviest right now. Don't explain it. Just name it.";
+    firstTool = "journal";
+  } else if (/relationship|family|connection/.test(hay)) {
+    theme = "Holding what's relational";
+    opening = "The people in your life take up real space. Today, give that space a name.";
+    firstInstr = "Write the name of one person on your mind. Add one word for how it feels.";
+    firstTool = "journal";
+  }
+  return {
+    theme,
+    opening_line: opening,
+    steps: [
+      { when: "Right now", instruction: firstInstr, tool: firstTool, route: TOOL_DEFAULT_ROUTE[firstTool] },
+      { when: "Later today", instruction: "Step outside for two minutes. Don't bring your phone.", tool: "none", route: "none" },
+      { when: "Tonight", instruction: "Put your phone down at 9pm tonight. Just for an hour.", tool: "ritual", route: "/ritual/evening" },
+    ],
+  };
 }
 
 Deno.serve(async (req) => {
@@ -110,22 +157,9 @@ Deno.serve(async (req) => {
     let body: any = {};
     try { body = await req.json(); } catch { /* ignore */ }
     const force = body?.force === true;
-    const TIME_BANDS = ["morning", "midday", "evening", "late_night"] as const;
-    type Band = typeof TIME_BANDS[number];
-    const time_band: Band = (TIME_BANDS as readonly string[]).includes(body?.time_band)
-      ? body.time_band as Band
-      : "morning";
-
-    const ANCHORS: Record<Band, string> = {
-      morning: "Good morning. A good day to start with one small thing.",
-      midday: "Halfway through. How's the day sitting with you?",
-      evening: "The day is winding down. Give yourself permission to let it.",
-      late_night: "It's late. Whatever brought you here, you don't have to figure it out tonight.",
-    };
-    const anchor = ANCHORS[time_band];
+    const today = localDateFromBody(body);
 
     const admin = createClient(SUPABASE_URL, SERVICE);
-    const today = todayISO();
 
     const { data: profile } = await admin
       .from("profiles")
@@ -140,53 +174,46 @@ Deno.serve(async (req) => {
       .select("*")
       .eq("user_id", user.id)
       .eq("focus_date", today)
-      .eq("time_band", time_band)
       .maybeSingle();
 
     const cachedAt = existing?.created_at ? new Date(existing.created_at).getTime() : 0;
-    const cacheStale = focusUpdatedAt > cachedAt;
+    const focusAreasChangedToday = focusUpdatedAt > cachedAt;
 
-    if (existing && !force && !cacheStale) {
+    // Per-calendar-day cache. Only regenerate when the user explicitly forces (e.g. focus areas changed)
+    // or when the focus areas were updated AFTER today's row was written.
+    if (existing && existing.steps && !force && !focusAreasChangedToday) {
       return new Response(JSON.stringify({ focus: existing }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
 
-    if (existing) {
-      await admin.from("daily_focus").delete().eq("id", existing.id);
-    }
+    // Last 7 days of focuses for anti-repetition.
+    const { data: history } = await admin
+      .from("daily_focus")
+      .select("focus_date,theme,opening_line,steps")
+      .eq("user_id", user.id)
+      .neq("focus_date", today)
+      .order("focus_date", { ascending: false })
+      .limit(7);
 
-    // Recent context — read deeper than 7 days so we can compare yesterday + trend + rhythm.
-    const since14 = new Date(Date.now() - 14 * 24 * 60 * 60 * 1000).toISOString();
-    const since30 = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
-    const [checkInsRes, historyRes, riskFlagsRes, momentEntriesRes] = await Promise.all([
-      admin
-        .from("check_ins")
-        .select("mood_int,stress_int,feeling_tags,reflection_text,created_at")
-        .eq("user_id", user.id)
-        .gte("created_at", since14)
-        .order("created_at", { ascending: false })
-        .limit(60),
-      admin
-        .from("daily_focus")
-        .select("title,category,focus_date,anchor")
-        .eq("user_id", user.id)
-        .order("focus_date", { ascending: false })
-        .limit(14),
-      admin
-        .from("risk_flags")
-        .select("created_at,severity")
-        .eq("user_id", user.id)
-        .gte("created_at", since14)
-        .limit(5),
-      admin
-        .from("user_tool_entries")
-        .select("tool_type,created_at")
-        .eq("user_id", user.id)
-        .gte("created_at", since30)
-        .like("tool_type", "moment_%")
-        .limit(200),
-    ]);
+    const recentFocuses = (history ?? []).map((h: any) => ({
+      date: h.focus_date,
+      theme: h.theme ?? "",
+      opening_line: h.opening_line ?? "",
+      step_tools: Array.isArray(h.steps) ? h.steps.map((s: any) => s?.tool ?? "none") : [],
+      step_instructions: Array.isArray(h.steps) ? h.steps.map((s: any) => s?.instruction ?? "") : [],
+    }));
+
+    // Tone signal — last 14 days check-ins (small footprint, just for mood/stress trend).
+    const since14 = new Date(Date.now() - 14 * 86400000).toISOString();
+    const { data: ciData } = await admin
+      .from("check_ins")
+      .select("mood_int,stress_int,feeling_tags,created_at")
+      .eq("user_id", user.id)
+      .gte("created_at", since14)
+      .order("created_at", { ascending: false })
+      .limit(40);
+    const ci = ciData ?? [];
 
     // Flatten life experiences into a string list.
     const lifeExperiences: string[] = [];
@@ -198,7 +225,9 @@ Deno.serve(async (req) => {
           if (Array.isArray((g as any).items)) {
             for (const it of (g as any).items) {
               if (typeof it === "string") lifeExperiences.push(it);
-              else if (it && typeof it === "object" && typeof (it as any).id === "string") lifeExperiences.push((it as any).id);
+              else if (it && typeof it === "object" && typeof (it as any).id === "string") {
+                lifeExperiences.push((it as any).id);
+              }
             }
           }
           if (typeof (g as any).id === "string") lifeExperiences.push((g as any).id);
@@ -215,243 +244,180 @@ Deno.serve(async (req) => {
     const customAreas = (profile?.custom_focus_areas as string[] | null) ?? [];
     const focusAreas = [...new Set([...lifeExperiences, ...onboardingGoals])];
 
-    const { preferredCategories, preferredRoutes } = preferencesFromFocusAreas(focusAreas, customAreas);
-
-    const ci = checkInsRes.data ?? [];
     const last7 = ci.filter((c: any) => new Date(c.created_at).getTime() >= Date.now() - 7 * 86400000);
-    const todayHas = ci.some((c: any) => (c.created_at || "").slice(0, 10) === today);
-    const yISO = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
-    const yesterday = ci.find((c: any) => (c.created_at || "").slice(0, 10) === yISO) || null;
-    const yesterdayFocus = (historyRes.data ?? []).find((h: any) => h.focus_date === yISO) || null;
+    const moodVals = last7.map((c: any) => c.mood_int).filter((n: any) => typeof n === "number") as number[];
+    const stressVals = last7.map((c: any) => c.stress_int).filter((n: any) => typeof n === "number") as number[];
+    const avgMood = moodVals.length ? Math.round((moodVals.reduce((a, b) => a + b, 0) / moodVals.length) * 10) / 10 : null;
+    const avgStress = stressVals.length ? Math.round((stressVals.reduce((a, b) => a + b, 0) / stressVals.length) * 10) / 10 : null;
 
-    // Mood trend — simple linear slope over last 5 days (mood values present).
-    const last5Mood = ci
-      .filter((c: any) => typeof c.mood_int === 'number')
-      .slice(0, 5)
-      .reverse()
-      .map((c: any) => c.mood_int);
-    let moodTrend: 'improving' | 'declining' | 'flat' | 'unknown' = 'unknown';
-    if (last5Mood.length >= 4) {
-      const first = last5Mood[0];
-      const last = last5Mood[last5Mood.length - 1];
-      const diff = last - first;
-      moodTrend = diff >= 1 ? 'improving' : diff <= -1 ? 'declining' : 'flat';
+    const tagFreq = new Map<string, number>();
+    for (const c of last7) {
+      for (const t of c.feeling_tags || []) tagFreq.set(String(t).toLowerCase(), (tagFreq.get(String(t).toLowerCase()) || 0) + 1);
     }
+    const topTags = [...tagFreq.entries()].sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k]) => k);
 
-    // Sustained low mood — ≥5 of last 7 with mood < 4.
-    const lowMoodCount = last7.filter((c: any) => typeof c.mood_int === 'number' && c.mood_int < 4).length;
-    const sustainedLow = lowMoodCount >= 5;
+    let focus: FocusShape | null = null;
 
-    // Streak — consecutive distinct days ending today or yesterday.
-    const distinctDays = new Set(ci.map((c: any) => (c.created_at || "").slice(0, 10)));
-    let streak = 0;
-    for (let i = 0; i < 30; i++) {
-      const d = new Date(Date.now() - i * 86400000).toISOString().slice(0, 10);
-      if (distinctDays.has(d)) streak++;
-      else if (i === 0) continue; // allow no check-in yet today
-      else break;
-    }
+    const hasEnoughHistory = recentFocuses.length >= 3;
+    const diversityRule = hasEnoughHistory
+      ? `STRICT DIVERSITY RULES — break ANY of these and you have failed:
+- Pick a primary theme NOT used in the last 3 days. Avoid these themes verbatim or in paraphrase: ${recentFocuses.slice(0, 3).map((r) => `"${r.theme}"`).join(", ")}.
+- Do NOT use the same trio of step tools as yesterday (yesterday was: ${JSON.stringify(recentFocuses[0]?.step_tools ?? [])}).
+- Do NOT echo any opening line from the last 3 days. Avoid these openings verbatim or in paraphrase: ${recentFocuses.slice(0, 3).map((r) => `"${r.opening_line}"`).join(", ")}.
+- Do NOT repeat any specific instruction from the last 7 days. Avoid: ${recentFocuses.flatMap((r) => r.step_instructions).filter(Boolean).slice(0, 15).map((i) => `"${i}"`).join(", ")}.`
+      : "DIVERSITY RULES: skipped (new user, fewer than 3 days of history).";
 
-    // Typical check-in hour — histogram from last 14 days.
-    const hourCounts: Record<number, number> = {};
-    for (const c of ci) {
-      const h = new Date(c.created_at).getHours();
-      hourCounts[h] = (hourCounts[h] || 0) + 1;
-    }
-    const sortedHours = Object.entries(hourCounts).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([h]) => Number(h));
-    const currentHour = new Date().getHours();
-    const unusualTime = sortedHours.length >= 2 && !sortedHours.some((h) => Math.abs(h - currentHour) <= 2);
+    if (LOVABLE_API_KEY) {
+      const system = `You are the daily focus engine of Theralink, a clinical mental-health companion app. Each calendar day you generate ONE focus for the user. It must feel personal to what they are carrying.
 
-    // Untouched Moments relevant to life_context.
-    const ALL_MOMENTS = ['spiralling', 'overwhelmed', 'ground', 'faraway', 'anger', 'grief'];
-    const triedMoments = new Set<string>();
-    for (const e of (momentEntriesRes.data ?? [])) {
-      const m = String(e.tool_type || '').replace(/^moment_/, '');
-      if (m) triedMoments.add(m);
-    }
-    const MOMENT_AFFINITY: Record<string, string[]> = {
-      grief: ['grieving', 'loss', 'pregnancy_loss', 'breakup_or_divorce'],
-      anger: ['anger', 'irritab', 'conflict'],
-      overwhelmed: ['burnt_out', 'overwhelm', 'caring_for_someone'],
-      spiralling: ['anxiet', 'overthink', 'rumination', 'panic'],
-      ground: ['trauma', 'ptsd', 'specific_event'],
-      faraway: ['not_feeling_like_myself', 'numb', 'disconnect'],
-    };
-    const lifeHaystack = [...focusAreas, ...customAreas].map((s) => String(s).toLowerCase()).join(' ');
-    const relevantUntouched = ALL_MOMENTS.find((m) =>
-      !triedMoments.has(m) && (MOMENT_AFFINITY[m] || []).some((k) => lifeHaystack.includes(k))
-    ) || null;
+CORE CONTRACT:
+- The user opens the app and the focus tells them EXACTLY what to do — never asks them to choose.
+- Three steps: one for "Right now", one for "Later today", one for "Tonight".
+- Every step is a direct, gentle imperative. SHORT. SPECIFIC. DOABLE.
+- NEVER write "you might want to", "consider", "could try", "or you could", "perhaps", "maybe". No suggestion language.
+- NEVER offer alternatives within a step. One action per step.
 
-    // Latest substantive reflection (>5 words) — used for the memory line.
-    const substantiveReflection = (() => {
-      for (const c of ci) {
-        const r = typeof c.reflection_text === 'string' ? c.reflection_text.trim() : '';
-        if (r.split(/\s+/).filter(Boolean).length > 5) return r.slice(0, 240);
-      }
-      return null;
-    })();
+ANCHORING (the most important rule):
+The focus MUST stay grounded in the user's life_context: their focus_areas + custom_focus_areas + onboarding_goals. A user with grief in their focus areas must never receive a focus about work stress. A user with burnout must never receive steps designed for someone with high energy. The diversity changes HOW the day addresses what they're carrying — never WHAT it addresses.
 
-    const signal = {
-      avg_mood_7d: avg(last7.map((c: any) => c.mood_int).filter((n: any) => typeof n === "number")),
-      avg_stress_7d: avg(last7.map((c: any) => c.stress_int).filter((n: any) => typeof n === "number")),
-      top_tags_7d: topTags(last7),
-      check_in_today: todayHas,
-      check_ins_7d_count: last7.length,
-      consecutive_streak: streak,
-      sustained_low_mood: sustainedLow,
-      mood_trend_5d: moodTrend,
-      yesterday: yesterday ? {
-        mood: yesterday.mood_int,
-        stress: yesterday.stress_int,
-        tags: yesterday.feeling_tags,
-        was_hard: (yesterday.mood_int != null && yesterday.mood_int <= 3) || (yesterday.stress_int != null && yesterday.stress_int >= 8),
-      } : null,
-      yesterday_focus_title: yesterdayFocus?.title ?? null,
-      typical_hours: sortedHours,
-      current_hour: currentHour,
-      unusual_time: unusualTime,
-      relevant_untouched_moment: relevantUntouched,
-      substantive_reflection: substantiveReflection,
-      has_risk_flag: (riskFlagsRes.data ?? []).length > 0,
-    };
+${diversityRule}
 
+TOOLS available (set step.tool and step.route accordingly):
+- "moment" → route is one of /moments/ground, /moments/spiralling, /moments/overwhelmed, /moments/grief, /moments/anger, /moments/faraway (pick the one that matches the step).
+- "journal" → route /journal?compose=1
+- "reflect" → route /reflect (guided AI reflection)
+- "thera_ai" → route /thera (chat companion)
+- "ritual" → route /ritual/evening (use this for the Tonight step when wind-down fits)
+- "ground" → route /moments/ground or /emergency-calm for breath/grounding
+- "none" → route "none" (use when the step is a pure offline instruction like "step outside for two minutes")
 
-    const ctx = {
-      today,
-      time_band,
-      anchor,
-      nickname: profile?.nickname ?? null,
-      focus_areas: focusAreas,
-      custom_focus_areas: customAreas,
-      preferred_categories: preferredCategories,
-      preferred_routes: preferredRoutes,
-      signal,
-      recent_focus_titles: (historyRes.data ?? []).map((h: any) => h.title),
-      recent_focus_categories: (historyRes.data ?? []).map((h: any) => h.category),
-    };
+STEP COPY EXAMPLES (style only, do not reuse verbatim):
+- "Write down the one thing sitting heaviest right now. Don't explain it. Just name it."
+- "Take four slow breaths before you open anything else today."
+- "Put your phone down at 9pm tonight. Just for an hour."
+- "Walk outside for two minutes. Don't bring your phone."
+- "Tell Thera one sentence about how today landed."
 
-    // Fall back to anchor-only when we don't have enough signal to personalise.
-    const sparseSignal =
-      focusAreas.length === 0 && customAreas.length === 0 && ci.length < 2;
-
-    let focus: any = null;
-
-    if (LOVABLE_API_KEY && !sparseSignal) {
-      const system = `You write the ADAPTIVE LAYER of Today's Focus for a mental health app. The client already sees a fixed time-of-day anchor sentence. Your job is ONE short follow-on sentence (the "extension") that continues the anchor — personalised to THIS user's actual week, rhythm, and current state.
-
-Read the signal block carefully and choose a TONE MODE before writing:
-- HEAVY: signal.sustained_low_mood = true OR mood_trend_5d = "declining" OR yesterday.was_hard = true.
-  → Shorter, softer sentences. No tasks. Permission language. If yesterday was hard, open with continuity: e.g. "Yesterday was heavy. Today doesn't have to fix anything." Route preference: "none" or /moments/ground or /emergency-calm.
-- IMPROVING: mood_trend_5d = "improving" AND no sustained low.
-  → Quietly celebratory, noticing the shift. E.g. "Something has been shifting this week — keep what's working." Route can be expansive.
-- STABLE: avg_mood_7d ≥ 5 and trend "flat" and not low.
-  → Warm but slightly more direct. Suggest journal, reflection, or a Moment.
-- NEW USER: check_ins_7d_count ≤ 1.
-  → Open, welcoming, no assumptions. Introduce one gentle tool.
-
-Other rules:
-- Anchor in life_context (focus_areas + custom_focus_areas) FIRST.
-- If consecutive_streak ≥ 5, you may quietly acknowledge it ("You've been showing up for yourself this week. That matters more than it sounds.") — never use the word "streak", never gamify.
-- If unusual_time = true and current_hour is far from typical_hours, you may acknowledge ("You're here earlier than usual.").
-- If signal.relevant_untouched_moment is non-null AND tone is NOT HEAVY, you may suggest it as the route: "/moments/<that-id>" with a soft line like "There's something here you haven't tried yet."
-- has_risk_flag or very high stress → grounding/breath suggestion, route /emergency-calm or /moments/ground. Never escalate.
-- If signal.substantive_reflection is present, you MAY reference its CONTENT subtly — never quote the question, never paste the whole thing.
-- Avoid any title in recent_focus_titles. Vary category from the last 3 recent_focus_categories.
-- Max 25 words. Plain English. Second person. No clinical jargon, no preaching, no emoji.
-
-Output STRICT JSON only:
+OUTPUT — STRICT JSON ONLY, no prose, no markdown:
 {
-  "category": one of ${JSON.stringify(CATEGORIES)},
-  "extension": "the continuation sentence (≤25 words)",
-  "ctaLabel": "2-4 word action label (empty string if ctaRoute is 'none')",
-  "ctaRoute": one of ${JSON.stringify(ALLOWED_ROUTES)}
+  "theme": "short title in the user's language of carrying (≤8 words)",
+  "opening_line": "ONE sentence that names what today is for this user (≤22 words)",
+  "steps": [
+    { "when": "Right now",    "instruction": "imperative ≤22 words", "tool": "<one of: moment|journal|reflect|thera_ai|ritual|ground|none>", "route": "<matching route from list above>" },
+    { "when": "Later today", "instruction": "imperative ≤22 words", "tool": "...", "route": "..." },
+    { "when": "Tonight",      "instruction": "imperative ≤22 words", "tool": "...", "route": "..." }
+  ]
 }`;
 
-      const userMsg = `Anchor (already shown to client): "${anchor}"\n\nClient context:\n${JSON.stringify(ctx, null, 2)}\n\nWrite the adaptive extension.`;
-
-      const resp = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${LOVABLE_API_KEY}`,
+      const ctx = {
+        today,
+        nickname: profile?.nickname ?? null,
+        focus_areas: focusAreas,
+        custom_focus_areas: customAreas,
+        signal: {
+          avg_mood_7d: avgMood,
+          avg_stress_7d: avgStress,
+          top_tags_7d: topTags,
+          check_ins_7d_count: last7.length,
         },
-        body: JSON.stringify({
-          model: "google/gemini-2.5-flash",
-          messages: [
-            { role: "system", content: system },
-            { role: "user", content: userMsg },
-          ],
-          response_format: { type: "json_object" },
-        }),
-      });
+        recent_focuses: recentFocuses.slice(0, 3),
+      };
 
-      if (resp.ok) {
+      const callModel = async (extraInstruction = "") => {
+        const userMsg = `${extraInstruction}\n\nClient context:\n${JSON.stringify(ctx, null, 2)}\n\nReturn the JSON now.`;
+        const resp = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${LOVABLE_API_KEY}`,
+          },
+          body: JSON.stringify({
+            model: "google/gemini-2.5-flash",
+            messages: [
+              { role: "system", content: system },
+              { role: "user", content: userMsg.trim() },
+            ],
+            response_format: { type: "json_object" },
+          }),
+        });
+        if (!resp.ok) {
+          console.error("AI gateway error", resp.status, await resp.text());
+          return null;
+        }
         const json = await resp.json();
         const raw = json?.choices?.[0]?.message?.content;
         try {
           const parsed = typeof raw === "string" ? JSON.parse(raw) : raw;
-          if (
-            parsed &&
-            CATEGORIES.includes(parsed.category) &&
-            ALLOWED_ROUTES.includes(parsed.ctaRoute) &&
-            typeof parsed.extension === "string" &&
-            parsed.extension.trim().length > 0
-          ) {
-            focus = parsed;
-          }
+          return validateFocus(parsed);
         } catch {
-          /* fall through to fallback */
+          return null;
         }
-      } else {
-        console.error("AI gateway error", resp.status, await resp.text());
+      };
+
+      focus = await callModel();
+
+      // Diversity safety net — if model violated rules, retry once stricter.
+      if (focus && hasEnoughHistory) {
+        const recentThemes = recentFocuses.slice(0, 3).map((r) => r.theme.toLowerCase());
+        const yesterdayTools = JSON.stringify(recentFocuses[0]?.step_tools ?? []);
+        const violates =
+          recentThemes.includes(focus.theme.toLowerCase()) ||
+          JSON.stringify(focus.steps.map((s) => s.tool)) === yesterdayTools;
+        if (violates) {
+          const retry = await callModel("Your previous draft repeated a theme or step-tool set from the last 3 days. Try again with a clearly different theme and a different mix of tools, still anchored to the same life_context.");
+          if (retry) focus = retry;
+        }
       }
     }
 
-    // Anchor-only fallback (no extension, no CTA).
-    if (!focus) {
-      focus = {
-        category: preferredCategories[0] ?? "self_compassion",
-        extension: "",
-        ctaLabel: "",
-        ctaRoute: "none",
-      };
-    }
+    if (!focus) focus = buildFallback(focusAreas, customAreas);
 
-    const insert = {
+    const insertPayload = {
       user_id: user.id,
       focus_date: today,
-      time_band,
-      anchor,
-      extension: focus.extension ?? "",
-      category: focus.category,
-      title: anchor,
-      prompt: focus.extension ?? "",
-      cta_label: focus.ctaLabel ?? "",
-      cta_route: focus.ctaRoute ?? "none",
-      source: focus.extension ? "ai" : "anchor_only",
+      theme: focus.theme,
+      opening_line: focus.opening_line,
+      steps: focus.steps as any,
+      // Legacy columns — keep populated so anything still reading them works.
+      anchor: focus.opening_line,
+      extension: focus.steps[0]?.instruction ?? "",
+      title: focus.theme,
+      prompt: focus.steps[0]?.instruction ?? "",
+      cta_label: focus.steps[0]?.instruction ? "Start now" : "",
+      cta_route: focus.steps[0]?.route ?? "none",
+      category: "self_compassion",
+      source: LOVABLE_API_KEY ? "ai_v3" : "fallback",
     };
 
-    const { data: saved, error: insertErr } = await admin
-      .from("daily_focus")
-      .insert(insert)
-      .select("*")
-      .single();
-
-
-
-    if (insertErr) {
-      const { data: again } = await admin
+    let saved: any = null;
+    if (existing) {
+      const { data, error } = await admin
         .from("daily_focus")
+        .update(insertPayload)
+        .eq("id", existing.id)
         .select("*")
-        .eq("user_id", user.id)
-        .eq("focus_date", today)
-        .maybeSingle();
-      if (again) {
-        return new Response(JSON.stringify({ focus: again }), {
-          headers: { ...corsHeaders, "Content-Type": "application/json" },
-        });
+        .single();
+      if (error) throw error;
+      saved = data;
+    } else {
+      const { data, error } = await admin
+        .from("daily_focus")
+        .insert(insertPayload)
+        .select("*")
+        .single();
+      if (error) {
+        // Race: a row was inserted between our SELECT and INSERT — fetch & return.
+        const { data: again } = await admin
+          .from("daily_focus")
+          .select("*")
+          .eq("user_id", user.id)
+          .eq("focus_date", today)
+          .maybeSingle();
+        if (again) saved = again;
+        else throw error;
+      } else {
+        saved = data;
       }
-      throw insertErr;
     }
 
     return new Response(JSON.stringify({ focus: saved }), {

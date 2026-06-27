@@ -1,3 +1,4 @@
+import { SplashScreen } from '@/components/SplashScreen';
 import { CheckCircle2, Clock, XCircle, AlertCircle, FileText } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -17,7 +18,7 @@ export function VerificationStatus({ onEditClick }: VerificationStatusProps) {
     return (
       <Card>
         <CardContent className="py-8 text-center">
-          <div className="animate-pulse text-muted-foreground">Loading...</div>
+          <SplashScreen />
         </CardContent>
       </Card>
     );
