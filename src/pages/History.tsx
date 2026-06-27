@@ -89,6 +89,7 @@ export default function History() {
   const [journalFilter, setJournalFilter] = useState<JournalFilter>('all');
   const [rows, setRows] = useState<Row[]>([]);
   const [loading, setLoading] = useState(true);
+  const [showAll, setShowAll] = useState(false);
   const [selected, setSelected] = useState<JournalEntryRow | null>(null);
 
   useEffect(() => {
