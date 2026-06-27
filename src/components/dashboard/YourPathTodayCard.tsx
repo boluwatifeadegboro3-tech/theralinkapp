@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, Check, Loader2, Sunrise, Sun, Moon, Pencil } from 'lucide-react';
@@ -6,8 +6,20 @@ import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useFocusAreas } from '@/hooks/useFocusAreas';
-import { useTodaysDailyFocus, type FocusStepWhen } from '@/hooks/useTodaysDailyFocus';
+import { useTodaysDailyFocus, type FocusStep, type FocusStepWhen } from '@/hooks/useTodaysDailyFocus';
 import { toast } from '@/hooks/use-toast';
+
+const TOOL_SUBLINE: Record<FocusStep['tool'], string> = {
+  moment: 'Opens a Moment',
+  journal: 'Opens your journal',
+  reflect: 'Opens Reflection Mode',
+  thera_ai: 'Opens Thera AI',
+  ritual: 'Opens tonight\u2019s ritual',
+  ground: 'Opens a breathing Moment',
+  none: 'Take this one offline',
+};
+
+const COMPLETED_COPY = "You've done today's focus. See you tomorrow.";
 
 /**
  * Top-of-dashboard card. Two derived stages:
