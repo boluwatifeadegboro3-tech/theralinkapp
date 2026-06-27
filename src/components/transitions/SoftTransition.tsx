@@ -41,14 +41,17 @@ export function SoftTransition({
     );
   }
 
+  // Default arrival mirrors the inline loader: opacity 0→1, translateY 8px→0
+  // over 400ms ease-out. `releaseOnExit` keeps the gentle lift used on
+  // Moment screens; otherwise we keep the exit subtle and motion-light.
   return (
     <motion.div
-      initial={{ opacity: 0, scale: 0.98, y: 8 }}
-      animate={{ opacity: 1, scale: 1, y: 0 }}
+      initial={{ opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
       exit={
         releaseOnExit
           ? { opacity: 0, scale: 1.02, y: -6 }
-          : { opacity: 0, scale: 0.99, y: 4 }
+          : { opacity: 0, y: 4 }
       }
       transition={{ duration, ease: EASE, exit: { duration: 0.2, ease: 'easeOut' } } as Transition}
       className={className}
@@ -58,3 +61,4 @@ export function SoftTransition({
     </motion.div>
   );
 }
+

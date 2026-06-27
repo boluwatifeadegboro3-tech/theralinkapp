@@ -14,20 +14,23 @@ createRoot(document.getElementById("root")!).render(
   </React.StrictMode>
 );
 
-// Remove the inline branded splash once React has mounted, with a minimum
-// display of 800ms (avoids a jarring logo flash on fast loads) and a hard
-// 3s cap so a stuck bundle never traps the user on the splash forever.
+// Remove the inline branded loader once React has mounted, with a minimum
+// display of 1500ms (so the wordmark + underline + dot sequence plays
+// through cleanly) and a hard 3s cap so a stuck bundle never traps the
+// user on the loader forever. The app fades in underneath simultaneously.
 (() => {
-  const el = document.getElementById("tl-splash");
+  const el = document.getElementById("theralink-loader");
+  const root = document.getElementById("root");
   if (!el) return;
-  const shownAt = (window as any).__tlSplashShownAt ?? Date.now();
-  const MIN_MS = 800;
+  const shownAt = (window as any).__tlLoaderShownAt ?? Date.now();
+  const MIN_MS = 1500;
   const MAX_MS = 3000;
   let removed = false;
   const remove = () => {
     if (removed) return;
     removed = true;
-    el.classList.add("tl-splash--out");
+    el.classList.add("tl-loader--out");
+    root?.classList.add("app-enter");
     setTimeout(() => el.remove(), 450);
   };
   const scheduleRemoval = () => {
@@ -39,6 +42,7 @@ createRoot(document.getElementById("root")!).render(
   else window.addEventListener("load", scheduleRemoval, { once: true });
   setTimeout(remove, MAX_MS);
 })();
+
 
 // Defer non-critical setup until the browser is idle so it never blocks
 // the first contentful paint on the landing page.

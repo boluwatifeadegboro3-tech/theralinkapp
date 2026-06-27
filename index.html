@@ -86,35 +86,82 @@
 
     <style>
       html, body, #root { background-color: #f7f4ef; min-height: 100%; margin: 0; }
-      #tl-splash {
+
+      #theralink-loader {
         position: fixed; inset: 0; z-index: 9999;
         background-color: #f7f4ef;
         display: flex; flex-direction: column;
         align-items: center; justify-content: center;
-        opacity: 1; transition: opacity 400ms ease-out;
+        transition: opacity 400ms ease-out;
       }
-      #tl-splash.tl-splash--out { opacity: 0; pointer-events: none; }
-      #tl-splash img { width: 140px; height: auto; opacity: 0; animation: tl-fade 600ms ease-out forwards; }
-      #tl-splash .tl-dot {
+      #theralink-loader.tl-loader--out { opacity: 0; pointer-events: none; }
+
+      #theralink-loader .tl-wordmark {
+        font-family: 'Cormorant Garamond', Georgia, Cambria, 'Times New Roman', serif;
+        font-size: 32px; font-weight: 400; color: #1e3a2f;
+        letter-spacing: 1px; line-height: 1;
+        opacity: 0; transform: translateY(12px);
+        animation: tl-rise 800ms ease-out forwards;
+      }
+      #theralink-loader .tl-underline {
+        height: 1.5px; width: 0; background-color: #4a7c6a;
+        margin-top: 14px;
+        animation: tl-draw 600ms ease-out 800ms forwards;
+      }
+      #theralink-loader .tl-dots {
+        display: flex; gap: 8px; margin-top: 18px;
+      }
+      #theralink-loader .tl-dots span {
         width: 6px; height: 6px; border-radius: 50%;
-        background-color: #4a7c6a; margin-top: 20px;
-        animation: tl-pulse 1.4s ease-in-out infinite;
+        background-color: #4a7c6a;
+        opacity: 0; transform: scale(0);
+        animation:
+          tl-pop 320ms ease-out forwards,
+          tl-bounce 1.2s ease-in-out infinite;
       }
-      @keyframes tl-fade { to { opacity: 1; } }
-      @keyframes tl-pulse {
-        0%, 100% { transform: scale(1); opacity: 0.6; }
-        50%      { transform: scale(1.15); opacity: 1; }
+      #theralink-loader .tl-dots span:nth-child(1) { animation-delay: 1600ms, 2000ms; }
+      #theralink-loader .tl-dots span:nth-child(2) { animation-delay: 1800ms, 2200ms; }
+      #theralink-loader .tl-dots span:nth-child(3) { animation-delay: 2000ms, 2400ms; }
+
+      @keyframes tl-rise   { to { opacity: 1; transform: translateY(0); } }
+      @keyframes tl-draw   { to { width: 100px; } }
+      @keyframes tl-pop    { to { opacity: 1; transform: scale(1); } }
+      @keyframes tl-bounce {
+        0%, 100% { transform: translateY(0); }
+        50%      { transform: translateY(-6px); }
+      }
+
+      /* App rises into place once the loader fades out. */
+      #root.app-enter {
+        animation: tl-app-enter 400ms ease-out both;
+      }
+      @keyframes tl-app-enter {
+        from { opacity: 0; transform: translateY(6px) scale(0.98); }
+        to   { opacity: 1; transform: translateY(0)  scale(1); }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        #theralink-loader .tl-wordmark {
+          animation: tl-rise 200ms ease-out forwards;
+          transform: none;
+        }
+        #theralink-loader .tl-underline,
+        #theralink-loader .tl-dots span { animation: none; opacity: 1; transform: none; }
+        #theralink-loader .tl-underline { width: 100px; }
+        #root.app-enter { animation: none; }
       }
     </style>
   </head>
 
   <body style="background-color:#f7f4ef">
-    <div id="tl-splash" aria-hidden="true">
-      <img src="/theralink-logo-plain.png" alt="" />
-      <span class="tl-dot"></span>
+    <div id="theralink-loader" aria-hidden="true">
+      <div class="tl-wordmark">Theralink</div>
+      <div class="tl-underline"></div>
+      <div class="tl-dots"><span></span><span></span><span></span></div>
     </div>
-    <script>window.__tlSplashShownAt = Date.now();</script>
+    <script>window.__tlLoaderShownAt = Date.now();</script>
     <div id="root" style="background-color:#f7f4ef"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
+

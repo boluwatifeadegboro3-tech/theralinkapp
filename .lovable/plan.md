@@ -1,184 +1,72 @@
-## Scope
+# Branded loader (Option C) + global arrival philosophy
 
-Five linked changes, shipped in one pass:
+## 1. Pre-React loader in `index.html`
 
-1. Theralink Notice card — fixed home placement + meaningful next step
-2. Today's Focus — six-signal intelligence rewrite
-3. Full app organisation + cleanliness pass
-4. Reflection Mode (new `/reflect` flow)
-5. Shared Milestones (therapist visibility)
+Replace the existing `#tl-splash` block with a new `#theralink-loader` that uses inline CSS only — no JS animation, no images, no spinner.
 
----
+Markup inside `<body>` (before `#root`):
 
-## 1. Theralink Notice card
-
-**Placement**
-- Move `<TheralinkNoticeCard />` into `Dashboard.tsx` in the natural scroll flow, directly under `YourPathTodayCard`, above the Moments grid.
-- Remove any floating / overlay / toast usage. Card returns `null` when there's no active notice (no placeholder, no empty shell).
-- Only one notice rendered at a time — `useTheralinkNotices` already gates to one; confirm and lock.
-
-**Structure (rewrite `TheralinkNoticeCard.tsx`)**
-- Label: `I've noticed something` (small caps, sage `#4a7c6a`, 10px, letter-spacing 1.5px)
-- Observation: existing pattern text + a meaning sentence appended based on `notice.kind`:
-  - problem → "That kind of shift is sometimes worth sitting with."
-  - positive → "That's worth noticing."
-  - consistency → "Habits like this tend to compound quietly."
-- Primary action button (sage bg, cream text, pill) routed by notice kind:
-  - emotional → `/thera-ai?seed=<noticeBody>` — "Explore this with Thera"
-  - journaling/check-in → `/journal/new` — "Write about this"
-  - moment-relevant (sleep / anger / overwhelm / grief) → `/moments/<id>` — "Open a Moment"
-  - positive → `/journal/new?prompt=Something has been shifting. What do you think changed?` — "Reflect on this"
-- "Not now" plain text link beneath → dismisses for 14 days (extend `theralink_notices_dismissed` insert with `snooze_until = now() + 14 days`; update `useTheralinkNotices` filter to respect it).
-
-**Design tokens**
-- Background `#d8e2dc`, 3px left border `#4a7c6a`, radius 16px, 20px padding.
-- Observation in Cormorant Garamond italic, forest green, 15px.
-- 400ms fade/slide via Framer Motion (already wired; tune to 400ms).
-
-**Notice metadata extension**
-- Add `kind: 'emotional' | 'journaling' | 'moment' | 'positive' | 'consistency'` and `momentId?: string` to the Notice type in `useTheralinkNotices.ts`. Tag every template.
-
----
-
-## 2. Today's Focus — genuine intelligence
-
-**Edge function `generate-todays-focus`**
-
-Rewrite signal collection to read:
-
-| Signal | Source |
-|---|---|
-| 1. 7-day check-in cadence + sustained low mood (<4 for 5+ days) | `check_ins` last 7d |
-| 2. User's typical app-open hour vs current hour | `analytics_events` (app_open) histogram |
-| 3. Yesterday's check-in + yesterday's `daily_focus` row | `check_ins`, `daily_focus` |
-| 4. Mood trend (linear slope last 5 days) | `check_ins.mood_score` |
-| 5. Untouched Moments relevant to `life_experiences` | `user_tool_entries` (filter `tool_type LIKE 'moment_%'`) vs the 6 moment ids |
-| 6. 5+ day consecutive check-in streak | `check_ins` |
-
-Pass a structured `userState` block to the LLM (`google/gemini-3-flash-preview`) with a system prompt that defines the four tone modes (heavy / stable / improving / new) and the step-shape rules (micro vs expansive vs gentle-acknowledgement-first vs welcoming).
-
-Output JSON schema:
-```
-{
-  greeting: string,        // tone-appropriate opener
-  memory: string | null,   // only if a 7d check-in answer > 5 words; quote content, never the question
-  steps: [
-    { title, why, ctaLabel, ctaRoute }  // 3 items; first step = acknowledgement after hard yesterday
-  ],
-  suggestedMoment?: { id, line }  // Signal 5 — surfaced at most once
-}
+```text
+<div id="theralink-loader" aria-hidden="true">
+  <div class="tl-wordmark">Theralink</div>
+  <div class="tl-underline"></div>
+  <div class="tl-dots">
+    <span></span><span></span><span></span>
+  </div>
+</div>
 ```
 
-**Client**
-- `YourPathTodayCard` consumes new shape; hides memory line entirely if `memory == null`.
-- `useDailyFocus` cache key includes `yyyy-mm-dd` so it regenerates daily; invalidate when life_context changes.
+Inline `<style>` rules:
+- `html, body, #root { background:#f7f4ef; margin:0; min-height:100%; }` — cream is painted before first frame, so there is never a white flash.
+- `#theralink-loader`: `position:fixed; inset:0; z-index:9999; display:flex; flex-direction:column; align-items:center; justify-content:center; background:#f7f4ef; transition:opacity 400ms ease-out;`
+- `.tl-wordmark`: Cormorant Garamond, 32px, weight 400, color `#1e3a2f`, letter-spacing 1px, `opacity:0; transform:translateY(12px); animation: tl-rise 800ms ease-out forwards;`
+- `.tl-underline`: `height:1.5px; background:#4a7c6a; width:0; margin-top:14px; animation: tl-draw 600ms ease-out 800ms forwards;`
+- `.tl-dots`: flex row, gap 8px, margin-top 18px. Each `span`: 6px circle, `background:#4a7c6a; opacity:0; transform:scale(0); animation: tl-pop 320ms ease-out forwards, tl-bounce 1.2s ease-in-out infinite;` with `animation-delay` of `1600ms, 2000ms` / `1800ms, 2200ms` / `2000ms, 2400ms` so each dot pops in then joins the wave.
+- Keyframes:
+  - `@keyframes tl-rise { to { opacity:1; transform:translateY(0); } }`
+  - `@keyframes tl-draw { to { width:100px; } }`
+  - `@keyframes tl-pop { to { opacity:1; transform:scale(1); } }`
+  - `@keyframes tl-bounce { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-6px);} }`
+- `.tl-loader--out { opacity:0; pointer-events:none; }`
+- `@media (prefers-reduced-motion: reduce)`: collapse all animations to a single 200ms fade-in of the wordmark; no bounce.
 
----
+Cormorant Garamond is already preloaded in `<head>`, so the wordmark renders in its real face on the first paint (with a system serif fallback for the brief swap window).
 
-## 3. App organisation + cleanliness pass
+## 2. Remove handoff in `src/main.tsx`
 
-**Home (`Dashboard.tsx`)** — enforce this exact order, delete anything else:
-1. Greeting
-2. `YourPathTodayCard`
-3. `TheralinkNoticeCard` (null when none)
-4. Six Moments grid, sorted by `life_experiences` relevance
-5. Recent check-ins / journal (compact list)
-6. Find Support / Thera AI entry
+Update the splash-removal IIFE to target `#theralink-loader` instead of `#tl-splash`, apply `tl-loader--out`, and remove it after 450ms. Keep the existing timing rails:
+- minimum display 1500ms (raised from 800ms to match the new sequence so the bounce gets at least one cycle)
+- hard cap 3000ms
+- start ticking from `window.__tlSplashShownAt` (renamed to `__tlLoaderShownAt`).
 
-Audit + remove: `DailyFocusCard` (legacy), `TodayFocusCard` (legacy), `FirstJourneyCard` once journey complete, any stray widgets/promos. Keep onboarding gating already in place.
+## 3. App fade-in underneath the loader
 
-**Design tokens (`index.css` + `tailwind.config.ts`)**
-- Spacing utilities: card padding 20/24, card gap 16, section heading mt-24/mb-12, screen px-20 mobile.
-- Typography classes: `.screen-title`, `.card-title` (Cormorant 28/20, forest, 500), `.body` (Outfit 14, #5a544c, 1.6), `.label-eyebrow` (Outfit 11, #8b8478, 1px tracking, uppercase), `.btn` (Outfit 13/500).
-- `.card-base`: bg #fff, 1px #efeae0, radius 16, shadow `0 2px 12px rgba(30,58,47,0.05)`. Refactor cards to use it; exemptions: notice card (sage), Your Path Today (primary visual).
+When the loader fades out, `#root` should rise into place. Add a one-shot class toggle in `main.tsx`: when removal starts, add `app-enter` to `#root`, which runs `tl-app-enter` (opacity 0 → 1, scale 0.98 → 1, translateY 6px → 0, 400ms ease-out). Keyframes live in `index.html`'s inline style so they're available immediately.
 
-**One primary per screen** — audit Dashboard, Profile, Moments, Journal, Reflections, Thera AI, Therapist screens. Demote secondaries to outline / text link.
+## 4. Global "arrives the same way" transition primitive
 
-**Bottom nav (`MobileBottomNav.tsx`)** — exactly 5 items in order: Home, Moments, Check in (centre, elevated FAB style), Thera AI, Profile.
+The existing `SoftTransition` already does opacity + translateY + scale, but with different timing per intent. Standardise it on the loader's curve so every screen feels like the same family:
+- Default: `opacity 0→1, translateY 8px→0, duration 400ms, ease-out`. Drop the scale unless `releaseOnExit` is set (keep that for Moments).
+- Crisis intent unchanged (250ms).
+- Reduced motion: 150ms opacity-only (already in place).
 
-**Empty states** — replace raw strings with italic Cormorant copy for: check-ins list, journal, reflections, therapist-connected, recent activity, milestones section. Centralise in `src/lib/emptyStates.ts`.
+Add a matching Tailwind utility `animate-rise-in` in `tailwind.config.ts` (`opacity 0→1, translateY(8px)→0, 400ms ease-out`) and a `.rise-in` class in `src/index.css` for non-Framer surfaces (cards, list items) so anything that can't easily wrap in `SoftTransition` still arrives the same way. No behavioural changes beyond the entrance animation.
 
-**Raw text audit** — grep for snake_case keys, `null`, `undefined`, field names, "No data" — replace each with human copy.
+## 5. Delete the now-unused React `SplashScreen`
 
----
+`src/components/SplashScreen.tsx` is superseded by the inline loader. Update its callers (a quick `rg "SplashScreen"` pass) to render `null` or the lighter `PageLoader` already used for route suspense, then remove the file.
 
-## 4. Reflection Mode (new)
+## Files touched
 
-**Route** `/reflect` → `src/pages/Reflect.tsx`
+- `index.html` — replace splash markup + styles, add app-enter keyframes
+- `src/main.tsx` — rename/rewire loader removal, toggle `app-enter` on `#root`
+- `src/components/transitions/SoftTransition.tsx` — standardise default timing
+- `src/index.css` — add `.rise-in` utility, ensure `#root` has the cream base
+- `tailwind.config.ts` — add `rise-in` keyframe + animation token
+- `src/components/SplashScreen.tsx` — delete; update imports to `PageLoader`
 
-**Flow**
-1. Open: cream screen, AI-generated question 1 from life_context + recent check-ins (edge function `generate-reflection-question`).
-2. Borderless textarea, no limits. "Done" button enables once non-empty.
-3. On Done: call `generate-reflection-followup` with question 1 + answer 1 → returns one deeper follow-up. Only then render question 2.
-4. User answers, taps Done.
-5. Call `save-reflection` → AI generates short Cormorant-italic title + persists.
-6. Two-dot progress indicator. 400ms transitions. Reduced-motion respected.
+## Verification
 
-**Storage** — new table `reflections`:
-```
-id uuid pk, user_id uuid, title text, q1 text, a1 text, q2 text, a2 text,
-created_at timestamptz, shared_with_therapist boolean default false
-```
-+ GRANTs to authenticated/service_role, RLS `user_id = auth.uid()`, plus SELECT for therapist when `shared_with_therapist` and a row exists in `therapist_clients`.
-
-**Edge functions**
-- `generate-reflection-question` — reads `profiles.life_context` + last 3 check-ins, returns one question.
-- `generate-reflection-followup` — reads q1+a1, returns one deeper question.
-- `save-reflection` — generates title, inserts row, optional `share` flag, fires Shared Milestone.
-
-**Entry points**
-- Soft home card "Take five minutes to reflect" (lives in section 5 of new hierarchy).
-- Bottom nav: Reflect sits beside Journal inside Profile → Library; **not** added to the 5-item nav (spec limits nav).
-- Past reflections in Reflections page, visually distinct from check-ins (italic title, different leading icon).
-
----
-
-## 5. Shared Milestones
-
-**Table** `client_milestones`:
-```
-id uuid pk, client_id uuid, therapist_id uuid, kind text,
-created_at timestamptz, surfaced_in_digest_at timestamptz null,
-viewed_by_therapist_at timestamptz null,
-unique (client_id, kind)   -- fires once per client per kind
-```
-GRANTs + RLS: client can insert own; therapist can SELECT where they own the relationship.
-
-**Milestone kinds**
-`first_moment`, `first_reflection`, `streak_5`, `first_share`, `first_thera_ai`, `first_life_context`, `crisis_access`.
-
-**Triggers (client-side helpers in `src/lib/milestones.ts`)**
-- Insert with `on conflict do nothing` from each origin: Moment open, Reflection save, check-in save (compute streak), share toggle, Thera AI first open, life_context update, `/get-help` open.
-
-**Therapist surfaces**
-- `generate-pre-session-digest` edge function: append "Since your last session" block listing milestones since previous session's `created_at`. Mark them `surfaced_in_digest_at`. Hide block when none.
-- Therapist client card: sage dot when `created_at > viewed_by_therapist_at`. Clear on profile open.
-- Crisis kind (`crisis_access`): excluded from digest. Sends immediate notification via `send-therapist-reply-push`-style flow with neutral copy: "[Client] accessed crisis support resources in Theralink…". Never includes content.
-
-**Design in digest**
-- Section title Cormorant italic "Since your last session"
-- Each line: 6px sage dot · Outfit 13px ink-soft · one short sentence.
-
----
-
-## Technical notes
-
-- Migrations: `reflections`, `client_milestones`, add `snooze_until` to `theralink_notices_dismissed`, add `kind`+`momentId` columns or JSON metadata to `theralink_notices_surfaced`.
-- New edge functions: `generate-reflection-question`, `generate-reflection-followup`, `save-reflection`. Update: `generate-todays-focus`, `generate-pre-session-digest`.
-- Frontend new: `src/pages/Reflect.tsx`, `src/lib/milestones.ts`, `src/lib/emptyStates.ts`, design-token classes in `src/index.css`.
-- Frontend rewrite: `TheralinkNoticeCard.tsx`, `Dashboard.tsx`, `MobileBottomNav.tsx`, `useTheralinkNotices.ts`, `YourPathTodayCard.tsx`, `useDailyFocus.ts`.
-- Delete legacy: `DailyFocusCard.tsx`, `TodayFocusCard.tsx`, `useTodaysFocus.ts` (after confirming no remaining importers).
-
-## Testing walkthrough (after build)
-
-Test user: 5 days mood ≤3, yesterday mood=2 with distress tag, `life_experiences` includes `grief`.
-
-Expected Today's Focus output:
-- Tone = heavy. Greeting opens with continuity: "Yesterday was heavy. Today doesn't have to fix anything."
-- Memory line quotes a real recent answer if >5 words, else hidden.
-- Three steps are micro (1–2 min), restorative: e.g. "Sit for 60 seconds" (acknowledgement first), "Open the Grief Moment" (Signal 5 if untouched), "Note one small thing that helped" — no expansive journaling asks.
-- Streak / "you're doing great" language suppressed.
-
-Contrast with stable+improving user: warmer-direct tone, "Something has been shifting this week", expansive steps (full journal, reflection).
-
-Shared Milestone test: as test client, open Grounding Moment → row inserted with kind `first_moment`. Trigger pre-session digest for the linked therapist → "Since your last session" lists the line; second digest run does not repeat it.
+- Throttle DevTools to Slow 3G, hard refresh `/` — confirm cream + wordmark paint on first frame, underline draws at 800ms, dots stagger in and bounce, app fades in once ready.
+- Toggle "prefers-reduced-motion: reduce" — confirm static wordmark, no bounce, single fade.
+- Navigate between `/dashboard`, `/journal/new`, `/reflect` — confirm each screen arrives with the 400ms rise, no white flash, no horizontal jitter.
