@@ -45,13 +45,16 @@ function orderForFocus(ids: string[]): Moment[] {
 interface MomentsGridProps {
   limit?: number;
   hideHeader?: boolean;
+  exclude?: string[];
 }
 
-export function MomentsGrid({ limit, hideHeader = false }: MomentsGridProps = {}) {
+export function MomentsGrid({ limit, hideHeader = false, exclude }: MomentsGridProps = {}) {
   const navigate = useNavigate();
   const { ids } = useFocusAreas();
-  const moments = orderForFocus(ids);
+  const excludeSet = new Set(exclude || []);
+  const moments = orderForFocus(ids).filter((m) => !excludeSet.has(m.id));
   const visible = typeof limit === 'number' ? moments.slice(0, limit) : moments;
+
 
   return (
     <section aria-label="Right now">
