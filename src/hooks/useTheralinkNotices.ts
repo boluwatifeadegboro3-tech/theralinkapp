@@ -322,6 +322,11 @@ export function useTheralinkNotices(): {
       }
     }
 
+    // If a notice was already surfaced today, keep showing that same one all day.
+    if (surfacedTodayKey) {
+      return candidates.find((c) => c.key === surfacedTodayKey) ?? null;
+    }
+
     // Surface the first viable candidate.
     return candidates[0] ?? null;
   }, [dash, dismissed, surfaced, user]);
@@ -329,16 +334,26 @@ export function useTheralinkNotices(): {
   // Log surfaced so future loads honour the 1-per-day and 7-day per-key cooldowns.
   useEffect(() => {
     if (!user || !notice) return;
-    const alreadyLogged = surfaced.some((s) => s.notice_key === notice.key && hoursAgo(s.surfaced_at) < 24);
-    if (alreadyLogged) return;
+    let cancelled = false;
     (async () => {
+      // Avoid duplicate inserts if we've already logged this key in the last 24h.
+      const already = surfaced.some((s) => s.notice_key === notice.key && hoursAgo(s.surfaced_at) < 24);
+      if (already) return;
       await (supabase as any).from('theralink_notices_surfaced').insert({
         user_id: user.id,
         notice_key: notice.key,
       });
-      setSurfaced((rows) => [...rows, { notice_key: notice.key, surfaced_at: new Date().toISOString() }]);
+      if (cancelled) return;
+      setSurfaced((rows) =>
+        rows.some((r) => r.notice_key === notice.key && hoursAgo(r.surfaced_at) < 24)
+          ? rows
+          : [...rows, { notice_key: notice.key, surfaced_at: new Date().toISOString() }]
+      );
     })();
-  }, [notice, user, surfaced]);
+    return () => { cancelled = true; };
+    // Intentionally omit `surfaced` to avoid retriggering after our own setState.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [notice?.key, user?.id]);
 
   return { notice, loading, dismiss };
 }
