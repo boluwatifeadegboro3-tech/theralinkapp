@@ -70,12 +70,44 @@ function normaliseRoute(r: unknown, tool: Tool): string {
   return TOOL_DEFAULT_ROUTE[tool];
 }
 
-function validateFocus(raw: any): FocusShape | null {
+const BANNED_OPENING_PATTERNS: RegExp[] = [
+  /has been with you/i,
+  /has been part of your/i,
+  /^because\s+[a-z]/, // "because i ..." lowercase pronoun after "because"
+  /\bi am\b/i,        // raw first-person echo from custom focus
+  /\bi'?m\b/i,
+];
+
+function isBadOpening(opening: string, customAreas: string[]): boolean {
+  if (!opening) return true;
+  if (BANNED_OPENING_PATTERNS.some((rx) => rx.test(opening))) return true;
+  const low = opening.toLowerCase();
+  for (const c of customAreas) {
+    const t = String(c || "").trim().toLowerCase();
+    if (t.length >= 6 && low.includes(t)) return true; // verbatim echo
+  }
+  // Must read like a sentence and start capitalised.
+  const first = opening.trimStart()[0];
+  if (!first || first !== first.toUpperCase()) return true;
+  return false;
+}
+
+function sanitiseOpening(opening: string): string {
+  let s = opening.replace(/\s+/g, " ").trim();
+  // Capitalise first letter.
+  if (s.length > 0) s = s[0].toUpperCase() + s.slice(1);
+  // Replace lone lowercase "i" with "I".
+  s = s.replace(/\bi\b/g, "I");
+  return s;
+}
+
+function validateFocus(raw: any, customAreas: string[] = []): FocusShape | null {
   if (!raw || typeof raw !== "object") return null;
   const theme = clean(raw.theme);
-  const opening = clean(raw.opening_line ?? raw.opening);
+  const opening = sanitiseOpening(clean(raw.opening_line ?? raw.opening));
   const stepsRaw = Array.isArray(raw.steps) ? raw.steps : [];
   if (!theme || !opening || stepsRaw.length !== 3) return null;
+  if (isBadOpening(opening, customAreas)) return null;
   const steps: Step[] = stepsRaw.map((s: any, i: number): Step => {
     const tool = normaliseTool(s?.tool);
     return {
@@ -86,31 +118,31 @@ function validateFocus(raw: any): FocusShape | null {
     };
   });
   if (steps.some((s) => !s.instruction)) return null;
-  return { theme: theme.slice(0, 80), opening_line: opening.slice(0, 160), steps };
+  return { theme: theme.slice(0, 80), opening_line: opening.slice(0, 200), steps };
 }
 
-function buildFallback(focusAreas: string[], customAreas: string[]): FocusShape {
-  const hay = [...focusAreas, ...customAreas].map((s) => String(s).toLowerCase()).join(" ");
+function buildFallback(focusAreas: string[], _customAreas: string[]): FocusShape {
+  const hay = focusAreas.map((s) => String(s).toLowerCase()).join(" ");
   let theme = "Coming back to yourself today";
   let opening = "Today, you don't have to solve anything. Just be where you are.";
   let firstInstr = "Take four slow breaths before you open anything else today.";
-  let firstTool: Tool = "ground";
-  if (/anxiet|panic|spiral|overthink/.test(hay)) {
+  let firstTool: Tool = "breathe";
+  if (/anxiet|panic|spiral|overthink|scared|fear|worry/.test(hay)) {
     theme = "Slowing the spiral";
-    opening = "Your mind has been moving fast. Today, you get to slow it down by one notch.";
+    opening = "Your mind has been moving fast lately. Today, you get to slow it down by one notch.";
     firstInstr = "Take four slow breaths before you open anything else today.";
-    firstTool = "ground";
-  } else if (/grief|loss/.test(hay)) {
+    firstTool = "breathe";
+  } else if (/grief|loss|miss/.test(hay)) {
     theme = "Carrying grief gently";
     opening = "Grief doesn't keep a schedule. Today, let it sit beside you without arguing with it.";
     firstInstr = "Name the person, moment, or thing you're missing today. Just the name.";
     firstTool = "journal";
-  } else if (/burnout|overwhelm|stress|exhaust/.test(hay)) {
+  } else if (/burnout|overwhelm|stress|exhaust|tired/.test(hay)) {
     theme = "Letting today be a little smaller";
     opening = "You've been carrying a lot. Today's job is to put one thing down.";
-    firstInstr = "Write down the one thing sitting heaviest right now. Don't explain it. Just name it.";
+    firstInstr = "Write the one thing sitting heaviest right now. Don't explain it. Just name it.";
     firstTool = "journal";
-  } else if (/relationship|family|connection/.test(hay)) {
+  } else if (/relationship|family|connection|lonely/.test(hay)) {
     theme = "Holding what's relational";
     opening = "The people in your life take up real space. Today, give that space a name.";
     firstInstr = "Write the name of one person on your mind. Add one word for how it feels.";
