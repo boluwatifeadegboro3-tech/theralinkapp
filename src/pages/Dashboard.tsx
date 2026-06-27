@@ -28,7 +28,7 @@ import { RiskFlagWarning } from '@/components/dashboard/RiskFlagWarning';
 import { AppTour } from '@/components/onboarding/AppTour';
 import { YourPathTodayCard } from '@/components/dashboard/YourPathTodayCard';
 import { TheralinkNoticeCard } from '@/components/dashboard/TheralinkNoticeCard';
-import { ReflectEntryCard } from '@/components/dashboard/ReflectEntryCard';
+
 // WeeklyRecapCard removed — Progress page is the single source.
 import { TherapistSuggestionCard } from '@/components/dashboard/TherapistSuggestionCard';
 import { Day14RecheckModal } from '@/components/dashboard/Day14RecheckModal';
