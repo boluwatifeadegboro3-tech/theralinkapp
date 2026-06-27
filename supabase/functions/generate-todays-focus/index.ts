@@ -304,21 +304,30 @@ CORE CONTRACT:
 - NEVER write "you might want to", "consider", "could try", "or you could", "perhaps", "maybe". No suggestion language.
 - NEVER offer alternatives within a step. One action per step.
 
-ANCHORING (the most important rule):
-The focus MUST stay grounded in the user's life_context: their focus_areas + custom_focus_areas + onboarding_goals. A user with grief in their focus areas must never receive a focus about work stress. A user with burnout must never receive steps designed for someone with high energy. The diversity changes HOW the day addresses what they're carrying — never WHAT it addresses.
+ANCHORING CONTRACT (the most important rule):
+- The focus MUST stay grounded in the user's focus_areas + custom_focus_areas + onboarding_goals.
+- The theme, opening_line, and at least the FIRST step must clearly reflect what the user is carrying.
+- A user with grief in their focus areas must never receive a focus about work stress.
+- A user with burnout must never receive steps designed for someone with high energy.
+
+OPENING LINE RULES — these are strict:
+- Address the user in second person ("you", "your"). Never use first-person ("I", "I'm", "I am").
+- NEVER quote, paraphrase, or paste the user's custom_focus_areas text verbatim into the sentence. Use its MEANING, not its words. If their custom text is "i am very stressed and scared", write something like "Stress and fear have been close this week." — never "Because i am very stressed and scared has been with you".
+- NEVER use the templates "has been with you", "has been part of your", or any "Because <noun phrase> has been..." construction.
+- Must start with a capital letter and read as ONE clean English sentence under 22 words.
 
 ${diversityRule}
 
-TOOLS available — set step.tool to whichever matches the instruction. The instruction MUST match its tool:
-- "breathe" → for any breath instruction (inhale/exhale/box breathing/slow breaths). Route: /emergency-calm
-- "ground" → for 5-4-3-2-1 / senses / body scan / sensory grounding. Route: /moments/ground
-- "moment" → for picking a Moment from the hub (rarely; prefer a specific tool).
+TOOLS available — set step.tool to whichever matches the instruction. The instruction MUST match its tool. NEVER route to a library or selector page; always pick a concrete tool:
+- "breathe" → for any breath instruction (inhale/exhale/box breathing/slow breaths). Route: /emergency-calm?start=breathing
+- "ground" → for 5-4-3-2-1 / senses / sensory grounding / body scan. Route: /emergency-calm?start=grounding
+- "moment" → only when neither breathe nor ground fits but a quick somatic reset does. Route: /emergency-calm?start=grounding
 - "journal" → only when the instruction asks the user to WRITE something. Route: /journal/new
 - "reflect" → guided AI reflection. Route: /reflect
 - "thera_ai" → talk it through with the AI companion. Route: /thera
 - "ritual" → for the Tonight step when wind-down fits. Route: /ritual/evening
 - "none" → pure offline instruction with no app destination (e.g. "step outside for two minutes").
-NEVER pair a breath instruction with "ground". NEVER pair a writing instruction with "ground" or "breathe".
+NEVER pair a breath instruction with "ground". NEVER pair a writing instruction with "ground" or "breathe". NEVER use any route not listed above.
 
 STEP COPY EXAMPLES (style only, do not reuse verbatim):
 - "Write down the one thing sitting heaviest right now. Don't explain it. Just name it."
@@ -330,19 +339,27 @@ STEP COPY EXAMPLES (style only, do not reuse verbatim):
 OUTPUT — STRICT JSON ONLY, no prose, no markdown:
 {
   "theme": "short title in the user's language of carrying (≤8 words)",
-  "opening_line": "ONE sentence that names what today is for this user (≤22 words)",
+  "opening_line": "ONE second-person sentence about what today is for this user (≤22 words)",
   "steps": [
-    { "when": "Right now",    "instruction": "imperative ≤22 words", "tool": "<one of: moment|journal|reflect|thera_ai|ritual|ground|none>", "route": "<matching route from list above>" },
+    { "when": "Right now",    "instruction": "imperative ≤22 words", "tool": "<one of: moment|journal|reflect|thera_ai|ritual|ground|breathe|none>", "route": "<matching route from list above>" },
     { "when": "Later today", "instruction": "imperative ≤22 words", "tool": "...", "route": "..." },
     { "when": "Tonight",      "instruction": "imperative ≤22 words", "tool": "...", "route": "..." }
   ]
 }`;
+
+      // Plain-language summary of what the user is carrying — helps the model
+      // pick the *meaning* without echoing raw custom text.
+      const carryingSummary = [
+        ...focusAreas.map((s) => String(s).replace(/_/g, " ")),
+        ...customAreas.map((s) => `custom: ${String(s)}`),
+      ].slice(0, 12);
 
       const ctx = {
         today,
         nickname: profile?.nickname ?? null,
         focus_areas: focusAreas,
         custom_focus_areas: customAreas,
+        carrying_summary: carryingSummary,
         signal: {
           avg_mood_7d: avgMood,
           avg_stress_7d: avgStress,
@@ -377,13 +394,20 @@ OUTPUT — STRICT JSON ONLY, no prose, no markdown:
         const raw = json?.choices?.[0]?.message?.content;
         try {
           const parsed = typeof raw === "string" ? JSON.parse(raw) : raw;
-          return validateFocus(parsed);
+          return validateFocus(parsed, customAreas);
         } catch {
           return null;
         }
       };
 
       focus = await callModel();
+
+      // Opening-line safety net — if the model produced a banned opening,
+      // retry once with explicit correction.
+      if (!focus) {
+        const retry = await callModel("Your previous draft was rejected because the opening_line was malformed (echoed the user's raw custom text, used first-person, or used a banned 'has been with you' template). Rewrite cleanly in second person without quoting their words.");
+        if (retry) focus = retry;
+      }
 
       // Diversity safety net — if model violated rules, retry once stricter.
       if (focus && hasEnoughHistory) {
@@ -397,6 +421,7 @@ OUTPUT — STRICT JSON ONLY, no prose, no markdown:
           if (retry) focus = retry;
         }
       }
+    }
     }
 
     if (!focus) focus = buildFallback(focusAreas, customAreas);
