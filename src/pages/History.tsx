@@ -369,71 +369,118 @@ export default function History() {
         </div>
 
 
-        {/* List */}
-        <div style={{ marginTop: 18 }}>
+        {/* List — quiet journal feel */}
+        <div style={{ marginTop: 24 }}>
+          <div
+            style={{
+              fontSize: 10,
+              letterSpacing: '0.2em',
+              textTransform: 'uppercase',
+              color: MUTED,
+              fontWeight: 400,
+              marginBottom: 24,
+            }}
+          >
+            Recent
+          </div>
+
           {loading ? (
-            <p style={{ color: MUTED, fontSize: 13, textAlign: 'center', padding: 32 }}>Loading…</p>
+            <p
+              style={{
+                color: MUTED,
+                fontSize: 13,
+                textAlign: 'center',
+                padding: 32,
+                fontFamily: "'Cormorant Garamond', serif",
+                fontStyle: 'italic',
+              }}
+            >
+              Loading…
+            </p>
           ) : visible.length === 0 ? (
-            <div style={{ textAlign: 'center', padding: '48px 16px' }}>
-              <p style={{ color: MUTED, fontSize: 13, marginBottom: 14 }}>
-                {tab === 'journal'
-                  ? "No journal entries yet."
-                  : "No check ins for this range."}
-              </p>
-              <Link
-                to={tab === 'journal' ? '/journal/new' : '/check-in'}
+            <p
+              style={{
+                color: MUTED,
+                fontSize: 14,
+                textAlign: 'center',
+                padding: '32px 16px',
+                margin: 0,
+                fontFamily: "'Cormorant Garamond', serif",
+                fontStyle: 'italic',
+                lineHeight: 1.5,
+              }}
+            >
+              Nothing here yet. Your first check in is just a tap away.
+            </p>
+          ) : (
+            <>
+              <ul
                 style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: 6,
-                  background: FOREST,
-                  color: '#fff',
-                  borderRadius: 999,
-                  padding: '9px 16px',
-                  fontSize: 13,
-                  fontWeight: 500,
-                  textDecoration: 'none',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: 12,
+                  listStyle: 'none',
+                  padding: 0,
+                  margin: 0,
                 }}
               >
-                {tab === 'journal' ? 'Start a journal entry' : 'Do a check in'}
-              </Link>
-            </div>
-          ) : (
-            grouped.map((g, gi) => (
-              <section key={g.label} style={{ marginBottom: 22, animation: `hFade 0.2s ease ${gi * 0.03}s both` }}>
-                <div
+                {visible.slice(0, 3).map((r, i) => (
+                  <li key={r.id} style={{ animation: `hFade 0.2s ease ${i * 0.04}s both` }}>
+                    {tab === 'journal' ? (
+                      <JournalCard entry={r} onOpen={() => setSelected(r as JournalEntryRow)} />
+                    ) : (
+                      <CheckinCard entry={r} onOpen={() => setSelected(r as JournalEntryRow)} />
+                    )}
+                  </li>
+                ))}
+              </ul>
+              {visible.length > 3 && (
+                <div style={{ marginTop: 16, textAlign: 'center' }}>
+                  <button
+                    type="button"
+                    onClick={() => setShowAll((v) => !v)}
+                    style={{
+                      background: 'none',
+                      border: 'none',
+                      padding: 0,
+                      cursor: 'pointer',
+                      fontSize: 12,
+                      color: MUTED,
+                      fontFamily: 'inherit',
+                      textDecoration: 'underline',
+                      textUnderlineOffset: 3,
+                    }}
+                  >
+                    {showAll ? 'Show less' : `View all (${visible.length})`}
+                  </button>
+                </div>
+              )}
+              {showAll && visible.length > 3 && (
+                <ul
                   style={{
-                    fontSize: 10,
-                    letterSpacing: '0.08em',
-                    textTransform: 'uppercase',
-                    color: MUTED,
-                    fontWeight: 500,
-                    marginBottom: 10,
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: 12,
+                    listStyle: 'none',
+                    padding: 0,
+                    margin: '16px 0 0 0',
                   }}
                 >
-                  {g.label}
-                </div>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                  {g.items.map((r) =>
-                    tab === 'journal' ? (
-                      <JournalCard
-                        key={r.id}
-                        entry={r}
-                        onOpen={() => setSelected(r as JournalEntryRow)}
-                      />
-                    ) : (
-                      <CheckinCard
-                        key={r.id}
-                        entry={r}
-                        onOpen={() => setSelected(r as JournalEntryRow)}
-                      />
-                    ),
-                  )}
-                </div>
-              </section>
-            ))
+                  {visible.slice(3).map((r, i) => (
+                    <li key={r.id} style={{ animation: `hFade 0.2s ease ${i * 0.02}s both` }}>
+                      {tab === 'journal' ? (
+                        <JournalCard entry={r} onOpen={() => setSelected(r as JournalEntryRow)} />
+                      ) : (
+                        <CheckinCard entry={r} onOpen={() => setSelected(r as JournalEntryRow)} />
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </>
           )}
         </div>
+
       </main>
 
       <EntryDetailDialog
