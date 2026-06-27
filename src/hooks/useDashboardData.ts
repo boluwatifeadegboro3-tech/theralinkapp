@@ -4,8 +4,8 @@ import { useAuth } from '@/lib/auth';
 
 interface CheckIn {
   id: string;
-  mood_int: number;
-  stress_int: number;
+  mood_int: number | null;
+  stress_int: number | null;
   created_at: string;
   reflection_text?: string | null;
   feeling_tags?: string[] | null;
@@ -104,12 +104,30 @@ export function calculateTodayCheckedIn(checkIns: CheckIn[]): boolean {
   return checkIns.some(c => new Date(c.created_at).toDateString() === today);
 }
 
+// Return the most-recent check in regardless of array order. The RPC returns
+// rows ordered newest-first, but we sort defensively so callers can't be
+// tripped up by a stale assumption.
+export function getLatestCheckIn<T extends { created_at: string }>(checkIns: T[]): T | null {
+  if (!checkIns.length) return null;
+  let latest = checkIns[0];
+  for (const c of checkIns) {
+    if (new Date(c.created_at).getTime() > new Date(latest.created_at).getTime()) latest = c;
+  }
+  return latest;
+}
+
+// Today's check in, by local calendar day.
+export function getTodayCheckIn<T extends { created_at: string }>(checkIns: T[]): T | null {
+  const today = new Date().toDateString();
+  return checkIns.find(c => new Date(c.created_at).toDateString() === today) ?? null;
+}
+
 export function calculateLastCheckInDaysAgo(checkIns: CheckIn[], todayCheckedIn: boolean): number | null {
   if (checkIns.length === 0 || todayCheckedIn) return null;
-  
-  const lastCheckIn = checkIns[checkIns.length - 1];
+  const latest = getLatestCheckIn(checkIns);
+  if (!latest) return null;
   return Math.floor(
-    (Date.now() - new Date(lastCheckIn.created_at).getTime()) / (1000 * 60 * 60 * 24)
+    (Date.now() - new Date(latest.created_at).getTime()) / (1000 * 60 * 60 * 24)
   );
 }
 
