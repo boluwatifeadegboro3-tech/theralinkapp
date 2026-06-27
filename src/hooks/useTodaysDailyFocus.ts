@@ -8,7 +8,7 @@ export type FocusStepWhen = 'Right now' | 'Later today' | 'Tonight';
 export interface FocusStep {
   when: FocusStepWhen;
   instruction: string;
-  tool: 'moment' | 'journal' | 'reflect' | 'thera_ai' | 'ritual' | 'ground' | 'none';
+  tool: 'moment' | 'journal' | 'reflect' | 'thera_ai' | 'ritual' | 'ground' | 'breathe' | 'none';
   route: string;
 }
 
