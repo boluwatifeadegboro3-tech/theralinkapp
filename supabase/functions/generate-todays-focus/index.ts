@@ -5,7 +5,7 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
-const ALLOWED_TOOLS = ["moment", "journal", "reflect", "thera_ai", "ritual", "ground", "none"] as const;
+const ALLOWED_TOOLS = ["moment", "journal", "reflect", "thera_ai", "ritual", "ground", "breathe", "none"] as const;
 type Tool = typeof ALLOWED_TOOLS[number];
 
 const ALLOWED_ROUTES = new Set<string>([
@@ -29,11 +29,12 @@ const ALLOWED_ROUTES = new Set<string>([
 
 const TOOL_DEFAULT_ROUTE: Record<Tool, string> = {
   moment: "/moments/ground",
-  journal: "/journal?compose=1",
+  journal: "/journal/new",
   reflect: "/reflect",
   thera_ai: "/thera",
   ritual: "/ritual/evening",
   ground: "/moments/ground",
+  breathe: "/emergency-calm",
   none: "none",
 };
 
