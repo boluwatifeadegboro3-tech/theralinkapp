@@ -1,3 +1,4 @@
+import { SplashScreen } from '@/components/SplashScreen';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -239,7 +240,7 @@ export default function Moderator() {
   if (authLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
-        <div className="animate-pulse text-muted-foreground">Loading...</div>
+        <SplashScreen />
       </div>
     );
   }

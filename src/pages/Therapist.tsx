@@ -1,3 +1,4 @@
+import { SplashScreen } from '@/components/SplashScreen';
 import { useEffect, useState, useCallback } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -619,7 +620,7 @@ export default function Therapist() {
   if (authLoading || loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
-        <div className="animate-pulse text-muted-foreground">Loading...</div>
+        <SplashScreen />
       </div>
     );
   }

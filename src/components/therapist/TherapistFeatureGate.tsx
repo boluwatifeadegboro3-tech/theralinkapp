@@ -1,3 +1,4 @@
+import { SplashScreen } from '@/components/SplashScreen';
 import { ReactNode, useEffect, useState } from 'react';
 import { Lock, Zap } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
@@ -70,7 +71,7 @@ export function TherapistFeatureGate({
   if (loading || !grantChecked) {
     return (
       <div className="flex items-center justify-center py-16">
-        <div className="animate-pulse text-muted-foreground text-sm">Loading...</div>
+        <SplashScreen />
       </div>
     );
   }
