@@ -28,7 +28,7 @@ import { RiskFlagWarning } from '@/components/dashboard/RiskFlagWarning';
 import { AppTour } from '@/components/onboarding/AppTour';
 import { YourPathTodayCard } from '@/components/dashboard/YourPathTodayCard';
 import { TheralinkNoticeCard } from '@/components/dashboard/TheralinkNoticeCard';
-import { ReflectEntryCard } from '@/components/dashboard/ReflectEntryCard';
+
 // WeeklyRecapCard removed — Progress page is the single source.
 import { TherapistSuggestionCard } from '@/components/dashboard/TherapistSuggestionCard';
 import { Day14RecheckModal } from '@/components/dashboard/Day14RecheckModal';
@@ -167,7 +167,7 @@ export default function Dashboard() {
                 <MoodQuickCard todayCheckedIn={todayCheckedIn} />
               </div>
 
-              <ReflectEntryCard />
+              
 
               <div className="space-y-2">
                 <p className="eyebrow" style={{ color: '#4a7c6a' }}>If you're in crisis</p>
@@ -217,7 +217,11 @@ export default function Dashboard() {
 
 function RightNowSection() {
   const [showAll, setShowAll] = useState(false);
-  const total = (MomentsGrid as any).total as number;
+  // "I'm spiralling" and "I feel far away" are already surfaced by the
+  // crisis-prominent "I'm Spiraling" button above, so we hide them here to
+  // avoid duplicating the same action.
+  const EXCLUDE = ['spiralling', 'far-away'];
+  const total = ((MomentsGrid as any).total as number) - EXCLUDE.length;
   const canToggle = total > 6;
   return (
     <section>
@@ -228,10 +232,11 @@ function RightNowSection() {
         onToggle={() => setShowAll((v) => !v)}
         canToggle={canToggle}
       />
-      <MomentsGrid hideHeader limit={showAll || !canToggle ? undefined : 6} />
+      <MomentsGrid hideHeader exclude={EXCLUDE} limit={showAll || !canToggle ? undefined : 6} />
     </section>
   );
 }
+
 
 
 
