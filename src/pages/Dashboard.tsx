@@ -167,7 +167,7 @@ export default function Dashboard() {
                 <MoodQuickCard todayCheckedIn={todayCheckedIn} />
               </div>
 
-              <ReflectEntryCard />
+              
 
               <div className="space-y-2">
                 <p className="eyebrow" style={{ color: '#4a7c6a' }}>If you're in crisis</p>
