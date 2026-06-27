@@ -1,87 +1,80 @@
-# Three targeted fixes
 
-## 1. Today's Focus — steps must route to what the sub-line promises
+## Three focused changes
 
-The "Right now" card in your screenshot says **"Opens a breathing Moment"** but routes to `/moments/ground`, which is the 5-4-3-2-1 grounding screen, not breathing. The problem is in two places:
+### 1. Remove the duplicate "I'm Spiraling" button on the dashboard
+The home screen currently shows the green "I'm Spiraling" button under "If you're in crisis", and then immediately below in the "Right now" Moments grid there is also an "I'm spiralling" card (and "I feel far away" etc.) — so users see the same action twice.
 
-- `src/components/dashboard/YourPathTodayCard.tsx` — `TOOL_SUBLINE` maps `ground` → "Opens a breathing Moment". That label is wrong; `/moments/ground` is sensory grounding.
-- `supabase/functions/generate-todays-focus/index.ts` — model returns a `tool` value and a route that don't have to agree, so a breathing instruction can land on the grounding screen.
+Fix:
+- Keep the prominent green "I'm Spiraling" button under "If you're in crisis" (this is the crisis entry point).
+- Filter the `spiralling` and `far-away` moments out of the `MomentsGrid` on the Dashboard so the grid stays for everyday regulation (Ground, Overwhelmed, Anger, Grief, etc.) and never duplicates the crisis CTA.
+- No change to `/moments` deep pages — they remain reachable from the spiraling flow.
 
-### Fix
+### 2. Remove the "Take five minutes to reflect" card from the dashboard
+You don't like the `ReflectEntryCard`. Remove it from `src/pages/Dashboard.tsx` entirely. The `/reflect` route stays accessible from Today's Focus steps and from Thera AI, but it no longer takes a dedicated slot on the home screen.
 
-1. Make `tool` the single source of truth and lock each tool to one canonical route + one accurate sub-line:
-   - `moment` → `/moments` (the Moments hub) — "Opens Moments"
-   - `ground` → `/moments/ground` — "Opens 5-4-3-2-1 grounding"
-   - **new** `breathe` → `/moments/overwhelmed` (existing breathing moment) — "Opens a breathing Moment"
-   - `journal` → `/journal/new` — "Opens your journal"
-   - `reflect` → `/reflect` — "Opens Reflection Mode"
-   - `ritual` → `/ritual/evening` — "Opens tonight's ritual"
-   - `thera_ai` → `/thera-ai` — "Opens Thera AI"
-   - `none` → no nav (acknowledge only)
-2. In `YourPathTodayCard.tsx`, ignore the model's `route` field and always navigate to the canonical route for `step.tool`. This guarantees the sub-line and destination match.
-3. Update the edge function prompt to list the new tool set (including `breathe`) and require the instruction to match the chosen tool (breath instructions → `breathe`; senses/grounding → `ground`; body scan → `ground`; writing → `journal`; etc.). Strip the `route` field from the persisted JSON so the client can't be misled.
-4. Add a tiny client-side validator: if a step's instruction text mentions "breath", "inhale", or "exhale" but `tool !== 'breathe'`, coerce it to `breathe`. Same guard for "journal/write" → `journal`, "reflect" → `reflect`, "ritual/wind down/tonight" with sleep cues → `ritual`. Cheap defense against future drift.
+### 3. Redesign the History / Journal & Check-in history screen
 
-## 2. Mood & stress — full audit so the dashboard card stops showing stale/wrong values
+Goal: a single calm, journal-like timeline — not two separate lists, not a dense feed. Same visual language as the new home screen (cream surface, Cormorant Garamond italic titles, quiet labels, lots of breathing room).
 
-You said the dashboard mood card shows a wrong/stale number and you want every aggregation audited. We will sweep, not just patch.
+Structure of `/history`:
 
-### Dashboard card (visible bug)
-- `useDashboardData` returns `checkIns` ordered most-recent-first, but several places (`HeroGreeting`, `MoodQuickCard`) assume index 0 is *today's* check in even when the latest entry is from days ago. Result: yesterday's mood is shown as if it were today's.
-- Fix: derive `latestCheckIn`, `todayCheckIn`, and `lastCheckIn` explicitly inside `useDashboardData` using local-day comparison, and have `MoodQuickCard` / `HeroGreeting` show:
-  - the today value if it exists, otherwise
-  - "Last logged <relative time>: mood X · stress Y" (never silently present an old number as today's).
+```
+HISTORY                                ← 10px small-caps, ink-muted, 2px tracking
+"A quiet record of what you noticed."  ← Cormorant italic subline, 14px
 
-### Aggregation audit (sweep)
-Audit and correct every place mood/stress is computed:
+[ Filter chips ]   All · Journal · Check-ins      ← text-only chips, no pills
+                                                    underline under active
 
-- `src/lib/patternAnalysis.ts` — averages, stress-mood correlation, weekday vs weekend, stress triggers. Verify it filters out null `mood_int` / `stress_int` (now nullable since the recent migration that dropped NOT NULL) and skips empty samples instead of dividing by zero.
-- `src/components/dashboard/TrendChart.tsx` — recent-trend slice uses `slice(0, 4)` against a most-recent-first array; verify direction of "improving / declining" matches.
-- `src/components/dashboard/MoodGoalTracker.tsx` — 14-day average needs the same null-safe filter.
-- `src/hooks/useProgressReport.ts`, `src/hooks/useWeeklyRecap.ts`, `generate-weekly-recap` edge function — confirm 7-day windows use local timezone boundaries, not UTC `slice` tricks.
-- `src/hooks/useDay14Recheck.ts`, deterioration alert (`src/components/therapist/DeteriorationAlert.tsx`) — confirm "mood dropped 2+ over 7 days" uses the correct earliest/latest pair after null filtering.
-- Therapist client view (`TherapistClient.tsx`, `RecentActivityFeed.tsx`) — show same numbers the client sees; align rounding (one decimal everywhere).
+— Today ————————————————————————       ← thin date divider (1px #efeae0)
+                                          label: small caps, 10px, ink-muted
 
-Add `src/lib/__tests__/moodStress.test.ts` covering: null entries excluded, today vs last-logged distinction, weekday/weekend split, 7-day trend boundary.
+ Mood check in                  9:14am ← entry row (see below)
+ Felt steady after the walk.
 
-## 3. History / Recent entries — quiet journal list
+ Journal · Morning pages        7:02am
+ I noticed the tightness easing when I…
 
-Rebuild the entry list on `src/pages/History.tsx` (and the shared `JournalCard` / `CheckinCard` components) per your spec. Nothing else on the page changes.
+— Yesterday ————————————————————————
 
-### Section frame
-- 24px space above the section label and 24px below it.
-- Section label "RECENT" — 10px, small caps, letter-spacing 2px, color `#9e9889`, weight 400.
-- Show **max 3 entries**. If more exist, a soft text link "View all" sits below the list (no button, no chevron) — small, ink-muted, underlined on hover only.
+ ...
 
-### Each entry card
-- Plain cream background `#f4f1ea`, 1px border `#efeae0`, no shadow, 14px radius.
-- 16px top/bottom padding, 16px horizontal padding.
-- 12px gap between cards.
-- Full-width on every breakpoint (no two-column on desktop in this list).
-- Contents only:
-  - Title — Cormorant Garamond italic, 14px, color `#2d4a3e` (forest green), single line, truncated with ellipsis.
-  - Preview — one line of body text, 12px, color `#5a5648` (ink-soft), truncated.
-  - Date/time — top-right of the card, 10px, color `#9e9889`.
-- Remove: the entry-type icon, the streak/flame chip inside the card, the "Free write" pill, the journal/check-in avatar dots, all box shadows, the hover scale.
+— This week ————————————————————————
 
-### Empty state
-- No illustration, no boxed empty card. One line, centred, Cormorant Garamond italic, 14px, color `#9e9889`:
-  > "Nothing here yet. Your first check in is just a tap away."
+ ...
 
-### Untouched
-Tabs (Journal / Check-ins), period filters, "Start a streak" banner, page header, "+ New entry" button — all stay exactly as they are.
+— Earlier ————————————————————————
 
----
+ ...
 
-## Technical notes
+                       View all entries     ← soft text link, no button chrome
+```
 
-- Files touched:
-  - `src/components/dashboard/YourPathTodayCard.tsx` (canonical tool→route map, validator)
-  - `supabase/functions/generate-todays-focus/index.ts` (new `breathe` tool, prompt, drop `route` from output)
-  - `src/hooks/useTodaysDailyFocus.ts` (type addition for `breathe`)
-  - `src/hooks/useDashboardData.ts` (`todayCheckIn`, `latestCheckIn` helpers, null-safe)
-  - `src/components/dashboard/MoodQuickCard.tsx`, `HeroGreeting.tsx` (use new helpers, label staleness)
-  - `src/lib/patternAnalysis.ts`, `TrendChart.tsx`, `MoodGoalTracker.tsx`, `useProgressReport.ts`, `useWeeklyRecap.ts`, `DeteriorationAlert.tsx`, `RecentActivityFeed.tsx` (null filtering, timezone, rounding)
-  - `src/lib/__tests__/moodStress.test.ts` (new)
-  - `src/pages/History.tsx`, `src/components/history/JournalCard.tsx`, `src/components/history/CheckinCard.tsx` (redesign per spec)
-- No DB migrations needed. No changes to other dashboard sections.
+Entry row spec (unified for both journal and check-ins):
+- Plain cream background `#f4f1ea`, 1px border `#efeae0`, no shadow.
+- 16px vertical padding, 16px horizontal, 12px gap between cards.
+- Top line: tiny eyebrow tag in small caps 9px ink-muted — `MOOD CHECK IN` / `JOURNAL` / `EVENING RITUAL` / `REFLECT` — plus the time on the right.
+- Title line: Cormorant Garamond italic, 14px, forest green. For check-ins this is the mood word ("Steady", "Heavy", "Tender") derived from score + tags, not a raw number. For journals it's the title or first sentence.
+- One preview line: 12px ink-soft, single line truncated.
+- No avatars, no mood emoji, no score badges, no action icons. Whole row is tappable.
+
+Grouping:
+- Group entries by relative date buckets: Today, Yesterday, This week, Earlier.
+- Each bucket header is a thin 1px divider with a small-caps label sitting on it.
+- Show first 10 entries; "View all entries" text link reveals the rest in chunks of 20.
+
+Empty state:
+- Single Cormorant italic line, centered: *"Nothing here yet. Your first check in is just a tap away."* No illustration, no card.
+
+Dashboard "Recent" preview (already redone) stays as the 3-entry teaser and links into this redesigned `/history`.
+
+### Files touched
+
+- `src/pages/Dashboard.tsx` — remove `<ReflectEntryCard />`; pass a hidden-moments prop or filter to `MomentsGrid` to drop `spiralling` and `far-away`.
+- `src/components/dashboard/MomentsGrid.tsx` — accept an `exclude` list (or hardcode on dashboard) so the grid renders without the two crisis duplicates.
+- `src/pages/History.tsx` — rebuild layout: unified timeline, date-bucket grouping, filter chips, text "View all entries" link, new empty state.
+- `src/components/history/JournalCard.tsx` and `CheckinCard.tsx` — align both to the shared entry-row spec above (eyebrow tag, italic title, single preview line, corner time, no icons).
+- No backend, no schema, no route changes.
+
+### Out of scope
+- No changes to Today's Focus, Theralink Notice, Moments deep pages, or `/reflect` itself.
+- No changes to the home-screen order beyond removing the Reflect card and de-duplicating the spiraling tile.
