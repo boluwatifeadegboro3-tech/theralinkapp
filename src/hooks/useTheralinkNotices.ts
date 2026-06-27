@@ -120,9 +120,9 @@ export function useTheralinkNotices(): {
     });
     if (recentDistress) return null;
 
-    // (7) Max one notice per day.
-    const surfacedToday = surfaced.some((s) => hoursAgo(s.surfaced_at) < 24);
-    if (surfacedToday) return null;
+    // (7) Max one notice per day — pin to today's already-surfaced key so the
+    // card stays visible after we log it (prevents flash-then-disappear).
+    const surfacedTodayKey = surfaced.find((s) => hoursAgo(s.surfaced_at) < 24)?.notice_key ?? null;
 
     // Helpers for per-key cooldowns.
     const surfacedKeyDaysAgo = (key: string): number | null => {
