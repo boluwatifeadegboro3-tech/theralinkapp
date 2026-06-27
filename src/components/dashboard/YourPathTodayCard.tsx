@@ -372,14 +372,16 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
       <ul className="space-y-2">
         {steps.map((s, idx) => {
           const isDone = completed.has(idx);
-          const hasRoute = !!s.route && s.route !== 'none';
+          const safeTool = coerceTool(s.instruction, s.tool);
+          const canonicalRoute = TOOL_ROUTE[safeTool];
+          const hasRoute = !!canonicalRoute && canonicalRoute !== 'none';
           return (
             <li key={`${s.when}-${idx}`}>
               <button
                 type="button"
                 onClick={() => {
                   markComplete(idx);
-                  if (hasRoute) navigate(s.route);
+                  if (hasRoute) navigate(canonicalRoute);
                 }}
                 className={`w-full flex items-center gap-3 text-left rounded-xl border px-3 py-3 transition-colors ${
                   isDone
@@ -406,7 +408,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                     {s.instruction}
                   </span>
                   <span className="block text-[11.5px] text-muted-foreground mt-0.5">
-                    {isDone ? 'Done' : TOOL_SUBLINE[s.tool] ?? 'Opens a tool'}
+                    {isDone ? 'Done' : TOOL_SUBLINE[safeTool] ?? 'Opens a tool'}
                   </span>
                 </span>
                 {!isDone && hasRoute && (
