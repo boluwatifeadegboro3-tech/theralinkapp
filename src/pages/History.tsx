@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { ArrowLeft, Plus, Flame } from 'lucide-react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
+import { ArrowLeft } from 'lucide-react';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
@@ -10,7 +10,6 @@ import { useSmartBack } from '@/hooks/useSmartBack';
 import { EntryDetailDialog, type JournalEntryRow } from '@/components/journal';
 import { JournalCard } from '@/components/history/JournalCard';
 import { CheckinCard } from '@/components/history/CheckinCard';
-import { HistoryInsightBanner } from '@/components/history/HistoryInsightBanner';
 
 interface Row extends JournalEntryRow {
   entry_type: 'journal' | 'check_in';
@@ -19,61 +18,43 @@ interface Row extends JournalEntryRow {
   stress_int?: number | null;
 }
 
-type Tab = 'journal' | 'checkins';
-type PeriodKey = 'all' | 'week' | 'month';
-type JournalFilter = 'all' | 'guided' | 'free';
+type Filter = 'all' | 'journal' | 'checkins';
 
 const CREAM = '#f4f1ea';
-const BORDER = '#e8e3d8';
+const SOFT_BORDER = '#efeae0';
 const INK = '#1e1e18';
+const INK_SOFT = '#5a5648';
 const MUTED = '#9e9889';
 const FOREST = '#2d4a3e';
 
-const periodCutoff = (p: PeriodKey): Date | null => {
-  if (p === 'all') return null;
-  const d = new Date();
-  d.setDate(d.getDate() - (p === 'week' ? 7 : 30));
-  return d;
+const INITIAL_PAGE = 10;
+const PAGE_SIZE = 20;
+
+type Bucket = 'today' | 'yesterday' | 'week' | 'earlier';
+const BUCKET_LABELS: Record<Bucket, string> = {
+  today: 'TODAY',
+  yesterday: 'YESTERDAY',
+  week: 'THIS WEEK',
+  earlier: 'EARLIER',
 };
 
-function dateLabel(d: Date, now: Date): string {
+function bucketFor(d: Date, now: Date): Bucket {
   const today = new Date(now); today.setHours(0, 0, 0, 0);
-  const yesterday = new Date(today); yesterday.setDate(today.getDate() - 1);
-  const dayStart = new Date(d); dayStart.setHours(0, 0, 0, 0);
-  const datePart = d.toLocaleDateString(undefined, { day: 'numeric', month: 'short' }).toUpperCase();
-  if (dayStart.getTime() === today.getTime()) return `TODAY · ${datePart}`;
-  if (dayStart.getTime() === yesterday.getTime()) return `YESTERDAY · ${datePart}`;
-  const weekAgo = new Date(today); weekAgo.setDate(today.getDate() - 7);
-  if (d >= weekAgo) return `${d.toLocaleDateString(undefined, { weekday: 'long' }).toUpperCase()} · ${datePart}`;
-  return d.toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' }).toUpperCase();
+  const dStart = new Date(d); dStart.setHours(0, 0, 0, 0);
+  const diff = (today.getTime() - dStart.getTime()) / 86400000;
+  if (diff <= 0) return 'today';
+  if (diff === 1) return 'yesterday';
+  if (diff < 7) return 'week';
+  return 'earlier';
 }
 
-function groupByDate(rows: Row[]) {
+function groupByBucket(rows: Row[]) {
   const now = new Date();
-  const groups: Record<string, Row[]> = {};
-  const order: string[] = [];
-  for (const r of rows) {
-    const label = dateLabel(new Date(r.created_at), now);
-    if (!groups[label]) { groups[label] = []; order.push(label); }
-    groups[label].push(r);
-  }
-  return order.map((label) => ({ label, items: groups[label] }));
-}
-
-// streak in consecutive days ending today/yesterday
-function computeStreak(dates: Date[]): number {
-  if (!dates.length) return 0;
-  const set = new Set(dates.map((d) => {
-    const x = new Date(d); x.setHours(0, 0, 0, 0); return x.getTime();
-  }));
-  let streak = 0;
-  const cursor = new Date(); cursor.setHours(0, 0, 0, 0);
-  if (!set.has(cursor.getTime())) cursor.setDate(cursor.getDate() - 1);
-  while (set.has(cursor.getTime())) {
-    streak += 1;
-    cursor.setDate(cursor.getDate() - 1);
-  }
-  return streak;
+  const groups: Record<Bucket, Row[]> = { today: [], yesterday: [], week: [], earlier: [] };
+  for (const r of rows) groups[bucketFor(new Date(r.created_at), now)].push(r);
+  return (['today', 'yesterday', 'week', 'earlier'] as Bucket[])
+    .filter((b) => groups[b].length > 0)
+    .map((b) => ({ bucket: b, label: BUCKET_LABELS[b], items: groups[b] }));
 }
 
 export default function History() {
@@ -83,27 +64,29 @@ export default function History() {
   const [searchParams, setSearchParams] = useSearchParams();
   const { goBack } = useSmartBack('/dashboard');
 
-  const initialTab: Tab = searchParams.get('tab') === 'checkins' ? 'checkins' : 'journal';
-  const [tab, setTab] = useState<Tab>(initialTab);
-  const [period, setPeriod] = useState<PeriodKey>('all');
-  const [journalFilter, setJournalFilter] = useState<JournalFilter>('all');
+  const initialFilter: Filter =
+    searchParams.get('tab') === 'checkins' ? 'checkins'
+    : searchParams.get('tab') === 'journal' ? 'journal'
+    : 'all';
+
+  const [filter, setFilter] = useState<Filter>(initialFilter);
   const [rows, setRows] = useState<Row[]>([]);
   const [loading, setLoading] = useState(true);
-  const [showAll, setShowAll] = useState(false);
+  const [visibleCount, setVisibleCount] = useState(INITIAL_PAGE);
   const [selected, setSelected] = useState<JournalEntryRow | null>(null);
 
   useEffect(() => {
     if (!authLoading && !user) navigate('/auth');
   }, [user, authLoading, navigate]);
 
-  // keep ?tab= in URL
   useEffect(() => {
     const next = new URLSearchParams(searchParams);
-    if (tab === 'journal') next.delete('tab');
-    else next.set('tab', tab);
+    if (filter === 'all') next.delete('tab');
+    else next.set('tab', filter);
     setSearchParams(next, { replace: true });
+    setVisibleCount(INITIAL_PAGE);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [tab]);
+  }, [filter]);
 
   useEffect(() => {
     if (!user) return;
@@ -120,54 +103,20 @@ export default function History() {
     })();
   }, [user]);
 
-  const journalAll = useMemo(() => rows.filter((r) => r.entry_type === 'journal'), [rows]);
-  const checkinsAll = useMemo(() => rows.filter((r) => r.entry_type !== 'journal'), [rows]);
+  const filtered = useMemo(() => {
+    if (filter === 'journal') return rows.filter((r) => r.entry_type === 'journal');
+    if (filter === 'checkins') return rows.filter((r) => r.entry_type !== 'journal');
+    return rows;
+  }, [rows, filter]);
 
-  const visible = useMemo(() => {
-    const cutoff = periodCutoff(period);
-    const base = tab === 'journal' ? journalAll : checkinsAll;
-    return base.filter((r) => {
-      if (cutoff && new Date(r.created_at) < cutoff) return false;
-      if (tab === 'journal' && journalFilter !== 'all') {
-        const m = (r.mode || '').toLowerCase();
-        if (journalFilter === 'guided' && m !== 'guided') return false;
-        if (journalFilter === 'free' && m === 'guided') return false;
-      }
-      return true;
-    });
-  }, [rows, tab, period, journalFilter, journalAll, checkinsAll]);
+  const visible = useMemo(() => filtered.slice(0, visibleCount), [filtered, visibleCount]);
+  const grouped = useMemo(() => groupByBucket(visible), [visible]);
+  const hasMore = filtered.length > visibleCount;
 
-  const grouped = useMemo(() => groupByDate(visible), [visible]);
-
-  const journalStreak = useMemo(
-    () => computeStreak(journalAll.map((r) => new Date(r.created_at))),
-    [journalAll],
-  );
-  const checkinCount30 = useMemo(() => {
-    const cutoff = periodCutoff('month')!;
-    return checkinsAll.filter((r) => new Date(r.created_at) >= cutoff).length;
-  }, [checkinsAll]);
-
-  const checkinsVisible = useMemo(() => {
-    const cutoff = periodCutoff(period);
-    return checkinsAll.filter((r) => !cutoff || new Date(r.created_at) >= cutoff);
-  }, [checkinsAll, period]);
-
-  const checkinStats = useMemo(() => {
-    const list = checkinsVisible;
-    const moods = list.map((r) => r.mood_int).filter((m): m is number => typeof m === 'number');
-    const avg = moods.length ? (moods.reduce((a, b) => a + b, 0) / moods.length) : 0;
-    const streak = computeStreak(checkinsAll.map((r) => new Date(r.created_at)));
-    return { count: list.length, avg, streak };
-  }, [checkinsVisible, checkinsAll]);
-
+  const isCheckinRow = (r: Row) => r.entry_type !== 'journal';
 
   if (authLoading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center" style={{ background: CREAM }}>
-        <div className="animate-pulse" style={{ color: MUTED }}>Loading…</div>
-      </div>
-    );
+    return <div className="route-frame" style={{ background: CREAM }} aria-hidden />;
   }
 
   return (
@@ -189,7 +138,6 @@ export default function History() {
       <header
         style={{
           padding: '16px 20px 14px',
-          borderBottom: `1px solid ${BORDER}`,
           background: CREAM,
           position: 'sticky',
           top: 0,
@@ -197,266 +145,147 @@ export default function History() {
         }}
       >
         <div
-          className="w-full max-w-screen-2xl mx-auto px-2 lg:px-8"
-          style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}
+          className="w-full max-w-screen-md mx-auto"
+          style={{ display: 'flex', alignItems: 'center', gap: 10 }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <button
-              type="button"
-              onClick={() => goBack()}
-              aria-label="Back"
-              style={{
-                color: '#6b6558',
-                display: 'inline-flex',
-                padding: 2,
-                background: 'transparent',
-                border: 'none',
-                cursor: 'pointer',
-              }}
-            >
-              <ArrowLeft size={18} />
-            </button>
-            <span style={{ fontSize: 17, fontWeight: 500, letterSpacing: '-0.01em' }}>Your history</span>
-          </div>
+          <button
+            type="button"
+            onClick={() => goBack()}
+            aria-label="Back"
+            style={{
+              color: '#6b6558',
+              display: 'inline-flex',
+              padding: 2,
+              background: 'transparent',
+              border: 'none',
+              cursor: 'pointer',
+            }}
+          >
+            <ArrowLeft size={18} />
+          </button>
         </div>
       </header>
 
-      <main className="w-full max-w-screen-2xl mx-auto lg:px-8" style={{ padding: '0 20px' }}>
-        {/* Title */}
-        <div style={{ marginTop: 18, marginBottom: 16, display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 12 }}>
-          <div>
-            <h1
-              style={{
-                fontFamily: "'Cormorant Garamond', serif",
-                fontWeight: 600,
-                fontSize: 32,
-                color: INK,
-                lineHeight: 1,
-                letterSpacing: '-0.02em',
-                margin: 0,
-              }}
-            >
-              Your history
-            </h1>
-            <p style={{ fontSize: 12, color: MUTED, marginTop: 6 }}>
-              {tab === 'journal'
-                ? `${journalAll.length} journal ${journalAll.length === 1 ? 'entry' : 'entries'}`
-                : `${checkinsAll.length} check-${checkinsAll.length === 1 ? 'in' : 'ins'} recorded`}
-            </p>
-          </div>
-          {tab === 'journal' && (
-            <Link
-              to="/journal/new"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 7,
-                background: FOREST,
-                color: '#fff',
-                borderRadius: 999,
-                padding: '9px 16px',
-                fontSize: 13,
-                fontWeight: 500,
-                textDecoration: 'none',
-                flexShrink: 0,
-              }}
-            >
-              <Plus size={13} strokeWidth={2.2} />
-              New entry
-            </Link>
-          )}
-        </div>
-
-        {/* Segmented tabs */}
-        <div
-          role="tablist"
-          aria-label="History tabs"
-          style={{
-            display: 'grid',
-            gridTemplateColumns: '1fr 1fr',
-            background: '#fff',
-            border: `1px solid ${BORDER}`,
-            borderRadius: 12,
-            padding: 4,
-            gap: 4,
-          }}
-        >
-          {(['journal', 'checkins'] as Tab[]).map((t) => (
-            <button
-              key={t}
-              role="tab"
-              aria-selected={tab === t}
-              onClick={() => setTab(t)}
-              style={{
-                background: tab === t ? FOREST : 'transparent',
-                color: tab === t ? '#fff' : '#5a564e',
-                border: 'none',
-                borderRadius: 9,
-                padding: '9px 10px',
-                fontSize: 13,
-                fontWeight: 500,
-                cursor: 'pointer',
-                fontFamily: 'inherit',
-                transition: 'all 0.15s',
-              }}
-            >
-              {t === 'journal' ? 'Journal' : 'Check-ins'}
-            </button>
-          ))}
-        </div>
-
-        {/* Filter chips */}
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 14 }}>
-          {(['all', 'week', 'month'] as PeriodKey[]).map((p) => (
-            <button
-              key={p}
-              onClick={() => setPeriod(p)}
-              style={chipStyle(period === p)}
-            >
-              {p === 'all' ? 'All time' : p === 'week' ? 'This week' : 'This month'}
-            </button>
-          ))}
-          {tab === 'journal' && (
-            <>
-              <span style={{ width: 1, height: 18, background: BORDER, alignSelf: 'center', margin: '0 4px' }} />
-              {(['all', 'guided', 'free'] as JournalFilter[]).filter((f) => f !== 'all').map((f) => (
-                <button
-                  key={f}
-                  onClick={() => setJournalFilter(journalFilter === f ? 'all' : f)}
-                  style={chipStyle(journalFilter === f)}
-                >
-                  {f === 'guided' ? 'Guided' : 'Free write'}
-                </button>
-              ))}
-            </>
-          )}
-        </div>
-
-        {/* Insight banner / stats strip */}
-        <div style={{ marginTop: 16 }}>
-          {tab === 'journal' ? (
-            <HistoryInsightBanner
-              icon={<Flame size={18} />}
-              title={journalStreak > 0 ? `${journalStreak}-day streak` : 'Start a streak'}
-              subtitle={journalStreak > 0 ? `You've written ${journalStreak === 1 ? 'today' : `${journalStreak} days in a row`}` : 'Write today to begin'}
-              actionLabel="Keep going"
-              actionTo="/journal/new"
-            />
-          ) : (
-            <div
-              style={{
-                background: FOREST,
-                color: '#fff',
-                borderRadius: 14,
-                padding: '16px 8px',
-                display: 'grid',
-                gridTemplateColumns: 'repeat(3, 1fr)',
-              }}
-            >
-              {[
-                { v: checkinStats.count, label: period === 'all' ? 'Check-ins' : period === 'week' ? 'This week' : 'This month' },
-                { v: checkinStats.avg ? checkinStats.avg.toFixed(1) : '—', label: 'Avg mood' },
-                { v: checkinStats.streak, label: 'Day streak' },
-              ].map((s, i) => (
-                <div key={i} style={{ textAlign: 'center', borderLeft: i === 0 ? 'none' : '1px solid rgba(255,255,255,0.14)' }}>
-                  <div style={{ fontSize: 22, fontWeight: 600, fontFamily: "'Cormorant Garamond', serif", letterSpacing: '-0.01em', lineHeight: 1 }}>
-                    {s.v}
-                  </div>
-                  <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.72)', marginTop: 6 }}>{s.label}</div>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-
-
-        {/* List — quiet journal feel */}
-        <div style={{ marginTop: 24 }}>
-          <div
+      <main className="w-full max-w-screen-md mx-auto" style={{ padding: '0 20px' }}>
+        {/* Quiet title */}
+        <div style={{ marginTop: 8, marginBottom: 28 }}>
+          <p
             style={{
               fontSize: 10,
               letterSpacing: '0.2em',
               textTransform: 'uppercase',
               color: MUTED,
               fontWeight: 400,
-              marginBottom: 24,
+              margin: 0,
             }}
           >
-            Recent
-          </div>
+            History
+          </p>
+          <p
+            style={{
+              fontFamily: "'Cormorant Garamond', serif",
+              fontStyle: 'italic',
+              fontSize: 18,
+              color: INK_SOFT,
+              margin: '8px 0 0 0',
+              lineHeight: 1.4,
+            }}
+          >
+            A quiet record of what you noticed.
+          </p>
+        </div>
 
-          {loading ? (
-            <p
-              style={{
-                color: MUTED,
-                fontSize: 13,
-                textAlign: 'center',
-                padding: 32,
-                fontFamily: "'Cormorant Garamond', serif",
-                fontStyle: 'italic',
-              }}
-            >
-              Loading…
-            </p>
-          ) : visible.length === 0 ? (
-            <p
-              style={{
-                color: MUTED,
-                fontSize: 14,
-                textAlign: 'center',
-                padding: '32px 16px',
-                margin: 0,
-                fontFamily: "'Cormorant Garamond', serif",
-                fontStyle: 'italic',
-                lineHeight: 1.5,
-              }}
-            >
-              Nothing here yet. Your first check in is just a tap away.
-            </p>
-          ) : (
-            <>
-              <ul
+        {/* Text filter chips (no pill backgrounds) */}
+        <div
+          role="tablist"
+          aria-label="Filter entries"
+          style={{ display: 'flex', gap: 18, marginBottom: 24 }}
+        >
+          {([
+            { id: 'all', label: 'All' },
+            { id: 'journal', label: 'Journal' },
+            { id: 'checkins', label: 'Check ins' },
+          ] as { id: Filter; label: string }[]).map((f) => {
+            const active = filter === f.id;
+            return (
+              <button
+                key={f.id}
+                role="tab"
+                aria-selected={active}
+                onClick={() => setFilter(f.id)}
                 style={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: 12,
-                  listStyle: 'none',
-                  padding: 0,
-                  margin: 0,
+                  background: 'none',
+                  border: 'none',
+                  padding: '4px 0',
+                  cursor: 'pointer',
+                  fontSize: 13,
+                  fontWeight: active ? 500 : 400,
+                  color: active ? FOREST : MUTED,
+                  borderBottom: active ? `1.5px solid ${FOREST}` : '1.5px solid transparent',
+                  fontFamily: 'inherit',
+                  transition: 'all 0.15s',
                 }}
               >
-                {visible.slice(0, 3).map((r, i) => (
-                  <li key={r.id} style={{ animation: `hFade 0.2s ease ${i * 0.04}s both` }}>
-                    {tab === 'journal' ? (
-                      <JournalCard entry={r} onOpen={() => setSelected(r as JournalEntryRow)} />
-                    ) : (
-                      <CheckinCard entry={r} onOpen={() => setSelected(r as JournalEntryRow)} />
-                    )}
-                  </li>
-                ))}
-              </ul>
-              {visible.length > 3 && (
-                <div style={{ marginTop: 16, textAlign: 'center' }}>
-                  <button
-                    type="button"
-                    onClick={() => setShowAll((v) => !v)}
+                {f.label}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Timeline */}
+        {loading ? (
+          <p
+            style={{
+              color: MUTED,
+              fontSize: 14,
+              textAlign: 'center',
+              padding: 40,
+              fontFamily: "'Cormorant Garamond', serif",
+              fontStyle: 'italic',
+              margin: 0,
+            }}
+          >
+            Loading…
+          </p>
+        ) : filtered.length === 0 ? (
+          <p
+            style={{
+              color: INK_SOFT,
+              fontSize: 18,
+              textAlign: 'center',
+              padding: '48px 16px',
+              margin: 0,
+              fontFamily: "'Cormorant Garamond', serif",
+              fontStyle: 'italic',
+              lineHeight: 1.55,
+            }}
+          >
+            Nothing here yet. Your first check in is just a tap away.
+          </p>
+        ) : (
+          <>
+            {grouped.map((group, gi) => (
+              <section key={group.bucket} style={{ marginBottom: 32 }}>
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 12,
+                    marginBottom: 14,
+                  }}
+                >
+                  <span
                     style={{
-                      background: 'none',
-                      border: 'none',
-                      padding: 0,
-                      cursor: 'pointer',
-                      fontSize: 12,
+                      fontSize: 10,
+                      letterSpacing: '0.2em',
                       color: MUTED,
-                      fontFamily: 'inherit',
-                      textDecoration: 'underline',
-                      textUnderlineOffset: 3,
+                      fontWeight: 500,
                     }}
                   >
-                    {showAll ? 'Show less' : `View all (${visible.length})`}
-                  </button>
+                    {group.label}
+                  </span>
+                  <span style={{ flex: 1, height: 1, background: SOFT_BORDER }} />
                 </div>
-              )}
-              {showAll && visible.length > 3 && (
                 <ul
                   style={{
                     display: 'flex',
@@ -464,51 +293,59 @@ export default function History() {
                     gap: 12,
                     listStyle: 'none',
                     padding: 0,
-                    margin: '16px 0 0 0',
+                    margin: 0,
                   }}
                 >
-                  {visible.slice(3).map((r, i) => (
-                    <li key={r.id} style={{ animation: `hFade 0.2s ease ${i * 0.02}s both` }}>
-                      {tab === 'journal' ? (
-                        <JournalCard entry={r} onOpen={() => setSelected(r as JournalEntryRow)} />
-                      ) : (
+                  {group.items.map((r, i) => (
+                    <li
+                      key={r.id}
+                      style={{ animation: `hFade 0.2s ease ${(gi * 0.05) + (i * 0.02)}s both` }}
+                    >
+                      {isCheckinRow(r) ? (
                         <CheckinCard entry={r} onOpen={() => setSelected(r as JournalEntryRow)} />
+                      ) : (
+                        <JournalCard entry={r} onOpen={() => setSelected(r as JournalEntryRow)} />
                       )}
                     </li>
                   ))}
                 </ul>
-              )}
-            </>
-          )}
-        </div>
+              </section>
+            ))}
 
+            {hasMore && (
+              <div style={{ marginTop: 8, textAlign: 'center' }}>
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount((v) => v + PAGE_SIZE)}
+                  style={{
+                    background: 'none',
+                    border: 'none',
+                    padding: '8px 16px',
+                    cursor: 'pointer',
+                    fontSize: 13,
+                    color: MUTED,
+                    fontFamily: 'inherit',
+                    textDecoration: 'underline',
+                    textUnderlineOffset: 4,
+                  }}
+                >
+                  View all entries
+                </button>
+              </div>
+            )}
+          </>
+        )}
       </main>
 
       <EntryDetailDialog
         entry={selected}
         open={!!selected}
-        isCheckin={tab === 'checkins'}
+        isCheckin={selected ? (rows.find((r) => r.id === selected.id)?.entry_type !== 'journal') : false}
         onOpenChange={(o) => !o && setSelected(null)}
         onDeleted={(id) => setRows((prev) => prev.filter((r) => r.id !== id))}
       />
 
-
       <MobileBottomNav />
     </div>
   );
-}
-
-function chipStyle(active: boolean): React.CSSProperties {
-  return {
-    padding: '6px 13px',
-    borderRadius: 999,
-    fontSize: 12,
-    fontWeight: 500,
-    background: active ? FOREST : '#fff',
-    color: active ? '#fff' : '#5a564e',
-    border: `1px solid ${active ? FOREST : BORDER}`,
-    cursor: 'pointer',
-    fontFamily: 'inherit',
-    transition: 'all 0.12s',
-  };
 }
