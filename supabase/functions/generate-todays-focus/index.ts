@@ -12,29 +12,23 @@ const ALLOWED_ROUTES = new Set<string>([
   "/journal?compose=1",
   "/journal/new",
   "/reflect",
-  "/emergency-calm",
-  "/moments/ground",
-  "/moments/spiralling",
-  "/moments/overwhelmed",
-  "/moments/grief",
-  "/moments/anger",
-  "/moments/faraway",
+  "/emergency-calm?start=breathing",
+  "/emergency-calm?start=grounding",
+  "/emergency-calm?start=body-scan",
   "/ritual/evening",
   "/thera",
-  "/companions",
-  "/skill-library",
   "/check-in",
   "none",
 ]);
 
 const TOOL_DEFAULT_ROUTE: Record<Tool, string> = {
-  moment: "/moments/ground",
+  moment: "/emergency-calm?start=grounding",
   journal: "/journal/new",
   reflect: "/reflect",
   thera_ai: "/thera",
   ritual: "/ritual/evening",
-  ground: "/moments/ground",
-  breathe: "/emergency-calm",
+  ground: "/emergency-calm?start=grounding",
+  breathe: "/emergency-calm?start=breathing",
   none: "none",
 };
 
@@ -76,12 +70,44 @@ function normaliseRoute(r: unknown, tool: Tool): string {
   return TOOL_DEFAULT_ROUTE[tool];
 }
 
-function validateFocus(raw: any): FocusShape | null {
+const BANNED_OPENING_PATTERNS: RegExp[] = [
+  /has been with you/i,
+  /has been part of your/i,
+  /^because\s+[a-z]/, // "because i ..." lowercase pronoun after "because"
+  /\bi am\b/i,        // raw first-person echo from custom focus
+  /\bi'?m\b/i,
+];
+
+function isBadOpening(opening: string, customAreas: string[]): boolean {
+  if (!opening) return true;
+  if (BANNED_OPENING_PATTERNS.some((rx) => rx.test(opening))) return true;
+  const low = opening.toLowerCase();
+  for (const c of customAreas) {
+    const t = String(c || "").trim().toLowerCase();
+    if (t.length >= 6 && low.includes(t)) return true; // verbatim echo
+  }
+  // Must read like a sentence and start capitalised.
+  const first = opening.trimStart()[0];
+  if (!first || first !== first.toUpperCase()) return true;
+  return false;
+}
+
+function sanitiseOpening(opening: string): string {
+  let s = opening.replace(/\s+/g, " ").trim();
+  // Capitalise first letter.
+  if (s.length > 0) s = s[0].toUpperCase() + s.slice(1);
+  // Replace lone lowercase "i" with "I".
+  s = s.replace(/\bi\b/g, "I");
+  return s;
+}
+
+function validateFocus(raw: any, customAreas: string[] = []): FocusShape | null {
   if (!raw || typeof raw !== "object") return null;
   const theme = clean(raw.theme);
-  const opening = clean(raw.opening_line ?? raw.opening);
+  const opening = sanitiseOpening(clean(raw.opening_line ?? raw.opening));
   const stepsRaw = Array.isArray(raw.steps) ? raw.steps : [];
   if (!theme || !opening || stepsRaw.length !== 3) return null;
+  if (isBadOpening(opening, customAreas)) return null;
   const steps: Step[] = stepsRaw.map((s: any, i: number): Step => {
     const tool = normaliseTool(s?.tool);
     return {
@@ -92,31 +118,31 @@ function validateFocus(raw: any): FocusShape | null {
     };
   });
   if (steps.some((s) => !s.instruction)) return null;
-  return { theme: theme.slice(0, 80), opening_line: opening.slice(0, 160), steps };
+  return { theme: theme.slice(0, 80), opening_line: opening.slice(0, 200), steps };
 }
 
-function buildFallback(focusAreas: string[], customAreas: string[]): FocusShape {
-  const hay = [...focusAreas, ...customAreas].map((s) => String(s).toLowerCase()).join(" ");
+function buildFallback(focusAreas: string[], _customAreas: string[]): FocusShape {
+  const hay = focusAreas.map((s) => String(s).toLowerCase()).join(" ");
   let theme = "Coming back to yourself today";
   let opening = "Today, you don't have to solve anything. Just be where you are.";
   let firstInstr = "Take four slow breaths before you open anything else today.";
-  let firstTool: Tool = "ground";
-  if (/anxiet|panic|spiral|overthink/.test(hay)) {
+  let firstTool: Tool = "breathe";
+  if (/anxiet|panic|spiral|overthink|scared|fear|worry/.test(hay)) {
     theme = "Slowing the spiral";
-    opening = "Your mind has been moving fast. Today, you get to slow it down by one notch.";
+    opening = "Your mind has been moving fast lately. Today, you get to slow it down by one notch.";
     firstInstr = "Take four slow breaths before you open anything else today.";
-    firstTool = "ground";
-  } else if (/grief|loss/.test(hay)) {
+    firstTool = "breathe";
+  } else if (/grief|loss|miss/.test(hay)) {
     theme = "Carrying grief gently";
     opening = "Grief doesn't keep a schedule. Today, let it sit beside you without arguing with it.";
     firstInstr = "Name the person, moment, or thing you're missing today. Just the name.";
     firstTool = "journal";
-  } else if (/burnout|overwhelm|stress|exhaust/.test(hay)) {
+  } else if (/burnout|overwhelm|stress|exhaust|tired/.test(hay)) {
     theme = "Letting today be a little smaller";
     opening = "You've been carrying a lot. Today's job is to put one thing down.";
-    firstInstr = "Write down the one thing sitting heaviest right now. Don't explain it. Just name it.";
+    firstInstr = "Write the one thing sitting heaviest right now. Don't explain it. Just name it.";
     firstTool = "journal";
-  } else if (/relationship|family|connection/.test(hay)) {
+  } else if (/relationship|family|connection|lonely/.test(hay)) {
     theme = "Holding what's relational";
     opening = "The people in your life take up real space. Today, give that space a name.";
     firstInstr = "Write the name of one person on your mind. Add one word for how it feels.";
@@ -278,21 +304,30 @@ CORE CONTRACT:
 - NEVER write "you might want to", "consider", "could try", "or you could", "perhaps", "maybe". No suggestion language.
 - NEVER offer alternatives within a step. One action per step.
 
-ANCHORING (the most important rule):
-The focus MUST stay grounded in the user's life_context: their focus_areas + custom_focus_areas + onboarding_goals. A user with grief in their focus areas must never receive a focus about work stress. A user with burnout must never receive steps designed for someone with high energy. The diversity changes HOW the day addresses what they're carrying — never WHAT it addresses.
+ANCHORING CONTRACT (the most important rule):
+- The focus MUST stay grounded in the user's focus_areas + custom_focus_areas + onboarding_goals.
+- The theme, opening_line, and at least the FIRST step must clearly reflect what the user is carrying.
+- A user with grief in their focus areas must never receive a focus about work stress.
+- A user with burnout must never receive steps designed for someone with high energy.
+
+OPENING LINE RULES — these are strict:
+- Address the user in second person ("you", "your"). Never use first-person ("I", "I'm", "I am").
+- NEVER quote, paraphrase, or paste the user's custom_focus_areas text verbatim into the sentence. Use its MEANING, not its words. If their custom text is "i am very stressed and scared", write something like "Stress and fear have been close this week." — never "Because i am very stressed and scared has been with you".
+- NEVER use the templates "has been with you", "has been part of your", or any "Because <noun phrase> has been..." construction.
+- Must start with a capital letter and read as ONE clean English sentence under 22 words.
 
 ${diversityRule}
 
-TOOLS available — set step.tool to whichever matches the instruction. The instruction MUST match its tool:
-- "breathe" → for any breath instruction (inhale/exhale/box breathing/slow breaths). Route: /emergency-calm
-- "ground" → for 5-4-3-2-1 / senses / body scan / sensory grounding. Route: /moments/ground
-- "moment" → for picking a Moment from the hub (rarely; prefer a specific tool).
+TOOLS available — set step.tool to whichever matches the instruction. The instruction MUST match its tool. NEVER route to a library or selector page; always pick a concrete tool:
+- "breathe" → for any breath instruction (inhale/exhale/box breathing/slow breaths). Route: /emergency-calm?start=breathing
+- "ground" → for 5-4-3-2-1 / senses / sensory grounding / body scan. Route: /emergency-calm?start=grounding
+- "moment" → only when neither breathe nor ground fits but a quick somatic reset does. Route: /emergency-calm?start=grounding
 - "journal" → only when the instruction asks the user to WRITE something. Route: /journal/new
 - "reflect" → guided AI reflection. Route: /reflect
 - "thera_ai" → talk it through with the AI companion. Route: /thera
 - "ritual" → for the Tonight step when wind-down fits. Route: /ritual/evening
 - "none" → pure offline instruction with no app destination (e.g. "step outside for two minutes").
-NEVER pair a breath instruction with "ground". NEVER pair a writing instruction with "ground" or "breathe".
+NEVER pair a breath instruction with "ground". NEVER pair a writing instruction with "ground" or "breathe". NEVER use any route not listed above.
 
 STEP COPY EXAMPLES (style only, do not reuse verbatim):
 - "Write down the one thing sitting heaviest right now. Don't explain it. Just name it."
@@ -304,19 +339,27 @@ STEP COPY EXAMPLES (style only, do not reuse verbatim):
 OUTPUT — STRICT JSON ONLY, no prose, no markdown:
 {
   "theme": "short title in the user's language of carrying (≤8 words)",
-  "opening_line": "ONE sentence that names what today is for this user (≤22 words)",
+  "opening_line": "ONE second-person sentence about what today is for this user (≤22 words)",
   "steps": [
-    { "when": "Right now",    "instruction": "imperative ≤22 words", "tool": "<one of: moment|journal|reflect|thera_ai|ritual|ground|none>", "route": "<matching route from list above>" },
+    { "when": "Right now",    "instruction": "imperative ≤22 words", "tool": "<one of: moment|journal|reflect|thera_ai|ritual|ground|breathe|none>", "route": "<matching route from list above>" },
     { "when": "Later today", "instruction": "imperative ≤22 words", "tool": "...", "route": "..." },
     { "when": "Tonight",      "instruction": "imperative ≤22 words", "tool": "...", "route": "..." }
   ]
 }`;
+
+      // Plain-language summary of what the user is carrying — helps the model
+      // pick the *meaning* without echoing raw custom text.
+      const carryingSummary = [
+        ...focusAreas.map((s) => String(s).replace(/_/g, " ")),
+        ...customAreas.map((s) => `custom: ${String(s)}`),
+      ].slice(0, 12);
 
       const ctx = {
         today,
         nickname: profile?.nickname ?? null,
         focus_areas: focusAreas,
         custom_focus_areas: customAreas,
+        carrying_summary: carryingSummary,
         signal: {
           avg_mood_7d: avgMood,
           avg_stress_7d: avgStress,
@@ -351,13 +394,20 @@ OUTPUT — STRICT JSON ONLY, no prose, no markdown:
         const raw = json?.choices?.[0]?.message?.content;
         try {
           const parsed = typeof raw === "string" ? JSON.parse(raw) : raw;
-          return validateFocus(parsed);
+          return validateFocus(parsed, customAreas);
         } catch {
           return null;
         }
       };
 
       focus = await callModel();
+
+      // Opening-line safety net — if the model produced a banned opening,
+      // retry once with explicit correction.
+      if (!focus) {
+        const retry = await callModel("Your previous draft was rejected because the opening_line was malformed (echoed the user's raw custom text, used first-person, or used a banned 'has been with you' template). Rewrite cleanly in second person without quoting their words.");
+        if (retry) focus = retry;
+      }
 
       // Diversity safety net — if model violated rules, retry once stricter.
       if (focus && hasEnoughHistory) {
@@ -372,6 +422,7 @@ OUTPUT — STRICT JSON ONLY, no prose, no markdown:
         }
       }
     }
+
 
     if (!focus) focus = buildFallback(focusAreas, customAreas);
 
