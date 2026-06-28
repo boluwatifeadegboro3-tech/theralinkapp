@@ -390,6 +390,29 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
         </div>
       </div>
 
+      {carryingLabels.length > 0 && (
+        <button
+          type="button"
+          onClick={onEditLifeContext}
+          className="w-full flex flex-wrap items-center gap-1.5 mb-3 rounded-lg px-2 py-1.5 -mx-2 text-left hover:bg-background/50 transition-colors"
+          aria-label="Update what you are carrying"
+        >
+          <span className="text-[11px] uppercase tracking-wider text-muted-foreground font-semibold mr-1">
+            Carrying
+          </span>
+          {carryingLabels.map((label) => (
+            <span
+              key={label}
+              className="inline-flex items-center rounded-full bg-primary/10 text-primary border border-primary/20 px-2.5 py-0.5 text-[11.5px]"
+            >
+              {label}
+            </span>
+          ))}
+        </button>
+      )}
+
+
+
       <ul className="space-y-2">
         {steps.map((s, idx) => {
           const isDone = completed.has(idx);
