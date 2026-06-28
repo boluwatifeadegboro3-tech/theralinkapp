@@ -436,43 +436,47 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                   markComplete(idx);
                   if (hasRoute) navigate(canonicalRoute);
                 }}
-                className={`w-full flex items-center gap-3 text-left rounded-xl border px-3 py-3 transition-colors ${
-                  isDone
-                    ? 'bg-primary/5 border-primary/20'
-                    : 'bg-background/60 hover:bg-background/90 border-border/40'
-                }`}
+                className="w-full flex items-center gap-3 text-left rounded-xl px-3 py-3 transition-colors"
+                style={{
+                  background: isDone
+                    ? 'rgba(247,244,239,0.04)'
+                    : 'rgba(247,244,239,0.07)',
+                  border: '1px solid rgba(247,244,239,0.10)',
+                }}
               >
                 <span
-                  className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${
-                    isDone ? 'bg-primary/15 text-primary' : 'bg-primary/10 text-primary'
-                  }`}
+                  className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 text-cream"
+                  style={{ background: 'rgba(247,244,239,0.14)' }}
                 >
                   {isDone ? <Check className="h-4 w-4" /> : WHEN_ICONS[s.when]}
                 </span>
                 <span className="flex-1 min-w-0">
-                  <span className="block text-[11px] uppercase tracking-wider text-muted-foreground font-semibold">
+                  <span className="block text-[11px] uppercase tracking-wider font-semibold text-sage-soft">
                     {s.when}
                   </span>
                   <span
-                    className={`block text-sm font-medium leading-snug ${
-                      isDone ? 'text-foreground/60 line-through' : 'text-foreground'
+                    className={`block text-sm font-medium leading-snug text-cream ${
+                      isDone ? 'opacity-60 line-through' : ''
                     }`}
                   >
                     {s.instruction}
                   </span>
-                  <span className="block text-[11.5px] text-muted-foreground mt-0.5">
+                  <span className="block text-[11.5px] mt-0.5" style={{ color: 'rgba(247,244,239,0.65)' }}>
                     {isDone ? 'Done' : TOOL_SUBLINE[safeTool] ?? 'Opens a tool'}
                   </span>
                 </span>
                 {!isDone && hasRoute && (
-                  <ArrowRight className="h-4 w-4 text-muted-foreground shrink-0" />
+                  <ArrowRight className="h-4 w-4 shrink-0" style={{ color: 'rgba(247,244,239,0.4)' }} />
                 )}
               </button>
             </li>
           );
         })}
         {loading && steps.length === 0 && (
-          <li className="rounded-xl border border-border/40 bg-background/40 px-3 py-4 text-center text-xs text-muted-foreground">
+          <li
+            className="rounded-xl px-3 py-4 text-center text-xs text-cream"
+            style={{ background: 'rgba(247,244,239,0.05)', border: '1px solid rgba(247,244,239,0.10)' }}
+          >
             Shaping today for you…
           </li>
         )}
@@ -482,7 +486,8 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
         <button
           type="button"
           onClick={onEditLifeContext}
-          className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-background/70 text-primary px-3 py-1.5 text-xs font-medium hover:bg-primary/10 transition-colors"
+          className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-cream transition-colors"
+          style={{ background: 'rgba(247,244,239,0.08)', border: '1px solid rgba(247,244,239,0.18)' }}
         >
           <Pencil className="h-3.5 w-3.5" /> Update what I'm carrying
         </button>
@@ -490,3 +495,4 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
     </motion.div>
   );
 }
+
