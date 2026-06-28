@@ -89,8 +89,8 @@ const eyebrowRow: CSSProperties = {
 const eyebrowStyle: CSSProperties = {
   fontSize: 9,
   letterSpacing: '0.18em',
-  color: 'rgba(45,74,62,0.75)',
-  fontWeight: 600,
+  color: SAGE,
+  fontWeight: 700,
   textTransform: 'uppercase',
 };
 
@@ -98,7 +98,7 @@ const titleStyle: CSSProperties = {
   fontFamily: "'Cormorant Garamond', serif",
   fontStyle: 'italic',
   fontWeight: 500,
-  fontSize: 14,
+  fontSize: 15,
   lineHeight: 1.3,
   color: FOREST,
   margin: 0,
