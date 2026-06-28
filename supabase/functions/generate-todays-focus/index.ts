@@ -220,11 +220,11 @@ Deno.serve(async (req) => {
       .limit(1)
       .maybeSingle();
 
-    const recentCheckinSig = recentCheckin
-      ? `${recentCheckin.created_at}|${(recentCheckin.mood_words || []).join(",")}|${(recentCheckin.body_zones || []).join(",")}|${(recentCheckin.one_sentence || "").slice(0, 60)}`
-      : "none";
-    const cachedCheckinSig = (existing as any)?.checkin_signature ?? null;
-    const checkinChanged = recentCheckin && cachedCheckinSig !== recentCheckinSig;
+    const recentCheckinAt = recentCheckin?.created_at ? new Date(recentCheckin.created_at).getTime() : 0;
+    // If a check-in landed after the cached focus was generated, regenerate so
+    // the steps reflect the latest signal. The theme + opening line are
+    // preserved when preserve_header is true (the card header doesn't flicker).
+    const checkinChanged = recentCheckinAt > 0 && recentCheckinAt > cachedAt;
 
     // Per-calendar-day cache. Regenerate when forced, when focus areas changed
     // after caching, or when a new check-in landed since we last generated.
