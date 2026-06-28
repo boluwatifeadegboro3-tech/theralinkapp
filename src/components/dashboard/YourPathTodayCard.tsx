@@ -81,7 +81,7 @@ const CHIPS: Chip[] = [
   { key: 'other', label: 'Something else', custom: true },
 ];
 
-const CARD_BG = 'linear-gradient(135deg, #f0faf4 0%, #f5ede8 100%)';
+const CARD_BG = '#1e3a2f'; // forest — hero card
 
 export function YourPathTodayCard() {
   const { ids, customEntries, hasAny, loading: faLoading, refresh: refreshFA } = useFocusAreas();
