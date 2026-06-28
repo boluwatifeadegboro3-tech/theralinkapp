@@ -355,15 +355,15 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
         exit={{ opacity: 0 }}
         transition={{ duration: 0.3 }}
         className="flex items-center gap-3 rounded-xl px-3 py-3"
-        style={{ background: 'rgba(247,244,239,0.07)' }}
+        style={{ background: 'rgba(74,124,106,0.08)', border: '1px solid rgba(74,124,106,0.18)' }}
       >
         <span
           className="w-8 h-8 rounded-full flex items-center justify-center shrink-0"
-          style={{ background: 'rgba(247,244,239,0.14)' }}
+          style={{ background: SAGE }}
         >
-          <Check className="h-4 w-4 text-cream" />
+          <Check className="h-4 w-4 text-primary-foreground" />
         </span>
-        <p className="text-sm leading-snug text-cream">
+        <p className="text-sm leading-snug text-foreground">
           {COMPLETED_COPY}
         </p>
       </motion.div>
