@@ -184,6 +184,7 @@ Deno.serve(async (req) => {
     let body: any = {};
     try { body = await req.json(); } catch { /* ignore */ }
     const force = body?.force === true;
+    const preserveHeader = body?.preserve_header === true;
     const today = localDateFromBody(body);
 
     const admin = createClient(SUPABASE_URL, SERVICE);
@@ -206,9 +207,28 @@ Deno.serve(async (req) => {
     const cachedAt = existing?.created_at ? new Date(existing.created_at).getTime() : 0;
     const focusAreasChangedToday = focusUpdatedAt > cachedAt;
 
-    // Per-calendar-day cache. Only regenerate when the user explicitly forces (e.g. focus areas changed)
-    // or when the focus areas were updated AFTER today's row was written.
-    if (existing && existing.steps && !force && !focusAreasChangedToday) {
+    // Pull the most recent check-in in the last 24h. This becomes the "refiner"
+    // signal — it sharpens tone, language, and steps but never overrides the
+    // life_context anchor.
+    const since24 = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+    const { data: recentCheckin } = await admin
+      .from("check_ins")
+      .select("created_at,mood_int,stress_int,feeling_tags,mood_words,mood_word_custom,body_zones,opening_answer,one_sentence,time_band,reflection,free_text")
+      .eq("user_id", user.id)
+      .gte("created_at", since24)
+      .order("created_at", { ascending: false })
+      .limit(1)
+      .maybeSingle();
+
+    const recentCheckinSig = recentCheckin
+      ? `${recentCheckin.created_at}|${(recentCheckin.mood_words || []).join(",")}|${(recentCheckin.body_zones || []).join(",")}|${(recentCheckin.one_sentence || "").slice(0, 60)}`
+      : "none";
+    const cachedCheckinSig = (existing as any)?.checkin_signature ?? null;
+    const checkinChanged = recentCheckin && cachedCheckinSig !== recentCheckinSig;
+
+    // Per-calendar-day cache. Regenerate when forced, when focus areas changed
+    // after caching, or when a new check-in landed since we last generated.
+    if (existing && existing.steps && !force && !focusAreasChangedToday && !checkinChanged) {
       return new Response(JSON.stringify({ focus: existing }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
