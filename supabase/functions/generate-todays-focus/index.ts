@@ -469,16 +469,21 @@ OUTPUT — STRICT JSON ONLY, no prose, no markdown:
 
     if (!focus) focus = buildFallback(focusAreas, customAreas);
 
+    // preserve_header keeps yesterday's-just-set theme + opening_line when
+    // we're only re-running because of a fresh check-in within the same day.
+    const effectiveTheme = (preserveHeader && existing?.theme) ? existing.theme : focus.theme;
+    const effectiveOpening = (preserveHeader && existing?.opening_line) ? existing.opening_line : focus.opening_line;
+
     const insertPayload = {
       user_id: user.id,
       focus_date: today,
-      theme: focus.theme,
-      opening_line: focus.opening_line,
+      theme: effectiveTheme,
+      opening_line: effectiveOpening,
       steps: focus.steps as any,
       // Legacy columns — keep populated so anything still reading them works.
-      anchor: focus.opening_line,
+      anchor: effectiveOpening,
       extension: focus.steps[0]?.instruction ?? "",
-      title: focus.theme,
+      title: effectiveTheme,
       prompt: focus.steps[0]?.instruction ?? "",
       cta_label: focus.steps[0]?.instruction ? "Start now" : "",
       cta_route: focus.steps[0]?.route ?? "none",
