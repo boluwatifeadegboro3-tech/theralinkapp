@@ -130,7 +130,7 @@ export function TodaysPlanCard() {
           onClick={() => navigate(safeRoute(support.primaryRoute))}
           className="w-full"
           style={{
-            background: FOREST, color: '#fff', border: 'none',
+            background: FOREST, color: '#f7f4ef', border: 'none',
             borderRadius: 12, padding: '12px 14px',
             fontSize: 14, fontWeight: 600,
             display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
@@ -217,7 +217,7 @@ export function TodaysPlanCard() {
                 onClick={async () => { await saveReflection(reflectionDraft); setReflectionSent(true); }}
                 disabled={!reflectionDraft.trim()}
                 style={{
-                  background: FOREST, color: '#fff', border: 'none',
+                  background: FOREST, color: '#f7f4ef', border: 'none',
                   borderRadius: 10, padding: '8px 14px',
                   fontSize: 13, fontWeight: 600,
                   cursor: reflectionDraft.trim() ? 'pointer' : 'not-allowed',
@@ -424,7 +424,7 @@ export function TodaysPlanCard() {
                     fontSize: 13,
                   }}
                 >
-                  {done ? <Check className="h-3 w-3" style={{ color: '#fff' }} strokeWidth={3} /> : <span aria-hidden>{d.emoji}</span>}
+                  {done ? <Check className="h-3 w-3" style={{ color: '#f7f4ef' }} strokeWidth={3} /> : <span aria-hidden>{d.emoji}</span>}
                 </div>
                 <span
                   style={{

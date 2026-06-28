@@ -177,7 +177,7 @@ export default function Journal() {
           </div>
           <Link
             to="/journal/new"
-            style={{ display: 'inline-flex', alignItems: 'center', gap: 7, background: FOREST, color: '#fff', borderRadius: 999, padding: '9px 16px', fontSize: 13, fontWeight: 500, letterSpacing: '0.01em', textDecoration: 'none', flexShrink: 0 }}
+            style={{ display: 'inline-flex', alignItems: 'center', gap: 7, background: FOREST, color: '#f7f4ef', borderRadius: 999, padding: '9px 16px', fontSize: 13, fontWeight: 500, letterSpacing: '0.01em', textDecoration: 'none', flexShrink: 0 }}
           >
             <Plus size={13} strokeWidth={2.2} />
             New entry

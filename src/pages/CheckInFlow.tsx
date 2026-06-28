@@ -481,7 +481,7 @@ function ContinueButton({ onClick, disabled, label = 'Continue' }: { onClick: ()
       className="mt-8 mx-auto flex items-center gap-2 px-6 py-3 rounded-full transition-all disabled:opacity-40"
       style={{
         background: FOREST_DEEP,
-        color: '#ffffff',
+        color: '#f7f4ef',
         fontFamily: "'Outfit', sans-serif",
         fontSize: 14,
         letterSpacing: 0.3,
@@ -768,7 +768,7 @@ function Step5({ reflection, loading, onTalkToThera, onDone }: {
           className="px-6 py-3 rounded-full transition-all disabled:opacity-40"
           style={{
             background: FOREST_DEEP,
-            color: '#ffffff',
+            color: '#f7f4ef',
             fontFamily: "'Outfit', sans-serif",
             fontSize: 14,
           }}
