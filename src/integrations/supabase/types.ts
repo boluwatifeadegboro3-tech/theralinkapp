@@ -531,9 +531,11 @@ export type Database = {
       }
       check_ins: {
         Row: {
+          additional_notes: Json | null
           audio_path: string | null
           audio_transcript: string | null
           body_location: string[] | null
+          body_zones: string[] | null
           created_at: string | null
           energy_level_int: number | null
           entry_type: string
@@ -546,18 +548,28 @@ export type Database = {
           keep_audio_forever: boolean
           mode: string
           mood_int: number | null
+          mood_word_custom: string | null
+          mood_words: string[] | null
+          one_sentence: string | null
+          opening_answer: string | null
+          opening_question: string | null
           prompt_id: string | null
           prompt_response: string | null
+          reflection: string | null
           reflection_text: string | null
           sleep_quality_int: number | null
           stress_int: number | null
+          time_band: string | null
           title: string | null
           user_id: string
+          voice_used: boolean | null
         }
         Insert: {
+          additional_notes?: Json | null
           audio_path?: string | null
           audio_transcript?: string | null
           body_location?: string[] | null
+          body_zones?: string[] | null
           created_at?: string | null
           energy_level_int?: number | null
           entry_type?: string
@@ -570,18 +582,28 @@ export type Database = {
           keep_audio_forever?: boolean
           mode?: string
           mood_int?: number | null
+          mood_word_custom?: string | null
+          mood_words?: string[] | null
+          one_sentence?: string | null
+          opening_answer?: string | null
+          opening_question?: string | null
           prompt_id?: string | null
           prompt_response?: string | null
+          reflection?: string | null
           reflection_text?: string | null
           sleep_quality_int?: number | null
           stress_int?: number | null
+          time_band?: string | null
           title?: string | null
           user_id: string
+          voice_used?: boolean | null
         }
         Update: {
+          additional_notes?: Json | null
           audio_path?: string | null
           audio_transcript?: string | null
           body_location?: string[] | null
+          body_zones?: string[] | null
           created_at?: string | null
           energy_level_int?: number | null
           entry_type?: string
@@ -594,13 +616,21 @@ export type Database = {
           keep_audio_forever?: boolean
           mode?: string
           mood_int?: number | null
+          mood_word_custom?: string | null
+          mood_words?: string[] | null
+          one_sentence?: string | null
+          opening_answer?: string | null
+          opening_question?: string | null
           prompt_id?: string | null
           prompt_response?: string | null
+          reflection?: string | null
           reflection_text?: string | null
           sleep_quality_int?: number | null
           stress_int?: number | null
+          time_band?: string | null
           title?: string | null
           user_id?: string
+          voice_used?: boolean | null
         }
         Relationships: []
       }
@@ -5162,9 +5192,11 @@ export type Database = {
       admin_view_user_checkins: {
         Args: { _reason: string; _user_id: string }
         Returns: {
+          additional_notes: Json | null
           audio_path: string | null
           audio_transcript: string | null
           body_location: string[] | null
+          body_zones: string[] | null
           created_at: string | null
           energy_level_int: number | null
           entry_type: string
@@ -5177,13 +5209,21 @@ export type Database = {
           keep_audio_forever: boolean
           mode: string
           mood_int: number | null
+          mood_word_custom: string | null
+          mood_words: string[] | null
+          one_sentence: string | null
+          opening_answer: string | null
+          opening_question: string | null
           prompt_id: string | null
           prompt_response: string | null
+          reflection: string | null
           reflection_text: string | null
           sleep_quality_int: number | null
           stress_int: number | null
+          time_band: string | null
           title: string | null
           user_id: string
+          voice_used: boolean | null
         }[]
         SetofOptions: {
           from: "*"
