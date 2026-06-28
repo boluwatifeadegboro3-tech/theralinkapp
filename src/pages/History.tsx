@@ -20,12 +20,13 @@ interface Row extends JournalEntryRow {
 
 type Filter = 'all' | 'journal' | 'checkins';
 
-const CREAM = '#f4f1ea';
-const SOFT_BORDER = '#efeae0';
+const CREAM = '#f7f4ef';
+const SOFT_BORDER = 'rgba(74,124,106,0.18)';
 const INK = '#1e1e18';
 const INK_SOFT = '#5a5648';
 const MUTED = '#9e9889';
-const FOREST = '#2d4a3e';
+const FOREST = '#1e3a2f';
+const SAGE = '#4a7c6a';
 
 const INITIAL_PAGE = 10;
 const PAGE_SIZE = 20;
