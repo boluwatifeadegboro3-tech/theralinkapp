@@ -87,9 +87,10 @@ const eyebrowRow: CSSProperties = {
 
 const eyebrowStyle: CSSProperties = {
   fontSize: 9,
-  letterSpacing: '0.16em',
-  color: MUTED,
-  fontWeight: 500,
+  letterSpacing: '0.18em',
+  color: 'rgba(45,74,62,0.75)',
+  fontWeight: 600,
+  textTransform: 'uppercase',
 };
 
 const titleStyle: CSSProperties = {
