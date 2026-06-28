@@ -65,7 +65,7 @@ export function CheckinCard({ entry, onOpen }: { entry: Entry; onOpen: () => voi
 }
 
 const cardStyle: CSSProperties = {
-  background: CREAM,
+  background: CARD_BG,
   borderRadius: 14,
   padding: '16px 16px',
   border: `1px solid ${SOFT_BORDER}`,
