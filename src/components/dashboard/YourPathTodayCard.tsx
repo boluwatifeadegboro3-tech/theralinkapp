@@ -373,24 +373,28 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
     >
       <div className="flex items-start justify-between gap-3 mb-3">
         <div className="flex items-center gap-3 min-w-0">
-          <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
+          <div
+            className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
+            style={{ background: 'rgba(247,244,239,0.14)' }}
+          >
             <TheralinkLogo size="sm" />
           </div>
           <div className="min-w-0">
-            <p className="eyebrow" style={{ color: '#4a7c6a' }}>Today's Focus</p>
-            <h3 className="font-display font-light text-lg text-foreground leading-tight">
+            <p className="eyebrow text-sage-soft">Today's Focus</p>
+            <h3 className="font-display font-light text-lg leading-tight text-cream">
               <em className="text-gold not-italic italic">
                 {focus?.theme || (loading ? 'Shaping today for you…' : 'Coming back to yourself today')}
               </em>
             </h3>
             {focus?.opening_line && (
-              <p className="text-[13px] text-foreground/80 mt-1.5 leading-snug">
+              <p className="text-[13px] mt-1.5 leading-snug" style={{ color: 'rgba(247,244,239,0.78)' }}>
                 {focus.opening_line}
               </p>
             )}
           </div>
         </div>
       </div>
+
 
       {carryingLabels.length > 0 && (
         <button
