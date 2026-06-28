@@ -173,27 +173,29 @@ export default function History() {
           <p
             style={{
               fontSize: 10,
-              letterSpacing: '0.2em',
+              letterSpacing: '0.22em',
               textTransform: 'uppercase',
-              color: 'rgba(45,74,62,0.85)',
-              fontWeight: 600,
+              color: SAGE,
+              fontWeight: 700,
               margin: 0,
             }}
           >
             History
           </p>
-          <p
+          <h1
             style={{
               fontFamily: "'Cormorant Garamond', serif",
               fontStyle: 'italic',
-              fontSize: 18,
-              color: INK_SOFT,
-              margin: '8px 0 0 0',
-              lineHeight: 1.4,
+              fontWeight: 500,
+              fontSize: 26,
+              color: FOREST,
+              margin: '6px 0 4px 0',
+              lineHeight: 1.2,
+              letterSpacing: '-0.01em',
             }}
           >
             A quiet record of what you noticed.
-          </p>
+          </h1>
         </div>
 
         {/* Text filter chips (no pill backgrounds) */}
