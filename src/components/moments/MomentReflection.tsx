@@ -66,7 +66,7 @@ export function MomentReflection({
         body: 'Try another short reset — they stack.',
         actions: [
           { label: 'Try a 30-second cold reset', to: '/tools/cold-reset' },
-          { label: 'Read a Companion', to: '/companions' },
+          { label: 'Read a Companion', to: '/library' },
         ],
       };
     }

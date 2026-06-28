@@ -109,14 +109,26 @@ export default function Ground() {
                     </p>
                   )}
                 </div>
+                {isActive && (
+                  <span
+                    className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-medium animate-pulse"
+                    style={{
+                      background: 'rgba(168,90,62,0.12)',
+                      color: '#a85a3e',
+                      letterSpacing: '0.5px',
+                    }}
+                  >
+                    Tap when ready ›
+                  </span>
+                )}
               </button>
             );
           })}
           <p
-            className="text-center text-[11px] mt-3"
-            style={{ color: '#8b8478', letterSpacing: '0.5px' }}
+            className="text-center text-[12px] mt-3 font-medium"
+            style={{ color: '#a85a3e', letterSpacing: '0.5px', opacity: 0.85 }}
           >
-            tap the active card when you're ready
+            tap the highlighted card to continue
           </p>
         </div>
       ) : (

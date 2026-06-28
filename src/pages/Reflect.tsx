@@ -76,6 +76,7 @@ export default function Reflect() {
       if (insertErr) throw insertErr;
 
       void fireMilestone('first_reflection');
+      try { window.dispatchEvent(new CustomEvent('theralink:reflection-saved')); } catch {}
       toast({ title: 'Saved', description: 'Your reflection is in your history.' });
       navigate('/history');
     } catch (e: any) {
