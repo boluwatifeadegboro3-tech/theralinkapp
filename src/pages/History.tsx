@@ -174,8 +174,8 @@ export default function History() {
               fontSize: 10,
               letterSpacing: '0.2em',
               textTransform: 'uppercase',
-              color: MUTED,
-              fontWeight: 400,
+              color: 'rgba(45,74,62,0.85)',
+              fontWeight: 600,
               margin: 0,
             }}
           >
