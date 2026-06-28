@@ -222,9 +222,9 @@ export default function History() {
                   padding: '4px 0',
                   cursor: 'pointer',
                   fontSize: 13,
-                  fontWeight: active ? 500 : 400,
-                  color: active ? FOREST : MUTED,
-                  borderBottom: active ? `1.5px solid ${FOREST}` : '1.5px solid transparent',
+                  fontWeight: active ? 600 : 400,
+                  color: active ? SAGE : MUTED,
+                  borderBottom: active ? `2px solid ${SAGE}` : '2px solid transparent',
                   fontFamily: 'inherit',
                   transition: 'all 0.15s',
                 }}
