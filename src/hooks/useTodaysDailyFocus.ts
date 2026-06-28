@@ -117,8 +117,14 @@ export function useTodaysDailyFocus() {
   useEffect(() => {
     const handler = () => load({ force: true, preserveHeader: true });
     if (typeof window !== 'undefined') {
-      window.addEventListener('theralink:checkin-saved', handler);
-      return () => window.removeEventListener('theralink:checkin-saved', handler);
+      const events = [
+        'theralink:checkin-saved',
+        'theralink:journal-saved',
+        'theralink:reflection-saved',
+        'theralink:life-context-saved',
+      ];
+      events.forEach((e) => window.addEventListener(e, handler));
+      return () => events.forEach((e) => window.removeEventListener(e, handler));
     }
   }, [load]);
 
