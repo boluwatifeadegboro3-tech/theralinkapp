@@ -386,6 +386,19 @@ OUTPUT — STRICT JSON ONLY, no prose, no markdown:
           top_tags_7d: topTags,
           check_ins_7d_count: last7.length,
         },
+        recent_checkin: recentCheckin ? {
+          when: recentCheckin.created_at,
+          time_band: recentCheckin.time_band ?? null,
+          mood_int: recentCheckin.mood_int ?? null,
+          stress_int: recentCheckin.stress_int ?? null,
+          mood_words: recentCheckin.mood_words ?? [],
+          mood_word_custom: recentCheckin.mood_word_custom ?? null,
+          body_zones: recentCheckin.body_zones ?? [],
+          opening_answer: (recentCheckin.opening_answer ?? "").slice(0, 600),
+          one_sentence: (recentCheckin.one_sentence ?? "").slice(0, 240),
+          free_text: (recentCheckin.free_text ?? "").slice(0, 600),
+          feeling_tags: recentCheckin.feeling_tags ?? [],
+        } : null,
         recent_focuses: recentFocuses.slice(0, 3),
       };
 
