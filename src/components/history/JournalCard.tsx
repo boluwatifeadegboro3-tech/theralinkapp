@@ -10,11 +10,12 @@ interface Entry {
   created_at: string;
 }
 
-const FOREST = '#2d4a3e';
+const SAGE = '#4a7c6a';
+const FOREST = '#1e3a2f';
 const INK_SOFT = '#5a5648';
 const MUTED = '#9e9889';
-const CREAM = '#f4f1ea';
-const SOFT_BORDER = '#efeae0';
+const CARD_BG = '#ffffff';
+const SOFT_BORDER = 'rgba(74,124,106,0.18)';
 
 function deriveTitle(e: Entry): string {
   if (e.title?.trim()) return e.title.trim();
