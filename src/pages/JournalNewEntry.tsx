@@ -101,6 +101,7 @@ export default function JournalNewEntry() {
       if (error) throw error;
       draft.clear();
       titleDraft.clear();
+      try { window.dispatchEvent(new CustomEvent('theralink:journal-saved')); } catch {}
       toast({ title: 'Entry saved' });
       navigate('/history');
     } catch (err: any) {
