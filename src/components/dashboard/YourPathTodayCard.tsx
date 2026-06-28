@@ -95,7 +95,7 @@ export function YourPathTodayCard() {
   return (
     <section
       aria-label="Today's focus"
-      className="rounded-2xl border-[1.5px] border-primary/25 p-5"
+      className="rounded-2xl p-5 text-cream"
       style={{ background: CARD_BG }}
     >
       <AnimatePresence mode="wait">
