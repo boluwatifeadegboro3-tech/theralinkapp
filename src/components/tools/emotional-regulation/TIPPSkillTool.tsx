@@ -240,7 +240,7 @@ export function TIPPSkillTool() {
                 }`}
               >
                 <div className={`h-6 w-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${
-                  i < currentStep ? 'bg-green-500 text-white' : i === currentStep ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground'
+                  i < currentStep ? 'bg-green-500 text-cream' : i === currentStep ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground'
                 }`}>
                   {i < currentStep ? '✓' : i + 1}
                 </div>

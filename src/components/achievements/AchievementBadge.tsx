@@ -74,7 +74,7 @@ export const AchievementBadge = memo(forwardRef<HTMLDivElement, AchievementBadge
         <Icon
           className={cn(
             iconSizes[size],
-            unlocked ? 'text-white' : 'text-muted-foreground/50'
+            unlocked ? 'text-cream' : 'text-muted-foreground/50'
           )}
         />
       </div>

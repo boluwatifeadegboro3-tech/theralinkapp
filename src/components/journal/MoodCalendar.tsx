@@ -112,7 +112,7 @@ export function MoodCalendar({ checkIns }: MoodCalendarProps) {
                     className={`w-full h-full rounded-md ${getMoodColor(checkIn.mood_int)} flex items-center justify-center`}
                     title={`Mood: ${checkIn.mood_int}/10`}
                   >
-                    <span className="text-xs font-medium text-white">{format(day, 'd')}</span>
+                    <span className="text-xs font-medium text-cream">{format(day, 'd')}</span>
                   </div>
                 ) : (
                   <span className="text-xs text-muted-foreground">{format(day, 'd')}</span>

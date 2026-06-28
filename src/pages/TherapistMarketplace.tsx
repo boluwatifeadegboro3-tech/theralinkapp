@@ -49,7 +49,7 @@ function Avatar({ name, src, id, size = 52 }: { name: string; src?: string | nul
   }
   return (
     <div
-      className="rounded-full flex items-center justify-center shrink-0 text-white font-semibold"
+      className="rounded-full flex items-center justify-center shrink-0 text-cream font-semibold"
       style={{
         width: size,
         height: size,

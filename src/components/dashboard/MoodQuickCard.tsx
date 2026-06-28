@@ -52,11 +52,11 @@ export function MoodQuickCard({ todayCheckedIn }: MoodQuickCardProps) {
       style={{ background: 'linear-gradient(155deg, #1f3a30 0%, #2d4a3e 100%)' }}
     >
       <div className="flex items-start justify-between gap-3">
-        <p className="text-[13px] font-medium text-white/80">
+        <p className="text-[13px] font-medium text-cream/80">
           {todayCheckedIn ? 'Add another reflection?' : 'How are you right now?'}
         </p>
         {(todayMood !== null || staleMood !== null) && (
-          <div className="text-right text-[11px] leading-tight text-white/70">
+          <div className="text-right text-[11px] leading-tight text-cream/70">
             {todayMood !== null ? (
               <>
                 <div>Today · mood {todayMood}/10{todayStress !== null ? ` · stress ${todayStress}/10` : ''}</div>
@@ -64,7 +64,7 @@ export function MoodQuickCard({ todayCheckedIn }: MoodQuickCardProps) {
             ) : (
               latest && (
                 <>
-                  <div className="text-white/55">Last logged {relTime(latest.created_at)}</div>
+                  <div className="text-cream/55">Last logged {relTime(latest.created_at)}</div>
                   <div>mood {staleMood}/10{staleStress !== null ? ` · stress ${staleStress}/10` : ''}</div>
                 </>
               )

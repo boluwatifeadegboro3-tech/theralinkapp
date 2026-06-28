@@ -73,9 +73,9 @@ export interface RoleCounts {
 export const ROLE_BADGE_STYLES: Record<string, string> = {
   admin: 'bg-primary text-primary-foreground',
   moderator: 'bg-secondary text-secondary-foreground',
-  therapist: 'bg-cyan-600 text-white',
-  enterprise_admin: 'bg-indigo-600 text-white',
-  partner: 'bg-purple-600 text-white',
+  therapist: 'bg-sage text-cream',
+  enterprise_admin: 'bg-forest text-cream',
+  partner: 'bg-gold text-ink',
 };
 
 export const PHASE_LABELS: Record<string, string> = {

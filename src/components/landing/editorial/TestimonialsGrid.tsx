@@ -58,7 +58,7 @@ export function TestimonialsGrid() {
                 </p>
                 <div className="flex items-center gap-2.5">
                   <div
-                    className="w-9 h-9 rounded-full flex items-center justify-center text-[12px] font-semibold text-white shrink-0"
+                    className="w-9 h-9 rounded-full flex items-center justify-center text-[12px] font-semibold text-cream shrink-0"
                     style={{ background: AVATAR_BG[i % AVATAR_BG.length] }}
                   >
                     {initials}

@@ -39,7 +39,7 @@ export function SkillStreakBadge({ streak, size = 'md' }: SkillStreakBadgeProps)
       className={cn(
         "flex items-center gap-2 rounded-full px-3 py-1",
         isMilestone 
-          ? "bg-gradient-to-r from-orange-500 to-yellow-500 text-white" 
+          ? "bg-gradient-to-r from-orange-500 to-yellow-500 text-cream" 
           : "bg-orange-500/10 text-orange-600",
         size === 'sm' && "text-xs px-2",
         size === 'lg' && "text-base px-4 py-1.5"

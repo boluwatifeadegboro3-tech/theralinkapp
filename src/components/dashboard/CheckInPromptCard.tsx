@@ -26,7 +26,7 @@ export function CheckInPromptCard({ todayCheckedIn = false }: CheckInPromptCardP
 
   return (
     <div
-      className="rounded-[20px] p-6 md:p-7 text-white"
+      className="rounded-[20px] p-6 md:p-7 text-cream"
       style={{ background: '#1e3a2f' }}
     >
       <h2 className="font-display font-light text-[26px] md:text-[28px] leading-[1.15] tracking-tight">

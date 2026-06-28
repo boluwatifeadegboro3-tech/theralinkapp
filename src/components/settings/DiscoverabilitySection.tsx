@@ -187,7 +187,7 @@ export function DiscoverabilitySection() {
             <Label className="text-sm font-medium">List me on Theralink's Find a therapist page</Label>
             {live && (
               <div className="mt-1">
-                <Badge className="bg-emerald-600 text-white"><CheckCircle2 className="h-3 w-3 mr-1" /> Live</Badge>
+                <Badge className="bg-emerald-600 text-cream"><CheckCircle2 className="h-3 w-3 mr-1" /> Live</Badge>
               </div>
             )}
           </div>

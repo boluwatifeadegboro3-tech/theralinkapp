@@ -273,7 +273,7 @@ function Drawer({ open, onClose, title, children }: { open: boolean; onClose: ()
       <div className="relative bg-white w-full max-w-md h-full overflow-y-auto p-6" style={{ borderLeft: `1px solid ${taupeBorder}` }}>
         <div className="flex items-center justify-between mb-4">
           <h3 className="font-serif text-xl" style={{ color: forest, fontFamily: "'Cormorant Garamond', Georgia, serif" }}>{title}</h3>
-          <button onClick={onClose} className="p-1 hover:bg-gray-100 rounded"><X className="w-4 h-4" /></button>
+          <button onClick={onClose} className="p-1 hover:bg-cream-deep rounded"><X className="w-4 h-4" /></button>
         </div>
         {children}
       </div>
