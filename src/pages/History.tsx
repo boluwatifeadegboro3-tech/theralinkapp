@@ -20,12 +20,13 @@ interface Row extends JournalEntryRow {
 
 type Filter = 'all' | 'journal' | 'checkins';
 
-const CREAM = '#f4f1ea';
-const SOFT_BORDER = '#efeae0';
+const CREAM = '#f7f4ef';
+const SOFT_BORDER = 'rgba(74,124,106,0.18)';
 const INK = '#1e1e18';
 const INK_SOFT = '#5a5648';
 const MUTED = '#9e9889';
-const FOREST = '#2d4a3e';
+const FOREST = '#1e3a2f';
+const SAGE = '#4a7c6a';
 
 const INITIAL_PAGE = 10;
 const PAGE_SIZE = 20;
@@ -172,27 +173,29 @@ export default function History() {
           <p
             style={{
               fontSize: 10,
-              letterSpacing: '0.2em',
+              letterSpacing: '0.22em',
               textTransform: 'uppercase',
-              color: 'rgba(45,74,62,0.85)',
-              fontWeight: 600,
+              color: SAGE,
+              fontWeight: 700,
               margin: 0,
             }}
           >
             History
           </p>
-          <p
+          <h1
             style={{
               fontFamily: "'Cormorant Garamond', serif",
               fontStyle: 'italic',
-              fontSize: 18,
-              color: INK_SOFT,
-              margin: '8px 0 0 0',
-              lineHeight: 1.4,
+              fontWeight: 500,
+              fontSize: 26,
+              color: FOREST,
+              margin: '6px 0 4px 0',
+              lineHeight: 1.2,
+              letterSpacing: '-0.01em',
             }}
           >
             A quiet record of what you noticed.
-          </p>
+          </h1>
         </div>
 
         {/* Text filter chips (no pill backgrounds) */}
@@ -219,9 +222,9 @@ export default function History() {
                   padding: '4px 0',
                   cursor: 'pointer',
                   fontSize: 13,
-                  fontWeight: active ? 500 : 400,
-                  color: active ? FOREST : MUTED,
-                  borderBottom: active ? `1.5px solid ${FOREST}` : '1.5px solid transparent',
+                  fontWeight: active ? 600 : 400,
+                  color: active ? SAGE : MUTED,
+                  borderBottom: active ? `2px solid ${SAGE}` : '2px solid transparent',
                   fontFamily: 'inherit',
                   transition: 'all 0.15s',
                 }}
@@ -277,9 +280,9 @@ export default function History() {
                   <span
                     style={{
                       fontSize: 10,
-                      letterSpacing: '0.2em',
-                      color: MUTED,
-                      fontWeight: 500,
+                      letterSpacing: '0.22em',
+                      color: SAGE,
+                      fontWeight: 700,
                     }}
                   >
                     {group.label}
