@@ -200,6 +200,13 @@ export default function CheckInFlow() {
     if (typeof window !== 'undefined') {
       window.dispatchEvent(new CustomEvent('theralink:checkin-saved', { detail: { id: data?.id } }));
     }
+    // Extract memory facts from anything the user actually wrote.
+    const memText = [openingAnswer, oneSentence, allMoods.join(', ')].filter(Boolean).join('\n');
+    if (memText.trim().length >= 12) {
+      import('@/lib/memory').then(({ rememberFromText }) =>
+        rememberFromText({ text: memText, source_type: 'check_in', source_id: data?.id ?? undefined })
+      );
+    }
     return data?.id ?? null;
   };
 
