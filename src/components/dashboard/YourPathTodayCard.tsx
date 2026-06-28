@@ -161,24 +161,31 @@ function CarryingStage({
     if (!user || !canContinue || saving) return;
     setSaving(true);
     try {
+      // Replace, don't merge — the user's current pick IS the truth.
       const experienceIds = CHIPS
         .filter((c) => selected.has(c.key) && c.experienceId)
         .map((c) => c.experienceId!);
-      const merged = Array.from(new Set([...initialIds, ...experienceIds]));
       const customs = selected.has('other') && customText.trim()
-        ? Array.from(new Set([customText.trim().slice(0, 80), ...initialCustom]))
-        : initialCustom;
+        ? [customText.trim().slice(0, 80)]
+        : [];
 
       const { error } = await supabase
         .from('profiles')
         .update({
-          life_experiences: merged as any,
+          life_experiences: experienceIds as any,
           custom_focus_areas: customs as any,
           life_experiences_prompted_at: new Date().toISOString(),
           focus_areas_updated_at: new Date().toISOString(),
         } as any)
         .eq('id', user.id);
       if (error) throw error;
+
+      // Fire-and-forget: regenerate today's focus server-side immediately so
+      // the path stage shows fresh content without waiting on cache staleness.
+      supabase.functions
+        .invoke('generate-todays-focus', { body: { force: true } })
+        .catch(() => { /* hook will retry on mount */ });
+
       await onSaved();
     } catch (e: any) {
       toast({
@@ -190,6 +197,7 @@ function CarryingStage({
       setSaving(false);
     }
   };
+
 
   return (
     <motion.div
@@ -295,7 +303,20 @@ function saveCompleted(date: string, set: Set<number>) {
 function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
   const navigate = useNavigate();
   const { focus, loading } = useTodaysDailyFocus();
+  const { ids: carryingIds, customEntries: carryingCustom } = useFocusAreas();
   const focusDate = focus?.focus_date ?? new Date().toISOString().slice(0, 10);
+
+  const carryingLabels = useMemo(() => {
+    const labels: string[] = [];
+    for (const id of carryingIds) {
+      const chip = CHIPS.find((c) => c.experienceId === id);
+      if (chip) labels.push(chip.label);
+      else labels.push(id.replace(/_/g, ' ').replace(/\b\w/g, (m) => m.toUpperCase()));
+    }
+    for (const c of carryingCustom) if (c) labels.push(c);
+    return Array.from(new Set(labels));
+  }, [carryingIds, carryingCustom]);
+
 
   const [completed, setCompleted] = useState<Set<number>>(() => loadCompleted(focusDate));
 
@@ -368,6 +389,29 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
           </div>
         </div>
       </div>
+
+      {carryingLabels.length > 0 && (
+        <button
+          type="button"
+          onClick={onEditLifeContext}
+          className="w-full flex flex-wrap items-center gap-1.5 mb-3 rounded-lg px-2 py-1.5 -mx-2 text-left hover:bg-background/50 transition-colors"
+          aria-label="Update what you are carrying"
+        >
+          <span className="text-[11px] uppercase tracking-wider text-muted-foreground font-semibold mr-1">
+            Carrying
+          </span>
+          {carryingLabels.map((label) => (
+            <span
+              key={label}
+              className="inline-flex items-center rounded-full bg-primary/10 text-primary border border-primary/20 px-2.5 py-0.5 text-[11.5px]"
+            >
+              {label}
+            </span>
+          ))}
+        </button>
+      )}
+
+
 
       <ul className="space-y-2">
         {steps.map((s, idx) => {
