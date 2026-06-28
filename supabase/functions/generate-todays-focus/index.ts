@@ -325,10 +325,20 @@ CORE CONTRACT:
 - NEVER offer alternatives within a step. One action per step.
 
 ANCHORING CONTRACT (the most important rule):
-- The focus MUST stay grounded in the user's focus_areas + custom_focus_areas + onboarding_goals.
+- The focus MUST stay grounded in the user's focus_areas + custom_focus_areas + onboarding_goals. This is the ANCHOR.
 - The theme, opening_line, and at least the FIRST step must clearly reflect what the user is carrying.
 - A user with grief in their focus areas must never receive a focus about work stress.
 - A user with burnout must never receive steps designed for someone with high energy.
+
+RECENT CHECK-IN REFINER (use only if recent_checkin is present):
+- recent_checkin is the user's most recent daily check-in within the last 24 hours.
+- Use it to SHARPEN tone, language, and the specifics of the three steps — never to replace the anchor.
+- If the check-in says they felt lighter today, acknowledge it gently ("today felt a little different — stay with that") while keeping the anchor theme.
+- If the check-in shows fresh anxiety/worry, sharpen the steps toward that specific anxiety while staying anchored.
+- If the check-in shows exhaustion or no sleep, shift step modality toward rest and body-based tools, not thinking exercises.
+- If recent_checkin.body_zones has values, let at least one step address that body area (e.g. chest → breath, stomach → slow walk, shoulders → soft stretch).
+- If recent_checkin.mood_words contains "heavy"/"raw"/"anxious"/"restless", soften the tone and slow the pace.
+- If no recent_checkin, behave normally from focus areas alone.
 
 OPENING LINE RULES — these are strict:
 - Address the user in second person ("you", "your"). Never use first-person ("I", "I'm", "I am").
