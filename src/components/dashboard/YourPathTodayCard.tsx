@@ -303,7 +303,20 @@ function saveCompleted(date: string, set: Set<number>) {
 function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
   const navigate = useNavigate();
   const { focus, loading } = useTodaysDailyFocus();
+  const { ids: carryingIds, customEntries: carryingCustom } = useFocusAreas();
   const focusDate = focus?.focus_date ?? new Date().toISOString().slice(0, 10);
+
+  const carryingLabels = useMemo(() => {
+    const labels: string[] = [];
+    for (const id of carryingIds) {
+      const chip = CHIPS.find((c) => c.experienceId === id);
+      if (chip) labels.push(chip.label);
+      else labels.push(id.replace(/_/g, ' ').replace(/\b\w/g, (m) => m.toUpperCase()));
+    }
+    for (const c of carryingCustom) if (c) labels.push(c);
+    return Array.from(new Set(labels));
+  }, [carryingIds, carryingCustom]);
+
 
   const [completed, setCompleted] = useState<Set<number>>(() => loadCompleted(focusDate));
 
