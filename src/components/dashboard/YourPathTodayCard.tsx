@@ -81,7 +81,7 @@ const CHIPS: Chip[] = [
   { key: 'other', label: 'Something else', custom: true },
 ];
 
-const CARD_BG = '#1e3a2f'; // forest — hero card
+const SAGE = '#4a7c6a';
 
 export function YourPathTodayCard() {
   const { ids, customEntries, hasAny, loading: faLoading, refresh: refreshFA } = useFocusAreas();
@@ -95,8 +95,15 @@ export function YourPathTodayCard() {
   return (
     <section
       aria-label="Today's focus"
-      className="rounded-2xl p-5 text-cream"
-      style={{ background: CARD_BG }}
+      className="rounded-2xl p-5 text-foreground"
+      style={{
+        background: '#ffffff',
+        borderLeft: `3px solid ${SAGE}`,
+        border: '1px solid rgba(74,124,106,0.14)',
+        borderLeftWidth: 3,
+        borderLeftColor: SAGE,
+        boxShadow: '0 1px 2px rgba(26,23,20,0.03), 0 6px 20px -12px rgba(74,124,106,0.20)',
+      }}
     >
       <AnimatePresence mode="wait">
         {stage === 'life_context' && (
