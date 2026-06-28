@@ -1,6 +1,6 @@
 import { forwardRef, useEffect, useRef, useState } from 'react';
-import { NavLink } from 'react-router-dom';
-import { Home, BookOpen, BarChart2, AlertTriangle, User, Stethoscope, Shield, Building2 } from 'lucide-react';
+import { NavLink, useNavigate } from 'react-router-dom';
+import { Home, BookOpen, BarChart2, AlertTriangle, User, Stethoscope, Shield, Building2, Plus } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/lib/auth';
 import { setBottomNavVisible } from '@/hooks/useBottomNavVisibility';
