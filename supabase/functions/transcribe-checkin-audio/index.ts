@@ -1,0 +1,91 @@
+// Edge function: transcribe-checkin-audio
+// Receives a base64 audio blob from the client and forwards it to Lovable AI
+// (OpenAI-compatible /v1/audio/transcriptions) for speech-to-text.
+const corsHeaders = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+};
+
+function b64ToBytes(b64: string): Uint8Array {
+  const bin = atob(b64);
+  const arr = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+  return arr;
+}
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+  if (req.method !== "POST") {
+    return new Response(JSON.stringify({ error: "method_not_allowed" }), {
+      status: 405,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
+  }
+
+  try {
+    const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
+    if (!LOVABLE_API_KEY) {
+      return new Response(JSON.stringify({ error: "missing_api_key" }), {
+        status: 500,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    const body = await req.json().catch(() => ({}));
+    const b64 = String(body?.audio_base64 || "");
+    const mime = String(body?.mime || "audio/webm");
+    const ext = String(body?.ext || "webm").replace(/[^a-z0-9]/gi, "").slice(0, 5) || "webm";
+
+    if (!b64) {
+      return new Response(JSON.stringify({ error: "missing_audio" }), {
+        status: 400,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    const bytes = b64ToBytes(b64);
+    if (bytes.byteLength < 1500) {
+      return new Response(JSON.stringify({ text: "" }), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+    if (bytes.byteLength > 20 * 1024 * 1024) {
+      return new Response(JSON.stringify({ error: "audio_too_large" }), {
+        status: 413,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    const file = new File([bytes], `recording.${ext}`, { type: mime });
+    const fd = new FormData();
+    fd.append("file", file);
+    fd.append("model", "openai/gpt-4o-mini-transcribe");
+
+    const resp = await fetch("https://ai.gateway.lovable.dev/v1/audio/transcriptions", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${LOVABLE_API_KEY}` },
+      body: fd,
+    });
+
+    if (!resp.ok) {
+      const errText = await resp.text().catch(() => "");
+      console.error("transcribe gateway error", resp.status, errText);
+      return new Response(JSON.stringify({ error: "transcription_failed", status: resp.status, detail: errText.slice(0, 300) }), {
+        status: resp.status,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    const data = await resp.json();
+    const text = typeof data?.text === "string" ? data.text : "";
+    return new Response(JSON.stringify({ text }), {
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
+  } catch (e) {
+    console.error("transcribe-checkin-audio error", e);
+    return new Response(JSON.stringify({ error: e instanceof Error ? e.message : String(e) }), {
+      status: 500,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
+  }
+});
