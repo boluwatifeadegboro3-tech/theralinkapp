@@ -29,7 +29,7 @@ function safeRoute(route: string): string {
   // Preserve query string so ?autostart=… & ?prompt=… reach the page
   const [path, qs] = route.split('?');
   let mapped = path;
-  if (path.startsWith('/companions')) mapped = '/thera';
+  if (path.startsWith('/companions')) mapped = '/library';
   else if (path === '/journal') mapped = '/journal/new';
   else if (path === '/moments/far-away') mapped = '/moments/faraway';
   return qs ? `${mapped}?${qs}` : mapped;
