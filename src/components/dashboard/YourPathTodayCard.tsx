@@ -161,24 +161,31 @@ function CarryingStage({
     if (!user || !canContinue || saving) return;
     setSaving(true);
     try {
+      // Replace, don't merge — the user's current pick IS the truth.
       const experienceIds = CHIPS
         .filter((c) => selected.has(c.key) && c.experienceId)
         .map((c) => c.experienceId!);
-      const merged = Array.from(new Set([...initialIds, ...experienceIds]));
       const customs = selected.has('other') && customText.trim()
-        ? Array.from(new Set([customText.trim().slice(0, 80), ...initialCustom]))
-        : initialCustom;
+        ? [customText.trim().slice(0, 80)]
+        : [];
 
       const { error } = await supabase
         .from('profiles')
         .update({
-          life_experiences: merged as any,
+          life_experiences: experienceIds as any,
           custom_focus_areas: customs as any,
           life_experiences_prompted_at: new Date().toISOString(),
           focus_areas_updated_at: new Date().toISOString(),
         } as any)
         .eq('id', user.id);
       if (error) throw error;
+
+      // Fire-and-forget: regenerate today's focus server-side immediately so
+      // the path stage shows fresh content without waiting on cache staleness.
+      supabase.functions
+        .invoke('generate-todays-focus', { body: { force: true } })
+        .catch(() => { /* hook will retry on mount */ });
+
       await onSaved();
     } catch (e: any) {
       toast({
@@ -190,6 +197,7 @@ function CarryingStage({
       setSaving(false);
     }
   };
+
 
   return (
     <motion.div
