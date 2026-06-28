@@ -16,7 +16,7 @@ import { AppScrollContainer } from '@/components/layout/AppScrollContainer';
 import { Week4ReflectionModal } from '@/components/dashboard/Week4ReflectionModal';
 
 import { HeroGreeting } from '@/components/dashboard/HeroGreeting';
-import { MoodQuickCard } from '@/components/dashboard/MoodQuickCard';
+
 
 
 import { SectionHeader } from '@/components/dashboard/SectionHeader';
@@ -144,6 +144,8 @@ export default function Dashboard() {
         >
           <div className="w-full px-5 md:px-10 lg:px-0 pt-3 pb-8 max-w-3xl xl:max-w-none">
             <div className="space-y-5 min-w-0">
+              <HeroGreeting nickname={profile?.nickname || null} checkIns={checkIns} />
+
               <div className="space-y-2">
                 <RiskFlagWarning hasRiskFlag={hasRiskFlag} />
                 <NextSessionPill className="w-full" />
@@ -157,14 +159,9 @@ export default function Dashboard() {
 
               <SavedPathCard />
 
-
-              <HeroGreeting nickname={profile?.nickname || null} checkIns={checkIns} />
-
               <MyTherapistCard />
 
-              <div className="grid grid-cols-1 gap-3">
-                <MoodQuickCard todayCheckedIn={todayCheckedIn} />
-              </div>
+              
 
               
 
