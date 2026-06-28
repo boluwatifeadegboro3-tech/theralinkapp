@@ -185,6 +185,7 @@ function CarryingStage({
       supabase.functions
         .invoke('generate-todays-focus', { body: { force: true } })
         .catch(() => { /* hook will retry on mount */ });
+      try { window.dispatchEvent(new CustomEvent('theralink:life-context-saved')); } catch {}
 
       await onSaved();
     } catch (e: any) {
