@@ -153,7 +153,6 @@ export default function Dashboard() {
                   </PageErrorBoundary>
                 )}
                 <YourPathTodayCard />
-                <TheralinkNoticeCard />
               </div>
 
               <SavedPathCard />
@@ -176,7 +175,11 @@ export default function Dashboard() {
 
               <RightNowSection />
 
-              <BetweenSessionGrid />
+              {/* Between-sessions support cluster: notice sits with the support tools. */}
+              <div className="space-y-3">
+                <TheralinkNoticeCard />
+                <BetweenSessionGrid />
+              </div>
 
               {/* Secondary content shown inline on viewports without the right rail (<xl) */}
               <div className="xl:hidden space-y-3">
