@@ -568,6 +568,37 @@ Keep this in mind — connect what they say back to this when it's relevant, but
         }
       }
 
+      // === Thera Memory: pull top remembered facts about this user ===
+      try {
+        const { data: facts } = await supabase
+          .from("user_memory_facts")
+          .select("kind, scope, subject, detail, meta, certainty, importance, last_seen_at")
+          .eq("user_id", authenticatedUserId)
+          .eq("user_forgotten", false)
+          .or("expires_at.is.null,expires_at.gt.now()")
+          .order("importance", { ascending: false })
+          .order("last_seen_at", { ascending: false })
+          .limit(20);
+
+        if (facts && facts.length > 0) {
+          const fmt = (f: any) => {
+            const meta = f.meta && typeof f.meta === "object" ? f.meta : {};
+            const rel = meta.relationship ? ` (${meta.relationship}${meta.sentiment ? `, ${meta.sentiment}` : ""})` : "";
+            const cert = f.certainty === "observed" ? "" : ` [${f.certainty}]`;
+            const detail = f.detail ? ` — ${f.detail}` : "";
+            return `• ${f.kind}: ${f.subject}${rel}${detail}${cert}`;
+          };
+          const stable = facts.filter((f: any) => f.scope === "stable").slice(0, 8).map(fmt);
+          const active = facts.filter((f: any) => f.scope === "active").slice(0, 8).map(fmt);
+          userContext += `\n\n## Thera Memory (Reference Naturally, Never Recite As A List)
+What you remember about this person. Use it the way a trusted friend would — bring something up gently only when it's relevant. Items marked [likely] or [hypothesis] are guesses; never present them as fact. Never list these back.`;
+          if (stable.length) userContext += `\n\n**Long-term:**\n${stable.join("\n")}`;
+          if (active.length) userContext += `\n\n**Currently in their life:**\n${active.join("\n")}`;
+        }
+      } catch (e) {
+        console.error("memory fetch failed", e);
+      }
+
       if (userContext) {
         userContext += `\n\n**Important**: Reference this naturally in conversation. Don't list these facts or say "I see from your profile...". Instead, weave in awareness like a friend who knows them. If they mention anxiety, connect it to their patterns. Reference tools they've used successfully. Acknowledge their spiral triggers when relevant. Notice if their current concern echoes past thought challenges.`;
       }
