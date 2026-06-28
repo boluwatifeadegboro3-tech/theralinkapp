@@ -88,7 +88,7 @@ export default function RoleSelect() {
             style={{ background: 'linear-gradient(135deg, #f5ede8 0%, #f0ece0 100%)' }}
           >
             <div className="flex items-start gap-4">
-              <div className="w-14 h-14 rounded-2xl bg-white/70 flex items-center justify-center shrink-0">
+              <div className="w-14 h-14 rounded-2xl bg-card/70 flex items-center justify-center shrink-0">
                 <Heart className="h-6 w-6 text-[#b8975a]" strokeWidth={2.25} />
               </div>
               <div className="flex-1 min-w-0">

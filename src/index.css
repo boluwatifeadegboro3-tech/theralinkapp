@@ -6,50 +6,61 @@
 
 @layer base {
   :root {
-    /* Warm editorial palette — cream backgrounds, sage primary, rust secondary, gold accent */
+    /* Theralink palette — cream surfaces, sage accents, forest depth */
 
     --background: 36 35% 95%;            /* #f7f4ef cream */
     --surface-warm: 36 50% 98%;          /* #fdfcfa warm white */
-    --foreground: 28 11% 9%;             /* #1a1714 ink */
+    --foreground: 36 14% 14%;            /* #2a2620 ink */
 
     --card: 0 0% 100%;                   /* #ffffff */
-    --card-foreground: 28 11% 9%;
-    --card-border: 33 18% 87%;           /* #e8e4de */
+    --card-foreground: 36 14% 14%;
+    --card-border: 36 33% 91%;           /* #efeae0 cream deep */
 
     --popover: 0 0% 100%;
-    --popover-foreground: 28 11% 9%;
+    --popover-foreground: 36 14% 14%;
 
-    --primary: 156 27% 39%;              /* #4a7c6a sage */
-    --primary-foreground: 0 0% 100%;
+    --primary: 156 26% 39%;              /* #4a7c6a sage */
+    --primary-foreground: 36 35% 95%;    /* cream */
 
     --secondary: 16 53% 49%;             /* #c4623a rust */
-    --secondary-foreground: 0 0% 100%;
+    --secondary-foreground: 36 35% 95%;
 
-    --muted: 36 30% 92%;
-    --muted-foreground: 30 5% 33%;       /* #5a5550 */
-    --faint-foreground: rgba(154, 147, 144, 1); /* #9a9390 */
+    --muted: 36 33% 91%;                 /* cream deep */
+    --muted-foreground: 36 8% 32%;       /* #5a544c ink soft */
+    --faint-foreground: #8b8478;         /* ink muted */
 
-    --accent: 156 20% 92%;
-    --accent-foreground: 156 27% 30%;
+    --accent: 144 17% 87%;               /* #d8e2dc sage pale */
+    --accent-foreground: 152 33% 18%;    /* forest */
 
-    --destructive: 16 53% 49%;
-    --destructive-foreground: 0 0% 100%;
+    --destructive: 16 53% 49%;           /* rust */
+    --destructive-foreground: 36 35% 95%;
 
     --safety: 16 53% 49%;
-    --safety-foreground: 0 0% 100%;
+    --safety-foreground: 36 35% 95%;
 
-    --success: 156 27% 39%;
-    --success-foreground: 0 0% 100%;
+    --success: 156 26% 39%;
+    --success-foreground: 36 35% 95%;
 
     --warning: 36 36% 54%;               /* gold */
-    --warning-foreground: 28 11% 9%;
+    --warning-foreground: 36 14% 14%;
 
     --gold: 36 36% 54%;                  /* #b8975a */
-    --ink: 28 11% 9%;                    /* #1a1714 */
+    --rust: 16 53% 49%;                  /* #c4623a */
+    --ink: 36 14% 14%;                   /* #2a2620 */
+    --ink-soft: 36 8% 32%;               /* #5a544c */
+    --ink-muted: 36 8% 51%;              /* #8b8478 */
 
-    --border: 33 18% 87%;
-    --input: 36 50% 98%;
-    --ring: 156 27% 39%;
+    --cream: 36 35% 95%;                 /* #f7f4ef */
+    --cream-deep: 36 33% 91%;            /* #efeae0 */
+    --sage: 156 26% 39%;                 /* #4a7c6a */
+    --sage-soft: 144 16% 60%;            /* #8aa89a */
+    --sage-pale: 144 17% 87%;            /* #d8e2dc */
+    --forest: 152 33% 18%;               /* #1e3a2f */
+    --forest-soft: 152 30% 25%;          /* #2d5142 */
+
+    --border: 36 33% 91%;                /* cream deep */
+    --input: 0 0% 100%;                  /* white inputs */
+    --ring: 156 26% 39%;                 /* sage */
 
     --radius: 1.25rem;
 
@@ -69,28 +80,29 @@
     --shadow-glow: 0 0 25px rgba(74,124,106,0.18);
 
     /* Gradients */
-    --gradient-calm: linear-gradient(135deg, hsl(156 27% 39%) 0%, hsl(156 25% 48%) 100%);
+    --gradient-calm: linear-gradient(135deg, hsl(156 26% 39%) 0%, hsl(156 25% 48%) 100%);
     --gradient-hero: radial-gradient(ellipse at top, rgba(184,151,90,0.10), transparent 60%);
     --gradient-card: linear-gradient(145deg, #ffffff 0%, hsl(36 50% 98%) 100%);
     --gradient-safety: linear-gradient(135deg, hsl(16 53% 49%) 0%, hsl(16 60% 42%) 100%);
+    --gradient-closing: linear-gradient(180deg, hsl(36 35% 95%) 0%, hsl(144 17% 87%) 100%);
 
-    /* Sidebar */
-    --sidebar-background: 36 50% 98%;
-    --sidebar-foreground: 28 11% 9%;
-    --sidebar-primary: 156 27% 39%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 156 20% 92%;
-    --sidebar-accent-foreground: 156 27% 30%;
-    --sidebar-border: 33 18% 87%;
-    --sidebar-ring: 156 27% 39%;
-    --sidebar: 36 50% 98%;
+    /* Sidebar — forest skin for therapist desktop */
+    --sidebar-background: 152 33% 18%;
+    --sidebar-foreground: 36 35% 95%;
+    --sidebar-primary: 156 26% 39%;
+    --sidebar-primary-foreground: 36 35% 95%;
+    --sidebar-accent: 152 30% 25%;
+    --sidebar-accent-foreground: 36 35% 95%;
+    --sidebar-border: 152 30% 25%;
+    --sidebar-ring: 156 26% 39%;
+    --sidebar: 152 33% 18%;
 
     /* Charts — sage / gold / rust spectrum */
-    --chart-1: 156 27% 39%;
+    --chart-1: 156 26% 39%;
     --chart-2: 36 36% 54%;
     --chart-3: 16 53% 49%;
-    --chart-4: 156 20% 55%;
-    --chart-5: 30 15% 50%;
+    --chart-4: 144 16% 60%;
+    --chart-5: 36 8% 51%;
 
     --font-sans: 'Outfit', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
     --font-display: 'Cormorant Garamond', Georgia, serif;
@@ -101,50 +113,62 @@
     --spacing: 0.25rem;
   }
 
-  /* App is light/cream only — mirror tokens for any .dark scope */
+
+  /* App is light/cream only — .dark scope mirrors :root */
   .dark {
     --background: 36 35% 95%;
     --surface-warm: 36 50% 98%;
-    --foreground: 28 11% 9%;
+    --foreground: 36 14% 14%;
     --card: 0 0% 100%;
-    --card-foreground: 28 11% 9%;
-    --card-border: 33 18% 87%;
+    --card-foreground: 36 14% 14%;
+    --card-border: 36 33% 91%;
     --popover: 0 0% 100%;
-    --popover-foreground: 28 11% 9%;
-    --primary: 156 27% 39%;
-    --primary-foreground: 0 0% 100%;
+    --popover-foreground: 36 14% 14%;
+    --primary: 156 26% 39%;
+    --primary-foreground: 36 35% 95%;
     --secondary: 16 53% 49%;
-    --secondary-foreground: 0 0% 100%;
-    --muted: 36 30% 92%;
-    --muted-foreground: 30 5% 33%;
-    --faint-foreground: rgba(154,147,144,1);
-    --accent: 156 20% 92%;
-    --accent-foreground: 156 27% 30%;
+    --secondary-foreground: 36 35% 95%;
+    --muted: 36 33% 91%;
+    --muted-foreground: 36 8% 32%;
+    --faint-foreground: #8b8478;
+    --accent: 144 17% 87%;
+    --accent-foreground: 152 33% 18%;
     --destructive: 16 53% 49%;
-    --destructive-foreground: 0 0% 100%;
+    --destructive-foreground: 36 35% 95%;
     --safety: 16 53% 49%;
-    --safety-foreground: 0 0% 100%;
-    --success: 156 27% 39%;
-    --success-foreground: 0 0% 100%;
+    --safety-foreground: 36 35% 95%;
+    --success: 156 26% 39%;
+    --success-foreground: 36 35% 95%;
     --warning: 36 36% 54%;
-    --warning-foreground: 28 11% 9%;
+    --warning-foreground: 36 14% 14%;
     --gold: 36 36% 54%;
-    --ink: 28 11% 9%;
-    --border: 33 18% 87%;
-    --input: 36 50% 98%;
-    --ring: 156 27% 39%;
+    --rust: 16 53% 49%;
+    --ink: 36 14% 14%;
+    --ink-soft: 36 8% 32%;
+    --ink-muted: 36 8% 51%;
+    --cream: 36 35% 95%;
+    --cream-deep: 36 33% 91%;
+    --sage: 156 26% 39%;
+    --sage-soft: 144 16% 60%;
+    --sage-pale: 144 17% 87%;
+    --forest: 152 33% 18%;
+    --forest-soft: 152 30% 25%;
+    --border: 36 33% 91%;
+    --input: 0 0% 100%;
+    --ring: 156 26% 39%;
 
-    --sidebar-background: 36 50% 98%;
-    --sidebar-foreground: 28 11% 9%;
-    --sidebar-primary: 156 27% 39%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 156 20% 92%;
-    --sidebar-accent-foreground: 156 27% 30%;
-    --sidebar-border: 33 18% 87%;
-    --sidebar-ring: 156 27% 39%;
-    --sidebar: 36 50% 98%;
+    --sidebar-background: 152 33% 18%;
+    --sidebar-foreground: 36 35% 95%;
+    --sidebar-primary: 156 26% 39%;
+    --sidebar-primary-foreground: 36 35% 95%;
+    --sidebar-accent: 152 30% 25%;
+    --sidebar-accent-foreground: 36 35% 95%;
+    --sidebar-border: 152 30% 25%;
+    --sidebar-ring: 156 26% 39%;
+    --sidebar: 152 33% 18%;
   }
 }
+
 
 @layer base {
   * {

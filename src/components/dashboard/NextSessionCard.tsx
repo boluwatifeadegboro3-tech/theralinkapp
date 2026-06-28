@@ -100,7 +100,7 @@ export function NextSessionCard() {
       <p className="eyebrow mb-3">Next session</p>
 
       <div className="flex items-center gap-3">
-        <div className="w-12 h-12 rounded-2xl flex items-center justify-center text-white font-medium text-sm shrink-0"
+        <div className="w-12 h-12 rounded-2xl flex items-center justify-center text-cream font-medium text-sm shrink-0"
           style={{ background: 'linear-gradient(135deg, #4a7c6a 0%, #6a9c8a 100%)' }}
         >
           {session.therapist_avatar ? (

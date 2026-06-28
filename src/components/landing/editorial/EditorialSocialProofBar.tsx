@@ -25,7 +25,7 @@ export function EditorialSocialProofBar() {
           {AVATARS.map((a, i) => (
             <div
               key={a.initials}
-              className="w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-semibold text-white"
+              className="w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-semibold text-cream"
               style={{
                 background: a.bg,
                 border: '2px solid var(--ll-warm-white)',

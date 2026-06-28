@@ -14,7 +14,7 @@ export function QuoteBand({ text, attribution }: Props) {
     >
       <p
         className="font-display italic text-[28px] md:text-[44px] leading-[1.3] max-w-[820px] mx-auto mb-5"
-        style={{ color: '#fff', fontWeight: 300 }}
+        style={{ color: '#f7f4ef', fontWeight: 300 }}
       >
         {text ??
           t(

@@ -42,7 +42,7 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
 
           {/* Audience toggle */}
           <div
-            className="inline-flex items-center p-1 rounded-full mb-8 ll-fade-up bg-white"
+            className="inline-flex items-center p-1 rounded-full mb-8 ll-fade-up bg-card"
             style={{
               border: '1px solid var(--ll-sage)',
               animationDelay: '0.15s',
@@ -134,7 +134,7 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
             <Button
               asChild
               className="h-12 rounded-full px-7 text-[14px] font-medium hover:-translate-y-0.5 transition-all"
-              style={{ background: 'var(--ll-ink)', color: '#fff' }}
+              style={{ background: 'var(--ll-ink)', color: '#f7f4ef' }}
             >
               <Link
                 to="/auth?mode=signup"

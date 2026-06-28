@@ -124,7 +124,7 @@ export const MobileBottomNav = forwardRef<HTMLElement>(function MobileBottomNav(
   return (
     <nav
       ref={ref}
-      className="fixed bottom-0 left-0 right-0 z-50 bg-background/85 backdrop-blur-xl border-t border-card-border"
+      className="fixed bottom-0 left-0 right-0 z-50 bg-card/95 backdrop-blur-xl border-t border-card-border"
       style={{
         paddingBottom: 'env(safe-area-inset-bottom)',
         opacity: isVisible ? 1 : 0,
@@ -151,8 +151,8 @@ export const MobileBottomNav = forwardRef<HTMLElement>(function MobileBottomNav(
             aria-label={`Navigate to ${t(labelKey)}`}
             role="menuitem"
             className={({ isActive }) =>
-              `relative flex flex-col items-center gap-0.5 min-w-[64px] min-h-[48px] px-3 py-1.5 transition-all active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:ring-offset-2 rounded-lg ${
-                isActive ? 'text-primary' : 'text-muted-foreground hover:text-foreground'
+              `relative flex flex-col items-center gap-0.5 min-w-[64px] min-h-[48px] px-3 py-1.5 transition-all active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage/20 focus-visible:ring-offset-2 rounded-lg ${
+                isActive ? 'text-sage' : 'text-ink-muted hover:text-foreground'
               }`
             }
           >
@@ -161,7 +161,7 @@ export const MobileBottomNav = forwardRef<HTMLElement>(function MobileBottomNav(
                 <Icon className="h-5 w-5" aria-hidden="true" strokeWidth={isActive ? 2 : 1.6} />
                 <span className="text-[10px] font-sans font-medium tracking-wide">{t(labelKey)}</span>
                 {isActive && (
-                  <span className="absolute -top-0.5 left-1/2 -translate-x-1/2 h-0.5 w-8 rounded-full bg-primary" aria-hidden="true" />
+                  <span className="absolute -top-0.5 left-1/2 -translate-x-1/2 h-0.5 w-8 rounded-full bg-sage" aria-hidden="true" />
                 )}
               </>
             )}

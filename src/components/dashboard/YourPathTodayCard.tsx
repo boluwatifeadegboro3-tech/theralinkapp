@@ -81,7 +81,7 @@ const CHIPS: Chip[] = [
   { key: 'other', label: 'Something else', custom: true },
 ];
 
-const CARD_BG = 'linear-gradient(135deg, #f0faf4 0%, #f5ede8 100%)';
+const CARD_BG = '#1e3a2f'; // forest — hero card
 
 export function YourPathTodayCard() {
   const { ids, customEntries, hasAny, loading: faLoading, refresh: refreshFA } = useFocusAreas();
@@ -95,7 +95,7 @@ export function YourPathTodayCard() {
   return (
     <section
       aria-label="Today's focus"
-      className="rounded-2xl border-[1.5px] border-primary/25 p-5"
+      className="rounded-2xl p-5 text-cream"
       style={{ background: CARD_BG }}
     >
       <AnimatePresence mode="wait">
@@ -348,20 +348,21 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
         exit={{ opacity: 0 }}
         transition={{ duration: 0.3 }}
         className="flex items-center gap-3 rounded-xl px-3 py-3"
-        style={{ background: 'rgba(45,74,62,0.06)' }}
+        style={{ background: 'rgba(247,244,239,0.07)' }}
       >
         <span
           className="w-8 h-8 rounded-full flex items-center justify-center shrink-0"
-          style={{ background: 'rgba(45,74,62,0.14)' }}
+          style={{ background: 'rgba(247,244,239,0.14)' }}
         >
-          <Check className="h-4 w-4" style={{ color: '#2d4a3e' }} />
+          <Check className="h-4 w-4 text-cream" />
         </span>
-        <p className="text-sm leading-snug" style={{ color: '#2d4a3e' }}>
+        <p className="text-sm leading-snug text-cream">
           {COMPLETED_COPY}
         </p>
       </motion.div>
     );
   }
+
 
   return (
     <motion.div
@@ -372,18 +373,21 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
     >
       <div className="flex items-start justify-between gap-3 mb-3">
         <div className="flex items-center gap-3 min-w-0">
-          <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
+          <div
+            className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
+            style={{ background: 'rgba(247,244,239,0.14)' }}
+          >
             <TheralinkLogo size="sm" />
           </div>
           <div className="min-w-0">
-            <p className="eyebrow" style={{ color: '#4a7c6a' }}>Today's Focus</p>
-            <h3 className="font-display font-light text-lg text-foreground leading-tight">
+            <p className="eyebrow text-sage-soft">Today's Focus</p>
+            <h3 className="font-display font-light text-lg leading-tight text-cream">
               <em className="text-gold not-italic italic">
                 {focus?.theme || (loading ? 'Shaping today for you…' : 'Coming back to yourself today')}
               </em>
             </h3>
             {focus?.opening_line && (
-              <p className="text-[13px] text-foreground/80 mt-1.5 leading-snug">
+              <p className="text-[13px] mt-1.5 leading-snug" style={{ color: 'rgba(247,244,239,0.78)' }}>
                 {focus.opening_line}
               </p>
             )}
@@ -391,26 +395,30 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
         </div>
       </div>
 
+
       {carryingLabels.length > 0 && (
         <button
           type="button"
           onClick={onEditLifeContext}
-          className="w-full flex flex-wrap items-center gap-1.5 mb-3 rounded-lg px-2 py-1.5 -mx-2 text-left hover:bg-background/50 transition-colors"
+          className="w-full flex flex-wrap items-center gap-1.5 mb-3 rounded-lg px-2 py-1.5 -mx-2 text-left transition-colors"
+          style={{ background: 'transparent' }}
           aria-label="Update what you are carrying"
         >
-          <span className="text-[11px] uppercase tracking-wider text-muted-foreground font-semibold mr-1">
+          <span className="text-[11px] uppercase tracking-wider text-sage-soft font-semibold mr-1">
             Carrying
           </span>
           {carryingLabels.map((label) => (
             <span
               key={label}
-              className="inline-flex items-center rounded-full bg-primary/10 text-primary border border-primary/20 px-2.5 py-0.5 text-[11.5px]"
+              className="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11.5px] text-cream"
+              style={{ background: 'rgba(247,244,239,0.10)', border: '1px solid rgba(247,244,239,0.18)' }}
             >
               {label}
             </span>
           ))}
         </button>
       )}
+
 
 
 
@@ -428,43 +436,47 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                   markComplete(idx);
                   if (hasRoute) navigate(canonicalRoute);
                 }}
-                className={`w-full flex items-center gap-3 text-left rounded-xl border px-3 py-3 transition-colors ${
-                  isDone
-                    ? 'bg-primary/5 border-primary/20'
-                    : 'bg-background/60 hover:bg-background/90 border-border/40'
-                }`}
+                className="w-full flex items-center gap-3 text-left rounded-xl px-3 py-3 transition-colors"
+                style={{
+                  background: isDone
+                    ? 'rgba(247,244,239,0.04)'
+                    : 'rgba(247,244,239,0.07)',
+                  border: '1px solid rgba(247,244,239,0.10)',
+                }}
               >
                 <span
-                  className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${
-                    isDone ? 'bg-primary/15 text-primary' : 'bg-primary/10 text-primary'
-                  }`}
+                  className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 text-cream"
+                  style={{ background: 'rgba(247,244,239,0.14)' }}
                 >
                   {isDone ? <Check className="h-4 w-4" /> : WHEN_ICONS[s.when]}
                 </span>
                 <span className="flex-1 min-w-0">
-                  <span className="block text-[11px] uppercase tracking-wider text-muted-foreground font-semibold">
+                  <span className="block text-[11px] uppercase tracking-wider font-semibold text-sage-soft">
                     {s.when}
                   </span>
                   <span
-                    className={`block text-sm font-medium leading-snug ${
-                      isDone ? 'text-foreground/60 line-through' : 'text-foreground'
+                    className={`block text-sm font-medium leading-snug text-cream ${
+                      isDone ? 'opacity-60 line-through' : ''
                     }`}
                   >
                     {s.instruction}
                   </span>
-                  <span className="block text-[11.5px] text-muted-foreground mt-0.5">
+                  <span className="block text-[11.5px] mt-0.5" style={{ color: 'rgba(247,244,239,0.65)' }}>
                     {isDone ? 'Done' : TOOL_SUBLINE[safeTool] ?? 'Opens a tool'}
                   </span>
                 </span>
                 {!isDone && hasRoute && (
-                  <ArrowRight className="h-4 w-4 text-muted-foreground shrink-0" />
+                  <ArrowRight className="h-4 w-4 shrink-0" style={{ color: 'rgba(247,244,239,0.4)' }} />
                 )}
               </button>
             </li>
           );
         })}
         {loading && steps.length === 0 && (
-          <li className="rounded-xl border border-border/40 bg-background/40 px-3 py-4 text-center text-xs text-muted-foreground">
+          <li
+            className="rounded-xl px-3 py-4 text-center text-xs text-cream"
+            style={{ background: 'rgba(247,244,239,0.05)', border: '1px solid rgba(247,244,239,0.10)' }}
+          >
             Shaping today for you…
           </li>
         )}
@@ -474,7 +486,8 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
         <button
           type="button"
           onClick={onEditLifeContext}
-          className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-background/70 text-primary px-3 py-1.5 text-xs font-medium hover:bg-primary/10 transition-colors"
+          className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-cream transition-colors"
+          style={{ background: 'rgba(247,244,239,0.08)', border: '1px solid rgba(247,244,239,0.18)' }}
         >
           <Pencil className="h-3.5 w-3.5" /> Update what I'm carrying
         </button>
@@ -482,3 +495,4 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
     </motion.div>
   );
 }
+

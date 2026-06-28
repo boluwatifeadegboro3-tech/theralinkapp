@@ -68,7 +68,7 @@ export function HistoryInsightBanner({ icon, title, subtitle, actionLabel, actio
           alignItems: 'center',
           gap: 6,
           background: FOREST,
-          color: '#fff',
+          color: '#f7f4ef',
           borderRadius: 999,
           padding: '7px 14px',
           fontSize: 12,

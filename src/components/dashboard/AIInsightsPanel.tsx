@@ -56,7 +56,7 @@ const typeStyles: Record<string, { bg: string; border: string; iconBg: string; b
     bg: 'bg-blue-500/5',
     border: 'border-blue-500/20',
     iconBg: 'bg-blue-500/10 text-blue-600',
-    badge: 'bg-blue-500 text-white',
+    badge: 'bg-sage text-cream',
   },
   celebration: {
     bg: 'bg-success/5',
@@ -68,13 +68,13 @@ const typeStyles: Record<string, { bg: string; border: string; iconBg: string; b
     bg: 'bg-amber-500/5',
     border: 'border-amber-500/20',
     iconBg: 'bg-amber-500/10 text-amber-600',
-    badge: 'bg-amber-500 text-white',
+    badge: 'bg-gold text-ink',
   },
   connection: {
     bg: 'bg-violet-500/5',
     border: 'border-violet-500/20',
     iconBg: 'bg-violet-500/10 text-violet-600',
-    badge: 'bg-violet-500 text-white',
+    badge: 'bg-forest text-cream',
   },
 };
 

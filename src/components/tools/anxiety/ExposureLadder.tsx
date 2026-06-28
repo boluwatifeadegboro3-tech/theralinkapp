@@ -185,7 +185,7 @@ export function ExposureLadder() {
                     </span>
                     <Badge 
                       variant="outline" 
-                      className={`${getIntensityColor(item.intensity_level)} text-white border-0 text-xs`}
+                      className={`${getIntensityColor(item.intensity_level)} text-cream border-0 text-xs`}
                     >
                       {getIntensityLabel(item.intensity_level)} ({item.intensity_level}/10)
                     </Badge>

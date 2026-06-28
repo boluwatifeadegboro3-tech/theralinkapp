@@ -9,16 +9,16 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-ink text-white hover:bg-primary",
-        destructive: "bg-secondary text-secondary-foreground hover:bg-secondary/90",
-        outline: "border-[1.5px] border-card-border bg-transparent text-foreground hover:border-primary/40 hover:text-primary",
-        secondary: "bg-transparent border-[1.5px] border-card-border text-muted-foreground hover:text-foreground hover:border-primary/40",
-        ghost: "bg-transparent text-muted-foreground hover:text-foreground hover:bg-accent",
-        link: "text-primary underline-offset-4 hover:underline",
-        hero: "bg-ink text-white hover:bg-primary shadow-soft",
-        safety: "bg-secondary text-secondary-foreground hover:bg-secondary/90 shadow-soft",
-        success: "bg-primary text-primary-foreground hover:bg-primary/90",
-        soft: "bg-primary/10 text-primary hover:bg-primary/20 border-0",
+        default: "bg-forest text-cream hover:bg-forest-soft",
+        destructive: "bg-rust text-cream hover:bg-rust/90",
+        outline: "border-[1.5px] border-card-border bg-transparent text-foreground hover:border-sage/40 hover:text-sage",
+        secondary: "bg-sage text-cream hover:bg-sage/90",
+        ghost: "bg-transparent text-ink-soft hover:text-foreground hover:bg-accent",
+        link: "text-sage underline-offset-4 hover:underline",
+        hero: "bg-forest text-cream hover:bg-forest-soft shadow-soft",
+        safety: "bg-rust text-cream hover:bg-rust/90 shadow-soft",
+        success: "bg-sage text-cream hover:bg-sage/90",
+        soft: "bg-sage-pale text-forest hover:bg-sage-pale/70 border-0",
       },
       size: {
         default: "h-11 px-6 text-sm",

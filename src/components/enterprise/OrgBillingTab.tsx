@@ -123,7 +123,7 @@ export function OrgBillingTab({ license, isAdmin, organizationId }: OrgBillingTa
             <div className="text-right">
               {isFreeLicense ? (
                 <>
-                  <Badge className="bg-green-600 text-white">Complimentary</Badge>
+                  <Badge className="bg-sage text-cream">Complimentary</Badge>
                   <p className="text-sm text-muted-foreground mt-1">Admin Plan</p>
                 </>
               ) : (
@@ -180,7 +180,7 @@ export function OrgBillingTab({ license, isAdmin, organizationId }: OrgBillingTa
           </CardHeader>
           <CardContent>
             <div className="text-center py-4">
-              <Badge className="bg-green-600 text-white mb-3">Complimentary Admin Plan</Badge>
+              <Badge className="bg-sage text-cream mb-3">Complimentary Admin Plan</Badge>
               <p className="text-muted-foreground">
                 This organization is on a complimentary plan for platform administrators.
                 No billing management is required.

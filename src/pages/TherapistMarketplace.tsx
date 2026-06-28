@@ -49,7 +49,7 @@ function Avatar({ name, src, id, size = 52 }: { name: string; src?: string | nul
   }
   return (
     <div
-      className="rounded-full flex items-center justify-center shrink-0 text-white font-semibold"
+      className="rounded-full flex items-center justify-center shrink-0 text-cream font-semibold"
       style={{
         width: size,
         height: size,
@@ -138,7 +138,7 @@ function Card({
         style={
           requested
             ? { background: '#eef6f1', color: '#4a7a65', border: '1px solid #c8e0d4' }
-            : { background: FOREST_DEEP, color: '#fff', border: '1px solid transparent' }
+            : { background: FOREST_DEEP, color: '#f7f4ef', border: '1px solid transparent' }
         }
       >
         {requested ? 'Requested ✓' : 'Request session'}
@@ -297,7 +297,7 @@ export default function TherapistMarketplace() {
           <Link
             to="/my-therapist"
             className="inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold shadow-large"
-            style={{ background: FOREST_DEEP, color: '#fff' }}
+            style={{ background: FOREST_DEEP, color: '#f7f4ef' }}
           >
             <span
               className="inline-flex items-center justify-center rounded-full text-xs"

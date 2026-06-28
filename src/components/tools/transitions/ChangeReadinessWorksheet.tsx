@@ -28,7 +28,7 @@ const STAGES: Record<Stage, StageConfig> = {
   'pre-contemplation': {
     label: 'Pre-contemplation',
     description: "Not yet thinking about changing — or feeling like change isn't possible.",
-    color: 'bg-slate-100 text-slate-700 border-slate-200',
+    color: 'bg-cream-deep text-slate-700 border-slate-200',
     prompts: [
       "What concerns, if any, do you have about the current situation?",
       "What would need to be different for you to consider making a change?",
