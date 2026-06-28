@@ -77,6 +77,9 @@ export default function Reflect() {
 
       void fireMilestone('first_reflection');
       try { window.dispatchEvent(new CustomEvent('theralink:reflection-saved')); } catch {}
+      import('@/lib/memory').then(({ rememberFromText }) =>
+        rememberFromText({ text: `${q1}\n${a1}\n\n${q2}\n${a2}`, source_type: 'reflection' })
+      );
       toast({ title: 'Saved', description: 'Your reflection is in your history.' });
       navigate('/history');
     } catch (e: any) {

@@ -3463,6 +3463,51 @@ export type Database = {
         }
         Relationships: []
       }
+      thera_discoveries: {
+        Row: {
+          body: string
+          certainty: string
+          confidence: number
+          created_at: string
+          dismissed: boolean
+          evidence: Json
+          id: string
+          kind: string
+          surfaced_at: string | null
+          user_id: string
+          user_marked_inaccurate: boolean
+          week_of: string | null
+        }
+        Insert: {
+          body: string
+          certainty?: string
+          confidence?: number
+          created_at?: string
+          dismissed?: boolean
+          evidence?: Json
+          id?: string
+          kind: string
+          surfaced_at?: string | null
+          user_id: string
+          user_marked_inaccurate?: boolean
+          week_of?: string | null
+        }
+        Update: {
+          body?: string
+          certainty?: string
+          confidence?: number
+          created_at?: string
+          dismissed?: boolean
+          evidence?: Json
+          id?: string
+          kind?: string
+          surfaced_at?: string | null
+          user_id?: string
+          user_marked_inaccurate?: boolean
+          week_of?: string | null
+        }
+        Relationships: []
+      }
       theralink_notices_dismissed: {
         Row: {
           dismissed_at: string
@@ -4508,6 +4553,135 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      user_intelligence_profile: {
+        Row: {
+          anxiety_triggers: Json
+          created_at: string
+          drains_when: Json
+          energy_pattern: string | null
+          frequent_people: Json
+          last_rebuilt_at: string | null
+          mood_trend_14d: string | null
+          preferred_coping: Json
+          recent_wins: Json
+          signal_count: number
+          sleep_trend_14d: string | null
+          stress_trend_14d: string | null
+          struggle_windows: Json
+          thrives_when: Json
+          top_worries: Json
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          anxiety_triggers?: Json
+          created_at?: string
+          drains_when?: Json
+          energy_pattern?: string | null
+          frequent_people?: Json
+          last_rebuilt_at?: string | null
+          mood_trend_14d?: string | null
+          preferred_coping?: Json
+          recent_wins?: Json
+          signal_count?: number
+          sleep_trend_14d?: string | null
+          stress_trend_14d?: string | null
+          struggle_windows?: Json
+          thrives_when?: Json
+          top_worries?: Json
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          anxiety_triggers?: Json
+          created_at?: string
+          drains_when?: Json
+          energy_pattern?: string | null
+          frequent_people?: Json
+          last_rebuilt_at?: string | null
+          mood_trend_14d?: string | null
+          preferred_coping?: Json
+          recent_wins?: Json
+          signal_count?: number
+          sleep_trend_14d?: string | null
+          stress_trend_14d?: string | null
+          struggle_windows?: Json
+          thrives_when?: Json
+          top_worries?: Json
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      user_memory_facts: {
+        Row: {
+          certainty: string
+          confidence: number
+          created_at: string
+          detail: string | null
+          expires_at: string | null
+          first_seen_at: string
+          id: string
+          importance: number
+          kind: string
+          last_seen_at: string
+          mention_count: number
+          meta: Json
+          scope: string
+          source_id: string | null
+          source_type: string | null
+          subject: string
+          updated_at: string
+          user_forgotten: boolean
+          user_id: string
+          user_pinned: boolean
+        }
+        Insert: {
+          certainty?: string
+          confidence?: number
+          created_at?: string
+          detail?: string | null
+          expires_at?: string | null
+          first_seen_at?: string
+          id?: string
+          importance?: number
+          kind: string
+          last_seen_at?: string
+          mention_count?: number
+          meta?: Json
+          scope?: string
+          source_id?: string | null
+          source_type?: string | null
+          subject: string
+          updated_at?: string
+          user_forgotten?: boolean
+          user_id: string
+          user_pinned?: boolean
+        }
+        Update: {
+          certainty?: string
+          confidence?: number
+          created_at?: string
+          detail?: string | null
+          expires_at?: string | null
+          first_seen_at?: string
+          id?: string
+          importance?: number
+          kind?: string
+          last_seen_at?: string
+          mention_count?: number
+          meta?: Json
+          scope?: string
+          source_id?: string | null
+          source_type?: string | null
+          subject?: string
+          updated_at?: string
+          user_forgotten?: boolean
+          user_id?: string
+          user_pinned?: boolean
+        }
+        Relationships: []
       }
       user_memory_items: {
         Row: {

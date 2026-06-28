@@ -8,6 +8,7 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 import { useDraftAutosave } from '@/hooks/useDraftAutosave';
 import { useSmartBack } from '@/hooks/useSmartBack';
 import { PAGE_META } from '@/config/pageMeta';
+import { rememberFromText } from '@/lib/memory';
 
 // No character limit on journal body — write as much as you want.
 const CREAM = '#f4f1ea';
@@ -102,6 +103,7 @@ export default function JournalNewEntry() {
       draft.clear();
       titleDraft.clear();
       try { window.dispatchEvent(new CustomEvent('theralink:journal-saved')); } catch {}
+      rememberFromText({ text: `${finalTitle}\n\n${trimmed}`, source_type: 'journal' });
       toast({ title: 'Entry saved' });
       navigate('/history');
     } catch (err: any) {

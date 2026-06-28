@@ -286,6 +286,12 @@ export function useSupportChat() {
         saveMessage(convId, 'user', input.trim());
       }
 
+      // Fire-and-forget memory extraction on the user's turn.
+      void import('@/lib/memory').then(({ rememberFromText }) =>
+        rememberFromText({ text: input.trim(), source_type: 'thera_chat' })
+      );
+
+
       const resp = await streamPromise;
 
       if (!resp.ok) {
