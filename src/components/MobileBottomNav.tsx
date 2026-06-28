@@ -124,7 +124,7 @@ export const MobileBottomNav = forwardRef<HTMLElement>(function MobileBottomNav(
   return (
     <nav
       ref={ref}
-      className="fixed bottom-0 left-0 right-0 z-50 bg-background/85 backdrop-blur-xl border-t border-card-border"
+      className="fixed bottom-0 left-0 right-0 z-50 bg-card/95 backdrop-blur-xl border-t border-card-border"
       style={{
         paddingBottom: 'env(safe-area-inset-bottom)',
         opacity: isVisible ? 1 : 0,
