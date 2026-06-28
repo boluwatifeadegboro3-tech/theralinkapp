@@ -19,7 +19,7 @@ const PreAuthQuestionnaire = lazy(() => import("./pages/PreAuthQuestionnaire"));
 
 // Core authenticated pages
 const Dashboard = lazy(() => import("./pages/Dashboard"));
-const CheckIn = lazy(() => import("./pages/CheckIn"));
+const CheckIn = lazy(() => import("./pages/CheckInFlow"));
 const Progress = lazy(() => import("./pages/Progress"));
 const GetHelp = lazy(() => import("./pages/GetHelp"));
 const Profile = lazy(() => import("./pages/Profile"));

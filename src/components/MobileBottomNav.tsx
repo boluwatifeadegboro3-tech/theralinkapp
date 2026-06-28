@@ -1,6 +1,6 @@
 import { forwardRef, useEffect, useRef, useState } from 'react';
-import { NavLink } from 'react-router-dom';
-import { Home, BookOpen, BarChart2, AlertTriangle, User, Stethoscope, Shield, Building2 } from 'lucide-react';
+import { NavLink, useNavigate } from 'react-router-dom';
+import { Home, BookOpen, BarChart2, AlertTriangle, User, Stethoscope, Shield, Building2, Plus } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/lib/auth';
 import { setBottomNavVisible } from '@/hooks/useBottomNavVisibility';
@@ -142,6 +142,8 @@ export const MobileBottomNav = forwardRef<HTMLElement>(function MobileBottomNav(
       aria-label={t('aria.mainNavigation')}
       role="navigation"
     >
+      {/* Floating centre + button — opens the daily check in */}
+      <CenterCheckInButton />
       <div className="flex items-center justify-around py-2.5" role="menubar">
         {navItems.map(({ to, icon: Icon, labelKey, navId }) => (
           <NavLink
@@ -171,3 +173,18 @@ export const MobileBottomNav = forwardRef<HTMLElement>(function MobileBottomNav(
     </nav>
   );
 });
+
+function CenterCheckInButton() {
+  const navigate = useNavigate();
+  return (
+    <button
+      type="button"
+      onClick={() => navigate('/check-in')}
+      aria-label="Start daily check in"
+      className="absolute left-1/2 -translate-x-1/2 -top-6 w-12 h-12 rounded-full flex items-center justify-center shadow-md transition-transform active:scale-95"
+      style={{ background: 'hsl(152 45% 38%)', color: '#ffffff' }}
+    >
+      <Plus className="w-5 h-5" />
+    </button>
+  );
+}

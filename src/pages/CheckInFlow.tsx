@@ -1,0 +1,788 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { X, Mic, Square, ArrowRight } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { useAuth } from '@/lib/auth';
+import { supabase } from '@/integrations/supabase/client';
+import { useToast } from '@/hooks/use-toast';
+import { usePageMeta } from '@/hooks/usePageMeta';
+import { PAGE_META } from '@/config/pageMeta';
+
+// --- Design tokens (cream/forest/sage) -----------------------------------
+const CREAM = '#f7f4ef';
+const CREAM_DEEP = '#e8e1d4';
+const FOREST = 'hsl(152 45% 38%)';
+const FOREST_DEEP = '#1f3d33';
+const SAGE = '#7fa593';
+const SAGE_PALE = '#e3ecdf';
+const INK = '#2d2d2d';
+const INK_SOFT = '#6f6a63';
+
+// --- Mood words ----------------------------------------------------------
+const MOOD_WORDS = [
+  'settled', 'heavy', 'anxious', 'flat', 'okay',
+  'tired', 'lighter', 'raw', 'restless', 'grateful',
+];
+
+// --- Body zones ----------------------------------------------------------
+const BODY_ZONES = [
+  { id: 'head', label: 'Head', prompt: 'A busy head. Has it been like this all day?' },
+  { id: 'throat_chest', label: 'Throat / chest', prompt: 'The chest holds a lot. Is it tight or heavy?' },
+  { id: 'stomach', label: 'Stomach', prompt: "Stomach tension usually means something's unresolved." },
+  { id: 'shoulders', label: 'Shoulders / upper back', prompt: 'Shoulders carry the weeks. Yours might need to drop.' },
+  { id: 'hands', label: 'Hands', prompt: 'Restless hands often mean restless thoughts.' },
+  { id: 'legs', label: 'Legs / feet', prompt: 'Heavy legs ask for stillness or a slow walk.' },
+];
+
+// --- Time band -----------------------------------------------------------
+type TimeBand = 'morning' | 'afternoon' | 'evening' | 'late_night';
+function getTimeBand(): TimeBand {
+  const h = new Date().getHours();
+  if (h < 12) return 'morning';
+  if (h < 17) return 'afternoon';
+  if (h < 22) return 'evening';
+  return 'late_night';
+}
+
+// --- Adaptive opening question ------------------------------------------
+function openingQuestionFor(lifeContext: string[], band: TimeBand): string {
+  const ctx = lifeContext.map((s) => s.toLowerCase()).join(' ');
+  const has = (kw: string[]) => kw.some((k) => ctx.includes(k));
+
+  if (has(['grief', 'loss', 'bereave', 'missing'])) {
+    if (band === 'morning') return 'How are you arriving at today, with everything you carry?';
+    if (band === 'afternoon') return "What's stayed with you through today so far?";
+    if (band === 'late_night') return "What's sitting with you tonight?";
+    return "What's been sitting with you today?";
+  }
+  if (has(['burnout', 'exhaust', 'overwhelm', 'tired'])) {
+    if (band === 'morning') return 'How are you arriving at today?';
+    if (band === 'evening' || band === 'late_night') return 'How heavy did today feel?';
+    return "How much of today already feels like a lot?";
+  }
+  if (has(['anxiet', 'panic', 'worry', 'scared', 'fear'])) {
+    if (band === 'late_night') return "What's the thought that keeps coming back tonight?";
+    if (band === 'morning') return "What are you walking into today with?";
+    return "What's pulling at you right now?";
+  }
+  if (has(['relationship', 'family', 'partner', 'lonely', 'friend'])) {
+    if (band === 'afternoon' || band === 'evening') return 'How have you been around people today?';
+    return "What's on your mind about the people in your life?";
+  }
+  if (has(['work', 'career', 'job'])) {
+    if (band === 'morning') return 'How are you walking into work today?';
+    return 'How did work sit with you today?';
+  }
+  // No life context
+  if (band === 'morning') return 'How are you arriving at today?';
+  if (band === 'late_night') return "What's on your mind tonight?";
+  if (band === 'evening') return 'How did today land for you?';
+  return "What's on your mind right now?";
+}
+
+function sentenceStem(moods: string[]): string {
+  if (moods.some((m) => ['heavy', 'raw'].includes(m))) {
+    return 'Finish this: the thing most on my mind right now is…';
+  }
+  if (moods.some((m) => ['lighter', 'grateful'].includes(m))) {
+    return "Finish this: what's felt different today is…";
+  }
+  if (moods.some((m) => ['anxious', 'restless'].includes(m))) {
+    return "Finish this: what I'm most worried about is…";
+  }
+  return 'Finish this: today I feel…';
+}
+
+// --- Voice transcription via edge function ------------------------------
+async function transcribeAudio(blob: Blob): Promise<string | null> {
+  try {
+    // Send as base64 in JSON for simplicity.
+    const buf = await blob.arrayBuffer();
+    const b64 = btoa(String.fromCharCode(...new Uint8Array(buf)));
+    const ext = blob.type.includes('webm') ? 'webm' : blob.type.includes('mp4') ? 'mp4' : 'wav';
+    const { data, error } = await supabase.functions.invoke('transcribe-checkin-audio', {
+      body: { audio_base64: b64, mime: blob.type, ext },
+    });
+    if (error) {
+      console.error('transcribe error', error);
+      return null;
+    }
+    return (data as any)?.text ?? null;
+  } catch (e) {
+    console.error('transcribe failed', e);
+    return null;
+  }
+}
+
+// =========================================================================
+// Main page
+// =========================================================================
+type StepIdx = 0 | 1 | 2 | 3 | 4;
+
+export default function CheckInFlow() {
+  usePageMeta(PAGE_META.checkIn);
+  const { user, profile } = useAuth();
+  const { toast } = useToast();
+  const navigate = useNavigate();
+
+  const [stepIdx, setStepIdx] = useState<StepIdx>(0);
+
+  // Step 1
+  const [openingAnswer, setOpeningAnswer] = useState('');
+  const [voiceUsed, setVoiceUsed] = useState(false);
+  // Step 2
+  const [moods, setMoods] = useState<string[]>([]);
+  const [moodCustom, setMoodCustom] = useState('');
+  const [showCustomMood, setShowCustomMood] = useState(false);
+  // Step 3
+  const [zones, setZones] = useState<string[]>([]);
+  // Step 4
+  const [oneSentence, setOneSentence] = useState('');
+  // Step 5
+  const [reflection, setReflection] = useState<string>('');
+  const [reflectionLoading, setReflectionLoading] = useState(false);
+  const [savedRowId, setSavedRowId] = useState<string | null>(null);
+
+  // Derived
+  const band = useMemo(() => getTimeBand(), []);
+  const lifeContext: string[] = useMemo(() => {
+    const out: string[] = [];
+    const le = (profile as any)?.life_experiences;
+    if (Array.isArray(le)) {
+      for (const g of le) {
+        if (typeof g === 'string') out.push(g);
+        else if (g && typeof g === 'object') {
+          if (typeof g.id === 'string') out.push(g.id);
+          if (Array.isArray(g.items)) for (const it of g.items) out.push(typeof it === 'string' ? it : it?.id ?? '');
+        }
+      }
+    }
+    const goals = (profile as any)?.onboarding_goals;
+    if (Array.isArray(goals)) for (const g of goals) out.push(typeof g === 'string' ? g : g?.id ?? '');
+    const custom = (profile as any)?.custom_focus_areas;
+    if (Array.isArray(custom)) for (const c of custom) out.push(String(c));
+    return out.filter(Boolean);
+  }, [profile]);
+
+  const openingQuestion = useMemo(() => openingQuestionFor(lifeContext, band), [lifeContext, band]);
+  const step4Stem = useMemo(() => sentenceStem(moods), [moods]);
+
+  const allMoods = useMemo(() => (moodCustom.trim() ? [...moods, moodCustom.trim()] : moods), [moods, moodCustom]);
+
+  // Save check-in (when reaching step 5)
+  const saveCheckIn = async () => {
+    if (!user) return null;
+    const payload: any = {
+      user_id: user.id,
+      mode: 'flow_v1',
+      entry_type: 'check_in',
+      time_band: band,
+      opening_question: openingQuestion,
+      opening_answer: openingAnswer || null,
+      mood_words: allMoods.length ? allMoods : null,
+      mood_word_custom: moodCustom.trim() || null,
+      body_zones: zones.length ? zones : null,
+      one_sentence: oneSentence || null,
+      voice_used: voiceUsed,
+      free_text: openingAnswer || null,
+    };
+    const { data, error } = await supabase
+      .from('check_ins')
+      .insert(payload)
+      .select('id')
+      .single();
+    if (error) {
+      console.error('save check-in failed', error);
+      toast({ title: 'Could not save', description: 'Please try again.', variant: 'destructive' });
+      return null;
+    }
+    // Fire global event so Today's Focus refreshes.
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('theralink:checkin-saved', { detail: { id: data?.id } }));
+    }
+    return data?.id ?? null;
+  };
+
+  const generateReflection = async (rowId: string | null) => {
+    setReflectionLoading(true);
+    try {
+      const { data, error } = await supabase.functions.invoke('reflect-on-checkin', {
+        body: {
+          opening_question: openingQuestion,
+          opening_answer: openingAnswer,
+          mood_words: allMoods,
+          body_zones: zones,
+          one_sentence: oneSentence,
+          time_band: band,
+          life_context: lifeContext.slice(0, 6),
+        },
+      });
+      if (!error && (data as any)?.reflection) {
+        const r = (data as any).reflection as string;
+        setReflection(r);
+        if (rowId) {
+          await supabase.from('check_ins').update({ reflection: r }).eq('id', rowId);
+        }
+      } else {
+        setReflection(fallbackReflection());
+      }
+    } catch {
+      setReflection(fallbackReflection());
+    } finally {
+      setReflectionLoading(false);
+    }
+  };
+
+  const fallbackReflection = () => {
+    if (allMoods.includes('heavy') || allMoods.includes('raw')) {
+      return 'You arrived with weight today. Naming it is already a small act of care. Let this evening be a little softer.';
+    }
+    if (allMoods.includes('lighter') || allMoods.includes('grateful')) {
+      return "Something shifted today — that's worth noticing. Try to stay with the lightness for a moment longer.";
+    }
+    return 'Thank you for showing up to this. Even a small check in counts. Your day has been seen.';
+  };
+
+  const advance = async () => {
+    if (stepIdx < 4) {
+      const next = (stepIdx + 1) as StepIdx;
+      // When reaching step 5, save first then generate reflection.
+      if (next === 4) {
+        const id = await saveCheckIn();
+        setSavedRowId(id);
+        setStepIdx(4);
+        generateReflection(id);
+        return;
+      }
+      setStepIdx(next);
+    }
+  };
+
+  const skip = () => {
+    if (stepIdx === 1) return; // not skippable
+    advance();
+  };
+
+  const exit = async () => {
+    // Save partial if user has typed anything.
+    if (openingAnswer || moods.length || zones.length || oneSentence) {
+      await saveCheckIn();
+    }
+    navigate('/dashboard');
+  };
+
+  // --- Render ------------------------------------------------------------
+  return (
+    <div className="min-h-screen flex flex-col" style={{ background: CREAM, color: INK }}>
+      <Header stepIdx={stepIdx} onExit={exit} />
+
+      <main className="flex-1 flex items-center justify-center px-6 pb-12">
+        <div className="w-full max-w-xl">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={stepIdx}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.4, ease: [0.22, 0.61, 0.36, 1] }}
+            >
+              {stepIdx === 0 && (
+                <Step1
+                  question={openingQuestion}
+                  value={openingAnswer}
+                  onChange={setOpeningAnswer}
+                  onVoiceFilled={(t) => { setOpeningAnswer((prev) => (prev ? prev + ' ' + t : t)); setVoiceUsed(true); }}
+                  onContinue={advance}
+                />
+              )}
+              {stepIdx === 1 && (
+                <Step2
+                  selected={moods}
+                  onToggle={(w) => setMoods((prev) => prev.includes(w) ? prev.filter((x) => x !== w) : prev.length >= 2 ? [prev[1], w] : [...prev, w])}
+                  showCustom={showCustomMood}
+                  setShowCustom={setShowCustomMood}
+                  custom={moodCustom}
+                  setCustom={setMoodCustom}
+                  onContinue={advance}
+                />
+              )}
+              {stepIdx === 2 && (
+                <Step3
+                  selected={zones}
+                  onToggle={(id) => setZones((prev) => prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id])}
+                  onContinue={advance}
+                />
+              )}
+              {stepIdx === 3 && (
+                <Step4
+                  stem={step4Stem}
+                  value={oneSentence}
+                  onChange={setOneSentence}
+                  onVoiceFilled={(t) => { setOneSentence((prev) => (prev ? prev + ' ' + t : t)); setVoiceUsed(true); }}
+                  onContinue={advance}
+                />
+              )}
+              {stepIdx === 4 && (
+                <Step5
+                  reflection={reflection}
+                  loading={reflectionLoading}
+                  onTalkToThera={() => navigate(`/thera?context=checkin:${savedRowId ?? ''}`)}
+                  onDone={() => navigate('/dashboard')}
+                />
+              )}
+            </motion.div>
+          </AnimatePresence>
+
+          {/* Skip link — hidden on Step 2 (required) and Step 5 (landing). */}
+          {stepIdx !== 1 && stepIdx !== 4 && (
+            <div className="text-center mt-10">
+              <button
+                onClick={skip}
+                className="text-[13px] underline-offset-4 hover:underline"
+                style={{ color: INK_SOFT, fontFamily: "'Outfit', sans-serif" }}
+              >
+                Skip this one
+              </button>
+            </div>
+          )}
+        </div>
+      </main>
+    </div>
+  );
+}
+
+// --- Header --------------------------------------------------------------
+function Header({ stepIdx, onExit }: { stepIdx: number; onExit: () => void }) {
+  return (
+    <header className="w-full px-5 pt-5 pb-3 flex items-center justify-between">
+      <button
+        onClick={onExit}
+        aria-label="Close check in"
+        className="w-10 h-10 rounded-full flex items-center justify-center transition-colors hover:bg-black/5"
+        style={{ color: FOREST_DEEP }}
+      >
+        <X className="w-5 h-5" />
+      </button>
+      <div className="flex items-center gap-2">
+        {[0, 1, 2, 3, 4].map((i) => (
+          <span
+            key={i}
+            className="w-2 h-2 rounded-full transition-colors"
+            style={{ background: i === stepIdx ? SAGE : CREAM_DEEP }}
+          />
+        ))}
+      </div>
+      <div className="w-10" />
+    </header>
+  );
+}
+
+// --- Shared text input with voice ---------------------------------------
+function TextWithVoice({
+  value, onChange, onVoiceFilled, placeholder, rows = 4, onSubmit,
+}: {
+  value: string;
+  onChange: (s: string) => void;
+  onVoiceFilled: (s: string) => void;
+  placeholder: string;
+  rows?: number;
+  onSubmit?: () => void;
+}) {
+  const [recording, setRecording] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const mediaRef = useRef<MediaRecorder | null>(null);
+  const chunksRef = useRef<Blob[]>([]);
+
+  const startRec = async () => {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const mime = MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm' : 'audio/mp4';
+      const rec = new MediaRecorder(stream, { mimeType: mime });
+      mediaRef.current = rec;
+      chunksRef.current = [];
+      rec.ondataavailable = (e) => { if (e.data.size) chunksRef.current.push(e.data); };
+      rec.onstop = async () => {
+        stream.getTracks().forEach((t) => t.stop());
+        if (!chunksRef.current.length) { setBusy(false); return; }
+        const blob = new Blob(chunksRef.current, { type: mime });
+        if (blob.size < 1500) { setBusy(false); return; }
+        setBusy(true);
+        const text = await transcribeAudio(blob);
+        if (text) onVoiceFilled(text.trim());
+        setBusy(false);
+      };
+      rec.start();
+      setRecording(true);
+    } catch (e) {
+      console.error('mic denied', e);
+    }
+  };
+
+  const stopRec = () => {
+    if (mediaRef.current && mediaRef.current.state !== 'inactive') {
+      mediaRef.current.stop();
+    }
+    setRecording(false);
+  };
+
+  return (
+    <div className="space-y-3">
+      <div className="relative">
+        <textarea
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          placeholder={placeholder}
+          rows={rows}
+          onKeyDown={(e) => {
+            if (onSubmit && e.key === 'Enter' && !e.shiftKey) {
+              e.preventDefault();
+              onSubmit();
+            }
+          }}
+          className="w-full px-4 py-3 pr-12 rounded-2xl border focus:outline-none focus:ring-2 transition-shadow"
+          style={{
+            background: '#ffffff',
+            borderColor: `${SAGE}55`,
+            color: INK,
+            fontFamily: "'Outfit', sans-serif",
+            fontSize: 14,
+            lineHeight: 1.5,
+          }}
+        />
+        <button
+          type="button"
+          onMouseDown={startRec}
+          onMouseUp={stopRec}
+          onMouseLeave={() => recording && stopRec()}
+          onTouchStart={(e) => { e.preventDefault(); startRec(); }}
+          onTouchEnd={(e) => { e.preventDefault(); stopRec(); }}
+          aria-label={recording ? 'Release to transcribe' : 'Hold to record'}
+          className="absolute bottom-3 right-3 w-9 h-9 rounded-full flex items-center justify-center transition-colors"
+          style={{ background: recording ? SAGE : SAGE_PALE, color: recording ? '#ffffff' : FOREST_DEEP }}
+        >
+          {recording ? <Square className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
+        </button>
+      </div>
+      {busy && (
+        <p className="text-[12px] text-center italic" style={{ color: INK_SOFT, fontFamily: "'Cormorant Garamond', serif" }}>
+          transcribing…
+        </p>
+      )}
+    </div>
+  );
+}
+
+// --- Continue button -----------------------------------------------------
+function ContinueButton({ onClick, disabled, label = 'Continue' }: { onClick: () => void; disabled?: boolean; label?: string }) {
+  return (
+    <button
+      onClick={onClick}
+      disabled={disabled}
+      className="mt-8 mx-auto flex items-center gap-2 px-6 py-3 rounded-full transition-all disabled:opacity-40"
+      style={{
+        background: FOREST_DEEP,
+        color: '#ffffff',
+        fontFamily: "'Outfit', sans-serif",
+        fontSize: 14,
+        letterSpacing: 0.3,
+      }}
+    >
+      <span>{label}</span>
+      <ArrowRight className="w-4 h-4" />
+    </button>
+  );
+}
+
+// --- Step 1 --------------------------------------------------------------
+function Step1({ question, value, onChange, onVoiceFilled, onContinue }: {
+  question: string;
+  value: string;
+  onChange: (s: string) => void;
+  onVoiceFilled: (s: string) => void;
+  onContinue: () => void;
+}) {
+  return (
+    <div className="space-y-8 text-center">
+      <h1
+        className="italic px-2"
+        style={{
+          fontFamily: "'Cormorant Garamond', serif",
+          color: FOREST_DEEP,
+          fontSize: 22,
+          lineHeight: 1.35,
+        }}
+      >
+        {question}
+      </h1>
+      <div className="text-left">
+        <TextWithVoice
+          value={value}
+          onChange={onChange}
+          onVoiceFilled={onVoiceFilled}
+          placeholder="Write as much or as little as you want."
+          rows={5}
+          onSubmit={onContinue}
+        />
+      </div>
+      <div className="flex justify-center">
+        <ContinueButton onClick={onContinue} />
+      </div>
+    </div>
+  );
+}
+
+// --- Step 2 --------------------------------------------------------------
+function Step2({
+  selected, onToggle, showCustom, setShowCustom, custom, setCustom, onContinue,
+}: {
+  selected: string[];
+  onToggle: (w: string) => void;
+  showCustom: boolean;
+  setShowCustom: (b: boolean) => void;
+  custom: string;
+  setCustom: (s: string) => void;
+  onContinue: () => void;
+}) {
+  const canContinue = selected.length > 0 || custom.trim().length > 0;
+  return (
+    <div className="space-y-8 text-center">
+      <h1 className="italic" style={{ fontFamily: "'Cormorant Garamond', serif", color: FOREST_DEEP, fontSize: 22 }}>
+        Which word feels true right now?
+      </h1>
+      <p className="text-[13px]" style={{ color: INK_SOFT, fontFamily: "'Outfit', sans-serif" }}>
+        Pick one or two.
+      </p>
+      <div className="flex flex-wrap justify-center gap-2">
+        {MOOD_WORDS.map((w) => {
+          const isOn = selected.includes(w);
+          return (
+            <button
+              key={w}
+              onClick={() => onToggle(w)}
+              className="px-4 py-2 rounded-full text-[14px] transition-colors"
+              style={{
+                background: isOn ? SAGE_PALE : '#ffffff',
+                border: `1px solid ${isOn ? SAGE : CREAM_DEEP}`,
+                color: isOn ? FOREST_DEEP : INK_SOFT,
+                fontFamily: "'Outfit', sans-serif",
+              }}
+            >
+              {isOn ? '✓ ' : ''}{w}
+            </button>
+          );
+        })}
+      </div>
+
+      {!showCustom ? (
+        <button
+          onClick={() => setShowCustom(true)}
+          className="text-[13px] underline-offset-4 hover:underline"
+          style={{ color: INK_SOFT, fontFamily: "'Outfit', sans-serif" }}
+        >
+          None of these feel right
+        </button>
+      ) : (
+        <div className="max-w-sm mx-auto">
+          <input
+            value={custom}
+            onChange={(e) => setCustom(e.target.value)}
+            placeholder="In your own words…"
+            className="w-full px-4 py-3 rounded-full border text-center"
+            style={{
+              background: '#ffffff',
+              borderColor: `${SAGE}55`,
+              color: INK,
+              fontFamily: "'Outfit', sans-serif",
+              fontSize: 14,
+            }}
+          />
+        </div>
+      )}
+
+      <div className="flex justify-center">
+        <ContinueButton onClick={onContinue} disabled={!canContinue} />
+      </div>
+    </div>
+  );
+}
+
+// --- Step 3 --------------------------------------------------------------
+function Step3({ selected, onToggle, onContinue }: {
+  selected: string[];
+  onToggle: (id: string) => void;
+  onContinue: () => void;
+}) {
+  const activePrompt = useMemo(() => {
+    const last = selected[selected.length - 1];
+    return BODY_ZONES.find((z) => z.id === last)?.prompt ?? "Tap where you're feeling it.";
+  }, [selected]);
+
+  return (
+    <div className="space-y-8 text-center">
+      <h1 className="italic" style={{ fontFamily: "'Cormorant Garamond', serif", color: FOREST_DEEP, fontSize: 22 }}>
+        Where are you feeling it today?
+      </h1>
+
+      <div className="flex justify-center">
+        <BodyOutline selected={selected} onToggle={onToggle} />
+      </div>
+
+      <p className="italic px-6" style={{ fontFamily: "'Cormorant Garamond', serif", color: INK_SOFT, fontSize: 16 }}>
+        {activePrompt}
+      </p>
+
+      <div className="flex justify-center">
+        <ContinueButton onClick={onContinue} />
+      </div>
+    </div>
+  );
+}
+
+function BodyOutline({ selected, onToggle }: { selected: string[]; onToggle: (id: string) => void }) {
+  const isOn = (id: string) => selected.includes(id);
+  const stroke = FOREST_DEEP;
+  const fillOn = SAGE_PALE;
+  const fillOff = 'transparent';
+
+  return (
+    <svg viewBox="0 0 200 360" width={200} height={360} aria-label="Body outline">
+      {/* Outline silhouette (very minimal) */}
+      <g fill="none" stroke={stroke} strokeWidth={1.2}>
+        {/* Head */}
+        <circle cx="100" cy="40" r="22" />
+        {/* Neck */}
+        <line x1="100" y1="62" x2="100" y2="78" />
+        {/* Torso */}
+        <path d="M65,90 Q100,80 135,90 L132,200 Q100,210 68,200 Z" />
+        {/* Arms */}
+        <path d="M65,92 L40,170" />
+        <path d="M135,92 L160,170" />
+        {/* Hands */}
+        <circle cx="38" cy="180" r="8" />
+        <circle cx="162" cy="180" r="8" />
+        {/* Legs */}
+        <path d="M82,210 L78,330" />
+        <path d="M118,210 L122,330" />
+        {/* Feet */}
+        <ellipse cx="75" cy="335" rx="10" ry="5" />
+        <ellipse cx="125" cy="335" rx="10" ry="5" />
+      </g>
+
+      {/* Tappable zones */}
+      <ZoneCircle cx={100} cy={40} r={22} on={isOn('head')} onClick={() => onToggle('head')} fillOn={fillOn} fillOff={fillOff} stroke={SAGE} />
+      <ZoneCircle cx={100} cy={110} r={22} on={isOn('throat_chest')} onClick={() => onToggle('throat_chest')} fillOn={fillOn} fillOff={fillOff} stroke={SAGE} label="chest" />
+      <ZoneCircle cx={100} cy={170} r={20} on={isOn('stomach')} onClick={() => onToggle('stomach')} fillOn={fillOn} fillOff={fillOff} stroke={SAGE} label="stomach" />
+      <ZoneCircle cx={100} cy={88} r={36} on={isOn('shoulders')} onClick={() => onToggle('shoulders')} fillOn={fillOn} fillOff={'transparent'} stroke={SAGE} strokeDasharray="3,3" label="shoulders" />
+      <ZoneCircle cx={38} cy={180} r={14} on={isOn('hands')} onClick={() => onToggle('hands')} fillOn={fillOn} fillOff={fillOff} stroke={SAGE} />
+      <ZoneCircle cx={162} cy={180} r={14} on={isOn('hands')} onClick={() => onToggle('hands')} fillOn={fillOn} fillOff={fillOff} stroke={SAGE} />
+      <ZoneCircle cx={100} cy={280} r={36} on={isOn('legs')} onClick={() => onToggle('legs')} fillOn={fillOn} fillOff={fillOff} stroke={SAGE} />
+    </svg>
+  );
+}
+
+function ZoneCircle({ cx, cy, r, on, onClick, fillOn, fillOff, stroke, strokeDasharray, label }: {
+  cx: number; cy: number; r: number; on: boolean; onClick: () => void;
+  fillOn: string; fillOff: string; stroke: string; strokeDasharray?: string; label?: string;
+}) {
+  return (
+    <g style={{ cursor: 'pointer' }} onClick={onClick} aria-label={label}>
+      <circle
+        cx={cx} cy={cy} r={r}
+        fill={on ? fillOn : fillOff}
+        stroke={on ? stroke : 'transparent'}
+        strokeWidth={1.5}
+        strokeDasharray={strokeDasharray}
+        opacity={on ? 0.85 : 1}
+      />
+      {/* Invisible larger hit target */}
+      <circle cx={cx} cy={cy} r={r + 6} fill="transparent" />
+    </g>
+  );
+}
+
+// --- Step 4 --------------------------------------------------------------
+function Step4({ stem, value, onChange, onVoiceFilled, onContinue }: {
+  stem: string;
+  value: string;
+  onChange: (s: string) => void;
+  onVoiceFilled: (s: string) => void;
+  onContinue: () => void;
+}) {
+  return (
+    <div className="space-y-8 text-center">
+      <h1 className="italic px-2" style={{ fontFamily: "'Cormorant Garamond', serif", color: FOREST_DEEP, fontSize: 22 }}>
+        {stem}
+      </h1>
+      <div className="text-left">
+        <TextWithVoice
+          value={value}
+          onChange={onChange}
+          onVoiceFilled={onVoiceFilled}
+          placeholder="One sentence is enough."
+          rows={3}
+          onSubmit={onContinue}
+        />
+      </div>
+      <div className="flex justify-center">
+        <ContinueButton onClick={onContinue} />
+      </div>
+    </div>
+  );
+}
+
+// --- Step 5 --------------------------------------------------------------
+function Step5({ reflection, loading, onTalkToThera, onDone }: {
+  reflection: string;
+  loading: boolean;
+  onTalkToThera: () => void;
+  onDone: () => void;
+}) {
+  return (
+    <div className="space-y-10 text-center">
+      <p className="eyebrow" style={{ color: FOREST }}>What we heard</p>
+
+      {loading ? (
+        <p className="italic" style={{ fontFamily: "'Cormorant Garamond', serif", color: INK_SOFT, fontSize: 18 }}>
+          one moment…
+        </p>
+      ) : (
+        <p
+          className="italic px-2"
+          style={{
+            fontFamily: "'Cormorant Garamond', serif",
+            color: FOREST_DEEP,
+            fontSize: 22,
+            lineHeight: 1.5,
+            maxWidth: 520,
+            margin: '0 auto',
+          }}
+        >
+          {reflection}
+        </p>
+      )}
+
+      <div className="flex flex-col items-center gap-3 pt-4">
+        <button
+          onClick={onTalkToThera}
+          disabled={loading}
+          className="px-6 py-3 rounded-full transition-all disabled:opacity-40"
+          style={{
+            background: FOREST_DEEP,
+            color: '#ffffff',
+            fontFamily: "'Outfit', sans-serif",
+            fontSize: 14,
+          }}
+        >
+          Talk to Thera about this
+        </button>
+        <button
+          onClick={onDone}
+          className="text-[14px] underline-offset-4 hover:underline"
+          style={{ color: INK_SOFT, fontFamily: "'Outfit', sans-serif" }}
+        >
+          Done for today
+        </button>
+      </div>
+    </div>
+  );
+}

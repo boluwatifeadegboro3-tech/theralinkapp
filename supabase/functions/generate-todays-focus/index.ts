@@ -184,6 +184,7 @@ Deno.serve(async (req) => {
     let body: any = {};
     try { body = await req.json(); } catch { /* ignore */ }
     const force = body?.force === true;
+    const preserveHeader = body?.preserve_header === true;
     const today = localDateFromBody(body);
 
     const admin = createClient(SUPABASE_URL, SERVICE);
@@ -206,9 +207,28 @@ Deno.serve(async (req) => {
     const cachedAt = existing?.created_at ? new Date(existing.created_at).getTime() : 0;
     const focusAreasChangedToday = focusUpdatedAt > cachedAt;
 
-    // Per-calendar-day cache. Only regenerate when the user explicitly forces (e.g. focus areas changed)
-    // or when the focus areas were updated AFTER today's row was written.
-    if (existing && existing.steps && !force && !focusAreasChangedToday) {
+    // Pull the most recent check-in in the last 24h. This becomes the "refiner"
+    // signal — it sharpens tone, language, and steps but never overrides the
+    // life_context anchor.
+    const since24 = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+    const { data: recentCheckin } = await admin
+      .from("check_ins")
+      .select("created_at,mood_int,stress_int,feeling_tags,mood_words,mood_word_custom,body_zones,opening_answer,one_sentence,time_band,reflection,free_text")
+      .eq("user_id", user.id)
+      .gte("created_at", since24)
+      .order("created_at", { ascending: false })
+      .limit(1)
+      .maybeSingle();
+
+    const recentCheckinAt = recentCheckin?.created_at ? new Date(recentCheckin.created_at).getTime() : 0;
+    // If a check-in landed after the cached focus was generated, regenerate so
+    // the steps reflect the latest signal. The theme + opening line are
+    // preserved when preserve_header is true (the card header doesn't flicker).
+    const checkinChanged = recentCheckinAt > 0 && recentCheckinAt > cachedAt;
+
+    // Per-calendar-day cache. Regenerate when forced, when focus areas changed
+    // after caching, or when a new check-in landed since we last generated.
+    if (existing && existing.steps && !force && !focusAreasChangedToday && !checkinChanged) {
       return new Response(JSON.stringify({ focus: existing }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
@@ -305,10 +325,20 @@ CORE CONTRACT:
 - NEVER offer alternatives within a step. One action per step.
 
 ANCHORING CONTRACT (the most important rule):
-- The focus MUST stay grounded in the user's focus_areas + custom_focus_areas + onboarding_goals.
+- The focus MUST stay grounded in the user's focus_areas + custom_focus_areas + onboarding_goals. This is the ANCHOR.
 - The theme, opening_line, and at least the FIRST step must clearly reflect what the user is carrying.
 - A user with grief in their focus areas must never receive a focus about work stress.
 - A user with burnout must never receive steps designed for someone with high energy.
+
+RECENT CHECK-IN REFINER (use only if recent_checkin is present):
+- recent_checkin is the user's most recent daily check-in within the last 24 hours.
+- Use it to SHARPEN tone, language, and the specifics of the three steps — never to replace the anchor.
+- If the check-in says they felt lighter today, acknowledge it gently ("today felt a little different — stay with that") while keeping the anchor theme.
+- If the check-in shows fresh anxiety/worry, sharpen the steps toward that specific anxiety while staying anchored.
+- If the check-in shows exhaustion or no sleep, shift step modality toward rest and body-based tools, not thinking exercises.
+- If recent_checkin.body_zones has values, let at least one step address that body area (e.g. chest → breath, stomach → slow walk, shoulders → soft stretch).
+- If recent_checkin.mood_words contains "heavy"/"raw"/"anxious"/"restless", soften the tone and slow the pace.
+- If no recent_checkin, behave normally from focus areas alone.
 
 OPENING LINE RULES — these are strict:
 - Address the user in second person ("you", "your"). Never use first-person ("I", "I'm", "I am").
@@ -366,6 +396,19 @@ OUTPUT — STRICT JSON ONLY, no prose, no markdown:
           top_tags_7d: topTags,
           check_ins_7d_count: last7.length,
         },
+        recent_checkin: recentCheckin ? {
+          when: recentCheckin.created_at,
+          time_band: recentCheckin.time_band ?? null,
+          mood_int: recentCheckin.mood_int ?? null,
+          stress_int: recentCheckin.stress_int ?? null,
+          mood_words: recentCheckin.mood_words ?? [],
+          mood_word_custom: recentCheckin.mood_word_custom ?? null,
+          body_zones: recentCheckin.body_zones ?? [],
+          opening_answer: (recentCheckin.opening_answer ?? "").slice(0, 600),
+          one_sentence: (recentCheckin.one_sentence ?? "").slice(0, 240),
+          free_text: (recentCheckin.free_text ?? "").slice(0, 600),
+          feeling_tags: recentCheckin.feeling_tags ?? [],
+        } : null,
         recent_focuses: recentFocuses.slice(0, 3),
       };
 
@@ -426,16 +469,21 @@ OUTPUT — STRICT JSON ONLY, no prose, no markdown:
 
     if (!focus) focus = buildFallback(focusAreas, customAreas);
 
+    // preserve_header keeps yesterday's-just-set theme + opening_line when
+    // we're only re-running because of a fresh check-in within the same day.
+    const effectiveTheme = (preserveHeader && existing?.theme) ? existing.theme : focus.theme;
+    const effectiveOpening = (preserveHeader && existing?.opening_line) ? existing.opening_line : focus.opening_line;
+
     const insertPayload = {
       user_id: user.id,
       focus_date: today,
-      theme: focus.theme,
-      opening_line: focus.opening_line,
+      theme: effectiveTheme,
+      opening_line: effectiveOpening,
       steps: focus.steps as any,
       // Legacy columns — keep populated so anything still reading them works.
-      anchor: focus.opening_line,
+      anchor: effectiveOpening,
       extension: focus.steps[0]?.instruction ?? "",
-      title: focus.theme,
+      title: effectiveTheme,
       prompt: focus.steps[0]?.instruction ?? "",
       cta_label: focus.steps[0]?.instruction ? "Start now" : "",
       cta_route: focus.steps[0]?.route ?? "none",
