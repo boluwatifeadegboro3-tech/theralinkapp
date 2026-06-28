@@ -400,22 +400,25 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
         <button
           type="button"
           onClick={onEditLifeContext}
-          className="w-full flex flex-wrap items-center gap-1.5 mb-3 rounded-lg px-2 py-1.5 -mx-2 text-left hover:bg-background/50 transition-colors"
+          className="w-full flex flex-wrap items-center gap-1.5 mb-3 rounded-lg px-2 py-1.5 -mx-2 text-left transition-colors"
+          style={{ background: 'transparent' }}
           aria-label="Update what you are carrying"
         >
-          <span className="text-[11px] uppercase tracking-wider text-muted-foreground font-semibold mr-1">
+          <span className="text-[11px] uppercase tracking-wider text-sage-soft font-semibold mr-1">
             Carrying
           </span>
           {carryingLabels.map((label) => (
             <span
               key={label}
-              className="inline-flex items-center rounded-full bg-primary/10 text-primary border border-primary/20 px-2.5 py-0.5 text-[11.5px]"
+              className="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11.5px] text-cream"
+              style={{ background: 'rgba(247,244,239,0.10)', border: '1px solid rgba(247,244,239,0.18)' }}
             >
               {label}
             </span>
           ))}
         </button>
       )}
+
 
 
 
