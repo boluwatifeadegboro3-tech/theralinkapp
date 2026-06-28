@@ -487,7 +487,7 @@ export default function Onboarding() {
                   className="rounded-2xl p-6 text-center"
                   style={{ background: 'linear-gradient(135deg, #f0faf4 0%, #f5ede8 100%)' }}
                 >
-                  <div className="w-14 h-14 rounded-full bg-white/70 flex items-center justify-center mx-auto mb-4">
+                  <div className="w-14 h-14 rounded-full bg-card/70 flex items-center justify-center mx-auto mb-4">
                     <Lock className="h-6 w-6 text-primary" strokeWidth={2.25} />
                   </div>
                   <h2 className="font-display font-light text-2xl text-foreground leading-tight">

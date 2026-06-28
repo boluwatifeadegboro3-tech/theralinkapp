@@ -115,7 +115,7 @@ function SectionHeader({ title, insight }: { title: string; insight?: string }) 
 
 function Card({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
-    <div className={`bg-white rounded-md p-5 ${className}`} style={{ border: `1px solid ${taupeBorder}` }}>
+    <div className={`bg-card rounded-md p-5 ${className}`} style={{ border: `1px solid ${taupeBorder}` }}>
       {children}
     </div>
   );
@@ -270,7 +270,7 @@ function Drawer({ open, onClose, title, children }: { open: boolean; onClose: ()
   return (
     <div className="fixed inset-0 z-50 flex justify-end">
       <div className="absolute inset-0 bg-black/30" onClick={onClose} />
-      <div className="relative bg-white w-full max-w-md h-full overflow-y-auto p-6" style={{ borderLeft: `1px solid ${taupeBorder}` }}>
+      <div className="relative bg-card w-full max-w-md h-full overflow-y-auto p-6" style={{ borderLeft: `1px solid ${taupeBorder}` }}>
         <div className="flex items-center justify-between mb-4">
           <h3 className="font-serif text-xl" style={{ color: forest, fontFamily: "'Cormorant Garamond', Georgia, serif" }}>{title}</h3>
           <button onClick={onClose} className="p-1 hover:bg-cream-deep rounded"><X className="w-4 h-4" /></button>
@@ -361,7 +361,7 @@ export default function Founder() {
             <button
               onClick={fetchData}
               disabled={loading}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md hover:bg-white transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md hover:bg-cream transition-colors"
               style={{ border: `1px solid ${taupeBorder}`, color: forest }}
             >
               <RefreshCw className={`w-3 h-3 ${loading ? "animate-spin" : ""}`} /> Refresh
@@ -457,7 +457,7 @@ export default function Founder() {
                 <h2 className="text-[11px] uppercase tracking-[0.2em] font-medium" style={{ color: taupe }}>Therapists</h2>
                 <button
                   onClick={() => exportCsv(`therapists-${new Date().toISOString().slice(0,10)}.csv`, sortedTherapists as unknown as Record<string, unknown>[])}
-                  className="inline-flex items-center gap-1.5 text-xs px-2.5 py-1.5 rounded-md hover:bg-white"
+                  className="inline-flex items-center gap-1.5 text-xs px-2.5 py-1.5 rounded-md hover:bg-cream"
                   style={{ border: `1px solid ${taupeBorder}`, color: forest }}
                 >
                   <Download className="w-3 h-3" /> CSV
@@ -509,7 +509,7 @@ export default function Founder() {
                 <h2 className="text-[11px] uppercase tracking-[0.2em] font-medium" style={{ color: taupe }}>Clients</h2>
                 <button
                   onClick={() => exportCsv(`clients-${new Date().toISOString().slice(0,10)}.csv`, sortedClients as unknown as Record<string, unknown>[])}
-                  className="inline-flex items-center gap-1.5 text-xs px-2.5 py-1.5 rounded-md hover:bg-white"
+                  className="inline-flex items-center gap-1.5 text-xs px-2.5 py-1.5 rounded-md hover:bg-cream"
                   style={{ border: `1px solid ${taupeBorder}`, color: forest }}
                 >
                   <Download className="w-3 h-3" /> CSV
