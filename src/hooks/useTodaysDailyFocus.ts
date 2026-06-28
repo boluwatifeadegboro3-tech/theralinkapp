@@ -55,7 +55,7 @@ export function useTodaysDailyFocus() {
     return () => clearInterval(id);
   }, []);
 
-  const load = useCallback(async (force = false) => {
+  const load = useCallback(async (opts: { force?: boolean; preserveHeader?: boolean } = {}) => {
     if (!user?.id) {
       setLoading(false);
       return;
@@ -78,7 +78,7 @@ export function useTodaysDailyFocus() {
     const stale = focusUpdated > cachedAt;
     const cached = rowToFocus(existing);
 
-    if (cached && !force && !stale) {
+    if (cached && !opts.force && !stale) {
       setFocus(cached);
       setLoading(false);
       return;
@@ -86,7 +86,11 @@ export function useTodaysDailyFocus() {
 
     try {
       const { data, error } = await supabase.functions.invoke('generate-todays-focus', {
-        body: { local_date, force: force || stale },
+        body: {
+          local_date,
+          force: opts.force || stale,
+          preserve_header: !!opts.preserveHeader,
+        },
       });
       if (!error && data?.focus) {
         const next = rowToFocus(data.focus);
@@ -108,5 +112,20 @@ export function useTodaysDailyFocus() {
     load();
   }, [load, today]);
 
-  return { focus, loading, refresh: () => load(true) };
+  // Listen for a global event fired when a new check-in is saved; quietly
+  // refresh the steps while keeping the existing theme + opening line.
+  useEffect(() => {
+    const handler = () => load({ force: true, preserveHeader: true });
+    if (typeof window !== 'undefined') {
+      window.addEventListener('theralink:checkin-saved', handler);
+      return () => window.removeEventListener('theralink:checkin-saved', handler);
+    }
+  }, [load]);
+
+  return {
+    focus,
+    loading,
+    refresh: () => load({ force: true }),
+    refreshFromCheckin: () => load({ force: true, preserveHeader: true }),
+  };
 }
