@@ -280,9 +280,9 @@ export default function History() {
                   <span
                     style={{
                       fontSize: 10,
-                      letterSpacing: '0.2em',
-                      color: MUTED,
-                      fontWeight: 500,
+                      letterSpacing: '0.22em',
+                      color: SAGE,
+                      fontWeight: 700,
                     }}
                   >
                     {group.label}
