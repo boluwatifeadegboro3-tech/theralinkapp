@@ -382,19 +382,19 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
         <div className="flex items-center gap-3 min-w-0">
           <div
             className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
-            style={{ background: 'rgba(247,244,239,0.14)' }}
+            style={{ background: 'rgba(74,124,106,0.10)' }}
           >
             <TheralinkLogo size="sm" />
           </div>
           <div className="min-w-0">
-            <p className="eyebrow text-sage-soft">Today's Focus</p>
-            <h3 className="font-display font-light text-lg leading-tight text-cream">
-              <em className="text-gold not-italic italic">
+            <p className="eyebrow" style={{ color: SAGE }}>Today's Focus</p>
+            <h3 className="font-display font-light text-lg leading-tight text-foreground">
+              <em className="not-italic italic" style={{ color: SAGE }}>
                 {focus?.theme || (loading ? 'Shaping today for you…' : 'Coming back to yourself today')}
               </em>
             </h3>
             {focus?.opening_line && (
-              <p className="text-[13px] mt-1.5 leading-snug" style={{ color: 'rgba(247,244,239,0.78)' }}>
+              <p className="text-[13px] mt-1.5 leading-snug text-muted-foreground">
                 {focus.opening_line}
               </p>
             )}
@@ -411,14 +411,14 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
           style={{ background: 'transparent' }}
           aria-label="Update what you are carrying"
         >
-          <span className="text-[11px] uppercase tracking-wider text-sage-soft font-semibold mr-1">
+          <span className="text-[11px] uppercase tracking-wider font-semibold mr-1" style={{ color: SAGE }}>
             Carrying
           </span>
           {carryingLabels.map((label) => (
             <span
               key={label}
-              className="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11.5px] text-cream"
-              style={{ background: 'rgba(247,244,239,0.10)', border: '1px solid rgba(247,244,239,0.18)' }}
+              className="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11.5px]"
+              style={{ background: 'rgba(74,124,106,0.10)', border: '1px solid rgba(74,124,106,0.22)', color: '#1e3a2f' }}
             >
               {label}
             </span>
@@ -446,34 +446,34 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                 className="w-full flex items-center gap-3 text-left rounded-xl px-3 py-3 transition-colors"
                 style={{
                   background: isDone
-                    ? 'rgba(247,244,239,0.04)'
-                    : 'rgba(247,244,239,0.07)',
-                  border: '1px solid rgba(247,244,239,0.10)',
+                    ? 'rgba(74,124,106,0.05)'
+                    : 'rgba(74,124,106,0.08)',
+                  border: '1px solid rgba(74,124,106,0.16)',
                 }}
               >
                 <span
-                  className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 text-cream"
-                  style={{ background: 'rgba(247,244,239,0.14)' }}
+                  className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0"
+                  style={{ background: isDone ? SAGE : 'rgba(74,124,106,0.14)', color: isDone ? '#f7f4ef' : SAGE }}
                 >
                   {isDone ? <Check className="h-4 w-4" /> : WHEN_ICONS[s.when]}
                 </span>
                 <span className="flex-1 min-w-0">
-                  <span className="block text-[11px] uppercase tracking-wider font-semibold text-sage-soft">
+                  <span className="block text-[11px] uppercase tracking-wider font-semibold" style={{ color: SAGE }}>
                     {s.when}
                   </span>
                   <span
-                    className={`block text-sm font-medium leading-snug text-cream ${
+                    className={`block text-sm font-medium leading-snug text-foreground ${
                       isDone ? 'opacity-60 line-through' : ''
                     }`}
                   >
                     {s.instruction}
                   </span>
-                  <span className="block text-[11.5px] mt-0.5" style={{ color: 'rgba(247,244,239,0.65)' }}>
+                  <span className="block text-[11.5px] mt-0.5 text-muted-foreground">
                     {isDone ? 'Done' : TOOL_SUBLINE[safeTool] ?? 'Opens a tool'}
                   </span>
                 </span>
                 {!isDone && hasRoute && (
-                  <ArrowRight className="h-4 w-4 shrink-0" style={{ color: 'rgba(247,244,239,0.4)' }} />
+                  <ArrowRight className="h-4 w-4 shrink-0" style={{ color: SAGE, opacity: 0.6 }} />
                 )}
               </button>
             </li>
@@ -481,8 +481,8 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
         })}
         {loading && steps.length === 0 && (
           <li
-            className="rounded-xl px-3 py-4 text-center text-xs text-cream"
-            style={{ background: 'rgba(247,244,239,0.05)', border: '1px solid rgba(247,244,239,0.10)' }}
+            className="rounded-xl px-3 py-4 text-center text-xs text-muted-foreground"
+            style={{ background: 'rgba(74,124,106,0.05)', border: '1px solid rgba(74,124,106,0.14)' }}
           >
             Shaping today for you…
           </li>
@@ -493,12 +493,13 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
         <button
           type="button"
           onClick={onEditLifeContext}
-          className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-cream transition-colors"
-          style={{ background: 'rgba(247,244,239,0.08)', border: '1px solid rgba(247,244,239,0.18)' }}
+          className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-colors"
+          style={{ background: 'rgba(74,124,106,0.10)', border: '1px solid rgba(74,124,106,0.22)', color: SAGE }}
         >
           <Pencil className="h-3.5 w-3.5" /> Update what I'm carrying
         </button>
       </div>
+
     </motion.div>
   );
 }
