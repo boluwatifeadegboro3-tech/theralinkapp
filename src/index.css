@@ -114,50 +114,61 @@
   }
 
 
-  /* App is light/cream only — mirror tokens for any .dark scope */
+  /* App is light/cream only — .dark scope mirrors :root */
   .dark {
     --background: 36 35% 95%;
     --surface-warm: 36 50% 98%;
-    --foreground: 28 11% 9%;
+    --foreground: 36 14% 14%;
     --card: 0 0% 100%;
-    --card-foreground: 28 11% 9%;
-    --card-border: 33 18% 87%;
+    --card-foreground: 36 14% 14%;
+    --card-border: 36 33% 91%;
     --popover: 0 0% 100%;
-    --popover-foreground: 28 11% 9%;
-    --primary: 156 27% 39%;
-    --primary-foreground: 0 0% 100%;
+    --popover-foreground: 36 14% 14%;
+    --primary: 156 26% 39%;
+    --primary-foreground: 36 35% 95%;
     --secondary: 16 53% 49%;
-    --secondary-foreground: 0 0% 100%;
-    --muted: 36 30% 92%;
-    --muted-foreground: 30 5% 33%;
-    --faint-foreground: rgba(154,147,144,1);
-    --accent: 156 20% 92%;
-    --accent-foreground: 156 27% 30%;
+    --secondary-foreground: 36 35% 95%;
+    --muted: 36 33% 91%;
+    --muted-foreground: 36 8% 32%;
+    --faint-foreground: #8b8478;
+    --accent: 144 17% 87%;
+    --accent-foreground: 152 33% 18%;
     --destructive: 16 53% 49%;
-    --destructive-foreground: 0 0% 100%;
+    --destructive-foreground: 36 35% 95%;
     --safety: 16 53% 49%;
-    --safety-foreground: 0 0% 100%;
-    --success: 156 27% 39%;
-    --success-foreground: 0 0% 100%;
+    --safety-foreground: 36 35% 95%;
+    --success: 156 26% 39%;
+    --success-foreground: 36 35% 95%;
     --warning: 36 36% 54%;
-    --warning-foreground: 28 11% 9%;
+    --warning-foreground: 36 14% 14%;
     --gold: 36 36% 54%;
-    --ink: 28 11% 9%;
-    --border: 33 18% 87%;
-    --input: 36 50% 98%;
-    --ring: 156 27% 39%;
+    --rust: 16 53% 49%;
+    --ink: 36 14% 14%;
+    --ink-soft: 36 8% 32%;
+    --ink-muted: 36 8% 51%;
+    --cream: 36 35% 95%;
+    --cream-deep: 36 33% 91%;
+    --sage: 156 26% 39%;
+    --sage-soft: 144 16% 60%;
+    --sage-pale: 144 17% 87%;
+    --forest: 152 33% 18%;
+    --forest-soft: 152 30% 25%;
+    --border: 36 33% 91%;
+    --input: 0 0% 100%;
+    --ring: 156 26% 39%;
 
-    --sidebar-background: 36 50% 98%;
-    --sidebar-foreground: 28 11% 9%;
-    --sidebar-primary: 156 27% 39%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 156 20% 92%;
-    --sidebar-accent-foreground: 156 27% 30%;
-    --sidebar-border: 33 18% 87%;
-    --sidebar-ring: 156 27% 39%;
-    --sidebar: 36 50% 98%;
+    --sidebar-background: 152 33% 18%;
+    --sidebar-foreground: 36 35% 95%;
+    --sidebar-primary: 156 26% 39%;
+    --sidebar-primary-foreground: 36 35% 95%;
+    --sidebar-accent: 152 30% 25%;
+    --sidebar-accent-foreground: 36 35% 95%;
+    --sidebar-border: 152 30% 25%;
+    --sidebar-ring: 156 26% 39%;
+    --sidebar: 152 33% 18%;
   }
 }
+
 
 @layer base {
   * {
