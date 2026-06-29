@@ -111,6 +111,10 @@ export function AddToHomeBanner() {
     setShow(false);
   };
 
+  // Android hardware back / iOS swipe back dismisses the banner instead of
+  // navigating away from the underlying screen.
+  useBackToClose(show, dismiss);
+
   const install = async () => {
     if (deferred) {
       try {
