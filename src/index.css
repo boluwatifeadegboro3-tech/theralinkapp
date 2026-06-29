@@ -479,6 +479,15 @@
   font-family: 'Outfit', ui-sans-serif, system-ui, sans-serif;
   font-weight: 400;
 }
+.landing-theme .landing-nav {
+  padding-top: calc(1.75rem + env(safe-area-inset-top));
+  padding-bottom: 1rem;
+}
+@media (min-width: 768px) {
+  .landing-theme .landing-nav {
+    padding-top: 1rem;
+  }
+}
 .landing-theme .font-display {
   font-family: 'Cormorant Garamond', Georgia, serif;
   font-weight: 300;

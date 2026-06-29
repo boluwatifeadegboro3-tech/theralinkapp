@@ -99,9 +99,9 @@ export default function Landing() {
     <div className="landing-theme min-h-screen flex flex-col">
       {/* ── Sticky Nav ── */}
       <nav
-        className="fixed left-0 right-0 z-50 px-6 md:px-12 py-4 flex items-center justify-between backdrop-blur-md"
+        className="landing-nav sticky left-0 right-0 z-50 px-6 md:px-12 flex items-center justify-between backdrop-blur-md"
         style={{
-          top: 'env(safe-area-inset-top)',
+          top: 0,
           background: 'rgba(247,244,239,0.92)',
           borderBottom: '1px solid var(--ll-border)',
         }}
@@ -130,7 +130,7 @@ export default function Landing() {
         </div>
       </nav>
 
-      <main className="flex-1 pt-[calc(68px+env(safe-area-inset-top))]">
+      <main className="flex-1">
         <EditorialHero audience={audience} onAudienceChange={setAudience} />
 
         {audience === 'therapist' ? (
