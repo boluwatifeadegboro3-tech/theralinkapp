@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { X, Mic, Square, ArrowRight } from 'lucide-react';
+import { X, Mic, Square, ArrowRight, ArrowLeft } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
@@ -367,16 +367,16 @@ export default function CheckInFlow() {
 }
 
 // --- Header --------------------------------------------------------------
-function Header({ stepIdx, onExit }: { stepIdx: number; onExit: () => void }) {
+function Header({ stepIdx, onExit, onBack }: { stepIdx: number; onExit: () => void; onBack: () => void }) {
   return (
     <header className="w-full px-5 pt-5 pb-3 flex items-center justify-between">
       <button
-        onClick={onExit}
-        aria-label="Close check in"
-        className="w-10 h-10 rounded-full flex items-center justify-center transition-colors hover:bg-black/5"
+        onClick={onBack}
+        aria-label={stepIdx === 0 ? 'Close check in' : 'Previous step'}
+        className="w-10 h-10 rounded-full flex items-center justify-center transition-colors hover:bg-black/5 tap-press"
         style={{ color: FOREST_DEEP }}
       >
-        <X className="w-5 h-5" />
+        <ArrowLeft className="w-5 h-5" />
       </button>
       <div className="flex items-center gap-2">
         {[0, 1, 2, 3, 4].map((i) => (
@@ -387,7 +387,14 @@ function Header({ stepIdx, onExit }: { stepIdx: number; onExit: () => void }) {
           />
         ))}
       </div>
-      <div className="w-10" />
+      <button
+        onClick={onExit}
+        aria-label="Close check in"
+        className="w-10 h-10 rounded-full flex items-center justify-center transition-colors hover:bg-black/5 tap-press"
+        style={{ color: FOREST_DEEP }}
+      >
+        <X className="w-5 h-5" />
+      </button>
     </header>
   );
 }
