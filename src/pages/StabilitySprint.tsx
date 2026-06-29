@@ -1,6 +1,6 @@
 import { SplashScreen } from '@/components/SplashScreen';
 import { useNavigate } from 'react-router-dom';
-import { ArrowLeft, Trophy } from 'lucide-react';
+import { Trophy } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { SprintProgress } from '@/components/sprint/SprintProgress';
@@ -8,6 +8,7 @@ import { SprintDayContent } from '@/components/sprint/SprintDayContent';
 import { useStabilitySprint, SPRINT_DAYS } from '@/hooks/useStabilitySprint';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { useToast } from '@/hooks/use-toast';
+import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import confetti from 'canvas-confetti';
 import { motion } from 'framer-motion';
 
@@ -38,9 +39,7 @@ export default function StabilitySprint() {
     return (
       <div className="min-h-screen bg-background">
         <header className="sticky top-0 z-10 bg-background/95 backdrop-blur-sm border-b border-border px-4 py-3">
-          <Button variant="ghost" size="sm" onClick={() => navigate('/dashboard')} className="gap-1">
-            <ArrowLeft className="h-4 w-4" /> Dashboard
-          </Button>
+          <SmartBackButton fallback="/dashboard" label="Dashboard" />
         </header>
         <main className="container mx-auto px-4 py-8 max-w-lg">
           <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}>
@@ -83,9 +82,7 @@ export default function StabilitySprint() {
     return (
       <div className="min-h-screen bg-background">
         <header className="sticky top-0 z-10 bg-background/95 backdrop-blur-sm border-b border-border px-4 py-3">
-          <Button variant="ghost" size="sm" onClick={() => navigate('/dashboard')} className="gap-1">
-            <ArrowLeft className="h-4 w-4" /> Dashboard
-          </Button>
+          <SmartBackButton fallback="/dashboard" label="Dashboard" />
         </header>
         <main className="container mx-auto px-4 py-8 max-w-lg">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
@@ -124,9 +121,7 @@ export default function StabilitySprint() {
   return (
     <div className="min-h-screen bg-background">
       <header className="sticky top-0 z-10 bg-background/95 backdrop-blur-sm border-b border-border px-4 py-3 flex items-center justify-between">
-        <Button variant="ghost" size="sm" onClick={() => navigate('/dashboard')} className="gap-1">
-          <ArrowLeft className="h-4 w-4" /> Back
-        </Button>
+        <SmartBackButton fallback="/dashboard" label="Back" />
         <span className="text-sm font-medium text-muted-foreground">Day {currentDay} of 7</span>
       </header>
       <main className="container mx-auto px-4 py-6 max-w-lg space-y-6">
