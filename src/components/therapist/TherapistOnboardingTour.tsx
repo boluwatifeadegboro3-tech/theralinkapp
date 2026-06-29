@@ -4,9 +4,11 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { X, LayoutDashboard, Users, Activity, ClipboardList, CheckCircle2, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import { supabase } from '@/integrations/supabase/client';
+import { useAuth } from '@/lib/auth';
 
-const TOUR_COUNT_KEY = 'therapist_tour_show_count';
-const MAX_SHOWS = 1;
+const TOUR_COUNT_KEY_PREFIX = 'therapist_tour_show_count:';
+const MAX_SHOWS = 2;
 
 const STEP_KEYS = [
   { icon: '👋', titleKey: 'therapistTour.welcomeTitle', bodyKey: 'therapistTour.welcomeBody', ctaKey: 'therapistTour.letsGo', bg: 'bg-primary/10', isLast: false },
@@ -23,21 +25,63 @@ interface TherapistOnboardingTourProps {
 
 export function TherapistOnboardingTour({ onComplete }: TherapistOnboardingTourProps) {
   const { t } = useTranslation('dashboard');
+  const { user } = useAuth();
   const [visible, setVisible] = useState(false);
   const [step, setStep] = useState(0);
 
   useEffect(() => {
-    const count = parseInt(localStorage.getItem(TOUR_COUNT_KEY) || '0', 10);
-    if (count >= MAX_SHOWS) return;
-    const timer = setTimeout(() => {
-      setVisible(true);
-      localStorage.setItem(TOUR_COUNT_KEY, String(count + 1));
-    }, 800);
-    return () => clearTimeout(timer);
-  }, []);
+    if (!user?.id) return;
+    let cancelled = false;
+    const key = `${TOUR_COUNT_KEY_PREFIX}${user.id}`;
 
-  const dismiss = () => { setVisible(false); onComplete?.(); };
-  const next = () => { if (step < STEP_KEYS.length - 1) setStep(s => s + 1); else dismiss(); };
+    (async () => {
+      // Server-side: if already completed, never show again.
+      const { data } = await supabase
+        .from('profiles')
+        .select('therapist_tour_completed')
+        .eq('id', user.id)
+        .maybeSingle();
+      if (cancelled) return;
+      if ((data as any)?.therapist_tour_completed) return;
+
+      const count = parseInt(localStorage.getItem(key) || '0', 10);
+      if (count >= MAX_SHOWS) return;
+
+      const timer = setTimeout(() => {
+        if (cancelled) return;
+        setVisible(true);
+        localStorage.setItem(key, String(count + 1));
+      }, 800);
+      return () => clearTimeout(timer);
+    })();
+
+    return () => { cancelled = true; };
+  }, [user?.id]);
+
+  const markCompleted = async () => {
+    if (!user?.id) return;
+    try {
+      await supabase
+        .from('profiles')
+        .update({ therapist_tour_completed: true } as any)
+        .eq('id', user.id);
+    } catch {
+      // non-blocking
+    }
+  };
+
+  const dismiss = (opts: { completed?: boolean } = {}) => {
+    setVisible(false);
+    if (opts.completed) void markCompleted();
+    onComplete?.();
+  };
+  const next = () => {
+    if (step < STEP_KEYS.length - 1) {
+      setStep(s => s + 1);
+    } else {
+      dismiss({ completed: true });
+    }
+  };
 
   const current = STEP_KEYS[step];
 
@@ -45,7 +89,7 @@ export function TherapistOnboardingTour({ onComplete }: TherapistOnboardingTourP
     <AnimatePresence>
       {visible && (
         <>
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 bg-black/40 z-50" onClick={dismiss} />
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 bg-black/40 z-50" onClick={() => dismiss()} />
           <motion.div
             initial={{ opacity: 0, scale: 0.92, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -60,7 +104,7 @@ export function TherapistOnboardingTour({ onComplete }: TherapistOnboardingTourP
                     <div key={i} className={cn('h-1.5 rounded-full transition-all duration-300', i === step ? 'w-6 bg-primary' : i < step ? 'w-3 bg-primary/40' : 'w-3 bg-muted')} />
                   ))}
                 </div>
-                <button onClick={dismiss} className="text-muted-foreground hover:text-foreground transition-colors p-1" aria-label={t('therapistTour.closeTour')}>
+                <button onClick={() => dismiss()} className="text-muted-foreground hover:text-foreground transition-colors p-1" aria-label={t('therapistTour.closeTour')}>
                   <X className="w-4 h-4" />
                 </button>
               </div>
@@ -81,7 +125,7 @@ export function TherapistOnboardingTour({ onComplete }: TherapistOnboardingTourP
                   {!current.isLast && <ChevronRight className="w-4 h-4" />}
                 </Button>
                 {step < STEP_KEYS.length - 1 && (
-                  <button onClick={dismiss} className="w-full text-xs text-muted-foreground hover:text-foreground transition-colors py-1">
+                  <button onClick={() => dismiss({ completed: true })} className="w-full text-xs text-muted-foreground hover:text-foreground transition-colors py-1">
                     {t('therapistTour.skipTour')}
                   </button>
                 )}

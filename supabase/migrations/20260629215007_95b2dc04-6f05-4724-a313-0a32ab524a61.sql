@@ -1,0 +1,1 @@
+ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS therapist_tour_completed boolean NOT NULL DEFAULT false;
