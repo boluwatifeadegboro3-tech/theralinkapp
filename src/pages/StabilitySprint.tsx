@@ -82,9 +82,7 @@ export default function StabilitySprint() {
     return (
       <div className="min-h-screen bg-background">
         <header className="sticky top-0 z-10 bg-background/95 backdrop-blur-sm border-b border-border px-4 py-3">
-          <Button variant="ghost" size="sm" onClick={() => navigate('/dashboard')} className="gap-1">
-            <ArrowLeft className="h-4 w-4" /> Dashboard
-          </Button>
+          <SmartBackButton fallback="/dashboard" label="Dashboard" />
         </header>
         <main className="container mx-auto px-4 py-8 max-w-lg">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
