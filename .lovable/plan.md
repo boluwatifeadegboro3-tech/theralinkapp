@@ -1,22 +1,23 @@
-## Plan
+## Goal
+The therapist "Welcome to Your Command Centre" tour should show at most **twice** for a new therapist, then never again — including across devices/browsers.
 
-1. **Fix the landing page scroll issue**
-   - Make the public landing page use the document/window as the scroll surface again instead of being affected by app-style standalone scroll locking.
-   - Keep the authenticated app screens on the native-feel scroll container pattern, but avoid locking the landing page in a way that prevents iOS Safari scrolling.
+## Current behavior
+`src/components/therapist/TherapistOnboardingTour.tsx` already caps at `MAX_SHOWS = 1`, but the counter is stored in a single global `localStorage` key (`therapist_tour_show_count`) that is not namespaced per user. Clearing site data, signing in on another device, or using a different browser resets it, so the tour reappears. There is no server-side record that the therapist has seen it.
 
-2. **Fix the top overlap shown in the screenshot**
-   - Move the fixed landing nav below the iPhone safe area using `env(safe-area-inset-top)`.
-   - Add matching top padding to the landing content so the logo/sign in row never sits behind the Dynamic Island/status bar.
-   - Ensure the nav has a solid cream background and correct z-index so text does not visually collide with browser chrome.
+## Changes
 
-3. **Reduce scroll hanging**
-   - Remove unnecessary `scroll-behavior: smooth` from the primary app scroll container because it can make touch scrolling feel sticky on iOS.
-   - Avoid GPU-heavy `will-change: transform` on the whole scroll surface unless actively needed.
-   - Keep passive scroll listeners and animation-pausing behaviour already added.
+1. **Persist completion server-side on `profiles`**
+   - Add a boolean column `therapist_tour_completed` (default `false`) on `profiles` via a migration.
+   - No new RLS needed — therapists already update their own profile row.
 
-4. **Keep modern app back behaviour**
-   - Preserve the current smart back system and overlay back-to-close behaviour.
-   - Only adjust scroll/layout code, not Today’s Focus, dashboard content, auth, or backend logic.
+2. **Update `TherapistOnboardingTour.tsx`**
+   - Set `MAX_SHOWS = 2`.
+   - Namespace localStorage key by user id: `therapist_tour_show_count:<userId>`.
+   - On mount: load profile; if `therapist_tour_completed === true`, never show. Otherwise read the per-user local counter and show only while `count < 2`. Increment on each show.
+   - When the user reaches the final step or clicks "Skip tour" / X, set `therapist_tour_completed = true` on the profile so it never reappears on any device.
 
-5. **Validate on mobile viewport**
-   - Check `/` at an iPhone-sized viewport for: scrolling works, the top logo is not under the status bar, and the page can reach lower landing sections.
+3. **No other UI changes** — copy, steps, styling untouched.
+
+## Out of scope
+- Client-side app tour rules (separate system).
+- Re-triggering the tour from settings.
