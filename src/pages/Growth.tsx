@@ -6,6 +6,8 @@ import { NextSessionPill } from '@/components/client';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { useGrowthData } from '@/hooks/useGrowthData';
 import { formatFeelingTag } from '@/lib/checkin/tagLabels';
+import { WeeklyDiscoveriesCard } from '@/components/dashboard/WeeklyDiscoveriesCard';
+import { GrowthTimeline } from '@/components/growth/GrowthTimeline';
 
 const FOREST_DEEP = '#2d4a3e';
 const INK = '#1a1a14';
@@ -373,6 +375,10 @@ export default function Growth() {
             Small consistent acts add up. Keep going.
           </p>
         </div>
+
+        {/* Phase 4: Thera's weekly discoveries + personal growth timeline */}
+        <WeeklyDiscoveriesCard />
+        <GrowthTimeline days={60} />
         </div>
       </main>
       <MobileBottomNav />
