@@ -333,7 +333,42 @@ export function useTheralinkNotices(): {
       }
     }
 
+    // ── MEMORY-DRIVEN observations ───────────────────────────────────
+    // Recurring person/trigger that Thera has heard about ≥3 times and has
+    // come up in the last 10 days. Tone is curious, not diagnostic.
+    const tenDaysAgo = Date.now() - 10 * DAY;
+    const recurringFacts = memoryFacts.filter((f) => {
+      if (!f?.subject) return false;
+      if (!['person', 'trigger', 'situation', 'place'].includes(String(f.kind))) return false;
+      if ((f.mention_count ?? 0) < 3) return false;
+      const last = f.last_seen_at ? new Date(f.last_seen_at).getTime() : 0;
+      return last >= tenDaysAgo;
+    });
+    for (const fact of recurringFacts.slice(0, 3)) {
+      const slug = String(fact.subject).toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40);
+      const key = `memory-recurring-${fact.kind}-${slug}`;
+      if (!passesKeyCooldown(key)) continue;
+      const subj = String(fact.subject).trim();
+      let body = '';
+      if (fact.kind === 'person') {
+        body = `${subj.charAt(0).toUpperCase()}${subj.slice(1)} has come up a few times in your entries lately.`;
+      } else if (fact.kind === 'place') {
+        body = `${subj.charAt(0).toUpperCase()}${subj.slice(1)} keeps showing up in what you write.`;
+      } else {
+        body = `${subj.charAt(0).toUpperCase()}${subj.slice(1)} has been on your mind across a few entries.`;
+      }
+      candidates.push({
+        key,
+        tone: 'gentle',
+        title: "I've noticed something",
+        body,
+        kind: 'emotional',
+        cta: { label: 'Explore this with Thera', to: `/thera?seed=${encodeURIComponent(subj)}` },
+      });
+    }
+
     // If a notice was already surfaced today, keep showing that same one all day.
+
     if (surfacedTodayKey) {
       return candidates.find((c) => c.key === surfacedTodayKey) ?? null;
     }
