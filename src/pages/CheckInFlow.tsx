@@ -278,10 +278,18 @@ export default function CheckInFlow() {
     navigate('/dashboard');
   };
 
+  const back = () => {
+    if (stepIdx === 0) {
+      exit();
+      return;
+    }
+    setStepIdx((s) => (s - 1) as StepIdx);
+  };
+
   // --- Render ------------------------------------------------------------
   return (
     <div className="min-h-screen flex flex-col" style={{ background: CREAM, color: INK }}>
-      <Header stepIdx={stepIdx} onExit={exit} />
+      <Header stepIdx={stepIdx} onExit={exit} onBack={back} />
 
       <main className="flex-1 flex items-center justify-center px-6 pb-12">
         <div className="w-full max-w-xl">
