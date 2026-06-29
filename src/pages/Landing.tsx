@@ -55,6 +55,13 @@ export default function Landing() {
   const [audience, setAudience] = useState<Audience>('client');
 
   useEffect(() => {
+    document.documentElement.dataset.publicLanding = 'true';
+    return () => {
+      delete document.documentElement.dataset.publicLanding;
+    };
+  }, []);
+
+  useEffect(() => {
     const w = window as any;
     const fire = () => {
       import('@/hooks/useAnalytics').then(({ trackEvent }) => {
@@ -92,8 +99,9 @@ export default function Landing() {
     <div className="landing-theme min-h-screen flex flex-col">
       {/* ── Sticky Nav ── */}
       <nav
-        className="fixed top-0 left-0 right-0 z-50 px-6 md:px-12 py-4 flex items-center justify-between backdrop-blur-md"
+        className="fixed left-0 right-0 z-50 px-6 md:px-12 py-4 flex items-center justify-between backdrop-blur-md"
         style={{
+          top: 'env(safe-area-inset-top)',
           background: 'rgba(247,244,239,0.92)',
           borderBottom: '1px solid var(--ll-border)',
         }}
@@ -122,7 +130,7 @@ export default function Landing() {
         </div>
       </nav>
 
-      <main className="flex-1 pt-[68px]">
+      <main className="flex-1 pt-[calc(68px+env(safe-area-inset-top))]">
         <EditorialHero audience={audience} onAudienceChange={setAudience} />
 
         {audience === 'therapist' ? (

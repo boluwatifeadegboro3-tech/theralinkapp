@@ -46,9 +46,6 @@ export const AppScrollContainer = forwardRef<HTMLElement, AppScrollContainerProp
         )}
         style={{
           WebkitOverflowScrolling: 'touch',
-          scrollBehavior: 'smooth',
-          willChange: 'transform',
-          transform: 'translateZ(0)',
           paddingLeft: 'env(safe-area-inset-left)',
           paddingRight: 'env(safe-area-inset-right)',
         }}

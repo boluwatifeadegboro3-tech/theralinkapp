@@ -214,6 +214,15 @@
     overflow: hidden;
   }
 
+  html[data-standalone="true"][data-public-landing="true"],
+  html[data-standalone="true"][data-public-landing="true"] body {
+    /* Public landing still uses document scrolling, even when launched as a PWA. */
+    height: auto;
+    min-height: 100dvh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
     font-weight: 400;
