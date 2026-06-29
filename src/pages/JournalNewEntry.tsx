@@ -9,6 +9,7 @@ import { useDraftAutosave } from '@/hooks/useDraftAutosave';
 import { useSmartBack } from '@/hooks/useSmartBack';
 import { PAGE_META } from '@/config/pageMeta';
 import { rememberFromText } from '@/lib/memory';
+import { MemoryJournalPrompts } from '@/components/journal/MemoryJournalPrompts';
 
 // No character limit on journal body — write as much as you want.
 const CREAM = '#f4f1ea';
@@ -270,6 +271,15 @@ export default function JournalNewEntry() {
             padding: 0,
           }}
         />
+
+        {!body.trim() && (
+          <MemoryJournalPrompts
+            onPick={(p) => {
+              setBody(`${p}\n\n`);
+              setTimeout(() => textRef.current?.focus(), 50);
+            }}
+          />
+        )}
 
       </main>
     </div>
