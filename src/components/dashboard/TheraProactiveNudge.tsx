@@ -1,0 +1,60 @@
+import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
+import { X } from 'lucide-react';
+import { useSpiralRisk } from '@/hooks/useSpiralRisk';
+
+/**
+ * Thera-initiated, soft proactive nudge. Surfaces only when the predictor
+ * sees enough signal (watch/elevated). Dismissible for 12h, no alarm tone.
+ */
+export function TheraProactiveNudge() {
+  const { signal, loading } = useSpiralRisk();
+  const [dismissed, setDismissed] = useState(false);
+
+  // Check dismiss state when signal arrives
+  useEffect(() => {
+    if (!signal?.suggestion) return;
+    try {
+      const raw = localStorage.getItem('thera_proactive_dismiss');
+      if (raw && Date.now() - Number(raw) < 12 * 60 * 60 * 1000) {
+        setDismissed(true);
+      }
+    } catch { /* ignore */ }
+  }, [signal]);
+
+  if (loading || !signal?.suggestion || dismissed) return null;
+
+  const dismiss = () => {
+    try { localStorage.setItem('thera_proactive_dismiss', String(Date.now())); } catch { /* ignore */ }
+    setDismissed(true);
+  };
+
+  const isElevated = signal.level === 'elevated';
+  const accent = isElevated ? '#4a7c6a' : '#7a9b8c';
+
+  return (
+    <div
+      className="relative rounded-2xl px-4 py-3.5 pr-9 text-sm bg-white"
+      style={{ borderLeft: `3px solid ${accent}`, border: '1px solid rgba(74,124,106,0.18)', borderLeftWidth: 3, borderLeftColor: accent }}
+    >
+      <p className="eyebrow mb-1" style={{ color: accent }}>From Thera</p>
+      <p className="font-medium text-foreground mb-0.5">{signal.suggestion.title}</p>
+      <p className="text-muted-foreground mb-2.5 leading-relaxed">{signal.suggestion.body}</p>
+      <Link
+        to={signal.suggestion.to}
+        className="inline-flex items-center gap-1 text-sm font-medium"
+        style={{ color: accent }}
+      >
+        {signal.suggestion.cta} ›
+      </Link>
+      <button
+        type="button"
+        onClick={dismiss}
+        aria-label="Not now"
+        className="absolute top-2.5 right-2.5 p-1 rounded-md text-muted-foreground hover:text-foreground hover:bg-foreground/5 transition-colors"
+      >
+        <X className="h-3.5 w-3.5" />
+      </button>
+    </div>
+  );
+}

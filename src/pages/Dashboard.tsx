@@ -28,6 +28,7 @@ import { RiskFlagWarning } from '@/components/dashboard/RiskFlagWarning';
 import { AppTour } from '@/components/onboarding/AppTour';
 import { YourPathTodayCard } from '@/components/dashboard/YourPathTodayCard';
 import { TheralinkNoticeCard } from '@/components/dashboard/TheralinkNoticeCard';
+import { TheraProactiveNudge } from '@/components/dashboard/TheraProactiveNudge';
 
 // WeeklyRecapCard removed — Progress page is the single source.
 import { TherapistSuggestionCard } from '@/components/dashboard/TherapistSuggestionCard';
@@ -174,6 +175,7 @@ export default function Dashboard() {
 
               {/* Between-sessions support cluster: notice sits with the support tools. */}
               <div className="space-y-3">
+                <TheraProactiveNudge />
                 <TheralinkNoticeCard />
                 <BetweenSessionGrid />
               </div>
