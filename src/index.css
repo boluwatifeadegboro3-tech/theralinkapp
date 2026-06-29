@@ -194,7 +194,6 @@
 
 
   html {
-    scroll-behavior: smooth;
     /* Stop the document-level rubber-band bleed in standalone PWA mode. */
     overscroll-behavior-y: none;
   }
@@ -208,8 +207,9 @@
     overscroll-behavior-y: none;
   }
 
-  html[data-standalone="true"], html[data-standalone="true"] body {
-    /* Lock the viewport so the AppScrollContainer is the only scroller. */
+  html[data-standalone="true"][data-app-scroller="true"],
+  html[data-standalone="true"][data-app-scroller="true"] body {
+    /* Lock only routes that register an internal AppScrollContainer. */
     height: 100dvh;
     overflow: hidden;
   }

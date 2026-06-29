@@ -141,7 +141,10 @@ export function ChatInput({ onSend, isLoading, placeholder }: ChatInputProps) {
   }, []);
 
   return (
-    <div className="border-t border-border bg-background p-4">
+    <div
+      className="border-t border-border bg-background px-4 pt-3"
+      style={{ paddingBottom: 'calc(0.75rem + env(safe-area-inset-bottom))' }}
+    >
       <div className="max-w-3xl mx-auto">
         {/* Input container - ChatGPT style pill */}
         <div 

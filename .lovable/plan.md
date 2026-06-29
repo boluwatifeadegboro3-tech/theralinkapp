@@ -1,23 +1,21 @@
-## Goal
-The therapist "Welcome to Your Command Centre" tour should show at most **twice** for a new therapist, then never again — including across devices/browsers.
+## Plan
 
-## Current behavior
-`src/components/therapist/TherapistOnboardingTour.tsx` already caps at `MAX_SHOWS = 1`, but the counter is stored in a single global `localStorage` key (`therapist_tour_show_count`) that is not namespaced per user. Clearing site data, signing in on another device, or using a different browser resets it, so the tour reappears. There is no server-side record that the therapist has seen it.
+1. **Fix the app-wide scroll lock**
+   - Adjust the global standalone/PWA overflow rule so it only locks the document when the active route has a registered internal scroller.
+   - For normal feature pages that rely on document scrolling, allow vertical scrolling again instead of trapping the viewport.
 
-## Changes
+2. **Make feature pages scroll consistently**
+   - Add a small route-level scroll class/data flag in the app shell so pages like tools, history, focus areas, check in, and other TheraLink features are not blocked by the PWA overflow lock.
+   - Keep the existing dashboard internal scroller behavior intact.
 
-1. **Persist completion server-side on `profiles`**
-   - Add a boolean column `therapist_tour_completed` (default `false`) on `profiles` via a migration.
-   - No new RLS needed — therapists already update their own profile row.
+3. **Lower the Thera chat box**
+   - Change the Thera chat screen from `overflow-hidden` full-height stacking to a mobile-safe layout that keeps the composer anchored at the bottom.
+   - Add `env(safe-area-inset-bottom)` spacing so the input sits near the bottom of the screen instead of floating high above it.
+   - Remove smooth auto-scroll behavior inside chat where it can contribute to iOS scroll/input jumpiness.
 
-2. **Update `TherapistOnboardingTour.tsx`**
-   - Set `MAX_SHOWS = 2`.
-   - Namespace localStorage key by user id: `therapist_tour_show_count:<userId>`.
-   - On mount: load profile; if `therapist_tour_completed === true`, never show. Otherwise read the per-user local counter and show only while `count < 2`. Increment on each show.
-   - When the user reaches the final step or clicks "Skip tour" / X, set `therapist_tour_completed = true` on the profile so it never reappears on any device.
+4. **Fix Thera chat empty-state spacing**
+   - Reduce the overly tall empty-message area so the greeting remains centered without pushing the composer upward.
+   - Keep the cream/clinical visual style and existing Thera header/actions.
 
-3. **No other UI changes** — copy, steps, styling untouched.
-
-## Out of scope
-- Client-side app tour rules (separate system).
-- Re-triggering the tour from settings.
+5. **Validate on mobile viewport**
+   - Check `/thera` and at least one feature page on a phone-sized viewport to confirm the chat input is lower and pages can scroll normally.
