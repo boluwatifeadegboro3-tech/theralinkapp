@@ -1,6 +1,6 @@
 import { SplashScreen } from '@/components/SplashScreen';
 import { useNavigate } from 'react-router-dom';
-import { ArrowLeft, Trophy } from 'lucide-react';
+import { Trophy } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { SprintProgress } from '@/components/sprint/SprintProgress';
@@ -8,6 +8,7 @@ import { SprintDayContent } from '@/components/sprint/SprintDayContent';
 import { useStabilitySprint, SPRINT_DAYS } from '@/hooks/useStabilitySprint';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { useToast } from '@/hooks/use-toast';
+import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import confetti from 'canvas-confetti';
 import { motion } from 'framer-motion';
 
