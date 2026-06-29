@@ -375,7 +375,7 @@ export function useTheralinkNotices(): {
 
     // Surface the first viable candidate.
     return candidates[0] ?? null;
-  }, [dash, dismissed, surfaced, user]);
+  }, [dash, dismissed, surfaced, memoryFacts, user]);
 
   // Log surfaced so future loads honour the 1-per-day and 7-day per-key cooldowns.
   useEffect(() => {
