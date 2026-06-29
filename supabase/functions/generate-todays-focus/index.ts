@@ -438,7 +438,10 @@ OUTPUT — STRICT JSON ONLY, no prose, no markdown:
           feeling_tags: recentCheckin.feeling_tags ?? [],
         } : null,
         recent_focuses: recentFocuses.slice(0, 3),
+        memory_facts: memoryFacts.slice(0, 20),
+        intelligence_profile: intelligence ?? null,
       };
+
 
       const callModel = async (extraInstruction = "") => {
         const userMsg = `${extraInstruction}\n\nClient context:\n${JSON.stringify(ctx, null, 2)}\n\nReturn the JSON now.`;
