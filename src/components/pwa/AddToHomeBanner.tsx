@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { X, Plus, Share } from 'lucide-react';
 import { useStandalone } from '@/hooks/useStandalone';
+import { useBackToClose } from '@/hooks/useBackToClose';
 
 const VISIT_COUNT_KEY = 'tl_visit_count';
 const DISMISSED_AT_KEY = 'tl_a2hs_dismissed_at';
