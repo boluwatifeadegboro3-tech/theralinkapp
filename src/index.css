@@ -480,7 +480,7 @@
   font-weight: 400;
 }
 .landing-theme .landing-nav {
-  padding-top: calc(1.75rem + env(safe-area-inset-top));
+  padding-top: calc(3rem + env(safe-area-inset-top));
   padding-bottom: 1rem;
 }
 @media (min-width: 768px) {
