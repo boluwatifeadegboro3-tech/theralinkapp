@@ -32,9 +32,9 @@ export default function SupportChat() {
   if (!user) return null;
 
   return (
-    <div className="h-[100dvh] flex flex-col overflow-hidden bg-background">
+    <div className="h-[100dvh] min-h-screen flex flex-col overflow-hidden bg-background">
       {/* Minimal top navigation */}
-      <header className="border-b border-border/50 bg-background shrink-0">
+      <header className="border-b border-border/50 bg-background shrink-0 safe-pt">
         <div className="max-w-6xl mx-auto px-4 py-2 flex items-center justify-between">
           <SmartBackButton label={t('nav.back')} className="h-8" />
 
