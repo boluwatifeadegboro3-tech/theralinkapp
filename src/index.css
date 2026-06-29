@@ -214,6 +214,15 @@
     overflow: hidden;
   }
 
+  html[data-standalone="true"][data-public-landing="true"],
+  html[data-standalone="true"][data-public-landing="true"] body {
+    /* Public landing still uses document scrolling, even when launched as a PWA. */
+    height: auto;
+    min-height: 100dvh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
     font-weight: 400;
@@ -469,6 +478,15 @@
   color: var(--ll-ink);
   font-family: 'Outfit', ui-sans-serif, system-ui, sans-serif;
   font-weight: 400;
+}
+.landing-theme .landing-nav {
+  padding-top: calc(3rem + env(safe-area-inset-top));
+  padding-bottom: 1rem;
+}
+@media (min-width: 768px) {
+  .landing-theme .landing-nav {
+    padding-top: 1rem;
+  }
 }
 .landing-theme .font-display {
   font-family: 'Cormorant Garamond', Georgia, serif;
