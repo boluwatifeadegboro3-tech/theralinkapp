@@ -11,6 +11,7 @@ import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { LIFE_EXPERIENCE_GROUPS, flattenItemIds } from '@/lib/lifeExperiences';
+import { MemoryFactsPanel } from '@/components/memory/MemoryFactsPanel';
 
 interface Reflection {
   id: string;
@@ -122,6 +123,10 @@ export default function Memory() {
         <p className="text-sm text-muted-foreground leading-relaxed">
           A quiet record of what you've been carrying — the themes you keep coming back to, the things you've written down, the shape of the last few weeks.
         </p>
+
+        {/* What Thera remembers — facts panel with pin/forget controls */}
+        <MemoryFactsPanel />
+
 
         {/* Narrative */}
         {narrative && (

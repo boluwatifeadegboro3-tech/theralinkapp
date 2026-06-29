@@ -8,6 +8,7 @@ import { useGrowthData } from '@/hooks/useGrowthData';
 import { formatFeelingTag } from '@/lib/checkin/tagLabels';
 import { WeeklyDiscoveriesCard } from '@/components/dashboard/WeeklyDiscoveriesCard';
 import { GrowthTimeline } from '@/components/growth/GrowthTimeline';
+import { MentalTwinTrends } from '@/components/growth/MentalTwinTrends';
 
 const FOREST_DEEP = '#2d4a3e';
 const INK = '#1a1a14';
@@ -378,6 +379,7 @@ export default function Growth() {
 
         {/* Phase 4: Thera's weekly discoveries + personal growth timeline */}
         <WeeklyDiscoveriesCard />
+        <MentalTwinTrends />
         <GrowthTimeline days={60} />
         </div>
       </main>
