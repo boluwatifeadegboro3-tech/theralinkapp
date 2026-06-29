@@ -66,15 +66,16 @@ export function useTheralinkNotices(): {
   const { data: dash } = useDashboardData();
   const [dismissed, setDismissed] = useState<DismissedRow[]>([]);
   const [surfaced, setSurfaced] = useState<SurfacedRow[]>([]);
+  const [memoryFacts, setMemoryFacts] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
-  // Load cooldown bookkeeping.
+  // Load cooldown bookkeeping + memory facts.
   useEffect(() => {
     if (!user) { setLoading(false); return; }
     let cancelled = false;
     (async () => {
       const since = new Date(Date.now() - 30 * DAY).toISOString();
-      const [dRes, sRes] = await Promise.all([
+      const [dRes, sRes, mRes] = await Promise.all([
         (supabase as any)
           .from('theralink_notices_dismissed')
           .select('notice_key, dismissed_at')
@@ -85,14 +86,24 @@ export function useTheralinkNotices(): {
           .select('notice_key, surfaced_at')
           .eq('user_id', user.id)
           .gte('surfaced_at', since),
+        (supabase as any)
+          .from('user_memory_facts')
+          .select('kind, scope, subject, detail, mention_count, importance, last_seen_at, first_seen_at, certainty')
+          .eq('user_id', user.id)
+          .eq('user_forgotten', false)
+          .order('importance', { ascending: false })
+          .order('mention_count', { ascending: false })
+          .limit(40),
       ]);
       if (cancelled) return;
       setDismissed((dRes.data ?? []) as DismissedRow[]);
       setSurfaced((sRes.data ?? []) as SurfacedRow[]);
+      setMemoryFacts((mRes.data ?? []) as any[]);
       setLoading(false);
     })();
     return () => { cancelled = true; };
   }, [user]);
+
 
   const dismiss = useCallback(async (key: string) => {
     if (!user) return;
