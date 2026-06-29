@@ -4,9 +4,12 @@ import { useStandalone } from '@/hooks/useStandalone';
 
 const VISIT_COUNT_KEY = 'tl_visit_count';
 const DISMISSED_AT_KEY = 'tl_a2hs_dismissed_at';
+const DISMISSED_AT_VISIT_KEY = 'tl_a2hs_dismissed_at_visit';
 const INSTALLED_KEY = 'tl_a2hs_installed';
 const COOLDOWN_MS = 30 * 24 * 60 * 60 * 1000; // 30 days
 const MIN_VISITS = 2;
+// If the user dismissed once, gently re-surface the prompt on the 5th visit.
+const RESHOW_AT_VISIT = 5;
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
