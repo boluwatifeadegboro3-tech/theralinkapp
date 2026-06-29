@@ -303,6 +303,34 @@ Deno.serve(async (req) => {
     }
     const topTags = [...tagFreq.entries()].sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k]) => k);
 
+    // ── Thera Memory + Intelligence Profile ─────────────────────────────
+    const { data: memoryFactsRaw } = await admin
+      .from("user_memory_facts")
+      .select("kind,scope,subject,detail,certainty,importance,mention_count,last_seen_at,user_pinned")
+      .eq("user_id", user.id)
+      .eq("user_forgotten", false)
+      .order("user_pinned", { ascending: false })
+      .order("importance", { ascending: false })
+      .order("last_seen_at", { ascending: false })
+      .limit(30);
+    const memoryFacts = (memoryFactsRaw ?? []).map((f: any) => ({
+      kind: f.kind,
+      scope: f.scope,
+      subject: f.subject,
+      detail: f.detail,
+      certainty: f.certainty,
+      importance: f.importance,
+      mention_count: f.mention_count,
+      pinned: !!f.user_pinned,
+    }));
+
+    const { data: intelligence } = await admin
+      .from("user_intelligence_profile")
+      .select("mood_trend_14d,stress_trend_14d,sleep_trend_14d,anxiety_triggers,frequent_people,top_worries,recent_wins,preferred_coping,energy_pattern,struggle_windows,thrives_when,drains_when,signal_count")
+      .eq("user_id", user.id)
+      .maybeSingle();
+
+
     let focus: FocusShape | null = null;
 
     const hasEnoughHistory = recentFocuses.length >= 3;
