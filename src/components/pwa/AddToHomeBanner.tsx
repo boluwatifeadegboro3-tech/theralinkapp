@@ -1,12 +1,16 @@
 import { useEffect, useState } from 'react';
 import { X, Plus, Share } from 'lucide-react';
 import { useStandalone } from '@/hooks/useStandalone';
+import { useBackToClose } from '@/hooks/useBackToClose';
 
 const VISIT_COUNT_KEY = 'tl_visit_count';
 const DISMISSED_AT_KEY = 'tl_a2hs_dismissed_at';
+const DISMISSED_AT_VISIT_KEY = 'tl_a2hs_dismissed_at_visit';
 const INSTALLED_KEY = 'tl_a2hs_installed';
 const COOLDOWN_MS = 30 * 24 * 60 * 60 * 1000; // 30 days
 const MIN_VISITS = 2;
+// If the user dismissed once, gently re-surface the prompt on the 5th visit.
+const RESHOW_AT_VISIT = 5;
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -54,16 +58,21 @@ export function AddToHomeBanner() {
 
     let visits = 0;
     let dismissedAt = 0;
+    let dismissedAtVisit = 0;
     let installed = false;
     try {
       visits = Number(localStorage.getItem(VISIT_COUNT_KEY) ?? '0');
       dismissedAt = Number(localStorage.getItem(DISMISSED_AT_KEY) ?? '0');
+      dismissedAtVisit = Number(localStorage.getItem(DISMISSED_AT_VISIT_KEY) ?? '0');
       installed = localStorage.getItem(INSTALLED_KEY) === '1';
     } catch {}
 
     if (installed) return;
     if (visits < MIN_VISITS) return;
-    if (dismissedAt && Date.now() - dismissedAt < COOLDOWN_MS) return;
+
+    // Re-surface on the Nth visit even inside the cooldown window, exactly once.
+    const eligibleReshow = dismissedAtVisit > 0 && visits >= RESHOW_AT_VISIT && visits > dismissedAtVisit;
+    if (dismissedAt && Date.now() - dismissedAt < COOLDOWN_MS && !eligibleReshow) return;
 
     const onPrompt = (e: Event) => {
       e.preventDefault();
@@ -94,9 +103,17 @@ export function AddToHomeBanner() {
   }, [standalone]);
 
   const dismiss = () => {
-    try { localStorage.setItem(DISMISSED_AT_KEY, String(Date.now())); } catch {}
+    try {
+      localStorage.setItem(DISMISSED_AT_KEY, String(Date.now()));
+      const v = Number(localStorage.getItem(VISIT_COUNT_KEY) ?? '0');
+      localStorage.setItem(DISMISSED_AT_VISIT_KEY, String(v));
+    } catch {}
     setShow(false);
   };
+
+  // Android hardware back / iOS swipe back dismisses the banner instead of
+  // navigating away from the underlying screen.
+  useBackToClose(show, dismiss);
 
   const install = async () => {
     if (deferred) {
