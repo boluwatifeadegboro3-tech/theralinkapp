@@ -121,9 +121,7 @@ export default function StabilitySprint() {
   return (
     <div className="min-h-screen bg-background">
       <header className="sticky top-0 z-10 bg-background/95 backdrop-blur-sm border-b border-border px-4 py-3 flex items-center justify-between">
-        <Button variant="ghost" size="sm" onClick={() => navigate('/dashboard')} className="gap-1">
-          <ArrowLeft className="h-4 w-4" /> Back
-        </Button>
+        <SmartBackButton fallback="/dashboard" label="Back" />
         <span className="text-sm font-medium text-muted-foreground">Day {currentDay} of 7</span>
       </header>
       <main className="container mx-auto px-4 py-6 max-w-lg space-y-6">
