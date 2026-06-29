@@ -57,16 +57,21 @@ export function AddToHomeBanner() {
 
     let visits = 0;
     let dismissedAt = 0;
+    let dismissedAtVisit = 0;
     let installed = false;
     try {
       visits = Number(localStorage.getItem(VISIT_COUNT_KEY) ?? '0');
       dismissedAt = Number(localStorage.getItem(DISMISSED_AT_KEY) ?? '0');
+      dismissedAtVisit = Number(localStorage.getItem(DISMISSED_AT_VISIT_KEY) ?? '0');
       installed = localStorage.getItem(INSTALLED_KEY) === '1';
     } catch {}
 
     if (installed) return;
     if (visits < MIN_VISITS) return;
-    if (dismissedAt && Date.now() - dismissedAt < COOLDOWN_MS) return;
+
+    // Re-surface on the Nth visit even inside the cooldown window, exactly once.
+    const eligibleReshow = dismissedAtVisit > 0 && visits >= RESHOW_AT_VISIT && visits > dismissedAtVisit;
+    if (dismissedAt && Date.now() - dismissedAt < COOLDOWN_MS && !eligibleReshow) return;
 
     const onPrompt = (e: Event) => {
       e.preventDefault();
