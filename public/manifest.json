@@ -2,7 +2,7 @@
   "name": "Theralink",
   "short_name": "Theralink",
   "description": "A quieter place for the work between therapy sessions. For therapists in private practice and the people they support.",
-  "theme_color": "#1e3a2f",
+  "theme_color": "#f7f4ef",
   "background_color": "#f7f4ef",
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],

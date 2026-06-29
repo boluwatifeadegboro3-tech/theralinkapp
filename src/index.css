@@ -219,6 +219,23 @@
     font-weight: 400;
     letter-spacing: -0.01em;
   }
+
+  /* Native-feel tap behavior: remove 300ms click delay everywhere, and
+     keep iOS from highlighting taps in slate-grey. */
+  a, button, [role="button"], input, select, textarea, label {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Pause non-essential ambient animations while the user is actively
+     scrolling. The `useIsScrolling` hook toggles this attribute. */
+  html[data-scrolling="true"] .anim-pulse,
+  html[data-scrolling="true"] .anim-flicker,
+  html[data-scrolling="true"] .anim-breath,
+  html[data-scrolling="true"] .animate-float,
+  html[data-scrolling="true"] .animate-pulse-gentle {
+    animation-play-state: paused !important;
+  }
 }
 
 @layer utilities {
@@ -327,6 +344,25 @@
     opacity: 1;
     transform: translateY(0);
   }
+
+  /* GPU-friendly card containment — prevents one card's repaint from
+     invalidating the whole list. Apply to repeating items in long lists. */
+  .card-contain { contain: layout style; }
+
+  /* Native-app tap response: instant scale + opacity dip on press. */
+  .tap-press {
+    transition: transform 120ms ease, opacity 120ms ease;
+  }
+  .tap-press:active {
+    transform: scale(0.97);
+    opacity: 0.85;
+  }
+
+  /* iOS safe-area helpers. */
+  .safe-pt { padding-top: env(safe-area-inset-top); }
+  .safe-pb { padding-bottom: env(safe-area-inset-bottom); }
+  .safe-pl { padding-left: env(safe-area-inset-left); }
+  .safe-pr { padding-right: env(safe-area-inset-right); }
 }
 
 @keyframes float {

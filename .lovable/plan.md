@@ -1,358 +1,113 @@
-# Thera Memory + Intelligence Engine
+## Goal
 
-This is a large vision. To keep it shippable and safe (clinical product, RLS, AI cost), I'll build it in 4 phases. Each phase ends in a usable shipped slice. You approve this plan, then we ship Phase 1 first and review before moving on.
-
-## Guiding principles
-
-- **Transparency over magic**: every "Thera noticed" insight shows the evidence it's based on ("3 journal entries in the last 7 days mention work"). Never fabricate.
-- **Confidence gating**: nothing surfaces until we have enough signal (min entries / time window), to avoid the current "carrying you" hallucination class of bug.
-- **One source of truth**: a single `user_intelligence_profile` row per user that every screen reads from, instead of each card recomputing.
-- **Cost control**: heavy AI runs (profile rebuild, weekly discoveries, spiral prediction) happen on cron + on meaningful events, not on every render.
-- **Plain English, clinical tone**: keeps your existing voice; no hustle/streak gamification language.
+Make Theralink feel like a native mobile app and eliminate scroll hangs. Two shipping batches: navigation/scroll fixes, then native-feel polish.
 
 ---
 
-## Phase 1 — Memory + Intelligence Profile (foundation)
+## Part A — Scroll performance (kill the hang)
 
-Everything else depends on this.
+**1. Single top-level scroll container (iOS fix)**
+- `src/components/layout/AppScrollContainer.tsx` already exists. Audit `src/App.tsx`, `src/index.css`, and route layouts for double-nested `overflow-y: auto` / `overflow: hidden` on ancestors of `#app-scroll`. Remove redundant ones so iOS only has ONE scrolling element.
+- Update `index.css` `html, body, #root` to `overflow: hidden; height: 100dvh` and let `AppScrollContainer` own scroll.
 
-**Database** (one migration)
+**2. Scroll container CSS upgrade**
+- In `AppScrollContainer.tsx`: add `will-change: transform`, `overscroll-behavior: contain`, keep `-webkit-overflow-scrolling: touch` (already there), `transform: translateZ(0)` for compositor layer.
 
-- `user_memory_facts` — atomic remembered facts extracted from journals/check-ins/chats. Columns: `user_id, kind (person|event|trigger|win|worry|routine|preference|coping), subject, detail, source_type, source_id, first_seen_at, last_seen_at, mention_count, confidence, expires_at`.
-- `user_intelligence_profile` — single row per user, rebuilt by edge function. Stores: mood_trend_14d, sleep_trend_14d, anxiety_triggers[], frequent_people[], top_worries[], recent_wins[], preferred_coping[], energy_pattern (morning/evening), struggle_windows[] (e.g. Sunday evenings), last_rebuilt_at, signal_count.
-- `thera_discoveries` — weekly + ad-hoc insights ("you sleep better after journaling"). Columns: kind, body, evidence_jsonb, confidence, week_of, surfaced_at, dismissed.
-- Reuse existing `theralink_notices_*` tables for surfacing.
+**3. Passive listeners audit**
+- `useAppScroll.ts` already passes `{ passive: true }`. Grep for any other `addEventListener('scroll'` / `addEventListener('touchmove'` and convert to passive.
 
-**Edge functions**
+**4. Pause animations during scroll**
+- Add `useIsScrolling()` hook (toggles a `data-scrolling="true"` attribute on `<html>` 150ms after last scroll event from the app scroll container).
+- In `index.css` add:
+  ```css
+  html[data-scrolling="true"] .anim-pulse,
+  html[data-scrolling="true"] .anim-flicker,
+  html[data-scrolling="true"] .anim-breath { animation-play-state: paused; }
+  ```
+- Tag the orb / candle / breath circle components with those classes.
 
-- `extract-memory-facts` — runs after every journal save, check-in save, reflection save, Thera chat turn. Uses Gemini to pull structured facts (people, events, triggers, wins). Writes/updates `user_memory_facts` with dedupe.
-- `rebuild-intelligence-profile` — runs nightly cron + after N new memory facts. Aggregates last 30/60/90 days into the single profile row.
-- `generate-thera-discoveries` — Sunday cron + on-demand. Produces 3–6 evidence-backed discoveries per user.
+**5. Card containment + shadow cleanup**
+- Add a `.card-contain { contain: layout style; }` utility and apply to repeating cards (`JournalCard`, `CheckinCard`, history items, therapist cards).
+- Replace `box-shadow` on animated elements (`YourPathTodayCard`, `TheralinkNoticeCard`, hover lifts) with `filter: drop-shadow()` or remove on scroll-heavy lists.
 
-**Client**
+**6. Lazy images**
+- Sweep `<img>` in `TherapistMarketplace`, `History`, `Library`, `Companions`, profile avatars: add `loading="lazy"` and `decoding="async"`.
 
-- New hook `useIntelligenceProfile()` — single source for personalization.
-- Thera AI chat: inject top 8 relevant memory facts + profile summary into system prompt so it can say "yesterday you mentioned…".
-
-**Acceptance**: send 3 journal entries mentioning "exam" and "sister", then open Thera — it references both naturally with a source link.
-
----
-
-## Phase 2 — Adaptive Today's Focus + Thera Noticed card
-
-Replaces the current generic library.
-
-- Rewrite `generate-todays-focus` to read `user_intelligence_profile` first, then today's check-in. Output is an **insight** ("You've reported poor sleep three nights in a row…") + a single concrete 3-part directive plan. Banned phrases: random tips, "take a deep breath" as standalone.
-- Rename UI label "Today's Focus" → "Today's Insight" only when a real insight exists; fall back to "Today's Focus" otherwise.
-- New `TheraNoticedCard` directly under greeting, sourced from `thera_discoveries` (top 1, rotates). Replaces / upgrades current `TheralinkNoticeCard`. Each bullet shows a tiny "based on…" evidence chip.
-- Replace generic streak copy ("checked in 4 times") with pattern copy from profile ("checked in every morning this week — usually leads to calmer evenings").
-
-**Acceptance**: a user whose profile shows `sleep_trend_14d=down` + `top_worry=work` sees a Today's Insight that names both.
+**7. Virtualise long lists**
+- Install `@tanstack/react-virtual`.
+- Virtualise: `History` timeline, `TherapistMarketplace` results, therapist `ClientList`, journal/check-in history feeds. Threshold: only when list length > 20.
 
 ---
 
-## Phase 3 — Proactive Thera (predict + initiate)
+## Part B — Back-button consistency
 
-- **Spiral prediction**: cron + on-open check using profile signals (sleep down + stress up + negative journal sentiment + low engagement). Surfaces a gentle pre-spiral card: "Today might feel heavier. Want a 3-minute reset?" Honors existing emergency safety rules (not a crisis replacement).
-- **Thera initiates**: on app open, if last_seen > 24h OR yesterday's mood ≤ 4, Thera greets with a memory-grounded opener ("Yesterday felt difficult. Want to tell me what happened?"). Implemented as a dismissible card that deep-links into Thera with a pre-seeded prompt.
-- **Smart Saved Path**: existing "Continue your path" card pulls reason-for-stopping from last session + estimated minutes.
+**1. Standardise on `SmartBackButton`**
+- `useSmartBack` + `SmartBackButton` already exist. Audit every screen's header and replace any `navigate('/dashboard')`, `navigate('/home')`, hardcoded `<Link to="/...">` back arrows with `<SmartBackButton />`.
+- Ensure every non-root screen renders it top-left (Moments, Reflect, Memory, SkillLibrary, Companions, Settings sub-pages, EmergencyCalm, EveningRitual, Tools, TherapistMarketplace detail, all wizard pages).
 
-**Acceptance**: simulate 3 days of declining mood + poor sleep → next app open shows the gentle prediction card.
+**2. Hardware back / modal interception**
+- New hook `useBackDismiss(open, onDismiss)` that pushes a history state when modal/sheet opens and listens for `popstate` to call `onDismiss` instead of navigating.
+- Wire into: spiral modal, AI chat insights panel, bottom sheets, dialogs, Moments overlays, AddToHomeScreen banner.
 
----
+**3. Moments screens**
+- Six Moments (`/moments/*`) and `EmergencyCalm`: close button calls `useSmartBack` with fallback `/dashboard`. Confirm hardware back leaves via same path.
 
-## Phase 4 — Growth Timeline + Weekly Discoveries + Mental Profile page
+**4. Check-in flow internal steps**
+- `CheckInFlow.tsx`: maintain `step` state; the header back button decrements step until step 1, then calls `goBack()` and autosaves draft. Push synthetic history entries per step so hardware back mirrors it.
 
-- **Personal Growth Timeline** route `/growth`: difficult periods survived, mood improvement %, resilience score (composite of self-reported recovery + coping skill usage), skills learned. All derived from existing tables + profile.
-- **Mental Profile** page `/profile/mental`: "You seem to thrive when…" / "Things that usually drain you…" — pulled directly from `user_intelligence_profile`, with edit/forget controls per fact (privacy).
-- **Weekly Discoveries** email + in-app card every Sunday morning, generated by `generate-thera-discoveries`.
-- Per-screen intelligence touches: journal save offers "Remember this?" toggle (writes a high-confidence memory fact), tracks suggest next lesson based on profile, mood screen shows month-over-month delta.
+**5. Thera AI**
+- `SupportChat` back must use SmartBack (not reset to home).
 
-**Acceptance**: after 2 weeks of use, `/growth` and `/profile/mental` render real personalized content without lorem-style filler.
-
----
-
-## Safety, privacy, cost
-
-- All new tables: RLS owner-only + GRANT block per project convention. Memory facts are user-deletable individually and via account deletion cascade.
-- Memory facts have `expires_at` (default 180 days) so the model doesn't reference stale life events forever.
-- AI calls capped: extract on event (cheap Gemini Flash Lite), profile rebuild ≤ 1/day/user, discoveries ≤ 1/week/user, spiral check ≤ 1/12h/user.
-- No new claims of clinical efficacy; copy stays adjunct-to-therapist.
+**6. Slide transitions**
+- Extend the existing `RouteTransition` to detect direction (forward vs back). Track navigation `action` (`PUSH` vs `POP`) via `useNavigationType`. On POP animate outgoing → right, incoming ← left. Forward keeps current fade-up.
 
 ---
 
-## What I will NOT change in this plan
+## Part C — Native-app feel
 
-- Visual design system (sage palette stays).
-- Existing dashboard layout order beyond swapping Today's Focus copy and adding the Thera Noticed card under the greeting.
-- Therapist portal.
+**1. index.html meta**
+- Add `mobile-web-app-capable`, confirm `apple-mobile-web-app-capable`, set `apple-mobile-web-app-status-bar-style="default"`, set `theme-color="#f7f4ef"` (currently forest), update viewport to include `viewport-fit=cover`.
+
+**2. Safe-area insets**
+- `index.css`: apply `env(safe-area-inset-*)` padding to `AppScrollContainer`, `MobileBottomNav` (bottom inset), and any fixed headers (top inset).
+
+**3. Code splitting**
+- Convert route imports in `src/App.tsx` to `React.lazy` + `Suspense` fallback = existing `SplashScreen` / `PageLoader`. Group therapist routes separately from client routes so a client never downloads therapist bundles.
+- Add `<link rel="modulepreload">` warmups for `/check-in` and `/moments` after dashboard mounts (using `requestIdleCallback`).
+
+**4. Fonts**
+- Fonts already use `display=swap` via Google CSS. Verify and add `font-display: swap` to any locally declared `@font-face`.
+
+**5. Caching headers**
+- `public/_headers` already aggressive for hashed assets. Confirm fonts and images covered; no change needed beyond audit.
+
+**6. Tap latency**
+- `index.css`: add global `button, a, [role="button"], input, select, textarea { touch-action: manipulation; }`.
+- Add a `.tap-press` utility (`active:scale-[0.97] active:opacity-90 transition-transform duration-100`) and apply to primary CTAs.
+
+**7. Manifest**
+- Update `public/manifest.json`: switch `background_color` already `#f7f4ef`; switch `theme_color` to `#f7f4ef`. Add 192x192 icon entry if missing.
+
+**8. Add to Home Screen banner**
+- New `src/components/pwa/AddToHomeBanner.tsx`:
+  - Show when: ≥2 visits (counter in `localStorage`), not standalone, not dismissed in last 30 days.
+  - Android/Chrome: listen for `beforeinstallprompt`, fire `prompt()` on tap.
+  - iOS Safari: show inline instructions with Share icon SVG.
+  - Cream background, sage text, forest icon, dismiss × stores `tl_a2hs_dismissed_at`.
+  - Mounted in `App.tsx`, positioned above `MobileBottomNav`.
 
 ---
 
-## Suggested first ship
+## Tech notes
 
-Phase 1 only — memory extraction + intelligence profile + Thera chat grounded in memory. That alone delivers the "this app knows me" feeling and unlocks every later phase. Approve and I'll start there; we review before Phase 2. This is the best architectural proposal I’ve seen for Theralink so far. It solves the right problem in the right order. I would approve it with a few strategic changes because I think you’re building something that could eventually compete with the best AI companions, not just mental health apps.
+- New files: `src/hooks/useIsScrolling.ts`, `src/hooks/useBackDismiss.ts`, `src/components/pwa/AddToHomeBanner.tsx`, virtualised list wrappers as needed.
+- New dep: `@tanstack/react-virtual`.
+- Edits: `index.html`, `index.css`, `App.tsx`, `AppScrollContainer.tsx`, `MobileBottomNav.tsx`, `RouteTransition`, `CheckInFlow.tsx`, `SupportChat`, all Moments pages, `History`, `TherapistMarketplace`, `manifest.json`, every screen header with a back button.
+- No backend/schema changes.
 
-Overall: 9.8/10
+---
 
-The strengths:
+## Out of scope
 
-* It is incremental and shippable.
-
-* It has a single source of truth (user_intelligence_profile).
-
-* It considers AI cost.
-
-* It prioritizes transparency over “AI magic.”
-
-* It avoids unsupported claims by requiring evidence.
-
-* It creates a strong foundation instead of piling on features.
-
-I would only change a few things.
-
-⸻
-
-1. Add a “Memory Importance” score
-
-Not every memory should live for 180 days.
-
-For example:
-
-* “I skipped lunch.” → Low importance
-
-* “My mum died.” → Very high importance
-
-* “I have exams next week.” → Medium until the exam passes
-
-* “I’m scared of abandonment.” → High
-
-* “I like walking when stressed.” → High
-
-Each fact should have something like:
-
-importance_score
-
-The profile rebuild can then prioritize the memories that genuinely shape the user’s experience.
-
-⸻
-
-1. Separate long-term identity from temporary events
-
-Right now everything is a memory fact.
-
-I’d create two layers:
-
-Stable Profile
-
-Things that rarely change.
-
-Examples:
-
-* preferred coping methods
-
-* common anxiety triggers
-
-* communication style
-
-* personality patterns
-
-* recurring fears
-
-* routines
-
-⸻
-
-Active Context
-
-Things happening right now.
-
-Examples:
-
-* exams
-
-* breakup
-
-* job interview
-
-* illness
-
-* argument with partner
-
-That prevents Thera from mentioning an exam six months later.
-
-⸻
-
-1. Add Relationship Memory
-
-One of the biggest opportunities.
-
-Instead of
-
-person
-
-Store
-
-person
-
-relationship
-
-emotional_sentiment
-
-frequency
-
-Example
-
-Sarah
-
-Friend
-
-Usually supportive
-
-Mentioned 18 times
-
-Later Thera can say
-
-“You usually feel calmer after talking to Sarah.”
-
-That feels incredibly personal.
-
-⸻
-
-1. Add AI Confidence Levels
-
-Not just
-
-confidence
-
-But
-
-Observed
-
-Likely
-
-Hypothesis
-
-Example
-
-Observed
-
-You mentioned work stress in 8 journal entries.
-
-Likely
-
-Work appears to be a significant source of stress.
-
-Hypothesis
-
-You may feel more anxious after poor sleep.
-
-Never present hypotheses as facts.
-
-⸻
-
-1. Weekly Profile Evolution
-
-Every Sunday, update the profile with things like:
-
-New trigger discovered
-
-New coping strategy discovered
-
-Mood improving
-
-Energy changing
-
-Biggest challenge this month
-
-That makes the app feel like it’s learning alongside the user.
-
-⸻
-
-1. Add “Forget Me” inside every insight
-
-Every discovery should allow the user to say:
-
-Don’t remember this anymore.
-
-or
-
-This isn’t accurate.
-
-That improves trust and lets users shape their own profile.
-
-⸻
-
-1. Build a Reasoning Layer
-
-Instead of only storing discoveries, store why they exist.
-
-For example:
-
-Discovery:
-
-You sleep better after journaling.
-
-Evidence
-
-Journaled 6 nights.
-
-Average next-day mood 7.9.
-
-Without journaling 5.8.
-
-Confidence High.
-
-Now every insight is explainable.
-
-⸻
-
-1. One thing I would add before Phase 2
-
-Between Phase 1 and Phase 2, I’d insert a small Phase 1.5: Intelligence Validation.
-
-Before showing insights to users, ask:
-
-* Is there enough evidence?
-
-* Is the evidence recent?
-
-* Could this insight be harmful or misleading?
-
-* Has this insight already been shown too often?
-
-* Is this insight actually useful?
-
-Only surface it if it passes.
-
-This quality gate will make Theralink feel much more trustworthy.
-
-⸻
-
-1. Future Vision
-
-Long term, I wouldn’t stop at an Intelligence Profile.
-
-I’d aim for something like a Life Understanding Engine.
-
-Instead of only tracking moods, it gradually understands:
-
-* what motivates the user
-
-* what drains them
-
-* who supports them
-
-* who harms them
-
-* what they avoid
-
-* what helps them recover
-
-* how they make decisions
-
-* what gives them meaning
-
-The app becomes a companion that helps users understand themselves better over months and years, while always grounding suggestions in evidence and allowing users to review, correct, or delete what it remembers.
-
-&nbsp;
+- Native iOS/Android packaging (Capacitor) — web only.
+- Changing brand colors, copy, or feature behavior beyond what's listed.

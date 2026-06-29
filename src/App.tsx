@@ -1,12 +1,14 @@
 import { lazy, Suspense, useEffect } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { createBrowserRouter, RouterProvider, Outlet, Navigate, useLocation } from "react-router-dom";
+import { createBrowserRouter, RouterProvider, Outlet, Navigate, useLocation, useNavigationType } from "react-router-dom";
 import { ThemeProvider } from "next-themes";
 import { AnimatePresence, motion, useReducedMotion, type Transition } from "framer-motion";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { SkipLink } from "@/components/SkipLink";
 import { SplashScreen } from "@/components/SplashScreen";
 import { NavigationTracker } from "@/components/navigation/NavigationTracker";
+import { AddToHomeBanner } from "@/components/pwa/AddToHomeBanner";
+import { useIsScrolling } from "@/hooks/useIsScrolling";
 
 
 // Eagerly load only the landing page — everything else is route-split
@@ -142,18 +144,33 @@ const EASE: Transition["ease"] = [0.25, 0.1, 0.25, 1];
 
 const RouteTransition = () => {
   const location = useLocation();
+  const navType = useNavigationType(); // PUSH | REPLACE | POP
   const reduce = useReducedMotion();
+  const isBack = navType === "POP";
+
   return (
     <AnimatePresence mode="wait" initial={false}>
       <motion.div
         key={location.pathname}
         className="route-frame"
-        initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.98, y: 8 }}
-        animate={reduce ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }}
-        exit={{ opacity: 0 }}
+        initial={
+          reduce
+            ? { opacity: 0 }
+            : isBack
+              ? { opacity: 0, x: -24 }
+              : { opacity: 0, scale: 0.98, y: 8 }
+        }
+        animate={reduce ? { opacity: 1 } : { opacity: 1, x: 0, scale: 1, y: 0 }}
+        exit={
+          reduce
+            ? { opacity: 0 }
+            : isBack
+              ? { opacity: 0, x: 24 }
+              : { opacity: 0 }
+        }
         transition={
           {
-            duration: reduce ? 0.15 : 0.4,
+            duration: reduce ? 0.15 : 0.35,
             ease: EASE,
             exit: { duration: 0.2, ease: "easeOut" },
           } as Transition
@@ -176,11 +193,13 @@ const RouteTransition = () => {
 
 const RootLayout = () => {
   useIdlePrefetch();
+  useIsScrolling();
   return (
     <Suspense fallback={<InitialLoader />}>
       <AppShell>
         <SkipLink />
         <RouteTransition />
+        <AddToHomeBanner />
       </AppShell>
     </Suspense>
   );

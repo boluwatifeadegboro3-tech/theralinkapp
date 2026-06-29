@@ -1,0 +1,171 @@
+import { useEffect, useState } from 'react';
+import { X, Plus, Share } from 'lucide-react';
+import { useStandalone } from '@/hooks/useStandalone';
+
+const VISIT_COUNT_KEY = 'tl_visit_count';
+const DISMISSED_AT_KEY = 'tl_a2hs_dismissed_at';
+const INSTALLED_KEY = 'tl_a2hs_installed';
+const COOLDOWN_MS = 30 * 24 * 60 * 60 * 1000; // 30 days
+const MIN_VISITS = 2;
+
+interface BeforeInstallPromptEvent extends Event {
+  prompt: () => Promise<void>;
+  userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
+}
+
+function isIOS(): boolean {
+  if (typeof navigator === 'undefined') return false;
+  return /iphone|ipad|ipod/i.test(navigator.userAgent) && !(window as any).MSStream;
+}
+
+function isMobile(): boolean {
+  if (typeof window === 'undefined') return false;
+  return window.matchMedia('(max-width: 1023.98px)').matches;
+}
+
+/**
+ * Soft, dismissible "Add to Home Screen" banner.
+ * - Shows after >= 2 visits on mobile
+ * - Hides when installed (standalone) or recently dismissed (30d)
+ * - Uses native beforeinstallprompt where available; iOS gets Share instructions
+ */
+export function AddToHomeBanner() {
+  const standalone = useStandalone();
+  const [show, setShow] = useState(false);
+  const [iosHint, setIosHint] = useState(false);
+  const [deferred, setDeferred] = useState<BeforeInstallPromptEvent | null>(null);
+
+  // Track visit count once per session
+  useEffect(() => {
+    try {
+      if (sessionStorage.getItem('tl_visit_counted') === '1') return;
+      const next = Number(localStorage.getItem(VISIT_COUNT_KEY) ?? '0') + 1;
+      localStorage.setItem(VISIT_COUNT_KEY, String(next));
+      sessionStorage.setItem('tl_visit_counted', '1');
+    } catch {}
+  }, []);
+
+  useEffect(() => {
+    if (standalone) {
+      try { localStorage.setItem(INSTALLED_KEY, '1'); } catch {}
+      return;
+    }
+    if (!isMobile()) return;
+
+    let visits = 0;
+    let dismissedAt = 0;
+    let installed = false;
+    try {
+      visits = Number(localStorage.getItem(VISIT_COUNT_KEY) ?? '0');
+      dismissedAt = Number(localStorage.getItem(DISMISSED_AT_KEY) ?? '0');
+      installed = localStorage.getItem(INSTALLED_KEY) === '1';
+    } catch {}
+
+    if (installed) return;
+    if (visits < MIN_VISITS) return;
+    if (dismissedAt && Date.now() - dismissedAt < COOLDOWN_MS) return;
+
+    const onPrompt = (e: Event) => {
+      e.preventDefault();
+      setDeferred(e as BeforeInstallPromptEvent);
+      setShow(true);
+    };
+    window.addEventListener('beforeinstallprompt', onPrompt as EventListener);
+
+    // iOS Safari never fires beforeinstallprompt — show hint after a short delay
+    const t = window.setTimeout(() => {
+      if (isIOS()) {
+        setIosHint(true);
+        setShow(true);
+      }
+    }, 800);
+
+    const onInstalled = () => {
+      try { localStorage.setItem(INSTALLED_KEY, '1'); } catch {}
+      setShow(false);
+    };
+    window.addEventListener('appinstalled', onInstalled);
+
+    return () => {
+      window.removeEventListener('beforeinstallprompt', onPrompt as EventListener);
+      window.removeEventListener('appinstalled', onInstalled);
+      window.clearTimeout(t);
+    };
+  }, [standalone]);
+
+  const dismiss = () => {
+    try { localStorage.setItem(DISMISSED_AT_KEY, String(Date.now())); } catch {}
+    setShow(false);
+  };
+
+  const install = async () => {
+    if (deferred) {
+      try {
+        await deferred.prompt();
+        const { outcome } = await deferred.userChoice;
+        if (outcome === 'accepted') {
+          try { localStorage.setItem(INSTALLED_KEY, '1'); } catch {}
+        }
+      } catch {}
+      setShow(false);
+    }
+  };
+
+  if (!show) return null;
+
+  return (
+    <div
+      className="fixed left-0 right-0 z-40 px-3 pointer-events-none"
+      style={{
+        bottom: 'calc(var(--bottom-nav-height) + 8px)',
+      }}
+      role="dialog"
+      aria-label="Add Theralink to your home screen"
+    >
+      <div
+        className="pointer-events-auto mx-auto max-w-md rounded-2xl border bg-[#f7f4ef] shadow-md px-4 py-3 flex items-start gap-3"
+        style={{ borderColor: '#efeae0', color: '#1e3a2f' }}
+      >
+        <div
+          className="shrink-0 w-9 h-9 rounded-xl flex items-center justify-center"
+          style={{ background: '#1e3a2f', color: '#f7f4ef' }}
+        >
+          <Plus className="w-5 h-5" strokeWidth={2} />
+        </div>
+        <div className="flex-1 min-w-0">
+          <p className="text-sm font-medium" style={{ color: '#1e3a2f' }}>
+            Add Theralink to your home screen
+          </p>
+          {iosHint ? (
+            <p className="mt-1 text-xs leading-relaxed flex items-center gap-1.5" style={{ color: '#4a7c6a' }}>
+              Tap <Share className="inline w-3.5 h-3.5" /> then "Add to Home Screen" for the full experience.
+            </p>
+          ) : (
+            <p className="mt-1 text-xs" style={{ color: '#4a7c6a' }}>
+              For the full experience.
+            </p>
+          )}
+          {!iosHint && deferred && (
+            <button
+              type="button"
+              onClick={install}
+              className="mt-2 text-xs font-medium underline tap-press"
+              style={{ color: '#4a7c6a' }}
+            >
+              Add to Home Screen
+            </button>
+          )}
+        </div>
+        <button
+          type="button"
+          onClick={dismiss}
+          aria-label="Dismiss"
+          className="shrink-0 w-7 h-7 rounded-full flex items-center justify-center hover:bg-black/5 tap-press"
+          style={{ color: '#5a544c' }}
+        >
+          <X className="w-4 h-4" />
+        </button>
+      </div>
+    </div>
+  );
+}
