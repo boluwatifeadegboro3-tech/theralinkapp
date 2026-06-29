@@ -303,6 +303,34 @@ Deno.serve(async (req) => {
     }
     const topTags = [...tagFreq.entries()].sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k]) => k);
 
+    // ── Thera Memory + Intelligence Profile ─────────────────────────────
+    const { data: memoryFactsRaw } = await admin
+      .from("user_memory_facts")
+      .select("kind,scope,subject,detail,certainty,importance,mention_count,last_seen_at,user_pinned")
+      .eq("user_id", user.id)
+      .eq("user_forgotten", false)
+      .order("user_pinned", { ascending: false })
+      .order("importance", { ascending: false })
+      .order("last_seen_at", { ascending: false })
+      .limit(30);
+    const memoryFacts = (memoryFactsRaw ?? []).map((f: any) => ({
+      kind: f.kind,
+      scope: f.scope,
+      subject: f.subject,
+      detail: f.detail,
+      certainty: f.certainty,
+      importance: f.importance,
+      mention_count: f.mention_count,
+      pinned: !!f.user_pinned,
+    }));
+
+    const { data: intelligence } = await admin
+      .from("user_intelligence_profile")
+      .select("mood_trend_14d,stress_trend_14d,sleep_trend_14d,anxiety_triggers,frequent_people,top_worries,recent_wins,preferred_coping,energy_pattern,struggle_windows,thrives_when,drains_when,signal_count")
+      .eq("user_id", user.id)
+      .maybeSingle();
+
+
     let focus: FocusShape | null = null;
 
     const hasEnoughHistory = recentFocuses.length >= 3;
@@ -339,6 +367,16 @@ RECENT CHECK-IN REFINER (use only if recent_checkin is present):
 - If recent_checkin.body_zones has values, let at least one step address that body area (e.g. chest → breath, stomach → slow walk, shoulders → soft stretch).
 - If recent_checkin.mood_words contains "heavy"/"raw"/"anxious"/"restless", soften the tone and slow the pace.
 - If no recent_checkin, behave normally from focus areas alone.
+
+THERA MEMORY (use only if memory_facts is non-empty):
+- memory_facts are atomic things Thera has learned about this user over time: people, places, recurring triggers, helpful coping moves, stable traits, ongoing situations.
+- When a fact is highly relevant to today's anchor (e.g. a frequent person tied to today's worry, a coping move that has helped before), reference it BY MEANING — never quote raw subject text verbatim. e.g. if a fact says subject "mum" detail "tension after calls", you might write "Calls with family have been weighing — keep tonight light."
+- Prefer pinned facts and facts with high importance + recent last_seen_at.
+- If preferred_coping in the intelligence profile lists something (e.g. "breath", "walking"), bias one of the three steps toward it.
+- If frequent_people or anxiety_triggers in intelligence_profile align with the anchor, you may gently acknowledge the pattern — never accuse, never diagnose.
+- NEVER list facts back to the user. NEVER write "I remember that…" or "You told me…". Use the memory silently to make the focus feel personal.
+
+
 
 OPENING LINE RULES — these are strict:
 - Address the user in second person ("you", "your"). Never use first-person ("I", "I'm", "I am").
@@ -410,7 +448,10 @@ OUTPUT — STRICT JSON ONLY, no prose, no markdown:
           feeling_tags: recentCheckin.feeling_tags ?? [],
         } : null,
         recent_focuses: recentFocuses.slice(0, 3),
+        memory_facts: memoryFacts.slice(0, 20),
+        intelligence_profile: intelligence ?? null,
       };
+
 
       const callModel = async (extraInstruction = "") => {
         const userMsg = `${extraInstruction}\n\nClient context:\n${JSON.stringify(ctx, null, 2)}\n\nReturn the JSON now.`;

@@ -66,15 +66,16 @@ export function useTheralinkNotices(): {
   const { data: dash } = useDashboardData();
   const [dismissed, setDismissed] = useState<DismissedRow[]>([]);
   const [surfaced, setSurfaced] = useState<SurfacedRow[]>([]);
+  const [memoryFacts, setMemoryFacts] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
-  // Load cooldown bookkeeping.
+  // Load cooldown bookkeeping + memory facts.
   useEffect(() => {
     if (!user) { setLoading(false); return; }
     let cancelled = false;
     (async () => {
       const since = new Date(Date.now() - 30 * DAY).toISOString();
-      const [dRes, sRes] = await Promise.all([
+      const [dRes, sRes, mRes] = await Promise.all([
         (supabase as any)
           .from('theralink_notices_dismissed')
           .select('notice_key, dismissed_at')
@@ -85,14 +86,24 @@ export function useTheralinkNotices(): {
           .select('notice_key, surfaced_at')
           .eq('user_id', user.id)
           .gte('surfaced_at', since),
+        (supabase as any)
+          .from('user_memory_facts')
+          .select('kind, scope, subject, detail, mention_count, importance, last_seen_at, first_seen_at, certainty')
+          .eq('user_id', user.id)
+          .eq('user_forgotten', false)
+          .order('importance', { ascending: false })
+          .order('mention_count', { ascending: false })
+          .limit(40),
       ]);
       if (cancelled) return;
       setDismissed((dRes.data ?? []) as DismissedRow[]);
       setSurfaced((sRes.data ?? []) as SurfacedRow[]);
+      setMemoryFacts((mRes.data ?? []) as any[]);
       setLoading(false);
     })();
     return () => { cancelled = true; };
   }, [user]);
+
 
   const dismiss = useCallback(async (key: string) => {
     if (!user) return;
@@ -322,14 +333,49 @@ export function useTheralinkNotices(): {
       }
     }
 
+    // ── MEMORY-DRIVEN observations ───────────────────────────────────
+    // Recurring person/trigger that Thera has heard about ≥3 times and has
+    // come up in the last 10 days. Tone is curious, not diagnostic.
+    const tenDaysAgo = Date.now() - 10 * DAY;
+    const recurringFacts = memoryFacts.filter((f) => {
+      if (!f?.subject) return false;
+      if (!['person', 'trigger', 'situation', 'place'].includes(String(f.kind))) return false;
+      if ((f.mention_count ?? 0) < 3) return false;
+      const last = f.last_seen_at ? new Date(f.last_seen_at).getTime() : 0;
+      return last >= tenDaysAgo;
+    });
+    for (const fact of recurringFacts.slice(0, 3)) {
+      const slug = String(fact.subject).toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40);
+      const key = `memory-recurring-${fact.kind}-${slug}`;
+      if (!passesKeyCooldown(key)) continue;
+      const subj = String(fact.subject).trim();
+      let body = '';
+      if (fact.kind === 'person') {
+        body = `${subj.charAt(0).toUpperCase()}${subj.slice(1)} has come up a few times in your entries lately.`;
+      } else if (fact.kind === 'place') {
+        body = `${subj.charAt(0).toUpperCase()}${subj.slice(1)} keeps showing up in what you write.`;
+      } else {
+        body = `${subj.charAt(0).toUpperCase()}${subj.slice(1)} has been on your mind across a few entries.`;
+      }
+      candidates.push({
+        key,
+        tone: 'gentle',
+        title: "I've noticed something",
+        body,
+        kind: 'emotional',
+        cta: { label: 'Explore this with Thera', to: `/thera?seed=${encodeURIComponent(subj)}` },
+      });
+    }
+
     // If a notice was already surfaced today, keep showing that same one all day.
+
     if (surfacedTodayKey) {
       return candidates.find((c) => c.key === surfacedTodayKey) ?? null;
     }
 
     // Surface the first viable candidate.
     return candidates[0] ?? null;
-  }, [dash, dismissed, surfaced, user]);
+  }, [dash, dismissed, surfaced, memoryFacts, user]);
 
   // Log surfaced so future loads honour the 1-per-day and 7-day per-key cooldowns.
   useEffect(() => {
