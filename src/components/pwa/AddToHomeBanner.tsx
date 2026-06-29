@@ -102,7 +102,11 @@ export function AddToHomeBanner() {
   }, [standalone]);
 
   const dismiss = () => {
-    try { localStorage.setItem(DISMISSED_AT_KEY, String(Date.now())); } catch {}
+    try {
+      localStorage.setItem(DISMISSED_AT_KEY, String(Date.now()));
+      const v = Number(localStorage.getItem(VISIT_COUNT_KEY) ?? '0');
+      localStorage.setItem(DISMISSED_AT_VISIT_KEY, String(v));
+    } catch {}
     setShow(false);
   };
 
