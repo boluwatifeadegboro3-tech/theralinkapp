@@ -13,6 +13,9 @@ const listeners = new Set<(el: El) => void>();
 
 export function registerAppScrollEl(el: El) {
   currentEl = el;
+  if (typeof document !== 'undefined') {
+    document.documentElement.dataset.appScroller = el ? 'true' : 'false';
+  }
   listeners.forEach((l) => l(el));
 }
 

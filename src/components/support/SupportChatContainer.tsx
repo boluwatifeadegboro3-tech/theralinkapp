@@ -250,12 +250,12 @@ export function SupportChatContainer() {
           <UsageLimitBanner />
 
           {/* Messages */}
-          <div className="flex-1 min-h-0 overflow-y-auto scroll-smooth" ref={scrollRef}>
+          <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain" ref={scrollRef} style={{ WebkitOverflowScrolling: 'touch' }}>
             {messages.length === 0 ? (
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                className="flex flex-col items-center justify-center h-full min-h-[400px] text-center px-6"
+                className="flex flex-col items-center justify-center h-full min-h-[260px] text-center px-6 pb-6"
               >
                 <img
                   src={theralinkLogo}
