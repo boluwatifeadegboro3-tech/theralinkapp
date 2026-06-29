@@ -175,6 +175,7 @@ export default function Dashboard() {
 
               {/* Between-sessions support cluster: notice sits with the support tools. */}
               <div className="space-y-3">
+                <TheraProactiveNudge />
                 <TheralinkNoticeCard />
                 <BetweenSessionGrid />
               </div>
