@@ -280,6 +280,7 @@ export default function CheckInFlow() {
       body_zones: zones.length ? zones : null,
       one_sentence: oneSentence || null,
       voice_used: voiceUsed,
+      audio_transcript: voiceUsed ? [openingAnswer, oneSentence].filter(Boolean).join('\n') || null : null,
       free_text: openingAnswer || null,
       reflection_text: openingAnswer || oneSentence || null,
       additional_notes: {
