@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { X, Mic, Square, ArrowRight, ArrowLeft } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -33,6 +33,93 @@ const BODY_ZONES = [
   { id: 'hands', label: 'Hands', prompt: 'Restless hands often mean restless thoughts.' },
   { id: 'legs', label: 'Legs / feet', prompt: 'Heavy legs ask for stillness or a slow walk.' },
 ];
+
+const BODY_ZONE_LABELS: Record<string, string> = BODY_ZONES.reduce((acc, zone) => {
+  acc[zone.id] = zone.label;
+  return acc;
+}, {} as Record<string, string>);
+
+type CheckInAnalysis = {
+  moodWords: string[];
+  bodyZones: string[];
+  moodInt: number | null;
+  stressInt: number | null;
+  themes: string[];
+  tone: 'anxious' | 'low' | 'angry' | 'tired' | 'positive' | 'mixed';
+};
+
+const unique = <T,>(items: T[]) => Array.from(new Set(items));
+
+function clampScore(n: number) {
+  return Math.max(1, Math.min(10, Math.round(n)));
+}
+
+function analyzeCheckInText(text: string): CheckInAnalysis {
+  const lower = text.toLowerCase();
+  const has = (terms: string[]) => terms.some((term) => lower.includes(term));
+  const moodWords: string[] = [];
+  const bodyZones: string[] = [];
+  const themes: string[] = [];
+  let moodInt = 5;
+  let stressInt = 4;
+  let tone: CheckInAnalysis['tone'] = 'mixed';
+
+  if (has(['anxious', 'anxiety', 'panic', 'worried', 'worry', 'overthink', 'overthinking', 'spiral', 'nervous'])) {
+    moodWords.push('anxious', 'restless');
+    themes.push('worry', 'overthinking');
+    bodyZones.push('throat_chest', 'stomach');
+    moodInt -= 1;
+    stressInt += 4;
+    tone = 'anxious';
+  }
+  if (has(['sad', 'low', 'depressed', 'empty', 'hopeless', 'cry', 'grief', 'loss', 'heavy'])) {
+    moodWords.push('heavy', 'raw');
+    themes.push('heaviness');
+    bodyZones.push('throat_chest');
+    moodInt -= 3;
+    stressInt += 1;
+    tone = 'low';
+  }
+  if (has(['angry', 'mad', 'irritated', 'frustrated', 'rage', 'resentful'])) {
+    moodWords.push('raw', 'restless');
+    themes.push('frustration');
+    bodyZones.push('shoulders', 'hands');
+    moodInt -= 2;
+    stressInt += 3;
+    tone = 'angry';
+  }
+  if (has(['tired', 'exhausted', 'burnt out', 'burned out', 'drained', 'no energy', 'fatigue'])) {
+    moodWords.push('tired', 'heavy');
+    themes.push('depletion');
+    bodyZones.push('shoulders', 'legs');
+    moodInt -= 2;
+    stressInt += 2;
+    tone = 'tired';
+  }
+  if (has(['good', 'better', 'calm', 'relieved', 'grateful', 'proud', 'win', 'hopeful', 'lighter'])) {
+    moodWords.push('lighter', 'grateful');
+    themes.push('relief');
+    moodInt += 3;
+    stressInt -= 2;
+    tone = 'positive';
+  }
+  if (has(['head', 'mind', 'thoughts', 'thinking'])) bodyZones.push('head');
+  if (has(['chest', 'heart', 'tight', 'breath', 'breathing'])) bodyZones.push('throat_chest');
+  if (has(['stomach', 'gut', 'nauseous', 'sick', 'butterflies'])) bodyZones.push('stomach');
+  if (has(['shoulder', 'neck', 'upper back', 'back'])) bodyZones.push('shoulders');
+  if (has(['hands', 'fingers', 'shaky'])) bodyZones.push('hands');
+  if (has(['legs', 'feet', 'restless legs', 'walking'])) bodyZones.push('legs');
+
+  const cleanedMoods = unique(moodWords).filter((m) => MOOD_WORDS.includes(m)).slice(0, 2);
+  return {
+    moodWords: cleanedMoods,
+    bodyZones: unique(bodyZones).slice(0, 3),
+    moodInt: text.trim() ? clampScore(moodInt) : null,
+    stressInt: text.trim() ? clampScore(stressInt) : null,
+    themes: unique(themes).slice(0, 4),
+    tone,
+  };
+}
 
 // --- Time band -----------------------------------------------------------
 type TimeBand = 'morning' | 'afternoon' | 'evening' | 'late_night';
@@ -80,7 +167,11 @@ function openingQuestionFor(lifeContext: string[], band: TimeBand): string {
   return "What's on your mind right now?";
 }
 
-function sentenceStem(moods: string[]): string {
+function sentenceStem(moods: string[], analysis?: CheckInAnalysis | null): string {
+  if (analysis?.tone === 'anxious') return 'Finish this: the thought that keeps circling is…';
+  if (analysis?.tone === 'tired') return 'Finish this: what my body is asking for is…';
+  if (analysis?.tone === 'angry') return 'Finish this: the part that feels unfair is…';
+  if (analysis?.tone === 'low') return 'Finish this: what feels heaviest is…';
   if (moods.some((m) => ['heavy', 'raw'].includes(m))) {
     return 'Finish this: the thing most on my mind right now is…';
   }
@@ -98,7 +189,13 @@ async function transcribeAudio(blob: Blob): Promise<string | null> {
   try {
     // Send as base64 in JSON for simplicity.
     const buf = await blob.arrayBuffer();
-    const b64 = btoa(String.fromCharCode(...new Uint8Array(buf)));
+    const bytes = new Uint8Array(buf);
+    let binary = '';
+    const chunkSize = 0x8000;
+    for (let i = 0; i < bytes.length; i += chunkSize) {
+      binary += String.fromCharCode(...bytes.subarray(i, i + chunkSize));
+    }
+    const b64 = btoa(binary);
     const ext = blob.type.includes('webm') ? 'webm' : blob.type.includes('mp4') ? 'mp4' : 'wav';
     const { data, error } = await supabase.functions.invoke('transcribe-checkin-audio', {
       body: { audio_base64: b64, mime: blob.type, ext },
@@ -142,6 +239,7 @@ export default function CheckInFlow() {
   const [reflection, setReflection] = useState<string>('');
   const [reflectionLoading, setReflectionLoading] = useState(false);
   const [savedRowId, setSavedRowId] = useState<string | null>(null);
+  const [analysis, setAnalysis] = useState<CheckInAnalysis | null>(null);
 
   // Derived
   const band = useMemo(() => getTimeBand(), []);
@@ -165,26 +263,34 @@ export default function CheckInFlow() {
   }, [profile]);
 
   const openingQuestion = useMemo(() => openingQuestionFor(lifeContext, band), [lifeContext, band]);
-  const step4Stem = useMemo(() => sentenceStem(moods), [moods]);
-
   const allMoods = useMemo(() => (moodCustom.trim() ? [...moods, moodCustom.trim()] : moods), [moods, moodCustom]);
+  const step4Stem = useMemo(() => sentenceStem(allMoods, analysis), [allMoods, analysis]);
 
   // Save check-in (when reaching step 5)
   const saveCheckIn = async () => {
     if (!user) return null;
+    const currentAnalysis = analysis ?? analyzeCheckInText([openingAnswer, oneSentence].filter(Boolean).join(' '));
     const payload: any = {
       user_id: user.id,
       mode: 'flow_v1',
       entry_type: 'check_in',
+      mood_int: currentAnalysis.moodInt,
+      stress_int: currentAnalysis.stressInt,
       time_band: band,
       opening_question: openingQuestion,
       opening_answer: openingAnswer || null,
       mood_words: allMoods.length ? allMoods : null,
+      feeling_tags: allMoods.length ? allMoods : null,
       mood_word_custom: moodCustom.trim() || null,
       body_zones: zones.length ? zones : null,
       one_sentence: oneSentence || null,
       voice_used: voiceUsed,
       free_text: openingAnswer || null,
+      reflection_text: openingAnswer || oneSentence || null,
+      additional_notes: {
+        source: 'conversational_checkin_v1',
+        analysis: currentAnalysis,
+      },
     };
     const { data, error } = await supabase
       .from('check_ins')
@@ -228,7 +334,7 @@ export default function CheckInFlow() {
         const r = (data as any).reflection as string;
         setReflection(r);
         if (rowId) {
-          await supabase.from('check_ins').update({ reflection: r }).eq('id', rowId);
+          await supabase.from('check_ins').update({ reflection: r, reflection_text: r }).eq('id', rowId);
         }
       } else {
         setReflection(fallbackReflection());
@@ -253,6 +359,16 @@ export default function CheckInFlow() {
   const advance = async () => {
     if (stepIdx < 4) {
       const next = (stepIdx + 1) as StepIdx;
+      if (stepIdx === 0) {
+        const nextAnalysis = analyzeCheckInText(openingAnswer);
+        setAnalysis(nextAnalysis);
+        if (moods.length === 0 && nextAnalysis.moodWords.length > 0) {
+          setMoods(nextAnalysis.moodWords.slice(0, 2));
+        }
+        if (zones.length === 0 && nextAnalysis.bodyZones.length > 0) {
+          setZones(nextAnalysis.bodyZones);
+        }
+      }
       // When reaching step 5, save first then generate reflection.
       if (next === 4) {
         const id = await saveCheckIn();
@@ -313,6 +429,7 @@ export default function CheckInFlow() {
               {stepIdx === 1 && (
                 <Step2
                   selected={moods}
+                  suggested={analysis?.moodWords ?? []}
                   onToggle={(w) => setMoods((prev) => prev.includes(w) ? prev.filter((x) => x !== w) : prev.length >= 2 ? [prev[1], w] : [...prev, w])}
                   showCustom={showCustomMood}
                   setShowCustom={setShowCustomMood}
