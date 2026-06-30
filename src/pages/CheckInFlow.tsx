@@ -359,6 +359,33 @@ export default function CheckInFlow() {
     }
   };
 
+  // Resume: if landing on /check-in?resume=<id>, hydrate Step 5 from the saved row.
+  useEffect(() => {
+    if (!resumeId || !user) return;
+    let cancelled = false;
+    (async () => {
+      const { data, error } = await supabase
+        .from('check_ins')
+        .select('id, reflection, reflection_text, next_steps, opening_answer, one_sentence, mood_words, body_zones, additional_notes')
+        .eq('id', resumeId)
+        .eq('user_id', user.id)
+        .maybeSingle();
+      if (cancelled || error || !data) return;
+      setSavedRowId(data.id);
+      const ns: any = (data as any).next_steps;
+      if (ns?.steps?.length) setNextPlan(ns as NextStepsPlan);
+      const r = (data as any).reflection || (data as any).reflection_text || '';
+      if (r) setReflection(r);
+      else setReflection(fallbackReflection());
+      setStepIdx(4);
+      setActiveCheckInPlan(data.id);
+    })();
+    return () => { cancelled = true; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [resumeId, user?.id]);
+
+
+
 
   const generateReflection = async (rowId: string | null) => {
     setReflectionLoading(true);
