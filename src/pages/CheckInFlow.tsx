@@ -196,7 +196,7 @@ async function transcribeAudio(blob: Blob): Promise<string | null> {
       binary += String.fromCharCode(...bytes.subarray(i, i + chunkSize));
     }
     const b64 = btoa(binary);
-    const ext = blob.type.includes('webm') ? 'webm' : blob.type.includes('mp4') ? 'mp4' : 'wav';
+    const ext = blob.type.includes('webm') ? 'webm' : blob.type.includes('mp4') ? 'mp4' : blob.type.includes('mpeg') ? 'mp3' : 'wav';
     const { data, error } = await supabase.functions.invoke('transcribe-checkin-audio', {
       body: { audio_base64: b64, mime: blob.type, ext },
     });
