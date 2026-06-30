@@ -266,8 +266,19 @@ export default function CheckInFlow() {
 
   // Save check-in (when reaching step 5)
   const saveCheckIn = async () => {
-    if (!user) return null;
+    if (!user) return { id: null as string | null, plan: null as NextStepsPlan | null, analysis: null as CheckInAnalysis | null };
     const currentAnalysis = analyzeCheckInText([openingAnswer, oneSentence, allMoods.join(' '), moodCustom].filter(Boolean).join(' '));
+    const initialPlan = buildNextStepsPlan({
+      moodInt: currentAnalysis.moodInt,
+      stressInt: currentAnalysis.stressInt,
+      bodyZones: unique([...currentAnalysis.bodyZones, ...zones]),
+      moodWords: allMoods,
+      themes: currentAnalysis.themes,
+      tone: currentAnalysis.tone,
+      openingText: openingAnswer,
+      oneSentence,
+      lifeContext,
+    });
     const payload: any = {
       user_id: user.id,
       mode: 'flow_v1',
@@ -286,6 +297,7 @@ export default function CheckInFlow() {
       audio_transcript: voiceUsed ? [openingAnswer, oneSentence].filter(Boolean).join('\n') || null : null,
       free_text: openingAnswer || null,
       reflection_text: openingAnswer || oneSentence || null,
+      next_steps: initialPlan,
       additional_notes: {
         source: 'conversational_checkin_v1',
         analysis: currentAnalysis,
@@ -299,21 +311,51 @@ export default function CheckInFlow() {
     if (error) {
       console.error('save check-in failed', error);
       toast({ title: 'Could not save', description: 'Please try again.', variant: 'destructive' });
-      return null;
+      return { id: null, plan: initialPlan, analysis: currentAnalysis };
     }
-    // Fire global event so Today's Focus refreshes.
     if (typeof window !== 'undefined') {
       window.dispatchEvent(new CustomEvent('theralink:checkin-saved', { detail: { id: data?.id } }));
     }
-    // Extract memory facts from anything the user actually wrote.
     const memText = [openingAnswer, oneSentence, allMoods.join(', ')].filter(Boolean).join('\n');
     if (memText.trim().length >= 12) {
       import('@/lib/memory').then(({ rememberFromText }) =>
         rememberFromText({ text: memText, source_type: 'check_in', source_id: data?.id ?? undefined })
       );
     }
-    return data?.id ?? null;
+    return { id: data?.id ?? null, plan: initialPlan, analysis: currentAnalysis };
   };
+
+  const personalizePlan = async (rowId: string | null, plan: NextStepsPlan, currentAnalysis: CheckInAnalysis) => {
+    setPlanPersonalizing(true);
+    try {
+      const { data, error } = await supabase.functions.invoke('personalize-checkin-next-steps', {
+        body: {
+          theme: plan.theme,
+          steps: plan.steps,
+          signals: {
+            openingText: openingAnswer,
+            oneSentence,
+            moodWords: allMoods,
+            bodyZones: unique([...currentAnalysis.bodyZones, ...zones]),
+            moodInt: currentAnalysis.moodInt,
+            stressInt: currentAnalysis.stressInt,
+          },
+        },
+      });
+      if (!error && (data as any)?.steps?.length) {
+        const next: NextStepsPlan = { theme: (data as any).theme ?? plan.theme, steps: (data as any).steps };
+        setNextPlan(next);
+        if (rowId) {
+          await supabase.from('check_ins').update({ next_steps: next as any }).eq('id', rowId);
+        }
+      }
+    } catch (e) {
+      console.warn('personalize plan failed', e);
+    } finally {
+      setPlanPersonalizing(false);
+    }
+  };
+
 
   const generateReflection = async (rowId: string | null) => {
     setReflectionLoading(true);
