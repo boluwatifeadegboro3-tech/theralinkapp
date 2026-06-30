@@ -17,7 +17,7 @@ export interface CheckInSignals {
   lifeContext: string[];
 }
 
-export type StepWhen = 'Right now' | 'Today' | 'When you are ready';
+export type StepWhen = 'Right now' | 'Today' | 'Tonight' | 'When you are ready';
 
 export interface NextStep {
   id: string;
