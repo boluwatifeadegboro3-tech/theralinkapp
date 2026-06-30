@@ -410,12 +410,14 @@ export default function CheckInFlow() {
           setZones(nextAnalysis.bodyZones);
         }
       }
-      // When reaching step 5, save first then generate reflection.
+      // When reaching step 5, save first then generate reflection + personalize plan.
       if (next === 4) {
-        const id = await saveCheckIn();
+        const { id, plan, analysis: a } = await saveCheckIn();
         setSavedRowId(id);
+        if (plan) setNextPlan(plan);
         setStepIdx(4);
         generateReflection(id);
+        if (plan && a) personalizePlan(id, plan, a);
         return;
       }
       setStepIdx(next);
