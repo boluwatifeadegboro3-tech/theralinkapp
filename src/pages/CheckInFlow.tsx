@@ -454,7 +454,7 @@ export default function CheckInFlow() {
                 <Step5
                   reflection={reflection}
                   loading={reflectionLoading}
-                  onTalkToThera={() => navigate(`/thera?context=checkin:${savedRowId ?? ''}`)}
+                  onTalkToThera={() => navigate(savedRowId ? `/thera?context=checkin:${savedRowId}` : '/thera')}
                   onDone={() => navigate('/dashboard')}
                 />
               )}
