@@ -112,7 +112,7 @@ export function EntryDetailDialog({ entry, open, isCheckin = false, onOpenChange
     return (
       <>
         <Dialog open={open} onOpenChange={onOpenChange}>
-          <DialogContent className="max-w-lg p-0 overflow-hidden" style={{ background: '#f8f5ee', border: '1px solid #e8e3d8' }}>
+          <DialogContent className="max-w-lg p-0 overflow-y-auto max-h-[88vh]" style={{ background: '#f8f5ee', border: '1px solid #e8e3d8' }}>
             <div className="p-6 pb-5">
               <DialogHeader className="space-y-1">
                 <div className="flex items-start justify-between gap-3">
