@@ -550,6 +550,7 @@ export type Database = {
           mood_int: number | null
           mood_word_custom: string | null
           mood_words: string[] | null
+          next_steps: Json | null
           one_sentence: string | null
           opening_answer: string | null
           opening_question: string | null
@@ -584,6 +585,7 @@ export type Database = {
           mood_int?: number | null
           mood_word_custom?: string | null
           mood_words?: string[] | null
+          next_steps?: Json | null
           one_sentence?: string | null
           opening_answer?: string | null
           opening_question?: string | null
@@ -618,6 +620,7 @@ export type Database = {
           mood_int?: number | null
           mood_word_custom?: string | null
           mood_words?: string[] | null
+          next_steps?: Json | null
           one_sentence?: string | null
           opening_answer?: string | null
           opening_question?: string | null
@@ -5388,6 +5391,7 @@ export type Database = {
           mood_int: number | null
           mood_word_custom: string | null
           mood_words: string[] | null
+          next_steps: Json | null
           one_sentence: string | null
           opening_answer: string | null
           opening_question: string | null
