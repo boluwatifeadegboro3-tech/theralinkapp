@@ -987,14 +987,17 @@ function Step4({ stem, value, onChange, onVoiceFilled, onContinue }: {
 }
 
 // --- Step 5 --------------------------------------------------------------
-function Step5({ reflection, loading, onTalkToThera, onDone }: {
+function Step5({ reflection, loading, plan, personalizing, onPickStep, onTalkToThera, onDone }: {
   reflection: string;
   loading: boolean;
+  plan: NextStepsPlan | null;
+  personalizing: boolean;
+  onPickStep: (step: NextStep) => void;
   onTalkToThera: () => void;
   onDone: () => void;
 }) {
   return (
-    <div className="space-y-10 text-center">
+    <div className="space-y-8 text-center">
       <p className="eyebrow" style={{ color: FOREST }}>What we heard</p>
 
       {loading ? (
@@ -1015,6 +1018,55 @@ function Step5({ reflection, loading, onTalkToThera, onDone }: {
         >
           {reflection}
         </p>
+      )}
+
+      {plan && plan.steps.length > 0 && (
+        <div className="pt-2 space-y-3 text-left">
+          <p
+            className="text-center eyebrow"
+            style={{ color: FOREST, opacity: personalizing ? 0.6 : 1 }}
+          >
+            {personalizing ? 'Shaping your next steps…' : (plan.theme || 'What might help next')}
+          </p>
+          {plan.steps.map((s) => (
+            <button
+              key={s.id}
+              type="button"
+              onClick={() => onPickStep(s)}
+              className="w-full text-left rounded-2xl p-4 transition-colors hover:bg-white"
+              style={{
+                background: '#ffffff',
+                border: `1px solid ${SAGE}33`,
+              }}
+            >
+              <p
+                className="text-[11px] uppercase tracking-wider mb-1"
+                style={{ color: SAGE, fontFamily: "'Outfit', sans-serif", letterSpacing: 1 }}
+              >
+                {s.when}
+              </p>
+              <p
+                className="text-[15px] mb-1"
+                style={{ color: FOREST_DEEP, fontFamily: "'Outfit', sans-serif", fontWeight: 500 }}
+              >
+                {s.title}
+              </p>
+              <p
+                className="text-[13px] mb-3"
+                style={{ color: INK_SOFT, fontFamily: "'Outfit', sans-serif", lineHeight: 1.5 }}
+              >
+                {s.detail}
+              </p>
+              <span
+                className="inline-flex items-center gap-1.5 text-[13px]"
+                style={{ color: FOREST_DEEP, fontFamily: "'Outfit', sans-serif" }}
+              >
+                {s.cta}
+                <ArrowRight className="w-3.5 h-3.5" />
+              </span>
+            </button>
+          ))}
+        </div>
       )}
 
       <div className="flex flex-col items-center gap-3 pt-4">
