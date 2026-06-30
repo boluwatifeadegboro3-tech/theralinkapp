@@ -103,10 +103,11 @@ const MAX_LANGUAGE_LENGTH = 10;
 
 // Helper to calculate mood trend from check-ins
 function calculateMoodTrend(checkIns: Array<{ mood_int: number; stress_int: number; created_at: string }>): string {
-  if (checkIns.length < 3) return "not enough data";
+  const scored = checkIns.filter((c) => typeof c.mood_int === "number");
+  if (scored.length < 3) return "not enough data";
   
-  const recent = checkIns.slice(0, 3);
-  const older = checkIns.slice(3, 6);
+  const recent = scored.slice(0, 3);
+  const older = scored.slice(3, 6);
   
   if (older.length === 0) return "stable";
   
@@ -431,13 +432,15 @@ Keep this in mind — connect what they say back to this when it's relevant, but
         const moodTrend = calculateMoodTrend(recentCheckIns);
         const commonFeelings = findCommonFeelings(recentCheckIns);
         const latestCheckIn = recentCheckIns[0];
-        const avgMood = Math.round(recentCheckIns.reduce((sum, c) => sum + c.mood_int, 0) / recentCheckIns.length);
-        const avgStress = Math.round(recentCheckIns.reduce((sum, c) => sum + c.stress_int, 0) / recentCheckIns.length);
+        const moodScores = recentCheckIns.map((c: any) => c.mood_int).filter((v: unknown): v is number => typeof v === "number");
+        const stressScores = recentCheckIns.map((c: any) => c.stress_int).filter((v: unknown): v is number => typeof v === "number");
+        const avgMood = moodScores.length ? Math.round(moodScores.reduce((sum, v) => sum + v, 0) / moodScores.length) : null;
+        const avgStress = stressScores.length ? Math.round(stressScores.reduce((sum, v) => sum + v, 0) / stressScores.length) : null;
         
         userContext += `\n\n## Their Recent Patterns (Reference Naturally, Don't Recite)
 - Recent mood trend: ${moodTrend}
-- Average mood: ${avgMood}/10, Average stress: ${avgStress}/10
-- Most recent check-in: mood ${latestCheckIn.mood_int}/10, stress ${latestCheckIn.stress_int}/10`;
+- Average mood: ${avgMood ? `${avgMood}/10` : "unknown"}, Average stress: ${avgStress ? `${avgStress}/10` : "unknown"}
+- Most recent check-in: mood ${typeof latestCheckIn.mood_int === "number" ? `${latestCheckIn.mood_int}/10` : "unknown"}, stress ${typeof latestCheckIn.stress_int === "number" ? `${latestCheckIn.stress_int}/10` : "unknown"}`;
         
         if (commonFeelings.length > 0) {
           userContext += `\n- Recurring feelings: ${commonFeelings.join(', ')}`;
