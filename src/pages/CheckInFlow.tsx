@@ -446,6 +446,7 @@ export default function CheckInFlow() {
         setSavedRowId(id);
         if (plan) setNextPlan(plan);
         setStepIdx(4);
+        if (id) setActiveCheckInPlan(id);
         generateReflection(id);
         if (plan && a) personalizePlan(id, plan, a);
         return;
