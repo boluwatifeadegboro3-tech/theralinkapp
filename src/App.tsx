@@ -223,6 +223,7 @@ const router = createBrowserRouter(
         { path: "/circles", element: <Circles /> },
         { path: "/get-help", element: <GetHelp /> },
         { path: "/profile", element: <Profile /> },
+        { path: "/settings", element: <Profile /> },
         { path: "/moderator", element: <Moderator /> },
         { path: "/admin", element: <Admin /> },
         { path: "/emergency-calm", element: <EmergencyCalm /> },
