@@ -369,3 +369,43 @@ function StatTile({ value, suffix, label }: { value: string; suffix?: string; la
     </div>
   );
 }
+
+function DetailTile({ label, value }: { label: string; value: string }) {
+  return (
+    <div
+      className="rounded-xl px-3 py-3"
+      style={{ background: '#fff', border: '1px solid #ece6d6' }}
+    >
+      <div className="text-[10px] font-semibold mb-1" style={{ color: '#9e9889', letterSpacing: '0.08em' }}>
+        {label.toUpperCase()}
+      </div>
+      <div className="text-sm capitalize" style={{ color: '#3a3830', lineHeight: 1.4 }}>
+        {value}
+      </div>
+    </div>
+  );
+}
+
+function TextBlock({ label, value }: { label: string; value: string }) {
+  return (
+    <div>
+      <p
+        className="text-[10px] font-semibold mb-2"
+        style={{ color: '#9e9889', letterSpacing: '0.08em' }}
+      >
+        {label.toUpperCase()}
+      </p>
+      <div
+        className="rounded-xl p-3.5 text-sm leading-relaxed"
+        style={{
+          background: '#fff',
+          border: '1px solid #ece6d6',
+          color: '#3a3830',
+          whiteSpace: 'pre-wrap',
+        }}
+      >
+        {value}
+      </div>
+    </div>
+  );
+}
