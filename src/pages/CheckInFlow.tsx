@@ -529,39 +529,88 @@ function TextWithVoice({
 }) {
   const [recording, setRecording] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [micMessage, setMicMessage] = useState<string | null>(null);
   const mediaRef = useRef<MediaRecorder | null>(null);
   const chunksRef = useRef<Blob[]>([]);
+  const streamRef = useRef<MediaStream | null>(null);
+
+  const stopTracks = () => {
+    streamRef.current?.getTracks().forEach((t) => t.stop());
+    streamRef.current = null;
+  };
+
+  const bestMimeType = () => {
+    if (typeof MediaRecorder === 'undefined' || !MediaRecorder.isTypeSupported) return '';
+    return [
+      'audio/webm;codecs=opus',
+      'audio/webm',
+      'audio/mp4',
+      'audio/mpeg',
+      'audio/wav',
+    ].find((type) => MediaRecorder.isTypeSupported(type)) || '';
+  };
 
   const startRec = async () => {
+    if (busy || recording) return;
+    setMicMessage(null);
     try {
+      if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
+        setMicMessage('Recording is not available in this browser.');
+        return;
+      }
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      const mime = MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm' : 'audio/mp4';
-      const rec = new MediaRecorder(stream, { mimeType: mime });
+      streamRef.current = stream;
+      const mime = bestMimeType();
+      const rec = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
       mediaRef.current = rec;
       chunksRef.current = [];
       rec.ondataavailable = (e) => { if (e.data.size) chunksRef.current.push(e.data); };
       rec.onstop = async () => {
-        stream.getTracks().forEach((t) => t.stop());
-        if (!chunksRef.current.length) { setBusy(false); return; }
-        const blob = new Blob(chunksRef.current, { type: mime });
-        if (blob.size < 1500) { setBusy(false); return; }
+        stopTracks();
+        setRecording(false);
+        if (!chunksRef.current.length) {
+          setBusy(false);
+          setMicMessage('I could not hear anything. Try once more.');
+          return;
+        }
+        const blob = new Blob(chunksRef.current, { type: mime || rec.mimeType || 'audio/webm' });
+        if (blob.size < 1500) {
+          setBusy(false);
+          setMicMessage('That was too short to transcribe. Tap, speak, then tap again.');
+          return;
+        }
         setBusy(true);
         const text = await transcribeAudio(blob);
-        if (text) onVoiceFilled(text.trim());
+        if (text?.trim()) {
+          onVoiceFilled(text.trim());
+          setMicMessage(null);
+        } else {
+          setMicMessage('I could not transcribe that. You can try again or type it.');
+        }
         setBusy(false);
       };
-      rec.start();
+      rec.start(250);
       setRecording(true);
     } catch (e) {
       console.error('mic denied', e);
+      setRecording(false);
+      setBusy(false);
+      stopTracks();
+      setMicMessage('Microphone access was blocked. Allow the mic or type instead.');
     }
   };
 
   const stopRec = () => {
     if (mediaRef.current && mediaRef.current.state !== 'inactive') {
+      setBusy(true);
       mediaRef.current.stop();
     }
     setRecording(false);
+  };
+
+  const toggleRecording = () => {
+    if (recording) stopRec();
+    else startRec();
   };
 
   return (
@@ -590,12 +639,9 @@ function TextWithVoice({
         />
         <button
           type="button"
-          onMouseDown={startRec}
-          onMouseUp={stopRec}
-          onMouseLeave={() => recording && stopRec()}
-          onTouchStart={(e) => { e.preventDefault(); startRec(); }}
-          onTouchEnd={(e) => { e.preventDefault(); stopRec(); }}
-          aria-label={recording ? 'Release to transcribe' : 'Hold to record'}
+          onClick={toggleRecording}
+          disabled={busy}
+          aria-label={recording ? 'Stop recording' : 'Start recording'}
           className="absolute bottom-3 right-3 w-9 h-9 rounded-full flex items-center justify-center transition-colors"
           style={{ background: recording ? SAGE : SAGE_PALE, color: recording ? '#ffffff' : FOREST_DEEP }}
         >
@@ -605,6 +651,16 @@ function TextWithVoice({
       {busy && (
         <p className="text-[12px] text-center italic" style={{ color: INK_SOFT, fontFamily: "'Cormorant Garamond', serif" }}>
           transcribing…
+        </p>
+      )}
+      {recording && !busy && (
+        <p className="text-[12px] text-center italic" style={{ color: SAGE, fontFamily: "'Cormorant Garamond', serif" }}>
+          recording… tap the square when you are done
+        </p>
+      )}
+      {micMessage && !busy && !recording && (
+        <p className="text-[12px] text-center" style={{ color: INK_SOFT, fontFamily: "'Outfit', sans-serif" }}>
+          {micMessage}
         </p>
       )}
     </div>
@@ -672,9 +728,10 @@ function Step1({ question, value, onChange, onVoiceFilled, onContinue }: {
 
 // --- Step 2 --------------------------------------------------------------
 function Step2({
-  selected, onToggle, showCustom, setShowCustom, custom, setCustom, onContinue,
+  selected, suggested, onToggle, showCustom, setShowCustom, custom, setCustom, onContinue,
 }: {
   selected: string[];
+  suggested?: string[];
   onToggle: (w: string) => void;
   showCustom: boolean;
   setShowCustom: (b: boolean) => void;
@@ -689,11 +746,12 @@ function Step2({
         Which word feels true right now?
       </h1>
       <p className="text-[13px]" style={{ color: INK_SOFT, fontFamily: "'Outfit', sans-serif" }}>
-        Pick one or two.
+        Pick one or two. You can change anything Theralink suggested.
       </p>
       <div className="flex flex-wrap justify-center gap-2">
         {MOOD_WORDS.map((w) => {
           const isOn = selected.includes(w);
+          const isSuggested = suggested?.includes(w);
           return (
             <button
               key={w}
@@ -701,12 +759,12 @@ function Step2({
               className="px-4 py-2 rounded-full text-[14px] transition-colors"
               style={{
                 background: isOn ? SAGE_PALE : '#ffffff',
-                border: `1px solid ${isOn ? SAGE : CREAM_DEEP}`,
+                border: `1px solid ${isOn ? SAGE : isSuggested ? `${SAGE}88` : CREAM_DEEP}`,
                 color: isOn ? FOREST_DEEP : INK_SOFT,
                 fontFamily: "'Outfit', sans-serif",
               }}
             >
-              {isOn ? '✓ ' : ''}{w}
+              {isOn ? '✓ ' : isSuggested ? '• ' : ''}{w}
             </button>
           );
         })}
@@ -809,13 +867,26 @@ function BodyOutline({ selected, onToggle }: { selected: string[]; onToggle: (id
 
       {/* Tappable zones */}
       <ZoneCircle cx={100} cy={40} r={22} on={isOn('head')} onClick={() => onToggle('head')} fillOn={fillOn} fillOff={fillOff} stroke={SAGE} />
+      <ZoneShoulders on={isOn('shoulders')} onClick={() => onToggle('shoulders')} fillOn={fillOn} fillOff="transparent" stroke={SAGE} />
       <ZoneCircle cx={100} cy={110} r={22} on={isOn('throat_chest')} onClick={() => onToggle('throat_chest')} fillOn={fillOn} fillOff={fillOff} stroke={SAGE} label="chest" />
       <ZoneCircle cx={100} cy={170} r={20} on={isOn('stomach')} onClick={() => onToggle('stomach')} fillOn={fillOn} fillOff={fillOff} stroke={SAGE} label="stomach" />
-      <ZoneCircle cx={100} cy={88} r={36} on={isOn('shoulders')} onClick={() => onToggle('shoulders')} fillOn={fillOn} fillOff={'transparent'} stroke={SAGE} strokeDasharray="3,3" label="shoulders" />
       <ZoneCircle cx={38} cy={180} r={14} on={isOn('hands')} onClick={() => onToggle('hands')} fillOn={fillOn} fillOff={fillOff} stroke={SAGE} />
       <ZoneCircle cx={162} cy={180} r={14} on={isOn('hands')} onClick={() => onToggle('hands')} fillOn={fillOn} fillOff={fillOff} stroke={SAGE} />
       <ZoneCircle cx={100} cy={280} r={36} on={isOn('legs')} onClick={() => onToggle('legs')} fillOn={fillOn} fillOff={fillOff} stroke={SAGE} />
     </svg>
+  );
+}
+
+function ZoneShoulders({ on, onClick, fillOn, fillOff, stroke }: {
+  on: boolean; onClick: () => void; fillOn: string; fillOff: string; stroke: string;
+}) {
+  return (
+    <g style={{ cursor: 'pointer' }} onClick={onClick} aria-label="shoulders">
+      <ellipse cx={72} cy={91} rx={18} ry={12} fill={on ? fillOn : fillOff} stroke={on ? stroke : 'transparent'} strokeWidth={1.5} strokeDasharray="3,3" opacity={on ? 0.85 : 1} />
+      <ellipse cx={128} cy={91} rx={18} ry={12} fill={on ? fillOn : fillOff} stroke={on ? stroke : 'transparent'} strokeWidth={1.5} strokeDasharray="3,3" opacity={on ? 0.85 : 1} />
+      <ellipse cx={72} cy={91} rx={24} ry={18} fill="transparent" />
+      <ellipse cx={128} cy={91} rx={24} ry={18} fill="transparent" />
+    </g>
   );
 }
 
