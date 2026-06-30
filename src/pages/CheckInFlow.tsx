@@ -536,7 +536,7 @@ export default function CheckInFlow() {
                   personalizing={planPersonalizing}
                   onPickStep={(step) => navigate(step.route)}
                   onTalkToThera={() => navigate(savedRowId ? `/thera?context=checkin:${savedRowId}` : '/thera')}
-                  onDone={() => navigate('/dashboard')}
+                  onDone={() => { clearActiveCheckInPlan(); navigate('/dashboard'); }}
                 />
               )}
             </motion.div>
