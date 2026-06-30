@@ -236,6 +236,8 @@ export default function CheckInFlow() {
   const [reflectionLoading, setReflectionLoading] = useState(false);
   const [savedRowId, setSavedRowId] = useState<string | null>(null);
   const [analysis, setAnalysis] = useState<CheckInAnalysis | null>(null);
+  const [nextPlan, setNextPlan] = useState<NextStepsPlan | null>(null);
+  const [planPersonalizing, setPlanPersonalizing] = useState(false);
 
   // Derived
   const band = useMemo(() => getTimeBand(), []);
