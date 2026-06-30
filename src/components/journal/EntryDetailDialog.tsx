@@ -257,7 +257,7 @@ export function EntryDetailDialog({ entry, open, isCheckin = false, onOpenChange
         <DialogContent className="max-w-lg">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-base font-medium">
-              <span className="text-2xl leading-none">{MOOD_EMOJIS[entry.mood_int] ?? '🙂'}</span>
+              <span className="text-2xl leading-none">{typeof entry.mood_int === 'number' ? MOOD_EMOJIS[entry.mood_int] ?? '🙂' : '◦'}</span>
               <span>{format(date, 'EEEE, MMMM d, yyyy')}</span>
             </DialogTitle>
             <DialogDescription>{format(date, 'h:mm a')}</DialogDescription>
@@ -266,7 +266,7 @@ export function EntryDetailDialog({ entry, open, isCheckin = false, onOpenChange
           <div className="space-y-4">
             <div className="flex items-center gap-4 text-sm">
               <span className="text-muted-foreground">
-                Mood <span className="text-foreground font-medium">{entry.mood_int}/10</span>
+                Mood <span className="text-foreground font-medium">{typeof entry.mood_int === 'number' ? `${entry.mood_int}/10` : '—'}</span>
               </span>
               {typeof entry.stress_int === 'number' && (
                 <span className="text-muted-foreground">
