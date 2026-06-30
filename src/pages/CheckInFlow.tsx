@@ -264,7 +264,7 @@ export default function CheckInFlow() {
   // Save check-in (when reaching step 5)
   const saveCheckIn = async () => {
     if (!user) return null;
-    const currentAnalysis = analysis ?? analyzeCheckInText([openingAnswer, oneSentence].filter(Boolean).join(' '));
+    const currentAnalysis = analyzeCheckInText([openingAnswer, oneSentence, allMoods.join(' '), moodCustom].filter(Boolean).join(' '));
     const payload: any = {
       user_id: user.id,
       mode: 'flow_v1',
