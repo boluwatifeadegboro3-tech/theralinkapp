@@ -7,6 +7,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
+import { buildNextStepsPlan, type NextStepsPlan, type NextStep } from '@/lib/checkin/nextSteps';
 
 // --- Design tokens (cream/forest/sage) -----------------------------------
 const CREAM = '#f7f4ef';
@@ -235,6 +236,8 @@ export default function CheckInFlow() {
   const [reflectionLoading, setReflectionLoading] = useState(false);
   const [savedRowId, setSavedRowId] = useState<string | null>(null);
   const [analysis, setAnalysis] = useState<CheckInAnalysis | null>(null);
+  const [nextPlan, setNextPlan] = useState<NextStepsPlan | null>(null);
+  const [planPersonalizing, setPlanPersonalizing] = useState(false);
 
   // Derived
   const band = useMemo(() => getTimeBand(), []);
@@ -263,8 +266,19 @@ export default function CheckInFlow() {
 
   // Save check-in (when reaching step 5)
   const saveCheckIn = async () => {
-    if (!user) return null;
+    if (!user) return { id: null as string | null, plan: null as NextStepsPlan | null, analysis: null as CheckInAnalysis | null };
     const currentAnalysis = analyzeCheckInText([openingAnswer, oneSentence, allMoods.join(' '), moodCustom].filter(Boolean).join(' '));
+    const initialPlan = buildNextStepsPlan({
+      moodInt: currentAnalysis.moodInt,
+      stressInt: currentAnalysis.stressInt,
+      bodyZones: unique([...currentAnalysis.bodyZones, ...zones]),
+      moodWords: allMoods,
+      themes: currentAnalysis.themes,
+      tone: currentAnalysis.tone,
+      openingText: openingAnswer,
+      oneSentence,
+      lifeContext,
+    });
     const payload: any = {
       user_id: user.id,
       mode: 'flow_v1',
@@ -283,6 +297,7 @@ export default function CheckInFlow() {
       audio_transcript: voiceUsed ? [openingAnswer, oneSentence].filter(Boolean).join('\n') || null : null,
       free_text: openingAnswer || null,
       reflection_text: openingAnswer || oneSentence || null,
+      next_steps: initialPlan,
       additional_notes: {
         source: 'conversational_checkin_v1',
         analysis: currentAnalysis,
@@ -296,21 +311,51 @@ export default function CheckInFlow() {
     if (error) {
       console.error('save check-in failed', error);
       toast({ title: 'Could not save', description: 'Please try again.', variant: 'destructive' });
-      return null;
+      return { id: null, plan: initialPlan, analysis: currentAnalysis };
     }
-    // Fire global event so Today's Focus refreshes.
     if (typeof window !== 'undefined') {
       window.dispatchEvent(new CustomEvent('theralink:checkin-saved', { detail: { id: data?.id } }));
     }
-    // Extract memory facts from anything the user actually wrote.
     const memText = [openingAnswer, oneSentence, allMoods.join(', ')].filter(Boolean).join('\n');
     if (memText.trim().length >= 12) {
       import('@/lib/memory').then(({ rememberFromText }) =>
         rememberFromText({ text: memText, source_type: 'check_in', source_id: data?.id ?? undefined })
       );
     }
-    return data?.id ?? null;
+    return { id: data?.id ?? null, plan: initialPlan, analysis: currentAnalysis };
   };
+
+  const personalizePlan = async (rowId: string | null, plan: NextStepsPlan, currentAnalysis: CheckInAnalysis) => {
+    setPlanPersonalizing(true);
+    try {
+      const { data, error } = await supabase.functions.invoke('personalize-checkin-next-steps', {
+        body: {
+          theme: plan.theme,
+          steps: plan.steps,
+          signals: {
+            openingText: openingAnswer,
+            oneSentence,
+            moodWords: allMoods,
+            bodyZones: unique([...currentAnalysis.bodyZones, ...zones]),
+            moodInt: currentAnalysis.moodInt,
+            stressInt: currentAnalysis.stressInt,
+          },
+        },
+      });
+      if (!error && (data as any)?.steps?.length) {
+        const next: NextStepsPlan = { theme: (data as any).theme ?? plan.theme, steps: (data as any).steps };
+        setNextPlan(next);
+        if (rowId) {
+          await supabase.from('check_ins').update({ next_steps: next as any }).eq('id', rowId);
+        }
+      }
+    } catch (e) {
+      console.warn('personalize plan failed', e);
+    } finally {
+      setPlanPersonalizing(false);
+    }
+  };
+
 
   const generateReflection = async (rowId: string | null) => {
     setReflectionLoading(true);
@@ -365,12 +410,14 @@ export default function CheckInFlow() {
           setZones(nextAnalysis.bodyZones);
         }
       }
-      // When reaching step 5, save first then generate reflection.
+      // When reaching step 5, save first then generate reflection + personalize plan.
       if (next === 4) {
-        const id = await saveCheckIn();
+        const { id, plan, analysis: a } = await saveCheckIn();
         setSavedRowId(id);
+        if (plan) setNextPlan(plan);
         setStepIdx(4);
         generateReflection(id);
+        if (plan && a) personalizePlan(id, plan, a);
         return;
       }
       setStepIdx(next);
@@ -454,6 +501,9 @@ export default function CheckInFlow() {
                 <Step5
                   reflection={reflection}
                   loading={reflectionLoading}
+                  plan={nextPlan}
+                  personalizing={planPersonalizing}
+                  onPickStep={(step) => navigate(step.route)}
                   onTalkToThera={() => navigate(savedRowId ? `/thera?context=checkin:${savedRowId}` : '/thera')}
                   onDone={() => navigate('/dashboard')}
                 />
@@ -937,14 +987,17 @@ function Step4({ stem, value, onChange, onVoiceFilled, onContinue }: {
 }
 
 // --- Step 5 --------------------------------------------------------------
-function Step5({ reflection, loading, onTalkToThera, onDone }: {
+function Step5({ reflection, loading, plan, personalizing, onPickStep, onTalkToThera, onDone }: {
   reflection: string;
   loading: boolean;
+  plan: NextStepsPlan | null;
+  personalizing: boolean;
+  onPickStep: (step: NextStep) => void;
   onTalkToThera: () => void;
   onDone: () => void;
 }) {
   return (
-    <div className="space-y-10 text-center">
+    <div className="space-y-8 text-center">
       <p className="eyebrow" style={{ color: FOREST }}>What we heard</p>
 
       {loading ? (
@@ -965,6 +1018,55 @@ function Step5({ reflection, loading, onTalkToThera, onDone }: {
         >
           {reflection}
         </p>
+      )}
+
+      {plan && plan.steps.length > 0 && (
+        <div className="pt-2 space-y-3 text-left">
+          <p
+            className="text-center eyebrow"
+            style={{ color: FOREST, opacity: personalizing ? 0.6 : 1 }}
+          >
+            {personalizing ? 'Shaping your next steps…' : (plan.theme || 'What might help next')}
+          </p>
+          {plan.steps.map((s) => (
+            <button
+              key={s.id}
+              type="button"
+              onClick={() => onPickStep(s)}
+              className="w-full text-left rounded-2xl p-4 transition-colors hover:bg-white"
+              style={{
+                background: '#ffffff',
+                border: `1px solid ${SAGE}33`,
+              }}
+            >
+              <p
+                className="text-[11px] uppercase tracking-wider mb-1"
+                style={{ color: SAGE, fontFamily: "'Outfit', sans-serif", letterSpacing: 1 }}
+              >
+                {s.when}
+              </p>
+              <p
+                className="text-[15px] mb-1"
+                style={{ color: FOREST_DEEP, fontFamily: "'Outfit', sans-serif", fontWeight: 500 }}
+              >
+                {s.title}
+              </p>
+              <p
+                className="text-[13px] mb-3"
+                style={{ color: INK_SOFT, fontFamily: "'Outfit', sans-serif", lineHeight: 1.5 }}
+              >
+                {s.detail}
+              </p>
+              <span
+                className="inline-flex items-center gap-1.5 text-[13px]"
+                style={{ color: FOREST_DEEP, fontFamily: "'Outfit', sans-serif" }}
+              >
+                {s.cta}
+                <ArrowRight className="w-3.5 h-3.5" />
+              </span>
+            </button>
+          ))}
+        </div>
       )}
 
       <div className="flex flex-col items-center gap-3 pt-4">
