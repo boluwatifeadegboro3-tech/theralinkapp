@@ -8,6 +8,7 @@ import { SkipLink } from "@/components/SkipLink";
 import { SplashScreen } from "@/components/SplashScreen";
 import { NavigationTracker } from "@/components/navigation/NavigationTracker";
 import { AddToHomeBanner } from "@/components/pwa/AddToHomeBanner";
+import { ResumeCheckInBanner } from "@/components/checkin/ResumeCheckInBanner";
 import { useIsScrolling } from "@/hooks/useIsScrolling";
 
 
