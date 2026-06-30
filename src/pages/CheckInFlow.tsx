@@ -218,8 +218,10 @@ export default function CheckInFlow() {
   const { user, profile } = useAuth();
   const { toast } = useToast();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const resumeId = searchParams.get('resume');
 
-  const [stepIdx, setStepIdx] = useState<StepIdx>(0);
+  const [stepIdx, setStepIdx] = useState<StepIdx>(resumeId ? 4 : 0);
 
   // Step 1
   const [openingAnswer, setOpeningAnswer] = useState('');
