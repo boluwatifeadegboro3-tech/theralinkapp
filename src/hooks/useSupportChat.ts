@@ -518,7 +518,7 @@ export function useSupportChat() {
       setIsLoading(false);
       abortControllerRef.current = null;
     }
-  }, [messages, user, currentConversationId, createConversation, saveMessage, i18n.language, t]);
+  }, [messages, user, currentConversationId, checkInContext, createConversation, saveMessage, i18n.language, t]);
 
   const cancelStream = useCallback(() => {
     if (abortControllerRef.current) {
