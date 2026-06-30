@@ -26,11 +26,20 @@ import { formatFeelingTag } from '@/lib/checkin/tagLabels';
 
 export interface JournalEntryRow {
   id: string;
-  mood_int: number;
+  mood_int: number | null;
   stress_int?: number | null;
   created_at: string;
   reflection_text?: string | null;
+  reflection?: string | null;
   feeling_tags?: string[] | null;
+  mood_words?: string[] | null;
+  body_zones?: string[] | null;
+  opening_question?: string | null;
+  opening_answer?: string | null;
+  one_sentence?: string | null;
+  voice_used?: boolean | null;
+  time_band?: string | null;
+  additional_notes?: any;
   is_shared_with_therapist?: boolean | null;
 }
 
@@ -46,6 +55,15 @@ interface Props {
 const MOOD_EMOJIS: Record<number, string> = {
   1: '😢', 2: '😞', 3: '😔', 4: '😐', 5: '🙂',
   6: '😊', 7: '😄', 8: '😁', 9: '🤩', 10: '🥳',
+};
+
+const BODY_ZONE_LABELS: Record<string, string> = {
+  head: 'Head',
+  throat_chest: 'Throat / chest',
+  stomach: 'Stomach',
+  shoulders: 'Shoulders / upper back',
+  hands: 'Hands',
+  legs: 'Legs / feet',
 };
 
 function moodLabelForCheckin(m?: number | null): string {
@@ -87,6 +105,10 @@ export function EntryDetailDialog({ entry, open, isCheckin = false, onOpenChange
 
   if (isCheckin) {
     const label = moodLabelForCheckin(entry.mood_int);
+    const words = entry.mood_words?.length ? entry.mood_words : entry.feeling_tags;
+    const zones = (entry.body_zones || []).map((zone) => BODY_ZONE_LABELS[zone] || zone.replace(/_/g, ' '));
+    const analysis = entry.additional_notes?.analysis;
+    const themes: string[] = Array.isArray(analysis?.themes) ? analysis.themes : [];
     return (
       <>
         <Dialog open={open} onOpenChange={onOpenChange}>
@@ -95,7 +117,7 @@ export function EntryDetailDialog({ entry, open, isCheckin = false, onOpenChange
               <DialogHeader className="space-y-1">
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3 min-w-0">
-                    <span className="text-3xl leading-none">{MOOD_EMOJIS[entry.mood_int] ?? '🙂'}</span>
+                    <span className="text-3xl leading-none">{typeof entry.mood_int === 'number' ? MOOD_EMOJIS[entry.mood_int] ?? '🙂' : '◦'}</span>
                     <div className="min-w-0">
                       <DialogTitle
                         className="text-xl font-semibold tracking-tight"
@@ -115,13 +137,13 @@ export function EntryDetailDialog({ entry, open, isCheckin = false, onOpenChange
                 className="grid grid-cols-2 gap-2 mt-5"
                 style={{ gridTemplateColumns: typeof entry.stress_int === 'number' ? '1fr 1fr' : '1fr' }}
               >
-                <StatTile value={`${entry.mood_int}`} suffix="/10" label="Mood" />
+                <StatTile value={typeof entry.mood_int === 'number' ? `${entry.mood_int}` : '—'} suffix={typeof entry.mood_int === 'number' ? '/10' : undefined} label="Mood" />
                 {typeof entry.stress_int === 'number' && (
                   <StatTile value={`${entry.stress_int}`} suffix="/10" label="Stress" />
                 )}
               </div>
 
-              {entry.feeling_tags && entry.feeling_tags.length > 0 && (
+              {words && words.length > 0 && (
                 <div className="mt-5">
                   <p
                     className="text-[10px] font-semibold mb-2"
@@ -130,7 +152,7 @@ export function EntryDetailDialog({ entry, open, isCheckin = false, onOpenChange
                     WHAT'S GOING ON
                   </p>
                   <div className="flex flex-wrap gap-1.5">
-                    {entry.feeling_tags.map((tag) => (
+                    {words.map((tag) => (
                       <span
                         key={tag}
                         className="text-xs font-medium px-2.5 py-1 rounded-full"
@@ -140,6 +162,32 @@ export function EntryDetailDialog({ entry, open, isCheckin = false, onOpenChange
                       </span>
                     ))}
                   </div>
+                </div>
+              )}
+
+              {(zones.length > 0 || entry.voice_used || entry.time_band || themes.length > 0) && (
+                <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  {zones.length > 0 && <DetailTile label="Body" value={zones.join(', ')} />}
+                  {entry.voice_used && <DetailTile label="Input" value="Voice recording used" />}
+                  {entry.time_band && <DetailTile label="Time" value={entry.time_band.replace(/_/g, ' ')} />}
+                  {themes.length > 0 && <DetailTile label="Themes" value={themes.join(', ')} />}
+                </div>
+              )}
+
+              {(entry.opening_answer || entry.one_sentence) && (
+                <div className="mt-5 space-y-3">
+                  {entry.opening_answer && (
+                    <TextBlock
+                      label={entry.opening_question || 'What was on your mind'}
+                      value={entry.opening_answer}
+                    />
+                  )}
+                  {entry.one_sentence && (
+                    <TextBlock
+                      label="Your sentence"
+                      value={entry.one_sentence}
+                    />
+                  )}
                 </div>
               )}
 
@@ -160,7 +208,7 @@ export function EntryDetailDialog({ entry, open, isCheckin = false, onOpenChange
                     minHeight: 60,
                   }}
                 >
-                  {entry.reflection_text || <span className="italic" style={{ color: '#9e9889' }}>No note on this entry.</span>}
+                  {entry.reflection || entry.reflection_text || <span className="italic" style={{ color: '#9e9889' }}>No note on this entry.</span>}
                 </div>
               </div>
 
