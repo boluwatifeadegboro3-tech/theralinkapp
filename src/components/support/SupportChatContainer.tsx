@@ -1,4 +1,4 @@
-import { useRef, useState, useLayoutEffect } from 'react';
+import { useRef, useState, useLayoutEffect, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { History, PenSquare, AlertTriangle, PhoneCall, X } from 'lucide-react';
@@ -65,15 +65,19 @@ export function SupportChatContainer() {
 
   const displayGreeting = greetingLoading ? "Hey. What's on your mind?" : greeting;
 
-  useLayoutEffect(() => {
+  useEffect(() => {
+    let cancelled = false;
     const context = searchParams.get('context') || '';
     if (!context.startsWith('checkin:')) return;
     const checkInId = context.replace('checkin:', '').trim();
     if (!checkInId) return;
-    void primeFromCheckIn(checkInId);
-    const next = new URLSearchParams(searchParams);
-    next.delete('context');
-    setSearchParams(next, { replace: true });
+    void primeFromCheckIn(checkInId).then((done) => {
+      if (!done || cancelled) return;
+      const next = new URLSearchParams(searchParams);
+      next.delete('context');
+      setSearchParams(next, { replace: true });
+    });
+    return () => { cancelled = true; };
   }, [searchParams, setSearchParams, primeFromCheckIn]);
 
   useLayoutEffect(() => {
