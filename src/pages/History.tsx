@@ -16,6 +16,15 @@ interface Row extends JournalEntryRow {
   title?: string | null;
   mode?: string | null;
   stress_int?: number | null;
+  mood_words?: string[] | null;
+  body_zones?: string[] | null;
+  opening_question?: string | null;
+  opening_answer?: string | null;
+  one_sentence?: string | null;
+  voice_used?: boolean | null;
+  time_band?: string | null;
+  reflection?: string | null;
+  additional_notes?: any;
 }
 
 type Filter = 'all' | 'journal' | 'checkins';
@@ -95,7 +104,7 @@ export default function History() {
       setLoading(true);
       const { data } = await supabase
         .from('check_ins')
-        .select('id, entry_type, title, mood_int, stress_int, reflection_text, feeling_tags, created_at, mode')
+        .select('id, entry_type, title, mood_int, stress_int, reflection_text, feeling_tags, mood_words, body_zones, opening_question, opening_answer, one_sentence, voice_used, time_band, reflection, additional_notes, created_at, mode')
         .eq('user_id', user.id)
         .order('created_at', { ascending: false })
         .limit(500);
