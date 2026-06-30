@@ -34,11 +34,6 @@ const BODY_ZONES = [
   { id: 'legs', label: 'Legs / feet', prompt: 'Heavy legs ask for stillness or a slow walk.' },
 ];
 
-const BODY_ZONE_LABELS: Record<string, string> = BODY_ZONES.reduce((acc, zone) => {
-  acc[zone.id] = zone.label;
-  return acc;
-}, {} as Record<string, string>);
-
 type CheckInAnalysis = {
   moodWords: string[];
   bodyZones: string[];
