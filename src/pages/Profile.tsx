@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from 'next-themes';
 import { ArrowLeft, Save, Shield, Users, Stethoscope, Heart, Building2, LogOut, BookOpen, ChevronDown } from 'lucide-react';
@@ -117,8 +117,10 @@ export default function Profile() {
 
   const { user, profile, userRole, refreshProfile, loading: authLoading, signOut } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
   const { toast } = useToast();
   const { theme, setTheme } = useTheme();
+  const isSettingsPage = location.pathname === '/settings';
 
   useEffect(() => {
     if (!authLoading && !user) {
@@ -274,8 +276,12 @@ export default function Profile() {
       <main className="flex-1 w-full max-w-screen-2xl mx-auto px-4 lg:px-8 py-8">
         <div className="max-w-3xl mx-auto lg:mx-0 space-y-6">
           <div>
-            <h1 className="font-display font-light text-3xl md:text-4xl text-foreground leading-tight tracking-tight mb-1">{t('settings:title')}</h1>
-            <p className="font-sans text-muted-foreground">{t('settings:profile.description', 'Manage your account and preferences.')}</p>
+            <h1 className="font-display font-light text-3xl md:text-4xl text-foreground leading-tight tracking-tight mb-1">
+              {isSettingsPage ? t('settings:title') : 'Profile'}
+            </h1>
+            <p className="font-sans text-muted-foreground">
+              {isSettingsPage ? t('settings:profile.description', 'Manage your account and preferences.') : 'Your Theralink identity and progress.'}
+            </p>
           </div>
 
 
@@ -302,65 +308,69 @@ export default function Profile() {
               userId={user.id}
             />
 
-            {/* Location & Timezone — collapsible */}
-            <CollapsibleSection
-              title={t('settings:location.title', 'Location & Timezone')}
-              icon={<span className="h-5 w-5 text-primary">🌍</span>}
-            >
-              <LocationSection
-                country={country}
-                timezone={timezone}
-                onCountryChange={(value) => { setCountry(value); setHasChanges(true); }}
-                onTimezoneChange={(value) => { setTimezone(value); setHasChanges(true); }}
-              />
-            </CollapsibleSection>
+            {isSettingsPage && (
+              <>
+                {/* Location & Timezone — collapsible */}
+                <CollapsibleSection
+                  title={t('settings:location.title', 'Location & Timezone')}
+                  icon={<span className="h-5 w-5 text-primary">🌍</span>}
+                >
+                  <LocationSection
+                    country={country}
+                    timezone={timezone}
+                    onCountryChange={(value) => { setCountry(value); setHasChanges(true); }}
+                    onTimezoneChange={(value) => { setTimezone(value); setHasChanges(true); }}
+                  />
+                </CollapsibleSection>
 
-            <CollapsibleSection
-              title={t('settings:notifications.title', 'Notifications')}
-              icon={<span className="h-5 w-5 text-primary">🔔</span>}
-            >
-              <NotificationSettings
-                preferences={preferences}
-                onPreferenceChange={(key, value) => handlePreferenceChange(key, value)}
-              />
-              <div className="mt-4">
-                <NudgeTimeCard />
-              </div>
-            </CollapsibleSection>
+                <CollapsibleSection
+                  title={t('settings:notifications.title', 'Notifications')}
+                  icon={<span className="h-5 w-5 text-primary">🔔</span>}
+                >
+                  <NotificationSettings
+                    preferences={preferences}
+                    onPreferenceChange={(key, value) => handlePreferenceChange(key, value)}
+                  />
+                  <div className="mt-4">
+                    <NudgeTimeCard />
+                  </div>
+                </CollapsibleSection>
 
-            {/* Theme & Voice — collapsible */}
-            <CollapsibleSection
-              title={t('settings:appearance.title', 'Theme & Voice')}
-              icon={<span className="h-5 w-5 text-primary">🎨</span>}
-            >
-              <AppearanceSettings
-                theme={preferences.theme}
-                onThemeChange={(value) => handlePreferenceChange('theme', value)}
-              />
-            </CollapsibleSection>
+                {/* Theme & Voice — collapsible */}
+                <CollapsibleSection
+                  title={t('settings:appearance.title', 'Theme & Voice')}
+                  icon={<span className="h-5 w-5 text-primary">🎨</span>}
+                >
+                  <AppearanceSettings
+                    theme={preferences.theme}
+                    onThemeChange={(value) => handlePreferenceChange('theme', value)}
+                  />
+                </CollapsibleSection>
 
-            {/* Language — collapsible */}
-            <CollapsibleSection
-              title={t('settings:language.title', 'Language')}
-              icon={<span className="h-5 w-5 text-primary">🌐</span>}
-            >
-              <LanguageSettings />
-            </CollapsibleSection>
+                {/* Language — collapsible */}
+                <CollapsibleSection
+                  title={t('settings:language.title', 'Language')}
+                  icon={<span className="h-5 w-5 text-primary">🌐</span>}
+                >
+                  <LanguageSettings />
+                </CollapsibleSection>
 
-            {/* Privacy & Data — collapsible */}
-            <CollapsibleSection
-              title={t('settings:privacy.title', 'Privacy & Data')}
-              icon={<Shield className="h-5 w-5 text-primary" />}
-            >
-              <PrivacySettings userId={user.id} userEmail={profile.email} />
-            </CollapsibleSection>
+                {/* Privacy & Data — collapsible */}
+                <CollapsibleSection
+                  title={t('settings:privacy.title', 'Privacy & Data')}
+                  icon={<Shield className="h-5 w-5 text-primary" />}
+                >
+                  <PrivacySettings userId={user.id} userEmail={profile.email} />
+                </CollapsibleSection>
 
-            {/* Security — always visible */}
-            <SecuritySettings />
+                {/* Security — always visible */}
+                <SecuritySettings />
+              </>
+            )}
           </div>
 
           {/* More Features — collapsible */}
-          <Collapsible>
+          {isSettingsPage && <Collapsible>
             <Card>
               <CollapsibleTrigger asChild>
                 <button className="w-full text-left">
@@ -401,10 +411,10 @@ export default function Profile() {
                 </CardContent>
               </CollapsibleContent>
             </Card>
-          </Collapsible>
+          </Collapsible>}
 
           {/* Console Access — collapsible, role-gated */}
-          {(userRole === 'therapist' || userRole === 'moderator' || userRole === 'admin') && (
+          {isSettingsPage && (userRole === 'therapist' || userRole === 'moderator' || userRole === 'admin') && (
             <Collapsible>
               <Card className="border-primary/20 bg-primary/5">
                 <CollapsibleTrigger asChild>
@@ -456,10 +466,10 @@ export default function Profile() {
           )}
 
           {/* Feedback Section */}
-          <FeedbackCard />
+          {isSettingsPage && <FeedbackCard />}
 
           {/* Account Actions - Sign Out */}
-          <Card>
+          {isSettingsPage && <Card>
             <CardHeader className="pb-3">
               <CardTitle className="text-lg flex items-center gap-2">
                 <LogOut className="h-5 w-5 text-destructive" />
@@ -482,7 +492,7 @@ export default function Profile() {
                 {t('common:nav.logout')}
               </Button>
             </CardContent>
-          </Card>
+          </Card>}
 
           {/* Save Button */}
           <Button 
@@ -499,7 +509,7 @@ export default function Profile() {
           <AchievementsList showAll={true} />
 
           {/* Danger Zone */}
-          <DangerZone userId={user.id} />
+          {isSettingsPage && <DangerZone userId={user.id} />}
 
           {/* Founder-only private link */}
           {user.email?.toLowerCase() === 'boluwatifeadegboro3@gmail.com' && (

@@ -1,4 +1,4 @@
-import { useRef, useState, useLayoutEffect } from 'react';
+import { useRef, useState, useLayoutEffect, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { History, PenSquare, AlertTriangle, PhoneCall, X } from 'lucide-react';
@@ -21,7 +21,7 @@ import { useAIChatUsage } from '@/hooks/useAIChatUsage';
 import { usePersonalizedGreeting } from '@/hooks/usePersonalizedGreeting';
 import { UsageLimitBanner } from '@/components/subscription/UsageLimitBanner';
 import { useToast } from '@/hooks/use-toast';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 
 const CRISIS_KEYWORDS = [
   'suicid', 'kill myself', 'end my life', 'self-harm', 'self harm',
@@ -37,6 +37,7 @@ function containsCrisisKeyword(text: string): boolean {
 export function SupportChatContainer() {
   const { t } = useTranslation(['support', 'common']);
   const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
 
   const {
     messages,
@@ -48,6 +49,7 @@ export function SupportChatContainer() {
     isLoadingConversations,
     loadConversation,
     deleteConversation,
+    primeFromCheckIn,
   } = useSupportChat();
 
   const { incrementUsage } = useAIChatUsage();
@@ -62,6 +64,21 @@ export function SupportChatContainer() {
   const scrollModeRef = useRef<'bottom' | 'top'>('bottom');
 
   const displayGreeting = greetingLoading ? "Hey. What's on your mind?" : greeting;
+
+  useEffect(() => {
+    let cancelled = false;
+    const context = searchParams.get('context') || '';
+    if (!context.startsWith('checkin:')) return;
+    const checkInId = context.replace('checkin:', '').trim();
+    if (!checkInId) return;
+    void primeFromCheckIn(checkInId).then((done) => {
+      if (!done || cancelled) return;
+      const next = new URLSearchParams(searchParams);
+      next.delete('context');
+      setSearchParams(next, { replace: true });
+    });
+    return () => { cancelled = true; };
+  }, [searchParams, setSearchParams, primeFromCheckIn]);
 
   useLayoutEffect(() => {
     if (scrollModeRef.current === 'top' && scrollRef.current) {

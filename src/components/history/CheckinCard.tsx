@@ -5,7 +5,14 @@ interface Entry {
   mood_int?: number | null;
   stress_int?: number | null;
   reflection_text?: string | null;
+  reflection?: string | null;
   feeling_tags?: string[] | null;
+  mood_words?: string[] | null;
+  body_zones?: string[] | null;
+  opening_answer?: string | null;
+  one_sentence?: string | null;
+  voice_used?: boolean | null;
+  time_band?: string | null;
   mode?: string | null;
   created_at: string;
 }
@@ -47,10 +54,27 @@ function fmtCorner(iso: string): string {
   return time;
 }
 
+const BODY_ZONE_LABELS: Record<string, string> = {
+  head: 'Head',
+  throat_chest: 'Chest',
+  stomach: 'Stomach',
+  shoulders: 'Shoulders',
+  hands: 'Hands',
+  legs: 'Legs',
+};
+
+function scoreLabel(label: string, value?: number | null): string | null {
+  if (typeof value !== 'number') return null;
+  return `${label} ${value}/10`;
+}
+
 export function CheckinCard({ entry, onOpen }: { entry: Entry; onOpen: () => void }) {
   const time = fmtCorner(entry.created_at);
-  const preview = (entry.reflection_text || '').trim()
-    || (entry.feeling_tags && entry.feeling_tags.length ? entry.feeling_tags.join(' · ') : '');
+  const words = entry.mood_words?.length ? entry.mood_words : entry.feeling_tags;
+  const zones = (entry.body_zones || []).map((zone) => BODY_ZONE_LABELS[zone] || zone.replace(/_/g, ' '));
+  const preview = (entry.opening_answer || entry.one_sentence || entry.reflection_text || entry.reflection || '').trim()
+    || (words && words.length ? words.join(' · ') : '');
+  const stats = [scoreLabel('Mood', entry.mood_int), scoreLabel('Stress', entry.stress_int), entry.voice_used ? 'Voice' : null].filter(Boolean) as string[];
 
   return (
     <button type="button" onClick={onOpen} style={cardStyle}>
@@ -59,6 +83,13 @@ export function CheckinCard({ entry, onOpen }: { entry: Entry; onOpen: () => voi
         <span style={dateStyle}>{time}</span>
       </div>
       <h3 style={titleStyle}>{moodWord(entry.mood_int, entry.stress_int)}</h3>
+      {stats.length > 0 && <p style={statsStyle}>{stats.join(' · ')}</p>}
+      {words && words.length > 0 && (
+        <div style={chipRowStyle}>
+          {words.slice(0, 4).map((word) => <span key={word} style={chipStyle}>{word}</span>)}
+        </div>
+      )}
+      {zones.length > 0 && <p style={zonesStyle}>Felt in {zones.join(', ')}</p>}
       {preview && <p style={previewStyle}>{preview}</p>}
     </button>
   );
@@ -107,6 +138,36 @@ const titleStyle: CSSProperties = {
   textOverflow: 'ellipsis',
 };
 
+const statsStyle: CSSProperties = {
+  fontSize: 10,
+  color: MUTED,
+  margin: '6px 0 0 0',
+  letterSpacing: '0.02em',
+};
+
+const chipRowStyle: CSSProperties = {
+  display: 'flex',
+  flexWrap: 'wrap',
+  gap: 6,
+  marginTop: 10,
+};
+
+const chipStyle: CSSProperties = {
+  fontSize: 10,
+  lineHeight: 1,
+  padding: '6px 8px',
+  borderRadius: 999,
+  background: '#f1ece2',
+  color: FOREST,
+  border: `1px solid ${SOFT_BORDER}`,
+};
+
+const zonesStyle: CSSProperties = {
+  fontSize: 11,
+  color: SAGE,
+  margin: '9px 0 0 0',
+};
+
 const dateStyle: CSSProperties = {
   fontSize: 10,
   color: MUTED,
@@ -118,7 +179,8 @@ const previewStyle: CSSProperties = {
   color: INK_SOFT,
   lineHeight: 1.55,
   margin: '4px 0 0 0',
-  whiteSpace: 'nowrap',
+  display: '-webkit-box',
+  WebkitLineClamp: 2,
+  WebkitBoxOrient: 'vertical',
   overflow: 'hidden',
-  textOverflow: 'ellipsis',
 };

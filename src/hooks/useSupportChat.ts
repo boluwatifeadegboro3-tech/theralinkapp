@@ -40,6 +40,11 @@ export type Conversation = {
   updated_at: string;
 };
 
+type CheckInContext = {
+  id: string;
+  summary: string;
+};
+
 const CHAT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/support-chat`;
 const MAX_RETRIES = 2;
 const RETRY_DELAY = 1000;
@@ -55,8 +60,71 @@ export function useSupportChat() {
   const [conversations, setConversations] = useState<Conversation[]>([]);
   const [currentConversationId, setCurrentConversationId] = useState<string | null>(null);
   const [isLoadingConversations, setIsLoadingConversations] = useState(false);
+  const [checkInContext, setCheckInContext] = useState<CheckInContext | null>(null);
   const abortControllerRef = useRef<AbortController | null>(null);
   const pendingConversationRef = useRef<Promise<string | null> | null>(null);
+  const primedCheckInRef = useRef<string | null>(null);
+
+  const formatBodyZones = (zones?: string[] | null) => {
+    const labels: Record<string, string> = {
+      head: 'head',
+      throat_chest: 'throat or chest',
+      stomach: 'stomach',
+      shoulders: 'shoulders or upper back',
+      hands: 'hands',
+      legs: 'legs or feet',
+    };
+    return (zones || []).map((zone) => labels[zone] || zone.replace(/_/g, ' '));
+  };
+
+  const buildCheckInSummary = (row: any) => {
+    const parts: string[] = [];
+    if (row.opening_answer) parts.push(`You wrote: “${row.opening_answer}”`);
+    if (Array.isArray(row.mood_words) && row.mood_words.length) parts.push(`Words: ${row.mood_words.join(', ')}`);
+    else if (Array.isArray(row.feeling_tags) && row.feeling_tags.length) parts.push(`Words: ${row.feeling_tags.join(', ')}`);
+    const zones = formatBodyZones(row.body_zones);
+    if (zones.length) parts.push(`Body: ${zones.join(', ')}`);
+    if (row.one_sentence) parts.push(`Sentence: “${row.one_sentence}”`);
+    if (row.reflection || row.reflection_text) parts.push(`Reflection: “${row.reflection || row.reflection_text}”`);
+    return parts.join('\n');
+  };
+
+  const primeFromCheckIn = useCallback(async (checkInId: string): Promise<boolean> => {
+    if (!checkInId) return true;
+    if (!user) return false;
+    if (primedCheckInRef.current === checkInId) return true;
+    primedCheckInRef.current = checkInId;
+    try {
+      const { data, error } = await supabase
+        .from('check_ins')
+        .select('id, opening_answer, mood_words, feeling_tags, body_zones, one_sentence, reflection, reflection_text, created_at')
+        .eq('id', checkInId)
+        .eq('user_id', user.id)
+        .maybeSingle();
+
+      if (error || !data) return true;
+      const summary = buildCheckInSummary(data);
+      if (!summary) return true;
+      setCheckInContext({ id: checkInId, summary });
+      setMessages(prev => {
+        if (prev.some((m) => m.id === `checkin-context-${checkInId}`)) return prev;
+        return [
+          ...prev,
+          {
+            id: `checkin-context-${checkInId}`,
+            role: 'assistant',
+            content: `I have your check in here, so you do not need to repeat it.\n\n${summary}\n\nWhere should we start with this?`,
+            timestamp: new Date(),
+            chips: ['Sit with it', 'What stands out?', 'Help me unpack it'],
+          },
+        ];
+      });
+      return true;
+    } catch (error) {
+      console.error('Error loading check in context:', error);
+      return true;
+    }
+  }, [user]);
 
   // Fetch all conversations for the user
   const fetchConversations = useCallback(async () => {
@@ -165,6 +233,7 @@ export function useSupportChat() {
   const streamChatWithRetry = async (
     chatMessages: { role: string; content: string }[],
     convId: string | null,
+    checkInContextId: string | null,
     retryCount = 0
   ): Promise<Response> => {
     const { data: { session } } = await supabase.auth.getSession();
@@ -181,6 +250,7 @@ export function useSupportChat() {
         messages: chatMessages,
         userId: user?.id,
         conversationId: convId,
+        checkInContextId,
         language: i18n.language
       }),
       signal: abortControllerRef.current.signal,
@@ -189,7 +259,7 @@ export function useSupportChat() {
     // Handle rate limiting with retry
     if (resp.status === 429 && retryCount < MAX_RETRIES) {
       await new Promise(resolve => setTimeout(resolve, RETRY_DELAY * (retryCount + 1)));
-      return streamChatWithRetry(chatMessages, convId, retryCount + 1);
+      return streamChatWithRetry(chatMessages, convId, checkInContextId, retryCount + 1);
     }
 
     return resp;
@@ -265,7 +335,7 @@ export function useSupportChat() {
       armWatchdog(45000);
 
       // Start streaming immediately - don't wait for conversation/message saves
-      const streamPromise = streamChatWithRetry(chatMessages, currentConversationId);
+      const streamPromise = streamChatWithRetry(chatMessages, currentConversationId, checkInContext?.id ?? null);
 
       // Handle conversation creation and message saving in background
       let convId = currentConversationId;
@@ -452,7 +522,7 @@ export function useSupportChat() {
       setIsLoading(false);
       abortControllerRef.current = null;
     }
-  }, [messages, user, currentConversationId, createConversation, saveMessage, i18n.language, t]);
+  }, [messages, user, currentConversationId, checkInContext, createConversation, saveMessage, i18n.language, t]);
 
   const cancelStream = useCallback(() => {
     if (abortControllerRef.current) {
@@ -467,6 +537,8 @@ export function useSupportChat() {
     setMessages([]);
     setCurrentConversationId(null);
     setLastAnalysis(null);
+    setCheckInContext(null);
+    primedCheckInRef.current = null;
   }, [cancelStream]);
 
   const deleteConversation = useCallback(async (conversationId: string) => {
@@ -519,6 +591,7 @@ export function useSupportChat() {
     isLoadingConversations,
     loadConversation,
     deleteConversation,
-    fetchConversations
+    fetchConversations,
+    primeFromCheckIn,
   };
 }

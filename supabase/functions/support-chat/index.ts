@@ -98,14 +98,16 @@ const ADAPTIVE_PROMPT = ``;
 const MAX_MESSAGE_LENGTH = 10000;
 const MAX_MESSAGES_COUNT = 50;
 const MAX_CONVERSATION_ID_LENGTH = 100;
+const MAX_CHECKIN_CONTEXT_ID_LENGTH = 100;
 const MAX_LANGUAGE_LENGTH = 10;
 
 // Helper to calculate mood trend from check-ins
 function calculateMoodTrend(checkIns: Array<{ mood_int: number; stress_int: number; created_at: string }>): string {
-  if (checkIns.length < 3) return "not enough data";
+  const scored = checkIns.filter((c) => typeof c.mood_int === "number");
+  if (scored.length < 3) return "not enough data";
   
-  const recent = checkIns.slice(0, 3);
-  const older = checkIns.slice(3, 6);
+  const recent = scored.slice(0, 3);
+  const older = scored.slice(3, 6);
   
   if (older.length === 0) return "stable";
   
@@ -185,7 +187,7 @@ serve(async (req) => {
       });
     }
 
-    const { messages, conversationId, language } = await req.json();
+    const { messages, conversationId, checkInContextId, language } = await req.json();
     
     // Input validation
     if (!Array.isArray(messages)) {
@@ -213,6 +215,13 @@ serve(async (req) => {
     
     if (conversationId && (typeof conversationId !== 'string' || conversationId.length > MAX_CONVERSATION_ID_LENGTH)) {
       return new Response(JSON.stringify({ error: "Invalid conversationId" }), {
+        status: 400,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    if (checkInContextId && (typeof checkInContextId !== 'string' || checkInContextId.length > MAX_CHECKIN_CONTEXT_ID_LENGTH)) {
+      return new Response(JSON.stringify({ error: "Invalid checkInContextId" }), {
         status: 400,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
@@ -423,13 +432,15 @@ Keep this in mind — connect what they say back to this when it's relevant, but
         const moodTrend = calculateMoodTrend(recentCheckIns);
         const commonFeelings = findCommonFeelings(recentCheckIns);
         const latestCheckIn = recentCheckIns[0];
-        const avgMood = Math.round(recentCheckIns.reduce((sum, c) => sum + c.mood_int, 0) / recentCheckIns.length);
-        const avgStress = Math.round(recentCheckIns.reduce((sum, c) => sum + c.stress_int, 0) / recentCheckIns.length);
+        const moodScores = recentCheckIns.map((c: any) => c.mood_int).filter((v: unknown): v is number => typeof v === "number");
+        const stressScores = recentCheckIns.map((c: any) => c.stress_int).filter((v: unknown): v is number => typeof v === "number");
+        const avgMood = moodScores.length ? Math.round(moodScores.reduce((sum, v) => sum + v, 0) / moodScores.length) : null;
+        const avgStress = stressScores.length ? Math.round(stressScores.reduce((sum, v) => sum + v, 0) / stressScores.length) : null;
         
         userContext += `\n\n## Their Recent Patterns (Reference Naturally, Don't Recite)
 - Recent mood trend: ${moodTrend}
-- Average mood: ${avgMood}/10, Average stress: ${avgStress}/10
-- Most recent check-in: mood ${latestCheckIn.mood_int}/10, stress ${latestCheckIn.stress_int}/10`;
+- Average mood: ${avgMood ? `${avgMood}/10` : "unknown"}, Average stress: ${avgStress ? `${avgStress}/10` : "unknown"}
+- Most recent check-in: mood ${typeof latestCheckIn.mood_int === "number" ? `${latestCheckIn.mood_int}/10` : "unknown"}, stress ${typeof latestCheckIn.stress_int === "number" ? `${latestCheckIn.stress_int}/10` : "unknown"}`;
         
         if (commonFeelings.length > 0) {
           userContext += `\n- Recurring feelings: ${commonFeelings.join(', ')}`;
@@ -607,6 +618,45 @@ What you remember about this person. Use it the way a trusted friend would — b
     }
 
     let systemPrompt = SYSTEM_PROMPT + ADAPTIVE_PROMPT + userContext;
+
+    if (checkInContextId) {
+      try {
+        const { data: checkInContext } = await supabaseAuth
+          .from("check_ins")
+          .select("opening_answer, mood_words, feeling_tags, body_zones, one_sentence, reflection, reflection_text, created_at")
+          .eq("id", checkInContextId)
+          .eq("user_id", authenticatedUserId)
+          .maybeSingle();
+
+        if (checkInContext) {
+          const zoneLabels: Record<string, string> = {
+            head: "head",
+            throat_chest: "throat or chest",
+            stomach: "stomach",
+            shoulders: "shoulders or upper back",
+            hands: "hands",
+            legs: "legs or feet",
+          };
+          const words = Array.isArray(checkInContext.mood_words) && checkInContext.mood_words.length
+            ? checkInContext.mood_words
+            : Array.isArray(checkInContext.feeling_tags) ? checkInContext.feeling_tags : [];
+          const zones = Array.isArray(checkInContext.body_zones)
+            ? checkInContext.body_zones.map((z: string) => zoneLabels[z] || z.replace(/_/g, " "))
+            : [];
+          systemPrompt += `
+
+## Current Check In Context
+The user just tapped "Talk to Thera about this" from a completed check in. Start from this context so they do not have to repeat it. Refer to it naturally, not as a report.
+- What they wrote: ${checkInContext.opening_answer || "not written"}
+- Words selected: ${words.join(", ") || "none"}
+- Body areas: ${zones.join(", ") || "none"}
+- Their sentence: ${checkInContext.one_sentence || "not written"}
+- Check in reflection: ${checkInContext.reflection || checkInContext.reflection_text || "none"}`;
+        }
+      } catch (e) {
+        console.error("check in context fetch failed", e);
+      }
+    }
     
     // Add language instruction for non-English
     const langName = LANGUAGE_NAMES[language] || language || "English";
