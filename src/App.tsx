@@ -199,6 +199,7 @@ const RootLayout = () => {
       <AppShell>
         <SkipLink />
         <RouteTransition />
+        <ResumeCheckInBanner />
         <AddToHomeBanner />
       </AppShell>
     </Suspense>
