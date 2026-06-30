@@ -89,8 +89,10 @@ export function useSupportChat() {
     return parts.join('\n');
   };
 
-  const primeFromCheckIn = useCallback(async (checkInId: string) => {
-    if (!user || !checkInId || primedCheckInRef.current === checkInId) return;
+  const primeFromCheckIn = useCallback(async (checkInId: string): Promise<boolean> => {
+    if (!checkInId) return true;
+    if (!user) return false;
+    if (primedCheckInRef.current === checkInId) return true;
     primedCheckInRef.current = checkInId;
     try {
       const { data, error } = await supabase
@@ -100,9 +102,9 @@ export function useSupportChat() {
         .eq('user_id', user.id)
         .maybeSingle();
 
-      if (error || !data) return;
+      if (error || !data) return true;
       const summary = buildCheckInSummary(data);
-      if (!summary) return;
+      if (!summary) return true;
       setCheckInContext({ id: checkInId, summary });
       setMessages(prev => {
         if (prev.some((m) => m.id === `checkin-context-${checkInId}`)) return prev;
@@ -117,8 +119,10 @@ export function useSupportChat() {
           },
         ];
       });
+      return true;
     } catch (error) {
       console.error('Error loading check in context:', error);
+      return true;
     }
   }, [user]);
 
