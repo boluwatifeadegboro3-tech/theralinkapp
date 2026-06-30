@@ -1,5 +1,6 @@
-import { useMemo, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
+import { setActiveCheckInPlan, clearActiveCheckInPlan } from '@/components/checkin/ResumeCheckInBanner';
 import { X, Mic, Square, ArrowRight, ArrowLeft } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '@/lib/auth';
@@ -217,8 +218,10 @@ export default function CheckInFlow() {
   const { user, profile } = useAuth();
   const { toast } = useToast();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const resumeId = searchParams.get('resume');
 
-  const [stepIdx, setStepIdx] = useState<StepIdx>(0);
+  const [stepIdx, setStepIdx] = useState<StepIdx>(resumeId ? 4 : 0);
 
   // Step 1
   const [openingAnswer, setOpeningAnswer] = useState('');
@@ -356,6 +359,33 @@ export default function CheckInFlow() {
     }
   };
 
+  // Resume: if landing on /check-in?resume=<id>, hydrate Step 5 from the saved row.
+  useEffect(() => {
+    if (!resumeId || !user) return;
+    let cancelled = false;
+    (async () => {
+      const { data, error } = await supabase
+        .from('check_ins')
+        .select('id, reflection, reflection_text, next_steps, opening_answer, one_sentence, mood_words, body_zones, additional_notes')
+        .eq('id', resumeId)
+        .eq('user_id', user.id)
+        .maybeSingle();
+      if (cancelled || error || !data) return;
+      setSavedRowId(data.id);
+      const ns: any = (data as any).next_steps;
+      if (ns?.steps?.length) setNextPlan(ns as NextStepsPlan);
+      const r = (data as any).reflection || (data as any).reflection_text || '';
+      if (r) setReflection(r);
+      else setReflection(fallbackReflection());
+      setStepIdx(4);
+      setActiveCheckInPlan(data.id);
+    })();
+    return () => { cancelled = true; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [resumeId, user?.id]);
+
+
+
 
   const generateReflection = async (rowId: string | null) => {
     setReflectionLoading(true);
@@ -416,6 +446,7 @@ export default function CheckInFlow() {
         setSavedRowId(id);
         if (plan) setNextPlan(plan);
         setStepIdx(4);
+        if (id) setActiveCheckInPlan(id);
         generateReflection(id);
         if (plan && a) personalizePlan(id, plan, a);
         return;
@@ -505,7 +536,7 @@ export default function CheckInFlow() {
                   personalizing={planPersonalizing}
                   onPickStep={(step) => navigate(step.route)}
                   onTalkToThera={() => navigate(savedRowId ? `/thera?context=checkin:${savedRowId}` : '/thera')}
-                  onDone={() => navigate('/dashboard')}
+                  onDone={() => { clearActiveCheckInPlan(); navigate('/dashboard'); }}
                 />
               )}
             </motion.div>
