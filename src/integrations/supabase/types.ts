@@ -5454,6 +5454,7 @@ export type Database = {
         Args: { p_therapist_id: string }
         Returns: undefined
       }
+      email_queue_dispatch: { Args: never; Returns: undefined }
       enforce_therapist_billing_lock: {
         Args: { p_therapist_id: string }
         Returns: undefined
