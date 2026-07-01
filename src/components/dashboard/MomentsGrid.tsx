@@ -75,7 +75,7 @@ export function MomentsGrid({ limit, hideHeader = false, exclude }: MomentsGridP
                 void fireMilestone('first_moment');
                 navigate(`${m.to}${m.to.includes('?') ? '&' : '?'}from=moment_${m.id}`);
               }}
-              className="group relative rounded-[18px] bg-card border-[1.5px] border-card-border p-4 text-left transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md overflow-hidden"
+              className="tap group relative rounded-[18px] bg-card border-[1.5px] border-card-border p-4 text-left transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md overflow-hidden"
             >
               <span className="absolute inset-x-0 top-0 h-px bg-primary opacity-0 group-hover:opacity-100 transition-opacity" />
               <div className="w-9 h-9 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-3 group-hover:bg-primary/20 transition-colors">

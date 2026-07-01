@@ -91,10 +91,14 @@ export function useDashboardData() {
     queryKey: ['dashboard-data', user?.id],
     queryFn: () => fetchDashboardData(user!.id),
     enabled: !!user?.id,
-    staleTime: 30 * 1000, // 30 seconds - data is fresh for this period
-    gcTime: 5 * 60 * 1000, // 5 minutes - cache is kept for this period (formerly cacheTime)
-    refetchOnWindowFocus: true, // Refetch when user returns to tab
-    refetchOnMount: true, // Refetch when component mounts
+    // Keep data considered fresh for 5 minutes so plain back-navigation
+    // (dashboard → feature → back) shows the cached view instantly.
+    staleTime: 5 * 60 * 1000,
+    gcTime: 10 * 60 * 1000,
+    refetchOnWindowFocus: true,
+    // Do NOT refetch every time Dashboard mounts — that caused the
+    // "Today's Focus reloads on return" flash.
+    refetchOnMount: false,
   });
 }
 

@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { Trash2 } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
+import { useQueryClient } from '@tanstack/react-query';
 
 interface DangerZoneProps {
   userId: string;
@@ -16,8 +16,8 @@ export function DangerZone({ userId }: DangerZoneProps) {
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const { signOut } = useAuth();
-  const navigate = useNavigate();
   const { toast } = useToast();
+  const queryClient = useQueryClient();
 
   const handleDeleteAccount = async () => {
     setLoading(true);
@@ -33,15 +33,25 @@ export function DangerZone({ userId }: DangerZoneProps) {
       if (error) throw error;
       if (data?.error) throw new Error(data.error);
 
-      // Sign out locally and redirect
+      // Clear client-side state so the SPA can't render a stale, blank shell
+      // between sign-out and the sign-up screen mounting.
+      try {
+        queryClient.clear();
+        sessionStorage.removeItem('theralink:active_checkin_plan');
+        Object.keys(localStorage)
+          .filter((k) => k.startsWith('theralink:'))
+          .forEach((k) => localStorage.removeItem(k));
+      } catch { /* ignore */ }
+
       await signOut();
-      
+
       toast({
         title: 'Account deleted',
         description: 'Your account has been permanently deleted.',
       });
-      
-      navigate('/auth');
+
+      // Hard replace to sign-up so the user never lands on a blank frame.
+      window.location.replace('/auth?mode=signup');
     } catch (error: any) {
       toast({
         title: 'Error',

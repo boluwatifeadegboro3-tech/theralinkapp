@@ -22,11 +22,7 @@ export default function SupportChat() {
   }, [user, loading, navigate]);
 
   if (loading) {
-    return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
-        <div className="animate-pulse text-muted-foreground">{t('actions.loading')}</div>
-      </div>
-    );
+    return <div className="h-[100dvh] bg-background" aria-hidden="true" />;
   }
 
   if (!user) return null;
