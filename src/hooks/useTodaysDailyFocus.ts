@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect, useState, useCallback, useRef } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useFocusAreas } from '@/hooks/useFocusAreas';
@@ -39,12 +39,84 @@ function rowToFocus(row: any): TodaysDailyFocus | null {
   };
 }
 
+/* ------------------------------------------------------------------ */
+/* Module-level cache + localStorage mirror                             */
+/*                                                                      */
+/* Today's Focus should feel instant on every dashboard return. We keep */
+/* an in-memory map keyed by `${userId}:${date}` and mirror the current */
+/* entry into localStorage so a cold tab boot can hydrate synchronously.*/
+/* ------------------------------------------------------------------ */
+
+interface CacheEntry {
+  focus: TodaysDailyFocus;
+  fetchedAt: number;
+}
+
+const memoryCache = new Map<string, CacheEntry>();
+const LS_KEY = 'theralink:todays-focus:v1';
+
+function cacheKey(userId: string, date: string) {
+  return `${userId}:${date}`;
+}
+
+function readLocalStorage(userId: string, date: string): CacheEntry | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = window.localStorage.getItem(LS_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (parsed?.userId !== userId || parsed?.date !== date) return null;
+    const focus = parsed?.focus as TodaysDailyFocus | undefined;
+    if (!focus || !Array.isArray(focus.steps) || focus.steps.length !== 3) return null;
+    return { focus, fetchedAt: parsed.fetchedAt ?? 0 };
+  } catch {
+    return null;
+  }
+}
+
+function writeLocalStorage(userId: string, date: string, entry: CacheEntry) {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(
+      LS_KEY,
+      JSON.stringify({ userId, date, focus: entry.focus, fetchedAt: entry.fetchedAt }),
+    );
+  } catch {
+    /* ignore */
+  }
+}
+
+function hydrateCache(userId: string, date: string): CacheEntry | null {
+  const key = cacheKey(userId, date);
+  const mem = memoryCache.get(key);
+  if (mem) return mem;
+  const ls = readLocalStorage(userId, date);
+  if (ls) {
+    memoryCache.set(key, ls);
+    return ls;
+  }
+  return null;
+}
+
+function primeCache(userId: string, date: string, focus: TodaysDailyFocus) {
+  const entry: CacheEntry = { focus, fetchedAt: Date.now() };
+  memoryCache.set(cacheKey(userId, date), entry);
+  writeLocalStorage(userId, date, entry);
+}
+
 export function useTodaysDailyFocus() {
   const { user } = useAuth();
   const { updatedAt } = useFocusAreas();
-  const [focus, setFocus] = useState<TodaysDailyFocus | null>(null);
-  const [loading, setLoading] = useState(true);
   const [today, setToday] = useState<string>(() => localDateISO());
+
+  // Hydrate synchronously so the first render already has the cached focus.
+  // No `loading=true` flash on back-navigation.
+  const initialCached = user?.id ? hydrateCache(user.id, today) : null;
+  const [focus, setFocus] = useState<TodaysDailyFocus | null>(initialCached?.focus ?? null);
+  const [loading, setLoading] = useState<boolean>(!initialCached);
+
+  // Track in-flight fetches per (user, date) so remounts don't stampede.
+  const inflightRef = useRef<Map<string, Promise<void>>>(new Map());
 
   // Tick every minute to catch local midnight rollover.
   useEffect(() => {
@@ -55,67 +127,127 @@ export function useTodaysDailyFocus() {
     return () => clearInterval(id);
   }, []);
 
-  const load = useCallback(async (opts: { force?: boolean; preserveHeader?: boolean } = {}) => {
-    if (!user?.id) {
+  // When the day rolls over, drop any stale in-memory entry for the old day
+  // (we don't need it anymore) and re-hydrate the new day if present.
+  useEffect(() => {
+    if (!user?.id) return;
+    const cached = hydrateCache(user.id, today);
+    if (cached) {
+      setFocus(cached.focus);
       setLoading(false);
-      return;
+    } else {
+      // No cache for today — force a load below.
+      setFocus(null);
+      setLoading(true);
     }
-    setLoading(true);
-    const local_date = localDateISO();
-    const focusUpdated = updatedAt ? new Date(updatedAt).getTime() : 0;
+  }, [user?.id, today]);
 
-    // Try cached row first.
-    const { data: existing } = await supabase
-      .from('daily_focus' as any)
-      .select('*')
-      .eq('user_id', user.id)
-      .eq('focus_date', local_date)
-      .maybeSingle();
+  const load = useCallback(
+    async (opts: { force?: boolean; preserveHeader?: boolean; silent?: boolean } = {}) => {
+      if (!user?.id) {
+        setLoading(false);
+        return;
+      }
+      const local_date = localDateISO();
+      const key = cacheKey(user.id, local_date);
+      const focusUpdated = updatedAt ? new Date(updatedAt).getTime() : 0;
+      const cached = hydrateCache(user.id, local_date);
 
-    const cachedAt = existing && (existing as any).created_at
-      ? new Date((existing as any).created_at).getTime()
-      : 0;
-    const stale = focusUpdated > cachedAt;
-    const cached = rowToFocus(existing);
+      // If we already have a valid cache and no reason to refresh, bail.
+      const stale = focusUpdated > (cached?.fetchedAt ?? 0);
+      if (cached && !opts.force && !stale) {
+        setFocus(cached.focus);
+        setLoading(false);
+        return;
+      }
 
-    if (cached && !opts.force && !stale) {
-      setFocus(cached);
-      setLoading(false);
-      return;
-    }
+      // Silent refresh: keep whatever is currently shown while we work.
+      if (!opts.silent && !cached) setLoading(true);
 
-    try {
-      const { data, error } = await supabase.functions.invoke('generate-todays-focus', {
-        body: {
-          local_date,
-          force: opts.force || stale,
-          preserve_header: !!opts.preserveHeader,
-        },
-      });
-      if (!error && data?.focus) {
-        const next = rowToFocus(data.focus);
-        if (next) {
-          setFocus(next);
+      // De-dupe concurrent invokes of the same (user, date).
+      const existing = inflightRef.current.get(key);
+      if (existing && !opts.force) return existing;
+
+      const run = (async () => {
+        // Cheap path: check the row directly first.
+        const { data: existingRow } = await supabase
+          .from('daily_focus' as any)
+          .select('*')
+          .eq('user_id', user.id)
+          .eq('focus_date', local_date)
+          .maybeSingle();
+
+        const rowFocus = rowToFocus(existingRow);
+        const rowFetchedAt =
+          existingRow && (existingRow as any).created_at
+            ? new Date((existingRow as any).created_at).getTime()
+            : 0;
+
+        if (rowFocus && !opts.force && focusUpdated <= rowFetchedAt) {
+          primeCache(user.id, local_date, rowFocus);
+          setFocus(rowFocus);
           setLoading(false);
           return;
         }
+
+        try {
+          const { data, error } = await supabase.functions.invoke('generate-todays-focus', {
+            body: {
+              local_date,
+              force: opts.force || stale,
+              preserve_header: !!opts.preserveHeader,
+            },
+          });
+          if (!error && data?.focus) {
+            const next = rowToFocus(data.focus);
+            if (next) {
+              primeCache(user.id, local_date, next);
+              setFocus(next);
+              setLoading(false);
+              return;
+            }
+          }
+        } catch (e) {
+          console.error('useTodaysDailyFocus invoke failed', e);
+        }
+
+        // Fallback: whatever the DB currently has (or the cached value).
+        const fallback = rowFocus ?? cached?.focus ?? null;
+        if (fallback) {
+          primeCache(user.id, local_date, fallback);
+          setFocus(fallback);
+        }
+        setLoading(false);
+      })().finally(() => {
+        inflightRef.current.delete(key);
+      });
+
+      inflightRef.current.set(key, run);
+      return run;
+    },
+    [user?.id, updatedAt],
+  );
+
+  useEffect(() => {
+    if (!user?.id) return;
+    const cached = hydrateCache(user.id, today);
+    if (cached) {
+      // Cache hit — never flip to loading. Only refresh if focus areas were
+      // updated more recently than the cached snapshot, and do it silently.
+      const focusUpdated = updatedAt ? new Date(updatedAt).getTime() : 0;
+      if (focusUpdated > cached.fetchedAt) {
+        void load({ silent: true, preserveHeader: true });
       }
-    } catch (e) {
-      console.error('useTodaysDailyFocus invoke failed', e);
+      return;
     }
+    void load();
+  }, [user?.id, today, updatedAt, load]);
 
-    setFocus(cached);
-    setLoading(false);
-  }, [user?.id, updatedAt]);
-
+  // Listen for global events fired after a check-in / journal / reflection is
+  // saved. Refresh silently so the card cross-fades to new steps without a
+  // shimmer.
   useEffect(() => {
-    load();
-  }, [load, today]);
-
-  // Listen for a global event fired when a new check-in is saved; quietly
-  // refresh the steps while keeping the existing theme + opening line.
-  useEffect(() => {
-    const handler = () => load({ force: true, preserveHeader: true });
+    const handler = () => void load({ force: true, preserveHeader: true, silent: true });
     if (typeof window !== 'undefined') {
       const events = [
         'theralink:checkin-saved',
@@ -132,6 +264,6 @@ export function useTodaysDailyFocus() {
     focus,
     loading,
     refresh: () => load({ force: true }),
-    refreshFromCheckin: () => load({ force: true, preserveHeader: true }),
+    refreshFromCheckin: () => load({ force: true, preserveHeader: true, silent: true }),
   };
 }
