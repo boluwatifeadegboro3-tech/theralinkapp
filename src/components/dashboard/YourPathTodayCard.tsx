@@ -443,7 +443,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                   markComplete(idx);
                   if (hasRoute) navigate(canonicalRoute);
                 }}
-                className="w-full flex items-center gap-3 text-left rounded-xl px-3 py-3 transition-colors"
+                className="tap w-full flex items-center gap-3 text-left rounded-xl px-3 py-3 transition-colors"
                 style={{
                   background: isDone
                     ? 'rgba(74,124,106,0.05)'

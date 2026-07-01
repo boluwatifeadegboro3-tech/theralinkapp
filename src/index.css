@@ -192,6 +192,20 @@
     background-color: #f7f4ef;
   }
 
+  /* Immediate tap feedback for primary tappable surfaces. */
+  .tap {
+    transition: transform 60ms ease-out;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .tap:active {
+    transform: scale(0.97);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tap { transition: none; }
+    .tap:active { transform: none; }
+  }
+
+
 
   html {
     /* Stop the document-level rubber-band bleed in standalone PWA mode. */
