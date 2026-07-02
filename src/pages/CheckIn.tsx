@@ -202,6 +202,12 @@ export default function CheckIn() {
     try {
       const mood_int = mode === 'guided' && moodSet ? gradientToMood(moodGradient) : 5;
       const stress_int = mode === 'guided' ? intensity : 5;
+      const shareFlags = sharingToFlags(sharing);
+      // Crisis entries always surface to the therapist regardless of the client's sharing pick,
+      // so risk_flags reach them on their next review.
+      const effectiveShare = riskTerms.length > 0
+        ? { is_shared_with_therapist: true, session_summary_include: true }
+        : shareFlags;
       const payload = {
         user_id: user.id,
         mode,
@@ -218,7 +224,8 @@ export default function CheckIn() {
         // legacy compat
         reflection_text: (freeText || promptResponse || helpedResponse).slice(0, 500) || null,
         feeling_tags: needType ? [needType] : [],
-        is_shared_with_therapist: true,
+        is_shared_with_therapist: effectiveShare.is_shared_with_therapist,
+        session_summary_include: effectiveShare.session_summary_include,
         sleep_quality_int: sleepQuality,
         energy_level_int: energyLevel,
       };
