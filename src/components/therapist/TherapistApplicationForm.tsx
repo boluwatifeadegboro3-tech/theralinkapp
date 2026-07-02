@@ -774,7 +774,7 @@ export function TherapistApplicationForm({ userId, userEmail, onSuccess }: Thera
             Back
           </Button>
 
-          {currentStep < 5 ? (
+          {currentStep < TOTAL_STEPS ? (
             <Button type="button" onClick={nextStep}>
               Next
               <ArrowRight className="h-4 w-4 ml-2" />
