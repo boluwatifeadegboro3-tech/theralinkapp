@@ -19,6 +19,7 @@ interface TherapistInfo {
   therapistAvatar: string | null;
   therapistBio: string | null;
   status: 'pending' | 'active';
+  boundaries: TherapistBoundaries | null;
 }
 
 export function MyTherapistCard() {
