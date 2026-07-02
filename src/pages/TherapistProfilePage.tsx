@@ -39,6 +39,15 @@ export default function TherapistProfilePage() {
       const { data } = await supabase.rpc('get_discoverable_therapists');
       const match = (data as DiscoverableTherapist[] | null)?.find((t) => t.id === id) || null;
       setTherapist(match);
+
+      // Fetch this therapist's boundaries (readable via existing profiles RLS for authenticated users).
+      const { data: b } = await supabase
+        .from('profiles')
+        .select('between_session_model, review_cadence, boundaries_public_note, boundaries_configured_at')
+        .eq('id', id)
+        .maybeSingle();
+      setBoundaries((b as any) ?? null);
+
       setLoading(false);
     })();
   }, [id]);
