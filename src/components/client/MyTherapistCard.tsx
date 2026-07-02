@@ -47,6 +47,12 @@ export function MyTherapistCard() {
         p_therapist_user_id: data.therapist_user_id,
       }).maybeSingle();
 
+      const { data: boundariesRow } = await supabase
+        .from('profiles')
+        .select('between_session_model, review_cadence, boundaries_public_note, boundaries_configured_at')
+        .eq('id', data.therapist_user_id)
+        .maybeSingle();
+
       setTherapist({
         connectionId: data.id,
         therapistUserId: data.therapist_user_id,
@@ -54,6 +60,7 @@ export function MyTherapistCard() {
         therapistAvatar: display?.avatar_url || null,
         therapistBio: display?.bio || display?.modality || null,
         status: data.status as 'pending' | 'active',
+        boundaries: (boundariesRow as any) ?? null,
       });
     }
     setLoading(false);
