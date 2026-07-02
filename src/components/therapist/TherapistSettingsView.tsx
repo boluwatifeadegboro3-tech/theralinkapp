@@ -138,6 +138,9 @@ export function TherapistSettingsView() {
         </div>
       </div>
 
+      {/* Boundaries — how the therapist uses Theralink between sessions */}
+      <BoundariesCard />
+
       {/* Quiet Mode (replaces legacy notification toggles) */}
       <QuietModeCard />
 
