@@ -181,6 +181,14 @@ export function MyTherapistCard() {
           </div>
         )}
 
+        <WorkingWithTherapistPanel
+          therapistName={therapist.therapistName}
+          boundaries={therapist.boundaries}
+          compact
+        />
+
+
+
         <div className="flex gap-2">
           {therapist.status === 'pending' && (
             <>
