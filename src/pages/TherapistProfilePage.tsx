@@ -11,6 +11,8 @@ import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { PageLoader } from '@/components/ui/page-loader';
+import { WorkingWithTherapistPanel } from '@/components/client/WorkingWithTherapistPanel';
+import type { TherapistBoundaries } from '@/lib/therapistBoundaries';
 import type { DiscoverableTherapist } from '@/components/findSupport/TherapistDiscoveryPanel';
 
 export default function TherapistProfilePage() {
