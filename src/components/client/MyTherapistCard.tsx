@@ -9,6 +9,8 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
+import { WorkingWithTherapistPanel } from './WorkingWithTherapistPanel';
+import type { TherapistBoundaries } from '@/lib/therapistBoundaries';
 
 interface TherapistInfo {
   connectionId: string;
