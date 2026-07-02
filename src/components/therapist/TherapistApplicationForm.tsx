@@ -119,8 +119,10 @@ const STEPS = [
   { id: 2, title: 'License', icon: FileText },
   { id: 3, title: 'Education', icon: GraduationCap },
   { id: 4, title: 'Profile', icon: Sparkles },
-  { id: 5, title: 'Documents', icon: Paperclip },
+  { id: 5, title: 'Boundaries', icon: Shield },
+  { id: 6, title: 'Documents', icon: Paperclip },
 ];
+const TOTAL_STEPS = 6;
 
 export function TherapistApplicationForm({ userId, userEmail, onSuccess }: TherapistApplicationFormProps) {
   const { t } = useTranslation('therapist');
