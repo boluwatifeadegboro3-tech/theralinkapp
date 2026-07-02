@@ -178,12 +178,8 @@ export function TherapistApplicationForm({ userId, userEmail, onSuccess }: Thera
     }
   };
 
-  const nextStep = async () => {
-    const isValid = await validateStep(currentStep);
-    if (isValid && currentStep < 5) {
-      setCurrentStep(currentStep + 1);
-    }
-  };
+
+
 
   const prevStep = () => {
     if (currentStep > 1) {
