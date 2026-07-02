@@ -2,9 +2,9 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { 
-  ArrowLeft, 
-  ArrowRight, 
+import {
+  ArrowLeft,
+  ArrowRight,
   Loader2,
   User,
   FileText,
@@ -14,7 +14,21 @@ import {
   Paperclip,
   X,
   Upload,
+  Shield,
 } from 'lucide-react';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { Checkbox } from '@/components/ui/checkbox';
+import {
+  BETWEEN_SESSION_OPTIONS,
+  REVIEW_CADENCE_OPTIONS,
+  type BetweenSessionModel,
+  type ReviewCadence,
+} from '@/lib/therapistBoundaries';
+import {
+  THERAPIST_AGREEMENT_BULLETS,
+  THERAPIST_AGREEMENT_CHECKBOX_LABEL,
+  THERAPIST_AGREEMENT_TITLE,
+} from '@/config/therapistAgreement';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
