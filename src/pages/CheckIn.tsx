@@ -736,6 +736,11 @@ export default function CheckIn() {
 
                     {/* Footer */}
                     <div className="space-y-3 pt-2">
+                      <EntrySharingControl
+                        value={sharing}
+                        onChange={setSharing}
+                        therapistConnected={therapistConnected}
+                      />
                       <div className="flex gap-2">
                         <Button variant="outline" onClick={goBack} className="flex-1">
                           <ArrowLeft className="h-4 w-4 mr-1" /> Back
