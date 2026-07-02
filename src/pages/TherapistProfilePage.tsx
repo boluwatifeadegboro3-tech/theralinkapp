@@ -218,6 +218,12 @@ export default function TherapistProfilePage() {
           </Card>
         )}
 
+        <div className="mb-6">
+          <WorkingWithTherapistPanel therapistName={displayName} boundaries={boundaries} />
+        </div>
+
+
+
         <Card>
           <CardContent className="p-6">
             {connectionStatus === 'active' ? (
