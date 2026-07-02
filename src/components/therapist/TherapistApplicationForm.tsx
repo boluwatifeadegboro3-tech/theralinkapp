@@ -165,9 +165,17 @@ export function TherapistApplicationForm({ userId, userEmail, onSuccess }: Thera
       2: ['licenseType', 'licenseNumber', 'licenseState', 'yearsExperience'],
       3: ['specialties'],
       4: ['bio'],
+      5: ['betweenSessionModel', 'reviewCadence', 'agreementAccepted'],
     };
-    if (step === 5) return true; // documents step is optional
+    if (step === 6) return true; // documents step is optional
     return await trigger(fieldsPerStep[step]);
+  };
+
+  const nextStep = async () => {
+    const isValid = await validateStep(currentStep);
+    if (isValid && currentStep < TOTAL_STEPS) {
+      setCurrentStep(currentStep + 1);
+    }
   };
 
   const nextStep = async () => {
