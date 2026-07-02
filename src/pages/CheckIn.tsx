@@ -69,6 +69,8 @@ export default function CheckIn() {
   const [submitting, setSubmitting] = useState(false);
   const [showCrisis, setShowCrisis] = useState(false);
   const [crisisTerms, setCrisisTerms] = useState<string[]>([]);
+  const [sharing, setSharing] = useState<SharingChoice>('private');
+  const [therapistConnected, setTherapistConnected] = useState(false);
 
 
 
