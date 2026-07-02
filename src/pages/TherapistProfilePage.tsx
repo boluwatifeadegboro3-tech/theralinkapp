@@ -22,6 +22,7 @@ export default function TherapistProfilePage() {
   const { toast } = useToast();
 
   const [therapist, setTherapist] = useState<DiscoverableTherapist | null>(null);
+  const [boundaries, setBoundaries] = useState<TherapistBoundaries | null>(null);
   const [connectionStatus, setConnectionStatus] = useState<string | null>(null);
   const [connecting, setConnecting] = useState(false);
   const [message, setMessage] = useState('');
