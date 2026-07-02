@@ -2,9 +2,9 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { 
-  ArrowLeft, 
-  ArrowRight, 
+import {
+  ArrowLeft,
+  ArrowRight,
   Loader2,
   User,
   FileText,
@@ -14,7 +14,21 @@ import {
   Paperclip,
   X,
   Upload,
+  Shield,
 } from 'lucide-react';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { Checkbox } from '@/components/ui/checkbox';
+import {
+  BETWEEN_SESSION_OPTIONS,
+  REVIEW_CADENCE_OPTIONS,
+  type BetweenSessionModel,
+  type ReviewCadence,
+} from '@/lib/therapistBoundaries';
+import {
+  THERAPIST_AGREEMENT_BULLETS,
+  THERAPIST_AGREEMENT_CHECKBOX_LABEL,
+  THERAPIST_AGREEMENT_TITLE,
+} from '@/config/therapistAgreement';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -78,6 +92,18 @@ const applicationSchema = z.object({
   // Step 4: Profile Details
   bio: z.string().min(50, 'Bio must be at least 50 characters').max(500, 'Bio must be under 500 characters'),
   hourlyRate: z.coerce.number().min(0).optional().or(z.literal('')),
+
+  // Step 5: Boundaries & Agreement
+  betweenSessionModel: z.enum(['pre_session_only', 'reviews_summaries', 'occasional', 'per_client'], {
+    required_error: 'Please choose how you want to use Theralink between sessions.',
+  }),
+  reviewCadence: z.enum(['before_appointments', 'weekly', 'on_demand', 'never'], {
+    required_error: 'Please choose your review cadence.',
+  }),
+  boundariesNote: z.string().max(500).optional(),
+  agreementAccepted: z.literal(true, {
+    errorMap: () => ({ message: 'You must accept the Therapist Agreement to continue.' }),
+  }),
 });
 
 type ApplicationFormData = z.infer<typeof applicationSchema>;
@@ -93,8 +119,10 @@ const STEPS = [
   { id: 2, title: 'License', icon: FileText },
   { id: 3, title: 'Education', icon: GraduationCap },
   { id: 4, title: 'Profile', icon: Sparkles },
-  { id: 5, title: 'Documents', icon: Paperclip },
+  { id: 5, title: 'Boundaries', icon: Shield },
+  { id: 6, title: 'Documents', icon: Paperclip },
 ];
+const TOTAL_STEPS = 6;
 
 export function TherapistApplicationForm({ userId, userEmail, onSuccess }: TherapistApplicationFormProps) {
   const { t } = useTranslation('therapist');
@@ -137,17 +165,21 @@ export function TherapistApplicationForm({ userId, userEmail, onSuccess }: Thera
       2: ['licenseType', 'licenseNumber', 'licenseState', 'yearsExperience'],
       3: ['specialties'],
       4: ['bio'],
+      5: ['betweenSessionModel', 'reviewCadence', 'agreementAccepted'],
     };
-    if (step === 5) return true; // documents step is optional
+    if (step === 6) return true; // documents step is optional
     return await trigger(fieldsPerStep[step]);
   };
 
   const nextStep = async () => {
     const isValid = await validateStep(currentStep);
-    if (isValid && currentStep < 5) {
+    if (isValid && currentStep < TOTAL_STEPS) {
       setCurrentStep(currentStep + 1);
     }
   };
+
+
+
 
   const prevStep = () => {
     if (currentStep > 1) {
@@ -231,6 +263,21 @@ export function TherapistApplicationForm({ userId, userEmail, onSuccess }: Thera
 
       if (error) throw error;
 
+      // Persist boundaries + agreement acceptance on the therapist's profile.
+      // Non-blocking: application still counts as submitted even if this fails.
+      try {
+        await supabase
+          .from('profiles')
+          .update({
+            between_session_model: data.betweenSessionModel,
+            review_cadence: data.reviewCadence,
+            boundaries_public_note: data.boundariesNote?.trim() || null,
+            boundaries_configured_at: new Date().toISOString(),
+            therapist_agreement_accepted_at: new Date().toISOString(),
+          } as any)
+          .eq('id', userId);
+      } catch (_) { /* non-blocking */ }
+
       // Notify admins (non-blocking)
       try {
         if (inserted?.id) {
@@ -244,7 +291,7 @@ export function TherapistApplicationForm({ userId, userEmail, onSuccess }: Thera
         title: 'Application Submitted!',
         description: 'We\'ll review your application and get back to you soon.',
       });
-      
+
       onSuccess();
     } catch (error: any) {
       toast({
@@ -292,14 +339,16 @@ export function TherapistApplicationForm({ userId, userEmail, onSuccess }: Thera
               {currentStep === 2 && 'Professional License'}
               {currentStep === 3 && 'Education & Specialties'}
               {currentStep === 4 && 'Profile Details'}
-              {currentStep === 5 && 'Supporting Documents'}
+              {currentStep === 5 && 'Your Boundaries'}
+              {currentStep === 6 && 'Supporting Documents'}
             </CardTitle>
             <CardDescription>
               {currentStep === 1 && 'Tell us about yourself'}
               {currentStep === 2 && 'Your professional credentials'}
               {currentStep === 3 && 'Your background and areas of expertise'}
               {currentStep === 4 && 'How clients will see you'}
-              {currentStep === 5 && 'Optional — upload your CV, license certificate, or other supporting documents'}
+              {currentStep === 5 && 'Set how you want to use Theralink with clients between sessions'}
+              {currentStep === 6 && 'Optional — upload your CV, license certificate, or other supporting documents'}
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -572,8 +621,93 @@ export function TherapistApplicationForm({ userId, userEmail, onSuccess }: Thera
               </>
             )}
 
-            {/* Step 5: Documents */}
+            {/* Step 5: Boundaries & Agreement */}
             {currentStep === 5 && (
+              <>
+                <div className="space-y-2">
+                  <Label className="text-sm">How would you like to use Theralink with your clients?</Label>
+                  <RadioGroup
+                    value={watch('betweenSessionModel') || ''}
+                    onValueChange={(v) => setValue('betweenSessionModel', v as BetweenSessionModel, { shouldValidate: true })}
+                  >
+                    {BETWEEN_SESSION_OPTIONS.map((opt) => (
+                      <label
+                        key={opt.value}
+                        className="flex items-start gap-3 rounded-md border border-border p-3 cursor-pointer hover:bg-muted/40"
+                      >
+                        <RadioGroupItem value={opt.value} className="mt-0.5" />
+                        <div>
+                          <p className="text-sm font-medium text-foreground">{opt.label}</p>
+                          <p className="text-xs text-muted-foreground mt-0.5">{opt.description}</p>
+                        </div>
+                      </label>
+                    ))}
+                  </RadioGroup>
+                  {errors.betweenSessionModel && (
+                    <p className="text-sm text-destructive">{errors.betweenSessionModel.message as string}</p>
+                  )}
+                </div>
+
+                <div className="space-y-2">
+                  <Label className="text-sm">I review Theralink</Label>
+                  <RadioGroup
+                    value={watch('reviewCadence') || ''}
+                    onValueChange={(v) => setValue('reviewCadence', v as ReviewCadence, { shouldValidate: true })}
+                  >
+                    {REVIEW_CADENCE_OPTIONS.map((opt) => (
+                      <label
+                        key={opt.value}
+                        className="flex items-start gap-3 rounded-md border border-border p-3 cursor-pointer hover:bg-muted/40"
+                      >
+                        <RadioGroupItem value={opt.value} className="mt-0.5" />
+                        <div>
+                          <p className="text-sm font-medium text-foreground">{opt.label}</p>
+                          <p className="text-xs text-muted-foreground mt-0.5">{opt.clientCopy}</p>
+                        </div>
+                      </label>
+                    ))}
+                  </RadioGroup>
+                  {errors.reviewCadence && (
+                    <p className="text-sm text-destructive">{errors.reviewCadence.message as string}</p>
+                  )}
+                </div>
+
+                <div className="space-y-1.5">
+                  <Label htmlFor="boundariesNote" className="text-sm">Public note for clients (optional)</Label>
+                  <Textarea
+                    id="boundariesNote"
+                    placeholder="Anything else clients should know about how you work between sessions?"
+                    rows={3}
+                    maxLength={500}
+                    {...register('boundariesNote')}
+                  />
+                </div>
+
+                <div className="rounded-lg border border-primary/30 bg-primary/5 p-4 space-y-3">
+                  <p className="text-sm font-semibold text-foreground flex items-center gap-2">
+                    <Shield className="h-4 w-4 text-primary" /> {THERAPIST_AGREEMENT_TITLE}
+                  </p>
+                  <ul className="text-sm text-muted-foreground space-y-1.5 list-disc pl-5">
+                    {THERAPIST_AGREEMENT_BULLETS.map((b) => (
+                      <li key={b}>{b}</li>
+                    ))}
+                  </ul>
+                  <label className="flex items-start gap-2 cursor-pointer">
+                    <Checkbox
+                      checked={!!watch('agreementAccepted')}
+                      onCheckedChange={(v) => setValue('agreementAccepted', (v === true) as true, { shouldValidate: true })}
+                    />
+                    <span className="text-sm text-foreground">{THERAPIST_AGREEMENT_CHECKBOX_LABEL}</span>
+                  </label>
+                  {errors.agreementAccepted && (
+                    <p className="text-sm text-destructive">{errors.agreementAccepted.message as string}</p>
+                  )}
+                </div>
+              </>
+            )}
+
+            {/* Step 6: Documents */}
+            {currentStep === 6 && (
               <>
                 <div className="space-y-3">
                   <Label>Accepted formats: PDF, JPG, PNG — max 5MB each</Label>
@@ -640,7 +774,7 @@ export function TherapistApplicationForm({ userId, userEmail, onSuccess }: Thera
             Back
           </Button>
 
-          {currentStep < 5 ? (
+          {currentStep < TOTAL_STEPS ? (
             <Button type="button" onClick={nextStep}>
               Next
               <ArrowRight className="h-4 w-4 ml-2" />

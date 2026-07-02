@@ -9,6 +9,7 @@ import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { QuietModeCard } from './QuietModeCard';
+import { BoundariesCard } from './BoundariesCard';
 import { DiscoverabilitySection } from '@/components/settings/DiscoverabilitySection';
 
 export function TherapistSettingsView() {
@@ -136,6 +137,9 @@ export function TherapistSettingsView() {
           </Button>
         </div>
       </div>
+
+      {/* Boundaries — how the therapist uses Theralink between sessions */}
+      <BoundariesCard />
 
       {/* Quiet Mode (replaces legacy notification toggles) */}
       <QuietModeCard />

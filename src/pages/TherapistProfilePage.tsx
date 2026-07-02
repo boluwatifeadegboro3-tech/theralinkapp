@@ -11,6 +11,8 @@ import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { PageLoader } from '@/components/ui/page-loader';
+import { WorkingWithTherapistPanel } from '@/components/client/WorkingWithTherapistPanel';
+import type { TherapistBoundaries } from '@/lib/therapistBoundaries';
 import type { DiscoverableTherapist } from '@/components/findSupport/TherapistDiscoveryPanel';
 
 export default function TherapistProfilePage() {
@@ -20,6 +22,7 @@ export default function TherapistProfilePage() {
   const { toast } = useToast();
 
   const [therapist, setTherapist] = useState<DiscoverableTherapist | null>(null);
+  const [boundaries, setBoundaries] = useState<TherapistBoundaries | null>(null);
   const [connectionStatus, setConnectionStatus] = useState<string | null>(null);
   const [connecting, setConnecting] = useState(false);
   const [message, setMessage] = useState('');
@@ -36,6 +39,15 @@ export default function TherapistProfilePage() {
       const { data } = await supabase.rpc('get_discoverable_therapists');
       const match = (data as DiscoverableTherapist[] | null)?.find((t) => t.id === id) || null;
       setTherapist(match);
+
+      // Fetch this therapist's boundaries (readable via existing profiles RLS for authenticated users).
+      const { data: b } = await supabase
+        .from('profiles')
+        .select('between_session_model, review_cadence, boundaries_public_note, boundaries_configured_at')
+        .eq('id', id)
+        .maybeSingle();
+      setBoundaries((b as any) ?? null);
+
       setLoading(false);
     })();
   }, [id]);
@@ -205,6 +217,12 @@ export default function TherapistProfilePage() {
             </CardContent>
           </Card>
         )}
+
+        <div className="mb-6">
+          <WorkingWithTherapistPanel therapistName={displayName} boundaries={boundaries} />
+        </div>
+
+
 
         <Card>
           <CardContent className="p-6">

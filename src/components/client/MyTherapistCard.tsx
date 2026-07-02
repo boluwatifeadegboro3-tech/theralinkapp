@@ -9,6 +9,8 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
+import { WorkingWithTherapistPanel } from './WorkingWithTherapistPanel';
+import type { TherapistBoundaries } from '@/lib/therapistBoundaries';
 
 interface TherapistInfo {
   connectionId: string;
@@ -17,6 +19,7 @@ interface TherapistInfo {
   therapistAvatar: string | null;
   therapistBio: string | null;
   status: 'pending' | 'active';
+  boundaries: TherapistBoundaries | null;
 }
 
 export function MyTherapistCard() {
@@ -44,6 +47,12 @@ export function MyTherapistCard() {
         p_therapist_user_id: data.therapist_user_id,
       }).maybeSingle();
 
+      const { data: boundariesRow } = await supabase
+        .from('profiles')
+        .select('between_session_model, review_cadence, boundaries_public_note, boundaries_configured_at')
+        .eq('id', data.therapist_user_id)
+        .maybeSingle();
+
       setTherapist({
         connectionId: data.id,
         therapistUserId: data.therapist_user_id,
@@ -51,6 +60,7 @@ export function MyTherapistCard() {
         therapistAvatar: display?.avatar_url || null,
         therapistBio: display?.bio || display?.modality || null,
         status: data.status as 'pending' | 'active',
+        boundaries: (boundariesRow as any) ?? null,
       });
     }
     setLoading(false);
@@ -170,6 +180,14 @@ export function MyTherapistCard() {
             </p>
           </div>
         )}
+
+        <WorkingWithTherapistPanel
+          therapistName={therapist.therapistName}
+          boundaries={therapist.boundaries}
+          compact
+        />
+
+
 
         <div className="flex gap-2">
           {therapist.status === 'pending' && (

@@ -13,6 +13,8 @@ import { PAGE_META } from '@/config/pageMeta';
 import { CRISIS_KEYWORDS } from '@/lib/riskDetection';
 import { resolveHeavinessPrompt, HELPED_PROMPT, OPEN_PROMPT, type AdaptivePromptContext } from '@/lib/checkin/adaptivePrompts';
 import type { LifeExperienceGroup, UserLifeExperience } from '@/lib/lifeExperiences';
+import { EntrySharingControl, sharingToFlags, type SharingChoice } from '@/components/shared/EntrySharingControl';
+import { CrisisSupportDialog } from '@/components/shared/CrisisSupportDialog';
 
 
 
@@ -67,6 +69,8 @@ export default function CheckIn() {
   const [submitting, setSubmitting] = useState(false);
   const [showCrisis, setShowCrisis] = useState(false);
   const [crisisTerms, setCrisisTerms] = useState<string[]>([]);
+  const [sharing, setSharing] = useState<SharingChoice>('private');
+  const [therapistConnected, setTherapistConnected] = useState(false);
 
 
 
@@ -105,6 +109,7 @@ export default function CheckIn() {
 
       let nextSession: { scheduled_for: string } | null = null;
       const tcIds = (tcRows || []).map((r: any) => r.id);
+      if (!cancelled) setTherapistConnected(tcIds.length > 0);
       if (tcIds.length > 0) {
         const { data } = await supabase
           .from('therapist_client_video_sessions')
@@ -197,6 +202,12 @@ export default function CheckIn() {
     try {
       const mood_int = mode === 'guided' && moodSet ? gradientToMood(moodGradient) : 5;
       const stress_int = mode === 'guided' ? intensity : 5;
+      const shareFlags = sharingToFlags(sharing);
+      // Crisis entries always surface to the therapist regardless of the client's sharing pick,
+      // so risk_flags reach them on their next review.
+      const effectiveShare = riskTerms.length > 0
+        ? { is_shared_with_therapist: true, session_summary_include: true }
+        : shareFlags;
       const payload = {
         user_id: user.id,
         mode,
@@ -213,7 +224,8 @@ export default function CheckIn() {
         // legacy compat
         reflection_text: (freeText || promptResponse || helpedResponse).slice(0, 500) || null,
         feeling_tags: needType ? [needType] : [],
-        is_shared_with_therapist: true,
+        is_shared_with_therapist: effectiveShare.is_shared_with_therapist,
+        session_summary_include: effectiveShare.session_summary_include,
         sleep_quality_int: sleepQuality,
         energy_level_int: energyLevel,
       };
@@ -724,6 +736,11 @@ export default function CheckIn() {
 
                     {/* Footer */}
                     <div className="space-y-3 pt-2">
+                      <EntrySharingControl
+                        value={sharing}
+                        onChange={setSharing}
+                        therapistConnected={therapistConnected}
+                      />
                       <div className="flex gap-2">
                         <Button variant="outline" onClick={goBack} className="flex-1">
                           <ArrowLeft className="h-4 w-4 mr-1" /> Back
@@ -762,28 +779,11 @@ export default function CheckIn() {
 
   function renderCrisisModal() {
     return (
-      <Dialog open={showCrisis} onOpenChange={setShowCrisis}>
-        <DialogContent className="max-w-md">
-          <DialogHeader>
-            <DialogTitle className="flex items-center gap-2 text-destructive">
-              <AlertTriangle className="h-5 w-5" />
-              Some of what you wrote sounds heavy.
-            </DialogTitle>
-            <DialogDescription className="pt-3 text-foreground space-y-3">
-              <p>You're not alone right now. If you're thinking about hurting yourself, please reach someone who can stay with you.</p>
-              <p className="text-sm text-muted-foreground">Your check in has been saved and your therapist will see it.</p>
-            </DialogDescription>
-          </DialogHeader>
-          <div className="space-y-2 pt-2">
-            <Button variant="destructive" className="w-full" asChild>
-              <Link to="/get-help">Open crisis resources</Link>
-            </Button>
-            <Button variant="outline" className="w-full" onClick={() => setShowCrisis(false)}>
-              I'm safe enough — close
-            </Button>
-          </div>
-        </DialogContent>
-      </Dialog>
+      <CrisisSupportDialog
+        open={showCrisis}
+        onClose={() => setShowCrisis(false)}
+        terms={crisisTerms}
+      />
     );
   }
 }
