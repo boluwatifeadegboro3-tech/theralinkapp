@@ -621,8 +621,93 @@ export function TherapistApplicationForm({ userId, userEmail, onSuccess }: Thera
               </>
             )}
 
-            {/* Step 5: Documents */}
+            {/* Step 5: Boundaries & Agreement */}
             {currentStep === 5 && (
+              <>
+                <div className="space-y-2">
+                  <Label className="text-sm">How would you like to use Theralink with your clients?</Label>
+                  <RadioGroup
+                    value={watch('betweenSessionModel') || ''}
+                    onValueChange={(v) => setValue('betweenSessionModel', v as BetweenSessionModel, { shouldValidate: true })}
+                  >
+                    {BETWEEN_SESSION_OPTIONS.map((opt) => (
+                      <label
+                        key={opt.value}
+                        className="flex items-start gap-3 rounded-md border border-border p-3 cursor-pointer hover:bg-muted/40"
+                      >
+                        <RadioGroupItem value={opt.value} className="mt-0.5" />
+                        <div>
+                          <p className="text-sm font-medium text-foreground">{opt.label}</p>
+                          <p className="text-xs text-muted-foreground mt-0.5">{opt.description}</p>
+                        </div>
+                      </label>
+                    ))}
+                  </RadioGroup>
+                  {errors.betweenSessionModel && (
+                    <p className="text-sm text-destructive">{errors.betweenSessionModel.message as string}</p>
+                  )}
+                </div>
+
+                <div className="space-y-2">
+                  <Label className="text-sm">I review Theralink</Label>
+                  <RadioGroup
+                    value={watch('reviewCadence') || ''}
+                    onValueChange={(v) => setValue('reviewCadence', v as ReviewCadence, { shouldValidate: true })}
+                  >
+                    {REVIEW_CADENCE_OPTIONS.map((opt) => (
+                      <label
+                        key={opt.value}
+                        className="flex items-start gap-3 rounded-md border border-border p-3 cursor-pointer hover:bg-muted/40"
+                      >
+                        <RadioGroupItem value={opt.value} className="mt-0.5" />
+                        <div>
+                          <p className="text-sm font-medium text-foreground">{opt.label}</p>
+                          <p className="text-xs text-muted-foreground mt-0.5">{opt.clientCopy}</p>
+                        </div>
+                      </label>
+                    ))}
+                  </RadioGroup>
+                  {errors.reviewCadence && (
+                    <p className="text-sm text-destructive">{errors.reviewCadence.message as string}</p>
+                  )}
+                </div>
+
+                <div className="space-y-1.5">
+                  <Label htmlFor="boundariesNote" className="text-sm">Public note for clients (optional)</Label>
+                  <Textarea
+                    id="boundariesNote"
+                    placeholder="Anything else clients should know about how you work between sessions?"
+                    rows={3}
+                    maxLength={500}
+                    {...register('boundariesNote')}
+                  />
+                </div>
+
+                <div className="rounded-lg border border-primary/30 bg-primary/5 p-4 space-y-3">
+                  <p className="text-sm font-semibold text-foreground flex items-center gap-2">
+                    <Shield className="h-4 w-4 text-primary" /> {THERAPIST_AGREEMENT_TITLE}
+                  </p>
+                  <ul className="text-sm text-muted-foreground space-y-1.5 list-disc pl-5">
+                    {THERAPIST_AGREEMENT_BULLETS.map((b) => (
+                      <li key={b}>{b}</li>
+                    ))}
+                  </ul>
+                  <label className="flex items-start gap-2 cursor-pointer">
+                    <Checkbox
+                      checked={!!watch('agreementAccepted')}
+                      onCheckedChange={(v) => setValue('agreementAccepted', (v === true) as true, { shouldValidate: true })}
+                    />
+                    <span className="text-sm text-foreground">{THERAPIST_AGREEMENT_CHECKBOX_LABEL}</span>
+                  </label>
+                  {errors.agreementAccepted && (
+                    <p className="text-sm text-destructive">{errors.agreementAccepted.message as string}</p>
+                  )}
+                </div>
+              </>
+            )}
+
+            {/* Step 6: Documents */}
+            {currentStep === 6 && (
               <>
                 <div className="space-y-3">
                   <Label>Accepted formats: PDF, JPG, PNG — max 5MB each</Label>
