@@ -779,28 +779,11 @@ export default function CheckIn() {
 
   function renderCrisisModal() {
     return (
-      <Dialog open={showCrisis} onOpenChange={setShowCrisis}>
-        <DialogContent className="max-w-md">
-          <DialogHeader>
-            <DialogTitle className="flex items-center gap-2 text-destructive">
-              <AlertTriangle className="h-5 w-5" />
-              Some of what you wrote sounds heavy.
-            </DialogTitle>
-            <DialogDescription className="pt-3 text-foreground space-y-3">
-              <p>You're not alone right now. If you're thinking about hurting yourself, please reach someone who can stay with you.</p>
-              <p className="text-sm text-muted-foreground">Your check in has been saved and your therapist will see it.</p>
-            </DialogDescription>
-          </DialogHeader>
-          <div className="space-y-2 pt-2">
-            <Button variant="destructive" className="w-full" asChild>
-              <Link to="/get-help">Open crisis resources</Link>
-            </Button>
-            <Button variant="outline" className="w-full" onClick={() => setShowCrisis(false)}>
-              I'm safe enough — close
-            </Button>
-          </div>
-        </DialogContent>
-      </Dialog>
+      <CrisisSupportDialog
+        open={showCrisis}
+        onClose={() => setShowCrisis(false)}
+        terms={crisisTerms}
+      />
     );
   }
 }
