@@ -558,6 +558,7 @@ export type Database = {
           prompt_response: string | null
           reflection: string | null
           reflection_text: string | null
+          session_summary_include: boolean
           sleep_quality_int: number | null
           stress_int: number | null
           time_band: string | null
@@ -593,6 +594,7 @@ export type Database = {
           prompt_response?: string | null
           reflection?: string | null
           reflection_text?: string | null
+          session_summary_include?: boolean
           sleep_quality_int?: number | null
           stress_int?: number | null
           time_band?: string | null
@@ -628,6 +630,7 @@ export type Database = {
           prompt_response?: string | null
           reflection?: string | null
           reflection_text?: string | null
+          session_summary_include?: boolean
           sleep_quality_int?: number | null
           stress_int?: number | null
           time_band?: string | null
@@ -2256,6 +2259,11 @@ export type Database = {
           assessment_reminder_enabled: boolean | null
           baseline_assessment_completed: boolean | null
           between_session_challenges: string[] | null
+          between_session_model:
+            | Database["public"]["Enums"]["therapist_between_session_model"]
+            | null
+          boundaries_configured_at: string | null
+          boundaries_public_note: string | null
           coping_patterns: string[] | null
           country: string | null
           created_at: string | null
@@ -2325,6 +2333,9 @@ export type Database = {
           reengagement_email_unsubscribed: boolean | null
           referral_code: string | null
           referral_source: string | null
+          review_cadence:
+            | Database["public"]["Enums"]["therapist_review_cadence"]
+            | null
           soft_deleted_at: string | null
           stability_sprint_completed: boolean | null
           stability_sprint_started_at: string | null
@@ -2332,6 +2343,7 @@ export type Database = {
           support_goals: string[] | null
           support_preference: string | null
           suspended_until: string | null
+          therapist_agreement_accepted_at: string | null
           therapist_available: boolean | null
           therapist_avatar_url: string | null
           therapist_bio: string | null
@@ -2354,6 +2366,11 @@ export type Database = {
           assessment_reminder_enabled?: boolean | null
           baseline_assessment_completed?: boolean | null
           between_session_challenges?: string[] | null
+          between_session_model?:
+            | Database["public"]["Enums"]["therapist_between_session_model"]
+            | null
+          boundaries_configured_at?: string | null
+          boundaries_public_note?: string | null
           coping_patterns?: string[] | null
           country?: string | null
           created_at?: string | null
@@ -2423,6 +2440,9 @@ export type Database = {
           reengagement_email_unsubscribed?: boolean | null
           referral_code?: string | null
           referral_source?: string | null
+          review_cadence?:
+            | Database["public"]["Enums"]["therapist_review_cadence"]
+            | null
           soft_deleted_at?: string | null
           stability_sprint_completed?: boolean | null
           stability_sprint_started_at?: string | null
@@ -2430,6 +2450,7 @@ export type Database = {
           support_goals?: string[] | null
           support_preference?: string | null
           suspended_until?: string | null
+          therapist_agreement_accepted_at?: string | null
           therapist_available?: boolean | null
           therapist_avatar_url?: string | null
           therapist_bio?: string | null
@@ -2452,6 +2473,11 @@ export type Database = {
           assessment_reminder_enabled?: boolean | null
           baseline_assessment_completed?: boolean | null
           between_session_challenges?: string[] | null
+          between_session_model?:
+            | Database["public"]["Enums"]["therapist_between_session_model"]
+            | null
+          boundaries_configured_at?: string | null
+          boundaries_public_note?: string | null
           coping_patterns?: string[] | null
           country?: string | null
           created_at?: string | null
@@ -2521,6 +2547,9 @@ export type Database = {
           reengagement_email_unsubscribed?: boolean | null
           referral_code?: string | null
           referral_source?: string | null
+          review_cadence?:
+            | Database["public"]["Enums"]["therapist_review_cadence"]
+            | null
           soft_deleted_at?: string | null
           stability_sprint_completed?: boolean | null
           stability_sprint_started_at?: string | null
@@ -2528,6 +2557,7 @@ export type Database = {
           support_goals?: string[] | null
           support_preference?: string | null
           suspended_until?: string | null
+          therapist_agreement_accepted_at?: string | null
           therapist_available?: boolean | null
           therapist_avatar_url?: string | null
           therapist_bio?: string | null
@@ -2783,6 +2813,7 @@ export type Database = {
           id: string
           q1: string
           q2: string | null
+          session_summary_include: boolean
           shared_with_therapist: boolean
           title: string
           user_id: string
@@ -2794,6 +2825,7 @@ export type Database = {
           id?: string
           q1: string
           q2?: string | null
+          session_summary_include?: boolean
           shared_with_therapist?: boolean
           title?: string
           user_id: string
@@ -2805,6 +2837,7 @@ export type Database = {
           id?: string
           q1?: string
           q2?: string | null
+          session_summary_include?: boolean
           shared_with_therapist?: boolean
           title?: string
           user_id?: string
@@ -3032,6 +3065,48 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      session_summaries: {
+        Row: {
+          client_user_id: string
+          created_at: string
+          generated_at: string
+          id: string
+          metrics: Json
+          period_end: string
+          period_start: string
+          shared_entry_ids: string[]
+          suggested_topics: string[]
+          therapist_user_id: string
+          updated_at: string
+        }
+        Insert: {
+          client_user_id: string
+          created_at?: string
+          generated_at?: string
+          id?: string
+          metrics?: Json
+          period_end: string
+          period_start: string
+          shared_entry_ids?: string[]
+          suggested_topics?: string[]
+          therapist_user_id: string
+          updated_at?: string
+        }
+        Update: {
+          client_user_id?: string
+          created_at?: string
+          generated_at?: string
+          id?: string
+          metrics?: Json
+          period_end?: string
+          period_start?: string
+          shared_entry_ids?: string[]
+          suggested_topics?: string[]
+          therapist_user_id?: string
+          updated_at?: string
+        }
+        Relationships: []
       }
       shared_item_views: {
         Row: {
@@ -3869,7 +3944,11 @@ export type Database = {
           is_demo: boolean
           is_locked_by_billing: boolean
           messaging_disabled: boolean
+          review_cadence_override:
+            | Database["public"]["Enums"]["therapist_review_cadence"]
+            | null
           settings: Json | null
+          sharing_default_by_therapist: boolean
           status: string
           therapist_user_id: string
         }
@@ -3883,7 +3962,11 @@ export type Database = {
           is_demo?: boolean
           is_locked_by_billing?: boolean
           messaging_disabled?: boolean
+          review_cadence_override?:
+            | Database["public"]["Enums"]["therapist_review_cadence"]
+            | null
           settings?: Json | null
+          sharing_default_by_therapist?: boolean
           status?: string
           therapist_user_id: string
         }
@@ -3897,7 +3980,11 @@ export type Database = {
           is_demo?: boolean
           is_locked_by_billing?: boolean
           messaging_disabled?: boolean
+          review_cadence_override?:
+            | Database["public"]["Enums"]["therapist_review_cadence"]
+            | null
           settings?: Json | null
+          sharing_default_by_therapist?: boolean
           status?: string
           therapist_user_id?: string
         }
@@ -5399,6 +5486,7 @@ export type Database = {
           prompt_response: string | null
           reflection: string | null
           reflection_text: string | null
+          session_summary_include: boolean
           sleep_quality_int: number | null
           stress_int: number | null
           time_band: string | null
@@ -5795,6 +5883,16 @@ export type Database = {
         | "spam"
         | "other"
       module_status: "draft" | "published"
+      therapist_between_session_model:
+        | "pre_session_only"
+        | "reviews_summaries"
+        | "occasional"
+        | "per_client"
+      therapist_review_cadence:
+        | "before_appointments"
+        | "weekly"
+        | "on_demand"
+        | "never"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -5941,6 +6039,18 @@ export const Constants = {
         "other",
       ],
       module_status: ["draft", "published"],
+      therapist_between_session_model: [
+        "pre_session_only",
+        "reviews_summaries",
+        "occasional",
+        "per_client",
+      ],
+      therapist_review_cadence: [
+        "before_appointments",
+        "weekly",
+        "on_demand",
+        "never",
+      ],
     },
   },
 } as const
