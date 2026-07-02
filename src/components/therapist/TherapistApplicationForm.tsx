@@ -263,6 +263,21 @@ export function TherapistApplicationForm({ userId, userEmail, onSuccess }: Thera
 
       if (error) throw error;
 
+      // Persist boundaries + agreement acceptance on the therapist's profile.
+      // Non-blocking: application still counts as submitted even if this fails.
+      try {
+        await supabase
+          .from('profiles')
+          .update({
+            between_session_model: data.betweenSessionModel,
+            review_cadence: data.reviewCadence,
+            boundaries_public_note: data.boundariesNote?.trim() || null,
+            boundaries_configured_at: new Date().toISOString(),
+            therapist_agreement_accepted_at: new Date().toISOString(),
+          } as any)
+          .eq('id', userId);
+      } catch (_) { /* non-blocking */ }
+
       // Notify admins (non-blocking)
       try {
         if (inserted?.id) {
@@ -276,7 +291,7 @@ export function TherapistApplicationForm({ userId, userEmail, onSuccess }: Thera
         title: 'Application Submitted!',
         description: 'We\'ll review your application and get back to you soon.',
       });
-      
+
       onSuccess();
     } catch (error: any) {
       toast({
