@@ -9,6 +9,7 @@ import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { QuietModeCard } from './QuietModeCard';
+import { BoundariesCard } from './BoundariesCard';
 import { DiscoverabilitySection } from '@/components/settings/DiscoverabilitySection';
 
 export function TherapistSettingsView() {
