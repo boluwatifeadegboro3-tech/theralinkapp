@@ -92,6 +92,18 @@ const applicationSchema = z.object({
   // Step 4: Profile Details
   bio: z.string().min(50, 'Bio must be at least 50 characters').max(500, 'Bio must be under 500 characters'),
   hourlyRate: z.coerce.number().min(0).optional().or(z.literal('')),
+
+  // Step 5: Boundaries & Agreement
+  betweenSessionModel: z.enum(['pre_session_only', 'reviews_summaries', 'occasional', 'per_client'], {
+    required_error: 'Please choose how you want to use Theralink between sessions.',
+  }),
+  reviewCadence: z.enum(['before_appointments', 'weekly', 'on_demand', 'never'], {
+    required_error: 'Please choose your review cadence.',
+  }),
+  boundariesNote: z.string().max(500).optional(),
+  agreementAccepted: z.literal(true, {
+    errorMap: () => ({ message: 'You must accept the Therapist Agreement to continue.' }),
+  }),
 });
 
 type ApplicationFormData = z.infer<typeof applicationSchema>;
