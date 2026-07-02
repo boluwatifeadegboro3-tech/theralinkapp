@@ -109,6 +109,7 @@ export default function CheckIn() {
 
       let nextSession: { scheduled_for: string } | null = null;
       const tcIds = (tcRows || []).map((r: any) => r.id);
+      if (!cancelled) setTherapistConnected(tcIds.length > 0);
       if (tcIds.length > 0) {
         const { data } = await supabase
           .from('therapist_client_video_sessions')
