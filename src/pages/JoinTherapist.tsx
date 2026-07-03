@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
@@ -6,8 +6,16 @@ import { useToast } from '@/hooks/use-toast';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { UserPlus, Loader2, CheckCircle, AlertTriangle } from 'lucide-react';
+import { SupportLink } from '@/components/shared/SupportLink';
 
-type JoinState = 'loading' | 'login-required' | 'accepting' | 'success' | 'error' | 'expired';
+type JoinState =
+  | 'loading'
+  | 'login-required'
+  | 'ready-to-accept'
+  | 'accepting'
+  | 'success'
+  | 'error'
+  | 'expired';
 
 export default function JoinTherapist() {
   const { token } = useParams<{ token: string }>();
@@ -16,15 +24,19 @@ export default function JoinTherapist() {
   const { toast } = useToast();
   const [state, setState] = useState<JoinState>('loading');
   const [therapistName, setTherapistName] = useState('');
+  const didLookup = useRef(false);
+  const didAccept = useRef(false);
 
+  // Look up the token exactly once. Do NOT consume it here — only look it up.
   useEffect(() => {
     if (!token) {
       setState('error');
       return;
     }
+    if (didLookup.current) return;
+    didLookup.current = true;
 
-    const checkToken = async () => {
-      // Use secure RPC to look up token (no direct table access)
+    (async () => {
       const { data: tokenData, error } = await supabase
         .rpc('lookup_invite_token', { p_token: token });
 
@@ -32,56 +44,62 @@ export default function JoinTherapist() {
         setState('error');
         return;
       }
-
       const row = tokenData[0];
 
       if (row.used_by) {
         setState('error');
         return;
       }
-
       if (new Date(row.expires_at) < new Date()) {
         setState('expired');
         return;
       }
 
-      // Get therapist name
       const { data: profile } = await supabase
         .from('profiles')
-        .select('nickname')
+        .select('nickname, public_display_name')
         .eq('id', row.therapist_user_id)
         .single();
-
-      setTherapistName(profile?.nickname || 'Your therapist');
+      setTherapistName(
+        (profile as any)?.public_display_name || profile?.nickname || 'Your therapist',
+      );
 
       if (!user) {
         setState('login-required');
         return;
       }
+      // Waiting for explicit user click — never consume on mount.
+      setState('ready-to-accept');
+    })();
+  }, [token, user]);
 
-      setState('accepting');
+  const handleAccept = async () => {
+    if (!token || didAccept.current) return;
+    didAccept.current = true;
+    setState('accepting');
 
-      // Use secure RPC to accept invite (creates connection + marks token used)
-      const { error: acceptError } = await supabase
-        .rpc('accept_invite_token', { p_token: token });
+    const { error: acceptError } = await supabase
+      .rpc('accept_invite_token', { p_token: token });
 
-      if (acceptError) {
-        if (acceptError.message?.includes('already') || acceptError.code === '23505') {
-          toast({ title: 'Already connected', description: 'You are already connected with this therapist.' });
-          navigate('/my-therapist');
-          return;
-        }
-        setState('error');
+    if (acceptError) {
+      if (acceptError.message?.includes('already') || (acceptError as any).code === '23505') {
+        toast({
+          title: 'Already connected',
+          description: 'You are already connected with this therapist.',
+        });
+        navigate('/my-therapist');
         return;
       }
-
-      setState('success');
-      toast({ title: 'Connected!', description: `You are now connected with ${therapistName}.` });
-      setTimeout(() => navigate('/my-therapist'), 2000);
-    };
-
-    checkToken();
-  }, [token, user]);
+      setState('error');
+      return;
+    }
+    setState('success');
+    toast({
+      title: 'Connected!',
+      description: `You are now connected with ${therapistName}.`,
+    });
+    setTimeout(() => navigate('/my-therapist'), 1500);
+  };
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-background p-4">
@@ -99,10 +117,29 @@ export default function JoinTherapist() {
               <UserPlus className="h-10 w-10 text-primary mx-auto" />
               <h2 className="text-lg font-semibold">{therapistName} invited you</h2>
               <p className="text-sm text-muted-foreground">
-                Sign in or create an account to connect with your therapist.
+                Sign in or create a free Theralink account to connect.
               </p>
-              <Button onClick={() => navigate(`/auth?redirect=/join/${token}`)} className="w-full">
-                Sign in to accept
+              <Button
+                onClick={() => navigate(`/auth?redirect=/join/${token}`)}
+                className="w-full"
+              >
+                Sign in or sign up
+              </Button>
+            </>
+          )}
+
+          {state === 'ready-to-accept' && (
+            <>
+              <UserPlus className="h-10 w-10 text-primary mx-auto" />
+              <h2 className="text-lg font-semibold">{therapistName} invited you</h2>
+              <p className="text-sm text-muted-foreground">
+                Accepting will connect your Theralink account to your therapist.
+              </p>
+              <Button onClick={handleAccept} className="w-full">
+                Accept invite
+              </Button>
+              <Button variant="ghost" onClick={() => navigate('/dashboard')} className="w-full">
+                Not now
               </Button>
             </>
           )}
@@ -127,12 +164,13 @@ export default function JoinTherapist() {
           {state === 'error' && (
             <>
               <AlertTriangle className="h-10 w-10 text-destructive mx-auto" />
-              <h2 className="text-lg font-semibold">Invalid Invite</h2>
+              <h2 className="text-lg font-semibold">Invalid invite</h2>
               <p className="text-sm text-muted-foreground">
-                This invite link is invalid or has already been used.
+                This invite link is invalid or has already been used. If you believe this is
+                a mistake, <SupportLink subject="Invite link issue">contact the Theralink team</SupportLink>.
               </p>
-              <Button variant="outline" onClick={() => navigate('/')}>
-                Go to home
+              <Button variant="outline" onClick={() => navigate('/auth')} className="w-full">
+                Go to sign in
               </Button>
             </>
           )}
@@ -140,11 +178,12 @@ export default function JoinTherapist() {
           {state === 'expired' && (
             <>
               <AlertTriangle className="h-10 w-10 text-[hsl(38_92%_50%)] mx-auto" />
-              <h2 className="text-lg font-semibold">Invite Expired</h2>
+              <h2 className="text-lg font-semibold">Invite expired</h2>
               <p className="text-sm text-muted-foreground">
-                This invite link has expired. Ask your therapist for a new one.
+                This invite link has expired. Ask your therapist for a new one, or{' '}
+                <SupportLink subject="Expired invite">contact support</SupportLink>.
               </p>
-              <Button variant="outline" onClick={() => navigate('/')}>
+              <Button variant="outline" onClick={() => navigate('/')} className="w-full">
                 Go to home
               </Button>
             </>
