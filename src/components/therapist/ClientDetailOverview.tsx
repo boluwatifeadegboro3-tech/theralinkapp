@@ -13,6 +13,7 @@ import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
 import { PreSessionDigest } from './PreSessionDigest';
 import type { Client } from './types';
+import { formatFeelingTagWithEmoji } from '@/lib/checkin/tagLabels';
 
 interface CheckIn {
   id: string;
@@ -251,7 +252,7 @@ export function ClientDetailOverview({ client }: ClientDetailOverviewProps) {
                     </div>
                     {ci.feeling_tags && ci.feeling_tags.length > 0 && (
                       <Badge variant="secondary" className="text-[10px] px-1.5 py-0 shrink-0">
-                        {ci.feeling_tags[0]}
+                        {formatFeelingTagWithEmoji(ci.feeling_tags[0])}
                       </Badge>
                     )}
                     {(ci.sleep_quality_int != null || ci.energy_level_int != null) && (

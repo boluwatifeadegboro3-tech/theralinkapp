@@ -31,21 +31,40 @@ describe('resolvePostAuthRoute', () => {
     ).toBe('/therapist-pending');
   });
 
-  it('sends a fresh therapist to /therapist-intake', () => {
+  it('sends a therapist with no application to /become-therapist', () => {
     expect(
       resolvePostAuthRoute({
         profile: { onboarding_completed: false, intent_role: 'therapist' },
       })
-    ).toBe('/therapist-intake');
+    ).toBe('/become-therapist');
   });
 
-  it('sends an onboarded therapist to /therapist', () => {
+  it('sends a rejected therapist to /become-therapist (never the console)', () => {
+    expect(
+      resolvePostAuthRoute({
+        profile: { onboarding_completed: true, intent_role: 'therapist' },
+        therapistApplicationStatus: 'rejected',
+      })
+    ).toBe('/become-therapist');
+  });
+
+  it('sends an approved onboarded therapist to /therapist', () => {
     expect(
       resolvePostAuthRoute({
         profile: { onboarding_completed: true },
         userRole: 'therapist',
+        therapistApplicationStatus: 'approved',
       })
     ).toBe('/therapist');
+  });
+
+  it('sends an approved fresh therapist to /therapist-intake', () => {
+    expect(
+      resolvePostAuthRoute({
+        profile: { onboarding_completed: false },
+        therapistApplicationStatus: 'approved',
+      })
+    ).toBe('/therapist-intake');
   });
 
   it('treats approved application as therapist even without role flag', () => {

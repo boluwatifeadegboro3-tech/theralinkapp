@@ -22,6 +22,7 @@ import { format, subDays, differenceInDays } from 'date-fns';
 import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid } from 'recharts';
 import { ChatWindow, ScheduleVideoModal, VideoSessionCard } from '@/components/communication';
 import { useVideoSessions } from '@/hooks/useVideoSessions';
+import { formatFeelingTagWithEmoji } from '@/lib/checkin/tagLabels';
 
 interface ClientProfile {
   id?: string;
@@ -388,12 +389,14 @@ export default function TherapistClient() {
       return;
     }
 
-    // Fetch check ins (last 30 days)
+    // Fetch check ins (last 30 days) — PRIVACY: only entries the client
+    // explicitly shared with their therapist. Private entries are never fetched.
     const thirtyDaysAgo = subDays(new Date(), 30);
     const { data: checkInData } = await supabase
       .from('check_ins')
       .select('*')
       .eq('user_id', clientId)
+      .eq('is_shared_with_therapist', true)
       .gte('created_at', thirtyDaysAgo.toISOString())
       .order('created_at', { ascending: true });
 
@@ -907,7 +910,9 @@ export default function TherapistClient() {
                       {checkIn.feeling_tags && checkIn.feeling_tags.length > 0 && (
                         <div className="flex flex-wrap gap-1 mb-2">
                           {checkIn.feeling_tags.map((tag, i) => (
-                            <Badge key={i} variant="outline" className="text-xs">{tag}</Badge>
+                            <Badge key={i} variant="outline" className="text-xs">
+                              {formatFeelingTagWithEmoji(tag)}
+                            </Badge>
                           ))}
                         </div>
                       )}

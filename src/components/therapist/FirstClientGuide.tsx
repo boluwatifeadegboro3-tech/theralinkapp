@@ -104,7 +104,7 @@ export function FirstClientGuide({
               onChange={(e) => setEmail(e.target.value)}
             />
             <p className="text-[11px] text-muted-foreground">
-              They'll need a Theralink account on this email to accept.
+              We'll email them a private invite — they don't need a Theralink account yet.
             </p>
           </div>
 

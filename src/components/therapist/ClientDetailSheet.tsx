@@ -20,6 +20,7 @@ import { PerClientMessagingToggle } from './PerClientMessagingToggle';
 import { ClientPatternDetection } from './ClientPatternDetection';
 import { useToast } from '@/hooks/use-toast';
 import type { Client } from './types';
+import { formatFeelingTagWithEmoji } from '@/lib/checkin/tagLabels';
 
 interface AssessmentScore {
   assessment_type: string;
@@ -340,7 +341,7 @@ export function ClientDetailSheet({ client, open, onOpenChange, onChat }: Client
                                   </span>
                                   {triggerCi.feeling_tags && triggerCi.feeling_tags.length > 0 && (
                                     <span className="text-muted-foreground truncate">
-                                      {triggerCi.feeling_tags.slice(0, 3).join(', ')}
+                                      {triggerCi.feeling_tags.slice(0, 3).map(formatFeelingTagWithEmoji).join(', ')}
                                     </span>
                                   )}
                                 </div>
@@ -389,7 +390,7 @@ export function ClientDetailSheet({ client, open, onOpenChange, onChat }: Client
                           </div>
                           {ci.feeling_tags && ci.feeling_tags.length > 0 && (
                             <Badge variant="secondary" className="text-[10px] px-1.5 py-0 shrink-0">
-                              {ci.feeling_tags[0]}
+                              {formatFeelingTagWithEmoji(ci.feeling_tags[0])}
                             </Badge>
                           )}
                         </div>

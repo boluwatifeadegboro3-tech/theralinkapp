@@ -1,123 +1,185 @@
-# Therapist Boundaries & Between-Session Model
+## Scope
 
-Shipping all 8 pieces in one plan. Boundaries become a first-class feature, not a disclaimer.
+Ship all of the following together as one connected workstream. This continues the Boundaries + Sharing work already shipped (session summaries + dashboard rewrite were deferred and are included here).
 
-## 1. Data model (one migration)
+---
 
-Add to `profiles` (therapist-side):
-- `between_session_model` — enum: `pre_session_only | reviews_summaries | occasional | per_client`
-- `review_cadence` — enum: `before_appointments | weekly | on_demand | never`
-- `boundaries_public_note` — text (short, editable, shown on public profile)
-- `boundaries_configured_at` — timestamptz
-- `therapist_agreement_accepted_at` — timestamptz
+## 1. Merge "Join as Therapist" + "Discoverability Setup" into one wizard
 
-Per-client override on `therapist_clients`:
-- `review_cadence_override` (same enum, nullable) — used when therapist picks `per_client`
+Today there are two flows:
+- `TherapistApplicationForm` (credentials, boundaries, agreement)
+- A separate "Discovery profile" step therapists fill out later (which is currently not continuing — the Next button is broken and fields aren't validated).
 
-Sharing already exists (`check_ins.is_shared_with_therapist`, `reflections.shared_with_therapist`). Change defaults to **false** going forward and add:
-- `sharing_default_by_therapist` (bool, per `therapist_clients`, default false) — clients see this reflected in the entry UI
-- `session_summary_include` (bool) on `check_ins` and `reflections` — separate from "share now"
+Rework into a single continuous wizard, in this order:
 
-New table `session_summaries`:
-- `therapist_user_id`, `client_user_id`, `period_start`, `period_end`, `metrics jsonb` (counts, mood/sleep trends, keywords), `shared_entry_ids uuid[]`, `suggested_topics text[]`, `generated_at`
-- RLS: therapist reads their own rows; edge function writes with service role
-- GRANT SELECT to authenticated (policy scopes to therapist), GRANT ALL to service_role
+1. Account & identity
+2. Credentials (license type, accreditation body, registration number — *verified privately*)
+3. Specialties & focus areas (expanded + customizable, see §2)
+4. **Discovery profile** (mandatory + optional fields, see §3)
+5. Boundaries (existing)
+6. Therapist Agreement (existing required checkbox)
 
-## 2. Therapist onboarding — new "Boundaries" step
+No data is asked twice. On submit, everything writes in one transaction to `therapist_applications` + `profiles` + `therapist_credentials`.
 
-Insert step in `TherapistApplicationForm.tsx` (between practice details and review):
-- Between-session engagement (4 radio options from spec)
-- Review cadence (4 radio options)
-- Editable public boundaries note (prefilled from selections)
-- **Required** Therapist Agreement checkbox (3-bullet copy from spec) — blocks submit; stamps `therapist_agreement_accepted_at`
+---
 
-Same fields also editable later in `TherapistSettingsView.tsx` under a new "Boundaries & availability" card. Removes/replaces the current freeform availability toggle.
+## 2. Specialties & areas of expertise — expanded + customizable
 
-## 3. Client-facing expectations
+- Expand `FOCUS_AREAS` in `src/lib/therapistFocusAreas.ts` with more clinical areas (OCD, bipolar, psychosis support, health anxiety, workplace bullying, migration & displacement, caregiver burnout, infertility, postnatal, sexual health, gambling, disordered eating subtypes, high performers/athletes, first responders, chronic fatigue, etc.).
+- Add a "+ Add your own" input that appends free-text specialties to a `custom_specialties` string array (pattern already exists per the "Signup Custom Specialties" memory).
+- Same expanded list feeds the public Find a Therapist filter.
 
-**Invite acceptance screen** (`MyTherapistCard.tsx` pending state + `/my-therapist`): show "Working with {name}" card with the therapist's boundary bullets rendered from their profile. Client must see it before accepting.
+---
 
-**Public therapist profile** (`TherapistProfilePage.tsx`): new "Working with {name}" section rendering:
-- Between-session model (human copy)
-- Review cadence
-- Response expectation
-- Emergency guidance (always shown, links to `/get-help`)
+## 3. Discovery profile — mandatory vs optional
 
-**Persistent client banner** (`TherapistConnectionBanner.tsx`): one-line summary of cadence + "not real-time" note, expandable to full boundaries.
+**Mandatory (block Next until filled):**
+- Profile photo
+- Public display name
+- Professional title / modality
+- Short bio
+- Location
+- Session format (Online / In person / Both)
+- At least one language
+- Accreditation body
+- Registration number (stored, marked private, verified by Theralink internally — never shown publicly unless the therapist opts in)
+- Currently accepting new clients (Yes/No)
 
-## 4. Sharing controls (per entry)
+**Optional:**
+- Pronouns
+- Qualifications
+- Years of experience
+- Session fee
+- Sliding scale available
+- Typical availability
+- "Show accreditation on public profile" toggle (default off — registration number stays private by default)
 
-Change default: **private**. In `CheckIn.tsx`, `JournalNewEntry.tsx`, `Reflect.tsx`, add a 3-state control at save:
-- 🔒 Keep private (default)
-- 👩‍⚕️ Share with therapist
-- 📝 Include in next session summary
+Fix the broken Next button: add proper per-step validation with inline errors and a disabled submit until all mandatory fields on the current step are complete.
 
-"Include in summary" sets `session_summary_include=true` without requiring `is_shared_with_therapist`. Update `CheckIn.tsx:216` which currently hardcodes `true`.
+---
 
-Add "Sharing" quick-review screen in client settings listing recent entries with per-row toggles.
+## 4. Application status routing — no more false "Approved" screens
 
-## 5. Session summaries (replaces notification stream)
+Replace `hasTherapistApplication` truthy checks with a strict status switch. Post-signup and every therapist route load:
 
-New edge function `generate-session-summary`:
-- Trigger: (a) daily cron per active therapist-client pair honoring cadence, (b) manual "Generate summary" button in therapist client detail
-- Aggregates since last summary: check-in count, mood delta, sleep delta, top keywords/themes (from existing `check_in_themes`), shared entries, suggested discussion topics via Lovable AI Gateway
-- Writes to `session_summaries`
-- Sends **one** notification per cadence window, not per entry
+```
+status === 'pending'   → /therapist-pending  (yellow, "under review")
+status === 'approved'  → /therapist          (console)
+status === 'rejected'  → /therapist-rejected (red, feedback + reapply)
+no application         → /therapist-signup   (Join Therapist Network)
+```
 
-New component `SessionSummaryCard.tsx` used in dashboard + client detail. Replaces the "new journal" toast stream — `useMessageNotifications` filtered to drop per-entry therapist alerts (crisis alerts still break through — see #7).
+- Audit every place that renders "Application Approved / Welcome to the network / Your therapist console is ready / Open Therapist Console" and gate it on `status === 'approved'` only. Remove any success toast that fires on submit.
+- **Reapply from scratch:** clicking "Update application & reapply" on the rejected screen creates a *new* `therapist_applications` row and restarts at step 1 with empty state (does not prefill from the rejected record).
+- Rejected screen copy exactly as specified, with "View feedback" (shows `rejection_reason`) and "Update application & reapply" buttons, plus the "If you believe this decision was made in error, contact the Theralink team" line where "Theralink team" is a highlighted link (see §7).
 
-## 6. Therapist dashboard rewrite
+---
 
-`TherapistWorkspace.tsx` / `ClientsTab.tsx` "Since your last review" panel per client:
-- ✓/✗ check-in count in window
-- Mood trend arrow
-- # entries shared
-- Cadence-aware "Review suggested" flag (uses existing `useTherapistAlertsCount` / `CaseloadHealth`)
+## 5. Therapist dashboard — Recent Check-ins redesign
 
-Removes the per-entry feed. `RecentActivityFeed.tsx` becomes a collapsed secondary view.
+Replace the current flat check-in list on the therapist console with:
 
-## 7. Crisis guidance (client-side)
+**Recent Check-ins (collapsed, last 5)**
+Each row: Date & time · Mood x/10 · Stress x/10 · Primary tag (human label, see below) · Shared/Private badge.
+Footer link: "View all check-ins →".
 
-`riskDetection.ts` already scans text. Extend `CheckIn.tsx`, `JournalNewEntry.tsx`, `Reflect.tsx`, `SupportChatContainer.tsx` save paths: on hit, show a blocking supportive modal with:
-- Immediate empathic message
-- Emergency services + `/get-help` CTAs
-- Explicit line: "Your therapist does not see entries in real time and may not see this immediately"
-- Still writes the entry + still fires the existing `risk_flags` insert so therapist sees it in their next dashboard load (breaks through the summary batching)
+**Row click** opens a side panel showing: mood, stress, body map, feelings/tags, journal reflection (if shared), AI summary (if enabled), recommended coping tools completed, therapist notes.
 
-## 8. Therapist Agreement
+**Human-readable tag labels** — add `src/lib/checkin/therapistTagLabels.ts` mapping internal keys → friendly labels with emoji:
+- `make_sense` → 🧠 Making sense of my thoughts
+- `be_heard` → 💬 Wanting to be heard
+- `overwhelmed` → 😰 Feeling overwhelmed
+- `relationships` → ❤️ Relationship stress
+- `self_worth` → 🌱 Self-worth
+- (fill in the rest currently used)
 
-Handled in #2 as a required signup checkbox. Copy stored centrally in `src/config/therapistAgreement.ts` and mirrored on `/therapist-agreement` page.
+**Trend indicators** above the list:
+- 📈 Mood improving (+N this week) / 📉 Stress increasing
+- 🔥 Checked in N days in a row
+- ⚠️ No check-in for N days
 
-## Technical section
+**Privacy rule (hard filter in the query):**
+Therapist only sees check-ins where `is_shared_with_therapist = true`. Private entries are never returned by the dashboard query, regardless of therapist boundary settings. Enforced in RLS + in the client query.
 
-**Files created**
-- `supabase/migrations/<ts>_therapist_boundaries.sql` (schema + grants + RLS + trigger)
-- `supabase/functions/generate-session-summary/index.ts`
-- `src/components/therapist/BoundariesStep.tsx`
-- `src/components/therapist/BoundariesCard.tsx` (settings + public profile shared)
-- `src/components/client/WorkingWithTherapistPanel.tsx`
-- `src/components/shared/EntrySharingControl.tsx`
-- `src/components/shared/CrisisSupportDialog.tsx`
-- `src/components/therapist/SessionSummaryCard.tsx`
-- `src/components/therapist/SinceLastReviewPanel.tsx`
-- `src/config/therapistAgreement.ts`
-- `src/lib/therapistBoundaries.ts` (enum → copy mapping, cadence math)
+---
 
-**Files edited**
-- `src/components/therapist/TherapistApplicationForm.tsx` (new step, agreement gate)
-- `src/components/therapist/TherapistSettingsView.tsx` (boundaries card, replaces availability toggle)
-- `src/pages/TherapistProfilePage.tsx` (public boundaries block)
-- `src/pages/MyTherapist.tsx`, `src/components/client/MyTherapistCard.tsx` (show boundaries pre-accept)
-- `src/components/therapist/TherapistConnectionBanner.tsx` (cadence summary)
-- `src/pages/CheckIn.tsx`, `src/pages/JournalNewEntry.tsx`, `src/pages/Reflect.tsx` (sharing control, crisis dialog, default private)
-- `src/components/therapist/TherapistWorkspace.tsx`, `ClientsTab.tsx`, `ClientDetailPanel.tsx` (Since-last-review panel, summary card)
-- `src/hooks/useMessageNotifications.ts` (suppress per-entry therapist alerts; keep crisis)
-- `src/i18n/locales/en/*` (all new copy) + parity keys in other locales via existing i18n test
+## 6. Email notifications to therapists
 
-**Not changed**
-- Auth flow, existing check-in save path shape (adds fields, doesn't reshape)
-- Therapist billing / subscription gating
-- Existing `risk_flags` pipeline (only augmented, not replaced)
+Send transactional email (via existing Resend infra, `info@theralinkapp.me`) to the therapist when:
+- A new client sends a **connection request**
+- A client sends a **session request**
 
-**Rollout note**
-Existing therapists without boundaries configured see a one-time modal on next portal load prompting them to complete boundaries; until then their public profile shows a neutral "This therapist hasn't set boundaries yet" placeholder rather than false claims.
+New edge function triggers (or extend existing notification hook) that call `send-transactional-email` with two new templates: `therapist-new-connection-request.tsx`, `therapist-new-session-request.tsx`.
+
+---
+
+## 7. Support contact — highlighted, mailto everywhere
+
+Anywhere the UI says "contact support / contact the Theralink team / reach out", render it as a highlighted primary-colored link → `mailto:info@theralinkapp.me`. Introduces a shared `<SupportLink />` component so this is consistent across:
+- Rejected therapist screen
+- Pending screen
+- Settings / DangerZone (post-delete)
+- Invalid invite screen
+- Any "having trouble?" copy
+
+---
+
+## 8. Invalid invite fix + email deliverability
+
+**Bug:** external client invites always show "Invalid Invite".
+- Investigate `therapist_invite_tokens` RLS + the accept-invite route. Likely causes: token consumed on first render (double-effect in React strict mode), or `expires_at` off, or lookup filtered by `used_at IS NULL` while a trigger marks it used too early. Fix so the token is only consumed on explicit accept click, not on page load.
+- Also route the "Go to home" fallback into the signup flow with the invite token preserved (`/auth?invite=<token>`) so a brand-new user can accept it, instead of a dead-end.
+
+**Promotions tab problem:** update the invite email template to reduce promo signals:
+- Plain, transactional subject: "{Therapist} invited you to Theralink"
+- Text-first body, minimal images, no marketing buttons stacked
+- Set `List-Unsubscribe` + `List-Unsubscribe-Post` headers
+- Sender name = the therapist's name (via `Reply-To: therapist_email`), From stays `info@theralinkapp.me`
+- Include the recipient's name in the greeting
+
+Full deliverability (SPF/DKIM/DMARC alignment) is already handled by the verified `theralinkapp.me` domain per memory — no infra change.
+
+---
+
+## 9. External-client "Add a Client" modal fixes
+
+- Email becomes **required** for External Client (it's how the client is contacted). Update the form + zod schema.
+- Update copy so it's clear the External Client tab creates an offline record that can still be emailed later.
+
+---
+
+## 10. "Add your first client" post-signup modal
+
+- Rework the copy from "They'll need a Theralink account on this email to accept" (implies existing user only) to support both flows: invite by email (new or existing user) OR add as external client.
+- Add a small tab / segmented control identical to the main Add-a-Client dialog so it's not artificially restrictive.
+
+---
+
+## 11. Remove "See a sample client / Client Experience"
+
+- Remove the sidebar entry "View sample client" (visible in the uploaded sidebar screenshot).
+- Remove `TherapistDemoClient.tsx` and `TherapistDemoClientExperience.tsx` from routing + any dashboard cards/links pointing there. Keep the page files stubbed with a redirect to `/therapist` for one release to avoid 404s from bookmarks.
+
+---
+
+## 12. Sidebar color
+
+The dark forest-green MAIN sidebar in the last uploaded screenshot is too heavy on mobile drawer. Change the mobile drawer + sidebar surface to a light neutral (bg-card / muted-foreground text) with the primary green reserved for the active row indicator only — matching the "Notion + Stripe clinical minimal" system in project memory rather than a fully saturated green panel.
+
+---
+
+## Technical Details
+
+**Data model (single migration):**
+- `profiles`: add `custom_specialties text[]`, `professional_title`, `short_bio`, `location`, `session_format` enum (`online|in_person|both`), `languages text[]`, `accepting_new_clients bool`, `pronouns`, `qualifications`, `years_experience int`, `session_fee_min/max`, `sliding_scale bool`, `typical_availability`, `show_accreditation_public bool default false`, `registration_number_verified_at`.
+- `therapist_applications`: ensure `status` enum is authoritative; add `superseded_by uuid` so reapply creates a new row without breaking history.
+- RLS: `check_ins` therapist-select policy tightened to `is_shared_with_therapist = true` only.
+
+**New / edited files (high-level):**
+- Edit: `TherapistApplicationForm.tsx` (merge discovery steps, validation, fix Next), `therapistFocusAreas.ts` (expand list + custom input support), `TherapistPending.tsx` (already good, minor copy), new `TherapistRejected.tsx`, `resolvePostAuthRoute.ts` (status-based routing), therapist dashboard check-in list component, new `RecentCheckInsPanel.tsx` + `CheckInDetailDrawer.tsx`, new `therapistTagLabels.ts`, new `SupportLink.tsx`, invite acceptance page, invite email template, `AddClientDialog.tsx` (external email required), `AddFirstClientModal.tsx` (both flows), sidebar theme.
+- New edge functions / templates: `therapist-new-connection-request.tsx`, `therapist-new-session-request.tsx` under `supabase/functions/_shared/transactional-email-templates/`, plus triggers in the existing notification path.
+- Remove from routing: `TherapistDemoClient`, `TherapistDemoClientExperience`, sidebar "View sample client".
+
+**Not changing:** billing/pricing, auth provider config, existing boundaries UI, i18n keys stay in sync (all new copy added to en + mirrored placeholders in other locales).
+
+**Rollout:** Existing therapists whose `status = approved` are unaffected. Rejected/pending therapists land on the new status screens on next load.

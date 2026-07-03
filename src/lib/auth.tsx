@@ -256,13 +256,18 @@ export function resolvePostAuthRoute({
   if (!profile) return '/auth';
 
   const role = (userRole || profile.intent_role || '').toLowerCase();
+  const isTherapistIntent = role === 'therapist' || role === 'admin';
 
-  // Therapist with a pending or approved application
-  if (therapistApplicationStatus === 'approved' || role === 'therapist' || role === 'admin') {
-    if (therapistApplicationStatus === 'pending') return '/therapist-pending';
+  // Strict application-status gating for therapist route.
+  if (therapistApplicationStatus === 'approved') {
     if (!profile.onboarding_completed) return '/therapist-intake';
     return '/therapist';
   }
+  if (therapistApplicationStatus === 'pending') return '/therapist-pending';
+  if (therapistApplicationStatus === 'rejected') return '/become-therapist';
+
+  // No application row: therapists route to the join page, never the console.
+  if (isTherapistIntent) return '/become-therapist';
 
   // Default: client
   if (!profile.onboarding_completed) return '/onboarding';

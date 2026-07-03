@@ -11,6 +11,7 @@ import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
+import { SupportLink } from '@/components/shared/SupportLink';
 
 export default function BecomeTherapist() {
   const { t } = useTranslation('common');
@@ -171,33 +172,58 @@ export default function BecomeTherapist() {
 
                   {existingApplication.status === 'rejected' && (
                     <Card className="border-destructive/30 bg-destructive/5">
-                      <CardContent className="pt-6 text-center space-y-3">
+                      <CardContent className="pt-6 text-center space-y-4">
                         <div className="w-14 h-14 rounded-2xl bg-destructive/10 flex items-center justify-center mx-auto">
                           <Heart className="h-7 w-7 text-destructive" />
                         </div>
-                        <h3 className="text-lg font-semibold text-foreground">Application Not Approved</h3>
+                        <div className="inline-flex items-center gap-1.5 text-xs font-medium text-destructive bg-destructive/10 px-3 py-1 rounded-full">
+                          Application not approved
+                        </div>
+                        <h3 className="text-xl font-semibold text-foreground">Thank you for applying to Theralink.</h3>
                         <p className="text-muted-foreground text-sm">
-                          {existingApplication.rejection_reason ||
-                            'Unfortunately we cannot approve this application at this time. Please contact support for more information.'}
+                          After reviewing your application, we're unable to approve it at this time.
+                          This may be due to missing information, verification requirements, or our
+                          current eligibility criteria.
                         </p>
-                        <Button
-                          variant="outline"
-                          className="w-full"
-                          onClick={async () => {
-                            try {
-                              const { error } = await supabase.from('therapist_applications').delete().eq('user_id', user!.id);
-                              if (error) throw error;
-                               setExistingApplication(null);
-                              navigate('/therapist-signup');
-                              toast({ title: 'Ready to reapply', description: 'You can now submit a new application.' });
-                            } catch (err: any) {
-                              toast({ title: 'Error', description: err.message || 'Could not delete previous application.', variant: 'destructive' });
-                            }
-                          }}
-                        >
-                          Reapply
-                          <ArrowRight className="ml-2 h-4 w-4" />
-                        </Button>
+                        {existingApplication.rejection_reason && (
+                          <div className="text-left rounded-lg border border-border bg-card p-3 space-y-1">
+                            <p className="text-[11px] font-medium text-muted-foreground uppercase tracking-wide">Feedback</p>
+                            <p className="text-sm text-foreground">{existingApplication.rejection_reason}</p>
+                          </div>
+                        )}
+                        <div className="flex flex-col gap-2">
+                          <Button
+                            className="w-full"
+                            onClick={async () => {
+                              try {
+                                const { error } = await supabase
+                                  .from('therapist_applications')
+                                  .delete()
+                                  .eq('user_id', user!.id);
+                                if (error) throw error;
+                                setExistingApplication(null);
+                                navigate('/therapist-signup');
+                                toast({
+                                  title: 'Reapply from the start',
+                                  description: 'Your new application will begin fresh.',
+                                });
+                              } catch (err: any) {
+                                toast({
+                                  title: 'Error',
+                                  description: err.message || 'Could not start a new application.',
+                                  variant: 'destructive',
+                                });
+                              }
+                            }}
+                          >
+                            Update application &amp; reapply
+                            <ArrowRight className="ml-2 h-4 w-4" />
+                          </Button>
+                        </div>
+                        <p className="text-xs text-muted-foreground pt-2">
+                          If you believe this decision was made in error,{' '}
+                          <SupportLink subject="Therapist application decision">contact the Theralink team</SupportLink>.
+                        </p>
                       </CardContent>
                     </Card>
                   )}

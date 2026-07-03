@@ -1,5 +1,4 @@
-import { UserPlus, Eye } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { UserPlus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 interface TherapistEmptyStateProps {
@@ -15,7 +14,6 @@ export function TherapistEmptyState({
   onAddFirstClient,
   onBrowseAnyway,
 }: TherapistEmptyStateProps) {
-  const navigate = useNavigate();
   return (
     <div className="px-5 md:px-8 py-10 max-w-2xl mx-auto md:mx-0">
       <div
@@ -42,19 +40,9 @@ export function TherapistEmptyState({
         </p>
 
         <Button
-          onClick={() => navigate('/therapist/demo-client')}
-          size="lg"
-          variant="outline"
-          className="mt-6 rounded-full h-11 px-6 gap-2"
-        >
-          <Eye className="h-4 w-4" />
-          See a sample client
-        </Button>
-
-        <Button
           onClick={onAddFirstClient}
           size="lg"
-          className="mt-3 rounded-full h-11 px-6"
+          className="mt-6 rounded-full h-11 px-6"
         >
           Add your first client
         </Button>
@@ -70,3 +58,4 @@ export function TherapistEmptyState({
     </div>
   );
 }
+
