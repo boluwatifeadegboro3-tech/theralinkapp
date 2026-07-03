@@ -341,7 +341,7 @@ export function ClientDetailSheet({ client, open, onOpenChange, onChat }: Client
                                   </span>
                                   {triggerCi.feeling_tags && triggerCi.feeling_tags.length > 0 && (
                                     <span className="text-muted-foreground truncate">
-                                      {triggerCi.feeling_tags.slice(0, 3).join(', ')}
+                                      {triggerCi.feeling_tags.slice(0, 3).map(formatFeelingTagWithEmoji).join(', ')}
                                     </span>
                                   )}
                                 </div>
