@@ -85,7 +85,7 @@ export function AddClientDialog({ open, onOpenChange, onInvite, onAddExternal, i
 
           <TabsContent value="invite" className="space-y-4 pt-2">
             <div className="space-y-2">
-              <Label htmlFor="invite-email">Client Email</Label>
+              <Label htmlFor="invite-email">Client email</Label>
               <Input
                 id="invite-email"
                 type="email"
@@ -94,20 +94,20 @@ export function AddClientDialog({ open, onOpenChange, onInvite, onAddExternal, i
                 onChange={(e) => setEmail(e.target.value)}
               />
               <p className="text-xs text-muted-foreground">
-                They must have a Theralink account. A connection request will be sent.
+                We'll email them a private invite. They don't need a Theralink account yet — they can sign up when they accept.
               </p>
             </div>
             <DialogFooter>
               <Button variant="outline" onClick={() => onOpenChange(false)}>Cancel</Button>
               <Button onClick={handleInviteSubmit} disabled={isInviting || !email.trim()}>
-                {isInviting ? 'Sending...' : 'Send Invitation'}
+                {isInviting ? 'Sending...' : 'Send invitation'}
               </Button>
             </DialogFooter>
           </TabsContent>
 
           <TabsContent value="external" className="space-y-3 pt-2">
             <div className="space-y-2">
-              <Label htmlFor="ext-name">Client Name *</Label>
+              <Label htmlFor="ext-name">Client name *</Label>
               <Input
                 id="ext-name"
                 placeholder="Full name"
@@ -116,14 +116,18 @@ export function AddClientDialog({ open, onOpenChange, onInvite, onAddExternal, i
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="ext-email">Email (optional)</Label>
+              <Label htmlFor="ext-email">Client email *</Label>
               <Input
                 id="ext-email"
                 type="email"
                 placeholder="client@example.com"
                 value={extEmail}
                 onChange={(e) => setExtEmail(e.target.value)}
+                aria-invalid={extEmail.length > 0 && !externalEmailValid}
               />
+              <p className="text-xs text-muted-foreground">
+                Required — this is how we'll send them their private invite.
+              </p>
             </div>
             <div className="space-y-2">
               <Label htmlFor="ext-phone">Phone (optional)</Label>
@@ -136,7 +140,7 @@ export function AddClientDialog({ open, onOpenChange, onInvite, onAddExternal, i
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="ext-notes">Private Notes (optional)</Label>
+              <Label htmlFor="ext-notes">Private notes (optional)</Label>
               <Input
                 id="ext-notes"
                 placeholder="Referral source, context, etc."
@@ -144,13 +148,13 @@ export function AddClientDialog({ open, onOpenChange, onInvite, onAddExternal, i
                 onChange={(e) => setExtNotes(e.target.value)}
               />
             </div>
-            <p className="text-xs text-muted-foreground">
-              If you add an email, we'll send them a Theralink invitation. When they sign up they're connected to you automatically — no codes to enter.
-            </p>
             <DialogFooter>
               <Button variant="outline" onClick={() => onOpenChange(false)}>Cancel</Button>
-              <Button onClick={handleExternalSubmit} disabled={isInviting || !extName.trim()}>
-                {isInviting ? 'Adding...' : 'Add Client'}
+              <Button
+                onClick={handleExternalSubmit}
+                disabled={isInviting || !extName.trim() || !externalEmailValid}
+              >
+                {isInviting ? 'Adding...' : 'Add client'}
               </Button>
             </DialogFooter>
           </TabsContent>
