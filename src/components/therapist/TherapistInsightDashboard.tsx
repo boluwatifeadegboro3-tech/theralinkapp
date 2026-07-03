@@ -320,7 +320,7 @@ export function TherapistInsightDashboard({ activeClients }: InsightDashboardPro
                   {ci.feeling_tags && ci.feeling_tags.length > 0 && (
                     <div className="flex flex-wrap gap-1 ml-auto">
                       {ci.feeling_tags.slice(0, 3).map((tag) => (
-                        <Badge key={tag} variant="secondary" className="text-[10px] px-1.5 py-0">{tag}</Badge>
+                        <Badge key={tag} variant="secondary" className="text-[10px] px-1.5 py-0">{formatFeelingTagWithEmoji(tag)}</Badge>
                       ))}
                     </div>
                   )}
