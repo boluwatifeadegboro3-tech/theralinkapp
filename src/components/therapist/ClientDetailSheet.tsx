@@ -390,7 +390,7 @@ export function ClientDetailSheet({ client, open, onOpenChange, onChat }: Client
                           </div>
                           {ci.feeling_tags && ci.feeling_tags.length > 0 && (
                             <Badge variant="secondary" className="text-[10px] px-1.5 py-0 shrink-0">
-                              {ci.feeling_tags[0]}
+                              {formatFeelingTagWithEmoji(ci.feeling_tags[0])}
                             </Badge>
                           )}
                         </div>
