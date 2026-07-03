@@ -11,6 +11,7 @@ import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
+import { SupportLink } from '@/components/shared/SupportLink';
 
 export default function BecomeTherapist() {
   const { t } = useTranslation('common');
