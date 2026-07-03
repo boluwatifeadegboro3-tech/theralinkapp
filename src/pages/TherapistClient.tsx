@@ -22,6 +22,7 @@ import { format, subDays, differenceInDays } from 'date-fns';
 import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid } from 'recharts';
 import { ChatWindow, ScheduleVideoModal, VideoSessionCard } from '@/components/communication';
 import { useVideoSessions } from '@/hooks/useVideoSessions';
+import { formatFeelingTagWithEmoji } from '@/lib/checkin/tagLabels';
 
 interface ClientProfile {
   id?: string;
