@@ -145,13 +145,24 @@ export default function Therapist() {
     if (!authLoading) {
       if (!user) { navigate('/auth'); return; }
       if (userRole !== 'therapist' && userRole !== 'admin') { navigate('/dashboard'); return; }
-      // First-visit "aha" welcome — only for therapists, only once.
-      if (
-        userRole === 'therapist' &&
-        profile &&
-        !(profile as any).therapist_welcome_seen_at
-      ) {
-        navigate('/therapist/welcome', { replace: true });
+      // Strict status gate: never render the console for non-approved therapists.
+      if (userRole === 'therapist') {
+        (async () => {
+          const { data: appRow } = await supabase
+            .from('therapist_applications')
+            .select('status')
+            .eq('user_id', user.id)
+            .order('submitted_at', { ascending: false })
+            .limit(1)
+            .maybeSingle();
+          const status = (appRow as any)?.status;
+          if (status === 'pending') { navigate('/therapist-pending', { replace: true }); return; }
+          if (status === 'rejected' || !status) { navigate('/become-therapist', { replace: true }); return; }
+          // approved → allow through, run welcome check
+          if (profile && !(profile as any).therapist_welcome_seen_at) {
+            navigate('/therapist/welcome', { replace: true });
+          }
+        })();
       }
     }
   }, [user, userRole, profile, authLoading, navigate]);
