@@ -1,5 +1,5 @@
-import { LayoutDashboard, Users, CheckSquare, Settings, Shield, ClipboardEdit, Eye } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { LayoutDashboard, Users, CheckSquare, Settings, Shield, ClipboardEdit } from 'lucide-react';
+
 import {
   Sidebar,
   SidebarContent,
