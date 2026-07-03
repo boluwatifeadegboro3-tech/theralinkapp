@@ -35,10 +35,13 @@ export function AddClientDialog({ open, onOpenChange, onInvite, onAddExternal, i
     setEmail('');
   };
 
+  const externalEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(extEmail.trim());
+
   const handleExternalSubmit = async () => {
+    if (!extName.trim() || !externalEmailValid) return;
     await onAddExternal({
       displayName: extName.trim(),
-      email: extEmail.trim() || undefined,
+      email: extEmail.trim(),
       phone: extPhone.trim() || undefined,
       notes: extNotes.trim() || undefined,
     });
