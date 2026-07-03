@@ -388,12 +388,14 @@ export default function TherapistClient() {
       return;
     }
 
-    // Fetch check ins (last 30 days)
+    // Fetch check ins (last 30 days) — PRIVACY: only entries the client
+    // explicitly shared with their therapist. Private entries are never fetched.
     const thirtyDaysAgo = subDays(new Date(), 30);
     const { data: checkInData } = await supabase
       .from('check_ins')
       .select('*')
       .eq('user_id', clientId)
+      .eq('is_shared_with_therapist', true)
       .gte('created_at', thirtyDaysAgo.toISOString())
       .order('created_at', { ascending: true });
 
