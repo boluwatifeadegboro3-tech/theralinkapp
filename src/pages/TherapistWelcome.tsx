@@ -25,16 +25,6 @@ export default function TherapistWelcome() {
     }
   };
 
-  const goDemo = async () => {
-    await markSeen();
-    navigate('/therapist/demo-client');
-  };
-
-  const goClientExperience = async () => {
-    await markSeen();
-    navigate('/therapist/demo-client-experience');
-  };
-
   const skip = async () => {
     await markSeen();
     navigate('/therapist');
