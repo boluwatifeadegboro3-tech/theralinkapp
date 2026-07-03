@@ -72,25 +72,10 @@ export default function TherapistWelcome() {
         </div>
 
         <div className="mt-10 flex flex-col gap-3">
-          <Button size="lg" className="h-12 gap-2" onClick={goDemo}>
-            See a sample client
+          <Button size="lg" className="h-12 gap-2" onClick={skip}>
+            Open my console
             <ArrowRight className="h-4 w-4" />
           </Button>
-          <Button
-            size="lg"
-            variant="outline"
-            className="h-12"
-            onClick={goClientExperience}
-          >
-            View the client experience
-          </Button>
-          <button
-            type="button"
-            onClick={skip}
-            className="mx-auto mt-1 text-xs text-muted-foreground hover:text-foreground underline-offset-4 hover:underline"
-          >
-            Skip to my console
-          </button>
         </div>
       </div>
     </div>
