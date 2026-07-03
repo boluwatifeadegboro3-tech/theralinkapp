@@ -20,6 +20,7 @@ import { PerClientMessagingToggle } from './PerClientMessagingToggle';
 import { ClientPatternDetection } from './ClientPatternDetection';
 import { useToast } from '@/hooks/use-toast';
 import type { Client } from './types';
+import { formatFeelingTagWithEmoji } from '@/lib/checkin/tagLabels';
 
 interface AssessmentScore {
   assessment_type: string;
