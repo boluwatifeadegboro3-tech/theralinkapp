@@ -86,16 +86,16 @@
     --gradient-safety: linear-gradient(135deg, hsl(16 53% 49%) 0%, hsl(16 60% 42%) 100%);
     --gradient-closing: linear-gradient(180deg, hsl(36 35% 95%) 0%, hsl(144 17% 87%) 100%);
 
-    /* Sidebar — forest skin for therapist desktop */
-    --sidebar-background: 152 33% 18%;
-    --sidebar-foreground: 36 35% 95%;
-    --sidebar-primary: 156 26% 39%;
-    --sidebar-primary-foreground: 36 35% 95%;
-    --sidebar-accent: 152 30% 25%;
-    --sidebar-accent-foreground: 36 35% 95%;
-    --sidebar-border: 152 30% 25%;
-    --sidebar-ring: 156 26% 39%;
-    --sidebar: 152 33% 18%;
+    /* Sidebar — light neutral clinical surface; primary is reserved for the active row */
+    --sidebar-background: 36 35% 98%;
+    --sidebar-foreground: 152 20% 22%;
+    --sidebar-primary: 152 45% 38%;
+    --sidebar-primary-foreground: 36 35% 98%;
+    --sidebar-accent: 152 20% 94%;
+    --sidebar-accent-foreground: 152 25% 20%;
+    --sidebar-border: 36 25% 90%;
+    --sidebar-ring: 152 45% 38%;
+    --sidebar: 36 35% 98%;
 
     /* Charts — sage / gold / rust spectrum */
     --chart-1: 156 26% 39%;
