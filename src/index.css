@@ -157,15 +157,15 @@
     --input: 0 0% 100%;
     --ring: 156 26% 39%;
 
-    --sidebar-background: 152 33% 18%;
+    --sidebar-background: 152 25% 12%;
     --sidebar-foreground: 36 35% 95%;
-    --sidebar-primary: 156 26% 39%;
-    --sidebar-primary-foreground: 36 35% 95%;
-    --sidebar-accent: 152 30% 25%;
+    --sidebar-primary: 156 45% 55%;
+    --sidebar-primary-foreground: 152 25% 12%;
+    --sidebar-accent: 152 22% 20%;
     --sidebar-accent-foreground: 36 35% 95%;
-    --sidebar-border: 152 30% 25%;
-    --sidebar-ring: 156 26% 39%;
-    --sidebar: 152 33% 18%;
+    --sidebar-border: 152 22% 20%;
+    --sidebar-ring: 156 45% 55%;
+    --sidebar: 152 25% 12%;
   }
 }
 
