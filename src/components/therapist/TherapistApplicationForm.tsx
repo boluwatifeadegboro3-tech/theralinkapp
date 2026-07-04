@@ -48,26 +48,8 @@ import { CURRENCY_OPTIONS } from '@/lib/currencyUtils';
 import { useTranslation } from 'react-i18next';
 import { LICENSE_OPTIONS } from '@/config/therapistLicenseTypes';
 
-const SPECIALTIES = [
-  'Anxiety',
-  'Depression',
-  'Trauma & PTSD',
-  'Relationship Issues',
-  'Family Therapy',
-  'Grief & Loss',
-  'Addiction & Recovery',
-  'Eating Disorders',
-  'OCD',
-  'Stress Management',
-  'Self-Esteem',
-  'Life Transitions',
-  'LGBTQ+ Issues',
-  'Anger Management',
-  'Career Counseling',
-  'Couples Therapy',
-  'Child & Adolescent',
-  'Burnout',
-];
+import { FOCUS_AREAS } from '@/lib/therapistFocusAreas';
+const SPECIALTIES = FOCUS_AREAS;
 
 const applicationSchema = z.object({
   // Step 1: Personal Information
@@ -75,22 +57,34 @@ const applicationSchema = z.object({
   phone: z.string().optional(),
   professionalTitle: z.string().min(2, 'Professional title is required').max(100),
   website: z.string().url('Please enter a valid URL').optional().or(z.literal('')),
-  
+
   // Step 2: Professional License
   licenseType: z.string().min(1, 'License type is required'),
   licenseNumber: z.string().min(1, 'License number is required'),
   licenseState: z.string().min(1, 'State/Region is required'),
   licenseExpiry: z.string().optional(),
   yearsExperience: z.coerce.number().min(0, 'Invalid years').max(60, 'Invalid years'),
-  
+
   // Step 3: Education & Specialties
   degree: z.string().optional(),
   institution: z.string().optional(),
   graduationYear: z.coerce.number().min(1950).max(new Date().getFullYear()).optional().or(z.literal('')),
   specialties: z.array(z.string()).min(1, 'Select at least one specialty'),
-  
-  // Step 4: Profile Details
+  customSpecialties: z.array(z.string()).optional(),
+
+  // Step 4: Discovery Profile — mandatory
+  displayName: z.string().min(2, 'Public display name is required').max(80),
+  photoUrl: z.string().min(1, 'A profile photo is required'),
   bio: z.string().min(50, 'Bio must be at least 50 characters').max(500, 'Bio must be under 500 characters'),
+  location: z.string().min(2, 'Location is required'),
+  sessionFormat: z.enum(['online', 'in_person', 'both'], { required_error: 'Choose a session format' }),
+  languages: z.array(z.string()).min(1, 'Add at least one language'),
+  acceptingNewClients: z.boolean(),
+  // Optional
+  pronouns: z.string().optional(),
+  slidingScale: z.boolean().optional(),
+  typicalAvailability: z.string().max(200).optional(),
+  showAccreditationPublic: z.boolean().optional(),
   hourlyRate: z.coerce.number().min(0).optional().or(z.literal('')),
 
   // Step 5: Boundaries & Agreement
