@@ -637,14 +637,62 @@ export function TherapistApplicationForm({ userId, userEmail, onSuccess }: Thera
                     <p className="text-sm text-destructive">{errors.specialties.message}</p>
                   )}
                 </div>
+
+                <div className="space-y-2">
+                  <Label>Add your own specialty (optional)</Label>
+                  <div className="flex gap-2">
+                    <Input
+                      value={customSpecialtyInput}
+                      onChange={(e) => setCustomSpecialtyInput(e.target.value)}
+                      onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addCustomSpecialty(); } }}
+                      placeholder="e.g., Perfectionism, Expat stress"
+                    />
+                    <Button type="button" variant="outline" onClick={addCustomSpecialty}>Add</Button>
+                  </div>
+                  {customSpecialties.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5 mt-2">
+                      {customSpecialties.map((s) => (
+                        <span key={s} className="inline-flex items-center gap-1 px-2.5 py-1 text-xs rounded-full bg-primary/10 text-primary border border-primary/20">
+                          {s}
+                          <button type="button" onClick={() => removeCustomSpecialty(s)}><X className="h-3 w-3" /></button>
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
               </>
             )}
 
-            {/* Step 4: Profile Details */}
+            {/* Step 4: Discovery Profile */}
             {currentStep === 4 && (
               <>
                 <div className="space-y-2">
-                  <Label htmlFor="bio">Professional Bio * (50-500 characters)</Label>
+                  <Label>Profile photo *</Label>
+                  <div className="flex items-center gap-4">
+                    <div className="h-20 w-20 rounded-full bg-muted overflow-hidden flex items-center justify-center border border-border shrink-0">
+                      {photoUrl ? (
+                        <img src={photoUrl} alt="Profile" className="h-full w-full object-cover" />
+                      ) : (
+                        <User className="h-8 w-8 text-muted-foreground" />
+                      )}
+                    </div>
+                    <label className="inline-flex items-center gap-2 px-3 py-2 rounded-md border border-border cursor-pointer hover:bg-muted/40 text-sm">
+                      <Upload className="h-4 w-4" />
+                      {isUploadingPhoto ? 'Uploading…' : photoUrl ? 'Replace photo' : 'Upload photo'}
+                      <input type="file" accept="image/*" className="hidden" onChange={handlePhotoUpload} disabled={isUploadingPhoto} />
+                    </label>
+                  </div>
+                  {errors.photoUrl && <p className="text-sm text-destructive">{errors.photoUrl.message as string}</p>}
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="displayName">Public display name *</Label>
+                  <Input id="displayName" placeholder="How clients will see your name" {...register('displayName')} />
+                  {errors.displayName && <p className="text-sm text-destructive">{errors.displayName.message}</p>}
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="bio">Short bio * (50–500 characters)</Label>
                   <Textarea
                     id="bio"
                     placeholder="Tell potential clients about your approach, philosophy, and what makes you unique as a therapist..."
@@ -657,41 +705,108 @@ export function TherapistApplicationForm({ userId, userEmail, onSuccess }: Thera
                   </div>
                 </div>
 
-                <div className="space-y-2">
-                  <Label>Currency & Hourly Rate (optional)</Label>
-                  <div className="flex gap-2">
-                    <Select value={selectedCurrency} onValueChange={setSelectedCurrency}>
-                      <SelectTrigger className="w-36 shrink-0">
-                        <SelectValue placeholder="Currency" />
-                      </SelectTrigger>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="location">Location *</Label>
+                    <Input id="location" placeholder="City, Country" {...register('location')} />
+                    {errors.location && <p className="text-sm text-destructive">{errors.location.message}</p>}
+                  </div>
+                  <div className="space-y-2">
+                    <Label>Session format *</Label>
+                    <Select value={watch('sessionFormat') || ''} onValueChange={(v) => setValue('sessionFormat', v as any, { shouldValidate: true })}>
+                      <SelectTrigger><SelectValue placeholder="Select" /></SelectTrigger>
                       <SelectContent>
-                        {CURRENCY_OPTIONS.map(opt => (
-                          <SelectItem key={opt.code} value={opt.code}>
-                            {opt.label}
-                          </SelectItem>
-                        ))}
+                        <SelectItem value="online">Online</SelectItem>
+                        <SelectItem value="in_person">In person</SelectItem>
+                        <SelectItem value="both">Both</SelectItem>
                       </SelectContent>
                     </Select>
-                    <Input
-                      id="hourlyRate"
-                      type="number"
-                      min="0"
-                      placeholder="150"
-                      {...register('hourlyRate')}
-                    />
+                    {errors.sessionFormat && <p className="text-sm text-destructive">{errors.sessionFormat.message as string}</p>}
                   </div>
-                  <p className="text-xs text-muted-foreground">
-                    You can update this anytime in your therapist profile
-                  </p>
                 </div>
 
-                <div className="bg-muted/50 rounded-lg p-4 mt-4">
-                  <h4 className="font-medium text-foreground mb-2">Before you submit:</h4>
-                  <ul className="text-sm text-muted-foreground space-y-1">
-                    <li>• Your application will be reviewed by our team</li>
-                    <li>• We may contact you for additional verification</li>
-                    <li>• Approval typically takes 2-5 business days</li>
-                  </ul>
+                <div className="space-y-2">
+                  <Label>Languages * (add at least one)</Label>
+                  <div className="flex gap-2">
+                    <Input
+                      value={languageInput}
+                      onChange={(e) => setLanguageInput(e.target.value)}
+                      onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addLanguage(); } }}
+                      placeholder="e.g., English"
+                    />
+                    <Button type="button" variant="outline" onClick={addLanguage}>Add</Button>
+                  </div>
+                  {languages.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5 mt-2">
+                      {languages.map((l) => (
+                        <span key={l} className="inline-flex items-center gap-1 px-2.5 py-1 text-xs rounded-full bg-primary/10 text-primary border border-primary/20">
+                          {l}
+                          <button type="button" onClick={() => removeLanguage(l)}><X className="h-3 w-3" /></button>
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                  {errors.languages && <p className="text-sm text-destructive">{errors.languages.message as string}</p>}
+                </div>
+
+                <div className="flex items-start gap-3 rounded-md border border-border p-3">
+                  <Checkbox
+                    checked={!!watch('acceptingNewClients')}
+                    onCheckedChange={(v) => setValue('acceptingNewClients', v === true)}
+                  />
+                  <div>
+                    <p className="text-sm font-medium text-foreground">Currently accepting new clients</p>
+                    <p className="text-xs text-muted-foreground">You can change this any time from settings.</p>
+                  </div>
+                </div>
+
+                <div className="rounded-lg border border-border p-4 space-y-4">
+                  <p className="text-sm font-semibold text-foreground">Optional details</p>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="pronouns">Pronouns</Label>
+                      <Input id="pronouns" placeholder="she/her" {...register('pronouns')} />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="typicalAvailability">Typical availability</Label>
+                      <Input id="typicalAvailability" placeholder="Weekday evenings" {...register('typicalAvailability')} />
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label>Currency & session fee</Label>
+                    <div className="flex gap-2">
+                      <Select value={selectedCurrency} onValueChange={setSelectedCurrency}>
+                        <SelectTrigger className="w-36 shrink-0"><SelectValue placeholder="Currency" /></SelectTrigger>
+                        <SelectContent>
+                          {CURRENCY_OPTIONS.map(opt => (
+                            <SelectItem key={opt.code} value={opt.code}>{opt.label}</SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      <Input type="number" min="0" placeholder="150" {...register('hourlyRate')} />
+                    </div>
+                  </div>
+
+                  <label className="flex items-start gap-2 cursor-pointer">
+                    <Checkbox
+                      checked={!!watch('slidingScale')}
+                      onCheckedChange={(v) => setValue('slidingScale', v === true)}
+                    />
+                    <span className="text-sm text-foreground">I offer a sliding scale</span>
+                  </label>
+
+                  <label className="flex items-start gap-2 cursor-pointer">
+                    <Checkbox
+                      checked={!!watch('showAccreditationPublic')}
+                      onCheckedChange={(v) => setValue('showAccreditationPublic', v === true)}
+                    />
+                    <span className="text-sm text-foreground">
+                      Show my accreditation on my public profile
+                      <span className="block text-xs text-muted-foreground">Off by default — your registration number stays private and verified internally.</span>
+                    </span>
+                  </label>
                 </div>
               </>
             )}
