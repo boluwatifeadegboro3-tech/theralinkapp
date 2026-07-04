@@ -138,11 +138,23 @@ export function TherapistApplicationForm({ userId, userEmail, onSuccess }: Thera
     resolver: zodResolver(applicationSchema),
     defaultValues: {
       specialties: [],
+      customSpecialties: [],
+      languages: [],
       yearsExperience: 0,
+      acceptingNewClients: true,
+      slidingScale: false,
+      showAccreditationPublic: false,
+      photoUrl: '',
     },
   });
 
   const selectedSpecialties = watch('specialties') || [];
+  const customSpecialties = watch('customSpecialties') || [];
+  const languages = watch('languages') || [];
+  const photoUrl = watch('photoUrl');
+  const [customSpecialtyInput, setCustomSpecialtyInput] = useState('');
+  const [languageInput, setLanguageInput] = useState('');
+  const [isUploadingPhoto, setIsUploadingPhoto] = useState(false);
 
   const toggleSpecialty = (specialty: string) => {
     const current = selectedSpecialties;
@@ -153,12 +165,52 @@ export function TherapistApplicationForm({ userId, userEmail, onSuccess }: Thera
     }
   };
 
+  const addCustomSpecialty = () => {
+    const val = customSpecialtyInput.trim();
+    if (!val || customSpecialties.includes(val) || selectedSpecialties.includes(val)) return;
+    setValue('customSpecialties', [...customSpecialties, val]);
+    setCustomSpecialtyInput('');
+  };
+  const removeCustomSpecialty = (v: string) =>
+    setValue('customSpecialties', customSpecialties.filter(s => s !== v));
+
+  const addLanguage = () => {
+    const val = languageInput.trim();
+    if (!val || languages.includes(val)) return;
+    setValue('languages', [...languages, val], { shouldValidate: true });
+    setLanguageInput('');
+  };
+  const removeLanguage = (v: string) =>
+    setValue('languages', languages.filter(l => l !== v), { shouldValidate: true });
+
+  const handlePhotoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (file.size > 3 * 1024 * 1024) {
+      toast({ title: 'Photo too large', description: 'Max 3MB.', variant: 'destructive' });
+      return;
+    }
+    setIsUploadingPhoto(true);
+    try {
+      const path = `${userId}/profile-${Date.now()}-${file.name}`;
+      const { error } = await supabase.storage.from('therapist-avatars').upload(path, file, { upsert: true });
+      if (error) throw error;
+      const { data: pub } = supabase.storage.from('therapist-avatars').getPublicUrl(path);
+      setValue('photoUrl', pub.publicUrl, { shouldValidate: true });
+    } catch (err: any) {
+      toast({ title: 'Upload failed', description: err.message, variant: 'destructive' });
+    } finally {
+      setIsUploadingPhoto(false);
+      e.target.value = '';
+    }
+  };
+
   const validateStep = async (step: number): Promise<boolean> => {
     const fieldsPerStep: Record<number, (keyof ApplicationFormData)[]> = {
       1: ['fullName', 'professionalTitle'],
       2: ['licenseType', 'licenseNumber', 'licenseState', 'yearsExperience'],
       3: ['specialties'],
-      4: ['bio'],
+      4: ['displayName', 'photoUrl', 'bio', 'location', 'sessionFormat', 'languages'],
       5: ['betweenSessionModel', 'reviewCadence', 'agreementAccepted'],
     };
     if (step === 6) return true; // documents step is optional
