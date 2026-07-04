@@ -413,7 +413,7 @@ export function TherapistApplicationForm({ userId, userEmail, onSuccess }: Thera
               {currentStep === 1 && 'Personal Information'}
               {currentStep === 2 && 'Professional License'}
               {currentStep === 3 && 'Education & Specialties'}
-              {currentStep === 4 && 'Profile Details'}
+              {currentStep === 4 && 'Discovery Profile'}
               {currentStep === 5 && 'Your Boundaries'}
               {currentStep === 6 && 'Supporting Documents'}
             </CardTitle>
@@ -421,7 +421,7 @@ export function TherapistApplicationForm({ userId, userEmail, onSuccess }: Thera
               {currentStep === 1 && 'Tell us about yourself'}
               {currentStep === 2 && 'Your professional credentials'}
               {currentStep === 3 && 'Your background and areas of expertise'}
-              {currentStep === 4 && 'How clients will see you'}
+              {currentStep === 4 && 'This is how clients will discover and evaluate you'}
               {currentStep === 5 && 'Set how you want to use Theralink with clients between sessions'}
               {currentStep === 6 && 'Optional — upload your CV, license certificate, or other supporting documents'}
             </CardDescription>
