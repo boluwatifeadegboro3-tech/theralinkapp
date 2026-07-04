@@ -2251,6 +2251,7 @@ export type Database = {
       }
       profiles: {
         Row: {
+          accepting_new_clients: boolean | null
           accreditation_body: string | null
           accreditation_number: string | null
           additional_context: string | null
@@ -2291,6 +2292,7 @@ export type Database = {
           intent_reasons: string[] | null
           intent_role: string | null
           is_banned: boolean
+          languages: string[] | null
           last_active_at: string | null
           last_assessment_reminder: string | null
           last_quote_notification: string | null
@@ -2302,6 +2304,7 @@ export type Database = {
           life_experiences: Json
           life_experiences_prompted_at: string | null
           lifecycle_email_state: Json
+          location: string | null
           moderation_reason: string | null
           moderation_updated_at: string | null
           moderation_updated_by: string | null
@@ -2314,6 +2317,7 @@ export type Database = {
           practice_modality: string | null
           preferred_nudge_time: string | null
           professional_title: string | null
+          pronouns: string | null
           public_accepting_clients: boolean
           public_availability: string[] | null
           public_bio: string | null
@@ -2330,12 +2334,20 @@ export type Database = {
           public_session_format: string
           public_sliding_scale: boolean | null
           public_years_experience: number | null
+          qualifications: string | null
           reengagement_email_unsubscribed: boolean | null
           referral_code: string | null
           referral_source: string | null
+          registration_number_verified_at: string | null
           review_cadence:
             | Database["public"]["Enums"]["therapist_review_cadence"]
             | null
+          session_fee_max: number | null
+          session_fee_min: number | null
+          session_format: string | null
+          short_bio: string | null
+          show_accreditation_public: boolean | null
+          sliding_scale: boolean | null
           soft_deleted_at: string | null
           stability_sprint_completed: boolean | null
           stability_sprint_started_at: string | null
@@ -2355,9 +2367,12 @@ export type Database = {
           therapist_verified: boolean | null
           therapist_welcome_seen_at: string | null
           timezone: string | null
+          typical_availability: string | null
           week4_reflection_answered_at: string | null
+          years_experience: number | null
         }
         Insert: {
+          accepting_new_clients?: boolean | null
           accreditation_body?: string | null
           accreditation_number?: string | null
           additional_context?: string | null
@@ -2398,6 +2413,7 @@ export type Database = {
           intent_reasons?: string[] | null
           intent_role?: string | null
           is_banned?: boolean
+          languages?: string[] | null
           last_active_at?: string | null
           last_assessment_reminder?: string | null
           last_quote_notification?: string | null
@@ -2409,6 +2425,7 @@ export type Database = {
           life_experiences?: Json
           life_experiences_prompted_at?: string | null
           lifecycle_email_state?: Json
+          location?: string | null
           moderation_reason?: string | null
           moderation_updated_at?: string | null
           moderation_updated_by?: string | null
@@ -2421,6 +2438,7 @@ export type Database = {
           practice_modality?: string | null
           preferred_nudge_time?: string | null
           professional_title?: string | null
+          pronouns?: string | null
           public_accepting_clients?: boolean
           public_availability?: string[] | null
           public_bio?: string | null
@@ -2437,12 +2455,20 @@ export type Database = {
           public_session_format?: string
           public_sliding_scale?: boolean | null
           public_years_experience?: number | null
+          qualifications?: string | null
           reengagement_email_unsubscribed?: boolean | null
           referral_code?: string | null
           referral_source?: string | null
+          registration_number_verified_at?: string | null
           review_cadence?:
             | Database["public"]["Enums"]["therapist_review_cadence"]
             | null
+          session_fee_max?: number | null
+          session_fee_min?: number | null
+          session_format?: string | null
+          short_bio?: string | null
+          show_accreditation_public?: boolean | null
+          sliding_scale?: boolean | null
           soft_deleted_at?: string | null
           stability_sprint_completed?: boolean | null
           stability_sprint_started_at?: string | null
@@ -2462,9 +2488,12 @@ export type Database = {
           therapist_verified?: boolean | null
           therapist_welcome_seen_at?: string | null
           timezone?: string | null
+          typical_availability?: string | null
           week4_reflection_answered_at?: string | null
+          years_experience?: number | null
         }
         Update: {
+          accepting_new_clients?: boolean | null
           accreditation_body?: string | null
           accreditation_number?: string | null
           additional_context?: string | null
@@ -2505,6 +2534,7 @@ export type Database = {
           intent_reasons?: string[] | null
           intent_role?: string | null
           is_banned?: boolean
+          languages?: string[] | null
           last_active_at?: string | null
           last_assessment_reminder?: string | null
           last_quote_notification?: string | null
@@ -2516,6 +2546,7 @@ export type Database = {
           life_experiences?: Json
           life_experiences_prompted_at?: string | null
           lifecycle_email_state?: Json
+          location?: string | null
           moderation_reason?: string | null
           moderation_updated_at?: string | null
           moderation_updated_by?: string | null
@@ -2528,6 +2559,7 @@ export type Database = {
           practice_modality?: string | null
           preferred_nudge_time?: string | null
           professional_title?: string | null
+          pronouns?: string | null
           public_accepting_clients?: boolean
           public_availability?: string[] | null
           public_bio?: string | null
@@ -2544,12 +2576,20 @@ export type Database = {
           public_session_format?: string
           public_sliding_scale?: boolean | null
           public_years_experience?: number | null
+          qualifications?: string | null
           reengagement_email_unsubscribed?: boolean | null
           referral_code?: string | null
           referral_source?: string | null
+          registration_number_verified_at?: string | null
           review_cadence?:
             | Database["public"]["Enums"]["therapist_review_cadence"]
             | null
+          session_fee_max?: number | null
+          session_fee_min?: number | null
+          session_format?: string | null
+          short_bio?: string | null
+          show_accreditation_public?: boolean | null
+          sliding_scale?: boolean | null
           soft_deleted_at?: string | null
           stability_sprint_completed?: boolean | null
           stability_sprint_started_at?: string | null
@@ -2569,7 +2609,9 @@ export type Database = {
           therapist_verified?: boolean | null
           therapist_welcome_seen_at?: string | null
           timezone?: string | null
+          typical_availability?: string | null
           week4_reflection_answered_at?: string | null
+          years_experience?: number | null
         }
         Relationships: [
           {
