@@ -193,9 +193,9 @@ export function TherapistApplicationForm({ userId, userEmail, onSuccess }: Thera
     setIsUploadingPhoto(true);
     try {
       const path = `${userId}/profile-${Date.now()}-${file.name}`;
-      const { error } = await supabase.storage.from('therapist-avatars').upload(path, file, { upsert: true });
+      const { error } = await supabase.storage.from('therapist-public-photos').upload(path, file, { upsert: true });
       if (error) throw error;
-      const { data: pub } = supabase.storage.from('therapist-avatars').getPublicUrl(path);
+      const { data: pub } = supabase.storage.from('therapist-public-photos').getPublicUrl(path);
       setValue('photoUrl', pub.publicUrl, { shouldValidate: true });
     } catch (err: any) {
       toast({ title: 'Upload failed', description: err.message, variant: 'destructive' });
