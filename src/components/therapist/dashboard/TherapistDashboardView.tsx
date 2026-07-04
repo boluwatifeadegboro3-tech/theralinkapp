@@ -11,6 +11,7 @@ import { ClientListRow } from './ClientListRow';
 import { TodaysSessionsCard } from './TodaysSessionsCard';
 import { AlertsPanelCard } from './AlertsPanelCard';
 import { QuickNoteCard } from './QuickNoteCard';
+import { RecentCheckInsPanel } from './RecentCheckInsPanel';
 
 interface TherapistDashboardViewProps {
   activeClients: Client[];
