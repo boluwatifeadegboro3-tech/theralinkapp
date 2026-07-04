@@ -203,7 +203,30 @@ export default function TherapistMarketplace() {
       // Roll back on failure
       setRequestedIds((prev) => prev.filter((x) => x !== id));
       setPendingIds((prev) => prev.filter((x) => x !== id));
+      return;
     }
+    // Notify therapist (non-blocking).
+    try {
+      const [{ data: therapistProfile }, { data: clientProfile }] = await Promise.all([
+        supabase.from('profiles').select('email, nickname').eq('id', id).single(),
+        supabase.from('profiles').select('nickname, email').eq('id', user.id).single(),
+      ]);
+      if (therapistProfile?.email) {
+        await supabase.functions.invoke('send-transactional-email', {
+          body: {
+            templateName: 'therapist-new-connection-request',
+            recipientEmail: therapistProfile.email,
+            idempotencyKey: `connection-request-${user.id}-${id}`,
+            templateData: {
+              therapistName: therapistProfile.nickname || 'there',
+              clientName: clientProfile?.nickname || 'A new client',
+              clientEmail: clientProfile?.email || '',
+              openUrl: 'https://theralinkapp.me/therapist?tab=requests',
+            },
+          },
+        });
+      }
+    } catch (_) { /* non-blocking */ }
   };
 
   return (
