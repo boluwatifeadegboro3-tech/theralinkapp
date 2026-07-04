@@ -52,7 +52,7 @@ export function RecentCheckInsPanel({ clients, onSelectClient }: Props) {
           flat.push({
             id: ci.id,
             clientId: client.client_user_id!,
-            clientName: client.display_name || client.name || 'Client',
+            clientName: client.profile?.nickname || 'Client',
             mood: ci.mood_int,
             stress: ci.stress_int,
             tags: ci.feeling_tags || [],
