@@ -36,6 +36,7 @@ export const TEMPLATES: Record<string, TemplateEntry> = {
   'therapist-listing-approved': therapistListingApproved,
   'therapist-listing-rejected': therapistListingRejected,
   'therapist-new-session-request': therapistNewSessionRequest,
+  'therapist-new-connection-request': therapistNewConnectionRequest,
   'client-session-request-accepted': clientSessionRequestAccepted,
   'client-session-request-declined': clientSessionRequestDeclined,
   'external-client-invite': externalClientInvite,
