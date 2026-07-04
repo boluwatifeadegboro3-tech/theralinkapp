@@ -309,8 +309,7 @@ export function TherapistApplicationForm({ userId, userEmail, onSuccess }: Thera
 
       if (error) throw error;
 
-      // Persist boundaries + agreement acceptance on the therapist's profile.
-      // Non-blocking: application still counts as submitted even if this fails.
+      // Persist boundaries + agreement acceptance + discovery profile fields on profile.
       try {
         await supabase
           .from('profiles')
@@ -320,6 +319,36 @@ export function TherapistApplicationForm({ userId, userEmail, onSuccess }: Thera
             boundaries_public_note: data.boundariesNote?.trim() || null,
             boundaries_configured_at: new Date().toISOString(),
             therapist_agreement_accepted_at: new Date().toISOString(),
+            // Discovery profile — canonical + public_* mirrors used by marketplace
+            professional_title: data.professionalTitle,
+            short_bio: data.bio,
+            location: data.location,
+            session_format: data.sessionFormat,
+            languages: data.languages,
+            accepting_new_clients: data.acceptingNewClients,
+            pronouns: data.pronouns || null,
+            typical_availability: data.typicalAvailability || null,
+            sliding_scale: !!data.slidingScale,
+            show_accreditation_public: !!data.showAccreditationPublic,
+            therapist_specialties: [...data.specialties, ...(data.customSpecialties || [])],
+            // Mirror to public_* for existing marketplace/discovery UI
+            public_display_name: data.displayName,
+            public_photo_url: data.photoUrl,
+            public_bio: data.bio,
+            public_region: data.location,
+            public_session_format: data.sessionFormat,
+            public_languages: data.languages,
+            public_accepting_clients: data.acceptingNewClients,
+            public_pronouns: data.pronouns || null,
+            public_availability: data.typicalAvailability || null,
+            public_sliding_scale: !!data.slidingScale,
+            public_focus_areas: [...data.specialties, ...(data.customSpecialties || [])],
+            public_years_experience: data.yearsExperience,
+            public_modality: data.professionalTitle,
+            public_qualifications: data.degree || null,
+            public_fee_amount: data.hourlyRate ? Number(data.hourlyRate) : null,
+            public_fee_currency: selectedCurrency,
+            discoverable_show_accreditation: !!data.showAccreditationPublic,
           } as any)
           .eq('id', userId);
       } catch (_) { /* non-blocking */ }
