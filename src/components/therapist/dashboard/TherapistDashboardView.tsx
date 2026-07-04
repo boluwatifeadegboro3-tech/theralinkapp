@@ -11,6 +11,7 @@ import { ClientListRow } from './ClientListRow';
 import { TodaysSessionsCard } from './TodaysSessionsCard';
 import { AlertsPanelCard } from './AlertsPanelCard';
 import { QuickNoteCard } from './QuickNoteCard';
+import { RecentCheckInsPanel } from './RecentCheckInsPanel';
 
 interface TherapistDashboardViewProps {
   activeClients: Client[];
@@ -263,6 +264,13 @@ export function TherapistDashboardView({
         {/* Right — three stacked cards */}
         <aside className="lg:col-span-5 space-y-4">
           <TodaysSessionsCard clients={activeClients} onSelectClient={onSelectClient} />
+          <RecentCheckInsPanel
+            clients={activeClients}
+            onSelectClient={(cid) => {
+              const c = activeClients.find((x) => x.client_user_id === cid);
+              if (c) onSelectClient(c);
+            }}
+          />
           <AlertsPanelCard clients={activeClients} onSelectClient={onSelectClient} />
           <QuickNoteCard clients={activeClients} />
         </aside>

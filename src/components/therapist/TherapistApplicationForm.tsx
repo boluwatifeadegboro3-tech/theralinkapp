@@ -48,26 +48,8 @@ import { CURRENCY_OPTIONS } from '@/lib/currencyUtils';
 import { useTranslation } from 'react-i18next';
 import { LICENSE_OPTIONS } from '@/config/therapistLicenseTypes';
 
-const SPECIALTIES = [
-  'Anxiety',
-  'Depression',
-  'Trauma & PTSD',
-  'Relationship Issues',
-  'Family Therapy',
-  'Grief & Loss',
-  'Addiction & Recovery',
-  'Eating Disorders',
-  'OCD',
-  'Stress Management',
-  'Self-Esteem',
-  'Life Transitions',
-  'LGBTQ+ Issues',
-  'Anger Management',
-  'Career Counseling',
-  'Couples Therapy',
-  'Child & Adolescent',
-  'Burnout',
-];
+import { FOCUS_AREAS } from '@/lib/therapistFocusAreas';
+const SPECIALTIES = FOCUS_AREAS;
 
 const applicationSchema = z.object({
   // Step 1: Personal Information
@@ -75,22 +57,34 @@ const applicationSchema = z.object({
   phone: z.string().optional(),
   professionalTitle: z.string().min(2, 'Professional title is required').max(100),
   website: z.string().url('Please enter a valid URL').optional().or(z.literal('')),
-  
+
   // Step 2: Professional License
   licenseType: z.string().min(1, 'License type is required'),
   licenseNumber: z.string().min(1, 'License number is required'),
   licenseState: z.string().min(1, 'State/Region is required'),
   licenseExpiry: z.string().optional(),
   yearsExperience: z.coerce.number().min(0, 'Invalid years').max(60, 'Invalid years'),
-  
+
   // Step 3: Education & Specialties
   degree: z.string().optional(),
   institution: z.string().optional(),
   graduationYear: z.coerce.number().min(1950).max(new Date().getFullYear()).optional().or(z.literal('')),
   specialties: z.array(z.string()).min(1, 'Select at least one specialty'),
-  
-  // Step 4: Profile Details
+  customSpecialties: z.array(z.string()).optional(),
+
+  // Step 4: Discovery Profile — mandatory
+  displayName: z.string().min(2, 'Public display name is required').max(80),
+  photoUrl: z.string().min(1, 'A profile photo is required'),
   bio: z.string().min(50, 'Bio must be at least 50 characters').max(500, 'Bio must be under 500 characters'),
+  location: z.string().min(2, 'Location is required'),
+  sessionFormat: z.enum(['online', 'in_person', 'both'], { required_error: 'Choose a session format' }),
+  languages: z.array(z.string()).min(1, 'Add at least one language'),
+  acceptingNewClients: z.boolean(),
+  // Optional
+  pronouns: z.string().optional(),
+  slidingScale: z.boolean().optional(),
+  typicalAvailability: z.string().max(200).optional(),
+  showAccreditationPublic: z.boolean().optional(),
   hourlyRate: z.coerce.number().min(0).optional().or(z.literal('')),
 
   // Step 5: Boundaries & Agreement
@@ -144,11 +138,23 @@ export function TherapistApplicationForm({ userId, userEmail, onSuccess }: Thera
     resolver: zodResolver(applicationSchema),
     defaultValues: {
       specialties: [],
+      customSpecialties: [],
+      languages: [],
       yearsExperience: 0,
+      acceptingNewClients: true,
+      slidingScale: false,
+      showAccreditationPublic: false,
+      photoUrl: '',
     },
   });
 
   const selectedSpecialties = watch('specialties') || [];
+  const customSpecialties = watch('customSpecialties') || [];
+  const languages = watch('languages') || [];
+  const photoUrl = watch('photoUrl');
+  const [customSpecialtyInput, setCustomSpecialtyInput] = useState('');
+  const [languageInput, setLanguageInput] = useState('');
+  const [isUploadingPhoto, setIsUploadingPhoto] = useState(false);
 
   const toggleSpecialty = (specialty: string) => {
     const current = selectedSpecialties;
@@ -159,12 +165,52 @@ export function TherapistApplicationForm({ userId, userEmail, onSuccess }: Thera
     }
   };
 
+  const addCustomSpecialty = () => {
+    const val = customSpecialtyInput.trim();
+    if (!val || customSpecialties.includes(val) || selectedSpecialties.includes(val)) return;
+    setValue('customSpecialties', [...customSpecialties, val]);
+    setCustomSpecialtyInput('');
+  };
+  const removeCustomSpecialty = (v: string) =>
+    setValue('customSpecialties', customSpecialties.filter(s => s !== v));
+
+  const addLanguage = () => {
+    const val = languageInput.trim();
+    if (!val || languages.includes(val)) return;
+    setValue('languages', [...languages, val], { shouldValidate: true });
+    setLanguageInput('');
+  };
+  const removeLanguage = (v: string) =>
+    setValue('languages', languages.filter(l => l !== v), { shouldValidate: true });
+
+  const handlePhotoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (file.size > 3 * 1024 * 1024) {
+      toast({ title: 'Photo too large', description: 'Max 3MB.', variant: 'destructive' });
+      return;
+    }
+    setIsUploadingPhoto(true);
+    try {
+      const path = `${userId}/profile-${Date.now()}-${file.name}`;
+      const { error } = await supabase.storage.from('therapist-public-photos').upload(path, file, { upsert: true });
+      if (error) throw error;
+      const { data: pub } = supabase.storage.from('therapist-public-photos').getPublicUrl(path);
+      setValue('photoUrl', pub.publicUrl, { shouldValidate: true });
+    } catch (err: any) {
+      toast({ title: 'Upload failed', description: err.message, variant: 'destructive' });
+    } finally {
+      setIsUploadingPhoto(false);
+      e.target.value = '';
+    }
+  };
+
   const validateStep = async (step: number): Promise<boolean> => {
     const fieldsPerStep: Record<number, (keyof ApplicationFormData)[]> = {
       1: ['fullName', 'professionalTitle'],
       2: ['licenseType', 'licenseNumber', 'licenseState', 'yearsExperience'],
       3: ['specialties'],
-      4: ['bio'],
+      4: ['displayName', 'photoUrl', 'bio', 'location', 'sessionFormat', 'languages'],
       5: ['betweenSessionModel', 'reviewCadence', 'agreementAccepted'],
     };
     if (step === 6) return true; // documents step is optional
@@ -263,8 +309,7 @@ export function TherapistApplicationForm({ userId, userEmail, onSuccess }: Thera
 
       if (error) throw error;
 
-      // Persist boundaries + agreement acceptance on the therapist's profile.
-      // Non-blocking: application still counts as submitted even if this fails.
+      // Persist boundaries + agreement acceptance + discovery profile fields on profile.
       try {
         await supabase
           .from('profiles')
@@ -274,6 +319,36 @@ export function TherapistApplicationForm({ userId, userEmail, onSuccess }: Thera
             boundaries_public_note: data.boundariesNote?.trim() || null,
             boundaries_configured_at: new Date().toISOString(),
             therapist_agreement_accepted_at: new Date().toISOString(),
+            // Discovery profile — canonical + public_* mirrors used by marketplace
+            professional_title: data.professionalTitle,
+            short_bio: data.bio,
+            location: data.location,
+            session_format: data.sessionFormat,
+            languages: data.languages,
+            accepting_new_clients: data.acceptingNewClients,
+            pronouns: data.pronouns || null,
+            typical_availability: data.typicalAvailability || null,
+            sliding_scale: !!data.slidingScale,
+            show_accreditation_public: !!data.showAccreditationPublic,
+            therapist_specialties: [...data.specialties, ...(data.customSpecialties || [])],
+            // Mirror to public_* for existing marketplace/discovery UI
+            public_display_name: data.displayName,
+            public_photo_url: data.photoUrl,
+            public_bio: data.bio,
+            public_region: data.location,
+            public_session_format: data.sessionFormat,
+            public_languages: data.languages,
+            public_accepting_clients: data.acceptingNewClients,
+            public_pronouns: data.pronouns || null,
+            public_availability: data.typicalAvailability || null,
+            public_sliding_scale: !!data.slidingScale,
+            public_focus_areas: [...data.specialties, ...(data.customSpecialties || [])],
+            public_years_experience: data.yearsExperience,
+            public_modality: data.professionalTitle,
+            public_qualifications: data.degree || null,
+            public_fee_amount: data.hourlyRate ? Number(data.hourlyRate) : null,
+            public_fee_currency: selectedCurrency,
+            discoverable_show_accreditation: !!data.showAccreditationPublic,
           } as any)
           .eq('id', userId);
       } catch (_) { /* non-blocking */ }
@@ -338,7 +413,7 @@ export function TherapistApplicationForm({ userId, userEmail, onSuccess }: Thera
               {currentStep === 1 && 'Personal Information'}
               {currentStep === 2 && 'Professional License'}
               {currentStep === 3 && 'Education & Specialties'}
-              {currentStep === 4 && 'Profile Details'}
+              {currentStep === 4 && 'Discovery Profile'}
               {currentStep === 5 && 'Your Boundaries'}
               {currentStep === 6 && 'Supporting Documents'}
             </CardTitle>
@@ -346,7 +421,7 @@ export function TherapistApplicationForm({ userId, userEmail, onSuccess }: Thera
               {currentStep === 1 && 'Tell us about yourself'}
               {currentStep === 2 && 'Your professional credentials'}
               {currentStep === 3 && 'Your background and areas of expertise'}
-              {currentStep === 4 && 'How clients will see you'}
+              {currentStep === 4 && 'This is how clients will discover and evaluate you'}
               {currentStep === 5 && 'Set how you want to use Theralink with clients between sessions'}
               {currentStep === 6 && 'Optional — upload your CV, license certificate, or other supporting documents'}
             </CardDescription>
@@ -562,14 +637,62 @@ export function TherapistApplicationForm({ userId, userEmail, onSuccess }: Thera
                     <p className="text-sm text-destructive">{errors.specialties.message}</p>
                   )}
                 </div>
+
+                <div className="space-y-2">
+                  <Label>Add your own specialty (optional)</Label>
+                  <div className="flex gap-2">
+                    <Input
+                      value={customSpecialtyInput}
+                      onChange={(e) => setCustomSpecialtyInput(e.target.value)}
+                      onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addCustomSpecialty(); } }}
+                      placeholder="e.g., Perfectionism, Expat stress"
+                    />
+                    <Button type="button" variant="outline" onClick={addCustomSpecialty}>Add</Button>
+                  </div>
+                  {customSpecialties.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5 mt-2">
+                      {customSpecialties.map((s) => (
+                        <span key={s} className="inline-flex items-center gap-1 px-2.5 py-1 text-xs rounded-full bg-primary/10 text-primary border border-primary/20">
+                          {s}
+                          <button type="button" onClick={() => removeCustomSpecialty(s)}><X className="h-3 w-3" /></button>
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
               </>
             )}
 
-            {/* Step 4: Profile Details */}
+            {/* Step 4: Discovery Profile */}
             {currentStep === 4 && (
               <>
                 <div className="space-y-2">
-                  <Label htmlFor="bio">Professional Bio * (50-500 characters)</Label>
+                  <Label>Profile photo *</Label>
+                  <div className="flex items-center gap-4">
+                    <div className="h-20 w-20 rounded-full bg-muted overflow-hidden flex items-center justify-center border border-border shrink-0">
+                      {photoUrl ? (
+                        <img src={photoUrl} alt="Profile" className="h-full w-full object-cover" />
+                      ) : (
+                        <User className="h-8 w-8 text-muted-foreground" />
+                      )}
+                    </div>
+                    <label className="inline-flex items-center gap-2 px-3 py-2 rounded-md border border-border cursor-pointer hover:bg-muted/40 text-sm">
+                      <Upload className="h-4 w-4" />
+                      {isUploadingPhoto ? 'Uploading…' : photoUrl ? 'Replace photo' : 'Upload photo'}
+                      <input type="file" accept="image/*" className="hidden" onChange={handlePhotoUpload} disabled={isUploadingPhoto} />
+                    </label>
+                  </div>
+                  {errors.photoUrl && <p className="text-sm text-destructive">{errors.photoUrl.message as string}</p>}
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="displayName">Public display name *</Label>
+                  <Input id="displayName" placeholder="How clients will see your name" {...register('displayName')} />
+                  {errors.displayName && <p className="text-sm text-destructive">{errors.displayName.message}</p>}
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="bio">Short bio * (50–500 characters)</Label>
                   <Textarea
                     id="bio"
                     placeholder="Tell potential clients about your approach, philosophy, and what makes you unique as a therapist..."
@@ -582,41 +705,108 @@ export function TherapistApplicationForm({ userId, userEmail, onSuccess }: Thera
                   </div>
                 </div>
 
-                <div className="space-y-2">
-                  <Label>Currency & Hourly Rate (optional)</Label>
-                  <div className="flex gap-2">
-                    <Select value={selectedCurrency} onValueChange={setSelectedCurrency}>
-                      <SelectTrigger className="w-36 shrink-0">
-                        <SelectValue placeholder="Currency" />
-                      </SelectTrigger>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="location">Location *</Label>
+                    <Input id="location" placeholder="City, Country" {...register('location')} />
+                    {errors.location && <p className="text-sm text-destructive">{errors.location.message}</p>}
+                  </div>
+                  <div className="space-y-2">
+                    <Label>Session format *</Label>
+                    <Select value={watch('sessionFormat') || ''} onValueChange={(v) => setValue('sessionFormat', v as any, { shouldValidate: true })}>
+                      <SelectTrigger><SelectValue placeholder="Select" /></SelectTrigger>
                       <SelectContent>
-                        {CURRENCY_OPTIONS.map(opt => (
-                          <SelectItem key={opt.code} value={opt.code}>
-                            {opt.label}
-                          </SelectItem>
-                        ))}
+                        <SelectItem value="online">Online</SelectItem>
+                        <SelectItem value="in_person">In person</SelectItem>
+                        <SelectItem value="both">Both</SelectItem>
                       </SelectContent>
                     </Select>
-                    <Input
-                      id="hourlyRate"
-                      type="number"
-                      min="0"
-                      placeholder="150"
-                      {...register('hourlyRate')}
-                    />
+                    {errors.sessionFormat && <p className="text-sm text-destructive">{errors.sessionFormat.message as string}</p>}
                   </div>
-                  <p className="text-xs text-muted-foreground">
-                    You can update this anytime in your therapist profile
-                  </p>
                 </div>
 
-                <div className="bg-muted/50 rounded-lg p-4 mt-4">
-                  <h4 className="font-medium text-foreground mb-2">Before you submit:</h4>
-                  <ul className="text-sm text-muted-foreground space-y-1">
-                    <li>• Your application will be reviewed by our team</li>
-                    <li>• We may contact you for additional verification</li>
-                    <li>• Approval typically takes 2-5 business days</li>
-                  </ul>
+                <div className="space-y-2">
+                  <Label>Languages * (add at least one)</Label>
+                  <div className="flex gap-2">
+                    <Input
+                      value={languageInput}
+                      onChange={(e) => setLanguageInput(e.target.value)}
+                      onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addLanguage(); } }}
+                      placeholder="e.g., English"
+                    />
+                    <Button type="button" variant="outline" onClick={addLanguage}>Add</Button>
+                  </div>
+                  {languages.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5 mt-2">
+                      {languages.map((l) => (
+                        <span key={l} className="inline-flex items-center gap-1 px-2.5 py-1 text-xs rounded-full bg-primary/10 text-primary border border-primary/20">
+                          {l}
+                          <button type="button" onClick={() => removeLanguage(l)}><X className="h-3 w-3" /></button>
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                  {errors.languages && <p className="text-sm text-destructive">{errors.languages.message as string}</p>}
+                </div>
+
+                <div className="flex items-start gap-3 rounded-md border border-border p-3">
+                  <Checkbox
+                    checked={!!watch('acceptingNewClients')}
+                    onCheckedChange={(v) => setValue('acceptingNewClients', v === true)}
+                  />
+                  <div>
+                    <p className="text-sm font-medium text-foreground">Currently accepting new clients</p>
+                    <p className="text-xs text-muted-foreground">You can change this any time from settings.</p>
+                  </div>
+                </div>
+
+                <div className="rounded-lg border border-border p-4 space-y-4">
+                  <p className="text-sm font-semibold text-foreground">Optional details</p>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="pronouns">Pronouns</Label>
+                      <Input id="pronouns" placeholder="she/her" {...register('pronouns')} />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="typicalAvailability">Typical availability</Label>
+                      <Input id="typicalAvailability" placeholder="Weekday evenings" {...register('typicalAvailability')} />
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label>Currency & session fee</Label>
+                    <div className="flex gap-2">
+                      <Select value={selectedCurrency} onValueChange={setSelectedCurrency}>
+                        <SelectTrigger className="w-36 shrink-0"><SelectValue placeholder="Currency" /></SelectTrigger>
+                        <SelectContent>
+                          {CURRENCY_OPTIONS.map(opt => (
+                            <SelectItem key={opt.code} value={opt.code}>{opt.label}</SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      <Input type="number" min="0" placeholder="150" {...register('hourlyRate')} />
+                    </div>
+                  </div>
+
+                  <label className="flex items-start gap-2 cursor-pointer">
+                    <Checkbox
+                      checked={!!watch('slidingScale')}
+                      onCheckedChange={(v) => setValue('slidingScale', v === true)}
+                    />
+                    <span className="text-sm text-foreground">I offer a sliding scale</span>
+                  </label>
+
+                  <label className="flex items-start gap-2 cursor-pointer">
+                    <Checkbox
+                      checked={!!watch('showAccreditationPublic')}
+                      onCheckedChange={(v) => setValue('showAccreditationPublic', v === true)}
+                    />
+                    <span className="text-sm text-foreground">
+                      Show my accreditation on my public profile
+                      <span className="block text-xs text-muted-foreground">Off by default — your registration number stays private and verified internally.</span>
+                    </span>
+                  </label>
                 </div>
               </>
             )}

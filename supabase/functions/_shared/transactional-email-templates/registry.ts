@@ -19,6 +19,7 @@ import { template as adminNewListing } from './admin-new-listing.tsx'
 import { template as therapistListingApproved } from './therapist-listing-approved.tsx'
 import { template as therapistListingRejected } from './therapist-listing-rejected.tsx'
 import { template as therapistNewSessionRequest } from './therapist-new-session-request.tsx'
+import { template as therapistNewConnectionRequest } from './therapist-new-connection-request.tsx'
 import { template as clientSessionRequestAccepted } from './client-session-request-accepted.tsx'
 import { template as clientSessionRequestDeclined } from './client-session-request-declined.tsx'
 import { template as externalClientInvite } from './external-client-invite.tsx'
@@ -35,6 +36,7 @@ export const TEMPLATES: Record<string, TemplateEntry> = {
   'therapist-listing-approved': therapistListingApproved,
   'therapist-listing-rejected': therapistListingRejected,
   'therapist-new-session-request': therapistNewSessionRequest,
+  'therapist-new-connection-request': therapistNewConnectionRequest,
   'client-session-request-accepted': clientSessionRequestAccepted,
   'client-session-request-declined': clientSessionRequestDeclined,
   'external-client-invite': externalClientInvite,
