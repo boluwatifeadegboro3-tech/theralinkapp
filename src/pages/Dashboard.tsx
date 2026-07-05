@@ -25,11 +25,9 @@ import { SavedPathCard } from '@/components/dashboard/SavedPathCard';
 import { MomentsGrid } from '@/components/dashboard/MomentsGrid';
 import { RiskFlagWarning } from '@/components/dashboard/RiskFlagWarning';
 
+import { ContextualHero } from '@/components/dashboard/ContextualHero';
 import { AppTour } from '@/components/onboarding/AppTour';
-import { YourPathTodayCard } from '@/components/dashboard/YourPathTodayCard';
-import { TheralinkNoticeCard } from '@/components/dashboard/TheralinkNoticeCard';
-import { TheraProactiveNudge } from '@/components/dashboard/TheraProactiveNudge';
-import { TheraOpenerCard } from '@/components/dashboard/TheraOpenerCard';
+
 
 // WeeklyRecapCard removed — Progress page is the single source.
 import { TherapistSuggestionCard } from '@/components/dashboard/TherapistSuggestionCard';
