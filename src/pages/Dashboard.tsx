@@ -21,7 +21,7 @@ import { Week4ReflectionModal } from '@/components/dashboard/Week4ReflectionModa
 
 import { SectionHeader } from '@/components/dashboard/SectionHeader';
 import { BetweenSessionGrid } from '@/components/dashboard/BetweenSessionGrid';
-import { SavedPathCard } from '@/components/dashboard/SavedPathCard';
+
 import { MomentsGrid } from '@/components/dashboard/MomentsGrid';
 import { RiskFlagWarning } from '@/components/dashboard/RiskFlagWarning';
 
