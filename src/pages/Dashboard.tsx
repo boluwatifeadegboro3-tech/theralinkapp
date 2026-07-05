@@ -15,19 +15,21 @@ import { DashboardHeader, FirstVisitWalkthrough } from '@/components/dashboard';
 import { AppScrollContainer } from '@/components/layout/AppScrollContainer';
 import { Week4ReflectionModal } from '@/components/dashboard/Week4ReflectionModal';
 
-
+import { HeroGreeting } from '@/components/dashboard/HeroGreeting';
 
 
 
 import { SectionHeader } from '@/components/dashboard/SectionHeader';
 import { BetweenSessionGrid } from '@/components/dashboard/BetweenSessionGrid';
-
+import { SavedPathCard } from '@/components/dashboard/SavedPathCard';
 import { MomentsGrid } from '@/components/dashboard/MomentsGrid';
 import { RiskFlagWarning } from '@/components/dashboard/RiskFlagWarning';
 
-import { ContextualHero } from '@/components/dashboard/ContextualHero';
 import { AppTour } from '@/components/onboarding/AppTour';
-
+import { YourPathTodayCard } from '@/components/dashboard/YourPathTodayCard';
+import { TheralinkNoticeCard } from '@/components/dashboard/TheralinkNoticeCard';
+import { TheraProactiveNudge } from '@/components/dashboard/TheraProactiveNudge';
+import { TheraOpenerCard } from '@/components/dashboard/TheraOpenerCard';
 
 // WeeklyRecapCard removed — Progress page is the single source.
 import { TherapistSuggestionCard } from '@/components/dashboard/TherapistSuggestionCard';
@@ -144,11 +146,7 @@ export default function Dashboard() {
         >
           <div className="w-full px-5 md:px-10 lg:px-0 pt-3 pb-8 max-w-3xl xl:max-w-none">
             <div className="space-y-5 min-w-0">
-              {/* One contextual hero + single primary CTA. Replaces
-                  HeroGreeting + YourPathToday + SavedPath + TheraOpener +
-                  TheraProactiveNudge + TheralinkNotice — all of which were
-                  asking the same "what should I do?" question. */}
-              <ContextualHero nickname={profile?.nickname || null} checkIns={checkIns} />
+              <HeroGreeting nickname={profile?.nickname || null} checkIns={checkIns} />
 
               <div className="space-y-2">
                 <RiskFlagWarning hasRiskFlag={hasRiskFlag} />
@@ -158,9 +156,16 @@ export default function Dashboard() {
                     <TherapistConnectionBanner userId={user.id} />
                   </PageErrorBoundary>
                 )}
+                <YourPathTodayCard />
               </div>
 
+              <SavedPathCard />
+
               <MyTherapistCard />
+
+              
+
+              
 
               <div className="space-y-2">
                 <p className="eyebrow" style={{ color: '#4a7c6a' }}>If you're in crisis</p>
@@ -169,8 +174,11 @@ export default function Dashboard() {
 
               <RightNowSection />
 
-              {/* Between-sessions support cluster */}
+              {/* Between-sessions support cluster: notice sits with the support tools. */}
               <div className="space-y-3">
+                <TheraOpenerCard />
+                <TheraProactiveNudge />
+                <TheralinkNoticeCard />
                 <BetweenSessionGrid />
               </div>
 
@@ -178,7 +186,6 @@ export default function Dashboard() {
               <div className="xl:hidden space-y-3">
                 <TherapistSuggestionCard />
               </div>
-
 
               <div
                 className="rounded-[20px] p-6 text-center"
