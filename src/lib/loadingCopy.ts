@@ -10,7 +10,7 @@ export const LOADING_COPY = {
   session: 'Preparing your session…',
   progress: 'Reading your week…',
   thera: 'Thinking with you…',
-  insights: 'Understanding what you're carrying…',
+  insights: "Understanding what you're carrying…",
   summary: 'Building your session summary…',
   generic: 'One moment…',
 } as const;
