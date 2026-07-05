@@ -144,7 +144,11 @@ export default function Dashboard() {
         >
           <div className="w-full px-5 md:px-10 lg:px-0 pt-3 pb-8 max-w-3xl xl:max-w-none">
             <div className="space-y-5 min-w-0">
-              <HeroGreeting nickname={profile?.nickname || null} checkIns={checkIns} />
+              {/* One contextual hero + single primary CTA. Replaces
+                  HeroGreeting + YourPathToday + SavedPath + TheraOpener +
+                  TheraProactiveNudge + TheralinkNotice — all of which were
+                  asking the same "what should I do?" question. */}
+              <ContextualHero nickname={profile?.nickname || null} checkIns={checkIns} />
 
               <div className="space-y-2">
                 <RiskFlagWarning hasRiskFlag={hasRiskFlag} />
@@ -154,16 +158,9 @@ export default function Dashboard() {
                     <TherapistConnectionBanner userId={user.id} />
                   </PageErrorBoundary>
                 )}
-                <YourPathTodayCard />
               </div>
 
-              <SavedPathCard />
-
               <MyTherapistCard />
-
-              
-
-              
 
               <div className="space-y-2">
                 <p className="eyebrow" style={{ color: '#4a7c6a' }}>If you're in crisis</p>
@@ -172,11 +169,8 @@ export default function Dashboard() {
 
               <RightNowSection />
 
-              {/* Between-sessions support cluster: notice sits with the support tools. */}
+              {/* Between-sessions support cluster */}
               <div className="space-y-3">
-                <TheraOpenerCard />
-                <TheraProactiveNudge />
-                <TheralinkNoticeCard />
                 <BetweenSessionGrid />
               </div>
 
@@ -184,6 +178,7 @@ export default function Dashboard() {
               <div className="xl:hidden space-y-3">
                 <TherapistSuggestionCard />
               </div>
+
 
               <div
                 className="rounded-[20px] p-6 text-center"
