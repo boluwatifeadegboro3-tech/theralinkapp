@@ -332,18 +332,22 @@ export function TherapistApplicationForm({ userId, userEmail, onSuccess }: Thera
 
       if (error) throw error;
 
-      // Persist boundaries + agreement acceptance + discovery profile fields on profile.
+      // Persist boundaries + agreement acceptance. Discovery profile fields are
+      // only written when the therapist opted in — otherwise we leave the public_*
+      // mirrors alone so they can enable "Get Discovered by Clients" later in Settings.
       try {
-        await supabase
-          .from('profiles')
-          .update({
-            between_session_model: data.betweenSessionModel,
-            review_cadence: data.reviewCadence,
-            boundaries_public_note: data.boundariesNote?.trim() || null,
-            boundaries_configured_at: new Date().toISOString(),
-            therapist_agreement_accepted_at: new Date().toISOString(),
-            // Discovery profile — canonical + public_* mirrors used by marketplace
-            professional_title: data.professionalTitle,
+        const baseUpdate: Record<string, unknown> = {
+          between_session_model: data.betweenSessionModel,
+          review_cadence: data.reviewCadence,
+          boundaries_public_note: data.boundariesNote?.trim() || null,
+          boundaries_configured_at: new Date().toISOString(),
+          therapist_agreement_accepted_at: new Date().toISOString(),
+          professional_title: data.professionalTitle,
+          therapist_specialties: [...data.specialties, ...(data.customSpecialties || [])],
+        };
+
+        if (data.wantsDiscovery) {
+          Object.assign(baseUpdate, {
             short_bio: data.bio,
             location: data.location,
             session_format: data.sessionFormat,
@@ -353,8 +357,6 @@ export function TherapistApplicationForm({ userId, userEmail, onSuccess }: Thera
             typical_availability: data.typicalAvailability || null,
             sliding_scale: !!data.slidingScale,
             show_accreditation_public: !!data.showAccreditationPublic,
-            therapist_specialties: [...data.specialties, ...(data.customSpecialties || [])],
-            // Mirror to public_* for existing marketplace/discovery UI
             public_display_name: data.displayName,
             public_photo_url: data.photoUrl,
             public_bio: data.bio,
@@ -372,9 +374,12 @@ export function TherapistApplicationForm({ userId, userEmail, onSuccess }: Thera
             public_fee_amount: data.hourlyRate ? Number(data.hourlyRate) : null,
             public_fee_currency: selectedCurrency,
             discoverable_show_accreditation: !!data.showAccreditationPublic,
-          } as any)
-          .eq('id', userId);
+          });
+        }
+
+        await supabase.from('profiles').update(baseUpdate as any).eq('id', userId);
       } catch (_) { /* non-blocking */ }
+
 
       // Notify admins (non-blocking)
       try {
