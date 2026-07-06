@@ -211,16 +211,34 @@ export function TherapistApplicationForm({ userId, userEmail, onSuccess }: Thera
   };
 
   const validateStep = async (step: number): Promise<boolean> => {
+    const wantsDiscovery = watch('wantsDiscovery');
     const fieldsPerStep: Record<number, (keyof ApplicationFormData)[]> = {
       1: ['fullName', 'professionalTitle'],
       2: ['licenseType', 'licenseNumber', 'licenseState', 'yearsExperience'],
       3: ['specialties'],
-      4: ['displayName', 'photoUrl', 'bio', 'location', 'sessionFormat', 'languages'],
+      // Step 4: only enforce discovery fields when the therapist opted in.
+      4: wantsDiscovery
+        ? ['displayName', 'photoUrl', 'bio', 'location', 'sessionFormat', 'languages']
+        : [],
       5: ['betweenSessionModel', 'reviewCadence', 'agreementAccepted'],
     };
     if (step === 6) return true; // documents step is optional
+    if (step === 4 && !wantsDiscovery) {
+      // Manually run a lightweight check — no fields required.
+      return true;
+    }
+    if (step === 4 && wantsDiscovery) {
+      // Enforce longer bio requirement only when opting in.
+      const bio = watch('bio') || '';
+      const name = watch('displayName') || '';
+      if (name.trim().length < 2 || !watch('photoUrl') || bio.length < 50 || !watch('location') || !watch('sessionFormat') || (watch('languages') || []).length < 1) {
+        // trigger to surface field errors
+        return await trigger(fieldsPerStep[step]);
+      }
+    }
     return await trigger(fieldsPerStep[step]);
   };
+
 
   const nextStep = async () => {
     const isValid = await validateStep(currentStep);
