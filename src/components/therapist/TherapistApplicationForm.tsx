@@ -691,8 +691,54 @@ export function TherapistApplicationForm({ userId, userEmail, onSuccess }: Thera
               </>
             )}
 
-            {/* Step 4: Discovery Profile */}
+            {/* Step 4: Get Discovered by Clients (opt-in) */}
             {currentStep === 4 && (
+              <>
+                <div className="rounded-lg border border-border bg-muted/30 p-4 space-y-3">
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="space-y-1">
+                      <p className="text-sm font-medium text-foreground">
+                        Would you like to receive client referrals through Theralink?
+                      </p>
+                      <p className="text-xs text-muted-foreground">
+                        We'll use the details below to create your public profile. You can review and edit it before it's published — or turn this on later from Settings.
+                      </p>
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setValue('wantsDiscovery', true, { shouldValidate: false })}
+                      className={`rounded-md border px-3 py-2 text-sm text-left transition ${
+                        watch('wantsDiscovery')
+                          ? 'border-primary bg-primary/10 text-foreground'
+                          : 'border-border hover:bg-muted/50 text-muted-foreground'
+                      }`}
+                    >
+                      Yes, make my profile discoverable
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setValue('wantsDiscovery', false, { shouldValidate: false })}
+                      className={`rounded-md border px-3 py-2 text-sm text-left transition ${
+                        !watch('wantsDiscovery')
+                          ? 'border-primary bg-primary/10 text-foreground'
+                          : 'border-border hover:bg-muted/50 text-muted-foreground'
+                      }`}
+                    >
+                      Not now
+                    </button>
+                  </div>
+                </div>
+
+                {!watch('wantsDiscovery') && (
+                  <p className="text-sm text-muted-foreground italic">
+                    No problem — you'll skip the public profile fields and can enable this later.
+                  </p>
+                )}
+              </>
+            )}
+            {currentStep === 4 && watch('wantsDiscovery') && (
               <>
                 <div className="space-y-2">
                   <Label>Profile photo *</Label>
