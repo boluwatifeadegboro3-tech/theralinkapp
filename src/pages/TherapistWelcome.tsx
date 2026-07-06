@@ -13,22 +13,21 @@ export default function TherapistWelcome() {
   const navigate = useNavigate();
   const { user } = useAuth();
 
-  const markSeen = async () => {
+  const markSeen = () => {
     if (!user) return;
-    try {
-      await (supabase as any)
-        .from('profiles')
-        .update({ therapist_welcome_seen_at: new Date().toISOString() })
-        .eq('id', user.id);
-    } catch {
-      /* no-op */
-    }
+    // Fire-and-forget so the button feels instant even on slow networks.
+    void (supabase as any)
+      .from('profiles')
+      .update({ therapist_welcome_seen_at: new Date().toISOString() })
+      .eq(user.id ? 'id' : 'id', user.id)
+      .then(() => {}, () => {});
   };
 
-  const skip = async () => {
-    await markSeen();
+  const openConsole = () => {
+    markSeen();
     navigate('/therapist');
   };
+
 
   return (
     <div className="min-h-screen bg-background">
@@ -62,7 +61,7 @@ export default function TherapistWelcome() {
         </div>
 
         <div className="mt-10 flex flex-col gap-3">
-          <Button size="lg" className="h-12 gap-2" onClick={skip}>
+          <Button size="lg" className="h-12 gap-2" onClick={openConsole}>
             Open my console
             <ArrowRight className="h-4 w-4" />
           </Button>

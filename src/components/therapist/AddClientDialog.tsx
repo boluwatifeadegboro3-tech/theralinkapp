@@ -1,9 +1,8 @@
 import { useState, useEffect } from 'react';
-import { UserPlus, Globe, User } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Textarea } from '@/components/ui/textarea';
 import {
   Dialog,
   DialogContent,
@@ -11,53 +10,49 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-  
 } from '@/components/ui/dialog';
+
+export interface AddClientPayload {
+  name: string;
+  email: string;
+  note?: string;
+}
 
 interface AddClientDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  onInvite: (email: string) => Promise<void>;
-  onAddExternal: (data: { displayName: string; email?: string; phone?: string; notes?: string }) => Promise<void>;
+  /**
+   * Unified flow: therapist enters name + email + optional note.
+   * The backend routes automatically — if the email already has a
+   * Theralink account, a pending connection is created in-app; if
+   * not, an external client is created and an invite email is sent.
+   */
+  onAdd: (payload: AddClientPayload) => Promise<void>;
   isInviting: boolean;
 }
 
-export function AddClientDialog({ open, onOpenChange, onInvite, onAddExternal, isInviting }: AddClientDialogProps) {
+export function AddClientDialog({ open, onOpenChange, onAdd, isInviting }: AddClientDialogProps) {
+  const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [extName, setExtName] = useState('');
-  const [extEmail, setExtEmail] = useState('');
-  const [extPhone, setExtPhone] = useState('');
-  const [extNotes, setExtNotes] = useState('');
-  const [activeTab, setActiveTab] = useState('invite');
+  const [note, setNote] = useState('');
 
-  const handleInviteSubmit = async () => {
-    await onInvite(email);
-    setEmail('');
-  };
+  const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+  const canSubmit = name.trim().length > 0 && emailValid && !isInviting;
 
-  const externalEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(extEmail.trim());
-
-  const handleExternalSubmit = async () => {
-    if (!extName.trim() || !externalEmailValid) return;
-    await onAddExternal({
-      displayName: extName.trim(),
-      email: extEmail.trim(),
-      phone: extPhone.trim() || undefined,
-      notes: extNotes.trim() || undefined,
+  const handleSubmit = async () => {
+    if (!canSubmit) return;
+    await onAdd({
+      name: name.trim(),
+      email: email.trim(),
+      note: note.trim() || undefined,
     });
-    setExtName('');
-    setExtEmail('');
-    setExtPhone('');
-    setExtNotes('');
   };
 
   useEffect(() => {
     if (!open) {
+      setName('');
       setEmail('');
-      setExtName('');
-      setExtEmail('');
-      setExtPhone('');
-      setExtNotes('');
+      setNote('');
     }
   }, [open]);
 
@@ -65,100 +60,62 @@ export function AddClientDialog({ open, onOpenChange, onInvite, onAddExternal, i
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-md">
         <DialogHeader>
-          <DialogTitle>Add a Client</DialogTitle>
+          <DialogTitle>Add a client</DialogTitle>
           <DialogDescription>
-            Invite an existing Theralink user or add an external client to manage offline.
+            We'll invite them by email. If they already use Theralink, they'll see a request
+            to connect. If not, they'll get a private invite to sign up — no code needed.
           </DialogDescription>
         </DialogHeader>
 
-        <Tabs value={activeTab} onValueChange={setActiveTab} className="mt-2">
-          <TabsList className="grid w-full grid-cols-2">
-            <TabsTrigger value="invite" className="text-xs gap-1.5">
-              <Globe className="h-3.5 w-3.5" />
-              Invite User
-            </TabsTrigger>
-            <TabsTrigger value="external" className="text-xs gap-1.5">
-              <User className="h-3.5 w-3.5" />
-              External Client
-            </TabsTrigger>
-          </TabsList>
+        <div className="space-y-4 pt-2">
+          <div className="space-y-2">
+            <Label htmlFor="client-name">Their name</Label>
+            <Input
+              id="client-name"
+              placeholder="e.g. Sam Taylor"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              autoComplete="off"
+            />
+          </div>
 
-          <TabsContent value="invite" className="space-y-4 pt-2">
-            <div className="space-y-2">
-              <Label htmlFor="invite-email">Client email</Label>
-              <Input
-                id="invite-email"
-                type="email"
-                placeholder="client@example.com"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-              />
-              <p className="text-xs text-muted-foreground">
-                We'll email them a private invite. They don't need a Theralink account yet — they can sign up when they accept.
-              </p>
-            </div>
-            <DialogFooter>
-              <Button variant="outline" onClick={() => onOpenChange(false)}>Cancel</Button>
-              <Button onClick={handleInviteSubmit} disabled={isInviting || !email.trim()}>
-                {isInviting ? 'Sending...' : 'Send invitation'}
-              </Button>
-            </DialogFooter>
-          </TabsContent>
+          <div className="space-y-2">
+            <Label htmlFor="client-email">Their email</Label>
+            <Input
+              id="client-email"
+              type="email"
+              placeholder="client@example.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              aria-invalid={email.length > 0 && !emailValid}
+              autoComplete="off"
+            />
+            <p className="text-xs text-muted-foreground">
+              Required — this is how we reach them.
+            </p>
+          </div>
 
-          <TabsContent value="external" className="space-y-3 pt-2">
-            <div className="space-y-2">
-              <Label htmlFor="ext-name">Client name *</Label>
-              <Input
-                id="ext-name"
-                placeholder="Full name"
-                value={extName}
-                onChange={(e) => setExtName(e.target.value)}
-              />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="ext-email">Client email *</Label>
-              <Input
-                id="ext-email"
-                type="email"
-                placeholder="client@example.com"
-                value={extEmail}
-                onChange={(e) => setExtEmail(e.target.value)}
-                aria-invalid={extEmail.length > 0 && !externalEmailValid}
-              />
-              <p className="text-xs text-muted-foreground">
-                Required — this is how we'll send them their private invite.
-              </p>
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="ext-phone">Phone (optional)</Label>
-              <Input
-                id="ext-phone"
-                type="tel"
-                placeholder="+44 7700 900000"
-                value={extPhone}
-                onChange={(e) => setExtPhone(e.target.value)}
-              />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="ext-notes">Private notes (optional)</Label>
-              <Input
-                id="ext-notes"
-                placeholder="Referral source, context, etc."
-                value={extNotes}
-                onChange={(e) => setExtNotes(e.target.value)}
-              />
-            </div>
-            <DialogFooter>
-              <Button variant="outline" onClick={() => onOpenChange(false)}>Cancel</Button>
-              <Button
-                onClick={handleExternalSubmit}
-                disabled={isInviting || !extName.trim() || !externalEmailValid}
-              >
-                {isInviting ? 'Adding...' : 'Add client'}
-              </Button>
-            </DialogFooter>
-          </TabsContent>
-        </Tabs>
+          <div className="space-y-2">
+            <Label htmlFor="client-note">A short note (optional)</Label>
+            <Textarea
+              id="client-note"
+              placeholder="A one-liner they'll see in the invitation."
+              value={note}
+              onChange={(e) => setNote(e.target.value)}
+              maxLength={500}
+              rows={3}
+            />
+          </div>
+        </div>
+
+        <DialogFooter className="mt-2">
+          <Button variant="outline" onClick={() => onOpenChange(false)}>
+            Cancel
+          </Button>
+          <Button onClick={handleSubmit} disabled={!canSubmit}>
+            {isInviting ? 'Sending…' : 'Send invitation'}
+          </Button>
+        </DialogFooter>
       </DialogContent>
     </Dialog>
   );

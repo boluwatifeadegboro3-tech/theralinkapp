@@ -290,7 +290,7 @@ export default function TherapistClient() {
   const { user, userRole, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
-  
+
   const [client, setClient] = useState<ClientProfile | null>(null);
   const [checkIns, setCheckIns] = useState<CheckIn[]>([]);
   const [assignments, setAssignments] = useState<Assignment[]>([]);
@@ -298,6 +298,7 @@ export default function TherapistClient() {
   const [completions, setCompletions] = useState<ModuleCompletion[]>([]);
   const [hasRiskFlag, setHasRiskFlag] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [sessionPrep, setSessionPrep] = useState<string | null>(null);
   const [prepLoading, setPrepLoading] = useState(false);
   const [notesRefreshTrigger, setNotesRefreshTrigger] = useState(0);
@@ -318,10 +319,18 @@ export default function TherapistClient() {
   }, [user, userRole, authLoading, navigate]);
 
   useEffect(() => {
-    if (user && clientId && (userRole === 'therapist' || userRole === 'admin')) {
-      fetchClientData();
+    if (user && clientId && clientId !== 'undefined' && (userRole === 'therapist' || userRole === 'admin')) {
+      fetchClientData().catch((err) => {
+        console.error('TherapistClient fetch failed', err);
+        setLoadError(err?.message || 'Something went wrong loading this client.');
+        setLoading(false);
+      });
+    } else if (clientId === 'undefined' || !clientId) {
+      setLoadError('This client link is missing an ID.');
+      setLoading(false);
     }
   }, [user, clientId, userRole]);
+
 
   const fetchClientData = async () => {
     if (!clientId) return;
@@ -570,13 +579,29 @@ export default function TherapistClient() {
     );
   }
 
-  if (!client) {
+  if (loadError || !client) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-background">
-        <div className="text-muted-foreground">Client not found</div>
+      <div className="min-h-screen flex items-center justify-center bg-background p-6">
+        <Card className="max-w-md w-full">
+          <CardContent className="p-8 text-center space-y-4">
+            <AlertTriangle className="h-10 w-10 text-muted-foreground mx-auto" />
+            <h2 className="text-lg font-semibold">We can't load this client right now</h2>
+            <p className="text-sm text-muted-foreground">
+              {loadError ||
+                "You may not have access to this client, or the link is out of date."}
+            </p>
+            <div className="flex flex-col gap-2">
+              <Button onClick={() => navigate('/therapist')}>Back to my console</Button>
+              <Button variant="ghost" onClick={() => window.location.reload()}>
+                Try again
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
       </div>
     );
   }
+
 
   return (
     <div className="min-h-screen flex flex-col bg-background pb-28 md:pb-0">

@@ -46,23 +46,32 @@ export default function JoinTherapist() {
       }
       const row = tokenData[0];
 
-      if (row.used_by) {
-        setState('error');
-        return;
-      }
-      if (new Date(row.expires_at) < new Date()) {
-        setState('expired');
-        return;
-      }
-
+      // Get therapist display name (used in every state)
       const { data: profile } = await supabase
         .from('profiles')
         .select('nickname, public_display_name')
         .eq('id', row.therapist_user_id)
         .single();
-      setTherapistName(
-        (profile as any)?.public_display_name || profile?.nickname || 'Your therapist',
-      );
+      const displayName =
+        (profile as any)?.public_display_name || profile?.nickname || 'Your therapist';
+      setTherapistName(displayName);
+
+      // Token already consumed — if the signed-in user is the one who accepted it,
+      // route them straight to the therapist relationship instead of showing "invalid".
+      if (row.used_by) {
+        if (user && row.used_by === user.id) {
+          navigate('/my-therapist', { replace: true });
+          return;
+        }
+        // Otherwise, offer a graceful path (already used by someone else, or not signed in).
+        setState('error');
+        return;
+      }
+
+      if (new Date(row.expires_at) < new Date()) {
+        setState('expired');
+        return;
+      }
 
       if (!user) {
         setState('login-required');
@@ -71,7 +80,8 @@ export default function JoinTherapist() {
       // Waiting for explicit user click — never consume on mount.
       setState('ready-to-accept');
     })();
-  }, [token, user]);
+  }, [token, user, navigate]);
+
 
   const handleAccept = async () => {
     if (!token || didAccept.current) return;
@@ -164,14 +174,21 @@ export default function JoinTherapist() {
           {state === 'error' && (
             <>
               <AlertTriangle className="h-10 w-10 text-destructive mx-auto" />
-              <h2 className="text-lg font-semibold">Invalid invite</h2>
+              <h2 className="text-lg font-semibold">This invite can't be used</h2>
               <p className="text-sm text-muted-foreground">
-                This invite link is invalid or has already been used. If you believe this is
-                a mistake, <SupportLink subject="Invite link issue">contact the Theralink team</SupportLink>.
+                It may have already been accepted or been sent to a different email address.
+                If you think that's a mistake,{' '}
+                <SupportLink subject="Invite link issue">contact the Theralink team</SupportLink>.
               </p>
-              <Button variant="outline" onClick={() => navigate('/auth')} className="w-full">
-                Go to sign in
-              </Button>
+              {user ? (
+                <Button onClick={() => navigate('/my-therapist')} className="w-full">
+                  Open my therapist
+                </Button>
+              ) : (
+                <Button variant="outline" onClick={() => navigate('/auth')} className="w-full">
+                  Sign in
+                </Button>
+              )}
             </>
           )}
 

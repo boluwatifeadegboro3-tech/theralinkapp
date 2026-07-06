@@ -150,16 +150,21 @@ export function AddToHomeBanner() {
           <Plus className="w-5 h-5" strokeWidth={2} />
         </div>
         <div className="flex-1 min-w-0">
-          <p className="text-sm font-medium" style={{ color: '#1e3a2f' }}>
+          <p className="text-sm font-medium leading-snug" style={{ color: '#1e3a2f' }}>
             Add Theralink to your home screen
           </p>
           {iosHint ? (
-            <p className="mt-1 text-xs leading-relaxed flex items-center gap-1.5" style={{ color: '#4a7c6a' }}>
-              Tap <Share className="inline w-3.5 h-3.5" /> then "Add to Home Screen" for the full experience.
+            <p className="mt-1 text-xs leading-relaxed" style={{ color: '#4a7c6a' }}>
+              Tap{' '}
+              <Share
+                className="inline-block align-[-2px] w-3.5 h-3.5 mx-0.5"
+                aria-hidden="true"
+              />{' '}
+              then <span className="whitespace-nowrap">“Add to Home Screen”</span> for the full experience.
             </p>
           ) : (
-            <p className="mt-1 text-xs" style={{ color: '#4a7c6a' }}>
-              For the full experience.
+            <p className="mt-1 text-xs leading-relaxed" style={{ color: '#4a7c6a' }}>
+              Faster access — feels like a real app.
             </p>
           )}
           {!iosHint && deferred && (

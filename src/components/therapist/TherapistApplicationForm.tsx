@@ -72,20 +72,23 @@ const applicationSchema = z.object({
   specialties: z.array(z.string()).min(1, 'Select at least one specialty'),
   customSpecialties: z.array(z.string()).optional(),
 
-  // Step 4: Discovery Profile — mandatory
-  displayName: z.string().min(2, 'Public display name is required').max(80),
-  photoUrl: z.string().min(1, 'A profile photo is required'),
-  bio: z.string().min(50, 'Bio must be at least 50 characters').max(500, 'Bio must be under 500 characters'),
-  location: z.string().min(2, 'Location is required'),
-  sessionFormat: z.enum(['online', 'in_person', 'both'], { required_error: 'Choose a session format' }),
-  languages: z.array(z.string()).min(1, 'Add at least one language'),
-  acceptingNewClients: z.boolean(),
+  // Step 4: Get Discovered by Clients — opt-in.
+  // If wantsDiscovery = true, the fields below become required at validation time.
+  wantsDiscovery: z.boolean().default(false),
+  displayName: z.string().max(80).optional().or(z.literal('')),
+  photoUrl: z.string().optional().or(z.literal('')),
+  bio: z.string().max(500).optional().or(z.literal('')),
+  location: z.string().max(120).optional().or(z.literal('')),
+  sessionFormat: z.enum(['online', 'in_person', 'both']).optional(),
+  languages: z.array(z.string()).optional().default([]),
+  acceptingNewClients: z.boolean().default(true),
   // Optional
   pronouns: z.string().optional(),
   slidingScale: z.boolean().optional(),
   typicalAvailability: z.string().max(200).optional(),
   showAccreditationPublic: z.boolean().optional(),
   hourlyRate: z.coerce.number().min(0).optional().or(z.literal('')),
+
 
   // Step 5: Boundaries & Agreement
   betweenSessionModel: z.enum(['pre_session_only', 'reviews_summaries', 'occasional', 'per_client'], {
@@ -144,9 +147,11 @@ export function TherapistApplicationForm({ userId, userEmail, onSuccess }: Thera
       acceptingNewClients: true,
       slidingScale: false,
       showAccreditationPublic: false,
+      wantsDiscovery: false,
       photoUrl: '',
     },
   });
+
 
   const selectedSpecialties = watch('specialties') || [];
   const customSpecialties = watch('customSpecialties') || [];
@@ -206,16 +211,34 @@ export function TherapistApplicationForm({ userId, userEmail, onSuccess }: Thera
   };
 
   const validateStep = async (step: number): Promise<boolean> => {
+    const wantsDiscovery = watch('wantsDiscovery');
     const fieldsPerStep: Record<number, (keyof ApplicationFormData)[]> = {
       1: ['fullName', 'professionalTitle'],
       2: ['licenseType', 'licenseNumber', 'licenseState', 'yearsExperience'],
       3: ['specialties'],
-      4: ['displayName', 'photoUrl', 'bio', 'location', 'sessionFormat', 'languages'],
+      // Step 4: only enforce discovery fields when the therapist opted in.
+      4: wantsDiscovery
+        ? ['displayName', 'photoUrl', 'bio', 'location', 'sessionFormat', 'languages']
+        : [],
       5: ['betweenSessionModel', 'reviewCadence', 'agreementAccepted'],
     };
     if (step === 6) return true; // documents step is optional
+    if (step === 4 && !wantsDiscovery) {
+      // Manually run a lightweight check — no fields required.
+      return true;
+    }
+    if (step === 4 && wantsDiscovery) {
+      // Enforce longer bio requirement only when opting in.
+      const bio = watch('bio') || '';
+      const name = watch('displayName') || '';
+      if (name.trim().length < 2 || !watch('photoUrl') || bio.length < 50 || !watch('location') || !watch('sessionFormat') || (watch('languages') || []).length < 1) {
+        // trigger to surface field errors
+        return await trigger(fieldsPerStep[step]);
+      }
+    }
     return await trigger(fieldsPerStep[step]);
   };
+
 
   const nextStep = async () => {
     const isValid = await validateStep(currentStep);
@@ -299,7 +322,7 @@ export function TherapistApplicationForm({ userId, userEmail, onSuccess }: Thera
           institution: data.institution || null,
           graduation_year: data.graduationYear ? Number(data.graduationYear) : null,
           specialties: data.specialties,
-          bio: data.bio,
+          bio: data.bio || null,
           hourly_rate: data.hourlyRate ? Number(data.hourlyRate) : null,
           currency: selectedCurrency,
           attachment_urls: uploadedFiles.map(f => f.path),
@@ -309,18 +332,22 @@ export function TherapistApplicationForm({ userId, userEmail, onSuccess }: Thera
 
       if (error) throw error;
 
-      // Persist boundaries + agreement acceptance + discovery profile fields on profile.
+      // Persist boundaries + agreement acceptance. Discovery profile fields are
+      // only written when the therapist opted in — otherwise we leave the public_*
+      // mirrors alone so they can enable "Get Discovered by Clients" later in Settings.
       try {
-        await supabase
-          .from('profiles')
-          .update({
-            between_session_model: data.betweenSessionModel,
-            review_cadence: data.reviewCadence,
-            boundaries_public_note: data.boundariesNote?.trim() || null,
-            boundaries_configured_at: new Date().toISOString(),
-            therapist_agreement_accepted_at: new Date().toISOString(),
-            // Discovery profile — canonical + public_* mirrors used by marketplace
-            professional_title: data.professionalTitle,
+        const baseUpdate: Record<string, unknown> = {
+          between_session_model: data.betweenSessionModel,
+          review_cadence: data.reviewCadence,
+          boundaries_public_note: data.boundariesNote?.trim() || null,
+          boundaries_configured_at: new Date().toISOString(),
+          therapist_agreement_accepted_at: new Date().toISOString(),
+          professional_title: data.professionalTitle,
+          therapist_specialties: [...data.specialties, ...(data.customSpecialties || [])],
+        };
+
+        if (data.wantsDiscovery) {
+          Object.assign(baseUpdate, {
             short_bio: data.bio,
             location: data.location,
             session_format: data.sessionFormat,
@@ -330,8 +357,6 @@ export function TherapistApplicationForm({ userId, userEmail, onSuccess }: Thera
             typical_availability: data.typicalAvailability || null,
             sliding_scale: !!data.slidingScale,
             show_accreditation_public: !!data.showAccreditationPublic,
-            therapist_specialties: [...data.specialties, ...(data.customSpecialties || [])],
-            // Mirror to public_* for existing marketplace/discovery UI
             public_display_name: data.displayName,
             public_photo_url: data.photoUrl,
             public_bio: data.bio,
@@ -349,9 +374,12 @@ export function TherapistApplicationForm({ userId, userEmail, onSuccess }: Thera
             public_fee_amount: data.hourlyRate ? Number(data.hourlyRate) : null,
             public_fee_currency: selectedCurrency,
             discoverable_show_accreditation: !!data.showAccreditationPublic,
-          } as any)
-          .eq('id', userId);
+          });
+        }
+
+        await supabase.from('profiles').update(baseUpdate as any).eq('id', userId);
       } catch (_) { /* non-blocking */ }
+
 
       // Notify admins (non-blocking)
       try {
@@ -413,7 +441,7 @@ export function TherapistApplicationForm({ userId, userEmail, onSuccess }: Thera
               {currentStep === 1 && 'Personal Information'}
               {currentStep === 2 && 'Professional License'}
               {currentStep === 3 && 'Education & Specialties'}
-              {currentStep === 4 && 'Discovery Profile'}
+              {currentStep === 4 && 'Get Discovered by Clients'}
               {currentStep === 5 && 'Your Boundaries'}
               {currentStep === 6 && 'Supporting Documents'}
             </CardTitle>
@@ -421,7 +449,7 @@ export function TherapistApplicationForm({ userId, userEmail, onSuccess }: Thera
               {currentStep === 1 && 'Tell us about yourself'}
               {currentStep === 2 && 'Your professional credentials'}
               {currentStep === 3 && 'Your background and areas of expertise'}
-              {currentStep === 4 && 'This is how clients will discover and evaluate you'}
+              {currentStep === 4 && "Choose whether you'd like to receive client referrals through Theralink"}
               {currentStep === 5 && 'Set how you want to use Theralink with clients between sessions'}
               {currentStep === 6 && 'Optional — upload your CV, license certificate, or other supporting documents'}
             </CardDescription>
@@ -663,8 +691,54 @@ export function TherapistApplicationForm({ userId, userEmail, onSuccess }: Thera
               </>
             )}
 
-            {/* Step 4: Discovery Profile */}
+            {/* Step 4: Get Discovered by Clients (opt-in) */}
             {currentStep === 4 && (
+              <>
+                <div className="rounded-lg border border-border bg-muted/30 p-4 space-y-3">
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="space-y-1">
+                      <p className="text-sm font-medium text-foreground">
+                        Would you like to receive client referrals through Theralink?
+                      </p>
+                      <p className="text-xs text-muted-foreground">
+                        We'll use the details below to create your public profile. You can review and edit it before it's published — or turn this on later from Settings.
+                      </p>
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setValue('wantsDiscovery', true, { shouldValidate: false })}
+                      className={`rounded-md border px-3 py-2 text-sm text-left transition ${
+                        watch('wantsDiscovery')
+                          ? 'border-primary bg-primary/10 text-foreground'
+                          : 'border-border hover:bg-muted/50 text-muted-foreground'
+                      }`}
+                    >
+                      Yes, make my profile discoverable
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setValue('wantsDiscovery', false, { shouldValidate: false })}
+                      className={`rounded-md border px-3 py-2 text-sm text-left transition ${
+                        !watch('wantsDiscovery')
+                          ? 'border-primary bg-primary/10 text-foreground'
+                          : 'border-border hover:bg-muted/50 text-muted-foreground'
+                      }`}
+                    >
+                      Not now
+                    </button>
+                  </div>
+                </div>
+
+                {!watch('wantsDiscovery') && (
+                  <p className="text-sm text-muted-foreground italic">
+                    No problem — you'll skip the public profile fields and can enable this later.
+                  </p>
+                )}
+              </>
+            )}
+            {currentStep === 4 && watch('wantsDiscovery') && (
               <>
                 <div className="space-y-2">
                   <Label>Profile photo *</Label>

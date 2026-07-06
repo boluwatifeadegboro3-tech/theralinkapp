@@ -17,24 +17,20 @@ import { useAuth } from '@/lib/auth';
 interface FirstClientGuideProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  /** Reuse the dashboard's existing invite-by-email mutation. */
-  onInvite: (email: string) => Promise<void>;
+  /** Unified add-client mutation (existing user OR external — backend decides). */
+  onAdd: (payload: { name: string; email: string; note?: string }) => Promise<void>;
   isInviting: boolean;
 }
 
 /**
- * Single-screen guided flow shown right after a therapist completes
- * onboarding (or whenever they have zero clients). One headline, three
- * fields, one button — removes the friction of finding the invite UI.
- *
- * Keeps the existing email-based invite path; first name + note are
- * presentation/UX only so the therapist feels they're inviting a
- * specific person, not filling a form.
+ * Single-screen guided flow shown when a therapist has zero clients.
+ * One headline, three fields, one button. Uses the unified add-client
+ * backend so the therapist never has to think about "internal vs external".
  */
 export function FirstClientGuide({
   open,
   onOpenChange,
-  onInvite,
+  onAdd,
   isInviting,
 }: FirstClientGuideProps) {
   const { user } = useAuth();
@@ -51,10 +47,17 @@ export function FirstClientGuide({
     }
   }, [open]);
 
+  const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+
   const handleSend = async () => {
-    if (!email.trim()) return;
-    await onInvite(email.trim());
+    if (!emailValid || !firstName.trim()) return;
+    await onAdd({
+      name: firstName.trim(),
+      email: email.trim(),
+      note: note.trim() || undefined,
+    });
   };
+
 
   const handleSkip = async () => {
     if (user) {
@@ -121,7 +124,7 @@ export function FirstClientGuide({
 
           <Button
             onClick={handleSend}
-            disabled={isInviting || !email.trim()}
+            disabled={isInviting || !emailValid || !firstName.trim()}
             className="w-full rounded-full h-11"
             size="lg"
           >

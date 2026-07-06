@@ -384,7 +384,7 @@ export const ClientCard = memo(function ClientCard({
                     <ChevronRight className="h-3.5 w-3.5 ml-1" />
                   </>
                 ) : (
-                  <Link to={`/therapist/client/${client.client_user_id}`}>
+                  <Link to={`/therapist/client/${client.client_user_id ?? client.external_client_id}`}>
                     {t('clients.view')}
                     <ChevronRight className="h-3.5 w-3.5 ml-1" />
                   </Link>
