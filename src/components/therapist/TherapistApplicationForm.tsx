@@ -322,7 +322,7 @@ export function TherapistApplicationForm({ userId, userEmail, onSuccess }: Thera
           institution: data.institution || null,
           graduation_year: data.graduationYear ? Number(data.graduationYear) : null,
           specialties: data.specialties,
-          bio: data.bio,
+          bio: data.bio || null,
           hourly_rate: data.hourlyRate ? Number(data.hourlyRate) : null,
           currency: selectedCurrency,
           attachment_urls: uploadedFiles.map(f => f.path),
