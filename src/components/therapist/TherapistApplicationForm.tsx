@@ -147,9 +147,11 @@ export function TherapistApplicationForm({ userId, userEmail, onSuccess }: Thera
       acceptingNewClients: true,
       slidingScale: false,
       showAccreditationPublic: false,
+      wantsDiscovery: false,
       photoUrl: '',
     },
   });
+
 
   const selectedSpecialties = watch('specialties') || [];
   const customSpecialties = watch('customSpecialties') || [];
