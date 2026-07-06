@@ -72,20 +72,23 @@ const applicationSchema = z.object({
   specialties: z.array(z.string()).min(1, 'Select at least one specialty'),
   customSpecialties: z.array(z.string()).optional(),
 
-  // Step 4: Discovery Profile — mandatory
-  displayName: z.string().min(2, 'Public display name is required').max(80),
-  photoUrl: z.string().min(1, 'A profile photo is required'),
-  bio: z.string().min(50, 'Bio must be at least 50 characters').max(500, 'Bio must be under 500 characters'),
-  location: z.string().min(2, 'Location is required'),
-  sessionFormat: z.enum(['online', 'in_person', 'both'], { required_error: 'Choose a session format' }),
-  languages: z.array(z.string()).min(1, 'Add at least one language'),
-  acceptingNewClients: z.boolean(),
+  // Step 4: Get Discovered by Clients — opt-in.
+  // If wantsDiscovery = true, the fields below become required at validation time.
+  wantsDiscovery: z.boolean().default(false),
+  displayName: z.string().max(80).optional().or(z.literal('')),
+  photoUrl: z.string().optional().or(z.literal('')),
+  bio: z.string().max(500).optional().or(z.literal('')),
+  location: z.string().max(120).optional().or(z.literal('')),
+  sessionFormat: z.enum(['online', 'in_person', 'both']).optional(),
+  languages: z.array(z.string()).optional().default([]),
+  acceptingNewClients: z.boolean().default(true),
   // Optional
   pronouns: z.string().optional(),
   slidingScale: z.boolean().optional(),
   typicalAvailability: z.string().max(200).optional(),
   showAccreditationPublic: z.boolean().optional(),
   hourlyRate: z.coerce.number().min(0).optional().or(z.literal('')),
+
 
   // Step 5: Boundaries & Agreement
   betweenSessionModel: z.enum(['pre_session_only', 'reviews_summaries', 'occasional', 'per_client'], {
