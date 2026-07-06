@@ -579,13 +579,29 @@ export default function TherapistClient() {
     );
   }
 
-  if (!client) {
+  if (loadError || !client) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-background">
-        <div className="text-muted-foreground">Client not found</div>
+      <div className="min-h-screen flex items-center justify-center bg-background p-6">
+        <Card className="max-w-md w-full">
+          <CardContent className="p-8 text-center space-y-4">
+            <AlertTriangle className="h-10 w-10 text-muted-foreground mx-auto" />
+            <h2 className="text-lg font-semibold">We can't load this client right now</h2>
+            <p className="text-sm text-muted-foreground">
+              {loadError ||
+                "You may not have access to this client, or the link is out of date."}
+            </p>
+            <div className="flex flex-col gap-2">
+              <Button onClick={() => navigate('/therapist')}>Back to my console</Button>
+              <Button variant="ghost" onClick={() => window.location.reload()}>
+                Try again
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
       </div>
     );
   }
+
 
   return (
     <div className="min-h-screen flex flex-col bg-background pb-28 md:pb-0">
