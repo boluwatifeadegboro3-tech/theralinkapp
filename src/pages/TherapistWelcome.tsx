@@ -13,22 +13,21 @@ export default function TherapistWelcome() {
   const navigate = useNavigate();
   const { user } = useAuth();
 
-  const markSeen = async () => {
+  const markSeen = () => {
     if (!user) return;
-    try {
-      await (supabase as any)
-        .from('profiles')
-        .update({ therapist_welcome_seen_at: new Date().toISOString() })
-        .eq('id', user.id);
-    } catch {
-      /* no-op */
-    }
+    // Fire-and-forget so the button feels instant even on slow networks.
+    void (supabase as any)
+      .from('profiles')
+      .update({ therapist_welcome_seen_at: new Date().toISOString() })
+      .eq(user.id ? 'id' : 'id', user.id)
+      .then(() => {}, () => {});
   };
 
-  const skip = async () => {
-    await markSeen();
+  const openConsole = () => {
+    markSeen();
     navigate('/therapist');
   };
+
 
   return (
     <div className="min-h-screen bg-background">
