@@ -174,14 +174,21 @@ export default function JoinTherapist() {
           {state === 'error' && (
             <>
               <AlertTriangle className="h-10 w-10 text-destructive mx-auto" />
-              <h2 className="text-lg font-semibold">Invalid invite</h2>
+              <h2 className="text-lg font-semibold">This invite can't be used</h2>
               <p className="text-sm text-muted-foreground">
-                This invite link is invalid or has already been used. If you believe this is
-                a mistake, <SupportLink subject="Invite link issue">contact the Theralink team</SupportLink>.
+                It may have already been accepted or been sent to a different email address.
+                If you think that's a mistake,{' '}
+                <SupportLink subject="Invite link issue">contact the Theralink team</SupportLink>.
               </p>
-              <Button variant="outline" onClick={() => navigate('/auth')} className="w-full">
-                Go to sign in
-              </Button>
+              {user ? (
+                <Button onClick={() => navigate('/my-therapist')} className="w-full">
+                  Open my therapist
+                </Button>
+              ) : (
+                <Button variant="outline" onClick={() => navigate('/auth')} className="w-full">
+                  Sign in
+                </Button>
+              )}
             </>
           )}
 
