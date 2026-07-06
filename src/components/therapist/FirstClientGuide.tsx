@@ -124,7 +124,7 @@ export function FirstClientGuide({
 
           <Button
             onClick={handleSend}
-            disabled={isInviting || !email.trim()}
+            disabled={isInviting || !emailValid || !firstName.trim()}
             className="w-full rounded-full h-11"
             size="lg"
           >
