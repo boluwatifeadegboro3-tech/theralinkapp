@@ -23,6 +23,7 @@ import { template as therapistNewConnectionRequest } from './therapist-new-conne
 import { template as clientSessionRequestAccepted } from './client-session-request-accepted.tsx'
 import { template as clientSessionRequestDeclined } from './client-session-request-declined.tsx'
 import { template as externalClientInvite } from './external-client-invite.tsx'
+import { template as therapistClientInvite } from './therapist-client-invite.tsx'
 import { template as weeklyRecap } from './weekly-recap.tsx'
 
 export const TEMPLATES: Record<string, TemplateEntry> = {
