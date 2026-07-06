@@ -290,7 +290,7 @@ export default function TherapistClient() {
   const { user, userRole, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
-  
+
   const [client, setClient] = useState<ClientProfile | null>(null);
   const [checkIns, setCheckIns] = useState<CheckIn[]>([]);
   const [assignments, setAssignments] = useState<Assignment[]>([]);
@@ -298,6 +298,7 @@ export default function TherapistClient() {
   const [completions, setCompletions] = useState<ModuleCompletion[]>([]);
   const [hasRiskFlag, setHasRiskFlag] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [sessionPrep, setSessionPrep] = useState<string | null>(null);
   const [prepLoading, setPrepLoading] = useState(false);
   const [notesRefreshTrigger, setNotesRefreshTrigger] = useState(0);
@@ -318,10 +319,18 @@ export default function TherapistClient() {
   }, [user, userRole, authLoading, navigate]);
 
   useEffect(() => {
-    if (user && clientId && (userRole === 'therapist' || userRole === 'admin')) {
-      fetchClientData();
+    if (user && clientId && clientId !== 'undefined' && (userRole === 'therapist' || userRole === 'admin')) {
+      fetchClientData().catch((err) => {
+        console.error('TherapistClient fetch failed', err);
+        setLoadError(err?.message || 'Something went wrong loading this client.');
+        setLoading(false);
+      });
+    } else if (clientId === 'undefined' || !clientId) {
+      setLoadError('This client link is missing an ID.');
+      setLoading(false);
     }
   }, [user, clientId, userRole]);
+
 
   const fetchClientData = async () => {
     if (!clientId) return;
