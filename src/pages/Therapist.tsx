@@ -392,44 +392,8 @@ export default function Therapist() {
     };
   }, [user, userRole, fetchData]);
 
-  const handleInviteClient = async (email: string) => {
-    if (!canAddClient) {
-      setUpgradeReason('limit_reached');
-      setUpgradeModalOpen(true);
-      return;
-    }
-    setInviting(true);
-    const { data: profileData, error: lookupError } = await supabase
-      .rpc('lookup_profile_by_email', { _email: email.toLowerCase().trim() });
-    if (lookupError) {
-      toast({ title: "Authorization Error", description: lookupError.message || "Failed to search for user.", variant: "destructive" });
-      setInviting(false);
-      return;
-    }
-    if (!profileData || profileData.length === 0) {
-      toast({ title: "User not found", description: "No user found with this email. They must sign up for THERALINK first.", variant: "destructive" });
-      setInviting(false);
-      return;
-    }
-    const foundUser = profileData[0];
-    const { data: existing } = await supabase.from('therapist_clients').select('id').eq('therapist_user_id', user!.id).eq('client_user_id', foundUser.id).single();
-    if (existing) {
-      toast({ title: "Already connected", description: "This user is already in your client list.", variant: "destructive" });
-      setInviting(false);
-      return;
-    }
-    const { error } = await supabase.from('therapist_clients').insert({ therapist_user_id: user!.id, client_user_id: foundUser.id, status: 'pending' });
-    if (error) {
-      toast({ title: "Error", description: "Failed to send invitation.", variant: "destructive" });
-    } else {
-      toast({ title: "Invitation sent", description: "The client will see your invitation in their app." });
-      setInviteOpen(false);
-      fetchData();
-    }
-    setInviting(false);
-  };
-
-  const handleAddExternal = async (data: { displayName: string; email?: string; phone?: string; notes?: string }) => {
+  // Unified add-client flow: one form, backend routes to existing user vs external.
+  const handleAddClient = async (payload: { name: string; email: string; note?: string }) => {
     if (!canAddClient) {
       setUpgradeReason('limit_reached');
       setUpgradeModalOpen(true);
@@ -437,61 +401,49 @@ export default function Therapist() {
     }
     setInviting(true);
     try {
-      const { data: extClient, error: extError } = await supabase
-        .from('external_clients')
-        .insert({
-          therapist_user_id: user!.id,
-          display_name: data.displayName,
-          email: data.email || null,
-          phone: data.phone || null,
-          notes: data.notes || null,
-        })
-        .select('id')
-        .single();
-      if (extError) throw extError;
+      const { data: sessionData } = await supabase.auth.getSession();
+      const freshToken = sessionData?.session?.access_token;
+      const { data, error } = await supabase.functions.invoke('invite-or-attach-client', {
+        body: payload,
+        headers: freshToken ? { Authorization: `Bearer ${freshToken}` } : undefined,
+      });
+      if (error) throw error;
 
-      const { error: tcError } = await supabase
-        .from('therapist_clients')
-        .insert({
-          therapist_user_id: user!.id,
-          external_client_id: extClient.id,
-          status: 'active',
-          connected_at: new Date().toISOString(),
-        } as any);
-      if (tcError) throw tcError;
-
-      // If an email was provided, send a Theralink invitation that auto-connects them on signup.
-      let inviteSent = false;
-      if (data.email) {
-        const { error: inviteErr } = await supabase.functions.invoke(
-          'send-external-client-invite',
-          { body: { externalClientId: extClient.id } },
-        );
-        if (inviteErr) {
-          console.error('invite send error', inviteErr);
+      if ((data as any)?.mode === 'existing_user') {
+        if ((data as any).alreadyConnected) {
           toast({
-            title: 'Client added — invite not sent',
-            description: 'We saved the client but couldn\'t email the invitation. You can resend it later.',
-            variant: 'destructive',
+            title: 'Already in your list',
+            description: `${payload.name} is already connected to you.`,
           });
         } else {
-          inviteSent = true;
+          toast({
+            title: 'Invitation sent',
+            description: `${payload.name} will see a request to connect in their Theralink app.`,
+          });
         }
+      } else if ((data as any)?.mode === 'external') {
+        toast({
+          title: (data as any).emailSent ? 'Invitation on its way' : 'Client added',
+          description: (data as any).emailSent
+            ? `We emailed ${payload.name} a private invite. They'll be connected to you when they accept.`
+            : `${payload.name} is added — we couldn't send the invitation, you can try again from their profile.`,
+          variant: (data as any).emailSent ? undefined : 'destructive',
+        });
       }
-
-      toast({
-        title: inviteSent ? 'Client added & invited' : 'Client added',
-        description: inviteSent
-          ? `${data.displayName} will be connected to you when they sign up.`
-          : `${data.displayName} has been added to your client list.`,
-      });
       setInviteOpen(false);
       fetchData();
     } catch (err: any) {
-      toast({ title: "Error", description: err.message || "Failed to add external client.", variant: "destructive" });
+      toast({
+        title: "Couldn't add client",
+        description: err?.message || 'Something went wrong. Please try again in a moment.',
+        variant: 'destructive',
+      });
+    } finally {
+      setInviting(false);
     }
-    setInviting(false);
   };
+
+
 
   const handleRemoveClient = useCallback(async (therapistClientId: string) => {
     if (!user) return;
