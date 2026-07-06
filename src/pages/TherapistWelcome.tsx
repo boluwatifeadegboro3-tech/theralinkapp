@@ -61,7 +61,7 @@ export default function TherapistWelcome() {
         </div>
 
         <div className="mt-10 flex flex-col gap-3">
-          <Button size="lg" className="h-12 gap-2" onClick={skip}>
+          <Button size="lg" className="h-12 gap-2" onClick={openConsole}>
             Open my console
             <ArrowRight className="h-4 w-4" />
           </Button>
