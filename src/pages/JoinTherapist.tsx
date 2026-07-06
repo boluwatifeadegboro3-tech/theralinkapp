@@ -46,23 +46,32 @@ export default function JoinTherapist() {
       }
       const row = tokenData[0];
 
-      if (row.used_by) {
-        setState('error');
-        return;
-      }
-      if (new Date(row.expires_at) < new Date()) {
-        setState('expired');
-        return;
-      }
-
+      // Get therapist display name (used in every state)
       const { data: profile } = await supabase
         .from('profiles')
         .select('nickname, public_display_name')
         .eq('id', row.therapist_user_id)
         .single();
-      setTherapistName(
-        (profile as any)?.public_display_name || profile?.nickname || 'Your therapist',
-      );
+      const displayName =
+        (profile as any)?.public_display_name || profile?.nickname || 'Your therapist';
+      setTherapistName(displayName);
+
+      // Token already consumed — if the signed-in user is the one who accepted it,
+      // route them straight to the therapist relationship instead of showing "invalid".
+      if (row.used_by) {
+        if (user && row.used_by === user.id) {
+          navigate('/my-therapist', { replace: true });
+          return;
+        }
+        // Otherwise, offer a graceful path (already used by someone else, or not signed in).
+        setState('error');
+        return;
+      }
+
+      if (new Date(row.expires_at) < new Date()) {
+        setState('expired');
+        return;
+      }
 
       if (!user) {
         setState('login-required');
@@ -71,7 +80,8 @@ export default function JoinTherapist() {
       // Waiting for explicit user click — never consume on mount.
       setState('ready-to-accept');
     })();
-  }, [token, user]);
+  }, [token, user, navigate]);
+
 
   const handleAccept = async () => {
     if (!token || didAccept.current) return;
