@@ -89,6 +89,13 @@ export default function JournalNewEntry() {
         trimmed.split('\n').find((l) => l.trim())?.trim() ||
         'Untitled entry';
 
+      // Detect first-ever journal entry for a subtle delight toast.
+      const { count: priorCount } = await supabase
+        .from('check_ins')
+        .select('id', { count: 'exact', head: true })
+        .eq('user_id', user.id)
+        .eq('entry_type', 'journal');
+
       const { error } = await supabase.from('check_ins').insert({
         user_id: user.id,
         mood_int: null,
@@ -105,7 +112,7 @@ export default function JournalNewEntry() {
       titleDraft.clear();
       try { window.dispatchEvent(new CustomEvent('theralink:journal-saved')); } catch {}
       rememberFromText({ text: `${finalTitle}\n\n${trimmed}`, source_type: 'journal' });
-      toast({ title: '✨ Put down. Well done.' });
+      toast({ title: priorCount && priorCount > 0 ? '✨ Put down. Well done.' : '✨ Nice start.' });
       navigate('/history');
     } catch (err: any) {
       toast({ title: 'Could not save', description: err.message, variant: 'destructive' });
