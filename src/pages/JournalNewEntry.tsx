@@ -105,7 +105,7 @@ export default function JournalNewEntry() {
       titleDraft.clear();
       try { window.dispatchEvent(new CustomEvent('theralink:journal-saved')); } catch {}
       rememberFromText({ text: `${finalTitle}\n\n${trimmed}`, source_type: 'journal' });
-      toast({ title: 'Entry saved' });
+      toast({ title: '✨ Put down. Well done.' });
       navigate('/history');
     } catch (err: any) {
       toast({ title: 'Could not save', description: err.message, variant: 'destructive' });
