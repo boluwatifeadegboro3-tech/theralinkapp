@@ -217,12 +217,12 @@ export default function Reflections() {
             <BookOpen className="h-12 w-12 text-muted-foreground/40 mx-auto" />
             <div>
               <p className="text-muted-foreground font-medium">
-                {search ? 'No reflections match your search' : 'No reflections yet'}
+                {search ? 'Nothing matches that search yet.' : 'Understand what today is trying to tell you.'}
               </p>
               <p className="text-muted-foreground text-sm mt-1">
                 {search
-                  ? 'Try a different search term'
-                  : 'Start by writing your first reflection after a check in.'}
+                  ? 'Try a shorter phrase or a different feeling.'
+                  : 'A reflection is a short note to yourself after a check-in \u2014 what you noticed, what shifted.'}
               </p>
             </div>
             {!search && (
