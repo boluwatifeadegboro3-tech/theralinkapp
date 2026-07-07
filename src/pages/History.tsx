@@ -257,7 +257,7 @@ export default function History() {
               margin: 0,
             }}
           >
-            Loading…
+            Gathering your check-ins…
           </p>
         ) : filtered.length === 0 ? (
           <p
@@ -272,7 +272,7 @@ export default function History() {
               lineHeight: 1.55,
             }}
           >
-            Nothing here yet. Your first check in is just a tap away.
+            Your story starts with a single check-in. Take a moment when you&rsquo;re ready.
           </p>
         ) : (
           <>

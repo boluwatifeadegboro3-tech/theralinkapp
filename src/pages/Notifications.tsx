@@ -95,7 +95,7 @@ export default function Notifications() {
         </p>
 
         {isLoading && (
-          <p className="text-sm text-muted-foreground">Loading…</p>
+          <p className="text-sm text-muted-foreground">Catching you up…</p>
         )}
 
         {!isLoading && !hasAny && (
@@ -103,6 +103,9 @@ export default function Notifications() {
             <Bell className="h-8 w-8 text-muted-foreground/40 mx-auto mb-4" />
             <p className="font-display italic text-xl text-muted-foreground">
               You&apos;re all caught up.
+            </p>
+            <p className="text-sm text-muted-foreground/80 mt-2">
+              We&apos;ll let you know the moment something needs you.
             </p>
           </div>
         )}
