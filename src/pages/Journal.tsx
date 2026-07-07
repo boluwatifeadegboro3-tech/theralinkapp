@@ -102,7 +102,7 @@ export default function Journal() {
   if (authLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center" style={{ background: CREAM }}>
-        <div className="animate-pulse" style={{ color: MUTED }}>Loading…</div>
+        <div className="animate-pulse" style={{ color: MUTED }}>Opening your journal…</div>
       </div>
     );
   }
