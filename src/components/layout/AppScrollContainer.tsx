@@ -38,7 +38,6 @@ export const AppScrollContainer = forwardRef<HTMLElement, AppScrollContainerProp
         ref={(node) => {
           innerRef.current = node;
           setEl(node);
-          registerAppScrollEl(node);
           if (typeof externalRef === 'function') externalRef(node);
           else if (externalRef) (externalRef as React.MutableRefObject<HTMLElement | null>).current = node;
         }}
