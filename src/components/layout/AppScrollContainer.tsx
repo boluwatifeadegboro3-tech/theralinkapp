@@ -41,12 +41,13 @@ export const AppScrollContainer = forwardRef<HTMLElement, AppScrollContainerProp
         }}
         role="main"
         className={cn(
-          'flex-1 min-h-0 w-full overflow-y-auto overscroll-contain',
+          // Passthrough surface — document scrolls, not this element. Avoids
+          // nested scroll containers that iOS Safari mis-routes touches to.
+          'w-full',
           padBottomNav && 'pb-[var(--bottom-nav-height)] md:pb-0',
           className,
         )}
         style={{
-          WebkitOverflowScrolling: 'touch',
           paddingLeft: 'env(safe-area-inset-left)',
           paddingRight: 'env(safe-area-inset-right)',
         }}
