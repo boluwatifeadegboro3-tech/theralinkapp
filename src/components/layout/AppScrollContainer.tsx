@@ -21,8 +21,11 @@ export const AppScrollContainer = forwardRef<HTMLElement, AppScrollContainerProp
     const innerRef = useRef<HTMLElement | null>(null);
     const [el, setEl] = useState<HTMLElement | null>(null);
 
+    // Document is the scroll surface now (see index.css). We intentionally
+    // do NOT register this element with useAppScroll so subscribers (bottom
+    // nav) fall back to the window listener.
     useEffect(() => {
-      registerAppScrollEl(innerRef.current);
+      registerAppScrollEl(null);
       return () => registerAppScrollEl(null);
     }, []);
 
