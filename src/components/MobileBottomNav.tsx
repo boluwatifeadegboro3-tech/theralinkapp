@@ -1,4 +1,5 @@
 import { forwardRef, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { NavLink } from 'react-router-dom';
 import { Home, BookOpen, BarChart2, AlertTriangle, User, Stethoscope, Shield, Building2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -121,7 +122,7 @@ export const MobileBottomNav = forwardRef<HTMLElement>(function MobileBottomNav(
     ? [...baseNavItems.slice(0, 3), portalItem, baseNavItems[4]]
     : baseNavItems;
 
-  return (
+  const navMarkup = (
     <nav
       ref={ref}
       className="fixed bottom-0 left-0 right-0 z-50 bg-card/95 backdrop-blur-xl border-t border-card-border"
@@ -170,5 +171,11 @@ export const MobileBottomNav = forwardRef<HTMLElement>(function MobileBottomNav(
       </div>
     </nav>
   );
+
+  // Portal to document.body so `position: fixed` is anchored to the viewport,
+  // not to any transformed ancestor (e.g. the framer-motion route wrapper).
+  if (typeof document === 'undefined') return null;
+  return createPortal(navMarkup, document.body);
 });
+
 
