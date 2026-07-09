@@ -75,7 +75,7 @@ export default function Overwhelmed() {
             {items.map((v, i) => (
               <div
                 key={i}
-                className="flex items-center gap-3 px-4 py-3 rounded-2xl bg-white"
+                className="flex items-center gap-3 px-4 py-3 rounded-2xl bg-card"
                 style={{ border: '1px solid rgba(74,124,106,0.18)' }}
               >
                 <span

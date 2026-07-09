@@ -1064,9 +1064,8 @@ function Step5({ reflection, loading, plan, personalizing, onPickStep, onTalkToT
               key={s.id}
               type="button"
               onClick={() => onPickStep(s)}
-              className="w-full text-left rounded-2xl p-4 transition-colors hover:bg-white"
+              className="w-full text-left rounded-2xl p-4 transition-colors bg-card hover:bg-card/80"
               style={{
-                background: '#ffffff',
                 border: `1px solid ${SAGE}33`,
               }}
             >

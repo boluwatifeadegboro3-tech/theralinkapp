@@ -380,8 +380,7 @@ export function HomeView({
             {alerts.slice(0, 5).map((c) => (
               <div
                 key={c.id}
-                className="rounded-[18px] p-4 flex items-center gap-3 border-[1.5px] bg-[#fffaf9]"
-                style={{ borderColor: '#fad4d0' }}
+                className="rounded-[18px] p-4 flex items-center gap-3 border-[1.5px] bg-destructive/5 border-destructive/20"
               >
                 <div className="w-10 h-10 rounded-xl bg-secondary/15 text-secondary flex items-center justify-center shrink-0">
                   <AlertTriangle className="h-4 w-4" />

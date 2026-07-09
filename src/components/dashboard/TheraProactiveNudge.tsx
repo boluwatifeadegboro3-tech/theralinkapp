@@ -34,7 +34,7 @@ export function TheraProactiveNudge() {
 
   return (
     <div
-      className="relative rounded-2xl px-4 py-3.5 pr-9 text-sm bg-white"
+      className="relative rounded-2xl px-4 py-3.5 pr-9 text-sm bg-card"
       style={{ borderLeft: `3px solid ${accent}`, border: '1px solid rgba(74,124,106,0.18)', borderLeftWidth: 3, borderLeftColor: accent }}
     >
       <p className="eyebrow mb-1" style={{ color: accent }}>From Thera</p>

@@ -89,7 +89,7 @@ export default function RoleSelect() {
           >
             <div className="flex items-start gap-4">
               <div className="w-14 h-14 rounded-2xl bg-card/70 flex items-center justify-center shrink-0">
-                <Heart className="h-6 w-6 text-[#b8975a]" strokeWidth={2.25} />
+                <Heart className="h-6 w-6 text-gold" strokeWidth={2.25} />
               </div>
               <div className="flex-1 min-w-0">
                 <p className="font-display text-xl text-foreground leading-tight">

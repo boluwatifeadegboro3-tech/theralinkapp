@@ -106,7 +106,7 @@ export default function Grief() {
             key={c.t}
             type="button"
             onClick={() => navigate(c.to)}
-            className="w-full text-left rounded-2xl p-4 bg-white"
+            className="w-full text-left rounded-2xl p-4 bg-card"
             style={{ border: '1px solid rgba(74,124,106,0.18)' }}
           >
             <p
