@@ -189,6 +189,7 @@ export default function Reflect() {
                       resize: 'none',
                     }}
                   />
+                  <ReflectPromptSuggestions onPick={(text) => setA1((prev) => prev ? prev : text)} />
                   {a1.trim() && (
                     <div style={{ display: 'flex', justifyContent: 'center', marginTop: 24 }}>
                       <button
