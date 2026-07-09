@@ -605,9 +605,50 @@ Keep this in mind — connect what they say back to this when it's relevant, but
 What you remember about this person. Use it the way a trusted friend would — bring something up gently only when it's relevant. Items marked [likely] or [hypothesis] are guesses; never present them as fact. Never list these back.`;
           if (stable.length) userContext += `\n\n**Long-term:**\n${stable.join("\n")}`;
           if (active.length) userContext += `\n\n**Currently in their life:**\n${active.join("\n")}`;
+
+          // Gentle callback: pick one stable, important fact last_seen >5 days ago (and <60d).
+          const now = Date.now();
+          const callback = facts.find((f: any) => {
+            if (f.scope !== "stable") return false;
+            if ((f.importance ?? 0) < 5) return false;
+            if (f.certainty !== "observed") return false;
+            const last = new Date(f.last_seen_at).getTime();
+            const days = (now - last) / 86_400_000;
+            return days >= 5 && days <= 60;
+          });
+          if (callback) {
+            const dayName = new Date(callback.last_seen_at).toLocaleDateString("en-US", { weekday: "long" });
+            userContext += `\n\n## Gentle callback (optional opener)
+If this feels natural at the START of a fresh conversation only, you may reference "${callback.subject}" — last mentioned on a ${dayName}. Example phrasing: "Last ${dayName} you mentioned ${callback.subject}. How is that sitting now?" Do NOT use this mid-conversation. Do NOT force it if the user opened with something else.`;
+          }
         }
       } catch (e) {
         console.error("memory fetch failed", e);
+      }
+
+      // === Check-in themes: last 3 distinct themes across recent check-ins ===
+      try {
+        const { data: themeRows } = await supabase
+          .from("check_in_themes")
+          .select("theme, created_at")
+          .eq("user_id", authenticatedUserId)
+          .order("created_at", { ascending: false })
+          .limit(20);
+        if (themeRows && themeRows.length > 0) {
+          const seen = new Set<string>();
+          const distinct: string[] = [];
+          for (const t of themeRows as any[]) {
+            const th = String(t.theme || "").trim();
+            if (th && !seen.has(th)) { seen.add(th); distinct.push(th); }
+            if (distinct.length >= 3) break;
+          }
+          if (distinct.length > 0) {
+            userContext += `\n\n## Recent Check-in Themes
+Threads running through their recent check-ins: ${distinct.join(", ")}. Reference gently only when it fits.`;
+          }
+        }
+      } catch (e) {
+        console.error("themes fetch failed", e);
       }
 
       if (userContext) {

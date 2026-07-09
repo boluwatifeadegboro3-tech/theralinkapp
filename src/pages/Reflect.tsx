@@ -6,6 +6,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { fireMilestone } from '@/lib/milestones';
 import { toast } from '@/hooks/use-toast';
+import { ReflectPromptSuggestions } from '@/components/reflect/ReflectPromptSuggestions';
 
 const CREAM = '#f7f4ef';
 const FOREST = '#2d4a3e';
@@ -188,6 +189,7 @@ export default function Reflect() {
                       resize: 'none',
                     }}
                   />
+                  <ReflectPromptSuggestions onPick={(text) => setA1((prev) => prev ? prev : text)} />
                   {a1.trim() && (
                     <div style={{ display: 'flex', justifyContent: 'center', marginTop: 24 }}>
                       <button
