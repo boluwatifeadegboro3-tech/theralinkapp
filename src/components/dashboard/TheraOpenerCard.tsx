@@ -70,7 +70,7 @@ export function TheraOpenerCard() {
 
   return (
     <div
-      className="relative rounded-2xl px-4 py-3.5 pr-9 bg-white"
+      className="relative rounded-2xl px-4 py-3.5 pr-9 bg-card"
       style={{ border: '1px solid rgba(74,124,106,0.18)', borderLeft: `3px solid ${ACCENT}` }}
     >
       <p className="eyebrow mb-1" style={{ color: ACCENT }}>Thera wants to ask you something</p>

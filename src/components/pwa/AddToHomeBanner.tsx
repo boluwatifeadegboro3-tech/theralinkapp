@@ -140,7 +140,7 @@ export function AddToHomeBanner() {
       aria-label="Add Theralink to your home screen"
     >
       <div
-        className="pointer-events-auto mx-auto max-w-md rounded-2xl border bg-[#f7f4ef] shadow-md px-4 py-3 flex items-start gap-3"
+        className="pointer-events-auto mx-auto max-w-md rounded-2xl border bg-cream shadow-md px-4 py-3 flex items-start gap-3"
         style={{ borderColor: '#efeae0', color: '#1e3a2f' }}
       >
         <div

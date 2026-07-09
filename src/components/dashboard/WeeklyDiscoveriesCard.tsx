@@ -44,7 +44,7 @@ export function WeeklyDiscoveriesCard() {
         {discoveries.map((d) => (
           <article
             key={d.id}
-            className="relative rounded-2xl px-4 py-3.5 pr-9 bg-white"
+            className="relative rounded-2xl px-4 py-3.5 pr-9 bg-card"
             style={{ border: '1px solid rgba(74,124,106,0.18)', borderLeft: `3px solid ${ACCENT}` }}
           >
             <div className="flex items-center gap-2 mb-1.5">

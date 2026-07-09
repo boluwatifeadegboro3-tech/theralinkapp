@@ -96,7 +96,7 @@ export function ClientSidebar() {
 
       <NavLink
         to="/get-help"
-        className="mt-auto flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-[#a04040] hover:bg-[#a04040]/10 transition-colors"
+        className="mt-auto flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-destructive hover:bg-destructive/10 transition-colors"
       >
         <AlertTriangle className="h-4 w-4 shrink-0" strokeWidth={1.75} />
         <span>Not okay right now?</span>
