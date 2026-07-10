@@ -128,6 +128,17 @@ export default function Profile() {
     }
   }, [user, authLoading, navigate]);
 
+  // Scroll to hash target (e.g. /profile#notifications) after mount
+  useEffect(() => {
+    if (!location.hash) return;
+    const id = location.hash.replace('#', '');
+    const raf = requestAnimationFrame(() => {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [location.hash]);
+
   useEffect(() => {
     if (profile) {
       setNickname(profile.nickname || '');
@@ -323,9 +334,11 @@ export default function Profile() {
                   />
                 </CollapsibleSection>
 
+                <div id="notifications" style={{ scrollMarginTop: '80px' }}>
                 <CollapsibleSection
                   title={t('settings:notifications.title', 'Notifications')}
                   icon={<span className="h-5 w-5 text-primary">🔔</span>}
+                  defaultOpen={typeof window !== 'undefined' && window.location.hash === '#notifications'}
                 >
                   <NotificationSettings
                     preferences={preferences}
@@ -335,6 +348,7 @@ export default function Profile() {
                     <NudgeTimeCard />
                   </div>
                 </CollapsibleSection>
+                </div>
 
                 {/* Theme & Voice — collapsible */}
                 <CollapsibleSection

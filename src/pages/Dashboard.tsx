@@ -85,7 +85,27 @@ export default function Dashboard() {
       })();
       return () => { cancelled = true; };
     }
-  }, [user, profile, authLoading, navigate]);
+
+    // Therapist role landing on /dashboard: redirect atomically based on
+    // application status. Prevents any client-dashboard flash.
+    if (!authLoading && profile && userRole && (userRole === 'therapist' || userRole === 'admin')) {
+      let cancelled = false;
+      (async () => {
+        const { data } = await supabase
+          .from('therapist_applications')
+          .select('status')
+          .eq('user_id', user!.id)
+          .order('submitted_at', { ascending: false })
+          .limit(1)
+          .maybeSingle();
+        if (cancelled) return;
+        if (data?.status === 'approved') navigate('/therapist', { replace: true });
+        else if (data) navigate('/therapist-pending', { replace: true });
+        else navigate('/become-therapist', { replace: true });
+      })();
+      return () => { cancelled = true; };
+    }
+  }, [user, profile, userRole, authLoading, navigate]);
 
   // Streak milestone fireworks (kept from previous implementation)
   const { streak: currentStreak } = calculateStreakWithShield(checkIns);
@@ -111,15 +131,24 @@ export default function Dashboard() {
     [profile?.onboarding_goals]
   );
 
-  // Prevent dashboard flash for therapist applicants while Auth.tsx resolves
-  // their post-auth route (therapist_applications lookup is async).
-  const isTherapistRole = userRole === 'therapist';
+  // Prevent dashboard flash for therapist applicants while their post-auth route
+  // resolves. We wait for BOTH profile and role to be known, and we also block
+  // render while the therapist_applications lookup effect above is running.
+  const isTherapistRole = userRole === 'therapist' || userRole === 'admin';
+  const intentIsTherapist = ((profile as any)?.intent_role || '').toLowerCase() === 'therapist';
   const onboardingIncomplete = profile && !profile.onboarding_completed;
 
   // Therapists should never see the client dashboard — redirect handled in effect above.
-  // Only show splash while genuinely loading, or while a therapist account is being
-  // redirected away. Clients with completed onboarding fall through and render.
-  if (authLoading || !profile || isTherapistRole || onboardingIncomplete) {
+  // Block render until: auth resolved, profile loaded, role resolved (not null),
+  // and user is confirmed to be a client with completed onboarding.
+  if (
+    authLoading ||
+    !profile ||
+    userRole === null ||
+    isTherapistRole ||
+    intentIsTherapist ||
+    onboardingIncomplete
+  ) {
     return <div className="route-frame" style={{ backgroundColor: '#f7f4ef' }} aria-hidden="true" />;
   }
 

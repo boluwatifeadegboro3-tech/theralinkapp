@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import confetti from 'canvas-confetti';
+// Confetti removed from onboarding — celebrations reserved for post-approval only.
 import { ArrowRight, ArrowLeft, Stethoscope, Sparkles, Check, UserPlus, Mail, Globe } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -288,8 +288,7 @@ export default function TherapistIntake() {
       await refreshProfile();
       setDone(true);
 
-      const colors = ['#4a7c6a', '#b8975a', '#1e3a2f'];
-      confetti({ particleCount: 80, spread: 70, origin: { y: 0.4 }, colors });
+      // Confetti intentionally removed — onboarding should feel calm and professional.
 
       setTimeout(() => navigate('/therapist-signup'), 2200);
     } catch (e: any) {
