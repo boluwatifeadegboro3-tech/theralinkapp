@@ -323,9 +323,11 @@ export default function Profile() {
                   />
                 </CollapsibleSection>
 
+                <div id="notifications" style={{ scrollMarginTop: '80px' }}>
                 <CollapsibleSection
                   title={t('settings:notifications.title', 'Notifications')}
                   icon={<span className="h-5 w-5 text-primary">🔔</span>}
+                  defaultOpen={typeof window !== 'undefined' && window.location.hash === '#notifications'}
                 >
                   <NotificationSettings
                     preferences={preferences}
@@ -335,6 +337,7 @@ export default function Profile() {
                     <NudgeTimeCard />
                   </div>
                 </CollapsibleSection>
+                </div>
 
                 {/* Theme & Voice — collapsible */}
                 <CollapsibleSection
