@@ -288,8 +288,7 @@ export default function TherapistIntake() {
       await refreshProfile();
       setDone(true);
 
-      const colors = ['#4a7c6a', '#b8975a', '#1e3a2f'];
-      confetti({ particleCount: 80, spread: 70, origin: { y: 0.4 }, colors });
+      // Confetti intentionally removed — onboarding should feel calm and professional.
 
       setTimeout(() => navigate('/therapist-signup'), 2200);
     } catch (e: any) {
