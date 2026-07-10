@@ -85,7 +85,27 @@ export default function Dashboard() {
       })();
       return () => { cancelled = true; };
     }
-  }, [user, profile, authLoading, navigate]);
+
+    // Therapist role landing on /dashboard: redirect atomically based on
+    // application status. Prevents any client-dashboard flash.
+    if (!authLoading && profile && userRole && (userRole === 'therapist' || userRole === 'admin')) {
+      let cancelled = false;
+      (async () => {
+        const { data } = await supabase
+          .from('therapist_applications')
+          .select('status')
+          .eq('user_id', user!.id)
+          .order('submitted_at', { ascending: false })
+          .limit(1)
+          .maybeSingle();
+        if (cancelled) return;
+        if (data?.status === 'approved') navigate('/therapist', { replace: true });
+        else if (data) navigate('/therapist-pending', { replace: true });
+        else navigate('/become-therapist', { replace: true });
+      })();
+      return () => { cancelled = true; };
+    }
+  }, [user, profile, userRole, authLoading, navigate]);
 
   // Streak milestone fireworks (kept from previous implementation)
   const { streak: currentStreak } = calculateStreakWithShield(checkIns);
