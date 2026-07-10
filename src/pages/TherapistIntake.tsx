@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import confetti from 'canvas-confetti';
+// Confetti removed from onboarding — celebrations reserved for post-approval only.
 import { ArrowRight, ArrowLeft, Stethoscope, Sparkles, Check, UserPlus, Mail, Globe } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
