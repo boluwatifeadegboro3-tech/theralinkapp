@@ -128,6 +128,17 @@ export default function Profile() {
     }
   }, [user, authLoading, navigate]);
 
+  // Scroll to hash target (e.g. /profile#notifications) after mount
+  useEffect(() => {
+    if (!location.hash) return;
+    const id = location.hash.replace('#', '');
+    const raf = requestAnimationFrame(() => {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [location.hash]);
+
   useEffect(() => {
     if (profile) {
       setNickname(profile.nickname || '');
