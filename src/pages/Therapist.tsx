@@ -322,6 +322,15 @@ export default function Therapist() {
       setClients(enrichedClients);
     }
 
+    // Pending client_invitations for this therapist
+    const { data: invitesData } = await supabase
+      .from('client_invitations')
+      .select('id, invited_email, status, expires_at, created_at, message')
+      .eq('therapist_user_id', user.id)
+      .eq('status', 'pending')
+      .order('created_at', { ascending: false });
+    setPendingInvitations(invitesData ?? []);
+
     const { data: assignmentsData } = await supabase
       .from('therapist_assignments')
       .select('*')
