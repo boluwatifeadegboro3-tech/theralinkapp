@@ -88,7 +88,16 @@ export default function Dashboard() {
 
     // Therapist role landing on /dashboard: redirect atomically based on
     // application status. Prevents any client-dashboard flash.
+    // UNLESS the therapist has explicitly chosen to preview the client
+    // dashboard (via the "Client dashboard" link in TherapistLayout, which
+    // sets ?as=client and a sessionStorage flag).
     if (!authLoading && profile && userRole && (userRole === 'therapist' || userRole === 'admin')) {
+      const url = new URL(window.location.href);
+      const asClient = url.searchParams.get('as') === 'client';
+      let previewFlag = false;
+      try { previewFlag = sessionStorage.getItem('therapist_preview_client') === '1'; } catch {}
+      if (asClient || previewFlag) return; // allow render; do not redirect
+
       let cancelled = false;
       (async () => {
         const { data } = await supabase
