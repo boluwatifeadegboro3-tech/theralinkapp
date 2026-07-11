@@ -1,25 +1,23 @@
-## Plan
+## Changes
 
-1. **Fix the blank “Explore TheraLink while you wait” path**
-   - Update every therapist waiting-screen button to set client-preview mode before routing.
-   - Specifically fix the submitted-success screen that still routes to `/dashboard` without preview mode.
-   - Make the dashboard fallback show a real loading/redirect state instead of a blank white frame if therapist routing is still resolving.
+### 1. "Start Your Application" → new onboarding flow
+In `src/pages/BecomeTherapist.tsx`, both `navigate('/therapist-signup')` call sites (line 39 and line 205) get changed to `navigate('/therapist/onboarding')` so the button opens the new therapist onboarding wizard (`TherapistOnboarding.tsx`) instead of the old `TherapistSignup.tsx` form.
 
-2. **Fix welcome emails not sending**
-   - Replace the direct legacy welcome-email sender with the project’s verified app-email pipeline.
-   - Add/register a proper welcome email template so welcome emails are logged, queued, retried, and visible in email monitoring.
-   - Wire therapist signup to send the welcome email through that reliable queue.
+The old `/therapist-signup` route stays mounted in `App.tsx` for now (in case any deep links exist) but nothing in the UI points to it anymore.
 
-3. **Fix admin application notifications reliably**
-   - Keep the existing admin application email path, but make the signup flow surface/log backend email failures instead of silently swallowing them.
-   - Keep the in-app admin notification as backup so admins are notified even if an inbox filters the email.
+### 2. Restore the previous welcome email
+Revert my recent changes to the welcome-email pipeline back to the original direct-Resend implementation:
 
-4. **Deploy and verify**
-   - Deploy the changed email functions.
-   - Verify the email domain/queue remains healthy and confirm a recent send is recorded.
-   - Verify the therapist Explore button lands on a populated client dashboard instead of a blank page.
+- `supabase/functions/send-welcome-email/index.ts` — restore the previous version (commit `911397a4`): direct `RESEND_API_KEY` fetch call, inline branded HTML, no queue / no `send-transactional-email` invocation.
+- Delete the new template `supabase/functions/_shared/transactional-email-templates/welcome-email.tsx` I just created.
+- Remove the `'welcome-email'` entry from `supabase/functions/_shared/transactional-email-templates/registry.ts`.
+- Redeploy `send-welcome-email`.
 
-## Technical notes
+TherapistSignup / signup call sites keep invoking `send-welcome-email` the same way — they don't need to change because the function's external contract is identical.
 
-- The email domain is already verified and the live queue is healthy; recent admin application emails show as `sent`, but the welcome email path is not logged because it bypasses the app-email queue.
-- One Explore button was fixed previously, but the submitted-success button in the therapist signup page still navigates to `/dashboard` without the preview flag, which triggers the blank therapist guard.
+### 3. Admin therapist application notification
+Left alone — user asked specifically about the welcome/customer email, and the admin notification path was already using the previous pipeline.
+
+## Verification
+- Click "Start Your Application" on `/become-therapist` → confirm it lands on the new onboarding wizard.
+- Trigger a signup → confirm the previous-style welcome email arrives (Resend logs + inbox).
