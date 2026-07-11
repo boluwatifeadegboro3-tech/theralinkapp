@@ -14,16 +14,18 @@ export function TherapistDataExportCard() {
     if (!user) return;
     setBusy(true);
     try {
+      const db = supabase as any;
+      const grab = (table: string, col: string) => db.from(table).select('*').eq(col, user.id);
       const [profile, application, credentials, clients, invitations, notes, sessions, availability, subscription] = await Promise.all([
-        supabase.from('profiles').select('*').eq('id', user.id).maybeSingle(),
-        supabase.from('therapist_applications').select('*').eq('user_id', user.id).maybeSingle(),
-        supabase.from('therapist_credentials').select('*').eq('user_id', user.id),
-        supabase.from('therapist_clients').select('*').eq('therapist_user_id', user.id),
-        supabase.from('client_invitations').select('*').eq('therapist_user_id', user.id),
-        supabase.from('therapist_session_notes').select('*').eq('therapist_user_id', user.id),
-        supabase.from('therapist_client_video_sessions').select('*').eq('therapist_user_id', user.id),
-        supabase.from('therapist_availability_slots').select('*').eq('therapist_user_id', user.id),
-        supabase.from('therapist_subscriptions').select('*').eq('user_id', user.id).maybeSingle(),
+        db.from('profiles').select('*').eq('id', user.id).maybeSingle(),
+        grab('therapist_applications', 'user_id').maybeSingle(),
+        grab('therapist_credentials', 'user_id'),
+        grab('therapist_clients', 'therapist_user_id'),
+        grab('client_invitations', 'therapist_user_id'),
+        grab('therapist_session_notes', 'therapist_user_id'),
+        grab('therapist_client_video_sessions', 'therapist_user_id'),
+        grab('therapist_availability_slots', 'therapist_user_id'),
+        grab('therapist_subscriptions', 'user_id').maybeSingle(),
       ]);
 
       const payload = {
