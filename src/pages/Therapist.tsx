@@ -388,6 +388,7 @@ export default function Therapist() {
     if (!user || (userRole !== 'therapist' && userRole !== 'admin')) return;
     const tables = [
       'therapist_clients',
+      'client_invitations',
       'session_requests',
       'therapist_assignments',
       'therapist_session_notes',
