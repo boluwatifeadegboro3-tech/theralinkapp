@@ -441,7 +441,18 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                 type="button"
                 onClick={() => {
                   markComplete(idx);
-                  if (hasRoute) navigate(canonicalRoute);
+                  if (!hasRoute) return;
+                  // Pass slot context to Thera so the chat opens continuing this focus step.
+                  if (safeTool === 'thera_ai') {
+                    const slotKey = s.when === 'Right now'
+                      ? 'right_now'
+                      : s.when === 'Later today'
+                        ? 'later_today'
+                        : 'tonight';
+                    navigate(`${canonicalRoute}?from=${slotKey}`);
+                  } else {
+                    navigate(canonicalRoute);
+                  }
                 }}
                 className="tap w-full flex items-center gap-3 text-left rounded-xl px-3 py-3 transition-colors"
                 style={{
