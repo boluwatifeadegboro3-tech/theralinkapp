@@ -4236,6 +4236,45 @@ export type Database = {
         }
         Relationships: []
       }
+      therapist_oauth_connections: {
+        Row: {
+          access_token: string
+          account_email: string | null
+          created_at: string
+          expires_at: string | null
+          id: string
+          provider: string
+          refresh_token: string | null
+          scope: string | null
+          therapist_user_id: string
+          updated_at: string
+        }
+        Insert: {
+          access_token: string
+          account_email?: string | null
+          created_at?: string
+          expires_at?: string | null
+          id?: string
+          provider: string
+          refresh_token?: string | null
+          scope?: string | null
+          therapist_user_id: string
+          updated_at?: string
+        }
+        Update: {
+          access_token?: string
+          account_email?: string | null
+          created_at?: string
+          expires_at?: string | null
+          id?: string
+          provider?: string
+          refresh_token?: string | null
+          scope?: string | null
+          therapist_user_id?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       therapist_referrals: {
         Row: {
           created_at: string
