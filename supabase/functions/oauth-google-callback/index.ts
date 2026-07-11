@@ -29,7 +29,7 @@ Deno.serve(async (req) => {
 
     const parsed = Body.safeParse(await req.json())
     if (!parsed.success) return json({ error: 'bad_request', detail: parsed.error.flatten() }, 400)
-    const { code, state } = parsed.data
+    const { code, state, redirect_uri } = parsed.data
 
     const stateData = await verifyOAuthState(state)
     if (stateData.user_id !== user.id || stateData.provider !== 'google') {
@@ -38,9 +38,7 @@ Deno.serve(async (req) => {
 
     const clientId = Deno.env.get('GOOGLE_OAUTH_CLIENT_ID')!
     const clientSecret = Deno.env.get('GOOGLE_OAUTH_CLIENT_SECRET')!
-
-    const rawBody = await req.json()
-    const redirectUri = rawBody.redirect_uri || `${new URL(req.headers.get('origin') || 'https://theralinkapp.me').origin}/integrations/google/callback`
+    const redirectUri = redirect_uri || 'https://theralinkapp.me/integrations/google/callback'
 
     const tokenRes = await fetch(GOOGLE_TOKEN_URL, {
       method: 'POST',
