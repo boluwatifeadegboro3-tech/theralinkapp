@@ -162,7 +162,7 @@ export default function Spiralling() {
             </button>
             <button
               type="button"
-              onClick={() => navigate('/thera')}
+              onClick={() => navigate('/thera?from=moment_spiralling')}
               className="px-5 py-2.5 rounded-full text-[13px]"
               style={{
                 background: 'rgba(216,226,220,0.1)',

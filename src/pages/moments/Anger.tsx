@@ -141,7 +141,7 @@ export default function Anger() {
           <div className="mt-8 flex items-center justify-center gap-3">
             <button
               type="button"
-              onClick={() => navigate('/thera')}
+              onClick={() => navigate('/thera?from=moment_anger')}
               className="px-4 py-2.5 rounded-full text-[12px]"
               style={{
                 background: 'rgba(247,244,239,0.15)',
