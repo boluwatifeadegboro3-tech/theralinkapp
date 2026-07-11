@@ -316,10 +316,10 @@ Deno.serve(async (req) => {
     }
 
 
-    // Last 7 days of focuses for anti-repetition.
+    // Last 7 days of focuses for anti-repetition + cross-day continuity.
     const { data: history } = await admin
       .from("daily_focus")
-      .select("focus_date,theme,opening_line,steps")
+      .select("focus_date,theme,opening_line,steps,completions")
       .eq("user_id", user.id)
       .neq("focus_date", today)
       .order("focus_date", { ascending: false })
@@ -331,6 +331,7 @@ Deno.serve(async (req) => {
       opening_line: h.opening_line ?? "",
       step_tools: Array.isArray(h.steps) ? h.steps.map((s: any) => s?.tool ?? "none") : [],
       step_instructions: Array.isArray(h.steps) ? h.steps.map((s: any) => s?.instruction ?? "") : [],
+      completed_slots: Array.isArray(h.completions) ? h.completions.map((c: any) => c?.slot).filter(Boolean) : [],
     }));
 
     // Tone signal — last 14 days check-ins (small footprint, just for mood/stress trend).
