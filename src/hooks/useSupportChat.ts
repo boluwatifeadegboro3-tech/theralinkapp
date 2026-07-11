@@ -126,6 +126,82 @@ export function useSupportChat() {
     }
   }, [user]);
 
+  // Contextual openings for entries from anywhere in the app.
+  // Keeps Thera aware of *why* the user opened this chat.
+  const primeFromContext = useCallback(async (source: string, ref?: string | null): Promise<boolean> => {
+    if (!source) return true;
+    if (!user) return false;
+    const key = `${source}:${ref ?? ''}`;
+    if (primedCheckInRef.current === key) return true;
+    primedCheckInRef.current = key;
+
+    const map: Record<string, { content: string; chips?: string[] }> = {
+      carrying_update: {
+        content: "I noticed you updated what you're carrying. Tell me more about what's been happening.",
+        chips: ['Where do I start?', 'Something changed', 'Sit with me'],
+      },
+      todays_focus: {
+        content: "You opened today's focus. What's most alive for you in it right now?",
+        chips: ['Talk it through', 'I feel stuck', 'Help me start'],
+      },
+      right_now: {
+        content: "You came here from Right Now. What's happening in your body or mind at this moment?",
+        chips: ['I need to calm down', 'I feel overwhelmed', "Let's slow down"],
+      },
+      later_today: {
+        content: "You opened Later Today. How do you want the rest of the day to feel?",
+        chips: ['I need a plan', "I'm anxious about later", 'Help me pace myself'],
+      },
+      tonight: {
+        content: "You opened tonight's step. What felt heaviest today?",
+        chips: ['Wind me down', "I can't sleep", 'Reflect with me'],
+      },
+      reflection: {
+        content: "You're heading into reflection. What would help most, unpacking something or just being heard?",
+        chips: ['Just listen', 'Help me unpack', 'Name what I feel'],
+      },
+      journal_prompt: {
+        content: "You came from a journal prompt. Want to talk through what's coming up before you write?",
+        chips: ["Let's talk it out", 'Help me find words', 'Skip and write'],
+      },
+      notification: {
+        content: "You came here from a notification. What made you tap through?",
+        chips: ['A feeling', 'Something happened', 'Just checking in'],
+      },
+      mood_insight: {
+        content: "You opened this from a mood insight. Has anything changed since your last check-in?",
+        chips: ['Yes, a lot', 'A little', 'Not really'],
+      },
+    };
+
+    // Moment pages: moment_spiralling, moment_anger, moment_grief…
+    if (source.startsWith('moment_')) {
+      const name = source.replace('moment_', '').replace(/_/g, ' ');
+      map[source] = {
+        content: `You just came from the ${name} moment. Do you want to stay with it, or move through what's underneath?`,
+        chips: ['Stay with it', "What's underneath?", 'Ground me'],
+      };
+    }
+
+    const opening = map[source];
+    if (!opening) return true;
+
+    setMessages((prev) => {
+      if (prev.some((m) => m.id === `context-${key}`)) return prev;
+      return [
+        ...prev,
+        {
+          id: `context-${key}`,
+          role: 'assistant',
+          content: opening.content,
+          timestamp: new Date(),
+          chips: opening.chips,
+        },
+      ];
+    });
+    return true;
+  }, [user]);
+
   // Fetch all conversations for the user
   const fetchConversations = useCallback(async () => {
     if (!user) return;
