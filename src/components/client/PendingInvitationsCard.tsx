@@ -1,0 +1,110 @@
+import { useEffect, useState, useCallback } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { supabase } from '@/integrations/supabase/client';
+import { useAuth } from '@/lib/auth';
+import { useToast } from '@/hooks/use-toast';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { UserPlus, Loader2, Clock, Inbox } from 'lucide-react';
+import { formatDistanceToNow } from 'date-fns';
+
+interface InvitationRow {
+  id: string;
+  token: string;
+  therapist_user_id: string;
+  message: string | null;
+  status: 'pending' | 'accepted' | 'declined' | 'expired' | 'cancelled';
+  expires_at: string;
+  created_at: string;
+  therapist?: {
+    public_display_name: string | null;
+    nickname: string | null;
+    public_photo_url: string | null;
+    public_modality: string | null;
+  } | null;
+}
+
+/**
+ * Compact card shown on the client dashboard when the signed-in user has
+ * one or more pending therapist invitations. Accept/decline are routed to
+ * the /invite/:token page so the full flow (with personal message + terms)
+ * is respected — never one-click auto-connect from a dashboard button.
+ */
+export function PendingInvitationsCard() {
+  const { user } = useAuth();
+  const navigate = useNavigate();
+  const [rows, setRows] = useState<InvitationRow[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  const load = useCallback(async () => {
+    if (!user) return;
+    setLoading(true);
+    // Rely on RLS — the "invited users can view" policy already scopes.
+    const { data: invites } = await supabase
+      .from('client_invitations')
+      .select('id, token, therapist_user_id, message, status, expires_at, created_at')
+      .eq('status', 'pending')
+      .gt('expires_at', new Date().toISOString())
+      .order('created_at', { ascending: false });
+
+    const list = (invites ?? []) as InvitationRow[];
+    if (list.length === 0) {
+      setRows([]); setLoading(false); return;
+    }
+    const therapistIds = Array.from(new Set(list.map((r) => r.therapist_user_id)));
+    const { data: therapists } = await supabase
+      .from('profiles')
+      .select('id, public_display_name, nickname, public_photo_url, public_modality')
+      .in('id', therapistIds);
+    const map = new Map((therapists ?? []).map((t: any) => [t.id, t]));
+    setRows(list.map((r) => ({ ...r, therapist: map.get(r.therapist_user_id) ?? null })));
+    setLoading(false);
+  }, [user]);
+
+  useEffect(() => { load(); }, [load]);
+
+  if (loading || rows.length === 0) return null;
+
+  return (
+    <Card className="border-primary/30 bg-primary/5">
+      <CardHeader className="pb-3">
+        <div className="flex items-center gap-2">
+          <UserPlus className="h-4 w-4 text-primary" />
+          <CardTitle className="text-base">
+            {rows.length === 1 ? 'You have a therapist invitation' : `${rows.length} therapist invitations`}
+          </CardTitle>
+        </div>
+        <CardDescription>Review, then accept or decline.</CardDescription>
+      </CardHeader>
+      <CardContent className="space-y-2">
+        {rows.map((r) => {
+          const name = r.therapist?.public_display_name || r.therapist?.nickname || 'A therapist';
+          return (
+            <button
+              key={r.id}
+              onClick={() => navigate(`/invite/${r.token}`)}
+              className="w-full flex items-center gap-3 p-3 rounded-lg bg-card border border-border hover:border-primary/40 transition-colors text-left"
+            >
+              {r.therapist?.public_photo_url
+                ? <img src={r.therapist.public_photo_url} alt="" className="w-10 h-10 rounded-full object-cover shrink-0" />
+                : <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+                    <UserPlus className="h-5 w-5 text-primary" />
+                  </div>}
+              <div className="min-w-0 flex-1">
+                <p className="text-sm font-medium text-foreground truncate">{name}</p>
+                <p className="text-xs text-muted-foreground truncate">
+                  {r.therapist?.public_modality || 'Invited you to connect'}
+                </p>
+                <p className="text-[11px] text-muted-foreground mt-0.5 flex items-center gap-1">
+                  <Clock className="h-3 w-3" />
+                  Expires {formatDistanceToNow(new Date(r.expires_at), { addSuffix: true })}
+                </p>
+              </div>
+              <Button size="sm" variant="ghost" className="shrink-0">Review</Button>
+            </button>
+          );
+        })}
+      </CardContent>
+    </Card>
+  );
+}
