@@ -134,7 +134,7 @@ export const DailyWellnessGoals = memo(function DailyWellnessGoals() {
         )}
         {percentage > 0 && percentage < 100 && (
           <p className="text-xs text-muted-foreground mt-3 text-center">
-            {completedCount}/{totalCount} completed — tap a goal to continue
+            {completedCount}/{totalCount} completed. tap a goal to continue
           </p>
         )}
       </CardContent>

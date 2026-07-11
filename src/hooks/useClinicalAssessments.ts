@@ -204,7 +204,7 @@ export function getWHO5Percentage(score: number): number {
   return score * 4;
 }
 
-// DASS-21 — based on combined total (for overall severity label)
+// DASS-21. based on combined total (for overall severity label)
 export function getDASS21Severity(score: number): SeverityLevel {
   // Combined max = 126 (42×3). Use depression subscale equivalent for overall
   // Here we map total raw (0–63) to severity tiers loosely

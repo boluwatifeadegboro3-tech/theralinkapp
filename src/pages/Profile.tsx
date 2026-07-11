@@ -297,7 +297,7 @@ export default function Profile() {
 
 
           <div className="space-y-4">
-            {/* Focus Areas — opens dedicated grouped page */}
+            {/* Focus Areas. opens dedicated grouped page */}
             <button
               type="button"
               onClick={() => window.location.assign('/profile/focus-areas')}
@@ -311,7 +311,7 @@ export default function Profile() {
               </div>
             </button>
 
-            {/* Profile — always visible */}
+            {/* Profile. always visible */}
             <ProfileSection
               profile={{ email: profile.email, nickname: profile.nickname, created_at: profile.created_at }}
               nickname={nickname}
@@ -319,7 +319,7 @@ export default function Profile() {
               userId={user.id}
             />
 
-            {/* Settings entry — only on the Profile page (settings lives on its own route). */}
+            {/* Settings entry. only on the Profile page (settings lives on its own route). */}
             {!isSettingsPage && (
               <Link
                 to="/settings"
@@ -337,7 +337,7 @@ export default function Profile() {
 
             {isSettingsPage && (
               <>
-                {/* Location & Timezone — collapsible */}
+                {/* Location & Timezone. collapsible */}
                 <CollapsibleSection
                   title={t('settings:location.title', 'Location & Timezone')}
                   icon={<span className="h-5 w-5 text-primary">🌍</span>}
@@ -366,7 +366,7 @@ export default function Profile() {
                 </CollapsibleSection>
                 </div>
 
-                {/* Theme & Voice — collapsible */}
+                {/* Theme & Voice. collapsible */}
                 <CollapsibleSection
                   title={t('settings:appearance.title', 'Theme & Voice')}
                   icon={<span className="h-5 w-5 text-primary">🎨</span>}
@@ -377,7 +377,7 @@ export default function Profile() {
                   />
                 </CollapsibleSection>
 
-                {/* Language — collapsible */}
+                {/* Language. collapsible */}
                 <CollapsibleSection
                   title={t('settings:language.title', 'Language')}
                   icon={<span className="h-5 w-5 text-primary">🌐</span>}
@@ -385,7 +385,7 @@ export default function Profile() {
                   <LanguageSettings />
                 </CollapsibleSection>
 
-                {/* Privacy & Data — collapsible */}
+                {/* Privacy & Data. collapsible */}
                 <CollapsibleSection
                   title={t('settings:privacy.title', 'Privacy & Data')}
                   icon={<Shield className="h-5 w-5 text-primary" />}
@@ -393,13 +393,13 @@ export default function Profile() {
                   <PrivacySettings userId={user.id} userEmail={profile.email} />
                 </CollapsibleSection>
 
-                {/* Security — always visible */}
+                {/* Security. always visible */}
                 <SecuritySettings />
               </>
             )}
           </div>
 
-          {/* More Features — collapsible */}
+          {/* More Features. collapsible */}
           {isSettingsPage && <Collapsible>
             <Card>
               <CollapsibleTrigger asChild>
@@ -443,7 +443,7 @@ export default function Profile() {
             </Card>
           </Collapsible>}
 
-          {/* Console Access — collapsible, role-gated */}
+          {/* Console Access. collapsible, role-gated */}
           {isSettingsPage && (userRole === 'therapist' || userRole === 'moderator' || userRole === 'admin') && (
             <Collapsible>
               <Card className="border-primary/20 bg-primary/5">

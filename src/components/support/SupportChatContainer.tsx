@@ -213,7 +213,7 @@ export function SupportChatContainer() {
         </DialogContent>
       </Dialog>
 
-      {/* Conversation history overlay — full-screen on mobile, side sheet on desktop */}
+      {/* Conversation history overlay. full-screen on mobile, side sheet on desktop */}
       <Sheet open={historyOpen} onOpenChange={setHistoryOpen}>
         <SheetContent
           side="left"

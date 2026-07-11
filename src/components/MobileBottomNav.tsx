@@ -31,7 +31,7 @@ const FADE_MS = 900;
 const FADE_EASING = 'cubic-bezier(0.22, 0.61, 0.36, 1)';
 
 export const MobileBottomNav = forwardRef<HTMLElement>(function MobileBottomNav(_, ref) {
-  // Show on phones AND tablets in portrait — anything below the lg breakpoint (1024px),
+  // Show on phones AND tablets in portrait. anything below the lg breakpoint (1024px),
   // since the ClientSidebar only mounts from lg upwards.
   const [isBelowLg, setIsBelowLg] = useState<boolean>(() =>
     typeof window === 'undefined' ? true : window.innerWidth < 1024,

@@ -256,7 +256,7 @@ export const TrendChart = memo(function TrendChart({ checkIns, previousWeekCheck
       if (anxiousTags.includes(topTags[0][0].toLowerCase())) {
         detected.push({
           type: 'feeling',
-          message: `"${topTags[0][0]}" comes up often—grounding exercises might help`,
+          message: `"${topTags[0][0]}" comes up often.grounding exercises might help`,
           priority: 'medium',
         });
       } else {

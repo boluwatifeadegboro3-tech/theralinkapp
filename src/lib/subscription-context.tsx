@@ -267,7 +267,7 @@ export function SubscriptionProvider({ children }: { children: ReactNode }) {
     return () => clearInterval(interval);
   }, [user, checkSubscription]);
 
-  // All client users are now free — isPremium is always true
+  // All client users are now free. isPremium is always true
   const isPremiumFinal = true;
 
   return (

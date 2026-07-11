@@ -69,7 +69,7 @@ export function FunnelAnalyticsDashboard() {
     }
   }
   const stepInsight = biggestDropName
-    ? `Most people drop off at "${biggestDropName}" — ${biggestDropPct.toFixed(0)} out of every 100 stop there. That's the step worth fixing first.`
+    ? `Most people drop off at "${biggestDropName}". ${biggestDropPct.toFixed(0)} out of every 100 stop there. That's the step worth fixing first.`
     : `Every step is converting well. no major drop-offs to fix right now.`;
 
   return (

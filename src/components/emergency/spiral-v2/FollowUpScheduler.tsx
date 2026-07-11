@@ -29,7 +29,7 @@ export function FollowUpScheduler({ onDone }: FollowUpSchedulerProps) {
       setScheduled(true);
       setTimeout(onDone, 1500);
     } catch {
-      // Fail gracefully — still close
+      // Fail gracefully. still close
       setScheduled(true);
       setTimeout(onDone, 1500);
     } finally {

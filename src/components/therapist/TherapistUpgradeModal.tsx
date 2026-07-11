@@ -103,7 +103,7 @@ export function TherapistUpgradeModal({
 
           {/* 3-column plan comparison */}
           <div className="grid gap-4 md:grid-cols-3">
-            {/* Free Plan — always shown as reference */}
+            {/* Free Plan. always shown as reference */}
             <Card className="border-2 border-border opacity-75">
               <CardContent className="pt-6 space-y-4">
                 <div>

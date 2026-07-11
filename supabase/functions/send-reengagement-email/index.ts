@@ -97,7 +97,7 @@ serve(async (req) => {
           body: JSON.stringify({
             from: "Theralink <info@theralinkapp.me>",
             to: [user.email],
-            subject: `Hey ${name} — we've been thinking about you 🌿`,
+            subject: `Hey ${name}. we've been thinking about you 🌿`,
             html: `
 <!DOCTYPE html>
 <html lang="en">

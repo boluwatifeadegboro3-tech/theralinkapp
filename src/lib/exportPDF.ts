@@ -128,7 +128,7 @@ export function exportWorkspacePDF({
         : '.';
       const type = note.note_type ? ` [${note.note_type}]` : '';
       checkPageBreak(14);
-      writeLine(`Session ${idx + 1} — ${dateStr}${type}`, 9, true);
+      writeLine(`Session ${idx + 1}. ${dateStr}${type}`, 9, true);
       writeLine(note.content || '(No content)', 9);
       y += 3;
     });
@@ -151,7 +151,7 @@ export function exportWorkspacePDF({
     doc.setFont('helvetica', 'normal');
     doc.setTextColor(150, 150, 150);
     doc.text(
-      `THERALINK — Confidential Clinical Record — Page ${i} of ${totalPages}`,
+      `THERALINK. Confidential Clinical Record. Page ${i} of ${totalPages}`,
       pageW / 2,
       doc.internal.pageSize.getHeight() - 8,
       { align: 'center' }

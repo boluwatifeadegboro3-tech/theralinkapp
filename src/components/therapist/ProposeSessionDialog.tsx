@@ -181,7 +181,7 @@ export function ProposeSessionDialog({ open, onOpenChange, therapistClientId, cl
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <CalendarIcon className="h-4 w-4 text-primary" />
-            {t('scheduling.proposeTitle')} — {clientName}
+            {t('scheduling.proposeTitle')}. {clientName}
           </DialogTitle>
         </DialogHeader>
 

@@ -7,7 +7,7 @@ const AppShellAdornments = lazy(() => import("./AppShellAdornments"));
 
 /**
  * App shell. Lightweight providers (Auth, Subscription, Tooltip) are always
- * mounted so any route — including the landing page and NotFound — can safely
+ * mounted so any route. including the landing page and NotFound. can safely
  * call `useAuth()`. The heavy adornments (toasters, offline indicator,
  * TheraMoment) are lazy-loaded and idle-mounted to keep LCP fast.
  */

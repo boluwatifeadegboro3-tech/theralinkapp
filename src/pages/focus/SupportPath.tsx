@@ -591,7 +591,7 @@ function StepPath({
         </span>
       </div>
 
-      {/* Escalation block — replaces the next step after 3 unresolved attempts */}
+      {/* Escalation block. replaces the next step after 3 unresolved attempts */}
       {escalated ? (
         <div className="rounded-2xl border border-destructive/40 bg-destructive/[0.04] p-5 mb-3">
           <p className="font-display italic text-foreground/90 leading-relaxed mb-2">

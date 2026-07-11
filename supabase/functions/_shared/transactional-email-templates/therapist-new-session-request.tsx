@@ -20,7 +20,7 @@ const Email = ({ therapistName = 'there', requesterName = 'Someone', requesterEm
         <Heading style={h1}>New session request</Heading>
         <Text style={text}>Hi {therapistName}, {requesterName} found you on {SITE}'s Find a therapist page and would like to request an initial session.</Text>
         <Section style={card}>
-          <Text style={label}>From</Text><Text style={value}>{requesterName}{requesterEmail ? ` — ${requesterEmail}` : ''}</Text>
+          <Text style={label}>From</Text><Text style={value}>{requesterName}{requesterEmail ? `. ${requesterEmail}` : ''}</Text>
           {context && (<><Text style={label}>What they're looking for</Text><Text style={value}>{context}</Text></>)}
           {preferredTimes && (<><Text style={label}>Preferred times</Text><Text style={value}>{preferredTimes}</Text></>)}
         </Section>

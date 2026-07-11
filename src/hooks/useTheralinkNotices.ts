@@ -169,7 +169,7 @@ export function useTheralinkNotices(): {
 
     // ── PROBLEM patterns ─────────────────────────────────────────────
 
-    // Recurring theme/tag — ≥5 separate entries, span ≥7 days, with a
+    // Recurring theme/tag. ≥5 separate entries, span ≥7 days, with a
     // meaningful signal (rising frequency this week vs last).
     const tagAppearances = new Map<string, string[]>(); // tag → ordered created_at ISOs
     for (const c of checkIns) {

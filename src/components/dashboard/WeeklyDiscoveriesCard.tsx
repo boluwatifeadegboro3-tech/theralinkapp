@@ -22,7 +22,7 @@ const CERTAINTY_LABEL: Record<string, string> = {
 };
 
 /**
- * "What Thera has noticed" — weekly memory-driven discoveries.
+ * "What Thera has noticed". weekly memory-driven discoveries.
  * Always cites evidence and lets the user dismiss or flag as inaccurate.
  */
 export function WeeklyDiscoveriesCard() {

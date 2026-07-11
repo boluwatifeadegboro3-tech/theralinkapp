@@ -38,7 +38,7 @@ export function SubscriptionStatusBanner({
           <AlertTriangle className="h-3 w-3 text-destructive" />
         </div>
         <div className="flex-1 min-w-0">
-          <span className="font-medium text-xs text-destructive">Payment failed — {tierLabels[tier]} paused</span>
+          <span className="font-medium text-xs text-destructive">Payment failed. {tierLabels[tier]} paused</span>
           <p className="text-[11px] text-muted-foreground mt-0.5">
             Access limited to 3 of your {currentClientCount} clients. All client data is safe.
           </p>

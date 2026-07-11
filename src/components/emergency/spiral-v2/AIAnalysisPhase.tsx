@@ -48,7 +48,7 @@ export function AIAnalysisPhase({ thoughtDump, triggerTags, customTrigger, onCon
         }
 
         const triggers = [...triggerTags, customTrigger].filter(Boolean).join(', ');
-        const contextMessage = `The user just went through a spiral and shared this with you:\n\n"${thoughtDump}"\n\nTriggers they identified: ${triggers || 'not specified'}.\n\nOpen with a warm, personalized message that acknowledges what they're going through and invites them to talk more. Don't give advice yet — just connect and ask what feels most pressing.`;
+        const contextMessage = `The user just went through a spiral and shared this with you:\n\n"${thoughtDump}"\n\nTriggers they identified: ${triggers || 'not specified'}.\n\nOpen with a warm, personalized message that acknowledges what they're going through and invites them to talk more. Don't give advice yet. just connect and ask what feels most pressing.`;
 
         const res = await supabase.functions.invoke('spiral-chat', {
           body: { message: contextMessage, history: [], mode: 'chat' },

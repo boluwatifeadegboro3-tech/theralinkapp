@@ -260,7 +260,7 @@ export function SessionPrepTab({
               {/* Header strip with client name + meta + action buttons */}
               <div className="rounded-lg border border-border/60 bg-card px-3 py-2.5 flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <h4 className="font-semibold text-sm">{t('sessionPrep.summaryTitle')} — {clientName}</h4>
+                  <h4 className="font-semibold text-sm">{t('sessionPrep.summaryTitle')}. {clientName}</h4>
                   <Badge variant="secondary" className="text-[10px]">AI</Badge>
                   {generatedAt && (
                     <Badge variant="outline" className="text-[10px] gap-1 text-muted-foreground">

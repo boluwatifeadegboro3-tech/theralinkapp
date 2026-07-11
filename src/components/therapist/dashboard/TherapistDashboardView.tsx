@@ -261,7 +261,7 @@ export function TherapistDashboardView({
           )}
         </section>
 
-        {/* Right — three stacked cards */}
+        {/* Right. three stacked cards */}
         <aside className="lg:col-span-5 space-y-4">
           <TodaysSessionsCard clients={activeClients} onSelectClient={onSelectClient} />
           <RecentCheckInsPanel

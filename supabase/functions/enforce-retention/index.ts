@@ -14,7 +14,7 @@ serve(async (req) => {
 
   try {
     // Only callable with the service-role key or a dedicated CRON_SECRET header.
-    // The public anon key is explicitly rejected — it is embedded in the client bundle.
+    // The public anon key is explicitly rejected. it is embedded in the client bundle.
     const cronSecret = Deno.env.get("CRON_SECRET");
     const provided = req.headers.get("x-cron-secret");
     const authHeader = req.headers.get("Authorization") || "";

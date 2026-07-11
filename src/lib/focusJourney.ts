@@ -782,13 +782,13 @@ const DEFAULT_JOURNEY: FocusJourney = {
 export function resolveFocusJourney(activeIds: string[]): FocusJourney {
   if (!activeIds.length) return DEFAULT_JOURNEY;
 
-  // 1. Item-level — first ticked id with a mapping wins.
+  // 1. Item-level. first ticked id with a mapping wins.
   for (const id of activeIds) {
     const j = ITEM_JOURNEY[id];
     if (j) return j;
   }
 
-  // 2. Group-level fallback — pick the group with the most picks.
+  // 2. Group-level fallback. pick the group with the most picks.
   const groups = derivedGroupsFromIds(activeIds);
   if (!groups.length) return DEFAULT_JOURNEY;
   const counts = new Map<LifeExperienceGroup, number>();

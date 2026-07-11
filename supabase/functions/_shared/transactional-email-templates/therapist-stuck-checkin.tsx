@@ -32,7 +32,7 @@ const TherapistStuckCheckinEmail = ({ therapistFirstName }: Props) => (
           Quiet Mode is now live too. if &quot;another tool buzzing at me&quot; is the
           blocker, you can mute everything except safety flags from your settings.
         </Text>
-        <Text style={footer}>— The {SITE_NAME} team</Text>
+        <Text style={footer}>. The {SITE_NAME} team</Text>
       </Container>
     </Body>
   </Html>

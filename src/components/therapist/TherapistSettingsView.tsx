@@ -124,7 +124,7 @@ export function TherapistSettingsView() {
         </div>
       </div>
 
-      {/* Boundaries — how the therapist uses Theralink between sessions */}
+      {/* Boundaries. how the therapist uses Theralink between sessions */}
       <BoundariesCard />
 
       {/* Notification preferences (per category) */}
@@ -133,10 +133,10 @@ export function TherapistSettingsView() {
       {/* Quiet Mode */}
       <QuietModeCard />
 
-      {/* Discoverability — public Find a therapist listing */}
+      {/* Discoverability. public Find a therapist listing */}
       <DiscoverabilitySection />
 
-      {/* Account security — password + 2FA */}
+      {/* Account security. password + 2FA */}
       <section className="space-y-4">
         <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
           <Lock className="h-4 w-4 text-primary" /> Account security
@@ -153,7 +153,7 @@ export function TherapistSettingsView() {
       {/* Help & support + sign out */}
       <TherapistHelpSupportCard />
 
-      {/* Danger zone — delete account with typed DELETE */}
+      {/* Danger zone. delete account with typed DELETE */}
       <TherapistDeleteAccountCard />
     </div>
   );

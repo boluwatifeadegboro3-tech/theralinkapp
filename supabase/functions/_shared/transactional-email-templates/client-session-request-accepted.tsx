@@ -11,7 +11,7 @@ const Email = ({ requesterName = 'there', therapistName = 'Your therapist', conn
     <Body style={main}>
       <Container style={container}>
         <Heading style={h1}>{therapistName} would like to connect</Heading>
-        <Text style={text}>Hi {requesterName}, good news — {therapistName} has accepted your request through {SITE}.</Text>
+        <Text style={text}>Hi {requesterName}, good news. {therapistName} has accepted your request through {SITE}.</Text>
         <Text style={text}>Use the link below to set up your free {SITE} account (clients are always free) and connect with them. They'll be in touch by email to schedule your first session.</Text>
         <Section style={{ textAlign: 'center', margin: '28px 0' }}>
           <Button href={connectUrl} style={button}>Connect with {therapistName}</Button>

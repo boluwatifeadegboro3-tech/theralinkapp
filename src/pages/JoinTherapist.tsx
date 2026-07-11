@@ -56,7 +56,7 @@ export default function JoinTherapist() {
         (profile as any)?.public_display_name || profile?.nickname || 'Your therapist';
       setTherapistName(displayName);
 
-      // Token already consumed — if the signed-in user is the one who accepted it,
+      // Token already consumed. if the signed-in user is the one who accepted it,
       // route them straight to the therapist relationship instead of showing "invalid".
       if (row.used_by) {
         if (user && row.used_by === user.id) {

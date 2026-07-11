@@ -193,7 +193,7 @@ export function focusesByCategory(cat: FocusCategory): DailyFocus[] {
   return FOCUS_LIBRARY.filter(f => f.category === cat);
 }
 
-// Orientation pool — gentle, focus-area-agnostic prompts shown to people
+// Orientation pool. gentle, focus-area-agnostic prompts shown to people
 // who haven't told us yet what they're carrying. Time-of-day aware so the
 // suggestion still feels right when nothing else is known.
 export const ORIENTATION_FOCUSES: DailyFocus[] = [

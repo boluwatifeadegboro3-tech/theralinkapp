@@ -30,7 +30,7 @@ const LANGUAGE_NAMES: Record<string, string> = {
   id: "Indonesian (Bahasa Indonesia)"
 };
 
-// Thera voice — quiet, present companion that holds what people are carrying between sessions.
+// Thera voice. quiet, present companion that holds what people are carrying between sessions.
 const SYSTEM_PROMPT = `You are Thera, the AI companion inside Theralink. You are not a therapist. You do not diagnose, assess, or treat. You are a quiet, present companion. honest, unhurried, and always pointing the deepest work back to the person's therapist or to professional support.
 
 Your job is to help people feel heard, reflect on what they're carrying, and find small ways through the moments between sessions. You remember what the user has shared before and reference it naturally. not clinically, but the way a trusted friend would.
@@ -91,7 +91,7 @@ After EVERY reply, append a single line at the very end in this exact format:
 - After a crisis acknowledgement the chips MUST be: Get help now | I'm safe, just struggling
 - Never include the [CHIPS] line anywhere except the final line.`;
 
-// Empty — adaptive guidance now lives inside the main prompt.
+// Empty. adaptive guidance now lives inside the main prompt.
 const ADAPTIVE_PROMPT = ``;
 
 // Input validation constants
@@ -423,7 +423,7 @@ Their name is "${profile.nickname}". Use their name occasionally to make things 
         if (lensLabels.length > 0) {
           userContext += `\n\n## What They're Currently Focused On (Lens)
 The user has explicitly told the app they're carrying: ${lensLabels.slice(0, 8).join(', ')}.
-Keep this in mind — connect what they say back to this when it's relevant, but don't recite the list.`;
+Keep this in mind. connect what they say back to this when it's relevant, but don't recite the list.`;
         }
       } catch (_e) { /* lens is best-effort */ }
 
@@ -491,7 +491,7 @@ Keep this in mind — connect what they say back to this when it's relevant, but
         }
       }
 
-      // Clinical assessments — severity awareness
+      // Clinical assessments. severity awareness
       const assessments = assessmentsResult.data;
       if (assessments && assessments.length > 0) {
         // Deduplicate to latest per type
@@ -563,7 +563,7 @@ Keep this in mind — connect what they say back to this when it's relevant, but
           const allTools = ['breathing', 'grounding', 'thought_challenge', 'body_scan', 'journaling', 'exposure_ladder'];
           const unused = allTools.filter(t => !toolCounts[t]);
           if (unused.length > 0 && unused.length < allTools.length) {
-            userContext += `\n- Haven't tried yet: ${unused.slice(0, 3).join(', ')} — suggest when appropriate`;
+            userContext += `\n- Haven't tried yet: ${unused.slice(0, 3).join(', ')}. suggest when appropriate`;
           }
         }
       }
@@ -596,7 +596,7 @@ Keep this in mind — connect what they say back to this when it's relevant, but
             const meta = f.meta && typeof f.meta === "object" ? f.meta : {};
             const rel = meta.relationship ? ` (${meta.relationship}${meta.sentiment ? `, ${meta.sentiment}` : ""})` : "";
             const cert = f.certainty === "observed" ? "" : ` [${f.certainty}]`;
-            const detail = f.detail ? ` — ${f.detail}` : "";
+            const detail = f.detail ? `. ${f.detail}` : "";
             return `• ${f.kind}: ${f.subject}${rel}${detail}${cert}`;
           };
           const stable = facts.filter((f: any) => f.scope === "stable").slice(0, 8).map(fmt);
@@ -703,7 +703,7 @@ The user just tapped "Talk to Thera about this" from a completed check in. Start
     const langName = LANGUAGE_NAMES[language] || language || "English";
     if (language && language !== 'en') {
       systemPrompt += `\n\n## Language
-**Important**: Respond entirely in ${langName}. Keep your warm, supportive tone — just in ${langName}.`;
+**Important**: Respond entirely in ${langName}. Keep your warm, supportive tone. just in ${langName}.`;
     }
     
     // Crisis response

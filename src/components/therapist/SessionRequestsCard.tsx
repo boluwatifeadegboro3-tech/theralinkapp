@@ -183,13 +183,13 @@ export function SessionRequestsCard() {
             <div className="space-y-2 mt-2">
               {pastClient.map(r => (
                 <div key={r.id} className="p-2 rounded border text-xs flex items-center justify-between">
-                  <span>{r.clientName} — {new Date(r.proposed_time).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</span>
+                  <span>{r.clientName}. {new Date(r.proposed_time).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</span>
                   <Badge variant={r.status === 'confirmed' ? 'default' : 'secondary'}>{r.status}</Badge>
                 </div>
               ))}
               {past.map(r => (
                 <div key={r.id} className="p-2 rounded border text-xs flex items-center justify-between">
-                  <span>{r.requester_name} — {r.requester_email}</span>
+                  <span>{r.requester_name}. {r.requester_email}</span>
                   <Badge variant={r.status === 'accepted' ? 'default' : 'secondary'}>{r.status}</Badge>
                 </div>
               ))}

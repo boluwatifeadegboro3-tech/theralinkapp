@@ -437,7 +437,7 @@ export default function Therapist() {
         } else if ((data as any).alreadyInvited) {
           toast({
             title: 'Invitation already pending',
-            description: `${payload.name} has an open invitation from you — they can accept it any time.`,
+            description: `${payload.name} has an open invitation from you. they can accept it any time.`,
           });
         } else {
           toast({
@@ -450,7 +450,7 @@ export default function Therapist() {
           title: (data as any).emailSent ? 'Invitation on its way' : 'Client added',
           description: (data as any).emailSent
             ? `We emailed ${payload.name} a private invite. They'll be connected to you when they accept.`
-            : `${payload.name} is added — we couldn't send the invitation, you can try again from their profile.`,
+            : `${payload.name} is added. we couldn't send the invitation, you can try again from their profile.`,
           variant: (data as any).emailSent ? undefined : 'destructive',
         });
       }

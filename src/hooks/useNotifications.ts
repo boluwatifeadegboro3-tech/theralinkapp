@@ -17,7 +17,7 @@ export interface NotificationRow {
 }
 
 /**
- * useNotifications — list + realtime subscription for /notifications and bell.
+ * useNotifications. list + realtime subscription for /notifications and bell.
  *
  * Excludes dismissed rows. Bounded to last 50.
  */

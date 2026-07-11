@@ -153,7 +153,7 @@ export function CrisisCopingPlan() {
             <p className="text-xs text-muted-foreground">People you can reach out to when you need support</p>
             {plan.supportContacts.map((c, i) => (
               <div key={i} className="flex items-center gap-2 bg-muted/50 rounded-md px-3 py-1.5">
-                <span className="text-sm flex-1">{c.name} {c.phone && `— ${c.phone}`}</span>
+                <span className="text-sm flex-1">{c.name} {c.phone && `. ${c.phone}`}</span>
                 <button onClick={() => setPlan(prev => ({ ...prev, supportContacts: prev.supportContacts.filter((_, j) => j !== i) }))} className="text-muted-foreground hover:text-destructive"><X className="h-3 w-3" /></button>
               </div>
             ))}
@@ -170,7 +170,7 @@ export function CrisisCopingPlan() {
             <p className="text-xs text-muted-foreground">Therapists, GPs, crisis lines (Samaritans: 116 123)</p>
             {plan.professionals.map((c, i) => (
               <div key={i} className="flex items-center gap-2 bg-muted/50 rounded-md px-3 py-1.5">
-                <span className="text-sm flex-1">{c.name} {c.phone && `— ${c.phone}`}</span>
+                <span className="text-sm flex-1">{c.name} {c.phone && `. ${c.phone}`}</span>
                 <button onClick={() => setPlan(prev => ({ ...prev, professionals: prev.professionals.filter((_, j) => j !== i) }))} className="text-muted-foreground hover:text-destructive"><X className="h-3 w-3" /></button>
               </div>
             ))}

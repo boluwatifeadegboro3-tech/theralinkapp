@@ -267,7 +267,7 @@ function pickThemeFor(bucket: MoodBucket, lc?: LifeContextKey): string {
   return THEMES_BY_BUCKET[bucket];
 }
 
-/** Subject clause for the why line — never combines a noun with an adjective. */
+/** Subject clause for the why line. never combines a noun with an adjective. */
 const WHY_SUBJECT_BY_CONTEXT: Record<LifeContextKey, string> = {
   stress: 'stress has been part of your week',
   burnout: 'you\'ve been running on empty',

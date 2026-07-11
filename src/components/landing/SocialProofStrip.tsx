@@ -16,7 +16,7 @@ export function SocialProofStrip() {
           </span>
         </div>
 
-        {/* Quotes — horizontal scroll on md+, stacked on mobile */}
+        {/* Quotes. horizontal scroll on md+, stacked on mobile */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {therapistQuotes.map((q, i) => {
             const initials = q.author

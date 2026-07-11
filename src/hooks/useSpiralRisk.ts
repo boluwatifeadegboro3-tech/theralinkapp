@@ -123,7 +123,7 @@ export function useSpiralRisk(): { signal: SpiralRiskSignal | null; loading: boo
         } else {
           suggestion = {
             title: 'Checking in gently',
-            body: reasons[0] ? `Thera noticed ${reasons[0]}. No pressure — just here.` : 'Thera is here if you want to land for a minute.',
+            body: reasons[0] ? `Thera noticed ${reasons[0]}. No pressure. just here.` : 'Thera is here if you want to land for a minute.',
             cta: prefersWrite ? 'Write one line' : 'Quick check in',
             to: prefersWrite ? '/journal/new' : '/check-in',
           };

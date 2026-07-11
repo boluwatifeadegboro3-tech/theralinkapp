@@ -33,7 +33,7 @@ export default function Library() {
           Tap what helps right now.
         </p>
 
-        {/* Programs — longer, structured */}
+        {/* Programs. longer, structured */}
         <button
           type="button"
           onClick={() => navigate('/tracks')}

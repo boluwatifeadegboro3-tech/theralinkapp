@@ -54,7 +54,7 @@ const DAILY_VARIANTS: Array<{
   {
     subject: (n) => `${n}, your mind deserves a pause 💜`,
     eyebrow: "REMINDER",
-    heading: (n) => `${n}, when did you last breathe — really breathe?`,
+    heading: (n) => `${n}, when did you last breathe. really breathe?`,
     body: "Between meetings, messages and to-dos, your nervous system rarely gets a break. Two minutes of grounding can shift your whole day.",
     highlight: { title: "Quick reset tools", lines: ["🌬️ Box breathing (2 min)", "🧊 5-4-3-2-1 grounding", "🚶 Sensory walk"] },
     cta: "Try a tool",
@@ -63,7 +63,7 @@ const DAILY_VARIANTS: Array<{
   {
     subject: () => `Tiny progress is still progress 🌱`,
     eyebrow: "TODAY",
-    heading: (n) => `Hi ${n} — one small step today?`,
+    heading: (n) => `Hi ${n}. one small step today?`,
     body: "Healing isn't linear and it isn't loud. Often it looks like a single check-in, a moment of honesty, or asking for help.",
     highlight: { title: "What feels doable today?", lines: ["✍️ Write one sentence in your journal", "📚 Read one lesson", "💬 Talk to Thera AI for 5 minutes"] },
     cta: "Open Theralink",
@@ -106,7 +106,7 @@ const DAILY_VARIANTS: Array<{
     closing: "Joy is allowed, even on hard days.",
   },
   {
-    subject: (n) => `Hey ${n} — let's talk about it 💬`,
+    subject: (n) => `Hey ${n}. let's talk about it 💬`,
     eyebrow: "THERA AI",
     heading: () => `Some thoughts are too tangled to face alone.`,
     body: "Thera is here whenever you need to think out loud. No appointments, no waiting, no judgement. just a quiet place to process.",
@@ -237,7 +237,7 @@ serve(async (req) => {
     const variant = DAILY_VARIANTS[dayOfYear % DAILY_VARIANTS.length];
     const today = now.toISOString().split("T")[0];
 
-    console.log(`Daily reminder — variant index ${dayOfYear % DAILY_VARIANTS.length}, eyebrow="${variant.eyebrow}"`);
+    console.log(`Daily reminder. variant index ${dayOfYear % DAILY_VARIANTS.length}, eyebrow="${variant.eyebrow}"`);
 
     // Get IDs of users who are clients only (have 'user' role, NOT therapist/admin/moderator)
     const { data: clientRoles, error: rolesError } = await supabase

@@ -149,7 +149,7 @@ export default function Onboarding() {
       }
 
 
-      // Best-effort invite token application — non-blocking.
+      // Best-effort invite token application. non-blocking.
       // Accepts a full /join/<token> URL or just the raw token.
       if (hasTherapist === 'yes' && inviteCode.trim().length > 0) {
         const raw = inviteCode.trim();

@@ -28,7 +28,7 @@ const Email = ({ therapistName = 'A therapist', therapistEmail, modality, region
           {modality && (<><Text style={label}>Modality</Text><Text style={value}>{modality}</Text></>)}
           {region && (<><Text style={label}>Region</Text><Text style={value}>{region}</Text></>)}
           {bio && (<><Text style={label}>Public bio</Text><Text style={value}>{bio}</Text></>)}
-          {accreditationBody && (<><Text style={label}>Accreditation</Text><Text style={value}>{accreditationBody}{accreditationNumber ? ` — ${accreditationNumber}` : ''}</Text></>)}
+          {accreditationBody && (<><Text style={label}>Accreditation</Text><Text style={value}>{accreditationBody}{accreditationNumber ? `. ${accreditationNumber}` : ''}</Text></>)}
         </Section>
         <Section style={{ textAlign: 'center', margin: '28px 0' }}>
           <Button href={reviewUrl} style={button}>Open moderation queue</Button>

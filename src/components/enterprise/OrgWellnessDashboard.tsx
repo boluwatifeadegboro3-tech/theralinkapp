@@ -324,7 +324,7 @@ export function OrgWellnessDashboard({ analytics, memberCount, organizationName 
               <div>
                 <p className="font-semibold text-sm">ROI Summary</p>
                 <p className="text-xs text-muted-foreground mt-1">
-                  {analytics.checkInsThisWeek} check ins and {analytics.modulesCompletedThisWeek} module completions this week — demonstrating active employee investment in mental wellness.
+                  {analytics.checkInsThisWeek} check ins and {analytics.modulesCompletedThisWeek} module completions this week. demonstrating active employee investment in mental wellness.
                 </p>
               </div>
             </div>

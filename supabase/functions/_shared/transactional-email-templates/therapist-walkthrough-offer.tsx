@@ -21,7 +21,7 @@ const TherapistWalkthroughOfferEmail = ({ therapistFirstName }: Props) => (
         </Heading>
         <Text style={text}>
           Saw you signed up to {SITE_NAME} yesterday. I&apos;d love to give you a 10-minute
-          walkthrough — show you exactly how the pre-session digest works and how to
+          walkthrough. show you exactly how the pre-session digest works and how to
           add your first client without any friction.
         </Text>
         <Section style={{ margin: '24px 0' }}>
@@ -33,7 +33,7 @@ const TherapistWalkthroughOfferEmail = ({ therapistFirstName }: Props) => (
           If a quick call would help, just reply to this email and I&apos;ll send a couple
           of times that work for you.
         </Text>
-        <Text style={footer}>— The {SITE_NAME} team</Text>
+        <Text style={footer}>. The {SITE_NAME} team</Text>
       </Container>
     </Body>
   </Html>

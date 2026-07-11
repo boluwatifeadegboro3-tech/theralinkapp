@@ -531,7 +531,7 @@ export default function MyTherapist() {
                       >
                         <div>
                           <p className="text-sm font-medium text-foreground">{format(date, 'EEE, MMM d')}</p>
-                          <p className="text-xs text-muted-foreground">{slot.start_time.slice(0,5)} – {slot.end_time.slice(0,5)}</p>
+                          <p className="text-xs text-muted-foreground">{slot.start_time.slice(0,5)}, {slot.end_time.slice(0,5)}</p>
                         </div>
                         <div className="flex items-center gap-1.5 text-xs text-primary opacity-0 group-hover:opacity-100 transition-opacity">
                           <Plus className="h-3.5 w-3.5" />

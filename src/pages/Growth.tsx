@@ -190,7 +190,7 @@ export default function Growth() {
 
   const summary = filledWeek.length === 0
     ? "No check ins yet this week. When you're ready, a single tap counts."
-    : `You showed up ${checkins} ${checkins === 1 ? 'time' : 'times'} this week and mood averaged ${avgMood} — keep noticing what helps.`;
+    : `You showed up ${checkins} ${checkins === 1 ? 'time' : 'times'} this week and mood averaged ${avgMood}. keep noticing what helps.`;
 
   return (
     <div className="min-h-screen pb-28 md:pb-0" style={{ background: BG, color: INK, fontFamily: "'Outfit', sans-serif" }}>

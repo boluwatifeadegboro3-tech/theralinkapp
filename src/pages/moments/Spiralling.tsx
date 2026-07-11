@@ -144,7 +144,7 @@ export default function Spiralling() {
             className="text-center text-[12px] mt-2 mb-6"
             style={{ color: 'rgba(247,244,239,0.55)', letterSpacing: '1px' }}
           >
-            round {round} of {target} — tap circle for more
+            round {round} of {target}. tap circle for more
           </p>
 
           <div className="flex items-center justify-center gap-3 pb-2">

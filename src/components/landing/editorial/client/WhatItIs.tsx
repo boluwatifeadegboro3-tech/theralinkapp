@@ -56,7 +56,7 @@ export function WhatItIs() {
               />
               <p className="text-[16px] leading-[1.7]" style={{ color: 'var(--ll-ink)' }}>
                 <span className="font-medium">{b.title}</span>{' '}
-                <span style={{ color: 'var(--ll-ink-light)' }}>— {b.body}</span>
+                <span style={{ color: 'var(--ll-ink-light)' }}>. {b.body}</span>
               </p>
             </li>
           ))}

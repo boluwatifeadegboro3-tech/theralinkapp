@@ -235,7 +235,7 @@ export function FocusAreas({ userContext }: FocusAreasProps) {
 
     if (weeklyStats && weeklyStats.checkInCount > weeklyStats.prevWeekCount) {
       return {
-        observation: `You've checked in ${weeklyStats.checkInCount} times this week—more than last week!`,
+        observation: `You've checked in ${weeklyStats.checkInCount} times this week.more than last week!`,
         suggestion: "Your engagement is growing. Try adding a skill practice to your routine.",
         skillConnection: topSkill ? `Consider practicing ${topSkill.skillName} more.` : undefined,
       };

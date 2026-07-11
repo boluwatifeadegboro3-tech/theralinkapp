@@ -69,7 +69,7 @@ Deno.serve(async (req) => {
           body: {
             templateName: TEMPLATE,
             recipientEmail: t.email,
-            // Idempotency: unique per therapist for this blast — re-clicking won't resend
+            // Idempotency: unique per therapist for this blast. re-clicking won't resend
             idempotencyKey: `discoverability-blast-${t.id}`,
             templateData: { therapistFirstName: t.nickname ?? undefined },
           },
