@@ -212,6 +212,21 @@ Deno.serve(async (req) => {
     try { body = await req.json(); } catch { /* ignore */ }
     const force = body?.force === true;
     const preserveHeader = body?.preserve_header === true;
+    const preserveCompleted = body?.preserve_completed !== false; // default true
+    const incomingCompletionsRaw = Array.isArray(body?.completed_slots) ? body.completed_slots : [];
+    const incomingCompletions: Completion[] = incomingCompletionsRaw
+      .map((c: any): Completion | null => {
+        if (!c || typeof c !== "object") return null;
+        const slot = SLOT_KEYS.includes(c.slot) ? (c.slot as SlotKey) : null;
+        if (!slot) return null;
+        return {
+          slot,
+          tool_used: typeof c.tool_used === "string" ? c.tool_used.slice(0, 40) : "unknown",
+          completed_at: typeof c.completed_at === "string" ? c.completed_at : new Date().toISOString(),
+          note: typeof c.note === "string" ? c.note.slice(0, 200) : undefined,
+        };
+      })
+      .filter((c: Completion | null): c is Completion => !!c);
     const today = localDateFromBody(body);
 
     const admin = createClient(SUPABASE_URL, SERVICE);
