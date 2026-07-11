@@ -33,7 +33,7 @@ export function TherapistSettingsView() {
     if (!user) return;
     supabase.from('profiles').select('therapist_available, therapist_bio, therapist_specialties, allow_client_messaging').eq('id', user.id).single().then(({ data }) => {
       if (data) {
-        setAvailable((data as any).therapist_available ?? true);
+        
         setAllowMessaging((data as any).allow_client_messaging ?? false);
         setBio((data as any).therapist_bio ?? '');
         setSpecialties(((data as any).therapist_specialties ?? []).join(', '));
