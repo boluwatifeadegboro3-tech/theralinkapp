@@ -18,6 +18,7 @@ type MoodFilter = 'all' | 'risk' | 'up' | 'down' | 'stable';
 interface ClientsTabProps {
   activeClients: Client[];
   pendingClients: Client[];
+  pendingInvitations?: PendingInvitationRow[];
   therapistId: string;
   onInviteClick: () => void;
   onChat: (client: { therapistClientId: string; name: string }) => void;
