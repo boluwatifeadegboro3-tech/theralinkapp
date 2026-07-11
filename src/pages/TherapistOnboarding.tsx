@@ -256,7 +256,7 @@ export default function TherapistOnboarding() {
         discoverable_show_accreditation: showAccreditation,
         public_qualifications: qualifications,
         public_years_experience: Number.isFinite(yrs) && yrs >= 0 ? yrs : null,
-        // Practice profile — pending admin approval before going live in Find a Therapist.
+        // Practice profile. pending admin approval before going live in Find a Therapist.
         discoverable: false,
         discoverable_status: 'pending',
         discoverable_submitted_at: new Date().toISOString(),
@@ -304,7 +304,7 @@ export default function TherapistOnboarding() {
         console.error('therapist_applications upsert failed', appError);
         toast({
           title: 'Application saved with warning',
-          description: appError.message ?? 'Admins may not see this yet — please contact support if you don\'t hear back.',
+          description: appError.message ?? 'Admins may not see this yet. please contact support if you don\'t hear back.',
           variant: 'destructive',
         });
       } else {

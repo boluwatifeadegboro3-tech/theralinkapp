@@ -341,18 +341,20 @@ export function TherapistApplicationsTab() {
 
       if (roleError) throw roleError;
 
-      // Update profile with application data if available
-      if (application.bio || application.specialties || application.hourly_rate) {
-        await supabase
-          .from('profiles')
-          .update({
-            therapist_bio: application.bio,
-            therapist_specialties: application.specialties,
-            therapist_hourly_rate: application.hourly_rate,
-            therapist_currency: application.currency ?? 'GBP',
-          })
-          .eq('id', application.user_id);
-      }
+      // Update profile with application data + turn on discoverability by default
+      // so approved therapists appear in Find a Therapist immediately.
+      await supabase
+        .from('profiles')
+        .update({
+          therapist_bio: application.bio,
+          therapist_specialties: application.specialties,
+          therapist_hourly_rate: application.hourly_rate,
+          therapist_currency: application.currency ?? 'GBP',
+          discoverable: true,
+          discoverable_status: 'approved',
+          discoverable_rejection_reason: null,
+        } as any)
+        .eq('id', application.user_id);
 
       // Send congratulations email (fire-and-forget — don't block on email errors)
       try {

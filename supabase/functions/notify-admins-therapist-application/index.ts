@@ -137,7 +137,7 @@ Deno.serve(async (req) => {
   let failed = 0
   let notified = 0
   for (const row of adminRows ?? []) {
-    // In-app notification (defense in depth — reaches admins even if email is filtered)
+    // In-app notification (defense in depth. reaches admins even if email is filtered)
     try {
       const { error: notifErr } = await supabase.from('notifications').insert({
         user_id: row.user_id,
