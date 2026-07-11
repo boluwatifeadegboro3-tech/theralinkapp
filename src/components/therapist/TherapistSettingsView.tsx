@@ -147,11 +147,34 @@ export function TherapistSettingsView() {
       {/* Boundaries — how the therapist uses Theralink between sessions */}
       <BoundariesCard />
 
-      {/* Quiet Mode (replaces legacy notification toggles) */}
+      {/* Notification preferences (per category) */}
+      <TherapistNotificationPreferencesCard />
+
+      {/* Quiet Mode */}
       <QuietModeCard />
 
       {/* Discoverability — public Find a therapist listing */}
       <DiscoverabilitySection />
+
+      {/* Account security — password + 2FA */}
+      <section className="space-y-4">
+        <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
+          <Lock className="h-4 w-4 text-primary" /> Account security
+        </h3>
+        <SecuritySettings />
+      </section>
+
+      {/* Data & privacy */}
+      <TherapistDataExportCard />
+
+      {/* Connected integrations */}
+      <TherapistIntegrationsCard />
+
+      {/* Help & support + sign out */}
+      <TherapistHelpSupportCard />
+
+      {/* Danger zone — delete account with typed DELETE */}
+      <TherapistDeleteAccountCard />
     </div>
   );
 }
