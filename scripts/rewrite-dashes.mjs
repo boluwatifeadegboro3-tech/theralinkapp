@@ -53,53 +53,37 @@ function rewriteText(txt) {
 }
 
 /**
- * TS/TSX: rewrite only inside string literals ('…', "…", `…`, including JSX
- * attribute strings) and inside JSX text nodes. We approximate JSX text as
- * "anything outside a string literal and outside a `<Tag …>` opener".
+ * TS/TSX rewrite: regex-based to avoid mis-parsing JSX text
+ * (apostrophes in "couldn't" would confuse a char-by-char parser).
+ *
+ * We only rewrite dashes that live inside:
+ *   - double-quoted strings   "…"
+ *   - single-quoted strings   '…'
+ *   - simple template literals `…`  (no ${...} interpolation)
+ *   - JSX text nodes            >…<
+ *
+ * Any other dash (unquoted code, comments) is left alone. Since the lint
+ * only flags user-facing dashes, comments won't fail CI either.
  */
 function processCode(src) {
-  let out = '';
-  let i = 0;
-  let inStr = null; // quote char
-  let strStart = -1;
-  let inLine = false; // //
-  let inBlock = false; // /* */
-  while (i < src.length) {
-    const c = src[i];
-    const n = src[i + 1];
-    if (inLine) {
-      out += c;
-      if (c === '\n') inLine = false;
-      i++; continue;
-    }
-    if (inBlock) {
-      out += c;
-      if (c === '*' && n === '/') { out += n; inBlock = false; i += 2; continue; }
-      i++; continue;
-    }
-    if (inStr) {
-      if (c === '\\') { out += c + (n ?? ''); i += 2; continue; }
-      if (c === inStr) {
-        // close string; rewrite its interior
-        const raw = src.slice(strStart + 1, i);
-        out += rewriteText(raw) + c;
-        inStr = null;
-        i++;
-        continue;
-      }
-      i++;
-      continue;
-    }
-    if (c === '/' && n === '/') { inLine = true; out += c; i++; continue; }
-    if (c === '/' && n === '*') { inBlock = true; out += c + n; i += 2; continue; }
-    if (c === '"' || c === "'" || c === '`') { inStr = c; strStart = i; out += c; i++; continue; }
-    out += c;
-    i++;
+  let out = src;
+  // Strings — only replace when at least one dash exists.
+  const stringLike = [
+    /"((?:[^"\\\n]|\\.)*[\u2013\u2014](?:[^"\\\n]|\\.)*)"/g,
+    /'((?:[^'\\\n]|\\.)*[\u2013\u2014](?:[^'\\\n]|\\.)*)'/g,
+    /`((?:[^`\\$]|\\.)*[\u2013\u2014](?:[^`\\$]|\\.)*)`/g,
+  ];
+  for (const re of stringLike) {
+    out = out.replace(re, (_m, inner) => {
+      const q = _m[0];
+      return `${q}${rewriteText(inner)}${q}`;
+    });
   }
-  // Second pass: JSX text nodes (`>…dash…<`) outside of code strings.
+  // JSX text nodes.
   out = out.replace(/>([^<>{}]*[\u2013\u2014][^<>{}]*)</g, (_m, txt) => `>${rewriteText(txt)}<`);
   return out;
 }
+
 
 function processJson(src) {
   // JSON: values are already text. Just walk strings safely.
