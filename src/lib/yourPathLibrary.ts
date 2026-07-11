@@ -148,22 +148,22 @@ type StepTemplate = Omit<PathStep, 'when'>;
 const STEP_POOL: Record<LifeContextKey, StepTemplate[]> = {
   burnout: [
     { kind: 'micro', title: 'Choose one thing that actually matters today', sub: 'Everything else is optional.', to: '/journal/new?prompt=one-priority' },
-    { kind: 'journal', title: 'Name what is draining you most', sub: '\'Don\'t fix it yet. just put words on it.', to: '/journal/new?prompt=energy-audit' },
+    { kind: 'journal', title: 'Name what is draining you most', sub: 'Don\'t fix it yet — just put words on it.', to: '/journal/new?prompt=energy-audit' },
     { kind: 'rest', title: 'Cancel one non-essential thing tonight', sub: 'Permission to switch off.', to: '/ritual/evening' },
     { kind: 'skill', title: 'Take a 10-minute walk away from screens', sub: 'Your nervous system needs the gap.', to: '/skill-library' },
     { kind: 'companion', title: 'Tell Thera what you are behind on', sub: 'Just saying it out loud lifts some weight.', to: '/support-chat' },
   ],
   breakup: [
-    { kind: 'micro', title: '\'Don\'t open their profile for the next hour', sub: 'A small win for you, not for them.', to: '/skill-library' },
+    { kind: 'micro', title: 'Don\'t open their profile for the next hour', sub: 'A small win for you, not for them.', to: '/skill-library' },
     { kind: 'journal', title: 'Write one line about the hardest feeling right now', sub: 'Naming it loosens its grip.', to: '/journal/new?prompt=hardest-feeling' },
-    { kind: 'journal', title: 'List three things you still have that matter', sub: '\'They don\'t have to be big.', to: '/journal/new?prompt=still-have' },
+    { kind: 'journal', title: 'List three things you still have that matter', sub: 'They don\'t have to be big.', to: '/journal/new?prompt=still-have' },
     { kind: 'skill', title: 'Two minutes of slow breathing when the urge to text hits', sub: 'Give the wave time to pass.', to: '/skill-library' },
     { kind: 'companion', title: 'Talk it through with Thera for five minutes', sub: 'No judgment, no advice unless you ask.', to: '/support-chat' },
   ],
   grief: [
     { kind: 'check-in', title: 'Name one emotion without trying to fix it', sub: 'Even an unnamed feeling still counts.', to: '/check-in' },
     { kind: 'journal', title: 'Write down one memory that still makes you smile', sub: 'Catch it before it fades.', to: '/journal/new?prompt=memory' },
-    { kind: 'rest', title: 'Let rest be the whole plan tonight', sub: '\'You don\'t have to do anything more.', to: '/ritual/evening' },
+    { kind: 'rest', title: 'Let rest be the whole plan tonight', sub: 'You don\'t have to do anything more.', to: '/ritual/evening' },
     { kind: 'journal', title: 'Write one sentence to them', sub: 'Just one line is enough.', to: '/journal/new?prompt=letter' },
     { kind: 'companion', title: 'Sit with Thera for a few minutes', sub: 'Being heard is sometimes the whole thing.', to: '/support-chat' },
   ],
@@ -179,7 +179,7 @@ const STEP_POOL: Record<LifeContextKey, StepTemplate[]> = {
     { kind: 'micro', title: 'Two minutes of box breathing', sub: 'Body first, plan after.', to: '/skill-library' },
     { kind: 'journal', title: 'Brain-dump everything in your head onto the page', sub: 'No filter, no order.', to: '/journal/new?prompt=brain-dump' },
     { kind: 'rest', title: 'Close the day with a three-line wrap up', sub: 'Mark the end on purpose.', to: '/ritual/evening' },
-    { kind: 'micro', title: 'Pick one priority for the day', sub: 'Just one. the rest can wait.', to: '/journal/new?prompt=one-priority' },
+    { kind: 'micro', title: 'Pick one priority for the day', sub: 'Just one — the rest can wait.', to: '/journal/new?prompt=one-priority' },
     { kind: 'companion', title: 'Tell Thera what is loudest right now', sub: 'A few sentences is plenty.', to: '/support-chat' },
   ],
   relationship: [
@@ -196,7 +196,7 @@ const STEP_POOL: Record<LifeContextKey, StepTemplate[]> = {
     { kind: 'companion', title: 'Talk the dynamic through with Thera', sub: 'Sometimes naming it is enough.', to: '/support-chat' },
   ],
   work: [
-    { kind: 'micro', title: 'Cap the day at one big thing', sub: '\'You\'ll still have done enough.', to: '/journal/new?prompt=one-priority' },
+    { kind: 'micro', title: 'Cap the day at one big thing', sub: 'You\'ll still have done enough.', to: '/journal/new?prompt=one-priority' },
     { kind: 'journal', title: 'Write where the pressure is actually coming from', sub: 'Yourself, or somewhere else?', to: '/journal/new?prompt=pressure-source' },
     { kind: 'rest', title: 'Close the laptop on purpose tonight', sub: 'Mark the end of the workday.', to: '/ritual/evening' },
     { kind: 'skill', title: 'Two minutes of breathing between tasks', sub: 'Reset before the next thing lands.', to: '/skill-library' },
@@ -205,33 +205,33 @@ const STEP_POOL: Record<LifeContextKey, StepTemplate[]> = {
     { kind: 'check-in', title: 'Check in with yourself first', sub: 'Before reaching out to anyone else.', to: '/check-in' },
     { kind: 'micro', title: 'Send one short message to someone you trust', sub: 'A line is enough.', to: '/journal/new?prompt=connection' },
     { kind: 'companion', title: 'Sit with Thera for five minutes', sub: 'Kindness towards yourself counts as company.', to: '/support-chat' },
-    { kind: 'rest', title: 'Make the evening feel held. warm light, slow pace', sub: 'Small softness, on purpose.', to: '/ritual/evening' },
+    { kind: 'rest', title: 'Make the evening feel held — warm light, slow pace', sub: 'Small softness, on purpose.', to: '/ritual/evening' },
   ],
   sleep: [
     { kind: 'skill', title: 'Ten minutes of daylight on your face this morning', sub: 'Light is the strongest sleep cue you have.', to: '/skill-library' },
-    { kind: 'journal', title: 'Write down what was running through your head last night', sub: '\'Put it on the page so it doesn\'t come back tonight.', to: '/journal/new?prompt=sleep-thoughts' },
+    { kind: 'journal', title: 'Write down what was running through your head last night', sub: 'Put it on the page so it doesn\'t come back tonight.', to: '/journal/new?prompt=sleep-thoughts' },
     { kind: 'rest', title: 'Phone out of the bedroom an hour before sleep', sub: 'Screens off, lights dim.', to: '/ritual/evening' },
   ],
   parenting: [
     { kind: 'check-in', title: 'Check your own state first', sub: 'Before you respond to anyone else.', to: '/check-in' },
     { kind: 'micro', title: 'Take one ten-minute pocket of time for yourself', sub: 'Tiny counts.', to: '/journal/new?prompt=for-me' },
-    { kind: 'rest', title: '\'Rest when you can, not when you feel you\'ve earned it', sub: 'Both can be true.', to: '/ritual/evening' },
+    { kind: 'rest', title: 'Rest when you can, not when you feel you\'ve earned it', sub: 'Both can be true.', to: '/ritual/evening' },
   ],
   change: [
-    { kind: 'journal', title: '\'Write what is actually new. and what hasn\'t changed', sub: 'Sorting the two helps.', to: '/journal/new?prompt=whats-new' },
+    { kind: 'journal', title: 'Write what is actually new — and what hasn\'t changed', sub: 'Sorting the two helps.', to: '/journal/new?prompt=whats-new' },
     { kind: 'micro', title: 'Anchor the day with one repeated thing', sub: 'Same time, same small ritual.', to: '/check-in' },
     { kind: 'rest', title: 'Close the day softly', sub: 'Change is tiring even when it is good.', to: '/ritual/evening' },
   ],
   self_worth: [
     { kind: 'micro', title: 'Say one kind sentence to yourself out loud', sub: 'Even if it feels awkward.', to: '/check-in' },
     { kind: 'journal', title: 'Write where "not enough" first came from', sub: 'Curiosity, not judgment.', to: '/journal/new?prompt=self-worth' },
-    { kind: 'rest', title: 'A quiet evening with no conditions on it', sub: '\'You don\'t have to earn rest.', to: '/ritual/evening' },
+    { kind: 'rest', title: 'A quiet evening with no conditions on it', sub: 'You don\'t have to earn rest.', to: '/ritual/evening' },
   ],
 };
 
 const GENERIC_POOL: StepTemplate[] = [
   { kind: 'check-in', title: 'A two-minute check in with yourself', sub: 'A small way back to you.', to: '/check-in' },
-  { kind: 'journal', title: 'Write one honest line about today', sub: '\'Whatever\'s true.', to: '/journal/new' },
+  { kind: 'journal', title: 'Write one honest line about today', sub: 'Whatever\'s true.', to: '/journal/new' },
   { kind: 'skill', title: 'One minute of grounding', sub: 'Senses before thoughts.', to: '/skill-library' },
   { kind: 'rest', title: 'Close the day with a short ritual', sub: 'Mark the end on purpose.', to: '/ritual/evening' },
 ];
@@ -270,26 +270,26 @@ function pickThemeFor(bucket: MoodBucket, lc?: LifeContextKey): string {
 /** Subject clause for the why line — never combines a noun with an adjective. */
 const WHY_SUBJECT_BY_CONTEXT: Record<LifeContextKey, string> = {
   stress: 'stress has been part of your week',
-  burnout: '\'you\'ve been running on empty',
+  burnout: 'you\'ve been running on empty',
   anxiety: 'anxiety has been loud this week',
-  grief: '\'grief doesn\'t follow a schedule',
+  grief: 'grief doesn\'t follow a schedule',
   breakup: 'a breakup is still close',
   relationship: 'a heavy relationship has been on your mind',
   work: 'work has been pressing',
   loneliness: 'loneliness has been close this week',
   sleep: 'sleep has been broken',
   family: 'family strain has been with you',
-  parenting: '\'you\'ve been holding a lot as a parent',
-  change: '\'you\'re in a season of change',
-  self_worth: '\'you\'ve been hard on yourself',
+  parenting: 'you\'ve been holding a lot as a parent',
+  change: 'you\'re in a season of change',
+  self_worth: 'you\'ve been hard on yourself',
 };
 
 const WHY_TAIL_BY_BUCKET: Record<MoodBucket, string> = {
-  overwhelmed: '\'today\'s plan focuses on lowering the load',
-  low: '\'today\'s plan keeps things small',
-  angry: '\'today\'s plan makes space before you react',
-  flat: '\'today\'s plan stays gentle',
-  steady: '\'today\'s plan keeps your rhythm steady',
+  overwhelmed: 'today\'s plan focuses on lowering the load',
+  low: 'today\'s plan keeps things small',
+  angry: 'today\'s plan makes space before you react',
+  flat: 'today\'s plan stays gentle',
+  steady: 'today\'s plan keeps your rhythm steady',
 };
 
 function buildWhy(args: {
@@ -305,7 +305,7 @@ function buildWhy(args: {
     subject = `${args.customLabel} has been with you`;
   } else {
     const t = args.tags.map((x) => x.toLowerCase());
-    if (t.some((x) => LOW_TAGS.has(x))) subject = '\'you\'ve been feeling tired lately';
+    if (t.some((x) => LOW_TAGS.has(x))) subject = 'you\'ve been feeling tired lately';
     else if (t.some((x) => OVERWHELMED_TAGS.has(x))) subject = 'this week has felt stretched';
     else if (t.some((x) => ANGRY_TAGS.has(x))) subject = 'things have felt on edge';
     else subject = 'today has its own weight';
@@ -326,7 +326,7 @@ function buildMemoryLine(snippets: string[] | undefined): string | undefined {
     const words = s.split(/\s+/).filter(Boolean);
     if (words.length <= 5) continue;
     const clean = s.length > 110 ? s.slice(0, 107).trimEnd() + '…' : s;
-    return `\'Last week you mentioned ${clean}. Let\'s keep today simple.`;
+    return `Last week you mentioned ${clean}. Let\'s keep today simple.`;
   }
   return undefined;
 }

@@ -122,7 +122,7 @@ export function buildFallbackPlan(opts: {
 
   let prompt = m.prompt;
   if (opts.needType === "be_heard") {
-    prompt = "\"\"Write it as if you were telling someone who could just listen. Start with: \"What I'm carrying right now is...\"";
+    prompt = "Write it as if you were telling someone who could just listen. Start with: \"What I'm carrying right now is...\"";
   } else if (opts.needType === "calm_body") {
     prompt = "Notice where this lives in your body. What would help it soften, even 5%?";
   }

@@ -37,7 +37,7 @@ export function UserGrowthChart({
   const trendColor = growthPercent > 0 ? 'text-success' : growthPercent < 0 ? 'text-destructive' : 'text-muted-foreground';
 
   const trendWord = growthPercent > 0 ? 'up' : growthPercent < 0 ? 'down' : 'flat';
-  const insight = `${newUsersThisWeek} ${newUsersThisWeek === 1 ? 'person' : 'people'} signed up this week. that's ${trendWord} ${Math.abs(growthPercent).toFixed(0)}% vs the week before.`;
+  const insight = `${newUsersThisWeek} ${newUsersThisWeek === 1 ? 'person' : 'people'} signed up this week — that's ${trendWord} ${Math.abs(growthPercent).toFixed(0)}% vs the week before.`;
 
   return (
     <Card>

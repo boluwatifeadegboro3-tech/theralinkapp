@@ -166,4 +166,10 @@ function FilterPill({ active, onClick, children }: { active: boolean; onClick: (
       style={{
         background: active ? ACCENT : '#fff',
         color: active ? '#fff' : INK_SOFT,
-        border: `1px solid ${active ? ACCENT : '#ece9e0'}`
+        border: `1px solid ${active ? ACCENT : '#ece9e0'}`,
+      }}
+    >
+      {children}
+    </button>
+  );
+}

@@ -28,7 +28,7 @@ const Email = ({
         </Text>
         <Section style={card}>
           <Text style={label}>From</Text>
-          <Text style={value}>{clientName}{clientEmail ? `. ${clientEmail}` : ''}</Text>
+          <Text style={value}>{clientName}{clientEmail ? ` — ${clientEmail}` : ''}</Text>
           {note && (<><Text style={label}>Their note</Text><Text style={value}>{note}</Text></>)}
         </Section>
         <Section style={{ textAlign: 'center', margin: '28px 0' }}>
@@ -47,7 +47,7 @@ const Email = ({
 export const template = {
   component: Email,
   subject: (d: Record<string, any>) => `${d?.clientName ?? 'A new client'} wants to connect with you on ${SITE}`,
-  displayName: 'Therapist. new connection request',
+  displayName: 'Therapist — new connection request',
   previewData: {
     therapistName: 'Sarah',
     clientName: 'Alex',

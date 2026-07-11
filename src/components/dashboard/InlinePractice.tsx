@@ -37,7 +37,7 @@ const SCIENCE_NOTES: Record<string, { why: string; science: string }> = {
   },
   body: {
     why: "Body awareness helps release physical tension you may not realize you're holding.",
-    science: "Progressive muscle awareness increases interoception.your ability to notice internal body signals.",
+    science: "Progressive muscle awareness increases interoception—your ability to notice internal body signals.",
   },
   mindful: {
     why: "Mindfulness strengthens your ability to observe thoughts without being controlled by them.",

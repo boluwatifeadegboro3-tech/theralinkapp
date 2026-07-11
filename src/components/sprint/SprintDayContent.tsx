@@ -307,4 +307,10 @@ export function SprintDayContent({ dayNumber, onComplete, isCompleting }: Sprint
             size="lg"
           >
             <Check className="h-4 w-4" />
-            {isCompleting ? 'Saving...' : dayNumber === 7 ? 'Complete Sprint 🎉' : 'Complete Day'
+            {isCompleting ? 'Saving...' : dayNumber === 7 ? 'Complete Sprint 🎉' : 'Complete Day'}
+          </Button>
+        </CardContent>
+      </Card>
+    </motion.div>
+  );
+}

@@ -100,7 +100,7 @@ export function DemographicInsightsTab() {
       <div className="rounded-lg border border-primary/20 bg-primary/5 p-3 flex gap-3">
         <Shield className="h-5 w-5 text-primary shrink-0 mt-0.5" />
         <div className="text-xs text-foreground">
-          <p className="font-medium mb-1">You're only seeing group totals. never individual people.</p>
+          <p className="font-medium mb-1">You're only seeing group totals — never individual people.</p>
           <p className="text-muted-foreground">
             Any group with fewer than 5 people in it is hidden, so no one can be identified.
           </p>
@@ -158,7 +158,7 @@ export function DemographicInsightsTab() {
                   <div key={r.region} className="flex items-center justify-between text-xs">
                     <span className="capitalize">{r.region?.replace(/_/g, ' ')}</span>
                     <span className="text-muted-foreground">
-                      {r.suppressed ? 'Fewer than 5. hidden' : `${r.avg_mood} out of 10 (${r.n} people)`}
+                      {r.suppressed ? 'Fewer than 5 — hidden' : `${r.avg_mood} out of 10 (${r.n} people)`}
                     </span>
                   </div>
                 ))}
@@ -168,4 +168,15 @@ export function DemographicInsightsTab() {
 
           <div>
             <h3 className="text-sm font-semibold text-foreground mb-1">Who has signed up overall</h3>
-            <p className="font-serif italic text-foreground/80 text-sm mb-3">The makeup of every person who'
+            <p className="font-serif italic text-foreground/80 text-sm mb-3">The makeup of every person who's joined TheraLink since launch — useful for understanding who the product reaches.</p>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <BreakdownCard title="By age" buckets={data.onboarding_demographics.by_age_range} />
+              <BreakdownCard title="By location" buckets={data.onboarding_demographics.by_region} />
+              <BreakdownCard title="By type of therapy" buckets={data.onboarding_demographics.by_therapy_type} />
+            </div>
+          </div>
+        </>
+      )}
+    </div>
+  );
+}

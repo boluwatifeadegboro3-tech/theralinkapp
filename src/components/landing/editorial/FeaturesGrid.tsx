@@ -2,7 +2,7 @@ const FEATURES = [
   {
     icon: '📅',
     title: 'Bookings, appointments, and client management',
-    body: 'All in one place. your calendar, your caseload, the whole picture.',
+    body: 'All in one place — your calendar, your caseload, the whole picture.',
   },
   {
     icon: '✍️',
@@ -27,7 +27,7 @@ const FEATURES = [
   {
     icon: '🩺',
     title: 'Clinical responsibility stays with you',
-    body: 'Always. Theralink supports your work. never replaces it.',
+    body: 'Always. Theralink supports your work — never replaces it.',
   },
 ];
 

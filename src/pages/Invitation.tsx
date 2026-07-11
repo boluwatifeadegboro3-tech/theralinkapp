@@ -99,7 +99,7 @@ export default function Invitation() {
           ? 'This invite has expired. Please ask your therapist for a new one.'
           : result.error === 'email_mismatch'
             ? 'This invite was sent to a different email address.'
-            : 'Something went wrong. please try again.',
+            : 'Something went wrong — please try again.',
         variant: 'destructive',
       });
       setUi({ kind: 'ready', invite });
@@ -286,4 +286,8 @@ function ErrorState({
     <div className="text-center space-y-4">
       {icon}
       <h2 className="text-lg font-semibold">{title}</h2>
-      <p className="text-sm text-muted-foreground"
+      <p className="text-sm text-muted-foreground">{body}</p>
+      {cta}
+    </div>
+  );
+}

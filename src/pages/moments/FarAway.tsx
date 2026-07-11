@@ -5,7 +5,7 @@ import { MomentReflection } from '@/components/moments/MomentReflection';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
 export default function FarAway() {
-  usePageMeta({ title: 'Find your way back, slowly. Theralink', description: '' });
+  usePageMeta({ title: 'Find your way back, slowly — Theralink', description: '' });
   const navigate = useNavigate();
   const [where, setWhere] = useState('');
   const [truth, setTruth] = useState('');
@@ -173,4 +173,23 @@ export default function FarAway() {
           style={{
             background: 'rgba(255,255,255,0.15)',
             border: '1px solid rgba(255,255,255,0.3)',
-            color: '#f7f4ef'
+            color: '#f7f4ef',
+          }}
+        >
+          Talk to Thera
+        </button>
+      </div>
+
+      {allDone && (
+        <MomentReflection
+          momentId="faraway"
+          textColor="rgba(247,244,239,0.85)"
+          pillBg="rgba(255,255,255,0.15)"
+          pillBorder="rgba(255,255,255,0.35)"
+          pillText="#f7f4ef"
+          accentColor="#6b5f7a"
+        />
+      )}
+    </MomentChrome>
+  );
+}

@@ -11,14 +11,14 @@ import { useFadeInOnScroll } from '@/hooks/useFadeInOnScroll';
 const therapistProblemPoints = [
   'Clients struggle with emotional regulation between appointments',
   'Important session insights are forgotten by the next visit',
-  '\'Homework and reflections aren\'t always followed through',
+  'Homework and reflections aren\'t always followed through',
   'Sessions start without context, reducing depth of work',
   'Therapists lack visibility into how clients are doing between sessions',
 ];
 
 const therapistSolutionBlocks = [
-  { icon: Brain, title: 'Client insight tools', description: '\'See engagement patterns and reflections to better understand your clients\' progress between sessions.' },
-  { icon: HeartHandshake, title: 'Between-session support', description: 'Clients access structured tools to manage difficult moments. without needing to contact you directly.' },
+  { icon: Brain, title: 'Client insight tools', description: 'See engagement patterns and reflections to better understand your clients\' progress between sessions.' },
+  { icon: HeartHandshake, title: 'Between-session support', description: 'Clients access structured tools to manage difficult moments — without needing to contact you directly.' },
   { icon: Calendar, title: 'Better prepared sessions', description: 'Clients arrive more aware and engaged, allowing you to go deeper from the very first minute.' },
 ];
 
@@ -46,7 +46,7 @@ const clientProblemPoints = [
 
 const clientSolutionBlocks = [
   { icon: Brain, title: 'Emotional regulation tools', description: 'Structured exercises to help you manage difficult moments as they happen, not just in the therapy room.' },
-  { icon: BookOpen, title: 'Reflection space', description: 'Capture thoughts and feelings before they fade. so nothing important gets lost between sessions.' },
+  { icon: BookOpen, title: 'Reflection space', description: 'Capture thoughts and feelings before they fade — so nothing important gets lost between sessions.' },
   { icon: Calendar, title: 'Arrive prepared', description: 'Come to each session with more clarity and context, so you and your therapist can go deeper.' },
 ];
 
@@ -296,7 +296,7 @@ export default function LandingSections({ audience }: { audience: 'therapist' | 
         <>
           <ProblemSection
             title="Therapy once a week isn't always enough."
-            subtitle="Most of life. and the emotions it brings. happens between sessions:"
+            subtitle="Most of life — and the emotions it brings — happens between sessions:"
             points={clientProblemPoints}
             closing="Theralink supports you in the space between."
           />

@@ -132,4 +132,11 @@ export default function ColdReset() {
               Notice your breath. Anything shift, even slightly?
             </p>
             <Button onClick={logCompletion} className="w-full">
-              I'
+              I'm done
+            </Button>
+          </div>
+        )}
+      </main>
+    </div>
+  );
+}

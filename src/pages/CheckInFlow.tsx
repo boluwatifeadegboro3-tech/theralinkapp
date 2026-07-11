@@ -297,7 +297,7 @@ export default function CheckInFlow() {
       body_zones: zones.length ? zones : null,
       one_sentence: oneSentence || null,
       voice_used: voiceUsed,
-      audio_transcript: voiceUsed ? [openingAnswer, oneSentence].filter(Boolean).join('\n\n') || null : null,
+      audio_transcript: voiceUsed ? [openingAnswer, oneSentence].filter(Boolean).join('\n') || null : null,
       free_text: openingAnswer || null,
       reflection_text: openingAnswer || oneSentence || null,
       next_steps: initialPlan,
@@ -319,7 +319,7 @@ export default function CheckInFlow() {
     if (typeof window !== 'undefined') {
       window.dispatchEvent(new CustomEvent('theralink:checkin-saved', { detail: { id: data?.id } }));
     }
-    const memText = [openingAnswer, oneSentence, allMoods.join(', ')].filter(Boolean).join('\n\n');
+    const memText = [openingAnswer, oneSentence, allMoods.join(', ')].filter(Boolean).join('\n');
     if (memText.trim().length >= 12) {
       import('@/lib/memory').then(({ rememberFromText }) =>
         rememberFromText({ text: memText, source_type: 'check_in', source_id: data?.id ?? undefined })
@@ -422,7 +422,7 @@ export default function CheckInFlow() {
       return 'You arrived with weight today. Naming it is already a small act of care. Let this evening be a little softer.';
     }
     if (allMoods.includes('lighter') || allMoods.includes('grateful')) {
-      return "Something shifted today. that's worth noticing. Try to stay with the lightness for a moment longer.";
+      return "Something shifted today — that's worth noticing. Try to stay with the lightness for a moment longer.";
     }
     return 'Thank you for showing up to this. Even a small check in counts. Your day has been seen.';
   };

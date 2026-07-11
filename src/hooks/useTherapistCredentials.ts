@@ -135,7 +135,7 @@ export function useTherapistCredentials() {
       await fetchCredential();
       toast({
         title: 'Submitted for review',
-        description: '\'Your credentials have been submitted. We\'ll review them soon.',
+        description: 'Your credentials have been submitted. We\'ll review them soon.',
       });
       return { success: true };
     } catch (err: any) {

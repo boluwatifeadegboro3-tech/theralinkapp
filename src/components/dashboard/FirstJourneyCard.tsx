@@ -24,7 +24,7 @@ export function FirstJourneyCard() {
 
   return (
     <section
-      aria-label="Welcome to Theralink. your first journey"
+      aria-label="Welcome to Theralink — your first journey"
       className="rounded-2xl border-[1.5px] border-primary/25 p-5"
       style={{ background: 'linear-gradient(135deg, #f0faf4 0%, #f5ede8 100%)' }}
     >

@@ -33,4 +33,21 @@ export function Day14RecheckModal() {
             </span>
           </div>
           <DialogTitle className="font-display text-xl">
-            What'
+            What's shifted in the last two weeks?
+          </DialogTitle>
+          <DialogDescription className="text-sm leading-relaxed">
+            Your focus areas shape the support you see across TheraLink. A 30-second re-tune
+            keeps it relevant.
+          </DialogDescription>
+        </DialogHeader>
+
+        <DialogFooter className="gap-2 sm:gap-2">
+          <Button variant="ghost" onClick={dismiss}>
+            Not now
+          </Button>
+          <Button onClick={onRetune}>Re-tune my focus</Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}

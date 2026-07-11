@@ -237,7 +237,7 @@ export const MoodGoalTracker = memo(function MoodGoalTracker({ checkIns, onRefle
                 <div>
                   <p className="text-xs text-muted-foreground">Weekly average</p>
                   <p className={cn("text-2xl font-bold", goalMet ? "text-success" : "text-foreground")}>
-                    {avgMood !== null ? avgMood : '.'}
+                    {avgMood !== null ? avgMood : '—'}
                   </p>
                 </div>
                 <div className="text-right">
@@ -278,4 +278,28 @@ export const MoodGoalTracker = memo(function MoodGoalTracker({ checkIns, onRefle
                     <Heart className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" />
                     <div>
                       <p className="text-xs text-foreground">
-                        You'
+                        You're at <span className="font-semibold">{avgMood}</span> so far — remember, small steps count
+                      </p>
+                      <Link
+                        to="/skill-library"
+                        className="text-xs text-primary hover:underline mt-1 inline-block"
+                      >
+                        Try a calming skill →
+                      </Link>
+                    </div>
+                  </div>
+                </motion.div>
+              )}
+
+              {!goalMet && !showMidWeekNudge && avgMood !== null && weeklyCheckIns.length < 3 && (
+                <p className="text-xs text-muted-foreground mt-2">
+                  {weeklyCheckIns.length}/7 check ins this week — keep going for accurate tracking
+                </p>
+              )}
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </CardContent>
+    </Card>
+  );
+});

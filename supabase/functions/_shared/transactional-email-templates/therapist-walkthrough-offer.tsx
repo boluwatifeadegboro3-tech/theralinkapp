@@ -42,7 +42,7 @@ const TherapistWalkthroughOfferEmail = ({ therapistFirstName }: Props) => (
 export const template = {
   component: TherapistWalkthroughOfferEmail,
   subject: 'A quick 10-minute walkthrough?',
-  displayName: 'Therapist. 24h walkthrough offer',
+  displayName: 'Therapist — 24h walkthrough offer',
   previewData: { therapistFirstName: 'Sam' },
 } satisfies TemplateEntry
 

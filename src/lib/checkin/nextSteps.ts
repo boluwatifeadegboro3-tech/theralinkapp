@@ -109,7 +109,7 @@ export function buildNextStepsPlan(signals: CheckInSignals): NextStepsPlan {
       id: 'grief_moment',
       when: 'Today',
       title: 'A grief moment',
-      detail: 'A quiet ritual for what you are carrying. no fixing required.',
+      detail: 'A quiet ritual for what you are carrying — no fixing required.',
       cta: 'Open grief moment',
       route: '/moments/grief',
       tool: 'moment',

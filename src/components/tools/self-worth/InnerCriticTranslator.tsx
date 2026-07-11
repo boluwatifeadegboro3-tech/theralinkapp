@@ -25,7 +25,7 @@ const TRANSLATION_PROMPTS = [
 ];
 
 const EXAMPLE_TRANSLATIONS = [
-  { critic: "You're so lazy.", compassionate: "You're feeling tired and struggling with motivation. That's okay.everyone has low-energy days." },
+  { critic: "You're so lazy.", compassionate: "You're feeling tired and struggling with motivation. That's okay—everyone has low-energy days." },
   { critic: "You're a failure.", compassionate: "You're facing challenges right now. Struggling doesn't define your worth." },
   { critic: "Nobody likes you.", compassionate: "You're feeling lonely and disconnected. Reaching out takes courage." },
 ];

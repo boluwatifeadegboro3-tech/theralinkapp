@@ -61,11 +61,11 @@ function generatePDF() {
   heading('4. Prohibited Conduct');
   write('You must not:', 9);
   write('• Use the platform to harass, bully, threaten, or intimidate other users', 9);
-  write('\'• Share another user\'s personal information without consent', 9);
+  write('• Share another user\'s personal information without consent', 9);
   write('• Post content promoting self-harm, violence, or illegal activities', 9);
   write('• Misrepresent your identity or professional credentials', 9);
   write('• Use the platform for commercial solicitation unrelated to therapeutic services', 9);
-  write('\'• Attempt to access other users\' data or circumvent security measures', 9);
+  write('• Attempt to access other users\' data or circumvent security measures', 9);
   write('• Use automated scripts, bots, or scrapers on the platform', 9);
   write('• Upload malicious files or code', 9);
   write('• Use AI features to generate harmful, misleading, or clinically dangerous content', 9);
@@ -73,7 +73,7 @@ function generatePDF() {
 
   heading('5. Peer Circle Conduct');
   write('Within Peer Support Circles, additional rules apply:', 9);
-  write('• Respect confidentiality. do not share what others disclose outside the circle', 9);
+  write('• Respect confidentiality — do not share what others disclose outside the circle', 9);
   write('• Do not offer clinical advice if you are not a qualified professional', 9);
   write('• Follow moderator instructions', 9);
   write('• Use "I" statements and avoid confrontational language', 9);
@@ -113,7 +113,7 @@ function generatePDF() {
   for (let i = 1; i <= totalPages; i++) {
     doc.setPage(i);
     doc.setFontSize(8); doc.setFont('helvetica', 'normal'); doc.setTextColor(150, 150, 150);
-    doc.text(`Theralink. Acceptable Use Policy. Page ${i} of ${totalPages}`, pageW / 2, doc.internal.pageSize.getHeight() - 8, { align: 'center' });
+    doc.text(`Theralink — Acceptable Use Policy — Page ${i} of ${totalPages}`, pageW / 2, doc.internal.pageSize.getHeight() - 8, { align: 'center' });
   }
   doc.save('Theralink_Acceptable_Use_Policy.pdf');
 }

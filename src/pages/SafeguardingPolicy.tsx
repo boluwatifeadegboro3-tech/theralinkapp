@@ -42,7 +42,7 @@ function generatePDF() {
   write(`Effective Date: ${EFFECTIVE_DATE}`, 9); y += 6;
 
   heading('1. Purpose');
-  write('\'This policy sets out Theralink\'s approach to safeguarding users who may be at risk of harm. Theralink is a structured support tool. not a crisis service. but we take our duty of care seriously.', 9);
+  write('This policy sets out Theralink\'s approach to safeguarding users who may be at risk of harm. Theralink is a structured support tool — not a crisis service — but we take our duty of care seriously.', 9);
   y += 4;
 
   heading('2. Scope');
@@ -56,7 +56,7 @@ function generatePDF() {
   write('• Explicit crisis-related feeling tags selected during check ins', 9);
   write('When detected, the platform immediately:', 9);
   write('• Surfaces crisis resource information (Samaritans: 116 123, Shout: text SHOUT to 85258, Emergency: 999)', 9);
-  write('\'• Flags the user\'s connected therapist (if applicable) via risk flag notification', 9);
+  write('• Flags the user\'s connected therapist (if applicable) via risk flag notification', 9);
   write('• Offers access to the Emergency Calm grounding tools', 9);
   y += 4;
 
@@ -86,7 +86,7 @@ function generatePDF() {
 
   heading('7. Data and Confidentiality');
   write('Safeguarding concerns are handled with strict confidentiality. Information is shared only:', 9);
-  write('\'• With the user\'s connected therapist', 9);
+  write('• With the user\'s connected therapist', 9);
   write('• With emergency services if there is an immediate threat to life (as required by law)', 9);
   write('• As required by legal or regulatory obligations', 9);
   y += 4;
@@ -107,7 +107,7 @@ function generatePDF() {
   for (let i = 1; i <= totalPages; i++) {
     doc.setPage(i);
     doc.setFontSize(8); doc.setFont('helvetica', 'normal'); doc.setTextColor(150, 150, 150);
-    doc.text(`Theralink. Safeguarding Policy. Page ${i} of ${totalPages}`, pageW / 2, doc.internal.pageSize.getHeight() - 8, { align: 'center' });
+    doc.text(`Theralink — Safeguarding Policy — Page ${i} of ${totalPages}`, pageW / 2, doc.internal.pageSize.getHeight() - 8, { align: 'center' });
   }
   doc.save('Theralink_Safeguarding_Policy.pdf');
 }
@@ -140,7 +140,7 @@ export default function SafeguardingPolicy() {
 
             <section className="space-y-3">
               <h2 className="text-xl font-semibold text-foreground">1. Purpose</h2>
-              <p className="text-muted-foreground leading-relaxed">This policy sets out Theralink's approach to safeguarding users who may be at risk of harm. Theralink is a structured support tool. <strong>not a crisis service</strong>. but we take our duty of care seriously.</p>
+              <p className="text-muted-foreground leading-relaxed">This policy sets out Theralink's approach to safeguarding users who may be at risk of harm. Theralink is a structured support tool — <strong>not a crisis service</strong> — but we take our duty of care seriously.</p>
             </section>
 
             <section className="space-y-3">
@@ -201,4 +201,32 @@ export default function SafeguardingPolicy() {
               <h2 className="text-xl font-semibold text-foreground">7. Data and Confidentiality</h2>
               <p className="text-muted-foreground leading-relaxed">Safeguarding concerns are handled with strict confidentiality. Information is shared only:</p>
               <ul className="list-disc pl-6 space-y-1.5 text-muted-foreground">
-                <li>With the user'
+                <li>With the user's connected therapist</li>
+                <li>With emergency services if there is an immediate threat to life (as required by law)</li>
+                <li>As required by legal or regulatory obligations</li>
+              </ul>
+            </section>
+
+            <section className="space-y-3">
+              <h2 className="text-xl font-semibold text-foreground">8. Children and Young People</h2>
+              <p className="text-muted-foreground leading-relaxed">Theralink is not intended for users under 18. If we become aware a user is under 18, their account will be suspended and appropriate steps taken in accordance with UK safeguarding legislation.</p>
+            </section>
+
+            <section className="space-y-3">
+              <h2 className="text-xl font-semibold text-foreground">9. Review</h2>
+              <p className="text-muted-foreground leading-relaxed">This policy is reviewed annually and updated as needed to reflect changes in legislation, platform capabilities, or best practice guidance from the ICO and relevant professional bodies.</p>
+            </section>
+
+            <section className="space-y-3">
+              <h2 className="text-xl font-semibold text-foreground">10. Contact</h2>
+              <ul className="list-none pl-0 space-y-1.5 text-muted-foreground">
+                <li>Email: <a href="mailto:info@theralinkapp.me" className="text-primary hover:underline">info@theralinkapp.me</a></li>
+                <li>Location: United Kingdom</li>
+              </ul>
+            </section>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  );
+}

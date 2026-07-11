@@ -97,14 +97,14 @@ serve(async (req) => {
           body: JSON.stringify({
             from: "Theralink <info@theralinkapp.me>",
             to: [user.email],
-            subject: `Hey ${name}. we've been thinking about you 🌿`,
+            subject: `Hey ${name} — we've been thinking about you 🌿`,
             html: `
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>We miss you. Theralink</title>
+  <title>We miss you — Theralink</title>
 </head>
 <body style="margin:0;padding:0;background-color:#f4f0f9;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
   <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#f4f0f9;padding:40px 20px;">
@@ -139,14 +139,14 @@ serve(async (req) => {
                 <tr>
                   <td style="padding-bottom:16px;">
                     <p style="margin:0;font-size:15px;line-height:1.7;color:#4a4a6a;">
-                      Life gets busy. and sometimes taking care of your mental wellbeing is the first thing that gets pushed aside. That's okay. You don't have to have it all figured out.
+                      Life gets busy — and sometimes taking care of your mental wellbeing is the first thing that gets pushed aside. That's okay. You don't have to have it all figured out.
                     </p>
                   </td>
                 </tr>
                 <tr>
                   <td style="padding-bottom:28px;">
                     <p style="margin:0;font-size:15px;line-height:1.7;color:#4a4a6a;">
-                      Whenever you're ready, Theralink is here. no pressure, no judgement. Even a small check-in can make a real difference.
+                      Whenever you're ready, Theralink is here — no pressure, no judgement. Even a small check-in can make a real difference.
                     </p>
                   </td>
                 </tr>
@@ -163,21 +163,21 @@ serve(async (req) => {
                       <tr>
                         <td style="padding-bottom:8px;">
                           <p style="margin:0;font-size:14px;color:#4a4a6a;line-height:1.6;">
-                            🌡️ <strong>Mood check-in</strong>. track how you're feeling today
+                            🌡️ <strong>Mood check-in</strong> — track how you're feeling today
                           </p>
                         </td>
                       </tr>
                       <tr>
                         <td style="padding-bottom:8px;">
                           <p style="margin:0;font-size:14px;color:#4a4a6a;line-height:1.6;">
-                            💬 <strong>Thera chat</strong>. talk through what's on your mind
+                            💬 <strong>Thera chat</strong> — talk through what's on your mind
                           </p>
                         </td>
                       </tr>
                       <tr>
                         <td>
                           <p style="margin:0;font-size:14px;color:#4a4a6a;line-height:1.6;">
-                            📚 <strong>Guided tracks</strong>. structured support at your own pace
+                            📚 <strong>Guided tracks</strong> — structured support at your own pace
                           </p>
                         </td>
                       </tr>

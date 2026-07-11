@@ -46,3 +46,12 @@ export function OfflineIndicator() {
                   <RefreshCw className="h-3 w-3 animate-spin" />
                 ) : (
                   'Sync now'
+                )}
+              </Button>
+            </>
+          ) : null}
+        </div>
+      </motion.div>
+    </AnimatePresence>
+  );
+}

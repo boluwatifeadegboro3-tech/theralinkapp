@@ -202,7 +202,7 @@
     "cached": "Önbelleğe Alınmış",
     "generatedAgo": "{{time}} önce oluşturuldu",
     "noClientSelected": "Seans hazırlığı oluşturmak için yukarıdan bir danışan seçin.",
-    "cachedLabel": "Önbelleğe alınmış. {{time}} önce oluşturuldu",
+    "cachedLabel": "Önbelleğe alınmış — {{time}} önce oluşturuldu",
     "loadedFromCache": "Önbellekten yüklendi"
   },
   "insights": {

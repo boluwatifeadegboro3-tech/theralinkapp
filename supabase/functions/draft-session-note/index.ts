@@ -106,7 +106,7 @@ Deno.serve(async (req) => {
     const systemPrompt = `You are a clinical AI assistant helping a therapist draft a concise, professional session note.
 Write in third-person clinical language. Be factual, warm, and structured.
 Output a ready-to-use session note the therapist can edit, NOT a prep document.
-Format: 2-3 short paragraphs. Max 250 words. No bullet points. use flowing prose.`;
+Format: 2-3 short paragraphs. Max 250 words. No bullet points — use flowing prose.`;
 
     const userPrompt = `Draft a ${sessionType || 'follow-up'} session note for: ${clientName}
 
@@ -116,7 +116,7 @@ ${avgMood ? `- Avg mood: ${avgMood}/10, Avg stress: ${avgStress}/10` : '- No che
 ${reflections.length > 0 ? `- Client reflections: ${reflections.slice(0, 2).join('; ')}` : ''}
 
 **Active treatment goals:**
-${treatmentGoals.filter((g: any) => !g.done).map((g: any) => `- ${g.text}`\n).join('\n') || '- Not specified'}
+${treatmentGoals.filter((g: any) => !g.done).map((g: any) => `- ${g.text}`).join('\n') || '- Not specified'}
 
 **Themes from this session:** ${(themes || []).join(', ') || 'General check-in'}
 

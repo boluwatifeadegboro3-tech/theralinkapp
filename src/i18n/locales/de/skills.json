@@ -31,17 +31,17 @@
     "instructions": "Schritt-für-Schritt-Anleitung",
     "listenAloud": "Vorlesen",
     "stopAudio": "Audio stoppen",
-    "beginPractice": "Ich bin bereit, Übung beginnen",
+    "beginPractice": "Ich bin bereit – Übung beginnen",
     "quickReference": "Schritt-für-Schritt-Anleitung (zum Mitmachen)",
-    "donePracticing": "Ich bin fertig, Übung beenden",
+    "donePracticing": "Ich bin fertig – Übung beenden",
     "niceWork": "Super, dass Sie Ihre Übung abgeschlossen haben!",
-    "practicedFor": "Sie haben {{time}} mit dieser Fähigkeit verbracht, jeder Moment zählt beim Aufbau von Resilienz.",
+    "practicedFor": "Sie haben {{time}} mit dieser Fähigkeit verbracht – jeder Moment zählt beim Aufbau von Resilienz.",
     "confidenceQuestion": "Wie zuversichtlich fühlen Sie sich auf einer Skala von 1 bis 5, diese Fähigkeit das nächste Mal selbst anzuwenden?",
-    "reflectionsQuestion": "Nehmen Sie sich einen Moment Zeit, um zu reflektieren, was haben Sie während dieser Übung bemerkt?",
+    "reflectionsQuestion": "Nehmen Sie sich einen Moment Zeit, um zu reflektieren – was haben Sie während dieser Übung bemerkt?",
     "reflectionsPlaceholder": "Zum Beispiel: Wie hat sich Ihr Körper angefühlt? Kamen Gedanken auf? War etwas überraschend oder herausfordernd?",
     "logPractice": "Diese Übung speichern und protokollieren",
-    "introHint": "Lesen Sie die Anweisungen unten durch und tippen Sie dann auf 'Beginnen', wenn Sie bereit sind. Es gibt keinen Grund zur Eile, gehen Sie in Ihrem eigenen Tempo vor.",
-    "timerHint": "Der Timer dient nur der Nachverfolgung, nehmen Sie sich so viel Zeit, wie Sie benötigen. Sie können jederzeit pausieren."
+    "introHint": "Lesen Sie die Anweisungen unten durch und tippen Sie dann auf 'Beginnen', wenn Sie bereit sind. Es gibt keinen Grund zur Eile – gehen Sie in Ihrem eigenen Tempo vor.",
+    "timerHint": "Der Timer dient nur der Nachverfolgung – nehmen Sie sich so viel Zeit, wie Sie benötigen. Sie können jederzeit pausieren."
   },
   "confidence": {
     "title": "Wie zuversichtlich fühlen Sie sich?",
@@ -54,7 +54,7 @@
     "title": "Übungs-Serie",
     "days": "{{count}} Tage",
     "day": "Tages-Serie",
-    "keepGoing": "Sie sind auf einem guten Weg, halten Sie Ihre Serie aufrecht!",
+    "keepGoing": "Sie sind auf einem guten Weg – halten Sie Ihre Serie aufrecht!",
     "startStreak": "Üben Sie noch heute eine Fähigkeit, um Ihre Serie zu starten!"
   },
   "categories": {

@@ -210,7 +210,7 @@ Deno.serve(async (req) => {
     .maybeSingle()
 
   if (suppressionError) {
-    console.error('Suppression check failed. refusing to send', {
+    console.error('Suppression check failed — refusing to send', {
       error: suppressionError,
       effectiveRecipient,
     })

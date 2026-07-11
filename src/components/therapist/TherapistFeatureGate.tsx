@@ -116,4 +116,9 @@ export function TherapistFeatureGate({
         </p>
         <Button onClick={handleUpgrade} disabled={checkoutLoading} className="gap-2">
           <Zap className="h-4 w-4" />
-          {checkoutLoading ? 'Redirecting...'
+          {checkoutLoading ? 'Redirecting...' : `Upgrade to ${TIER_LABELS[requiredTier]}`}
+        </Button>
+      </CardContent>
+    </Card>
+  );
+}

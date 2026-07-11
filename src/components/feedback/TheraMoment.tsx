@@ -24,29 +24,29 @@ const MESSAGES: Record<TheraMomentTrigger, string[]> = {
   low_mood_checkin: [
     "That took courage to log. Be gentle with yourself today.",
     "Naming how you feel is the first step. I'm here.",
-    "Hard days are part of the journey. You showed up. that matters.",
+    "Hard days are part of the journey. You showed up — that matters.",
   ],
   high_stress_checkin: [
-    "You're carrying a lot right now. Try the breathing reset. it helps.",
+    "You're carrying a lot right now. Try the breathing reset — it helps.",
     "Stress noted. Even one slow breath can shift things. You've got this.",
     "Thank you for checking in honestly. Rest when you can.",
   ],
   good_checkin: [
     "Love to see it. Moments like this are worth savouring.",
-    "You're doing the work. and it shows.",
+    "You're doing the work — and it shows.",
     "A good day logged. Keep building on it.",
   ],
   module_completed: [
     "You keep showing up. That matters more than you know.",
     "One more module down. The progress is real, even when it's subtle.",
-    "Nice work today. Learning this stuff is genuinely hard. well done.",
+    "Nice work today. Learning this stuff is genuinely hard — well done.",
   ],
   streak_3: [
     "3 days in a row. That's a pattern forming.",
     "Consistency is the quietest superpower.",
   ],
   streak_7: [
-    "A full week. Not because you had to. because you chose to.",
+    "A full week. Not because you had to — because you chose to.",
     "Seven days. That's real commitment. Be proud of that.",
   ],
   streak_14: [
@@ -54,7 +54,7 @@ const MESSAGES: Record<TheraMomentTrigger, string[]> = {
     "14 days. The habit is yours now.",
   ],
   streak_30: [
-    "30 days. Whatever brought you here. you stayed. That's everything.",
+    "30 days. Whatever brought you here — you stayed. That's everything.",
     "A month of choosing yourself. That's not a streak, that's a life change.",
   ],
   challenge_completed: [
@@ -62,7 +62,7 @@ const MESSAGES: Record<TheraMomentTrigger, string[]> = {
     "Done. You showed up every step of the way.",
   ],
   first_checkin: [
-    "Your first check in. Welcome. I'm glad you're here.",
+    "Your first check in. Welcome — I'm glad you're here.",
     "That first step is often the hardest. You did it.",
   ],
   trauma_checkin: [

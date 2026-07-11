@@ -32,7 +32,7 @@ const TherapistDiscoverabilityNudgeEmail = ({ therapistFirstName }: Props) => (
         <Text style={text}>
           You can switch it back off any time from Settings.
         </Text>
-        <Text style={footer}>. The {SITE_NAME} team</Text>
+        <Text style={footer}>— The {SITE_NAME} team</Text>
       </Container>
     </Body>
   </Html>
@@ -40,4 +40,17 @@ const TherapistDiscoverabilityNudgeEmail = ({ therapistFirstName }: Props) => (
 
 export const template = {
   component: TherapistDiscoverabilityNudgeEmail,
-  subject: "Clients can't find you yet on Theralink"
+  subject: "Clients can't find you yet on Theralink",
+  displayName: 'Therapist — discoverability nudge',
+  previewData: { therapistFirstName: 'Sam' },
+} satisfies TemplateEntry
+
+const main = { backgroundColor: '#ffffff', fontFamily: 'Arial, sans-serif' }
+const container = { padding: '24px 28px', maxWidth: '560px' }
+const h1 = { fontSize: '20px', fontWeight: 600, color: '#1e3a2f', margin: '0 0 16px' }
+const text = { fontSize: '15px', lineHeight: '1.55', color: '#1e3a2f', margin: '0 0 14px' }
+const button = {
+  background: '#4a7c6a', color: '#ffffff', padding: '11px 22px',
+  borderRadius: '10px', textDecoration: 'none', fontSize: '14px', fontWeight: 600,
+}
+const footer = { fontSize: '13px', color: '#6b7570', margin: '24px 0 0' }

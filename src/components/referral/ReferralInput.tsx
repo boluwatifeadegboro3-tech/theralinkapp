@@ -97,4 +97,15 @@ export function ReferralInput({ value, onChange, onValidate, className }: Referr
       {isValid === true && (
         <Badge variant="secondary" className="gap-1">
           <Gift className="h-3 w-3" />
-          You'
+          You'll get 7 days of premium free!
+        </Badge>
+      )}
+
+      {isValid === false && (
+        <p className="text-xs text-destructive">
+          Invalid referral code. Please check and try again.
+        </p>
+      )}
+    </div>
+  );
+}

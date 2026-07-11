@@ -11,15 +11,15 @@ export const CURRENCY_SYMBOLS: Record<string, string> = {
 };
 
 export const CURRENCY_OPTIONS = [
-  { code: 'GBP', label: 'GBP, £ British Pound' },
-  { code: 'USD', label: 'USD, $ US Dollar' },
-  { code: 'EUR', label: 'EUR, € Euro' },
-  { code: 'CAD', label: 'CAD, CA$ Canadian Dollar' },
-  { code: 'AUD', label: 'AUD, A$ Australian Dollar' },
-  { code: 'CHF', label: 'CHF, Fr Swiss Franc' },
-  { code: 'SEK', label: 'SEK, kr Swedish Krona' },
-  { code: 'NOK', label: 'NOK, kr Norwegian Krone' },
-  { code: 'DKK', label: 'DKK, kr Danish Krone' },
+  { code: 'GBP', label: 'GBP – £ British Pound' },
+  { code: 'USD', label: 'USD – $ US Dollar' },
+  { code: 'EUR', label: 'EUR – € Euro' },
+  { code: 'CAD', label: 'CAD – CA$ Canadian Dollar' },
+  { code: 'AUD', label: 'AUD – A$ Australian Dollar' },
+  { code: 'CHF', label: 'CHF – Fr Swiss Franc' },
+  { code: 'SEK', label: 'SEK – kr Swedish Krona' },
+  { code: 'NOK', label: 'NOK – kr Norwegian Krone' },
+  { code: 'DKK', label: 'DKK – kr Danish Krone' },
 ];
 
 export function getCurrencySymbol(currency?: string | null): string {

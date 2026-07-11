@@ -130,4 +130,15 @@ export function TheralinkNoticeCard() {
                 fontSize: 12,
                 color: INK_MUTED,
                 cursor: 'pointer',
-                textDecoration: 'underline'
+                textDecoration: 'underline',
+                textUnderlineOffset: 3,
+              }}
+            >
+              Not now
+            </button>
+          </div>
+        </motion.section>
+      )}
+    </AnimatePresence>
+  );
+}

@@ -12,7 +12,7 @@ const STEPS = [
     id: 'arrived',
     eyebrow: 'Step 1 of 3 · about a minute',
     title: 'What landed today?',
-    helper: '\'One thing. small or big. that you\'re carrying out of today.',
+    helper: 'One thing — small or big — that you\'re carrying out of today.',
     placeholder: 'A meeting that drained me. A laugh I needed. Something a friend said…',
   },
   {
@@ -25,7 +25,7 @@ const STEPS = [
   {
     id: 'tomorrow',
     eyebrow: 'Step 3 of 3',
-    title: '\'What\'s the smallest next thing tomorrow?',
+    title: 'What\'s the smallest next thing tomorrow?',
     helper: 'One sentence. Not the whole list.',
     placeholder: 'Reply to that one email. Drink water before coffee.',
   },
@@ -52,7 +52,7 @@ export default function EveningRitual() {
     }
     if (!user) return;
     setSaving(true);
-    const composed = STEPS.map((s, i) => `\n${s.title}\n${answers[i] || '.'}`).join('\n\n\n\n');
+    const composed = STEPS.map((s, i) => `${s.title}\n${answers[i] || '—'}`).join('\n\n');
     const { error } = await (supabase as any).from('check_ins').insert({
       user_id: user.id,
       mode: 'guided',
@@ -66,7 +66,7 @@ export default function EveningRitual() {
     });
     setSaving(false);
     if (error) {
-      toast.error('\'Could not save tonight\'s reflection');
+      toast.error('Could not save tonight\'s reflection');
       return;
     }
     setDone(true);
@@ -139,3 +139,12 @@ export default function EveningRitual() {
                 key={i}
                 className={`h-1 flex-1 rounded-full transition-colors ${
                   i <= step ? 'bg-primary' : 'bg-muted'
+                }`}
+              />
+            ))}
+          </div>
+        </div>
+      </main>
+    </div>
+  );
+}

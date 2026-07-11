@@ -285,4 +285,4 @@ export const ReportPreview = forwardRef<HTMLDivElement, ReportPreviewProps>(
   }
 );
 
-ReportPreview.displayName = 'ReportPreview'
+ReportPreview.displayName = 'ReportPreview';

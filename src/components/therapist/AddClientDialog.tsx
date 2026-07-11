@@ -63,7 +63,7 @@ export function AddClientDialog({ open, onOpenChange, onAdd, isInviting }: AddCl
           <DialogTitle>Add a client</DialogTitle>
           <DialogDescription>
             We'll invite them by email. If they already use Theralink, they'll see a request
-            to connect. If not, they'll get a private invite to sign up. no code needed.
+            to connect. If not, they'll get a private invite to sign up — no code needed.
           </DialogDescription>
         </DialogHeader>
 
@@ -91,7 +91,7 @@ export function AddClientDialog({ open, onOpenChange, onAdd, isInviting }: AddCl
               autoComplete="off"
             />
             <p className="text-xs text-muted-foreground">
-              Required. this is how we reach them.
+              Required — this is how we reach them.
             </p>
           </div>
 
@@ -109,4 +109,14 @@ export function AddClientDialog({ open, onOpenChange, onAdd, isInviting }: AddCl
         </div>
 
         <DialogFooter className="mt-2">
-          <Button variant="outline"
+          <Button variant="outline" onClick={() => onOpenChange(false)}>
+            Cancel
+          </Button>
+          <Button onClick={handleSubmit} disabled={!canSubmit}>
+            {isInviting ? 'Sending…' : 'Send invitation'}
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}

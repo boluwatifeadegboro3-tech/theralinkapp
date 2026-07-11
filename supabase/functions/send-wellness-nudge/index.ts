@@ -17,7 +17,7 @@ const NUDGE_CONFIG: Record<string, {
   morning: {
     prefColumn: "morning_stabilization_enabled",
     title: "🌅 Morning Stabilization",
-    body: "Before today gets loud. take 60 seconds to stabilize.",
+    body: "Before today gets loud — take 60 seconds to stabilize.",
     url: "/emergency-calm?start=breathing",
     tag: "wellness-morning",
   },
@@ -31,7 +31,7 @@ const NUDGE_CONFIG: Record<string, {
   night: {
     prefColumn: "night_intercept_enabled",
     title: "🌙 Night Spiral Intercept",
-    body: "Before your thoughts start looping. stabilize.",
+    body: "Before your thoughts start looping — stabilize.",
     url: "/emergency-calm?start=grounding",
     tag: "wellness-night",
   },

@@ -171,4 +171,99 @@ const getEmailTemplate = (
       };
 
     default:
-      throw new Error(`Unknown notification type: ${type}`
+      throw new Error(`Unknown notification type: ${type}`);
+  }
+};
+
+const handler = async (req: Request): Promise<Response> => {
+  if (req.method === "OPTIONS") {
+    return new Response(null, { headers: corsHeaders });
+  }
+
+  try {
+    logStep("Starting credential notification handler");
+
+    const supabaseUrl = Deno.env.get("SUPABASE_URL") ?? "";
+    const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+    const anonKey = Deno.env.get("SUPABASE_ANON_KEY") ?? "";
+
+    // Require admin caller (or internal service-role bearer).
+    const authHeader = req.headers.get("Authorization") || "";
+    const token = authHeader.startsWith("Bearer ") ? authHeader.slice(7) : "";
+    if (!token) {
+      return new Response(JSON.stringify({ error: "Unauthorized" }), {
+        status: 401, headers: { "Content-Type": "application/json", ...corsHeaders },
+      });
+    }
+    const isServiceRole = token === serviceKey;
+    if (!isServiceRole) {
+      const authClient = createClient(supabaseUrl, anonKey);
+      const { data: claimsData, error: claimsError } = await authClient.auth.getClaims(token);
+      const userId = claimsData?.claims?.sub as string | undefined;
+      if (claimsError || !userId) {
+        return new Response(JSON.stringify({ error: "Unauthorized" }), {
+          status: 401, headers: { "Content-Type": "application/json", ...corsHeaders },
+        });
+      }
+      const adminClient = createClient(supabaseUrl, serviceKey);
+      const { data: roleRow } = await adminClient
+        .from("user_roles").select("role").eq("user_id", userId).eq("role", "admin").maybeSingle();
+      if (!roleRow) {
+        return new Response(JSON.stringify({ error: "Forbidden" }), {
+          status: 403, headers: { "Content-Type": "application/json", ...corsHeaders },
+        });
+      }
+    }
+
+    const supabaseClient = createClient(supabaseUrl, serviceKey);
+
+    const { type, therapistId, rejectionReason }: NotificationRequest = await req.json();
+    logStep("Received request", { type, therapistId, rejectionReason: rejectionReason ? "provided" : "none" });
+
+    // Fetch therapist profile
+    const { data: profileData, error: profileError } = await supabaseClient
+      .from("profiles")
+      .select("email, nickname")
+      .eq("id", therapistId)
+      .single();
+
+    if (profileError || !profileData) {
+      logStep("Error fetching therapist profile", profileError);
+      throw new Error("Therapist not found");
+    }
+
+    const therapistEmail = profileData.email;
+    const therapistName = escapeHtml(profileData.nickname || "Therapist");
+    logStep("Found therapist", { email: therapistEmail, name: therapistName });
+
+    // Get email template (rejectionReason is also user/admin-supplied text)
+    const template = getEmailTemplate(type, {
+      therapistName,
+      rejectionReason: rejectionReason ? escapeHtml(rejectionReason) : undefined,
+    });
+
+    logStep("Sending email", { to: therapistEmail, subject: template.subject });
+
+    // Send email
+    const emailResponse = await sendEmail(therapistEmail, template.subject, template.html);
+
+    logStep("Email sent successfully", emailResponse);
+
+    return new Response(JSON.stringify({ success: true, emailId: emailResponse.id }), {
+      status: 200,
+      headers: { "Content-Type": "application/json", ...corsHeaders },
+    });
+  } catch (error: unknown) {
+    const errorMessage = error instanceof Error ? error.message : "Unknown error";
+    console.error("[send-credential-notification] Error:", errorMessage);
+    return new Response(
+      JSON.stringify({ error: "Internal server error" }),
+      {
+        status: 500,
+        headers: { "Content-Type": "application/json", ...corsHeaders },
+      }
+    );
+  }
+};
+
+serve(handler);

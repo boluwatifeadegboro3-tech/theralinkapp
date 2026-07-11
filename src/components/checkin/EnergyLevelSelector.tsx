@@ -43,4 +43,7 @@ export function EnergyLevelSelector({ value, onChange }: EnergyLevelSelectorProp
           );
         })}
       </div>
-      <p className="text-center text-xs text-muted-foreground pt-1">Tap to select — we'
+      <p className="text-center text-xs text-muted-foreground pt-1">Tap to select — we'll move on automatically</p>
+    </div>
+  );
+}

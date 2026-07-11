@@ -63,7 +63,7 @@ Return ONLY JSON with the same shape: { "theme": string, "steps": [...] }.
 Rules:
 - Keep every "id", "cta", "route", "tool", "when" EXACTLY as given. Only rewrite "title" and "detail".
 - Title: under 7 words, verb-led, plain English, no hyphens.
-- Detail: ONE sentence, under 22 words, written like a calm therapist who just read the check in. Reference what the user actually said when it fits. never invent facts. No emojis. No hype. No questions.
+- Detail: ONE sentence, under 22 words, written like a calm therapist who just read the check in. Reference what the user actually said when it fits — never invent facts. No emojis. No hype. No questions.
 - "theme" may be rewritten in under 6 words.
 - If you cannot personalize a card, keep its original title/detail.
 - Return strictly valid JSON, no markdown, no commentary.`;
@@ -100,7 +100,7 @@ Rules:
       if (res.ok) {
         const data = await res.json();
         const raw = data.choices?.[0]?.message?.content ?? "";
-        try { personalized = JSON.parse(raw.replace(/```\n\njson\n?|\n?```/g, "").trim()); }
+        try { personalized = JSON.parse(raw.replace(/```json\n?|\n?```/g, "").trim()); }
         catch { personalized = null; }
       }
     } catch (e) {

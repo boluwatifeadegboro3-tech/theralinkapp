@@ -244,4 +244,10 @@ export function RuminationTimer() {
 
         {isRunning && (
           <p className="text-xs text-center text-muted-foreground">
-            Let yourself fully engage with this worry. When the timer ends, you'
+            Let yourself fully engage with this worry. When the timer ends, you'll move on.
+          </p>
+        )}
+      </CardContent>
+    </Card>
+  );
+}

@@ -75,7 +75,7 @@ export function EmotionalTimeline({ moodChartData, totalSpiralsInterrupted, long
         <Card>
           <CardContent className="p-3 text-center">
             <Tag className="h-4 w-4 mx-auto text-primary mb-1" />
-            <p className="text-lg font-bold text-foreground truncate">{topTrigger || '.'}</p>
+            <p className="text-lg font-bold text-foreground truncate">{topTrigger || '—'}</p>
             <p className="text-xs text-muted-foreground">Top Trigger</p>
           </CardContent>
         </Card>

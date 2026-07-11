@@ -34,13 +34,13 @@ type SuggestionType = 'skill' | 'journal_prompt';
 
 const TOOL_OPTIONS: { id: string; label: string }[] = [
   { id: 'cold-reset', label: 'Cold Reset (2 min)' },
-  { id: 'tipp', label: 'TIPP. body-first reset' },
+  { id: 'tipp', label: 'TIPP — body-first reset' },
 ];
 
 const JOURNAL_PROMPTS = [
   "What's been hardest to name this week?",
   'When did you feel most like yourself recently?',
-  '\'What does your body know that your mind hasn\'t caught up to?',
+  'What does your body know that your mind hasn\'t caught up to?',
   'What would feel like a kindness to yourself today?',
 ];
 
@@ -196,7 +196,7 @@ export function SuggestResourceDialog({
               Personal note (optional, max 280)
             </Label>
             <Textarea
-              placeholder="A short line. what made you think of this for them?"
+              placeholder="A short line — what made you think of this for them?"
               value={note}
               onChange={(e) => setNote(e.target.value.slice(0, 280))}
               rows={3}
@@ -208,4 +208,10 @@ export function SuggestResourceDialog({
         <DialogFooter className="gap-2 sm:gap-2">
           <Button variant="ghost" onClick={() => onOpenChange(false)}>Cancel</Button>
           <Button onClick={handleSubmit} disabled={!canSubmit}>
-            {submitting ? 'Sending…' : 'Send suggestion'
+            {submitting ? 'Sending…' : 'Send suggestion'}
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}

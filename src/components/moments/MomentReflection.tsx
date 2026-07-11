@@ -52,7 +52,7 @@ export function MomentReflection({
   const followUp = () => {
     if (answered === 'better') {
       return {
-        title: '\'Good. that\'s worth noticing.',
+        title: 'Good — that\'s worth noticing.',
         body: 'Tiny wins land in the nervous system. Want to capture it?',
         actions: [
           { label: 'Save as a reflection', to: '/reflections' },
@@ -63,7 +63,7 @@ export function MomentReflection({
     if (answered === 'same') {
       return {
         title: 'Okay. Sometimes it takes more than one pass.',
-        body: 'Try another short reset. they stack.',
+        body: 'Try another short reset — they stack.',
         actions: [
           { label: 'Try a 30-second cold reset', to: '/tools/cold-reset' },
           { label: 'Read a Companion', to: '/library' },
@@ -72,7 +72,7 @@ export function MomentReflection({
     }
     return {
       title: 'Thanks for telling the truth.',
-      body: '\'Let\'s try something deeper, or reach for support.',
+      body: 'Let\'s try something deeper, or reach for support.',
       actions: [
         { label: 'Try a deeper reset (Sit)', to: '/sit' },
         { label: 'Talk to someone now', to: '/get-help' },

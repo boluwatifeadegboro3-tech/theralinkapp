@@ -311,4 +311,23 @@ export default function Reflections() {
             ))}
           </div>
         )}
-        <NextStepFooter currentPage="journal" prefer={['check-in', 'skill', 'circle'
+        <NextStepFooter currentPage="journal" prefer={['check-in', 'skill', 'circle']} />
+      </main>
+
+      <ReflectionWriter
+        open={writerOpen}
+        onOpenChange={(open) => {
+          setWriterOpen(open);
+          if (!open) fetchReflections();
+        }}
+      />
+      <EntryDetailDialog
+        entry={selectedEntry}
+        open={!!selectedEntry}
+        onOpenChange={(open) => { if (!open) setSelectedEntry(null); }}
+        onToggleShare={(e) => { toggleSharing(e as ReflectionEntry); setSelectedEntry(null); }}
+      />
+      <MobileBottomNav />
+    </div>
+  );
+}

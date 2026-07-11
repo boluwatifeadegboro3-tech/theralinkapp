@@ -39,7 +39,7 @@ export function SecuritySettings() {
 
     if (newPassword !== confirmPassword) {
       toast({
-        title: '\'Passwords don\'t match',
+        title: 'Passwords don\'t match',
         description: 'Please make sure both passwords match.',
         variant: 'destructive',
       });

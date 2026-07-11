@@ -57,14 +57,14 @@ async function sendWebPush(subscription: { endpoint: string; p256dh: string; aut
   const prk = await crypto.subtle.importKey('raw', sharedSecret, { name: 'HKDF' }, false, ['deriveKey', 'deriveBits']);
   const serverPublicKeyRawBytes = new Uint8Array(serverPublicKeyRaw);
 
-  const authInfoLabel = new TextEncoder().encode('\0Content-Encoding: auth\0');
+  const authInfoLabel = new TextEncoder().encode('Content-Encoding: auth\0');
   const authInfoFull = new Uint8Array(authInfoLabel.length + 1);
   authInfoFull.set(authInfoLabel);
 
   const prk2 = await crypto.subtle.deriveBits({ name: 'HKDF', hash: 'SHA-256', salt: authBytes, info: authInfoFull }, prk, 256);
   const contentKey = await crypto.subtle.importKey('raw', prk2, { name: 'HKDF' }, false, ['deriveKey', 'deriveBits']);
 
-  const keyLabel = new TextEncoder().encode('\0Content-Encoding: aesgcm\0');
+  const keyLabel = new TextEncoder().encode('Content-Encoding: aesgcm\0');
   const keyInfo = new Uint8Array(keyLabel.length + 1 + 2 + serverPublicKeyRawBytes.length + 2 + clientPublicKeyBytes.length);
   let offset = 0;
   keyInfo.set(keyLabel, offset); offset += keyLabel.length;
@@ -79,7 +79,7 @@ async function sendWebPush(subscription: { endpoint: string; p256dh: string; aut
   const encryptionKey = await crypto.subtle.deriveBits({ name: 'HKDF', hash: 'SHA-256', salt, info: keyInfo }, contentKey, 128);
   const aesKey = await crypto.subtle.importKey('raw', encryptionKey, 'AES-GCM', false, ['encrypt']);
 
-  const nonceLabel = new TextEncoder().encode('\0Content-Encoding: nonce\0');
+  const nonceLabel = new TextEncoder().encode('Content-Encoding: nonce\0');
   const nonceInfo = new Uint8Array(nonceLabel.length + 1 + 2 + serverPublicKeyRawBytes.length + 2 + clientPublicKeyBytes.length);
   offset = 0;
   nonceInfo.set(nonceLabel, offset); offset += nonceLabel.length;

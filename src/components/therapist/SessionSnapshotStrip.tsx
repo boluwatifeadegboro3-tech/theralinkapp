@@ -102,7 +102,7 @@ export function SessionSnapshotStrip({ clientId }: SessionSnapshotStripProps) {
     {
       icon: Activity,
       label: 'Avg Mood',
-      value: snapshot.avgMood !== null ? `${snapshot.avgMood}/10` : '.',
+      value: snapshot.avgMood !== null ? `${snapshot.avgMood}/10` : '—',
       sub: 'Last 7 days',
       color: moodColor,
       bg: 'bg-primary/5',
@@ -110,7 +110,7 @@ export function SessionSnapshotStrip({ clientId }: SessionSnapshotStripProps) {
     {
       icon: Brain,
       label: 'Avg Stress',
-      value: snapshot.avgStress !== null ? `${snapshot.avgStress}/10` : '.',
+      value: snapshot.avgStress !== null ? `${snapshot.avgStress}/10` : '—',
       sub: 'Last 7 days',
       color: stressColor,
       bg: 'bg-orange-500/5',
@@ -134,7 +134,7 @@ export function SessionSnapshotStrip({ clientId }: SessionSnapshotStripProps) {
     {
       icon: Moon,
       label: 'Avg Sleep',
-      value: snapshot.avgSleep !== null ? `${snapshot.avgSleep}/5` : '.',
+      value: snapshot.avgSleep !== null ? `${snapshot.avgSleep}/5` : '—',
       sub: 'Last 7 days',
       color: snapshot.avgSleep === null ? 'text-muted-foreground'
         : snapshot.avgSleep >= 4 ? 'text-green-600'
@@ -145,7 +145,7 @@ export function SessionSnapshotStrip({ clientId }: SessionSnapshotStripProps) {
     {
       icon: Battery,
       label: 'Avg Energy',
-      value: snapshot.avgEnergy !== null ? `${snapshot.avgEnergy}/5` : '.',
+      value: snapshot.avgEnergy !== null ? `${snapshot.avgEnergy}/5` : '—',
       sub: 'Last 7 days',
       color: snapshot.avgEnergy === null ? 'text-muted-foreground'
         : snapshot.avgEnergy >= 4 ? 'text-green-600'

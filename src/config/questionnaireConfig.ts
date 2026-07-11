@@ -49,10 +49,10 @@ export interface Question {
 export const INTENT_QUESTION_TEXT = 'What best describes you?';
 
 export const INTENT_OPTIONS: QuestionOption[] = [
-  { value: 'therapist',       label: '\'I\'m a therapist or clinician' },
-  { value: 'counsellor',      label: '\'I\'m a counsellor or psychologist' },
-  { value: 'coach',           label: '\'I\'m a coach or wellness professional' },
-  { value: 'client',          label: '\'I\'m a client seeking support' },
+  { value: 'therapist',       label: 'I\'m a therapist or clinician' },
+  { value: 'counsellor',      label: 'I\'m a counsellor or psychologist' },
+  { value: 'coach',           label: 'I\'m a coach or wellness professional' },
+  { value: 'client',          label: 'I\'m a client seeking support' },
   { value: 'organisation',    label: 'I represent a clinic or organisation' },
   { value: 'exploring',       label: 'Just exploring Theralink' },
 ];
@@ -75,9 +75,9 @@ const INTENT_QUESTION: Question = {
 // ─── SHARED QUESTION 4 (open context) ────────────────────────────────────────
 const CONTEXT_QUESTION: Question = {
   id: 'context',
-  question: '\'Anything you\'d like us to know before you start?',
+  question: 'Anything you\'d like us to know before you start?',
   isOpenText: true,
-  placeholder: 'Optional. share anything that would help us personalise your experience.',
+  placeholder: 'Optional — share anything that would help us personalise your experience.',
 };
 
 // ─── THERAPIST QUESTION SET ───────────────────────────────────────────────────
@@ -90,8 +90,8 @@ export const THERAPIST_QUESTIONS: Question[] = [
     options: [
       { value: 'private_practice',  label: 'Independent / private practice' },
       { value: 'clinic_group',      label: 'Part of a clinic or group practice' },
-      { value: 'early_career',      label: 'Early career. building my caseload' },
-      { value: 'established',       label: 'Established. looking to grow or modernise' },
+      { value: 'early_career',      label: 'Early career — building my caseload' },
+      { value: 'established',       label: 'Established — looking to grow or modernise' },
       { value: 'group_programs',    label: 'Running group or workshop programs' },
       { value: 'exploring_tools',   label: 'Exploring tools for my clients' },
     ],
@@ -106,13 +106,13 @@ export const THERAPIST_QUESTIONS: Question[] = [
       { value: 'clinical_tracking', label: 'Help me track client progress with clinical data' },
       { value: 'marketplace',       label: 'Bring me new client referrals via the marketplace' },
       { value: 'group_programs',    label: 'Help me run group/circle programs' },
-      { value: 'exploring',         label: "Just exploring. I'm not sure yet" },
+      { value: 'exploring',         label: "Just exploring — I'm not sure yet" },
     ],
   },
   {
     ...CONTEXT_QUESTION,
     question: 'Anything about your practice we should know?',
-    placeholder: "Optional. your modality, client focus, or what you're hoping to improve.",
+    placeholder: "Optional — your modality, client focus, or what you're hoping to improve.",
   },
 ];
 
@@ -143,7 +143,7 @@ export const CLIENT_QUESTIONS: Question[] = [
       { value: 'self_guided',      label: 'Self-guided tools & exercises' },
       { value: 'peer_support',     label: 'Peer support & group circles' },
       { value: 'ai_companion',     label: 'AI-powered check ins & chat support' },
-      { value: 'not_sure',         label: '\'Not sure yet. I\'m exploring' },
+      { value: 'not_sure',         label: 'Not sure yet — I\'m exploring' },
     ],
   },
   CONTEXT_QUESTION,

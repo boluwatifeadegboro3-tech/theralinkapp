@@ -30,7 +30,7 @@ const RESPONSES = [
     name: 'Fawn',
     emoji: '🤝',
     description: 'People-pleasing, over-accommodating, suppressing own needs',
-    signs: ['Agreeing to avoid conflict', 'Difficulty saying no', '\'Prioritising others\' feelings', 'Losing sense of self'],
+    signs: ['Agreeing to avoid conflict', 'Difficulty saying no', 'Prioritising others\' feelings', 'Losing sense of self'],
     color: 'bg-green-50 border-green-200',
   },
 ];
@@ -84,10 +84,17 @@ export function StressResponseExplainer() {
               <div>
                 <p className="text-sm font-semibold text-foreground">Key takeaway</p>
                 <p className="text-xs text-muted-foreground mt-1">
-                  These responses are automatic. your body is trying to protect you. Learning to recognise which response you default to helps you choose a more intentional reaction.
+                  These responses are automatic — your body is trying to protect you. Learning to recognise which response you default to helps you choose a more intentional reaction.
                 </p>
               </div>
             </div>
           </div>
 
-          <Button variant="outline" size="sm" className="w-full" onClick={() => navigate('/tools'
+          <Button variant="outline" size="sm" className="w-full" onClick={() => navigate('/tools')}>
+            Try the TIPP Skill for regulation →
+          </Button>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}

@@ -211,7 +211,7 @@ export function TherapistDashboardView({
         />
         <StatCard
           label={t('dashboard.stats.avgClientMood')}
-          value={moodAvg.current != null ? moodAvg.current : '.'}
+          value={moodAvg.current != null ? moodAvg.current : '—'}
           sub={moodDeltaText}
           icon={Heart}
           warn={moodDeltaWarn}

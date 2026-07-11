@@ -45,4 +45,28 @@ export class ErrorBoundary extends Component<Props, State> {
             <p className="text-muted-foreground mb-6">
               We're sorry, but something unexpected happened. Please try refreshing the page or go back to the dashboard.
             </p>
-            {process.env.NODE_ENV === 'development'
+            {process.env.NODE_ENV === 'development' && this.state.error && (
+              <div className="mb-6 p-4 bg-muted rounded-lg text-left">
+                <p className="text-sm font-mono text-destructive break-all">
+                  {this.state.error.message}
+                </p>
+              </div>
+            )}
+            <div className="flex flex-col sm:flex-row gap-3 justify-center">
+              <Button onClick={this.handleRefresh} variant="outline" className="gap-2">
+                <RefreshCw className="h-4 w-4" />
+                Refresh Page
+              </Button>
+              <Button onClick={this.handleReset} className="gap-2">
+                <Home className="h-4 w-4" />
+                Go to Dashboard
+              </Button>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    return this.props.children;
+  }
+}

@@ -12,7 +12,7 @@ export function SessionContinuityCard() {
   if (loading || !data) return null;
 
   const whenLabel = formatDistanceToNow(new Date(data.scheduledFor), { addSuffix: true });
-  const moodLabel = data.moodAvg7d !== null ? data.moodAvg7d.toFixed(1) : '.';
+  const moodLabel = data.moodAvg7d !== null ? data.moodAvg7d.toFixed(1) : '—';
   const therapistRef = data.therapistName ? data.therapistName : 'your therapist';
 
   return (

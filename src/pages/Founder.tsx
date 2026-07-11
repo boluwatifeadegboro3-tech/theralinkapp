@@ -489,7 +489,7 @@ export default function Founder() {
                         <td className="px-3 py-2.5 text-xs" style={{ color: frequencyColor(t.usage_frequency) }}>{t.usage_frequency}</td>
                         <td className="px-3 py-2.5">{t.clients_connected}</td>
                         <td className="px-3 py-2.5">{t.digests_received}</td>
-                        <td className="px-3 py-2.5 text-xs capitalize" style={{ color: taupe }}>{t.discoverability || "."}</td>
+                        <td className="px-3 py-2.5 text-xs capitalize" style={{ color: taupe }}>{t.discoverability || "—"}</td>
                         <td className="px-3 py-2.5">
                           <StatusPill label={t.activated ? "Activated" : "Not yet"} tone={t.activated ? "green" : "amber"} />
                         </td>
@@ -598,7 +598,7 @@ export default function Founder() {
 
             {/* ============ Pairs ============ */}
             <section className="mb-12">
-              <SectionHeader title="Therapist, client pairs" insight={ins.pairs} />
+              <SectionHeader title="Therapist–client pairs" insight={ins.pairs} />
               <Card className="!p-0 overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead style={{ background: cream, borderBottom: `1px solid ${taupeBorder}` }}>
@@ -719,7 +719,7 @@ export default function Founder() {
             <div><span className="text-xs" style={{ color: taupe }}>Usage</span><div style={{ color: frequencyColor(selectedTherapist.usage_frequency) }}>{selectedTherapist.usage_frequency}</div></div>
             <div><span className="text-xs" style={{ color: taupe }}>Clients connected</span><div>{selectedTherapist.clients_connected}</div></div>
             <div><span className="text-xs" style={{ color: taupe }}>Digests received</span><div>{selectedTherapist.digests_received}</div></div>
-            <div><span className="text-xs" style={{ color: taupe }}>Discoverability</span><div className="capitalize">{selectedTherapist.discoverability || "."}</div></div>
+            <div><span className="text-xs" style={{ color: taupe }}>Discoverability</span><div className="capitalize">{selectedTherapist.discoverability || "—"}</div></div>
             <div><span className="text-xs" style={{ color: taupe }}>Source</span><div className="capitalize">{selectedTherapist.source}</div></div>
             <div><StatusPill label={selectedTherapist.activated ? "Activated" : "Not activated"} tone={selectedTherapist.activated ? "green" : "amber"} /></div>
           </div>

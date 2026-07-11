@@ -47,9 +47,9 @@ const SECTION_ORDER = [
 function cleanMarkdown(raw: string): string {
   return raw
     // Drop preamble lines like "Here's a session prep note for Ella:"
-    .replace(/^\s*here'\n\n?s? (a |the )?(session )?prep( note)? (for|on)[^\n]*\n+/i, ''\*\*)
+    .replace(/^\s*here'?s? (a |the )?(session )?prep( note)? (for|on)[^\n]*\n+/i, '')
     // Strip bold markers
-    .replace(/\*\*/g, ''\t\t)
+    .replace(/\*\*/g, '')
     // Normalize bullets: "- ", "* ", "• " -> "- "
     .replace(/^[ \t]*[*•][ \t]+/gm, '- ')
     .trim();
@@ -65,7 +65,7 @@ function parseSessionPrep(rawInput: string): PrepSection[] {
     { keywords: ['trigger', 'stressor', 'stress', 'anxiety'], title: 'Key Triggers & Stressors', icon: AlertTriangle, color: 'text-amber-500' },
     { keywords: ['suggest', 'topic', 'discuss', 'explore', 'agenda', 'discussion point'], title: 'Suggested Session Topics', icon: MessageSquare, color: 'text-primary' },
     { keywords: ['progress', 'strength', 'win', 'positive', 'improve', 'achieve', 'milestone', 'accomplish'], title: 'Progress & Strengths', icon: Lightbulb, color: 'text-green-500' },
-    { keywords: ['concern', 'risk', 'flag', 'attention', 'monitor', 'area of'], title: 'Areas of Concern', icon: AlertTriangle, color: 'text-red-500'\n\d\.\)\s\s\s\*\*\s\*\*\s\d\.\)\*\-\s },
+    { keywords: ['concern', 'risk', 'flag', 'attention', 'monitor', 'area of'], title: 'Areas of Concern', icon: AlertTriangle, color: 'text-red-500' },
   ];
 
   const lines = raw.split(/\n/).map(l => l.trim()).filter(Boolean);
@@ -81,7 +81,7 @@ function parseSessionPrep(rawInput: string): PrepSection[] {
     if (headingMatch) {
       if (current) structuredSections.push(current);
       current = {
-        heading: headingMatch[1].replace(/^[#\d\.\)\*\-, \s]+/, '').replace(/:$/, '').trim(),
+        heading: headingMatch[1].replace(/^[#\d\.\)\*\-–\s]+/, '').replace(/:$/, '').trim(),
         lines: []
       };
     } else if (current) {
@@ -206,7 +206,7 @@ export function SessionPrepTab({
             {/* Session Snapshot Strip */}
             {selectedClientId && !isExternalClient && (
               <div className="space-y-1.5">
-                <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Session Snapshot. Last 7 Days</p>
+                <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Session Snapshot — Last 7 Days</p>
                 <SessionSnapshotStrip clientId={selectedClientId} />
               </div>
             )}
@@ -260,7 +260,7 @@ export function SessionPrepTab({
               {/* Header strip with client name + meta + action buttons */}
               <div className="rounded-lg border border-border/60 bg-card px-3 py-2.5 flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <h4 className="font-semibold text-sm">{t('sessionPrep.summaryTitle')}. {clientName}</h4>
+                  <h4 className="font-semibold text-sm">{t('sessionPrep.summaryTitle')} — {clientName}</h4>
                   <Badge variant="secondary" className="text-[10px]">AI</Badge>
                   {generatedAt && (
                     <Badge variant="outline" className="text-[10px] gap-1 text-muted-foreground">
@@ -292,7 +292,7 @@ export function SessionPrepTab({
                     onClick={handleSaveToNotes}
                     disabled={savingToNotes}
                   >
-                    <Save className="h-3.5 w-3.5"\n\s\s\s />
+                    <Save className="h-3.5 w-3.5" />
                     {t('sessionPrep.saveToNotes')}
                   </Button>
                 </div>
@@ -312,7 +312,7 @@ export function SessionPrepTab({
                           <span className="font-medium text-sm">{section.title}</span>
                         </div>
                         {proseLines.length > 0 && (
-                          <p className="text-sm text-muted-foreground leading-relaxed mb-2 whitespace-pre-wrap"\n>
+                          <p className="text-sm text-muted-foreground leading-relaxed mb-2 whitespace-pre-wrap">
                             {proseLines.join('\n')}
                           </p>
                         )}
@@ -344,4 +344,12 @@ export function SessionPrepTab({
 
           {!isLoading && !sessionPrep && !selectedClientId && (
             <div className="p-6 text-center text-muted-foreground text-sm border border-dashed rounded-lg">
-              <Brain className="h-8 w-8 mx-auto mb-2 opacity-40"
+              <Brain className="h-8 w-8 mx-auto mb-2 opacity-40" />
+              {t('sessionPrep.selectClient')}
+            </div>
+          )}
+        </div>
+      </CardContent>
+    </Card>
+  );
+}

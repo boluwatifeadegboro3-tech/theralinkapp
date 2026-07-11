@@ -216,4 +216,47 @@ export default function PrivacyPolicy() {
 
             {/* 10. Children's Privacy */}
             <section className="space-y-3">
-              <h2 className="text-xl font-semibold text-foreground">10. Children'
+              <h2 className="text-xl font-semibold text-foreground">10. Children's Privacy</h2>
+              <p className="text-muted-foreground leading-relaxed">
+                Theralink is not intended for users under 18 years of age. We do not knowingly collect 
+                data from minors.
+              </p>
+            </section>
+
+            {/* 11. Medical Disclaimer */}
+            <section className="space-y-3">
+              <h2 className="text-xl font-semibold text-foreground">11. Medical Disclaimer</h2>
+              <p className="text-muted-foreground leading-relaxed">
+                Theralink is <strong>not a medical service</strong> and does not provide therapy, diagnosis, or treatment.
+              </p>
+              <p className="text-muted-foreground leading-relaxed">
+                If you are experiencing a mental health crisis, contact emergency services or a licensed professional.
+              </p>
+            </section>
+
+            {/* 12. Changes to This Policy */}
+            <section className="space-y-3">
+              <h2 className="text-xl font-semibold text-foreground">12. Changes to This Policy</h2>
+              <p className="text-muted-foreground leading-relaxed">
+                We may update this Privacy Policy periodically. Changes will be posted on this page with 
+                an updated effective date.
+              </p>
+            </section>
+
+            {/* 13. Contact */}
+            <section className="space-y-3">
+              <h2 className="text-xl font-semibold text-foreground">13. Contact</h2>
+              <p className="text-muted-foreground leading-relaxed">
+                If you have questions about this policy or your data:
+              </p>
+              <ul className="list-none pl-0 space-y-1.5 text-muted-foreground">
+                <li>Email: <a href="mailto:info@theralinkapp.me" className="text-primary hover:underline">info@theralinkapp.me</a></li>
+                <li>Location: United Kingdom</li>
+              </ul>
+            </section>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  );
+}

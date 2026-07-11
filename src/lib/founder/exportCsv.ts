@@ -5,7 +5,7 @@ export function exportCsv(filename: string, rows: Record<string, unknown>[]): vo
   const escape = (v: unknown): string => {
     if (v === null || v === undefined) return "";
     const s = Array.isArray(v) ? v.join("; ") : String(v);
-    if (s.includes(",") || s.includes('"') || s.includes("\n\n")) {
+    if (s.includes(",") || s.includes('"') || s.includes("\n")) {
       return `"${s.replace(/"/g, '""')}"`;
     }
     return s;
@@ -13,7 +13,7 @@ export function exportCsv(filename: string, rows: Record<string, unknown>[]): vo
   const csv = [
     keys.join(","),
     ...rows.map(r => keys.map(k => escape(r[k])).join(",")),
-  ].join("\n\n");
+  ].join("\n");
   const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");

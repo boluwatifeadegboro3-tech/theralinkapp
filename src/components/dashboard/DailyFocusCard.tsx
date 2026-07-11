@@ -92,7 +92,7 @@ export function DailyFocusCard() {
         </span>
       </div>
 
-      {/* Layer 1. anchor (always present) */}
+      {/* Layer 1 — anchor (always present) */}
       <p
         style={{
           fontSize: 17,
@@ -106,7 +106,7 @@ export function DailyFocusCard() {
         {focus.anchor}
       </p>
 
-      {/* Layer 2. adaptive extension (shown when we have signal) */}
+      {/* Layer 2 — adaptive extension (shown when we have signal) */}
       {hasExtension && (
         <p
           style={{
@@ -158,3 +158,24 @@ export function DailyFocusCard() {
       {noFocusAreas && !hasExtension && (
         <button
           type="button"
+          onClick={() => navigate('/profile/focus-areas')}
+          style={{
+            display: 'block',
+            marginTop: 14,
+            fontSize: 11.5,
+            color: MUTED,
+            background: 'none',
+            border: 'none',
+            padding: 0,
+            cursor: 'pointer',
+            textAlign: 'left',
+            textDecoration: 'underline',
+            textUnderlineOffset: 3,
+          }}
+        >
+          Personalised once you set focus areas — tap to tailor this.
+        </button>
+      )}
+    </div>
+  );
+}

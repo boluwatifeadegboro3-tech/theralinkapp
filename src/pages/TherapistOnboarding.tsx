@@ -38,10 +38,10 @@ const AVAILABILITY_SLOTS = ['Weekday mornings', 'Weekday afternoons', 'Weekday e
 const ROLE_KEY = 'theralink_role_intent';
 
 const MILESTONES = [
-  { n: 1, label: 'Professional profile', icon: Stethoscope, why: 'So your future clients see the real practitioner behind the profile. not a form entry.' },
+  { n: 1, label: 'Professional profile', icon: Stethoscope, why: 'So your future clients see the real practitioner behind the profile — not a form entry.' },
   { n: 2, label: 'Credential verification', icon: ShieldCheck, why: 'Every therapist on TheraLink is verified. This step protects clients and protects your reputation.' },
   { n: 3, label: 'Practice profile', icon: Globe, why: 'This is how new clients discover you in Find a Therapist. Warm, specific, and honest works best.' },
-  { n: 4, label: 'Review & submit', icon: Check, why: "Final look. you're joining a small, quality-led network of clinicians." },
+  { n: 4, label: 'Review & submit', icon: Check, why: "Final look — you're joining a small, quality-led network of clinicians." },
 ];
 
 /**
@@ -425,7 +425,7 @@ export default function TherapistOnboarding() {
                     <Label className="text-sm">Show accreditation on my public profile</Label>
                     <Switch checked={showAccreditation} onCheckedChange={setShowAccreditation} />
                   </div>
-                  <Field label="Qualifications" hint="Optional but recommended. clients trust listed credentials.">
+                  <Field label="Qualifications" hint="Optional but recommended — clients trust listed credentials.">
                     {qualifications.length > 0 && (
                       <div className="flex flex-wrap gap-1.5 mb-2">
                         {qualifications.map((q) => (
@@ -607,14 +607,14 @@ export default function TherapistOnboarding() {
                         ? <img src={photoUrl} alt="" className="w-16 h-16 rounded-full object-cover" />
                         : <div className="w-16 h-16 rounded-full bg-muted" />}
                       <div className="min-w-0 flex-1">
-                        <p className="font-medium text-foreground truncate">{displayName || '.'}</p>
+                        <p className="font-medium text-foreground truncate">{displayName || '—'}</p>
                         <p className="text-xs text-muted-foreground truncate">{publicModality}</p>
                         <p className="text-xs text-muted-foreground truncate">{publicRegion}</p>
                       </div>
                       <button type="button" onClick={() => setStep(3)} className="text-xs text-primary hover:underline">Edit</button>
                     </div>
                     <ReviewRow title="About" onEdit={() => setStep(3)}>
-                      <p className="text-sm text-foreground">{publicBio || '.'}</p>
+                      <p className="text-sm text-foreground">{publicBio || '—'}</p>
                     </ReviewRow>
                     <ReviewRow title="Credentials" onEdit={() => setStep(2)}>
                       <p className="text-sm text-foreground">
@@ -702,3 +702,21 @@ function ChoiceButton({ active, onClick, children }: { active: boolean; onClick:
       className={cn(
         'h-12 rounded-2xl border-[1.5px] text-sm font-medium text-left px-4 transition-colors',
         active ? 'border-primary bg-primary/5 text-foreground' : 'border-card-border bg-card text-foreground hover:border-primary/40'
+      )}
+    >
+      {children}
+    </button>
+  );
+}
+
+function ReviewRow({ title, onEdit, children }: { title: string; onEdit: () => void; children: ReactNode }) {
+  return (
+    <div>
+      <div className="flex items-center justify-between mb-1">
+        <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">{title}</p>
+        <button type="button" onClick={onEdit} className="text-xs text-primary hover:underline">Edit</button>
+      </div>
+      {children}
+    </div>
+  );
+}

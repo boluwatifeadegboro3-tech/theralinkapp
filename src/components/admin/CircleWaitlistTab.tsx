@@ -178,7 +178,7 @@ export function CircleWaitlistTab() {
                     ) : (
                       <>
                         <p className="text-[11px] text-muted-foreground">
-                          {seatsLeft > 0 ? `${seatsLeft} seat${seatsLeft === 1 ? '' : 's'} available. Promote moves them straight in.` : 'Circle is full. Promote will fail until a seat frees up.'}
+                          {seatsLeft > 0 ? `${seatsLeft} seat${seatsLeft === 1 ? '' : 's'} available — Promote moves them straight in.` : 'Circle is full — Promote will fail until a seat frees up.'}
                         </p>
                         {list.map((m, idx) => (
                           <div key={m.id} className="flex items-center justify-between gap-2 p-2 rounded-md bg-card">

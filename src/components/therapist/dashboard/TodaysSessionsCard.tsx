@@ -76,4 +76,26 @@ export function TodaysSessionsCard({ clients, onSelectClient }: TodaysSessionsCa
                 <div className="min-w-0 flex-1">
                   <p className="text-sm font-medium truncate">{name}</p>
                   <p className="text-[11px] text-muted-foreground">
-                    {format(parseISO(s.scheduled_for), 'h:mm a'
+                    {format(parseISO(s.scheduled_for), 'h:mm a')} · {s.duration_minutes || 50} min
+                  </p>
+                </div>
+                {mood !== undefined && (
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <span className="text-[10px] px-1.5 py-0.5 rounded bg-muted font-medium tabular-nums">
+                      M {mood}
+                    </span>
+                    {stress !== undefined && (
+                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-muted font-medium tabular-nums">
+                        S {stress}
+                      </span>
+                    )}
+                  </div>
+                )}
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}

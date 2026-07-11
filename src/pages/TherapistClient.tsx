@@ -338,7 +338,7 @@ export default function TherapistClient() {
     
     setLoading(true);
 
-    // Verify therapist-client relationship. check both client_user_id and external_client_id
+    // Verify therapist-client relationship — check both client_user_id and external_client_id
     let relationship = null;
     let isExternal = false;
 
@@ -663,7 +663,7 @@ export default function TherapistClient() {
           </Card>
         )}
 
-        {/* Quick Stats. only for internal clients */}
+        {/* Quick Stats — only for internal clients */}
         {!client.is_external && (
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
             <Card>
@@ -1097,4 +1097,11 @@ export default function TherapistClient() {
           open={videoModalOpen}
           onOpenChange={setVideoModalOpen}
           therapistClientId={therapistClientId}
-          clientName={client?.nickname || 'Client'
+          clientName={client?.nickname || 'Client'}
+        />
+      )}
+
+      <MobileBottomNav />
+    </div>
+  );
+}

@@ -57,7 +57,7 @@ Deno.serve(async (req) => {
 Write a single short paragraph (2-3 sentences max) of genuine, personalized reflection after a user completes their daily check-in.
 Be warm but not saccharine. Avoid generic phrases like "I'm here for you" or "That's great!".
 Reference their actual data naturally. Sound like a thoughtful friend, not a chatbot.
-Do NOT start with "I". vary your opening.`;
+Do NOT start with "I" — vary your opening.`;
 
     const userPrompt = `Generate a post-check-in reflection for ${name}:
 - Mood: ${mood}/10 (${moodLabel})

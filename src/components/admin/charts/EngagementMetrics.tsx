@@ -70,4 +70,42 @@ export function EngagementMetrics({
               <TrendIcon className={`h-4 w-4 ${trendColor}`} />
             </div>
             <div className={`text-xl font-bold ${trendColor}`}>
-              {checkInGrowthPercent > 0 ? '+' : ''
+              {checkInGrowthPercent > 0 ? '+' : ''}{checkInGrowthPercent.toFixed(0)}%
+            </div>
+            <div className="text-xs text-muted-foreground">vs last week</div>
+          </div>
+        </div>
+
+        <div className="text-sm text-muted-foreground mb-2">
+          On average, each person checks in {avgCheckInsPerUser.toFixed(1)} times.
+        </div>
+
+        <ChartContainer config={chartConfig} className="h-[160px]">
+          <ResponsiveContainer width="100%" height="100%">
+            <BarChart data={chartData} margin={{ top: 5, right: 5, bottom: 5, left: 0 }}>
+              <XAxis 
+                dataKey="label" 
+                tick={{ fontSize: 9 }}
+                tickLine={false}
+                axisLine={false}
+                interval={1}
+              />
+              <YAxis 
+                tick={{ fontSize: 10 }}
+                tickLine={false}
+                axisLine={false}
+                width={25}
+              />
+              <ChartTooltip content={<ChartTooltipContent />} />
+              <Bar
+                dataKey="count"
+                fill="hsl(var(--primary))"
+                radius={[4, 4, 0, 0]}
+              />
+            </BarChart>
+          </ResponsiveContainer>
+        </ChartContainer>
+      </CardContent>
+    </Card>
+  );
+}

@@ -11,7 +11,7 @@
     "emotionally-overwhelmed": "감정적으로 압도당하는 것 같아요",
     "panicky-body": "몸이 불안해요",
     "numb-detached": "무감각하거나 분리된 느낌이에요",
-    "everything-wrong": "잘 모르겠어요.모든 것이 잘못된 것 같아요"
+    "everything-wrong": "잘 모르겠어요—모든 것이 잘못된 것 같아요"
   },
   "matched": {
     "racing-thoughts": {
@@ -88,7 +88,7 @@
   "dump.shareWithThera": "Share with Thera",
   "dump.nothingToSay": "Nothing to say",
   "analysis.talkWithThera": "Talk with Thera",
-  "analysis.connectionIssues": "Connection issues. responses may be limited",
+  "analysis.connectionIssues": "Connection issues — responses may be limited",
   "analysis.feelingBetter": "I'm feeling better now",
   "analysis.typePlaceholder": "Type a message...",
   "situational.whatsHappening": "What's happening right now?",

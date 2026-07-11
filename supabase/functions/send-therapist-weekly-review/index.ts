@@ -132,7 +132,7 @@ Deno.serve(async (req) => {
         body: JSON.stringify({
           from: FROM,
           to: [email],
-          subject: `Your week. ${sessionCount} session${sessionCount === 1 ? '' : 's'}, ${heavierNicknames.length} to glance at`,
+          subject: `Your week — ${sessionCount} session${sessionCount === 1 ? '' : 's'}, ${heavierNicknames.length} to glance at`,
           html,
         }),
       });

@@ -34,7 +34,7 @@ export function TheraOpenerCard() {
     const question = (() => {
       switch (fact.kind) {
         case 'person':       return `How are things with ${subj} lately?`;
-        case 'event':        return `Last time you mentioned ${subj}. where did that land?`;
+        case 'event':        return `Last time you mentioned ${subj} — where did that land?`;
         case 'worry':        return `Is ${subj} still sitting heavy, or has it shifted?`;
         case 'win':          return `${subj} was a real moment. Has that feeling stayed with you?`;
         case 'trigger':      return `${subj} has come up before. Has it shown up again this week?`;

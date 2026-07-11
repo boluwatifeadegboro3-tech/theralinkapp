@@ -19,7 +19,7 @@ export const therapistQuotes: TherapistQuote[] = [
   },
   {
     quote:
-      "I love that this isn't trying to replace therapy. it's giving clients a structured place to land between sessions.",
+      "I love that this isn't trying to replace therapy — it's giving clients a structured place to land between sessions.",
     author: "Early tester",
     credential: "CBT therapist · UK",
     isPlaceholder: true,

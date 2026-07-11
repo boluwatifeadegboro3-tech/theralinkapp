@@ -31,17 +31,17 @@
     "instructions": "分步说明",
     "listenAloud": "朗读",
     "stopAudio": "停止音频",
-    "beginPractice": "我准备好了. 开始练习",
+    "beginPractice": "我准备好了 — 开始练习",
     "quickReference": "分步指南（跟随）",
-    "donePracticing": "我完成了. 结束练习",
+    "donePracticing": "我完成了 — 结束练习",
     "niceWork": "恭喜您完成练习！",
-    "practicedFor": "您在该技能上花费了{{time}}时间. 每一点时间都有助于培养韧性。",
+    "practicedFor": "您在该技能上花费了{{time}}时间 — 每一点时间都有助于培养韧性。",
     "confidenceQuestion": "从1到5分，您觉得下次自己使用这项技能的信心如何？",
-    "reflectionsQuestion": "花点时间反思一下. 在这次练习中您注意到了什么？",
+    "reflectionsQuestion": "花点时间反思一下 — 在这次练习中您注意到了什么？",
     "reflectionsPlaceholder": "例如：您的身体感觉如何？有什么想法出现吗？有什么令人惊讶或具有挑战性的吗？",
     "logPractice": "保存并记录此次练习",
-    "introHint": "请阅读下面的说明，准备好后点击开始。不用着急. 按您自己的节奏进行。",
-    "timerHint": "计时器仅供追踪. 您需要多久都可以。随时可以暂停。"
+    "introHint": "请阅读下面的说明，准备好后点击开始。不用着急 — 按您自己的节奏进行。",
+    "timerHint": "计时器仅供追踪 — 您需要多久都可以。随时可以暂停。"
   },
   "confidence": {
     "title": "您觉得有多自信？",
@@ -54,7 +54,7 @@
     "title": "练习连胜",
     "days": "{{count}}天",
     "day": "天连胜",
-    "keepGoing": "您状态正佳. 保持住您的连胜纪录！",
+    "keepGoing": "您状态正佳 — 保持住您的连胜纪录！",
     "startStreak": "今天练习一项技能，开始您的连胜纪录！"
   },
   "categories": {

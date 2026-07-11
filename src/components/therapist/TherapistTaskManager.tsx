@@ -38,8 +38,8 @@ export function TherapistTaskManager({ clients }: TherapistTaskManagerProps) {
   // Auto-generated suggestions
   const suggestions: string[] = [];
   clients.forEach(c => {
-    if (c.hasRiskFlag) suggestions.push(`Check on ${c.profile.nickname || 'Client'}. risk flag`);
-    if (c.moodTrend === 'down') suggestions.push(`Review ${c.profile.nickname || 'Client'}. mood declining`);
+    if (c.hasRiskFlag) suggestions.push(`Check on ${c.profile.nickname || 'Client'} — risk flag`);
+    if (c.moodTrend === 'down') suggestions.push(`Review ${c.profile.nickname || 'Client'} — mood declining`);
     if ((c.unreadMessages ?? 0) > 0) suggestions.push(`Reply to ${c.profile.nickname || 'Client'}`);
   });
 

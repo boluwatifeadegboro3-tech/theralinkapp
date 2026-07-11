@@ -50,3 +50,34 @@ export function GoalSelector({ selectedGoals, onChange, onNext, onBack }: GoalSe
                 <span className={cn(
                   'text-sm font-medium',
                   isSelected ? 'text-primary' : 'text-foreground'
+                )}>
+                  {goal.label}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        <p className="text-xs text-muted-foreground text-center">
+          Select one or more. You can change this anytime.
+        </p>
+
+        <div className="flex gap-3">
+          <Button variant="outline" onClick={onBack}>
+            <ArrowLeft className="h-4 w-4" />
+            Back
+          </Button>
+          <Button
+            variant="hero"
+            className="flex-1"
+            onClick={onNext}
+            disabled={selectedGoals.length === 0}
+          >
+            Continue
+            <ArrowRight className="h-4 w-4" />
+          </Button>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}

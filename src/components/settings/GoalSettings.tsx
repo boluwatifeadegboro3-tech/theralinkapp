@@ -90,3 +90,19 @@ export function GoalSettings({ userId, currentGoals, onGoalsUpdate }: GoalSettin
                 <span className={cn(
                   'text-xs font-medium',
                   isSelected ? 'text-primary' : 'text-foreground'
+                )}>
+                  {goal.label}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+        {selectedGoals.length === 0 && (
+          <p className="text-xs text-muted-foreground mt-3 text-center">
+            Select at least one area to personalise your experience.
+          </p>
+        )}
+      </CardContent>
+    </Card>
+  );
+}

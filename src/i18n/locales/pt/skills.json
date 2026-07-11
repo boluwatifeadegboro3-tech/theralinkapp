@@ -31,17 +31,17 @@
     "instructions": "Instruções Passo a Passo",
     "listenAloud": "Ouvir em Voz Alta",
     "stopAudio": "Parar Áudio",
-    "beginPractice": "Estou Pronto. Iniciar Prática",
+    "beginPractice": "Estou Pronto — Iniciar Prática",
     "quickReference": "Guia Passo a Passo (acompanhe)",
-    "donePracticing": "Terminei. Finalizar Prática",
+    "donePracticing": "Terminei — Finalizar Prática",
     "niceWork": "Ótimo trabalho ao concluir sua prática!",
-    "practicedFor": "Você dedicou {{time}} a esta habilidade. cada momento conta para construir resiliência.",
+    "practicedFor": "Você dedicou {{time}} a esta habilidade — cada momento conta para construir resiliência.",
     "confidenceQuestion": "Em uma escala de 1 a 5, quão confiante você se sente em usar esta habilidade por conta própria da próxima vez?",
-    "reflectionsQuestion": "Reserve um momento para refletir. o que você notou durante esta prática?",
+    "reflectionsQuestion": "Reserve um momento para refletir — o que você notou durante esta prática?",
     "reflectionsPlaceholder": "Por exemplo: Como seu corpo se sentiu? Surgiram pensamentos? Algo foi surpreendente ou desafiador?",
     "logPractice": "Salvar e Registrar Esta Prática",
-    "introHint": "Leia as instruções abaixo e, em seguida, toque em iniciar quando estiver pronto. Não há pressa. siga seu próprio ritmo.",
-    "timerHint": "O cronômetro é apenas para acompanhamento. leve o tempo que precisar. Pause a qualquer momento."
+    "introHint": "Leia as instruções abaixo e, em seguida, toque em iniciar quando estiver pronto. Não há pressa — siga seu próprio ritmo.",
+    "timerHint": "O cronômetro é apenas para acompanhamento — leve o tempo que precisar. Pause a qualquer momento."
   },
   "confidence": {
     "title": "Quão confiante você se sente?",
@@ -54,7 +54,7 @@
     "title": "Sequência de Práticas",
     "days": "{{count}} dias",
     "day": "dias de sequência",
-    "keepGoing": "Você está em uma boa sequência. continue assim!",
+    "keepGoing": "Você está em uma boa sequência — continue assim!",
     "startStreak": "Pratique uma habilidade hoje para iniciar sua sequência!"
   },
   "categories": {

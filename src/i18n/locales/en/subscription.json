@@ -11,15 +11,15 @@
     "readOnlyContent": "Mental health resource library",
     "limitedSpiral": "1 Spiral Interruption per day",
     "limitedCalmNow": "2 Calm-Now sessions per day",
-    "unlimitedAI": "Unlimited Thera. your AI companion remembers you",
-    "fullSpiral": "Instant Spiral Interruption. anytime, unlimited",
-    "unlimitedCalmNow": "Calm-Now on demand. no daily limits",
-    "personalizedRegulation": "Personalised regulation. tailored to what works for you",
+    "unlimitedAI": "Unlimited Thera — your AI companion remembers you",
+    "fullSpiral": "Instant Spiral Interruption — anytime, unlimited",
+    "unlimitedCalmNow": "Calm-Now on demand — no daily limits",
+    "personalizedRegulation": "Personalised regulation — tailored to what works for you",
     "contextAware": "Context-aware responses that learn from you",
-    "nightMode": "Night-time support. always there when it's hardest",
+    "nightMode": "Night-time support — always there when it's hardest",
     "humanCoaching": "1-on-1 human coaching access",
     "prioritySupport": "Priority support & early access to new features",
-    "fourMonthsFree": "4 months free. best value"
+    "fourMonthsFree": "4 months free — best value"
   },
   "upgrade": {
     "title": "Upgrade to Premium",

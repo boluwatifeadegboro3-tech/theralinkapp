@@ -37,7 +37,7 @@ export function FirstClientGuide({
   const [firstName, setFirstName] = useState('');
   const [email, setEmail] = useState('');
   const [note, setNote] = useState(
-    "Hi. I'd love to invite you onto Theralink so we can stay connected between sessions.",
+    "Hi — I'd love to invite you onto Theralink so we can stay connected between sessions.",
   );
 
   useEffect(() => {
@@ -128,4 +128,18 @@ export function FirstClientGuide({
             className="w-full rounded-full h-11"
             size="lg"
           >
-            {isInviting ? 'Sending invite…' : 'Send invite'
+            {isInviting ? 'Sending invite…' : 'Send invite'}
+          </Button>
+
+          <button
+            type="button"
+            onClick={handleSkip}
+            className="block mx-auto text-xs text-muted-foreground hover:text-foreground underline-offset-4 hover:underline"
+          >
+            Skip for now
+          </button>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+}

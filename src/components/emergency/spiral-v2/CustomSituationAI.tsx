@@ -40,7 +40,7 @@ export function CustomSituationAI({ customSituation, onContinue, onTalkToThera }
       } catch (err) {
         console.error('Custom situation AI failed:', err);
         setError(true);
-        setAnalysis("\n\n\n\"\"\n\n\nI can see you're going through something difficult. Here's what might help right now:\n\n1. **Ground yourself**. Place both feet flat on the floor, take three slow breaths\n2. **Name what you feel**. Say it out loud: \"I'm feeling...\"\n3. **One small action**. Drink water, step outside, or text someone you trust\n\nYou don't have to figure it all out right now.");
+        setAnalysis("I can see you're going through something difficult. Here's what might help right now:\n\n1. **Ground yourself** — Place both feet flat on the floor, take three slow breaths\n2. **Name what you feel** — Say it out loud: \"I'm feeling...\"\n3. **One small action** — Drink water, step outside, or text someone you trust\n\nYou don't have to figure it all out right now.");
       } finally {
         setLoading(false);
       }
@@ -90,4 +90,20 @@ export function CustomSituationAI({ customSituation, onContinue, onTalkToThera }
         className="bg-muted rounded-xl p-4 mb-6"
       >
         <div className="prose prose-sm dark:prose-invert max-w-none text-sm leading-relaxed text-foreground/90">
-          <ReactMarkdown>{analysis || ''
+          <ReactMarkdown>{analysis || ''}</ReactMarkdown>
+        </div>
+      </motion.div>
+
+      <div className="mt-auto flex flex-col gap-2">
+        <Button onClick={onTalkToThera} className="w-full gap-2">
+          <MessageCircle className="h-4 w-4" />
+          Talk to Thera about this
+        </Button>
+        <Button variant="ghost" onClick={onContinue} className="w-full text-muted-foreground gap-2">
+          <ArrowRight className="h-4 w-4" />
+          Continue
+        </Button>
+      </div>
+    </div>
+  );
+}

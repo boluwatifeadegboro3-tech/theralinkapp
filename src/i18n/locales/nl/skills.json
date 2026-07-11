@@ -31,17 +31,17 @@
     "instructions": "Stapsgewijze instructies",
     "listenAloud": "Luister hardop",
     "stopAudio": "Audio stoppen",
-    "beginPractice": "Ik ben er klaar voor. Beginnen met oefenen",
+    "beginPractice": "Ik ben er klaar voor — Beginnen met oefenen",
     "quickReference": "Stapsgewijze handleiding (volg mee)",
-    "donePracticing": "Ik ben klaar. Oefening afronden",
+    "donePracticing": "Ik ben klaar — Oefening afronden",
     "niceWork": "Goed gedaan met het voltooien van uw oefening!",
-    "practicedFor": "U heeft {{time}} besteed aan deze vaardigheid. elk moment telt mee voor het opbouwen van veerkracht.",
+    "practicedFor": "U heeft {{time}} besteed aan deze vaardigheid — elk moment telt mee voor het opbouwen van veerkracht.",
     "confidenceQuestion": "Op een schaal van 1 tot 5, hoe zelfverzekerd voelt u zich om deze vaardigheid de volgende keer zelfstandig te gebruiken?",
-    "reflectionsQuestion": "Neem een moment om na te denken. wat viel u op tijdens deze oefening?",
+    "reflectionsQuestion": "Neem een moment om na te denken — wat viel u op tijdens deze oefening?",
     "reflectionsPlaceholder": "Bijvoorbeeld: Hoe voelde uw lichaam? Kwamen er gedachten op? Was er iets verrassends of uitdagends?",
     "logPractice": "Opslaan en loggen van deze oefening",
-    "introHint": "Lees de onderstaande instructies door en tik vervolgens op 'begin' als u er klaar voor bent. Haast u niet. doe het op uw eigen tempo.",
-    "timerHint": "De timer is alleen om bij te houden. neem zo lang als u nodig heeft. Pauzeer op elk moment."
+    "introHint": "Lees de onderstaande instructies door en tik vervolgens op 'begin' als u er klaar voor bent. Haast u niet — doe het op uw eigen tempo.",
+    "timerHint": "De timer is alleen om bij te houden — neem zo lang als u nodig heeft. Pauzeer op elk moment."
   },
   "confidence": {
     "title": "Hoe zelfverzekerd voelt u zich?",
@@ -54,7 +54,7 @@
     "title": "Oefenreeks",
     "days": "{{count}} dagen",
     "day": "dag reeks",
-    "keepGoing": "U bent goed bezig. houd uw reeks gaande!",
+    "keepGoing": "U bent goed bezig — houd uw reeks gaande!",
     "startStreak": "Oefen vandaag een vaardigheid om uw reeks te starten!"
   },
   "categories": {

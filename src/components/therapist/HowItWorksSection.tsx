@@ -31,13 +31,13 @@ const features = [
     icon: Brain,
     title: 'Weekly Insights',
     description:
-      '\'AI-generated intelligence on base-wide trends. mood improvements, anxiety spikes, and engagement patterns. This helps you spot what\'s changing across your caseload without reviewing each client individually.',
+      'AI-generated intelligence on base-wide trends — mood improvements, anxiety spikes, and engagement patterns. This helps you spot what\'s changing across your caseload without reviewing each client individually.',
   },
   {
     icon: Sparkles,
     title: 'Session Preparation',
     description:
-      '\'Get AI-powered summaries of each client\'s recent activity, mood, and tool usage before your session. The preview on the main page highlights the three clients who need the most preparation.',
+      'Get AI-powered summaries of each client\'s recent activity, mood, and tool usage before your session. The preview on the main page highlights the three clients who need the most preparation.',
   },
   {
     icon: ClipboardList,
@@ -49,7 +49,7 @@ const features = [
     icon: Briefcase,
     title: 'Workspace',
     description:
-      'Your private clinical workspace for session notes, treatment goals, and observations. nothing here is shared with clients. Use it to keep a running record across sessions.',
+      'Your private clinical workspace for session notes, treatment goals, and observations — nothing here is shared with clients. Use it to keep a running record across sessions.',
   },
   {
     icon: Shield,

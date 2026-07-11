@@ -73,7 +73,7 @@ export default function RoleSelect() {
                   Therapist
                 </p>
                 <p className="text-sm text-muted-foreground mt-1 leading-relaxed">
-                  I'm a clinician. set up my console and connect with clients.
+                  I'm a clinician — set up my console and connect with clients.
                 </p>
               </div>
               <ArrowRight className="h-5 w-5 text-muted-foreground shrink-0 mt-1" />

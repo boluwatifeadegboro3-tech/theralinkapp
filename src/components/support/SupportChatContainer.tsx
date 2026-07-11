@@ -188,7 +188,7 @@ export function SupportChatContainer() {
             </div>
             <DialogTitle className="text-center">Your safety matters most</DialogTitle>
             <DialogDescription className="text-center">
-              It sounds like you may be going through something serious. Thera isn't equipped for crisis support. please reach out for immediate professional help.
+              It sounds like you may be going through something serious. Thera isn't equipped for crisis support — please reach out for immediate professional help.
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-3 pt-2">
@@ -213,7 +213,7 @@ export function SupportChatContainer() {
         </DialogContent>
       </Dialog>
 
-      {/* Conversation history overlay. full-screen on mobile, side sheet on desktop */}
+      {/* Conversation history overlay — full-screen on mobile, side sheet on desktop */}
       <Sheet open={historyOpen} onOpenChange={setHistoryOpen}>
         <SheetContent
           side="left"

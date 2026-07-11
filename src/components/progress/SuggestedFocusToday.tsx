@@ -66,7 +66,7 @@ function deriveSuggestion(props: SuggestedFocusTodayProps): {
   const recentExercises = completions.filter(c => c.completed_at && new Date(c.completed_at) >= sevenDaysAgo);
   if (recentExercises.length === 0) {
     return {
-      message: "Try a therapeutic exercise. clients who practice between sessions improve faster.",
+      message: "Try a therapeutic exercise — clients who practice between sessions improve faster.",
       cta: "Explore tools",
       route: "/tools",
     };

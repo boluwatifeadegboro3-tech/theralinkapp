@@ -18,7 +18,7 @@ export function InlineSpiralChat({ onBack, onComplete }: InlineSpiralChatProps) 
   const { user } = useAuth();
   const greetings = [
     "What's going on? Talk to me.",
-    "Hey. I'm listening. What's happening right now?",
+    "Hey — I'm listening. What's happening right now?",
     "I'm here. No rush. What's weighing on you?",
     "Okay, let's figure this out together. What's up?",
     "Take a second. Then tell me what's on your mind.",

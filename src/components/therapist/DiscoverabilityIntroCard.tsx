@@ -88,4 +88,23 @@ export function DiscoverabilityIntroCard() {
             </p>
             <div className="flex flex-wrap gap-2 mt-3">
               <Button size="sm" onClick={turnOn} disabled={busy}>
-                {busy ? 'Turning on…' : 'Turn on discoverability'
+                {busy ? 'Turning on…' : 'Turn on discoverability'}
+              </Button>
+              <Button size="sm" variant="ghost" onClick={dismiss}>
+                Not now
+              </Button>
+            </div>
+          </div>
+          <button
+            type="button"
+            aria-label="Dismiss"
+            onClick={dismiss}
+            className="text-muted-foreground hover:text-foreground shrink-0"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}

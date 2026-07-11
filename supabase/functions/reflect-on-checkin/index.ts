@@ -41,7 +41,7 @@ function fallback(b: Body): string {
     return "You arrived with weight today. Naming it is already a small act of care. Let this evening be a little softer.";
   }
   if (moods.includes("lighter") || moods.includes("grateful")) {
-    return "Something shifted today. that is worth noticing. Try to stay with the lightness for a moment longer.";
+    return "Something shifted today — that is worth noticing. Try to stay with the lightness for a moment longer.";
   }
   if (moods.includes("anxious") || moods.includes("restless")) {
     return "The worry is real, and so is the fact that you stopped to look at it. That counts. Slow your next breath.";
@@ -101,7 +101,7 @@ Deno.serve(async (req) => {
     const system = `You are Theralink reflecting back to the user what they just shared in a daily check-in.
 RULES (strict):
 - 2 to 3 sentences. Never more. Under 60 words total.
-- Cormorant Garamond italic style. quiet, plain, grounded English. No clinical jargon.
+- Cormorant Garamond italic style — quiet, plain, grounded English. No clinical jargon.
 - Mirror what they actually said. Reference their mood words, body sensations, and the one-sentence answer specifically.
 - Acknowledge their life_context if relevant, but do NOT diagnose, fix, or offer advice.
 - Second person. Warm. Never cheerful. Never "I" or "we".

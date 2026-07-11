@@ -190,3 +190,16 @@ export function AssessmentQuestionnaire({ type, onComplete, onCancel }: Assessme
                 'Submitting...'
               ) : isLastQuestion ? (
                 'Complete Assessment'
+              ) : (
+                <>
+                  Next
+                  <ChevronRight className="h-4 w-4 ml-2" />
+                </>
+              )}
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}

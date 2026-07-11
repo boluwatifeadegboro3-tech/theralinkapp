@@ -41,4 +41,19 @@ export default function Unsubscribe() {
             </Button>
           </>
         )}
-        {status === 'error'
+        {status === 'error' && (
+          <>
+            <XCircle className="w-12 h-12 text-destructive mx-auto" />
+            <h1 className="text-xl font-semibold text-foreground">Invalid link</h1>
+            <p className="text-muted-foreground">
+              This unsubscribe link is invalid or has expired. Please contact us at info@theralinkapp.me if you need help.
+            </p>
+            <Button variant="outline" asChild>
+              <Link to="/">Go to Theralink</Link>
+            </Button>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}

@@ -15,7 +15,7 @@ const SENSES = [
 ];
 
 export default function Ground() {
-  usePageMeta({ title: 'Come back to your body. Theralink', description: '' });
+  usePageMeta({ title: 'Come back to your body — Theralink', description: '' });
   const navigate = useNavigate();
   const { user } = useAuth();
   const [active, setActive] = useState(0);
@@ -171,4 +171,13 @@ export default function Ground() {
             style={{
               background: 'rgba(247,244,239,0.6)',
               border: '1px solid rgba(168,90,62,0.25)',
-              color: '#5c2018'
+              color: '#5c2018',
+            }}
+          >
+            Talk to Thera
+          </button>
+        </div>
+      )}
+    </MomentChrome>
+  );
+}

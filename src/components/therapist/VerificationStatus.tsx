@@ -176,4 +176,12 @@ export function VerificationStatus({ onEditClick }: VerificationStatusProps) {
         )}
 
         {/* Edit Button */}
-        {credential.status !== 'pending' && credential.status !== 'approved'
+        {credential.status !== 'pending' && credential.status !== 'approved' && onEditClick && (
+          <Button variant="outline" onClick={onEditClick} className="w-full">
+            Edit Credentials
+          </Button>
+        )}
+      </CardContent>
+    </Card>
+  );
+}

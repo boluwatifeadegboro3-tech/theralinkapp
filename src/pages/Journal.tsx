@@ -269,7 +269,7 @@ export default function Journal() {
           ) : filtered.length === 0 ? (
             <div style={{ textAlign: 'center', padding: '40px 0' }}>
               <p style={{ color: MUTED, fontSize: 13 }}>
-                {search || activeFilters ? 'Nothing matches these filters yet.' : '\u\uA safe place for thoughts you don\u2019t want to lose. Start when you\u2019re ready.'}
+                {search || activeFilters ? 'Nothing matches these filters yet.' : 'A safe place for thoughts you don\u2019t want to lose. Start when you\u2019re ready.'}
               </p>
               {(search || activeFilters) && (
                 <button onClick={() => { setSearch(''); setPeriod('30d'); setMood('all'); }} style={{ marginTop: 10, fontSize: 12, color: FOREST, background: 'none', border: 'none', cursor: 'pointer' }}>

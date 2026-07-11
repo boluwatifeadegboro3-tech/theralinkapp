@@ -761,7 +761,7 @@ export default function TherapistSignup() {
                     <>
                       <label className="flex flex-col items-center justify-center gap-2 w-full h-32 border-2 border-dashed border-border rounded-xl cursor-pointer hover:bg-muted/40 transition-colors">
                         <Upload className="h-6 w-6 text-muted-foreground" />
-                        <span className="text-sm text-muted-foreground">{isUploading ? 'Uploading…' : 'Click to upload (PDF, JPG, PNG. max 5 MB)'}</span>
+                        <span className="text-sm text-muted-foreground">{isUploading ? 'Uploading…' : 'Click to upload (PDF, JPG, PNG — max 5 MB)'}</span>
                         <input type="file" className="hidden" multiple accept=".pdf,.jpg,.jpeg,.png"
                           onChange={handleFileUpload} disabled={isUploading} />
                       </label>
@@ -862,19 +862,19 @@ export default function TherapistSignup() {
                     <div className="grid grid-cols-2 gap-3 text-sm">
                       <div>
                         <p className="text-muted-foreground text-xs">Name</p>
-                        <p className="font-medium text-foreground">{aboutForm.getValues('fullName') || '.'}</p>
+                        <p className="font-medium text-foreground">{aboutForm.getValues('fullName') || '—'}</p>
                       </div>
                       <div>
                         <p className="text-muted-foreground text-xs">Email</p>
-                        <p className="font-medium text-foreground truncate">{userEmail || '.'}</p>
+                        <p className="font-medium text-foreground truncate">{userEmail || '—'}</p>
                       </div>
                       <div>
                         <p className="text-muted-foreground text-xs">Title</p>
-                        <p className="font-medium text-foreground">{aboutForm.getValues('professionalTitle') || '.'}</p>
+                        <p className="font-medium text-foreground">{aboutForm.getValues('professionalTitle') || '—'}</p>
                       </div>
                       <div>
                         <p className="text-muted-foreground text-xs">Licence</p>
-                        <p className="font-medium text-foreground">{aboutForm.getValues('licenseNumber') || '.'}</p>
+                        <p className="font-medium text-foreground">{aboutForm.getValues('licenseNumber') || '—'}</p>
                       </div>
                       <div>
                         <p className="text-muted-foreground text-xs">Specialties</p>
@@ -891,4 +891,25 @@ export default function TherapistSignup() {
                     <p className="font-medium text-foreground">What happens next?</p>
                     <p>• Our team reviews your application within 2–3 business days</p>
                     <p>• We may reach out for additional verification</p>
-                    <p>• You'
+                    <p>• You'll be notified by email once a decision is made</p>
+                  </div>
+
+                  <div className="flex justify-between pt-2">
+                    <Button variant="outline" onClick={() => setStep(4)}>
+                      <ArrowLeft className="h-4 w-4 mr-2" /> Back
+                    </Button>
+                    <Button onClick={handleSubmit} disabled={isSubmitting}>
+                      {isSubmitting
+                        ? <><Loader2 className="h-4 w-4 animate-spin mr-2" />Submitting…</>
+                        : <><Send className="h-4 w-4 mr-2" />Submit Application</>}
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            )}
+          </>
+        )}
+      </main>
+    </div>
+  );
+}

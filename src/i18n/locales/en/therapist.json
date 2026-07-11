@@ -233,7 +233,7 @@
     "cached": "Cached",
     "generatedAgo": "Generated {{time}} ago",
     "noClientSelected": "Select a client above to generate session prep.",
-    "cachedLabel": "Cached. generated {{time}} ago",
+    "cachedLabel": "Cached — generated {{time}} ago",
     "loadedFromCache": "Loaded from cache"
   },
   "insights": {

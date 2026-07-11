@@ -17,13 +17,13 @@ const positionConfig = {
   },
   midpoint: {
     icon: Flag,
-    label: 'Halfway there. remember why you started',
+    label: 'Halfway there — remember why you started',
     bgClass: 'bg-amber-500/5 border-amber-500/20',
     iconClass: 'text-amber-500',
   },
   completion: {
     icon: CheckCircle2,
-    label: '\'You did it. here\'s what you worked toward',
+    label: 'You did it — here\'s what you worked toward',
     bgClass: 'bg-success/5 border-success/20',
     iconClass: 'text-success',
   },

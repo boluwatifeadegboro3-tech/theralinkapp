@@ -31,17 +31,17 @@
     "instructions": "Adım Adım Talimatlar",
     "listenAloud": "Sesli Dinle",
     "stopAudio": "Sesi Durdur",
-    "beginPractice": "Hazırım. Pratiğe Başla",
+    "beginPractice": "Hazırım — Pratiğe Başla",
     "quickReference": "Adım Adım Rehber (takip edin)",
-    "donePracticing": "Bitti. Pratiği Bitir",
+    "donePracticing": "Bitti — Pratiği Bitir",
     "niceWork": "Pratiğinizi tamamladığınız için harika bir iş çıkardınız!",
-    "practicedFor": "Bu beceriye {{time}} harcadınız. her an dayanıklılık oluşturmaya katkıda bulunur.",
+    "practicedFor": "Bu beceriye {{time}} harcadınız — her an dayanıklılık oluşturmaya katkıda bulunur.",
     "confidenceQuestion": "1 ila 5 arası bir ölçekte, bir dahaki sefere bu beceriyi kendi başınıza kullanma konusunda kendinizi ne kadar güvende hissediyorsunuz?",
-    "reflectionsQuestion": "Biraz düşünmek için zaman ayırın. bu pratik sırasında ne fark ettiniz?",
+    "reflectionsQuestion": "Biraz düşünmek için zaman ayırın — bu pratik sırasında ne fark ettiniz?",
     "reflectionsPlaceholder": "Örneğin: Vücudunuz nasıl hissetti? Aklınıza herhangi bir düşünce geldi mi? Şaşırtıcı veya zorlayıcı bir şey oldu mu?",
     "logPractice": "Bu Pratiği Kaydet ve Günlüğe Kaydet",
-    "introHint": "Aşağıdaki talimatları okuyun, ardından hazır olduğunuzda başlata dokunun. Acele etmeyin. kendi hızınızda ilerleyin.",
-    "timerHint": "Zamanlayıcı sadece takipt içindir. istediğiniz kadar zaman ayırın. İstediğiniz zaman duraklatın."
+    "introHint": "Aşağıdaki talimatları okuyun, ardından hazır olduğunuzda başlata dokunun. Acele etmeyin — kendi hızınızda ilerleyin.",
+    "timerHint": "Zamanlayıcı sadece takipt içindir — istediğiniz kadar zaman ayırın. İstediğiniz zaman duraklatın."
   },
   "confidence": {
     "title": "Kendinizi ne kadar güvende hissediyorsunuz?",
@@ -54,7 +54,7 @@
     "title": "Pratik Serisi",
     "days": "{{count}} gün",
     "day": "gün serisi",
-    "keepGoing": "Harika gidiyorsunuz. serinizi devam ettirin!",
+    "keepGoing": "Harika gidiyorsunuz — serinizi devam ettirin!",
     "startStreak": "Serinizi başlatmak için bugün bir beceri uygulayın!"
   },
   "categories": {

@@ -13,7 +13,7 @@ const PHASES = [
 const CYCLE_SECS = PHASES.reduce((s, p) => s + p.secs, 0); // 19s
 
 export default function Spiralling() {
-  usePageMeta({ title: 'A moment to slow down. Theralink', description: '' });
+  usePageMeta({ title: 'A moment to slow down — Theralink', description: '' });
   const navigate = useNavigate();
   const [phaseIdx, setPhaseIdx] = useState(0);
   const [count, setCount] = useState<number>(PHASES[0].secs);
@@ -144,7 +144,7 @@ export default function Spiralling() {
             className="text-center text-[12px] mt-2 mb-6"
             style={{ color: 'rgba(247,244,239,0.55)', letterSpacing: '1px' }}
           >
-            round {round} of {target}. tap circle for more
+            round {round} of {target} — tap circle for more
           </p>
 
           <div className="flex items-center justify-center gap-3 pb-2">

@@ -11,15 +11,15 @@
     "readOnlyContent": "Ruh sağlığı kaynak kütüphanesi",
     "limitedSpiral": "Günde 1 Spiral Kesintisi",
     "limitedCalmNow": "Günde 2 Sakin-Şimdi seansı",
-    "unlimitedAI": "Sınırsız Thera. yapay zeka arkadaşınız sizi hatırlar",
-    "fullSpiral": "Anında Spiral Kesintisi. istediğiniz zaman, sınırsız",
-    "unlimitedCalmNow": "İsteğe bağlı Sakin-Şimdi. günlük sınır yok",
-    "personalizedRegulation": "Kişiselleştirilmiş düzenleme. işe yarayanlara göre ayarlanmış",
+    "unlimitedAI": "Sınırsız Thera — yapay zeka arkadaşınız sizi hatırlar",
+    "fullSpiral": "Anında Spiral Kesintisi — istediğiniz zaman, sınırsız",
+    "unlimitedCalmNow": "İsteğe bağlı Sakin-Şimdi — günlük sınır yok",
+    "personalizedRegulation": "Kişiselleştirilmiş düzenleme — işe yarayanlara göre ayarlanmış",
     "contextAware": "Sizden öğrenen bağlama duyarlı yanıtlar",
-    "nightMode": "Gece modu desteği. en zor zamanlarda her zaman yanınızda",
+    "nightMode": "Gece modu desteği — en zor zamanlarda her zaman yanınızda",
     "humanCoaching": "1'e 1 insan koçluk erişimi",
     "prioritySupport": "Öncelikli destek ve yeni özelliklere erken erişim",
-    "fourMonthsFree": "4 ay ücretsiz. en iyi değer"
+    "fourMonthsFree": "4 ay ücretsiz — en iyi değer"
   },
   "upgrade": {
     "title": "Premium'a Yükseltin",

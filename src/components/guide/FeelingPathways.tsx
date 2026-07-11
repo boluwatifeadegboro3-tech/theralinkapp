@@ -81,4 +81,46 @@ export function FeelingPathways() {
     <section className="mb-8">
       <div className="flex items-center gap-2 mb-4">
         <Brain className="h-5 w-5 text-primary" />
-        <h2 className="text-xl font-semibold text-foreground">I'
+        <h2 className="text-xl font-semibold text-foreground">I'm Feeling...</h2>
+      </div>
+      <p className="text-sm text-muted-foreground mb-4">
+        Not sure where to start? Pick what matches how you feel right now.
+      </p>
+
+      <div className="grid gap-3 sm:grid-cols-2">
+        {pathways.map((pathway) => {
+          const Icon = pathway.icon;
+          return (
+            <Card key={pathway.feeling} className="border-border/50 hover:border-border transition-colors">
+              <CardContent className="p-4">
+                <div className="flex items-start gap-3 mb-3">
+                  <div className={`w-9 h-9 rounded-full ${pathway.bgColor} flex items-center justify-center shrink-0`}>
+                    <Icon className={`h-4 w-4 ${pathway.color}`} />
+                  </div>
+                  <h3 className="font-medium text-foreground text-sm pt-1.5">{pathway.feeling}</h3>
+                </div>
+
+                <div className="space-y-2 pl-12">
+                  <Link
+                    to={pathway.primaryLink}
+                    className="flex items-center gap-1.5 text-sm text-primary hover:underline"
+                  >
+                    <ArrowRight className="h-3.5 w-3.5" />
+                    <span>{pathway.primaryAction}</span>
+                  </Link>
+                  <Link
+                    to={pathway.secondaryLink}
+                    className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground"
+                  >
+                    <ArrowRight className="h-3 w-3" />
+                    <span>Then explore: {pathway.secondaryAction}</span>
+                  </Link>
+                </div>
+              </CardContent>
+            </Card>
+          );
+        })}
+      </div>
+    </section>
+  );
+}

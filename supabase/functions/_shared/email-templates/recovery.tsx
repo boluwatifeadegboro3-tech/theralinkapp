@@ -40,7 +40,7 @@ export const RecoveryEmail = ({
           Reset password
         </Button>
         <Text style={footer}>
-          If you didn't request this, you can safely ignore this email. your password won't change.
+          If you didn't request this, you can safely ignore this email — your password won't change.
         </Text>
       </Container>
     </Body>

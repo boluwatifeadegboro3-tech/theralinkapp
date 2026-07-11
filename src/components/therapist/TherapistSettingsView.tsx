@@ -53,7 +53,7 @@ export function TherapistSettingsView() {
       toast({
         title: value ? 'Between-session messaging on' : 'Between-session messaging off',
         description: value
-          ? 'Clients can now message you between sessions. Messages appear when you open Theralink. no in real time notifications.'
+          ? 'Clients can now message you between sessions. Messages appear when you open Theralink — no in real time notifications.'
           : 'Clients see a notice that you communicate inside sessions only.',
       });
     }

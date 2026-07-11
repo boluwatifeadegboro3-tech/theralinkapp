@@ -9,7 +9,7 @@ const MOTIVATIONAL_MESSAGES = [
   "You just did something brave.",
   "Coming back from a spiral takes real strength.",
   "You chose yourself today. That matters.",
-  "You showed up for yourself. that's not nothing.",
+  "You showed up for yourself — that's not nothing.",
   "The hardest part is behind you now.",
 ];
 

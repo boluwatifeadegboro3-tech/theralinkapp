@@ -114,7 +114,7 @@ export default function StabilitySprint() {
     );
   }
 
-  // In progress. show current day
+  // In progress — show current day
   const alreadyCompletedToday = completedDayNumbers.has(currentDay);
   const waitingForCooldown = alreadyCompletedToday || (!canUnlockNextDay && completedDayNumbers.has(currentDay - 1));
 
@@ -136,4 +136,17 @@ export default function StabilitySprint() {
               <p className="text-sm text-muted-foreground">
                 Come back tomorrow for Day {completedDayNumbers.has(currentDay) ? currentDay + 1 : currentDay}. Each day unlocks 24 hours after completing the previous one.
               </p>
-              <Button variant="outline" onClick={() => navigate('/dashboard'
+              <Button variant="outline" onClick={() => navigate('/dashboard')}>Back to Dashboard</Button>
+            </CardContent>
+          </Card>
+        ) : (
+          <SprintDayContent
+            dayNumber={currentDay}
+            onComplete={handleComplete}
+            isCompleting={completeDay.isPending}
+          />
+        )}
+      </main>
+    </div>
+  );
+}

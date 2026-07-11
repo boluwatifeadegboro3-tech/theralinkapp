@@ -28,9 +28,9 @@ const QUESTIONS = [
   { id: 'q3', category: 'overload', text: 'I feel overwhelmed by my to-do list.' },
   
   // Under-recovery questions (3-5)
-  { id: 'q4', category: 'recovery', text: '\'I don\'t have enough time for rest or hobbies.' },
+  { id: 'q4', category: 'recovery', text: 'I don\'t have enough time for rest or hobbies.' },
   { id: 'q5', category: 'recovery', text: 'Even after sleeping, I still feel tired.' },
-  { id: 'q6', category: 'recovery', text: '\'I can\'t remember the last time I felt truly relaxed.' },
+  { id: 'q6', category: 'recovery', text: 'I can\'t remember the last time I felt truly relaxed.' },
   
   // Meaning erosion questions (6-8)
   { id: 'q7', category: 'meaning', text: 'My work feels meaningless or pointless.' },
@@ -141,16 +141,16 @@ export function BurnoutDiagnostic() {
     } else if (type === 'under_recovery') {
       recs.push('Schedule 2 "recovery blocks" of at least 30 minutes this week');
       recs.push('Improve sleep hygiene: same bedtime, no screens 1hr before');
-      recs.push('\'Add one enjoyable activity that isn\'t productive');
+      recs.push('Add one enjoyable activity that isn\'t productive');
     } else if (type === 'meaning_erosion') {
-      recs.push('Reconnect with your original motivation.journal about why you started');
+      recs.push('Reconnect with your original motivation—journal about why you started');
       recs.push('Find one small way to add creativity or autonomy to your routine');
       recs.push('Schedule time with people who energize you');
     }
 
     if (totalScore > 70) {
       recs.push('Consider speaking with a mental health professional');
-      recs.push('\'This is a signal to make significant changes.don\'t push through alone');
+      recs.push('This is a signal to make significant changes—don\'t push through alone');
     }
 
     return recs;

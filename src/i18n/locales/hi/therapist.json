@@ -202,7 +202,7 @@
     "cached": "कैश्ड",
     "generatedAgo": "{{time}} पहले उत्पन्न किया गया",
     "noClientSelected": "सेशन की तैयारी उत्पन्न करने के लिए ऊपर एक क्लाइंट चुनें।",
-    "cachedLabel": "कैश्ड. {{time}} पहले उत्पन्न किया गया",
+    "cachedLabel": "कैश्ड — {{time}} पहले उत्पन्न किया गया",
     "loadedFromCache": "कैश से लोड किया गया"
   },
   "insights": {

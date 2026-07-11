@@ -34,7 +34,7 @@ async function generateInsight(
     const prompt = `You are a warm, evidence-based clinician writing a one-sentence weekly insight (max 22 words) for a client based on their check-ins. Plain English. Physiological focus. No clichés. Return JSON: {"insight": "...", "theme": "..."}.
 
 Check-ins:
-${reflections.slice(0, 10).map((r, i) => `${i + 1}. ${r}`\n).join('\n')}`
+${reflections.slice(0, 10).map((r, i) => `${i + 1}. ${r}`).join('\n')}`
     const r = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
       method: 'POST',
       headers: {

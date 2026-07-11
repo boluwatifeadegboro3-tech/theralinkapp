@@ -21,7 +21,7 @@ const NORMALIZATION_MESSAGES = [
 ];
 
 const DEFAULT_ENCOURAGEMENT = [
-  "You interrupted the spiral. That's not nothing.that's everything.",
+  "You interrupted the spiral. That's not nothing—that's everything.",
   "You've done the hard part. Take your time.",
   "Every breath you took was a victory. Remember that.",
   "You showed up for yourself when it mattered most.",

@@ -46,4 +46,10 @@ export function CapacitySelector({ onSelect }: CapacitySelectorProps) {
           <BatteryFull className="h-6 w-6 text-green-500" />
           <div className="text-left flex-1">
             <p className="font-medium">High</p>
-            <p className="text-sm text-muted-foreground">I'
+            <p className="text-sm text-muted-foreground">I'm ready to engage more fully.</p>
+          </div>
+        </Button>
+      </CardContent>
+    </Card>
+  );
+}

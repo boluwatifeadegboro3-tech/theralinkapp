@@ -20,7 +20,7 @@ const SOFT_BORDER = 'rgba(74,124,106,0.18)';
 function deriveTitle(e: Entry): string {
   if (e.title?.trim()) return e.title.trim();
   const text = (e.reflection_text || '').replace(/^Your thoughts:\s*/i, '').trim();
-  const first = text.split('\n\n').find((l) => l.trim()) || '';
+  const first = text.split('\n').find((l) => l.trim()) || '';
   return first.slice(0, 60) || 'Untitled entry';
 }
 

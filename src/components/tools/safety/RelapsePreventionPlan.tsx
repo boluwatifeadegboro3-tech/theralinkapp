@@ -26,7 +26,7 @@ const EMPTY_PLAN: RelapsePlan = {
 
 const LIST_SECTIONS = [
   { key: 'triggers' as const, title: 'My triggers', subtitle: 'Situations, people, or feelings that could lead to a setback', placeholder: 'e.g., Stress at work, being alone on weekends...' },
-  { key: 'earlyWarningSignals' as const, title: 'Early warning signs', subtitle: '\'How would you know you\'re starting to slip?', placeholder: 'e.g., Skipping meals, isolating from friends...' },
+  { key: 'earlyWarningSignals' as const, title: 'Early warning signs', subtitle: 'How would you know you\'re starting to slip?', placeholder: 'e.g., Skipping meals, isolating from friends...' },
   { key: 'copingStrategies' as const, title: 'My coping strategies', subtitle: 'What has helped you before? What will you do instead?', placeholder: 'e.g., Call a friend, go for a walk, use breathing exercises...' },
   { key: 'supportContacts' as const, title: 'My support network', subtitle: 'People who can help when things get tough', placeholder: 'e.g., My therapist, my best friend Sarah...' },
 ];

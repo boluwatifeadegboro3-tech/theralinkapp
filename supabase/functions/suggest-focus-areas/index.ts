@@ -146,7 +146,7 @@ Deno.serve(async (req) => {
     const feelingCounts = new Map<string, number>();
     const reflectionBlob = checkIns
       .map((c) => (c.reflection_text || "").toString().toLowerCase())
-      .join("\n \n ");
+      .join(" \n ");
 
     checkIns.forEach((c) => {
       const tags = Array.isArray(c.feeling_tags) ? c.feeling_tags : [];

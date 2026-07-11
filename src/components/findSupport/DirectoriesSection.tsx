@@ -65,7 +65,7 @@ export const WORLD_DIRECTORIES: Region[] = [
     label: 'Europe',
     directories: [
       { name: 'EFPA', full: 'European Federation of Psychologists Associations', desc: 'National psychology associations across Europe.', href: 'https://www.efpa.eu/members' },
-      { name: 'BPtK (Germany)', full: 'Bundespsychotherapeutenkammer', desc: 'German federal chamber of psychotherapists. registered practitioners.', href: 'https://www.bptk.de/' },
+      { name: 'BPtK (Germany)', full: 'Bundespsychotherapeutenkammer', desc: 'German federal chamber of psychotherapists — registered practitioners.', href: 'https://www.bptk.de/' },
       { name: 'France', full: 'Annuaire des Psychologues (FFPP)', desc: 'French federation directory of registered psychologists.', href: 'https://www.ffpp.net/annuaire' },
       { name: "It's Complicated", full: "It's Complicated", desc: 'Vetted European therapists offering online sessions in many languages.', href: 'https://complicated.life/' },
     ],
@@ -74,7 +74,7 @@ export const WORLD_DIRECTORIES: Region[] = [
     id: 'global',
     label: 'Worldwide & online',
     directories: [
-      { name: 'Therapy Route', full: 'Therapy Route', desc: 'Search therapists in over 150 countries. in person and online.', href: 'https://www.therapyroute.com/' },
+      { name: 'Therapy Route', full: 'Therapy Route', desc: 'Search therapists in over 150 countries — in person and online.', href: 'https://www.therapyroute.com/' },
       { name: 'Inclusive Therapists Global', full: 'Inclusive Therapists', desc: 'Culturally responsive care available across multiple regions.', href: 'https://www.inclusivetherapists.com/' },
       { name: 'Psychology Today Worldwide', full: 'Psychology Today', desc: 'Region pickers for UK, US, Canada, Australia, Ireland, and more.', href: 'https://www.psychologytoday.com/' },
       { name: 'Find a Helpline', full: 'Find a Helpline', desc: 'Free, confidential support hotlines in 130+ countries.', href: 'https://findahelpline.com/' },

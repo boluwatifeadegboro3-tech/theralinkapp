@@ -145,7 +145,7 @@ export function ClientsTab({
 
   return (
     <div className="space-y-4">
-      {/* Triage list. clients needing review */}
+      {/* Triage list — clients needing review */}
       {activeClients.length > 0 && moodFilter === 'all' && !search && (
         <ClientTriageList clients={activeClients} onSelectClient={handleViewDetail} />
       )}
@@ -216,7 +216,7 @@ export function ClientsTab({
             <div className="flex-1 min-w-0">
               <p className="text-sm font-semibold text-destructive">Crisis Alerts</p>
               <p className="text-xs text-destructive/70">
-                {riskFlagClients.length} client{riskFlagClients.length > 1 ? 's' : ''} with active risk flags. review and follow up
+                {riskFlagClients.length} client{riskFlagClients.length > 1 ? 's' : ''} with active risk flags — review and follow up
               </p>
             </div>
             <Badge variant="destructive" className="text-xs shrink-0">{riskFlagClients.length}</Badge>
@@ -284,4 +284,15 @@ export function ClientsTab({
       {pendingClients.length > 0 && (
         <div>
           <h3 className="text-sm font-medium text-muted-foreground mb-2">
-            {t('invite.pending'
+            {t('invite.pending')} ({pendingClients.length})
+          </h3>
+          <div className="grid gap-2">
+            {pendingClients.map((client) => (
+              <PendingClientCard key={client.id} client={client} onCancelled={onRefresh} />
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

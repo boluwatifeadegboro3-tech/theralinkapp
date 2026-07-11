@@ -31,17 +31,17 @@
     "instructions": "Petunjuk Langkah demi Langkah",
     "listenAloud": "Dengarkan Keras",
     "stopAudio": "Hentikan Audio",
-    "beginPractice": "Saya Siap. Mulai Latihan",
+    "beginPractice": "Saya Siap — Mulai Latihan",
     "quickReference": "Panduan Langkah demi Langkah (ikuti)",
-    "donePracticing": "Saya Selesai. Akhiri Latihan",
+    "donePracticing": "Saya Selesai — Akhiri Latihan",
     "niceWork": "Bagus sekali telah menyelesaikan latihan Anda!",
-    "practicedFor": "Anda menghabiskan {{time}} untuk keterampilan ini. setiap momen berarti dalam membangun ketahanan.",
+    "practicedFor": "Anda menghabiskan {{time}} untuk keterampilan ini — setiap momen berarti dalam membangun ketahanan.",
     "confidenceQuestion": "Dalam skala 1 hingga 5, seberapa yakin Anda dapat menggunakan keterampilan ini sendiri di lain waktu?",
-    "reflectionsQuestion": "Luangkan waktu sejenak untuk merenung. apa yang Anda perhatikan selama latihan ini?",
+    "reflectionsQuestion": "Luangkan waktu sejenak untuk merenung — apa yang Anda perhatikan selama latihan ini?",
     "reflectionsPlaceholder": "Misalnya: Bagaimana perasaan tubuh Anda? Adakah pikiran yang muncul? Adakah yang mengejutkan atau menantang?",
     "logPractice": "Simpan dan Catat Latihan Ini",
-    "introHint": "Baca petunjuk di bawah ini, lalu ketuk mulai saat Anda siap. Jangan terburu-buru. lakukan sesuai kecepatan Anda sendiri.",
-    "timerHint": "Pengatur waktu hanya untuk melacak. luangkan waktu yang Anda butuhkan. Jeda kapan saja."
+    "introHint": "Baca petunjuk di bawah ini, lalu ketuk mulai saat Anda siap. Jangan terburu-buru — lakukan sesuai kecepatan Anda sendiri.",
+    "timerHint": "Pengatur waktu hanya untuk melacak — luangkan waktu yang Anda butuhkan. Jeda kapan saja."
   },
   "confidence": {
     "title": "Seberapa yakin Anda?",
@@ -54,7 +54,7 @@
     "title": "Rentetan Latihan",
     "days": "{{count}} hari",
     "day": "rentetan hari",
-    "keepGoing": "Anda sedang dalam performa bagus. pertahankan rentetan Anda!",
+    "keepGoing": "Anda sedang dalam performa bagus — pertahankan rentetan Anda!",
     "startStreak": "Latih keterampilan hari ini untuk memulai rentetan Anda!"
   },
   "categories": {

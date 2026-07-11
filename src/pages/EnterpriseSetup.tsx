@@ -596,4 +596,14 @@ export default function EnterpriseSetup() {
                   disabled={!inviteCode.trim() || loading}
                   onClick={handleJoinWithCode}
                 >
-                  {loading ? 'Joining...' : 'Join Organization'
+                  {loading ? 'Joining...' : 'Join Organization'}
+                  <ArrowRight className="h-4 w-4" />
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        )}
+      </div>
+    </div>
+  );
+}

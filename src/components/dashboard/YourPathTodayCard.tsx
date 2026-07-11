@@ -28,7 +28,7 @@ const TOOL_SUBLINE: Record<FocusStep['tool'], string> = {
   journal: 'Opens your journal',
   reflect: 'Opens Reflection Mode',
   thera_ai: 'Opens Thera AI',
-  ritual: '\uOpens tonight\u2019s ritual',
+  ritual: 'Opens tonight\u2019s ritual',
   ground: 'Starts the 5-4-3-2-1 grounding sequence',
   breathe: 'Starts a 60-second breathing reset',
   none: 'Take this one offline',

@@ -14,4 +14,13 @@ export function GreetingHero() {
             {timeGreeting}, {name}
           </h1>
           <p className="text-sm text-muted-foreground leading-relaxed max-w-lg">
-            Track your clients'
+            Track your clients' engagement between sessions and make your therapy delivery more efficient.
+          </p>
+        </div>
+        <div className="hidden sm:flex shrink-0 w-24 h-24 rounded-2xl bg-primary/8 items-center justify-center">
+          <span className="text-4xl">🧠</span>
+        </div>
+      </div>
+    </div>
+  );
+}

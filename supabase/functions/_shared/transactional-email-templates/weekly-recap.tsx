@@ -52,7 +52,7 @@ const WeeklyRecapEmail = ({
           </div>
           <div style={statCard}>
             <div style={statLabel}>Avg mood</div>
-            <div style={statValue}>{moodAvg ? moodAvg.toFixed(1) : '.'}</div>
+            <div style={statValue}>{moodAvg ? moodAvg.toFixed(1) : '—'}</div>
           </div>
           <div style={statCard}>
             <div style={statLabel}>Skills</div>
@@ -134,4 +134,4 @@ const button = {
   fontWeight: 500,
   display: 'inline-block',
 }
-const footer = { color: '#9aa39e', fontSize: '11px', marginTop: '32px', textAlign: 'center'
+const footer = { color: '#9aa39e', fontSize: '11px', marginTop: '32px', textAlign: 'center' as const }

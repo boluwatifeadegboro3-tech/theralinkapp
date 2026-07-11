@@ -172,7 +172,7 @@ export default function GetHelp() {
                       )}
                       <div className="flex flex-wrap gap-2 mt-3">
                         {resource.phone && (
-                          <a href={`\Dtel:${resource.phone.replace(/\D/g, '')}`}>
+                          <a href={`tel:${resource.phone.replace(/\D/g, '')}`}>
                             <Button variant="success" size="sm">
                               <Phone className="h-4 w-4" />
                               {resource.phone}

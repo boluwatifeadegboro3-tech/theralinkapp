@@ -8,7 +8,7 @@ export interface LicenseOption {
 }
 
 export const LICENSE_OPTIONS: LicenseOption[] = [
-  { value: '. United States.', isHeader: true },
+  { value: '— United States —', isHeader: true },
   { value: 'LMFT - Licensed Marriage and Family Therapist' },
   { value: 'LCSW - Licensed Clinical Social Worker' },
   { value: 'LPC - Licensed Professional Counselor' },
@@ -26,7 +26,7 @@ export const LICENSE_OPTIONS: LicenseOption[] = [
   { value: 'PMHNP - Psychiatric Mental Health Nurse Practitioner' },
   { value: 'BCBA - Board Certified Behavior Analyst' },
 
-  { value: '. United Kingdom & Ireland.', isHeader: true },
+  { value: '— United Kingdom & Ireland —', isHeader: true },
   { value: 'BACP Registered / Accredited Counsellor or Psychotherapist' },
   { value: 'UKCP Registered Psychotherapist' },
   { value: 'BABCP Accredited CBT Therapist' },
@@ -36,25 +36,25 @@ export const LICENSE_OPTIONS: LicenseOption[] = [
   { value: 'ACP Registered Child Psychotherapist' },
   { value: 'IACP Accredited Counsellor / Psychotherapist (Ireland)' },
 
-  { value: '. Canada.', isHeader: true },
+  { value: '— Canada —', isHeader: true },
   { value: 'RP - Registered Psychotherapist (Canada)' },
   { value: 'RSW - Registered Social Worker (Canada)' },
   { value: 'RCC - Registered Clinical Counsellor (Canada)' },
   { value: 'CCC - Canadian Certified Counsellor' },
   { value: 'R.Psych - Registered Psychologist (Canada)' },
 
-  { value: '. Australia & New Zealand.', isHeader: true },
+  { value: '— Australia & New Zealand —', isHeader: true },
   { value: 'AHPRA Registered Psychologist' },
   { value: 'PACFA Registered Counsellor / Psychotherapist' },
   { value: 'ACA Registered Counsellor' },
   { value: 'NZAC Member Counsellor (New Zealand)' },
 
-  { value: '. Europe & International.', isHeader: true },
+  { value: '— Europe & International —', isHeader: true },
   { value: 'EuroPsy Registered Psychologist' },
   { value: 'Registered Psychotherapist (EU national body)' },
   { value: 'Registered Clinical Psychologist (other)' },
 
-  { value: '. Allied & Adjacent.', isHeader: true },
+  { value: '— Allied & Adjacent —', isHeader: true },
   { value: 'Art Therapist (registered)' },
   { value: 'Music Therapist (registered)' },
   { value: 'Drama Therapist (registered)' },

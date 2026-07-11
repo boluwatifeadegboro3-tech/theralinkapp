@@ -69,7 +69,7 @@ export function SafePlaceVisualization() {
               {prompts.map(p => (
                 <div key={p.sense} className="bg-muted/50 rounded-lg p-3">
                   <p className="text-xs font-medium text-muted-foreground mb-0.5">{p.emoji} {p.label}</p>
-                  <p className="text-sm text-foreground">{savedPlace.senses[p.sense] || '.'}</p>
+                  <p className="text-sm text-foreground">{savedPlace.senses[p.sense] || '—'}</p>
                 </div>
               ))}
             </div>
@@ -134,7 +134,7 @@ export function SafePlaceVisualization() {
                 {prompts.map(p => (
                   <div key={p.sense} className="bg-muted/50 rounded-lg p-3">
                     <p className="text-xs font-medium text-muted-foreground">{p.emoji} {p.label}</p>
-                    <p className="text-sm text-foreground">{place.senses[p.sense] || '.'}</p>
+                    <p className="text-sm text-foreground">{place.senses[p.sense] || '—'}</p>
                   </div>
                 ))}
               </div>

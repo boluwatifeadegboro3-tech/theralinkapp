@@ -141,7 +141,7 @@ export function TherapistSubscriptionCard({ compact = false }: TherapistSubscrip
     );
   }
 
-  // Upgrade cards for free tier. 3-column layout
+  // Upgrade cards for free tier — 3-column layout
   return (
     <div className="space-y-4">
       <Card className="border-amber-200 bg-amber-50/50 dark:bg-amber-950/20 dark:border-amber-800">
@@ -280,4 +280,12 @@ export function TherapistSubscriptionCard({ compact = false }: TherapistSubscrip
               onClick={() => createCheckout('pro', billingInterval)}
               disabled={checkoutLoading}
             >
-              {checkoutLoading ? 'Loading...' : 'Upgrade to Pro'
+              {checkoutLoading ? 'Loading...' : 'Upgrade to Pro'}
+              <Zap className="h-4 w-4 ml-1" />
+            </Button>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  );
+}

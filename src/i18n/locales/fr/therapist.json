@@ -202,7 +202,7 @@
     "cached": "En cache",
     "generatedAgo": "Généré il y a {{time}}",
     "noClientSelected": "Sélectionnez un client pour générer la préparation.",
-    "cachedLabel": "En cache. généré il y a {{time}}",
+    "cachedLabel": "En cache — généré il y a {{time}}",
     "loadedFromCache": "Chargé depuis le cache"
   },
   "insights": {

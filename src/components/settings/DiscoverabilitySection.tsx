@@ -87,7 +87,7 @@ export function DiscoverabilitySection() {
   const deletePublicProfile = async () => {
     if (!user) return;
     const ok = window.confirm(
-      '\n\nDelete your public profile?\n\nThis removes you from Find a Therapist and clears your public listing details (photo, bio, focus areas, etc.). Your account and private data are not affected. You can re-create your listing any time.'
+      'Delete your public profile?\n\nThis removes you from Find a Therapist and clears your public listing details (photo, bio, focus areas, etc.). Your account and private data are not affected. You can re-create your listing any time.'
     );
     if (!ok) return;
     setSaving(true);
@@ -276,7 +276,7 @@ export function DiscoverabilitySection() {
                 })}
               </div>
               <Input
-                placeholder="Add your own (e.g. Postnatal anxiety). press Enter"
+                placeholder="Add your own (e.g. Postnatal anxiety) — press Enter"
                 maxLength={60}
                 className="h-9 text-sm mt-1"
                 onKeyDown={(e) => {
@@ -319,4 +319,28 @@ export function DiscoverabilitySection() {
 
 
             <Button onClick={saveAndGoLive} disabled={saving} className="w-full">
-              {saving ? 'Saving…' : live ? 'Save changes' : 'Save and go live'
+              {saving ? 'Saving…' : live ? 'Save changes' : 'Save and go live'}
+            </Button>
+
+            {live && (
+              <div className="pt-3 border-t">
+                <Button
+                  type="button"
+                  variant="ghost"
+                  onClick={deletePublicProfile}
+                  disabled={saving}
+                  className="w-full text-destructive hover:text-destructive hover:bg-destructive/10"
+                >
+                  Delete my public profile
+                </Button>
+                <p className="text-[11px] text-muted-foreground mt-1 text-center">
+                  Removes you from Find a Therapist and clears your public listing details. Your account stays intact.
+                </p>
+              </div>
+            )}
+          </div>
+        )}
+      </CardContent>
+    </Card>
+  );
+}

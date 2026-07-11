@@ -48,7 +48,7 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
               animationDelay: '0.15s',
             }}
             role="tablist"
-            aria-label="Choose audience. tap a tab to switch"
+            aria-label="Choose audience — tap a tab to switch"
           >
             <button
               onClick={() => onAudienceChange('therapist')}
@@ -122,7 +122,7 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
           >
             {audience === 'client'
               ? "For the days that feel heavy. The thoughts that won't settle. The moments you just need somewhere to land. Theralink is a private space to check in, reflect, and find your way through what you're carrying — one small moment at a time."
-              : 'Theralink handles bookings, notes, and client management end to end. and adds something no other practice tool has: a quiet, secure layer that supports your clients in the days between sessions, so you walk in already knowing.'}
+              : 'Theralink handles bookings, notes, and client management end to end — and adds something no other practice tool has: a quiet, secure layer that supports your clients in the days between sessions, so you walk in already knowing.'}
           </p>
 
           {/* CTA */}
@@ -166,4 +166,16 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
           >
             {audience === 'therapist'
               ? 'Free to start · No credit card · UK-based platform'
-              : "It'
+              : "It's free · No credit card · UK-based"}
+          </p>
+
+          {/* Mobile preview */}
+          <HeroPreviewCards variant="stacked" audience={audience} />
+        </div>
+
+        {/* Desktop floating preview */}
+        <HeroPreviewCards variant="floating" audience={audience} />
+      </div>
+    </section>
+  );
+}
