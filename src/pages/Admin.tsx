@@ -339,10 +339,6 @@ export default function Admin() {
                   Insights
                 </TabsTrigger>
                 <TabsTrigger value="users" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">Users</TabsTrigger>
-                <TabsTrigger value="verification" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
-                  <span className="hidden sm:inline">Verification</span>
-                  <span className="sm:hidden">Verify</span>
-                </TabsTrigger>
                 <TabsTrigger value="flags" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
                   <span className="hidden sm:inline">Risk Flags</span>
                   <span className="sm:hidden">Flags</span>
