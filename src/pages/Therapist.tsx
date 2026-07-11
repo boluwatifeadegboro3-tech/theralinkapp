@@ -55,6 +55,14 @@ export default function Therapist() {
 
   const [activeView, setActiveView] = useState<TherapistView>('dashboard');
   const [clients, setClients] = useState<Client[]>([]);
+  const [pendingInvitations, setPendingInvitations] = useState<Array<{
+    id: string;
+    invited_email: string;
+    status: string;
+    expires_at: string;
+    created_at: string;
+    message: string | null;
+  }>>([]);
   const [assignments, setAssignments] = useState<Assignment[]>([]);
   const [tracks, setTracks] = useState<Track[]>([]);
   const [skills, setSkills] = useState<Skill[]>([]);
