@@ -133,12 +133,12 @@ function TherapistChatCard({
     therapistClientId: connection.id,
   });
 
-  const { upcomingSessions, getJitsiUrl } = useVideoSessions({
+  const { upcomingSessions, getJoinUrl } = useVideoSessions({
     therapistClientId: connection.id,
   });
 
-  const handleJoinVideo = (roomName: string) => {
-    window.open(getJitsiUrl(roomName), '_blank');
+  const handleJoinVideo = (session: VideoSession) => {
+    window.open(getJoinUrl(session), '_blank');
   };
 
   const handleDisconnect = async () => {
