@@ -12,11 +12,29 @@ export interface FocusStep {
   route: string;
 }
 
+export type FocusSlotKey = 'right_now' | 'later_today' | 'tonight';
+
+export interface FocusCompletion {
+  slot: FocusSlotKey;
+  tool_used: string;
+  completed_at: string;
+  note?: string;
+}
+
+export interface FocusCarryContext {
+  yesterday_theme?: string | null;
+  yesterday_completed_slots?: FocusSlotKey[];
+  last_3_days_themes?: string[];
+  continuity_note?: string | null;
+}
+
 export interface TodaysDailyFocus {
   theme: string;
   opening_line: string;
   steps: FocusStep[];
   focus_date: string;
+  completions: FocusCompletion[];
+  carry_context: FocusCarryContext;
 }
 
 function localDateISO(): string {
@@ -31,11 +49,16 @@ function rowToFocus(row: any): TodaysDailyFocus | null {
   if (!row) return null;
   const steps = Array.isArray(row.steps) ? row.steps : null;
   if (!steps || steps.length !== 3) return null;
+  const completions: FocusCompletion[] = Array.isArray(row.completions) ? row.completions : [];
+  const carry: FocusCarryContext =
+    row.carry_context && typeof row.carry_context === 'object' ? row.carry_context : {};
   return {
     theme: row.theme ?? row.title ?? '',
     opening_line: row.opening_line ?? row.anchor ?? '',
     steps: steps as FocusStep[],
     focus_date: row.focus_date,
+    completions,
+    carry_context: carry,
   };
 }
 
