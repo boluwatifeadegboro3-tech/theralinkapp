@@ -192,7 +192,7 @@ export default function Notifications() {
         })}
 
         <div className="mt-10 text-center">
-          <Link to="/profile#notifications" className="text-xs text-muted-foreground underline underline-offset-2">
+          <Link to={settingsHref} className="text-xs text-muted-foreground underline underline-offset-2">
             Notification settings
           </Link>
         </div>
