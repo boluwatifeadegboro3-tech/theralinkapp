@@ -211,6 +211,8 @@ export function validateRedirectOrigin(origin: string): boolean {
       host === 'theralinkapp.me' ||
       host === 'www.theralinkapp.me' ||
       host.endsWith('.lovable.app') ||
+      host.endsWith('.lovableproject.com') ||
+      host.endsWith('.lovable.dev') ||
       (host === 'localhost' && url.protocol === 'http:' && url.port === '8080')
     return isAllowed && (url.protocol === 'https:' || url.protocol === 'http:')
   } catch {
