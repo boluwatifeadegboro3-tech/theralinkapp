@@ -134,10 +134,10 @@ Deno.serve(async (req) => {
     if (invitedUserId) {
       await admin.from('notifications').insert({
         user_id: invitedUserId,
-        type: 'therapist_invitation',
+        kind: 'therapist_invitation',
         title: 'New therapist invitation',
-        message: `${therapistName} has invited you to connect on Theralink.`,
-        link: `/invite/${inserted.token}`,
+        body: `${therapistName} has invited you to connect on Theralink.`,
+        route: `/invite/${inserted.token}`,
       })
     }
 
