@@ -1,6 +1,7 @@
 import { SplashScreen } from '@/components/SplashScreen';
 import { useEffect, useState, useMemo } from 'react';
 import { useNavigate, Link, useParams } from 'react-router-dom';
+import { VideoSession, useVideoSessions } from '@/hooks/useVideoSessions';
 import { 
   ArrowLeft, TrendingUp, TrendingDown, Minus, Calendar,
   CheckCircle2, AlertTriangle, BookOpen, Target, Brain,

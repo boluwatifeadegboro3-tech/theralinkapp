@@ -11,7 +11,7 @@ import { Badge } from '@/components/ui/badge';
 import { SessionNotesEditor } from './SessionNotesEditor';
 import { SessionNotesHistory } from './SessionNotesHistory';
 import { VideoSessionCard, ScheduleVideoModal } from '@/components/communication';
-import { useVideoSessions } from '@/hooks/useVideoSessions';
+import { useVideoSessions, VideoSession } from '@/hooks/useVideoSessions';
 import { TherapistAvailabilityManager } from './TherapistAvailabilityManager';
 import { TherapistFeatureGate } from './TherapistFeatureGate';
 import {
