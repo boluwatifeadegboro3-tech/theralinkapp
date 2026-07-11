@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Download } from 'lucide-react';
+import jsPDF from 'jspdf';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
@@ -28,30 +29,81 @@ export function TherapistDataExportCard() {
         grab('therapist_subscriptions', 'user_id').maybeSingle(),
       ]);
 
-      const payload = {
-        exported_at: new Date().toISOString(),
-        user_id: user.id,
-        email: user.email,
-        profile: profile.data,
-        application: application.data,
-        credentials: credentials.data,
-        clients: clients.data,
-        invitations: invitations.data,
-        session_notes: notes.data,
-        video_sessions: sessions.data,
-        availability_slots: availability.data,
-        subscription: subscription.data,
+      const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+      const pageW = doc.internal.pageSize.getWidth();
+      const pageH = doc.internal.pageSize.getHeight();
+      const margin = 18;
+      const usableW = pageW - margin * 2;
+      let y = margin;
+
+      const ensureSpace = (needed: number) => {
+        if (y + needed > pageH - margin) {
+          doc.addPage();
+          y = margin;
+        }
       };
 
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `theralink-data-${new Date().toISOString().split('T')[0]}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
+      const writeHeading = (text: string) => {
+        ensureSpace(12);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(13);
+        doc.setTextColor(30, 30, 30);
+        doc.text(text, margin, y);
+        y += 6;
+        doc.setDrawColor(210);
+        doc.line(margin, y, margin + usableW, y);
+        y += 4;
+      };
 
-      toast({ title: 'Export ready', description: 'Your data has been downloaded as JSON.' });
+      const writeBody = (text: string) => {
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(10);
+        doc.setTextColor(55, 55, 55);
+        const lines = doc.splitTextToSize(text, usableW);
+        for (const line of lines) {
+          ensureSpace(5);
+          doc.text(line, margin, y);
+          y += 4.6;
+        }
+      };
+
+      const writeSection = (title: string, value: any) => {
+        writeHeading(title);
+        if (value == null || (Array.isArray(value) && value.length === 0)) {
+          writeBody('No records.');
+        } else {
+          writeBody(JSON.stringify(value, null, 2));
+        }
+        y += 3;
+      };
+
+      // Title
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(18);
+      doc.setTextColor(20, 20, 20);
+      doc.text('TheraLink — Data Export', margin, y);
+      y += 8;
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(9);
+      doc.setTextColor(120);
+      doc.text(`Exported ${new Date().toLocaleString()}`, margin, y);
+      y += 4;
+      doc.text(`Account: ${user.email ?? user.id}`, margin, y);
+      y += 8;
+
+      writeSection('Profile', profile.data);
+      writeSection('Therapist Application', application.data);
+      writeSection('Credentials', credentials.data);
+      writeSection('Clients', clients.data);
+      writeSection('Client Invitations', invitations.data);
+      writeSection('Session Notes', notes.data);
+      writeSection('Video Sessions', sessions.data);
+      writeSection('Availability Slots', availability.data);
+      writeSection('Subscription', subscription.data);
+
+      doc.save(`theralink-data-${new Date().toISOString().split('T')[0]}.pdf`);
+
+      toast({ title: 'Export ready', description: 'Your data has been downloaded as PDF.' });
     } catch (e: any) {
       toast({ title: 'Export failed', description: e.message ?? 'Please try again.', variant: 'destructive' });
     } finally {
@@ -65,10 +117,10 @@ export function TherapistDataExportCard() {
         <Download className="h-4 w-4 text-primary" /> Download my data
       </h3>
       <p className="text-xs text-muted-foreground">
-        A machine-readable JSON export of your profile, credentials, clients, invitations, session notes, video sessions, availability, and subscription.
+        A human-readable PDF export of your profile, credentials, clients, invitations, session notes, video sessions, availability, and subscription.
       </p>
       <Button size="sm" variant="outline" onClick={handleExport} disabled={busy}>
-        {busy ? 'Preparing…' : 'Download JSON'}
+        {busy ? 'Preparing…' : 'Download PDF'}
       </Button>
     </div>
   );
