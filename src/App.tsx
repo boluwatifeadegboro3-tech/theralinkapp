@@ -93,6 +93,7 @@ const ColdReset = lazy(() => import("./pages/tools/ColdReset"));
 const TIPP = lazy(() => import("./pages/tools/TIPP"));
 const Notifications = lazy(() => import("./pages/Notifications"));
 const Reflect = lazy(() => import("./pages/Reflect"));
+const OAuthCallback = lazy(() => import("./pages/OAuthCallback"));
 
 // Heavy AppShell — auth/subscription/toaster providers and adornments.
 // Loaded lazily so the landing page doesn't ship them in the initial bundle.
@@ -298,6 +299,7 @@ const router = createBrowserRouter(
         { path: "/tools/tipp", element: <TIPP /> },
         { path: "/notifications", element: <Notifications /> },
         { path: "/reflect", element: <Reflect /> },
+        { path: "/integrations/:provider/callback", element: <OAuthCallback /> },
         { path: "*", element: <NotFound /> },
       ],
     },
