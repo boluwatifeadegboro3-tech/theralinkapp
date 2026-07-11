@@ -306,8 +306,8 @@ export default function Profile() {
               <div className="font-display italic text-lg text-foreground">Focus Areas</div>
               <div className="text-sm text-muted-foreground mt-1">
                 {currentGoals && currentGoals.length > 0
-                  ? `${currentGoals.length} selected — tap to update`
-                  : 'Tell Theralink what you\'re carrying right now'}
+                  ? `${currentGoals.length} selected. Tap to update.`
+                  : "Tell Theralink what you're carrying right now."}
               </div>
             </button>
 
