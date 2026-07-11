@@ -54,7 +54,7 @@ export function TwoStepVerificationCard() {
   const startEnroll = async () => {
     setEnrolling(true);
     try {
-      // If a previous half-enrolled (unverified) TheraLink factor exists,
+      // If a previous half-enrolled (unverified) Theralink factor exists,
       // Supabase rejects re-enrolment with "friendly name already exists".
       // Quietly clean it up first, then start a fresh enrolment.
       const { data: existing } = await supabase.auth.mfa.listFactors();

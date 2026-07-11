@@ -1,8 +1,8 @@
-// Custom push event handler for THERALINK PWA
+// Custom push event handler for Theralink PWA
 // This file is imported by the VitePWA-generated service worker
 
 self.addEventListener('push', (event) => {
-  let data = { title: 'THERALINK', body: 'You have a new notification', icon: '/favicon.ico' };
+  let data = { title: 'Theralink', body: 'You have a new notification', icon: '/favicon.ico' };
 
   if (event.data) {
     try {

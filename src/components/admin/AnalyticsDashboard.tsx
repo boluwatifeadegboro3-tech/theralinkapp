@@ -89,7 +89,7 @@ export function AnalyticsDashboard() {
       {/* Controls */}
       <div className="flex items-center justify-between flex-wrap gap-2">
         <div>
-          <h2 className="text-lg font-semibold">TheraLink growth</h2>
+          <h2 className="text-lg font-semibold">Theralink growth</h2>
           <p className="text-xs text-muted-foreground">A plain-English snapshot of how the app is doing.</p>
         </div>
         <div className="flex items-center gap-2">

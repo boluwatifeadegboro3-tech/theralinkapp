@@ -1,57 +1,65 @@
-# Fixes & polish pass
+# Fix pass: admin notify, brand spelling, emails, invite link, nav, request session
 
-## 1. App (transactional) emails working
-- Verify `email_domain--setup_email_infra` state and `send-transactional-email` deployment.
-- Audit `_shared/transactional-email-templates/registry.ts` — ensure every template file (welcome, session-request, session-request-declined, therapist-stuck-checkin, admin-therapist-application, etc.) is imported and registered.
-- Confirm every call site uses `supabase.functions.invoke('send-transactional-email', { body: { templateName, recipientEmail, idempotencyKey, templateData } })` with a name that exists in the registry.
-- Redeploy `send-transactional-email`, `handle-email-unsubscribe`, `handle-email-suppression`, `process-email-queue`.
-- Sanity-check `email_send_log` after a test trigger; any `failed`/`dlq` rows drive fixes.
+## 1. Admin not notified + "applicationId is required" error
+`TherapistOnboarding.tsx` calls `notify-admins-therapist-application` with `{ userId }`, but the function requires `{ applicationId }`. That's the runtime 400 in image 2, and it's why admins never get notified from that path.
 
-## 2. Discoverability on by default for approved therapists
-- `TherapistApplicationsTab` approve action: also set `profiles.discoverable = true` (currently only sets `discoverable_status='approved'`).
-- Migration: for existing approved therapists (`discoverable_status='approved'` AND `discoverable=false`), set `discoverable=true`.
-- Keep the Settings toggle so therapists can opt out.
+- After the `therapist_applications` insert, read back the `id` and invoke with `{ applicationId: inserted.id }` (mirror `TherapistSignup.tsx`).
+- Also harden the edge function to accept `{ userId }` as a fallback: if only `userId` is provided, look up the latest application for that user before erroring. Prevents future regressions.
 
-## 3. Therapist console single-click open
-- `TherapistConsoleBanner` "Open your console" currently `navigate('/therapist')`. Investigate why it needs multiple clicks — likely a role-gated redirect loop (`ProtectedRoute` waits for `isRoleLoading`, redirects to `/dashboard`, banner clicked again lands on the now-hydrated console).
-- Fix: gate the banner render on `!isRoleLoading && hasTherapistRole`; navigate to the resolved therapist landing route (`/therapist/dashboard` or whatever the console index resolves to) directly, not through a role-guessing redirect.
+## 2. "Theralink" spelling everywhere
+Normalize brand to exactly `Theralink` across:
+- `src/**` (components, pages, i18n JSON, config, meta)
+- `supabase/functions/**` (email templates, subjects, previews, footers)
+- `index.html`, `public/manifest.json`, `public/llms.txt`, `public/robots.txt`, `README.md`
 
-## 4. Pending vs active clients
-- Clients invited via `client_invitations` but not yet accepted should appear in the therapist Clients view under a "Pending" section/tab, not mixed into active clients.
-- Update the Clients list query to union `therapist_clients` (active) with pending `client_invitations` (status `pending`, not expired), tag each row with `status: 'active' | 'pending'`.
-- Add a "Pending" filter chip/tab; pending rows show invited email, sent date, resend + revoke actions; no messaging/notes actions until accepted.
+Case-insensitive scan for `theralink|TheraLink|THERALINK|Thera Link` and rewrite to `Theralink`, preserving `THERALINK` only inside logo mark components where it is intentionally uppercased for typography.
 
-## 5. Therapist invite link from therapist dashboard
-- Reproduce the broken invite link on the therapist dashboard (likely `InviteClientDialog` copy/send button).
-- Fix the generated URL (must be full origin + `/invite/:token` or the correct accept route), ensure `client_invitations` row is created, and confirm the send-transactional-email `client-invitation` template fires.
+## 3. Rewrite therapist welcome, client welcome, therapist -> client invite emails
+Replace the bodies of these registered templates with the exact copy the user provided (subjects, greeting, sections, CTAs):
+- `supabase/functions/_shared/transactional-email-templates/` therapist welcome + client welcome (invoked from `send-welcome-email`).
+- Therapist -> client invite template (`therapist-client-invite.tsx`), using `{{therapist_name}}` and `{{first_name}}`.
 
-## 6. "Add to home screen" prompt layout
-- The install banner (third image) is fine visually but overlaps other UI and appears at bad moments.
-- Constrain it to a bottom-sheet slot with safe-area padding, only show once per session, dismissable, and never render on top of modals/toasts. Ensure it shows on first Theralink open (iOS Safari standalone detection) and stays out of the way after dismiss.
+Keep the existing brand styling; only swap the content. Redeploy `send-welcome-email` and `send-transactional-email`.
 
-## 7. Global dash purge + tone rewrite
-- Run `scripts/rewrite-dashes.mjs` across `src/**` and `supabase/functions/**` (JSON + TS/TSX string literals + JSX text).
-- Manually rewrite the sentences the script can't gracefully split (landing hero, onboarding copy, empty states, email templates, notification strings, error toasts) using the user's examples as the tone reference — calm, warm, conversational, no stylistic dashes.
-- Re-run `scripts/no-dashes.mjs` until it exits clean; wire it into the checks so regressions get caught.
-- Explicit sweep list: landing pages, dashboard cards/banners, onboarding wizard, therapist console, journal/reflect prompts, notifications, all email templates (`_shared/email-templates/*` and `_shared/transactional-email-templates/*`), empty states, error/toast messages, marketing copy in `src/config/landing.ts`.
+## 4. "Open Your Therapist Console" from approval email leads nowhere
+The approval email button links to `/therapist` but on that route the session gate re-resolves and lands the user on a blank state (image 1 shows an approved user seeing the "Application under review" fallback + error). Fix:
+- `therapist-listing-approved` email button target: use the resolved therapist landing route (`/therapist`) with a `?from=approval` marker.
+- On the therapist entry route, when `has therapist role AND discoverable_status = approved`, skip the `TherapistPending` fallback entirely and mount the console. The current guard order shows Pending while role/status hydrate.
+- Ensure `TherapistApplicationsTab` approve path grants the `therapist` role via the existing RPC (not just profile flags) so first-login after approval passes the role check.
 
-## 8. Split Settings from Profile
-- Audit `Settings` and `Profile` pages, list overlapping sections.
-- Profile keeps: identity (name, nickname, avatar, bio, pronouns, timezone, language), account basics (email, password change, sign out).
-- Settings keeps: preferences (notifications, discoverability for therapists, appearance, focus areas, privacy, data controls, connected accounts, subscription/billing for therapists).
-- Remove duplicated blocks from whichever page they don't belong on; update in-app links so each destination is unique.
+## 5. Back arrow always jumps to dashboard
+The shared header back button calls `navigate('/dashboard')` (or role-equivalent) instead of `navigate(-1)`. Change it to:
+- If `history.length > 1` and `document.referrer` is same-origin, `navigate(-1)`.
+- Else fall back to the role home. Apply in the shared page header used across Therapist Pending, Invite Accept, Profile, Settings, etc.
+
+## 6. Client post-signup shows only image 5 confetti and nothing else
+The client welcome route renders the "You're in / Welcome to Theralink" toast overlay but the underlying page is empty because the redirect target (`/dashboard`) never mounts before the confetti overlay covers it. Fix:
+- After signup, route new clients through the existing onboarding/questionnaire flow, then to `/dashboard`, instead of a standalone confetti page.
+- Remove the standalone confetti-only screen; keep confetti as an overlay on the first dashboard visit only.
+
+## 7. Remove content shown in image 6
+Delete the "Know how your clients are doing between sessions" hard-sell block on the therapist welcome/landing screen. Keep only a short greeting and `Open my console` CTA, matching the calmer tone.
+
+## 8. New connection request -> in-app notification + deep link
+When a client sends a connection or session request:
+- Insert a row in `notifications` for the therapist with `title: "New request from {clientName}"`, `body` including the client name and message preview, `route: /therapist?tab=requests&request={id}`.
+- On click, the therapist lands on the Requests tab with the request pre-opened.
+- In the Requests tab and Clients tab, split "New clients" (pending requests / not yet accepted) from "Connected clients" (accepted). Pending items show the client name, request time, and accept/decline actions; they never appear in the active clients count.
+
+## 9. "Request session" button not working (screen recording)
+Reproduce and fix the button on the client-facing therapist detail / session request screen. Expected: opens the session-request dialog, submits to `public_session_requests` (or `session_requests` when connected), fires `therapist-new-session-request` email + in-app notification, closes with success toast. Repair whichever step is failing (missing handler binding, RLS insert, or missing template data).
+
+## 10. Therapist invite link "This invite can't be used" (image 8)
+The invite email link goes to the accept page but the token lookup fails because the invitation record isn't being created (or is created with a different token than the emailed URL). Fix:
+- In `InviteClientDialog` / therapist invite send path, insert a `client_invitations` row with a fresh token and pass that exact token into the email template's URL.
+- Accept page reads token from query, calls the accept RPC, updates status to accepted, links `therapist_clients`, and routes the client to signup with the invite context preserved.
+- Fix the button label truncation ("Open my therapist") -> "Open my therapist page".
 
 ## Verification
-- Trigger one app email end-to-end; `email_send_log` shows `status=sent`.
-- Approve a test therapist application → their row has `discoverable=true` and they appear in `/find-therapist`.
-- Click "Open your console" once from a therapist account → lands on the console with no bounce.
-- Send a client invite → invite appears under Pending; after acceptance it moves to Active.
-- Send invite from therapist dashboard → link opens the accept page correctly.
-- `node scripts/no-dashes.mjs` exits 0.
-- Settings and Profile pages show no duplicated sections.
-
-## Technical notes
-- Email registry drift is the most likely reason app emails silently fail — always redeploy after registry edits.
-- Discoverability default flip needs both the approve action change AND a one-shot backfill migration.
-- Dash rewrite must skip auto-generated files (`src/integrations/supabase/types.ts`) — the existing script already excludes them.
-- Do not rename `auth-email-hook` or `send-transactional-email`.
+- Submit a therapist application from onboarding: no 400, admins receive in-app notification + email, application appears in admin list.
+- Approve therapist from admin: email arrives, "Open Your Therapist Console" lands on the console (not Pending), discoverable in Find a Therapist.
+- Client signup: proceeds through onboarding to dashboard, no blank confetti screen.
+- Send client invite from therapist: emailed link opens the accept page and completes signup + connection.
+- Send session request from a client: therapist gets in-app notification + email; click routes into Requests tab with the request opened.
+- Back arrow from any subpage returns to the previous route.
+- Grep for `TheraLink|THERALINK|theralink` (excluding logo component) returns no matches.

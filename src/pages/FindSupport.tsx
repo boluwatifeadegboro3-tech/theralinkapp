@@ -346,7 +346,7 @@ export default function FindSupport() {
               className="text-lg font-semibold"
               style={{ color: FOREST_DEEP, letterSpacing: '0.02em' }}
             >
-              THERALINK
+              Theralink
             </span>
           </Link>
           <Link to="/" className="text-[13px]" style={{ color: FOREST }}>

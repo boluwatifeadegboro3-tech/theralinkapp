@@ -31,7 +31,7 @@ describe("DashboardHeader", () => {
       />
     );
     
-    expect(screen.getByText("THERALINK")).toBeInTheDocument();
+    expect(screen.getByText("Theralink")).toBeInTheDocument();
   });
 
   it("renders navigation with correct props", () => {

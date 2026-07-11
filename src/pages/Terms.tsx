@@ -200,7 +200,7 @@ export default function Terms() {
         <div className="max-w-4xl mx-auto px-4 py-4 flex items-center gap-3">
           <Link to="/" className="flex items-center gap-2">
             <TheralinkLogo size="sm" />
-            <span className="font-bold text-foreground tracking-wide">THERALINK</span>
+            <span className="font-bold text-foreground tracking-wide">Theralink</span>
           </Link>
           <span className="text-muted-foreground">/</span>
           <span className="text-sm font-medium text-foreground">Terms of Service</span>

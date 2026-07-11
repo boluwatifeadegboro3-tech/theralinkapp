@@ -82,7 +82,7 @@ export default function Enterprise() {
           <div className="flex items-center gap-2 sm:gap-4 min-w-0">
             <Link to="/dashboard" className="flex items-center gap-2 shrink-0">
               <TheralinkLogo size="lg" />
-              <span className="text-xl font-bold text-foreground hidden sm:inline">THERALINK</span>
+              <span className="text-xl font-bold text-foreground hidden sm:inline">Theralink</span>
             </Link>
             <Badge variant="secondary" className="bg-primary/10 text-primary text-xs sm:text-sm shrink-0">
               <span className="hidden sm:inline">Enterprise Portal</span>

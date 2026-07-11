@@ -8,9 +8,9 @@ describe("TherapistHeader", () => {
     return render(<BrowserRouter>{component}</BrowserRouter>);
   };
 
-  it("renders the THERALINK brand", () => {
+  it("renders the Theralink brand", () => {
     renderWithRouter(<TherapistHeader />);
-    expect(screen.getByText("THERALINK")).toBeInTheDocument();
+    expect(screen.getByText("Theralink")).toBeInTheDocument();
   });
 
   it("shows Therapist Portal badge", () => {

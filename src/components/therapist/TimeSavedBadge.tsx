@@ -36,7 +36,7 @@ export function TimeSavedBadge() {
           </div>
         </TooltipTrigger>
         <TooltipContent side="bottom" className="max-w-xs">
-          <div className="text-xs font-medium mb-1">Time saved by TheraLink this week</div>
+          <div className="text-xs font-medium mb-1">Time saved by Theralink this week</div>
           <div className="space-y-0.5">
             {Object.entries(breakdown).map(([src, secs]) => (
               <div key={src} className="flex justify-between gap-3 text-xs">

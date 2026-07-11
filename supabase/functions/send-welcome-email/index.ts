@@ -64,6 +64,13 @@ serve(async (req) => {
     }
     const email = authUser.user.email;
 
+    // Optional role from caller (client|therapist). Never trusted for identity, only for copy branching.
+    let role: 'client' | 'therapist' = 'client';
+    try {
+      const body = await req.json().catch(() => ({} as any));
+      if (body?.role === 'therapist') role = 'therapist';
+    } catch { /* ignore */ }
+
     const { data: profile } = await adminClient
       .from('profiles')
       .select('nickname')
@@ -84,8 +91,53 @@ serve(async (req) => {
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     const rawNick = typeof profile?.nickname === 'string' ? profile.nickname.slice(0, 50) : '';
     const safeNick = escapeHtml(rawNick);
-    const greeting = safeNick ? `Hi ${safeNick},` : 'Hi there,';
+    const firstName = safeNick || 'there';
 
+    const brandGreen = '#2d4a3a';
+    const softBg = '#f7f4ef';
+
+    const therapistBody = `
+      <p style="margin:0 0 14px;color:#2d2d2d;font-size:15px;line-height:1.7;">Hi ${firstName},</p>
+      <p style="margin:0 0 14px;color:#2d2d2d;font-size:15px;line-height:1.7;">Welcome to Theralink.</p>
+      <p style="margin:0 0 14px;color:#2d2d2d;font-size:15px;line-height:1.7;">We're delighted to have you as part of our network of mental health professionals.</p>
+      <p style="margin:0 0 14px;color:#2d2d2d;font-size:15px;line-height:1.7;">Theralink helps strengthen continuity of care by giving you meaningful insights into your clients' progress while making your practice easier, more organised, and less stressful.</p>
+      <p style="margin:0 0 20px;color:#2d2d2d;font-size:15px;line-height:1.7;">Privacy and security are at the heart of Theralink. Clients remain in complete control of what they choose to share, and their information is securely protected.</p>
+      <p style="margin:0 0 8px;color:#2d2d2d;font-size:15px;line-height:1.7;"><strong>Your account is ready.</strong></p>
+      <ul style="margin:0 0 24px;padding-left:20px;color:#2d2d2d;font-size:15px;line-height:1.8;">
+        <li>Complete your profile</li>
+        <li>Invite your first client</li>
+      </ul>
+      <table cellpadding="0" cellspacing="0" style="margin:8px 0 24px;">
+        <tr>
+          <td align="center" style="background-color:${brandGreen};border-radius:999px;padding:12px 28px;">
+            <a href="https://theralinkapp.me/therapist" style="color:#ffffff;font-size:14px;font-weight:600;text-decoration:none;display:inline-block;">Open Therapist Dashboard</a>
+          </td>
+        </tr>
+      </table>
+      <p style="margin:0 0 6px;color:#2d2d2d;font-size:15px;line-height:1.7;">Thank you for choosing Theralink.</p>
+      <p style="margin:0;color:#2d2d2d;font-size:15px;line-height:1.7;">The Theralink Team</p>
+    `;
+
+    const clientBody = `
+      <p style="margin:0 0 14px;color:#2d2d2d;font-size:15px;line-height:1.7;">Hi ${firstName},</p>
+      <p style="margin:0 0 14px;color:#2d2d2d;font-size:15px;line-height:1.7;">Welcome to Theralink.</p>
+      <p style="margin:0 0 14px;color:#2d2d2d;font-size:15px;line-height:1.7;">Theralink is your private space for mental wellbeing, whether you're in therapy or not.</p>
+      <p style="margin:0 0 20px;color:#2d2d2d;font-size:15px;line-height:1.7;">Reflect, journal, check in with yourself, explore personalised guidance, and track your wellbeing, all in one secure place. If you're working with a therapist, you can choose to share selected reflections. You're always in control of what you share.</p>
+      <p style="margin:0 0 8px;color:#2d2d2d;font-size:15px;line-height:1.7;"><strong>Your account is ready.</strong></p>
+      <ul style="margin:0 0 24px;padding-left:20px;color:#2d2d2d;font-size:15px;line-height:1.8;">
+        <li>Complete your first check in</li>
+        <li>Explore Today's Focus</li>
+      </ul>
+      <table cellpadding="0" cellspacing="0" style="margin:8px 0 24px;">
+        <tr>
+          <td align="center" style="background-color:${brandGreen};border-radius:999px;padding:12px 28px;">
+            <a href="https://theralinkapp.me/dashboard" style="color:#ffffff;font-size:14px;font-weight:600;text-decoration:none;display:inline-block;">Open Theralink</a>
+          </td>
+        </tr>
+      </table>
+      <p style="margin:0 0 6px;color:#2d2d2d;font-size:15px;line-height:1.7;">Thank you for choosing Theralink.</p>
+      <p style="margin:0;color:#2d2d2d;font-size:15px;line-height:1.7;">The Theralink Team</p>
+    `;
 
     const htmlContent = `
 <!DOCTYPE html>
@@ -95,31 +147,14 @@ serve(async (req) => {
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Welcome to Theralink</title>
 </head>
-<body style="margin:0;padding:0;background-color:#f4f1fb;font-family:Arial,Helvetica,sans-serif;">
-  <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#f4f1fb;padding:40px 0;">
+<body style="margin:0;padding:0;background-color:#ffffff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#ffffff;padding:32px 0;">
     <tr>
       <td align="center">
-        <table width="600" cellpadding="0" cellspacing="0" style="background-color:#ffffff;border-radius:12px;overflow:hidden;max-width:600px;width:100%;">
+        <table width="560" cellpadding="0" cellspacing="0" style="max-width:560px;width:100%;background-color:${softBg};border-radius:16px;">
           <tr>
-            <td align="center" style="background-color:#7c5cbf;padding:36px 40px;">
-              <h1 style="margin:0;color:#ffffff;font-size:26px;font-weight:700;letter-spacing:0.5px;">🌿 Theralink</h1>
-              <p style="margin:8px 0 0;color:#e0d4f7;font-size:14px;">Your mental wellness companion</p>
-            </td>
-          </tr>
-          <tr>
-            <td style="padding:40px 48px 32px;">
-              <h2 style="margin:0 0 20px;color:#1a1a2e;font-size:24px;font-weight:700;line-height:1.3;">You've taken the first step 🎉</h2>
-              <p style="margin:0 0 16px;color:#55575d;font-size:15px;line-height:1.7;">${greeting}</p>
-              <p style="margin:0 0 16px;color:#55575d;font-size:15px;line-height:1.7;">
-                We're so glad you're here. Theralink is your private space to check in with how you're feeling, build healthy habits, and get the support you need.
-              </p>
-              <table cellpadding="0" cellspacing="0" style="margin:24px 0;">
-                <tr>
-                  <td align="center" style="background-color:#7c5cbf;border-radius:8px;padding:14px 32px;">
-                    <a href="https://theralinkapp.me" style="color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;display:inline-block;">Start your journey →</a>
-                  </td>
-                </tr>
-              </table>
+            <td style="padding:36px 40px;">
+              ${role === 'therapist' ? therapistBody : clientBody}
             </td>
           </tr>
         </table>
@@ -138,10 +173,11 @@ serve(async (req) => {
       body: JSON.stringify({
         from: 'Theralink <info@theralinkapp.me>',
         to: [email],
-        subject: 'Welcome to Theralink 🌿',
+        subject: 'Welcome to Theralink',
         html: htmlContent,
       }),
     });
+
 
     if (!res.ok) {
       const error = await res.text();

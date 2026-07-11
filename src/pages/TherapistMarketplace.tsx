@@ -245,7 +245,7 @@ export default function TherapistMarketplace() {
               className="text-lg sm:text-xl font-semibold truncate"
               style={{ color: FOREST_DEEP, letterSpacing: '0.02em' }}
             >
-              THERALINK
+              Theralink
             </span>
           </Link>
           <Link to="/dashboard" className="shrink-0">

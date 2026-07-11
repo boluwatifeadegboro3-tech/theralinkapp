@@ -259,7 +259,7 @@ export default function Profile() {
         <div className="w-full max-w-screen-2xl mx-auto px-3 sm:px-4 lg:px-8 py-3 flex items-center justify-between gap-2">
           <Link to="/dashboard" className="flex items-center gap-2 shrink-0">
             <TheralinkLogo size="lg" />
-            <span className="text-base font-bold text-foreground hidden sm:inline">THERALINK</span>
+            <span className="text-base font-bold text-foreground hidden sm:inline">Theralink</span>
           </Link>
           <div className="flex items-center gap-2">
             <Link to="/dashboard" className="shrink-0">

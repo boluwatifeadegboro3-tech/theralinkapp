@@ -315,7 +315,7 @@ export default function EnterpriseSetup() {
       <div className="max-w-lg w-full">
         <div className="flex items-center justify-center gap-2 mb-8">
           <TheralinkLogo size="lg" />
-          <span className="text-2xl font-bold text-foreground">THERALINK</span>
+          <span className="text-2xl font-bold text-foreground">Theralink</span>
         </div>
 
         {step === 1 && (

@@ -1,5 +1,5 @@
 /**
- * Shared motion tokens for TheraLink.
+ * Shared motion tokens for Theralink.
  * Use these instead of hand-rolled easings/durations so movement feels consistent.
  */
 

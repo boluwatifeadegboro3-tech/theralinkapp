@@ -66,7 +66,7 @@ serve(async (req) => {
     if (!LOVABLE_API_KEY) return json(fallback);
 
     // Ask the model to refine the human copy. Structure stays fixed.
-    const systemPrompt = `You are TheraLink, a clinical mental health app. Tone: warm, plain English, second person, no emojis, no hustle language, no exclamation marks. Be physiological and grounded.
+    const systemPrompt = `You are Theralink, a clinical mental health app. Tone: warm, plain English, second person, no emojis, no hustle language, no exclamation marks. Be physiological and grounded.
 
 You will receive a deterministic plan with a chosen reset. You MUST keep the same toolId. Only refine the human copy fields.
 

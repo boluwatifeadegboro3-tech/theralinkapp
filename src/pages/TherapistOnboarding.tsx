@@ -39,7 +39,7 @@ const ROLE_KEY = 'theralink_role_intent';
 
 const MILESTONES = [
   { n: 1, label: 'Professional profile', icon: Stethoscope, why: 'So your future clients see the real practitioner behind the profile. not a form entry.' },
-  { n: 2, label: 'Credential verification', icon: ShieldCheck, why: 'Every therapist on TheraLink is verified. This step protects clients and protects your reputation.' },
+  { n: 2, label: 'Credential verification', icon: ShieldCheck, why: 'Every therapist on Theralink is verified. This step protects clients and protects your reputation.' },
   { n: 3, label: 'Practice profile', icon: Globe, why: 'This is how new clients discover you in Find a Therapist. Warm, specific, and honest works best.' },
   { n: 4, label: 'Review & submit', icon: Check, why: "Final look. you're joining a small, quality-led network of clinicians." },
 ];
@@ -50,7 +50,7 @@ const MILESTONES = [
  * therapist is fully approved (SubmittedScreen is calm, not confetti).
  */
 export default function TherapistOnboarding() {
-  usePageMeta({ title: 'Join TheraLink · Therapist onboarding', description: 'Complete your TheraLink therapist profile.' });
+  usePageMeta({ title: 'Join Theralink · Therapist onboarding', description: 'Complete your Theralink therapist profile.' });
   const { user, profile, loading: authLoading, refreshProfile } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
@@ -297,9 +297,11 @@ export default function TherapistOnboarding() {
         hourly_rate: Number.isFinite(fee) && fee >= 0 ? fee : null,
         currency: Number.isFinite(fee) && fee >= 0 ? feeCurrency : null,
       };
-      const { error: appError } = await supabase
+      const { data: insertedApp, error: appError } = await supabase
         .from('therapist_applications')
-        .upsert(appPayload as any, { onConflict: 'user_id' });
+        .upsert(appPayload as any, { onConflict: 'user_id' })
+        .select('id')
+        .maybeSingle();
       if (appError) {
         console.error('therapist_applications upsert failed', appError);
         toast({
@@ -308,11 +310,14 @@ export default function TherapistOnboarding() {
           variant: 'destructive',
         });
       } else {
-        // Notify admins (non-blocking).
+        // Notify admins (non-blocking). Pass applicationId when we have it, userId as fallback.
+        const body: Record<string, string> = { userId: user.id };
+        if (insertedApp?.id) body.applicationId = insertedApp.id;
         supabase.functions
-          .invoke('notify-admins-therapist-application', { body: { userId: user.id } })
+          .invoke('notify-admins-therapist-application', { body })
           .catch((e) => console.error('notify-admins-therapist-application failed', e));
       }
+
 
       await refreshProfile();
       navigate('/therapist-pending', { replace: true });
@@ -434,7 +439,7 @@ export default function TherapistOnboarding() {
                       <Input className="mt-2" value={challengeOther} onChange={(e) => setChallengeOther(e.target.value)} placeholder="Tell us more" maxLength={80} />
                     )}
                   </Field>
-                  <Field label="How did you hear about TheraLink? *">
+                  <Field label="How did you hear about Theralink? *">
                     <div className="grid grid-cols-1 gap-2">
                       {REFERRAL_SOURCES.map((r) => (
                         <ChoiceButton key={r} active={referral === r} onClick={() => setReferral(r)}>{r}</ChoiceButton>

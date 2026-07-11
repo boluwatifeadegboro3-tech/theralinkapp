@@ -76,7 +76,7 @@ export default function BecomeTherapist() {
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <button onClick={() => navigate('/')} className="flex items-center gap-2">
             <TheralinkLogo size="sm" />
-            <span className="font-semibold text-foreground">THERALINK</span>
+            <span className="font-semibold text-foreground">Theralink</span>
           </button>
           <div className="flex items-center gap-2">
             {!user && (

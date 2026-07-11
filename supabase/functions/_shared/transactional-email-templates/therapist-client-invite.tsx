@@ -34,46 +34,35 @@ const Email = ({
   existingAccount = false,
 }: Props) => {
   const greetingName = clientName ? clientName.split(' ')[0] : 'there'
-  const openingCTA = existingAccount
-    ? `I've added you as a client on Theralink. When you have a moment, sign in and you'll see a request to connect with me.`
-    : `I'd like to invite you to Theralink so we can stay connected between sessions. It only takes a moment to set up.`
-  const actionCopy = existingAccount ? 'Open Theralink' : 'Accept the invite'
 
   return (
     <Html lang="en" dir="ltr">
       <Head />
-      <Preview>
-        {existingAccount
-          ? `${therapistName} added you as a client on Theralink`
-          : `${therapistName} invited you to Theralink`}
-      </Preview>
+      <Preview>{therapistName} has invited you to join Theralink</Preview>
       <Body style={main}>
         <Container style={container}>
           <Text style={text}>Hi {greetingName},</Text>
 
-          <Text style={text}>{openingCTA}</Text>
-
-          {note && (
-            <Text style={quote}>“{note}”</Text>
-          )}
-
           <Text style={text}>
-            {actionCopy}:{' '}
-            <Link href={connectUrl} style={link}>
-              {connectUrl}
-            </Link>
+            {therapistName} has invited you to connect with them on Theralink.
           </Text>
 
           <Text style={text}>
-            Take care,
-            <br />
-            {therapistName}
+            Theralink is a secure mental health platform where you can privately reflect, journal, and track your wellbeing. If you choose, you can securely share selected reflections with your therapist to provide more meaningful context for your care.
           </Text>
 
-          <Text style={footer}>
-            Sent via Theralink on behalf of {therapistName}. If you weren't expecting this,
-            you can ignore this message.
+          <Text style={text}>
+            Your privacy comes first. You're always in control of what you share.
           </Text>
+
+          {note && (<Text style={quote}>"{note}"</Text>)}
+
+          <Text style={text}>
+            <Link href={connectUrl} style={link}>Accept Invitation</Link>
+          </Text>
+
+          <Text style={text}>We look forward to welcoming you.</Text>
+          <Text style={text}>The Theralink Team</Text>
         </Container>
       </Body>
     </Html>
@@ -83,10 +72,8 @@ const Email = ({
 export const template = {
   component: Email,
   subject: (d: Record<string, any>) =>
-    d?.existingAccount
-      ? `${d?.therapistName ?? 'Your therapist'} added you as a client on Theralink`
-      : `${d?.therapistName ?? 'Your therapist'} invited you to Theralink`,
-  displayName: 'Therapist → client invite',
+    `${d?.therapistName ?? 'Your therapist'} has invited you to join Theralink`,
+  displayName: 'Therapist -> client invite',
   previewData: {
     therapistName: 'Dr. Alex Rivera',
     clientName: 'Sam Taylor',
@@ -95,6 +82,7 @@ export const template = {
     existingAccount: false,
   },
 } satisfies TemplateEntry
+
 
 const main = {
   backgroundColor: '#ffffff',

@@ -390,7 +390,7 @@ export default function TherapistSignup() {
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <button onClick={() => navigate('/')} className="flex items-center gap-2">
             <TheralinkLogo size="sm" />
-            <span className="font-semibold text-foreground">THERALINK</span>
+            <span className="font-semibold text-foreground">Theralink</span>
           </button>
           <Button variant="ghost" size="sm" onClick={() => navigate('/become-therapist')}>
             <ArrowLeft className="h-4 w-4 mr-1" /> Overview
@@ -421,7 +421,7 @@ export default function TherapistSignup() {
                     navigate('/dashboard?as=client');
                   }}
                 >
-                  Explore TheraLink while you wait
+                  Explore Theralink while you wait
                 </Button>
               </div>
             </CardContent>

@@ -64,9 +64,11 @@ Deno.serve(async (req) => {
 
 
   let applicationId: string | undefined
+  let userIdArg: string | undefined
   try {
     const body = await req.json()
     applicationId = body.applicationId || body.application_id
+    userIdArg = body.userId || body.user_id
   } catch {
     return new Response(JSON.stringify({ error: 'Invalid JSON' }), {
       status: 400,
@@ -74,27 +76,32 @@ Deno.serve(async (req) => {
     })
   }
 
-  if (!applicationId || typeof applicationId !== 'string') {
-    return new Response(JSON.stringify({ error: 'applicationId is required' }), {
+  if (!applicationId && !userIdArg) {
+    return new Response(JSON.stringify({ error: 'applicationId or userId is required' }), {
       status: 400,
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     })
   }
 
-  // Fetch the application
-  const { data: app, error: appErr } = await supabase
+  // Fetch the application (by id, or latest for the given user)
+  let appQuery = supabase
     .from('therapist_applications')
     .select('id, user_id, full_name, submitted_at')
-    .eq('id', applicationId)
-    .maybeSingle()
+  if (applicationId) {
+    appQuery = appQuery.eq('id', applicationId)
+  } else if (userIdArg) {
+    appQuery = appQuery.eq('user_id', userIdArg).order('submitted_at', { ascending: false }).limit(1)
+  }
+  const { data: app, error: appErr } = await appQuery.maybeSingle()
 
   if (appErr || !app) {
-    console.error('Application lookup failed', { appErr, applicationId })
+    console.error('Application lookup failed', { appErr, applicationId, userIdArg })
     return new Response(JSON.stringify({ error: 'Application not found' }), {
       status: 404,
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     })
   }
+
 
   // Ownership check: non-service callers may only notify about their own application
   if (!isService && callerUserId && app.user_id !== callerUserId) {

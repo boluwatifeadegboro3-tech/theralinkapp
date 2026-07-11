@@ -48,7 +48,7 @@ const PENDING_KEY = 'theralink_pending_invite_token';
  * "invalid invite" bug where the previous flow marked the token used on load.
  */
 export default function Invitation() {
-  usePageMeta({ title: 'Therapist invitation · TheraLink', description: 'Accept or decline your therapist invitation.' });
+  usePageMeta({ title: 'Therapist invitation · Theralink', description: 'Accept or decline your therapist invitation.' });
   const { token = '' } = useParams<{ token: string }>();
   const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
@@ -184,7 +184,7 @@ export default function Invitation() {
           {ui.kind === 'login-required' && (
             <InviteHeader invite={ui.invite}>
               <p className="text-sm text-muted-foreground text-center">
-                Sign in or create a free TheraLink account with{' '}
+                Sign in or create a free Theralink account with{' '}
                 <span className="font-medium text-foreground">{ui.invite.invited_email}</span> to accept.
               </p>
               <Button className="w-full" onClick={() => navigate(`/auth?redirect=/invite/${token}`)}>
@@ -216,7 +216,7 @@ export default function Invitation() {
                 </div>
               )}
               <p className="text-xs text-muted-foreground text-center">
-                Accepting connects your TheraLink account to your therapist. You can end the connection anytime from Settings.
+                Accepting connects your Theralink account to your therapist. You can end the connection anytime from Settings.
               </p>
               <div className="flex flex-col sm:flex-row gap-2">
                 <Button onClick={handleAccept} disabled={ui.kind === 'busy'} className="flex-1">

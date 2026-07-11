@@ -46,7 +46,7 @@ export function TherapistSubmittedScreen({ email }: { email?: string | null }) {
           <div className="rounded-lg bg-muted/40 border border-border p-4">
             <p className="text-sm text-foreground font-medium mb-1">While you wait</p>
             <p className="text-xs text-muted-foreground">
-              You're welcome to experience TheraLink the way clients do. It's the fastest way to understand what your future clients will feel.
+              You're welcome to experience Theralink the way clients do. It's the fastest way to understand what your future clients will feel.
             </p>
           </div>
 
@@ -58,7 +58,7 @@ export function TherapistSubmittedScreen({ email }: { email?: string | null }) {
                 navigate('/dashboard?as=client');
               }}
             >
-              Explore TheraLink while you wait
+              Explore Theralink while you wait
             </Button>
             <Button variant="outline" className="flex-1" onClick={() => navigate('/contact')}>
               <Mail className="h-4 w-4 mr-2" /> Contact support

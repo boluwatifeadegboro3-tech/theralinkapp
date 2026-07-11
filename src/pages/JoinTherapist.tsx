@@ -182,13 +182,14 @@ export default function JoinTherapist() {
               </p>
               {user ? (
                 <Button onClick={() => navigate('/my-therapist')} className="w-full">
-                  Open my therapist
+                  Open my therapist page
                 </Button>
               ) : (
                 <Button variant="outline" onClick={() => navigate('/auth')} className="w-full">
                   Sign in
                 </Button>
               )}
+
             </>
           )}
 
