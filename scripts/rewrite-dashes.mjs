@@ -67,11 +67,11 @@ function rewriteText(txt) {
  */
 function processCode(src) {
   let out = src;
-  // Strings — only replace when at least one dash exists.
   const stringLike = [
     /"((?:[^"\\\n]|\\.)*[\u2013\u2014](?:[^"\\\n]|\\.)*)"/g,
     /'((?:[^'\\\n]|\\.)*[\u2013\u2014](?:[^'\\\n]|\\.)*)'/g,
-    /`((?:[^`\\$]|\\.)*[\u2013\u2014](?:[^`\\$]|\\.)*)`/g,
+    // Template literal — naive but safe for the common single-line case.
+    /`([^`]*[\u2013\u2014][^`]*)`/g,
   ];
   for (const re of stringLike) {
     out = out.replace(re, (_m, inner) => {
@@ -79,10 +79,11 @@ function processCode(src) {
       return `${q}${rewriteText(inner)}${q}`;
     });
   }
-  // JSX text nodes.
-  out = out.replace(/>([^<>{}]*[\u2013\u2014][^<>{}]*)</g, (_m, txt) => `>${rewriteText(txt)}<`);
+  // JSX text nodes — allow braces so interpolations like `{name} — hello` work.
+  out = out.replace(/>([^<>]*[\u2013\u2014][^<>]*)</g, (_m, txt) => `>${rewriteText(txt)}<`);
   return out;
 }
+
 
 
 function processJson(src) {
