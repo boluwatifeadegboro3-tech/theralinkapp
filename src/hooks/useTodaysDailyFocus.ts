@@ -166,7 +166,12 @@ export function useTodaysDailyFocus() {
   }, [user?.id, today]);
 
   const load = useCallback(
-    async (opts: { force?: boolean; preserveHeader?: boolean; silent?: boolean } = {}) => {
+    async (opts: {
+      force?: boolean;
+      preserveHeader?: boolean;
+      silent?: boolean;
+      completedSlots?: Array<{ slot: FocusSlotKey; tool_used: string; note?: string }>;
+    } = {}) => {
       if (!user?.id) {
         setLoading(false);
         return;
@@ -175,10 +180,11 @@ export function useTodaysDailyFocus() {
       const key = cacheKey(user.id, local_date);
       const focusUpdated = updatedAt ? new Date(updatedAt).getTime() : 0;
       const cached = hydrateCache(user.id, local_date);
+      const hasCompletions = !!opts.completedSlots?.length;
 
       // If we already have a valid cache and no reason to refresh, bail.
       const stale = focusUpdated > (cached?.fetchedAt ?? 0);
-      if (cached && !opts.force && !stale) {
+      if (cached && !opts.force && !stale && !hasCompletions) {
         setFocus(cached.focus);
         setLoading(false);
         return;
@@ -189,28 +195,31 @@ export function useTodaysDailyFocus() {
 
       // De-dupe concurrent invokes of the same (user, date).
       const existing = inflightRef.current.get(key);
-      if (existing && !opts.force) return existing;
+      if (existing && !opts.force && !hasCompletions) return existing;
 
       const run = (async () => {
-        // Cheap path: check the row directly first.
-        const { data: existingRow } = await supabase
-          .from('daily_focus' as any)
-          .select('*')
-          .eq('user_id', user.id)
-          .eq('focus_date', local_date)
-          .maybeSingle();
+        // Cheap path: check the row directly first — skip when we have
+        // completions to persist (always call the function in that case).
+        if (!hasCompletions) {
+          const { data: existingRow } = await supabase
+            .from('daily_focus' as any)
+            .select('*')
+            .eq('user_id', user.id)
+            .eq('focus_date', local_date)
+            .maybeSingle();
 
-        const rowFocus = rowToFocus(existingRow);
-        const rowFetchedAt =
-          existingRow && (existingRow as any).created_at
-            ? new Date((existingRow as any).created_at).getTime()
-            : 0;
+          const rowFocus = rowToFocus(existingRow);
+          const rowFetchedAt =
+            existingRow && (existingRow as any).created_at
+              ? new Date((existingRow as any).created_at).getTime()
+              : 0;
 
-        if (rowFocus && !opts.force && focusUpdated <= rowFetchedAt) {
-          primeCache(user.id, local_date, rowFocus);
-          setFocus(rowFocus);
-          setLoading(false);
-          return;
+          if (rowFocus && !opts.force && focusUpdated <= rowFetchedAt) {
+            primeCache(user.id, local_date, rowFocus);
+            setFocus(rowFocus);
+            setLoading(false);
+            return;
+          }
         }
 
         try {
@@ -219,6 +228,8 @@ export function useTodaysDailyFocus() {
               local_date,
               force: opts.force || stale,
               preserve_header: !!opts.preserveHeader,
+              preserve_completed: true,
+              completed_slots: opts.completedSlots ?? [],
             },
           });
           if (!error && data?.focus) {
@@ -235,7 +246,13 @@ export function useTodaysDailyFocus() {
         }
 
         // Fallback: whatever the DB currently has (or the cached value).
-        const fallback = rowFocus ?? cached?.focus ?? null;
+        const { data: fallbackRow } = await supabase
+          .from('daily_focus' as any)
+          .select('*')
+          .eq('user_id', user.id)
+          .eq('focus_date', local_date)
+          .maybeSingle();
+        const fallback = rowToFocus(fallbackRow) ?? cached?.focus ?? null;
         if (fallback) {
           primeCache(user.id, local_date, fallback);
           setFocus(fallback);
