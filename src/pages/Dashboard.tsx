@@ -169,7 +169,11 @@ export default function Dashboard() {
     (intentIsTherapist && !therapistPreviewingClient) ||
     (onboardingIncomplete && !therapistPreviewingClient)
   ) {
-    return <div className="route-frame" style={{ backgroundColor: '#f7f4ef' }} aria-hidden="true" />;
+    return (
+      <div className="route-frame flex min-h-screen items-center justify-center bg-background px-6">
+        <div className="text-center text-sm text-muted-foreground">Opening your TheraLink space...</div>
+      </div>
+    );
   }
 
 

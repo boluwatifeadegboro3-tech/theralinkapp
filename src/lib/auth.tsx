@@ -56,9 +56,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       .eq('user_id', userId)
       .single();
     
-    if (roleData) {
-      setUserRole(roleData.role);
-    }
+    setUserRole(roleData?.role ?? 'client');
 
     // Load language preference from user_preferences
     const { data: prefsData } = await supabase
@@ -140,6 +138,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         emailRedirectTo: redirectUrl
       }
     });
+
+    if (!error && data?.user?.id) {
+      supabase.functions.invoke('send-welcome-email', {
+        body: { userId: data.user.id, role: 'client' },
+      }).then(({ error: welcomeError }) => {
+        if (welcomeError) console.warn('Welcome email failed:', welcomeError.message);
+      }).catch((welcomeError) => {
+        console.warn('Welcome email failed:', welcomeError);
+      });
+    }
     
     return { error, data };
   };

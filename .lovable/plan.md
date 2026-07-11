@@ -1,36 +1,25 @@
-# Fix therapist application flow issues
+## Plan
 
-## 1. White dashboard after "Explore TheraLink while you wait"
+1. **Fix the blank “Explore TheraLink while you wait” path**
+   - Update every therapist waiting-screen button to set client-preview mode before routing.
+   - Specifically fix the submitted-success screen that still routes to `/dashboard` without preview mode.
+   - Make the dashboard fallback show a real loading/redirect state instead of a blank white frame if therapist routing is still resolving.
 
-**Root cause:** When a therapist applicant clicks Explore, they navigate to `/dashboard`. The Dashboard guard at `src/pages/Dashboard.tsx` (lines 164–173) blocks render when `intent_role === 'therapist'` unless the preview flag is set. The button never sets it, so the page shows the blank `route-frame` div forever with no redirect.
+2. **Fix welcome emails not sending**
+   - Replace the direct legacy welcome-email sender with the project’s verified app-email pipeline.
+   - Add/register a proper welcome email template so welcome emails are logged, queued, retried, and visible in email monitoring.
+   - Wire therapist signup to send the welcome email through that reliable queue.
 
-**Fix:** In both places the Explore button lives — `src/pages/TherapistPending.tsx` (line ~125) and `src/components/therapist/onboarding/SubmittedScreen.tsx` (line ~55) — before navigating to `/dashboard`:
-- `sessionStorage.setItem('therapist_preview_client', '1')`
-- `navigate('/dashboard?as=client')`
+3. **Fix admin application notifications reliably**
+   - Keep the existing admin application email path, but make the signup flow surface/log backend email failures instead of silently swallowing them.
+   - Keep the in-app admin notification as backup so admins are notified even if an inbox filters the email.
 
-This activates the existing preview mode already handled inside Dashboard, so the applicant can browse the app as a client until approval. Change label wording untouched.
+4. **Deploy and verify**
+   - Deploy the changed email functions.
+   - Verify the email domain/queue remains healthy and confirm a recent send is recorded.
+   - Verify the therapist Explore button lands on a populated client dashboard instead of a blank page.
 
-## 2. Admin not receiving the therapist application email
+## Technical notes
 
-**Investigation:** `email_send_log` shows the last several `therapist-application-submitted` emails to both admins (juwonloadelere@gmail.com, boluwatifeadegboro3@gmail.com) reached `status = sent` on 2026‑07‑11, 2026‑07‑09 and 2026‑07‑08. The domain `notify.theralinkapp.me` is verified and the queue is healthy. Sending is working — the messages are being accepted by the provider. Admins likely have them in Gmail Spam / Promotions.
-
-**Code fix (defense in depth):** so admins never miss a submission even if email is filtered, add an in‑app notification for each admin when a new application is submitted. In `supabase/functions/notify-admins-therapist-application/index.ts`, alongside the existing per‑admin email invocation, insert a row into the existing `notifications` table for each admin user id:
-- `type: 'therapist_application'`
-- `title: 'New therapist application'`
-- `body: '<applicantName> submitted an application for review.'`
-- `link: '/admin'`
-- `user_id: <admin.user_id>`
-
-Return `sent`, `failed`, and `notified` counts.
-
-**No changes** to the email template, provider, or the queue.
-
-## User-facing note
-
-I'll also mention that admins should whitelist `@notify.theralinkapp.me` in Gmail and check Spam once — recent sends are delivered successfully per the send log.
-
-## Files touched
-
-- `src/pages/TherapistPending.tsx` — set preview flag + `?as=client` on Explore
-- `src/components/therapist/onboarding/SubmittedScreen.tsx` — same
-- `supabase/functions/notify-admins-therapist-application/index.ts` — also create in‑app notifications; redeploy
+- The email domain is already verified and the live queue is healthy; recent admin application emails show as `sent`, but the welcome email path is not logged because it bypasses the app-email queue.
+- One Explore button was fixed previously, but the submitted-success button in the therapist signup page still navigates to `/dashboard` without the preview flag, which triggers the blank therapist guard.
