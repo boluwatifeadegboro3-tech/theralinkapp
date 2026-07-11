@@ -256,9 +256,9 @@ export default function TherapistOnboarding() {
         discoverable_show_accreditation: showAccreditation,
         public_qualifications: qualifications,
         public_years_experience: Number.isFinite(yrs) && yrs >= 0 ? yrs : null,
-        // Practice profile. make discoverable in Find a Therapist.
-        discoverable: true,
-        discoverable_status: 'approved',
+        // Practice profile — pending admin approval before going live in Find a Therapist.
+        discoverable: false,
+        discoverable_status: 'pending',
         discoverable_submitted_at: new Date().toISOString(),
         discoverable_rejection_reason: null,
         public_display_name: displayName.trim(),
@@ -278,15 +278,51 @@ export default function TherapistOnboarding() {
       };
       const { error } = await supabase.from('profiles').update(update as any).eq('id', user.id);
       if (error) throw error;
+
+      // Create/refresh the therapist_applications row so admins can review + approve.
+      const appPayload = {
+        user_id: user.id,
+        status: 'pending' as const,
+        submitted_at: new Date().toISOString(),
+        reviewed_at: null,
+        reviewed_by: null,
+        rejection_reason: null,
+        full_name: name.trim() || displayName.trim() || null,
+        professional_title: title || null,
+        license_type: accreditationBody.trim() || null,
+        license_number: accreditationNumber.trim() || null,
+        years_experience: Number.isFinite(yrs) && yrs >= 0 ? yrs : null,
+        specialties: focusAreas ?? [],
+        bio: publicBio.trim() || null,
+        hourly_rate: Number.isFinite(fee) && fee >= 0 ? fee : null,
+        currency: Number.isFinite(fee) && fee >= 0 ? feeCurrency : null,
+      };
+      const { error: appError } = await supabase
+        .from('therapist_applications')
+        .upsert(appPayload as any, { onConflict: 'user_id' });
+      if (appError) {
+        console.error('therapist_applications upsert failed', appError);
+        toast({
+          title: 'Application saved with warning',
+          description: appError.message ?? 'Admins may not see this yet — please contact support if you don\'t hear back.',
+          variant: 'destructive',
+        });
+      } else {
+        // Notify admins (non-blocking).
+        supabase.functions
+          .invoke('notify-admins-therapist-application', { body: { userId: user.id } })
+          .catch((e) => console.error('notify-admins-therapist-application failed', e));
+      }
+
       await refreshProfile();
-      // Confetti intentionally omitted. celebrations wait for approval.
-      setDone(true);
+      navigate('/therapist-pending', { replace: true });
     } catch (e: any) {
       toast({ title: 'Could not save', description: e.message ?? 'Please try again.', variant: 'destructive' });
     } finally {
       setSubmitting(false);
     }
   };
+
 
   if (done) return <TherapistSubmittedScreen email={user?.email} />;
 

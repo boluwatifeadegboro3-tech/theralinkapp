@@ -11,7 +11,6 @@ import {
   Html,
   Link,
   Preview,
-  Section,
   Text,
 } from 'npm:@react-email/components@0.0.22'
 
@@ -30,26 +29,26 @@ export const SignupEmail = ({
 }: SignupEmailProps) => (
   <Html lang="en" dir="ltr">
     <Head />
-    <Preview>Confirm your email to get started with {siteName}</Preview>
+    <Preview>Confirm your email for {siteName}</Preview>
     <Body style={main}>
       <Container style={container}>
-        <Section style={brand}>
-          <Text style={brandText}>Theralink</Text>
-        </Section>
         <Heading style={h1}>Confirm your email</Heading>
         <Text style={text}>
-          Welcome to{' '}
+          Thanks for signing up for{' '}
           <Link href={siteUrl} style={link}>
-            {siteName}
+            <strong>{siteName}</strong>
           </Link>
-          . Please confirm{' '}
+          !
+        </Text>
+        <Text style={text}>
+          Please confirm your email address (
           <Link href={`mailto:${recipient}`} style={link}>
             {recipient}
-          </Link>{' '}
-          so we can finish setting up your account.
+          </Link>
+          ) by clicking the button below:
         </Text>
         <Button style={button} href={confirmationUrl}>
-          Confirm email
+          Verify Email
         </Button>
         <Text style={footer}>
           If you didn't create an account, you can safely ignore this email.
@@ -61,47 +60,27 @@ export const SignupEmail = ({
 
 export default SignupEmail
 
-const main = {
-  backgroundColor: '#ffffff',
-  fontFamily:
-    "'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
-}
-const container = { padding: '32px 28px', maxWidth: '560px', margin: '0 auto' }
-const brand = { margin: '0 0 24px' }
-const brandText = {
-  fontSize: '15px',
-  fontWeight: 600 as const,
-  color: '#4a7c6a',
-  letterSpacing: '0.02em',
-  margin: 0,
-}
+const main = { backgroundColor: '#ffffff', fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif' }
+const container = { padding: '20px 25px' }
 const h1 = {
-  fontSize: '24px',
-  fontWeight: 600 as const,
-  color: '#1a1714',
-  margin: '0 0 16px',
-  lineHeight: '1.3',
+  fontSize: '22px',
+  fontWeight: 'bold' as const,
+  color: '#000000',
+  margin: '0 0 20px',
 }
 const text = {
-  fontSize: '15px',
-  color: '#5a5550',
-  lineHeight: '1.6',
-  margin: '0 0 24px',
-}
-const link = { color: '#4a7c6a', textDecoration: 'underline' }
-const button = {
-  backgroundColor: '#4a7c6a',
-  color: '#ffffff',
-  fontSize: '15px',
-  fontWeight: 600 as const,
-  borderRadius: '20px',
-  padding: '12px 24px',
-  textDecoration: 'none',
-  display: 'inline-block',
-}
-const footer = {
-  fontSize: '13px',
-  color: '#9a9390',
-  margin: '32px 0 0',
+  fontSize: '14px',
+  color: '#55575d',
   lineHeight: '1.5',
+  margin: '0 0 25px',
 }
+const link = { color: 'inherit', textDecoration: 'underline' }
+const button = {
+  backgroundColor: '#4a8360',
+  color: '#ffffff',
+  fontSize: '14px',
+  borderRadius: '12px',
+  padding: '12px 20px',
+  textDecoration: 'none',
+}
+const footer = { fontSize: '12px', color: '#999999', margin: '30px 0 0' }
