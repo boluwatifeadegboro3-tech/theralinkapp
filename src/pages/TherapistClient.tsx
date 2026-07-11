@@ -1,7 +1,6 @@
 import { SplashScreen } from '@/components/SplashScreen';
 import { useEffect, useState, useMemo } from 'react';
 import { useNavigate, Link, useParams } from 'react-router-dom';
-import { VideoSession, useVideoSessions } from '@/hooks/useVideoSessions';
 import { 
   ArrowLeft, TrendingUp, TrendingDown, Minus, Calendar,
   CheckCircle2, AlertTriangle, BookOpen, Target, Brain,
@@ -22,7 +21,7 @@ import { useClinicalAssessments } from '@/hooks/useClinicalAssessments';
 import { format, subDays, differenceInDays } from 'date-fns';
 import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid } from 'recharts';
 import { ChatWindow, ScheduleVideoModal, VideoSessionCard } from '@/components/communication';
-import { useVideoSessions } from '@/hooks/useVideoSessions';
+import { VideoSession, useVideoSessions } from '@/hooks/useVideoSessions';
 import { formatFeelingTagWithEmoji } from '@/lib/checkin/tagLabels';
 
 interface ClientProfile {
