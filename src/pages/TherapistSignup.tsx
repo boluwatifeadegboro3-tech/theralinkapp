@@ -150,6 +150,23 @@ export default function TherapistSignup() {
     }
   }, [user, profile, authLoading, navigate]);
 
+  // If user already has an application row, route to the appropriate screen
+  // (prevents UNIQUE(user_id) insert failure on re-submit)
+  useEffect(() => {
+    if (authLoading || !user) return;
+    (async () => {
+      const { data } = await supabase
+        .from('therapist_applications')
+        .select('status')
+        .eq('user_id', user.id)
+        .maybeSingle();
+      if (!data) return;
+      if (data.status === 'approved') navigate('/therapist', { replace: true });
+      else if (data.status === 'pending') navigate('/therapist-pending', { replace: true });
+      // rejected: allow the user to edit & resubmit here (handled in submit via upsert)
+    })();
+  }, [user, authLoading, navigate]);
+
   // If user is already logged in, skip step 1
   useEffect(() => {
     if (!authLoading && user) {
