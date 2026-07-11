@@ -117,18 +117,19 @@ export default function Therapist() {
   useEffect(() => {
     const tabParam = searchParams.get('tab');
     const clientParam = searchParams.get('client');
+    const validViews: TherapistView[] = ['dashboard', 'clients', 'tasks', 'workspace', 'admin', 'settings'];
     if (tabParam === 'sessionPrep') {
       setActiveView('clients');
       if (clientParam) handleSessionPrepClientSelect(clientParam);
       const newParams = new URLSearchParams(searchParams);
       newParams.delete('tab');
       newParams.delete('client');
-      navigate(`/therapist${newParams.toString() ? `?${newParams.toString()}` : ''}`, { replace: true });
-    } else if (tabParam === 'workspace') {
-      setActiveView('workspace');
+      navigate(`/therapist${newParams.toString() ? `?${newParams.toString()}` : ''}${window.location.hash}`, { replace: true });
+    } else if (tabParam && validViews.includes(tabParam as TherapistView)) {
+      setActiveView(tabParam as TherapistView);
       const newParams = new URLSearchParams(searchParams);
       newParams.delete('tab');
-      navigate(`/therapist${newParams.toString() ? `?${newParams.toString()}` : ''}`, { replace: true });
+      navigate(`/therapist${newParams.toString() ? `?${newParams.toString()}` : ''}${window.location.hash}`, { replace: true });
     }
   }, [searchParams, navigate]);
 
