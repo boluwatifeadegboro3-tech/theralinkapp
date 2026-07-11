@@ -3969,11 +3969,13 @@ export type Database = {
       }
       therapist_client_video_sessions: {
         Row: {
+          calendar_event_id: string | null
           created_at: string | null
           created_by: string
           duration_minutes: number | null
           id: string
           is_demo: boolean
+          join_url: string | null
           notes: string | null
           room_name: string
           scheduled_for: string
@@ -3981,11 +3983,13 @@ export type Database = {
           therapist_client_id: string
         }
         Insert: {
+          calendar_event_id?: string | null
           created_at?: string | null
           created_by: string
           duration_minutes?: number | null
           id?: string
           is_demo?: boolean
+          join_url?: string | null
           notes?: string | null
           room_name: string
           scheduled_for: string
@@ -3993,11 +3997,13 @@ export type Database = {
           therapist_client_id: string
         }
         Update: {
+          calendar_event_id?: string | null
           created_at?: string | null
           created_by?: string
           duration_minutes?: number | null
           id?: string
           is_demo?: boolean
+          join_url?: string | null
           notes?: string | null
           room_name?: string
           scheduled_for?: string
