@@ -27,7 +27,12 @@ export function useVideoSessions({ therapistClientId }: UseVideoSessionsProps = 
   const [sessions, setSessions] = useState<VideoSession[]>([]);
   const [loading, setLoading] = useState(true);
 
-  // Generate Jitsi room URL
+  // Preferred join URL: Zoom link if available, otherwise Jitsi room.
+  const getJoinUrl = (session: VideoSession) => {
+    return session.join_url || `https://meet.jit.si/${session.room_name}`;
+  };
+
+  // Backward compatibility helper.
   const getJitsiUrl = (roomName: string) => {
     return `https://meet.jit.si/${roomName}`;
   };
