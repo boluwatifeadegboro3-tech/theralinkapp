@@ -1,5 +1,5 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
-import { createClient } from 'npm:@supabase/supabase-js@2';
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.4';
 import { checkRateLimit, ipPrefixFromRequest } from '../_shared/rate-limit.ts';
 
 const corsHeaders = {
@@ -48,7 +48,7 @@ serve(async (req) => {
       });
     }
 
-    // SECURITY: Never trust caller-supplied recipient. fetch the authenticated
+    // SECURITY: Never trust caller-supplied recipient — fetch the authenticated
     // user's verified email + nickname from the database via service role.
     const adminClient = createClient(
       Deno.env.get('SUPABASE_URL')!,
@@ -66,58 +66,70 @@ serve(async (req) => {
 
     const { data: profile } = await adminClient
       .from('profiles')
-      .select('nickname, intent_role')
+      .select('nickname')
       .eq('id', userId)
       .maybeSingle();
 
-    let requestedRole = 'client';
-    try {
-      const body = await req.clone().json();
-      if (body?.role === 'therapist') requestedRole = 'therapist';
-    } catch {
-      requestedRole = (profile as any)?.intent_role === 'therapist' ? 'therapist' : 'client';
-    }
-
-    const role = requestedRole === 'therapist' || (profile as any)?.intent_role === 'therapist'
-      ? 'therapist'
-      : 'client';
-    const url = role === 'therapist'
-      ? 'https://theralinkapp.me/dashboard?as=client'
-      : 'https://theralinkapp.me/dashboard';
-
-    const { data: invokeData, error: invokeError } = await adminClient.functions.invoke(
-      'send-transactional-email',
-      {
-        body: {
-          templateName: 'welcome-email',
-          recipientEmail: email,
-          idempotencyKey: `welcome-email-${userId}-${role}`,
-          templateData: {
-            name: profile?.nickname ?? undefined,
-            role,
-            url,
-          },
-        },
-      },
-    );
-
-    if (invokeError) {
-      console.error('Queued welcome email failed', invokeError);
-      return new Response(JSON.stringify({ error: 'Failed to queue welcome email' }), {
+    const RESEND_API_KEY = Deno.env.get('RESEND_API_KEY');
+    if (!RESEND_API_KEY) {
+      return new Response(JSON.stringify({ error: 'Email service not configured' }), {
         status: 500,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
     }
 
-    return new Response(JSON.stringify({ success: true, queued: true, data: invokeData }), {
-      status: 200,
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-    });
-  } catch (err) {
-    console.error('send-welcome-email error:', err);
-    return new Response(JSON.stringify({ error: 'Internal server error' }), {
-      status: 500,
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-    });
-  }
-});
+    // Full HTML-encode nickname for safe interpolation
+    const escapeHtml = (s: string) =>
+      s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    const rawNick = typeof profile?.nickname === 'string' ? profile.nickname.slice(0, 50) : '';
+    const safeNick = escapeHtml(rawNick);
+    const greeting = safeNick ? `Hi ${safeNick},` : 'Hi there,';
+
+
+    const htmlContent = `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome to Theralink</title>
+</head>
+<body style="margin:0;padding:0;background-color:#f4f1fb;font-family:Arial,Helvetica,sans-serif;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#f4f1fb;padding:40px 0;">
+    <tr>
+      <td align="center">
+        <table width="600" cellpadding="0" cellspacing="0" style="background-color:#ffffff;border-radius:12px;overflow:hidden;max-width:600px;width:100%;">
+          <tr>
+            <td align="center" style="background-color:#7c5cbf;padding:36px 40px;">
+              <h1 style="margin:0;color:#ffffff;font-size:26px;font-weight:700;letter-spacing:0.5px;">🌿 Theralink</h1>
+              <p style="margin:8px 0 0;color:#e0d4f7;font-size:14px;">Your mental wellness companion</p>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:40px 48px 32px;">
+              <h2 style="margin:0 0 20px;color:#1a1a2e;font-size:24px;font-weight:700;line-height:1.3;">You've taken the first step 🎉</h2>
+              <p style="margin:0 0 16px;color:#55575d;font-size:15px;line-height:1.7;">${greeting}</p>
+              <p style="margin:0 0 16px;color:#55575d;font-size:15px;line-height:1.7;">
+                We're so glad you're here. Theralink is your private space to check in with how you're feeling, build healthy habits, and get the support you need.
+              </p>
+              <table cellpadding="0" cellspacing="0" style="margin:24px 0;">
+                <tr>
+                  <td align="center" style="background-color:#7c5cbf;border-radius:8px;padding:14px 32px;">
+                    <a href="https://theralinkapp.me" style="color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;display:inline-block;">Start your journey →</a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`;
+
+    const res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${RESEND_API_KEY}`
