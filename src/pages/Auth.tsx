@@ -141,7 +141,7 @@ export default function Auth() {
             if (safeRedirect) sessionStorage.setItem('theralink_post_onboarding_redirect', safeRedirect);
             const intent = (profile as any).intent_role || localStorage.getItem('theralink_role_intent');
             if (!intent) navigate('/role-select');
-            else if (intent === 'therapist') navigate('/therapist-intake');
+            else if (intent === 'therapist') navigate('/therapist/onboarding');
             else navigate('/onboarding');
           }
         })();

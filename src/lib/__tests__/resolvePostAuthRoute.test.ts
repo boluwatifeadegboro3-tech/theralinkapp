@@ -58,13 +58,13 @@ describe('resolvePostAuthRoute', () => {
     ).toBe('/therapist');
   });
 
-  it('sends an approved fresh therapist to /therapist-intake', () => {
+  it('sends an approved fresh therapist to /therapist/onboarding', () => {
     expect(
       resolvePostAuthRoute({
         profile: { onboarding_completed: false },
         therapistApplicationStatus: 'approved',
       })
-    ).toBe('/therapist-intake');
+    ).toBe('/therapist/onboarding');
   });
 
   it('treats approved application as therapist even without role flag', () => {
