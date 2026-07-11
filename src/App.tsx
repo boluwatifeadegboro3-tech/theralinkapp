@@ -75,6 +75,8 @@ const MyTherapist = lazy(() => import("./pages/MyTherapist"));
 const JournalNewEntry = lazy(() => import("./pages/JournalNewEntry"));
 const Contact = lazy(() => import("./pages/Contact"));
 const JoinTherapist = lazy(() => import("./pages/JoinTherapist"));
+const Invitation = lazy(() => import("./pages/Invitation"));
+const Invitations = lazy(() => import("./pages/Invitations"));
 const DataProcessingAgreement = lazy(() => import("./pages/DataProcessingAgreement"));
 const SafeguardingPolicy = lazy(() => import("./pages/SafeguardingPolicy"));
 const TherapistAgreement = lazy(() => import("./pages/TherapistAgreement"));
@@ -271,6 +273,8 @@ const router = createBrowserRouter(
         { path: "/journal/new", element: <JournalNewEntry /> },
         { path: "/contact", element: <Contact /> },
         { path: "/join/:token", element: <JoinTherapist /> },
+        { path: "/invite/:token", element: <Invitation /> },
+        { path: "/invitations", element: <Invitations /> },
         { path: "/dpa", element: <DataProcessingAgreement /> },
         { path: "/safeguarding", element: <SafeguardingPolicy /> },
         { path: "/therapist-agreement", element: <TherapistAgreement /> },
