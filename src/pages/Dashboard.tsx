@@ -65,7 +65,12 @@ export default function Dashboard() {
   // Auth gating + onboarding redirect
   useEffect(() => {
     if (!authLoading && !user) { navigate('/auth'); return; }
-    if (!authLoading && profile && !profile.onboarding_completed) {
+    const url = typeof window !== 'undefined' ? new URL(window.location.href) : null;
+    const asClient = url?.searchParams.get('as') === 'client';
+    let previewFlag = false;
+    try { previewFlag = sessionStorage.getItem('therapist_preview_client') === '1'; } catch {}
+    const previewing = asClient || previewFlag;
+    if (!authLoading && profile && !profile.onboarding_completed && !previewing) {
       let cancelled = false;
       (async () => {
         const { data } = await supabase
