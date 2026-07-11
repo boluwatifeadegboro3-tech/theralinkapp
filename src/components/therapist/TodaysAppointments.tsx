@@ -83,13 +83,4 @@ export function TodaysAppointments() {
               <div className="min-w-0 flex-1">
                 <p className="text-sm font-medium truncate">{a.client_name}</p>
                 <p className="text-[11px] text-muted-foreground">
-                  {format(parseISO(a.scheduled_for), 'h:mm a')} · {a.duration_minutes}min
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
-    </div>
-  );
-}
+                  {format(parseISO(a.scheduled_for), 'h:mm a'

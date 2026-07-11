@@ -253,16 +253,4 @@ export default function TherapistProfilePage() {
                   onClick={handleRequestConnection}
                   disabled={connecting || !accepting}
                 >
-                  {connecting ? 'Sending...' : 'Request Connection'}
-                  <Send className="w-4 h-4 ml-2" />
-                </Button>
-              </div>
-            )}
-          </CardContent>
-        </Card>
-      </main>
-
-      <MobileBottomNav />
-    </div>
-  );
-}
+                  {connecting ? 'Sending...' : 'Request Connection'

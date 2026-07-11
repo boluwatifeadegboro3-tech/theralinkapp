@@ -121,7 +121,7 @@ export default function Memory() {
 
       <main className="flex-1 container mx-auto px-4 py-5 max-w-2xl space-y-6">
         <p className="text-sm text-muted-foreground leading-relaxed">
-          A quiet record of what you've been carrying — the themes you keep coming back to, the things you've written down, the shape of the last few weeks.
+          A quiet record of what you've been carrying. the themes you keep coming back to, the things you've written down, the shape of the last few weeks.
         </p>
 
         {/* What Thera remembers — facts panel with pin/forget controls */}
@@ -221,17 +221,4 @@ export default function Memory() {
               {longReflections.map((r) => (
                 <div key={r.id} className="rounded-xl border border-card-border bg-card p-4">
                   <p className="text-xs uppercase tracking-wider text-muted-foreground mb-1.5">
-                    {format(new Date(r.created_at), 'MMM d')}
-                  </p>
-                  <p className="text-sm text-foreground/90 italic leading-relaxed">"{r.reflection_text}"</p>
-                </div>
-              ))}
-            </div>
-          )}
-        </section>
-      </main>
-
-      <MobileBottomNav />
-    </div>
-  );
-}
+                    {format(new Date(r.created_at), 'MMM d'

@@ -165,17 +165,4 @@ export default function TherapistPending() {
                 <Button className="flex-1" onClick={() => navigate('/therapist-signup')}>
                   Re-apply
                 </Button>
-                <Button variant="outline" className="flex-1" onClick={() => navigate('/contact')}>
-                  <Mail className="h-4 w-4 mr-2" /> Contact support
-                </Button>
-              </div>
-              <Button variant="ghost" className="w-full" onClick={handleSignOut}>
-                <LogOut className="h-4 w-4 mr-2" /> Sign out
-              </Button>
-            </CardContent>
-          </Card>
-        )}
-      </main>
-    </div>
-  );
-}
+                <Button variant="outline" className="flex-1" onClick={() => navigate('/contact'

@@ -10,7 +10,7 @@ const LAST_REVIEWED = 'May 12, 2026';
 export default function DPIA() {
   usePageMeta({
     title: 'Data Protection Impact Assessment',
-    description: 'Theralink DPIA — data inventory, lawful basis, risks, and mitigations for processing mental-health support data under UK GDPR.',
+    description: 'Theralink DPIA. data inventory, lawful basis, risks, and mitigations for processing mental-health support data under UK GDPR.',
   });
 
   useEffect(() => {
@@ -109,7 +109,7 @@ export default function DPIA() {
                     ],
                   },
                   {
-                    risk: 'Therapist viewing the wrong client\'s data',
+                    risk: '\'Therapist viewing the wrong client\'s data',
                     likelihood: 'Very low',
                     impact: 'High',
                     mitigations: [

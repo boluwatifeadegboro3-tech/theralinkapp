@@ -83,7 +83,7 @@ export function VideoSessionCard({
                 <ExternalLink className="h-3 w-3 shrink-0" />
                 {session.join_url
                   ? 'Zoom meeting link is ready'
-                  : 'Session takes place in your browser via Jitsi Meet — no app required'}
+                  : 'Session takes place in your browser via Jitsi Meet. no app required'}
               </p>
               {session.notes && (
                 <p className="text-sm text-muted-foreground mt-2">

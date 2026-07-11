@@ -69,16 +69,4 @@ export function UsageLimitBanner({ onUpgradeClick }: UsageLimitBannerProps) {
             size="sm" 
             variant="outline"
             className="h-7 text-xs"
-            onClick={() => onUpgradeClick ? onUpgradeClick() : createCheckout('monthly')}
-          >
-            <Sparkles className="w-3 h-3 mr-1" />
-            Upgrade
-          </Button>
-        </div>
-        <Progress value={usagePercent} className="mt-2 h-1.5" />
-      </motion.div>
-    );
-  }
-
-  return null;
-}
+            onClick={() => onUpgradeClick ? onUpgradeClick() : createCheckout('monthly'

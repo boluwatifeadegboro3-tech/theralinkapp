@@ -34,7 +34,7 @@ const getToolsForTrack = (trackName: string): Tool[] => {
     return [
       { id: 'exposure-ladder', name: 'Exposure Ladder', description: 'Gradually face fears step by step with tracked progress', component: <ExposureLadder /> },
       { id: 'thought-challenger', name: 'Thought Challenger', description: 'Examine and reframe anxious thoughts using CBT', component: <ThoughtChallenger /> },
-      { id: 'worry-time', name: 'Worry Time Scheduler', description: 'Contain worry to a set window so it doesn\'t take over your day', component: <WorryTimeScheduler /> },
+      { id: 'worry-time', name: 'Worry Time Scheduler', description: '\'Contain worry to a set window so it doesn\'t take over your day', component: <WorryTimeScheduler /> },
     ];
   }
   
@@ -85,7 +85,7 @@ const getToolsForTrack = (trackName: string): Tool[] => {
   // Emotional Regulation
   if (lowerName.includes('emotional regulation') || lowerName.includes('emotion')) {
     return [
-      { id: 'tipp-skill', name: 'TIPP Skill', description: 'DBT physiological technique — reduce overwhelming emotions fast', component: <TIPPSkillTool /> },
+      { id: 'tipp-skill', name: 'TIPP Skill', description: 'DBT physiological technique. reduce overwhelming emotions fast', component: <TIPPSkillTool /> },
       { id: 'thought-challenger', name: 'Thought Challenger', description: 'Examine thoughts that are driving emotional dysregulation', component: <ThoughtChallenger /> },
       { id: 'rumination-timer', name: 'Rumination Timer', description: 'Contain looping emotional thoughts to a time-boxed window', component: <RuminationTimer /> },
     ];
@@ -105,7 +105,7 @@ const getToolsForTrack = (trackName: string): Tool[] => {
     return [
       { id: 'focus-block', name: 'Focus Block Scheduler', description: 'Pomodoro-style blocks with a distraction log to protect deep work', component: <FocusBlockScheduler /> },
       { id: 'rumination-timer', name: 'Rumination Timer', description: 'Prevent mental loops from derailing your concentration', component: <RuminationTimer /> },
-      { id: 'worry-time', name: 'Worry Time Scheduler', description: 'Park intrusive worries so they don\'t interrupt focus', component: <WorryTimeScheduler /> },
+      { id: 'worry-time', name: 'Worry Time Scheduler', description: '\'Park intrusive worries so they don\'t interrupt focus', component: <WorryTimeScheduler /> },
     ];
   }
   

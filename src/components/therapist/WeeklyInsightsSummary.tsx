@@ -65,7 +65,7 @@ export function WeeklyInsightsSummary({ clients, assignments }: WeeklyInsightsSu
     if (items.length === 0) {
       items.push({
         icon: <Activity className="h-3.5 w-3.5" />,
-        text: 'No insights yet — check back as clients engage',
+        text: 'No insights yet. check back as clients engage',
         color: 'text-muted-foreground',
       });
     }
@@ -80,42 +80,4 @@ export function WeeklyInsightsSummary({ clients, assignments }: WeeklyInsightsSu
 
   return (
     <section>
-      <h2 className="text-sm font-semibold text-foreground mb-3">This Week's Insights</h2>
-      <div className="rounded-xl border bg-card p-4 space-y-2.5">
-        {insights.map((insight, i) => (
-          <div key={i} className="flex items-center gap-2.5">
-            <span className={insight.color}>{insight.icon}</span>
-            <span className="text-sm text-foreground">{insight.text}</span>
-          </div>
-        ))}
-      </div>
-
-      {/* Therapist Weekly Summary */}
-      <div className="mt-3 rounded-xl border bg-muted/30 p-4">
-        <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3">Weekly Summary</h3>
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div className="flex items-center gap-2">
-            <Users className="h-3.5 w-3.5 text-primary" />
-            <span className="text-sm font-medium">{clients.length}</span>
-            <span className="text-xs text-muted-foreground">active</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <Eye className="h-3.5 w-3.5 text-amber-500" />
-            <span className="text-sm font-medium">{needsReview}</span>
-            <span className="text-xs text-muted-foreground">need review</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <TrendingUp className="h-3.5 w-3.5 text-green-600 dark:text-green-400" />
-            <span className="text-sm font-medium">{showedImprovement}</span>
-            <span className="text-xs text-muted-foreground">improved</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <Activity className="h-3.5 w-3.5 text-destructive" />
-            <span className="text-sm font-medium">{disengaged}</span>
-            <span className="text-xs text-muted-foreground">disengaged</span>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
+      <h2 className="text-sm font-semibold text-foreground mb-3">This Week'

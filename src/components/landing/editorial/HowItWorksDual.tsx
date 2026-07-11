@@ -10,7 +10,7 @@ const THERAPIST_ITEMS = [
 
 const CLIENT_ITEMS = [
   'Quick mood and stress check ins between sessions',
-  'Private reflection space — safe and confidential',
+  'Private reflection space. safe and confidential',
   'Feeling tags to track patterns over time',
   'Continuity so nothing important gets forgotten',
   'Feeling heard even outside the therapy room',
@@ -82,7 +82,7 @@ export function HowItWorksDual() {
         >
           {t(
             'how.editorialSubhead',
-            'One platform, two clear paths — a private refuge for individuals and a high-performance practice system for therapists.',
+            'One platform, two clear paths. a private refuge for individuals and a high-performance practice system for therapists.',
           )}
         </p>
 
@@ -111,7 +111,7 @@ export function HowItWorksDual() {
             <p className="text-[14px] leading-[1.8] mb-6" style={{ color: 'var(--ll-ink-light)' }}>
               {t(
                 'how.therapist.body',
-                'Before each appointment, Theralink surfaces a plain-English digest of how your client has been doing — mood trends, recurring feelings, and anything worth exploring. No prep needed.',
+                'Before each appointment, Theralink surfaces a plain-English digest of how your client has been doing. mood trends, recurring feelings, and anything worth exploring. No prep needed.',
               )}
             </p>
             <CheckList
@@ -147,7 +147,7 @@ export function HowItWorksDual() {
             <p className="text-[14px] leading-[1.8] mb-6" style={{ color: 'var(--ll-ink-light)' }}>
               {t(
                 'how.client.body',
-                'Clients get a private, simple space to check in whenever they need it — logging how they feel, what\'s been hard, what\'s helped. It takes two minutes and makes every session more useful.',
+                '\'\'Clients get a private, simple space to check in whenever they need it. logging how they feel, what\'s been hard, what\'s helped. It takes two minutes and makes every session more useful.',
               )}
             </p>
             <CheckList

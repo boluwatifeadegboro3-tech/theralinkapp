@@ -11,7 +11,7 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 export default function Sit() {
   usePageMeta({
     title: 'Sit with this · Theralink',
-    description: 'A held space for moments that don\'t have words yet.',
+    description: '\'A held space for moments that don\'t have words yet.',
   });
   const navigate = useNavigate();
 

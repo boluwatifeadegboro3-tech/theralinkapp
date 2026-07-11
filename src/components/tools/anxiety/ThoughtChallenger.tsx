@@ -31,7 +31,7 @@ const STEPS = [
   { id: 'emotion', title: 'The Emotion', prompt: 'What emotion did you feel? How intense was it?' },
   { id: 'evidence_for', title: 'Evidence For', prompt: 'What evidence supports this thought?' },
   { id: 'evidence_against', title: 'Evidence Against', prompt: 'What evidence contradicts this thought?' },
-  { id: 'balanced', title: 'Balanced Thought', prompt: 'What\'s a more balanced way to see this?' },
+  { id: 'balanced', title: 'Balanced Thought', prompt: '\'What\'s a more balanced way to see this?' },
 ];
 
 const COMMON_EMOTIONS = [
@@ -322,7 +322,7 @@ export function ThoughtChallenger() {
                 <p className="font-medium mb-1">How it works</p>
                 <p className="text-muted-foreground">
                   When anxious thoughts feel overwhelming, this tool guides you through 
-                  examining them objectively—finding evidence for and against—to develop 
+                  examining them objectively.finding evidence for and against.to develop 
                   a more balanced perspective.
                 </p>
               </div>
@@ -400,11 +400,3 @@ export function ThoughtChallenger() {
           variant="ghost"
           size="sm"
           className="w-full text-muted-foreground"
-          onClick={resetForm}
-        >
-          Cancel
-        </Button>
-      </CardContent>
-    </Card>
-  );
-}

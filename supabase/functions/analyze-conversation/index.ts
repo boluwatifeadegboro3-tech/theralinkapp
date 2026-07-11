@@ -117,7 +117,7 @@ Be conservative with shouldEscalate - only true for genuine crisis indicators.`;
           { role: "system", content: systemPrompt },
           {
             role: "user",
-            content: `Analyze this conversation:\n${recentMessages.map((m: any) => `${m.role}: ${m.content}`).join("\n")}`,
+            content: `\nAnalyze this conversation:\n${recentMessages.map((m: any) => `${m.role}: ${m.content}`\n).join("\n")}`,
           },
         ],
         stream: false,
@@ -142,7 +142,7 @@ Be conservative with shouldEscalate - only true for genuine crisis indicators.`;
     let analysis;
     try {
       // Strip any markdown code fences if present
-      const cleaned = rawContent.replace(/```json\n?|\n?```/g, "").trim();
+      const cleaned = rawContent.replace(/```\n\njson\n?|\n?```/g, "").trim();
       analysis = JSON.parse(cleaned);
     } catch {
       // Fallback if parsing fails

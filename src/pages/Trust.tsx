@@ -235,13 +235,4 @@ export default function Trust() {
               <p>
                 We do not currently hold SOC 2 or ISO 27001 certification, and we have not yet
                 commissioned an independent penetration test. We rely on our managed infrastructure
-                provider's compliance posture and the security controls described on this page. As
-                we grow, we will add those external attestations and publish them here.
-              </p>
-            </Section>
-          </CardContent>
-        </Card>
-      </div>
-    </div>
-  );
-}
+                provider'

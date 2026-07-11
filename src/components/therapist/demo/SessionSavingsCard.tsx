@@ -25,10 +25,4 @@ export function SessionSavingsCard({ minutes = 12, variant = 'hero' }: Props) {
         <p className="text-lg leading-snug text-foreground">
           Therapists save{' '}
           <span className="font-semibold text-primary">~10–15 minutes</span> per
-          session by reading TheraLink's before your session digest instead of asking
-          clients to recap.
-        </p>
-      </div>
-    </div>
-  );
-}
+          session by reading TheraLink'

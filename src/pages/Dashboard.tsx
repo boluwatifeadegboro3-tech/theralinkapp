@@ -286,15 +286,3 @@ function RightNowSection() {
       <SectionHeader
         label="Right now"
         subtitle="It's okay to just tap."
-        showAll={showAll}
-        onToggle={() => setShowAll((v) => !v)}
-        canToggle={canToggle}
-      />
-      <MomentsGrid hideHeader exclude={EXCLUDE} limit={showAll || !canToggle ? undefined : 6} />
-    </section>
-  );
-}
-
-
-
-

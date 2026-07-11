@@ -123,11 +123,4 @@ export function SessionNotes({ circleId, userId, isOpen, onClose, onSaved }: Ses
             </Button>
             <Button variant="hero" onClick={handleSave} disabled={loading} className="flex-1">
               <Save className="h-4 w-4" />
-              {loading ? 'Saving...' : 'Save Notes'}
-            </Button>
-          </div>
-        </div>
-      </DialogContent>
-    </Dialog>
-  );
-}
+              {loading ? 'Saving...' : 'Save Notes'

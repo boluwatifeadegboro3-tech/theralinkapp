@@ -81,7 +81,7 @@ export function MentalTwinTrends() {
 
       {rendered.thin ? (
         <p className="text-[13px] italic" style={{ color: INK_SOFT }}>
-          Not enough check-ins in either window yet to compare honestly. Keep going — patterns appear around 4+ check-ins per month.
+          Not enough check-ins in either window yet to compare honestly. Keep going. patterns appear around 4+ check-ins per month.
         </p>
       ) : (
         <div className="grid grid-cols-2 gap-3">
@@ -137,10 +137,4 @@ function TrendCell({
 
 function SimpleCell({ label, value, sub }: { label: string; value: string; sub: string }) {
   return (
-    <div className="rounded-xl p-3" style={{ background: '#faf8f3', border: '1px solid #ece9e0' }}>
-      <p className="text-[11px] uppercase tracking-wider" style={{ color: MUTED }}>{label}</p>
-      <p className="text-[22px] font-semibold leading-none mt-1" style={{ color: ACCENT }}>{value}</p>
-      <p className="text-[11px] mt-1.5" style={{ color: MUTED }}>{sub}</p>
-    </div>
-  );
-}
+    <div className="rounded-xl p-3" style={{ background: '#faf8f3', border: '1px solid #ece9e0'

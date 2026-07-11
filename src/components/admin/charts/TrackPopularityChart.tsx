@@ -34,7 +34,7 @@ export function TrackPopularityChart({
 
   const topName = topTracks[0]?.name;
   const insight = topName
-    ? `"${topName}" is the most popular learning track right now. People have finished ${totalModulesCompleted} lessons in total — about ${avgModulesPerUser.toFixed(1)} each.`
+    ? `"${topName}" is the most popular learning track right now. People have finished ${totalModulesCompleted} lessons in total. about ${avgModulesPerUser.toFixed(1)} each.`
     : `No one has started a learning track yet.`;
 
   return (

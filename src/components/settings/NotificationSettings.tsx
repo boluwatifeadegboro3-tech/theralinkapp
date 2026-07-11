@@ -42,7 +42,7 @@ export function NotificationSettings({ preferences, onPreferenceChange }: Notifi
           <div className="space-y-0.5">
             <Label htmlFor="morning-stabilization">🌅 Morning Stabilization</Label>
             <p className="text-sm text-muted-foreground">
-              8:00 AM — 60 seconds to stabilize before the day begins
+              8:00 AM. 60 seconds to stabilize before the day begins
             </p>
           </div>
           <Switch
@@ -56,7 +56,7 @@ export function NotificationSettings({ preferences, onPreferenceChange }: Notifi
           <div className="space-y-0.5">
             <Label htmlFor="midday-reset">☀️ Midday Reset <span className="text-xs text-muted-foreground font-normal">(optional)</span></Label>
             <p className="text-sm text-muted-foreground">
-              1:00 PM — Quick breathing reset before the afternoon
+              1:00 PM. Quick breathing reset before the afternoon
             </p>
           </div>
           <Switch
@@ -70,7 +70,7 @@ export function NotificationSettings({ preferences, onPreferenceChange }: Notifi
           <div className="space-y-0.5">
             <Label htmlFor="night-intercept">🌙 Night Spiral Intercept <span className="text-xs font-medium text-primary">(most important)</span></Label>
             <p className="text-sm text-muted-foreground">
-              9:30 PM — Interrupt thought loops before they start
+              9:30 PM. Interrupt thought loops before they start
             </p>
           </div>
           <Switch
@@ -150,10 +150,4 @@ export function NotificationSettings({ preferences, onPreferenceChange }: Notifi
           <Switch
             id="checkin-reminder"
             checked={preferences.checkin_reminder_enabled}
-            onCheckedChange={(checked) => onPreferenceChange('checkin_reminder_enabled', checked)}
-          />
-        </div>
-      </CardContent>
-    </Card>
-  );
-}
+            onCheckedChange={(checked) => onPreferenceChange('checkin_reminder_enabled'

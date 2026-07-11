@@ -296,7 +296,7 @@ export default function CheckIn() {
             >
               <span className="text-xs text-muted-foreground">{freeText.length}/{MAX_FREE}</span>
               <Button onClick={() => completeAndSave()} disabled={submitting}>
-                {submitting ? 'Saving…' : 'I\'m done'} <Check className="h-4 w-4 ml-1" />
+                {submitting ? 'Saving…' : '\'I\'m done'} <Check className="h-4 w-4 ml-1" />
               </Button>
             </motion.div>
           )}
@@ -438,7 +438,7 @@ export default function CheckIn() {
               />
               <div className="flex items-center justify-between">
                 <span className="text-xs text-muted-foreground">
-                  {freeText.length > 0 ? `${freeText.length}/${MAX_FREE}` : 'A word, a sentence, a paragraph — anything.'}
+                  {freeText.length > 0 ? `${freeText.length}/${MAX_FREE}` : 'A word, a sentence, a paragraph. anything.'}
                 </span>
               </div>
               <div className="flex gap-2">
@@ -553,7 +553,7 @@ export default function CheckIn() {
 
               {/* Optional sleep & energy capture */}
               <div className="space-y-4 pt-2 border-t border-border/60">
-                <p className="text-xs text-muted-foreground">Optional — helps track patterns over time</p>
+                <p className="text-xs text-muted-foreground">Optional. helps track patterns over time</p>
 
                 <div className="space-y-2">
                   <div className="flex items-center justify-between text-sm">
@@ -816,11 +816,4 @@ function MoodGradient({
           style={{ left: `calc(${value * 100}% - 10px)` }}
         />
       </div>
-      <div className="text-center">
-        <p className={`text-lg font-medium transition-opacity ${touched ? 'text-foreground opacity-100' : 'text-muted-foreground opacity-60'}`}>
-          {touched ? word : 'Drag to place it'}
-        </p>
-      </div>
-    </div>
-  );
-}
+      <div className="text-center"

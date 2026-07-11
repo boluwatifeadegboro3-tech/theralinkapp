@@ -125,17 +125,17 @@ function getWhyExplanation(reason: string, latestCheckIn: CheckIn | null): strin
   switch (reason) {
     case 'stress':
       return latestCheckIn?.stress_int && latestCheckIn.stress_int >= 7
-        ? "Good for high stress days—helps activate your body's relaxation response."
+        ? "Good for high stress days.helps activate your body's relaxation response."
         : "This can help ease anxious feelings and bring you back to the present.";
     case 'mood':
-      return "Especially helpful when your mood is low—gentle and supportive.";
+      return "Especially helpful when your mood is low.gentle and supportive.";
     case 'time':
       const hour = new Date().getHours();
       return hour < 12 
         ? "A good morning practice to set the tone for your day."
         : "Perfect for winding down in the evening.";
     case 'familiarity':
-      return "You've practiced this before—building on what works for you.";
+      return "You've practiced this before.building on what works for you.";
     case 'variety':
     default:
       return "A helpful practice to add to your routine.";
@@ -189,7 +189,7 @@ function parseExerciseSteps(text: string | null): { instruction: string; duratio
 function extractExerciseSummary(text: string | null): string {
   if (!text) return 'Practice a quick mindfulness exercise';
   
-  const lines = text.split('\n').filter(l => l.trim());
+  const lines = text.split('\n\n').filter(l => l.trim());
   const firstLine = lines[0] || '';
   
   if (firstLine.length > 100) {
@@ -289,7 +289,7 @@ export function useTodaysPractice() {
         matchReason: bestMatch.reason,
       });
     } catch (error) {
-      console.error('Error fetching today\'s practice:', error);
+      console.error('\'Error fetching today\'s practice:', error);
     } finally {
       setLoading(false);
     }

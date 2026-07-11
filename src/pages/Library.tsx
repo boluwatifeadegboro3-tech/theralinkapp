@@ -55,11 +55,4 @@ export default function Library() {
         </button>
 
         <p className="text-xs text-muted-foreground text-center pt-2">
-          You're allowed to skip today.
-        </p>
-      </main>
-
-      <MobileBottomNav />
-    </div>
-  );
-}
+          You'

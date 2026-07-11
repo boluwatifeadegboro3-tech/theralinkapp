@@ -18,7 +18,7 @@ interface AIAnalysisPhaseProps {
   onContinue: () => void;
 }
 
-const FALLBACK_OPENING = `I hear you. It takes courage to share what's going on inside. Let's work through this together — what feels most overwhelming right now?`;
+const FALLBACK_OPENING = `I hear you. It takes courage to share what's going on inside. Let's work through this together. what feels most overwhelming right now?`;
 
 export function AIAnalysisPhase({ thoughtDump, triggerTags, customTrigger, onContinue }: AIAnalysisPhaseProps) {
   const { t } = useTranslation('emergency');
@@ -48,7 +48,7 @@ export function AIAnalysisPhase({ thoughtDump, triggerTags, customTrigger, onCon
         }
 
         const triggers = [...triggerTags, customTrigger].filter(Boolean).join(', ');
-        const contextMessage = `The user just went through a spiral and shared this with you:\n\n"${thoughtDump}"\n\nTriggers they identified: ${triggers || 'not specified'}.\n\nOpen with a warm, personalized message that acknowledges what they're going through and invites them to talk more. Don't give advice yet — just connect and ask what feels most pressing.`;
+        const contextMessage = `\n\n\n\n\n\nThe user just went through a spiral and shared this with you:\n\n"${thoughtDump}"\n\nTriggers they identified: ${triggers || 'not specified'}.\n\nOpen with a warm, personalized message that acknowledges what they're going through and invites them to talk more. Don't give advice yet. just connect and ask what feels most pressing.`;
 
         const res = await supabase.functions.invoke('spiral-chat', {
           body: { message: contextMessage, history: [], mode: 'chat' },
@@ -104,7 +104,7 @@ export function AIAnalysisPhase({ thoughtDump, triggerTags, customTrigger, onCon
       const fallbacks = [
         "That sounds really heavy. When you're ready, I'd like to hear more about that.",
         "I hear you. What part of that feels the hardest right now?",
-        "Thank you for sharing that. What would feel most helpful — just being heard, or some ideas?",
+        "Thank you for sharing that. What would feel most helpful. just being heard, or some ideas?",
         "That takes courage to say out loud. What's sitting with you the most right now?",
       ];
       const fallbackText = fallbacks[Math.floor(Math.random() * fallbacks.length)];

@@ -199,7 +199,7 @@
     "cached": "محفوظ",
     "generatedAgo": "تم إنشاؤه منذ {{time}}",
     "noClientSelected": "اختر عميلاً لإنشاء التحضير.",
-    "cachedLabel": "مخزّن مؤقتاً — تم إنشاؤه منذ {{time}}",
+    "cachedLabel": "مخزّن مؤقتاً. تم إنشاؤه منذ {{time}}",
     "loadedFromCache": "تم التحميل من الذاكرة المؤقتة"
   },
   "insights": {

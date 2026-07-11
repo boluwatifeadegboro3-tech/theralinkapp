@@ -54,7 +54,7 @@ const REFERRAL_CODE_KEY = 'theralink_referral_code';
 const BRAND_FEATURES = [
   { icon: Heart, title: 'Private & safe', desc: 'Your journal and reflections are only ever yours.' },
   { icon: ShieldCheck, title: 'Evidence-based tools', desc: 'Grounded in CBT and DBT techniques that actually work.' },
-  { icon: Users, title: 'Community support', desc: 'Peer circles and therapist access when you\'re ready.' },
+  { icon: Users, title: 'Community support', desc: '\'Peer circles and therapist access when you\'re ready.' },
 ];
 
 export default function Auth() {
@@ -197,7 +197,7 @@ export default function Auth() {
       const { error } = await supabase.functions.invoke('track-referral', {
         body: { referralCode: code, referredUserId: userId }
       });
-      if (!error) toast({ title: '🎉 Welcome bonus applied!', description: 'You\'ve received 2 days of premium access.' });
+      if (!error) toast({ title: '🎉 Welcome bonus applied!', description: '\'You\'ve received 2 days of premium access.' });
       localStorage.removeItem(REFERRAL_CODE_KEY);
     } catch (error) {
       console.error('Failed to process referral:', error);

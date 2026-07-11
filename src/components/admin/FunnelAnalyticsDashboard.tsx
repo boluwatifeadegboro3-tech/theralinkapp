@@ -56,7 +56,7 @@ export function FunnelAnalyticsDashboard() {
 
   const conversionInsight = data.totalVisitors === 0
     ? `No one has visited the signup flow yet in this window.`
-    : `${data.completedSignups} of ${data.totalVisitors} ${data.totalVisitors === 1 ? 'person who started' : 'people who started'} signing up actually finished — that's ${data.overallConversion.toFixed(0)} out of every 100.`;
+    : `${data.completedSignups} of ${data.totalVisitors} ${data.totalVisitors === 1 ? 'person who started' : 'people who started'} signing up actually finished. that's ${data.overallConversion.toFixed(0)} out of every 100.`;
 
   // Find biggest drop-off step
   let biggestDropName = '';
@@ -69,8 +69,8 @@ export function FunnelAnalyticsDashboard() {
     }
   }
   const stepInsight = biggestDropName
-    ? `Most people drop off at "${biggestDropName}" — ${biggestDropPct.toFixed(0)} out of every 100 stop there. That's the step worth fixing first.`
-    : `Every step is converting well — no major drop-offs to fix right now.`;
+    ? `Most people drop off at "${biggestDropName}". ${biggestDropPct.toFixed(0)} out of every 100 stop there. That's the step worth fixing first.`
+    : `Every step is converting well. no major drop-offs to fix right now.`;
 
   return (
     <div className="space-y-6">

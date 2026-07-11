@@ -209,7 +209,7 @@ export function HomeView({
     },
     {
       label: 'Avg Client Mood',
-      value: moodAvg.current != null ? moodAvg.current : '—',
+      value: moodAvg.current != null ? moodAvg.current : '.',
       sub: moodDelta == null
         ? 'last 7 days'
         : moodTrendUp
@@ -277,7 +277,7 @@ export function HomeView({
               {imminent.client.hasRiskFlag
                 ? 'Safety check & crisis assessment'
                 : imminent.client.moodTrend === 'down'
-                ? 'Mood trending down — check coping'
+                ? 'Mood trending down. check coping'
                 : imminent.client.moodTrend === 'up'
                 ? 'Progress review & reinforcement'
                 : 'General check in'}
@@ -369,7 +369,7 @@ export function HomeView({
         )}
       </section>
 
-      {/* Alerts — needs attention */}
+      {/* Alerts. needs attention */}
       {alerts.length > 0 && (
         <section>
           <p className="eyebrow mb-3 inline-flex items-center gap-1.5" style={{ color: 'hsl(var(--secondary))' }}>
@@ -449,15 +449,4 @@ export function HomeView({
                 disabled={!noteText.trim() || !noteClientId || noteSaving}
                 className="px-4 h-9 rounded-full bg-foreground text-background text-xs font-medium hover:bg-foreground/90 transition-colors disabled:opacity-50"
               >
-                {noteSaved ? '✓ Saved' : noteSaving ? 'Saving…' : 'Save Note'}
-              </button>
-            </div>
-          </div>
-        )}
-      </section>
-
-      {/* Public session requests inbox */}
-      <SessionRequestsCard />
-    </div>
-  );
-}
+                {noteSaved ? '✓ Saved' : noteSaving ? 'Saving…' : 'Save Note'

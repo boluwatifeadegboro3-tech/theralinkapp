@@ -29,7 +29,7 @@ export function MoodSummaryCard({ averageMood, totalCheckIns, moodTrend, days }:
           <div className="flex flex-col items-center text-center gap-1">
             <Brain className="h-4 w-4 text-primary mb-0.5" />
             <span className="text-2xl font-bold text-foreground">
-              {averageMood !== null ? averageMood.toFixed(1) : '—'}
+              {averageMood !== null ? averageMood.toFixed(1) : '.'}
             </span>
             <span className="text-[11px] text-muted-foreground leading-tight">Avg Mood</span>
           </div>

@@ -91,7 +91,7 @@ export function GrowthTimeline({ days = 60 }: { days?: number }) {
           out.push({
             id: `m-${cis[i].id}`, at: cis[i].created_at, kind: 'mood_lift',
             title: 'A noticeably lighter day',
-            body: `Mood ${cis[i].mood_int}/10 — well above your recent average.`,
+            body: `Mood ${cis[i].mood_int}/10. well above your recent average.`,
           });
         }
       }

@@ -31,17 +31,17 @@
     "instructions": "단계별 지침",
     "listenAloud": "소리 듣기",
     "stopAudio": "오디오 중지",
-    "beginPractice": "준비되었습니다 — 연습 시작",
+    "beginPractice": "준비되었습니다. 연습 시작",
     "quickReference": "단계별 가이드 (따라하기)",
-    "donePracticing": "완료 — 연습 마치기",
+    "donePracticing": "완료. 연습 마치기",
     "niceWork": "연습 완료 수고하셨습니다!",
-    "practicedFor": "이 기술에 {{time}}을 사용하셨습니다 — 모든 순간이 회복력을 기르는 데 중요합니다.",
+    "practicedFor": "이 기술에 {{time}}을 사용하셨습니다. 모든 순간이 회복력을 기르는 데 중요합니다.",
     "confidenceQuestion": "1에서 5까지의 척도에서 다음에 이 기술을 스스로 사용하는 것에 대해 얼마나 자신감을 느끼십니까?",
-    "reflectionsQuestion": "잠시 시간을 내어 성찰해보세요 — 이 연습 중에 무엇을 느끼셨습니까?",
+    "reflectionsQuestion": "잠시 시간을 내어 성찰해보세요. 이 연습 중에 무엇을 느끼셨습니까?",
     "reflectionsPlaceholder": "예: 몸이 어떻게 느껴졌나요? 어떤 생각이 떠올랐나요? 놀라거나 어려운 점이 있었나요?",
     "logPractice": "이 연습 저장 및 기록",
-    "introHint": "아래 지침을 읽어본 다음 준비가 되면 시작을 탭하세요. 서두르지 마세요 — 자신의 속도에 맞춰 진행하세요.",
-    "timerHint": "타이머는 추적용일 뿐입니다 — 필요한 만큼 시간을 가지세요. 언제든지 일시 중지할 수 있습니다."
+    "introHint": "아래 지침을 읽어본 다음 준비가 되면 시작을 탭하세요. 서두르지 마세요. 자신의 속도에 맞춰 진행하세요.",
+    "timerHint": "타이머는 추적용일 뿐입니다. 필요한 만큼 시간을 가지세요. 언제든지 일시 중지할 수 있습니다."
   },
   "confidence": {
     "title": "얼마나 자신감을 느끼십니까?",
@@ -54,7 +54,7 @@
     "title": "연습 연속 기록",
     "days": "{{count}}일",
     "day": "일 연속",
-    "keepGoing": "잘하고 있습니다 — 연속 기록을 이어가세요!",
+    "keepGoing": "잘하고 있습니다. 연속 기록을 이어가세요!",
     "startStreak": "오늘 기술을 연습하여 연속 기록을 시작하세요!"
   },
   "categories": {

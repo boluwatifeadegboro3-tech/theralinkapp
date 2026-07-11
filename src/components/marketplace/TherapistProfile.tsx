@@ -242,14 +242,4 @@ export function TherapistProfile({ therapistId, onClose, onRefresh }: TherapistP
                   onClick={handleRequestConnection}
                   disabled={connecting || !therapist.therapist_available}
                 >
-                  {connecting ? 'Sending...' : 'Request Connection'}
-                  <Send className="w-4 h-4" />
-                </Button>
-              </div>
-            )}
-          </div>
-        </div>
-      </DialogContent>
-    </Dialog>
-  );
-}
+                  {connecting ? 'Sending...' : 'Request Connection'

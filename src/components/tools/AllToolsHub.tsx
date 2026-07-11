@@ -108,7 +108,7 @@ const SECTIONS: Section[] = [
       {
         id: 'tipp',
         title: 'TIPP skill',
-        description: 'DBT physiological technique — reduce intense emotions fast',
+        description: 'DBT physiological technique. reduce intense emotions fast',
         time: '5 min',
         component: <TIPPSkillTool />,
       },
@@ -159,7 +159,7 @@ const SECTIONS: Section[] = [
       {
         id: 'trigger-tracker',
         title: 'Trigger tracker',
-        description: 'Log triggers, emotions and responses — spot patterns over time',
+        description: 'Log triggers, emotions and responses. spot patterns over time',
         time: '3 min',
         component: <TriggerTracker />,
       },
@@ -240,7 +240,7 @@ const SECTIONS: Section[] = [
       {
         id: 'micro-goals',
         title: 'Micro-task goals',
-        description: 'Break goals into small steps — track your progress',
+        description: 'Break goals into small steps. track your progress',
         time: '5 min',
         component: <MicroTaskGoals />,
       },
@@ -251,12 +251,12 @@ const SECTIONS: Section[] = [
     label: 'Safety planning',
     subtitle: 'Crisis support and prevention',
     emoji: '🛡️',
-    info: 'Structured safety plans for crisis moments and relapse prevention — ideally completed with your therapist.',
+    info: 'Structured safety plans for crisis moments and relapse prevention. ideally completed with your therapist.',
     tools: [
       {
         id: 'crisis-plan',
         title: 'Crisis coping plan',
-        description: 'Stanley-Brown safety plan — structured crisis support',
+        description: 'Stanley-Brown safety plan. structured crisis support',
         time: '15 min',
         component: <CrisisCopingPlan />,
       },
@@ -274,12 +274,12 @@ const SECTIONS: Section[] = [
     label: 'Preparation',
     subtitle: 'Between-session awareness',
     emoji: '📋',
-    info: 'Prepare for your therapy sessions and reflect on your week — your therapist can see your session prep notes.',
+    info: 'Prepare for your therapy sessions and reflect on your week. your therapist can see your session prep notes.',
     tools: [
       {
         id: 'session-prep',
         title: 'Session preparation',
-        description: 'Prepare notes for your next therapy session — therapist can see these',
+        description: 'Prepare notes for your next therapy session. therapist can see these',
         time: '5 min',
         component: <SessionPrep />,
       },
@@ -325,12 +325,12 @@ const SECTIONS: Section[] = [
     label: 'Quick support',
     subtitle: 'Under 5 minutes',
     emoji: '⚡',
-    info: 'Fast-access tools for moments when you need immediate support — breathing resets, focus timers, and burnout checks.',
+    info: 'Fast-access tools for moments when you need immediate support. breathing resets, focus timers, and burnout checks.',
     tools: [
       {
         id: 'reset',
         title: '2-minute reset',
-        description: 'Quick calm — breathing and grounding combined',
+        description: 'Quick calm. breathing and grounding combined',
         time: '2 min',
         component: null,
         externalPath: '/emergency-calm',
@@ -360,7 +360,7 @@ const SECTIONS: Section[] = [
     tools: [
       {
         id: 'phq9',
-        title: 'PHQ-9 — Depression',
+        title: 'PHQ-9. Depression',
         description: 'Gold-standard 9-item depression severity screening',
         time: '2–3 min',
         component: null,
@@ -368,7 +368,7 @@ const SECTIONS: Section[] = [
       },
       {
         id: 'gad7',
-        title: 'GAD-7 — Anxiety',
+        title: 'GAD-7. Anxiety',
         description: 'Validated 7-item anxiety severity measure',
         time: '2 min',
         component: null,
@@ -376,15 +376,15 @@ const SECTIONS: Section[] = [
       },
       {
         id: 'who5',
-        title: 'WHO-5 — Wellbeing',
-        description: 'Positive wellbeing index — higher scores = better',
+        title: 'WHO-5. Wellbeing',
+        description: 'Positive wellbeing index. higher scores = better',
         time: '2 min',
         component: null,
         externalPath: '/assessment/who5',
       },
       {
         id: 'dass21',
-        title: 'DASS-21 — Depression, Anxiety & Stress',
+        title: 'DASS-21. Depression, Anxiety & Stress',
         description: 'Three subscales in one comprehensive assessment',
         time: '5 min',
         component: null,
@@ -392,7 +392,7 @@ const SECTIONS: Section[] = [
       },
       {
         id: 'core10',
-        title: 'CORE-10 — Psychological distress',
+        title: 'CORE-10. Psychological distress',
         description: 'BACP-aligned distress measure widely used in UK therapy',
         time: '3 min',
         component: null,
@@ -400,7 +400,7 @@ const SECTIONS: Section[] = [
       },
       {
         id: 'ors',
-        title: 'ORS — Outcome Rating Scale',
+        title: 'ORS. Outcome Rating Scale',
         description: 'Quick 4-item session outcome measure (start of session)',
         time: '1 min',
         component: null,
@@ -408,7 +408,7 @@ const SECTIONS: Section[] = [
       },
       {
         id: 'srs',
-        title: 'SRS — Session Rating Scale',
+        title: 'SRS. Session Rating Scale',
         description: 'Quick 4-item therapeutic alliance measure (end of session)',
         time: '1 min',
         component: null,

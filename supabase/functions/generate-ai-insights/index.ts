@@ -505,16 +505,16 @@ function buildUserDataSummary(
 `;
     
     if (patterns.bestDay) {
-      summary += `- Best day: ${patterns.bestDay.day} (avg mood: ${patterns.bestDay.avg.toFixed(1)})\n`;
+      summary += `\n- Best day: ${patterns.bestDay.day} (avg mood: ${patterns.bestDay.avg.toFixed(1)})\n`;
     }
     if (patterns.worstDay) {
-      summary += `- Challenging day: ${patterns.worstDay.day} (avg mood: ${patterns.worstDay.avg.toFixed(1)})\n`;
+      summary += `\n- Challenging day: ${patterns.worstDay.day} (avg mood: ${patterns.worstDay.avg.toFixed(1)})\n`;
     }
     if (patterns.topTags.length > 0) {
-      summary += `- Common feelings: ${patterns.topTags.join(', ')}\n`;
+      summary += `\n- Common feelings: ${patterns.topTags.join(', ')}\n`;
     }
   } else {
-    summary += `Not enough data for pattern analysis (only ${checkIns.length} check-ins).\n`;
+    summary += `\nNot enough data for pattern analysis (only ${checkIns.length} check-ins).\n`;
   }
 
   if (cohortData) {
@@ -608,7 +608,7 @@ function generateFallbackInsights(patterns: any, checkIns: CheckIn[]): Generated
       insight_type: 'intervention',
       insight_data: {
         title: 'Keep building awareness',
-        description: 'You\'re making progress. Continue checking in to deepen your self-understanding.',
+        description: '\'You\'re making progress. Continue checking in to deepen your self-understanding.',
         actionUrl: '/check-in',
         actionLabel: 'Check In',
         category: 'consistency',

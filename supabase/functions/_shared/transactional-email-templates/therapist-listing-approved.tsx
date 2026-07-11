@@ -26,15 +26,4 @@ const Email = ({ therapistName = 'there', publicUrl = 'https://theralinkapp.me/f
 
 export const template = {
   component: Email,
-  subject: "You're now listed on Theralink",
-  displayName: 'Therapist listing approved',
-  previewData: { therapistName: 'Sarah', publicUrl: 'https://theralinkapp.me/find-support' },
-} satisfies TemplateEntry
-
-const main = { backgroundColor: '#ffffff', fontFamily: 'Arial, sans-serif' }
-const container = { padding: '24px', maxWidth: '560px' }
-const h1 = { fontSize: '24px', color: '#2d4a3a', margin: '0 0 16px' }
-const text = { fontSize: '14px', color: '#2d2d2d', lineHeight: '1.6', margin: '0 0 16px' }
-const button = { background: '#3a5a4a', color: '#f7f4ef', padding: '12px 24px', borderRadius: '999px', textDecoration: 'none', fontSize: '14px' }
-const hr = { borderColor: '#e6e6e6', margin: '24px 0' }
-const footer = { fontSize: '12px', color: '#888', textAlign: 'center' as const }
+  subject: "You're now listed on Theralink"

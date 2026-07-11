@@ -136,7 +136,7 @@ export default function BecomeTherapist() {
                         <div className="p-3 bg-primary/5 rounded-lg flex items-start gap-2 text-left">
                           <Mail className="h-4 w-4 text-primary shrink-0 mt-0.5" />
                           <p className="text-xs text-muted-foreground">
-                            Keep an eye on your inbox — we'll notify you as soon as a decision is made.
+                            Keep an eye on your inbox. we'll notify you as soon as a decision is made.
                           </p>
                         </div>
                         {user && (
@@ -221,108 +221,4 @@ export default function BecomeTherapist() {
                           </Button>
                         </div>
                         <p className="text-xs text-muted-foreground pt-2">
-                          If you believe this decision was made in error,{' '}
-                          <SupportLink subject="Therapist application decision">contact the Theralink team</SupportLink>.
-                        </p>
-                      </CardContent>
-                    </Card>
-                  )}
-                </div>
-              ) : (
-                <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-                  <Button size="lg" onClick={handleStartApplication} className="text-base px-8 py-6">
-                    Start Your Application
-                    <ArrowRight className="ml-2 h-5 w-5" />
-                  </Button>
-                  <p className="text-sm text-muted-foreground">Free to apply · No commitment</p>
-                </div>
-              )}
-            </div>
-
-            {/* ─── Benefits ─── */}
-            <section className="mb-16">
-              <h2 className="text-2xl font-bold text-center text-foreground mb-8">Why join Theralink?</h2>
-              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                {benefits.map((benefit) => (
-                  <Card key={benefit.title} className="border-border hover:border-primary/30 transition-colors">
-                    <CardContent className="pt-6 text-center space-y-3">
-                      <div className="w-12 h-12 mx-auto rounded-2xl bg-primary/10 flex items-center justify-center">
-                        <benefit.icon className="h-6 w-6 text-primary" />
-                      </div>
-                      <h3 className="font-semibold text-foreground">{benefit.title}</h3>
-                      <p className="text-sm text-muted-foreground">{benefit.description}</p>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-            </section>
-
-            {/* ─── How It Works ─── */}
-            <section className="mb-16">
-              <h2 className="text-2xl font-bold text-center text-foreground mb-8">How it works</h2>
-              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-4xl mx-auto">
-                {steps.map((s, i) => (
-                  <div key={s.step} className="relative">
-                    <Card className="border-border h-full">
-                      <CardContent className="pt-6 text-center space-y-2">
-                        <div className="w-10 h-10 mx-auto rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold text-sm">
-                          {s.step}
-                        </div>
-                        <h3 className="font-semibold text-foreground">{s.title}</h3>
-                        <p className="text-sm text-muted-foreground">{s.description}</p>
-                      </CardContent>
-                    </Card>
-                    {i < steps.length - 1 && (
-                      <div className="hidden lg:block absolute top-1/2 -right-2 transform -translate-y-1/2">
-                        <ArrowRight className="h-4 w-4 text-muted-foreground" />
-                      </div>
-                    )}
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            {/* ─── Requirements ─── */}
-            <section className="mb-16 max-w-2xl mx-auto">
-              <Card className="border-border">
-                <CardHeader>
-                  <CardTitle className="text-center">Requirements</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <ul className="space-y-3">
-                    {requirements.map((req) => (
-                      <li key={req} className="flex items-start gap-3">
-                        <CheckCircle2 className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                        <span className="text-foreground text-sm">{req}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </CardContent>
-              </Card>
-            </section>
-
-            {/* ─── Bottom CTA ─── */}
-            {!existingApplication && (
-              <section className="text-center max-w-xl mx-auto">
-                <Card className="border-primary/20 bg-primary/5">
-                  <CardContent className="pt-8 pb-8 space-y-4">
-                    <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto">
-                      <Sparkles className="h-7 w-7 text-primary" />
-                    </div>
-                    <h2 className="text-xl font-bold text-foreground">Ready to make a difference?</h2>
-                    <p className="text-muted-foreground text-sm">
-                      Join our network of verified therapists and help people on their journey to emotional wellness.
-                    </p>
-                    <Button size="lg" onClick={handleStartApplication} className="w-full sm:w-auto px-8">
-                      Apply Now
-                      <ArrowRight className="ml-2 h-4 w-4" />
-                    </Button>
-                  </CardContent>
-                </Card>
-              </section>
-            )}
-          </>
-      </main>
-    </div>
-  );
-}
+                          If you believe this decision was made in error,{' '

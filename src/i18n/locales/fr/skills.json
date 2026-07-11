@@ -25,17 +25,17 @@
     "instructions": "Instructions",
     "listenAloud": "Écouter à Voix Haute",
     "stopAudio": "Arrêter l'Audio",
-    "beginPractice": "I'm Ready — Begin Practice",
+    "beginPractice": "I'm Ready. Begin Practice",
     "quickReference": "Step-by-Step Guide (follow along)",
-    "donePracticing": "I'm Done — Finish Practice",
+    "donePracticing": "I'm Done. Finish Practice",
     "niceWork": "Great job completing your practice!",
-    "practicedFor": "You spent {{time}} on this skill — every moment counts toward building resilience.",
+    "practicedFor": "You spent {{time}} on this skill. every moment counts toward building resilience.",
     "confidenceQuestion": "On a scale of 1 to 5, how confident do you feel about using this skill on your own next time?",
-    "reflectionsQuestion": "Take a moment to reflect — what did you notice during this practice?",
+    "reflectionsQuestion": "Take a moment to reflect. what did you notice during this practice?",
     "reflectionsPlaceholder": "For example: How did your body feel? Did any thoughts come up? Was anything surprising or challenging?",
     "logPractice": "Save and Log This Practice",
-    "introHint": "Read through the instructions below, then tap begin when you're ready. There's no rush — go at your own pace.",
-    "timerHint": "The timer is just for tracking — take as long as you need. Pause anytime."
+    "introHint": "Read through the instructions below, then tap begin when you're ready. There's no rush. go at your own pace.",
+    "timerHint": "The timer is just for tracking. take as long as you need. Pause anytime."
   },
   "confidence": {
     "title": "Quel est votre niveau de confiance ?",

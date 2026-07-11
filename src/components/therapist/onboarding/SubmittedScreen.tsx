@@ -54,24 +54,4 @@ export function TherapistSubmittedScreen({ email }: { email?: string | null }) {
             <Button className="flex-1" onClick={() => navigate('/dashboard')}>
               Explore TheraLink while you wait
             </Button>
-            <Button variant="outline" className="flex-1" onClick={() => navigate('/contact')}>
-              <Mail className="h-4 w-4 mr-2" /> Contact support
-            </Button>
-          </div>
-        </CardContent>
-      </Card>
-    </main>
-  );
-}
-
-function Row({ icon, title, children }: { icon: React.ReactNode; title: string; children: React.ReactNode }) {
-  return (
-    <div className="flex items-start gap-3">
-      <div className="mt-0.5 shrink-0">{icon}</div>
-      <div>
-        <p className="font-medium text-foreground">{title}</p>
-        <p className="text-muted-foreground text-xs mt-0.5">{children}</p>
-      </div>
-    </div>
-  );
-}
+            <Button variant="outline" className="flex-1" onClick={() => navigate('/contact'

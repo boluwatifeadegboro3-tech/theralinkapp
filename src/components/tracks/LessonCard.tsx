@@ -56,7 +56,7 @@ export function LessonCard({ number, title, content, exercise }: LessonCardProps
 
   // Split content into paragraphs - handle non-string content
   const contentStr = typeof content === 'string' ? content : String(content || '');
-  const paragraphs = contentStr.split('\n\n').filter(p => p.trim());
+  const paragraphs = contentStr.split('\n\n\n\n').filter(p => p.trim());
 
   return (
     <article className="space-y-4" aria-labelledby={`lesson-${number}-title`}>

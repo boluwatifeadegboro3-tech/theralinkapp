@@ -105,7 +105,7 @@ export function Week4ReflectionModal() {
                 Reaching out matters.
               </DialogTitle>
               <DialogDescription className="text-sm text-muted-foreground pt-2">
-                TheraLink works best alongside real human support — not as a replacement.
+                TheraLink works best alongside real human support. not as a replacement.
                 Here are two gentle next steps, whenever you're ready.
               </DialogDescription>
             </DialogHeader>

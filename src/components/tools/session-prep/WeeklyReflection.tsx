@@ -120,16 +120,4 @@ export function WeeklyReflection() {
 
       <Button onClick={handleSave} disabled={saving || !hasContent} className="w-full">
         <Save className="h-4 w-4 mr-2" />
-        {saving ? 'Saving…' : 'Save reflection'}
-      </Button>
-
-      {!hasContent && !lastSaved && (
-        <div className="text-center py-6 text-muted-foreground">
-          <BookOpen className="h-8 w-8 mx-auto mb-2 opacity-30" />
-          <p className="text-sm">No reflections yet.</p>
-          <p className="text-xs mt-0.5">A 5-minute weekly habit that compounds fast.</p>
-        </div>
-      )}
-    </div>
-  );
-}
+        {saving ? 'Saving…' : 'Save reflection'

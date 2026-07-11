@@ -219,42 +219,9 @@ export function AnalyticsDashboard() {
         </CardContent>
       </Card>
 
-      {/* Clinical / advanced breakdown — collapsed by default */}
+      {/* Clinical / advanced breakdown. collapsed by default */}
       <Collapsible open={showAdvanced} onOpenChange={setShowAdvanced}>
         <CollapsibleTrigger asChild>
           <Button variant="outline" className="w-full justify-between">
             <span>Advanced (clinical & engagement detail)</span>
-            <ChevronDown className={`h-4 w-4 transition-transform ${showAdvanced ? 'rotate-180' : ''}`} />
-          </Button>
-        </CollapsibleTrigger>
-        <CollapsibleContent className="space-y-4 mt-4">
-          <div className="grid gap-4 md:grid-cols-2">
-            <EngagementMetrics
-              dailyCheckIns={data.dailyCheckIns}
-              dailyActiveUsers={data.dailyActiveUsers}
-              weeklyActiveUsers={data.weeklyActiveUsers}
-              avgCheckInsPerUser={data.avgCheckInsPerUser}
-              checkInGrowthPercent={data.checkInGrowthPercent}
-            />
-            <TrackPopularityChart
-              trackStats={data.trackStats}
-              totalModulesCompleted={data.totalModulesCompleted}
-              avgModulesPerUser={data.avgModulesPerUser}
-            />
-            <CircleAnalytics
-              circleStats={data.circleStats}
-              totalCircleMembers={data.totalCircleMembers}
-              activeCircleMembers={data.activeCircleMembers}
-            />
-            <RiskFlagTrends
-              dailyRiskFlags={data.dailyRiskFlags}
-              unresolvedFlags={data.unresolvedFlags}
-              flagsThisWeek={data.flagsThisWeek}
-              resolvedThisWeek={data.resolvedThisWeek}
-            />
-          </div>
-        </CollapsibleContent>
-      </Collapsible>
-    </div>
-  );
-}
+            <ChevronDown className={`h-4 w-4 transition-transform ${showAdvanced ? 'rotate-180' : ''

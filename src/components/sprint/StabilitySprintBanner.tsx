@@ -13,7 +13,7 @@ function getMotivationalText(started: boolean, currentDay: number) {
   if (!started) return 'Most people feel a difference by Day 3';
   if (currentDay <= 3) return "You're building momentum 💪";
   if (currentDay <= 6) return 'Over halfway there! 🔥';
-  return "Final day — let's celebrate 🎉";
+  return "Final day. let's celebrate 🎉";
 }
 
 export function StabilitySprintBanner() {
@@ -57,7 +57,7 @@ export function StabilitySprintBanner() {
                 </Badge>
               </div>
               <p className="text-sm text-foreground font-medium mt-1">
-                {needsPremium ? 'Continue your reset with Premium' : sprintStarted ? todayInfo.title : 'Build your foundation — one day at a time'}
+                {needsPremium ? 'Continue your reset with Premium' : sprintStarted ? todayInfo.title : 'Build your foundation. one day at a time'}
               </p>
               {sprintStarted && (
                 <p className="text-xs text-muted-foreground mt-0.5">{todayInfo.subtitle}</p>

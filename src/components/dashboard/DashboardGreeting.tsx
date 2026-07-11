@@ -18,7 +18,7 @@ export function DashboardGreeting({ nickname, todayCheckedIn }: DashboardGreetin
   };
 
   const subtitle = () => {
-    if (todayCheckedIn) return 'You\'ve checked in today — keep it going.';
+    if (todayCheckedIn) return '\'You\'ve checked in today. keep it going.';
     return 'Consistency builds emotional stability.';
   };
 

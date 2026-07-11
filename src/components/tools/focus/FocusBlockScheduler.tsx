@@ -258,7 +258,7 @@ export function FocusBlockScheduler() {
           Focus Block Scheduler
         </CardTitle>
         <p className="text-sm text-muted-foreground mt-1">
-          Set a task and a time block. Distractions get logged — not acted on — keeping you in flow.
+          Set a task and a time block. Distractions get logged. not acted on. keeping you in flow.
         </p>
       </CardHeader>
       <CardContent className="space-y-5">
@@ -282,18 +282,3 @@ export function FocusBlockScheduler() {
                   selectedDuration === d.seconds
                     ? 'border-primary bg-primary/10 text-primary'
                     : 'border-border text-muted-foreground hover:border-primary/40 hover:bg-muted/50'
-                }`}
-              >
-                {d.label}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <Button onClick={startBlock} disabled={!task.trim()} className="w-full gap-2">
-          <Play className="h-4 w-4" /> Start focus block
-        </Button>
-      </CardContent>
-    </Card>
-  );
-}

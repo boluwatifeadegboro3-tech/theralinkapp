@@ -105,10 +105,4 @@ export function LifeExperiencesSheet({ open, onOpenChange }: Props) {
             onClick={handleSave}
             disabled={saving}
           >
-            {saving ? 'Saving…' : 'Save'}
-          </Button>
-        </SheetFooter>
-      </SheetContent>
-    </Sheet>
-  );
-}
+            {saving ? 'Saving…' : 'Save'

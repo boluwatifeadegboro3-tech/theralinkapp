@@ -81,7 +81,7 @@ export function TherapistDataExportCard() {
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(18);
       doc.setTextColor(20, 20, 20);
-      doc.text('TheraLink — Data Export', margin, y);
+      doc.text('TheraLink. Data Export', margin, y);
       y += 8;
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(9);

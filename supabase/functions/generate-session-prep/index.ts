@@ -202,7 +202,7 @@ Output EXACTLY this structure with these numbered headings:
 
 Keep each section to 2-4 bullet points. Total under 500 words. Use bullet points (- ) for each item.`;
 
-    const userPrompt = `Generate session prep for: ${clientLabel}
+    const userPrompt = `\n\nGenerate session prep for: ${clientLabel}
 
 **Therapeutic Context:**
 - Goals: ${(profile?.onboarding_goals || profile?.support_goals || []).join(', ') || 'Not specified'}
@@ -223,7 +223,7 @@ ${reflections.length > 0 ? reflections.join('\n') : '  None shared recently'}
 **Previous Session Notes:**
 ${recentNotesSummary.length > 0 ? recentNotesSummary.join('\n') : 'No notes on record'}
 
-${riskFlags.length > 0 ? `**⚠️ ACTIVE RISK FLAGS (${riskFlags.length}):**\n${riskFlags.map(f => `- ${f.reason}`).join('\n')}` : '**Safety:** No active risk flags'}`;
+${riskFlags.length > 0 ? `**⚠️ ACTIVE RISK FLAGS (${riskFlags.length}):**\n${riskFlags.map(f => `- ${f.reason}`).join('\n\n')}` : '**Safety:** No active risk flags'}`;
 
     const aiResponse = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
       method: 'POST',

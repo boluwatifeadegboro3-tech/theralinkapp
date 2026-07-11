@@ -105,7 +105,7 @@ serve(async (req) => {
     }
 
     if (profile?.coping_patterns && profile.coping_patterns.length > 0) {
-      contextInfo += `\nTheir coping patterns: ${profile.coping_patterns.join(', ')}`;
+      contextInfo += `\n\nTheir coping patterns: ${profile.coping_patterns.join(', ')}`;
     }
 
     const systemPrompt = `You are a compassionate mental health support companion helping someone regulate their emotions in real-time. 
@@ -142,7 +142,7 @@ Keep instructions simple, specific, and doable in the moment. Focus on what they
     const userPrompt = problem 
       ? `The person says: "${problem}"${contextInfo ? `\n\nAdditional context:\n${contextInfo}` : ''}`
       : contextInfo 
-        ? `Based on their recent check-in data:\n${contextInfo}\n\nProvide general calming support.`
+        ? `\n\n\nBased on their recent check-in data:\n${contextInfo}\n\nProvide general calming support.`
         : "Provide general calming support for someone feeling overwhelmed.";
 
     console.log("AI request initiated", { problemLength: problem.length });

@@ -31,15 +31,4 @@ export class PageErrorBoundary extends Component<Props, State> {
       return this.props.fallback || (
         <div className="flex items-center gap-3 p-4 rounded-lg border border-destructive/20 bg-destructive/5 text-sm">
           <AlertTriangle className="h-4 w-4 text-destructive shrink-0" />
-          <span className="text-muted-foreground">This section couldn't load.</span>
-          <Button variant="ghost" size="sm" onClick={this.handleRetry} className="ml-auto gap-1.5 h-7 text-xs">
-            <RefreshCw className="h-3 w-3" />
-            Retry
-          </Button>
-        </div>
-      );
-    }
-
-    return this.props.children;
-  }
-}
+          <span className="text-muted-foreground">This section couldn'

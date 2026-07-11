@@ -104,5 +104,4 @@ const footer = {
   fontSize: '13px',
   color: '#9a9390',
   margin: '32px 0 0',
-  lineHeight: '1.5',
-}
+  lineHeight: '1.5'

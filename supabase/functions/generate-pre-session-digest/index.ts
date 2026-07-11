@@ -98,7 +98,7 @@ Deno.serve(async (req) => {
         .filter((c: any) => (c.reflection_text || c.free_text || '').trim().length >= 40)
         .slice(0, 6)
         .map((c: any) => `- ${(c.reflection_text || c.free_text).slice(0, 280)}`)
-        .join('\n');
+        .join('\n\n');
 
       const lifeExp = Array.isArray(profile.life_experiences) ? profile.life_experiences : [];
 

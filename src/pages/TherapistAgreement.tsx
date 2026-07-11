@@ -62,7 +62,7 @@ function generatePDF() {
   write('• Respond to risk flags and safeguarding concerns promptly', 9);
   write('• Maintain confidentiality in accordance with your professional code and UK GDPR', 9);
   write('• Not use Theralink to solicit clients for services outside the platform in breach of these terms', 9);
-  write('• Comply with Theralink\'s Safeguarding Policy and Acceptable Use Policy', 9);
+  write('\'• Comply with Theralink\'s Safeguarding Policy and Acceptable Use Policy', 9);
   y += 4;
 
   heading('4. Data Responsibilities');
@@ -97,11 +97,11 @@ function generatePDF() {
   y += 4;
 
   heading('8. Fees and Payments');
-  write('Therapist features on Theralink may be subject to subscription fees or per-client charges as outlined in the current pricing schedule. Theralink reserves the right to modify pricing with 30 days\' notice.', 9);
+  write('\'Therapist features on Theralink may be subject to subscription fees or per-client charges as outlined in the current pricing schedule. Theralink reserves the right to modify pricing with 30 days\' notice.', 9);
   y += 4;
 
   heading('9. Termination');
-  write('Either party may terminate this Agreement with 30 days\' written notice. Upon termination:', 9);
+  write('\'Either party may terminate this Agreement with 30 days\' written notice. Upon termination:', 9);
   write('• Client relationships will be wound down in an orderly manner', 9);
   write('• Client data will be retained for 90 days then deleted (unless legal obligations require otherwise)', 9);
   write('• You must inform your clients of the transition', 9);
@@ -126,7 +126,7 @@ function generatePDF() {
   for (let i = 1; i <= totalPages; i++) {
     doc.setPage(i);
     doc.setFontSize(8); doc.setFont('helvetica', 'normal'); doc.setTextColor(150, 150, 150);
-    doc.text(`Theralink — Therapist Agreement — Page ${i} of ${totalPages}`, pageW / 2, doc.internal.pageSize.getHeight() - 8, { align: 'center' });
+    doc.text(`Theralink. Therapist Agreement. Page ${i} of ${totalPages}`, pageW / 2, doc.internal.pageSize.getHeight() - 8, { align: 'center' });
   }
   doc.save('Theralink_Therapist_Agreement.pdf');
 }
@@ -238,40 +238,4 @@ export default function TherapistAgreement() {
 
             <section className="space-y-3">
               <h2 className="text-xl font-semibold text-foreground">9. Termination</h2>
-              <p className="text-muted-foreground leading-relaxed">Either party may terminate this Agreement with 30 days' written notice. Upon termination:</p>
-              <ul className="list-disc pl-6 space-y-1.5 text-muted-foreground">
-                <li>Client relationships will be wound down in an orderly manner</li>
-                <li>Client data will be retained for 90 days then deleted (unless legal obligations require otherwise)</li>
-                <li>You must inform your clients of the transition</li>
-              </ul>
-            </section>
-
-            <section className="space-y-3">
-              <h2 className="text-xl font-semibold text-foreground">10. Limitation of Liability</h2>
-              <p className="text-muted-foreground leading-relaxed">Theralink provides the platform "as is" and to the maximum extent permitted by law excludes liability for:</p>
-              <ul className="list-disc pl-6 space-y-1.5 text-muted-foreground">
-                <li>Clinical outcomes resulting from your use of the platform</li>
-                <li>Loss of data beyond reasonable technical safeguards</li>
-                <li>Actions or omissions of clients</li>
-                <li>Third-party service interruptions</li>
-              </ul>
-            </section>
-
-            <section className="space-y-3">
-              <h2 className="text-xl font-semibold text-foreground">11. Governing Law</h2>
-              <p className="text-muted-foreground leading-relaxed">This Agreement is governed by the laws of England and Wales.</p>
-            </section>
-
-            <section className="space-y-3">
-              <h2 className="text-xl font-semibold text-foreground">12. Contact</h2>
-              <ul className="list-none pl-0 space-y-1.5 text-muted-foreground">
-                <li>Email: <a href="mailto:info@theralinkapp.me" className="text-primary hover:underline">info@theralinkapp.me</a></li>
-                <li>Location: United Kingdom</li>
-              </ul>
-            </section>
-          </CardContent>
-        </Card>
-      </div>
-    </div>
-  );
-}
+              <p className="text-muted-foreground leading-relaxed">Either party may terminate this Agreement with 30 days'

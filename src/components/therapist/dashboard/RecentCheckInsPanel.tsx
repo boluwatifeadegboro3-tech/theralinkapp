@@ -175,15 +175,4 @@ export function RecentCheckInsPanel({ clients, onSelectClient }: Props) {
                       onClick={(e) => { e.stopPropagation(); onSelectClient?.(r.clientId); }}
                       className="text-primary hover:underline text-xs"
                     >
-                      Open {r.clientName}'s profile →
-                    </button>
-                  </div>
-                )}
-              </li>
-            );
-          })}
-        </ul>
-      )}
-    </section>
-  );
-}
+                      Open {r.clientName}'

@@ -45,7 +45,7 @@ const BUILT_IN_TEMPLATES: Omit<Template, 'id' | 'isFavorite'>[] = [
   {
     category: 'feelings',
     title: 'Expressing Disappointment',
-    script: 'I want to share something that\'s been on my mind. When [event happened], I felt disappointed because I was hoping for [expectation]. I\'m not blaming you—I just wanted you to know how it affected me.',
+    script: '\'\'I want to share something that\'s been on my mind. When [event happened], I felt disappointed because I was hoping for [expectation]. I\'m not blaming you.I just wanted you to know how it affected me.',
     placeholders: ['event happened', 'expectation'],
   },
   {

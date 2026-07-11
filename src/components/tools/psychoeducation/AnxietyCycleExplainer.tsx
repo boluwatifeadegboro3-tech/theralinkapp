@@ -6,11 +6,11 @@ import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
 const CYCLE_STEPS = [
-  { label: 'Trigger', description: 'Something happens — an event, thought, or memory', color: 'bg-red-100 text-red-700 border-red-200' },
-  { label: 'Anxious thought', description: '"What if something bad happens?" — catastrophic interpretation', color: 'bg-orange-100 text-orange-700 border-orange-200' },
+  { label: 'Trigger', description: 'Something happens. an event, thought, or memory', color: 'bg-red-100 text-red-700 border-red-200' },
+  { label: 'Anxious thought', description: '"What if something bad happens?". catastrophic interpretation', color: 'bg-orange-100 text-orange-700 border-orange-200' },
   { label: 'Physical response', description: 'Heart racing, sweating, tight chest, shallow breathing', color: 'bg-yellow-100 text-yellow-700 border-yellow-200' },
   { label: 'Avoidance', description: 'Escape the situation to feel temporary relief', color: 'bg-blue-100 text-blue-700 border-blue-200' },
-  { label: 'Reinforcement', description: 'The brain learns: "Avoidance = safety" — anxiety grows stronger', color: 'bg-purple-100 text-purple-700 border-purple-200' },
+  { label: 'Reinforcement', description: 'The brain learns: "Avoidance = safety". anxiety grows stronger', color: 'bg-purple-100 text-purple-700 border-purple-200' },
 ];
 
 export function AnxietyCycleExplainer() {

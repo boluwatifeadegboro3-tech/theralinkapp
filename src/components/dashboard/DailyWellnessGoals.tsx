@@ -127,19 +127,4 @@ export const DailyWellnessGoals = memo(function DailyWellnessGoals() {
         {percentage === 0 && (
           <div className="mt-3 text-center space-y-2">
             <p className="text-xs text-muted-foreground">Tap any goal to get started</p>
-            <Button size="sm" variant="outline" className="gap-1.5" onClick={() => navigate('/check-in')}>
-              Start with a check in <ArrowRight className="h-3.5 w-3.5" />
-            </Button>
-          </div>
-        )}
-        {percentage > 0 && percentage < 100 && (
-          <p className="text-xs text-muted-foreground mt-3 text-center">
-            {completedCount}/{totalCount} completed — tap a goal to continue
-          </p>
-        )}
-      </CardContent>
-
-      <ReflectionWriter open={reflectionOpen} onOpenChange={setReflectionOpen} />
-    </Card>
-  );
-});
+            <Button size="sm" variant="outline" className="gap-1.5" onClick={() => navigate('/check-in'

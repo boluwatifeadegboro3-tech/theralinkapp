@@ -17,7 +17,7 @@ export function fmtRelativeExact(iso: string | null): string {
 }
 
 export function fmtDate(iso: string | null): string {
-  if (!iso) return "—";
+  if (!iso) return ".";
   return new Date(iso).toLocaleDateString("en-GB", { month: "short", day: "numeric", year: "2-digit" });
 }
 

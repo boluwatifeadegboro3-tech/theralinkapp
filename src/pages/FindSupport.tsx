@@ -231,7 +231,7 @@ function RequestDialog({
             Request a session{therapist?.nickname ? ` with ${therapist.nickname}` : ''}
           </DialogTitle>
           <DialogDescription style={{ color: INK_SOFT, fontFamily: "'Outfit', sans-serif" }}>
-            They'll reply by email — usually within a few days.
+            They'll reply by email. usually within a few days.
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={submit} className="space-y-3" style={{ fontFamily: "'Outfit', sans-serif" }}>
@@ -300,7 +300,7 @@ export default function FindSupport() {
   usePageMeta({
     title: 'Looking for a therapist? | Theralink',
     description:
-      'Find a verified therapist on Theralink, or use the official UK directories — BACP, UKCP, BABCP, HCPC.',
+      'Find a verified therapist on Theralink, or use the official UK directories. BACP, UKCP, BABCP, HCPC.',
   });
 
   const [therapists, setTherapists] = useState<DiscoverableTherapist[]>([]);
@@ -506,12 +506,4 @@ export default function FindSupport() {
           style={{ color: INK_SOFT }}
         >
           Theralink does not provide crisis support or emergency intervention. The directories
-          listed above maintain their own verification standards. We don't accept liability for
-          therapists found through external directories.
-        </footer>
-      </main>
-
-      <RequestDialog therapist={active} open={requestOpen} onOpenChange={setRequestOpen} />
-    </div>
-  );
-}
+          listed above maintain their own verification standards. We don'

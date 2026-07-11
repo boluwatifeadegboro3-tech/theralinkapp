@@ -60,7 +60,7 @@ function getFocusContent(props: TodayFocusCardProps) {
       label: activeTrackInfo.trackName,
       heading: `Continue Module ${activeTrackInfo.currentModuleIndex}`,
       subtext: activeTrackInfo.currentModuleTitle,
-      cta: `Continue — ${activeTrackInfo.progress}% done`,
+      cta: `Continue. ${activeTrackInfo.progress}% done`,
       route: `/tracks/${activeTrackInfo.trackId}`,
     };
   }

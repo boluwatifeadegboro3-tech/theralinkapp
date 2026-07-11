@@ -172,9 +172,4 @@ export function SessionPrep() {
         <div className="text-center py-6 text-muted-foreground">
           <ClipboardList className="h-8 w-8 mx-auto mb-2 opacity-30" />
           <p className="text-sm">Nothing saved yet.</p>
-          <p className="text-xs mt-0.5">Fill in what's on your mind before your next session.</p>
-        </div>
-      )}
-    </div>
-  );
-}
+          <p className="text-xs mt-0.5">Fill in what'

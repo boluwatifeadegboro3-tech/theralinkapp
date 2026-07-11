@@ -81,16 +81,4 @@ export function TodaysFocusPanel({ clients, onSelectClient }: TodaysFocusPanelPr
               <span className="text-[10px] text-muted-foreground ml-auto">
                 {c.lastCheckIn
                   ? formatDistanceToNow(new Date(c.lastCheckIn.created_at), { addSuffix: true })
-                  : 'Never'}
-              </span>
-            </button>
-          ))}
-        </div>
-      )}
-
-      {riskClients.length === 0 && needsResponse.length === 0 && missedCheckIns.length === 0 && (
-        <p className="text-xs text-muted-foreground py-4 text-center">All clear — nothing urgent today ✓</p>
-      )}
-    </div>
-  );
-}
+                  : 'Never'

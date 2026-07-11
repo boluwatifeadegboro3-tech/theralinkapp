@@ -112,19 +112,4 @@ const EmailUnsubscribe = () => {
           {state.kind === "already" && (
             <div className="flex items-start gap-2 text-foreground">
               <CheckCircle2 className="h-5 w-5 text-primary mt-0.5" />
-              <p className="text-sm">You're already unsubscribed.</p>
-            </div>
-          )}
-          {(state.kind === "invalid" || state.kind === "error") && (
-            <div className="flex items-start gap-2 text-destructive">
-              <AlertCircle className="h-5 w-5 mt-0.5" />
-              <p className="text-sm">{state.message}</p>
-            </div>
-          )}
-        </CardContent>
-      </Card>
-    </div>
-  );
-};
-
-export default EmailUnsubscribe;
+              <p className="text-sm">You'

@@ -35,7 +35,7 @@ const SECTIONS = [
   { key: 'warningSignals' as const, title: '1. Warning signs', subtitle: 'What thoughts, feelings, or situations tell you a crisis may be developing?', placeholder: 'e.g., Difficulty sleeping, withdrawing from friends...' },
   { key: 'internalCopingStrategies' as const, title: '2. Internal coping strategies', subtitle: 'Things you can do on your own to take your mind off problems', placeholder: 'e.g., Go for a walk, listen to music, take a shower...' },
   { key: 'distractionPeople' as const, title: '3. People who can distract', subtitle: 'People and social settings that provide distraction', placeholder: 'e.g., Call my sister, visit a coffee shop...' },
-  { key: 'distractionPlaces' as const, title: '4. Safe places', subtitle: 'Places you can go to feel safer', placeholder: 'e.g., The library, a friend\'s house...' },
+  { key: 'distractionPlaces' as const, title: '4. Safe places', subtitle: 'Places you can go to feel safer', placeholder: '\'e.g., The library, a friend\'s house...' },
 ];
 
 export function CrisisCopingPlan() {
@@ -153,7 +153,7 @@ export function CrisisCopingPlan() {
             <p className="text-xs text-muted-foreground">People you can reach out to when you need support</p>
             {plan.supportContacts.map((c, i) => (
               <div key={i} className="flex items-center gap-2 bg-muted/50 rounded-md px-3 py-1.5">
-                <span className="text-sm flex-1">{c.name} {c.phone && `— ${c.phone}`}</span>
+                <span className="text-sm flex-1">{c.name} {c.phone && `. ${c.phone}`}</span>
                 <button onClick={() => setPlan(prev => ({ ...prev, supportContacts: prev.supportContacts.filter((_, j) => j !== i) }))} className="text-muted-foreground hover:text-destructive"><X className="h-3 w-3" /></button>
               </div>
             ))}
@@ -170,7 +170,7 @@ export function CrisisCopingPlan() {
             <p className="text-xs text-muted-foreground">Therapists, GPs, crisis lines (Samaritans: 116 123)</p>
             {plan.professionals.map((c, i) => (
               <div key={i} className="flex items-center gap-2 bg-muted/50 rounded-md px-3 py-1.5">
-                <span className="text-sm flex-1">{c.name} {c.phone && `— ${c.phone}`}</span>
+                <span className="text-sm flex-1">{c.name} {c.phone && `. ${c.phone}`}</span>
                 <button onClick={() => setPlan(prev => ({ ...prev, professionals: prev.professionals.filter((_, j) => j !== i) }))} className="text-muted-foreground hover:text-destructive"><X className="h-3 w-3" /></button>
               </div>
             ))}

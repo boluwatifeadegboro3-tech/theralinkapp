@@ -202,7 +202,7 @@
     "cached": "Zwischengespeichert",
     "generatedAgo": "Vor {{time}} generiert",
     "noClientSelected": "Wählen Sie oben einen Klienten aus, um die Sitzungsvorbereitung zu generieren.",
-    "cachedLabel": "Zwischengespeichert — vor {{time}} generiert",
+    "cachedLabel": "Zwischengespeichert. vor {{time}} generiert",
     "loadedFromCache": "Aus Cache geladen"
   },
   "insights": {

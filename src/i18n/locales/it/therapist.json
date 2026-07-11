@@ -202,7 +202,7 @@
     "cached": "In Cache",
     "generatedAgo": "Generato {{time}} fa",
     "noClientSelected": "Seleziona un cliente sopra per generare la preparazione della sessione.",
-    "cachedLabel": "In Cache — generato {{time}} fa",
+    "cachedLabel": "In Cache. generato {{time}} fa",
     "loadedFromCache": "Caricato dalla cache"
   },
   "insights": {

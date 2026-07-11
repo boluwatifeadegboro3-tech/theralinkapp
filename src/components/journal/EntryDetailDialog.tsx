@@ -137,7 +137,7 @@ export function EntryDetailDialog({ entry, open, isCheckin = false, onOpenChange
                 className="grid grid-cols-2 gap-2 mt-5"
                 style={{ gridTemplateColumns: typeof entry.stress_int === 'number' ? '1fr 1fr' : '1fr' }}
               >
-                <StatTile value={typeof entry.mood_int === 'number' ? `${entry.mood_int}` : '—'} suffix={typeof entry.mood_int === 'number' ? '/10' : undefined} label="Mood" />
+                <StatTile value={typeof entry.mood_int === 'number' ? `${entry.mood_int}` : '.'} suffix={typeof entry.mood_int === 'number' ? '/10' : undefined} label="Mood" />
                 {typeof entry.stress_int === 'number' && (
                   <StatTile value={`${entry.stress_int}`} suffix="/10" label="Stress" />
                 )}
@@ -302,12 +302,12 @@ export function EntryDetailDialog({ entry, open, isCheckin = false, onOpenChange
                   {entry.is_shared_with_therapist ? (
                     <>
                       <Unlock className="h-3.5 w-3.5 text-primary" />
-                      <span className="text-xs text-primary">Shared with therapist — tap to make private</span>
+                      <span className="text-xs text-primary">Shared with therapist. tap to make private</span>
                     </>
                   ) : (
                     <>
                       <Lock className="h-3.5 w-3.5 text-muted-foreground" />
-                      <span className="text-xs text-muted-foreground">Private — tap to share with therapist</span>
+                      <span className="text-xs text-muted-foreground">Private. tap to share with therapist</span>
                     </>
                   )}
                 </Button>
@@ -401,11 +401,4 @@ function TextBlock({ label, value }: { label: string; value: string }) {
           background: '#fff',
           border: '1px solid #ece6d6',
           color: '#3a3830',
-          whiteSpace: 'pre-wrap',
-        }}
-      >
-        {value}
-      </div>
-    </div>
-  );
-}
+          whiteSpace: 'pre-wrap'

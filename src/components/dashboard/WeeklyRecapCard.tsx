@@ -47,36 +47,4 @@ export function WeeklyRecapCard() {
         <div className="rounded-lg bg-card/50 border border-card-border p-3">
           <div className="text-xs text-muted-foreground">Avg mood</div>
           <div className="font-display text-xl text-foreground flex items-center gap-1">
-            {p.mood_avg ? p.mood_avg.toFixed(1) : '—'}
-            <TrendIcon className="h-4 w-4 text-primary" />
-          </div>
-        </div>
-        <div className="rounded-lg bg-card/50 border border-card-border p-3">
-          <div className="text-xs text-muted-foreground">Skills</div>
-          <div className="font-display text-xl text-foreground">{p.skills_practiced ?? 0}</div>
-        </div>
-      </div>
-
-      {p.insight && (
-        <p className="text-sm text-foreground/80 leading-relaxed mb-3 italic">
-          "{p.insight}"
-        </p>
-      )}
-
-      {p.top_theme && (
-        <p className="text-xs text-muted-foreground">
-          Most common theme: <span className="text-foreground font-medium">{p.top_theme}</span>
-        </p>
-      )}
-
-      <div className="mt-4 flex gap-2">
-        <Button size="sm" variant="default" asChild>
-          <a href="/reflections">Open my reflections</a>
-        </Button>
-        <Button size="sm" variant="ghost" onClick={dismiss}>
-          Got it
-        </Button>
-      </div>
-    </Card>
-  );
-}
+            {p.mood_avg ? p.mood_avg.toFixed(1) : '—'

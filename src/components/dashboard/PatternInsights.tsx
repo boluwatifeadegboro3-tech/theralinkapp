@@ -170,34 +170,4 @@ export function PatternInsights({ checkIns, onDismissInsight }: PatternInsightsP
     <div className="space-y-3">
       <div className="flex items-center gap-2">
         <Lightbulb className="h-4 w-4 text-primary" />
-        <span className="text-sm font-medium text-foreground">Patterns We've Noticed</span>
-      </div>
-      
-      <div className="space-y-2">
-        {visibleInsights.slice(0, 2).map((insight) => (
-          <Card key={insight.id} className="bg-primary/5 border-primary/20">
-            <CardContent className="p-3">
-              <div className="flex items-start gap-3">
-                <div className="p-1.5 rounded-full bg-primary/10 text-primary shrink-0">
-                  {insight.icon}
-                </div>
-                <div className="flex-1 min-w-0">
-                  <p className="font-medium text-sm text-foreground">{insight.title}</p>
-                  <p className="text-xs text-muted-foreground mt-0.5">{insight.description}</p>
-                </div>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="h-6 w-6 shrink-0"
-                  onClick={() => handleDismiss(insight.id)}
-                >
-                  <X className="h-3 w-3" />
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
-        ))}
-      </div>
-    </div>
-  );
-}
+        <span className="text-sm font-medium text-foreground">Patterns We'

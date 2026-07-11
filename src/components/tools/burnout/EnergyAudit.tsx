@@ -246,10 +246,4 @@ export function EnergyAudit() {
             disabled={saveAudit.isPending}
           >
             <Zap className="w-4 h-4 mr-2" />
-            Save Today's Audit
-          </Button>
-        )}
-      </CardContent>
-    </Card>
-  );
-}
+            Save Today'

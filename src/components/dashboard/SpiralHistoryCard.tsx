@@ -44,16 +44,4 @@ export function SpiralHistoryCard() {
         </div>
         <div>
           <p className="text-sm font-medium text-foreground">
-            You've handled {data.length} spiral{data.length !== 1 ? 's' : ''} this week.
-          </p>
-          <p className="text-xs text-muted-foreground">That takes real strength.</p>
-        </div>
-      </div>
-      {topTrigger && (
-        <p className="text-xs text-muted-foreground mt-1 pl-12">
-          Most common trigger: <span className="text-foreground font-medium">{topTrigger}</span>
-        </p>
-      )}
-    </div>
-  );
-}
+            You've handled {data.length} spiral{data.length !== 1 ? 's' : ''

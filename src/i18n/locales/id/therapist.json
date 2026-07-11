@@ -202,7 +202,7 @@
     "cached": "Disimpan di cache",
     "generatedAgo": "Dihasilkan {{time}} yang lalu",
     "noClientSelected": "Pilih klien di atas untuk menghasilkan persiapan sesi.",
-    "cachedLabel": "Disimpan di cache — dihasilkan {{time}} yang lalu",
+    "cachedLabel": "Disimpan di cache. dihasilkan {{time}} yang lalu",
     "loadedFromCache": "Dimuat dari cache"
   },
   "insights": {

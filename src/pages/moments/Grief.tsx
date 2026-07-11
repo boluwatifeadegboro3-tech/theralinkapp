@@ -7,7 +7,7 @@ import { usePageMeta } from '@/hooks/usePageMeta';
  * The user is allowed to sit and do nothing.
  */
 export default function Grief() {
-  usePageMeta({ title: 'Grief comes in waves — Theralink', description: '' });
+  usePageMeta({ title: 'Grief comes in waves. Theralink', description: '' });
   const navigate = useNavigate();
 
   return (
@@ -133,11 +133,4 @@ export default function Grief() {
         </button>
         <p
           className="text-center text-[12px] italic mt-4"
-          style={{ fontFamily: "'Cormorant Garamond', serif", color: '#8b8478' }}
-        >
-          or sit here. the candle is enough.
-        </p>
-      </div>
-    </MomentChrome>
-  );
-}
+          style={{ fontFamily: "'Cormorant Garamond', serif"

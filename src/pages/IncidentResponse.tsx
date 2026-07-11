@@ -130,16 +130,4 @@ export default function IncidentResponse() {
                 <a className="text-primary hover:underline" href="mailto:info@theralinkapp.me">
                   info@theralinkapp.me
                 </a>
-                . Responsible disclosure details at{' '}
-                <a className="text-primary hover:underline" href="/.well-known/security.txt">
-                  /.well-known/security.txt
-                </a>
-                .
-              </p>
-            </section>
-          </CardContent>
-        </Card>
-      </div>
-    </div>
-  );
-}
+                . Responsible disclosure details at{' '

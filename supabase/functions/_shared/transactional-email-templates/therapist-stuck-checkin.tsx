@@ -41,7 +41,7 @@ const TherapistStuckCheckinEmail = ({ therapistFirstName }: Props) => (
 export const template = {
   component: TherapistStuckCheckinEmail,
   subject: 'What got in the way?',
-  displayName: 'Therapist — 7d stuck check-in',
+  displayName: 'Therapist. 7d stuck check-in',
   previewData: { therapistFirstName: 'Sam' },
 } satisfies TemplateEntry
 

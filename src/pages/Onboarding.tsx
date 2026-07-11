@@ -170,7 +170,7 @@ export default function Onboarding() {
       await refreshProfile();
       setDone(true);
       fireConfetti();
-      toast({ title: '🌱 You\'re in', description: 'Welcome to Theralink.' });
+      toast({ title: '\'🌱 You\'re in', description: 'Welcome to Theralink.' });
 
       completionTimerRef.current = setTimeout(() => {
         const postRedirect = sessionStorage.getItem('theralink_post_onboarding_redirect');
@@ -371,7 +371,7 @@ export default function Onboarding() {
                 <h2 className="font-display font-light text-2xl text-foreground leading-tight">
                   How are you <em className="text-gold not-italic italic">feeling today?</em>
                 </h2>
-                <p className="text-xs text-muted-foreground">A quick read — this becomes your first check in.</p>
+                <p className="text-xs text-muted-foreground">A quick read. this becomes your first check in.</p>
 
                 <div className="grid grid-cols-3 gap-2">
                   {[
@@ -399,7 +399,7 @@ export default function Onboarding() {
                 <div className="space-y-2 pt-2">
                   <div className="flex items-center justify-between text-xs text-muted-foreground">
                     <span>Or pick a number</span>
-                    <span className="text-foreground font-medium">{moodTouched ? moodToday : '—'} / 10</span>
+                    <span className="text-foreground font-medium">{moodTouched ? moodToday : '.'} / 10</span>
                   </div>
                   <input
                     type="range"
@@ -527,12 +527,4 @@ export default function Onboarding() {
               </Button>
             ) : (
               <Button variant="hero" onClick={handleComplete} disabled={!canNext || submitting} className="flex-1">
-                {submitting ? 'Setting up…' : 'Enter Theralink'} <ArrowRight className="h-4 w-4" />
-              </Button>
-            )}
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
+                {submitting ? 'Setting up…' : 'Enter Theralink'} <ArrowRight className="h-4 w-4"

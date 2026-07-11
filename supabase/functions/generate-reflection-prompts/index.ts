@@ -42,7 +42,7 @@ async function callLLM(system: string, user: string, jsonShape: string): Promise
       body: JSON.stringify({
         model: "google/gemini-2.5-flash",
         messages: [
-          { role: "system", content: `${system}\n\nReturn STRICT JSON: ${jsonShape}` },
+          { role: "system", content: `\n\n${system}\n\nReturn STRICT JSON: ${jsonShape}` },
           { role: "user", content: user },
         ],
         response_format: { type: "json_object" },
@@ -146,7 +146,7 @@ Rules:
 - Do NOT repeat the original question. Do NOT offer advice or interpretation.
 - Reference what they actually wrote (a person, a feeling, a moment), without quoting them.
 - 6–14 words. Warm, curious, second person. Plain English.`;
-      const out = await callLLM(sys, `Q1: ${q1}\nA1: ${a1}`, `{"question": "the question"}`);
+      const out = await callLLM(sys, `\nQ1: ${q1}\nA1: ${a1}`, `{"question": "the question"}`);
       const question = typeof out?.question === 'string' && out.question.trim().length > 0
         ? out.question.trim()
         : 'What part of that feels most alive right now?';
@@ -157,22 +157,8 @@ Rules:
 
     if (stage === 'title') {
       const sys = `You are Theralink. Write a short, evocative title for a private reflection. 2–5 words. No quotes. No emoji. Sentence case. Not generic ("Reflection", "Entry"). Examples: "A Tuesday thought", "Before bed", "The thing about work".`;
-      const usr = `Q1: ${String(body?.q1 ?? '').slice(0, 200)}\nA1: ${String(body?.a1 ?? '').slice(0, 1200)}\nQ2: ${String(body?.q2 ?? '').slice(0, 200)}\nA2: ${String(body?.a2 ?? '').slice(0, 1200)}`;
+      const usr = `\n\n\nQ1: ${String(body?.q1 ?? '').slice(0, 200)}\nA1: ${String(body?.a1 ?? '').slice(0, 1200)}\nQ2: ${String(body?.q2 ?? '').slice(0, 200)}\nA2: ${String(body?.a2 ?? '').slice(0, 1200)}`;
       const out = await callLLM(sys, usr, `{"title": "the title"}`);
       const title = typeof out?.title === 'string' && out.title.trim().length > 0
         ? out.title.trim().replace(/^["']|["']$/g, '').slice(0, 60)
-        : 'A reflection';
-      return new Response(JSON.stringify({ title }), {
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
-    }
-
-    return new Response(JSON.stringify({ error: "unknown stage" }), {
-      status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
-    });
-  } catch (err) {
-    return new Response(JSON.stringify({ error: err instanceof Error ? err.message : String(err) }), {
-      status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" },
-    });
-  }
-});
+        : 'A reflection'

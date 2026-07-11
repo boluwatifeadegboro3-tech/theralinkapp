@@ -233,28 +233,4 @@ export function OnboardingAssessment({ onComplete, onBack, onSkip }: OnboardingA
           </div>
           <CardTitle>Baseline Complete!</CardTitle>
           <CardDescription>
-            Your responses have been saved. We'll use this to personalize your experience and track your progress over time.
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <p className="text-sm text-center text-muted-foreground">
-            You can retake assessments anytime from your Dashboard to see how things change.
-          </p>
-          
-          <div className="flex gap-3">
-            <Button variant="outline" onClick={onBack}>
-              <ArrowLeft className="h-4 w-4" />
-              Back
-            </Button>
-            <Button variant="hero" className="flex-1" onClick={onComplete}>
-              Continue
-              <ArrowRight className="h-4 w-4" />
-            </Button>
-          </div>
-        </CardContent>
-      </Card>
-    );
-  }
-
-  return null;
-}
+            Your responses have been saved. We'

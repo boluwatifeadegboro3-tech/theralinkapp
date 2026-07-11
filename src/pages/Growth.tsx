@@ -112,7 +112,7 @@ function MonthBarChart({ data }: { data: { day: string; mood: number }[] }) {
 }
 
 export default function Growth() {
-  usePageMeta({ title: 'Progress', description: "How you've been doing — honestly." });
+  usePageMeta({ title: 'Progress', description: "How you've been doing. honestly." });
   const [period, setPeriod] = useState<'week' | 'month'>('week');
   const days = period === 'week' ? 7 : 30;
   const { data, isLoading } = useGrowthData(days);
@@ -168,10 +168,10 @@ export default function Growth() {
   const filledWeek = recentWeek.filter((d) => d.checkedIn);
   const avgMood = filledWeek.length
     ? (filledWeek.reduce((s, d) => s + d.mood, 0) / filledWeek.length).toFixed(1)
-    : '—';
+    : '.';
   const avgStress = filledWeek.length
     ? (filledWeek.reduce((s, d) => s + d.stress, 0) / filledWeek.length).toFixed(1)
-    : '—';
+    : '.';
   const checkins = filledWeek.length;
   const streak = data?.currentStreak ?? 0;
   const bestDay = filledWeek.length
@@ -190,7 +190,7 @@ export default function Growth() {
 
   const summary = filledWeek.length === 0
     ? "No check ins yet this week. When you're ready, a single tap counts."
-    : `You showed up ${checkins} ${checkins === 1 ? 'time' : 'times'} this week and mood averaged ${avgMood} — keep noticing what helps.`;
+    : `You showed up ${checkins} ${checkins === 1 ? 'time' : 'times'} this week and mood averaged ${avgMood}. keep noticing what helps.`;
 
   return (
     <div className="min-h-screen pb-28 md:pb-0" style={{ background: BG, color: INK, fontFamily: "'Outfit', sans-serif" }}>
@@ -209,7 +209,7 @@ export default function Growth() {
             Progress
           </h2>
           <p className="text-[14px] mt-1" style={{ color: INK_SOFT }}>
-            How you've been doing — honestly.
+            How you've been doing. honestly.
           </p>
         </div>
 

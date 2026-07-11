@@ -202,7 +202,7 @@
     "cached": "已缓存",
     "generatedAgo": "{{time}} 前生成",
     "noClientSelected": "请在上方选择一位客户以生成会话准备。",
-    "cachedLabel": "已缓存 — {{time}} 前生成",
+    "cachedLabel": "已缓存. {{time}} 前生成",
     "loadedFromCache": "从缓存加载"
   },
   "insights": {

@@ -11,7 +11,7 @@
     "emotionally-overwhelmed": "Duygusal olarak bunalmış hissediyorum",
     "panicky-body": "Vücudumda panik hissediyorum",
     "numb-detached": "Uyuşmuş veya kopuk hissediyorum",
-    "everything-wrong": "Emin değilim — her şey ters gidiyor gibi hissettiriyor"
+    "everything-wrong": "Emin değilim. her şey ters gidiyor gibi hissettiriyor"
   },
   "matched": {
     "racing-thoughts": {
@@ -88,7 +88,7 @@
   "dump.shareWithThera": "Share with Thera",
   "dump.nothingToSay": "Nothing to say",
   "analysis.talkWithThera": "Talk with Thera",
-  "analysis.connectionIssues": "Connection issues — responses may be limited",
+  "analysis.connectionIssues": "Connection issues. responses may be limited",
   "analysis.feelingBetter": "I'm feeling better now",
   "analysis.typePlaceholder": "Type a message...",
   "situational.whatsHappening": "What's happening right now?",

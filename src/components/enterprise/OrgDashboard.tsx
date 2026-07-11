@@ -183,26 +183,4 @@ export function OrgDashboard({ organization, analytics, memberCount, license }: 
                 <span className="font-semibold">
                   {analytics?.assessmentCompletionRate 
                     ? `${Math.round(analytics.assessmentCompletionRate)}%` 
-                    : '-'}
-                </span>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle>Privacy Notice</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p className="text-sm text-muted-foreground">
-              All data shown here is aggregated and anonymized. Individual member data 
-              is never visible to organization admins. Members control their own privacy 
-              settings and can opt out of aggregate analytics at any time.
-            </p>
-          </CardContent>
-        </Card>
-      </div>
-    </div>
-  );
-}
+                    : '-'

@@ -40,7 +40,7 @@ export default function JournalNewEntry() {
     const titleParam = searchParams.get('title');
     if (titleParam && !title.trim()) setTitle(titleParam);
     if (promptParam && !body.trim()) {
-      setBody(`${promptParam}\n\n`);
+      setBody(`\n\n${promptParam}\n\n`);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -86,7 +86,7 @@ export default function JournalNewEntry() {
     try {
       const finalTitle =
         title.trim() ||
-        trimmed.split('\n').find((l) => l.trim())?.trim() ||
+        trimmed.split('\n\n').find((l) => l.trim())?.trim() ||
         'Untitled entry';
 
       // Detect first-ever journal entry for a subtle delight toast.
@@ -111,7 +111,7 @@ export default function JournalNewEntry() {
       draft.clear();
       titleDraft.clear();
       try { window.dispatchEvent(new CustomEvent('theralink:journal-saved')); } catch {}
-      rememberFromText({ text: `${finalTitle}\n\n${trimmed}`, source_type: 'journal' });
+      rememberFromText({ text: `\n\n${finalTitle}\n\n${trimmed}`, source_type: 'journal' });
       toast({ title: priorCount && priorCount > 0 ? '✨ Put down. Well done.' : '✨ Nice start.' });
       navigate('/history');
     } catch (err: any) {
@@ -282,7 +282,7 @@ export default function JournalNewEntry() {
         {!body.trim() && (
           <MemoryJournalPrompts
             onPick={(p) => {
-              setBody(`${p}\n\n`);
+              setBody(`\n\n${p}\n\n`);
               setTimeout(() => textRef.current?.focus(), 50);
             }}
           />

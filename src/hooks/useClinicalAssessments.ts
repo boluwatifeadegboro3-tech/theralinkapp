@@ -30,9 +30,9 @@ export const PHQ9_QUESTIONS: AssessmentQuestion[] = [
   { id: 3, text: "Trouble falling or staying asleep, or sleeping too much" },
   { id: 4, text: "Feeling tired or having little energy" },
   { id: 5, text: "Poor appetite or overeating" },
-  { id: 6, text: "Feeling bad about yourself — or that you are a failure or have let yourself or your family down" },
+  { id: 6, text: "Feeling bad about yourself. or that you are a failure or have let yourself or your family down" },
   { id: 7, text: "Trouble concentrating on things, such as reading the newspaper or watching television" },
-  { id: 8, text: "Moving or speaking so slowly that other people could have noticed? Or the opposite — being so fidgety or restless that you have been moving around a lot more than usual" },
+  { id: 8, text: "Moving or speaking so slowly that other people could have noticed? Or the opposite. being so fidgety or restless that you have been moving around a lot more than usual" },
   { id: 9, text: "Thoughts that you would be better off dead or of hurting yourself in some way" },
 ];
 
@@ -156,18 +156,18 @@ export const CORE10_RESPONSE_OPTIONS = [
 
 // ORS Questions (Outcome Rating Scale — 4 visual analog items, 0–10)
 export const ORS_QUESTIONS: AssessmentQuestion[] = [
-  { id: 1, text: "Individually — Personal wellbeing" },
-  { id: 2, text: "Interpersonally — How well things are going in close relationships" },
-  { id: 3, text: "Socially — Satisfaction with work, school, friendships" },
-  { id: 4, text: "Overall — General sense of wellbeing" },
+  { id: 1, text: "Individually. Personal wellbeing" },
+  { id: 2, text: "Interpersonally. How well things are going in close relationships" },
+  { id: 3, text: "Socially. Satisfaction with work, school, friendships" },
+  { id: 4, text: "Overall. General sense of wellbeing" },
 ];
 
 // SRS Questions (Session Rating Scale — 4 visual analog items, 0–10)
 export const SRS_QUESTIONS: AssessmentQuestion[] = [
-  { id: 1, text: "Relationship — I felt heard, understood, and respected" },
-  { id: 2, text: "Goals and Topics — We worked on and talked about what I wanted" },
-  { id: 3, text: "Approach or Method — The therapist's approach is a good fit for me" },
-  { id: 4, text: "Overall — Overall, today's session was right for me" },
+  { id: 1, text: "Relationship. I felt heard, understood, and respected" },
+  { id: 2, text: "Goals and Topics. We worked on and talked about what I wanted" },
+  { id: 3, text: "Approach or Method. The therapist's approach is a good fit for me" },
+  { id: 4, text: "Overall. Overall, today's session was right for me" },
 ];
 
 // ORS/SRS use a 0–10 visual analog scale
@@ -405,7 +405,7 @@ export function getAssessmentInfo(type: AssessmentType) {
     return {
       name: 'ORS',
       fullName: 'Outcome Rating Scale',
-      description: 'A brief 4-item visual analog measure of client functioning — designed for the start of each session',
+      description: 'A brief 4-item visual analog measure of client functioning. designed for the start of each session',
       questions: ORS_QUESTIONS,
       maxScore: 40,
       getSeverity: getORSSeverity,
@@ -419,7 +419,7 @@ export function getAssessmentInfo(type: AssessmentType) {
     return {
       name: 'SRS',
       fullName: 'Session Rating Scale',
-      description: 'A brief 4-item visual analog measure of therapeutic alliance — designed for the end of each session',
+      description: 'A brief 4-item visual analog measure of therapeutic alliance. designed for the end of each session',
       questions: SRS_QUESTIONS,
       maxScore: 40,
       getSeverity: getSRSSeverity,

@@ -68,23 +68,4 @@ export function TherapistNotificationPreferencesCard() {
         <Bell className="h-4 w-4 text-primary" /> Notification preferences
       </h3>
       <p className="text-xs text-muted-foreground -mt-2">
-        Choose what you'd like to be pinged about. Crisis-language alerts always break through.
-      </p>
-      <div className="space-y-4">
-        {ROWS.map((row) => (
-          <div key={row.key} className="flex items-start justify-between gap-4">
-            <div className="space-y-0.5">
-              <Label className="text-sm">{row.label}</Label>
-              <p className="text-xs text-muted-foreground">{row.desc}</p>
-            </div>
-            <Switch
-              checked={prefs[row.key]}
-              onCheckedChange={(v) => update(row.key, v)}
-              disabled={!loaded}
-            />
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
+        Choose what you'

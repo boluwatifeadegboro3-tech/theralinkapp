@@ -121,7 +121,7 @@ Respond with ONLY valid JSON in this exact format:
 }`;
 
     const userPrompt = concern 
-      ? `The person shared: "${concern}"\n\nThey just completed a ${technique || 'regulation'} exercise and their nervous system is settling.`
+      ? `\n\nThe person shared: "${concern}"\n\nThey just completed a ${technique || 'regulation'} exercise and their nervous system is settling.`
       : `The person completed a ${technique || 'regulation'} exercise but chose not to share what was on their mind. Provide gentle, general support.`;
 
     console.log("Calling AI for spiral support with concern:", concern?.substring(0, 50));
@@ -169,7 +169,7 @@ Respond with ONLY valid JSON in this exact format:
           { step: 3, title: "Breathe once more", instruction: "One more slow breath before you move on." }
         ],
         technique: null,
-        encouragement: "You interrupted the spiral. That's not nothing—that's everything. Take your time."
+        encouragement: "You interrupted the spiral. That's not nothing.that's everything. Take your time."
       }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
@@ -214,7 +214,7 @@ Respond with ONLY valid JSON in this exact format:
           { step: 3, title: "One more breath", instruction: "Take one more slow breath before moving on." }
         ],
         technique: null,
-        encouragement: "You interrupted the spiral. That's not nothing—that's everything."
+        encouragement: "You interrupted the spiral. That's not nothing.that's everything."
       }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });

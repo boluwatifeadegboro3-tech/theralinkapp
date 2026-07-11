@@ -7,7 +7,7 @@ const ITEMS = [
     titleFallback: 'The between sessions silence',
     descKey: 'problem.editorialItems.1.desc',
     descFallback:
-      "A client can have their hardest moment on a Thursday night with no session until Tuesday. They have nowhere to put it — and by the time they're back in the room, the moment has passed.",
+      "A client can have their hardest moment on a Thursday night with no session until Tuesday. They have nowhere to put it. and by the time they're back in the room, the moment has passed.",
   },
   {
     num: '02',
@@ -31,7 +31,7 @@ const ITEMS = [
     titleFallback: 'Admin quietly takes over',
     descKey: 'problem.editorialItems.4.desc',
     descFallback:
-      'Notes, progress tracking, session prep — it all piles up. Most therapists are managing their caseload across three different tools, or just their memory.',
+      'Notes, progress tracking, session prep. it all piles up. Most therapists are managing their caseload across three different tools, or just their memory.',
   },
 ];
 

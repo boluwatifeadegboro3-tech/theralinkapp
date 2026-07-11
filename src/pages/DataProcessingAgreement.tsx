@@ -46,7 +46,7 @@ function generatePDF() {
   doc.setFontSize(18); doc.setFont('helvetica', 'bold'); doc.setTextColor(255, 255, 255);
   doc.text('THERALINK', margin, 12);
   doc.setFontSize(10); doc.setFont('helvetica', 'normal');
-  doc.text('Data Processing Agreement — CONFIDENTIAL', margin, 20);
+  doc.text('Data Processing Agreement. CONFIDENTIAL', margin, 20);
   doc.setTextColor(0, 0, 0); y = 36;
 
   write(`Effective Date: ${EFFECTIVE_DATE}`, 9);
@@ -54,8 +54,8 @@ function generatePDF() {
 
   heading('1. Parties');
   write('This Data Processing Agreement ("DPA") is entered into between:', 9);
-  write('• The Therapist ("Data Controller") — the registered professional using Theralink to manage client relationships.', 9);
-  write('• Theralink ("Data Processor") — the platform operated from the United Kingdom that processes personal data on the Controller\'s behalf.', 9);
+  write('• The Therapist ("Data Controller"). the registered professional using Theralink to manage client relationships.', 9);
+  write('\'• Theralink ("Data Processor"). the platform operated from the United Kingdom that processes personal data on the Controller\'s behalf.', 9);
   y += 4;
 
   heading('2. Definitions');
@@ -86,8 +86,8 @@ function generatePDF() {
   write('Theralink uses the following categories of sub-processors:', 9);
   write('• Cloud hosting infrastructure (data storage and compute)', 9);
   write('• Authentication services (identity verification)', 9);
-  write('• AI model providers (session preparation — no data retained by provider)', 9);
-  write('The Controller will be notified of any changes to sub-processors with 30 days\' notice.', 9);
+  write('• AI model providers (session preparation. no data retained by provider)', 9);
+  write('\'The Controller will be notified of any changes to sub-processors with 30 days\' notice.', 9);
   y += 4;
 
   heading('6. Data Breach Notification');
@@ -103,7 +103,7 @@ function generatePDF() {
   y += 4;
 
   heading('8. Data Retention');
-  write('Personal data is retained for the duration of the therapist\'s active account. Upon account closure or client disconnection, data is deleted within 90 days unless legal retention obligations apply.', 9);
+  write('\'Personal data is retained for the duration of the therapist\'s active account. Upon account closure or client disconnection, data is deleted within 90 days unless legal retention obligations apply.', 9);
   y += 4;
 
   heading('9. Governing Law');
@@ -119,7 +119,7 @@ function generatePDF() {
   for (let i = 1; i <= totalPages; i++) {
     doc.setPage(i);
     doc.setFontSize(8); doc.setFont('helvetica', 'normal'); doc.setTextColor(150, 150, 150);
-    doc.text(`Theralink — Data Processing Agreement — Page ${i} of ${totalPages}`, pageW / 2, doc.internal.pageSize.getHeight() - 8, { align: 'center' });
+    doc.text(`Theralink. Data Processing Agreement. Page ${i} of ${totalPages}`, pageW / 2, doc.internal.pageSize.getHeight() - 8, { align: 'center' });
   }
 
   doc.save('Theralink_Data_Processing_Agreement.pdf');
@@ -199,7 +199,7 @@ export default function DataProcessingAgreement() {
               <ul className="list-disc pl-6 space-y-1.5 text-muted-foreground">
                 <li>Cloud hosting infrastructure (data storage and compute)</li>
                 <li>Authentication services (identity verification)</li>
-                <li>AI model providers (session preparation — no data retained by provider)</li>
+                <li>AI model providers (session preparation. no data retained by provider)</li>
               </ul>
               <p className="text-muted-foreground leading-relaxed">The Controller will be notified of any changes to sub-processors with <strong>30 days' notice</strong>.</p>
             </section>
@@ -222,24 +222,4 @@ export default function DataProcessingAgreement() {
 
             <section className="space-y-3">
               <h2 className="text-xl font-semibold text-foreground">8. Data Retention</h2>
-              <p className="text-muted-foreground leading-relaxed">Personal data is retained for the duration of the therapist's active account. Upon account closure or client disconnection, data is deleted within <strong>90 days</strong> unless legal retention obligations apply.</p>
-            </section>
-
-            <section className="space-y-3">
-              <h2 className="text-xl font-semibold text-foreground">9. Governing Law</h2>
-              <p className="text-muted-foreground leading-relaxed">This DPA is governed by the laws of England and Wales. Any disputes shall be subject to the exclusive jurisdiction of the courts of England and Wales.</p>
-            </section>
-
-            <section className="space-y-3">
-              <h2 className="text-xl font-semibold text-foreground">10. Contact</h2>
-              <ul className="list-none pl-0 space-y-1.5 text-muted-foreground">
-                <li>Email: <a href="mailto:info@theralinkapp.me" className="text-primary hover:underline">info@theralinkapp.me</a></li>
-                <li>Location: United Kingdom</li>
-              </ul>
-            </section>
-          </CardContent>
-        </Card>
-      </div>
-    </div>
-  );
-}
+              <p className="text-muted-foreground leading-relaxed">Personal data is retained for the duration of the therapist'

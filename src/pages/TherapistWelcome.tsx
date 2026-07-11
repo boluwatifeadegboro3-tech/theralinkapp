@@ -9,7 +9,7 @@ import { DEMO_OUTCOMES } from '@/data/demoTherapistClient';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
 export default function TherapistWelcome() {
-  usePageMeta({ title: 'Welcome to TheraLink — Therapist', description: 'See what TheraLink helps you do.' });
+  usePageMeta({ title: 'Welcome to TheraLink. Therapist', description: 'See what TheraLink helps you do.' });
   const navigate = useNavigate();
   const { user } = useAuth();
 
@@ -45,28 +45,4 @@ export default function TherapistWelcome() {
           </em>
         </h1>
         <p className="mt-3 text-muted-foreground max-w-lg">
-          That's the gap TheraLink closes — the 6 days and 23 hours between
-          appointments.
-        </p>
-
-        <section className="mt-10 rounded-2xl border border-card-border bg-card p-6 md:p-8">
-          <h2 className="text-sm font-semibold text-foreground mb-4">
-            What TheraLink helps you do
-          </h2>
-          <OutcomesList items={DEMO_OUTCOMES} />
-        </section>
-
-        <div className="mt-6">
-          <SessionSavingsCard variant="hero" />
-        </div>
-
-        <div className="mt-10 flex flex-col gap-3">
-          <Button size="lg" className="h-12 gap-2" onClick={openConsole}>
-            Open my console
-            <ArrowRight className="h-4 w-4" />
-          </Button>
-        </div>
-      </div>
-    </div>
-  );
-}
+          That'

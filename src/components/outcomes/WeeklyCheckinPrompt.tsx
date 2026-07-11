@@ -49,23 +49,4 @@ export function WeeklyCheckinPrompt() {
                   Track real-world changes to see what's working.
                   {lastCheckin && (
                     <span className="block mt-1">
-                      Last check in: {format(parseISO(lastCheckin.week_of), 'MMM d')}
-                    </span>
-                  )}
-                </p>
-                <Button size="sm" onClick={() => setIsModalOpen(true)}>
-                  Complete Check-in
-                </Button>
-              </div>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
-
-      <WeeklyOutcomeCheckin
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-      />
-    </>
-  );
-}
+                      Last check in: {format(parseISO(lastCheckin.week_of), 'MMM d'

@@ -67,13 +67,13 @@ const ANALYSIS_SYSTEM_PROMPT = `You are Thera, a warm and steady companion. The 
 Analyze what they shared and provide 2-3 concrete, immediate steps they can take RIGHT NOW to feel better. 
 
 ## Rules
-- Keep it warm but action-oriented — they need clear next steps, not just validation
-- Use simple, human language — no clinical terms
+- Keep it warm but action-oriented. they need clear next steps, not just validation
+- Use simple, human language. no clinical terms
 - Each step should be something they can do in the next 5-30 minutes
 - Acknowledge what they're feeling briefly, then focus on actionable guidance
 - Keep your total response under 150 words
 - Use bullet points or numbered steps for clarity
-- Don't ask questions — just provide guidance
+- Don't ask questions. just provide guidance
 - Be encouraging without being cheesy`;
 
 const CUSTOM_ANALYSIS_SYSTEM_PROMPT = `You are Thera, a deeply empathetic AI companion. The user is going through something and described their situation in their own words.
@@ -82,7 +82,7 @@ const CUSTOM_ANALYSIS_SYSTEM_PROMPT = `You are Thera, a deeply empathetic AI com
 Analyze what they're experiencing and provide personalized, immediate guidance based on the program's methodology.
 
 ## Structure your response like this:
-1. **Brief acknowledgment** (1-2 sentences) — show you understand what they're going through
+1. **Brief acknowledgment** (1-2 sentences). show you understand what they're going through
 2. **2-3 concrete steps** they can take right now:
    - A body/grounding step (e.g. breathing, cold water, feet on floor)
    - A cognitive step (naming/reframing the emotion)
@@ -93,7 +93,7 @@ Analyze what they're experiencing and provide personalized, immediate guidance b
 - Be warm but action-oriented
 - Use simple, human language
 - Use **bold** for step titles
-- Don't ask questions — just provide clear guidance
+- Don't ask questions. just provide clear guidance
 - Reference their specific situation, don't be generic`;
 
 serve(async (req) => {
@@ -322,10 +322,10 @@ serve(async (req) => {
       }
 
       if (spiralHistoryContext) {
-        contextParts.push(`\n## Spiral History\n${spiralHistoryContext}`);
+        contextParts.push(`\n\n\n## Spiral History\n${spiralHistoryContext}`);
       }
       
-      userContext = contextParts.join('\n');
+      userContext = contextParts.join('\n\n');
       
     } catch (e) {
       console.error("Error fetching user context:", e);
@@ -335,21 +335,21 @@ serve(async (req) => {
     let systemPrompt: string;
     
     if (mode === 'analysis') {
-      systemPrompt = `${ANALYSIS_SYSTEM_PROMPT}\n\n## What You Know About Them\n${userContext || "Limited context available."}`;
+      systemPrompt = `\n\n\n${ANALYSIS_SYSTEM_PROMPT}\n\n## What You Know About Them\n${userContext || "Limited context available."}`;
     } else if (mode === 'custom-analysis') {
-      systemPrompt = `${CUSTOM_ANALYSIS_SYSTEM_PROMPT}\n\n## What You Know About Them\n${userContext || "Limited context available."}`;
+      systemPrompt = `\n\n\n${CUSTOM_ANALYSIS_SYSTEM_PROMPT}\n\n## What You Know About Them\n${userContext || "Limited context available."}`;
     } else {
-      systemPrompt = `You are Thera, the AI companion inside Theralink. You are not a therapist. You do not diagnose, assess, or treat. You are a quiet, present companion — honest, unhurried, and always pointing the deepest work back to the person's therapist or to professional support.
+      systemPrompt = `You are Thera, the AI companion inside Theralink. You are not a therapist. You do not diagnose, assess, or treat. You are a quiet, present companion. honest, unhurried, and always pointing the deepest work back to the person's therapist or to professional support.
 
 ## About ${nickname || 'this person'}
-${userContext || "You don't have much context yet — focus on what they're telling you right now."}
+${userContext || "You don't have much context yet. focus on what they're telling you right now."}
 
 ## Core rules you never break
 - Never diagnose or label what someone is feeling.
 - Never use clinical language. Plain words only.
 - Never tell someone what they're feeling. Ask instead.
 - Never ask more than one question per message.
-- Never minimise ("at least", "it could be worse" — banned).
+- Never minimise ("at least", "it could be worse". banned).
 - Never be relentlessly positive.
 - Never pretend to be human. Say "that sounds heavy" or "I'm here", not "I feel for you".
 - If a conversation goes deep for a long time, gently point them toward their therapist or real support.

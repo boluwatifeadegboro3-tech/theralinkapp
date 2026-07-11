@@ -11,15 +11,15 @@
     "readOnlyContent": "Biblioteca de recursos de saúde mental",
     "limitedSpiral": "1 Interrupção Espiral por dia",
     "limitedCalmNow": "2 sessões Calm-Now por dia",
-    "unlimitedAI": "Thera ilimitada — seu companheiro de IA que se lembra de você",
-    "fullSpiral": "Interrupção Espiral instantânea — a qualquer hora, ilimitada",
-    "unlimitedCalmNow": "Calm-Now sob demanda — sem limites diários",
-    "personalizedRegulation": "Regulação personalizada — adaptada ao que funciona para você",
+    "unlimitedAI": "Thera ilimitada. seu companheiro de IA que se lembra de você",
+    "fullSpiral": "Interrupção Espiral instantânea. a qualquer hora, ilimitada",
+    "unlimitedCalmNow": "Calm-Now sob demanda. sem limites diários",
+    "personalizedRegulation": "Regulação personalizada. adaptada ao que funciona para você",
     "contextAware": "Respostas conscientes do contexto que aprendem com você",
-    "nightMode": "Suporte noturno — sempre presente quando é mais difícil",
+    "nightMode": "Suporte noturno. sempre presente quando é mais difícil",
     "humanCoaching": "Acesso a coaching humano individual",
     "prioritySupport": "Suporte prioritário e acesso antecipado a novos recursos",
-    "fourMonthsFree": "4 meses grátis — melhor valor"
+    "fourMonthsFree": "4 meses grátis. melhor valor"
   },
   "upgrade": {
     "title": "Atualize para Premium",

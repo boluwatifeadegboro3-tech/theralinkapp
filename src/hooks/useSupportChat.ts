@@ -86,7 +86,7 @@ export function useSupportChat() {
     if (zones.length) parts.push(`Body: ${zones.join(', ')}`);
     if (row.one_sentence) parts.push(`Sentence: “${row.one_sentence}”`);
     if (row.reflection || row.reflection_text) parts.push(`Reflection: “${row.reflection || row.reflection_text}”`);
-    return parts.join('\n');
+    return parts.join('\n\n');
   };
 
   const primeFromCheckIn = useCallback(async (checkInId: string): Promise<boolean> => {
@@ -113,7 +113,7 @@ export function useSupportChat() {
           {
             id: `checkin-context-${checkInId}`,
             role: 'assistant',
-            content: `I have your check in here, so you do not need to repeat it.\n\n${summary}\n\nWhere should we start with this?`,
+            content: `\n\n\n\nI have your check in here, so you do not need to repeat it.\n\n${summary}\n\nWhere should we start with this?`,
             timestamp: new Date(),
             chips: ['Sit with it', 'What stands out?', 'Help me unpack it'],
           },
@@ -473,11 +473,11 @@ export function useSupportChat() {
         textBuffer += decoder.decode(value, { stream: true });
 
         let newlineIndex: number;
-        while ((newlineIndex = textBuffer.indexOf("\n")) !== -1) {
+        while ((newlineIndex = textBuffer.indexOf("\n\n")) !== -1) {
           let line = textBuffer.slice(0, newlineIndex);
           textBuffer = textBuffer.slice(newlineIndex + 1);
 
-          if (line.endsWith("\r")) line = line.slice(0, -1);
+          if (line.endsWith("\r\r")) line = line.slice(0, -1);
           if (line.startsWith(":") || line.trim() === "") continue;
           if (!line.startsWith("data: ")) continue;
 
@@ -492,7 +492,7 @@ export function useSupportChat() {
             const content = parsed.choices?.[0]?.delta?.content as string | undefined;
             if (content) upsertAssistant(content);
           } catch {
-            textBuffer = line + "\n" + textBuffer;
+            textBuffer = line + "\n\n" + textBuffer;
             break;
           }
         }
@@ -502,9 +502,9 @@ export function useSupportChat() {
 
       // Final flush
       if (textBuffer.trim()) {
-        for (let raw of textBuffer.split("\n")) {
+        for (let raw of textBuffer.split("\n\n")) {
           if (!raw) continue;
-          if (raw.endsWith("\r")) raw = raw.slice(0, -1);
+          if (raw.endsWith("\r\r")) raw = raw.slice(0, -1);
           if (raw.startsWith(":") || raw.trim() === "") continue;
           if (!raw.startsWith("data: ")) continue;
           const jsonStr = raw.slice(6).trim();
@@ -573,7 +573,7 @@ export function useSupportChat() {
           toast({
             variant: 'destructive',
             title: t('messages.timeoutTitle', 'Thera is taking a moment'),
-            description: t('messages.timeoutDesc', 'No response yet — please try again.'),
+            description: t('messages.timeoutDesc', 'No response yet. please try again.'),
           });
         }
         return;
