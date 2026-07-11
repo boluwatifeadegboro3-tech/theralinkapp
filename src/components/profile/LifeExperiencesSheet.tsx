@@ -43,14 +43,18 @@ export function LifeExperiencesSheet({ open, onOpenChange }: Props) {
       return;
     }
     await refreshProfile();
-    // Regenerate Today's Focus so the dashboard reflects the latest emotional context.
+    // Notify Today's Focus + related surfaces to re-generate silently so
+    // the dashboard reflects the latest emotional context without a reload.
     try {
+      if (typeof window !== 'undefined') {
+        window.dispatchEvent(new CustomEvent('theralink:life-context-saved'));
+      }
       await supabase.functions.invoke('generate-todays-focus', { body: { force: true } });
     } catch (err) {
       console.warn('Focus regeneration failed after carrying update', err);
     }
     setSaving(false);
-    toast({ title: 'Saved', description: "We're refreshing today's focus to match what you're carrying." });
+    toast({ title: 'Saved', description: "Refreshing today's focus to match what you're carrying." });
     onOpenChange(false);
   };
 
