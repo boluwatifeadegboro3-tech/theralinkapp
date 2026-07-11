@@ -319,13 +319,14 @@ export default function TherapistClient() {
   }, [user, userRole, authLoading, navigate]);
 
   useEffect(() => {
-    if (user && clientId && clientId !== 'undefined' && (userRole === 'therapist' || userRole === 'admin')) {
+    const invalidId = !clientId || clientId === 'undefined' || clientId === 'null';
+    if (user && !invalidId && (userRole === 'therapist' || userRole === 'admin')) {
       fetchClientData().catch((err) => {
         console.error('TherapistClient fetch failed', err);
         setLoadError(err?.message || 'Something went wrong loading this client.');
         setLoading(false);
       });
-    } else if (clientId === 'undefined' || !clientId) {
+    } else if (invalidId) {
       setLoadError('This client link is missing an ID.');
       setLoading(false);
     }

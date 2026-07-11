@@ -9,6 +9,7 @@ import {
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { useNotifications, type NotificationRow } from '@/hooks/useNotifications';
 import { useSmartBack } from '@/hooks/useSmartBack';
+import { useAuth } from '@/lib/auth';
 
 const KIND_ICONS: Record<string, React.ElementType> = {
   session_request: Calendar,
@@ -42,6 +43,8 @@ export default function Notifications() {
   const navigate = useNavigate();
   const { goBack } = useSmartBack('/dashboard');
   const { notifications, isLoading, markRead, markAllRead, dismiss } = useNotifications();
+  const { userRole } = useAuth();
+  const settingsHref = userRole === 'therapist' ? '/therapist?tab=settings#notifications' : '/profile#notifications';
 
   const grouped = useMemo(() => {
     const buckets: Record<'today' | 'week' | 'earlier', NotificationRow[]> = {
@@ -189,7 +192,7 @@ export default function Notifications() {
         })}
 
         <div className="mt-10 text-center">
-          <Link to="/profile#notifications" className="text-xs text-muted-foreground underline underline-offset-2">
+          <Link to={settingsHref} className="text-xs text-muted-foreground underline underline-offset-2">
             Notification settings
           </Link>
         </div>
