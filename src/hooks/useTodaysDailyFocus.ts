@@ -159,7 +159,7 @@ export function useTodaysDailyFocus() {
       setFocus(cached.focus);
       setLoading(false);
     } else {
-      // No cache for today — force a load below.
+      // No cache for today. force a load below.
       setFocus(null);
       setLoading(true);
     }
@@ -198,7 +198,7 @@ export function useTodaysDailyFocus() {
       if (existing && !opts.force && !hasCompletions) return existing;
 
       const run = (async () => {
-        // Cheap path: check the row directly first — skip when we have
+        // Cheap path: check the row directly first. skip when we have
         // completions to persist (always call the function in that case).
         if (!hasCompletions) {
           const { data: existingRow } = await supabase

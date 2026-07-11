@@ -489,14 +489,14 @@ STEP COPY EXAMPLES (style only, do not reuse verbatim):
 
 ALREADY DONE TODAY (sequential regeneration):
 - The user has already completed some slots today. See "already_done_today" in the context.
-- For any completed slot you MUST still return a step object at that position, but you may reuse yesterday's copy verbatim — the client will keep the original completed step and only splice YOUR new steps into the empty slots.
-- The remaining (uncompleted) slots MUST clearly follow on from what they just did. If they just did a "breathe" for Right now, don't give them another breath for Later today — pick a different modality that builds on it (e.g. journal, walk, reflect).
+- For any completed slot you MUST still return a step object at that position, but you may reuse yesterday's copy verbatim. the client will keep the original completed step and only splice YOUR new steps into the empty slots.
+- The remaining (uncompleted) slots MUST clearly follow on from what they just did. If they just did a "breathe" for Right now, don't give them another breath for Later today. pick a different modality that builds on it (e.g. journal, walk, reflect).
 - Never repeat the same tool twice across the remaining slots unless there is a strong clinical reason.
 
 CROSS-DAY CONTINUITY:
-- See "cross_day_context". If the user did NOT complete yesterday's Tonight step, ONE of today's steps may gently pick up that thread (e.g. "Try the wind-down you didn't get to last night — put your phone down at 9pm.").
+- See "cross_day_context". If the user did NOT complete yesterday's Tonight step, ONE of today's steps may gently pick up that thread (e.g. "Try the wind-down you didn't get to last night. put your phone down at 9pm.").
 - If yesterday's theme is closely related to today's carrying, acknowledge the thread quietly in "continuity_note" (≤ 90 chars, plain English, no dashes). Otherwise leave continuity_note empty.
-- Never make the user feel bad for skipping — phrase continuity as an invitation, not a reminder.
+- Never make the user feel bad for skipping. phrase continuity as an invitation, not a reminder.
 
 OUTPUT. STRICT JSON ONLY, no prose, no markdown:
 {
@@ -528,7 +528,7 @@ OUTPUT. STRICT JSON ONLY, no prose, no markdown:
         ? (history![0] as any).steps.find((s: any) => s?.when === "Tonight")
         : null;
 
-      // Last journal snippet (title + first 120 chars) — no bodies indexed.
+      // Last journal snippet (title + first 120 chars). no bodies indexed.
       const { data: lastJournal } = await admin
         .from("journal_entries" as any)
         .select("title,body,created_at")
