@@ -168,6 +168,7 @@ export function useVideoSessions({ therapistClientId }: UseVideoSessionsProps = 
     createSession,
     updateSessionStatus,
     cancelSession,
+    getJoinUrl,
     getJitsiUrl,
     refetch: fetchSessions,
   };
