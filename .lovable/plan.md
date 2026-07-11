@@ -1,57 +1,22 @@
-# Google Calendar + Zoom integrations for therapists
+## Fixes
 
-Both integrations require **per-therapist OAuth** (each therapist connects their own account). This is the standard approach.
+**1. Therapist agreement 404**
+In `TherapistHelpSupportCard.tsx` the link points to `/legal/therapist-agreement`, but the registered route is `/therapist-agreement`. Change the `href` to `/therapist-agreement`.
 
-## What you'll need to provide (one-time setup)
+**2. "Accepting new clients" default ON**
+In `TherapistSettingsView.tsx`, initial state is `useState(true)` but if the profile row has `null`, the toggle appears off. Ensure new therapist profiles have `therapist_available = true` by default (safe UI default + DB default). Update the loader to fall back to `true` when null, and set `therapist_available` to `true` on first save if missing. (Existing accounts stay unchanged unless null.)
 
-**Google Cloud Console** → create an OAuth 2.0 Client (Web application):
-- `GOOGLE_OAUTH_CLIENT_ID`
-- `GOOGLE_OAUTH_CLIENT_SECRET`
-- Authorized redirect URI: `https://theralinkapp.me/integrations/google/callback`
-- Enable Google Calendar API + scope `https://www.googleapis.com/auth/calendar.events`
+**3. Availability vs Discoverability duplication**
+Both control whether a therapist appears in the directory. Remove the "Availability — Accepting new clients" card from `TherapistSettingsView.tsx` and keep only the richer **Discoverability** section (which already handles listing).
 
-**Zoom Marketplace** → create a User-managed OAuth app:
-- `ZOOM_OAUTH_CLIENT_ID`
-- `ZOOM_OAUTH_CLIENT_SECRET`
-- Redirect URI: `https://theralinkapp.me/integrations/zoom/callback`
-- Scopes: `meeting:write`, `user:read`
+**4. Security Health vs Two-Step Verification duplication**
+`SecurityHealthCard` already surfaces 2FA status and a prompt. Remove the standalone `TwoStepVerificationCard` from `SecuritySettings.tsx` so only `SecurityHealthCard` (which links into 2FA setup) is shown. Keep the password card.
 
-I'll request these via `add_secret` when we hit that step.
+**5. Admin "Verification Requests" tab**
+Therapists already submit credentials during signup (handled by the Applications tab / credential review flow). Remove the redundant `verification` tab from `src/pages/Admin.tsx` (both the `TabsTrigger` and `TabsContent`). Keep `VerificationRequestsTab.tsx` file untouched in case it's needed later, just unmounted.
 
-## Build plan
-
-### 1. Database
-Migration adds `therapist_oauth_connections`:
-- `id`, `therapist_user_id`, `provider` ('google' | 'zoom'), `access_token`, `refresh_token`, `expires_at`, `scope`, `account_email`, `created_at`, `updated_at`
-- Unique on (therapist_user_id, provider)
-- RLS: therapist reads/deletes only own rows; edge functions (service role) write
-- GRANTs for authenticated + service_role
-
-### 2. Edge functions (4)
-- `oauth-google-start` — returns Google consent URL with state (signed with user id)
-- `oauth-google-callback` — exchanges code, stores tokens, redirects back to /therapist?tab=settings
-- `oauth-zoom-start` / `oauth-zoom-callback` — same shape for Zoom
-- Shared helper: refresh-token flow when `expires_at` is near
-
-Callback pages: two thin React routes (`/integrations/google/callback`, `/integrations/zoom/callback`) that POST the `code`+`state` to the callback function, then redirect.
-
-### 3. UI — rewrite `TherapistIntegrationsCard`
-- Fetches connection status per provider
-- Each row shows: **Connect** button OR **Connected as {email}** + **Disconnect**
-- Stripe row stays as-is (already Connected)
-
-### 4. Usage hooks (light, non-blocking)
-- Zoom: when a therapist creates a video session and Zoom is connected, call `POST /users/me/meetings` and store `join_url` on the session row
-- Google Calendar: when a session is booked/updated/cancelled, upsert/delete a Calendar event on the therapist's primary calendar
-
-Both are best-effort: if the token refresh fails, we silently skip and surface a "Reconnect Google/Zoom" banner in settings.
-
-## Order of execution
-1. Migration + `TherapistIntegrationsCard` skeleton with disabled buttons
-2. Google: secrets → start/callback functions → callback route → wire button → test
-3. Zoom: same sequence
-4. Session-side hooks (Zoom meeting creation + Calendar event sync)
-
-Steps 2–3 need your OAuth credentials before I can test end-to-end. Steps 1 and 4 I can do independently.
-
-Approve and I'll start with step 1, then ask you for the Google credentials.
+## Files touched
+- `src/components/therapist/settings/TherapistHelpSupportCard.tsx` — fix href
+- `src/components/therapist/TherapistSettingsView.tsx` — remove Availability card, default true
+- `src/components/settings/SecuritySettings.tsx` — remove TwoStepVerificationCard render
+- `src/pages/Admin.tsx` — remove verification tab trigger + content
