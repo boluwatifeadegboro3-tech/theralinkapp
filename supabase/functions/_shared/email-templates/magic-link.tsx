@@ -10,7 +10,6 @@ import {
   Heading,
   Html,
   Preview,
-  Section,
   Text,
 } from 'npm:@react-email/components@0.0.22'
 
@@ -25,18 +24,16 @@ export const MagicLinkEmail = ({
 }: MagicLinkEmailProps) => (
   <Html lang="en" dir="ltr">
     <Head />
-    <Preview>Your sign-in link for {siteName}</Preview>
+    <Preview>Your login link for {siteName}</Preview>
     <Body style={main}>
       <Container style={container}>
-        <Section style={brand}>
-          <Text style={brandText}>Theralink</Text>
-        </Section>
-        <Heading style={h1}>Sign in to {siteName}</Heading>
+        <Heading style={h1}>Your login link</Heading>
         <Text style={text}>
-          Click the button below to sign in. This link expires shortly for your security.
+          Click the button below to log in to {siteName}. This link will expire
+          shortly.
         </Text>
         <Button style={button} href={confirmationUrl}>
-          Sign in
+          Log In
         </Button>
         <Text style={footer}>
           If you didn't request this link, you can safely ignore this email.
@@ -48,46 +45,26 @@ export const MagicLinkEmail = ({
 
 export default MagicLinkEmail
 
-const main = {
-  backgroundColor: '#ffffff',
-  fontFamily:
-    "'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
-}
-const container = { padding: '32px 28px', maxWidth: '560px', margin: '0 auto' }
-const brand = { margin: '0 0 24px' }
-const brandText = {
-  fontSize: '15px',
-  fontWeight: 600 as const,
-  color: '#4a7c6a',
-  letterSpacing: '0.02em',
-  margin: 0,
-}
+const main = { backgroundColor: '#ffffff', fontFamily: 'Arial, sans-serif' }
+const container = { padding: '20px 25px' }
 const h1 = {
-  fontSize: '24px',
-  fontWeight: 600 as const,
-  color: '#1a1714',
-  margin: '0 0 16px',
-  lineHeight: '1.3',
+  fontSize: '22px',
+  fontWeight: 'bold' as const,
+  color: '#000000',
+  margin: '0 0 20px',
 }
 const text = {
-  fontSize: '15px',
-  color: '#5a5550',
-  lineHeight: '1.6',
-  margin: '0 0 24px',
+  fontSize: '14px',
+  color: '#55575d',
+  lineHeight: '1.5',
+  margin: '0 0 25px',
 }
 const button = {
-  backgroundColor: '#4a7c6a',
+  backgroundColor: '#000000',
   color: '#ffffff',
-  fontSize: '15px',
-  fontWeight: 600 as const,
-  borderRadius: '20px',
-  padding: '12px 24px',
+  fontSize: '14px',
+  borderRadius: '8px',
+  padding: '12px 20px',
   textDecoration: 'none',
-  display: 'inline-block',
 }
-const footer = {
-  fontSize: '13px',
-  color: '#9a9390',
-  margin: '32px 0 0',
-  lineHeight: '1.5',
-}
+const footer = { fontSize: '12px', color: '#999999', margin: '30px 0 0' }
