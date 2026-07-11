@@ -22,7 +22,7 @@ export function TherapistSettingsView() {
   const { user } = useAuth();
   const { toast } = useToast();
 
-  const [, setAvailable] = useState(true);
+  
   const [allowMessaging, setAllowMessaging] = useState(false);
   const [bio, setBio] = useState('');
   const [specialties, setSpecialties] = useState('');
