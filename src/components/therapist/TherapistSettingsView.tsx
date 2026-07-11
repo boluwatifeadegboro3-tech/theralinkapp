@@ -59,15 +59,6 @@ export function TherapistSettingsView() {
     }
   };
 
-  const handleToggleAvailability = async (value: boolean) => {
-    setAvailable(value);
-    if (!user) return;
-    const { error } = await supabase.from('profiles').update({ therapist_available: value }).eq('id', user.id);
-    if (error) {
-      toast({ title: 'Error', description: 'Failed to update availability.', variant: 'destructive' });
-      setAvailable(!value);
-    }
-  };
 
   const handleSaveProfile = async () => {
     if (!user) return;
