@@ -72,7 +72,7 @@ Deno.serve(async (req) => {
 
     // -------------------- Path A: existing Theralink user --------------------
     if (foundUserId) {
-      // Already connected?
+      // Already actively connected?
       const { data: existing } = await admin
         .from('therapist_clients')
         .select('id, status')
@@ -80,7 +80,7 @@ Deno.serve(async (req) => {
         .eq('client_user_id', foundUserId)
         .maybeSingle()
 
-      if (existing) {
+      if (existing && existing.status === 'active') {
         return json({
           mode: 'existing_user',
           alreadyConnected: true,
@@ -89,43 +89,47 @@ Deno.serve(async (req) => {
         })
       }
 
-      const { data: inserted, error: insertErr } = await admin
-        .from('therapist_clients')
-        .insert({
-          therapist_user_id: user.id,
-          client_user_id: foundUserId,
-          status: 'pending',
-        })
+      // Any pending invitation already?
+      const { data: existingInvite } = await admin
+        .from('client_invitations')
         .select('id')
-        .single()
-      if (insertErr) {
-        console.error('pending link insert failed', insertErr)
-        return json({ error: 'insert_failed' }, 500)
+        .eq('therapist_user_id', user.id)
+        .eq('invited_email', email)
+        .eq('status', 'pending')
+        .maybeSingle()
+
+      if (existingInvite) {
+        return json({
+          mode: 'existing_user',
+          alreadyConnected: false,
+          invitationId: existingInvite.id,
+          alreadyInvited: true,
+        })
       }
 
-      // Best-effort: send a short in-app + email nudge. Ignore email failures — the
-      // in-app pending request itself is the primary channel.
-      await admin.functions
-        .invoke('send-transactional-email', {
+      // Delegate to send-client-invitation — creates client_invitations row,
+      // in-app notification, and best-effort email.
+      const { data: inviteResp, error: inviteErr } = await admin.functions.invoke(
+        'send-client-invitation',
+        {
           body: {
-            templateName: 'therapist-client-invite',
-            recipientEmail: email,
-            idempotencyKey: `existing-invite-${inserted.id}`,
-            templateData: {
-              therapistName,
-              clientName: name,
-              connectUrl: 'https://theralinkapp.me/my-therapist',
-              note: note ?? '',
-              existingAccount: true,
-            },
+            invitedEmail: email,
+            message: note ?? undefined,
+            clientName: name,
           },
-        })
-        .catch((e) => console.warn('email nudge failed (non-fatal)', e))
+          headers: { Authorization: auth },
+        },
+      )
+      if (inviteErr) {
+        console.error('send-client-invitation failed', inviteErr)
+        return json({ error: 'invitation_failed' }, 500)
+      }
 
       return json({
         mode: 'existing_user',
         alreadyConnected: false,
-        therapistClientId: inserted.id,
+        invitationId: (inviteResp as any)?.invitationId,
+        emailSent: (inviteResp as any)?.emailSent ?? false,
       })
     }
 
