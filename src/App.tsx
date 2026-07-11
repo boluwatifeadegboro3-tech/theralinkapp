@@ -17,7 +17,7 @@ const Landing = lazy(() => import("./pages/Landing"));
 const Auth = lazy(() => import("./pages/Auth"));
 const Onboarding = lazy(() => import("./pages/Onboarding"));
 const RoleSelect = lazy(() => import("./pages/RoleSelect"));
-const TherapistIntake = lazy(() => import("./pages/TherapistIntake"));
+const TherapistOnboarding = lazy(() => import("./pages/TherapistOnboarding"));
 const PreAuthQuestionnaire = lazy(() => import("./pages/PreAuthQuestionnaire"));
 
 // Core authenticated pages
