@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Settings, User, Clock, MessageCircle } from 'lucide-react';
+import { Settings, User, Clock, MessageCircle, Lock } from 'lucide-react';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
@@ -11,6 +11,12 @@ import { useToast } from '@/hooks/use-toast';
 import { QuietModeCard } from './QuietModeCard';
 import { BoundariesCard } from './BoundariesCard';
 import { DiscoverabilitySection } from '@/components/settings/DiscoverabilitySection';
+import { SecuritySettings } from '@/components/settings/SecuritySettings';
+import { TherapistNotificationPreferencesCard } from './settings/TherapistNotificationPreferencesCard';
+import { TherapistDataExportCard } from './settings/TherapistDataExportCard';
+import { TherapistIntegrationsCard } from './settings/TherapistIntegrationsCard';
+import { TherapistHelpSupportCard } from './settings/TherapistHelpSupportCard';
+import { TherapistDeleteAccountCard } from './settings/TherapistDeleteAccountCard';
 
 export function TherapistSettingsView() {
   const { user } = useAuth();
@@ -141,11 +147,34 @@ export function TherapistSettingsView() {
       {/* Boundaries — how the therapist uses Theralink between sessions */}
       <BoundariesCard />
 
-      {/* Quiet Mode (replaces legacy notification toggles) */}
+      {/* Notification preferences (per category) */}
+      <TherapistNotificationPreferencesCard />
+
+      {/* Quiet Mode */}
       <QuietModeCard />
 
       {/* Discoverability — public Find a therapist listing */}
       <DiscoverabilitySection />
+
+      {/* Account security — password + 2FA */}
+      <section className="space-y-4">
+        <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
+          <Lock className="h-4 w-4 text-primary" /> Account security
+        </h3>
+        <SecuritySettings />
+      </section>
+
+      {/* Data & privacy */}
+      <TherapistDataExportCard />
+
+      {/* Connected integrations */}
+      <TherapistIntegrationsCard />
+
+      {/* Help & support + sign out */}
+      <TherapistHelpSupportCard />
+
+      {/* Danger zone — delete account with typed DELETE */}
+      <TherapistDeleteAccountCard />
     </div>
   );
 }
