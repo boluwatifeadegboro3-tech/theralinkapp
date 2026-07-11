@@ -38,6 +38,7 @@ import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { EmergencyRegulationButton } from '@/components/emergency';
 import { SpiralSessionModal } from '@/components/emergency/spiral-v2/SpiralSessionModal';
 import { TherapistConnectionBanner } from '@/components/therapist';
+import { PendingInvitationsCard } from '@/components/client/PendingInvitationsCard';
 import { MyTherapistCard, NextSessionPill } from '@/components/client';
 import { SubscriptionSuccessModal } from '@/components/subscription';
 import { InstallPrompt } from '@/components/InstallPrompt';
