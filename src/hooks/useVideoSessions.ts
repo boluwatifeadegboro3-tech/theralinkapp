@@ -133,13 +133,25 @@ export function useVideoSessions({ therapistClientId }: UseVideoSessionsProps = 
   // Cancel a session
   const cancelSession = useCallback(
     async (sessionId: string) => {
+      const session = sessions.find((s) => s.id === sessionId);
       await updateSessionStatus(sessionId, 'cancelled');
+
+      if (session?.calendar_event_id) {
+        try {
+          await supabase.functions.invoke('sync-video-session-integrations', {
+            body: { video_session_id: sessionId, action: 'cancel' },
+          });
+        } catch (integrationErr) {
+          console.error('Session cancellation sync failed', integrationErr);
+        }
+      }
+
       toast({
         title: 'Session cancelled',
         description: 'The video session has been cancelled',
       });
     },
-    [updateSessionStatus, toast]
+    [updateSessionStatus, toast, sessions]
   );
 
   // Get upcoming sessions
