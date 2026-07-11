@@ -319,6 +319,22 @@ export default function Profile() {
               userId={user.id}
             />
 
+            {/* Settings entry — only on the Profile page (settings lives on its own route). */}
+            {!isSettingsPage && (
+              <Link
+                to="/settings"
+                className="w-full text-left rounded-xl border border-border bg-card p-4 hover:border-primary/50 transition-colors flex items-center justify-between"
+              >
+                <div>
+                  <div className="font-display italic text-lg text-foreground">Settings</div>
+                  <div className="text-sm text-muted-foreground mt-1">
+                    Preferences, notifications, privacy, security and more.
+                  </div>
+                </div>
+                <span className="text-muted-foreground">→</span>
+              </Link>
+            )}
+
             {isSettingsPage && (
               <>
                 {/* Location & Timezone — collapsible */}
